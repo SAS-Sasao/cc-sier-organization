@@ -1,0 +1,12 @@
+{
+  "name": "cc-sier-visual-check",
+  "private": true,
+  "type": "module",
+  "description": "生成 HTML の目視確認を自動化する。スクリーンショット撮影と、目で見れば分かるが文章では検出できない崩れの機械検査。",
+  "scripts": {
+    "capture": "node capture.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.0"
+  }
+}

@@ -1,0 +1,163 @@
+// 生成 HTML のスクリーンショット撮影 + 視覚的な崩れの機械検査。
+//
+// 使い方: node capture.mjs <htmlDir> <outDir>
+//
+// 「目視確認」を人（または AI）がやる前に、目で見れば分かるが文章では検出できない
+// 種類の崩れを機械で拾う。実例として 2026-12-07 に、生成器が SVG をエスケープして
+// 図が文字列として出る不具合があった。HTML の文字列検査では気づけたが、
+// 「図が潰れている」「表が画面からはみ出す」はレンダリングしないと分からない。
+import { chromium } from 'playwright';
+import { readdirSync, mkdirSync, writeFileSync } from 'node:fs';
+import { join, resolve, basename } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const htmlDir = resolve(process.argv[2] ?? 'docs/erp');
+const outDir = resolve(process.argv[3] ?? '.visual-check');
+
+const VIEWS = [
+  { name: 'desktop-light', width: 1280, height: 900, scheme: 'light' },
+  { name: 'desktop-dark', width: 1280, height: 900, scheme: 'dark' },
+  { name: 'mobile-light', width: 390, height: 844, scheme: 'light' },
+];
+
+/** ページ内で測る。レンダリングしないと分からないものだけを見る。 */
+function probe() {
+  const doc = document.documentElement;
+  const vw = doc.clientWidth;
+
+  // 図: 描画サイズが 0 → 壊れている（エスケープ・viewBox 欠落など）
+  const svgs = [...document.querySelectorAll('svg')].map((s) => {
+    const r = s.getBoundingClientRect();
+    return { w: Math.round(r.width), h: Math.round(r.height), label: s.getAttribute('aria-label') };
+  });
+
+  // 表: 親のスクロール領域に収まっているか（はみ出しは横スクロール容器で吸収する設計）
+  const tables = [...document.querySelectorAll('table')].map((t) => {
+    const wrap = t.closest('.table-wrap');
+    return {
+      scrollable: !!wrap && wrap.scrollWidth > wrap.clientWidth + 1,
+      wrapped: !!wrap,
+      overflowsViewport: t.getBoundingClientRect().right > vw + 1 && !wrap,
+    };
+  });
+
+  // ページ自体が横スクロールしていたら崩れ
+  const bodyOverflow = Math.max(doc.scrollWidth, document.body.scrollWidth) > vw + 1;
+
+  // 読めない文字色（背景と前景が同色）を粗く拾う
+  const sameColor = [...document.querySelectorAll('h1,h2,h3,td,th,p,li,code')].filter((el) => {
+    const cs = getComputedStyle(el);
+    return cs.color === cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)';
+  }).length;
+
+  return {
+    svgs,
+    tables,
+    bodyOverflow,
+    sameColor,
+    scrollWidth: Math.max(doc.scrollWidth, document.body.scrollWidth),
+    viewportWidth: vw,
+    height: doc.scrollHeight,
+  };
+}
+
+const files = readdirSync(htmlDir).filter((f) => f.endsWith('.html')).sort();
+if (files.length === 0) {
+  console.error(`HTML が無い: ${htmlDir}`);
+  process.exit(1);
+}
+mkdirSync(outDir, { recursive: true });
+
+const browser = await chromium.launch();
+const findings = [];
+const shots = [];
+
+for (const file of files) {
+  const url = pathToFileURL(join(htmlDir, file)).href;
+  const slug = basename(file, '.html');
+
+  for (const v of VIEWS) {
+    const ctx = await browser.newContext({
+      viewport: { width: v.width, height: v.height },
+      colorScheme: v.scheme,
+      deviceScaleFactor: 1,
+    });
+    const page = await ctx.newPage();
+    const consoleErrors = [];
+    page.on('console', (m) => m.type() === 'error' && consoleErrors.push(m.text()));
+    page.on('pageerror', (e) => consoleErrors.push(String(e)));
+
+    await page.goto(url, { waitUntil: 'load' });
+    const r = await page.evaluate(probe);
+
+    // 全面（通し確認用）と、ファーストビュー（配色・字送り・表の見え方の確認用）。
+    // 全面だけだと縦 7,000px を超えて縮小表示になり、細部が見えない。
+    const shot = join(outDir, `${slug}__${v.name}__full.png`);
+    await page.screenshot({ path: shot, fullPage: true });
+    shots.push(shot);
+
+    const fold = join(outDir, `${slug}__${v.name}__fold.png`);
+    await page.screenshot({ path: fold, fullPage: false });
+    shots.push(fold);
+
+    // 部品ショット: 一番行数の多い表と、各図。
+    // ページ全体のショットは縦 5,000px を超えて縮小され、罫線やバッジの細部が見えない。
+    if (v.name !== 'mobile-light') {
+      const big = await page.evaluate(() => {
+        const ws = [...document.querySelectorAll('.table-wrap')];
+        if (!ws.length) return -1;
+        let bi = 0, bn = -1;
+        ws.forEach((w, i) => {
+          const n = w.querySelectorAll('tbody tr').length;
+          if (n > bn) { bn = n; bi = i; }
+        });
+        return bn >= 3 ? bi : -1;
+      });
+      if (big >= 0) {
+        const el = page.locator('.table-wrap').nth(big);
+        const shot2 = join(outDir, `${slug}__${v.name}__table.png`);
+        await el.screenshot({ path: shot2 }).then(() => shots.push(shot2)).catch(() => {});
+      }
+      const nsvg = await page.locator('svg').count();
+      for (let i = 0; i < Math.min(nsvg, 3); i++) {
+        const shot3 = join(outDir, `${slug}__${v.name}__fig${i + 1}.png`);
+        await page.locator('svg').nth(i).screenshot({ path: shot3 })
+          .then(() => shots.push(shot3)).catch(() => {});
+      }
+    }
+
+    const where = `${file} [${v.name}]`;
+    if (r.bodyOverflow) {
+      findings.push(`FAIL ${where} 横スクロールが発生（${r.scrollWidth}px > ${r.viewportWidth}px）`);
+    }
+    r.svgs.forEach((s, i) => {
+      if (s.w === 0 || s.h === 0) {
+        findings.push(`FAIL ${where} 図 #${i + 1} の描画サイズが 0（${s.label ?? 'aria-label なし'}）`);
+      }
+    });
+    r.tables.forEach((t, i) => {
+      if (t.overflowsViewport) {
+        findings.push(`FAIL ${where} 表 #${i + 1} が画面外へはみ出している（スクロール容器が無い）`);
+      }
+      if (!t.wrapped) findings.push(`WARN ${where} 表 #${i + 1} に .table-wrap が無い`);
+    });
+    if (r.sameColor > 0) findings.push(`FAIL ${where} 前景色と背景色が同一の要素が ${r.sameColor} 件`);
+    consoleErrors.forEach((e) => findings.push(`WARN ${where} console: ${e.slice(0, 120)}`));
+
+    await ctx.close();
+  }
+}
+await browser.close();
+
+const fails = findings.filter((f) => f.startsWith('FAIL'));
+const warns = findings.filter((f) => f.startsWith('WARN'));
+
+writeFileSync(join(outDir, 'report.json'),
+  JSON.stringify({ htmlDir, files, views: VIEWS.map((v) => v.name), shots, findings }, null, 2));
+
+console.log(`視覚確認 — ${files.length} ページ × ${VIEWS.length} 表示 = ${shots.length} 枚`);
+console.log(`  出力: ${outDir}`);
+findings.forEach((f) => console.log(`  ${f}`));
+console.log(`  致命 ${fails.length} 件 / 警告 ${warns.length} 件`);
+console.log(fails.length ? '視覚確認 FAIL' : '視覚確認 PASS');
+process.exit(fails.length ? 1 : 0);

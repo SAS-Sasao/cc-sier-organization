@@ -5,53 +5,171 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>要件定義で必要な成果物一覧 | 知見解析レポート</title>
 <style>
-:root { --bg:#0b1222; --bg2:#131d2f; --bg3:#0f1829; --text:#e2e8f0; --accent:#4361ee;
-        --border:#1e293b; --muted:#94a3b8; --code:#fbbf24; }
-@media (prefers-color-scheme: light) {
-  :root { --bg:#f8fafc; --bg2:#fff; --bg3:#f1f5f9; --text:#0f172a; --accent:#3730a3;
-          --border:#e2e8f0; --muted:#475569; --code:#b45309; }
+/* ---- パレット（ダーク既定 / ライト上書き）---- */
+:root{
+  --bg:#0c1320; --bg2:#141d2c; --bg3:#1a2434; --bg4:#222f44;
+  --text:#e6edf7; --muted:#97a6bd; --border:#27344a; --border2:#38485f;
+  --accent:#5b8def; --accent2:#8b6cf6; --code:#ffcb6b;
+  --ok:#3cc08d; --warn:#f0a93b; --ng:#ef5f6b; --info:#4cc4e0;
+  --dot:rgba(255,255,255,.05);
+  --sheet:0 14px 40px rgba(0,0,0,.45);
+  --lift:0 2px 12px rgba(0,0,0,.26);
 }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--text); line-height:1.85;
-       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif; }
-.wrap { max-width:960px; margin:0 auto; padding:32px 20px 80px; }
-a { color:var(--accent); text-decoration:none; }
-a:hover { text-decoration:underline; }
-.crumb { font-size:13px; color:var(--muted); margin-bottom:20px; }
-h1 { font-size:26px; line-height:1.5; margin:0 0 20px; padding-bottom:14px; border-bottom:2px solid var(--accent); }
-h2 { font-size:20px; margin:44px 0 14px; padding-left:11px; border-left:4px solid var(--accent); scroll-margin-top:20px; }
-h3 { font-size:17px; margin:30px 0 10px; color:var(--text); }
-h4 { font-size:15px; margin:22px 0 8px; color:var(--muted); }
-p { margin:12px 0; }
-hr { border:0; border-top:1px solid var(--border); margin:32px 0; }
-code { background:var(--bg3); color:var(--code); padding:2px 6px; border-radius:4px;
-       font-size:.88em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; word-break:break-all; }
-pre { background:var(--bg3); border:1px solid var(--border); border-radius:8px;
-      padding:14px 16px; overflow-x:auto; }
-pre code { background:none; color:var(--text); padding:0; font-size:13px; }
-blockquote { margin:16px 0; padding:12px 18px; background:var(--bg2);
-             border-left:4px solid var(--muted); border-radius:0 6px 6px 0; color:var(--muted); }
-blockquote strong { color:var(--text); }
-ul,ol { padding-left:24px; margin:12px 0; }
-li { margin:6px 0; }
-.table-wrap { overflow-x:auto; margin:18px 0; -webkit-overflow-scrolling:touch; }
-table { border-collapse:collapse; width:100%; font-size:14px; min-width:480px; }
-th,td { border:1px solid var(--border); padding:8px 12px; text-align:left; vertical-align:top; }
-th { background:var(--bg3); font-weight:600; white-space:nowrap; }
-tbody tr:nth-child(even) { background:rgba(148,163,184,.05); }
-.toc { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:16px 20px; margin:24px 0 36px; }
-.toc-title { font-size:13px; color:var(--muted); margin-bottom:8px; letter-spacing:.04em; }
-.toc ol { margin:0; padding-left:20px; font-size:14px; }
-.metabar { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; }
-.tag { font-size:12px; background:var(--bg3); border:1px solid var(--border);
-       border-radius:999px; padding:3px 12px; color:var(--muted); }
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; margin-top:24px; }
-.card { display:block; background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--accent);
-        border-radius:8px; padding:18px 20px; transition:.18s; }
-.card:hover { transform:translateY(-2px); box-shadow:0 6px 22px rgba(0,0,0,.22); text-decoration:none; }
-.card-title { font-size:15px; font-weight:600; color:var(--text); line-height:1.55; margin-bottom:10px; }
-.card-meta { font-size:12px; color:var(--muted); }
-.updated { margin-top:48px; font-size:12px; color:var(--muted); text-align:center; }
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#eef2f7; --bg2:#ffffff; --bg3:#f4f7fb; --bg4:#e8eef7;
+    --text:#111a28; --muted:#55657d; --border:#dde4ee; --border2:#c3cedd;
+    --accent:#2f6fe4; --accent2:#6d4ae0; --code:#a8570b;
+    --ok:#1b9c6d; --warn:#c77c10; --ng:#d63d4c; --info:#1b8fae;
+    --dot:rgba(23,43,77,.07);
+    --sheet:0 10px 30px rgba(23,43,77,.10);
+    --lift:0 2px 10px rgba(23,43,77,.08);
+  }
+}
+*{box-sizing:border-box;}
+
+/* ---- キャンバス（draw.io 風のドットグリッド）---- */
+body{
+  margin:0; color:var(--text); line-height:1.9;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-feature-settings:"palt" 1;
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+
+/* ---- シート（キャンバスに置かれた紙）---- */
+.wrap{
+  max-width:1060px; margin:28px auto 64px; padding:40px 46px 56px;
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:16px; box-shadow:var(--sheet);
+}
+@media(max-width:720px){ .wrap{margin:0;border-radius:0;border-left:0;border-right:0;padding:26px 18px 40px;} }
+
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;}
+a:hover{border-bottom-color:currentColor;}
+
+.crumb{font-size:12.5px;color:var(--muted);margin-bottom:22px;letter-spacing:.02em;}
+.crumb a{color:var(--muted);}
+
+/* ---- 見出し ---- */
+h1{
+  font-size:28px;line-height:1.5;margin:0 0 10px;padding:0 0 16px;letter-spacing:.01em;
+  border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--accent),var(--accent2) 55%,transparent) 1;
+}
+h2{
+  font-size:19.5px;margin:52px 0 16px;padding:10px 14px;scroll-margin-top:16px;letter-spacing:.01em;
+  background:linear-gradient(90deg,var(--bg3),transparent 70%);
+  border-left:4px solid var(--accent); border-radius:0 8px 8px 0;
+}
+h3{font-size:16.5px;margin:32px 0 10px;padding-left:12px;border-left:3px solid var(--border2);}
+h4{font-size:14.5px;margin:22px 0 8px;color:var(--muted);letter-spacing:.03em;}
+p{margin:13px 0;}
+hr{border:0;border-top:1px dashed var(--border2);margin:38px 0;}
+strong{color:var(--text);font-weight:700;}
+
+/* ---- コード ---- */
+code{
+  background:var(--bg3);color:var(--code);padding:2px 7px;border:1px solid var(--border);
+  border-radius:5px;font-size:.85em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  word-break:break-all;
+}
+pre{
+  background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:16px 18px;overflow-x:auto;box-shadow:var(--lift);position:relative;
+}
+pre code{background:none;color:var(--text);padding:0;border:0;font-size:12.8px;line-height:1.75;}
+
+/* ---- 引用＝注記パネル ---- */
+blockquote{
+  margin:20px 0;padding:14px 18px;background:var(--bg3);
+  border:1px solid var(--border);border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0;color:var(--muted);box-shadow:var(--lift);
+}
+blockquote strong{color:var(--text);}
+blockquote p{margin:6px 0;}
+
+ul,ol{padding-left:26px;margin:13px 0;}
+li{margin:7px 0;}
+li::marker{color:var(--accent);}
+
+/* ---- テーブル ---- */
+.table-wrap{
+  margin:22px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:12px;box-shadow:var(--lift);
+}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.6px;min-width:520px;}
+thead th{
+  position:sticky;top:0;z-index:2;background:var(--bg4);
+  font-weight:700;white-space:nowrap;text-align:left;letter-spacing:.02em;
+  padding:11px 14px;border-bottom:2px solid var(--accent);color:var(--text);
+}
+tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:0;}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
+tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
+
+/* ---- バッジ（状態・優先度）---- */
+.badge{
+  display:inline-block;font-size:11.5px;font-weight:700;line-height:1.7;
+  padding:1px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;
+}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);}
+.b-ng{color:var(--ng);background:color-mix(in srgb,var(--ng) 14%,transparent);}
+.b-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);}
+.b-info{color:var(--info);background:color-mix(in srgb,var(--info) 14%,transparent);}
+.b-key{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);}
+.b-mute{color:var(--muted);background:transparent;}
+
+/* ---- 図 ---- */
+svg{max-width:100%;height:auto;}
+.wrap > svg, p > svg{
+  display:block;margin:28px auto;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+}
+figure{margin:28px 0;}
+figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ---- 目次 ---- */
+.toc{
+  background:var(--bg3);border:1px solid var(--border);border-left:4px solid var(--accent2);
+  border-radius:0 12px 12px 0;padding:18px 24px;margin:26px 0 40px;box-shadow:var(--lift);
+}
+.toc-title{font-size:11.5px;color:var(--muted);margin-bottom:10px;letter-spacing:.14em;text-transform:uppercase;}
+.toc ol{margin:0;padding-left:20px;font-size:13.6px;columns:2;column-gap:32px;}
+.toc li{margin:5px 0;break-inside:avoid;}
+@media(max-width:720px){ .toc ol{columns:1;} }
+
+/* ---- メタ情報チップ ---- */
+.metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;}
+.tag{
+  font-size:11.5px;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:6px;padding:4px 11px;color:var(--muted);letter-spacing:.02em;
+}
+
+/* ---- 一覧カード ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;margin-top:26px;}
+.card{
+  display:block;background:var(--bg3);border:1px solid var(--border2);
+  border-top:3px solid var(--accent);border-radius:12px;padding:20px 22px;
+  transition:transform .16s,box-shadow .16s,border-color .16s;box-shadow:var(--lift);
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
+.card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
+.card-meta{font-size:11.8px;color:var(--muted);}
+.updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
+
+/* ---- 印刷 ---- */
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;border:0;max-width:none;margin:0;padding:0;}
+  .toc,.crumb{display:none;}
+  h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+}
 </style>
 </head>
 <body>
@@ -84,61 +202,61 @@ tbody tr:nth-child(even) { background:rgba(148,163,184,.05); }
 <h3>A. 企画・投資判断</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>必須度</th></tr></thead><tbody>
-<tr><td>A-1</td><td>事業背景・目的</td><td>なぜ作るのか。ブループリントの文章化</td><td>合 投</td><td>◎</td></tr>
-<tr><td>A-2</td><td>ターゲット市場・顧客像</td><td>233 万社のどこを狙うのか</td><td>合 投</td><td>◎</td></tr>
-<tr><td>A-3</td><td>競合比較表</td><td>D365(BC) / 現状クラウド / kintone / 国産会計クラウド</td><td>合 投</td><td>◎</td></tr>
-<tr><td>A-4</td><td><strong>価格・収益モデルと根拠</strong></td><td>@8,000 円を正当化する価値の定義</td><td>投</td><td>◎</td></tr>
-<tr><td>A-5</td><td>目標と達成シナリオ</td><td>120 億/5 年を分解（新規 / 単価向上 / 移行）</td><td>投</td><td>◎</td></tr>
-<tr><td>A-6</td><td>開発費・要員・期間の概算</td><td>投資判断の分母</td><td>投</td><td>○</td></tr>
-<tr><td>A-7</td><td>プロダクトロードマップ</td><td>どの順で出すか。MVP の定義</td><td>合 投 開</td><td>◎</td></tr>
+<tr><td>A-1</td><td>事業背景・目的</td><td>なぜ作るのか。ブループリントの文章化</td><td>合 投</td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>A-2</td><td>ターゲット市場・顧客像</td><td>233 万社のどこを狙うのか</td><td>合 投</td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>A-3</td><td>競合比較表</td><td>D365(BC) / 現状クラウド / kintone / 国産会計クラウド</td><td>合 投</td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>A-4</td><td><strong>価格・収益モデルと根拠</strong></td><td>@8,000 円を正当化する価値の定義</td><td>投</td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>A-5</td><td>目標と達成シナリオ</td><td>120 億/5 年を分解（新規 / 単価向上 / 移行）</td><td>投</td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>A-6</td><td>開発費・要員・期間の概算</td><td>投資判断の分母</td><td>投</td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>A-7</td><td>プロダクトロードマップ</td><td>どの順で出すか。MVP の定義</td><td>合 投 開</td><td><span class="badge b-key">◎</span></td></tr>
 </tbody></table></div>
 <blockquote><strong>A-4 と A-5 は要件ではありませんが、要件の優先順位を決める根拠になります。</strong> 「単価 20 倍」が既存顧客の引き上げなら移行機能が最優先、新規開拓なら導入の軽さが最優先で、作る順番が変わります。</blockquote>
 <h3>B. 業務要件</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>必須度</th></tr></thead><tbody>
-<tr><td>B-1</td><td><strong>スコープ定義（対象 / 対象外）</strong></td><td>境界の明示。これが無いと際限なく広がる</td><td>合 開</td><td>◎</td></tr>
-<tr><td>B-2</td><td>業務一覧（会計 / HCM・GW / 勤怠 / 経費 / 明細）</td><td>ERP 全体像の把握</td><td>合 開</td><td>◎</td></tr>
-<tr><td>B-3</td><td>To-Be 業務フロー（主要シナリオ）</td><td>O2C / P2P / 月次決算 / 給与サイクル</td><td>開</td><td>○</td></tr>
-<tr><td>B-4</td><td><strong>法令要件一覧</strong></td><td>電帳法・インボイス・労基・社保。<strong>後から足せない</strong></td><td>合 開</td><td>◎</td></tr>
-<tr><td>B-5</td><td>帳票・画面一覧</td><td>作る量の見積もり根拠</td><td>開 投</td><td>△</td></tr>
-<tr><td>B-6</td><td>用語集（ユビキタス言語）</td><td>業務用語と技術用語の対応表</td><td>合 開</td><td>○</td></tr>
+<tr><td>B-1</td><td><strong>スコープ定義（対象 / 対象外）</strong></td><td>境界の明示。これが無いと際限なく広がる</td><td>合 開</td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>B-2</td><td>業務一覧（会計 / HCM・GW / 勤怠 / 経費 / 明細）</td><td>ERP 全体像の把握</td><td>合 開</td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>B-3</td><td>To-Be 業務フロー（主要シナリオ）</td><td>O2C / P2P / 月次決算 / 給与サイクル</td><td>開</td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>B-4</td><td><strong>法令要件一覧</strong></td><td>電帳法・インボイス・労基・社保。<strong>後から足せない</strong></td><td>合 開</td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>B-5</td><td>帳票・画面一覧</td><td>作る量の見積もり根拠</td><td>開 投</td><td><span class="badge b-mute">△</span></td></tr>
+<tr><td>B-6</td><td>用語集（ユビキタス言語）</td><td>業務用語と技術用語の対応表</td><td>合 開</td><td><span class="badge b-info">○</span></td></tr>
 </tbody></table></div>
 <h3>C. 機能要件</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>必須度</th></tr></thead><tbody>
-<tr><td>C-1</td><td>機能一覧（FBS）</td><td>機能の網羅と階層</td><td>合 開 投</td><td>◎</td></tr>
-<tr><td>C-2</td><td>ユースケース / ユーザーストーリー</td><td>誰が何をするか</td><td>開</td><td>○</td></tr>
-<tr><td>C-3</td><td><strong>権限・ロール定義</strong></td><td>職務分離。会計では統制要件そのもの</td><td>開</td><td>○</td></tr>
-<tr><td>C-4</td><td><strong>概念データモデル</strong></td><td>「全データを保有」の実体</td><td>開</td><td>◎</td></tr>
-<tr><td>C-5</td><td><strong>外部 IF 一覧</strong>（済）</td><td>内部 8 / 外部 11 / 商流 3。<a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画 §2</a></td><td>開</td><td>◎</td></tr>
-<tr><td>C-6</td><td><strong>アプリ改修機構の要件</strong>（キントーン化）</td><td>顧客がどこまで変えられるかの線引き</td><td>合 開</td><td>◎</td></tr>
-<tr><td>C-7</td><td>組み込み分析の要件</td><td>「BI 不要」の水準。指標定義の置き場所</td><td>合 開</td><td>◎</td></tr>
+<tr><td>C-1</td><td>機能一覧（FBS）</td><td>機能の網羅と階層</td><td>合 開 投</td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>C-2</td><td>ユースケース / ユーザーストーリー</td><td>誰が何をするか</td><td>開</td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>C-3</td><td><strong>権限・ロール定義</strong></td><td>職務分離。会計では統制要件そのもの</td><td>開</td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>C-4</td><td><strong>概念データモデル</strong></td><td>「全データを保有」の実体</td><td>開</td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>C-5</td><td><strong>外部 IF 一覧</strong>（済）</td><td>内部 8 / 外部 11 / 商流 3。<a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画 §2</a></td><td>開</td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>C-6</td><td><strong>アプリ改修機構の要件</strong>（キントーン化）</td><td>顧客がどこまで変えられるかの線引き</td><td>合 開</td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>C-7</td><td>組み込み分析の要件</td><td>「BI 不要」の水準。指標定義の置き場所</td><td>合 開</td><td><span class="badge b-key">◎</span></td></tr>
 </tbody></table></div>
 <h3>D. 非機能要件</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>必須度</th></tr></thead><tbody>
-<tr><td>D-1</td><td>非機能要求一覧</td><td>IPA 非機能要求グレードを下敷きにする</td><td>開 投</td><td>○</td></tr>
-<tr><td>D-2</td><td><strong>マルチテナント要件</strong></td><td>分離水準。後から変えられない</td><td>開</td><td>◎</td></tr>
-<tr><td>D-3</td><td>セキュリティ・監査要件</td><td>監査証跡、アクセス制御</td><td>開 合</td><td>○</td></tr>
-<tr><td>D-4</td><td>性能・規模要件</td><td>830 社 / 18 万 Lic を前提にした規模感</td><td>開</td><td>○</td></tr>
-<tr><td>D-5</td><td>移行要件</td><td>現行レガシーからの AX マイグレーション</td><td>開 投</td><td>○</td></tr>
-<tr><td>D-6</td><td>運用・保守要件</td><td>法改正対応のランニング含む</td><td>投 開</td><td>△</td></tr>
+<tr><td>D-1</td><td>非機能要求一覧</td><td>IPA 非機能要求グレードを下敷きにする</td><td>開 投</td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>D-2</td><td><strong>マルチテナント要件</strong></td><td>分離水準。後から変えられない</td><td>開</td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>D-3</td><td>セキュリティ・監査要件</td><td>監査証跡、アクセス制御</td><td>開 合</td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>D-4</td><td>性能・規模要件</td><td>830 社 / 18 万 Lic を前提にした規模感</td><td>開</td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>D-5</td><td>移行要件</td><td>現行レガシーからの AX マイグレーション</td><td>開 投</td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>D-6</td><td>運用・保守要件</td><td>法改正対応のランニング含む</td><td>投 開</td><td><span class="badge b-mute">△</span></td></tr>
 </tbody></table></div>
 <h3>E. 方式・前提</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>必須度</th></tr></thead><tbody>
-<tr><td>E-1</td><td>アーキテクチャ方針</td><td>概要設計への橋渡し</td><td>開</td><td>◎</td></tr>
-<tr><td>E-2</td><td>技術スタック前提</td><td>AWS or Vercel / Next.js / Claude Code × GitHub</td><td>開</td><td>◎</td></tr>
-<tr><td>E-3</td><td><strong>AI 駆動開発の標準</strong></td><td><a href="system-implementation-design.html">別紙</a>。Skill/Subagent/Plugin/Memory</td><td>開</td><td>◎</td></tr>
-<tr><td>E-4</td><td>ドキュメント運用ルール</td><td>HTML と MS365 の使い分け</td><td>合 開</td><td>◎</td></tr>
+<tr><td>E-1</td><td>アーキテクチャ方針</td><td>概要設計への橋渡し</td><td>開</td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>E-2</td><td>技術スタック前提</td><td>AWS or Vercel / Next.js / Claude Code × GitHub</td><td>開</td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>E-3</td><td><strong>AI 駆動開発の標準</strong></td><td><a href="system-implementation-design.html">別紙</a>。Skill/Subagent/Plugin/Memory</td><td>開</td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>E-4</td><td>ドキュメント運用ルール</td><td>HTML と MS365 の使い分け</td><td>合 開</td><td><span class="badge b-key">◎</span></td></tr>
 </tbody></table></div>
 <h3>F. 管理</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>必須度</th></tr></thead><tbody>
-<tr><td>F-1</td><td><strong>未決事項台帳</strong></td><td><a href="open-questions.html">別紙</a>。D6 の指示による</td><td>合 開 投</td><td>◎</td></tr>
-<tr><td>F-2</td><td>前提・制約一覧</td><td>要件が成立する条件</td><td>合 開</td><td>○</td></tr>
-<tr><td>F-3</td><td>WBS・体制図</td><td>誰がいつ何をやるか</td><td>合 投</td><td>○</td></tr>
-<tr><td>F-4</td><td>変更管理ルール</td><td>要件が動いたときの手続き</td><td>合</td><td>△</td></tr>
+<tr><td>F-1</td><td><strong>未決事項台帳</strong></td><td><a href="open-questions.html">別紙</a>。D6 の指示による</td><td>合 開 投</td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>F-2</td><td>前提・制約一覧</td><td>要件が成立する条件</td><td>合 開</td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>F-3</td><td>WBS・体制図</td><td>誰がいつ何をやるか</td><td>合 投</td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>F-4</td><td>変更管理ルール</td><td>要件が動いたときの手続き</td><td>合</td><td><span class="badge b-mute">△</span></td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h2">2. 集計</h2>
@@ -187,8 +305,9 @@ tbody tr:nth-child(even) { background:rgba(148,163,184,.05); }
 <ul>
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="system-implementation-design.html">システムインプリメント設計</a></li>
+<li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-07 13:52 — <a href="../../index.html">トップへ戻る</a></p>
+  <p class="updated">生成: 2026-12-07 14:09 — <a href="../../index.html">トップへ戻る</a></p>
 </div>
 </body>
 </html>

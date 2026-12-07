@@ -155,3 +155,4 @@
 
 - [未決事項台帳](open-questions.md)
 - [システムインプリメント設計](system-implementation-design.md)
+- [図の棚卸し（5W2H）](diagram-inventory.md)

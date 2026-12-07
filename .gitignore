@@ -33,3 +33,6 @@ bk/
 
 # MCP Server生成の一時ファイル（docs/diagrams/ にコピー済み）
 generated-diagrams/
+
+# 視覚確認の出力（スクリーンショットはリポジトリに入れない）
+.visual-check/
