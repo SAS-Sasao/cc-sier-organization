@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-08-22T20:09:22",
-  "case_count": 251,
+  "updated_at": "2026-12-07T13:56:19",
+  "case_count": 359,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -7868,6 +7868,3305 @@
           ".companies/domain-tech-collection/docs/decisions/2026-08-22-portal-redesign-plan.md"
         ],
         "started": "2026-08-22T17:00:00"
+      }
+    },
+    {
+      "id": "20260823-074348-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-08-23",
+          "Agent",
+          "Teams",
+          "Actions",
+          "で生成"
+        ],
+        "request_head": "日次ダイジェスト 2026-08-23 を Agent Teams（Actions）で生成",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-08-23T07:43:48"
+      }
+    },
+    {
+      "id": "20260824-074337-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.95,
+        "clarity": 1.0,
+        "total": 0.97,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-08-24T08:01:46+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-08-24T07:43:37+09:00"
+      }
+    },
+    {
+      "id": "20260825-074916-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-08-25",
+          "自動生成",
+          "GitHub",
+          "Actions",
+          "経由"
+        ],
+        "request_head": "日次ダイジェスト 2026-08-25 自動生成（GitHub Actions 経由）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.925,
+        "accuracy": 0.975,
+        "clarity": 0.975,
+        "total": 0.96,
+        "failure_reason": "",
+        "judge_comment": ""
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-08-25T07:49:16+09:00"
+      }
+    },
+    {
+      "id": "20260826-075058-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-08-26",
+          "を自動生成",
+          "GitHub",
+          "Actions",
+          "daily-digest-actions",
+          "workflow"
+        ],
+        "request_head": "日次ダイジェスト 2026-08-26 を自動生成（GitHub Actions daily-digest-action",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 1
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.95,
+        "clarity": 0.95,
+        "total": 0.95,
+        "failure_reason": "",
+        "judge_comment": ""
+      },
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/daily-digest/2026-08-26.md"
+        ],
+        "started": "2026-08-26T07:50:58"
+      }
+    },
+    {
+      "id": "20260827-122414-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-08-27",
+          "自動生成",
+          "daily-digest-actions",
+          "workflow"
+        ],
+        "request_head": "日次ダイジェスト 2026-08-27 自動生成（daily-digest-actions workflow）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.925,
+        "accuracy": 0.975,
+        "clarity": 0.975,
+        "total": 0.96,
+        "failure_reason": "",
+        "judge_comment": ""
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-08-27T12:24:14"
+      }
+    },
+    {
+      "id": "20260828-151148-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.93,
+        "accuracy": 0.95,
+        "clarity": 0.98,
+        "total": 0.95,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング",
+        "judged_at": "2026-08-28T15:30:27+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-08-28T15:11:48+09:00"
+      }
+    },
+    {
+      "id": "20260829-124537-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.93,
+        "accuracy": 0.98,
+        "clarity": 1.0,
+        "total": 0.97,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-08-29T13:06:17+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-08-29T12:45:37+09:00"
+      }
+    },
+    {
+      "id": "20260830-092830-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.8,
+        "accuracy": 0.98,
+        "clarity": 0.98,
+        "total": 0.92,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-08-30T09:44:38+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-08-30T09:28:30+09:00"
+      }
+    },
+    {
+      "id": "20260831-094053-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-08-31",
+          "自動生成",
+          "GitHub",
+          "Actions"
+        ],
+        "request_head": "日次ダイジェスト 2026-08-31 自動生成（GitHub Actions）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.925,
+        "accuracy": 0.95,
+        "clarity": 0.975,
+        "total": 0.95,
+        "failure_reason": "",
+        "judge_comment": ""
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-08-31T09:40:53"
+      }
+    },
+    {
+      "id": "20260901-101942-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.975,
+        "clarity": 1.0,
+        "total": 0.97,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-09-01T10:36:24+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-01T10:19:42+09:00"
+      }
+    },
+    {
+      "id": "20260902-092111-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-09-02",
+          "自動生成",
+          "GitHub",
+          "Actions",
+          "wf-daily-digest"
+        ],
+        "request_head": "日次ダイジェスト 2026-09-02 自動生成（GitHub Actions wf-daily-digest）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-02T09:21:11+09:00"
+      }
+    },
+    {
+      "id": "20260903-092351-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.85,
+        "accuracy": 0.975,
+        "clarity": 0.975,
+        "total": 0.93,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-09-03T09:41:57+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-03T09:23:51+09:00"
+      }
+    },
+    {
+      "id": "20260904-091157-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.975,
+        "clarity": 1.0,
+        "total": 0.98,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-09-04T09:37:01+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-04T09:11:57+09:00"
+      }
+    },
+    {
+      "id": "20260905-091246-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-09-05",
+          "生成",
+          "GitHub",
+          "Actions",
+          "経由"
+        ],
+        "request_head": "日次ダイジェスト 2026-09-05 生成（GitHub Actions 経由）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-05T09:12:46"
+      }
+    },
+    {
+      "id": "20260906-090223-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.875,
+        "accuracy": 0.975,
+        "clarity": 1.0,
+        "total": 0.95,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング",
+        "judged_at": "2026-09-06T09:21:21+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-06T09:02:23+09:00"
+      }
+    },
+    {
+      "id": "20260907-090536-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation",
+          "workflow",
+          "による日次ダイジェスト自動生成",
+          "2026-09-07",
+          "日曜日"
+        ],
+        "request_head": "daily-digest-automation workflow による日次ダイジェスト自動生成（2026-09-07 ",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.9,
+        "accuracy": 0.95,
+        "clarity": 0.98,
+        "total": 0.94,
+        "failure_reason": "",
+        "judge_comment": "/company-daily-digest l2_scores から自動マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-09-07T09:35:00+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-07T09:05:36"
+      }
+    },
+    {
+      "id": "20260908-093326-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation",
+          "workflow",
+          "による日次ダイジェスト自動生成",
+          "2026-09-08",
+          "火曜日"
+        ],
+        "request_head": "daily-digest-automation workflow による日次ダイジェスト自動生成（2026-09-08 ",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.95,
+        "clarity": 1.0,
+        "total": 0.97,
+        "failure_reason": "",
+        "judge_comment": "/company-daily-digest l2_scores から自動マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-09-08T09:54:00+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-08T09:33:26"
+      }
+    },
+    {
+      "id": "20260909-092303-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.8,
+        "accuracy": 0.93,
+        "clarity": 0.93,
+        "total": 0.88,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup)=0.80, accuracy=avg(s2_links,s3_summary)=0.93, clarity=avg(s4_cross_domain,s6_violations)=0.93",
+        "judged_at": "2026-09-09T09:58:00+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-09T09:23:03+09:00"
+      }
+    },
+    {
+      "id": "20260910-092139-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.975,
+        "clarity": 0.975,
+        "total": 0.97,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-09-10T09:36:36+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-10T09:21:39+09:00"
+      }
+    },
+    {
+      "id": "20260911-091719-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.98,
+        "clarity": 1.0,
+        "total": 0.98,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup)=(0.90+1.00)/2=0.95, accuracy=avg(s2_links,s3_summary)=(1.00+0.95)/2=0.975≈0.98, clarity=avg(s4_cross_domain,s6_violations)=(1.00+1.00)/2=1.00",
+        "judged_at": "2026-09-11T09:34:59+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-11T09:17:19+09:00"
+      }
+    },
+    {
+      "id": "20260912-092456-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト自動生成",
+          "GitHub",
+          "Actions",
+          "nightly",
+          "workflow"
+        ],
+        "request_head": "日次ダイジェスト自動生成（GitHub Actions nightly workflow）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-12T09:24:56"
+      }
+    },
+    {
+      "id": "20260913-090433-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.93,
+        "accuracy": 0.95,
+        "clarity": 0.98,
+        "total": 0.95,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup)=(0.90+0.95)/2=0.93, accuracy=avg(s2_links,s3_summary)=(1.00+0.90)/2=0.95, clarity=avg(s4_cross_domain,s6_violations)=(0.95+1.00)/2=0.98",
+        "judged_at": "2026-09-13T09:24:46+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-13T09:04:33+09:00"
+      }
+    },
+    {
+      "id": "20260914-091742-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.9,
+        "accuracy": 0.95,
+        "clarity": 0.98,
+        "total": 0.94,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup)=(0.95+0.85)/2, accuracy=avg(s2_links,s3_summary)=(1.00+0.90)/2, clarity=avg(s4_cross_domain,s6_violations)=(0.95+1.00)/2",
+        "judged_at": "2026-09-14T09:36:11+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-14T09:17:42+09:00"
+      }
+    },
+    {
+      "id": "20260915-094416-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "/company-daily-digest",
+          "Phase",
+          "2-5",
+          "実行",
+          "daily-digest-automation.yml"
+        ],
+        "request_head": "/company-daily-digest Phase 2-5,8 実行（daily-digest-automation",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-15T09:44:16+09:00"
+      }
+    },
+    {
+      "id": "20260916-093436-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 1
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.9,
+        "accuracy": 0.98,
+        "clarity": 0.98,
+        "total": 0.95,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-09-16T10:05:00+09:00"
+      },
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/daily-digest/2026-09-16.md"
+        ],
+        "started": "2026-09-16T09:34:36+09:00"
+      }
+    },
+    {
+      "id": "20260917-094223-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.93,
+        "accuracy": 0.98,
+        "clarity": 1.0,
+        "total": 0.97,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup)=(0.95+0.90)/2, accuracy=avg(s2_links,s3_summary)=(1.00+0.95)/2, clarity=avg(s4_cross_domain,s6_violations)=(1.00+1.00)/2",
+        "judged_at": "2026-09-17T09:58:15+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-17T09:42:23+09:00"
+      }
+    },
+    {
+      "id": "20260918-093042-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.98,
+        "clarity": 1.0,
+        "total": 0.98,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup)=(0.90+1.00)/2, accuracy=avg(s2_links,s3_summary)=(1.00+0.95)/2, clarity=avg(s4_cross_domain,s6_violations)=(1.00+1.00)/2",
+        "judged_at": "2026-09-18T09:55:00+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-18T09:30:42+09:00"
+      }
+    },
+    {
+      "id": "20260919-092618-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-09-19",
+          "自動生成",
+          "GitHub",
+          "Actions",
+          "wf-daily-digest"
+        ],
+        "request_head": "日次ダイジェスト 2026-09-19 自動生成（GitHub Actions wf-daily-digest）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.93,
+        "accuracy": 0.98,
+        "clarity": 0.98,
+        "total": 0.96,
+        "failure_reason": "",
+        "judge_comment": "/company-daily-digest l2_scores から自動マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-09-19T00:56:27+00:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-19T09:26:18"
+      }
+    },
+    {
+      "id": "20260920-091118-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.925,
+        "accuracy": 0.975,
+        "clarity": 0.975,
+        "total": 0.96,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-09-20T09:30:06+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-20T09:11:18+09:00"
+      }
+    },
+    {
+      "id": "20260921-091944-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.925,
+        "accuracy": 0.975,
+        "clarity": 0.975,
+        "total": 0.96,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-09-21T09:41:29+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-21T09:19:44+09:00"
+      }
+    },
+    {
+      "id": "20260922-095724-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-09-22",
+          "の自動生成",
+          "GitHub",
+          "Actions",
+          "経由"
+        ],
+        "request_head": "日次ダイジェスト 2026-09-22 の自動生成（GitHub Actions 経由）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-22T09:57:24"
+      }
+    },
+    {
+      "id": "20260923-094604-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.925,
+        "accuracy": 0.95,
+        "clarity": 0.975,
+        "total": 0.95,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-09-23T10:06:00+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-23T09:46:04+09:00"
+      }
+    },
+    {
+      "id": "20260924-093755-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.9,
+        "accuracy": 0.975,
+        "clarity": 1.0,
+        "total": 0.96,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-09-24T09:57:28+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-24T09:37:55+09:00"
+      }
+    },
+    {
+      "id": "20260925-093804-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-09-25",
+          "自動生成",
+          "GitHub",
+          "Actions"
+        ],
+        "request_head": "日次ダイジェスト 2026-09-25 自動生成（GitHub Actions）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.93,
+        "accuracy": 0.96,
+        "clarity": 0.98,
+        "total": 0.96,
+        "failure_reason": "",
+        "judge_comment": ""
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-25T09:38:04"
+      }
+    },
+    {
+      "id": "20260926-094239-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト自動生成",
+          "GitHub",
+          "Actions",
+          "wf-daily-digest"
+        ],
+        "request_head": "日次ダイジェスト自動生成（GitHub Actions wf-daily-digest）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 1
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.975,
+        "accuracy": 0.975,
+        "clarity": 1.0,
+        "total": 0.98,
+        "failure_reason": "",
+        "judge_comment": ""
+      },
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/daily-digest/2026-09-26.md"
+        ],
+        "started": "2026-09-26T09:42:39"
+      }
+    },
+    {
+      "id": "20260927-094402-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.975,
+        "clarity": 0.975,
+        "total": 0.97,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup)=(0.90+1.00)/2, accuracy=avg(s2_links,s3_summary)=(1.00+0.95)/2, clarity=avg(s4_cross_domain,s6_violations)=(0.95+1.00)/2",
+        "judged_at": "2026-09-27T10:01:44+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-27T09:44:02+09:00"
+      }
+    },
+    {
+      "id": "20260928-095725-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.925,
+        "accuracy": 0.975,
+        "clarity": 1.0,
+        "total": 0.97,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-09-28T10:13:17+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-28T09:57:25+09:00"
+      }
+    },
+    {
+      "id": "20260929-110615-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-09-29",
+          "自動生成",
+          "GitHub",
+          "Actions経由"
+        ],
+        "request_head": "日次ダイジェスト 2026-09-29 自動生成（GitHub Actions経由）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 1
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/daily-digest/2026-09-29.md"
+        ],
+        "started": "2026-09-29T11:06:15"
+      }
+    },
+    {
+      "id": "20260930-102137-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.975,
+        "accuracy": 0.975,
+        "clarity": 1.0,
+        "total": 0.98,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-09-30T10:37:31+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-09-30T10:21:37+09:00"
+      }
+    },
+    {
+      "id": "20261001-102221-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-10-01",
+          "自動生成",
+          "GitHub",
+          "Actions"
+        ],
+        "request_head": "日次ダイジェスト 2026-10-01 自動生成（GitHub Actions）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.9,
+        "accuracy": 0.95,
+        "clarity": 1.0,
+        "total": 0.95,
+        "failure_reason": "",
+        "judge_comment": ""
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-01T10:22:21"
+      }
+    },
+    {
+      "id": "20261002-104355-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.9,
+        "accuracy": 0.98,
+        "clarity": 1.0,
+        "total": 0.96,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup)=(0.95+0.85)/2=0.90, accuracy=avg(s2_links,s3_summary)=(1.00+0.95)/2=0.975≈0.98, clarity=avg(s4_cross_domain,s6_violations)=(1.00+1.00)/2=1.00",
+        "judged_at": "2026-10-02T11:02:24+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-02T10:43:55+09:00"
+      }
+    },
+    {
+      "id": "20261003-101519-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.9,
+        "accuracy": 0.95,
+        "clarity": 1.0,
+        "total": 0.95,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-10-03T10:32:18+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-03T10:15:19+09:00"
+      }
+    },
+    {
+      "id": "20261004-104409-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.88,
+        "accuracy": 0.95,
+        "clarity": 0.98,
+        "total": 0.93,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure=0.90,s5_dedup=0.85)=0.88, accuracy=avg(s2_links=1.00,s3_summary=0.90)=0.95, clarity=avg(s4_cross_domain=0.95,s6_violations=1.00)=0.98",
+        "judged_at": "2026-10-04T11:00:37+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-04T10:44:09+09:00"
+      }
+    },
+    {
+      "id": "20261005-100336-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-10-05",
+          "自動生成",
+          "GitHub",
+          "Actions"
+        ],
+        "request_head": "日次ダイジェスト 2026-10-05 自動生成（GitHub Actions）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-05T10:03:36"
+      }
+    },
+    {
+      "id": "20261006-112130-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.93,
+        "accuracy": 0.98,
+        "clarity": 0.98,
+        "total": 0.96,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup)=(0.95+0.90)/2=0.93, accuracy=avg(s2_links,s3_summary)=(1.00+0.95)/2=0.98, clarity=avg(s4_cross_domain,s6_violations)=(0.95+1.00)/2=0.98",
+        "judged_at": "2026-10-06T11:39:09+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-06T11:21:30+09:00"
+      }
+    },
+    {
+      "id": "20261007-104042-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.95,
+        "clarity": 1.0,
+        "total": 0.97,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-10-07T11:02:54+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-07T10:40:42+09:00"
+      }
+    },
+    {
+      "id": "20261008-110601-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "/company-daily-digest",
+          "Phase",
+          "2-5",
+          "(GitHub",
+          "Actions",
+          "automated)"
+        ],
+        "request_head": "/company-daily-digest Phase 2-5 (GitHub Actions automated)",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 1.0,
+        "clarity": 1.0,
+        "total": 0.98,
+        "failure_reason": "",
+        "judge_comment": ""
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-08T11:06:01"
+      }
+    },
+    {
+      "id": "20261009-112014-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 1
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.975,
+        "clarity": 1.0,
+        "total": 0.98,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-10-09T11:32:00+09:00"
+      },
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/daily-digest/2026-10-09.md"
+        ],
+        "started": "2026-10-09T11:20:14+09:00"
+      }
+    },
+    {
+      "id": "20261010-104929-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-10-10",
+          "の自動生成",
+          "GitHub",
+          "Actions",
+          "経由"
+        ],
+        "request_head": "日次ダイジェスト 2026-10-10 の自動生成（GitHub Actions 経由）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.93,
+        "accuracy": 0.95,
+        "clarity": 0.98,
+        "total": 0.95,
+        "failure_reason": "",
+        "judge_comment": "/company-daily-digest l2_scores から自動マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-10-10T11:12:46+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-10T10:49:29+09:00"
+      }
+    },
+    {
+      "id": "20261011-100503-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-10-11",
+          "の自動生成",
+          "GitHub",
+          "Actions",
+          "経由"
+        ],
+        "request_head": "日次ダイジェスト 2026-10-11 の自動生成（GitHub Actions 経由）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.9,
+        "accuracy": 0.95,
+        "clarity": 1.0,
+        "total": 0.95,
+        "failure_reason": "",
+        "judge_comment": "/company-daily-digest l2_scores から自動マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-10-11T10:35:00+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-11T10:05:03+09:00"
+      }
+    },
+    {
+      "id": "20261012-102632-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-10-12",
+          "自動生成",
+          "GitHub",
+          "Actions",
+          "wf-daily-digest"
+        ],
+        "request_head": "日次ダイジェスト 2026-10-12 自動生成（GitHub Actions wf-daily-digest）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 1
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.9,
+        "accuracy": 0.95,
+        "clarity": 1.0,
+        "total": 0.95,
+        "failure_reason": "",
+        "judge_comment": ""
+      },
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/daily-digest/2026-10-12.md"
+        ],
+        "started": "2026-10-12T10:26:32"
+      }
+    },
+    {
+      "id": "20261013-120459-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.93,
+        "accuracy": 0.95,
+        "clarity": 1.0,
+        "total": 0.96,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup)=(0.90+0.95)/2, accuracy=avg(s2_links,s3_summary)=(1.00+0.90)/2, clarity=avg(s4_cross_domain,s6_violations)=(1.00+1.00)/2",
+        "judged_at": "2026-10-13T12:28:16+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-13T12:04:59+09:00"
+      }
+    },
+    {
+      "id": "20261014-101714-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.98,
+        "clarity": 0.98,
+        "total": 0.97,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup)=(0.95+0.95)/2, accuracy=avg(s2_links,s3_summary)=(1.00+0.95)/2, clarity=avg(s4_cross_domain,s6_violations)=(0.95+1.00)/2",
+        "judged_at": "2026-10-14T10:47:00+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-14T10:17:14+09:00"
+      }
+    },
+    {
+      "id": "20261015-093825-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-10-15",
+          "自動生成",
+          "GitHub",
+          "Actions"
+        ],
+        "request_head": "日次ダイジェスト 2026-10-15 自動生成（GitHub Actions）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.975,
+        "accuracy": 1.0,
+        "clarity": 0.975,
+        "total": 0.98,
+        "failure_reason": "",
+        "judge_comment": ""
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-15T09:38:25"
+      }
+    },
+    {
+      "id": "20261016-093037-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-10-16",
+          "GitHub",
+          "Actions",
+          "から自動生成"
+        ],
+        "request_head": "日次ダイジェスト 2026-10-16 を GitHub Actions から自動生成",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-16T09:30:37"
+      }
+    },
+    {
+      "id": "20261017-093704-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト自動生成",
+          "GitHub",
+          "Actions経由"
+        ],
+        "request_head": "日次ダイジェスト自動生成（GitHub Actions経由）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-17T09:37:04"
+      }
+    },
+    {
+      "id": "20261018-090649-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-10-18",
+          "の自動生成",
+          "GitHub",
+          "Actions経由"
+        ],
+        "request_head": "日次ダイジェスト 2026-10-18（日）の自動生成（GitHub Actions経由）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.93,
+        "accuracy": 0.93,
+        "clarity": 1.0,
+        "total": 0.95,
+        "failure_reason": "",
+        "judge_comment": ""
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-18T09:06:49"
+      }
+    },
+    {
+      "id": "20261019-091709-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-actions:",
+          "2026-10-19",
+          "の日次ダイジェストを",
+          "GitHub",
+          "Actions",
+          "経由で自動生成"
+        ],
+        "request_head": "daily-digest-actions: 2026-10-19 の日次ダイジェストを GitHub Actions 経",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 1
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/daily-digest/2026-10-19.md"
+        ],
+        "started": "2026-10-19T09:17:09"
+      }
+    },
+    {
+      "id": "20261020-100713-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.925,
+        "clarity": 1.0,
+        "total": 0.96,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-10-20T10:20:00+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-20T10:07:13+09:00"
+      }
+    },
+    {
+      "id": "20261021-094208-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.975,
+        "clarity": 1.0,
+        "total": 0.98,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-10-21T10:00:00+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-21T09:42:08+09:00"
+      }
+    },
+    {
+      "id": "20261022-094531-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.93,
+        "accuracy": 0.98,
+        "clarity": 0.98,
+        "total": 0.96,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-10-22T10:04:05+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-22T09:45:31+09:00"
+      }
+    },
+    {
+      "id": "20261023-094532-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "/company-daily-digest",
+          "2026-10-23",
+          "自動実行",
+          "GitHub",
+          "Actions"
+        ],
+        "request_head": "/company-daily-digest 2026-10-23 自動実行（GitHub Actions）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.95,
+        "clarity": 0.98,
+        "total": 0.96,
+        "failure_reason": "",
+        "judge_comment": "/company-daily-digest l2_scores から自動マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-10-23T10:08:39+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-23T09:45:32+09:00"
+      }
+    },
+    {
+      "id": "20261024-095140-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "による日次ダイジェスト自動生成",
+          "2026-10-24",
+          "土曜"
+        ],
+        "request_head": "daily-digest-automation.yml による日次ダイジェスト自動生成（2026-10-24 土曜）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 1
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.98,
+        "accuracy": 0.98,
+        "clarity": 0.98,
+        "total": 0.98,
+        "failure_reason": "",
+        "judge_comment": ""
+      },
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/daily-digest/2026-10-24.md"
+        ],
+        "started": "2026-10-24T09:51:40"
+      }
+    },
+    {
+      "id": "20261025-092356-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "による日次ダイジェスト自動生成",
+          "2026-10-25",
+          "土曜"
+        ],
+        "request_head": "daily-digest-automation.yml による日次ダイジェスト自動生成（2026-10-25 土曜）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-25T09:23:56"
+      }
+    },
+    {
+      "id": "20261026-092956-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-10-26",
+          "自動生成",
+          "GitHub",
+          "Actions"
+        ],
+        "request_head": "日次ダイジェスト 2026-10-26 自動生成（GitHub Actions）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 1
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/daily-digest/2026-10-26.md"
+        ],
+        "started": "2026-10-26T09:29:56"
+      }
+    },
+    {
+      "id": "20261027-103212-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.98,
+        "clarity": 1.0,
+        "total": 0.98,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup)=0.95, accuracy=avg(s2_links,s3_summary)=0.975→0.98, clarity=avg(s4_cross_domain,s6_violations)=1.00",
+        "judged_at": "2026-10-27T10:51:50+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-27T10:32:12+09:00"
+      }
+    },
+    {
+      "id": "20261028-102935-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト自動生成",
+          "GitHub",
+          "Actions経由"
+        ],
+        "request_head": "日次ダイジェスト自動生成（GitHub Actions経由）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-28T10:29:35"
+      }
+    },
+    {
+      "id": "20261029-105259-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.925,
+        "accuracy": 0.975,
+        "clarity": 0.975,
+        "total": 0.96,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-10-29T11:12:21+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-29T10:52:59+09:00"
+      }
+    },
+    {
+      "id": "20261030-110228-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-10-30",
+          "自動生成",
+          "GitHub",
+          "Actions",
+          "経由"
+        ],
+        "request_head": "日次ダイジェスト 2026-10-30 自動生成（GitHub Actions 経由）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-30T11:02:28"
+      }
+    },
+    {
+      "id": "20261031-104116-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-10-31",
+          "の自動生成",
+          "GitHub",
+          "Actions",
+          "経由"
+        ],
+        "request_head": "日次ダイジェスト 2026-10-31 の自動生成（GitHub Actions 経由）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-10-31T10:41:16+09:00"
+      }
+    },
+    {
+      "id": "20261101-101801-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-11-01",
+          "自動生成",
+          "GitHub",
+          "Actions",
+          "経由"
+        ],
+        "request_head": "日次ダイジェスト 2026-11-01 自動生成（GitHub Actions 経由）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-01T10:18:01"
+      }
+    },
+    {
+      "id": "20261102-103743-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.9,
+        "accuracy": 0.975,
+        "clarity": 0.95,
+        "total": 0.94,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-11-02T11:00:26+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-02T10:37:43+09:00"
+      }
+    },
+    {
+      "id": "20261103-123134-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 1.0,
+        "accuracy": 0.975,
+        "clarity": 0.975,
+        "total": 0.98,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-11-03T12:54:13+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-03T12:31:34+09:00"
+      }
+    },
+    {
+      "id": "20261104-112912-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "Phase",
+          "2-5",
+          "実行:",
+          "2026-11-04",
+          "日次ダイジェスト生成"
+        ],
+        "request_head": "daily-digest-automation.yml Phase 2-5 実行: 2026-11-04 日次ダイジェス",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.93,
+        "accuracy": 0.95,
+        "clarity": 0.98,
+        "total": 0.95,
+        "failure_reason": "",
+        "judge_comment": "/company-daily-digest l2_scores から自動マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-11-04T11:52:00+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-04T11:29:12"
+      }
+    },
+    {
+      "id": "20261105-113708-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-11-05",
+          "自動生成",
+          "daily-digest-automation.yml"
+        ],
+        "request_head": "日次ダイジェスト 2026-11-05 自動生成（daily-digest-automation.yml）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-05T11:37:08"
+      }
+    },
+    {
+      "id": "20261106-113718-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.9,
+        "accuracy": 0.95,
+        "clarity": 1.0,
+        "total": 0.95,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-11-06T11:54:03+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-06T11:37:18+09:00"
+      }
+    },
+    {
+      "id": "20261107-110500-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.975,
+        "clarity": 1.0,
+        "total": 0.98,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup)=(0.90+1.00)/2, accuracy=avg(s2_links,s3_summary)=(1.00+0.95)/2, clarity=avg(s4_cross_domain,s6_violations)=(1.00+1.00)/2",
+        "judged_at": "2026-11-07T11:20:00+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-07T11:05:00+09:00"
+      }
+    },
+    {
+      "id": "20261108-103706-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト自動生成",
+          "daily-digest-automation",
+          "workflow"
+        ],
+        "request_head": "日次ダイジェスト自動生成（daily-digest-automation workflow）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 1
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.95,
+        "clarity": 0.9,
+        "total": 0.93,
+        "failure_reason": "",
+        "judge_comment": ""
+      },
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/daily-digest/2026-11-08.md"
+        ],
+        "started": "2026-11-08T10:37:06"
+      }
+    },
+    {
+      "id": "20261109-104736-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.93,
+        "accuracy": 0.98,
+        "clarity": 0.98,
+        "total": 0.96,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-11-09T11:06:26+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-09T10:47:36+09:00"
+      }
+    },
+    {
+      "id": "20261110-131148-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.83,
+        "accuracy": 0.95,
+        "clarity": 0.98,
+        "total": 0.92,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-11-10T13:45:00+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-10T13:11:48+09:00"
+      }
+    },
+    {
+      "id": "20261111-110041-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.975,
+        "accuracy": 0.95,
+        "clarity": 0.975,
+        "total": 0.97,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-11-11T11:20:42+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-11T11:00:41+09:00"
+      }
+    },
+    {
+      "id": "20261112-120943-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-11-12",
+          "の自動生成",
+          "GitHub",
+          "Actions",
+          "経由"
+        ],
+        "request_head": "日次ダイジェスト 2026-11-12 の自動生成（GitHub Actions 経由）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-12T12:09:43+09:00"
+      }
+    },
+    {
+      "id": "20261113-114317-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-13T11:43:17+09:00"
+      }
+    },
+    {
+      "id": "20261114-113143-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-11-14",
+          "自動生成",
+          "GitHub",
+          "Actions",
+          "wf-daily-digest"
+        ],
+        "request_head": "日次ダイジェスト 2026-11-14（土）自動生成（GitHub Actions wf-daily-digest）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-14T11:31:43"
+      }
+    },
+    {
+      "id": "20261115-110009-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.93,
+        "accuracy": 0.95,
+        "clarity": 1.0,
+        "total": 0.96,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-11-15T11:20:24+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-15T11:00:09+09:00"
+      }
+    },
+    {
+      "id": "20261116-111610-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "から",
+          "Phase",
+          "2-5",
+          "を実行"
+        ],
+        "request_head": "daily-digest-automation.yml から Phase 2-5, 8 を実行",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": {
+        "completeness": 1.0,
+        "failure_reason": "",
+        "judge_comment": ""
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-16T11:16:10"
+      }
+    },
+    {
+      "id": "20261117-133922-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト自動生成",
+          "GitHub",
+          "Actions経由"
+        ],
+        "request_head": "日次ダイジェスト自動生成（GitHub Actions経由）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-17T13:39:22"
+      }
+    },
+    {
+      "id": "20261118-124501-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-11-18",
+          "Phase",
+          "2-5",
+          "Phase",
+          "実行",
+          "GitHub",
+          "Actions"
+        ],
+        "request_head": "日次ダイジェスト 2026-11-18（水）Phase 2-5 + Phase 8 実行（GitHub Actions）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.95,
+        "clarity": 0.93,
+        "total": 0.94,
+        "failure_reason": "",
+        "judge_comment": "/company-daily-digest l2_scores から自動マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-11-18T12:55:00+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-18T12:45:01+09:00"
+      }
+    },
+    {
+      "id": "20261119-124242-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-11-19",
+          "自動生成",
+          "GitHub",
+          "Actions"
+        ],
+        "request_head": "日次ダイジェスト 2026-11-19 自動生成（GitHub Actions）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-19T12:42:42"
+      }
+    },
+    {
+      "id": "20261120-123532-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "/company-daily-digest",
+          "自動実行",
+          "daily-digest-automation.yml",
+          "Phase",
+          "2-5"
+        ],
+        "request_head": "/company-daily-digest 自動実行（daily-digest-automation.yml Phase",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-20T12:35:32"
+      }
+    },
+    {
+      "id": "20261121-121816-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.975,
+        "accuracy": 0.975,
+        "clarity": 1.0,
+        "total": 0.98,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-11-21T12:36:35+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-21T12:18:16+09:00"
+      }
+    },
+    {
+      "id": "20261122-112403-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.9,
+        "accuracy": 0.98,
+        "clarity": 1.0,
+        "total": 0.96,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-11-22T11:35:00+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-22T11:24:03+09:00"
+      }
+    },
+    {
+      "id": "20261123-115514-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-11-23",
+          "自動生成",
+          "GitHub",
+          "Actions",
+          "wf-daily-digest"
+        ],
+        "request_head": "日次ダイジェスト 2026-11-23 自動生成（GitHub Actions wf-daily-digest）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-23T11:55:14+09:00"
+      }
+    },
+    {
+      "id": "20261124-151058-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-11-24",
+          "自動生成",
+          "GitHub",
+          "Actions",
+          "wf-daily-digest"
+        ],
+        "request_head": "日次ダイジェスト 2026-11-24 自動生成（GitHub Actions wf-daily-digest）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-24T15:10:58"
+      }
+    },
+    {
+      "id": "20261125-135705-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.875,
+        "accuracy": 0.95,
+        "clarity": 0.975,
+        "total": 0.93,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup)=(0.90+0.85)/2, accuracy=avg(s2_links,s3_summary)=(1.00+0.90)/2, clarity=avg(s4_cross_domain,s6_violations)=(0.95+1.00)/2",
+        "judged_at": "2026-11-25T14:18:34+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-25T13:57:05+09:00"
+      }
+    },
+    {
+      "id": "20261126-131330-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-11-26",
+          "自動生成",
+          "GitHub",
+          "Actions",
+          "CI"
+        ],
+        "request_head": "日次ダイジェスト 2026-11-26 自動生成（GitHub Actions CI）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 1
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/daily-digest/2026-11-26.md"
+        ],
+        "started": "2026-11-26T13:13:30"
+      }
+    },
+    {
+      "id": "20261127-132047-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.93,
+        "accuracy": 0.95,
+        "clarity": 0.98,
+        "total": 0.95,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup)=0.925→0.93, accuracy=avg(s2_links,s3_summary)=0.95, clarity=avg(s4_cross_domain,s6_violations)=0.975→0.98",
+        "judged_at": "2026-11-27T13:41:11+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-27T13:20:47+09:00"
+      }
+    },
+    {
+      "id": "20261128-130121-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.95,
+        "clarity": 1.0,
+        "total": 0.97,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-11-28T13:22:14+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-28T13:01:21+09:00"
+      }
+    },
+    {
+      "id": "20261129-120655-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.93,
+        "accuracy": 0.93,
+        "clarity": 0.98,
+        "total": 0.94,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-11-29T12:25:48+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-29T12:06:55+09:00"
+      }
+    },
+    {
+      "id": "20261130-123457-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-11-30",
+          "自動生成",
+          "GitHub",
+          "Actions",
+          "wf-daily-digest"
+        ],
+        "request_head": "日次ダイジェスト 2026-11-30 自動生成（GitHub Actions wf-daily-digest）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.95,
+        "clarity": 0.975,
+        "total": 0.96,
+        "failure_reason": "",
+        "judge_comment": ""
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-11-30T12:34:57+09:00"
+      }
+    },
+    {
+      "id": "20261201-200000-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-12-01",
+          "自動生成",
+          "GitHub",
+          "Actions",
+          "wf-daily-digest"
+        ],
+        "request_head": "日次ダイジェスト 2026-12-01 自動生成（GitHub Actions wf-daily-digest）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.93,
+        "accuracy": 0.95,
+        "clarity": 0.95,
+        "total": 0.94,
+        "failure_reason": "",
+        "judge_comment": ""
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-01T20:00:00+09:00"
+      }
+    },
+    {
+      "id": "20261203-023937-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト生成",
+          "GitHub",
+          "Actions",
+          "自動実行",
+          "2026-12-03"
+        ],
+        "request_head": "日次ダイジェスト生成（GitHub Actions 自動実行 2026-12-03）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-03T02:39:37"
+      }
+    },
+    {
+      "id": "20261204-063810-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-12-04",
+          "自動生成",
+          "GitHub",
+          "Actions",
+          "wf-daily-digest"
+        ],
+        "request_head": "日次ダイジェスト 2026-12-04 自動生成（GitHub Actions wf-daily-digest）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.93,
+        "accuracy": 0.95,
+        "clarity": 0.98,
+        "total": 0.95,
+        "failure_reason": "",
+        "judge_comment": ""
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-04T06:38:10+09:00"
+      }
+    },
+    {
+      "id": "20261205-124226-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.975,
+        "accuracy": 0.975,
+        "clarity": 1.0,
+        "total": 0.98,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-12-05T13:02:15+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-05T12:42:26+09:00"
+      }
+    },
+    {
+      "id": "20261206-122101-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "/company-daily-digest",
+          "Phase",
+          "2-5",
+          "Phase",
+          "GitHub",
+          "Actions",
+          "モードで自動実行"
+        ],
+        "request_head": "/company-daily-digest Phase 2-5 + Phase 8 を GitHub Actions モ",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.975,
+        "accuracy": 0.85,
+        "clarity": 0.975,
+        "total": 0.93,
+        "failure_reason": "",
+        "judge_comment": ""
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-06T12:21:01"
+      }
+    },
+    {
+      "id": "20261207-123933-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.925,
+        "accuracy": 0.95,
+        "clarity": 0.975,
+        "total": 0.95,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup)=avg(0.90,0.95), accuracy=avg(s2_links,s3_summary)=avg(1.00,0.90), clarity=avg(s4_cross_domain,s6_violations)=avg(0.95,1.00)",
+        "judged_at": "2026-12-07T13:00:27+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-07T12:39:33+09:00"
+      }
+    },
+    {
+      "id": "20261207-133324-growthnow-program-plan",
+      "state": {
+        "request_keywords": [
+          "ERP",
+          "をデータドリブンに自作",
+          "販売する部署へ異動",
+          "ERP",
+          "基礎知識の日次",
+          "HTML",
+          "配信の仕組み構築／GrowthNow",
+          "ブループリント"
+        ],
+        "request_head": "ERP をデータドリブンに自作・販売する部署へ異動。ERP 基礎知識の日次 HTML 配信の仕組み構築／GrowthNo",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 2
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/decisions/2026-12-07-erp-basics-pipeline-plan.md",
+          ".companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md"
+        ],
+        "started": "2026-12-07T13:00:00"
+      }
+    },
+    {
+      "id": "20261207-135531-pj-guide-impl-design",
+      "state": {
+        "request_keywords": [
+          "D1-D6",
+          "回答を反映",
+          "案件未確定のため",
+          "AI",
+          "駆動開発で標準化すべき仕組みを整理",
+          "Claude",
+          "Code×GitHub(gh)×AWS/Vercel",
+          "skill/subagents/plugin/memory"
+        ],
+        "request_head": "D1-D6 回答を反映。案件未確定のため AI 駆動開発で標準化すべき仕組みを整理（Claude Code×GitHub",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-07T13:40:00"
       }
     }
   ],

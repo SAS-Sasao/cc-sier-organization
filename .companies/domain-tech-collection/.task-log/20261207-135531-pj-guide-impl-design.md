@@ -90,3 +90,14 @@ GitHub Actions `workflow_dispatch` → CI 内で AI 実行 → 結果を DB へ 
 - 不足している仕組み 12 件は**まだ 1 つも作っていない**（作る順のみ定義）
 - 1 月必須 18 件の**工数を見積もっていない**
 - 本ガイド・設計は**運用して検証していない**（ともに v0.1 素案）
+
+## reward
+```yaml
+score: 0.8
+signals:
+    completed: true
+    artifacts_exist: false
+    excessive_edits: false
+    retry_detected: false
+evaluated_at: "2026-12-07T13:56:19"
+```
