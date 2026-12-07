@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>要件定義で必要な成果物一覧 | 知見解析レポート</title>
+<style>
+:root { --bg:#0b1222; --bg2:#131d2f; --bg3:#0f1829; --text:#e2e8f0; --accent:#4361ee;
+        --border:#1e293b; --muted:#94a3b8; --code:#fbbf24; }
+@media (prefers-color-scheme: light) {
+  :root { --bg:#f8fafc; --bg2:#fff; --bg3:#f1f5f9; --text:#0f172a; --accent:#3730a3;
+          --border:#e2e8f0; --muted:#475569; --code:#b45309; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); line-height:1.85;
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif; }
+.wrap { max-width:960px; margin:0 auto; padding:32px 20px 80px; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.crumb { font-size:13px; color:var(--muted); margin-bottom:20px; }
+h1 { font-size:26px; line-height:1.5; margin:0 0 20px; padding-bottom:14px; border-bottom:2px solid var(--accent); }
+h2 { font-size:20px; margin:44px 0 14px; padding-left:11px; border-left:4px solid var(--accent); scroll-margin-top:20px; }
+h3 { font-size:17px; margin:30px 0 10px; color:var(--text); }
+h4 { font-size:15px; margin:22px 0 8px; color:var(--muted); }
+p { margin:12px 0; }
+hr { border:0; border-top:1px solid var(--border); margin:32px 0; }
+code { background:var(--bg3); color:var(--code); padding:2px 6px; border-radius:4px;
+       font-size:.88em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; word-break:break-all; }
+pre { background:var(--bg3); border:1px solid var(--border); border-radius:8px;
+      padding:14px 16px; overflow-x:auto; }
+pre code { background:none; color:var(--text); padding:0; font-size:13px; }
+blockquote { margin:16px 0; padding:12px 18px; background:var(--bg2);
+             border-left:4px solid var(--muted); border-radius:0 6px 6px 0; color:var(--muted); }
+blockquote strong { color:var(--text); }
+ul,ol { padding-left:24px; margin:12px 0; }
+li { margin:6px 0; }
+.table-wrap { overflow-x:auto; margin:18px 0; -webkit-overflow-scrolling:touch; }
+table { border-collapse:collapse; width:100%; font-size:14px; min-width:480px; }
+th,td { border:1px solid var(--border); padding:8px 12px; text-align:left; vertical-align:top; }
+th { background:var(--bg3); font-weight:600; white-space:nowrap; }
+tbody tr:nth-child(even) { background:rgba(148,163,184,.05); }
+.toc { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:16px 20px; margin:24px 0 36px; }
+.toc-title { font-size:13px; color:var(--muted); margin-bottom:8px; letter-spacing:.04em; }
+.toc ol { margin:0; padding-left:20px; font-size:14px; }
+.metabar { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; }
+.tag { font-size:12px; background:var(--bg3); border:1px solid var(--border);
+       border-radius:999px; padding:3px 12px; color:var(--muted); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; margin-top:24px; }
+.card { display:block; background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--accent);
+        border-radius:8px; padding:18px 20px; transition:.18s; }
+.card:hover { transform:translateY(-2px); box-shadow:0 6px 22px rgba(0,0,0,.22); text-decoration:none; }
+.card-title { font-size:15px; font-weight:600; color:var(--text); line-height:1.55; margin-bottom:10px; }
+.card-meta { font-size:12px; color:var(--muted); }
+.updated { margin-top:48px; font-size:12px; color:var(--muted); text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">トップ</a> › <a href="./index.html">ERP / GrowthNow</a></div>
+  <h1>要件定義で必要な成果物一覧</h1>
+  <div class="metabar"><span class="tag">作成日: 2026-12-07</span><span class="tag">ドキュメント種別: 成果物一覧（要件定義フェーズ）</span></div>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. なぜ先に一覧を作るか</a></li><li><a href="#h1">1. 成果物一覧</a></li><li><a href="#h2">2. 集計</a></li><li><a href="#h3">3. 文書への束ね方（案）</a></li><li><a href="#h4">4. HTML と MS365 の使い分け</a></li><li><a href="#h5">5. この一覧で確認していないこと</a></li><li><a href="#h6">関連</a></li></ol></nav>
+  <div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-07</td></tr>
+<tr><td>ドキュメント種別</td><td>成果物一覧（要件定義フェーズ）</td></tr>
+<tr><td>対象</td><td>GrowthNow（データドリブン ERP）</td></tr>
+<tr><td>締切</td><td>2027-01-31（要件定義・概要設計まで）</td></tr>
+<tr><td>前提</td><td><strong>案件は未確定。</strong> 特定顧客向けではなく自社製品の要件定義</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h0">0. なぜ先に一覧を作るか</h2>
+<p>要件定義書は 1 冊ではありません。<strong>読み手が 3 種類いて、必要な粒度が違う</strong>ためです。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>読み手</th><th>知りたいこと</th><th>粒度</th></tr></thead><tbody>
+<tr><td><strong>社内合意</strong></td><td>何を作るのか、何を作らないのか</td><td>範囲と境界</td></tr>
+<tr><td><strong>投資判断</strong></td><td>いくらかけて、いつ、いくら返るのか</td><td>数字と根拠</td></tr>
+<tr><td><strong>開発指示</strong>（概要設計へ）</td><td>どう作るのか</td><td>機能・データ・IF</td></tr>
+</tbody></table></div>
+<p>1 冊に混ぜると、投資判断者には細かすぎ、開発者には粗すぎる文書になります。<strong>先に成果物を割り、それぞれの読み手を決める</strong>のが本一覧の目的です。</p>
+<hr>
+<h2 id="h1">1. 成果物一覧</h2>
+<p>凡例 — <strong>必須度</strong>: ◎ 1 月必須 / ○ 1 月に素案 / △ 2 月以降 <strong>読み手</strong>: 合=社内合意 / 投=投資判断 / 開=開発指示</p>
+<h3>A. 企画・投資判断</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>必須度</th></tr></thead><tbody>
+<tr><td>A-1</td><td>事業背景・目的</td><td>なぜ作るのか。ブループリントの文章化</td><td>合 投</td><td>◎</td></tr>
+<tr><td>A-2</td><td>ターゲット市場・顧客像</td><td>233 万社のどこを狙うのか</td><td>合 投</td><td>◎</td></tr>
+<tr><td>A-3</td><td>競合比較表</td><td>D365(BC) / 現状クラウド / kintone / 国産会計クラウド</td><td>合 投</td><td>◎</td></tr>
+<tr><td>A-4</td><td><strong>価格・収益モデルと根拠</strong></td><td>@8,000 円を正当化する価値の定義</td><td>投</td><td>◎</td></tr>
+<tr><td>A-5</td><td>目標と達成シナリオ</td><td>120 億/5 年を分解（新規 / 単価向上 / 移行）</td><td>投</td><td>◎</td></tr>
+<tr><td>A-6</td><td>開発費・要員・期間の概算</td><td>投資判断の分母</td><td>投</td><td>○</td></tr>
+<tr><td>A-7</td><td>プロダクトロードマップ</td><td>どの順で出すか。MVP の定義</td><td>合 投 開</td><td>◎</td></tr>
+</tbody></table></div>
+<blockquote><strong>A-4 と A-5 は要件ではありませんが、要件の優先順位を決める根拠になります。</strong> 「単価 20 倍」が既存顧客の引き上げなら移行機能が最優先、新規開拓なら導入の軽さが最優先で、作る順番が変わります。</blockquote>
+<h3>B. 業務要件</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>必須度</th></tr></thead><tbody>
+<tr><td>B-1</td><td><strong>スコープ定義（対象 / 対象外）</strong></td><td>境界の明示。これが無いと際限なく広がる</td><td>合 開</td><td>◎</td></tr>
+<tr><td>B-2</td><td>業務一覧（会計 / HCM・GW / 勤怠 / 経費 / 明細）</td><td>ERP 全体像の把握</td><td>合 開</td><td>◎</td></tr>
+<tr><td>B-3</td><td>To-Be 業務フロー（主要シナリオ）</td><td>O2C / P2P / 月次決算 / 給与サイクル</td><td>開</td><td>○</td></tr>
+<tr><td>B-4</td><td><strong>法令要件一覧</strong></td><td>電帳法・インボイス・労基・社保。<strong>後から足せない</strong></td><td>合 開</td><td>◎</td></tr>
+<tr><td>B-5</td><td>帳票・画面一覧</td><td>作る量の見積もり根拠</td><td>開 投</td><td>△</td></tr>
+<tr><td>B-6</td><td>用語集（ユビキタス言語）</td><td>業務用語と技術用語の対応表</td><td>合 開</td><td>○</td></tr>
+</tbody></table></div>
+<h3>C. 機能要件</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>必須度</th></tr></thead><tbody>
+<tr><td>C-1</td><td>機能一覧（FBS）</td><td>機能の網羅と階層</td><td>合 開 投</td><td>◎</td></tr>
+<tr><td>C-2</td><td>ユースケース / ユーザーストーリー</td><td>誰が何をするか</td><td>開</td><td>○</td></tr>
+<tr><td>C-3</td><td><strong>権限・ロール定義</strong></td><td>職務分離。会計では統制要件そのもの</td><td>開</td><td>○</td></tr>
+<tr><td>C-4</td><td><strong>概念データモデル</strong></td><td>「全データを保有」の実体</td><td>開</td><td>◎</td></tr>
+<tr><td>C-5</td><td><strong>外部 IF 一覧</strong>（済）</td><td>内部 8 / 外部 11 / 商流 3。<a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画 §2</a></td><td>開</td><td>◎</td></tr>
+<tr><td>C-6</td><td><strong>アプリ改修機構の要件</strong>（キントーン化）</td><td>顧客がどこまで変えられるかの線引き</td><td>合 開</td><td>◎</td></tr>
+<tr><td>C-7</td><td>組み込み分析の要件</td><td>「BI 不要」の水準。指標定義の置き場所</td><td>合 開</td><td>◎</td></tr>
+</tbody></table></div>
+<h3>D. 非機能要件</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>必須度</th></tr></thead><tbody>
+<tr><td>D-1</td><td>非機能要求一覧</td><td>IPA 非機能要求グレードを下敷きにする</td><td>開 投</td><td>○</td></tr>
+<tr><td>D-2</td><td><strong>マルチテナント要件</strong></td><td>分離水準。後から変えられない</td><td>開</td><td>◎</td></tr>
+<tr><td>D-3</td><td>セキュリティ・監査要件</td><td>監査証跡、アクセス制御</td><td>開 合</td><td>○</td></tr>
+<tr><td>D-4</td><td>性能・規模要件</td><td>830 社 / 18 万 Lic を前提にした規模感</td><td>開</td><td>○</td></tr>
+<tr><td>D-5</td><td>移行要件</td><td>現行レガシーからの AX マイグレーション</td><td>開 投</td><td>○</td></tr>
+<tr><td>D-6</td><td>運用・保守要件</td><td>法改正対応のランニング含む</td><td>投 開</td><td>△</td></tr>
+</tbody></table></div>
+<h3>E. 方式・前提</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>必須度</th></tr></thead><tbody>
+<tr><td>E-1</td><td>アーキテクチャ方針</td><td>概要設計への橋渡し</td><td>開</td><td>◎</td></tr>
+<tr><td>E-2</td><td>技術スタック前提</td><td>AWS or Vercel / Next.js / Claude Code × GitHub</td><td>開</td><td>◎</td></tr>
+<tr><td>E-3</td><td><strong>AI 駆動開発の標準</strong></td><td><a href="system-implementation-design.html">別紙</a>。Skill/Subagent/Plugin/Memory</td><td>開</td><td>◎</td></tr>
+<tr><td>E-4</td><td>ドキュメント運用ルール</td><td>HTML と MS365 の使い分け</td><td>合 開</td><td>◎</td></tr>
+</tbody></table></div>
+<h3>F. 管理</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>必須度</th></tr></thead><tbody>
+<tr><td>F-1</td><td><strong>未決事項台帳</strong></td><td><a href="open-questions.html">別紙</a>。D6 の指示による</td><td>合 開 投</td><td>◎</td></tr>
+<tr><td>F-2</td><td>前提・制約一覧</td><td>要件が成立する条件</td><td>合 開</td><td>○</td></tr>
+<tr><td>F-3</td><td>WBS・体制図</td><td>誰がいつ何をやるか</td><td>合 投</td><td>○</td></tr>
+<tr><td>F-4</td><td>変更管理ルール</td><td>要件が動いたときの手続き</td><td>合</td><td>△</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h2">2. 集計</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>必須度</th><th>件数</th></tr></thead><tbody>
+<tr><td>◎ 1 月必須</td><td><strong>18</strong></td></tr>
+<tr><td>○ 1 月に素案</td><td>11</td></tr>
+<tr><td>△ 2 月以降</td><td>4</td></tr>
+<tr><td>合計</td><td><strong>33</strong></td></tr>
+</tbody></table></div>
+<p><strong>実働約 7 週で ◎ 18 件です。</strong> 単純割りで週 2.6 件。A 系（企画・投資判断）は笹尾さん単独では決められないものが多いため、<strong>12 月中に判断を仰ぐ段取りを先に組む</strong>必要があります。</p>
+<hr>
+<h2 id="h3">3. 文書への束ね方（案）</h2>
+<p>33 件を 33 ファイルにすると読めないので、<strong>3 冊 + 台帳</strong>に束ねます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>文書</th><th>含む成果物</th><th>読み手</th><th>形式</th></tr></thead><tbody>
+<tr><td><strong>① 企画書 / 投資判断資料</strong></td><td>A-1〜A-7</td><td>合意・投資判断</td><td><strong>MS365（PowerPoint）</strong></td></tr>
+<tr><td><strong>② 要件定義書</strong></td><td>B-1〜B-6, C-1〜C-7, D-1〜D-6, F-2</td><td>合意・開発</td><td><strong>MS365（Word）＋ HTML</strong></td></tr>
+<tr><td><strong>③ 方式・標準</strong></td><td>E-1〜E-4</td><td>開発</td><td><strong>HTML</strong>（Git 管理）</td></tr>
+<tr><td><strong>④ 未決事項台帳</strong></td><td>F-1</td><td>全員</td><td><strong>HTML</strong>（随時更新）</td></tr>
+</tbody></table></div>
+<p>形式の判断は §4 に。</p>
+<hr>
+<h2 id="h4">4. HTML と MS365 の使い分け</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>観点</th><th>HTML（GitHub Pages）</th><th>MS365</th></tr></thead><tbody>
+<tr><td>向く文書</td><td>技術文書、標準、台帳、更新が頻繁なもの</td><td>承認が要る文書、社外提示、押印・版管理が商習慣のもの</td></tr>
+<tr><td>差分管理</td><td>Git で行単位</td><td>変更履歴機能（粒度は粗い）</td></tr>
+<tr><td>同時編集</td><td>不可（PR 経由）</td><td>可</td></tr>
+<tr><td>AI との相性</td><td><strong>高い</strong>（MD が原本）</td><td>低い（バイナリ）</td></tr>
+<tr><td>検索・リンク</td><td>高い</td><td>低い</td></tr>
+</tbody></table></div>
+<p><strong>方針案</strong>: 原本は Markdown で Git に置き、HTML を自動生成する。MS365 が要る文書は、<strong>その Markdown から書き出す</strong>（手で二重管理しない）。</p>
+<blockquote><strong>ただし、Markdown → Word/PowerPoint の自動変換は未検証です。</strong> 社内フォーマット（表紙・改訂履歴・承認欄）が決まっていれば、変換は現実的ではない可能性があります。<strong>未決事項 Q-12 として台帳に載せました。</strong></blockquote>
+<hr>
+<h2 id="h5">5. この一覧で確認していないこと</h2>
+<ol>
+<li><strong>社内の要件定義書フォーマットを確認していない</strong>。標準テンプレート・承認フローがあれば本一覧の束ね方（§3）は変わる</li>
+<li>投資判断の決裁プロセス（誰が、どの数字を見て決めるか）を<strong>聞いていない</strong></li>
+<li>IPA 非機能要求グレードを下敷きにする前提で書いたが、<strong>社内でその慣行があるかは未確認</strong></li>
+<li>必須度 ◎ 18 件の工数を<strong>見積もっていない</strong>。「7 週で足りるか」は答えられていない</li>
+<li>既存の社内資料（他のブループリント・議事録・企画書）の有無を<strong>確認していない</strong></li>
+</ol>
+<hr>
+<h2 id="h6">関連</h2>
+<ul>
+<li><a href="open-questions.html">未決事項台帳</a></li>
+<li><a href="system-implementation-design.html">システムインプリメント設計</a></li>
+</ul>
+  <p class="updated">生成: 2026-12-07 13:52 — <a href="../../index.html">トップへ戻る</a></p>
+</div>
+</body>
+</html>

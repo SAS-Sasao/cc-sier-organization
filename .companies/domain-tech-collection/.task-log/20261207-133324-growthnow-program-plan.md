@@ -85,3 +85,14 @@ pdftoppm / PIL は未導入かつ sudo が非対話で通らなかったため�
 - erp-product-dev 組織の作成、新規 Subagent 3 本の作成
 - docs/erp/ 配下の HTML 配信実装、トップページへのカード追加
 - ブループリント数値の突き合わせ
+
+## reward
+```yaml
+score: 1.0
+signals:
+    completed: true
+    artifacts_exist: true
+    excessive_edits: false
+    retry_detected: false
+evaluated_at: "2026-12-07T13:34:42"
+```
