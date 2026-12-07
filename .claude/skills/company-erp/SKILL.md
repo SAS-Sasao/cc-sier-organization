@@ -71,6 +71,7 @@ GrowthNow（自社 ERP + AX 化）の要件定義・概要設計を 2027-01-31 �
 | 4 | L1 セルフ構造ゲート | 2 回目も fail |
 | 5 | L2 独立 LLM レビュー | 2 回目も fail |
 | 6 | HTML 生成 + カード保全確認 | 生成失敗 / カード異常 |
+| 6.5 | **視覚確認**（スクリーンショット + 崩れ検査） | 致命 1 件以上 |
 | 7 | PR 作成・auto-merge | — |
 | 8 | task-log 完了 + 報告 | — |
 
@@ -262,6 +263,53 @@ grep -c 'href="\./erp/index\.html" class="card"' docs/index.html   # 1 である
 
 ---
 
+## 7.5 Phase 6.5: 視覚確認
+
+```bash
+bash .claude/hooks/capture-visual.sh docs/erp .visual-check
+```
+
+Playwright（1.62.0 固定）で **6 ページ × 3 表示**を撮影し、
+**レンダリングしないと分からない崩れ**を検査する。
+
+| 出力 | 用途 |
+|---|---|
+| `{slug}__{view}__fold.png` | ファーストビュー。配色・字送り・見出しの確認 |
+| `{slug}__{view}__full.png` | 全面。通し確認 |
+| `{slug}__{view}__table.png` | **一番行数の多い表**。罫線・バッジの細部 |
+| `{slug}__{view}__figN.png` | **各図**。潰れ・はみ出し |
+| `report.json` | 検出結果 |
+
+表示は `desktop-light` / `desktop-dark` / `mobile-light` の 3 種。
+
+### 機械検査する項目（致命）
+
+| 項目 | なぜ機械で見るか |
+|---|---|
+| 図の描画サイズが 0 | エスケープ・viewBox 欠落。**HTML の文字列検査では気づけない** |
+| ページの横スクロール | 表や図のはみ出し |
+| 表が画面外へ出ている | `.table-wrap` が無い |
+| 前景色と背景色が同一 | 片方のテーマで文字が読めない |
+
+### ⚠️ 日本語フォントが無いと検証にならない
+
+**フォント 0 件の環境で撮ると、日本語が全て豆腐（□）になる。**
+ラテン文字だけは出るので「撮れている」と誤認しやすい（実測 2026-12-07）。
+
+スクリプトが起動時に `fc-list :lang=ja` を数え、0 件なら対処手順を出して止める。
+WSL なら `~/.config/fontconfig/fonts.conf` で `/mnt/c/Windows/Fonts` を参照させれば
+sudo なしで解決する。
+
+### 撮っただけで終わらせないこと
+
+**PNG を Read して実際に見ること。** 機械検査が拾うのは「潰れ」「はみ出し」「同色」までで、
+**詰まって見える・強弱が無い・読む順が分からない**といった判断はできない。
+最低でも `__fold` と `__table` と `__figN` を 1 枚ずつ見る。
+
+出力先 `.visual-check/` は `.gitignore` 済み。**スクリーンショットはコミットしない。**
+
+---
+
 ## 8. Phase 7-8: PR と報告
 
 ```bash
@@ -294,6 +342,7 @@ L0: pass（警告 N 件） / L1: pass / L2: {composite}
 
 - @.claude/hooks/review-erp-docs.sh — L0 本体
 - @.claude/hooks/generate-erp-html.sh — HTML 生成
+- @.claude/hooks/capture-visual.sh — 視覚確認（Playwright）
 - @.claude/rules/review-pattern.md — L0/L1/L2 の共通設計
 - @.claude/rules/artifact-placement.md — `docs/erp/` 配置の根拠
 - @.claude/rules/web-content-fetch.md — 原文は curl
