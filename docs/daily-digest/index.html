@@ -112,20 +112,20 @@ strong { font-weight: 600; }
 </div>
 
 <h1>日次ダイジェスト</h1>
-<p class="subtitle">domain-tech-collection ｜ 全234件 ｜ 最終更新: 2026-12-06 03:46</p>
+<p class="subtitle">domain-tech-collection ｜ 全235件 ｜ 最終更新: 2026-12-07 04:01</p>
 
 <div class="summary-grid">
   <div class="summary-card">
     <div class="summary-label">総記事数</div>
-    <div class="summary-value blue">24490</div>
+    <div class="summary-value blue">24595</div>
   </div>
   <div class="summary-card">
     <div class="summary-label">最新日付</div>
-    <div class="summary-value">2026-12-06</div>
+    <div class="summary-value">2026-12-07</div>
   </div>
   <div class="summary-card">
     <div class="summary-label">ダイジェスト数</div>
-    <div class="summary-value green">234</div>
+    <div class="summary-value green">235</div>
   </div>
   <div class="summary-card">
     <div class="summary-label">平均記事数/日</div>
@@ -134,7 +134,8 @@ strong { font-weight: 600; }
 </div>
 
 <div class="tab-bar">
-<button class="tab-btn active" data-date="2026-12-06" onclick="switchTab('2026-12-06')">2026-12-06</button>
+<button class="tab-btn active" data-date="2026-12-07" onclick="switchTab('2026-12-07')">2026-12-07</button>
+<button class="tab-btn" data-date="2026-12-06" onclick="switchTab('2026-12-06')">2026-12-06</button>
 <button class="tab-btn" data-date="2026-12-05" onclick="switchTab('2026-12-05')">2026-12-05</button>
 <button class="tab-btn" data-date="2026-12-04" onclick="switchTab('2026-12-04')">2026-12-04</button>
 <button class="tab-btn" data-date="2026-12-03" onclick="switchTab('2026-12-03')">2026-12-03</button>
@@ -370,7 +371,195 @@ strong { font-weight: 600; }
 <button class="tab-btn" data-date="2026-03-21" onclick="switchTab('2026-03-21')">2026-03-21</button>
 </div>
 
-<div id="digest-2026-12-06" class="digest-panel" style="display:block">
+<div id="digest-2026-12-07" class="digest-panel" style="display:block">
+<div class="digest-meta card"><div class="meta-line"><strong>組織</strong>: ドメイン知識や技術スタック収集PJT (<code>domain-tech-collection</code>)</div><div class="meta-line"><strong>生成方式</strong>: Agent Teams — GitHub Actions（wf-daily-digest）</div><div class="meta-line"><strong>巡回ソース数</strong>: 8件（技術5件+小売3件、全件成功）</div><div class="meta-line"><strong>オペレーター</strong>: github-actions-bot</div>
+<div class="meta-line"><strong>記事数:</strong> 105件</div></div>
+<div class="highlights-card card"><h3>ハイライト</h3><ol><li><strong>DuckDB が Amazon Athena の新エンジンに</strong> — Athena powered by DuckDB がプレビュー公開、Redshift-DuckDB 拡張でローカル SQL にウェアハウス規模のクエリ能力を提供</li><li><strong>セキュリティインシデント同時多発</strong> — 109シネマズ170万件、ダイソー26万件、ベアーズ18万件の情報漏えい、SaaS管理Josysにも不正アクセス。委託先侵入の連鎖被害も顕在化</li><li><strong>ネットスーパーの Amazon 撤退相次ぐ</strong> — ライフ・サンエーが Amazon 上のネットスーパーを終了予定、プラットフォーム依存からの脱却と自社EC基盤強化が加速</li><li><strong>AIコーディングエージェントの信頼性検証が進む</strong> — Claude Code のトークン節約480回実測、AI報告の信頼度検証、大型機能委譲で初回97.6%一致率を達成</li><li><strong>GPT-6 系モデルが Amazon Bedrock に登場</strong> — OpenAI Daybreak Red/Blue が Bedrock で提供開始、AWS AI Factories でオンプレミス実行も可能に</li></ol></div>
+<div class="digest-section"><h2>本日のハイライト</h2><ul>
+<li><strong>DuckDB が Amazon Athena の新エンジンに</strong> — Athena powered by DuckDB がプレビュー公開、Redshift-DuckDB 拡張でローカル SQL にウェアハウス規模のクエリ能力を提供</li>
+<li><strong>セキュリティインシデント同時多発</strong> — 109シネマズ170万件、ダイソー26万件、ベアーズ18万件の情報漏えい、SaaS管理Josysにも不正アクセス。委託先侵入の連鎖被害も顕在化</li>
+<li><strong>ネットスーパーの Amazon 撤退相次ぐ</strong> — ライフ・サンエーが Amazon 上のネットスーパーを終了予定、プラットフォーム依存からの脱却と自社EC基盤強化が加速</li>
+<li><strong>AIコーディングエージェントの信頼性検証が進む</strong> — Claude Code のトークン節約480回実測、AI報告の信頼度検証、大型機能委譲で初回97.6%一致率を達成</li>
+<li><strong>GPT-6 系モデルが Amazon Bedrock に登場</strong> — OpenAI Daybreak Red/Blue が Bedrock で提供開始、AWS AI Factories でオンプレミス実行も可能に</li>
+<li><strong>耐量子暗号への移行前倒し</strong> — AI企業の暗号解析進展開示を受け、決済大手Stripeが年内PQC実装を予告</li>
+</ul>
+<hr></div><div class="digest-section"><h2>A. 技術スタック</h2><h3>A1. AI駆動開発・エージェント</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>記事</th><th>ソース</th><th>要約</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="https://tech.findy.co.jp/entry/2026/12/07/070000" target="_blank" rel="noopener">480回計測して分かった、Claude Codeのトークン節約</a></td><td>はてブ</td><td>Claude Codeのトークン節約手法をA/B計測し、10%以上削減できた手法は限定的だったという実測レポート。</td></tr>
+<tr><td>2</td><td><a href="https://zenn.dev/yummydum/articles/5f8e8dc8a4bc41" target="_blank" rel="noopener">コーディングエージェントのハーネスは自作せよ（このように）</a></td><td>Zenn</td><td>コーディングエージェントの制御ハーネスを自作する具体的手法と設計思想を解説。</td></tr>
+<tr><td>3</td><td><a href="https://qiita.com/BaspisKawaE/items/933b883e4585ebd59299" target="_blank" rel="noopener">あなたのAIはまだ、「ものの調べ方」を知らない。──調査スキル「imozuru」を作ってバズった話</a></td><td>はてブ</td><td>Claude Code向け調査スキル「imozuru」の設計思想と限界を解説した記事が641ブックマークを獲得。</td></tr>
+<tr><td>4</td><td><a href="https://tech.speee.jp/entry/solve-once-never-again" target="_blank" rel="noopener">業務理解をSkill化し、二度と考えなくてよい状態へ。開発投資に充てる割合を50%増やした話</a></td><td>はてブ</td><td>業務知識を再利用可能なSkillに変換し、開発投資比率を50%向上させたSpeeeの実践報告。</td></tr>
+<tr><td>5</td><td><a href="https://dev.classmethod.jp/articles/claude-code-sandbox-aws-vault-mfa/" target="_blank" rel="noopener">Claude Codeのサンドボックスの中でaws-vaultのMFA付きスイッチロールを使ってみた</a></td><td>DevelopersIO</td><td>Claude Codeサンドボックス内でaws-vaultのMFA付きスイッチロールを実行する方法を検証。</td></tr>
+<tr><td>6</td><td><a href="https://blog.kuniwak.com/entry/tdd-expt" target="_blank" rel="noopener">TDDを指示すると設計は良くなる説は本当か？Claude Codeで実験してみた</a></td><td>はてブ</td><td>Claude CodeにTDDを指示した場合とそうでない場合で設計品質に差が出るか実験した結果報告。</td></tr>
+<tr><td>7</td><td><a href="https://zenn.dev/hukusuke/articles/8ad9b1a07c64a9" target="_blank" rel="noopener">AIエージェントに大型機能を任せて、初回実装でチェックリスト一致率97.6%を出した開発プロセス</a></td><td>Zenn</td><td>AIエージェントに大型機能実装を委譲し、初回で97.6%のチェックリスト一致率を達成した開発プロセスの詳細。</td></tr>
+<tr><td>8</td><td><a href="https://forest.watch.impress.co.jp/docs/news/2162295.html" target="_blank" rel="noopener">Microsoft、AIがアプリを作ってくれる「Copilot Code」（プレビュー）をWindows Insiderへ提供開始</a></td><td>はてブ</td><td>自然言語の説明からアプリを構築するMicrosoft Copilot Codeのプレビューが提供開始。</td></tr>
+<tr><td>9</td><td><a href="https://levelset.space/posts/claude-duet-sessions/" target="_blank" rel="noopener">Claude Duetからできることがややこしい</a></td><td>はてブ</td><td>Claude Duetのチャネルやセッション機能の仕様と可能な操作を整理・解説した記事。</td></tr>
+<tr><td>10</td><td><a href="https://tech-blog.tabelog.com/entry/advent-calendar-20261207" target="_blank" rel="noopener">ソフトウェアファクトリーでAIが「問題なし」と報告した動作確認を、どこまで信用できるか</a></td><td>はてブ</td><td>Reactマイグレーション時にAIが「問題なし」と報告した検証結果をどこまで信用すべきか、食べログでの実践から考察。</td></tr>
+<tr><td>11</td><td><a href="https://zenn.dev/mediba/articles/8ac621d40b67da" target="_blank" rel="noopener">仕様書を、AIが読める形にした：取得・整形・振り分けの設計</a></td><td>Zenn</td><td>社内仕様書をMarkdown化してAIエージェントが検索・参照できるパイプラインの設計を解説。</td></tr>
+<tr><td>12</td><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/" target="_blank" rel="noopener">Claude Managed Agents for Amazon Bedrock is now available in preview</a></td><td>AWS</td><td>Claude Managed AgentsがAmazon Bedrock上でプレビュー提供を開始。</td></tr>
+<tr><td>13</td><td><a href="https://zenn.dev/ryusa/articles/8a7c677525092b" target="_blank" rel="noopener">Skill / MCPと計測でたわむれる</a></td><td>Zenn</td><td>Claude CodeのSkillとMCPの実行挙動を計測・分析し、効率的な使い方を探った実験記事。</td></tr>
+<tr><td>14</td><td><a href="https://dev.classmethod.jp/articles/20261205-cc-updates-v2-1-337/" target="_blank" rel="noopener">Claude Code v2.1.337の主要アップデート — /plugin installのGitアドレス対応とclaude -pの終了コード変更</a></td><td>DevelopersIO</td><td>Claude Code v2.1.337の主要変更点として、プラグインのGitアドレスインストール対応と終了コード仕様変更を解説。</td></tr>
+<tr><td>15</td><td><a href="https://dev.classmethod.jp/articles/kiro-crew-shredkirocrew/" target="_blank" rel="noopener">【アップデート】Kiro Crewをチームで共有して利用できる「Shared Kiro Crew」を使ってみた</a></td><td>DevelopersIO</td><td>チーム間でKiro Crewを共有利用できる新機能「Shared Kiro Crew」の検証レポート。</td></tr>
+</tbody></table></div>
+<h3>A2. AI・ML・LLM</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>記事</th><th>ソース</th><th>要約</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="https://zenn.dev/u_hyszk/articles/7246500ac3064f" target="_blank" rel="noopener">LLMアプリケーション評価のアンチパターン7選</a></td><td>Zenn</td><td>LLMアプリの評価で陥りがちな7つのアンチパターンを具体例とともに解説。</td></tr>
+<tr><td>2</td><td><a href="https://zenn.dev/akagawas/articles/574b7fd4c42313" target="_blank" rel="noopener">ミドルレンジGPUで動くローカルLLMは、1年でどこまで賢くなったか</a></td><td>Zenn</td><td>ミドルレンジGPUで動作するローカルLLMの1年間の性能向上を実測ベンチマークで比較。</td></tr>
+<tr><td>3</td><td><a href="https://dev.classmethod.jp/articles/amazon-bedrock-glm-5-4/" target="_blank" rel="noopener">Amazon BedrockでZ.aiのGLM 5.4がリリースされました</a></td><td>DevelopersIO</td><td>Z.aiの大規模言語モデルGLM 5.4がAmazon Bedrockで一般提供開始。</td></tr>
+<tr><td>4</td><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-6-cyber-blue-6-sol-luna-on-amazon-bedrock/" target="_blank" rel="noopener">Daybreak Red: GPT-6 Cyber and Daybreak Blue: GPT-6 Sol & GPT-6 Luna from OpenAI are now available on Amazon Bedrock</a></td><td>AWS</td><td>OpenAIのGPT-6系モデル（Daybreak Red/Blue）がAmazon Bedrockで提供開始。</td></tr>
+<tr><td>5</td><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/" target="_blank" rel="noopener">AWS AI Factories now bring Anthropic and OpenAI models to customers' own data centers</a></td><td>AWS</td><td>AWS AI FactoriesによりAnthropic・OpenAIのモデルを顧客のオンプレミスデータセンターで実行可能に。</td></tr>
+<tr><td>6</td><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ergo-open-weight-foundation-model-amazon-bedrock/" target="_blank" rel="noopener">Amazon Ergo open weight foundation model is now available on Amazon Bedrock</a></td><td>AWS</td><td>Amazon独自のオープンウェイト基盤モデルErgoがBedrockで一般提供開始。</td></tr>
+<tr><td>7</td><td><a href="https://zenn.dev/yotarowatanabe/articles/0e5de22811c1a3" target="_blank" rel="noopener">発表当日の朝30分で丸ごと作り直せる ― AIネイティブなスライド・動画資料づくり</a></td><td>Zenn</td><td>AIを活用して発表当日の朝30分でスライドと動画資料を全面作り直す手法の実践記録。</td></tr>
+<tr><td>8</td><td><a href="https://qiita.com/h53/items/84f3449a74ca8d3eb7ae" target="_blank" rel="noopener">祖母の短歌をAIで画像から文字起こしするシステムを作り、無料かつ1週間で2,700首をデジタルデータ化した話</a></td><td>Qiita</td><td>AI OCRで祖母の手書き短歌2,700首を無料で1週間でデジタル化したシステム構築記。</td></tr>
+<tr><td>9</td><td><a href="https://dev.classmethod.jp/articles/reinvent2026-report-aim409/" target="_blank" rel="noopener">【レポート】生成AIのコスト削減を品質と一緒に測るセッションに参加しました #AWSreInvent #AIM409</a></td><td>DevelopersIO</td><td>re:Inventセッションのレポートで、ルールベース処理への切り出しで約69%コスト削減しつつ精度も向上した知見を共有。</td></tr>
+<tr><td>10</td><td><a href="https://pc.watch.impress.co.jp/docs/column/ubiq/2162222.html" target="_blank" rel="noopener">AWSのGPUキラー新製品「Trainium3SR」と「Trainium4」の正体</a></td><td>はてブ</td><td>AWS独自AIチップTrainium3SRとTrainium4のアーキテクチャと性能ポジショニングを分析。</td></tr>
+<tr><td>11</td><td><a href="https://dev.classmethod.jp/articles/agentcore-memory-record-register-retrieve/" target="_blank" rel="noopener">AgentCore Memoryの長期記憶にレコードを登録・取得する方法を整理する</a></td><td>DevelopersIO</td><td>Amazon Bedrock AgentCore Memoryの長期記憶へのレコード登録・取得方法を体系的に整理。</td></tr>
+<tr><td>12</td><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/" target="_blank" rel="noopener">Amazon Bedrock Gateway and smart routing are now available in gated preview</a></td><td>AWS</td><td>複数モデル間のスマートルーティングを提供するBedrock Gatewayがゲート付きプレビューで提供開始。</td></tr>
+</tbody></table></div>
+<h3>A3. クラウド・インフラ</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>記事</th><th>ソース</th><th>要約</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/" target="_blank" rel="noopener">AWS Context is now generally available</a></td><td>AWS</td><td>AWSリソースの横断検索・質問応答サービスAWS Contextが一般提供開始。</td></tr>
+<tr><td>2</td><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/interconnect-last-mile-ga-megaport/" target="_blank" rel="noopener">AWS Interconnect — last mile is now generally available with Megaport</a></td><td>AWS</td><td>AWS Interconnectのラストマイル接続としてMegaportがGAに。</td></tr>
+<tr><td>3</td><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/high-frequency-graviton5-ec2-x9gdz/" target="_blank" rel="noopener">High-Frequency Graviton5-based Amazon EC2 X9gdz instances</a></td><td>AWS</td><td>Graviton5ベースの高周波数EC2 X9gdzインスタンスが発表。</td></tr>
+<tr><td>4</td><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/" target="_blank" rel="noopener">Amazon EC2 P7-VeraRubin UltraServers and P7-Rubin instances are now generally available</a></td><td>AWS</td><td>次世代GPUインスタンスP7-VeraRubin UltraServersとP7-RubinがGA。</td></tr>
+<tr><td>5</td><td><a href="https://dev.classmethod.jp/articles/reinvent2026-report-svs402-serverless-web-app-workshop/" target="_blank" rel="noopener">【レポート】Lambda Web FunctionsとAmplify Gen 3でサーバーレスなWebアプリを作るワークショップに参加してきました #AWSreInvent</a></td><td>DevelopersIO</td><td>re:InventワークショップでLambda Web FunctionsとAmplify Gen 3によるサーバーレスWebアプリ構築を体験。</td></tr>
+<tr><td>6</td><td><a href="https://dev.classmethod.jp/articles/ebs-multi-az-root-volume-failover/" target="_blank" rel="noopener">Amazon EBSのmulti-AZボリュームのフェイルオーバーをStep FunctionsとLambdaで組んでみた</a></td><td>DevelopersIO</td><td>EBSのマルチAZボリュームフェイルオーバーをStep FunctionsとLambdaで自動化する構成を検証。</td></tr>
+<tr><td>7</td><td><a href="https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html" target="_blank" rel="noopener">Next.js 16.5でGo言語によるWebアプリケーション開発が可能に</a></td><td>はてブ</td><td>Next.js 16.5がGo言語によるWebアプリ開発と高速Turbopackビルドに対応。</td></tr>
+<tr><td>8</td><td><a href="https://dev.classmethod.jp/articles/aws-context-glue-tables/" target="_blank" rel="noopener">AWS ContextにGlueテーブルをつないでマネコンのチャットで質問してみた</a></td><td>DevelopersIO</td><td>AWS ContextにGlueテーブルを接続し、マネジメントコンソールのチャットからデータカタログに質問する方法を検証。</td></tr>
+<tr><td>9</td><td><a href="https://nealle-dev.hatenablog.com/entry/2026/12/07/093000" target="_blank" rel="noopener">たい焼きで理解するAmazon ECS</a></td><td>はてブ</td><td>たい焼き製造のアナロジーでAmazon ECSのクラスタ・タスク・サービスの概念をわかりやすく解説。</td></tr>
+<tr><td>10</td><td><a href="https://engineers.ntt.com/entry/202612-advent-day5-clab-on-raspi/entry" target="_blank" rel="noopener">Raspberry Piの上でマルチベンダーな検証ネットワークを作る</a></td><td>はてブ</td><td>Raspberry Pi 5一台でマルチベンダーのネットワーク検証環境を構築する手法の紹介。</td></tr>
+<tr><td>11</td><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/" target="_blank" rel="noopener">AWS Ops Agent adds expertise for networking, AI, FinOps, and architecture</a></td><td>AWS</td><td>AWS Ops Agentがネットワーク・AI・FinOps・アーキテクチャの専門領域を追加。</td></tr>
+<tr><td>12</td><td><a href="https://www.publickey1.jp/blog/26/rexmacwindows.html" target="_blank" rel="noopener">ミッチェル・ハシモト氏が開発を主導するターミナルマルチプレクサ「Rex」Mac版が正式リリース</a></td><td>はてブ</td><td>HashiCorp創業者が開発する次世代ターミナルマルチプレクサRexのMac版が正式リリース。</td></tr>
+</tbody></table></div>
+<h3>A4. データ基盤・DWH</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>記事</th><th>ソース</th><th>要約</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb" target="_blank" rel="noopener">Amazon Athena powered by DuckDB, now available in preview</a></td><td>AWS</td><td>Amazon AthenaがDuckDBをエンジンとして採用し、プレビュー提供を開始。</td></tr>
+<tr><td>2</td><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-redshift-duckdb-extension/" target="_blank" rel="noopener">Amazon Redshift extension for DuckDB brings warehouse scale to local SQL</a></td><td>AWS</td><td>DuckDB用Redshift拡張により、ローカルSQLにウェアハウス規模のクエリ能力を提供。</td></tr>
+<tr><td>3</td><td><a href="https://dev.classmethod.jp/articles/dbt-v2-check-project-conventions/" target="_blank" rel="noopener">dbt v2のdbt checkでプロジェクトの規約を検査してみた</a></td><td>DevelopersIO</td><td>dbt v2の新コマンド<code>dbt check</code>によるプロジェクト規約検査機能の動作検証。</td></tr>
+<tr><td>4</td><td><a href="https://dev.classmethod.jp/articles/reinvent2026-ant353-duckdb-scales/" target="_blank" rel="noopener">【レポート】DuckDBをAthenaで分散実行するDuckDB Scalesの仕組みと、AWSの各サービスとの連携</a></td><td>DevelopersIO</td><td>re:InventセッションでDuckDBをAthena上で分散実行するDuckDB Scalesの仕組みとAWSサービス連携を聴講。</td></tr>
+<tr><td>5</td><td><a href="https://qiita.com/ryu-ki/items/97f03634e128345a23c2" target="_blank" rel="noopener">【DuckDB】推しが全国区になったので、私のユースケースを元に布教したい</a></td><td>Qiita</td><td>DuckDBの個人的なユースケースを通じて、実践的な活用パターンを紹介。</td></tr>
+<tr><td>6</td><td><a href="https://dev.classmethod.jp/articles/dbt-v2-closed-network-telemetry-privatelink/" target="_blank" rel="noopener">dbt v2実行時の外部通信を確認してみた</a></td><td>DevelopersIO</td><td>dbt v2実行時に発生する外部通信先を調査し、閉域ネットワーク環境での対応方針を整理。</td></tr>
+<tr><td>7</td><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/" target="_blank" rel="noopener">Announcing database branching for Amazon Aurora PostgreSQL（Preview）</a></td><td>AWS</td><td>Aurora PostgreSQLにデータベースブランチ機能がプレビューとして登場、開発・テスト環境の分離が容易に。</td></tr>
+<tr><td>8</td><td><a href="https://dev.classmethod.jp/articles/powerbi-1gb/" target="_blank" rel="noopener">Power BIの「1GBの壁」は怖くない？VertiPaq圧縮の仕組みと10万行検証で見えたデータ設計の鉄則</a></td><td>DevelopersIO</td><td>Power BIの1GB制限に対し、VertiPaq圧縮の仕組みを10万行で検証してデータ設計の鉄則を導出。</td></tr>
+<tr><td>9</td><td><a href="https://zenn.dev/portero16/articles/22a98ea5311bed" target="_blank" rel="noopener">各社ontologyプロダクトの思想を比較する</a></td><td>Zenn</td><td>各社のオントロジー製品（ナレッジグラフ基盤）の設計思想と特徴を比較分析。</td></tr>
+<tr><td>10</td><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-s3-tables-preview/" target="_blank" rel="noopener">Aurora PostgreSQL now supports integration with Amazon S3 Tables（Preview）</a></td><td>AWS</td><td>Aurora PostgreSQLがAmazon S3 Tablesとの統合をプレビューでサポート開始。</td></tr>
+</tbody></table></div>
+<h3>A5. 開発プラクティス・設計</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>記事</th><th>ソース</th><th>要約</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="https://qiita.com/shahin0809/items/5a80b542d256cc2f0bae" target="_blank" rel="noopener">【期限あり】年末年始までに確認したいGitHubの変更12件：pull_request_target・code review課金・モデルルール廃止ほか</a></td><td>Qiita</td><td>年末までに確認すべきGitHubの12個の重要変更をpull_request_targetや課金体系変更を含めて解説。</td></tr>
+<tr><td>2</td><td><a href="https://zenn.dev/polysoft/articles/7ae6a5f8386fcc" target="_blank" rel="noopener">GoのドメインモデルをRustに変換してLeanで形式検証してみました</a></td><td>Zenn</td><td>GoのドメインモデルをRustに変換し、定理証明器Leanで形式検証する実験的アプローチの紹介。</td></tr>
+<tr><td>3</td><td><a href="https://zenn.dev/imaimai17468/articles/c786a7991bc272" target="_blank" rel="noopener">Functional Vertical Slice Architectureというフロントエンドアーキテクチャのすすめ</a></td><td>Zenn</td><td>フロントエンド向けのFunctional Vertical Slice Architectureパターンの提案と実践方法。</td></tr>
+<tr><td>4</td><td><a href="https://zenn.dev/hacobell_dev/articles/frontend-replace-ai-test-design" target="_blank" rel="noopener">フロントエンドリプレイスのつまずきから考える、AI時代のテスト設計</a></td><td>Zenn</td><td>フロントエンドリプレイス時に仕様駆動のAIテスト設計がバグを見逃した事例から、AI時代のテスト設計を考察。</td></tr>
+<tr><td>5</td><td><a href="https://tech.speee.jp/entry/change-business-premise-before-building" target="_blank" rel="noopener">言われた解決方法を作る前に、業務の前提を変える提案をする</a></td><td>はてブ</td><td>依頼された技術的解決策を実装する前に、業務の前提条件自体を変える提案をする開発姿勢の重要性を解説。</td></tr>
+<tr><td>6</td><td><a href="https://tech-blog.tabelog.com/entry/advent-calendar-20261205" target="_blank" rel="noopener">宣言的だったつもりのAPIが、外部連携でいつのまにか命令的になっていた話</a></td><td>はてブ</td><td>宣言的に設計したAPIが外部サービス連携を経て命令的になっていた事例と対処を食べログの実装から報告。</td></tr>
+<tr><td>7</td><td><a href="https://qiita.com/arrra/items/7427185a60e23b3e7ea6" target="_blank" rel="noopener">仕様駆動開発の抜け穴だったデザインを、「デザインハーネス」で埋める</a></td><td>Qiita</td><td>仕様駆動開発でデザインが抜け穴になりがちな問題を「デザインハーネス」という仕組みで補完する手法。</td></tr>
+<tr><td>8</td><td><a href="https://zenn.dev/karamage/articles/9448158b5e898f" target="_blank" rel="noopener">PRレビューのダブルミートプロキシ問題</a></td><td>Zenn</td><td>PRレビューにおいてAIレビューと人間レビューが二重に走る「ダブルミートプロキシ」問題の構造と対処を整理。</td></tr>
+<tr><td>9</td><td><a href="https://forest.watch.impress.co.jp/docs/serial/yajiuma/2162300.html" target="_blank" rel="noopener">「Active Directory」の仕組みを解説する日本語技術書が「GitHub」で無償公開</a></td><td>はてブ</td><td>Windows Server 2025対応のActive Directory解説書がGitHubで無料公開。</td></tr>
+<tr><td>10</td><td><a href="https://tech.andpad.co.jp/entry/2026/12/07/100000" target="_blank" rel="noopener">Aurora MySQLで発生したER_NEED_REPREPAREの原因調査とその対処</a></td><td>はてブ</td><td>Aurora MySQLでtable_definition_cache設定に起因するER_NEED_REPREPAREエラーの原因究明と対処法。</td></tr>
+<tr><td>11</td><td><a href="https://dev.classmethod.jp/articles/finding-gaps-and-conflicts-in-insurance-rules-with-smt/" target="_blank" rel="noopener">約款の抜けと矛盾をSMTソルバーZ3に探させてみた</a></td><td>DevelopersIO</td><td>保険約款のルール整合性をSMTソルバーZ3に検証させ、抜けと矛盾を機械的に検出する試み。</td></tr>
+</tbody></table></div>
+<h3>A6. セキュリティ</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>記事</th><th>ソース</th><th>要約</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="https://piyolog.hatenadiary.jp/entry/2026/12/06/182337" target="_blank" rel="noopener">AI企業が開示した暗号解析進展と耐量子暗号への移行前倒しについてまとめてみた</a></td><td>はてブ</td><td>OpenAIとAnthropicが暗号の弱点を発見した開示を受け、耐量子暗号移行の前倒し動向を整理。</td></tr>
+<tr><td>2</td><td><a href="https://www.itmedia.co.jp/news/article/2612/07/2000003751/" target="_blank" rel="noopener">SaaS統合管理「ジョーシス」に不正アクセス　利用企業のアクセスキー窃取のおそれ　発覚まで2日半</a></td><td>はてブ</td><td>SaaS統合管理サービスJosysに不正アクセスがあり、利用企業のアクセスキーが窃取された恐れ。</td></tr>
+<tr><td>3</td><td><a href="https://www.itmedia.co.jp/news/article/2612/07/2000003753/" target="_blank" rel="noopener">109シネマズ、パスワード含む会員情報約170万件漏えいか　8、9日も全劇場休館</a></td><td>はてブ</td><td>109シネマズからパスワードを含む約170万件の会員情報が漏えいした可能性があり、全劇場を休館対応。</td></tr>
+<tr><td>4</td><td><a href="https://www.itmedia.co.jp/news/article/2612/07/2000003752/" target="_blank" rel="noopener">ダイソー、26万件超の顧客情報漏えい　別注申込データ約6年分　システムの管理者権限を不正取得される</a></td><td>はてブ</td><td>ダイソーの別注申込システムの管理者権限が不正取得され、約6年分26万件超の顧客情報が漏えい。</td></tr>
+<tr><td>5</td><td><a href="https://zenn.dev/nttdata_tech/articles/4df5c4e7577f64" target="_blank" rel="noopener">「パッチが出てから守る」では遅い。フロンティアAI時代のセキュリティ設計を考える</a></td><td>Zenn</td><td>AIが攻撃を加速させる時代に「パッチ後の防御」では遅く、レジリエンス前提のセキュリティ設計が必要と主張。</td></tr>
+<tr><td>6</td><td><a href="https://qiita.com/songchong/items/266ec70bc8f698aeaab9" target="_blank" rel="noopener">委託先1社への侵入が「1.8億件の漏えい」に見える仕組み — KARTEの影響を81件の発表から調べた</a></td><td>Qiita</td><td>委託先1社への侵入がサプライチェーン全体で1.8億件の漏えいに増幅される構造を81件の事例から分析。</td></tr>
+<tr><td>7</td><td><a href="https://qiita.com/OedoSheeran/items/a1de3ee9ed1821d26ca3" target="_blank" rel="noopener">手動診断でしか見つからない脆弱性の話</a></td><td>Qiita</td><td>自動スキャナでは検出できず手動診断でのみ発見される脆弱性パターンを分類して解説。</td></tr>
+<tr><td>8</td><td><a href="https://dev.classmethod.jp/articles/acm-chrome-p256-ca-chain/" target="_blank" rel="noopener">ChromeのP-256 CAサポート廃止予告（2027年3月）を受けて、ACMで発行した証明書チェーンを確認してみた</a></td><td>DevelopersIO</td><td>Chromeが2027年3月にP-256 CAサポートを廃止する予告を受け、AWS ACM証明書チェーンへの影響を検証。</td></tr>
+<tr><td>9</td><td><a href="https://qiita.com/songchong/items/b535cffe00b67e9cf65f" target="_blank" rel="noopener">ブラウザのデータ保存、どれが安全なのか？IndexedDBなど7種の保存先を「XSS耐性・容量・暗号化・リスク」で比較してみた</a></td><td>Qiita</td><td>ブラウザの7種類のストレージをXSS耐性・容量・暗号化・リスクの4軸で比較評価。</td></tr>
+<tr><td>10</td><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/" target="_blank" rel="noopener">AWS Continuum for penetration testing: continuous penetration testing and threat modeling now generally available</a></td><td>AWS</td><td>継続的ペネトレーションテストとスレットモデリングを提供するAWS ContinuumがGA。</td></tr>
+<tr><td>11</td><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/" target="_blank" rel="noopener">Introducing AWS Continuum for software supply chain（Preview）</a></td><td>AWS</td><td>ソフトウェアサプライチェーンセキュリティ向けのAWS Continuumがプレビュー提供開始。</td></tr>
+<tr><td>12</td><td><a href="https://www.itmedia.co.jp/news/article/2612/07/2000003761/" target="_blank" rel="noopener">家事代行のベアーズ、基幹システムに不正アクセス　18万人超の個人情報漏えい　口座や鍵管理情報も</a></td><td>はてブ</td><td>家事代行のベアーズで基幹システムに不正アクセスがあり、口座・鍵管理情報含む18万人超の個人情報が漏えい。</td></tr>
+</tbody></table></div>
+<hr></div><div class="digest-section"><h2>B. 小売ドメイン</h2><h3>B1. 業態変革・新店</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>記事</th><th>ソース</th><th>要約</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="https://www.ryutsuu.biz/store/s120745.html" target="_blank" rel="noopener">トモズ／東京・中野駅に「AP by AMERICAN PHARMACY中野西改札内店」オープン</a></td><td>流通ニュース</td><td>東京都中野駅西改札内にドラッグストア新業態の新店舗が開業した。</td></tr>
+<tr><td>2</td><td><a href="https://www.ryutsuu.biz/store/s120772.html" target="_blank" rel="noopener">Zoff／「パークプレイス大分店」12月11日オープン、新仕様のキッズスペース導入</a></td><td>流通ニュース</td><td>大分市の商業施設に12月11日オープン予定で、新仕様のキッズスペースを導入する。</td></tr>
+<tr><td>3</td><td><a href="https://www.ryutsuu.biz/store/s120773.html" target="_blank" rel="noopener">タワーレコード／福岡市中央区「ラシック福岡天神店」27年4月オープン</a></td><td>流通ニュース</td><td>タワーレコードが福岡市天神エリアに2027年4月の出店を発表した。</td></tr>
+<tr><td>4</td><td><a href="https://diamond-rm.net/store/newstorereport/564599/" target="_blank" rel="noopener">バローが初めて「2階」に出店 「豊中島江店」の売場づくりを詳しく解説</a></td><td>DCS</td><td>バローが初の2階フロア出店に挑み、売場づくりの工夫を詳細に解説している。</td></tr>
+<tr><td>5</td><td><a href="https://diamond-rm.net/store/storevisit/564615/" target="_blank" rel="noopener">【一店入魂】スーパー三和ららぽーと豊洲店　商圏の"実需"を確実にとらえた必見の新店</a></td><td>DCS</td><td>スーパー三和がららぽーと豊洲に出店し、商圏の実需を的確に捉えた売場構成が注目される。</td></tr>
+<tr><td>6</td><td><a href="https://diamond-rm.net/flash_news/566273/" target="_blank" rel="noopener">イオン九州、長崎県時津町で「マックスバリュ時津浜田店」12月10日オープン</a></td><td>DCS</td><td>イオン九州が長崎県時津町に新店舗を12月10日に開業する。</td></tr>
+<tr><td>7</td><td><a href="https://diamond-rm.net/flash_news/566272/" target="_blank" rel="noopener">ハンズ、東京都のアトレ中野に「ハンズ アトレ中野店」12月9日オープン</a></td><td>DCS</td><td>ハンズが東京都中野区のアトレ中野に12月9日新店を開業する。</td></tr>
+<tr><td>8</td><td><a href="https://diamond-rm.net/flash_news/566278/" target="_blank" rel="noopener">サミット、東京都世田谷区に「祖師ヶ谷大蔵駅北口店」を12月9日オープン</a></td><td>DCS</td><td>サミットが世田谷区の祖師ヶ谷大蔵駅北口に12月9日新店を開業する。</td></tr>
+<tr><td>9</td><td><a href="https://diamond-rm.net/store/566071/" target="_blank" rel="noopener">クスリのアオキ、食品スーパー2店舗を転換【週刊ドラッグ＆ホームセンターニュース】</a></td><td>DCS</td><td>クスリのアオキが食品スーパー2店舗をドラッグストア業態へ転換した。</td></tr>
+</tbody></table></div>
+<h3>B2. 経営・人事戦略</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>記事</th><th>ソース</th><th>要約</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="https://diamond-rm.net/management/businessplan/564324/" target="_blank" rel="noopener">ツルハ・ウエルシア連合の店舗戦略！食品スーパーと正面から戦わない「ドラッグ＆フード」</a></td><td>DCS</td><td>ツルハ・ウエルシア連合が食品スーパーと直接競合しない「ドラッグ＆フード」路線での店舗展開方針を解説。</td></tr>
+<tr><td>2</td><td><a href="https://diamond-rm.net/management/566256/" target="_blank" rel="noopener">従来の成長モデルは限界に！カインズが挑むサプライチェーンの大改革</a></td><td>DCS</td><td>カインズが従来の成長モデルの限界を認識し、サプライチェーン全体の抜本的改革に取り組んでいる。</td></tr>
+<tr><td>3</td><td><a href="https://diamond-rm.net/flash_news/566265/" target="_blank" rel="noopener">U.S.M.H、フードドライブ実施店舗を373店舗に拡大</a></td><td>DCS</td><td>ユナイテッド・スーパーマーケット・ホールディングスがフードドライブ実施店舗を373店舗に拡大した。</td></tr>
+</tbody></table></div>
+<h3>B3. PB・商品戦略</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>記事</th><th>ソース</th><th>要約</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="https://www.ryutsuu.biz/commodity/s120741.html" target="_blank" rel="noopener">ドンキ／外食企業・飲食店に食品のコラボ開発を呼びかけ、最大730店での販売を想定</a></td><td>流通ニュース</td><td>ドン・キホーテが外食・飲食店との食品コラボ開発を募集し、最大730店舗での販売を見込む。</td></tr>
+<tr><td>2</td><td><a href="https://diamond-rm.net/store/566083/" target="_blank" rel="noopener">イオンとウエルシアが仕掛ける！フランス発の美容ブランド「イヴ・ロシェ」の新戦略</a></td><td>DCS</td><td>イオンとウエルシアがフランス発美容ブランド「イヴ・ロシェ」を活用した新たな商品戦略を展開している。</td></tr>
+<tr><td>3</td><td><a href="https://diamond-rm.net/flash_news/566332/" target="_blank" rel="noopener">スーパー、弁当・総菜を強化＝消費減税、外食と税率差拡大</a></td><td>DCS</td><td>食品と外食の消費税率差の拡大を受け、スーパー各社が弁当・総菜カテゴリーを強化している。</td></tr>
+<tr><td>4</td><td><a href="https://diamond-rm.net/sales-promotion/item-trend/566185/" target="_blank" rel="noopener">あの「ポッポ」の冷食もランクイン！イトーヨーカドー・ヨークの総菜・日配売上ランキング</a></td><td>DCS</td><td>イトーヨーカドー・ヨークの総菜・日配カテゴリ売上ランキングでポッポの冷凍食品が上位に入った。</td></tr>
+</tbody></table></div>
+<h3>B4. EC・デジタル</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>記事</th><th>ソース</th><th>要約</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="https://diamond-rm.net/flash_news/566285/" target="_blank" rel="noopener">サンエー、Amazon上のネットスーパーを2027年2月24日に終了</a></td><td>DCS</td><td>沖縄のサンエーがAmazon上のネットスーパー事業を2027年2月24日に終了する。</td></tr>
+<tr><td>2</td><td><a href="https://diamond-rm.net/technology/566117/" target="_blank" rel="noopener">ライフ、Amazon上のネットスーパーを27年3月までに終了【週刊リテールテック】</a></td><td>DCS</td><td>ライフがAmazon上のネットスーパーを2027年3月までに終了すると発表した。</td></tr>
+<tr><td>3</td><td><a href="https://netshop.impress.co.jp/n/2026/12/07/17087" target="_blank" rel="noopener">中古バッグの購入に「抵抗ある」は56.8%。そのうち約3割が「レンタルなら使いたい」</a></td><td>ネッ担</td><td>中古品購入に抵抗感を持つ消費者が56.8%を占める一方、約3割がレンタルなら利用意向ありとの調査結果。</td></tr>
+<tr><td>4</td><td><a href="https://netshop.impress.co.jp/n/2026/12/07/17144" target="_blank" rel="noopener">クラシルが神田明神で12月17・18日にレシチャレ「レシート納め祭」を開催</a></td><td>ネッ担</td><td>クラシルが年末イベント「レシート納め祭」を神田明神で12月17・18日に開催する。</td></tr>
+<tr><td>5</td><td><a href="https://netshop.impress.co.jp/n/2026/12/07/17147" target="_blank" rel="noopener">「eBay」の日本セラー出品アイテムの販売動向、ポケモン関連グッズが好調＋広がるトレーディングカードのコレクション需要（7-9月期）</a></td><td>ネッ担</td><td>eBay日本セラーの7-9月期販売動向でポケモン関連グッズとトレカのコレクション需要が拡大している。</td></tr>
+</tbody></table></div>
+<h3>B5. 決算・統計</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>記事</th><th>ソース</th><th>要約</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="https://www.ryutsuu.biz/sales/s120711.html" target="_blank" rel="noopener">大手百貨店／11月売上高J.フロント3.9%減・高島屋3.3%減、免税制度変更響く</a></td><td>流通ニュース</td><td>11月の大手百貨店売上高はJ.フロント3.9%減・高島屋3.3%減と低調で、免税制度変更が影響した。</td></tr>
+<tr><td>2</td><td><a href="https://www.ryutsuu.biz/sales/s120744.html" target="_blank" rel="noopener">マクドナルド／11月の既存店売上高7.8%増、客数は4.8%増</a></td><td>流通ニュース</td><td>マクドナルドの11月既存店売上高は前年同月比7.8%増、客数4.8%増と好調だった。</td></tr>
+<tr><td>3</td><td><a href="https://www.ryutsuu.biz/sales/s120743.html" target="_blank" rel="noopener">Joshin／11月のグループ売上高2.0%減、パソコンが21.2%減に</a></td><td>流通ニュース</td><td>上新電機の11月グループ売上高は2.0%減で、パソコンカテゴリが21.2%減と大きく落ち込んだ。</td></tr>
+<tr><td>4</td><td><a href="https://www.ryutsuu.biz/sales/s120742.html" target="_blank" rel="noopener">ケーズデンキ／11月のグループ売上高7.2%増、エアコンが30.8%増に</a></td><td>流通ニュース</td><td>ケーズデンキの11月グループ売上高は7.2%増で、エアコンが30.8%増と牽引した。</td></tr>
+<tr><td>5</td><td><a href="https://www.ryutsuu.biz/sales/s120771.html" target="_blank" rel="noopener">コーナン商事／11月の既存店売上高1.9%増、防寒・防災関連品が好調</a></td><td>流通ニュース</td><td>コーナン商事の11月既存店売上高は1.9%増で、防寒・防災関連品が好調だった。</td></tr>
+<tr><td>6</td><td><a href="https://diamond-rm.net/life-career/566176/" target="_blank" rel="noopener">10年変わらぬ「セブン一強」とその日販を超えた「まいばすけっと」</a></td><td>DCS</td><td>コンビニ業界のセブン一強が10年続く一方、まいばすけっとが日販でこれを上回っていることを分析。</td></tr>
+<tr><td>7</td><td><a href="https://netshop.impress.co.jp/n/2026/12/07/17149" target="_blank" rel="noopener">ガソリン価格補助の縮小がスタート、12月から基準価格を毎月5円ずつ引き上げ</a></td><td>ネッ担</td><td>12月からガソリン価格補助の基準価格が毎月5円ずつ引き上げられる政策が開始された。</td></tr>
+</tbody></table></div>
+<h3>B6. セキュリティ</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>記事</th><th>ソース</th><th>要約</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="https://diamond-rm.net/technology/security/564601/" target="_blank" rel="noopener">スーパーの冷蔵設備にも被害！「ブラック・オクトーバー」とは？</a></td><td>DCS</td><td>スーパーの冷蔵設備がサイバー攻撃の被害を受けた「ブラック・オクトーバー」事案の背景を解説。</td></tr>
+<tr><td>2</td><td><a href="https://netshop.impress.co.jp/n/2026/12/07/17145" target="_blank" rel="noopener">Stripeが耐量子暗号（PQC）に対応へ。2026年末までに実装、EC事業者の設定変更は原則不要</a></td><td>ネッ担</td><td>決済大手Stripeが2026年末までに耐量子暗号を実装予定で、EC事業者側の設定変更は原則不要。</td></tr>
+<tr><td>3</td><td><a href="https://netshop.impress.co.jp/n/2026/12/07/17146" target="_blank" rel="noopener">イードのECシステム「marble ASP」に不正アクセス、2社の購入画面改ざんでカード情報や個人情報が流出の可能性</a></td><td>ネッ担</td><td>イードのECシステムに不正アクセスがあり、2社の購入画面が改ざんされカード情報等が流出した可能性がある。</td></tr>
+<tr><td>4</td><td><a href="https://netshop.impress.co.jp/n/2026/12/07/17148" target="_blank" rel="noopener">アクルの不正ログイン対策サービスなどに不正アクセス。導入先のAOKI・赤ちゃん本舗・ヤマダデンキのECサイトで漏えいの可能性</a></td><td>ネッ担</td><td>不正ログイン対策サービスのアクルに不正アクセスがあり、AOKI・赤ちゃん本舗・ヤマダデンキ等で情報漏えいの可能性。</td></tr>
+<tr><td>5</td><td><a href="https://netshop.impress.co.jp/e/2026/12/07/16976" target="_blank" rel="noopener">相次ぐ情報漏えいは他人事ではない。EC事業者のセキュリティは「守る」から「守っていると説明できる」状態をつくるへ</a></td><td>ネッ担</td><td>EC事業者はセキュリティ対策の実施だけでなく、対策を説明可能な体制構築が求められると解説。</td></tr>
+</tbody></table></div>
+<hr></div><div class="digest-section"><h2>C. クロスドメイン分析</h2><h3>1. サプライチェーンセキュリティの連鎖被害が小売業を直撃</h3>
+<p>技術側では委託先1社への侵入が1.8億件の漏えいに増幅される構造が分析され（KARTE事案の81件調査）、SaaS統合管理のJosys不正アクセスも利用企業全体にリスクを波及させている。小売側ではアクルの不正ログイン対策サービスへの不正アクセスがAOKI・赤ちゃん本舗・ヤマダデンキに連鎖し、ECシステム「marble ASP」の改ざんも2社に影響した。SIerとしては、小売企業のセキュリティ提案において「自社システムの防御」だけでなく「サプライチェーン全体の信頼境界設計」と「委託先のインシデント時の影響範囲シミュレーション」が差別化ポイントになる。AWS Continuum（ペネトレーションテスト GA / サプライチェーンセキュリティ Preview）の活用も検討すべきだ。</p>
+<h3>2. ネットスーパーのプラットフォーム脱却とデータ基盤の再構築</h3>
+<p>ライフとサンエーがAmazon上のネットスーパーを相次いで終了する動きは、プラットフォーム依存からの脱却を示す重要なシグナルである。自社EC基盤を再構築する際には、Amazon Athena powered by DuckDB やRedshift-DuckDB拡張といったデータ基盤の新選択肢が活用できる。特にDuckDBのローカル実行→Athena分散実行のシームレスな移行は、小規模な分析チームでもデータドリブンなMD（マーチャンダイジング）最適化を実現可能にする。SIerとしては、ネットスーパー撤退に伴う自社EC再構築案件で「購買データ基盤の内製化」をセットで提案する機会である。</p>
+<h3>3. AIコーディングツールの実用検証と小売DXの推進</h3>
+<p>Claude Codeのトークン節約を480回実測した報告や、AIが「問題なし」と報告した動作確認の信頼性検証、AIエージェントへの大型機能委譲で97.6%一致率といった記事は、AIコーディングツールが実験段階から実用評価段階に移行したことを示す。小売側ではカインズがサプライチェーンの大改革に着手しており、このような大規模システム刷新においてAIコーディングツールの活用が開発効率を左右する。ツルハ・ウエルシア連合の「ドラッグ＆フード」戦略もシステム統合案件を伴うため、SIerとしてはAI開発ツールを前提とした開発プロセス設計の提案が求められる。</p>
+<h3>4. 耐量子暗号への移行が決済・EC基盤に波及</h3>
+<p>AI企業による暗号解析進展の開示、ChromeのP-256 CA廃止予告（2027年3月）、決済大手Stripeの年内PQC実装予告が同時に進行している。小売EC基盤では決済処理の暗号化が根幹であり、Stripeは「EC事業者の設定変更は原則不要」としつつも、自社開発の決済APIを持つ大手小売はPQC対応の影響調査が必要になる。SIerの立場では、小売顧客向けのセキュリティロードマップにPQC移行計画を組み込み、2027年のChrome対応期限からバックキャストした計画策定を提案すべきタイミングだ。</p>
+<hr></div><div class="digest-section"><h2>D. 巡回メタデータ</h2><div class="table-wrap"><table>
+<thead><tr><th>#</th><th>ソース</th><th>ステータス</th><th>取得記事数</th><th>備考</th></tr></thead><tbody>
+<tr><td>1</td><td>Zenn</td><td>成功</td><td>13件</td><td>AI駆動開発・LLM評価・設計パターン系が中心</td></tr>
+<tr><td>2</td><td>Qiita</td><td>成功</td><td>7件</td><td>セキュリティ分析・GitHub変更・DuckDB活用</td></tr>
+<tr><td>3</td><td>はてなブックマーク テクノロジー</td><td>成功</td><td>21件</td><td>セキュリティインシデント多発・AI開発ツール検証記事が注目</td></tr>
+<tr><td>4</td><td>DevelopersIO</td><td>成功</td><td>15件</td><td>re:Invent 2026レポート・AWS新サービス検証が中心</td></tr>
+<tr><td>5</td><td>AWS What's New</td><td>成功</td><td>16件</td><td>DuckDB/Athena連携・Bedrock新モデル・Continuum等</td></tr>
+<tr><td>6</td><td>流通ニュース</td><td>成功</td><td>9件</td><td>11月月次売上速報・新店オープン</td></tr>
+<tr><td>7</td><td>ダイヤモンド・チェーンストア</td><td>成功</td><td>16件</td><td>新店レポート・経営戦略・Amazon撤退</td></tr>
+<tr><td>8</td><td>ネットショップ担当者フォーラム</td><td>成功</td><td>8件</td><td>ECセキュリティインシデント集中・PQC対応</td></tr>
+</tbody></table></div>
+<p><strong>総記事数</strong>: 技術72件 + 小売33件 = 105件</p>
+<hr>
+<p>_このダイジェストは wf-daily-digest ワークフロー（Agent Teams — GitHub Actions）により自動生成されました_</p></div>
+</div>
+<div id="digest-2026-12-06" class="digest-panel" style="display:none">
 <div class="digest-meta card"><div class="meta-line"><strong>組織</strong>: ドメイン知識や技術スタック収集PJT (<code>domain-tech-collection</code>)</div><div class="meta-line"><strong>生成方式</strong>: Agent Teams Actions（wf-daily-digest）</div><div class="meta-line"><strong>巡回ソース数</strong>: 11件（技術5件+小売6件、全件成功）</div><div class="meta-line"><strong>オペレーター</strong>: github-actions-bot</div>
 <div class="meta-line"><strong>記事数:</strong> 172件</div></div>
 <div class="highlights-card card"><h3>ハイライト</h3><ol><li><strong>Anthropic/OpenAI暗号共同声明</strong> — 未公開AIモデルで暗号技術の弱点を発見し、両社が耐量子暗号（PQC）移行を前倒しすると共同発表。セキュリティ業界に大きな波紋</li><li><strong>AWS AIエージェント基盤の急拡張</strong> — Claude Managed Agents on Bedrock プレビュー、Amazon Ergoオープンウェイトモデル公開、AgentCore全面強化でエージェント開発基盤が一気に成熟</li><li><strong>Amazon Athena powered by DuckDB</strong> — AthenaがDuckDBエンジンを搭載しプレビュー公開。データ分析の高速化とコスト削減に直結</li><li><strong>ライフ、Amazonネットスーパーを終了</strong> — 2027年3月までにAmazon上のネットスーパー事業を終了、自社EC戦略への転換を示唆</li><li><strong>トライアルHD中計上方修正</strong> — 西友への業態転換160店舗に目標を引き上げ、埼玉初出店と東京23区2店舗目を同時オープン</li></ol></div>
@@ -44989,11 +45178,11 @@ strong { font-weight: 600; }
 </div>
 
 <div class="footer">
-  Generated by cc-sier wf-daily-digest ｜ 2026-12-06 03:46 ｜ ← → キーで日付切替
+  Generated by cc-sier wf-daily-digest ｜ 2026-12-07 04:01 ｜ ← → キーで日付切替
 </div>
 
 <script>
-const dates = ["2026-12-06", "2026-12-05", "2026-12-04", "2026-12-03", "2026-12-01", "2026-11-30", "2026-11-29", "2026-11-28", "2026-11-27", "2026-11-26", "2026-11-25", "2026-11-24", "2026-11-23", "2026-11-22", "2026-11-21", "2026-11-20", "2026-11-19", "2026-11-18", "2026-11-17", "2026-11-16", "2026-11-15", "2026-11-14", "2026-11-13", "2026-11-12", "2026-11-11", "2026-11-10", "2026-11-09", "2026-11-08", "2026-11-07", "2026-11-06", "2026-11-05", "2026-11-04", "2026-11-03", "2026-11-02", "2026-11-01", "2026-10-31", "2026-10-30", "2026-10-29", "2026-10-28", "2026-10-27", "2026-10-26", "2026-10-25", "2026-10-24", "2026-10-23", "2026-10-22", "2026-10-21", "2026-10-20", "2026-10-19", "2026-10-18", "2026-10-17", "2026-10-16", "2026-10-15", "2026-10-14", "2026-10-13", "2026-10-12", "2026-10-11", "2026-10-10", "2026-10-09", "2026-10-08", "2026-10-07", "2026-10-06", "2026-10-05", "2026-10-04", "2026-10-03", "2026-10-02", "2026-10-01", "2026-09-30", "2026-09-29", "2026-09-28", "2026-09-27", "2026-09-26", "2026-09-25", "2026-09-24", "2026-09-23", "2026-09-22", "2026-09-21", "2026-09-20", "2026-09-19", "2026-09-18", "2026-09-17", "2026-09-16", "2026-09-15", "2026-09-14", "2026-09-13", "2026-09-12", "2026-09-11", "2026-09-10", "2026-09-09", "2026-09-08", "2026-09-07", "2026-09-06", "2026-09-05", "2026-09-04", "2026-09-03", "2026-09-02", "2026-09-01", "2026-08-31", "2026-08-30", "2026-08-29", "2026-08-28", "2026-08-27", "2026-08-26", "2026-08-25", "2026-08-24", "2026-08-23", "2026-08-22", "2026-08-21", "2026-08-20", "2026-08-19", "2026-08-18", "2026-08-17", "2026-08-16", "2026-08-15", "2026-08-14", "2026-08-13", "2026-08-12", "2026-08-11", "2026-08-10", "2026-08-09", "2026-08-08", "2026-08-07", "2026-08-06", "2026-08-05", "2026-08-04", "2026-08-03", "2026-08-02", "2026-08-01", "2026-07-31", "2026-07-30", "2026-07-29", "2026-07-28", "2026-07-27", "2026-07-26", "2026-07-25", "2026-07-24", "2026-07-23", "2026-07-22", "2026-07-21", "2026-07-20", "2026-07-19", "2026-07-18", "2026-07-17", "2026-07-16", "2026-07-15", "2026-07-14", "2026-07-13", "2026-07-12", "2026-07-11", "2026-07-01", "2026-06-30", "2026-06-28", "2026-06-27", "2026-06-26", "2026-06-25", "2026-06-23", "2026-06-22", "2026-06-21", "2026-06-20", "2026-06-19", "2026-06-18", "2026-06-16", "2026-06-15", "2026-06-14", "2026-06-13", "2026-05-30", "2026-05-29", "2026-05-28", "2026-05-27", "2026-05-26", "2026-05-25", "2026-05-24", "2026-05-23", "2026-05-22", "2026-05-21", "2026-05-20", "2026-05-19", "2026-05-18", "2026-05-17", "2026-05-16", "2026-05-15", "2026-05-14", "2026-05-13", "2026-05-12", "2026-05-11", "2026-05-10", "2026-05-09", "2026-05-08", "2026-05-07", "2026-05-06", "2026-05-05", "2026-05-04", "2026-05-03", "2026-05-02", "2026-05-01", "2026-04-30", "2026-04-29", "2026-04-28", "2026-04-27", "2026-04-26", "2026-04-25", "2026-04-24", "2026-04-23", "2026-04-22", "2026-04-21", "2026-04-20", "2026-04-19", "2026-04-18", "2026-04-17", "2026-04-16", "2026-04-15", "2026-04-14", "2026-04-13", "2026-04-12", "2026-04-11", "2026-04-10", "2026-04-09", "2026-04-08", "2026-04-07", "2026-04-06", "2026-04-05", "2026-04-04", "2026-04-03", "2026-04-02", "2026-04-01", "2026-03-31", "2026-03-30", "2026-03-29", "2026-03-28", "2026-03-27", "2026-03-26", "2026-03-25", "2026-03-24", "2026-03-23", "2026-03-21"];
+const dates = ["2026-12-07", "2026-12-06", "2026-12-05", "2026-12-04", "2026-12-03", "2026-12-01", "2026-11-30", "2026-11-29", "2026-11-28", "2026-11-27", "2026-11-26", "2026-11-25", "2026-11-24", "2026-11-23", "2026-11-22", "2026-11-21", "2026-11-20", "2026-11-19", "2026-11-18", "2026-11-17", "2026-11-16", "2026-11-15", "2026-11-14", "2026-11-13", "2026-11-12", "2026-11-11", "2026-11-10", "2026-11-09", "2026-11-08", "2026-11-07", "2026-11-06", "2026-11-05", "2026-11-04", "2026-11-03", "2026-11-02", "2026-11-01", "2026-10-31", "2026-10-30", "2026-10-29", "2026-10-28", "2026-10-27", "2026-10-26", "2026-10-25", "2026-10-24", "2026-10-23", "2026-10-22", "2026-10-21", "2026-10-20", "2026-10-19", "2026-10-18", "2026-10-17", "2026-10-16", "2026-10-15", "2026-10-14", "2026-10-13", "2026-10-12", "2026-10-11", "2026-10-10", "2026-10-09", "2026-10-08", "2026-10-07", "2026-10-06", "2026-10-05", "2026-10-04", "2026-10-03", "2026-10-02", "2026-10-01", "2026-09-30", "2026-09-29", "2026-09-28", "2026-09-27", "2026-09-26", "2026-09-25", "2026-09-24", "2026-09-23", "2026-09-22", "2026-09-21", "2026-09-20", "2026-09-19", "2026-09-18", "2026-09-17", "2026-09-16", "2026-09-15", "2026-09-14", "2026-09-13", "2026-09-12", "2026-09-11", "2026-09-10", "2026-09-09", "2026-09-08", "2026-09-07", "2026-09-06", "2026-09-05", "2026-09-04", "2026-09-03", "2026-09-02", "2026-09-01", "2026-08-31", "2026-08-30", "2026-08-29", "2026-08-28", "2026-08-27", "2026-08-26", "2026-08-25", "2026-08-24", "2026-08-23", "2026-08-22", "2026-08-21", "2026-08-20", "2026-08-19", "2026-08-18", "2026-08-17", "2026-08-16", "2026-08-15", "2026-08-14", "2026-08-13", "2026-08-12", "2026-08-11", "2026-08-10", "2026-08-09", "2026-08-08", "2026-08-07", "2026-08-06", "2026-08-05", "2026-08-04", "2026-08-03", "2026-08-02", "2026-08-01", "2026-07-31", "2026-07-30", "2026-07-29", "2026-07-28", "2026-07-27", "2026-07-26", "2026-07-25", "2026-07-24", "2026-07-23", "2026-07-22", "2026-07-21", "2026-07-20", "2026-07-19", "2026-07-18", "2026-07-17", "2026-07-16", "2026-07-15", "2026-07-14", "2026-07-13", "2026-07-12", "2026-07-11", "2026-07-01", "2026-06-30", "2026-06-28", "2026-06-27", "2026-06-26", "2026-06-25", "2026-06-23", "2026-06-22", "2026-06-21", "2026-06-20", "2026-06-19", "2026-06-18", "2026-06-16", "2026-06-15", "2026-06-14", "2026-06-13", "2026-05-30", "2026-05-29", "2026-05-28", "2026-05-27", "2026-05-26", "2026-05-25", "2026-05-24", "2026-05-23", "2026-05-22", "2026-05-21", "2026-05-20", "2026-05-19", "2026-05-18", "2026-05-17", "2026-05-16", "2026-05-15", "2026-05-14", "2026-05-13", "2026-05-12", "2026-05-11", "2026-05-10", "2026-05-09", "2026-05-08", "2026-05-07", "2026-05-06", "2026-05-05", "2026-05-04", "2026-05-03", "2026-05-02", "2026-05-01", "2026-04-30", "2026-04-29", "2026-04-28", "2026-04-27", "2026-04-26", "2026-04-25", "2026-04-24", "2026-04-23", "2026-04-22", "2026-04-21", "2026-04-20", "2026-04-19", "2026-04-18", "2026-04-17", "2026-04-16", "2026-04-15", "2026-04-14", "2026-04-13", "2026-04-12", "2026-04-11", "2026-04-10", "2026-04-09", "2026-04-08", "2026-04-07", "2026-04-06", "2026-04-05", "2026-04-04", "2026-04-03", "2026-04-02", "2026-04-01", "2026-03-31", "2026-03-30", "2026-03-29", "2026-03-28", "2026-03-27", "2026-03-26", "2026-03-25", "2026-03-24", "2026-03-23", "2026-03-21"];
 
 function switchTab(date) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
