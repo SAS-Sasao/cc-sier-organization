@@ -100,3 +100,14 @@ CLAUDE.md の Skill 台帳を 18 → 19 に更新。
 - 図 27 件のうち 26 件が未着手
 - デザインは**ブラウザで目視確認していない**（HTML 構造と生成数の確認のみ）
 - 印刷スタイルは**未検証**
+
+## reward
+```yaml
+score: 1.0
+signals:
+    completed: true
+    artifacts_exist: true
+    excessive_edits: false
+    retry_detected: false
+evaluated_at: "2026-12-07T14:12:00"
+```

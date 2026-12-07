@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-07T13:56:19",
-  "case_count": 359,
+  "updated_at": "2026-12-07T14:22:41",
+  "case_count": 361,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -11167,6 +11167,60 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-07T13:40:00"
+      }
+    },
+    {
+      "id": "20261207-141055-company-erp-skill",
+      "state": {
+        "request_keywords": [
+          "ERP",
+          "案件を進めるための",
+          "skill",
+          "コマンドを用意",
+          "既存にあるなら名前を教えて",
+          "インプリメント設計は",
+          "SVG/JavaScript",
+          "で図示"
+        ],
+        "request_head": "ERP 案件を進めるための skill コマンドを用意（既存にあるなら名前を教えて）。インプリメント設計は SVG/Ja",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 1
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/diagram-inventory.md"
+        ],
+        "started": "2026-12-07T14:05:00"
+      }
+    },
+    {
+      "id": "20261207-142200-visual-check",
+      "state": {
+        "request_keywords": [
+          "目視確認できる仕組みはあるか",
+          "無ければ",
+          "Playwright",
+          "などを導入して仕組化しておいてほしい"
+        ],
+        "request_head": "目視確認できる仕組みはあるか。無ければ Playwright などを導入して仕組化しておいてほしい",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-07T14:40:00"
       }
     }
   ],
