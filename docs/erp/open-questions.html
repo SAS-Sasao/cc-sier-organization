@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>未決事項台帳 | 知見解析レポート</title>
+<style>
+:root { --bg:#0b1222; --bg2:#131d2f; --bg3:#0f1829; --text:#e2e8f0; --accent:#4361ee;
+        --border:#1e293b; --muted:#94a3b8; --code:#fbbf24; }
+@media (prefers-color-scheme: light) {
+  :root { --bg:#f8fafc; --bg2:#fff; --bg3:#f1f5f9; --text:#0f172a; --accent:#3730a3;
+          --border:#e2e8f0; --muted:#475569; --code:#b45309; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); line-height:1.85;
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif; }
+.wrap { max-width:960px; margin:0 auto; padding:32px 20px 80px; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.crumb { font-size:13px; color:var(--muted); margin-bottom:20px; }
+h1 { font-size:26px; line-height:1.5; margin:0 0 20px; padding-bottom:14px; border-bottom:2px solid var(--accent); }
+h2 { font-size:20px; margin:44px 0 14px; padding-left:11px; border-left:4px solid var(--accent); scroll-margin-top:20px; }
+h3 { font-size:17px; margin:30px 0 10px; color:var(--text); }
+h4 { font-size:15px; margin:22px 0 8px; color:var(--muted); }
+p { margin:12px 0; }
+hr { border:0; border-top:1px solid var(--border); margin:32px 0; }
+code { background:var(--bg3); color:var(--code); padding:2px 6px; border-radius:4px;
+       font-size:.88em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; word-break:break-all; }
+pre { background:var(--bg3); border:1px solid var(--border); border-radius:8px;
+      padding:14px 16px; overflow-x:auto; }
+pre code { background:none; color:var(--text); padding:0; font-size:13px; }
+blockquote { margin:16px 0; padding:12px 18px; background:var(--bg2);
+             border-left:4px solid var(--muted); border-radius:0 6px 6px 0; color:var(--muted); }
+blockquote strong { color:var(--text); }
+ul,ol { padding-left:24px; margin:12px 0; }
+li { margin:6px 0; }
+.table-wrap { overflow-x:auto; margin:18px 0; -webkit-overflow-scrolling:touch; }
+table { border-collapse:collapse; width:100%; font-size:14px; min-width:480px; }
+th,td { border:1px solid var(--border); padding:8px 12px; text-align:left; vertical-align:top; }
+th { background:var(--bg3); font-weight:600; white-space:nowrap; }
+tbody tr:nth-child(even) { background:rgba(148,163,184,.05); }
+.toc { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:16px 20px; margin:24px 0 36px; }
+.toc-title { font-size:13px; color:var(--muted); margin-bottom:8px; letter-spacing:.04em; }
+.toc ol { margin:0; padding-left:20px; font-size:14px; }
+.metabar { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; }
+.tag { font-size:12px; background:var(--bg3); border:1px solid var(--border);
+       border-radius:999px; padding:3px 12px; color:var(--muted); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; margin-top:24px; }
+.card { display:block; background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--accent);
+        border-radius:8px; padding:18px 20px; transition:.18s; }
+.card:hover { transform:translateY(-2px); box-shadow:0 6px 22px rgba(0,0,0,.22); text-decoration:none; }
+.card-title { font-size:15px; font-weight:600; color:var(--text); line-height:1.55; margin-bottom:10px; }
+.card-meta { font-size:12px; color:var(--muted); }
+.updated { margin-top:48px; font-size:12px; color:var(--muted); text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">トップ</a> › <a href="./index.html">ERP / GrowthNow</a></div>
+  <h1>未決事項台帳</h1>
+  <div class="metabar"><span class="tag">作成日: 2026-12-07</span><span class="tag">ドキュメント種別: 未決事項台帳（随時更新）</span></div>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. この台帳の使い方</a></li><li><a href="#h1">1. 未決事項</a></li><li><a href="#h2">2. 決定済み</a></li><li><a href="#h3">3. 集計</a></li><li><a href="#h4">4. この台帳で確認していないこと</a></li><li><a href="#h5">関連</a></li></ol></nav>
+  <div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-07</td></tr>
+<tr><td>ドキュメント種別</td><td>未決事項台帳（随時更新）</td></tr>
+<tr><td>対象</td><td>GrowthNow 開発 / AI 駆動開発の標準化</td></tr>
+<tr><td>方針</td><td><strong>未決がはみ出すことは許容する。ただし台帳に載っていないものは「決まった」ものとして扱われる</strong></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h0">0. この台帳の使い方</h2>
+<ul>
+<li><strong>問いは疑問形で書く</strong>。「〜の検討」は何も決まらないまま残る</li>
+<li><strong>決める人と期限を空欄にしない</strong>。空欄は「誰も決めない」と同義</li>
+<li><strong>決まったものは消さず §2 へ移す</strong>。理由を残さないと同じ議論を繰り返す</li>
+<li><strong>保留も状態として書く</strong>。理由つきで保留するのは、未決のまま放置するのと違う</li>
+</ul>
+<blockquote>状態: 🔴 未決 / 🟡 確認中 / ⚪ 保留（理由あり） / ✅ 決定</blockquote>
+<hr>
+<h2 id="h1">1. 未決事項</h2>
+<h3>1.1 製品・事業（GrowthNow）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>問い</th><th>これが決まらないと</th><th>決める人</th><th>期限</th><th>状態</th></tr></thead><tbody>
+<tr><td>Q-01</td><td>「顧客がある程度自由に改修できる」の<strong>線引きはどこか</strong>（画面のみ / 項目追加 / データ構造変更）</td><td>「全データを保有」と衝突するかが判定できず、データモデルが決められない</td><td>企画 + アーキ</td><td>12/19</td><td>🔴</td></tr>
+<tr><td>Q-02</td><td>「全データを保有」はどう持つか（単一モデル / モジュール別＋統合層）</td><td>概要設計の根幹。後から変えられない</td><td>アーキ</td><td>12/19</td><td>🔴</td></tr>
+<tr><td>Q-03</td><td>マルチテナントの分離水準は（完全分離 / 共有 / 中間）</td><td>インフラ・データモデル・価格すべてに波及</td><td>アーキ</td><td>12/19</td><td>🔴</td></tr>
+<tr><td>Q-04</td><td>電子帳簿保存法・インボイス制度への<strong>対応水準</strong>は</td><td><strong>後から足せない</strong>。データモデルの根に関わる</td><td>業務</td><td>12/19</td><td>🔴</td></tr>
+<tr><td>Q-05</td><td>人事マスタの履歴をどう持つか（現在値のみ / 時点指定可能）</td><td>全モジュールが依存する</td><td>業務 + アーキ</td><td>12/19</td><td>🔴</td></tr>
+<tr><td>Q-06</td><td>「BI ツール不要」の水準は（定型帳票 / アドホック分析 / 予実）。<strong>指標定義は誰が持つか</strong></td><td>機能範囲が決まらない。指標定義を製品に載せないと「コンサル不要」は成立しない</td><td>企画 + 業務</td><td>12/26</td><td>🔴</td></tr>
+<tr><td>Q-13</td><td>既存の 830 社・18 万 Lic は<strong>移行対象か、新規開拓か</strong></td><td>移行機能を作るかが決まらない。優先順位が逆転する</td><td>企画</td><td>12/26</td><td>🔴</td></tr>
+<tr><td>Q-14</td><td>@8,000 円（現状比 20 倍）を正当化する価値は何か</td><td>要件の優先順位の根拠が無い</td><td>企画</td><td>12/26</td><td>🔴</td></tr>
+<tr><td>Q-15</td><td>現状クラウドサービス（6 億 / 830 社 / @400 円）は<strong>何のサービスか</strong></td><td>Q-13・Q-14 の前提</td><td>—</td><td>12/12</td><td>🔴</td></tr>
+<tr><td>Q-16</td><td>ブループリントの位置づけは（正式決定 / 構想メモ）。他に資料はあるか</td><td>前提の確からしさが分からない</td><td>—</td><td>12/12</td><td>🔴</td></tr>
+<tr><td>Q-17</td><td>個社カスタムが製品本体を侵食しない構造をどう作るか</td><td>保守コストの上限が決まらない</td><td>アーキ</td><td>1/9</td><td>🔴</td></tr>
+<tr><td>Q-18</td><td>会計の正しさ（監査証跡・職務分離）をどう担保するか</td><td><strong>AI 開発が最も効きにくい領域</strong>。方式が要る</td><td>業務</td><td>1/9</td><td>🔴</td></tr>
+</tbody></table></div>
+<h3>1.2 開発標準・仕組み</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>問い</th><th>これが決まらないと</th><th>決める人</th><th>期限</th><th>状態</th></tr></thead><tbody>
+<tr><td>Q-07</td><td>真ソースとランタイムの<strong>手動コピー同期をやめるか</strong></td><td>規約に書いてあるのに<strong>3 件ずれている</strong>。手動を前提にする限り再発する</td><td>笹尾</td><td>12/19</td><td>🔴</td></tr>
+<tr><td>Q-08</td><td>AI に<strong>許さない操作</strong>をどう定義するか</td><td>統制系の変更が無審査で通っている（実測 16.7%）</td><td>笹尾</td><td>12/19</td><td>🔴</td></tr>
+<tr><td>Q-09</td><td>Subagent の命名・粒度をどう統一するか（<code>-engineer</code> / <code>-developer</code>）</td><td><strong>2 リポジトリで共通エージェント 0 件</strong>。横展開できない</td><td>笹尾</td><td>12/19</td><td>🔴</td></tr>
+<tr><td>Q-19</td><td>標準の置き場所はどこか（既存リポジトリ / 新規 / Plugin 配布）</td><td>作ったものがどこに溜まるか決まらない</td><td>笹尾</td><td>12/19</td><td>🔴</td></tr>
+<tr><td>Q-20</td><td>AWS と Vercel の<strong>使い分け基準</strong>は。GrowthNow はどちらか</td><td><strong>Vercel を扱う標準が現状 0 件</strong>。インフラ設計が始まらない</td><td>アーキ</td><td>1/9</td><td>🔴</td></tr>
+<tr><td>Q-21</td><td>受入判定の仕組みをどう作るか（受入条件 → 合否 → 証拠）</td><td>「緑なのに使えない」が止まらない。<strong>現状 0 件</strong></td><td>笹尾</td><td>1/9</td><td>🔴</td></tr>
+<tr><td>Q-22</td><td>Memory に何を置き、何を置かないか。鮮度はどう管理するか</td><td>古い観測が事実として扱われる</td><td>笹尾</td><td>1/16</td><td>🔴</td></tr>
+</tbody></table></div>
+<h3>1.3 ドキュメント運用</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>問い</th><th>これが決まらないと</th><th>決める人</th><th>期限</th><th>状態</th></tr></thead><tbody>
+<tr><td>Q-10</td><td><strong>Word 文書の生成</strong>をどう実現するか</td><td>要件定義書が出せない。<strong>現状 Office は Excel のみ</strong></td><td>笹尾</td><td>12/19</td><td>🔴</td></tr>
+<tr><td>Q-11</td><td><strong>PowerPoint の生成</strong>をどう実現するか</td><td>投資判断資料が出せない</td><td>笹尾</td><td>12/26</td><td>🔴</td></tr>
+<tr><td>Q-12</td><td>社内フォーマット（表紙・改訂履歴・承認欄）はあるか。<strong>Markdown からの変換で再現できるか</strong></td><td>再現できないなら「中身は MD / 体裁はテンプレート」の分離が要る。<strong>未検証</strong></td><td>笹尾</td><td>12/19</td><td>🔴</td></tr>
+<tr><td>Q-23</td><td>承認後の版をどこに置くか（SharePoint / Teams / Git）</td><td>原本が 2 つに割れる</td><td>笹尾</td><td>12/26</td><td>🔴</td></tr>
+<tr><td>Q-24</td><td>社内に既存の PJ 運営ルール・開発標準はあるか</td><td><strong>あれば本ガイドと衝突する</strong>。作り直しになる</td><td>笹尾</td><td>12/12</td><td>🔴</td></tr>
+</tbody></table></div>
+<h3>1.4 体制・進め方</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>問い</th><th>これが決まらないと</th><th>決める人</th><th>期限</th><th>状態</th></tr></thead><tbody>
+<tr><td>Q-25</td><td>実際の体制（人員・役割・決裁者）は</td><td>誰に判断を仰ぐかが決まらない。<strong>Q-01〜Q-06 の「決める人」が埋まらない</strong></td><td>笹尾</td><td>12/12</td><td>🔴</td></tr>
+<tr><td>Q-26</td><td>投資判断の決裁プロセスは（誰が、どの数字を見て、いつ決めるか）</td><td>企画資料の作り方が決まらない</td><td>笹尾</td><td>12/19</td><td>🔴</td></tr>
+<tr><td>Q-27</td><td>年末年始の稼働日は</td><td>スケジュールの前提（約 7 週）が変わる</td><td>笹尾</td><td>12/12</td><td>🔴</td></tr>
+<tr><td>Q-28</td><td>1 月必須 18 件の工数は足りるか</td><td><strong>見積もっていない</strong>。「7 週で足りるか」に答えられていない</td><td>笹尾</td><td>12/19</td><td>🔴</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h2">2. 決定済み</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>問い</th><th>決定</th><th>決定日</th><th>決めた人</th></tr></thead><tbody>
+<tr><td>D-01</td><td>AI 駆動開発は (a) 開発手法 / (b) 製品機能 のどちらか</td><td><strong>案件未確定のため、まず (a) を「標準化すべき仕組み」として整理する</strong>。Claude Code × GitHub（<code>gh</code>）× AWS/Vercel を前提に、Skill / Subagent / Plugin / Memory、およびドキュメント運用（HTML / MS365）を標準化する</td><td>2026-12-07</td><td>笹尾</td></tr>
+<tr><td>D-02</td><td>「キントーン化」の意味</td><td><strong>顧客がある程度自由にアプリケーションを改修できる仕組み作り</strong>。decision-cockpit の「UI から Claude Code を呼ぶ」実装が参考になる</td><td>2026-12-07</td><td>笹尾</td></tr>
+<tr><td>D-03</td><td>ブループリントの数値（120 億 / 5 年など）の扱い</td><td><strong>目標値</strong>。ただし目標なので達成するための動きを取る</td><td>2026-12-07</td><td>笹尾</td></tr>
+<tr><td>D-04</td><td>要件定義書の読み手</td><td><strong>社内合意および投資判断軸がメイン</strong>。概要設計に繋げるため開発指示にもなりうる。<strong>まず要件定義で必要な成果物一覧の整理から着手する</strong></td><td>2026-12-07</td><td>笹尾</td></tr>
+<tr><td>D-05</td><td>1 月の対象範囲</td><td>黄色網掛け部分が主。ただし<strong>ERP 全体像の把握は範囲内</strong>であり、要件定義では<strong>全体構想（外部 IF）を把握して進める</strong></td><td>2026-12-07</td><td>笹尾</td></tr>
+<tr><td>D-06</td><td>未決事項を残したまま 1 月に出してよいか</td><td><strong>はみ出しは許容</strong>。ただし<strong>何を確認すべきかは別途整理し、HTML で公開する</strong>（＝本台帳）</td><td>2026-12-07</td><td>笹尾</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h3">3. 集計</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>状態</th><th>件数</th></tr></thead><tbody>
+<tr><td>🔴 未決</td><td><strong>28</strong></td></tr>
+<tr><td>✅ 決定</td><td>6</td></tr>
+</tbody></table></div>
+<h3>期限別</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>期限</th><th>件数</th><th>内容</th></tr></thead><tbody>
+<tr><td><strong>12/12</strong></td><td><strong>5</strong></td><td>Q-15, Q-16, Q-24, Q-25, Q-27</td></tr>
+<tr><td>12/19</td><td>12</td><td>Q-01〜Q-05, Q-07〜Q-10, Q-12, Q-26, Q-28</td></tr>
+<tr><td>12/26</td><td>5</td><td>Q-06, Q-11, Q-13, Q-14, Q-23</td></tr>
+<tr><td>1/9</td><td>4</td><td>Q-17, Q-18, Q-20, Q-21</td></tr>
+<tr><td>1/16</td><td>1</td><td>Q-22</td></tr>
+</tbody></table></div>
+<blockquote><strong>12/12 の 5 件は、どれも「聞けば分かる」類です。</strong> とくに <strong>Q-25（体制）が埋まらないと、他の 23 件の「決める人」が埋まりません</strong>。ここが最初の詰まりどころになります。</blockquote>
+<blockquote><strong>Q-24（社内に既存標準があるか）も先に潰すべきです。</strong> あれば <a href="pj-operation-guide.html">PJ 運営ガイド</a> と <a href="system-implementation-design.html">システムインプリメント設計</a> は作り直しになります。</blockquote>
+<hr>
+<h2 id="h4">4. この台帳で確認していないこと</h2>
+<ol>
+<li><strong>28 件で網羅できているかは分からない</strong>。要件定義を進めると増えるはず</li>
+<li>期限は<strong>こちらで割り振った案</strong>で、関係者と合意していない</li>
+<li>「決める人」の多くが<strong>笹尾さん</strong>になっている。実際の決裁者は Q-25 が埋まるまで不明</li>
+<li>各問いの<strong>難易度・調査工数を見積もっていない</strong></li>
+</ol>
+<hr>
+<h2 id="h5">関連</h2>
+<ul>
+<li><a href="pj-operation-guide.html">PJ 運営ガイド</a></li>
+<li><a href="system-implementation-design.html">システムインプリメント設計</a></li>
+<li><a href="requirements-deliverables.html">要件定義で必要な成果物一覧</a></li>
+</ul>
+  <p class="updated">生成: 2026-12-07 13:52 — <a href="../../index.html">トップへ戻る</a></p>
+</div>
+</body>
+</html>

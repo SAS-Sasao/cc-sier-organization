@@ -1588,6 +1588,17 @@ if Path("docs/insights/analyses/index.html").exists():
       <div class="org-label">技術記事の精読・実測・採用判断 →</div>
     </a>'''
 
+# ERP / GrowthNow ドキュメントが存在すれば追加（generate-erp-html.sh が生成）
+# **この生成器は docs/index.html を全再生成する。** カードをここに書かないと、
+# generate-erp-html.sh が挿入したカードが /company-dashboard の次回実行で消える
+# （2026-08-16 に知見解析カードで同じ事故が起き、6 日間検知できなかった）。
+if Path("docs/erp/index.html").exists():
+    cards += '''
+    <a href="./erp/index.html" class="card" style="border:2px solid #0ea5e9;">
+      <div class="org-name">ERP / GrowthNow</div>
+      <div class="org-label">ERP 基礎知識・要件定義・未決事項台帳 →</div>
+    </a>'''
+
 # 小売月次統計トラッカーが存在すれば追加（retail-stats-tracker / 要件 IF-05）
 # **カードの定義はこの生成器に置く。** docs/index.html を直接編集すると
 # /company-dashboard の次回実行で上書きされて消える。

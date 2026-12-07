@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PJ 運営ガイド（AI 駆動開発前提） | 知見解析レポート</title>
+<style>
+:root { --bg:#0b1222; --bg2:#131d2f; --bg3:#0f1829; --text:#e2e8f0; --accent:#4361ee;
+        --border:#1e293b; --muted:#94a3b8; --code:#fbbf24; }
+@media (prefers-color-scheme: light) {
+  :root { --bg:#f8fafc; --bg2:#fff; --bg3:#f1f5f9; --text:#0f172a; --accent:#3730a3;
+          --border:#e2e8f0; --muted:#475569; --code:#b45309; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); line-height:1.85;
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif; }
+.wrap { max-width:960px; margin:0 auto; padding:32px 20px 80px; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.crumb { font-size:13px; color:var(--muted); margin-bottom:20px; }
+h1 { font-size:26px; line-height:1.5; margin:0 0 20px; padding-bottom:14px; border-bottom:2px solid var(--accent); }
+h2 { font-size:20px; margin:44px 0 14px; padding-left:11px; border-left:4px solid var(--accent); scroll-margin-top:20px; }
+h3 { font-size:17px; margin:30px 0 10px; color:var(--text); }
+h4 { font-size:15px; margin:22px 0 8px; color:var(--muted); }
+p { margin:12px 0; }
+hr { border:0; border-top:1px solid var(--border); margin:32px 0; }
+code { background:var(--bg3); color:var(--code); padding:2px 6px; border-radius:4px;
+       font-size:.88em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; word-break:break-all; }
+pre { background:var(--bg3); border:1px solid var(--border); border-radius:8px;
+      padding:14px 16px; overflow-x:auto; }
+pre code { background:none; color:var(--text); padding:0; font-size:13px; }
+blockquote { margin:16px 0; padding:12px 18px; background:var(--bg2);
+             border-left:4px solid var(--muted); border-radius:0 6px 6px 0; color:var(--muted); }
+blockquote strong { color:var(--text); }
+ul,ol { padding-left:24px; margin:12px 0; }
+li { margin:6px 0; }
+.table-wrap { overflow-x:auto; margin:18px 0; -webkit-overflow-scrolling:touch; }
+table { border-collapse:collapse; width:100%; font-size:14px; min-width:480px; }
+th,td { border:1px solid var(--border); padding:8px 12px; text-align:left; vertical-align:top; }
+th { background:var(--bg3); font-weight:600; white-space:nowrap; }
+tbody tr:nth-child(even) { background:rgba(148,163,184,.05); }
+.toc { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:16px 20px; margin:24px 0 36px; }
+.toc-title { font-size:13px; color:var(--muted); margin-bottom:8px; letter-spacing:.04em; }
+.toc ol { margin:0; padding-left:20px; font-size:14px; }
+.metabar { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; }
+.tag { font-size:12px; background:var(--bg3); border:1px solid var(--border);
+       border-radius:999px; padding:3px 12px; color:var(--muted); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; margin-top:24px; }
+.card { display:block; background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--accent);
+        border-radius:8px; padding:18px 20px; transition:.18s; }
+.card:hover { transform:translateY(-2px); box-shadow:0 6px 22px rgba(0,0,0,.22); text-decoration:none; }
+.card-title { font-size:15px; font-weight:600; color:var(--text); line-height:1.55; margin-bottom:10px; }
+.card-meta { font-size:12px; color:var(--muted); }
+.updated { margin-top:48px; font-size:12px; color:var(--muted); text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">トップ</a> › <a href="./index.html">ERP / GrowthNow</a></div>
+  <h1>PJ 運営ガイド（AI 駆動開発前提）</h1>
+  <div class="metabar"><span class="tag">作成日: 2026-12-07</span><span class="tag">ドキュメント種別: 運営ガイド（v0.1 素案）</span></div>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. このガイドの立ち位置</a></li><li><a href="#h1">1. 体制と役割</a></li><li><a href="#h2">2. 進め方</a></li><li><a href="#h3">3. 意思決定と未決管理</a></li><li><a href="#h4">4. ドキュメント運用</a></li><li><a href="#h5">5. GitHub 運用</a></li><li><a href="#h6">6. レビューと完了判定</a></li><li><a href="#h7">7. 進捗の可視化</a></li><li><a href="#h8">8. コスト管理</a></li><li><a href="#h9">9. 標準化資産の管理</a></li><li><a href="#h10">10. このガイドで確認していないこと</a></li><li><a href="#h11">関連</a></li></ol></nav>
+  <div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-07</td></tr>
+<tr><td>ドキュメント種別</td><td>運営ガイド（v0.1 素案）</td></tr>
+<tr><td>対象</td><td>GrowthNow 開発、および今後の AI 駆動開発案件</td></tr>
+<tr><td>前提</td><td>Claude Code × GitHub（<code>gh</code> コマンド操作） / AWS または Vercel</td></tr>
+<tr><td>関連</td><td><a href="system-implementation-design.html">システムインプリメント設計</a> / <a href="open-questions.html">未決事項台帳</a></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h0">0. このガイドの立ち位置</h2>
+<p><strong>案件が決まっていない段階のガイドです。</strong> 特定案件の運営手順ではなく、<strong>案件が来たときにそのまま持ち込める運営の型</strong>を定めます。</p>
+<p>従来の PJ 運営ガイドと決定的に違うのは、<strong>作業者の多くが AI になる</strong>ことです。そこから次の 3 つが変わります。</p>
+<ol>
+<li><strong>役割分担の記述先が変わる</strong> — 人の職務記述書ではなく、Subagent 定義と Skill が実体になる</li>
+<li><strong>「完了」の扱いが変わる</strong> — AI の「できました」は主張であって事実ではない（§6）</li>
+<li><strong>ドキュメントが実行対象になる</strong> — ルールを書けば AI の挙動が変わる。読まれない規約は存在しないのと同じ</li>
+</ol>
+<hr>
+<h2 id="h1">1. 体制と役割</h2>
+<h3>1.1 人と AI の分担</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>区分</th><th>担当</th><th>具体</th></tr></thead><tbody>
+<tr><td><strong>決める</strong></td><td>人</td><td>範囲、優先順位、トレードオフ、投資判断、顧客合意</td></tr>
+<tr><td><strong>確かめる</strong></td><td>人 + 仕組み</td><td>証拠の確認、受入判定、統制系変更のレビュー</td></tr>
+<tr><td><strong>作る</strong></td><td>AI</td><td>調査、設計案、実装、文書、図、テスト</td></tr>
+<tr><td><strong>回す</strong></td><td>仕組み</td><td>CI、レビュー、公開、記録</td></tr>
+</tbody></table></div>
+<blockquote><strong>人の仕事は減りますが、難しくなります。</strong> 「どこまでを AI に任せ、どこで引き取るか」の設計が主業務になるため、<strong>判断の質がそのまま成果物の質</strong>になります。</blockquote>
+<h3>1.2 ロール定義の置き場所</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>ロール記述</th><th>置き場所</th><th>版管理</th></tr></thead><tbody>
+<tr><td>AI の役割</td><td>Subagent 定義（<code>.claude/agents/*.md</code>）</td><td>Git</td></tr>
+<tr><td>工程の手順</td><td>Skill（<code>SKILL.md</code>）</td><td>Git</td></tr>
+<tr><td>守らせたい制約</td><td><code>CLAUDE.md</code> / <code>rules/</code></td><td>Git</td></tr>
+<tr><td>人の役割</td><td>本ガイド §1.1 + 体制図</td><td>Git（MD 原本）</td></tr>
+</tbody></table></div>
+<p><strong>人の体制図と AI の体制定義を別管理にしないこと。</strong> 片方だけ更新されると、誰も気づかないまま分担がズレます。</p>
+<hr>
+<h2 id="h2">2. 進め方</h2>
+<h3>2.1 フェーズとゲート</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>フェーズ</th><th>主な成果物</th><th>抜けるための条件（ゲート）</th></tr></thead><tbody>
+<tr><td>0</td><td>立ち上げ</td><td>リポジトリ初期構成、ルール、体制</td><td>標準資産が配置され、AI が規約どおりに動くことを 1 件で確認</td></tr>
+<tr><td>1</td><td>要件定義</td><td>要件定義書、外部 IF 一覧、未決台帳</td><td><strong>スコープの対象外が書かれている</strong></td></tr>
+<tr><td>2</td><td>概要設計</td><td>アーキ方針、データモデル、方式</td><td>未検証事項が列挙されている</td></tr>
+<tr><td>3</td><td>詳細設計</td><td>詳細設計書、IF 定義</td><td>受入条件が書けている</td></tr>
+<tr><td>4</td><td>実装</td><td>コード、テスト</td><td>CI 緑 + 受入条件の証拠</td></tr>
+<tr><td>5</td><td>リリース</td><td>デプロイ、手順</td><td>ロールバック手順が実在する</td></tr>
+<tr><td>6</td><td>運用</td><td>監視、ポストモーテム</td><td>—</td></tr>
+</tbody></table></div>
+<blockquote><strong>ゲート条件を「できていること」ではなく「書かれていること」で定義しています。</strong> 曖昧な完了宣言を止めるためです（§6）。</blockquote>
+<h3>2.2 スコープの扱い</h3>
+<p><strong>対象を書くだけでは足りず、対象外を明記します。</strong> 本件のように案件が未確定で製品構想が大きい場合、境界を書かないと要件は際限なく広がります。</p>
+<hr>
+<h2 id="h3">3. 意思決定と未決管理</h2>
+<h3>3.1 未決事項は隠さず台帳にする</h3>
+<p>未決事項は <a href="open-questions.html">未決事項台帳</a> に一元管理し、<strong>HTML で公開</strong>します。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>列</th><th>意味</th></tr></thead><tbody>
+<tr><td>ID</td><td>追跡用</td></tr>
+<tr><td>問い</td><td><strong>疑問形で書く</strong>（「〜の検討」ではなく「〜をどうするか」）</td></tr>
+<tr><td>なぜ要るか</td><td>これが決まらないと何が止まるか</td></tr>
+<tr><td>決める人</td><td>空欄にしない</td></tr>
+<tr><td>期限</td><td>空欄にしない</td></tr>
+<tr><td>状態</td><td>未決 / 決定 / 保留（理由つき）</td></tr>
+</tbody></table></div>
+<h3>3.2 決まったことは決定記録に残す</h3>
+<p>決定は台帳から消さず、<strong>決定日・決定者・理由</strong>とともに残します。理由が無いと同じ議論を繰り返すためです。</p>
+<h3>3.3 未決のまま次工程へ進んでよい</h3>
+<p><strong>未決がはみ出すことは許容します。</strong> ただし次の 2 つを満たすこと。</p>
+<ol>
+<li>台帳に載っていること</li>
+<li>その未決が<strong>どの成果物の前提になっているか</strong>が分かること</li>
+</ol>
+<p>載っていない未決は、「決まった」ものとして扱われます。</p>
+<hr>
+<h2 id="h4">4. ドキュメント運用</h2>
+<h3>4.1 原本は Markdown、Git 管理</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>形式</th><th>役割</th></tr></thead><tbody>
+<tr><td><strong>Markdown</strong></td><td><strong>原本</strong>。Git で差分管理</td></tr>
+<tr><td>HTML</td><td>読む用。MD から自動生成。GitHub Pages</td></tr>
+<tr><td>MS365</td><td>承認・社外提示用。MD から書き出す</td></tr>
+</tbody></table></div>
+<p><strong>手で二重管理しないこと。</strong> MS365 側を直接編集すると原本が 2 つになり、必ず食い違います。</p>
+<h3>4.2 使い分け</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>文書</th><th>形式</th><th>理由</th></tr></thead><tbody>
+<tr><td>技術文書・標準・台帳</td><td>HTML</td><td>更新が頻繁。差分が要る</td></tr>
+<tr><td>要件定義書</td><td>MD 原本 → Word</td><td>承認が要る</td></tr>
+<tr><td>企画・投資判断資料</td><td>MD 原本 → PowerPoint</td><td>社内提示</td></tr>
+<tr><td>一覧・集計</td><td>MD/YAML 原本 → Excel</td><td>既に <code>/company-sheet</code> がある</td></tr>
+</tbody></table></div>
+<blockquote><strong>Word / PowerPoint の生成は未整備です。</strong> 現状 Office 系は Excel（xlsx）のみで、実績も 1 本です。<strong>Q-10 / Q-11 として台帳に載せました。</strong></blockquote>
+<h3>4.3 文書の鮮度</h3>
+<p><strong>更新されない文書は害になります。</strong> 「いつ時点の情報か」を全文書の冒頭に置き、古いものは古いと分かるようにします。</p>
+<hr>
+<h2 id="h5">5. GitHub 運用</h2>
+<h3>5.1 原則</h3>
+<ul>
+<li>操作は <strong><code>gh</code> コマンド</strong>で行う（画面操作は再現性が無く、AI も実行できない）</li>
+<li>ファイル生成を伴う作業は<strong>ブランチ + PR</strong></li>
+<li>ブランチ名・コミットメッセージは規約に従う（AI が守れる形で書く）</li>
+<li>Issue / Projects でタスクを可視化する</li>
+</ul>
+<h3>5.2 PR に必ず書くこと</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>理由</th></tr></thead><tbody>
+<tr><td>何を変えたか</td><td>—</td></tr>
+<tr><td><strong>何を確認していないか</strong></td><td>§6</td></tr>
+<tr><td>レビュー結果（機械 / 構造 / 内容）</td><td>判断の根拠</td></tr>
+<tr><td>関連 Issue</td><td>追跡</td></tr>
+</tbody></table></div>
+<h3>5.3 自動マージの条件</h3>
+<p>レビューを通さずに自動マージしないこと。<strong>ただし「レビュー通過 = 実用可」ではありません</strong>（§6）。</p>
+<hr>
+<h2 id="h6">6. レビューと完了判定</h2>
+<h3>6.1 完了は主張ではなく証拠で判定する</h3>
+<blockquote>AI の「終わりました」は事実ではなく、ただの主張である。</blockquote>
+<p><strong>実測（2026-08-16）</strong>: 本リポジトリの <code>status: completed</code> のタスク記録 <strong>237 件のうち、未検証事項を書いていたのは 18 件（7.6%）</strong>。<strong>92.4% が、確認していないことを書かないまま「完了」と記録していました。</strong></p>
+<p>対策として、完了報告に次を必須とします。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>必須項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>証拠</td><td>テスト結果、実行ログ、生成物のパス</td></tr>
+<tr><td><strong>未検証事項</strong></td><td>確認していないことを<strong>独立した項目として</strong>書く</td></tr>
+<tr><td>既知の制約</td><td>動くが使えない条件</td></tr>
+</tbody></table></div>
+<p><strong>「未検証事項: なし」と書く場合は、なぜ無いと言えるかを書くこと。</strong></p>
+<h3>6.2 不確実さを分量で埋めない</h3>
+<p>自信のない箇所ほど説明が長くなる傾向があります。<strong>丁寧な説明は検証の証ではありません。</strong> 確認していないことは、説明を足すのではなく一行で申告します。</p>
+<h3>6.3 人が見るべき変更</h3>
+<p><strong>全部を人が見るのは不可能で、全部を AI に任せるのも危険です。</strong> 線引きを定義します。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>必ず人が見る</th><th>理由</th></tr></thead><tbody>
+<tr><td>ルール・規約・エージェント定義の変更</td><td><strong>AI の挙動そのものが変わる</strong></td></tr>
+<tr><td>権限・認証・秘密情報に関わる変更</td><td>取り返しがつかない</td></tr>
+<tr><td>データモデル・マイグレーション</td><td>後から戻せない</td></tr>
+<tr><td>外部に出る変更（公開・送信・課金）</td><td>影響が外部に及ぶ</td></tr>
+</tbody></table></div>
+<blockquote><strong>実測（2026-08-09）</strong>: 統制系（hooks / rules / CLAUDE.md / skills）を含む PR が 60 件中 10 件（16.7%）あり、<strong>そのすべてが機械レビューも人間レビューも通っていませんでした</strong>。AI が自分を縛るルールを自分で書き換えている状態です。</blockquote>
+<hr>
+<h2 id="h7">7. 進捗の可視化</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>単位</th><th>方法</th><th>頻度</th></tr></thead><tbody>
+<tr><td>日</td><td>作業記録（タスクログ）</td><td>都度</td></tr>
+<tr><td>週</td><td>進捗・決定事項・未決の更新を HTML 配信</td><td>週次</td></tr>
+<tr><td>フェーズ</td><td>ゲート判定</td><td>フェーズ末</td></tr>
+</tbody></table></div>
+<p><strong>週次配信には「今週決まったこと」と「今週も決まらなかったこと」を両方載せること。</strong> 後者が溜まっているときほど、進んでいるように見えて止まっています。</p>
+<hr>
+<h2 id="h8">8. コスト管理</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>対象</th><th>考え方</th></tr></thead><tbody>
+<tr><td>AI 実行コスト</td><td>並列実行は便利だが消費が大きい。既定は単体、並列は明示指定時</td></tr>
+<tr><td>クラウド</td><td>AWS / Vercel の選択基準は<a href="system-implementation-design.html">インプリメント設計</a> §6</td></tr>
+<tr><td>人のコスト</td><td><strong>レビュー待ちが最大のコスト</strong>。判断の期限を台帳に入れる</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h9">9. 標準化資産の管理</h2>
+<p>AI 駆動開発では、Skill・Subagent・ルール・Memory 自体が<strong>成果物であり資産</strong>です。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>資産</th><th>管理</th></tr></thead><tbody>
+<tr><td>Skill / Subagent</td><td>Git。真ソースとランタイムの同期を定期確認</td></tr>
+<tr><td>ルール</td><td>Git。変更は人のレビュー必須（§6.3）</td></tr>
+<tr><td>Memory</td><td>事実のみ。古くなったら消す</td></tr>
+<tr><td>Plugin</td><td>版を付けて配布</td></tr>
+</tbody></table></div>
+<blockquote><strong>実測（2026-12-07）</strong>: 本リポジトリは真ソース（<code>plugins/</code>）とランタイム（<code>.claude/skills/</code>）が <strong>3 件ずれて</strong>います。<strong>「同期する」と規約に書いてあるのに守られていません。</strong> 手動コピーに頼る設計自体を見直す必要があります（Q-07）。</blockquote>
+<p>詳細は<a href="system-implementation-design.html">システムインプリメント設計</a>。</p>
+<hr>
+<h2 id="h10">10. このガイドで確認していないこと</h2>
+<ol>
+<li><strong>社内の既存 PJ 運営ルール・標準を確認していない</strong>。本ガイドと衝突する可能性がある</li>
+<li>実際の<strong>体制（人員・役割・決裁者）を聞いていない</strong>。§1 は一般論に留まる</li>
+<li>MS365 の運用環境（SharePoint / Teams / 承認フロー）を<strong>確認していない</strong></li>
+<li>§6.1・§6.3 の実測値は<strong>本リポジトリのもの</strong>で、GrowthNow 開発には別途計測が要る</li>
+<li>工数・コストの実績値を<strong>持っていない</strong>。§8 は方針のみ</li>
+<li>本ガイドは<strong>運用して検証していない</strong>。v0.1 素案</li>
+</ol>
+<hr>
+<h2 id="h11">関連</h2>
+<ul>
+<li><a href="system-implementation-design.html">システムインプリメント設計</a></li>
+<li><a href="open-questions.html">未決事項台帳</a></li>
+<li><a href="requirements-deliverables.html">要件定義で必要な成果物一覧</a></li>
+</ul>
+  <p class="updated">生成: 2026-12-07 13:52 — <a href="../../index.html">トップへ戻る</a></p>
+</div>
+</body>
+</html>
