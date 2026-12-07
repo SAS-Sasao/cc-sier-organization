@@ -24,6 +24,95 @@
 
 ---
 
+### 文書の立ち位置
+
+<svg viewBox="0 0 920 600" role="img" aria-label="ERP ドキュメント体系図：ブループリントからプログラム計画、3 つの基準文書と未決事項台帳を経て、要件定義書と概要設計書に至る流れ" style="width:100%;height:auto;max-width:920px;display:block;margin:24px auto;font-family:system-ui,sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/>
+    </marker>
+  </defs>
+
+  <!-- 段ラベル -->
+  <g font-size="12" fill="var(--muted)" text-anchor="end">
+    <text x="92" y="48">入力</text>
+    <text x="92" y="148">計画</text>
+    <text x="92" y="268">基準</text>
+    <text x="92" y="400">状態</text>
+    <text x="92" y="520">成果</text>
+  </g>
+  <line x1="104" y1="20" x2="104" y2="575" stroke="var(--border)" stroke-dasharray="3 4"/>
+
+  <!-- 入力 -->
+  <rect x="300" y="20" width="320" height="52" rx="10" fill="var(--bg3)" stroke="var(--border)"/>
+  <text x="460" y="42" text-anchor="middle" font-size="14" font-weight="600" fill="var(--text)">GrowthNow ブループリント</text>
+  <text x="460" y="60" text-anchor="middle" font-size="11" fill="var(--muted)">画像 PDF・テキスト層なし / 目視で書き起こし</text>
+  <line x1="460" y1="72" x2="460" y2="112" stroke="var(--muted)" marker-end="url(#ah)"/>
+
+  <!-- 計画 -->
+  <rect x="300" y="116" width="320" height="52" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="460" y="138" text-anchor="middle" font-size="14" font-weight="600" fill="var(--text)">プログラム計画</text>
+  <text x="460" y="156" text-anchor="middle" font-size="11" fill="var(--muted)">読解・外部 IF・論点・スケジュール</text>
+  <line x1="460" y1="168" x2="460" y2="196" stroke="var(--muted)"/>
+  <line x1="200" y1="196" x2="720" y2="196" stroke="var(--muted)"/>
+  <line x1="200" y1="196" x2="200" y2="222" stroke="var(--muted)" marker-end="url(#ah)"/>
+  <line x1="460" y1="196" x2="460" y2="222" stroke="var(--muted)" marker-end="url(#ah)"/>
+  <line x1="720" y1="196" x2="720" y2="222" stroke="var(--muted)" marker-end="url(#ah)"/>
+
+  <!-- 基準 3 本 -->
+  <g>
+    <rect x="120" y="226" width="160" height="86" rx="10" fill="var(--bg2)" stroke="var(--border)"/>
+    <text x="200" y="250" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">PJ 運営ガイド</text>
+    <text x="200" y="272" text-anchor="middle" font-size="16" font-weight="700" fill="var(--accent)">どう進めるか</text>
+    <text x="200" y="294" text-anchor="middle" font-size="10.5" fill="var(--muted)">体制・ゲート・完了判定</text>
+  </g>
+  <g>
+    <rect x="380" y="226" width="160" height="86" rx="10" fill="var(--bg2)" stroke="var(--border)"/>
+    <text x="460" y="250" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">インプリメント設計</text>
+    <text x="460" y="272" text-anchor="middle" font-size="16" font-weight="700" fill="var(--accent)">どう作るか</text>
+    <text x="460" y="294" text-anchor="middle" font-size="10.5" fill="var(--muted)">仕組み 28 項目・標準化</text>
+  </g>
+  <g>
+    <rect x="640" y="226" width="160" height="86" rx="10" fill="var(--bg2)" stroke="var(--border)"/>
+    <text x="720" y="250" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">成果物一覧</text>
+    <text x="720" y="272" text-anchor="middle" font-size="16" font-weight="700" fill="var(--accent)">何を出すか</text>
+    <text x="720" y="294" text-anchor="middle" font-size="10.5" fill="var(--muted)">33 件 / 1 月必須 18</text>
+  </g>
+
+  <line x1="200" y1="312" x2="200" y2="340" stroke="var(--muted)"/>
+  <line x1="460" y1="312" x2="460" y2="340" stroke="var(--muted)"/>
+  <line x1="720" y1="312" x2="720" y2="340" stroke="var(--muted)"/>
+  <line x1="200" y1="340" x2="720" y2="340" stroke="var(--muted)"/>
+  <line x1="460" y1="340" x2="460" y2="364" stroke="var(--muted)" marker-end="url(#ah)"/>
+
+  <!-- 未決事項台帳 -->
+  <rect x="300" y="368" width="320" height="58" rx="10" fill="var(--bg3)" stroke="#f59e0b" stroke-width="2"/>
+  <text x="460" y="391" text-anchor="middle" font-size="14" font-weight="600" fill="var(--text)">未決事項台帳</text>
+  <text x="460" y="410" text-anchor="middle" font-size="11.5" fill="var(--muted)">何が決まっていないか — 未決 28 / 決定 6</text>
+  <text x="460" y="443" text-anchor="middle" font-size="10.5" fill="var(--muted)">載っていない未決は「決まった」ものとして扱われる</text>
+  <line x1="460" y1="455" x2="460" y2="478" stroke="var(--muted)"/>
+  <line x1="280" y1="478" x2="640" y2="478" stroke="var(--muted)"/>
+  <line x1="280" y1="478" x2="280" y2="500" stroke="var(--muted)" marker-end="url(#ah)"/>
+  <line x1="640" y1="478" x2="640" y2="500" stroke="var(--muted)" marker-end="url(#ah)"/>
+
+  <!-- 成果 -->
+  <rect x="170" y="504" width="220" height="56" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="280" y="527" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--text)">要件定義書 v1.0</text>
+  <text x="280" y="546" text-anchor="middle" font-size="11" fill="var(--muted)">合意・投資判断・開発指示</text>
+  <rect x="530" y="504" width="220" height="56" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="640" y="527" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--text)">概要設計書 v1.0</text>
+  <text x="640" y="546" text-anchor="middle" font-size="11" fill="var(--muted)">方式・データモデル</text>
+
+  <rect x="790" y="504" width="120" height="56" rx="10" fill="none" stroke="#ef4444" stroke-dasharray="4 3"/>
+  <text x="850" y="528" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">2027-01-31</text>
+  <text x="850" y="546" text-anchor="middle" font-size="10.5" fill="var(--muted)">締切</text>
+</svg>
+
+**3 本の基準文書は「どう進めるか / どう作るか / 何を出すか」で割れています。**
+本書は中央の「どう作るか」にあたります。必要な図の一覧は[図の棚卸し](diagram-inventory.md)を参照してください。
+
+---
+
 ## 1. 前提とする構成
 
 ```
@@ -393,3 +482,4 @@ Markdown（原本・Git）
 - [PJ 運営ガイド](pj-operation-guide.md)
 - [未決事項台帳](open-questions.md)
 - [要件定義で必要な成果物一覧](requirements-deliverables.md)
+- [図の棚卸し（5W2H）](diagram-inventory.md)

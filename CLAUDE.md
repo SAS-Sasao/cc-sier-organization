@@ -28,7 +28,7 @@
 主要機能:
 
 - **マルチ組織運営**: `.companies/` 配下で複数組織を並列管理（現在 3 組織）
-- **Skill による業務自動化**: 18 種類の `/company-*` コマンド
+- **Skill による業務自動化**: 19 種類の `/company-*` コマンド
 - **Subagent による専門領域**: 20 種のロール別エージェント
 - **3 層レビュー + auto-merge**: Skill 成果物を機械的・構造的・LLM的に 3 層で品質担保
 - **Case Bank 継続学習**: 過去タスクログを報酬スコア付きで蓄積し次セッションで参照
@@ -75,6 +75,7 @@
 | `/company-digest-insights` | ダイジェストから知見抽出 → 原文精読 → 実測 → 採用判断カタログ追記 |
 | `/company-insights-cycle` | digest-insights → HTML 生成 → Pages 公開を直列実行（軽量オーケストレータ） |
 | `/company-today` | Projects v2 のオープン TODO から選んで subagent/skill へ委譲 |
+| `/company-erp` | ERP 案件推進（論点・要件・設計・基礎・図・棚卸し）+ L0/L1/L2 + HTML 公開 |
 
 ### Git / PR
 
@@ -108,7 +109,7 @@ node .claude/skills/company-drawio/references/review-drawio.js docs/drawio/{file
 cc-sier-organization/
 ├── .claude-plugin/           ← plugin.json / marketplace.json
 ├── .claude/
-│   ├── skills/               ← ランタイム Skill（plugins からの同期先、18種）
+│   ├── skills/               ← ランタイム Skill（plugins からの同期先、19種）
 │   ├── agents/               ← 20 種の Subagent
 │   ├── hooks/                ← 17 本の Shell スクリプト（Case Bank / Dashboard 等）
 │   └── rules/                ← 詳細ルール（本 CLAUDE.md から @参照）

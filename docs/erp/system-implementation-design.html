@@ -5,53 +5,171 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>システムインプリメント設計（AI 駆動開発の標準化） | 知見解析レポート</title>
 <style>
-:root { --bg:#0b1222; --bg2:#131d2f; --bg3:#0f1829; --text:#e2e8f0; --accent:#4361ee;
-        --border:#1e293b; --muted:#94a3b8; --code:#fbbf24; }
-@media (prefers-color-scheme: light) {
-  :root { --bg:#f8fafc; --bg2:#fff; --bg3:#f1f5f9; --text:#0f172a; --accent:#3730a3;
-          --border:#e2e8f0; --muted:#475569; --code:#b45309; }
+/* ---- パレット（ダーク既定 / ライト上書き）---- */
+:root{
+  --bg:#0c1320; --bg2:#141d2c; --bg3:#1a2434; --bg4:#222f44;
+  --text:#e6edf7; --muted:#97a6bd; --border:#27344a; --border2:#38485f;
+  --accent:#5b8def; --accent2:#8b6cf6; --code:#ffcb6b;
+  --ok:#3cc08d; --warn:#f0a93b; --ng:#ef5f6b; --info:#4cc4e0;
+  --dot:rgba(255,255,255,.05);
+  --sheet:0 14px 40px rgba(0,0,0,.45);
+  --lift:0 2px 12px rgba(0,0,0,.26);
 }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--text); line-height:1.85;
-       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif; }
-.wrap { max-width:960px; margin:0 auto; padding:32px 20px 80px; }
-a { color:var(--accent); text-decoration:none; }
-a:hover { text-decoration:underline; }
-.crumb { font-size:13px; color:var(--muted); margin-bottom:20px; }
-h1 { font-size:26px; line-height:1.5; margin:0 0 20px; padding-bottom:14px; border-bottom:2px solid var(--accent); }
-h2 { font-size:20px; margin:44px 0 14px; padding-left:11px; border-left:4px solid var(--accent); scroll-margin-top:20px; }
-h3 { font-size:17px; margin:30px 0 10px; color:var(--text); }
-h4 { font-size:15px; margin:22px 0 8px; color:var(--muted); }
-p { margin:12px 0; }
-hr { border:0; border-top:1px solid var(--border); margin:32px 0; }
-code { background:var(--bg3); color:var(--code); padding:2px 6px; border-radius:4px;
-       font-size:.88em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; word-break:break-all; }
-pre { background:var(--bg3); border:1px solid var(--border); border-radius:8px;
-      padding:14px 16px; overflow-x:auto; }
-pre code { background:none; color:var(--text); padding:0; font-size:13px; }
-blockquote { margin:16px 0; padding:12px 18px; background:var(--bg2);
-             border-left:4px solid var(--muted); border-radius:0 6px 6px 0; color:var(--muted); }
-blockquote strong { color:var(--text); }
-ul,ol { padding-left:24px; margin:12px 0; }
-li { margin:6px 0; }
-.table-wrap { overflow-x:auto; margin:18px 0; -webkit-overflow-scrolling:touch; }
-table { border-collapse:collapse; width:100%; font-size:14px; min-width:480px; }
-th,td { border:1px solid var(--border); padding:8px 12px; text-align:left; vertical-align:top; }
-th { background:var(--bg3); font-weight:600; white-space:nowrap; }
-tbody tr:nth-child(even) { background:rgba(148,163,184,.05); }
-.toc { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:16px 20px; margin:24px 0 36px; }
-.toc-title { font-size:13px; color:var(--muted); margin-bottom:8px; letter-spacing:.04em; }
-.toc ol { margin:0; padding-left:20px; font-size:14px; }
-.metabar { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; }
-.tag { font-size:12px; background:var(--bg3); border:1px solid var(--border);
-       border-radius:999px; padding:3px 12px; color:var(--muted); }
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; margin-top:24px; }
-.card { display:block; background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--accent);
-        border-radius:8px; padding:18px 20px; transition:.18s; }
-.card:hover { transform:translateY(-2px); box-shadow:0 6px 22px rgba(0,0,0,.22); text-decoration:none; }
-.card-title { font-size:15px; font-weight:600; color:var(--text); line-height:1.55; margin-bottom:10px; }
-.card-meta { font-size:12px; color:var(--muted); }
-.updated { margin-top:48px; font-size:12px; color:var(--muted); text-align:center; }
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#eef2f7; --bg2:#ffffff; --bg3:#f4f7fb; --bg4:#e8eef7;
+    --text:#111a28; --muted:#55657d; --border:#dde4ee; --border2:#c3cedd;
+    --accent:#2f6fe4; --accent2:#6d4ae0; --code:#a8570b;
+    --ok:#1b9c6d; --warn:#c77c10; --ng:#d63d4c; --info:#1b8fae;
+    --dot:rgba(23,43,77,.07);
+    --sheet:0 10px 30px rgba(23,43,77,.10);
+    --lift:0 2px 10px rgba(23,43,77,.08);
+  }
+}
+*{box-sizing:border-box;}
+
+/* ---- キャンバス（draw.io 風のドットグリッド）---- */
+body{
+  margin:0; color:var(--text); line-height:1.9;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-feature-settings:"palt" 1;
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+
+/* ---- シート（キャンバスに置かれた紙）---- */
+.wrap{
+  max-width:1060px; margin:28px auto 64px; padding:40px 46px 56px;
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:16px; box-shadow:var(--sheet);
+}
+@media(max-width:720px){ .wrap{margin:0;border-radius:0;border-left:0;border-right:0;padding:26px 18px 40px;} }
+
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;}
+a:hover{border-bottom-color:currentColor;}
+
+.crumb{font-size:12.5px;color:var(--muted);margin-bottom:22px;letter-spacing:.02em;}
+.crumb a{color:var(--muted);}
+
+/* ---- 見出し ---- */
+h1{
+  font-size:28px;line-height:1.5;margin:0 0 10px;padding:0 0 16px;letter-spacing:.01em;
+  border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--accent),var(--accent2) 55%,transparent) 1;
+}
+h2{
+  font-size:19.5px;margin:52px 0 16px;padding:10px 14px;scroll-margin-top:16px;letter-spacing:.01em;
+  background:linear-gradient(90deg,var(--bg3),transparent 70%);
+  border-left:4px solid var(--accent); border-radius:0 8px 8px 0;
+}
+h3{font-size:16.5px;margin:32px 0 10px;padding-left:12px;border-left:3px solid var(--border2);}
+h4{font-size:14.5px;margin:22px 0 8px;color:var(--muted);letter-spacing:.03em;}
+p{margin:13px 0;}
+hr{border:0;border-top:1px dashed var(--border2);margin:38px 0;}
+strong{color:var(--text);font-weight:700;}
+
+/* ---- コード ---- */
+code{
+  background:var(--bg3);color:var(--code);padding:2px 7px;border:1px solid var(--border);
+  border-radius:5px;font-size:.85em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  word-break:break-all;
+}
+pre{
+  background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:16px 18px;overflow-x:auto;box-shadow:var(--lift);position:relative;
+}
+pre code{background:none;color:var(--text);padding:0;border:0;font-size:12.8px;line-height:1.75;}
+
+/* ---- 引用＝注記パネル ---- */
+blockquote{
+  margin:20px 0;padding:14px 18px;background:var(--bg3);
+  border:1px solid var(--border);border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0;color:var(--muted);box-shadow:var(--lift);
+}
+blockquote strong{color:var(--text);}
+blockquote p{margin:6px 0;}
+
+ul,ol{padding-left:26px;margin:13px 0;}
+li{margin:7px 0;}
+li::marker{color:var(--accent);}
+
+/* ---- テーブル ---- */
+.table-wrap{
+  margin:22px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:12px;box-shadow:var(--lift);
+}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.6px;min-width:520px;}
+thead th{
+  position:sticky;top:0;z-index:2;background:var(--bg4);
+  font-weight:700;white-space:nowrap;text-align:left;letter-spacing:.02em;
+  padding:11px 14px;border-bottom:2px solid var(--accent);color:var(--text);
+}
+tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:0;}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
+tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
+
+/* ---- バッジ（状態・優先度）---- */
+.badge{
+  display:inline-block;font-size:11.5px;font-weight:700;line-height:1.7;
+  padding:1px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;
+}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);}
+.b-ng{color:var(--ng);background:color-mix(in srgb,var(--ng) 14%,transparent);}
+.b-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);}
+.b-info{color:var(--info);background:color-mix(in srgb,var(--info) 14%,transparent);}
+.b-key{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);}
+.b-mute{color:var(--muted);background:transparent;}
+
+/* ---- 図 ---- */
+svg{max-width:100%;height:auto;}
+.wrap > svg, p > svg{
+  display:block;margin:28px auto;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+}
+figure{margin:28px 0;}
+figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ---- 目次 ---- */
+.toc{
+  background:var(--bg3);border:1px solid var(--border);border-left:4px solid var(--accent2);
+  border-radius:0 12px 12px 0;padding:18px 24px;margin:26px 0 40px;box-shadow:var(--lift);
+}
+.toc-title{font-size:11.5px;color:var(--muted);margin-bottom:10px;letter-spacing:.14em;text-transform:uppercase;}
+.toc ol{margin:0;padding-left:20px;font-size:13.6px;columns:2;column-gap:32px;}
+.toc li{margin:5px 0;break-inside:avoid;}
+@media(max-width:720px){ .toc ol{columns:1;} }
+
+/* ---- メタ情報チップ ---- */
+.metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;}
+.tag{
+  font-size:11.5px;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:6px;padding:4px 11px;color:var(--muted);letter-spacing:.02em;
+}
+
+/* ---- 一覧カード ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;margin-top:26px;}
+.card{
+  display:block;background:var(--bg3);border:1px solid var(--border2);
+  border-top:3px solid var(--accent);border-radius:12px;padding:20px 22px;
+  transition:transform .16s,box-shadow .16s,border-color .16s;box-shadow:var(--lift);
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
+.card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
+.card-meta{font-size:11.8px;color:var(--muted);}
+.updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
+
+/* ---- 印刷 ---- */
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;border:0;max-width:none;margin:0;padding:0;}
+  .toc,.crumb{display:none;}
+  h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+}
 </style>
 </head>
 <body>
@@ -78,6 +196,90 @@ tbody tr:nth-child(even) { background:rgba(148,163,184,.05); }
 <li>足りないものを<strong>作る順に並べる</strong>（§10）</li>
 </ol>
 <p>という順で進めます。既存資産の整理は結果であって目的ではありません。</p>
+<hr>
+<h3>文書の立ち位置</h3>
+<svg viewBox="0 0 920 600" role="img" aria-label="ERP ドキュメント体系図：ブループリントからプログラム計画、3 つの基準文書と未決事項台帳を経て、要件定義書と概要設計書に至る流れ" style="width:100%;height:auto;max-width:920px;display:block;margin:24px auto;font-family:system-ui,sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/>
+    </marker>
+  </defs>
+
+  <!-- 段ラベル -->
+  <g font-size="12" fill="var(--muted)" text-anchor="end">
+    <text x="92" y="48">入力</text>
+    <text x="92" y="148">計画</text>
+    <text x="92" y="268">基準</text>
+    <text x="92" y="400">状態</text>
+    <text x="92" y="520">成果</text>
+  </g>
+  <line x1="104" y1="20" x2="104" y2="575" stroke="var(--border)" stroke-dasharray="3 4"/>
+
+  <!-- 入力 -->
+  <rect x="300" y="20" width="320" height="52" rx="10" fill="var(--bg3)" stroke="var(--border)"/>
+  <text x="460" y="42" text-anchor="middle" font-size="14" font-weight="600" fill="var(--text)">GrowthNow ブループリント</text>
+  <text x="460" y="60" text-anchor="middle" font-size="11" fill="var(--muted)">画像 PDF・テキスト層なし / 目視で書き起こし</text>
+  <line x1="460" y1="72" x2="460" y2="112" stroke="var(--muted)" marker-end="url(#ah)"/>
+
+  <!-- 計画 -->
+  <rect x="300" y="116" width="320" height="52" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="460" y="138" text-anchor="middle" font-size="14" font-weight="600" fill="var(--text)">プログラム計画</text>
+  <text x="460" y="156" text-anchor="middle" font-size="11" fill="var(--muted)">読解・外部 IF・論点・スケジュール</text>
+  <line x1="460" y1="168" x2="460" y2="196" stroke="var(--muted)"/>
+  <line x1="200" y1="196" x2="720" y2="196" stroke="var(--muted)"/>
+  <line x1="200" y1="196" x2="200" y2="222" stroke="var(--muted)" marker-end="url(#ah)"/>
+  <line x1="460" y1="196" x2="460" y2="222" stroke="var(--muted)" marker-end="url(#ah)"/>
+  <line x1="720" y1="196" x2="720" y2="222" stroke="var(--muted)" marker-end="url(#ah)"/>
+
+  <!-- 基準 3 本 -->
+  <g>
+    <rect x="120" y="226" width="160" height="86" rx="10" fill="var(--bg2)" stroke="var(--border)"/>
+    <text x="200" y="250" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">PJ 運営ガイド</text>
+    <text x="200" y="272" text-anchor="middle" font-size="16" font-weight="700" fill="var(--accent)">どう進めるか</text>
+    <text x="200" y="294" text-anchor="middle" font-size="10.5" fill="var(--muted)">体制・ゲート・完了判定</text>
+  </g>
+  <g>
+    <rect x="380" y="226" width="160" height="86" rx="10" fill="var(--bg2)" stroke="var(--border)"/>
+    <text x="460" y="250" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">インプリメント設計</text>
+    <text x="460" y="272" text-anchor="middle" font-size="16" font-weight="700" fill="var(--accent)">どう作るか</text>
+    <text x="460" y="294" text-anchor="middle" font-size="10.5" fill="var(--muted)">仕組み 28 項目・標準化</text>
+  </g>
+  <g>
+    <rect x="640" y="226" width="160" height="86" rx="10" fill="var(--bg2)" stroke="var(--border)"/>
+    <text x="720" y="250" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">成果物一覧</text>
+    <text x="720" y="272" text-anchor="middle" font-size="16" font-weight="700" fill="var(--accent)">何を出すか</text>
+    <text x="720" y="294" text-anchor="middle" font-size="10.5" fill="var(--muted)">33 件 / 1 月必須 18</text>
+  </g>
+
+  <line x1="200" y1="312" x2="200" y2="340" stroke="var(--muted)"/>
+  <line x1="460" y1="312" x2="460" y2="340" stroke="var(--muted)"/>
+  <line x1="720" y1="312" x2="720" y2="340" stroke="var(--muted)"/>
+  <line x1="200" y1="340" x2="720" y2="340" stroke="var(--muted)"/>
+  <line x1="460" y1="340" x2="460" y2="364" stroke="var(--muted)" marker-end="url(#ah)"/>
+
+  <!-- 未決事項台帳 -->
+  <rect x="300" y="368" width="320" height="58" rx="10" fill="var(--bg3)" stroke="#f59e0b" stroke-width="2"/>
+  <text x="460" y="391" text-anchor="middle" font-size="14" font-weight="600" fill="var(--text)">未決事項台帳</text>
+  <text x="460" y="410" text-anchor="middle" font-size="11.5" fill="var(--muted)">何が決まっていないか — 未決 28 / 決定 6</text>
+  <text x="460" y="443" text-anchor="middle" font-size="10.5" fill="var(--muted)">載っていない未決は「決まった」ものとして扱われる</text>
+  <line x1="460" y1="455" x2="460" y2="478" stroke="var(--muted)"/>
+  <line x1="280" y1="478" x2="640" y2="478" stroke="var(--muted)"/>
+  <line x1="280" y1="478" x2="280" y2="500" stroke="var(--muted)" marker-end="url(#ah)"/>
+  <line x1="640" y1="478" x2="640" y2="500" stroke="var(--muted)" marker-end="url(#ah)"/>
+
+  <!-- 成果 -->
+  <rect x="170" y="504" width="220" height="56" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="280" y="527" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--text)">要件定義書 v1.0</text>
+  <text x="280" y="546" text-anchor="middle" font-size="11" fill="var(--muted)">合意・投資判断・開発指示</text>
+  <rect x="530" y="504" width="220" height="56" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="640" y="527" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--text)">概要設計書 v1.0</text>
+  <text x="640" y="546" text-anchor="middle" font-size="11" fill="var(--muted)">方式・データモデル</text>
+
+  <rect x="790" y="504" width="120" height="56" rx="10" fill="none" stroke="#ef4444" stroke-dasharray="4 3"/>
+  <text x="850" y="528" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">2027-01-31</text>
+  <text x="850" y="546" text-anchor="middle" font-size="10.5" fill="var(--muted)">締切</text>
+</svg>
+<p><strong>3 本の基準文書は「どう進めるか / どう作るか / 何を出すか」で割れています。</strong> 本書は中央の「どう作るか」にあたります。必要な図の一覧は<a href="diagram-inventory.html">図の棚卸し</a>を参照してください。</p>
 <hr>
 <h2 id="h1">1. 前提とする構成</h2>
 <pre><code>  人（決める・確かめる）
@@ -149,34 +351,34 @@ tbody tr:nth-child(even) { background:rgba(148,163,184,.05); }
 <h3>3.2 必要な仕組みの充足状況</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>仕組み</th><th>状況</th><th>根拠（実測）</th></tr></thead><tbody>
-<tr><td>L-01</td><td>リポジトリ立ち上げ</td><td>🔶 一部</td><td><code>/company-spawn</code> はあるが初期構成の標準が未定義</td></tr>
-<tr><td>L-02</td><td>要求ヒアリング</td><td>🔶 一部</td><td><code>/company-sheet</code> の前半が壁打ち型。汎用化されていない</td></tr>
+<tr><td>L-01</td><td>リポジトリ立ち上げ</td><td><span class="badge b-warn">🔶 一部</span></td><td><code>/company-spawn</code> はあるが初期構成の標準が未定義</td></tr>
+<tr><td>L-02</td><td>要求ヒアリング</td><td><span class="badge b-warn">🔶 一部</span></td><td><code>/company-sheet</code> の前半が壁打ち型。汎用化されていない</td></tr>
 <tr><td>L-03</td><td>要件定義</td><td>❌ <strong>無し</strong></td><td>要件定義を通す Skill が無い</td></tr>
 <tr><td>L-04</td><td>見積もり</td><td>❌ <strong>無し</strong></td><td>AWS コスト概算のみ</td></tr>
 <tr><td>L-05</td><td>基本設計</td><td>❌ 本リポジトリに無し</td><td>decision-cockpit に <code>basic-design</code> あり</td></tr>
 <tr><td>L-06</td><td>詳細設計</td><td>❌ 本リポジトリに無し</td><td>decision-cockpit に <code>detailed-design</code> あり</td></tr>
 <tr><td>L-07</td><td>設計レビュー</td><td>❌ 本リポジトリに無し</td><td>decision-cockpit に多観点レビュアー 3 種あり</td></tr>
-<tr><td>L-08</td><td>実装</td><td>❌ 標準無し</td><td>役割エージェントはあるが工程手順が無い</td></tr>
-<tr><td>L-09</td><td>テスト</td><td>❌ 標準無し</td><td>—</td></tr>
+<tr><td>L-08</td><td>実装</td><td><span class="badge b-ng">❌ 標準無し</span></td><td>役割エージェントはあるが工程手順が無い</td></tr>
+<tr><td>L-09</td><td>テスト</td><td><span class="badge b-ng">❌ 標準無し</span></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>L-10</td><td><strong>受入判定</strong></td><td>❌ <strong>無し</strong></td><td>「受入 / acceptance」を含む Skill <strong>0 件</strong></td></tr>
-<tr><td>L-11</td><td>コードレビュー</td><td>🔶 一部</td><td>3 層レビューは<strong>成果物（図・文書）向け</strong>。コード向けでない</td></tr>
-<tr><td>L-12</td><td>CI/CD</td><td>🔶 一部</td><td>Actions は 8 本あるが運営自動化。案件用テンプレ無し</td></tr>
-<tr><td>L-13</td><td>IaC</td><td>🔶 一部</td><td>AWS 用 MCP はあるが標準手順が無い</td></tr>
+<tr><td>L-11</td><td>コードレビュー</td><td><span class="badge b-warn">🔶 一部</span></td><td>3 層レビューは<strong>成果物（図・文書）向け</strong>。コード向けでない</td></tr>
+<tr><td>L-12</td><td>CI/CD</td><td><span class="badge b-warn">🔶 一部</span></td><td>Actions は 8 本あるが運営自動化。案件用テンプレ無し</td></tr>
+<tr><td>L-13</td><td>IaC</td><td><span class="badge b-warn">🔶 一部</span></td><td>AWS 用 MCP はあるが標準手順が無い</td></tr>
 <tr><td>L-14</td><td>リリース</td><td>❌ <strong>無し</strong></td><td>「デプロイ」Skill <strong>0 件</strong>、Vercel 関連 <strong>0 件</strong></td></tr>
-<tr><td>L-15</td><td>監視・障害</td><td>❌ 無し</td><td>役割エージェントのみ</td></tr>
+<tr><td>L-15</td><td>監視・障害</td><td><span class="badge b-ng">❌ 無し</span></td><td>役割エージェントのみ</td></tr>
 <tr><td>L-16</td><td>ドキュメント生成</td><td>🔶 <strong>Excel のみ</strong></td><td><code>/company-sheet</code>（xlsx）。<strong>Word / PowerPoint 無し</strong>、実績も xlsx 1 本</td></tr>
-<tr><td>L-17</td><td>図の生成</td><td>✅ あり</td><td><code>/company-diagram</code> 他 3 種</td></tr>
+<tr><td>L-17</td><td>図の生成</td><td><span class="badge b-ok">✅ あり</span></td><td><code>/company-diagram</code> 他 3 種</td></tr>
 <tr><td>L-18</td><td>顧客改修受付</td><td>🔶 参照実装あり</td><td>decision-cockpit の card-review（§8）</td></tr>
-<tr><td>X-01</td><td>Subagent カタログ</td><td>❌ 不整合</td><td><strong>共通 0 件</strong>、命名規則なし</td></tr>
-<tr><td>X-02</td><td>Skill カタログ</td><td>🔶 一部</td><td>台帳はあるが <strong>3 件が真ソース未同期</strong></td></tr>
-<tr><td>X-03</td><td>ルール体系</td><td>✅ あり</td><td>9 本。ただし変更に人のレビューが無い</td></tr>
-<tr><td>X-04</td><td>Memory 運用</td><td>🔶 一部</td><td>8 件。運用基準が未定義</td></tr>
-<tr><td>X-05</td><td>Plugin 配布</td><td>🔶 一部</td><td>構造はあるが版管理・配布手順が未確立</td></tr>
-<tr><td>X-06</td><td>秘密情報管理</td><td>🔶 一部</td><td>個別対応。標準なし</td></tr>
-<tr><td>X-07</td><td>権限設計</td><td>❌ 無し</td><td>AI に許す操作の定義が無い</td></tr>
+<tr><td>X-01</td><td>Subagent カタログ</td><td><span class="badge b-ng">❌ 不整合</span></td><td><strong>共通 0 件</strong>、命名規則なし</td></tr>
+<tr><td>X-02</td><td>Skill カタログ</td><td><span class="badge b-warn">🔶 一部</span></td><td>台帳はあるが <strong>3 件が真ソース未同期</strong></td></tr>
+<tr><td>X-03</td><td>ルール体系</td><td><span class="badge b-ok">✅ あり</span></td><td>9 本。ただし変更に人のレビューが無い</td></tr>
+<tr><td>X-04</td><td>Memory 運用</td><td><span class="badge b-warn">🔶 一部</span></td><td>8 件。運用基準が未定義</td></tr>
+<tr><td>X-05</td><td>Plugin 配布</td><td><span class="badge b-warn">🔶 一部</span></td><td>構造はあるが版管理・配布手順が未確立</td></tr>
+<tr><td>X-06</td><td>秘密情報管理</td><td><span class="badge b-warn">🔶 一部</span></td><td>個別対応。標準なし</td></tr>
+<tr><td>X-07</td><td>権限設計</td><td><span class="badge b-ng">❌ 無し</span></td><td>AI に許す操作の定義が無い</td></tr>
 <tr><td>X-08</td><td>完了判定</td><td>❌ <strong>機能していない</strong></td><td><code>completed</code> 237 件中 <strong>92.4%</strong> が未検証事項を書いていない</td></tr>
-<tr><td>X-09</td><td>記録と学習</td><td>✅ あり</td><td>タスク記録 + 学習蓄積の仕組みあり</td></tr>
-<tr><td>X-10</td><td>コスト管理</td><td>🔶 一部</td><td>方針設定のみ</td></tr>
+<tr><td>X-09</td><td>記録と学習</td><td><span class="badge b-ok">✅ あり</span></td><td>タスク記録 + 学習蓄積の仕組みあり</td></tr>
+<tr><td>X-10</td><td>コスト管理</td><td><span class="badge b-warn">🔶 一部</span></td><td>方針設定のみ</td></tr>
 </tbody></table></div>
 <p><strong>集計: ✅ 3 / 🔶 13 / ❌ 12。</strong> 案件実装の中核（要件定義・設計・受入・リリース）がまとまって空いています。</p>
 <hr>
@@ -272,8 +474,8 @@ tbody tr:nth-child(even) { background:rgba(148,163,184,.05); }
 <h2 id="h7">7. ドキュメント生成（L-16）</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>形式</th><th>現状</th><th>必要なもの</th></tr></thead><tbody>
-<tr><td>HTML</td><td>✅ 仕組みあり</td><td>—</td></tr>
-<tr><td>Excel</td><td>✅ <code>/company-sheet</code></td><td>—</td></tr>
+<tr><td>HTML</td><td>✅ 仕組みあり</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>Excel</td><td>✅ <code>/company-sheet</code></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>Word</strong></td><td>❌ <strong>無し</strong></td><td>要件定義書・設計書の書き出し</td></tr>
 <tr><td><strong>PowerPoint</strong></td><td>❌ <strong>無し</strong></td><td>企画・投資判断資料</td></tr>
 </tbody></table></div>
@@ -380,8 +582,9 @@ tbody tr:nth-child(even) { background:rgba(148,163,184,.05); }
 <li><a href="pj-operation-guide.html">PJ 運営ガイド</a></li>
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">要件定義で必要な成果物一覧</a></li>
+<li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-07 13:52 — <a href="../../index.html">トップへ戻る</a></p>
+  <p class="updated">生成: 2026-12-07 14:09 — <a href="../../index.html">トップへ戻る</a></p>
 </div>
 </body>
 </html>
