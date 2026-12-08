@@ -34,6 +34,8 @@ def defs(uid: str) -> str:
         f'markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{AC2}"/></marker>',
         f'<marker id="arW{uid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
         f'markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{WARN}"/></marker>',
+        f'<marker id="arN{uid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" '
+        f'markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{NG}"/></marker>',
         f'<filter id="sh{uid}" x="-25%" y="-25%" width="150%" height="160%">'
         f'<feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>',
         f'<filter id="shl{uid}" x="-25%" y="-25%" width="150%" height="160%">'
@@ -243,10 +245,10 @@ def positioning(current: str) -> str:
                     [("どう作るか", 15, AC, 700), ("仕組み 28 項目・標準化", 10.5, M, 400)],
                     current=(current == "system-implementation-design")))
     g.append(docbox(COLS[2][0], 278, COLS[2][1], 54, "成果物一覧",
-                    [("文書 33 件 / 1 月必須 18", 10.5, M, 400)],
+                    [("文書 34 件 / 1 月必須 20", 10.5, M, 400)],
                     current=(current == "requirements-deliverables")))
     g.append(docbox(COLS[2][0], 338, COLS[2][1], 54, "図の棚卸し",
-                    [("図 27 件 / 1 月必須 18", 10.5, M, 400)],
+                    [("図 31 件 / 1 月必須 22", 10.5, M, 400)],
                     current=(current == "diagram-inventory")))
 
     for i in range(3):
@@ -256,7 +258,7 @@ def positioning(current: str) -> str:
 
     # ── 状態 ──
     g.append(docbox(cx[1] - 180, 434, 360, 72, "未決事項台帳",
-                    [("何が決まっていないか — 未決 28 / 決定 6", 11, M, 400)],
+                    [("何が決まっていないか — 未決 31 / 決定 7", 11, M, 400)],
                     current=(current == "open-questions"), accent=WARN, tone=BG3))
     g.append(f'<text x="{cx[1]}" y="{524}" text-anchor="middle" font-size="10.5" fill="{M}">'
              f'台帳に載っていない未決は「決まった」ものとして扱われる</text>')
@@ -673,6 +675,210 @@ def dev_overview() -> str:
 
 
 # ════════════════════════════════════════════════════════════
+# R-01 文書への束ね方（成果物 34 件 → 6 文書群）
+#   どの成果物がどの冊子に入るかを 1 枚にする。表だと
+#   「F 群が 3 つに割れている」ことが読み取れない。
+# ════════════════════════════════════════════════════════════
+GROUPS = [
+    ("A 企画・投資判断", "A-1 〜 A-7", 7, 6, "AC2"),
+    ("B 業務要件",       "B-1 〜 B-6", 6, 3, "AC"),
+    ("C 機能要件",       "C-1 〜 C-7", 7, 5, "AC"),
+    ("D 非機能要件",     "D-1 〜 D-6", 6, 1, "AC"),
+    ("E 方式・前提",     "E-1 〜 E-4", 4, 4, "OK"),
+    ("F 管理",           "F-1 〜 F-4", 4, 1, "WARN"),
+]
+BUNDLES = [
+    ("① 企画・投資判断資料", "合意 / 投資判断", "PowerPoint", "AC2"),
+    ("② 要件定義書（複数）", "合意 / 開発",     "MD → Word",  "AC"),
+    ("③ 概要設計書（複数）", "開発",            "MD → Word",  "AC"),
+    ("④ 方式・標準",         "開発",            "HTML",       "OK"),
+    ("⑤ 未決事項台帳",       "全員",            "HTML",       "WARN"),
+    ("⑥ PJ 運営ガイド",      "合意",            "HTML",       "WARN"),
+]
+# (群index, 束index, 本数ラベル)
+LINKS = [(0, 0, "7"), (1, 1, "6"), (2, 1, "7"), (3, 1, "6"),
+         (5, 1, "F-2"), (4, 3, "4"), (5, 4, "F-1"), (5, 5, "F-3 / F-4")]
+
+
+def deliverable_map() -> str:
+    U = "M1"
+    COL = {"AC": AC, "AC2": AC2, "OK": OK, "WARN": WARN}
+    LX, LW, RX, RW = 24, 212, 560, 330
+    TOP, RH, GAP = 58, 58, 20
+    def ly(i): return TOP + i * (RH + GAP)
+    W, H = 1000, ly(5) + RH + 86   # 右端に ②→③ の折り返し矢印とラベルを置くため余白を取る
+    g = [defs(U)]
+
+    g.append(f'<text x="{LX}" y="34" font-size="12" font-weight="700" fill="{AC2}" '
+             f'letter-spacing="1">成果物 34 件</text>')
+    g.append(f'<text x="{RX}" y="34" font-size="12" font-weight="700" fill="{AC2}" '
+             f'letter-spacing="1">束ねた文書 6 群</text>')
+
+    # 接続（先に描いて箱の下へ）
+    for gi, bi, lab in LINKS:
+        x1, y1 = LX + LW, ly(gi) + RH / 2
+        x2, y2 = RX, ly(bi) + RH / 2
+        mx = (x1 + x2) / 2
+        g.append(f'<path d="M{x1},{y1:.0f} C{mx},{y1:.0f} {mx},{y2:.0f} {x2},{y2:.0f}" '
+                 f'fill="none" stroke="{M}" stroke-width="1.6" opacity=".75" '
+                 f'marker-end="url(#ar{U})"/>')
+        g.append(f'<text x="{mx:.0f}" y="{(y1+y2)/2 - 4:.0f}" text-anchor="middle" '
+                 f'font-size="9" fill="{M}">{lab}</text>')
+
+    for i, (name, ids, n, must, ck) in enumerate(GROUPS):
+        y, col = ly(i), COL[ck]
+        g.append(f'<rect x="{LX}" y="{y}" width="{LW}" height="{RH}" rx="11" fill="{BG2}" '
+                 f'stroke="{col}" stroke-width="1.8" filter="url(#sh{U})"/>')
+        g.append(f'<rect x="{LX}" y="{y}" width="5" height="{RH}" rx="2.5" fill="{col}"/>')
+        g.append(f'<text x="{LX+16}" y="{y+24}" font-size="12.5" font-weight="700" fill="{T}">{name}</text>')
+        g.append(f'<text x="{LX+16}" y="{y+43}" font-size="9.5" fill="{M}">{ids}　全 {n} 件</text>')
+        g.append(f'<rect x="{LX+LW-58}" y="{y+16}" width="46" height="20" rx="10" '
+                 f'fill="color-mix(in srgb,{AC} 14%,transparent)" stroke="{AC}"/>')
+        g.append(f'<text x="{LX+LW-35}" y="{y+30}" text-anchor="middle" font-size="10" '
+                 f'font-weight="700" fill="{AC}">◎ {must}</text>')
+
+    for i, (name, reader, fmt, ck) in enumerate(BUNDLES):
+        y, col = ly(i), COL[ck]
+        g.append(f'<rect x="{RX}" y="{y}" width="{RW}" height="{RH}" rx="11" fill="{BG2}" '
+                 f'stroke="{col}" stroke-width="1.8" filter="url(#sh{U})"/>')
+        g.append(f'<text x="{RX+16}" y="{y+24}" font-size="12.5" font-weight="700" fill="{T}">{name}</text>')
+        g.append(f'<text x="{RX+16}" y="{y+43}" font-size="9.5" fill="{M}">読み手: {reader}</text>')
+        pw = sum(10 if ord(c) > 0x2E80 else 5.6 for c in fmt) + 20
+        g.append(f'<rect x="{RX+RW-pw-14:.0f}" y="{y+18}" width="{pw:.0f}" height="20" rx="10" '
+                 f'fill="color-mix(in srgb,{col} 14%,transparent)" stroke="{col}"/>')
+        g.append(f'<text x="{RX+RW-pw/2-14:.0f}" y="{y+32}" text-anchor="middle" font-size="9.5" '
+                 f'font-weight="700" fill="{col}">{fmt}</text>')
+
+    # ② → ③ の順序
+    ax = RX + RW + 14
+    g.append(f'<path d="M{ax},{ly(1)+RH/2:.0f} C{ax+26},{ly(1)+RH/2:.0f} {ax+26},'
+             f'{ly(2)+RH/2:.0f} {ax},{ly(2)+RH/2:.0f}" fill="none" stroke="{AC}" '
+             f'stroke-width="2.4" marker-end="url(#arA{U})"/>')
+    g.append(f'<text x="{ax+32}" y="{(ly(1)+ly(2))/2+RH/2:.0f}" font-size="9.5" '
+             f'font-weight="700" fill="{AC}">内容を</text>')
+    g.append(f'<text x="{ax+32}" y="{(ly(1)+ly(2))/2+RH/2+13:.0f}" font-size="9.5" '
+             f'font-weight="700" fill="{AC}">受けて</text>')
+
+    ny = H - 56
+    g.append(f'<text x="{LX}" y="{ny}" font-size="10.5" fill="{M}">'
+             f'③ 概要設計書は成果物一覧に項目を持たない。② の内容を受けて新しく書く章の集まり。</text>')
+    g.append(f'<text x="{LX}" y="{ny+18}" font-size="10.5" fill="{WARN}">'
+             f'F 群だけが 3 つの文書に割れる（F-1 台帳 / F-2 要件定義書 / F-3・F-4 運営ガイド）。'
+             f'表では読み取りにくい箇所。</text>')
+    g.append(f'<text x="{LX}" y="{ny+36}" font-size="10" fill="{M}">'
+             f'◎ は 1 月必須の件数。合計 20 件。</text>')
+
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="成果物 34 件を 6 つの文書群へ'
+            f'束ねる対応図。A 群は企画資料、B・C・D 群と F-2 は要件定義書、E 群は方式・標準、'
+            f'F-1 は未決事項台帳、F-3 と F-4 は PJ 運営ガイドへ入り、'
+            f'要件定義書の内容を受けて概要設計書を書く。" '
+            f'style="width:100%;height:auto;max-width:{W}px;display:block;margin:4px auto;'
+            f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
+# R-02 成果物の紐づき（何が決まらないと何が書けないか）
+#   束ね方とは別の情報。依存の向きを示す。
+# ════════════════════════════════════════════════════════════
+DEP_COLS = ["前提", "業務の整理", "要件の核", "制約・方式", "設計へ"]
+DEP_NODES = {
+    "B-1": (0, 0, "B-1 スコープ定義", "対象と対象外", "AC2"),
+    "B-4": (0, 1, "B-4 法令要件一覧", "後から足せない", "WARN"),
+    "A-4": (0, 2, "A-4 価格・収益の根拠", "優先順位の根拠", "AC2"),
+    "B-2": (1, 0, "B-2 業務一覧", "", "AC"),
+    "B-3": (1, 1, "B-3 To-Be 業務フロー", "", "AC"),
+    "C-1": (2, 0, "C-1 機能一覧", "", "AC"),
+    "C-4": (2, 1, "C-4 概念データモデル", "ここが要", "AC"),
+    "C-5": (2, 2, "C-5 外部 IF 一覧", "作成済み", "OK"),
+    "C-3": (3, 0, "C-3 権限・ロール", "", "AC"),
+    "C-6": (3, 1, "C-6 アプリ改修機構", "C-4 と衝突", "NG"),
+    "C-7": (3, 2, "C-7 組み込み分析", "", "AC"),
+    "D-2": (3, 3, "D-2 マルチテナント要件", "", "AC"),
+    "E-1": (4, 1, "E-1 アーキテクチャ方針", "", "OK"),
+    "OUT": (4, 2, "概要設計書（文書群）", "ここから先", "AC2"),
+}
+DEP_EDGES = [
+    ("B-1", "B-2", ""), ("B-1", "C-1", ""), ("A-4", "C-1", "優先順位"),
+    ("B-4", "C-4", ""), ("B-4", "C-5", ""), ("B-2", "B-3", ""), ("B-3", "C-1", ""),
+    ("C-1", "C-3", ""), ("C-1", "C-6", ""), ("C-4", "C-7", ""), ("C-4", "D-2", ""),
+    ("C-5", "E-1", ""), ("D-2", "E-1", ""), ("E-1", "OUT", ""),
+]
+
+
+def deliverable_deps() -> str:
+    U = "M2"
+    COL = {"AC": AC, "AC2": AC2, "OK": OK, "WARN": WARN, "NG": NG}
+    NW, NH, CGAP, RGAP, X0, Y0 = 186, 56, 34, 20, 24, 62
+    def nx(c): return X0 + c * (NW + CGAP)
+    def ny(r): return Y0 + r * (NH + RGAP)
+    W, H = nx(4) + NW + 24, ny(3) + NH + 118
+    g = [defs(U)]
+
+    for i, lab in enumerate(DEP_COLS):
+        g.append(f'<rect x="{nx(i)}" y="24" width="{NW}" height="26" rx="7" fill="{BG4}" stroke="{BD}"/>')
+        g.append(f'<text x="{nx(i)+NW/2}" y="42" text-anchor="middle" font-size="11.5" '
+                 f'font-weight="700" fill="{T}">{lab}</text>')
+
+    # 辺（箱の下に描く）
+    for a, b, lab in DEP_EDGES:
+        ca, ra, *_ = DEP_NODES[a]
+        cb, rb, *_ = DEP_NODES[b]
+        x1, y1 = nx(ca) + NW, ny(ra) + NH / 2
+        x2, y2 = nx(cb), ny(rb) + NH / 2
+        mx = (x1 + x2) / 2
+        g.append(f'<path d="M{x1},{y1} C{mx},{y1} {mx},{y2} {x2},{y2}" fill="none" '
+                 f'stroke="{M}" stroke-width="1.5" opacity=".8" marker-end="url(#ar{U})"/>')
+        if lab:
+            g.append(f'<text x="{mx:.0f}" y="{(y1+y2)/2-5:.0f}" text-anchor="middle" '
+                     f'font-size="9" fill="{M}">{lab}</text>')
+
+    # C-4 ⟷ C-6 の衝突
+    x1, y1 = nx(2) + NW, ny(1) + NH / 2
+    x2 = nx(3)
+    g.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y1}" stroke="{NG}" stroke-width="2.6" '
+             f'stroke-dasharray="6 4" marker-start="url(#arN{U})" marker-end="url(#arN{U})"/>')
+    g.append(f'<text x="{(x1+x2)/2:.0f}" y="{y1-9}" text-anchor="middle" font-size="9.5" '
+             f'font-weight="700" fill="{NG}">衝突</text>')
+
+    for key, (c, r, name, note, ck) in DEP_NODES.items():
+        x, y, col = nx(c), ny(r), COL[ck]
+        g.append(f'<rect x="{x}" y="{y}" width="{NW}" height="{NH}" rx="11" fill="{BG2}" '
+                 f'stroke="{col}" stroke-width="{2.4 if key in ("C-4","C-6") else 1.8}" '
+                 f'filter="url(#sh{U})"/>')
+        g.append(f'<text x="{x+NW/2}" y="{y+(24 if note else 33)}" text-anchor="middle" '
+                 f'font-size="11.5" font-weight="700" fill="{T}">{name}</text>')
+        if note:
+            g.append(f'<text x="{x+NW/2}" y="{y+42}" text-anchor="middle" font-size="9.5" '
+                     f'fill="{col}">{note}</text>')
+
+    # 未決台帳は全体に効く
+    by = ny(3) + NH + 22
+    g.append(f'<rect x="{X0}" y="{by}" width="{W-X0*2}" height="40" rx="11" fill="{BG3}" '
+             f'stroke="{WARN}" stroke-width="1.8" stroke-dasharray="7 5"/>')
+    g.append(iconbadge(X0 + 28, by + 20, 14, WARN, ic_db))
+    g.append(f'<text x="{X0+50}" y="{by+18}" font-size="12" font-weight="700" fill="{T}">'
+             f'F-1 未決事項台帳</text>')
+    g.append(f'<text x="{X0+50}" y="{by+33}" font-size="9.5" fill="{M}">'
+             f'上のすべてに紐づく。Q-01 / Q-02 / Q-03 / Q-04 が決まらないと C-4・C-6・D-2 が書けない</text>')
+    # 台帳から各ノードへの点線は引かない。真下にある箱を貫通するため
+    # （実測 2026-12-08: C-4 からの線が C-5 の箱を突き抜けた）。対象はバー内の文で示す。
+
+    g.append(f'<text x="{X0}" y="{H-32}" font-size="10.5" fill="{M}">'
+             f'矢印は「これが決まらないと次が書けない」向き。主要な依存のみを描いており、全 34 件は載せていない。</text>')
+    g.append(f'<text x="{X0}" y="{H-14}" font-size="10.5" fill="{NG}">'
+             f'C-4 と C-6 は双方向。片方だけ先に決めると、もう片方で破綻する（Q-01 と Q-02 は対で決める）。</text>')
+
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="成果物どうしの依存図。'
+            f'スコープ定義と法令要件を前提に、業務の整理を経て機能一覧・概念データモデル・外部 IF 一覧へ進み、'
+            f'制約と方式を経てアーキテクチャ方針から概要設計書へつながる。'
+            f'概念データモデルとアプリ改修機構は双方向に衝突する。" '
+            f'style="width:100%;height:auto;max-width:{W}px;display:block;margin:4px auto;'
+            f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
 # 差し込み
 # ════════════════════════════════════════════════════════════
 def inject(path: Path, did: str, svg: str) -> bool:
@@ -699,7 +905,9 @@ if __name__ == "__main__":
             ("o-05", standard_units()),
             ("o-04", card_review()),
         ],
-        "requirements-deliverables": [("o-01", positioning("requirements-deliverables"))],
+        "requirements-deliverables": [("o-01", positioning("requirements-deliverables")),
+                                      ("r-01", deliverable_map()),
+                                      ("r-02", deliverable_deps())],
         "open-questions": [("o-01", positioning("open-questions"))],
         "diagram-inventory": [("o-01", positioning("diagram-inventory"))],
     }

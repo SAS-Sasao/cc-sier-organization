@@ -184,6 +184,8 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <tr><td>ドキュメント種別</td><td>学習ロードマップ</td></tr>
 <tr><td>対象</td><td>ERP を初めて扱う人（業務・エンジニア両方）</td></tr>
 <tr><td>立場</td><td><strong>GrowthNow を作る側</strong>から見て必要な範囲に絞る</td></tr>
+<tr><td>担当の中心</td><td><strong>販売管理・生産管理</strong>（既存アプリのブラッシュアップ含む）</td></tr>
+<tr><td>学習対象</td><td><strong>販売管理・生産管理と、会計・HCM・勤怠・経費の両方</strong>。担当の濃淡はあるが、学習内容は削らない</td></tr>
 <tr><td>関連</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/open-questions.md">未決事項台帳</a> / <a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/requirements-deliverables.md">要件定義の成果物一覧</a></td></tr>
 </tbody></table></div>
 <hr>
@@ -209,6 +211,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <tr><td>1/9</td><td>Q-18 会計の正しさの担保</td><td>会計の基本、統制</td></tr>
 </tbody></table></div>
 <blockquote><strong>一般的な入門順（歴史 → 会計 → 販売 → 購買 → 生産 → 人事）では 12/19 に間に合いません。</strong> 本案件で先に決めるべきものから読む構成にしています。</blockquote>
+<p>ただし<strong>第 1 部を終えたあとは、担当の中心である販売管理・生産管理に移ります</strong>（§2）。 第 1 部は「どの担当でも要る土台」であって、ここが本題ではありません。</p>
 <hr>
 <h2 id="h2">2. 全体の構成</h2>
 <h3>第 1 部 — ERP の土台（公開済み）</h3>
@@ -221,16 +224,27 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <tr><td>05</td><td><a href="05-data-tenant.html">全データ保有とマルチテナント</a></td><td>GrowthNow の中核主張と、その難しさ</td><td>公開済み</td></tr>
 </tbody></table></div>
 <h3>第 2 部以降 — 未着手</h3>
-<p><strong>以下はまだ書いていません。</strong> 本数と順序は変わる可能性があります。</p>
+<p><strong>【組み替え 2026-12-08】</strong> オーナーの担当の中心が <strong>販売管理・生産管理</strong>と判明したため、 HCM 寄りだった構成を組み替えました。</p>
+<p>凡例 — <strong>担当</strong>: ◎ 自分がメインで作る / ○ 担当ではないが<strong>同じ深さで学ぶ</strong></p>
+<blockquote><strong>○ は「軽く触れる」ではありません。</strong> 連携先の仕組みを分かっていないと、 販売管理から会計へ渡す仕訳の設計も、勤怠から給与への受け渡しも決められません。 <strong>どちらも学習対象として残します。</strong></blockquote>
 <div class="table-wrap"><table>
-<thead><tr><th>部</th><th>内容</th><th>想定トピック数</th></tr></thead><tbody>
-<tr><td>第 2 部</td><td>業務の流れ（O2C / P2P / 月次決算 / 給与サイクル）</td><td>4〜5</td></tr>
-<tr><td>第 3 部</td><td>HCM・勤怠・経費（GrowthNow の対象モジュール）</td><td>4〜5</td></tr>
-<tr><td>第 4 部</td><td>分析と指標（「BI ツール不要」の中身）</td><td>3〜4</td></tr>
-<tr><td>第 5 部</td><td>拡張と改修（アドオン・ノーコード基盤）</td><td>3〜4</td></tr>
-<tr><td>第 6 部</td><td>移行と運用（レガシー移行・法改正対応）</td><td>3〜4</td></tr>
+<thead><tr><th>部</th><th>内容</th><th>担当</th><th>想定本数</th></tr></thead><tbody>
+<tr><td><strong>第 2 部</strong></td><td><strong>販売管理</strong> — 受注・出荷・請求・入金（O2C）、価格、与信、在庫引当</td><td><span class="badge b-key">◎</span></td><td>5〜6</td></tr>
+<tr><td><strong>第 3 部</strong></td><td><strong>生産管理</strong> — 部品表（BOM）、所要量計算（MRP）、工程、原価計算</td><td><span class="badge b-key">◎</span></td><td>5〜6</td></tr>
+<tr><td><strong>第 4 部</strong></td><td><strong>販売・生産 → 会計の連携</strong> — 売上・原価の仕訳、在庫評価、締めとの関係</td><td><span class="badge b-key">◎</span></td><td>3〜4</td></tr>
+<tr><td>第 5 部</td><td>HCM・勤怠・経費 — 人事マスタ、勤怠実績、給与計算、人件費が会計へ流れるまで</td><td><span class="badge b-info">○</span></td><td>5〜6</td></tr>
+<tr><td>第 6 部</td><td>店舗管理 ／ 分析（BI 不要の中身） ／ 拡張 ／ 移行</td><td><span class="badge b-key">◎ / ○</span></td><td>5〜6</td></tr>
 </tbody></table></div>
-<p>合計 <strong>22〜27 本</strong>を想定していますが、<strong>見積もりであって確約ではありません</strong>。</p>
+<p><strong>担当の中心は第 2〜4 部ですが、第 5 部を薄くはしません。</strong> GrowthNow は「全業務アプリ＋全データを保有」を謳う製品です。 <strong>自分の担当だけ分かっていても、統合されたデータモデルの議論に参加できません。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>位置づけ</th></tr></thead><tbody>
+<tr><td>第 1 部</td><td>どの担当でも要る土台</td></tr>
+<tr><td>第 2〜4 部</td><td><strong>自分が作る範囲</strong>。要件定義・設計を書く</td></tr>
+<tr><td>第 5 部</td><td><strong>自分は作らないが、渡す／受け取る相手</strong>。同じ深さで学ぶ</td></tr>
+<tr><td>第 6 部</td><td>製品全体に関わる横断テーマ</td></tr>
+</tbody></table></div>
+<blockquote><strong>なぜ第 1 部を会計から始めたか。</strong> 販売管理も生産管理も、<strong>最後は会計に落ちます</strong>。 売上計上・原価計上の意味が分からないまま販売管理の要件は書けません。 <a href="02-kaikei.html">02 会計の基本</a> は、担当範囲の前提として読んでください。</blockquote>
+<p>合計 <strong>23〜28 本</strong>を想定していますが、<strong>見積もりであって確約ではありません</strong>。</p>
 <hr>
 <h2 id="h3">3. 各トピックの構成</h2>
 <p>全トピックが同じ 7 章構成です。</p>
@@ -264,9 +278,14 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <p>「初学者向け」の水準が実際の読み手に合っているかは未検証</p>
 <ol>
 <li>既存の社内 ERP 教育資料があるかを<strong>確認していない</strong>（あれば重複する）</li>
+<li><strong>既存の販売管理・生産管理アプリの中身を見ていない</strong>（Q-29）。第 2・3 部は</li>
+</ol>
+<p>一般論になる可能性が高く、<strong>既存アプリに即した内容にはできていない</strong></p>
+<ol>
+<li><strong>購買・在庫を対象に含めるかが未確認</strong>（Q-31）。含むなら第 2 部が増える</li>
 <li>第 1 部 5 本で 12/19 の未決（Q-02〜Q-05）を<strong>判断できる水準に達しているかは未検証</strong></li>
 </ol>
-  <p class="updated">生成: 2026-12-08 12:05</p>
+  <p class="updated">生成: 2026-12-08 12:31</p>
 </div>
 </body>
 </html>
