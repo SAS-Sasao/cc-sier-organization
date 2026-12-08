@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-08T12:16:26",
-  "case_count": 365,
+  "updated_at": "2026-12-08T12:33:25",
+  "case_count": 366,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -11328,6 +11328,34 @@
           ".companies/domain-tech-collection/docs/erp/{series}/*.md"
         ],
         "started": "2026-12-08T11:30:00"
+      }
+    },
+    {
+      "id": "20261208-123219-deliverable-map",
+      "state": {
+        "request_keywords": [
+          "文書への束ね方",
+          "成果物一覧のこの内容なども絵にして表現してほしい",
+          "どの成果物とどの成果物が紐づけできるのかを明確にしたいため",
+          "ERP",
+          "4.3",
+          "は販売管理",
+          "生産管理",
+          "店舗管理などのアプリを持つ前提"
+        ],
+        "request_head": "文書への束ね方（案）成果物一覧のこの内容なども絵にして表現してほしい。どの成果物とどの成果物が紐づけできるのかを明確にし",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-08T13:00:00"
       }
     }
   ],
