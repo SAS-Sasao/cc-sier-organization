@@ -217,9 +217,19 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <tr><td>生産</td><td>部品表・所要量計算</td></tr>
 <tr><td>人事（HCM）</td><td>人事・給与・勤怠・評価</td></tr>
 </tbody></table></div>
-<p><strong>GrowthNow が対象にしているのは次です</strong>（ブループリントより）。</p>
-<pre><code>会計 ／ HCM・GW（人事・労務・評価・給与） ／ 勤怠管理 ／ 経費管理 ／ 明細発行</code></pre>
-<blockquote>販売・購買・在庫・生産は<strong>ブループリントの ERP 箱に明記されていません</strong>。 対象外なのか、後から足すのかは未確認です（§7）。</blockquote>
+<p><strong>GrowthNow が対象にするのは次です。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>モジュール</th><th>既存アプリ</th><th>笹尾さんの関わり</th><th>出どころ</th></tr></thead><tbody>
+<tr><td><strong>販売管理</strong></td><td><strong>あり</strong>（ブラッシュアップ対象）</td><td><strong>メインで担当</strong></td><td>オーナー確認 2026-12-08</td></tr>
+<tr><td><strong>生産管理</strong></td><td><strong>あり</strong>（ブラッシュアップ対象）</td><td><strong>メインで担当</strong></td><td>オーナー確認 2026-12-08</td></tr>
+<tr><td>店舗管理</td><td>未確認（Q-31）</td><td>対象に含む</td><td>オーナー確認 2026-12-08</td></tr>
+<tr><td>会計</td><td>新規に作る前提</td><td><strong>連携先として理解が要る</strong></td><td>ブループリント</td></tr>
+<tr><td>HCM・GW（人事・労務・評価・給与）</td><td>新規に作る前提</td><td><strong>連携先として理解が要る</strong></td><td>ブループリント</td></tr>
+<tr><td>勤怠管理 ／ 経費管理 ／ 明細発行</td><td>新規に作る前提</td><td>連携先として理解が要る</td><td>ブループリント</td></tr>
+<tr><td>購買 ／ 在庫</td><td>未確認（Q-31）</td><td>不明</td><td><span class="badge b-mute">—</span></td></tr>
+</tbody></table></div>
+<blockquote><strong>ブループリントの ERP 箱に書かれているのは下半分だけです。</strong> 担当の中心である 販売管理・生産管理は図に明記されておらず、オーナー確認で判明しました。 <strong>図だけを読むと範囲を取り違えます。</strong></blockquote>
+<blockquote><strong>既存アプリがある 2 つは「ゼロから作る」のではなく「今あるものを良くする」話です。</strong> 新規開発とは、要件定義のやり方も、移行の有無も、工数の見積もり方も変わります。 この違いは <a href="05-data-tenant.html">05 全データ保有とマルチテナント</a> の設計判断にも効きます。</blockquote>
 <hr>
 <h2 id="h2">3. エンジニアの視点</h2>
 <h3>3.1 「統合」の実体は 3 つ</h3>
@@ -261,13 +271,26 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <tr><td>個社アドオン</td><td>自由にデータ構造を足せる</td><td>統一構造を壊す</td></tr>
 </tbody></table></div>
 <p>→ <strong>Q-01</strong>（改修の線引き）と <strong>Q-02</strong>（データの持ち方）は<strong>対で決める</strong>必要があります。 片方だけ決めると、もう片方で破綻します。</p>
-<h3>4.3 対象モジュールが決まらないと範囲が決まらない</h3>
-<p>GrowthNow の ERP 箱に販売・購買・在庫がありません。 しかし会計は販売・購買から仕訳が来る前提の仕組みです。</p>
-<ul>
-<li>販売・購買を<strong>持たない</strong>なら、<strong>外部システムからの仕訳取り込み IF</strong> が必須</li>
-<li>販売・購買を<strong>持つ</strong>なら、対象範囲が大きく増える</li>
-</ul>
-<p><strong>どちらかで要件定義の量が倍近く変わります</strong>（§7-1）。</p>
+<h3>4.3 対象モジュールは「持つ」。ただし既存アプリがある</h3>
+<p><strong>【更新 2026-12-08】</strong> オーナー確認により、<strong>販売管理・生産管理・店舗管理も対象</strong>と判明しました。 うち<strong>販売管理と生産管理は既存アプリが存在</strong>し、<strong>ブラッシュアップ</strong>が担当範囲です。</p>
+<p>これで §2.3 の疑問（持つのか持たないのか）は解けましたが、<strong>別の論点が立ちます</strong>。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>論点</th><th>新規開発なら</th><th>既存アプリのブラッシュアップなら</th></tr></thead><tbody>
+<tr><td>要件定義のやり方</td><td>To-Be だけ書く</td><td><strong>As-Is の把握が先に要る</strong></td></tr>
+<tr><td>データモデル</td><td>自由に設計できる</td><td><strong>既存の構造に引きずられる</strong></td></tr>
+<tr><td>「全データを保有」</td><td>最初から統合できる</td><td><strong>既存アプリのデータをどう取り込むかが課題</strong></td></tr>
+<tr><td>移行</td><td>不要</td><td><strong>既存顧客のデータ移行が要る</strong></td></tr>
+<tr><td>工数</td><td>作る量で決まる</td><td><strong>現状を読む時間が加わる</strong></td></tr>
+</tbody></table></div>
+<p><strong>とくに 3 行目が重いです。</strong> 既存の販売管理・生産管理が別のデータ構造を持っているなら、 「全業務アプリ＋全データを保有」という主張は、<strong>既存アプリを作り直すか、統合層を挟むか</strong>の どちらかを選ばないと成立しません。</p>
+<p>→ これは <a href="05-data-tenant.html">05 全データ保有とマルチテナント</a> §4.1（Q-02 / Q-03）に <strong>既存アプリという条件が加わった</strong>ということです。新しい未決として <strong>Q-29 / Q-30 / Q-31</strong> を <a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/open-questions.md">未決事項台帳</a> に立てました。</p>
+<h3>4.4 会計への仕訳はどこから来るか</h3>
+<p>販売管理・生産管理を持つなら、<strong>売上と原価の仕訳はそこから流れてきます</strong>。</p>
+<pre><code>販売管理 ─ 売上計上 ─┐
+生産管理 ─ 原価計上 ─┼→ 会計（GL）
+経費管理 ─ 費用計上 ─┤
+勤怠→給与 ─ 人件費 ──┘</code></pre>
+<p>既存アプリから仕訳を受け取る場合、<strong>モジュール間 IF（外部 IF 一覧の A 系）が内部ではなく 既存システム連携</strong>になります。外部 IF 一覧の見直しが必要です。</p>
 <hr>
 <h2 id="h4">5. 用語（業務用語 ↔ 技術用語）</h2>
 <div class="table-wrap"><table>
@@ -292,9 +315,9 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <hr>
 <h2 id="h6">7. 未確認事項</h2>
 <ol>
-<li><strong>販売・購買・在庫・生産を GrowthNow の対象に含めるかが未確認。</strong> ブループリントの</li>
+<li><strong>【一部解消 2026-12-08】</strong> 販売管理・生産管理・店舗管理が対象であることは確認できた。</li>
 </ol>
-<p>ERP 箱に記載がなく、対象外なのか後から足すのか判断できていない。<strong>要件定義の量に直結する</strong></p>
+<p>ただし <strong>①既存アプリの中身（技術・規模・データ構造）、②統合するのか連携するのか、 ③店舗管理に既存があるのか</strong>は未確認（Q-29 / Q-30 / Q-31）。 <strong>購買・在庫</strong>については依然として言及がなく、対象かどうか分かっていない</p>
 <ol>
 <li><strong>ERP 一般論の記述を一次情報と突き合わせていない。</strong> モジュール分類や略称（FI/SD/MM）は</li>
 </ol>
@@ -304,7 +327,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <li>§4.3 の「要件定義の量が倍近く変わる」は<strong>見積もりであって試算していない</strong></li>
 <li>GrowthNow が既存のどの製品と比較されるか（D365 以外）を<strong>確認していない</strong></li>
 </ol>
-  <p class="updated">生成: 2026-12-08 12:05</p>
+  <p class="updated">生成: 2026-12-08 12:31</p>
 </div>
 </body>
 </html>

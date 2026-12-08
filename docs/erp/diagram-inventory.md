@@ -14,7 +14,7 @@
 
 現状のドキュメントは**文章と表だけ**です。次の 2 つが伝わりません。
 
-1. **関係** — 外部 IF 22 件、未決 28 件、成果物 33 件。表では「何と何が繋がっているか」が読めない
+1. **関係** — 外部 IF 22 件、未決 28 件、成果物 34 件。表では「何と何が繋がっているか」が読めない
 2. **立ち位置** — どの文書が何を決めるのかが、読む前に分からない
 
 とくに 2 は、文書が 5 本に増えた時点で問題になりました。**最初に実装したのが §3 の立ち位置図**です。
@@ -70,11 +70,11 @@
   <path d="M682,278 H902 A8,8 0 0 1 910,286 V319 C843.9,337 740.1,305 674,319 V286 A8,8 0 0 1 682,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,304 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">成果物一覧</text>
-  <text x="792.0" y="320" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">文書 33 件 / 1 月必須 18</text>
+  <text x="792.0" y="320" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">文書 34 件 / 1 月必須 20</text>
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V379 C843.9,397 740.1,365 674,379 V346 A8,8 0 0 1 682,338 Z" fill="color-mix(in srgb,var(--accent) 12%,var(--bg2))" stroke="var(--accent)" stroke-width="3" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--accent)" stroke-width="2" opacity="1"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">図の棚卸し</text>
-  <text x="792.0" y="380" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 27 件 / 1 月必須 18</text>
+  <text x="792.0" y="380" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 31 件 / 1 月必須 22</text>
   <rect x="850" y="327" width="60" height="21" rx="10.5" fill="var(--accent)"/>
   <text x="880" y="342" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">現在地</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -85,7 +85,7 @@
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 28 / 決定 6</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 31 / 決定 7</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -193,6 +193,8 @@
 | **O-05** | **標準化の単位** | `.claude/` 12 分類の標準あり／一部／無し | インプリメント設計 | SVG | ★★ | **✅** |
 | **O-07** | **開発のループ** | 誰が・いつ・どこで・何を使って。外側＝案件の周回／内側＝やり直しの周回 | PJ 運営ガイド | SVG | ★★ | **✅** |
 | O-06 | 仕組み 28 項目の充足状況 | ✅3 / 🔶13 / ❌12 の分布 | インプリメント設計 | SVG（ヒートマップ） | ★ | ⬜ |
+| **R-01** | **文書への束ね方** | 成果物 34 件 → 6 文書群。読み手と形式つき | 成果物一覧 | SVG | ★★ | **✅** |
+| **R-02** | **成果物の紐づき** | 何が決まらないと何が書けないか。C-4 ⟷ C-6 の衝突 | 成果物一覧 | SVG | ★★ | **✅** |
 
 ### How much — いくら
 
@@ -213,11 +215,11 @@
 | Who | 3 | 2 |
 | When | 3 | 1 |
 | Where | 3 | 3 |
-| How | 8 | 6 |
+| How | 10 | 8 |
 | How much | 3 | 1 |
-| **合計** | **29** | **20** |
+| **合計** | **31** | **22** |
 
-**実装済みは 5 件（O-01 / O-04 / O-05 / O-07 / E-04）、残り 24 件。** ★★ 20 件のうち 5 件が済みです。
+**実装済みは 7 件（O-01 / O-04 / O-05 / O-07 / E-04 / R-01 / R-02）、残り 24 件。** ★★ 22 件のうち 7 件が済みです。
 
 ---
 
