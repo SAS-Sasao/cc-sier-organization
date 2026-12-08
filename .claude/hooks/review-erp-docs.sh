@@ -33,10 +33,18 @@ for p in mds:
     if not UNVERIFIED.search(p.read_text(encoding="utf-8")):
         fatal.append(f"A 未検証事項の章がない: {p.relative_to(d)}")
 
+def strip_code(t):
+    """コードブロックとインラインコードを除く。**例示として書いたリンクや SVG を
+    本物として扱わないため。** 実測 2026-12-08: 書き方の説明表に書いた
+    `[表示文字](URL)` をリンク切れと誤検知した。"""
+    t = re.sub(r'(?s)```.*?```', '', t)
+    return re.sub(r'`[^`\n]*`', '', t)
+
+
 # --- B) 相対リンク切れ（致命）---
 LINK = re.compile(r'\]\((?!https?://|#)([^)]+)\)')
 for p in mds:
-    for raw in LINK.findall(p.read_text(encoding="utf-8")):
+    for raw in LINK.findall(strip_code(p.read_text(encoding="utf-8"))):
         tgt = raw.split('#')[0].strip()
         if not tgt:
             continue
@@ -90,11 +98,6 @@ if oq.exists():
 # --- G) SVG の体裁（警告）---
 SVG_TAG = re.compile(r'^<svg\b[^>]*>', re.M)   # 行頭のみ = 生成器が図として扱う条件と一致
 
-def strip_code(t):
-    """コードブロックとインラインコードを除く。文中の `<svg ...>` を図と誤認しないため。"""
-    t = re.sub(r'(?s)```.*?```', '', t)
-    return re.sub(r'`[^`\n]*`', '', t)
-
 for p_ in mds:
     for tag in SVG_TAG.findall(strip_code(p_.read_text(encoding="utf-8"))):
         if "aria-label" not in tag:
@@ -103,6 +106,22 @@ for p_ in mds:
             warn.append(f"G SVG に max-width がない: {p_.name}")
         if "viewBox" not in tag:
             warn.append(f"G SVG に viewBox がない: {p_.name}")
+
+# --- H) リンクの書き方（警告）---
+# ① 全角括弧のリンク記法はリンクにならない（実測 2026-12-08: 23 箇所で死んでいた）
+# ② コードスパン内／裸の URL はクリックできない
+for p_ in mds:
+    body = strip_code(p_.read_text(encoding="utf-8"))
+    for _ in re.findall(r'】\(', body):
+        warn.append(f"H 全角括弧のリンク記法（リンクにならない）: {p_.relative_to(d)}")
+        break
+    for _ in re.findall(r'`https?://', body):
+        warn.append(f"H コードスパン内の URL（クリックできない）: {p_.relative_to(d)}")
+        break
+    # リンク全体（[text](url)）を先に落とす。]( だけ消すと、リンク文が URL の場合に誤検知する
+    stripped = re.sub(r'\[[^\]]*\]\([^)]*\)', '', re.sub(r'`[^`\n]*`', '', body))
+    if re.search(r'(?<![\w/])https?://', stripped):
+        warn.append(f"H リンクになっていない裸の URL: {p_.relative_to(d)}")
 
 # --- 出力 ---
 print(f"L0 ERP ドキュメントレビュー — 対象 {len(mds)} 件")
