@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-08T12:33:25",
-  "case_count": 366,
+  "updated_at": "2026-12-08T12:55:23",
+  "case_count": 367,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -11356,6 +11356,36 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-08T13:00:00"
+      }
+    },
+    {
+      "id": "20261208-125410-erp-landscape",
+      "state": {
+        "request_keywords": [
+          "ERP学習に世の中に存在する有名なERPシステム",
+          "GenやM365など",
+          "についての解説と",
+          "今回グロースナウで差別化できるポイントも抑えておきたい",
+          "2.2",
+          "ERP",
+          "が解くこと",
+          "4.4"
+        ],
+        "request_head": "ERP学習に世の中に存在する有名なERPシステム（GenやM365など）についての解説と、今回グロースナウで差別化できる",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 1
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/basics/06-erp-landscape.md"
+        ],
+        "started": "2026-12-08T13:40:00"
       }
     }
   ],
