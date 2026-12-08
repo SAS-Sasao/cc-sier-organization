@@ -31,7 +31,9 @@ def defs(uid: str) -> str:
         f'<marker id="ar{uid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
         f'markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{M}"/></marker>',
         f'<marker id="arA{uid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
-        f'markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{AC}"/></marker>',
+        f'markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{AC2}"/></marker>',
+        f'<marker id="arW{uid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
+        f'markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{WARN}"/></marker>',
         f'<filter id="sh{uid}" x="-25%" y="-25%" width="150%" height="160%">'
         f'<feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>',
         f'<filter id="shl{uid}" x="-25%" y="-25%" width="150%" height="160%">'
@@ -543,130 +545,131 @@ def standard_units() -> str:
 
 
 # ════════════════════════════════════════════════════════════
-# O-07 開発の全体図（誰が・いつ・どこで・何を使って）
-#   縦 = 場所と担い手 / 横 = 工程（時間）/ セル = 使うツール
-#   docs/diagrams/ の AWS 構成図に合わせ、凡例とレイヤー（レーン）で構成する。
+# O-07 開発のループ（誰が・いつ・どこで・何を使って）
+#
+#   直線で描くと「動かす」で終わる絵になるが、実際はそうではない。
+#   レビューの指摘と記録（未決台帳 / task-log）が次の周回の入力になる。
+#   さらに **ループは入れ子**で、作る↔検証は 1 周の中で何度も回る（CI/CD・L0/L1/L2）。
+#   外側＝案件の周回、内側＝やり直しの周回、として 1 枚で描く。
 # ════════════════════════════════════════════════════════════
-PHASES = ["決める", "作る", "検証する", "公開する", "動かす"]
-# レーン名はアイコン分だけ幅が狭い。長い名前を入れると枠を越えてセルに重なる
-# （実測 2026-12-08:「Claude Code（AI）」がはみ出した）。担い手の別は place 側に書く。
-LANES = [
-    ("オーナー",    "人 / 手元の端末",   "AC2"),
-    ("Claude Code", "AI / 手元で実行",   "AC"),
-    ("GitHub",      "クラウド / gh",     "OK"),
-    ("実行環境",    "AWS または Vercel",     "INFO"),
+import math
+
+STEPS6 = [
+    ("決める",       "人 / 手元",        "未決事項台帳・論点",      "AC2",  "ic_person"),
+    ("作る",         "AI / 手元",        "Skill / Subagent / Memory", "AC", "ic_brain"),
+    ("検証する",     "AI＋仕組み / CI",  "L0 → L1 → L2 / Playwright", "AC", "ic_shield"),
+    ("レビューする", "人 / GitHub",      "PR レビュー・受入判定",   "AC2",  "ic_person"),
+    ("公開する",     "仕組み / GitHub",  "Actions / Pages",         "OK",   "ic_git"),
+    ("動かす・学ぶ", "クラウド / 記録",  "稼働・task-log・Case Bank", "INFO", "ic_server"),
 ]
-# (レーン, 工程, 見出し, ツール)
-CELLS = [
-    (0, 0, "範囲・優先順位を決める",  "対話 / 未決事項台帳"),
-    (0, 2, "受入判定・目視確認",      "スクリーンショットを見る"),
-    (0, 3, "マージを承認",            "PR レビュー"),
-    (1, 0, "論点を構造化",            "Skill（論点）"),
-    (1, 1, "調査・設計・実装・文書・図", "Skill / Subagent / Memory"),
-    (1, 2, "L0 → L1 → L2 を通す",     "検査スクリプト / Playwright"),
-    (1, 3, "ブランチ・PR を作る",     "gh コマンド"),
-    (2, 2, "CI で再検証",             "Actions"),
-    (2, 3, "マージして配信",           "Actions / Pages"),
-    (2, 4, "課題と進捗を残す",        "Issue / Projects"),
-    (3, 3, "デプロイ",                "IaC（未標準）"),
-    (3, 4, "稼働・監視",              "未標準"),
-]
-COLOR = {"AC": AC, "AC2": AC2, "OK": OK, "INFO": "var(--info)"}
-LANE_ICON = [ic_person, ic_brain, ic_git, ic_server]
+GAP_LABEL = ["依頼", "成果物", "合格したら", "承認", "配信", "次の開発へ"]
 
 
 def dev_overview() -> str:
-    LX, LW, CW, GAP = 16, 166, 160, 14
-    x0 = LX + LW + 16
-    def colx(i): return x0 + i * (CW + GAP)
-    HY, LH, LGAP = 34, 94, 12
-    def lany(i): return HY + 44 + i * (LH + LGAP)
-    W = colx(4) + CW + 16
-    H = lany(3) + LH + 80
-    g = [f'<defs><filter id="shL" x="-25%" y="-25%" width="150%" height="160%">'
-         f'<feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter>'
-         f'<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
-         f'orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{M}"/></marker></defs>']
+    U = "L"
+    ICONS = {"ic_person": ic_person, "ic_brain": ic_brain, "ic_shield": ic_shield,
+             "ic_git": ic_git, "ic_server": ic_server, "ic_db": ic_db}
+    COL = {"AC": AC, "AC2": AC2, "OK": OK, "INFO": "var(--info)"}
+    W, H = 900, 806
+    CX, CY, R = 450, 386, 272
+    CW, CH = 212, 108
+    g = [defs(U)]
 
-    # 工程（横軸）
-    g.append(f'<rect x="{x0}" y="{HY}" width="{colx(4)+CW-x0}" height="34" rx="8" fill="{BG4}" stroke="{BD}"/>')
-    g.append(f'<text x="{LX+LW/2}" y="{HY+22}" text-anchor="middle" font-size="11.5" '
-             f'font-weight="700" fill="{AC2}" letter-spacing="1">誰が / どこで ↓</text>')
-    g.append(f'<text x="{colx(0)}" y="{HY-8}" font-size="11.5" font-weight="700" '
-             f'fill="{AC2}" letter-spacing="1">いつ →</text>')
-    for i, ph in enumerate(PHASES):
-        g.append(f'<text x="{colx(i)+CW/2}" y="{HY+22}" text-anchor="middle" font-size="13.5" '
-                 f'font-weight="700" fill="{T}">{ph}</text>')
-        if i:
-            g.append(f'<line x1="{colx(i)-GAP/2}" y1="{HY+4}" x2="{colx(i)-GAP/2}" y2="{HY+30}" stroke="{BD}"/>')
+    def pos(deg):
+        a = math.radians(deg)
+        return CX + R * math.cos(a), CY + R * math.sin(a)
 
-    # レーン（縦軸）
-    for i, (name, place, ck) in enumerate(LANES):
-        y, col = lany(i), COLOR[ck]
-        g.append(f'<rect x="{LX}" y="{y}" width="{colx(4)+CW-LX}" height="{LH}" rx="10" '
-                 f'fill="{BG3}" stroke="{BD}" opacity=".55"/>')
-        g.append(f'<rect x="{LX}" y="{y}" width="{LW}" height="{LH}" rx="10" fill="{BG4}" '
-                 f'stroke="{col}" stroke-width="2" filter="url(#shL)"/>')
-        g.append(f'<rect x="{LX}" y="{y}" width="6" height="{LH}" rx="3" fill="{col}"/>')
-        # 担い手をアイコンで示す。文字だけだと人・AI・クラウドの区別が付きにくい
-        g.append(iconbadge(LX + 32, y + 36, 16, col, LANE_ICON[i]))
-        g.append(f'<text x="{LX+56}" y="{y+33}" font-size="13" font-weight="700" fill="{T}">{name}</text>')
-        g.append(f'<text x="{LX+56}" y="{y+50}" font-size="9" fill="{M}">{place}</text>')
-        # 「どこで」は各レーンに繰り返さない。縦軸ヘッダに 1 つだけ置く
+    angles = [-90, -30, 30, 90, 150, 210]
 
-    # セル
-    for li, pi, head, tool in CELLS:
-        x, y, col = colx(pi), lany(li) + 14, COLOR[LANES[li][2]]
-        g.append(f'<rect x="{x}" y="{y}" width="{CW}" height="{LH-28}" rx="9" fill="{BG2}" '
-                 f'stroke="{col}" stroke-width="1.6" filter="url(#shL)"/>')
-        # 1 行に収まるなら折らない。収まらないときだけ「・」の境目で**半分に近い位置**で割る。
-        # 閾値を越えた時点で切る方式だと、末尾 1 語だけが 2 行目に落ちて不格好になる
-        # （実測 2026-12-08:「調査・設計・実装・文書」/「図」）。
-        if len(head) <= 12 or "・" not in head:
-            rows = [head]
-        else:
-            parts = head.split("・")
-            best, bestgap = 1, 99
-            for k in range(1, len(parts)):
-                a = len("・".join(parts[:k])); b = len("・".join(parts[k:]))
-                if max(a, b) <= 12 and abs(a - b) < bestgap:
-                    best, bestgap = k, abs(a - b)
-            rows = ["・".join(parts[:best]), "・".join(parts[best:])]
-        ty = y + 22 if len(rows) > 1 else y + 27
-        for r in rows[:2]:
-            g.append(f'<text x="{x+CW/2}" y="{ty}" text-anchor="middle" font-size="11.5" '
-                     f'font-weight="700" fill="{T}">{r}</text>')
-            ty += 16
-        g.append(f'<rect x="{x+10}" y="{y+LH-28-28}" width="{CW-20}" height="20" rx="10" '
-                 f'fill="color-mix(in srgb,{col} 14%,transparent)" stroke="{col}" stroke-width="1"/>')
-        # CJK を 1 文字 ≒ 10px として実幅を見積もり、チップに収まるまで字を縮める。
-        # 固定サイズだと長いツール名が枠外へ出る（実測 2026-12-08: Skill / Subagent / Memory / MCP）
+    # 角度方向の半分の広がり（カードが占める角度）
+    def half_ext(deg):
+        a = math.radians(deg)
+        perp = (CW / 2) * abs(math.sin(a)) + (CH / 2) * abs(math.cos(a))
+        return math.degrees(math.atan2(perp, R)) + 2.5
+
+    # ── 外側の矢印（隙間に弧を描く）──
+    for i in range(6):
+        a1 = angles[i] + half_ext(angles[i])
+        a2 = angles[(i + 1) % 6] + (360 if i == 5 else 0) - half_ext(angles[(i + 1) % 6])
+        x1, y1 = CX + R * math.cos(math.radians(a1)), CY + R * math.sin(math.radians(a1))
+        x2, y2 = CX + R * math.cos(math.radians(a2)), CY + R * math.sin(math.radians(a2))
+        last = (i == 5)
+        col = AC2 if last else M
+        dash = ' stroke-dasharray="7 5"' if last else ""
+        g.append(f'<path d="M{x1:.1f},{y1:.1f} A{R},{R} 0 0,1 {x2:.1f},{y2:.1f}" fill="none" '
+                 f'stroke="{col}" stroke-width="{2.6 if last else 2}"{dash} '
+                 f'marker-end="url(#{"arA" if last else "ar"}{U})"/>')
+        mid = math.radians((a1 + a2) / 2)
+        lx, ly = CX + (R + 52) * math.cos(mid), CY + (R + 52) * math.sin(mid)
+        g.append(f'<text x="{lx:.0f}" y="{ly:.0f}" text-anchor="middle" font-size="{11 if last else 10}" '
+                 f'font-weight="{700 if last else 400}" fill="{col if last else M}">{GAP_LABEL[i]}</text>')
+
+    # ── 内側のループ（作る ↔ 検証 のやり直し）──
+    # 弧で描くと「どのカード間を戻るのか」が読めず宙に浮く（実測 2026-12-08）。
+    # カード 2 と 3 の間の隙間に、外向きの「成果物」とは逆向きの矢印として置く。
+    bx = CX + 170
+    y_top = CY - R * math.sin(math.radians(30)) + CH / 2 + 8      # カード 2 の下端の少し下
+    y_bot = CY + R * math.sin(math.radians(30)) - CH / 2 - 8      # カード 3 の上端の少し上
+    g.append(f'<path d="M{bx},{y_bot:.0f} C{bx-22},{(y_bot+y_top)/2:.0f} {bx-22},'
+             f'{(y_bot+y_top)/2:.0f} {bx},{y_top:.0f}" fill="none" stroke="{WARN}" '
+             f'stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arW{U})"/>')
+    g.append(f'<text x="{bx+14}" y="{CY-4}" font-size="10" font-weight="700" fill="{WARN}">'
+             f'不合格なら直す</text>')
+    g.append(f'<text x="{bx+14}" y="{CY+11}" font-size="9" fill="{M}">何度でも回る</text>')
+
+    # ── 中心（周回をまたいで残るもの）──
+    g.append(f'<circle cx="{CX}" cy="{CY}" r="102" fill="{BG3}" stroke="{BD}" stroke-width="2" '
+             f'filter="url(#shl{U})"/>')
+    g.append(iconbadge(CX, CY - 44, 19, AC2, ic_db))
+    g.append(f'<text x="{CX}" y="{CY-2}" text-anchor="middle" font-size="13" font-weight="700" '
+             f'fill="{T}">記録</text>')
+    for k, line in enumerate(["未決事項台帳", "task-log / Case Bank"]):
+        g.append(f'<text x="{CX}" y="{CY+18+k*16}" text-anchor="middle" font-size="9.5" '
+                 f'fill="{M}">{line}</text>')
+    g.append(f'<text x="{CX}" y="{CY+58}" text-anchor="middle" font-size="9" fill="{AC2}">'
+             f'周回ごとに更新され</text>')
+    g.append(f'<text x="{CX}" y="{CY+72}" text-anchor="middle" font-size="9" fill="{AC2}">'
+             f'次の入力になる</text>')
+
+    # ── カード ──
+    for i, (title, where, tool, ck, icn) in enumerate(STEPS6):
+        cx_, cy_ = pos(angles[i])
+        x, y, col = cx_ - CW / 2, cy_ - CH / 2, COL[ck]
+        g.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="{CW}" height="{CH}" rx="13" fill="{BG2}" '
+                 f'stroke="{col}" stroke-width="2.2" filter="url(#sh{U})"/>')
+        g.append(f'<circle cx="{x+17:.0f}" cy="{y+17:.0f}" r="12" fill="{col}"/>')
+        g.append(f'<text x="{x+17:.0f}" y="{y+21:.0f}" text-anchor="middle" font-size="11.5" '
+                 f'font-weight="700" fill="#fff">{i+1}</text>')
+        g.append(iconbadge(x + 38, y + 60, 18, col, ICONS[icn]))
+        g.append(f'<text x="{x+66:.0f}" y="{y+48:.0f}" font-size="14" font-weight="700" fill="{T}">{title}</text>')
+        g.append(f'<text x="{x+66:.0f}" y="{y+66:.0f}" font-size="9.5" fill="{M}">{where}</text>')
         fs = 9.5
-        while fs > 7.0 and sum(10 if ord(c) > 0x2E80 else 5.4 for c in tool) * (fs / 9.5) > CW - 28:
+        while fs > 7.2 and sum(10 if ord(c) > 0x2E80 else 5.4 for c in tool) * (fs / 9.5) > CW - 92:
             fs -= 0.5
-        g.append(f'<text x="{x+CW/2}" y="{y+LH-28-14}" text-anchor="middle" font-size="{fs}" '
-                 f'font-weight="700" fill="{col}">{tool}</text>')
+        g.append(f'<rect x="{x+64:.0f}" y="{y+76:.0f}" width="{CW-78}" height="21" rx="10.5" '
+                 f'fill="color-mix(in srgb,{col} 13%,transparent)" stroke="{col}" stroke-width="1"/>')
+        g.append(f'<text x="{x+64+(CW-78)/2:.0f}" y="{y+91:.0f}" text-anchor="middle" '
+                 f'font-size="{fs}" font-weight="700" fill="{col}">{tool}</text>')
 
-    g.append(f'<text x="{x0}" y="{lany(3)+LH+26}" font-size="10.5" fill="{M}">'
-             f'決めるのは人、作るのは AI、回すのは仕組み。検証だけは人と AI の両方が入る</text>')
-
-    # 凡例
-    ly = lany(3) + LH + 44
+    # ── 凡例 ──
+    ly = H - 44
+    g.append(f'<text x="24" y="{ly+12}" font-size="11.5" font-weight="700" fill="{T}">凡例</text>')
     for i, (ck, txt) in enumerate([("AC2", "人が担う"), ("AC", "AI が担う"),
-                                   ("OK", "仕組みが自動で担う"), ("INFO", "標準が未整備")]):
-        x = x0 + i * 200
-        g.append(f'<rect x="{x}" y="{ly}" width="14" height="14" rx="4" fill="{COLOR[ck]}"/>')
-        g.append(f'<text x="{x+22}" y="{ly+12}" font-size="11.5" fill="{M}">{txt}</text>')
-    g.append(f'<text x="{LX}" y="{ly+12}" font-size="11.5" font-weight="700" fill="{T}">凡例</text>')
+                                   ("OK", "仕組みが自動で担う"), ("INFO", "実行環境・記録")]):
+        x = 80 + i * 184
+        g.append(f'<rect x="{x}" y="{ly}" width="14" height="14" rx="4" fill="{COL[ck]}"/>')
+        g.append(f'<text x="{x+22}" y="{ly+12}" font-size="11" fill="{M}">{txt}</text>')
+    g.append(f'<text x="24" y="{ly+32}" font-size="10" fill="{M}">'
+             f'外側＝案件の周回（レビューの指摘と記録が次の入力になる）／'
+             f'内側＝やり直しの周回（CI/CD・L0/L1/L2。1 周の中で何度も回る）</text>')
 
     body = "\n  ".join(g)
-    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="開発の全体図。'
-            f'縦軸は担い手と場所（オーナー・Claude Code・GitHub・実行環境）、'
-            f'横軸は工程（決める・作る・検証する・公開する・動かす）、'
-            f'各セルに使うツールを示している。" '
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="開発のループ図。'
+            f'決める・作る・検証する・レビューする・公開する・動かすの 6 段が円環に並び、'
+            f'最後から最初へ戻って次の開発につながる。内側には作ると検証を往復する'
+            f'やり直しのループがあり、中心には周回をまたいで残る記録が置かれている。" '
             f'style="width:100%;height:auto;max-width:{W}px;display:block;margin:4px auto;'
-            f'font-family:system-ui,sans-serif">\n'
-            f'  {body}\n</svg>')
+            f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
 
 
 # ════════════════════════════════════════════════════════════
