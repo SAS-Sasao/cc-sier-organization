@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-08T11:05:23",
-  "case_count": 363,
+  "updated_at": "2026-12-08T11:14:35",
+  "case_count": 364,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -11277,6 +11277,30 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-08T11:00:00"
+      }
+    },
+    {
+      "id": "20261208-111404-erp-loop-diagram",
+      "state": {
+        "request_keywords": [
+          "ここにレビュアのレビューと次の開発へが入るから",
+          "上から下というより最終的にはループするような絵が適切ではないか",
+          "CI/CD",
+          "でループもあるし"
+        ],
+        "request_head": "ここにレビュアのレビューと次の開発へが入るから、上から下というより最終的にはループするような絵が適切ではないか。CI/C",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-08T12:30:00"
       }
     }
   ],
