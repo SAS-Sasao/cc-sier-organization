@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05 — 全データ保有とマルチテナント | ERP / GrowthNow</title>
+<style>
+/* ---- パレット（ダーク既定 / ライト上書き）---- */
+:root{
+  --bg:#0c1320; --bg2:#141d2c; --bg3:#1a2434; --bg4:#222f44;
+  --text:#e6edf7; --muted:#97a6bd; --border:#27344a; --border2:#38485f;
+  --accent:#5b8def; --accent2:#8b6cf6; --code:#ffcb6b;
+  --ok:#3cc08d; --warn:#f0a93b; --ng:#ef5f6b; --info:#4cc4e0;
+  --dot:rgba(255,255,255,.05);
+  --sheet:0 14px 40px rgba(0,0,0,.45);
+  --lift:0 2px 12px rgba(0,0,0,.26);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#eef2f7; --bg2:#ffffff; --bg3:#f4f7fb; --bg4:#e8eef7;
+    --text:#111a28; --muted:#55657d; --border:#dde4ee; --border2:#c3cedd;
+    --accent:#2f6fe4; --accent2:#6d4ae0; --code:#a8570b;
+    --ok:#1b9c6d; --warn:#c77c10; --ng:#d63d4c; --info:#1b8fae;
+    --dot:rgba(23,43,77,.07);
+    --sheet:0 10px 30px rgba(23,43,77,.10);
+    --lift:0 2px 10px rgba(23,43,77,.08);
+  }
+}
+*{box-sizing:border-box;}
+
+/* ---- キャンバス（draw.io 風のドットグリッド）---- */
+body{
+  margin:0; color:var(--text); line-height:1.9;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-feature-settings:"palt" 1;
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+
+/* ---- シート（キャンバスに置かれた紙）---- */
+.wrap{
+  max-width:1060px; margin:28px auto 64px; padding:40px 46px 56px;
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:16px; box-shadow:var(--sheet);
+}
+@media(max-width:720px){ .wrap{margin:0;border-radius:0;border-left:0;border-right:0;padding:26px 18px 40px;} }
+
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;}
+a:hover{border-bottom-color:currentColor;}
+
+.crumb{font-size:12.5px;color:var(--muted);margin-bottom:22px;letter-spacing:.02em;}
+.crumb a{color:var(--muted);}
+
+/* ---- 見出し ---- */
+h1{
+  font-size:28px;line-height:1.5;margin:0 0 10px;padding:0 0 16px;letter-spacing:.01em;
+  border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--accent),var(--accent2) 55%,transparent) 1;
+}
+h2{
+  font-size:19.5px;margin:52px 0 16px;padding:10px 14px;scroll-margin-top:16px;letter-spacing:.01em;
+  background:linear-gradient(90deg,var(--bg3),transparent 70%);
+  border-left:4px solid var(--accent); border-radius:0 8px 8px 0;
+}
+h3{font-size:16.5px;margin:32px 0 10px;padding-left:12px;border-left:3px solid var(--border2);}
+h4{font-size:14.5px;margin:22px 0 8px;color:var(--muted);letter-spacing:.03em;}
+p{margin:13px 0;}
+hr{border:0;border-top:1px dashed var(--border2);margin:38px 0;}
+strong{color:var(--text);font-weight:700;}
+
+/* ---- コード ---- */
+code{
+  background:var(--bg3);color:var(--code);padding:2px 7px;border:1px solid var(--border);
+  border-radius:5px;font-size:.85em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  word-break:break-all;
+}
+pre{
+  background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:16px 18px;overflow-x:auto;box-shadow:var(--lift);position:relative;
+}
+pre code{background:none;color:var(--text);padding:0;border:0;font-size:12.8px;line-height:1.75;}
+
+/* ---- 引用＝注記パネル ---- */
+blockquote{
+  margin:20px 0;padding:14px 18px;background:var(--bg3);
+  border:1px solid var(--border);border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0;color:var(--muted);box-shadow:var(--lift);
+}
+blockquote strong{color:var(--text);}
+blockquote p{margin:6px 0;}
+
+ul,ol{padding-left:26px;margin:13px 0;}
+li{margin:7px 0;}
+li::marker{color:var(--accent);}
+
+/* ---- テーブル ---- */
+.table-wrap{
+  margin:22px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:12px;box-shadow:var(--lift);
+}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.6px;min-width:520px;}
+thead th{
+  position:sticky;top:0;z-index:2;background:var(--bg4);
+  font-weight:700;white-space:nowrap;text-align:left;letter-spacing:.02em;
+  padding:11px 14px;border-bottom:2px solid var(--accent);color:var(--text);
+}
+tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:0;}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
+tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
+
+/* ---- バッジ（状態・優先度）---- */
+.badge{
+  display:inline-block;font-size:11.5px;font-weight:700;line-height:1.7;
+  padding:1px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;
+}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);}
+.b-ng{color:var(--ng);background:color-mix(in srgb,var(--ng) 14%,transparent);}
+.b-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);}
+.b-info{color:var(--info);background:color-mix(in srgb,var(--info) 14%,transparent);}
+.b-key{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);}
+.b-mute{color:var(--muted);background:transparent;}
+
+/* ---- 図 ---- */
+svg{max-width:100%;height:auto;}
+.wrap > svg, p > svg{
+  display:block;margin:28px auto;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+}
+figure{margin:28px 0;}
+figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ---- 目次 ---- */
+.toc{
+  background:var(--bg3);border:1px solid var(--border);border-left:4px solid var(--accent2);
+  border-radius:0 12px 12px 0;padding:18px 24px;margin:26px 0 40px;box-shadow:var(--lift);
+}
+.toc-title{font-size:11.5px;color:var(--muted);margin-bottom:10px;letter-spacing:.14em;text-transform:uppercase;}
+.toc ol{margin:0;padding-left:20px;font-size:13.6px;columns:2;column-gap:32px;}
+.toc li{margin:5px 0;break-inside:avoid;}
+@media(max-width:720px){ .toc ol{columns:1;} }
+
+/* ---- メタ情報チップ ---- */
+.metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;}
+.tag{
+  font-size:11.5px;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:6px;padding:4px 11px;color:var(--muted);letter-spacing:.02em;
+}
+
+/* ---- 一覧カード ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;margin-top:26px;}
+.card{
+  display:block;background:var(--bg3);border:1px solid var(--border2);
+  border-top:3px solid var(--accent);border-radius:12px;padding:20px 22px;
+  transition:transform .16s,box-shadow .16s,border-color .16s;box-shadow:var(--lift);
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
+.card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
+.card-meta{font-size:11.8px;color:var(--muted);}
+.updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
+
+/* ---- 印刷 ---- */
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;border:0;max-width:none;margin:0;padding:0;}
+  .toc,.crumb{display:none;}
+  h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">ERP 入門</a></div>
+  <h1>05 — 全データ保有とマルチテナント</h1>
+  <div class="metabar"><span class="tag">作成日: 2026-12-08</span><span class="tag">ドキュメント種別: ERP 入門</span></div>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li><li><a href="#h6">7. 未確認事項</a></li></ol></nav>
+  <div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-08</td></tr>
+<tr><td>ドキュメント種別</td><td>ERP 入門</td></tr>
+<tr><td>対象</td><td>初学者（業務・エンジニア両方）</td></tr>
+<tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="03-master-rireki.html">マスタと履歴</a></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h0">1. ひとことで</h2>
+<p><strong>「全顧客のデータを 1 つの仕組みで持つ」と「顧客ごとに完全に分ける」は、同時には満たせません。</strong></p>
+<p>GrowthNow の中核主張である「全業務アプリ＋全データを保有」は、 どこかで必ずこのトレードオフにぶつかります。ここが概要設計の最初の山です。</p>
+<hr>
+<h2 id="h1">2. 業務の視点</h2>
+<h3>2.1 顧客が求めること</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>顧客の要求</th><th>背景</th></tr></thead><tbody>
+<tr><td>他社とデータが混ざらないこと</td><td>自社の売上・給与が他社に見えたら契約できない</td></tr>
+<tr><td>自社のペースで締めたい</td><td>他社の処理で自社の月次が遅れるのは困る</td></tr>
+<tr><td>自社の業務に合わせたい</td><td>標準のままでは業務が回らない</td></tr>
+<tr><td>解約時にデータを引き取りたい</td><td>乗り換えられない状態（ロックイン）を嫌う</td></tr>
+</tbody></table></div>
+<h3>2.2 提供側が求めること</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>提供側の要求</th><th>背景</th></tr></thead><tbody>
+<tr><td>1 つのコードで全顧客に提供したい</td><td>顧客ごとに分岐すると保守が破綻する</td></tr>
+<tr><td>一斉にアップデートしたい</td><td>法改正対応を全顧客に同時に届ける</td></tr>
+<tr><td>運用コストを抑えたい</td><td>顧客ごとにサーバを立てると利益が出ない</td></tr>
+<tr><td>データを横断して分析したい</td><td><strong>「BI ツール不要」の主張を支えるため</strong></td></tr>
+</tbody></table></div>
+<h3>2.3 ここが衝突する</h3>
+<blockquote>顧客は<strong>分けてほしい</strong>。提供側は<strong>まとめたい</strong>。</blockquote>
+<p>@8,000 円/月という価格（ブループリント）は、<strong>まとめる前提</strong>でなければ成立しない可能性があります。 顧客ごとに環境を立てると、運用コストが価格を超えかねません。</p>
+<hr>
+<h2 id="h2">3. エンジニアの視点</h2>
+<h3>3.1 マルチテナントの 3 方式</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>方式</th><th>データの置き方</th><th>分離</th><th>コスト</th><th>一斉更新</th></tr></thead><tbody>
+<tr><td><strong>サイロ</strong></td><td>顧客ごとに DB・環境を分ける</td><td>強い</td><td>高い</td><td>難しい</td></tr>
+<tr><td><strong>ブリッジ</strong></td><td>1 つの環境、顧客ごとにスキーマ/DB を分ける</td><td>中</td><td>中</td><td>中</td></tr>
+<tr><td><strong>プール</strong></td><td>1 つのテーブルに全顧客、<code>tenant_id</code> で分ける</td><td><strong>仕組みに依存</strong></td><td>低い</td><td>容易</td></tr>
+</tbody></table></div>
+<h3>3.2 プール方式の肝は「漏れないこと」の保証</h3>
+<p><code>tenant_id</code> で分ける場合、<strong>1 箇所でも WHERE 句を書き忘れたら他社のデータが見えます。</strong> アプリ層の規律だけで守るのは現実的ではありません。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>手段</th><th>内容</th></tr></thead><tbody>
+<tr><td>行レベルセキュリティ（RLS）</td><td>DB 側でテナント条件を強制する</td></tr>
+<tr><td>接続単位でのテナント設定</td><td>セッション変数にテナントを入れ、DB が判定する</td></tr>
+<tr><td>共通データアクセス層</td><td>生 SQL を書かせず、必ず層を通す</td></tr>
+<tr><td>テストで検査</td><td>他テナントのデータが取れないことを自動検査する</td></tr>
+</tbody></table></div>
+<blockquote><strong>「気をつける」では守れません。</strong> 仕組みで強制する設計が要ります。</blockquote>
+<h3>3.3 方式選択が後から変えられない理由</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>変更</th><th>何が起きるか</th></tr></thead><tbody>
+<tr><td>プール → サイロ</td><td>全顧客のデータを切り出して移設。長時間停止</td></tr>
+<tr><td>サイロ → プール</td><td>全顧客のキーを振り直す。ID 衝突の解決が要る</td></tr>
+</tbody></table></div>
+<p><strong>どちらも全データの移行を伴います。</strong> だから Q-03 は 12/19 の期限なのです。</p>
+<h3>3.4 分離は DB だけの話ではない</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>層</th><th>分離の論点</th></tr></thead><tbody>
+<tr><td>データ</td><td>テーブル / スキーマ / DB</td></tr>
+<tr><td><strong>処理</strong></td><td>他テナントの重い処理（月次締め・給与計算）で待たされないか</td></tr>
+<tr><td>ファイル</td><td>帳票 PDF・添付の保管先</td></tr>
+<tr><td>ログ・監査証跡</td><td>他テナントの記録が混ざらないか</td></tr>
+<tr><td>バックアップ / 復元</td><td><strong>1 社だけ復元できるか</strong>（プール方式だと難しい）</td></tr>
+<tr><td>暗号鍵</td><td>顧客ごとに鍵を分けるか</td></tr>
+</tbody></table></div>
+<blockquote><strong>バックアップ / 復元の単位は見落とされがちです。</strong> 「顧客 A だけ昨日の状態に戻したい」に 答えられるかは、方式選択の段階で決まります。</blockquote>
+<hr>
+<h2 id="h3">4. データドリブンな ERP を作る立場からの論点</h2>
+<h3>4.1 Q-02 と Q-03 は対で決める</h3>
+<blockquote><strong>Q-02 「全データを保有」はどう持つか</strong> / <strong>Q-03 マルチテナントの分離水準</strong> — ともに 12/19</blockquote>
+<p>この 2 つは独立に決められません。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Q-03 の選択</th><th>Q-02 への影響</th></tr></thead><tbody>
+<tr><td>サイロ</td><td><strong>横断分析ができない</strong>。「全データ保有」の価値が出ない</td></tr>
+<tr><td>プール</td><td>横断分析はできるが、<strong>分離の保証コストが上がる</strong></td></tr>
+<tr><td>ブリッジ</td><td>中間。横断分析には集約の仕組みが別途要る</td></tr>
+</tbody></table></div>
+<p><strong>「全データを保有して分析に使う」という主張を取るなら、サイロは選べません。</strong> 逆に、顧客が完全分離を求めるなら、横断分析の主張を下げる必要があります。</p>
+<h3>4.2 「全データ保有」の 2 つの意味を分ける</h3>
+<p>ブループリントの文言は、2 通りに読めます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>読み方</th><th>意味</th><th>必要なもの</th></tr></thead><tbody>
+<tr><td><strong>(a) 顧客ごとの全業務データ</strong></td><td>1 社の業務が GrowthNow 内で完結する</td><td>モジュール間の統合</td></tr>
+<tr><td><strong>(b) 全顧客を横断したデータ</strong></td><td>顧客をまたいだ比較・ベンチマーク</td><td>テナント横断の集計基盤＋<strong>顧客の同意</strong></td></tr>
+</tbody></table></div>
+<p>(a) だけなら分離方式は自由に選べます。 <strong>(b) を含むなら、契約・プライバシーの論点が入ります</strong>（顧客データを他社との比較に使ってよいか）。</p>
+<p>→ <strong>どちらの意味かが確認できていません</strong>（§7-1）。意味によって設計も契約も変わります。</p>
+<h3>4.3 アドオンとの衝突（Q-01）</h3>
+<p><a href="01-erp-toha.html">01 ERP とは何か</a> §4.2 で触れた衝突が、ここで具体化します。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>アドオンで許す範囲</th><th>データ構造への影響</th><th>横断分析への影響</th></tr></thead><tbody>
+<tr><td>画面の変更のみ</td><td>なし</td><td>なし</td></tr>
+<tr><td>既定の拡張枠に値を入れる</td><td>枠は共通</td><td><strong>分析可能</strong>（意味は顧客ごとに違う）</td></tr>
+<tr><td>任意の項目を追加</td><td>顧客ごとにスキーマが違う</td><td><strong>横断分析が困難</strong></td></tr>
+<tr><td>任意のテーブルを追加</td><td>構造が分裂</td><td><strong>横断分析は不可能に近い</strong></td></tr>
+</tbody></table></div>
+<p><strong>「顧客がある程度自由に改修できる」（D-02）の "ある程度" は、この表のどこで線を引くかです。</strong> 下に行くほど顧客の自由度は上がり、「全データ保有」の価値は下がります。</p>
+<h3>4.4 締め処理と分離（Q-03 の条件）</h3>
+<p><a href="02-kaikei.html">02 会計の基本</a> §4.3 で触れたとおり、月次締めは顧客ごとに走ります。 Q-03 を決めるときは、<strong>「ある顧客の締め処理が他の顧客を待たせないこと」</strong>を条件に含めてください。</p>
+<p>プール方式では、これは<strong>処理層の分離</strong>（キュー・同時実行制御）で担保する話になります。 データの分離だけ考えていると見落とします。</p>
+<hr>
+<h2 id="h4">5. 用語（業務用語 ↔ 技術用語）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>業務用語</th><th>技術的には</th><th>注意</th></tr></thead><tbody>
+<tr><td>テナント</td><td>顧客企業を表す識別単位</td><td>1 社 = 1 テナントとは限らない（グループ会社）</td></tr>
+<tr><td>サイロ / プール / ブリッジ</td><td>分離方式の 3 類型</td><td>呼び方は文献で揺れる</td></tr>
+<tr><td>行レベルセキュリティ（RLS）</td><td>DB が行単位でアクセスを制限する仕組み</td><td>アプリ側の WHERE に頼らない</td></tr>
+<tr><td>横断分析</td><td>テナントをまたいだ集計</td><td><strong>契約上の論点を伴う</strong></td></tr>
+<tr><td>アドオン</td><td>顧客固有の追加機能</td><td>本体更新で壊れない構造が要る</td></tr>
+<tr><td>ロックイン</td><td>他社製品へ移れない状態</td><td>顧客が最も警戒する</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h5">6. 出典</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>内容</th><th>出典</th></tr></thead><tbody>
+<tr><td>マルチテナントの 3 方式（サイロ / プール / ブリッジ）</td><td><strong>外部の一次情報を取得していない</strong>。モデルの知識に基づく記述</td></tr>
+<tr><td>GrowthNow の主張（全業務アプリ＋全データ保有、アドオン環境、@8,000 円）</td><td>ブループリント（<strong>画像 PDF の目視読み取り</strong>。数値は Q-15 / D-03 で要確認）</td></tr>
+<tr><td>Q-01 / Q-02 / Q-03</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/open-questions.md">未決事項台帳</a></td></tr>
+<tr><td>衝突の指摘</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画 §3.1</a></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h6">7. 未確認事項</h2>
+<ol>
+<li><strong>「全データを保有」が §4.2 の (a) か (b) かを確認していない。</strong> 契約・設計の両方に関わる</li>
+</ol>
+<p>重要な分岐だが、ブループリントの文言からは判別できなかった</p>
+<ol>
+<li><strong>マルチテナントの 3 方式の記述を一次情報と突き合わせていない。</strong> 呼称・分類は</li>
+</ol>
+<p>文献によって異なり、本資料は代表的な整理を挙げたにすぎない</p>
+<ol>
+<li><strong>@8,000 円で運用コストが賄えるかを試算していない。</strong> §2.3 は「成立しない可能性がある」と</li>
+</ol>
+<p>述べたにすぎず、<strong>計算していない</strong></p>
+<ol>
+<li><strong>GrowthNow の現行実装がどの方式かを確認していない</strong>。既にコードがある場合、</li>
+</ol>
+<p>選択の自由度はすでに狭まっている可能性がある</p>
+<ol>
+<li>§3.2 の RLS は <strong>PostgreSQL 等を念頭にした一般論</strong>。採用する DB が決まっていないため、</li>
+</ol>
+<p>実際に使えるかは未確認（Q-20 の AWS / Vercel の選択とも関係する）</p>
+<ol>
+<li><strong>顧客データの横断利用について、契約・個人情報保護の観点を検討していない</strong></li>
+</ol>
+  <p class="updated">生成: 2026-12-08 12:05</p>
+</div>
+</body>
+</html>

@@ -435,50 +435,114 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 }
 """
 
-slugs = {p.stem for p in md_files}
-reports = [parse_report(p, slugs) for p in md_files]
-# 作成日の新しい順。日付が取れないものは末尾へ
-reports.sort(key=lambda r: r['meta'].get('作成日', ''), reverse=True)
+# ============================================================
+# シリーズ（サブディレクトリ）
+#   docs/erp/{series}/*.md を 1 つのまとまりとして扱い、
+#   docs/erp/index.html にシリーズカードを出す。
+#   学習資料のように本数が増えるものを、設計文書と同じ一覧に混ぜないため。
+# ============================================================
+SERIES = {
+    "basics": ("ERP 入門", "初学者向け。GrowthNow を作る立場から必要な範囲に絞った ERP の学習資料。"),
+}
 
-# ---- 個別ページ ----
-for r in reports:
+
+def build_page(r, crumb):
     toc = ''
     if len(r['headings']) >= 3:
         items = ''.join(f'<li><a href="#{a}">{t}</a></li>' for a, t in r['headings'])
         toc = f'<nav class="toc"><div class="toc-title">目次</div><ol>{items}</ol></nav>'
     tags = ''.join(f'<span class="tag">{esc(k)}: {esc(v)}</span>'
-                   for k, v in r['meta'].items() if k in ('作成日', 'ドキュメント種別', 'ステータス', '対象期間'))
-    page = f"""<!DOCTYPE html>
+                   for k, v in r['meta'].items()
+                   if k in ('作成日', 'ドキュメント種別', 'ステータス', '対象期間'))
+    return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(r['title'])} | 知見解析レポート</title>
+<title>{esc(r['title'])} | ERP / GrowthNow</title>
 <style>{STYLE}</style>
 </head>
 <body>
 <div class="wrap">
-  <div class="crumb"><a href="../index.html">トップ</a> › <a href="./index.html">ERP / GrowthNow</a></div>
+  <div class="crumb">{crumb}</div>
   <h1>{esc(r['title'])}</h1>
   <div class="metabar">{tags}</div>
   {toc}
   {r['content']}
-  <p class="updated">生成: {now} — <a href="../../index.html">トップへ戻る</a></p>
+  <p class="updated">生成: {now}</p>
 </div>
 </body>
 </html>
 """
-    (analyses_dir / f"{r['slug']}.html").write_text(page, encoding='utf-8')
 
-# ---- 一覧ページ ----
-cards = []
-for r in reports:
-    m = r['meta']
-    bits = [b for b in (m.get('作成日'), m.get('ドキュメント種別'), f"{r['chars']:,} 字") if b]
-    cards.append(f"""    <a href="./{r['slug']}.html" class="card">
+
+def build_cards(reports, href_prefix=""):
+    out = []
+    for r in reports:
+        m = r['meta']
+        bits = [b for b in (m.get('作成日'), m.get('ドキュメント種別'), f"{r['chars']:,} 字") if b]
+        out.append(f"""    <a href="{href_prefix}./{r['slug']}.html" class="card">
       <div class="card-title">{esc(r['title'])}</div>
       <div class="card-meta">{esc(' ・ '.join(bits))}</div>
     </a>""")
+    return out
+
+
+# ---- 上位のドキュメント ----
+slugs = {p.stem for p in md_files}
+reports = [parse_report(p, slugs) for p in md_files]
+reports.sort(key=lambda r: r['meta'].get('作成日', ''), reverse=True)
+
+TOP_CRUMB = '<a href="../index.html">トップ</a> › <a href="./index.html">ERP / GrowthNow</a>'
+for r in reports:
+    (analyses_dir / f"{r['slug']}.html").write_text(build_page(r, TOP_CRUMB), encoding='utf-8')
+
+# ---- シリーズ ----
+series_cards, series_count = [], 0
+for sdir, (stitle, sdesc) in SERIES.items():
+    d = analyses_dir / sdir
+    if not d.is_dir():
+        continue
+    smds = sorted(d.glob("*.md"))
+    if not smds:
+        continue
+    sslugs = {q.stem for q in smds}
+    sreports = [parse_report(q, sslugs) for q in smds]        # ファイル名順＝学習順
+    crumb = ('<a href="../../index.html">トップ</a> › '
+             f'<a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">{stitle}</a>')
+    for r in sreports:
+        (d / f"{r['slug']}.html").write_text(build_page(r, crumb), encoding='utf-8')
+    sidx = f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{stitle} | ERP / GrowthNow</title>
+<style>{STYLE}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › {stitle}</div>
+  <h1>{stitle}</h1>
+  <p>{sdesc}</p>
+  <div class="grid">
+{chr(10).join(build_cards(sreports))}
+  </div>
+  <p class="updated">{len(sreports)} 本 — 生成: {now}</p>
+</div>
+</body>
+</html>
+"""
+    (d / "index.html").write_text(sidx, encoding='utf-8')
+    series_count += len(sreports)
+    series_cards.append(f"""    <a href="./{sdir}/index.html" class="card" style="border-top-color:var(--ok);">
+      <div class="card-title">{esc(stitle)}（{len(sreports)} 本）</div>
+      <div class="card-meta">{esc(sdesc)}</div>
+    </a>""")
+    print(f"  series {sdir}: {len(sreports)} docs")
+
+# ---- 一覧ページ ----
+cards = series_cards + build_cards(reports)
 
 index = f"""<!DOCTYPE html>
 <html lang="ja">
@@ -499,7 +563,7 @@ index = f"""<!DOCTYPE html>
   <div class="grid">
 {chr(10).join(cards)}
   </div>
-  <p class="updated">{len(reports)} 件 — 生成: {now}</p>
+  <p class="updated">{len(reports)} 件 + シリーズ {series_count} 本 — 生成: {now}</p>
 </div>
 </body>
 </html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 — マスタと履歴 | ERP / GrowthNow</title>
+<style>
+/* ---- パレット（ダーク既定 / ライト上書き）---- */
+:root{
+  --bg:#0c1320; --bg2:#141d2c; --bg3:#1a2434; --bg4:#222f44;
+  --text:#e6edf7; --muted:#97a6bd; --border:#27344a; --border2:#38485f;
+  --accent:#5b8def; --accent2:#8b6cf6; --code:#ffcb6b;
+  --ok:#3cc08d; --warn:#f0a93b; --ng:#ef5f6b; --info:#4cc4e0;
+  --dot:rgba(255,255,255,.05);
+  --sheet:0 14px 40px rgba(0,0,0,.45);
+  --lift:0 2px 12px rgba(0,0,0,.26);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#eef2f7; --bg2:#ffffff; --bg3:#f4f7fb; --bg4:#e8eef7;
+    --text:#111a28; --muted:#55657d; --border:#dde4ee; --border2:#c3cedd;
+    --accent:#2f6fe4; --accent2:#6d4ae0; --code:#a8570b;
+    --ok:#1b9c6d; --warn:#c77c10; --ng:#d63d4c; --info:#1b8fae;
+    --dot:rgba(23,43,77,.07);
+    --sheet:0 10px 30px rgba(23,43,77,.10);
+    --lift:0 2px 10px rgba(23,43,77,.08);
+  }
+}
+*{box-sizing:border-box;}
+
+/* ---- キャンバス（draw.io 風のドットグリッド）---- */
+body{
+  margin:0; color:var(--text); line-height:1.9;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-feature-settings:"palt" 1;
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+
+/* ---- シート（キャンバスに置かれた紙）---- */
+.wrap{
+  max-width:1060px; margin:28px auto 64px; padding:40px 46px 56px;
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:16px; box-shadow:var(--sheet);
+}
+@media(max-width:720px){ .wrap{margin:0;border-radius:0;border-left:0;border-right:0;padding:26px 18px 40px;} }
+
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;}
+a:hover{border-bottom-color:currentColor;}
+
+.crumb{font-size:12.5px;color:var(--muted);margin-bottom:22px;letter-spacing:.02em;}
+.crumb a{color:var(--muted);}
+
+/* ---- 見出し ---- */
+h1{
+  font-size:28px;line-height:1.5;margin:0 0 10px;padding:0 0 16px;letter-spacing:.01em;
+  border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--accent),var(--accent2) 55%,transparent) 1;
+}
+h2{
+  font-size:19.5px;margin:52px 0 16px;padding:10px 14px;scroll-margin-top:16px;letter-spacing:.01em;
+  background:linear-gradient(90deg,var(--bg3),transparent 70%);
+  border-left:4px solid var(--accent); border-radius:0 8px 8px 0;
+}
+h3{font-size:16.5px;margin:32px 0 10px;padding-left:12px;border-left:3px solid var(--border2);}
+h4{font-size:14.5px;margin:22px 0 8px;color:var(--muted);letter-spacing:.03em;}
+p{margin:13px 0;}
+hr{border:0;border-top:1px dashed var(--border2);margin:38px 0;}
+strong{color:var(--text);font-weight:700;}
+
+/* ---- コード ---- */
+code{
+  background:var(--bg3);color:var(--code);padding:2px 7px;border:1px solid var(--border);
+  border-radius:5px;font-size:.85em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  word-break:break-all;
+}
+pre{
+  background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:16px 18px;overflow-x:auto;box-shadow:var(--lift);position:relative;
+}
+pre code{background:none;color:var(--text);padding:0;border:0;font-size:12.8px;line-height:1.75;}
+
+/* ---- 引用＝注記パネル ---- */
+blockquote{
+  margin:20px 0;padding:14px 18px;background:var(--bg3);
+  border:1px solid var(--border);border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0;color:var(--muted);box-shadow:var(--lift);
+}
+blockquote strong{color:var(--text);}
+blockquote p{margin:6px 0;}
+
+ul,ol{padding-left:26px;margin:13px 0;}
+li{margin:7px 0;}
+li::marker{color:var(--accent);}
+
+/* ---- テーブル ---- */
+.table-wrap{
+  margin:22px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:12px;box-shadow:var(--lift);
+}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.6px;min-width:520px;}
+thead th{
+  position:sticky;top:0;z-index:2;background:var(--bg4);
+  font-weight:700;white-space:nowrap;text-align:left;letter-spacing:.02em;
+  padding:11px 14px;border-bottom:2px solid var(--accent);color:var(--text);
+}
+tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:0;}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
+tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
+
+/* ---- バッジ（状態・優先度）---- */
+.badge{
+  display:inline-block;font-size:11.5px;font-weight:700;line-height:1.7;
+  padding:1px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;
+}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);}
+.b-ng{color:var(--ng);background:color-mix(in srgb,var(--ng) 14%,transparent);}
+.b-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);}
+.b-info{color:var(--info);background:color-mix(in srgb,var(--info) 14%,transparent);}
+.b-key{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);}
+.b-mute{color:var(--muted);background:transparent;}
+
+/* ---- 図 ---- */
+svg{max-width:100%;height:auto;}
+.wrap > svg, p > svg{
+  display:block;margin:28px auto;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+}
+figure{margin:28px 0;}
+figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ---- 目次 ---- */
+.toc{
+  background:var(--bg3);border:1px solid var(--border);border-left:4px solid var(--accent2);
+  border-radius:0 12px 12px 0;padding:18px 24px;margin:26px 0 40px;box-shadow:var(--lift);
+}
+.toc-title{font-size:11.5px;color:var(--muted);margin-bottom:10px;letter-spacing:.14em;text-transform:uppercase;}
+.toc ol{margin:0;padding-left:20px;font-size:13.6px;columns:2;column-gap:32px;}
+.toc li{margin:5px 0;break-inside:avoid;}
+@media(max-width:720px){ .toc ol{columns:1;} }
+
+/* ---- メタ情報チップ ---- */
+.metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;}
+.tag{
+  font-size:11.5px;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:6px;padding:4px 11px;color:var(--muted);letter-spacing:.02em;
+}
+
+/* ---- 一覧カード ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;margin-top:26px;}
+.card{
+  display:block;background:var(--bg3);border:1px solid var(--border2);
+  border-top:3px solid var(--accent);border-radius:12px;padding:20px 22px;
+  transition:transform .16s,box-shadow .16s,border-color .16s;box-shadow:var(--lift);
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
+.card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
+.card-meta{font-size:11.8px;color:var(--muted);}
+.updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
+
+/* ---- 印刷 ---- */
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;border:0;max-width:none;margin:0;padding:0;}
+  .toc,.crumb{display:none;}
+  h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">ERP 入門</a></div>
+  <h1>03 — マスタと履歴</h1>
+  <div class="metabar"><span class="tag">作成日: 2026-12-08</span><span class="tag">ドキュメント種別: ERP 入門</span></div>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li><li><a href="#h6">7. 未確認事項</a></li></ol></nav>
+  <div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-08</td></tr>
+<tr><td>ドキュメント種別</td><td>ERP 入門</td></tr>
+<tr><td>対象</td><td>初学者（業務・エンジニア両方）</td></tr>
+<tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="02-kaikei.html">会計の基本</a></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h0">1. ひとことで</h2>
+<p><strong>「いつ時点の情報か」を持たないマスタは、過去の帳票を再現できません。</strong></p>
+<p>これは後から足せない種類の設計です。全モジュールがマスタを参照するため、 履歴を持たない前提で作ってしまうと、入れ直しは全面改修になります。</p>
+<hr>
+<h2 id="h1">2. 業務の視点</h2>
+<h3>2.1 何が困るのか</h3>
+<blockquote><strong>4 月分の給与を、12 月の組織で計算してしまった</strong></blockquote>
+<p>4 月に営業部だった人が、10 月に管理部へ異動したとします。 12 月に 4 月分の給与明細を再発行したら、部署名が「管理部」と印字されました。</p>
+<p>これは<strong>間違い</strong>です。4 月時点では営業部だったのだから、4 月の明細は営業部でなければなりません。</p>
+<h3>2.2 同じ問題が起きる場面</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>場面</th><th>何が変わる</th><th>間違えるとどうなる</th></tr></thead><tbody>
+<tr><td>組織改編</td><td>部署の名称・階層</td><td>部門別損益が過去に遡って変わる</td></tr>
+<tr><td>人事異動</td><td>所属・職位</td><td>過去の給与明細・承認経路が変わる</td></tr>
+<tr><td>昇給</td><td>単価</td><td>過去の人件費が変わる</td></tr>
+<tr><td>取引先の社名変更</td><td>名称</td><td>過去の請求書の宛名が変わる</td></tr>
+<tr><td>税率改定</td><td>税率</td><td>過去の請求額が変わる</td></tr>
+<tr><td>勘定科目の統廃合</td><td>科目コード</td><td>過去の試算表が組み替わる</td></tr>
+</tbody></table></div>
+<p><strong>「マスタは変わらないもの」ではありません。</strong> 更新頻度が低いだけで、必ず変わります。</p>
+<h3>2.3 遡及訂正という厄介な要素</h3>
+<p>さらに厄介なのは、<strong>「4 月 1 日付けで異動していたことが、6 月に判明する」</strong>ケースです。</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>発令日（いつから有効か）</th><th>判明日（いつ記録したか）</th></tr></thead><tbody>
+<tr><td>通常の異動</td><td>10/1</td><td>9/20</td></tr>
+<tr><td><strong>遡及訂正</strong></td><td><strong>4/1</strong></td><td><strong>6/15</strong></td></tr>
+</tbody></table></div>
+<p>6 月 15 日より前に出した帳票は「営業部」で正しく、 6 月 15 日以降に出す 4 月分の帳票は「管理部」になります。<strong>同じ 4 月の話で答えが 2 つあります。</strong></p>
+<hr>
+<h2 id="h2">3. エンジニアの視点</h2>
+<h3>3.1 履歴の持ち方は 3 段階</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>方式</th><th>持つもの</th><th>答えられること</th><th>実装コスト</th></tr></thead><tbody>
+<tr><td><strong>現在値のみ</strong></td><td>今の値だけ</td><td>今どうなっているか</td><td>低</td></tr>
+<tr><td><strong>有効期間つき</strong>（valid time）</td><td>値 + 有効開始/終了</td><td><strong>いつ時点でどうだったか</strong></td><td>中</td></tr>
+<tr><td><strong>バイテンポラル</strong></td><td>値 + 有効期間 + 記録期間</td><td>いつ時点か ＋ <strong>いつの記録によるか</strong></td><td>高</td></tr>
+</tbody></table></div>
+<p>§2.3 の遡及訂正に答えられるのは<strong>バイテンポラルだけ</strong>です。</p>
+<pre><code>有効時間（valid time）  … 現実世界でいつからいつまで真だったか
+記録時間（system time） … システムがいつからいつまでそう信じていたか</code></pre>
+<h3>3.2 有効期間つきの基本形</h3>
+<pre><code>employee_assignment
+  employee_id
+  department_id
+  valid_from   -- 発令日
+  valid_to     -- 次の発令日の前日（または無期限）</code></pre>
+<p>参照するときは<strong>必ず基準日を渡します</strong>。</p>
+<pre><code>-- 2026-04-15 時点の所属
+WHERE valid_from &lt;= '2026-04-15' AND '2026-04-15' &lt; valid_to</code></pre>
+<blockquote><strong>基準日を渡さない参照が 1 つでもあると、そこから履歴が崩れます。</strong> 「今の所属を取る」API を安易に作ると、必ず誤用されます。</blockquote>
+<h3>3.3 スナップショットか、参照か</h3>
+<p>帳票に載せる値を<strong>その時点でコピーして保存する</strong>（スナップショット）か、 <strong>マスタを参照し続ける</strong>かも決める必要があります。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>方式</th><th>長所</th><th>短所</th></tr></thead><tbody>
+<tr><td>スナップショット</td><td>再現が確実。マスタ設計に依存しない</td><td>容量が増える。訂正を反映できない</td></tr>
+<tr><td>参照</td><td>容量が小さい。訂正が反映される</td><td><strong>マスタが履歴を持たないと再現できない</strong></td></tr>
+</tbody></table></div>
+<p>実務では<strong>併用</strong>になります。請求書の宛名のように「発行時点で確定させるべきもの」は スナップショット、分析に使う軸は参照、という切り分けです。</p>
+<h3>3.4 よくある失敗</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>失敗</th><th>結果</th></tr></thead><tbody>
+<tr><td>有効期間を後から足す</td><td>既存データに期間が無く、移行で全件を推定することになる</td></tr>
+<tr><td>期間の端の扱いを決めない（閉区間/半開区間）</td><td>1 日だけ重複する／抜ける</td></tr>
+<tr><td>タイムゾーンを決めない</td><td>日付の境目で所属が変わる</td></tr>
+<tr><td>マスタごとに方式がバラバラ</td><td>結合すると時点がずれる</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h3">4. データドリブンな ERP を作る立場からの論点</h2>
+<h3>4.1 Q-05 はここで決める</h3>
+<blockquote><strong>Q-05 人事マスタの履歴をどう持つか（現在値のみ / 時点指定可能）</strong> — 期限 12/19</blockquote>
+<p>本トピックの結論として、<strong>現在値のみでは成立しません</strong>。理由は次の 2 つです。</p>
+<ol>
+<li><strong>給与・勤怠は過去の時点を再計算する</strong>（遡及訂正・年末調整・訂正支給）</li>
+<li><strong>部門別の損益を出すなら、会計も組織の履歴を参照する</strong></li>
+</ol>
+<p>問いは「履歴を持つか」ではなく、<strong>「有効期間つきで足りるか、バイテンポラルが要るか」</strong>です。</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>足りる場面</th><th>足りない場面</th></tr></thead><tbody>
+<tr><td>有効期間つき</td><td>通常の異動・昇給</td><td><strong>遡及訂正の前後で出した帳票を両方再現する</strong></td></tr>
+<tr><td>バイテンポラル</td><td>両方</td><td><span class="badge b-mute">—</span></td></tr>
+</tbody></table></div>
+<h3>4.2 「全データを保有」との関係</h3>
+<p>ブループリントの「全データを保有」は、<strong>履歴を持つことと同じではありません</strong>。</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>意味</th></tr></thead><tbody>
+<tr><td>全データを保有</td><td>顧客の業務データが GrowthNow の中に揃っている（<strong>横の広がり</strong>）</td></tr>
+<tr><td>履歴を持つ</td><td>いつ時点でどうだったかが分かる（<strong>時間の深さ</strong>）</td></tr>
+</tbody></table></div>
+<p><strong>両方そろって初めて「過去の任意の時点を再現できる」</strong>状態になります。 分析（BI 不要の主張）を支えるのは、横の広がりだけでなく時間の深さです。</p>
+<h3>4.3 アドオンが履歴を壊す</h3>
+<p>顧客がアドオンで項目を足したとき、<strong>その項目に履歴があるかは別問題</strong>です。</p>
+<ul>
+<li>本体のマスタは有効期間つき、アドオン項目は現在値のみ</li>
+<li>→ 時点指定で引くと、本体の値は過去、アドオン項目は現在。<strong>混ざった結果が返る</strong></li>
+</ul>
+<p>→ <strong>Q-01</strong>（改修の線引き）を決めるとき、<strong>「アドオン項目も履歴の仕組みに乗せる」</strong>か <strong>「アドオン項目は時点指定の対象外と明示する」</strong>かを決める必要があります。</p>
+<hr>
+<h2 id="h4">5. 用語（業務用語 ↔ 技術用語）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>業務用語</th><th>技術的には</th><th>注意</th></tr></thead><tbody>
+<tr><td>発令日</td><td>有効開始日（valid_from）</td><td>入力日と別</td></tr>
+<tr><td>遡及（そきゅう）訂正</td><td>過去の有効期間を後から変える</td><td>バイテンポラルが要る</td></tr>
+<tr><td>基準日</td><td>クエリに渡す時点パラメータ</td><td>省略できる API を作らない</td></tr>
+<tr><td>現組織 / 旧組織</td><td>同じマスタの別時点</td><td>別テーブルにしない</td></tr>
+<tr><td>履歴テーブル</td><td>変更履歴の保存先</td><td>監査ログとは目的が違う</td></tr>
+<tr><td>スナップショット</td><td>発行時点の値のコピー</td><td>「冗長」ではなく意図的な複製</td></tr>
+</tbody></table></div>
+<blockquote><strong>「履歴」という言葉が 2 つの意味で使われます。</strong> ①いつ時点で有効だったか（業務の時間）と、 ②誰がいつ変更したか（監査の記録）。<strong>別物なので会話で区別してください。</strong></blockquote>
+<hr>
+<h2 id="h5">6. 出典</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>内容</th><th>出典</th></tr></thead><tbody>
+<tr><td>バイテンポラルの概念（有効時間 / 記録時間）</td><td><strong>外部の一次情報を取得していない</strong>。モデルの知識に基づく記述</td></tr>
+<tr><td>Q-05 / Q-01</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/open-questions.md">未決事項台帳</a></td></tr>
+<tr><td>「全データ保有」の主張</td><td>ブループリント（画像 PDF の目視読み取り）</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h6">7. 未確認事項</h2>
+<ol>
+<li><strong>バイテンポラルの記述を一次情報と突き合わせていない。</strong> SQL:2011 の時制テーブル仕様や</li>
+</ol>
+<p>文献には当たっておらず、用語の使い方が標準と一致しているかは未確認</p>
+<ol>
+<li><strong>GrowthNow で実際にどの粒度の履歴が要るかは未確認。</strong> §4.1 は「有効期間つきでは</li>
+</ol>
+<p>足りない場面がある」と述べたにすぎず、<strong>遡及訂正が実務でどの程度起きるかを測っていない</strong></p>
+<ol>
+<li>バイテンポラルの<strong>実装コスト・性能影響を見積もっていない</strong></li>
+<li>既存の現行システム（AX マイグレーション対象）が履歴をどう持っているかを<strong>確認していない</strong>。</li>
+</ol>
+<p>移行時の変換可否に直結する</p>
+<ol>
+<li>§3.2 の SQL は<strong>半開区間を前提にした例示</strong>で、実際の方式は決まっていない</li>
+</ol>
+  <p class="updated">生成: 2026-12-08 12:05</p>
+</div>
+</body>
+</html>

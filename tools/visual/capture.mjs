@@ -61,7 +61,17 @@ function probe() {
   };
 }
 
-const files = readdirSync(htmlDir).filter((f) => f.endsWith('.html')).sort();
+// 1 階層下のシリーズ（docs/erp/basics 等）も撮る。
+// 上位だけ見ていると、本数が増えるシリーズ側の崩れに気づけない。
+const files = readdirSync(htmlDir, { withFileTypes: true }).flatMap((e) => {
+  if (e.isFile() && e.name.endsWith('.html')) return [e.name];
+  if (e.isDirectory()) {
+    return readdirSync(join(htmlDir, e.name))
+      .filter((f) => f.endsWith('.html'))
+      .map((f) => `${e.name}/${f}`);
+  }
+  return [];
+}).sort();
 if (files.length === 0) {
   console.error(`HTML が無い: ${htmlDir}`);
   process.exit(1);
@@ -74,7 +84,7 @@ const shots = [];
 
 for (const file of files) {
   const url = pathToFileURL(join(htmlDir, file)).href;
-  const slug = basename(file, '.html');
+  const slug = file.replace(/\//g, '__').replace(/\.html$/, '');
 
   for (const v of VIEWS) {
     const ctx = await browser.newContext({
