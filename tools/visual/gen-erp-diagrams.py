@@ -879,6 +879,276 @@ def deliverable_deps() -> str:
 
 
 # ════════════════════════════════════════════════════════════
+# B-01 ERP が解くこと（1 回入力 → 各部門が同じデータを見る）
+# ════════════════════════════════════════════════════════════
+def erp_solves() -> str:
+    U = "B1"
+    W, H = 880, 330
+    g = [defs(U)]
+    COLS = [("営業", "受注残として見える", AC2, ic_person),
+            ("在庫", "引当がかかる", OK, ic_db),
+            ("会計", "売掛金が立つ", AC, ic_doc),
+            ("経営", "売上見込みに反映", "var(--info)", ic_chip)]
+
+    g.append(f'<rect x="300" y="22" width="280" height="68" rx="13" fill="{BG2}" '
+             f'stroke="{AC}" stroke-width="2.4" filter="url(#sh{U})"/>')
+    g.append(iconbadge(336, 56, 19, AC, ic_person))
+    g.append(f'<text x="366" y="50" font-size="15" font-weight="700" fill="{T}">受注を 1 回だけ入力</text>')
+    g.append(f'<text x="366" y="70" font-size="10.5" fill="{M}">入力する人も、入力する場所も 1 つ</text>')
+
+    g.append(f'<line x1="440" y1="90" x2="440" y2="118" stroke="{M}" stroke-width="1.8"/>')
+    g.append(f'<line x1="118" y1="118" x2="762" y2="118" stroke="{M}" stroke-width="1.8"/>')
+    for i, (name, eff, col, icn) in enumerate(COLS):
+        cx = 118 + i * 214.67
+        g.append(f'<line x1="{cx:.0f}" y1="118" x2="{cx:.0f}" y2="144" stroke="{M}" '
+                 f'stroke-width="1.8" marker-end="url(#ar{U})"/>')
+        x = cx - 96
+        g.append(f'<rect x="{x:.0f}" y="148" width="192" height="92" rx="12" fill="{BG2}" '
+                 f'stroke="{col}" stroke-width="1.8" filter="url(#sh{U})"/>')
+        g.append(iconbadge(cx, 180, 17, col, icn))
+        g.append(f'<text x="{cx:.0f}" y="216" text-anchor="middle" font-size="13.5" '
+                 f'font-weight="700" fill="{T}">{name}</text>')
+        g.append(f'<text x="{cx:.0f}" y="233" text-anchor="middle" font-size="9.5" fill="{M}">{eff}</text>')
+
+    g.append(f'<rect x="80" y="258" width="720" height="40" rx="11" fill="{BG3}" '
+             f'stroke="{BD}" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="440" y="275" text-anchor="middle" font-size="11.5" font-weight="700" fill="{T}">'
+             f'見え方は部門ごとに違うが、元になっているデータは同じ 1 件</text>')
+    g.append(f'<text x="440" y="291" text-anchor="middle" font-size="10" fill="{M}">'
+             f'これが無いと、二重入力・数字の不一致・月次の遅れが起きる</text>')
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="ERP が解くこと。受注を 1 回だけ入力すると、'
+            f'営業・在庫・会計・経営がそれぞれの見方で同じデータを見る。" '
+            f'style="width:100%;height:auto;max-width:{W}px;display:block;margin:4px auto;'
+            f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
+# B-02 会計への仕訳はどこから来るか
+# ════════════════════════════════════════════════════════════
+def journal_sources() -> str:
+    U = "B2"
+    SRC = [("販売管理", "売上計上", "既存アプリ", AC2, ic_doc),
+           ("生産管理", "原価計上", "既存アプリ", AC2, ic_chip),
+           ("経費管理", "費用計上", "新規", AC, ic_doc),
+           ("勤怠 → 給与", "人件費", "新規", AC, ic_person)]
+    W, H = 880, 352
+    g = [defs(U)]
+    g.append(f'<text x="24" y="24" font-size="11.5" font-weight="700" fill="{AC2}">仕訳の出どころ</text>')
+    for i, (name, kind, state, col, icn) in enumerate(SRC):
+        y = 40 + i * 66
+        g.append(f'<rect x="24" y="{y}" width="248" height="54" rx="11" fill="{BG2}" '
+                 f'stroke="{col}" stroke-width="1.8" filter="url(#sh{U})"/>')
+        g.append(iconbadge(54, y + 27, 16, col, icn))
+        g.append(f'<text x="80" y="{y+24}" font-size="13" font-weight="700" fill="{T}">{name}</text>')
+        g.append(f'<text x="80" y="{y+41}" font-size="9.5" fill="{M}">{kind}</text>')
+        bw = 58 if state == "新規" else 72
+        g.append(f'<rect x="{272-bw-12}" y="{y+17}" width="{bw}" height="20" rx="10" '
+                 f'fill="color-mix(in srgb,{col} 14%,transparent)" stroke="{col}"/>')
+        g.append(f'<text x="{272-bw/2-12}" y="{y+31}" text-anchor="middle" font-size="9.5" '
+                 f'font-weight="700" fill="{col}">{state}</text>')
+        g.append(f'<path d="M280,{y+27} C340,{y+27} 340,190 396,190" fill="none" stroke="{M}" '
+                 f'stroke-width="1.6" opacity=".8" marker-end="url(#ar{U})"/>')
+
+    g.append(f'<rect x="404" y="150" width="212" height="80" rx="13" fill="{BG2}" '
+             f'stroke="{AC}" stroke-width="2.6" filter="url(#shl{U})"/>')
+    g.append(iconbadge(440, 190, 20, AC, ic_db))
+    g.append(f'<text x="470" y="184" font-size="15" font-weight="700" fill="{T}">会計（GL）</text>')
+    g.append(f'<text x="470" y="203" font-size="10" fill="{M}">総勘定元帳</text>')
+    g.append(f'<text x="470" y="219" font-size="10" fill="{M}">追記のみ・締めでロック</text>')
+
+    g.append(f'<line x1="620" y1="190" x2="656" y2="190" stroke="{M}" stroke-width="1.8" '
+             f'marker-end="url(#ar{U})"/>')
+    for i, (lab, sub) in enumerate([("試算表", "締めた結果"), ("決算書", "年度の確定")]):
+        y = 150 + i * 46
+        g.append(f'<rect x="664" y="{y}" width="190" height="38" rx="10" fill="{BG3}" stroke="{BD}"/>')
+        g.append(f'<text x="680" y="{y+17}" font-size="12" font-weight="700" fill="{T}">{lab}</text>')
+        g.append(f'<text x="680" y="{y+31}" font-size="9.5" fill="{M}">{sub}</text>')
+
+    g.append(f'<rect x="24" y="306" width="830" height="34" rx="10" fill="{BG3}" '
+             f'stroke="{WARN}" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="40" y="327" font-size="10.5" fill="{T}">'
+             f'販売管理・生産管理は既存アプリ。会計へ渡す仕訳の IF は「モジュール間」ではなく'
+             f'「既存システム連携」になる（Q-30）</text>')
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="会計への仕訳の出どころ。'
+            f'販売管理の売上、生産管理の原価、経費管理の費用、勤怠と給与の人件費が会計の総勘定元帳へ集まり、'
+            f'試算表と決算書になる。販売と生産は既存アプリのため既存システム連携になる。" '
+            f'style="width:100%;height:auto;max-width:{W}px;display:block;margin:4px auto;'
+            f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
+# B-03 消費税の計算と仕入税額控除
+# ════════════════════════════════════════════════════════════
+def tax_credit() -> str:
+    U = "B3"
+    W, H = 840, 206
+    g = [defs(U)]
+    def box(x, w, title, sub, col):
+        o = [f'<rect x="{x}" y="42" width="{w}" height="72" rx="12" fill="{BG2}" '
+             f'stroke="{col}" stroke-width="2" filter="url(#sh{U})"/>',
+             f'<text x="{x+w/2}" y="{72}" text-anchor="middle" font-size="13" '
+             f'font-weight="700" fill="{T}">{title}</text>',
+             f'<text x="{x+w/2}" y="{93}" text-anchor="middle" font-size="10" fill="{M}">{sub}</text>']
+        return "\n  ".join(o)
+    g.append(f'<text x="24" y="28" font-size="11.5" font-weight="700" fill="{AC2}">納付する消費税額の計算</text>')
+    g.append(box(24, 230, "売上時に受け取った消費税", "売った分", AC2))
+    g.append(f'<text x="276" y="86" text-anchor="middle" font-size="26" font-weight="700" fill="{M}">−</text>')
+    g.append(box(300, 230, "仕入等で支払った消費税", "買った分", OK))
+    g.append(f'<text x="552" y="86" text-anchor="middle" font-size="22" font-weight="700" fill="{M}">＝</text>')
+    g.append(box(578, 238, "納付する税額", "差し引いた残り", AC))
+    g.append(f'<rect x="300" y="126" width="230" height="26" rx="13" '
+             f'fill="color-mix(in srgb,{WARN} 16%,transparent)" stroke="{WARN}" stroke-width="1.6"/>')
+    g.append(f'<text x="415" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="{WARN}">'
+             f'これが「仕入税額控除」</text>')
+    g.append(f'<line x1="415" y1="114" x2="415" y2="124" stroke="{WARN}" stroke-width="1.6"/>')
+    g.append(f'<rect x="24" y="164" width="792" height="32" rx="10" fill="{BG3}" '
+             f'stroke="{WARN}" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="40" y="184" font-size="10.5" fill="{T}">'
+             f'仕入税額控除を受けるには<tspan font-weight="700">インボイスの保存が必要</tspan>。'
+             f'インボイスが無い仕入れ・経費は原則として控除できない（国税庁）</text>')
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="消費税の計算。'
+            f'売上時に受け取った消費税から仕入等で支払った消費税を差し引いた残りが納付する税額で、'
+            f'この差し引きが仕入税額控除。控除にはインボイスの保存が必要。" '
+            f'style="width:100%;height:auto;max-width:{W}px;display:block;margin:4px auto;'
+            f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
+# E-05 ドキュメントの変換（原本は Markdown）
+# ════════════════════════════════════════════════════════════
+def doc_pipeline() -> str:
+    U = "E5"
+    W, H = 840, 250
+    g = [defs(U)]
+    g.append(f'<rect x="24" y="78" width="250" height="84" rx="13" fill="{BG2}" '
+             f'stroke="{AC}" stroke-width="2.6" filter="url(#shl{U})"/>')
+    g.append(iconbadge(60, 120, 19, AC, ic_doc))
+    g.append(f'<text x="90" y="112" font-size="15" font-weight="700" fill="{T}">Markdown</text>')
+    g.append(f'<text x="90" y="131" font-size="10.5" fill="{M}">原本。Git で差分管理</text>')
+    g.append(f'<text x="90" y="148" font-size="10" fill="{AC}">ここだけを編集する</text>')
+    OUT = [("HTML", "読む用・GitHub Pages", OK, "あり"),
+           ("Word", "要件定義書・設計書", NG, "無し"),
+           ("PowerPoint", "企画・投資判断資料", NG, "無し")]
+    for i, (name, use, col, state) in enumerate(OUT):
+        y = 24 + i * 72
+        g.append(f'<path d="M282,120 C340,120 340,{y+26} 396,{y+26}" fill="none" stroke="{M}" '
+                 f'stroke-width="1.6" marker-end="url(#ar{U})"/>')
+        g.append(f'<rect x="404" y="{y}" width="300" height="52" rx="11" fill="{BG2}" '
+                 f'stroke="{col}" stroke-width="1.8" filter="url(#sh{U})"/>')
+        g.append(f'<text x="424" y="{y+23}" font-size="13.5" font-weight="700" fill="{T}">{name}</text>')
+        g.append(f'<text x="424" y="{y+40}" font-size="10" fill="{M}">{use}</text>')
+        g.append(f'<rect x="{704-62}" y="{y+16}" width="54" height="20" rx="10" '
+                 f'fill="color-mix(in srgb,{col} 15%,transparent)" stroke="{col}"/>')
+        g.append(f'<text x="{704-35}" y="{y+30}" text-anchor="middle" font-size="9.5" '
+                 f'font-weight="700" fill="{col}">{state}</text>')
+    g.append(f'<rect x="24" y="196" width="792" height="40" rx="10" fill="{BG3}" '
+             f'stroke="{WARN}" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="40" y="214" font-size="10.5" font-weight="700" fill="{T}">'
+             f'Office 側を直接編集しないこと。原本が 2 つに割れる</text>')
+    g.append(f'<text x="40" y="230" font-size="10" fill="{M}">'
+             f'Word / PowerPoint の生成は未実装（Q-10 / Q-11）。社内フォーマットを再現できるかも未検証（Q-12）</text>')
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="ドキュメントの変換。'
+            f'Markdown を原本として HTML・Word・PowerPoint を生成する。'
+            f'HTML は実装済み、Word と PowerPoint は未実装。" '
+            f'style="width:100%;height:auto;max-width:{W}px;display:block;margin:4px auto;'
+            f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
+# Y-02 価格と業務範囲のポジショニング
+#   **出典のある数値だけ**をプロットする。価格を確認していない製品は
+#   位置を置かず、下の注記で「未確認のため非表示」と書く。
+#   推測で点を置くと、比較の根拠そのものが嘘になる。
+# ════════════════════════════════════════════════════════════
+# (ラベル, 月額円, 業務範囲 0..1, 色, 補足, ラベル位置)
+# ラベル位置は ur/ul/lr/ll（点から見て右上・左上・右下・左下）。
+# 自動配置にすると近い点どうしでラベルが重なる（実測 2026-12-08:
+# Team Members ¥1,199 と現状クラウド ¥400 が潰れた）。
+PLOTS = [
+    ("D365 BC\nTeam Members", 1199, 0.14, "var(--info)", "参照・承認・限定更新", "ur"),
+    ("D365 BC\nEssentials", 11994, 0.62, AC, "財務・営業・業務管理", "ul"),
+    ("D365 BC\nPremium", 16491, 0.86, AC, "＋サービス管理・製造", "ul"),
+    ("現状クラウドサービス", 400, 0.04, "var(--muted)", "範囲は未確認", "lr"),
+    ("GrowthNow（目標）", 8000, 0.95, AC2, "全業務アプリ＋全データ", "ll"),
+]
+
+
+def positioning_price() -> str:
+    U = "Y2"
+    W, H = 880, 470
+    PL, PR_, PT, PB = 92, 40, 46, 128     # 余白
+    pw, ph = W - PL - PR_, H - PT - PB
+    YMAX = 18000
+    def px(r): return PL + r * pw
+    def py(v): return PT + ph - (v / YMAX) * ph
+    g = [defs(U)]
+
+    # 目盛り
+    for v in (0, 4000, 8000, 12000, 16000):
+        y = py(v)
+        g.append(f'<line x1="{PL}" y1="{y:.0f}" x2="{PL+pw}" y2="{y:.0f}" stroke="{BD}" '
+                 f'stroke-dasharray="3 5" opacity=".7"/>')
+        g.append(f'<text x="{PL-10}" y="{y+4:.0f}" text-anchor="end" font-size="10" '
+                 f'fill="{M}">{v:,}</text>')
+    g.append(f'<line x1="{PL}" y1="{PT}" x2="{PL}" y2="{PT+ph}" stroke="{BD2 if False else BD}" stroke-width="1.6"/>')
+    g.append(f'<line x1="{PL}" y1="{PT+ph}" x2="{PL+pw}" y2="{PT+ph}" stroke="{BD}" stroke-width="1.6"/>')
+    g.append(f'<text x="{PL-62}" y="{PT-18}" font-size="11" font-weight="700" fill="{AC2}">月額（円 / ユーザー）</text>')
+    g.append(f'<text x="{PL}" y="{PT+ph+26}" font-size="11" fill="{M}">狭い</text>')
+    g.append(f'<text x="{PL+pw}" y="{PT+ph+26}" text-anchor="end" font-size="11" fill="{M}">全業務</text>')
+    g.append(f'<text x="{PL+pw/2}" y="{PT+ph+28}" text-anchor="middle" font-size="11" '
+             f'font-weight="700" fill="{AC2}">カバーする業務範囲 →</text>')
+
+    # GrowthNow と Premium の差を帯で示す
+    g.append(f'<rect x="{px(0.88):.0f}" y="{py(16491):.0f}" width="{px(0.99)-px(0.88):.0f}" '
+             f'height="{py(8000)-py(16491):.0f}" fill="color-mix(in srgb,{AC2} 12%,transparent)" '
+             f'stroke="{AC2}" stroke-dasharray="4 4"/>')
+    g.append(f'<text x="{px(0.935):.0f}" y="{(py(16491)+py(8000))/2:.0f}" text-anchor="middle" '
+             f'font-size="10.5" font-weight="700" fill="{AC2}">約 1/2</text>')
+
+    for label, yen, rng, col, note, pos in PLOTS:
+        x, y = px(rng), py(yen)
+        g.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="9" fill="{col}" opacity=".9"/>')
+        g.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="15" fill="none" stroke="{col}" opacity=".45"/>')
+        lines = label.split("\n")
+        right = pos[1] == "r"
+        anchor = "start" if right else "end"
+        lx = x + 22 if right else x - 22
+        n = len(lines) + 1                       # 補足行を含めた行数
+        ty = (y - (n - 1) * 15 - 2) if pos[0] == "u" else (y + 16)
+        for ln in lines:
+            g.append(f'<text x="{lx:.0f}" y="{ty:.0f}" text-anchor="{anchor}" font-size="11.5" '
+                     f'font-weight="700" fill="{T}">{ln}</text>')
+            ty += 15
+        g.append(f'<text x="{lx:.0f}" y="{ty:.0f}" text-anchor="{anchor}" font-size="9.5" '
+                 f'fill="{col}">¥{yen:,}／{note}</text>')
+
+    # 出典
+    ly = H - 86
+    g.append(f'<rect x="24" y="{ly}" width="{W-48}" height="68" rx="11" fill="{BG3}" '
+             f'stroke="{BD}" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="40" y="{ly+20}" font-size="10.5" fill="{T}">'
+             f'<tspan font-weight="700">D365 の 3 点</tspan>: Microsoft 公式（日本）の価格ページ。'
+             f'年払い・税別。2026-12-08 取得</text>')
+    g.append(f'<text x="40" y="{ly+38}" font-size="10.5" fill="{T}">'
+             f'<tspan font-weight="700">現状クラウド / GrowthNow の 2 点</tspan>: ブループリント（画像 PDF の目視読み取り）。'
+             f'<tspan fill="{WARN}">数値は Q-15 / D-03 で要確認</tspan></text>')
+    g.append(f'<text x="40" y="{ly+56}" font-size="10" fill="{WARN}">'
+             f'SAP / Oracle / 国産統合型 / 業務特化クラウド / kintone は'
+             f'<tspan font-weight="700">価格を確認していないため非表示</tspan>。推測で点を置かない</text>')
+
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="価格と業務範囲のポジショニング図。'
+            f'縦軸が月額単価、横軸がカバーする業務範囲。Microsoft Dynamics 365 Business Central の 3 プランと、'
+            f'ブループリント記載の現状クラウドサービスおよび GrowthNow の目標価格をプロットしている。" '
+            f'style="width:100%;height:auto;max-width:{W}px;display:block;margin:4px auto;'
+            f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
 # 差し込み
 # ════════════════════════════════════════════════════════════
 def inject(path: Path, did: str, svg: str) -> bool:
@@ -903,6 +1173,7 @@ if __name__ == "__main__":
             ("o-01", positioning("system-implementation-design")),
             ("e-04", stack()),
             ("o-05", standard_units()),
+            ("e-05", doc_pipeline()),
             ("o-04", card_review()),
         ],
         "requirements-deliverables": [("o-01", positioning("requirements-deliverables")),
@@ -910,6 +1181,9 @@ if __name__ == "__main__":
                                       ("r-02", deliverable_deps())],
         "open-questions": [("o-01", positioning("open-questions"))],
         "diagram-inventory": [("o-01", positioning("diagram-inventory"))],
+        "basics/01-erp-toha": [("b-01", erp_solves()), ("b-02", journal_sources())],
+        "basics/04-invoice-denchoho": [("b-03", tax_credit())],
+        "basics/06-erp-landscape": [("y-02", positioning_price())],
     }
     n = 0
     for slug, items in targets.items():

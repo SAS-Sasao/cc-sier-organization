@@ -199,22 +199,7 @@
 
 <!-- /diagram:e-04 -->
 
-```
-  人（決める・確かめる）
-        │
-        ▼
-  Claude Code ──── Skill（工程の手順）
-        │     ├── Subagent（役割）
-        │     ├── Rules / CLAUDE.md（制約）
-        │     ├── Memory（持ち越す事実）
-        │     └── MCP（外部ツール接続）
-        │
-        ▼
-  GitHub（gh）── リポジトリ / Issue / PR / Actions
-        │
-        ▼
-  AWS  または  Vercel
-```
+
 
 ---
 
@@ -522,12 +507,47 @@
 
 ### 7.1 方式の案
 
-```
-Markdown（原本・Git）
-   ├→ HTML      既存の変換で生成
-   ├→ Word      ★新規
-   └→ PowerPoint ★新規
-```
+<!-- diagram:e-05 -->
+
+<svg viewBox="0 0 840 250" role="img" aria-label="ドキュメントの変換。Markdown を原本として HTML・Word・PowerPoint を生成する。HTML は実装済み、Word と PowerPoint は未実装。" style="width:100%;height:auto;max-width:840px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arE5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <marker id="arAE5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
+  <marker id="arWE5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <marker id="arNE5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
+  <filter id="shE5" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
+  <filter id="shlE5" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
+  <linearGradient id="gAE5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
+  </defs>
+  <rect x="24" y="78" width="250" height="84" rx="13" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6" filter="url(#shlE5)"/>
+  <circle cx="60" cy="120" r="19" fill="color-mix(in srgb,var(--accent) 16%,transparent)" stroke="var(--accent)" stroke-width="1.6"/><g fill="none" stroke="var(--accent)" stroke-width="2.12" stroke-linejoin="round"><path d="M53.8744,110.576 h8.0104 l4.240799999999999,4.240799999999999 v14.607199999999999 h-12.251199999999999 Z"/><path d="M56.7016,120.4712 h6.5968"/><path d="M56.7016,124.2408 h6.5968"/></g>
+  <text x="90" y="112" font-size="15" font-weight="700" fill="var(--text)">Markdown</text>
+  <text x="90" y="131" font-size="10.5" fill="var(--muted)">原本。Git で差分管理</text>
+  <text x="90" y="148" font-size="10" fill="var(--accent)">ここだけを編集する</text>
+  <path d="M282,120 C340,120 340,50 396,50" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arE5)"/>
+  <rect x="404" y="24" width="300" height="52" rx="11" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.8" filter="url(#shE5)"/>
+  <text x="424" y="47" font-size="13.5" font-weight="700" fill="var(--text)">HTML</text>
+  <text x="424" y="64" font-size="10" fill="var(--muted)">読む用・GitHub Pages</text>
+  <rect x="642" y="40" width="54" height="20" rx="10" fill="color-mix(in srgb,var(--ok) 15%,transparent)" stroke="var(--ok)"/>
+  <text x="669" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ok)">あり</text>
+  <path d="M282,120 C340,120 340,122 396,122" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arE5)"/>
+  <rect x="404" y="96" width="300" height="52" rx="11" fill="var(--bg2)" stroke="var(--ng)" stroke-width="1.8" filter="url(#shE5)"/>
+  <text x="424" y="119" font-size="13.5" font-weight="700" fill="var(--text)">Word</text>
+  <text x="424" y="136" font-size="10" fill="var(--muted)">要件定義書・設計書</text>
+  <rect x="642" y="112" width="54" height="20" rx="10" fill="color-mix(in srgb,var(--ng) 15%,transparent)" stroke="var(--ng)"/>
+  <text x="669" y="126" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ng)">無し</text>
+  <path d="M282,120 C340,120 340,194 396,194" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arE5)"/>
+  <rect x="404" y="168" width="300" height="52" rx="11" fill="var(--bg2)" stroke="var(--ng)" stroke-width="1.8" filter="url(#shE5)"/>
+  <text x="424" y="191" font-size="13.5" font-weight="700" fill="var(--text)">PowerPoint</text>
+  <text x="424" y="208" font-size="10" fill="var(--muted)">企画・投資判断資料</text>
+  <rect x="642" y="184" width="54" height="20" rx="10" fill="color-mix(in srgb,var(--ng) 15%,transparent)" stroke="var(--ng)"/>
+  <text x="669" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ng)">無し</text>
+  <rect x="24" y="196" width="792" height="40" rx="10" fill="var(--bg3)" stroke="var(--warn)" stroke-dasharray="6 5"/>
+  <text x="40" y="214" font-size="10.5" font-weight="700" fill="var(--text)">Office 側を直接編集しないこと。原本が 2 つに割れる</text>
+  <text x="40" y="230" font-size="10" fill="var(--muted)">Word / PowerPoint の生成は未実装（Q-10 / Q-11）。社内フォーマットを再現できるかも未検証（Q-12）</text>
+</svg>
+
+<!-- /diagram:e-05 -->
 
 **原本を 1 つに保つことが要点です。** Office 側を直接編集すると原本が割れます。
 
@@ -644,24 +664,7 @@ Markdown（原本・Git）
 <!-- /diagram:o-04 -->
 
 
-```
-  画面のカード
-      │ 識別子のみ送信
-      ▼
-  サーバ側で本文を引き当て（可変部は DB の実値）
-      │
-      ▼
-  受理（認可 → 滞留掃除 → 同時 1 件 → 日次上限 → 記録 → 起動）
-      │
-      ▼
-  GitHub Actions を起動（workflow_dispatch）
-      │
-      ▼
-  AI が CI の中で実行
-      │
-      ▼
-  結果を記録 → 画面がポーリングして表示
-```
+
 
 **この構造の要点は、画面がその場で AI を動かさないことです。** 変更は CI の中で起き、記録が残り、止められます。
 

@@ -299,7 +299,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>図</th><th>伝えること</th><th>載せる文書</th><th>手段</th><th>優先</th><th>状態</th></tr></thead><tbody>
 <tr><td>Y-01</td><td>目標 120 億の分解</td><td>6 億 × 20 倍の内訳。新規 / 単価向上 / 移行の比率</td><td>企画書</td><td>SVG（ウォーターフォール）</td><td><span class="badge b-key">★★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
-<tr><td>Y-02</td><td>市場ポジショニング</td><td>価格 × 機能範囲の平面に D365 / 現状クラウド / kintone / GrowthNow を配置</td><td>企画書</td><td>SVG（散布）</td><td><span class="badge b-key">★★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
+<tr><td><strong>Y-02</strong></td><td><strong>価格と業務範囲のポジショニング</strong></td><td>D365 3 プラン（公式価格）と GrowthNow・現状クラウド。価格未確認の製品は置かない</td><td>ERP 入門 06</td><td>SVG（散布）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>Y-03</td><td>市場規模</td><td>233 万社 / 163 万社 / 7,000 万人の関係</td><td>企画書</td><td>SVG（入れ子）</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 </tbody></table></div>
 <blockquote><strong>Y-01 は未決 Q-13・Q-14 が決まらないと描けません。</strong> 描こうとすると何が決まっていないかが露出するので、<strong>議論の道具として先に枠だけ描く</strong>のが有効です。</blockquote>
@@ -314,6 +314,13 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <tr><td>T-06</td><td><strong>「全データ保有」と「アドオン拡張」の対立</strong></td><td>両立方式の選択肢比較</td><td>概要設計書</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 </tbody></table></div>
 <blockquote><strong>T-01 の優先度が高いのは、現状の唯一の全体像が「画像 PDF の目視書き起こし」だからです。</strong> 読み違いがあっても誰も検証できません。描き直して突き合わせる必要があります。</blockquote>
+<h3>ERP 入門シリーズの図</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>図</th><th>伝えること</th><th>載せる文書</th><th>手段</th><th>優先</th><th>状態</th></tr></thead><tbody>
+<tr><td><strong>B-01</strong></td><td><strong>ERP が解くこと</strong></td><td>1 回入力 → 各部門が同じデータを見る</td><td>入門 01</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>B-02</strong></td><td><strong>会計への仕訳の出どころ</strong></td><td>販売・生産・経費・給与 → GL。既存／新規の別つき</td><td>入門 01</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>B-03</strong></td><td><strong>消費税と仕入税額控除</strong></td><td>受け取った税 − 払った税 = 納付額</td><td>入門 04</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+</tbody></table></div>
 <h3>Who — 誰が</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>図</th><th>伝えること</th><th>載せる文書</th><th>手段</th><th>優先</th><th>状態</th></tr></thead><tbody>
@@ -334,6 +341,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <thead><tr><th>ID</th><th>図</th><th>伝えること</th><th>載せる文書</th><th>手段</th><th>優先</th><th>状態</th></tr></thead><tbody>
 <tr><td>E-01</td><td>システム配置</td><td>AWS と Vercel の分割。データの所在</td><td>概要設計書</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 <tr><td>E-02</td><td><strong>ドキュメント配置</strong></td><td>MD 原本 → HTML / Word / PowerPoint</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
+<tr><td><strong>E-05</strong></td><td><strong>ドキュメントの変換</strong></td><td>Markdown 原本 → HTML / Word / PowerPoint。実装状況つき</td><td>インプリメント設計</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>E-03</td><td>マルチテナント分離方式の比較</td><td>完全分離 / 共有 / 中間</td><td>概要設計書</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 </tbody></table></div>
 <h3>How — どうやって</h3>
@@ -365,12 +373,12 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <tr><td>What</td><td>6</td><td>5</td></tr>
 <tr><td>Who</td><td>3</td><td>2</td></tr>
 <tr><td>When</td><td>3</td><td>1</td></tr>
-<tr><td>Where</td><td>3</td><td>3</td></tr>
+<tr><td>Where</td><td>4</td><td>4</td></tr>
 <tr><td>How</td><td>10</td><td>8</td></tr>
 <tr><td>How much</td><td>3</td><td>1</td></tr>
-<tr><td><strong>合計</strong></td><td><strong>31</strong></td><td><strong>22</strong></td></tr>
+<tr><td><strong>合計</strong></td><td><strong>35</strong></td><td><strong>26</strong></td></tr>
 </tbody></table></div>
-<p><strong>実装済みは 7 件（O-01 / O-04 / O-05 / O-07 / E-04 / R-01 / R-02）、残り 24 件。</strong> ★★ 22 件のうち 7 件が済みです。</p>
+<p><strong>実装済みは 12 件</strong>（O-01 / O-04 / O-05 / O-07 / E-04 / E-05 / R-01 / R-02 / Y-02 / B-01 / B-02 / B-03）、<strong>残り 23 件</strong>。★★ 26 件のうち 12 件が済みです。</p>
 <hr>
 <h2 id="h4">4. 作る順</h2>
 <div class="table-wrap"><table>
@@ -390,6 +398,24 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <tr><td>Markdown の表</td><td>一覧・集計</td><td>関係を表すのには向かない</td></tr>
 <tr><td>draw.io / AWS 構成図</td><td>インフラ構成（E-01）</td><td>既存 Skill（<code>/company-diagram-v2</code> 等）がある</td></tr>
 </tbody></table></div>
+<h3>文字で図を描かない</h3>
+<p><strong>囲み罫線や矢印で作る「文字の図」は使いません。</strong> 視認性が低く、折り返しで崩れ、 検索もできないためです（オーナー指示 2026-12-08）。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>用途</th><th>使うもの</th></tr></thead><tbody>
+<tr><td>関係・流れ・比較</td><td><strong>SVG</strong></td></tr>
+<tr><td>ディレクトリ構成</td><td>コードブロック（これは図ではなく構造の列挙）</td></tr>
+<tr><td>式・コマンド</td><td>コードブロック</td></tr>
+</tbody></table></div>
+<p>2026-12-08 に既存の文字図 7 件を SVG へ置き換え、重複 3 件を削除しました （残っているのはディレクトリ構成 1 件のみ）。</p>
+<h3>リンクは必ずクリックできる形にする</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>書き方</th><th>結果</th></tr></thead><tbody>
+<tr><td><code>[表示文字](URL)</code></td><td>✅ クリックできる</td></tr>
+<tr><td>URL をコードスパンに入れる</td><td>❌ クリックできない</td></tr>
+<tr><td>裸の URL</td><td>❌ クリックできない</td></tr>
+<tr><td>全角 <code>【表示文字】(URL)</code></td><td>❌ <strong>リンクにならない</strong></td></tr>
+</tbody></table></div>
+<p>L0 の検査 H がこの 3 つを警告します。</p>
 <h3>形と色の使い分け</h3>
 <p><strong>箱を並べるだけでは「どこで動くか」が伝わりません。</strong> 形で区別します。</p>
 <div class="table-wrap"><table>
@@ -429,7 +455,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">要件定義で必要な成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-08 12:31</p>
+  <p class="updated">生成: 2026-12-08 12:52</p>
 </div>
 </body>
 </html>

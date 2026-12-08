@@ -32,10 +32,38 @@
 
 消費税の納付額は次で計算されます。
 
-```
-納付する税額 ＝ 売上時に受け取った消費税額 − 仕入れ等で支払った消費税額
-                                            └─ この差し引きが「仕入税額控除」
-```
+<!-- diagram:b-03 -->
+
+<svg viewBox="0 0 840 206" role="img" aria-label="消費税の計算。売上時に受け取った消費税から仕入等で支払った消費税を差し引いた残りが納付する税額で、この差し引きが仕入税額控除。控除にはインボイスの保存が必要。" style="width:100%;height:auto;max-width:840px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arB3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <marker id="arAB3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
+  <marker id="arWB3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <marker id="arNB3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
+  <filter id="shB3" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
+  <filter id="shlB3" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
+  <linearGradient id="gAB3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
+  </defs>
+  <text x="24" y="28" font-size="11.5" font-weight="700" fill="var(--accent2)">納付する消費税額の計算</text>
+  <rect x="24" y="42" width="230" height="72" rx="12" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="2" filter="url(#shB3)"/>
+  <text x="139.0" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">売上時に受け取った消費税</text>
+  <text x="139.0" y="93" text-anchor="middle" font-size="10" fill="var(--muted)">売った分</text>
+  <text x="276" y="86" text-anchor="middle" font-size="26" font-weight="700" fill="var(--muted)">−</text>
+  <rect x="300" y="42" width="230" height="72" rx="12" fill="var(--bg2)" stroke="var(--ok)" stroke-width="2" filter="url(#shB3)"/>
+  <text x="415.0" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">仕入等で支払った消費税</text>
+  <text x="415.0" y="93" text-anchor="middle" font-size="10" fill="var(--muted)">買った分</text>
+  <text x="552" y="86" text-anchor="middle" font-size="22" font-weight="700" fill="var(--muted)">＝</text>
+  <rect x="578" y="42" width="238" height="72" rx="12" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2" filter="url(#shB3)"/>
+  <text x="697.0" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">納付する税額</text>
+  <text x="697.0" y="93" text-anchor="middle" font-size="10" fill="var(--muted)">差し引いた残り</text>
+  <rect x="300" y="126" width="230" height="26" rx="13" fill="color-mix(in srgb,var(--warn) 16%,transparent)" stroke="var(--warn)" stroke-width="1.6"/>
+  <text x="415" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warn)">これが「仕入税額控除」</text>
+  <line x1="415" y1="114" x2="415" y2="124" stroke="var(--warn)" stroke-width="1.6"/>
+  <rect x="24" y="164" width="792" height="32" rx="10" fill="var(--bg3)" stroke="var(--warn)" stroke-dasharray="6 5"/>
+  <text x="40" y="184" font-size="10.5" fill="var(--text)">仕入税額控除を受けるには<tspan font-weight="700">インボイスの保存が必要</tspan>。インボイスが無い仕入れ・経費は原則として控除できない（国税庁）</text>
+</svg>
+
+<!-- /diagram:b-03 -->
 
 **仕入税額控除を受けるには、インボイスの保存が必要です。**
 国税庁は「インボイスがない仕入れや経費については、原則として、仕入税額控除ができません」と
@@ -210,10 +238,15 @@ GrowthNow の「全データを保有」という主張は、法令側の要請�
 
 **国税庁のページを curl で取得して記述しました。**
 
-| ページ | URL | 取得 | 抽出文字数 |
+| ページ（クリックで開きます） | 発行元 | 取得 | 抽出文字数 |
 |---|---|---|---|
-| インボイス制度について | `https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice_about.htm` | 2026-12-08 | 6,126 字 |
-| 電子帳簿等保存制度特設サイト | `https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/tokusetsu/index.htm` | 2026-12-08 | 929 字 |
+| [インボイス制度について](https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice_about.htm) | 国税庁 | 2026-12-08 | 6,126 字 |
+| [電子帳簿等保存制度特設サイト](https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/tokusetsu/index.htm) | 国税庁 | 2026-12-08 | 929 字 |
+
+さらに読むなら（いずれも国税庁）:
+
+- [インボイス制度 特設サイト](https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/invoice.htm) — 通達・Q&A・リーフレットの入口
+- [電子帳簿保存法関係](https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/index.htm) — 法令・取扱通達・一問一答
 
 §2 の引用（開始日・仕入税額控除・6 記載事項・簡易インボイス・売手買手の義務・経過措置・
 電帳法の 3 区分・電子取引の注意喚起）は、**上記ページの本文に基づきます**。
