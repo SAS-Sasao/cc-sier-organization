@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01 — ERP とは何か | ERP / GrowthNow</title>
+<style>
+/* ---- パレット（ダーク既定 / ライト上書き）---- */
+:root{
+  --bg:#0c1320; --bg2:#141d2c; --bg3:#1a2434; --bg4:#222f44;
+  --text:#e6edf7; --muted:#97a6bd; --border:#27344a; --border2:#38485f;
+  --accent:#5b8def; --accent2:#8b6cf6; --code:#ffcb6b;
+  --ok:#3cc08d; --warn:#f0a93b; --ng:#ef5f6b; --info:#4cc4e0;
+  --dot:rgba(255,255,255,.05);
+  --sheet:0 14px 40px rgba(0,0,0,.45);
+  --lift:0 2px 12px rgba(0,0,0,.26);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#eef2f7; --bg2:#ffffff; --bg3:#f4f7fb; --bg4:#e8eef7;
+    --text:#111a28; --muted:#55657d; --border:#dde4ee; --border2:#c3cedd;
+    --accent:#2f6fe4; --accent2:#6d4ae0; --code:#a8570b;
+    --ok:#1b9c6d; --warn:#c77c10; --ng:#d63d4c; --info:#1b8fae;
+    --dot:rgba(23,43,77,.07);
+    --sheet:0 10px 30px rgba(23,43,77,.10);
+    --lift:0 2px 10px rgba(23,43,77,.08);
+  }
+}
+*{box-sizing:border-box;}
+
+/* ---- キャンバス（draw.io 風のドットグリッド）---- */
+body{
+  margin:0; color:var(--text); line-height:1.9;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-feature-settings:"palt" 1;
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+
+/* ---- シート（キャンバスに置かれた紙）---- */
+.wrap{
+  max-width:1060px; margin:28px auto 64px; padding:40px 46px 56px;
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:16px; box-shadow:var(--sheet);
+}
+@media(max-width:720px){ .wrap{margin:0;border-radius:0;border-left:0;border-right:0;padding:26px 18px 40px;} }
+
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;}
+a:hover{border-bottom-color:currentColor;}
+
+.crumb{font-size:12.5px;color:var(--muted);margin-bottom:22px;letter-spacing:.02em;}
+.crumb a{color:var(--muted);}
+
+/* ---- 見出し ---- */
+h1{
+  font-size:28px;line-height:1.5;margin:0 0 10px;padding:0 0 16px;letter-spacing:.01em;
+  border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--accent),var(--accent2) 55%,transparent) 1;
+}
+h2{
+  font-size:19.5px;margin:52px 0 16px;padding:10px 14px;scroll-margin-top:16px;letter-spacing:.01em;
+  background:linear-gradient(90deg,var(--bg3),transparent 70%);
+  border-left:4px solid var(--accent); border-radius:0 8px 8px 0;
+}
+h3{font-size:16.5px;margin:32px 0 10px;padding-left:12px;border-left:3px solid var(--border2);}
+h4{font-size:14.5px;margin:22px 0 8px;color:var(--muted);letter-spacing:.03em;}
+p{margin:13px 0;}
+hr{border:0;border-top:1px dashed var(--border2);margin:38px 0;}
+strong{color:var(--text);font-weight:700;}
+
+/* ---- コード ---- */
+code{
+  background:var(--bg3);color:var(--code);padding:2px 7px;border:1px solid var(--border);
+  border-radius:5px;font-size:.85em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  word-break:break-all;
+}
+pre{
+  background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:16px 18px;overflow-x:auto;box-shadow:var(--lift);position:relative;
+}
+pre code{background:none;color:var(--text);padding:0;border:0;font-size:12.8px;line-height:1.75;}
+
+/* ---- 引用＝注記パネル ---- */
+blockquote{
+  margin:20px 0;padding:14px 18px;background:var(--bg3);
+  border:1px solid var(--border);border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0;color:var(--muted);box-shadow:var(--lift);
+}
+blockquote strong{color:var(--text);}
+blockquote p{margin:6px 0;}
+
+ul,ol{padding-left:26px;margin:13px 0;}
+li{margin:7px 0;}
+li::marker{color:var(--accent);}
+
+/* ---- テーブル ---- */
+.table-wrap{
+  margin:22px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:12px;box-shadow:var(--lift);
+}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.6px;min-width:520px;}
+thead th{
+  position:sticky;top:0;z-index:2;background:var(--bg4);
+  font-weight:700;white-space:nowrap;text-align:left;letter-spacing:.02em;
+  padding:11px 14px;border-bottom:2px solid var(--accent);color:var(--text);
+}
+tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:0;}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
+tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
+
+/* ---- バッジ（状態・優先度）---- */
+.badge{
+  display:inline-block;font-size:11.5px;font-weight:700;line-height:1.7;
+  padding:1px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;
+}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);}
+.b-ng{color:var(--ng);background:color-mix(in srgb,var(--ng) 14%,transparent);}
+.b-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);}
+.b-info{color:var(--info);background:color-mix(in srgb,var(--info) 14%,transparent);}
+.b-key{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);}
+.b-mute{color:var(--muted);background:transparent;}
+
+/* ---- 図 ---- */
+svg{max-width:100%;height:auto;}
+.wrap > svg, p > svg{
+  display:block;margin:28px auto;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+}
+figure{margin:28px 0;}
+figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ---- 目次 ---- */
+.toc{
+  background:var(--bg3);border:1px solid var(--border);border-left:4px solid var(--accent2);
+  border-radius:0 12px 12px 0;padding:18px 24px;margin:26px 0 40px;box-shadow:var(--lift);
+}
+.toc-title{font-size:11.5px;color:var(--muted);margin-bottom:10px;letter-spacing:.14em;text-transform:uppercase;}
+.toc ol{margin:0;padding-left:20px;font-size:13.6px;columns:2;column-gap:32px;}
+.toc li{margin:5px 0;break-inside:avoid;}
+@media(max-width:720px){ .toc ol{columns:1;} }
+
+/* ---- メタ情報チップ ---- */
+.metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;}
+.tag{
+  font-size:11.5px;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:6px;padding:4px 11px;color:var(--muted);letter-spacing:.02em;
+}
+
+/* ---- 一覧カード ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;margin-top:26px;}
+.card{
+  display:block;background:var(--bg3);border:1px solid var(--border2);
+  border-top:3px solid var(--accent);border-radius:12px;padding:20px 22px;
+  transition:transform .16s,box-shadow .16s,border-color .16s;box-shadow:var(--lift);
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
+.card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
+.card-meta{font-size:11.8px;color:var(--muted);}
+.updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
+
+/* ---- 印刷 ---- */
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;border:0;max-width:none;margin:0;padding:0;}
+  .toc,.crumb{display:none;}
+  h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">ERP 入門</a></div>
+  <h1>01 — ERP とは何か</h1>
+  <div class="metabar"><span class="tag">作成日: 2026-12-08</span><span class="tag">ドキュメント種別: ERP 入門</span></div>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li><li><a href="#h6">7. 未確認事項</a></li></ol></nav>
+  <div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-08</td></tr>
+<tr><td>ドキュメント種別</td><td>ERP 入門</td></tr>
+<tr><td>対象</td><td>初学者（業務・エンジニア両方）</td></tr>
+<tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="02-kaikei.html">会計の基本</a></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h0">1. ひとことで</h2>
+<p><strong>会社の業務とお金の記録を 1 つの仕組みに載せ、「同じことを二度入力する」「部門ごとに数字が違う」をなくすための仕組み</strong>です。</p>
+<p>ERP は Enterprise Resource Planning の略ですが、<strong>名前から意味を読み取ろうとしないほうがよい</strong>です。 もともとは生産計画の用語で、今の使われ方（基幹業務システム一式）とはずれています。</p>
+<hr>
+<h2 id="h1">2. 業務の視点</h2>
+<h3>2.1 ERP がない会社で起きること</h3>
+<p>販売は販売管理ソフト、在庫は Excel、会計は会計ソフト、給与は給与ソフト。 それぞれが別々にデータを持つと、次が起きます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>症状</th><th>具体例</th></tr></thead><tbody>
+<tr><td><strong>二重入力</strong></td><td>受注を販売システムに入れ、同じ内容を会計にも手で入れる</td></tr>
+<tr><td><strong>数字が合わない</strong></td><td>営業が見る売上と、経理が締めた売上が違う</td></tr>
+<tr><td><strong>月次が遅い</strong></td><td>各システムから出力して突き合わせる作業に数日かかる</td></tr>
+<tr><td><strong>聞かないと分からない</strong></td><td>「この取引は入金済みか」が担当者に聞かないと分からない</td></tr>
+</tbody></table></div>
+<h3>2.2 ERP が解くこと</h3>
+<p><strong>1 つの取引を 1 回だけ記録し、各部門がそれぞれの見方で同じデータを見る。</strong></p>
+<pre><code>受注を 1 回入力
+   ├→ 営業: 受注残として見える
+   ├→ 在庫: 引当がかかる
+   ├→ 会計: 売掛金として計上される
+   └→ 経営: 売上見込みに反映される</code></pre>
+<h3>2.3 代表的なモジュール</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>モジュール</th><th>扱うもの</th></tr></thead><tbody>
+<tr><td>会計（FI/GL）</td><td>仕訳・総勘定元帳・決算</td></tr>
+<tr><td>販売（SD）</td><td>見積・受注・出荷・請求</td></tr>
+<tr><td>購買（MM）</td><td>発注・入荷・買掛</td></tr>
+<tr><td>在庫</td><td>入出庫・棚卸</td></tr>
+<tr><td>生産</td><td>部品表・所要量計算</td></tr>
+<tr><td>人事（HCM）</td><td>人事・給与・勤怠・評価</td></tr>
+</tbody></table></div>
+<p><strong>GrowthNow が対象にしているのは次です</strong>（ブループリントより）。</p>
+<pre><code>会計 ／ HCM・GW（人事・労務・評価・給与） ／ 勤怠管理 ／ 経費管理 ／ 明細発行</code></pre>
+<blockquote>販売・購買・在庫・生産は<strong>ブループリントの ERP 箱に明記されていません</strong>。 対象外なのか、後から足すのかは未確認です（§7）。</blockquote>
+<hr>
+<h2 id="h2">3. エンジニアの視点</h2>
+<h3>3.1 「統合」の実体は 3 つ</h3>
+<p>「統合されている」は曖昧な言葉です。実装としては次の 3 つを指します。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>何を共有するか</th><th>共有しないとどうなるか</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>マスタ</strong>（取引先・商品・組織・従業員）</td><td>同じ取引先が別 ID で二重登録される</td></tr>
+<tr><td>2</td><td><strong>取引の記録</strong>（最終的に仕訳へ落ちる）</td><td>業務上の売上と会計上の売上がずれる</td></tr>
+<tr><td>3</td><td><strong>参照整合</strong>（削除・変更の伝播ルール）</td><td>使われている取引先が消せてしまう</td></tr>
+</tbody></table></div>
+<p><strong>1 つの DB に入れることが統合ではありません。</strong> 同じ DB でもマスタが二重なら統合されていません。</p>
+<h3>3.2 なぜ ERP は作るのが難しいのか</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>理由</th><th>具体的に何が制約になるか</th></tr></thead><tbody>
+<tr><td><strong>止められない</strong></td><td>月次・給与計算には締切がある。障害が日程に直撃する</td></tr>
+<tr><td><strong>消せない</strong></td><td>会計記録は訂正しても<strong>消さない</strong>（監査証跡）。論理削除すら設計が要る</td></tr>
+<tr><td><strong>法令が変わる</strong></td><td>税率・制度改正が外から来る。改修が終わらない</td></tr>
+<tr><td><strong>業務が会社ごとに違う</strong></td><td>「標準で入る」業務が実は入らない。アドオンが増える</td></tr>
+<tr><td><strong>間違いが金銭に直結する</strong></td><td>テストで落とすと決算が狂う</td></tr>
+</tbody></table></div>
+<blockquote><strong>「AI で速く作る」が最も効きにくいのがこの領域です。</strong> 速く書けても、 正しさの担保（監査証跡・職務分離・締め処理）は速度では解決しません。</blockquote>
+<h3>3.3 モノリスかモジュールか</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>方式</th><th>長所</th><th>短所</th></tr></thead><tbody>
+<tr><td>単一アプリ（モノリス）</td><td>整合が取りやすい。結合が簡単</td><td>一部の変更が全体に波及。スケールしにくい</td></tr>
+<tr><td>モジュール分割</td><td>独立して開発・配備できる</td><td><strong>モジュール間の整合が自前の責任になる</strong></td></tr>
+</tbody></table></div>
+<p>ERP で分割を選ぶ場合、<strong>「仕訳が二重に立たない」「マスタが分裂しない」をどう保証するか</strong>が 設計の本体になります。これは <a href="05-data-tenant.html">05 全データ保有とマルチテナント</a> で扱います。</p>
+<hr>
+<h2 id="h3">4. データドリブンな ERP を作る立場からの論点</h2>
+<h3>4.1 「全業務アプリ＋全データを保有」は統合の極端版</h3>
+<p>ブループリントの中核主張は、業務アプリを GrowthNow に寄せ、<strong>データが 1 箇所に揃う</strong>ことです。 揃っているから BI もコンサルも要らない、という論理構成になっています。</p>
+<p>これは §3.1 の「統合」を、<strong>モジュール間だけでなく顧客の全業務に広げる</strong>という主張です。</p>
+<h3>4.2 対立する要求が同居している</h3>
+<p>ブループリントには「ユーザー固有アドオン環境」も並んでいます。 <strong>この 2 つは設計上まっすぐ衝突します。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>求めること</th><th>相手に与える影響</th></tr></thead><tbody>
+<tr><td>全データを保有</td><td>統一されたデータ構造</td><td>アドオンの自由度を縛る</td></tr>
+<tr><td>個社アドオン</td><td>自由にデータ構造を足せる</td><td>統一構造を壊す</td></tr>
+</tbody></table></div>
+<p>→ <strong>Q-01</strong>（改修の線引き）と <strong>Q-02</strong>（データの持ち方）は<strong>対で決める</strong>必要があります。 片方だけ決めると、もう片方で破綻します。</p>
+<h3>4.3 対象モジュールが決まらないと範囲が決まらない</h3>
+<p>GrowthNow の ERP 箱に販売・購買・在庫がありません。 しかし会計は販売・購買から仕訳が来る前提の仕組みです。</p>
+<ul>
+<li>販売・購買を<strong>持たない</strong>なら、<strong>外部システムからの仕訳取り込み IF</strong> が必須</li>
+<li>販売・購買を<strong>持つ</strong>なら、対象範囲が大きく増える</li>
+</ul>
+<p><strong>どちらかで要件定義の量が倍近く変わります</strong>（§7-1）。</p>
+<hr>
+<h2 id="h4">5. 用語（業務用語 ↔ 技術用語）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>業務用語</th><th>技術的には</th><th>注意</th></tr></thead><tbody>
+<tr><td>伝票</td><td>1 件のトランザクション記録</td><td>「伝票」は紙を指すこともある</td></tr>
+<tr><td>計上する</td><td>会計記録（仕訳）を作る</td><td>「入力した」とは別。計上日が重要</td></tr>
+<tr><td>締める</td><td>対象期間を変更不可にする</td><td>単なるフラグではなくロック処理</td></tr>
+<tr><td>マスタ</td><td>参照される基準データ</td><td>更新頻度が低いだけで、不変ではない</td></tr>
+<tr><td>トランザクション</td><td>日々発生する取引データ</td><td>DB の「トランザクション」とは別の意味</td></tr>
+<tr><td>モジュール</td><td>業務領域ごとの機能のまとまり</td><td>デプロイ単位とは限らない</td></tr>
+<tr><td>基幹システム</td><td>止まると業務が止まるシステム</td><td>ERP とほぼ同義で使われる</td></tr>
+</tbody></table></div>
+<blockquote><strong>「トランザクション」は業務用語と技術用語で意味が違います。</strong> 会話が噛み合わない 典型なので、どちらの意味かを明示してください。</blockquote>
+<hr>
+<h2 id="h5">6. 出典</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>内容</th><th>出典</th></tr></thead><tbody>
+<tr><td>GrowthNow の対象モジュール</td><td>ブループリント「Growth Now 全体イメージ図」（2026.8.21）。<strong>画像 PDF を目視で読み取ったもの</strong></td></tr>
+<tr><td>対立する要求の指摘</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画 §3.1</a></td></tr>
+</tbody></table></div>
+<p><strong>本トピックの ERP 一般論は、外部の一次情報を取得して書いたものではありません。</strong> モデルの知識に基づく説明であり、<strong>教科書や規格と突き合わせていません</strong>（§7-2）。</p>
+<hr>
+<h2 id="h6">7. 未確認事項</h2>
+<ol>
+<li><strong>販売・購買・在庫・生産を GrowthNow の対象に含めるかが未確認。</strong> ブループリントの</li>
+</ol>
+<p>ERP 箱に記載がなく、対象外なのか後から足すのか判断できていない。<strong>要件定義の量に直結する</strong></p>
+<ol>
+<li><strong>ERP 一般論の記述を一次情報と突き合わせていない。</strong> モジュール分類や略称（FI/SD/MM）は</li>
+</ol>
+<p>製品（SAP 等）によって異なり、本資料は代表的な呼び方を挙げたにすぎない</p>
+<ol>
+<li>§3.2「AI で速く作るが効きにくい」は<strong>実測ではなく判断</strong>。本案件での計測はしていない</li>
+<li>§4.3 の「要件定義の量が倍近く変わる」は<strong>見積もりであって試算していない</strong></li>
+<li>GrowthNow が既存のどの製品と比較されるか（D365 以外）を<strong>確認していない</strong></li>
+</ol>
+  <p class="updated">生成: 2026-12-08 12:05</p>
+</div>
+</body>
+</html>

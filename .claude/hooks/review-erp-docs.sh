@@ -20,7 +20,8 @@ import sys, re
 from pathlib import Path
 
 d = Path(sys.argv[1])
-mds = sorted(p for p in d.glob("*.md"))
+# サブディレクトリ（シリーズ）も対象にする。docs/erp/basics/ 等。
+mds = sorted(p for p in d.rglob("*.md"))
 fatal, warn = [], []
 
 if not mds:
@@ -30,7 +31,7 @@ if not mds:
 UNVERIFIED = re.compile(r'^#{1,3} .*(確認していないこと|未検証事項|未確認事項)', re.M)
 for p in mds:
     if not UNVERIFIED.search(p.read_text(encoding="utf-8")):
-        fatal.append(f"A 未検証事項の章がない: {p.name}")
+        fatal.append(f"A 未検証事項の章がない: {p.relative_to(d)}")
 
 # --- B) 相対リンク切れ（致命）---
 LINK = re.compile(r'\]\((?!https?://|#)([^)]+)\)')
@@ -40,13 +41,13 @@ for p in mds:
         if not tgt:
             continue
         if not (p.parent / tgt).resolve().exists():
-            fatal.append(f"B リンク切れ: {p.name} → {tgt}")
+            fatal.append(f"B リンク切れ: {p.relative_to(d)} → {tgt}")
 
 # --- C) 冒頭メタ表（警告）---
 for p in mds:
     head = "\n".join(p.read_text(encoding="utf-8").splitlines()[:15])
     if "| 作成日 " not in head and "| 項目 " not in head:
-        warn.append(f"C 冒頭メタ表がない: {p.name}")
+        warn.append(f"C 冒頭メタ表がない: {p.relative_to(d)}")
 
 # --- D) 未決事項台帳の空欄（警告）---
 oq = d / "open-questions.md"

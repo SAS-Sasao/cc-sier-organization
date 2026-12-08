@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 — 会計の基本 | ERP / GrowthNow</title>
+<style>
+/* ---- パレット（ダーク既定 / ライト上書き）---- */
+:root{
+  --bg:#0c1320; --bg2:#141d2c; --bg3:#1a2434; --bg4:#222f44;
+  --text:#e6edf7; --muted:#97a6bd; --border:#27344a; --border2:#38485f;
+  --accent:#5b8def; --accent2:#8b6cf6; --code:#ffcb6b;
+  --ok:#3cc08d; --warn:#f0a93b; --ng:#ef5f6b; --info:#4cc4e0;
+  --dot:rgba(255,255,255,.05);
+  --sheet:0 14px 40px rgba(0,0,0,.45);
+  --lift:0 2px 12px rgba(0,0,0,.26);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#eef2f7; --bg2:#ffffff; --bg3:#f4f7fb; --bg4:#e8eef7;
+    --text:#111a28; --muted:#55657d; --border:#dde4ee; --border2:#c3cedd;
+    --accent:#2f6fe4; --accent2:#6d4ae0; --code:#a8570b;
+    --ok:#1b9c6d; --warn:#c77c10; --ng:#d63d4c; --info:#1b8fae;
+    --dot:rgba(23,43,77,.07);
+    --sheet:0 10px 30px rgba(23,43,77,.10);
+    --lift:0 2px 10px rgba(23,43,77,.08);
+  }
+}
+*{box-sizing:border-box;}
+
+/* ---- キャンバス（draw.io 風のドットグリッド）---- */
+body{
+  margin:0; color:var(--text); line-height:1.9;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-feature-settings:"palt" 1;
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+
+/* ---- シート（キャンバスに置かれた紙）---- */
+.wrap{
+  max-width:1060px; margin:28px auto 64px; padding:40px 46px 56px;
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:16px; box-shadow:var(--sheet);
+}
+@media(max-width:720px){ .wrap{margin:0;border-radius:0;border-left:0;border-right:0;padding:26px 18px 40px;} }
+
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;}
+a:hover{border-bottom-color:currentColor;}
+
+.crumb{font-size:12.5px;color:var(--muted);margin-bottom:22px;letter-spacing:.02em;}
+.crumb a{color:var(--muted);}
+
+/* ---- 見出し ---- */
+h1{
+  font-size:28px;line-height:1.5;margin:0 0 10px;padding:0 0 16px;letter-spacing:.01em;
+  border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--accent),var(--accent2) 55%,transparent) 1;
+}
+h2{
+  font-size:19.5px;margin:52px 0 16px;padding:10px 14px;scroll-margin-top:16px;letter-spacing:.01em;
+  background:linear-gradient(90deg,var(--bg3),transparent 70%);
+  border-left:4px solid var(--accent); border-radius:0 8px 8px 0;
+}
+h3{font-size:16.5px;margin:32px 0 10px;padding-left:12px;border-left:3px solid var(--border2);}
+h4{font-size:14.5px;margin:22px 0 8px;color:var(--muted);letter-spacing:.03em;}
+p{margin:13px 0;}
+hr{border:0;border-top:1px dashed var(--border2);margin:38px 0;}
+strong{color:var(--text);font-weight:700;}
+
+/* ---- コード ---- */
+code{
+  background:var(--bg3);color:var(--code);padding:2px 7px;border:1px solid var(--border);
+  border-radius:5px;font-size:.85em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  word-break:break-all;
+}
+pre{
+  background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:16px 18px;overflow-x:auto;box-shadow:var(--lift);position:relative;
+}
+pre code{background:none;color:var(--text);padding:0;border:0;font-size:12.8px;line-height:1.75;}
+
+/* ---- 引用＝注記パネル ---- */
+blockquote{
+  margin:20px 0;padding:14px 18px;background:var(--bg3);
+  border:1px solid var(--border);border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0;color:var(--muted);box-shadow:var(--lift);
+}
+blockquote strong{color:var(--text);}
+blockquote p{margin:6px 0;}
+
+ul,ol{padding-left:26px;margin:13px 0;}
+li{margin:7px 0;}
+li::marker{color:var(--accent);}
+
+/* ---- テーブル ---- */
+.table-wrap{
+  margin:22px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:12px;box-shadow:var(--lift);
+}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.6px;min-width:520px;}
+thead th{
+  position:sticky;top:0;z-index:2;background:var(--bg4);
+  font-weight:700;white-space:nowrap;text-align:left;letter-spacing:.02em;
+  padding:11px 14px;border-bottom:2px solid var(--accent);color:var(--text);
+}
+tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:0;}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
+tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
+
+/* ---- バッジ（状態・優先度）---- */
+.badge{
+  display:inline-block;font-size:11.5px;font-weight:700;line-height:1.7;
+  padding:1px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;
+}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);}
+.b-ng{color:var(--ng);background:color-mix(in srgb,var(--ng) 14%,transparent);}
+.b-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);}
+.b-info{color:var(--info);background:color-mix(in srgb,var(--info) 14%,transparent);}
+.b-key{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);}
+.b-mute{color:var(--muted);background:transparent;}
+
+/* ---- 図 ---- */
+svg{max-width:100%;height:auto;}
+.wrap > svg, p > svg{
+  display:block;margin:28px auto;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+}
+figure{margin:28px 0;}
+figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ---- 目次 ---- */
+.toc{
+  background:var(--bg3);border:1px solid var(--border);border-left:4px solid var(--accent2);
+  border-radius:0 12px 12px 0;padding:18px 24px;margin:26px 0 40px;box-shadow:var(--lift);
+}
+.toc-title{font-size:11.5px;color:var(--muted);margin-bottom:10px;letter-spacing:.14em;text-transform:uppercase;}
+.toc ol{margin:0;padding-left:20px;font-size:13.6px;columns:2;column-gap:32px;}
+.toc li{margin:5px 0;break-inside:avoid;}
+@media(max-width:720px){ .toc ol{columns:1;} }
+
+/* ---- メタ情報チップ ---- */
+.metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;}
+.tag{
+  font-size:11.5px;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:6px;padding:4px 11px;color:var(--muted);letter-spacing:.02em;
+}
+
+/* ---- 一覧カード ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;margin-top:26px;}
+.card{
+  display:block;background:var(--bg3);border:1px solid var(--border2);
+  border-top:3px solid var(--accent);border-radius:12px;padding:20px 22px;
+  transition:transform .16s,box-shadow .16s,border-color .16s;box-shadow:var(--lift);
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
+.card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
+.card-meta{font-size:11.8px;color:var(--muted);}
+.updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
+
+/* ---- 印刷 ---- */
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;border:0;max-width:none;margin:0;padding:0;}
+  .toc,.crumb{display:none;}
+  h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">ERP 入門</a></div>
+  <h1>02 — 会計の基本</h1>
+  <div class="metabar"><span class="tag">作成日: 2026-12-08</span><span class="tag">ドキュメント種別: ERP 入門</span></div>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li><li><a href="#h6">7. 未確認事項</a></li></ol></nav>
+  <div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-08</td></tr>
+<tr><td>ドキュメント種別</td><td>ERP 入門</td></tr>
+<tr><td>対象</td><td>初学者（業務・エンジニア両方）</td></tr>
+<tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="01-erp-toha.html">ERP とは何か</a></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h0">1. ひとことで</h2>
+<p><strong>会社のお金の動きを、誰が後から見ても同じ結論になる形で記録する決まりごと</strong>です。</p>
+<p>ERP の中で会計が特別なのは、<strong>他のモジュールの出来事が最終的にすべて会計に落ちる</strong>ためです。 販売しても、給与を払っても、経費を精算しても、最後は仕訳になります。会計は ERP の背骨です。</p>
+<hr>
+<h2 id="h1">2. 業務の視点</h2>
+<h3>2.1 仕訳と複式簿記</h3>
+<p>お金が動いたら、<strong>必ず 2 面から記録します</strong>。これが複式簿記です。</p>
+<blockquote>例: 100 万円の商品を掛け（後払い）で売った</blockquote>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>勘定科目</th><th>金額</th></tr></thead><tbody>
+<tr><td>借方</td><td>売掛金</td><td>1,000,000</td></tr>
+<tr><td>貸方</td><td>売上高</td><td>1,000,000</td></tr>
+</tbody></table></div>
+<p><strong>借方の合計と貸方の合計は必ず一致します。</strong> これが崩れたら、どこかが間違っています。 「合計が合う」という性質そのものが検算の仕組みになっています。</p>
+<h3>2.2 主要な登場人物</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>用語</th><th>意味</th><th>GrowthNow で</th></tr></thead><tbody>
+<tr><td><strong>GL</strong>（総勘定元帳）</td><td>すべての仕訳が集まる場所</td><td>会計の中心</td></tr>
+<tr><td><strong>AR</strong>（売掛金）</td><td>売ったがまだ入金されていないお金</td><td>入金消込が要る</td></tr>
+<tr><td><strong>AP</strong>（買掛金）</td><td>仕入れたがまだ払っていないお金</td><td>経費精算から流れてくる</td></tr>
+<tr><td>勘定科目</td><td>取引の分類（売上高・旅費交通費 等）</td><td>マスタの 1 つ</td></tr>
+<tr><td>補助科目 / 部門</td><td>科目をさらに分ける軸</td><td>部門別の損益を出すのに要る</td></tr>
+</tbody></table></div>
+<h3>2.3 月次締めと決算</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>工程</th><th>何をするか</th></tr></thead><tbody>
+<tr><td>日々</td><td>取引のたびに仕訳が立つ</td></tr>
+<tr><td><strong>月次締め</strong></td><td>対象月の仕訳を確定させ、<strong>以後は変更不可</strong>にする</td></tr>
+<tr><td>試算表</td><td>締めた結果を一覧で確認する</td></tr>
+<tr><td>決算</td><td>年度の数字を確定させ、決算書を作る</td></tr>
+</tbody></table></div>
+<p><strong>締めたあとに間違いが見つかったら、過去を書き換えません。</strong> 当月に訂正の仕訳（赤伝）を立てます。 これは会計の最重要ルールの 1 つです。</p>
+<h3>2.4 業務の 2 大サイクル</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>名前</th><th>流れ</th><th>会計に落ちる場所</th></tr></thead><tbody>
+<tr><td><strong>O2C</strong>（Order to Cash）</td><td>受注 → 出荷 → 請求 → 入金</td><td>売上計上・AR・入金消込</td></tr>
+<tr><td><strong>P2P</strong>（Procure to Pay）</td><td>発注 → 入荷 → 請求書受領 → 支払</td><td>費用計上・AP・支払</td></tr>
+</tbody></table></div>
+<p>GrowthNow は販売・購買モジュールを持たない可能性があるため、 <strong>この 2 サイクルが外部システムから来るのか自社で持つのかが未確定</strong>です（01 §7-1）。</p>
+<hr>
+<h2 id="h2">3. エンジニアの視点</h2>
+<h3>3.1 仕訳は「追記のみ」</h3>
+<p><strong>仕訳レコードを UPDATE / DELETE しない</strong>のが原則です。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>よくある実装</th><th>会計で起きる問題</th></tr></thead><tbody>
+<tr><td>金額を UPDATE で直す</td><td>元の金額が残らず、監査で説明できない</td></tr>
+<tr><td>間違いを DELETE する</td><td>何が起きたか追えない</td></tr>
+<tr><td>論理削除フラグだけ立てる</td><td>帳簿の数字と一致しなくなる</td></tr>
+</tbody></table></div>
+<p>正しくは <strong>訂正の仕訳を新しく立てる</strong>（元を打ち消す仕訳＋正しい仕訳）。 設計としては <strong>追記専用（append-only）のテーブル</strong>になります。</p>
+<h3>3.2 不変条件（守らないと会計として成立しない）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>不変条件</th><th>実装上の意味</th></tr></thead><tbody>
+<tr><td>借方合計 = 貸方合計</td><td>仕訳ヘッダ単位でのチェック制約</td></tr>
+<tr><td>締めた期間は変更不可</td><td>期間ロック。<strong>アプリ層だけでなく DB 側にも置く</strong></td></tr>
+<tr><td>計上日と入力日は別</td><td>2 つの日付を持つ。片方しか持たないと遡及訂正が表現できない</td></tr>
+<tr><td>削除しない</td><td>物理削除の権限を<strong>誰にも与えない</strong></td></tr>
+</tbody></table></div>
+<h3>3.3 監査証跡と職務分離</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>概念</th><th>内容</th><th>なぜ要るか</th></tr></thead><tbody>
+<tr><td><strong>監査証跡</strong></td><td>誰が・いつ・何を・どう変えたかの記録</td><td>監査で聞かれたときに答えるため</td></tr>
+<tr><td><strong>職務分離</strong></td><td>申請する人と承認する人を分ける</td><td>1 人で完結させない（不正防止）</td></tr>
+</tbody></table></div>
+<p>職務分離は「権限管理」とは別物です。<strong>同じ人が両方の権限を持てないこと</strong>を仕組みで 保証する必要があり、ロール設計の段階で織り込まないと後から入れられません。</p>
+<h3>3.4 数値の扱い</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>注意</th></tr></thead><tbody>
+<tr><td>金額</td><td><strong>浮動小数点を使わない</strong>。10 進数の固定小数（DECIMAL）を使う</td></tr>
+<tr><td>端数処理</td><td>切り捨て / 四捨五入のどちらかを<strong>明示的に決める</strong>。税計算で結果が変わる</td></tr>
+<tr><td>通貨</td><td>複数通貨を扱うなら、金額と通貨コードを常にセットで持つ</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h3">4. データドリブンな ERP を作る立場からの論点</h2>
+<h3>4.1 「AI で速く作る」が最も効きにくい領域</h3>
+<p>会計は、<strong>速く書けても正しさが担保されない</strong>典型です。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>速さが効くもの</th><th>速さが効かないもの</th></tr></thead><tbody>
+<tr><td>画面を作る</td><td>締め処理の整合を保証する</td></tr>
+<tr><td>CRUD を書く</td><td>監査証跡を設計する</td></tr>
+<tr><td>帳票レイアウトを変える</td><td>職務分離を成立させる</td></tr>
+</tbody></table></div>
+<p>→ <strong>Q-18</strong>（会計の正しさをどう担保するか、期限 1/9）の本体はここです。 「テストで担保する」と書くだけでは足りず、<strong>何を不変条件として機械的に検査するか</strong>を 決める必要があります。</p>
+<h3>4.2 追記専用は「全データを保有」と相性がよい</h3>
+<p>仕訳が追記専用であることは、<strong>データが消えない</strong>ことを意味します。 これはブループリントの「全データを保有」という主張と、技術的には整合します。</p>
+<p>ただし次が付いてきます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>良いこと</th><th>代償</th></tr></thead><tbody>
+<tr><td>過去のどの時点も再現できる</td><td>データ量が単調増加する</td></tr>
+<tr><td>監査に答えられる</td><td>顧客が「消してほしい」と言ったとき応じられない</td></tr>
+<tr><td>分析の素材が揃う</td><td>保存コストと検索性能の設計が要る</td></tr>
+</tbody></table></div>
+<p><strong>「消せない」は法令上の要請でもあります</strong>（<a href="04-invoice-denchoho.html">04 インボイス制度と電子帳簿保存法</a>）。</p>
+<h3>4.3 締めの単位がマルチテナントに効く</h3>
+<p>月次締めは<strong>顧客ごと</strong>に行われます。顧客 A が締めている最中に顧客 B の処理が走ります。</p>
+<p>→ <strong>Q-03</strong>（マルチテナントの分離水準）を決めるとき、 <strong>「締め処理が他テナントに影響しないこと」</strong>を条件に入れる必要があります （<a href="05-data-tenant.html">05 全データ保有とマルチテナント</a>）。</p>
+<hr>
+<h2 id="h4">5. 用語（業務用語 ↔ 技術用語）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>業務用語</th><th>技術的には</th><th>注意</th></tr></thead><tbody>
+<tr><td>仕訳</td><td>追記専用の取引レコード（借方・貸方の組）</td><td>UPDATE しない</td></tr>
+<tr><td>計上日</td><td>会計上の発生日</td><td>入力日と別の列で持つ</td></tr>
+<tr><td>締め</td><td>期間のロック</td><td>フラグではなく制約として実装する</td></tr>
+<tr><td>赤伝 / 逆仕訳</td><td>打ち消しのための追加レコード</td><td>元を消すのではない</td></tr>
+<tr><td>消込</td><td>売掛と入金の突き合わせ</td><td>部分消込・一括消込がある</td></tr>
+<tr><td>勘定科目</td><td>マスタ（分類コード）</td><td>顧客ごとに体系が違う</td></tr>
+<tr><td>試算表</td><td>集計ビュー</td><td>締め後は不変であるべき</td></tr>
+<tr><td>監査証跡</td><td>変更履歴（誰が・いつ・何を）</td><td>ログとは別。業務データとして保持する</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h5">6. 出典</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>内容</th><th>出典</th></tr></thead><tbody>
+<tr><td>会計の一般論（複式簿記・締め・監査証跡）</td><td><strong>外部の一次情報を取得していない</strong>。モデルの知識に基づく記述</td></tr>
+<tr><td>GrowthNow での論点</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/open-questions.md">未決事項台帳</a> Q-03 / Q-18</td></tr>
+<tr><td>「消せない」の法令側の根拠</td><td><a href="04-invoice-denchoho.html">04 インボイス制度と電子帳簿保存法</a>（国税庁の原文を取得済み）</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h6">7. 未確認事項</h2>
+<ol>
+<li><strong>会計の一般論を一次情報と突き合わせていない。</strong> 企業会計原則や会社法・法人税法の</li>
+</ol>
+<p>条文に当たっておらず、<strong>実務上の細部（端数処理の法定ルール等）は確認していない</strong></p>
+<ol>
+<li><strong>日本基準（JGAAP）と IFRS のどちらを前提にするかが未確定。</strong> 本トピックは</li>
+</ol>
+<p>日本の実務を念頭に書いているが、GrowthNow の対象顧客がどちらを使うかは確認していない</p>
+<ol>
+<li>§3.4 の端数処理は「決める必要がある」と書いたが、<strong>法定の方法があるかを確認していない</strong></li>
+<li>原価計算・固定資産・税効果会計には<strong>触れていない</strong>。会計モジュールとしては不足している</li>
+<li><strong>GrowthNow の会計モジュールが現状どこまで実装されているかを確認していない</strong>。</li>
+</ol>
+<p>本資料は「これから作る」前提で書いている</p>
+  <p class="updated">生成: 2026-12-08 12:05</p>
+</div>
+</body>
+</html>

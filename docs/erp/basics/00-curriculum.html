@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ERP 入門 — 学習ロードマップ | ERP / GrowthNow</title>
+<style>
+/* ---- パレット（ダーク既定 / ライト上書き）---- */
+:root{
+  --bg:#0c1320; --bg2:#141d2c; --bg3:#1a2434; --bg4:#222f44;
+  --text:#e6edf7; --muted:#97a6bd; --border:#27344a; --border2:#38485f;
+  --accent:#5b8def; --accent2:#8b6cf6; --code:#ffcb6b;
+  --ok:#3cc08d; --warn:#f0a93b; --ng:#ef5f6b; --info:#4cc4e0;
+  --dot:rgba(255,255,255,.05);
+  --sheet:0 14px 40px rgba(0,0,0,.45);
+  --lift:0 2px 12px rgba(0,0,0,.26);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#eef2f7; --bg2:#ffffff; --bg3:#f4f7fb; --bg4:#e8eef7;
+    --text:#111a28; --muted:#55657d; --border:#dde4ee; --border2:#c3cedd;
+    --accent:#2f6fe4; --accent2:#6d4ae0; --code:#a8570b;
+    --ok:#1b9c6d; --warn:#c77c10; --ng:#d63d4c; --info:#1b8fae;
+    --dot:rgba(23,43,77,.07);
+    --sheet:0 10px 30px rgba(23,43,77,.10);
+    --lift:0 2px 10px rgba(23,43,77,.08);
+  }
+}
+*{box-sizing:border-box;}
+
+/* ---- キャンバス（draw.io 風のドットグリッド）---- */
+body{
+  margin:0; color:var(--text); line-height:1.9;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-feature-settings:"palt" 1;
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+
+/* ---- シート（キャンバスに置かれた紙）---- */
+.wrap{
+  max-width:1060px; margin:28px auto 64px; padding:40px 46px 56px;
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:16px; box-shadow:var(--sheet);
+}
+@media(max-width:720px){ .wrap{margin:0;border-radius:0;border-left:0;border-right:0;padding:26px 18px 40px;} }
+
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;}
+a:hover{border-bottom-color:currentColor;}
+
+.crumb{font-size:12.5px;color:var(--muted);margin-bottom:22px;letter-spacing:.02em;}
+.crumb a{color:var(--muted);}
+
+/* ---- 見出し ---- */
+h1{
+  font-size:28px;line-height:1.5;margin:0 0 10px;padding:0 0 16px;letter-spacing:.01em;
+  border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--accent),var(--accent2) 55%,transparent) 1;
+}
+h2{
+  font-size:19.5px;margin:52px 0 16px;padding:10px 14px;scroll-margin-top:16px;letter-spacing:.01em;
+  background:linear-gradient(90deg,var(--bg3),transparent 70%);
+  border-left:4px solid var(--accent); border-radius:0 8px 8px 0;
+}
+h3{font-size:16.5px;margin:32px 0 10px;padding-left:12px;border-left:3px solid var(--border2);}
+h4{font-size:14.5px;margin:22px 0 8px;color:var(--muted);letter-spacing:.03em;}
+p{margin:13px 0;}
+hr{border:0;border-top:1px dashed var(--border2);margin:38px 0;}
+strong{color:var(--text);font-weight:700;}
+
+/* ---- コード ---- */
+code{
+  background:var(--bg3);color:var(--code);padding:2px 7px;border:1px solid var(--border);
+  border-radius:5px;font-size:.85em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  word-break:break-all;
+}
+pre{
+  background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:16px 18px;overflow-x:auto;box-shadow:var(--lift);position:relative;
+}
+pre code{background:none;color:var(--text);padding:0;border:0;font-size:12.8px;line-height:1.75;}
+
+/* ---- 引用＝注記パネル ---- */
+blockquote{
+  margin:20px 0;padding:14px 18px;background:var(--bg3);
+  border:1px solid var(--border);border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0;color:var(--muted);box-shadow:var(--lift);
+}
+blockquote strong{color:var(--text);}
+blockquote p{margin:6px 0;}
+
+ul,ol{padding-left:26px;margin:13px 0;}
+li{margin:7px 0;}
+li::marker{color:var(--accent);}
+
+/* ---- テーブル ---- */
+.table-wrap{
+  margin:22px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:12px;box-shadow:var(--lift);
+}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.6px;min-width:520px;}
+thead th{
+  position:sticky;top:0;z-index:2;background:var(--bg4);
+  font-weight:700;white-space:nowrap;text-align:left;letter-spacing:.02em;
+  padding:11px 14px;border-bottom:2px solid var(--accent);color:var(--text);
+}
+tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:0;}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
+tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
+
+/* ---- バッジ（状態・優先度）---- */
+.badge{
+  display:inline-block;font-size:11.5px;font-weight:700;line-height:1.7;
+  padding:1px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;
+}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);}
+.b-ng{color:var(--ng);background:color-mix(in srgb,var(--ng) 14%,transparent);}
+.b-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);}
+.b-info{color:var(--info);background:color-mix(in srgb,var(--info) 14%,transparent);}
+.b-key{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);}
+.b-mute{color:var(--muted);background:transparent;}
+
+/* ---- 図 ---- */
+svg{max-width:100%;height:auto;}
+.wrap > svg, p > svg{
+  display:block;margin:28px auto;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+}
+figure{margin:28px 0;}
+figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ---- 目次 ---- */
+.toc{
+  background:var(--bg3);border:1px solid var(--border);border-left:4px solid var(--accent2);
+  border-radius:0 12px 12px 0;padding:18px 24px;margin:26px 0 40px;box-shadow:var(--lift);
+}
+.toc-title{font-size:11.5px;color:var(--muted);margin-bottom:10px;letter-spacing:.14em;text-transform:uppercase;}
+.toc ol{margin:0;padding-left:20px;font-size:13.6px;columns:2;column-gap:32px;}
+.toc li{margin:5px 0;break-inside:avoid;}
+@media(max-width:720px){ .toc ol{columns:1;} }
+
+/* ---- メタ情報チップ ---- */
+.metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;}
+.tag{
+  font-size:11.5px;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:6px;padding:4px 11px;color:var(--muted);letter-spacing:.02em;
+}
+
+/* ---- 一覧カード ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;margin-top:26px;}
+.card{
+  display:block;background:var(--bg3);border:1px solid var(--border2);
+  border-top:3px solid var(--accent);border-radius:12px;padding:20px 22px;
+  transition:transform .16s,box-shadow .16s,border-color .16s;box-shadow:var(--lift);
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
+.card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
+.card-meta{font-size:11.8px;color:var(--muted);}
+.updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
+
+/* ---- 印刷 ---- */
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;border:0;max-width:none;margin:0;padding:0;}
+  .toc,.crumb{display:none;}
+  h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">ERP 入門</a></div>
+  <h1>ERP 入門 — 学習ロードマップ</h1>
+  <div class="metabar"><span class="tag">作成日: 2026-12-08</span><span class="tag">ドキュメント種別: 学習ロードマップ</span></div>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. この資料の方針</a></li><li><a href="#h1">1. なぜこの順序なのか</a></li><li><a href="#h2">2. 全体の構成</a></li><li><a href="#h3">3. 各トピックの構成</a></li><li><a href="#h4">4. 読み方</a></li><li><a href="#h5">5. このロードマップで確認していないこと</a></li></ol></nav>
+  <div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-08</td></tr>
+<tr><td>ドキュメント種別</td><td>学習ロードマップ</td></tr>
+<tr><td>対象</td><td>ERP を初めて扱う人（業務・エンジニア両方）</td></tr>
+<tr><td>立場</td><td><strong>GrowthNow を作る側</strong>から見て必要な範囲に絞る</td></tr>
+<tr><td>関連</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/open-questions.md">未決事項台帳</a> / <a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/requirements-deliverables.md">要件定義の成果物一覧</a></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h0">0. この資料の方針</h2>
+<p><strong>一般的な ERP 入門ではありません。</strong> GrowthNow（データドリブン ERP）を作る立場から、 <strong>決めなければならないことに直結する順</strong>で並べています。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>普通の ERP 入門</th><th>この資料</th></tr></thead><tbody>
+<tr><td>歴史 → 製品比較 → モジュール紹介</td><td><strong>決める必要がある論点から逆算</strong></td></tr>
+<tr><td>導入する側の視点</td><td><strong>作って売る側の視点</strong></td></tr>
+<tr><td>網羅が目的</td><td>要件定義に使えることが目的</td></tr>
+</tbody></table></div>
+<p>各トピックには <strong>「データドリブンな ERP を作る立場からの論点」</strong> という章があります。 一般論と本案件を繋ぐ章で、<strong>ここが本資料の主目的</strong>です。</p>
+<hr>
+<h2 id="h1">1. なぜこの順序なのか</h2>
+<p>順序は <a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/open-questions.md">未決事項台帳</a> の期限から逆算しています。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>期限</th><th>決めること</th><th>必要な前提知識</th></tr></thead><tbody>
+<tr><td><strong>12/19</strong></td><td>Q-02 「全データを保有」の持ち方</td><td>会計の記録構造、マルチテナント</td></tr>
+<tr><td><strong>12/19</strong></td><td>Q-03 マルチテナントの分離水準</td><td>マルチテナント</td></tr>
+<tr><td><strong>12/19</strong></td><td>Q-04 電帳法・インボイスの対応水準</td><td>法令要件</td></tr>
+<tr><td><strong>12/19</strong></td><td>Q-05 人事マスタの履歴</td><td>マスタと履歴</td></tr>
+<tr><td>12/26</td><td>Q-06 「BI 不要」の水準</td><td>分析と指標</td></tr>
+<tr><td>1/9</td><td>Q-18 会計の正しさの担保</td><td>会計の基本、統制</td></tr>
+</tbody></table></div>
+<blockquote><strong>一般的な入門順（歴史 → 会計 → 販売 → 購買 → 生産 → 人事）では 12/19 に間に合いません。</strong> 本案件で先に決めるべきものから読む構成にしています。</blockquote>
+<hr>
+<h2 id="h2">2. 全体の構成</h2>
+<h3>第 1 部 — ERP の土台（公開済み）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>トピック</th><th>何が分かるか</th><th>状態</th></tr></thead><tbody>
+<tr><td>01</td><td><a href="01-erp-toha.html">ERP とは何か</a></td><td>「統合」とは具体的に何を統合するのか</td><td>公開済み</td></tr>
+<tr><td>02</td><td><a href="02-kaikei.html">会計の基本</a></td><td>仕訳・締め・監査証跡。ERP の背骨</td><td>公開済み</td></tr>
+<tr><td>03</td><td><a href="03-master-rireki.html">マスタと履歴</a></td><td>「いつ時点の情報か」を持つ設計</td><td>公開済み</td></tr>
+<tr><td>04</td><td><a href="04-invoice-denchoho.html">インボイス制度と電子帳簿保存法</a></td><td>法令がデータモデルに課す要件</td><td>公開済み</td></tr>
+<tr><td>05</td><td><a href="05-data-tenant.html">全データ保有とマルチテナント</a></td><td>GrowthNow の中核主張と、その難しさ</td><td>公開済み</td></tr>
+</tbody></table></div>
+<h3>第 2 部以降 — 未着手</h3>
+<p><strong>以下はまだ書いていません。</strong> 本数と順序は変わる可能性があります。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>部</th><th>内容</th><th>想定トピック数</th></tr></thead><tbody>
+<tr><td>第 2 部</td><td>業務の流れ（O2C / P2P / 月次決算 / 給与サイクル）</td><td>4〜5</td></tr>
+<tr><td>第 3 部</td><td>HCM・勤怠・経費（GrowthNow の対象モジュール）</td><td>4〜5</td></tr>
+<tr><td>第 4 部</td><td>分析と指標（「BI ツール不要」の中身）</td><td>3〜4</td></tr>
+<tr><td>第 5 部</td><td>拡張と改修（アドオン・ノーコード基盤）</td><td>3〜4</td></tr>
+<tr><td>第 6 部</td><td>移行と運用（レガシー移行・法改正対応）</td><td>3〜4</td></tr>
+</tbody></table></div>
+<p>合計 <strong>22〜27 本</strong>を想定していますが、<strong>見積もりであって確約ではありません</strong>。</p>
+<hr>
+<h2 id="h3">3. 各トピックの構成</h2>
+<p>全トピックが同じ 7 章構成です。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>章</th><th>内容</th></tr></thead><tbody>
+<tr><td>1</td><td>ひとことで</td></tr>
+<tr><td>2</td><td><strong>業務の視点</strong> — 現場で何が起きているか</td></tr>
+<tr><td>3</td><td><strong>エンジニアの視点</strong> — システムとしてどう実現するか</td></tr>
+<tr><td>4</td><td><strong>データドリブンな ERP を作る立場からの論点</strong> ★本資料の主目的</td></tr>
+<tr><td>5</td><td>用語（業務用語 ↔ 技術用語の対応）</td></tr>
+<tr><td>6</td><td>出典</td></tr>
+<tr><td>7</td><td>未確認事項</td></tr>
+</tbody></table></div>
+<p><strong>§7 を必ず置いています。</strong> 確認していないことを書かないと、読み手は全部が確認済みだと受け取るためです。</p>
+<hr>
+<h2 id="h4">4. 読み方</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>あなたの立場</th><th>読む順</th></tr></thead><tbody>
+<tr><td>業務側</td><td>各トピックの §1 → §2 → §4</td></tr>
+<tr><td>エンジニア側</td><td>各トピックの §1 → §3 → §4</td></tr>
+<tr><td>要件定義に使う</td><td><strong>§4 だけを 01 から通しで読む</strong>のが早い</td></tr>
+</tbody></table></div>
+<p><strong>用語が分からなくなったら §5 に戻ってください。</strong> 業務用語と技術用語が 1 対 1 で対応しない ことが多く、ここが最初の詰まりどころです。</p>
+<hr>
+<h2 id="h5">5. このロードマップで確認していないこと</h2>
+<ol>
+<li><strong>第 2 部以降の本数・順序は見積もり</strong>で、確定していない</li>
+<li>各トピックの<strong>想定読了時間を測っていない</strong></li>
+<li>読み手（業務側 / エンジニア側）の<strong>既存知識レベルを確認していない</strong>。</li>
+</ol>
+<p>「初学者向け」の水準が実際の読み手に合っているかは未検証</p>
+<ol>
+<li>既存の社内 ERP 教育資料があるかを<strong>確認していない</strong>（あれば重複する）</li>
+<li>第 1 部 5 本で 12/19 の未決（Q-02〜Q-05）を<strong>判断できる水準に達しているかは未検証</strong></li>
+</ol>
+  <p class="updated">生成: 2026-12-08 12:05</p>
+</div>
+</body>
+</html>
