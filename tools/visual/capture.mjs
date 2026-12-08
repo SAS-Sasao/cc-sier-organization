@@ -119,7 +119,7 @@ for (const file of files) {
         await el.screenshot({ path: shot2 }).then(() => shots.push(shot2)).catch(() => {});
       }
       const nsvg = await page.locator('svg').count();
-      for (let i = 0; i < Math.min(nsvg, 3); i++) {
+      for (let i = 0; i < Math.min(nsvg, 6); i++) {
         const shot3 = join(outDir, `${slug}__${v.name}__fig${i + 1}.png`);
         await page.locator('svg').nth(i).screenshot({ path: shot3 })
           .then(() => shots.push(shot3)).catch(() => {});

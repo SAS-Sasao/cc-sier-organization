@@ -29,7 +29,7 @@
 <!-- diagram:o-01 -->
 
 <svg viewBox="0 0 944 696" role="img" aria-label="ERP ドキュメント体系図。縦軸は段階（入力・計画・基準・状態・成果）、横軸は問い（どう進めるか・どう作るか・何を出すか）。現在開いているページを現在地として強調している。" style="width:100%;height:auto;max-width:944px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
-  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><filter id="shD" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter></defs>
   <rect x="96" y="30" width="836" height="38" rx="8" fill="var(--bg4)" stroke="var(--border2)"/>
   <text x="52" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent2)" letter-spacing="2">問い</text>
   <text x="236.0" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">どう進めるか</text>
@@ -46,12 +46,12 @@
   <text x="46" y="306" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">基準</text>
   <text x="46" y="460" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">状態</text>
   <text x="46" y="574" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">成果</text>
-  <path d="M372.0,80 H656.0 A8,8 0 0 1 664.0,88 V131 C580.0,149 448.0,117 364.0,131 V88 A8,8 0 0 1 372.0,80 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4"/>
+  <path d="M372.0,80 H656.0 A8,8 0 0 1 664.0,88 V131 C580.0,149 448.0,117 364.0,131 V88 A8,8 0 0 1 372.0,80 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M365.0,106 H663.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">GrowthNow ブループリント</text>
   <text x="514.0" y="122" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">画像 PDF・テキスト層なし / 目視で書き起こし</text>
   <line x1="514.0" y1="146" x2="514.0" y2="172" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
-  <path d="M372.0,176 H656.0 A8,8 0 0 1 664.0,184 V227 C580.0,245 448.0,213 364.0,227 V184 A8,8 0 0 1 372.0,176 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
+  <path d="M372.0,176 H656.0 A8,8 0 0 1 664.0,184 V227 C580.0,245 448.0,213 364.0,227 V184 A8,8 0 0 1 372.0,176 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M365.0,202 H663.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">プログラム計画</text>
   <text x="514.0" y="218" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">読解・外部 IF・論点・スケジュール</text>
@@ -60,23 +60,23 @@
   <line x1="236.0" y1="256" x2="236.0" y2="274" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
   <line x1="514.0" y1="256" x2="514.0" y2="274" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
   <line x1="792.0" y1="256" x2="792.0" y2="274" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
-  <path d="M126,278 H346 A8,8 0 0 1 354,286 V379 C287.9,397 184.1,365 118,379 V286 A8,8 0 0 1 126,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
+  <path d="M126,278 H346 A8,8 0 0 1 354,286 V379 C287.9,397 184.1,365 118,379 V286 A8,8 0 0 1 126,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M119,304 H353" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="236.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PJ 運営ガイド</text>
   <text x="236.0" y="324" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent)">どう進めるか</text>
   <text x="236.0" y="345" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">体制・ゲート・完了判定</text>
-  <path d="M404,278 H624 A8,8 0 0 1 632,286 V379 C565.9,397 462.1,365 396,379 V286 A8,8 0 0 1 404,278 Z" fill="color-mix(in srgb,var(--accent) 12%,var(--bg2))" stroke="var(--accent)" stroke-width="3"/>
+  <path d="M404,278 H624 A8,8 0 0 1 632,286 V379 C565.9,397 462.1,365 396,379 V286 A8,8 0 0 1 404,278 Z" fill="color-mix(in srgb,var(--accent) 12%,var(--bg2))" stroke="var(--accent)" stroke-width="3" filter="url(#shD)"/>
   <path d="M397,304 H631" stroke="var(--accent)" stroke-width="2" opacity="1"/>
   <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">インプリメント設計</text>
   <text x="514.0" y="324" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent)">どう作るか</text>
   <text x="514.0" y="345" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">仕組み 28 項目・標準化</text>
   <rect x="572" y="267" width="60" height="21" rx="10.5" fill="var(--accent)"/>
   <text x="602" y="282" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">現在地</text>
-  <path d="M682,278 H902 A8,8 0 0 1 910,286 V319 C843.9,337 740.1,305 674,319 V286 A8,8 0 0 1 682,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
+  <path d="M682,278 H902 A8,8 0 0 1 910,286 V319 C843.9,337 740.1,305 674,319 V286 A8,8 0 0 1 682,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,304 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">成果物一覧</text>
   <text x="792.0" y="320" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">文書 33 件 / 1 月必須 18</text>
-  <path d="M682,338 H902 A8,8 0 0 1 910,346 V379 C843.9,397 740.1,365 674,379 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
+  <path d="M682,338 H902 A8,8 0 0 1 910,346 V379 C843.9,397 740.1,365 674,379 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">図の棚卸し</text>
   <text x="792.0" y="380" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 27 件 / 1 月必須 18</text>
@@ -85,7 +85,7 @@
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="236.0" y1="408" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="408" x2="514.0" y2="430" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
-  <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4"/>
+  <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">未決事項台帳</text>
   <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 28 / 決定 6</text>
@@ -96,7 +96,7 @@
   <line x1="629" y1="546" x2="629" y2="564" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
   <path d="M136,558 H410 A8,8 0 0 1 418,566 V629 C336.8,647 209.2,615 128,629 V566 A8,8 0 0 1 136,558 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.2" opacity=".55"/>
   <path d="M131,563 H405 A8,8 0 0 1 413,571 V634 C331.8,652 204.2,620 123,634 V571 A8,8 0 0 1 131,563 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.2" opacity=".55"/>
-  <path d="M126,568 H400 A8,8 0 0 1 408,576 V639 C326.8,657 199.2,625 118,639 V576 A8,8 0 0 1 126,568 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
+  <path d="M126,568 H400 A8,8 0 0 1 408,576 V639 C326.8,657 199.2,625 118,639 V576 A8,8 0 0 1 126,568 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M119,594 H407" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="263.0" y="586" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">要件定義書（文書群）</text>
   <text x="263.0" y="614" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">業務要件 / 機能要件 / 非機能要件 / 外部 IF</text>
@@ -105,7 +105,7 @@
   <text x="446" y="598" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent2)">の内容を受けて</text>
   <path d="M502,558 H776 A8,8 0 0 1 784,566 V629 C702.8,647 575.2,615 494,629 V566 A8,8 0 0 1 502,558 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.2" opacity=".55"/>
   <path d="M497,563 H771 A8,8 0 0 1 779,571 V634 C697.8,652 570.2,620 489,634 V571 A8,8 0 0 1 497,563 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.2" opacity=".55"/>
-  <path d="M492,568 H766 A8,8 0 0 1 774,576 V639 C692.8,657 565.2,625 484,639 V576 A8,8 0 0 1 492,568 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
+  <path d="M492,568 H766 A8,8 0 0 1 774,576 V639 C692.8,657 565.2,625 484,639 V576 A8,8 0 0 1 492,568 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M485,594 H773" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="629.0" y="586" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">概要設計書（文書群）</text>
   <text x="629.0" y="614" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">アーキ方針 / データモデル / テナント / 移行</text>
@@ -128,43 +128,71 @@
 
 <!-- diagram:e-04 -->
 
-<svg viewBox="0 0 880 484" role="img" aria-label="前提とする構成。人が決め、Claude Code が Skill・Subagent・Rules・Memory・MCP を使って作り、GitHub で回し、AWS または Vercel に載せる。" style="width:100%;height:auto;max-width:880px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
-  <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs>
-  <rect x="40" y="20" width="800" height="58" rx="12" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="2"/>
-  <text x="58" y="46" font-size="14.5" font-weight="700" fill="var(--text)">人</text>
-  <text x="58" y="66" font-size="11" fill="var(--muted)">決める・確かめる（範囲 / 優先順位 / 受入判定）</text>
-  <line x1="440" y1="78" x2="440" y2="104" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah2)"/>
-  <rect x="40" y="108" width="800" height="160" rx="14" fill="var(--bg3)" stroke="var(--accent)" stroke-width="2"/>
-  <text x="58" y="134" font-size="14.5" font-weight="700" fill="var(--text)">Claude Code</text>
-  <text x="58" y="153" font-size="11" fill="var(--muted)">作る（調査・設計案・実装・文書・図）</text>
-  <rect x="60" y="176" width="144" height="52" rx="9" fill="var(--bg3)" stroke="var(--border2)"/>
-  <text x="132.0" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Skill</text>
-  <text x="132.0" y="216" text-anchor="middle" font-size="10" fill="var(--muted)">工程の手順</text>
-  <rect x="216" y="176" width="144" height="52" rx="9" fill="var(--bg3)" stroke="var(--border2)"/>
-  <text x="288.0" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Subagent</text>
-  <text x="288.0" y="216" text-anchor="middle" font-size="10" fill="var(--muted)">役割</text>
-  <rect x="372" y="176" width="144" height="52" rx="9" fill="var(--bg3)" stroke="var(--border2)"/>
-  <text x="444.0" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Rules / CLAUDE.md</text>
-  <text x="444.0" y="216" text-anchor="middle" font-size="10" fill="var(--muted)">制約</text>
-  <rect x="528" y="176" width="144" height="52" rx="9" fill="var(--bg3)" stroke="var(--border2)"/>
-  <text x="600.0" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Memory</text>
-  <text x="600.0" y="216" text-anchor="middle" font-size="10" fill="var(--muted)">持ち越す事実</text>
-  <rect x="684" y="176" width="144" height="52" rx="9" fill="var(--bg3)" stroke="var(--border2)"/>
-  <text x="756.0" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">MCP</text>
-  <text x="756.0" y="216" text-anchor="middle" font-size="10" fill="var(--muted)">外部接続</text>
-  <line x1="440" y1="268" x2="440" y2="294" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah2)"/>
-  <rect x="40" y="298" width="800" height="58" rx="12" fill="var(--bg2)" stroke="var(--ok)" stroke-width="2"/>
-  <text x="58" y="324" font-size="14.5" font-weight="700" fill="var(--text)">GitHub</text>
-  <text x="58" y="344" font-size="11" fill="var(--muted)">回す（gh コマンドで操作 — Issue / PR / Actions）</text>
-  <line x1="440" y1="356" x2="440" y2="382" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah2)"/>
-  <rect x="200" y="386" width="220" height="58" rx="12" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6"/>
-  <text x="310" y="412" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">AWS</text>
-  <text x="310" y="431" text-anchor="middle" font-size="10.5" fill="var(--muted)">基幹データ・長時間処理</text>
-  <text x="440" y="419" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">または</text>
-  <rect x="460" y="386" width="220" height="58" rx="12" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6"/>
-  <text x="570" y="412" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">Vercel</text>
-  <text x="570" y="431" text-anchor="middle" font-size="10.5" fill="var(--muted)">画面・素早い提供</text>
-  <text x="440" y="466" text-anchor="middle" font-size="10.5" fill="var(--warn)">選択基準は未決（Q-20）。Vercel を扱う標準は現状 0 件</text>
+<svg viewBox="0 0 900 610" role="img" aria-label="前提とする構成。手元のローカル端末でオーナーが決め Claude Code が作り、クラウドの GitHub で回し、AWS または Vercel の実行環境に載せる。" style="width:100%;height:auto;max-width:900px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <marker id="arAS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
+  <filter id="shS" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
+  <filter id="shlS" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
+  <linearGradient id="gAS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
+  </defs>
+  <rect x="20" y="26" width="860" height="196" rx="18" fill="url(#gAS)" stroke="var(--border2)" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <circle cx="52" cy="52" r="16" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.88" stroke-linejoin="round"><rect x="45.452799999999996" y="45.452799999999996" width="13.0944" height="9.1264" rx="1.3888"/><path d="M42.873599999999996,57.1584 H61.126400000000004 l-1.5872,2.5792 H44.4608 Z"/></g>
+  <text x="76" y="51" font-size="12.5" font-weight="700" fill="var(--text)">手元（ローカル端末）</text>
+  <text x="76" y="67" font-size="10.5" fill="var(--muted)">オーナーの PC。ここで対話し、ここで AI が動く</text>
+  <rect x="44" y="90" width="230" height="112" rx="13" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="2" filter="url(#shS)"/>
+  <circle cx="78" cy="128" r="19" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="2.59" stroke-linecap="round"><circle cx="78" cy="123.0524" r="4.0052"/><path d="M70.6964,136.4816 a7.303599999999999,6.832399999999999 0 0 1 14.607199999999999,0"/></g>
+  <text x="108" y="123" font-size="14.5" font-weight="700" fill="var(--text)">オーナー</text>
+  <text x="108" y="143" font-size="11" fill="var(--muted)">人 — 決める・確かめる</text>
+  <text x="68" y="174" font-size="10.5" fill="var(--muted)">範囲 / 優先順位 / 受入判定</text>
+  <line x1="282" y1="146" x2="316" y2="146" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#arAS)"/>
+  <text x="299" y="136" text-anchor="middle" font-size="9.5" fill="var(--muted)">依頼</text>
+  <rect x="324" y="90" width="532" height="112" rx="13" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2" filter="url(#shS)"/>
+  <circle cx="358" cy="128" r="19" fill="color-mix(in srgb,var(--accent) 16%,transparent)" stroke="var(--accent)" stroke-width="1.6"/><g fill="none" stroke="var(--accent)" stroke-width="2.12" stroke-linecap="round"><circle cx="358" cy="128" r="7.303599999999999"/><path d="M350.6964,128 h14.607199999999999"/><path d="M358,120.6964 v14.607199999999999"/><circle cx="358" cy="128" r="2.1203999999999996" fill="var(--accent)" stroke="none"/></g>
+  <text x="388" y="123" font-size="14.5" font-weight="700" fill="var(--text)">Claude Code</text>
+  <text x="388" y="143" font-size="11" fill="var(--muted)">AI — 作る（調査・設計・実装・文書・図）</text>
+  <rect x="348" y="144" width="94" height="44" rx="9" fill="var(--bg3)" stroke="var(--border2)"/>
+  <g fill="none" stroke="var(--accent)" stroke-width="1.98" stroke-linejoin="round"><path d="M359.28,157.2 h7.48 l3.96,3.96 v13.64 h-11.440000000000001 Z"/><path d="M361.92,166.44 h6.16"/><path d="M361.92,169.96 h6.16"/></g>
+  <text x="404" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">Skill</text>
+  <rect x="450" y="144" width="94" height="44" rx="9" fill="var(--bg3)" stroke="var(--border2)"/>
+  <g fill="none" stroke="var(--accent)" stroke-width="2.42" stroke-linecap="round"><circle cx="467" cy="161.38" r="3.74"/><path d="M460.18,173.92 a6.82,6.38 0 0 1 13.64,0"/></g>
+  <text x="506" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">Subagent</text>
+  <rect x="552" y="144" width="94" height="44" rx="9" fill="var(--bg3)" stroke="var(--border2)"/>
+  <g fill="none" stroke="var(--accent)" stroke-width="1.98" stroke-linejoin="round"><path d="M569,157.2 l6.82,2.8600000000000003 v5.5 a9.9,9.9 0 0 1 -6.82,9.24 a9.9,9.9 0 0 1 -6.82,-9.24 v-5.5 Z"/></g>
+  <text x="608" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">Rules</text>
+  <rect x="654" y="144" width="94" height="44" rx="9" fill="var(--bg3)" stroke="var(--border2)"/>
+  <g fill="none" stroke="var(--accent)" stroke-width="1.98"><ellipse cx="671" cy="160.5" rx="7.260000000000001" ry="2.8600000000000003"/><path d="M663.74,160.5 v11.0 a7.260000000000001,2.8600000000000003 0 0 0 14.520000000000001,0 v-11.0"/><path d="M663.74,166 a7.260000000000001,2.8600000000000003 0 0 0 14.520000000000001,0"/></g>
+  <text x="710" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">Memory</text>
+  <rect x="756" y="144" width="94" height="44" rx="9" fill="var(--bg3)" stroke="var(--border2)"/>
+  <g fill="none" stroke="var(--accent)" stroke-width="1.98" stroke-linecap="round"><path d="M767.5,158.3 v5.5 a5.5,5.5 0 0 0 11.0,0 v-5.5"/><path d="M770.58,156.76 v3.3"/><path d="M775.42,156.76 v3.3"/><path d="M773,169.3 v5.5"/></g>
+  <text x="812" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">MCP</text>
+  <line x1="450" y1="222" x2="450" y2="254" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arS)"/>
+  <text x="462" y="244" font-size="10.5" fill="var(--muted)">gh コマンドで送る</text>
+  <path d="M20,52 a16,16 0 0,1 2,-31 a22,22 0 0,1 41,-6 a17,17 0 0,1 20,17 a15,15 0 0,1 -3,20 Z" transform="translate(-13.6,245.5) scale(9.0909,3.1250)" fill="color-mix(in srgb,var(--ok) 8%,var(--bg2))" stroke="var(--ok)" stroke-width="2" vector-effect="non-scaling-stroke" filter="url(#shlS)"/>
+  <circle cx="300" cy="318" r="21" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.6"/><g fill="none" stroke="var(--ok)" stroke-width="2.47" stroke-linecap="round"><circle cx="293.49" cy="310.839" r="2.9946"/><circle cx="293.49" cy="326.0724" r="2.9946"/><circle cx="307.5516" cy="310.839" r="2.9946"/><path d="M293.49,313.8336 V323.0778"/><path d="M307.5516,313.8336 v4.1664 a5.859,5.859 0 0 1 -5.859,5.859 h-2.3436"/></g>
+  <text x="334" y="312" font-size="15" font-weight="700" fill="var(--text)">GitHub</text>
+  <text x="334" y="331" font-size="10.5" fill="var(--muted)">クラウド / ソース管理・自動実行</text>
+  <rect x="480" y="300" width="66" height="26" rx="13" fill="color-mix(in srgb,var(--ok) 14%,transparent)" stroke="var(--ok)"/>
+  <text x="513" y="317" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">Issue</text>
+  <rect x="554" y="300" width="66" height="26" rx="13" fill="color-mix(in srgb,var(--ok) 14%,transparent)" stroke="var(--ok)"/>
+  <text x="587" y="317" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">PR</text>
+  <rect x="628" y="300" width="66" height="26" rx="13" fill="color-mix(in srgb,var(--ok) 14%,transparent)" stroke="var(--ok)"/>
+  <text x="661" y="317" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">Actions</text>
+  <text x="480" y="350" font-size="10" fill="var(--muted)">画面操作に依存しない。AI も同じ経路で触れる</text>
+  <line x1="450" y1="404" x2="450" y2="436" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arS)"/>
+  <text x="462" y="426" font-size="10.5" fill="var(--muted)">デプロイ</text>
+  <path d="M20,52 a16,16 0 0,1 2,-31 a22,22 0 0,1 41,-6 a17,17 0 0,1 20,17 a15,15 0 0,1 -3,20 Z" transform="translate(-13.6,427.5) scale(9.0909,3.1250)" fill="color-mix(in srgb,var(--info) 8%,var(--bg2))" stroke="var(--info)" stroke-width="2" vector-effect="non-scaling-stroke" filter="url(#shlS)"/>
+  <text x="450" y="478" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">実行環境（クラウド）</text>
+  <rect x="224" y="492" width="180" height="62" rx="12" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6" filter="url(#shS)"/>
+  <circle cx="256" cy="523" r="17" fill="color-mix(in srgb,var(--info) 16%,transparent)" stroke="var(--info)" stroke-width="1.6"/><g fill="none" stroke="var(--info)" stroke-width="1.79"><rect x="247.7788" y="514.3572" width="16.4424" height="4.426799999999999" rx="1.1594"/><circle cx="250.5192" cy="516.5706" r="0.7378" fill="var(--info)" stroke="none"/><rect x="247.7788" y="520.6812000000001" width="16.4424" height="4.426799999999999" rx="1.1594"/><circle cx="250.5192" cy="522.8946000000001" r="0.7378" fill="var(--info)" stroke="none"/><rect x="247.7788" y="527.0052000000001" width="16.4424" height="4.426799999999999" rx="1.1594"/><circle cx="250.5192" cy="529.2186" r="0.7378" fill="var(--info)" stroke="none"/></g>
+  <text x="282" y="517" font-size="13.5" font-weight="700" fill="var(--text)">AWS</text>
+  <text x="282" y="535" font-size="9.5" fill="var(--muted)">基幹データ・長時間処理</text>
+  <rect x="496" y="492" width="180" height="62" rx="12" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6" filter="url(#shS)"/>
+  <circle cx="528" cy="523" r="17" fill="color-mix(in srgb,var(--info) 16%,transparent)" stroke="var(--info)" stroke-width="1.6"/><g fill="none" stroke="var(--info)" stroke-width="1.90" stroke-linecap="round"><path d="M522.73,515.622 v5.27 a5.27,5.27 0 0 0 10.54,0 v-5.27"/><path d="M525.6812,514.1464 v3.1619999999999995"/><path d="M530.3188,514.1464 v3.1619999999999995"/><path d="M528,526.162 v5.27"/></g>
+  <text x="554" y="517" font-size="13.5" font-weight="700" fill="var(--text)">Vercel</text>
+  <text x="554" y="535" font-size="9.5" fill="var(--muted)">画面・素早い提供</text>
+  <text x="450" y="528" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--muted)">または</text>
+  <text x="450" y="574" text-anchor="middle" font-size="10.5" fill="var(--warn)">選択基準は未決（Q-20）。Vercel を扱う標準は現状 0 件</text>
 </svg>
 
 <!-- /diagram:e-04 -->
@@ -519,6 +547,98 @@ Markdown（原本・Git）
 「キントーン化 = 顧客がある程度自由にアプリケーションを改修できる仕組み」の実装方式。
 
 ### 8.1 参照実装（decision-cockpit の card-review）
+
+<!-- diagram:o-04 -->
+
+<svg viewBox="0 0 958 364" role="img" aria-label="顧客からの改修受付の仕組み。画面のカードから受理、CI の起動、AI の実行、結果の記録まで 5 段で進み、認可や同時実行制限など 8 項目の安全策が入っている。" style="width:100%;height:auto;max-width:958px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <marker id="arAR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
+  <filter id="shR" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
+  <filter id="shlR" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
+  <linearGradient id="gAR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
+  </defs>
+  <text x="24" y="26" font-size="12.5" font-weight="700" fill="var(--text)">画面がその場で AI を動かさない。変更は CI の中で起き、記録が残り、止められる</text>
+  <rect x="24" y="46" width="158" height="108" rx="13" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="2" filter="url(#shR)"/>
+  <circle cx="103.0" cy="79" r="19" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="2.59" stroke-linecap="round"><circle cx="103.0" cy="74.0524" r="4.0052"/><path d="M95.6964,87.4816 a7.303599999999999,6.832399999999999 0 0 1 14.607199999999999,0"/></g>
+  <text x="103.0" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">画面のカード</text>
+  <text x="103.0" y="139" text-anchor="middle" font-size="10" fill="var(--muted)">利用者が押す</text>
+  <circle cx="40" cy="62" r="11" fill="var(--accent2)"/>
+  <text x="40" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text>
+  <line x1="185" y1="100.0" x2="207" y2="100.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#arR)"/>
+  <rect x="212" y="46" width="158" height="108" rx="13" fill="var(--bg2)" stroke="var(--warn)" stroke-width="2" filter="url(#shR)"/>
+  <circle cx="291.0" cy="79" r="19" fill="color-mix(in srgb,var(--warn) 16%,transparent)" stroke="var(--warn)" stroke-width="1.6"/><g fill="none" stroke="var(--warn)" stroke-width="2.12" stroke-linejoin="round"><path d="M291.0,69.576 l7.303599999999999,3.0627999999999997 v5.89 a10.602,10.602 0 0 1 -7.303599999999999,9.895199999999999 a10.602,10.602 0 0 1 -7.303599999999999,-9.895199999999999 v-5.89 Z"/></g>
+  <text x="291.0" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">受理</text>
+  <text x="291.0" y="139" text-anchor="middle" font-size="10" fill="var(--muted)">サーバ側で引き当て</text>
+  <circle cx="228" cy="62" r="11" fill="var(--warn)"/>
+  <text x="228" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text>
+  <line x1="373" y1="100.0" x2="395" y2="100.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#arR)"/>
+  <rect x="400" y="46" width="158" height="108" rx="13" fill="var(--bg2)" stroke="var(--ok)" stroke-width="2" filter="url(#shR)"/>
+  <circle cx="479.0" cy="79" r="19" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.6"/><g fill="none" stroke="var(--ok)" stroke-width="2.24" stroke-linecap="round"><circle cx="473.11" cy="72.521" r="2.7094"/><circle cx="473.11" cy="86.3036" r="2.7094"/><circle cx="485.8324" cy="72.521" r="2.7094"/><path d="M473.11,75.2304 V83.5942"/><path d="M485.8324,75.2304 v3.7696 a5.301,5.301 0 0 1 -5.301,5.301 h-2.1203999999999996"/></g>
+  <text x="479.0" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">CI を起動</text>
+  <text x="479.0" y="139" text-anchor="middle" font-size="10" fill="var(--muted)">workflow_dispatch</text>
+  <circle cx="416" cy="62" r="11" fill="var(--ok)"/>
+  <text x="416" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text>
+  <line x1="561" y1="100.0" x2="583" y2="100.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#arR)"/>
+  <rect x="588" y="46" width="158" height="108" rx="13" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2" filter="url(#shR)"/>
+  <circle cx="667.0" cy="79" r="19" fill="color-mix(in srgb,var(--accent) 16%,transparent)" stroke="var(--accent)" stroke-width="1.6"/><g fill="none" stroke="var(--accent)" stroke-width="2.12" stroke-linecap="round"><rect x="660.1676" y="72.16760000000001" width="13.664799999999998" height="13.664799999999998" rx="2.1203999999999996"/><rect x="664.1728" y="76.1728" width="5.6544" height="5.6544" rx="0.9424"/><path d="M663.466,72.16760000000001 V69.1048"/><path d="M663.466,85.83239999999999 V88.8952"/><path d="M660.1676,75.466 H657.1048"/><path d="M673.8324,75.466 H676.8952"/><path d="M667.0,72.16760000000001 V69.1048"/><path d="M667.0,85.83239999999999 V88.8952"/><path d="M660.1676,79 H657.1048"/><path d="M673.8324,79 H676.8952"/><path d="M670.534,72.16760000000001 V69.1048"/><path d="M670.534,85.83239999999999 V88.8952"/><path d="M660.1676,82.534 H657.1048"/><path d="M673.8324,82.534 H676.8952"/></g>
+  <text x="667.0" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">AI が実行</text>
+  <text x="667.0" y="139" text-anchor="middle" font-size="10" fill="var(--muted)">CI の中で動く</text>
+  <circle cx="604" cy="62" r="11" fill="var(--accent)"/>
+  <text x="604" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text>
+  <line x1="749" y1="100.0" x2="771" y2="100.0" stroke="var(--muted)" stroke-width="2" marker-end="url(#arR)"/>
+  <rect x="776" y="46" width="158" height="108" rx="13" fill="var(--bg2)" stroke="var(--info)" stroke-width="2" filter="url(#shR)"/>
+  <circle cx="855.0" cy="79" r="19" fill="color-mix(in srgb,var(--info) 16%,transparent)" stroke="var(--info)" stroke-width="1.6"/><g fill="none" stroke="var(--info)" stroke-width="2.12"><ellipse cx="855.0" cy="73.11" rx="7.7748" ry="3.0627999999999997"/><path d="M847.2252,73.11 v11.78 a7.7748,3.0627999999999997 0 0 0 15.5496,0 v-11.78"/><path d="M847.2252,79 a7.7748,3.0627999999999997 0 0 0 15.5496,0"/></g>
+  <text x="855.0" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">結果を記録</text>
+  <text x="855.0" y="139" text-anchor="middle" font-size="10" fill="var(--muted)">画面が取りに来る</text>
+  <circle cx="792" cy="62" r="11" fill="var(--info)"/>
+  <text x="792" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5</text>
+  <text x="197.0" y="90.0" text-anchor="middle" font-size="9" fill="var(--muted)">識別子のみ</text>
+  <text x="385.0" y="90.0" text-anchor="middle" font-size="9" fill="var(--muted)">受理シーケンス</text>
+  <text x="573.0" y="90.0" text-anchor="middle" font-size="9" fill="var(--muted)">起動</text>
+  <text x="761.0" y="90.0" text-anchor="middle" font-size="9" fill="var(--muted)">結果を書き戻す</text>
+  <path d="M855.0,154 V180 H103.0 V156" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arR)"/>
+  <text x="479.0" y="174" text-anchor="middle" font-size="9.5" fill="var(--muted)">画面がポーリングして表示（AI の完了を待たない）</text>
+  <rect x="24" y="206" width="910" height="124" rx="13" fill="var(--bg3)" stroke="var(--border2)" stroke-dasharray="6 5"/>
+  <circle cx="52" cy="232" r="15" fill="color-mix(in srgb,var(--warn) 16%,transparent)" stroke="var(--warn)" stroke-width="1.6"/><g fill="none" stroke="var(--warn)" stroke-width="1.67" stroke-linejoin="round"><path d="M52,224.56 l5.766,2.418 v4.65 a8.370000000000001,8.370000000000001 0 0 1 -5.766,7.812 a8.370000000000001,8.370000000000001 0 0 1 -5.766,-7.812 v-4.65 Z"/></g>
+  <text x="74" y="237" font-size="12.5" font-weight="700" fill="var(--text)">実装されている安全のための作り（8 項目）</text>
+  <rect x="42" y="254" width="208" height="30" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <circle cx="57" cy="269" r="4.5" fill="var(--warn)"/>
+  <text x="70" y="267" font-size="10.5" font-weight="700" fill="var(--text)">認可</text>
+  <text x="70" y="279" font-size="9.5" fill="var(--muted)">管理者だけ</text>
+  <rect x="264" y="254" width="208" height="30" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <circle cx="279" cy="269" r="4.5" fill="var(--warn)"/>
+  <text x="292" y="267" font-size="10.5" font-weight="700" fill="var(--text)">入力検証</text>
+  <text x="292" y="279" font-size="9.5" fill="var(--muted)">文字数の上限</text>
+  <rect x="486" y="254" width="208" height="30" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <circle cx="501" cy="269" r="4.5" fill="var(--warn)"/>
+  <text x="514" y="267" font-size="10.5" font-weight="700" fill="var(--text)">同時 1 件</text>
+  <text x="514" y="279" font-size="9.5" fill="var(--muted)">重ねて走らせない</text>
+  <rect x="708" y="254" width="208" height="30" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <circle cx="723" cy="269" r="4.5" fill="var(--warn)"/>
+  <text x="736" y="267" font-size="10.5" font-weight="700" fill="var(--text)">日次上限</text>
+  <text x="736" y="279" font-size="9.5" fill="var(--muted)">回数を制限</text>
+  <rect x="42" y="290" width="208" height="30" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <circle cx="57" cy="305" r="4.5" fill="var(--warn)"/>
+  <text x="70" y="303" font-size="10.5" font-weight="700" fill="var(--text)">滞留回収</text>
+  <text x="70" y="315" font-size="9.5" fill="var(--muted)">時間切れは異常にする</text>
+  <rect x="264" y="290" width="208" height="30" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <circle cx="279" cy="305" r="4.5" fill="var(--warn)"/>
+  <text x="292" y="303" font-size="10.5" font-weight="700" fill="var(--text)">状態遷移</text>
+  <text x="292" y="315" font-size="9.5" fill="var(--muted)">現在値を条件に含める</text>
+  <rect x="486" y="290" width="208" height="30" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <circle cx="501" cy="305" r="4.5" fill="var(--warn)"/>
+  <text x="514" y="303" font-size="10.5" font-weight="700" fill="var(--text)">秘密衛生</text>
+  <text x="514" y="315" font-size="9.5" fill="var(--muted)">鍵と外部エラーを出さない</text>
+  <rect x="708" y="290" width="208" height="30" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <circle cx="723" cy="305" r="4.5" fill="var(--warn)"/>
+  <text x="736" y="303" font-size="10.5" font-weight="700" fill="var(--text)">指示の混入対策</text>
+  <text x="736" y="315" font-size="9.5" fill="var(--muted)">本文はデータとして扱う</text>
+  <text x="24" y="352" font-size="10" fill="var(--warn)">※ コードを読んだだけで動作確認はしていない。管理者限定・同時 1 件が前提で、マルチテナントでは条件が変わる</text>
+</svg>
+
+<!-- /diagram:o-04 -->
+
 
 ```
   画面のカード

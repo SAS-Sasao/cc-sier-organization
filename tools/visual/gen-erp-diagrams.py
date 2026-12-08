@@ -20,6 +20,123 @@ AC, AC2 = "var(--accent)", "var(--accent2)"
 OK, NG, WARN = "var(--ok)", "var(--ng)", "var(--warn)"
 
 
+# ════════════════════════════════════════════════════════════
+# 共通部品: 影・グラデーション・アイコン
+#   外部アセットを読まない方針なので、アイコンはすべてパスで描く。
+#   色は引数で渡し、CSS 変数をそのまま入れられるようにする。
+# ════════════════════════════════════════════════════════════
+def defs(uid: str) -> str:
+    return "\n  ".join([
+        "<defs>",
+        f'<marker id="ar{uid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
+        f'markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{M}"/></marker>',
+        f'<marker id="arA{uid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
+        f'markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{AC}"/></marker>',
+        f'<filter id="sh{uid}" x="-25%" y="-25%" width="150%" height="160%">'
+        f'<feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>',
+        f'<filter id="shl{uid}" x="-25%" y="-25%" width="150%" height="160%">'
+        f'<feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>',
+        f'<linearGradient id="gA{uid}" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0" stop-color="{BG4}"/><stop offset="1" stop-color="{BG3}"/></linearGradient>',
+        "</defs>",
+    ])
+
+
+CLOUD_D = "M20,52 a16,16 0 0,1 2,-31 a22,22 0 0,1 41,-6 a17,17 0 0,1 20,17 a15,15 0 0,1 -3,20 Z"
+
+
+def cloud(x, y, w, h, stroke, fill, uid="", dash=None):
+    """雲の形。クラウド側であることを形で示す（箱だと手元と区別がつかない）。"""
+    sx, sy = w / 66.0, h / 48.0
+    d = f' stroke-dasharray="{dash}"' if dash else ""
+    f = f' filter="url(#shl{uid})"' if uid else ""
+    return (f'<path d="{CLOUD_D}" transform="translate({x-18*sx:.1f},{y-4*sy:.1f}) '
+            f'scale({sx:.4f},{sy:.4f})" fill="{fill}" stroke="{stroke}" stroke-width="2" '
+            f'vector-effect="non-scaling-stroke"{d}{f}/>')
+
+
+def ic_person(cx, cy, r, col):
+    return (f'<g fill="none" stroke="{col}" stroke-width="{r*0.22:.2f}" stroke-linecap="round">'
+            f'<circle cx="{cx}" cy="{cy-r*0.42}" r="{r*0.34}"/>'
+            f'<path d="M{cx-r*0.62},{cy+r*0.72} a{r*0.62},{r*0.58} 0 0 1 {r*1.24},0"/></g>')
+
+
+def ic_laptop(cx, cy, r, col):
+    return (f'<g fill="none" stroke="{col}" stroke-width="{r*0.19:.2f}" stroke-linejoin="round">'
+            f'<rect x="{cx-r*0.66}" y="{cy-r*0.66}" width="{r*1.32}" height="{r*0.92}" rx="{r*0.14}"/>'
+            f'<path d="M{cx-r*0.92},{cy+r*0.52} H{cx+r*0.92} l{-r*0.16},{r*0.26} H{cx-r*0.76} Z"/></g>')
+
+
+def ic_git(cx, cy, r, col):
+    return (f'<g fill="none" stroke="{col}" stroke-width="{r*0.19:.2f}" stroke-linecap="round">'
+            f'<circle cx="{cx-r*0.5}" cy="{cy-r*0.55}" r="{r*0.23}"/>'
+            f'<circle cx="{cx-r*0.5}" cy="{cy+r*0.62}" r="{r*0.23}"/>'
+            f'<circle cx="{cx+r*0.58}" cy="{cy-r*0.55}" r="{r*0.23}"/>'
+            f'<path d="M{cx-r*0.5},{cy-r*0.32} V{cy+r*0.39}"/>'
+            f'<path d="M{cx+r*0.58},{cy-r*0.32} v{r*0.32} a{r*0.45},{r*0.45} 0 0 1 -{r*0.45},{r*0.45} '
+            f'h-{r*0.18}"/></g>')
+
+
+def ic_server(cx, cy, r, col):
+    o = [f'<g fill="none" stroke="{col}" stroke-width="{r*0.17:.2f}">']
+    for dy in (-r*0.62, -r*0.02, r*0.58):
+        o.append(f'<rect x="{cx-r*0.78}" y="{cy+dy-r*0.2}" width="{r*1.56}" height="{r*0.42}" rx="{r*0.11}"/>')
+        o.append(f'<circle cx="{cx-r*0.52}" cy="{cy+dy+r*0.01}" r="{r*0.07}" fill="{col}" stroke="none"/>')
+    return "".join(o) + "</g>"
+
+
+def ic_chip(cx, cy, r, col):
+    o = [f'<g fill="none" stroke="{col}" stroke-width="{r*0.18:.2f}" stroke-linecap="round">',
+         f'<rect x="{cx-r*0.58}" y="{cy-r*0.58}" width="{r*1.16}" height="{r*1.16}" rx="{r*0.18}"/>',
+         f'<rect x="{cx-r*0.24}" y="{cy-r*0.24}" width="{r*0.48}" height="{r*0.48}" rx="{r*0.08}"/>']
+    for d in (-r*0.3, 0, r*0.3):
+        o.append(f'<path d="M{cx+d},{cy-r*0.58} V{cy-r*0.84}"/><path d="M{cx+d},{cy+r*0.58} V{cy+r*0.84}"/>')
+        o.append(f'<path d="M{cx-r*0.58},{cy+d} H{cx-r*0.84}"/><path d="M{cx+r*0.58},{cy+d} H{cx+r*0.84}"/>')
+    return "".join(o) + "</g>"
+
+
+def ic_doc(cx, cy, r, col):
+    return (f'<g fill="none" stroke="{col}" stroke-width="{r*0.18:.2f}" stroke-linejoin="round">'
+            f'<path d="M{cx-r*0.52},{cy-r*0.8} h{r*0.68} l{r*0.36},{r*0.36} v{r*1.24} h-{r*1.04} Z"/>'
+            f'<path d="M{cx-r*0.28},{cy+r*0.04} h{r*0.56}"/>'
+            f'<path d="M{cx-r*0.28},{cy+r*0.36} h{r*0.56}"/></g>')
+
+
+def ic_brain(cx, cy, r, col):
+    return (f'<g fill="none" stroke="{col}" stroke-width="{r*0.18:.2f}" stroke-linecap="round">'
+            f'<circle cx="{cx}" cy="{cy}" r="{r*0.62}"/>'
+            f'<path d="M{cx-r*0.62},{cy} h{r*1.24}"/><path d="M{cx},{cy-r*0.62} v{r*1.24}"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{r*0.18}" fill="{col}" stroke="none"/></g>')
+
+
+def ic_plug(cx, cy, r, col):
+    return (f'<g fill="none" stroke="{col}" stroke-width="{r*0.18:.2f}" stroke-linecap="round">'
+            f'<path d="M{cx-r*0.5},{cy-r*0.7} v{r*0.5} a{r*0.5},{r*0.5} 0 0 0 {r*1.0},0 v-{r*0.5}"/>'
+            f'<path d="M{cx-r*0.22},{cy-r*0.84} v{r*0.3}"/><path d="M{cx+r*0.22},{cy-r*0.84} v{r*0.3}"/>'
+            f'<path d="M{cx},{cy+r*0.3} v{r*0.5}"/></g>')
+
+
+def ic_shield(cx, cy, r, col):
+    return (f'<g fill="none" stroke="{col}" stroke-width="{r*0.18:.2f}" stroke-linejoin="round">'
+            f'<path d="M{cx},{cy-r*0.8} l{r*0.62},{r*0.26} v{r*0.5} '
+            f'a{r*0.9},{r*0.9} 0 0 1 -{r*0.62},{r*0.84} '
+            f'a{r*0.9},{r*0.9} 0 0 1 -{r*0.62},-{r*0.84} v-{r*0.5} Z"/></g>')
+
+
+def ic_db(cx, cy, r, col):
+    return (f'<g fill="none" stroke="{col}" stroke-width="{r*0.18:.2f}">'
+            f'<ellipse cx="{cx}" cy="{cy-r*0.5}" rx="{r*0.66}" ry="{r*0.26}"/>'
+            f'<path d="M{cx-r*0.66},{cy-r*0.5} v{r*1.0} a{r*0.66},{r*0.26} 0 0 0 {r*1.32},0 v-{r*1.0}"/>'
+            f'<path d="M{cx-r*0.66},{cy} a{r*0.66},{r*0.26} 0 0 0 {r*1.32},0"/></g>')
+
+
+def iconbadge(cx, cy, r, col, fn):
+    """円の台座にアイコンを乗せる。パワポの SmartArt に寄せた見せ方。"""
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="color-mix(in srgb,{col} 16%,transparent)" '
+            f'stroke="{col}" stroke-width="1.6"/>' + fn(cx, cy, r * 0.62, col))
+
+
+
 def docpath(x, y, w, h):
     """書類の形（下辺が波打つ長方形）。パワポの資料アイコンに寄せた。"""
     r = 8
@@ -32,7 +149,8 @@ def docbox(x, y, w, h, title, lines, *, current=False, accent=AC, tone=BG2):
     """書類の箱。current=True で現在地として強調する。"""
     stroke, sw = (accent, 3) if current else (BD, 1.4)
     fill = f"color-mix(in srgb,{accent} 12%,{tone})" if current else tone
-    o = [f'<path d="{docpath(x,y,w,h)}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>']
+    o = [f'<path d="{docpath(x,y,w,h)}" fill="{fill}" stroke="{stroke}" '
+         f'stroke-width="{sw}" filter="url(#shD)"/>']
     o.append(f'<path d="M{x+1},{y+26} H{x+w-1}" stroke="{accent if current else BD}" '
              f'stroke-width="{2 if current else 1}" opacity="{1 if current else .55}"/>')
     o.append(f'<text x="{x+w/2}" y="{y+18}" text-anchor="middle" font-size="12.5" '
@@ -174,63 +292,188 @@ def positioning(current: str) -> str:
             f'style="width:100%;height:auto;max-width:944px;display:block;margin:4px auto;'
             f'font-family:system-ui,sans-serif">\n'
             f'  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
-            f'markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{M}"/></marker></defs>\n'
+            f'markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{M}"/></marker>'
+            f'<filter id="shD" x="-25%" y="-25%" width="150%" height="160%">'
+            f'<feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter></defs>\n'
             f'  {body}\n</svg>')
 
 
 # ════════════════════════════════════════════════════════════
-# E-04 前提とする構成
+# E-04 前提とする構成（人 / システム / クラウド）
+#   箱を縦に並べるだけだと「どこで動くか」が伝わらないので、
+#   手元は角丸パネル、クラウドは雲の形で描き分ける。
 # ════════════════════════════════════════════════════════════
 def stack() -> str:
-    g = []
+    U = "S"
+    W = 900
+    g = [defs(U)]
 
-    def band(x, y, w, h, label, sub, col):
-        g.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{BG2}" '
-                 f'stroke="{col}" stroke-width="2"/>')
-        g.append(f'<text x="{x+18}" y="{y+26}" font-size="14.5" font-weight="700" fill="{T}">{label}</text>')
-        g.append(f'<text x="{x+18}" y="{y+46}" font-size="11" fill="{M}">{sub}</text>')
+    def card(x, y, w, h, title, sub, col, icon, *, big=False):
+        o = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="13" fill="{BG2}" '
+             f'stroke="{col}" stroke-width="2" filter="url(#sh{U})"/>',
+             iconbadge(x + 34, y + h / 2 if not big else y + 38, 19, col, icon)]
+        tx = x + 64
+        o.append(f'<text x="{tx}" y="{(y+h/2-4) if not big else (y+33)}" font-size="14.5" '
+                 f'font-weight="700" fill="{T}">{title}</text>')
+        o.append(f'<text x="{tx}" y="{(y+h/2+16) if not big else (y+53)}" font-size="11" '
+                 f'fill="{M}">{sub}</text>')
+        return "\n  ".join(o)
 
-    def chip(x, y, w, label, sub):
-        g.append(f'<rect x="{x}" y="{y}" width="{w}" height="52" rx="9" fill="{BG3}" stroke="{BD}"/>')
-        g.append(f'<text x="{x+w/2}" y="{y+22}" text-anchor="middle" font-size="12" '
-                 f'font-weight="700" fill="{T}">{label}</text>')
-        g.append(f'<text x="{x+w/2}" y="{y+40}" text-anchor="middle" font-size="10" fill="{M}">{sub}</text>')
+    # ── ゾーン 1: 手元 ──
+    g.append(f'<rect x="20" y="26" width="{W-40}" height="196" rx="18" fill="url(#gA{U})" '
+             f'stroke="{BD}" stroke-width="1.6" stroke-dasharray="7 5"/>')
+    g.append(iconbadge(52, 52, 16, AC2, ic_laptop))
+    g.append(f'<text x="76" y="51" font-size="12.5" font-weight="700" fill="{T}">手元（ローカル端末）</text>')
+    g.append(f'<text x="76" y="67" font-size="10.5" fill="{M}">オーナーの PC。ここで対話し、ここで AI が動く</text>')
 
-    band(40, 20, 800, 58, "人", "決める・確かめる（範囲 / 優先順位 / 受入判定）", AC2)
-    g.append(arrow(440, 78, 440, 104))
+    g.append(card(44, 90, 230, 112, "オーナー", "人 — 決める・確かめる", AC2, ic_person, big=True))
+    g.append(f'<text x="68" y="174" font-size="10.5" fill="{M}">範囲 / 優先順位 / 受入判定</text>')
+    g.append(f'<line x1="282" y1="146" x2="316" y2="146" stroke="{AC}" stroke-width="2.2" '
+             f'marker-end="url(#arA{U})"/>')
+    g.append(f'<text x="299" y="136" text-anchor="middle" font-size="9.5" fill="{M}">依頼</text>')
 
-    g.append(f'<rect x="40" y="108" width="800" height="160" rx="14" fill="{BG3}" '
-             f'stroke="{AC}" stroke-width="2"/>')
-    g.append(f'<text x="58" y="134" font-size="14.5" font-weight="700" fill="{T}">Claude Code</text>')
-    g.append(f'<text x="58" y="153" font-size="11" fill="{M}">作る（調査・設計案・実装・文書・図）</text>')
-    for i, (lab, sub) in enumerate([("Skill", "工程の手順"), ("Subagent", "役割"),
-                                    ("Rules / CLAUDE.md", "制約"), ("Memory", "持ち越す事実"),
-                                    ("MCP", "外部接続")]):
-        chip(60 + i * 156, 176, 144, lab, sub)
-    g.append(arrow(440, 268, 440, 294))
+    g.append(card(324, 90, 532, 112, "Claude Code", "AI — 作る（調査・設計・実装・文書・図）",
+                  AC, ic_brain, big=True))
+    for i, (lab, fn) in enumerate([("Skill", ic_doc), ("Subagent", ic_person),
+                                   ("Rules", ic_shield), ("Memory", ic_db), ("MCP", ic_plug)]):
+        cx = 348 + i * 102
+        g.append(f'<rect x="{cx}" y="{144}" width="94" height="44" rx="9" fill="{BG3}" stroke="{BD}"/>')
+        g.append(fn(cx + 17, 166, 11, AC))
+        g.append(f'<text x="{cx+56}" y="{170}" text-anchor="middle" font-size="10.5" '
+                 f'font-weight="700" fill="{T}">{lab}</text>')
 
-    band(40, 298, 800, 58, "GitHub", "回す（gh コマンドで操作 — Issue / PR / Actions）", OK)
-    g.append(arrow(440, 356, 440, 382))
+    g.append(f'<line x1="450" y1="222" x2="450" y2="254" stroke="{M}" stroke-width="1.8" '
+             f'marker-end="url(#ar{U})"/>')
+    g.append(f'<text x="462" y="244" font-size="10.5" fill="{M}">gh コマンドで送る</text>')
 
-    g.append(f'<rect x="200" y="386" width="220" height="58" rx="12" fill="{BG2}" stroke="{BD}" stroke-width="1.6"/>')
-    g.append(f'<text x="310" y="412" text-anchor="middle" font-size="14" font-weight="700" fill="{T}">AWS</text>')
-    g.append(f'<text x="310" y="431" text-anchor="middle" font-size="10.5" fill="{M}">基幹データ・長時間処理</text>')
-    g.append(f'<text x="440" y="419" text-anchor="middle" font-size="12" font-weight="700" fill="{M}">または</text>')
-    g.append(f'<rect x="460" y="386" width="220" height="58" rx="12" fill="{BG2}" stroke="{BD}" stroke-width="1.6"/>')
-    g.append(f'<text x="570" y="412" text-anchor="middle" font-size="14" font-weight="700" fill="{T}">Vercel</text>')
-    g.append(f'<text x="570" y="431" text-anchor="middle" font-size="10.5" fill="{M}">画面・素早い提供</text>')
-    g.append(f'<text x="440" y="466" text-anchor="middle" font-size="10.5" fill="{WARN}">'
+    # ── ゾーン 2: クラウド（ソース管理）──
+    g.append(cloud(150, 258, 600, 150, OK, f"color-mix(in srgb,{OK} 8%,{BG2})", U))
+    g.append(iconbadge(300, 318, 21, OK, ic_git))
+    g.append(f'<text x="334" y="312" font-size="15" font-weight="700" fill="{T}">GitHub</text>')
+    g.append(f'<text x="334" y="331" font-size="10.5" fill="{M}">クラウド / ソース管理・自動実行</text>')
+    for i, lab in enumerate(["Issue", "PR", "Actions"]):
+        cx = 480 + i * 74
+        g.append(f'<rect x="{cx}" y="{300}" width="66" height="26" rx="13" '
+                 f'fill="color-mix(in srgb,{OK} 14%,transparent)" stroke="{OK}"/>')
+        g.append(f'<text x="{cx+33}" y="{317}" text-anchor="middle" font-size="10.5" '
+                 f'font-weight="700" fill="{OK}">{lab}</text>')
+    g.append(f'<text x="480" y="350" font-size="10" fill="{M}">画面操作に依存しない。AI も同じ経路で触れる</text>')
+
+    g.append(f'<line x1="450" y1="404" x2="450" y2="436" stroke="{M}" stroke-width="1.8" '
+             f'marker-end="url(#ar{U})"/>')
+    g.append(f'<text x="462" y="426" font-size="10.5" fill="{M}">デプロイ</text>')
+
+    # ── ゾーン 3: クラウド（実行環境）──
+    INFO = "var(--info)"
+    g.append(cloud(150, 440, 600, 150, INFO, f"color-mix(in srgb,{INFO} 8%,{BG2})", U))
+    g.append(f'<text x="450" y="478" text-anchor="middle" font-size="12.5" font-weight="700" '
+             f'fill="{T}">実行環境（クラウド）</text>')
+    # 箱は 180px 取り、中央の「または」とは 50px 空ける（以前は本文と重なっていた）
+    for bx, name, note, icn in ((224, "AWS", "基幹データ・長時間処理", ic_server),
+                                (496, "Vercel", "画面・素早い提供", ic_plug)):
+        g.append(f'<rect x="{bx}" y="492" width="180" height="62" rx="12" fill="{BG2}" '
+                 f'stroke="{BD}" stroke-width="1.6" filter="url(#sh{U})"/>')
+        g.append(iconbadge(bx + 32, 523, 17, INFO, icn))
+        g.append(f'<text x="{bx+58}" y="517" font-size="13.5" font-weight="700" fill="{T}">{name}</text>')
+        g.append(f'<text x="{bx+58}" y="535" font-size="9.5" fill="{M}">{note}</text>')
+    g.append(f'<text x="450" y="528" text-anchor="middle" font-size="11.5" font-weight="700" '
+             f'fill="{M}">または</text>')
+    g.append(f'<text x="450" y="574" text-anchor="middle" font-size="10.5" fill="{WARN}">'
              f'選択基準は未決（Q-20）。Vercel を扱う標準は現状 0 件</text>')
 
     body = "\n  ".join(g)
-    return (f'<svg viewBox="0 0 880 484" role="img" aria-label="前提とする構成。'
-            f'人が決め、Claude Code が Skill・Subagent・Rules・Memory・MCP を使って作り、'
-            f'GitHub で回し、AWS または Vercel に載せる。" '
-            f'style="width:100%;height:auto;max-width:880px;display:block;margin:4px auto;'
-            f'font-family:system-ui,sans-serif">\n'
-            f'  <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
-            f'markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{M}"/></marker></defs>\n'
-            f'  {body}\n</svg>'.replace('url(#ah)', 'url(#ah2)'))
+    return (f'<svg viewBox="0 0 {W} 610" role="img" aria-label="前提とする構成。'
+            f'手元のローカル端末でオーナーが決め Claude Code が作り、'
+            f'クラウドの GitHub で回し、AWS または Vercel の実行環境に載せる。" '
+            f'style="width:100%;height:auto;max-width:{W}px;display:block;margin:4px auto;'
+            f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
+# O-04 顧客からの改修受付（decision-cockpit の card-review）
+#   要点は「画面がその場で AI を動かさない」こと。
+#   経路を 5 段に割り、安全のための作りを下段にまとめる。
+# ════════════════════════════════════════════════════════════
+STEPS = [
+    ("画面のカード", "利用者が押す", "AC2", "ic_person"),
+    ("受理", "サーバ側で引き当て", "WARN", "ic_shield"),
+    ("CI を起動", "workflow_dispatch", "OK", "ic_git"),
+    ("AI が実行", "CI の中で動く", "AC", "ic_chip"),
+    ("結果を記録", "画面が取りに来る", "INFO", "ic_db"),
+]
+GUARDS = [
+    ("認可", "管理者だけ"), ("入力検証", "文字数の上限"),
+    ("同時 1 件", "重ねて走らせない"), ("日次上限", "回数を制限"),
+    ("滞留回収", "時間切れは異常にする"), ("状態遷移", "現在値を条件に含める"),
+    ("秘密衛生", "鍵と外部エラーを出さない"), ("指示の混入対策", "本文はデータとして扱う"),
+]
+
+
+def card_review() -> str:
+    U = "R"
+    ICONS = {"ic_person": ic_person, "ic_shield": ic_shield, "ic_git": ic_git,
+             "ic_chip": ic_chip, "ic_db": ic_db}
+    COL = {"AC": AC, "AC2": AC2, "OK": OK, "WARN": WARN, "INFO": "var(--info)"}
+    CW, GAP, X0, Y0, CH = 158, 30, 24, 46, 108
+    W = X0 * 2 + 5 * CW + 4 * GAP
+    g = [defs(U)]
+
+    g.append(f'<text x="{X0}" y="26" font-size="12.5" font-weight="700" fill="{T}">'
+             f'画面がその場で AI を動かさない。変更は CI の中で起き、記録が残り、止められる</text>')
+
+    for i, (title, sub, ck, icn) in enumerate(STEPS):
+        x, col = X0 + i * (CW + GAP), COL[ck]
+        g.append(f'<rect x="{x}" y="{Y0}" width="{CW}" height="{CH}" rx="13" fill="{BG2}" '
+                 f'stroke="{col}" stroke-width="2" filter="url(#sh{U})"/>')
+        g.append(iconbadge(x + CW / 2, Y0 + 33, 19, col, ICONS[icn]))
+        g.append(f'<text x="{x+CW/2}" y="{Y0+74}" text-anchor="middle" font-size="13" '
+                 f'font-weight="700" fill="{T}">{title}</text>')
+        g.append(f'<text x="{x+CW/2}" y="{Y0+93}" text-anchor="middle" font-size="10" fill="{M}">{sub}</text>')
+        g.append(f'<circle cx="{x+16}" cy="{Y0+16}" r="11" fill="{col}"/>')
+        g.append(f'<text x="{x+16}" y="{Y0+20}" text-anchor="middle" font-size="11" '
+                 f'font-weight="700" fill="#fff">{i+1}</text>')
+        if i < 4:
+            ax = x + CW + 3
+            g.append(f'<line x1="{ax}" y1="{Y0+CH/2}" x2="{ax+GAP-8}" y2="{Y0+CH/2}" '
+                     f'stroke="{M}" stroke-width="2" marker-end="url(#ar{U})"/>')
+    labels = ["識別子のみ", "受理シーケンス", "起動", "結果を書き戻す"]
+    for i, lab in enumerate(labels):
+        g.append(f'<text x="{X0+(i+1)*(CW+GAP)-GAP/2}" y="{Y0+CH/2-10}" text-anchor="middle" '
+                 f'font-size="9" fill="{M}">{lab}</text>')
+
+    # 戻りの線（画面がポーリングする）
+    by = Y0 + CH + 26
+    g.append(f'<path d="M{X0+4*(CW+GAP)+CW/2},{Y0+CH} V{by} H{X0+CW/2} V{Y0+CH+2}" fill="none" '
+             f'stroke="{M}" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar{U})"/>')
+    g.append(f'<text x="{(X0+CW/2+X0+4*(CW+GAP)+CW/2)/2}" y="{by-6}" text-anchor="middle" '
+             f'font-size="9.5" fill="{M}">画面がポーリングして表示（AI の完了を待たない）</text>')
+
+    # 安全のための作り
+    gy = by + 26
+    g.append(f'<rect x="{X0}" y="{gy}" width="{W-X0*2}" height="124" rx="13" fill="{BG3}" '
+             f'stroke="{BD}" stroke-dasharray="6 5"/>')
+    g.append(iconbadge(X0 + 28, gy + 26, 15, WARN, ic_shield))
+    g.append(f'<text x="{X0+50}" y="{gy+31}" font-size="12.5" font-weight="700" fill="{T}">'
+             f'実装されている安全のための作り（8 項目）</text>')
+    for i, (name, note) in enumerate(GUARDS):
+        c, r = i % 4, i // 4
+        x, y = X0 + 18 + c * 222, gy + 48 + r * 36
+        g.append(f'<rect x="{x}" y="{y}" width="208" height="30" rx="8" fill="{BG2}" stroke="{BD}"/>')
+        g.append(f'<circle cx="{x+15}" cy="{y+15}" r="4.5" fill="{WARN}"/>')
+        g.append(f'<text x="{x+28}" y="{y+13}" font-size="10.5" font-weight="700" fill="{T}">{name}</text>')
+        g.append(f'<text x="{x+28}" y="{y+25}" font-size="9.5" fill="{M}">{note}</text>')
+
+    H = gy + 124 + 34
+    g.append(f'<text x="{X0}" y="{H-12}" font-size="10" fill="{WARN}">'
+             f'※ コードを読んだだけで動作確認はしていない。管理者限定・同時 1 件が前提で、'
+             f'マルチテナントでは条件が変わる</text>')
+
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="顧客からの改修受付の仕組み。'
+            f'画面のカードから受理、CI の起動、AI の実行、結果の記録まで 5 段で進み、'
+            f'認可や同時実行制限など 8 項目の安全策が入っている。" '
+            f'style="width:100%;height:auto;max-width:{W}px;display:block;margin:4px auto;'
+            f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
 
 
 # ════════════════════════════════════════════════════════════
@@ -305,11 +548,13 @@ def standard_units() -> str:
 #   docs/diagrams/ の AWS 構成図に合わせ、凡例とレイヤー（レーン）で構成する。
 # ════════════════════════════════════════════════════════════
 PHASES = ["決める", "作る", "検証する", "公開する", "動かす"]
+# レーン名はアイコン分だけ幅が狭い。長い名前を入れると枠を越えてセルに重なる
+# （実測 2026-12-08:「Claude Code（AI）」がはみ出した）。担い手の別は place 側に書く。
 LANES = [
-    ("オーナー（人）",   "手元の端末",            "AC2"),
-    ("Claude Code（AI）", "手元の端末で実行",      "AC"),
-    ("GitHub",           "クラウド / gh で操作",  "OK"),
-    ("実行環境",         "AWS または Vercel",     "INFO"),
+    ("オーナー",    "人 / 手元の端末",   "AC2"),
+    ("Claude Code", "AI / 手元で実行",   "AC"),
+    ("GitHub",      "クラウド / gh",     "OK"),
+    ("実行環境",    "AWS または Vercel",     "INFO"),
 ]
 # (レーン, 工程, 見出し, ツール)
 CELLS = [
@@ -327,17 +572,21 @@ CELLS = [
     (3, 4, "稼働・監視",              "未標準"),
 ]
 COLOR = {"AC": AC, "AC2": AC2, "OK": OK, "INFO": "var(--info)"}
+LANE_ICON = [ic_person, ic_brain, ic_git, ic_server]
 
 
 def dev_overview() -> str:
-    LX, LW, CW, GAP = 16, 150, 160, 14
+    LX, LW, CW, GAP = 16, 166, 160, 14
     x0 = LX + LW + 16
     def colx(i): return x0 + i * (CW + GAP)
     HY, LH, LGAP = 34, 94, 12
     def lany(i): return HY + 44 + i * (LH + LGAP)
     W = colx(4) + CW + 16
     H = lany(3) + LH + 80
-    g = []
+    g = [f'<defs><filter id="shL" x="-25%" y="-25%" width="150%" height="160%">'
+         f'<feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter>'
+         f'<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
+         f'orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{M}"/></marker></defs>']
 
     # 工程（横軸）
     g.append(f'<rect x="{x0}" y="{HY}" width="{colx(4)+CW-x0}" height="34" rx="8" fill="{BG4}" stroke="{BD}"/>')
@@ -356,17 +605,20 @@ def dev_overview() -> str:
         y, col = lany(i), COLOR[ck]
         g.append(f'<rect x="{LX}" y="{y}" width="{colx(4)+CW-LX}" height="{LH}" rx="10" '
                  f'fill="{BG3}" stroke="{BD}" opacity=".55"/>')
-        g.append(f'<rect x="{LX}" y="{y}" width="{LW}" height="{LH}" rx="10" fill="{BG4}" stroke="{col}" stroke-width="2"/>')
+        g.append(f'<rect x="{LX}" y="{y}" width="{LW}" height="{LH}" rx="10" fill="{BG4}" '
+                 f'stroke="{col}" stroke-width="2" filter="url(#shL)"/>')
         g.append(f'<rect x="{LX}" y="{y}" width="6" height="{LH}" rx="3" fill="{col}"/>')
-        g.append(f'<text x="{LX+18}" y="{y+36}" font-size="13.5" font-weight="700" fill="{T}">{name}</text>')
-        g.append(f'<text x="{LX+18}" y="{y+58}" font-size="10.5" fill="{M}">{place}</text>')
+        # 担い手をアイコンで示す。文字だけだと人・AI・クラウドの区別が付きにくい
+        g.append(iconbadge(LX + 32, y + 36, 16, col, LANE_ICON[i]))
+        g.append(f'<text x="{LX+56}" y="{y+33}" font-size="13" font-weight="700" fill="{T}">{name}</text>')
+        g.append(f'<text x="{LX+56}" y="{y+50}" font-size="9" fill="{M}">{place}</text>')
         # 「どこで」は各レーンに繰り返さない。縦軸ヘッダに 1 つだけ置く
 
     # セル
     for li, pi, head, tool in CELLS:
         x, y, col = colx(pi), lany(li) + 14, COLOR[LANES[li][2]]
         g.append(f'<rect x="{x}" y="{y}" width="{CW}" height="{LH-28}" rx="9" fill="{BG2}" '
-                 f'stroke="{col}" stroke-width="1.6"/>')
+                 f'stroke="{col}" stroke-width="1.6" filter="url(#shL)"/>')
         # 1 行に収まるなら折らない。収まらないときだけ「・」の境目で**半分に近い位置**で割る。
         # 閾値を越えた時点で切る方式だと、末尾 1 語だけが 2 行目に落ちて不格好になる
         # （実測 2026-12-08:「調査・設計・実装・文書」/「図」）。
@@ -414,8 +666,6 @@ def dev_overview() -> str:
             f'各セルに使うツールを示している。" '
             f'style="width:100%;height:auto;max-width:{W}px;display:block;margin:4px auto;'
             f'font-family:system-ui,sans-serif">\n'
-            f'  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
-            f'markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{M}"/></marker></defs>\n'
             f'  {body}\n</svg>')
 
 
@@ -444,6 +694,7 @@ if __name__ == "__main__":
             ("o-01", positioning("system-implementation-design")),
             ("e-04", stack()),
             ("o-05", standard_units()),
+            ("o-04", card_review()),
         ],
         "requirements-deliverables": [("o-01", positioning("requirements-deliverables"))],
         "open-questions": [("o-01", positioning("open-questions"))],
