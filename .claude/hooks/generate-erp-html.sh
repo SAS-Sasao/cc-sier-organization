@@ -130,8 +130,10 @@ def md_to_html(body, slugs):
     # Markdown のインライン処理に通すと esc() でタグが文字列になり、図が出ない
     # （実測 2026-12-07: <svg> が &lt;svg となり図が壊れた）。
     in_raw, raw_buf, raw_end = False, [], None
+    # '<!--' は図の再生成マーカーに使う。素通ししないと本文に文字列として出る。
     RAW_OPEN = {'<svg': '</svg>', '<figure': '</figure>',
-                '<style': '</style>', '<script': '</script>'}
+                '<style': '</style>', '<script': '</script>',
+                '<!--': '-->'}
 
     def flush():
         nonlocal buf, mode
