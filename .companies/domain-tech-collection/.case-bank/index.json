@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-07T14:26:21",
-  "case_count": 361,
+  "updated_at": "2026-12-08T10:48:27",
+  "case_count": 362,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -11221,6 +11221,34 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-07T14:40:00"
+      }
+    },
+    {
+      "id": "20261208-104725-erp-diagrams",
+      "state": {
+        "request_keywords": [
+          "成果物の立ち位置をドキュメント用の箱で表現",
+          "パワポ参考",
+          "開いたページでどれに該当するか明確に",
+          "縦軸横軸を分かりやすく",
+          "インプリメント設計の前提とする構成",
+          "標準化の単位も図に",
+          "AGENTS.md",
+          "は不要"
+        ],
+        "request_head": "成果物の立ち位置をドキュメント用の箱で表現（パワポ参考）。開いたページでどれに該当するか明確に。縦軸横軸を分かりやすく。",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-08T09:00:00"
       }
     }
   ],
