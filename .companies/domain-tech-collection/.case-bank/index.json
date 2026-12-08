@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-08T10:48:27",
-  "case_count": 362,
+  "updated_at": "2026-12-08T11:05:23",
+  "case_count": 363,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -11249,6 +11249,34 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-08T09:00:00"
+      }
+    },
+    {
+      "id": "20261208-110431-erp-diagram-design",
+      "state": {
+        "request_keywords": [
+          "前提とする構成のデザインが良くない",
+          "人/システム/クラウドを表現してほしい",
+          "これだけでなく全体の図に対して言っている",
+          "文書の立ち位置のようにパワポみたいにデザインにこだわってほしい",
+          "参照実装",
+          "decision-cockpit",
+          "card-review",
+          "も図にして"
+        ],
+        "request_head": "前提とする構成のデザインが良くない。人/システム/クラウドを表現してほしい。これだけでなく全体の図に対して言っている。文",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-08T11:00:00"
       }
     }
   ],

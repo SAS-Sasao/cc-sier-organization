@@ -95,3 +95,14 @@ l2_retries: 0
 - 残り **24 件の図が未着手**
 - アイコンの見え方は **desktop の light/dark のみ確認**。mobile では未確認
 - 印刷時の図の見え方は**未検証**
+
+## reward
+```yaml
+score: 0.8
+signals:
+    completed: true
+    artifacts_exist: false
+    excessive_edits: false
+    retry_detected: false
+evaluated_at: "2026-12-08T11:05:23"
+```
