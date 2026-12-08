@@ -29,9 +29,47 @@
 |---|---|
 | SAP S/4HANA | 大企業向けの代表格。業務を製品の型に合わせる前提が強い |
 | Oracle Fusion / NetSuite | NetSuite は中堅向けクラウド |
-| **Microsoft Dynamics 365（D365）** | **ブループリントが比較対象に挙げている製品** |
+| **Microsoft Dynamics 365（D365）** | **ブループリントが比較対象に挙げている製品**。下記 §2.1.1 |
 
 **導入にコンサルが入るのが当たり前**の領域です。製品代より導入費のほうが大きくなることもあります。
+
+#### 2.1.1 D365 Business Central の中身
+
+Microsoft Learn（公式）には次のように書かれています。
+
+> Business Central provides functionality for common business processes in
+> **small and medium-sized companies**, mainly within **wholesale and professional services**.
+> However, more complex processes, such as **assembly, manufacturing, service, and directed
+> warehouse management** are also supported.
+
+**中小企業向け**で、主たる対象は**卸売と専門サービス**。そのうえで**組立・製造・サービス・
+指図式倉庫管理**にも対応している、という位置づけです。
+
+公式に挙げられている業務領域は次のとおりです。
+
+| 領域 | 内容（公式の記述より） |
+|---|---|
+| Finance | 支払・入金、資金繰り、収益の繰延、年度末決算、固定資産 |
+| Financial Business Intelligence | 予算・勘定スケジュール・分析ビューによる業績把握 |
+| Sales | 見積・受注・返品・得意先、直送 |
+| Purchasing | 請求・発注・返品・仕入先 |
+| Inventory | 品目登録・分類・在庫調整・**在庫原価計算** |
+| Project Management | プロジェクト、資源スケジュール、予算、進捗、工数 |
+| Fixed Assets | 固定資産、定期償却、保守費用 |
+| Relationship Management | 営業活動の管理（CRM 相当） |
+| **Human Resources** | **従業員の記録と、分析目的の欠勤登録** |
+| Planning | 生産オペレーションの計画 |
+| Assembly Management | 品目を組み合わせてキットにする |
+| **Manufacturing** | 製造資源と能力、工程スケジュール、部品の引き当て、製造実行 |
+| Warehouse Management | 入出荷の流れ |
+| Service Management | サービスコール、サービスオーダー、修理部品 |
+| Workflow | 承認を含む業務フロー |
+| Exchanging Data Electronically | 電子文書の送受信、銀行ファイルの入出力、為替レート更新 |
+
+> **注目すべきは Human Resources の記述です。** 「従業員の記録」と「欠勤登録」であり、
+> **給与計算は含まれていません。** 勤怠管理の記載もありません。
+> 日本の給与計算・年末調整は、海外製 ERP が標準では持たない領域です。
+> これは §4.6 の差別化に効きます。
 
 ### 2.2 B — 国産統合型
 
@@ -40,7 +78,49 @@ GRANDIT / OBIC7 / Biz∫ / GLOVIA / SuperStream-NX / ProActive など。
 **日本の商習慣と法令に最初から合っている**のが強みです。締め・手形・源泉・年末調整といった、
 グローバル製品が苦手とする部分を標準で持ちます。
 
-### 2.3 C — 業務特化クラウド
+### 2.3 B' — 国産クラウド ERP（業種特化型）— **GEN**
+
+**【追加 2026-12-08】** オーナーから公式サイトを教わり、内容を確認しました。
+
+[GEN（ジェン）](https://www.gen-square.com/) は GEN株式会社のクラウド ERP です。
+**ここが最も重要な比較相手になります。** 理由は §4.1 で述べます。
+
+| 項目 | 内容（公式サイトより） |
+|---|---|
+| 中核の機能 | [販売管理](https://www.gen-square.com/) ／ 在庫管理 ／ [生産管理](https://www.gen-square.com/seisan/) |
+| 対象 | 中小企業。**業種別に 9 エディション** |
+| 価格 | **月額 23,500 円〜**（GEN TRADING の場合・税別・GMSP 除く）。ユーザー数に応じた課金 |
+| 実績 | 「バックオフィス支援 20 年の知見」 |
+| 補助金 | 「デジタル化・AI導入補助金2026」の対象ツール |
+
+**業種別エディション（9 種）**
+
+| エディション | 対象 |
+|---|---|
+| GEN FINSIGHT SUITE | 経営企画向け。**「データドリブン経営を目指す製造業のためのインテリジェント ERP」** |
+| GEN CRAFTSMAN PRO | 本格的な製造業向け。精密なスケジューリング・工程設計・山崩し |
+| GEN CRAFTSMAN | 工場向け |
+| GEN PRODUCTS | メーカー向け |
+| GEN TRADING | 商社向け |
+| GEN WEAR | アパレル向け |
+| GEN KITCHEN | 化粧品・食品向け |
+| GEN PROJECTS | クリエイティブ向け |
+| GEN SUBSCRIBE | サブスク向け |
+
+**生産管理の実装内容**（[公式ページ](https://www.gen-square.com/seisan/)より）
+
+| 機能 | 内容 |
+|---|---|
+| **MRP エンジン標準搭載** | 内示受注・確定受注を工程／仕入先／外製先ごとに振り分け、オーダーを自動生成。**製番管理とのハイブリッド運用も可能** |
+| 進捗・工程管理 | どの部署からも最新の進捗にアクセスできる |
+| **高度な原価管理** | 品目別原価に加え、**工場間接費・設備償却の按分（間接費配賦）**に対応 |
+| QR／バーコード | ピッキングリスト等に印字。帳票は PDF・Excel 出力、直接メール送信 |
+| 連携 | **会計／EDI／EC の取り込みがワンクリック**。フォーマット変換機能。オプションで WEB-EDI |
+| **BOOST 機能群（ノーコード）** | **帳票編集・画面構成・項目追加・計算式の追加をノーコードで実装できる** |
+| API | 公開済み。スプレッドシート連携あり |
+| **GEN DISCOVERY** | サブスクの制約を超え、**専有環境を所有できるオーナー制度** |
+
+### 2.4 C — 業務特化クラウド
 
 | 領域 | 例 |
 |---|---|
@@ -49,12 +129,12 @@ GRANDIT / OBIC7 / Biz∫ / GLOVIA / SuperStream-NX / ProActive など。
 
 **1 領域に絞って安く速く**が特徴です。統合はしておらず、必要なら API でつなぎます。
 
-### 2.4 D — 業務アプリ基盤（ノーコード）
+### 2.5 D — 業務アプリ基盤（ノーコード）
 
 kintone / Microsoft Power Platform など。**ERP ではありません。**
 顧客が自分で業務アプリを作る基盤で、ブループリントの「キントーン化」が指しているのはここです。
 
-### 2.5 よくある誤解 — M365 は ERP ではない
+### 2.6 よくある誤解 — M365 は ERP ではない
 
 | | 中身 | ERP か |
 |---|---|---|
@@ -83,21 +163,254 @@ kintone / Microsoft Power Platform など。**ERP ではありません。**
 
 ## 4. GrowthNow の差別化 — 主張を 1 つずつ検証する
 
-### 4.1 「統合している」は差別化にならない
+### 4.0 3 製品の機能カバー範囲
 
-ブループリントの主張を、§2 の分類と突き合わせます。
+<!-- diagram:y-04 -->
 
-| GrowthNow の主張 | 既にやっている相手 | 差別化になるか |
-|---|---|---|
-| 全業務アプリを持つ | A・B の統合型は全部やっている | **ならない** |
-| 全データを保有 | 同上 | **ならない** |
-| BI ツール不要 | 統合型も標準帳票は持つ | **条件つき**（§4.3） |
-| コンサル不要 | C の業務特化クラウドは既にそう | **条件つき**（§4.4） |
-| AI で顧客が改修 | D のノーコード基盤が近い。AI 生成は各社が追随中 | **時間差のみ**（§4.5） |
-| @8,000 円 | — | **なる**（§4.2） |
+<svg viewBox="0 0 668 778" role="img" aria-label="D365 Business Central、GEN、GrowthNow の機能カバー範囲の比較表。22 領域について、公式に記載が確認できたもの、上位プランのみのもの、確認できていないもの、記載がないものを区別して示している。" style="width:100%;height:auto;max-width:668px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arY4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <marker id="arAY4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
+  <marker id="arWY4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <marker id="arNY4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
+  <filter id="shY4" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
+  <filter id="shlY4" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
+  <linearGradient id="gAY4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
+  </defs>
+  <text x="24" y="26" font-size="12.5" font-weight="700" fill="var(--text)">機能カバー範囲の比較</text>
+  <text x="24" y="44" font-size="10" fill="var(--muted)">公式に記載が確認できたものだけ ✓ にしている。? は確認できていないという意味で、無いという意味ではない</text>
+  <rect x="236" y="60" width="130" height="30" rx="7" fill="var(--bg4)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="301.0" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">D365 BC</text>
+  <text x="301.0" y="88" text-anchor="middle" font-size="8.5" fill="var(--muted)">Microsoft Learn</text>
+  <rect x="372" y="60" width="130" height="30" rx="7" fill="var(--bg4)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="437.0" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">GEN</text>
+  <text x="437.0" y="88" text-anchor="middle" font-size="8.5" fill="var(--muted)">公式サイト</text>
+  <rect x="508" y="60" width="130" height="30" rx="7" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.8"/>
+  <text x="573.0" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">GrowthNow</text>
+  <text x="573.0" y="88" text-anchor="middle" font-size="8.5" fill="var(--muted)">ブループリント / 想定</text>
+  <rect x="24" y="92" width="614" height="25" fill="color-mix(in srgb,var(--bg3) 60%,transparent)"/>
+  <text x="32" y="109" font-size="11" fill="var(--text)">会計・財務</text>
+  <circle cx="301.0" cy="104.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="301.0" y="109" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="437.0" cy="104.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="437.0" y="109" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <circle cx="573.0" cy="104.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="573.0" y="109" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <text x="32" y="134" font-size="11" fill="var(--text)">固定資産</text>
+  <circle cx="301.0" cy="129.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="301.0" y="134" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="437.0" cy="129.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="437.0" y="134" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <circle cx="573.0" cy="129.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="573.0" y="134" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <rect x="24" y="142" width="614" height="25" fill="color-mix(in srgb,var(--bg3) 60%,transparent)"/>
+  <text x="32" y="159" font-size="11" fill="var(--text)">販売</text>
+  <circle cx="301.0" cy="154.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="301.0" y="159" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="437.0" cy="154.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="437.0" y="159" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="573.0" cy="154.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="573.0" y="159" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <text x="32" y="184" font-size="11" fill="var(--text)">購買</text>
+  <circle cx="301.0" cy="179.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="301.0" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="437.0" cy="179.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="437.0" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <circle cx="573.0" cy="179.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="573.0" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <rect x="24" y="192" width="614" height="25" fill="color-mix(in srgb,var(--bg3) 60%,transparent)"/>
+  <text x="32" y="209" font-size="11" fill="var(--text)">在庫</text>
+  <circle cx="301.0" cy="204.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="301.0" y="209" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="437.0" cy="204.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="437.0" y="209" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="573.0" cy="204.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="573.0" y="209" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <text x="32" y="234" font-size="11" fill="var(--text)">倉庫管理</text>
+  <circle cx="301.0" cy="229.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="301.0" y="234" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="437.0" cy="229.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="437.0" y="234" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <circle cx="573.0" cy="229.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="573.0" y="234" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <rect x="24" y="242" width="614" height="25" fill="color-mix(in srgb,var(--bg3) 60%,transparent)"/>
+  <text x="32" y="259" font-size="11" fill="var(--text)">生産・製造</text>
+  <circle cx="301.0" cy="254.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="301.0" y="259" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">P</text>
+  <circle cx="437.0" cy="254.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="437.0" y="259" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="573.0" cy="254.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="573.0" y="259" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <text x="32" y="284" font-size="11" fill="var(--text)">所要量計画（MRP）</text>
+  <circle cx="301.0" cy="279.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="301.0" y="284" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="437.0" cy="279.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="437.0" y="284" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="573.0" cy="279.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="573.0" y="284" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <rect x="24" y="292" width="614" height="25" fill="color-mix(in srgb,var(--bg3) 60%,transparent)"/>
+  <text x="32" y="309" font-size="11" fill="var(--text)">原価・間接費配賦</text>
+  <circle cx="301.0" cy="304.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="301.0" y="309" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="437.0" cy="304.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="437.0" y="309" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="573.0" cy="304.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="573.0" y="309" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <text x="32" y="334" font-size="11" fill="var(--text)">プロジェクト管理</text>
+  <circle cx="301.0" cy="329.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="301.0" y="334" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="437.0" cy="329.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="437.0" y="334" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="573.0" cy="329.5" r="9" fill="color-mix(in srgb,var(--ng) 16%,transparent)" stroke="var(--ng)" stroke-width="1.3"/>
+  <text x="573.0" y="334" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ng)">—</text>
+  <rect x="24" y="342" width="614" height="25" fill="color-mix(in srgb,var(--bg3) 60%,transparent)"/>
+  <text x="32" y="359" font-size="11" fill="var(--text)">人事（記録）</text>
+  <circle cx="301.0" cy="354.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="301.0" y="359" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="437.0" cy="354.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="437.0" y="359" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <circle cx="573.0" cy="354.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="573.0" y="359" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <text x="32" y="384" font-size="11" fill="var(--text)">勤怠</text>
+  <circle cx="301.0" cy="379.5" r="9" fill="color-mix(in srgb,var(--ng) 16%,transparent)" stroke="var(--ng)" stroke-width="1.3"/>
+  <text x="301.0" y="384" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ng)">—</text>
+  <circle cx="437.0" cy="379.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="437.0" y="384" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <circle cx="573.0" cy="379.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="573.0" y="384" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <rect x="24" y="392" width="614" height="25" fill="color-mix(in srgb,var(--bg3) 60%,transparent)"/>
+  <text x="32" y="409" font-size="11" fill="var(--text)">給与計算</text>
+  <circle cx="301.0" cy="404.5" r="9" fill="color-mix(in srgb,var(--ng) 16%,transparent)" stroke="var(--ng)" stroke-width="1.3"/>
+  <text x="301.0" y="409" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ng)">—</text>
+  <circle cx="437.0" cy="404.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="437.0" y="409" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <circle cx="573.0" cy="404.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="573.0" y="409" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <text x="32" y="434" font-size="11" fill="var(--text)">経費精算</text>
+  <circle cx="301.0" cy="429.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="301.0" y="434" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <circle cx="437.0" cy="429.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="437.0" y="434" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <circle cx="573.0" cy="429.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="573.0" y="434" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <rect x="24" y="442" width="614" height="25" fill="color-mix(in srgb,var(--bg3) 60%,transparent)"/>
+  <text x="32" y="459" font-size="11" fill="var(--text)">CRM・顧客管理</text>
+  <circle cx="301.0" cy="454.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="301.0" y="459" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="437.0" cy="454.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="437.0" y="459" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <circle cx="573.0" cy="454.5" r="9" fill="color-mix(in srgb,var(--ng) 16%,transparent)" stroke="var(--ng)" stroke-width="1.3"/>
+  <text x="573.0" y="459" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ng)">—</text>
+  <text x="32" y="484" font-size="11" fill="var(--text)">組み込み分析</text>
+  <circle cx="301.0" cy="479.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="301.0" y="484" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="437.0" cy="479.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="437.0" y="484" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="573.0" cy="479.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="573.0" y="484" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <rect x="24" y="492" width="614" height="25" fill="color-mix(in srgb,var(--bg3) 60%,transparent)"/>
+  <text x="32" y="509" font-size="11" fill="var(--text)">ノーコード拡張</text>
+  <circle cx="301.0" cy="504.5" r="9" fill="color-mix(in srgb,var(--warn) 16%,transparent)" stroke="var(--warn)" stroke-width="1.3"/>
+  <text x="301.0" y="509" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warn)">△</text>
+  <circle cx="437.0" cy="504.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="437.0" y="509" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="573.0" cy="504.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="573.0" y="509" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <text x="32" y="534" font-size="11" fill="var(--text)">API 公開</text>
+  <circle cx="301.0" cy="529.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="301.0" y="534" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="437.0" cy="529.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="437.0" y="534" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="573.0" cy="529.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="573.0" y="534" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <rect x="24" y="542" width="614" height="25" fill="color-mix(in srgb,var(--bg3) 60%,transparent)"/>
+  <text x="32" y="559" font-size="11" fill="var(--text)">ワークフロー・承認</text>
+  <circle cx="301.0" cy="554.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="301.0" y="559" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="437.0" cy="554.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="437.0" y="559" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <circle cx="573.0" cy="554.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="573.0" y="559" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <text x="32" y="584" font-size="11" fill="var(--text)">EDI・電子データ交換</text>
+  <circle cx="301.0" cy="579.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="301.0" y="584" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="437.0" cy="579.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="437.0" y="584" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="573.0" cy="579.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="573.0" y="584" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <rect x="24" y="592" width="614" height="25" fill="color-mix(in srgb,var(--bg3) 60%,transparent)"/>
+  <text x="32" y="609" font-size="11" fill="var(--text)">専有環境の選択</text>
+  <circle cx="301.0" cy="604.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="301.0" y="609" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <circle cx="437.0" cy="604.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="437.0" y="609" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="573.0" cy="604.5" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="573.0" y="609" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">?</text>
+  <text x="32" y="634" font-size="11" fill="var(--text)">業種別エディション</text>
+  <circle cx="301.0" cy="629.5" r="9" fill="color-mix(in srgb,var(--ng) 16%,transparent)" stroke="var(--ng)" stroke-width="1.3"/>
+  <text x="301.0" y="634" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ng)">—</text>
+  <circle cx="437.0" cy="629.5" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="437.0" y="634" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">✓</text>
+  <circle cx="573.0" cy="629.5" r="9" fill="color-mix(in srgb,var(--ng) 16%,transparent)" stroke="var(--ng)" stroke-width="1.3"/>
+  <text x="573.0" y="634" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ng)">—</text>
+  <circle cx="33" cy="658" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="33" y="662" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ok)">✓</text>
+  <text x="48" y="662" font-size="10" fill="var(--muted)">公式に記載あり</text>
+  <circle cx="145" cy="658" r="9" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.3"/>
+  <text x="145" y="662" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ok)">P</text>
+  <text x="160" y="662" font-size="10" fill="var(--muted)">上位プランのみ（BC は Premium）</text>
+  <circle cx="348.6" cy="658" r="9" fill="color-mix(in srgb,var(--warn) 16%,transparent)" stroke="var(--warn)" stroke-width="1.3"/>
+  <text x="348.6" y="662" text-anchor="middle" font-size="10" font-weight="700" fill="var(--warn)">△</text>
+  <text x="363.6" y="662" font-size="10" fill="var(--muted)">別製品で可（Power Platform）</text>
+  <circle cx="33" cy="680" r="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="33" y="684" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)">?</text>
+  <text x="48" y="684" font-size="10" fill="var(--muted)">確認できていない</text>
+  <circle cx="155" cy="680" r="9" fill="color-mix(in srgb,var(--ng) 16%,transparent)" stroke="var(--ng)" stroke-width="1.3"/>
+  <text x="155" y="684" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ng)">—</text>
+  <text x="170" y="684" font-size="10" fill="var(--muted)">記載なし</text>
+  <rect x="24" y="702" width="620" height="54" rx="10" fill="var(--bg3)" stroke="var(--accent2)" stroke-dasharray="6 5"/>
+  <text x="40" y="722" font-size="11" font-weight="700" fill="var(--text)">読み取れること: D365 BC は範囲が最も広い。だが<tspan fill="var(--accent2)">勤怠と給与計算は持たない</tspan>（人事は記録が中心）</text>
+  <text x="40" y="742" font-size="10.5" fill="var(--muted)">GEN も人事まわりは公式サイトで確認できなかった。GrowthNow の列は ? が多い — <tspan fill="var(--warn)">まだ決めていないということ</tspan></text>
+</svg>
 
-**「全業務アプリ＋全データ保有」は、A・B と正面からぶつかる土俵です。**
-そこで機能の多さを競うのは、後発として不利な戦い方になります。
+<!-- /diagram:y-04 -->
+
+**? は「確認できていない」であって「無い」ではありません。** GEN は公式サイト 2 ページ、
+GrowthNow はブループリントと想定しか根拠がないため、?（未確認）が多くなっています。
+
+読み取れることは 3 つです。
+
+| # | 読み取り |
+|---|---|
+| 1 | **D365 BC の範囲が最も広い。** 固定資産・プロジェクト・倉庫・CRM・ワークフローまで標準で持つ |
+| 2 | **その D365 BC に、勤怠と給与計算が無い。** 人事は「記録」が中心（§2.1.1） |
+| 3 | **GrowthNow の列は ? が多い。** 競合より劣っているのではなく、**まだ決めていない**ということ |
+
+### 4.1 GEN がほぼ同じことを、既に実装している
+
+ブループリントの主張を、§2 の各分類と突き合わせます。
+
+| GrowthNow の主張 | A/B 統合型 | **GEN** | C 特化型 | D ノーコード | 差別化になるか |
+|---|---|---|---|---|---|
+| 全業務アプリを持つ | ✅ | ✅ | ❌ | ❌ | **ならない** |
+| 全データを保有 | ✅ | ✅ | ❌ | ❌ | **ならない** |
+| **データドリブン** | 🔶 | **✅ FINSIGHT SUITE が明示** | ❌ | ❌ | **ならない** |
+| BI ツール不要 | 🔶 | 🔶 | ❌ | ❌ | 条件つき（§4.3） |
+| コンサル不要 | ❌ | 🔶 | ✅ | ✅ | 条件つき（§4.4） |
+| **顧客がノーコードで改修** | 🔶 | **✅ BOOST 機能群** | ❌ | ✅ | **ならない**（§4.5） |
+| 販売・在庫・生産を持つ | ✅ | **✅** | ❌ | ❌ | **ならない** |
+| @8,000 円 | ❌ | 要確認（§4.2） | ✅ | ✅ | **要検証** |
+
+**GEN の存在によって、差別化の候補がほぼ潰れます。**
+
+- 「データドリブン」は **GEN FINSIGHT SUITE が商品名のレベルで名乗っています**
+- 「顧客が自由に改修」は **BOOST 機能群として既に実装されています**
+- 販売管理・在庫管理・生産管理という**担当領域そのものが、GEN の中核機能**です
+- マルチテナントの分離（Q-03）についても、**GEN DISCOVERY という専有環境の商品が既にあります**
+
+> **これは「似た製品がある」という話ではありません。** GrowthNow が差別化として挙げている
+> 項目の多くが、**同じ市場の既存製品に実装済み**だということです。
+> 何で勝つのかを、ここから組み直す必要があります。
 
 ### 4.2 価格は差別化になる（唯一、数字で確認できた点）
 
@@ -172,6 +485,14 @@ Microsoft 公式（日本）の価格は次のとおりでした（2026-12-08 �
 
 **GrowthNow の @8,000 円は、Premium の約 1/2、Essentials の約 2/3 です。** 価格差は実在します。
 
+**GEN の価格は月額 23,500 円〜**（GEN TRADING の場合・税別・GMSP 除く）です。
+ただし **ユーザー単価なのか総額の下限なのかが読み取れませんでした**。
+公式には「ユーザー数に応じた柔軟な課金」とあるため、**基本料金の下限**である可能性が高いものの、
+**確認できていないので図にはプロットしていません**（§7-3）。
+
+単位が総額の下限だとすると、ユーザー数が増えるほど 1 人あたり単価は下がります。
+**@8,000 円との比較は、人数を置かないと成立しません。**
+
 > **ブループリントの記載（D365(BC) @20,000 円/月）は公式価格より高めです。**
 > 税込み・パートナー経由・古い情報のいずれかかもしれませんが、**確認していません**（§7-2）。
 > **比較の根拠になる数字なので、どちらを使うかを決める必要があります。**
@@ -206,37 +527,64 @@ GrowthNow が言えるのは「**全業務をカバーしていながら**コン
 > コンサルを不要にするほど、ブループリントの収益源にある
 > **「AX コンサルフィー」が減ります。** どちらを取るかは事業判断です（Q-14 と関係）。
 
-### 4.5 「AI で顧客が改修」は時間差でしかない
+### 4.5 「AI で顧客が改修」は、もう時間差ですらない
 
-ノーコード基盤（D）は既にあり、AI によるアプリ生成も各社が追随しています。
-**ここは持続的な差別化になりにくい**領域です。
+当初「ノーコード基盤が既にあるので時間差のみ」と書きましたが、**認識が甘すぎました**。
 
-差別化として成立させるなら、**ERP のデータモデルを理解した上で改修できること**が条件になります。
-汎用のノーコード基盤には、会計の締めも職務分離も人事マスタの履歴もありません。
-[05 全データ保有とマルチテナント](05-data-tenant.md) §4.3 の線引き（Q-01）が、
-そのまま差別化の深さを決めます。
+**GEN は BOOST 機能群として、帳票編集・画面構成・項目追加・計算式の追加をノーコードで
+提供しています。** 汎用のノーコード基盤ではなく、**ERP の中に組み込まれた形**です。
 
-### 4.6 競合が持っていないもの — ここが本命
+つまり [05 全データ保有とマルチテナント](05-data-tenant.md) §4.3 で「差別化の深さを決める」と
+書いた線引きは、**GEN が既に引いて商品にしている**ということです。
 
-§4.1〜4.5 を踏まえると、**競合が真似できないもの**は次の 2 つです。
+| | GEN の BOOST | GrowthNow が狙うもの |
+|---|---|---|
+| 帳票編集 | ✅ | — |
+| 画面構成 | ✅ | — |
+| 項目追加 | ✅ | — |
+| 計算式追加 | ✅ | — |
+| **AI による生成** | 公式サイトでは**確認できず** | ここだけが残る |
+
+**残る差は「ノーコードか、AI か」だけです。** しかもこれは追随される側の差です。
+
+### 4.6 競合が持っていないもの — ここしか残らない
+
+§4.1〜4.5 を踏まえると、**GEN や統合型大手が持っていないもの**は次の 2 つだけです。
 
 | # | 持っているもの | なぜ真似できないか |
 |---|---|---|
-| **1** | **既存の販売管理・生産管理アプリ** | 実際に動いている業務資産。ゼロから作る相手は追いつくのに時間がかかる |
+| **1** | **既存の販売管理・生産管理アプリ** | 実際に動いている業務資産。**ただし GEN の生産管理と機能で比べられる**（§4.1） |
 | **2** | **既存顧客 830 社・18 万ライセンス** | 導入実績と、乗り換えてもらう足がかり（ブループリント記載。Q-15 で要確認） |
+| **3** | **日本の勤怠・給与計算まで 1 つで持つこと** | **D365 BC は持たない**（人事は記録が中心）。GEN も公式サイトでは確認できなかった |
 
-**この 2 つはブループリントの「主張」ではなく「事実」です。** 主張は真似されますが、
-既存の資産と顧客基盤は真似されません。
+**2 のほうが強い資産です。** 1 は GEN の MRP エンジン・原価配賦・BOOST と**正面から機能比較される**
+ためで、既存アプリがそれらに劣っていれば資産になりません（Q-29 で中身を確認する必要があります）。
 
-> **差別化の組み立て方としては、「全業務アプリ＋全データ保有」を前面に出すより、
-> 「既存の販売・生産の資産を核に、全業務へ広げる」と言うほうが強いはずです。**
-> ただしこれは**こちらの判断であって、決定ではありません**（§7-5）。
+一方 2 は、**既に自社サービスを使っている顧客**であり、GEN にも大手にも無い接点です。
+
+**3 が、機能面で唯一はっきりした差です。**
+
+D365 BC を入れた会社は、勤怠と給与を別製品で揃え、連携を作ることになります。
+GrowthNow は「**販売・生産から、勤怠・給与・会計まで 1 つで**」と言えます。
+
+> **差別化の組み立て方としては、「全業務アプリ＋全データ保有」や「データドリブン」を
+> 前面に出すのは避けたほうがよいと考えます。GEN が同じことを言っているためです。**
+>
+> 代わりに次の 3 つを軸にするほうが、競合が持っていない条件に立脚できます。
+>
+> 1. **既存 830 社への到達可能性**（GEN にも大手にも無い接点）
+> 2. **安く届けられること**（@8,000 円）
+> 3. **販売・生産から日本の勤怠・給与まで 1 つで持つこと**（D365 BC に無い）
+>
+> ただしこれは**こちらの判断であって、決定ではありません**（§7-8）。
 
 ### 4.7 差別化が崩れる条件
 
 | 条件 | 何が起きるか |
 |---|---|
 | 大手が同価格帯を出す | §4.2 の価格差が消える |
+| **GEN が @8,000 円帯を出す** | **価格という最後の差が消える**。GEN は補助金対象でもあり、実質負担はさらに下がりうる |
+| 既存 830 社が GrowthNow へ移らない | §4.6-2 の資産が機能しない（Q-13） |
 | 既存アプリの作り直しが必要になる | §4.6-1 の資産が資産でなくなる（Q-29 / Q-30） |
 | 指標定義を製品に載せない | §4.3 が「ただの標準帳票」になる |
 | アドオンを自由にしすぎる | 「全データ保有」が成立せず、§4.1 の主張自体が崩れる |
@@ -252,6 +600,10 @@ GrowthNow が言えるのは「**全業務をカバーしていながら**コン
 | Business Central（BC） | D365 の中堅企業向け ERP | 製造は Premium のみ |
 | ノーコード基盤 | 顧客が自分でアプリを作る土台 | kintone / Power Platform |
 | 統合型 ERP | 全業務を 1 製品で覆う形 | A・B が該当 |
+| GEN（ジェン） | GEN株式会社のクラウド ERP | **販売・在庫・生産が中核。担当領域と重なる** |
+| BOOST 機能群 | GEN のノーコード拡張 | 帳票・画面・項目・計算式を顧客が変えられる |
+| MRP | 資材所要量計画 | GEN は標準搭載。製番管理とのハイブリッドも |
+| 間接費配賦 | 工場間接費・設備償却を品目へ割り振る | GEN は対応済み |
 | 業務特化クラウド | 1 領域に絞った SaaS | C が該当。安く速いが統合しない |
 | ライセンス単価 | ユーザーあたりの月額 | プランで大きく違う |
 
@@ -261,25 +613,37 @@ GrowthNow が言えるのは「**全業務をカバーしていながら**コン
 
 | 内容 | 出典 | 取得 |
 |---|---|---|
+| D365 BC の業務領域・機能範囲 | [Business functionality supported by Business Central（Microsoft Learn）](https://learn.microsoft.com/ja-jp/dynamics365/business-central/across-business-functionality) — **curl で取得**（4,441 字抽出） | 2026-12-08 |
 | D365 Business Central の価格 3 点 | [Dynamics 365 Business Central の価格（Microsoft 日本）](https://www.microsoft.com/ja-jp/dynamics-365/products/business-central/pricing) | 2026-12-08 / curl / 9,473 字抽出 |
 | D365(BC) @20,000 円・現状クラウド @400 円・GrowthNow @8,000 円・830 社・18 万 Lic | ブループリント「Growth Now 全体イメージ図」（2026.8.21）。**画像 PDF の目視読み取り** | 2026-12-07 |
-| 各製品の分類・特徴（§2.1〜2.4） | **一次情報を取得していない**。モデルの知識に基づく記述 | — |
+| GEN の機能・価格・エディション | [クラウド生産管理システム GEN](https://www.gen-square.com/seisan/) / [GEN 公式トップ](https://www.gen-square.com/) — **curl で取得**（5,382 字 / 3,788 字抽出） | 2026-12-08 |
+| その他の製品の分類・特徴 | **一次情報を取得していない**。モデルの知識に基づく記述 | — |
 
 ---
 
 ## 7. 未確認事項
 
-1. **「Gen」が何を指すか特定できていません。** 依頼に挙がった名前ですが、候補として
-   GENERALIST（人事システム）/ GRANDIT / その他 が考えられ、**どれか確認できていません**。
-   §2 の分類にも含めていません。**教えていただければ追記します**
+1. **【解消 2026-12-08】** 「Gen」は GEN株式会社のクラウド ERP と判明し、§2.3 に追加しました。
+   ただし **GrowthNow との関係（競合なのか、参考にしている製品なのか、連携先なのか）は
+   確認していません**。本資料は競合として扱っています
 2. **ブループリントの D365 @20,000 円と公式価格（¥11,994 / ¥16,491）の差を確認していません。**
    税込み・パートナー経由・旧価格のいずれかと思われますが、**根拠がありません**
-3. **SAP / Oracle / 国産統合型 / 業務特化クラウド / kintone の価格を確認していません。**
+3. **GEN の月額 23,500 円が、ユーザー単価か総額の下限かを確認していません。**
+   そのため図にプロットしていません。**@8,000 円との比較は人数を置かないと成立しません**
+4. **SAP / Oracle / 国産統合型 / 業務特化クラウド / kintone の価格を確認していません。**
    そのため §4.2 の図には**プロットしていません**（推測で点を置かない方針）
-4. **各製品の機能比較をしていません。** §2 の特徴はモデルの知識に基づく一般論であり、
-   **最新の製品仕様と突き合わせていません**
-5. **§4.6 の「既存資産を核に据えるべき」は本資料の判断であって、決定ではありません。**
+5. **GEN の機能は公式サイトの記述を読んだだけで、実物を触っていません。**
+   §4.1 の「実装済み」判定は、**公式の謳い文句を根拠にしています**
+6. **GEN が AI による改修生成を持っているかを確認できていません**（公式サイトに記載が見当たらず）
+7. **GEN 以外の製品の機能比較をしていません。** §2 の特徴はモデルの知識に基づく一般論です
+8. **§4.6 の「既存 830 社を軸にすべき」は本資料の判断であって、決定ではありません。**
    事業戦略はオーナー・企画側が決めるものです
-6. **既存顧客 830 社・18 万 Lic が何のサービスの顧客かを確認していません**（Q-15）。
+9. **既存顧客 830 社・18 万 Lic が何のサービスの顧客かを確認していません**（Q-15）。
    GrowthNow へ移行できる顧客なのかは不明です
-7. **競合が GrowthNow をどう評価するかは分かりません。** 本資料は自社側から見た整理です
+10. **既存の販売管理・生産管理アプリが、GEN と機能で competitive かを確認していません**（Q-29）。
+    §4.6-1 が資産になるかはここで決まります
+11. **Y-04 の「?」は確認していないという意味**で、無いという意味ではありません。
+    GEN は公式サイト 2 ページ、GrowthNow はブループリントと想定しか根拠がありません
+12. **D365 BC の勤怠・給与は「公式の業務領域一覧に無い」ことを根拠にしています。**
+    サードパーティのアドオンや、日本向けローカライズで提供されている可能性は**確認していません**
+13. **競合が GrowthNow をどう評価するかは分かりません。** 本資料は自社側から見た整理です

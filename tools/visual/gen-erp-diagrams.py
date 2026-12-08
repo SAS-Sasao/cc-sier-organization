@@ -1149,6 +1149,112 @@ def positioning_price() -> str:
 
 
 # ════════════════════════════════════════════════════════════
+# Y-04 機能カバー範囲の比較（D365 BC / GEN / GrowthNow）
+#   ✅ 公式に記載あり / 🔶 条件つき・別製品 / ？ 未確認 / — 記載なし
+#   **確認できていないものを ✅ にしない。** 比較の価値は、
+#   「分かっていないところが分かること」にもある。
+# ════════════════════════════════════════════════════════════
+CMP_ROWS = [
+    ("会計・財務",          "o", "q", "o"),
+    ("固定資産",            "o", "q", "q"),
+    ("販売",                "o", "o", "o"),
+    ("購買",                "o", "q", "q"),
+    ("在庫",                "o", "o", "q"),
+    ("倉庫管理",            "o", "q", "q"),
+    ("生産・製造",          "p", "o", "o"),
+    ("所要量計画（MRP）",   "o", "o", "q"),
+    ("原価・間接費配賦",    "o", "o", "q"),
+    ("プロジェクト管理",    "o", "o", "x"),
+    ("人事（記録）",        "o", "q", "o"),
+    ("勤怠",                "x", "q", "o"),
+    ("給与計算",            "x", "q", "o"),
+    ("経費精算",            "q", "q", "o"),
+    ("CRM・顧客管理",       "o", "q", "x"),
+    ("組み込み分析",        "o", "o", "o"),
+    ("ノーコード拡張",      "h", "o", "o"),
+    ("API 公開",            "o", "o", "q"),
+    ("ワークフロー・承認",  "o", "q", "q"),
+    ("EDI・電子データ交換", "o", "o", "q"),
+    ("専有環境の選択",      "q", "o", "q"),
+    ("業種別エディション",  "x", "o", "x"),
+]
+CMP_COLS = [("D365 BC", "Microsoft Learn"), ("GEN", "公式サイト"), ("GrowthNow", "ブループリント / 想定")]
+MARKS = {"o": ("✓", "OK"), "p": ("P", "OK"), "h": ("△", "WARN"),
+         "q": ("?", "MUTE"), "x": ("—", "NG")}
+
+
+def feature_matrix() -> str:
+    U = "Y4"
+    CM = {"OK": OK, "WARN": WARN, "NG": NG, "MUTE": M}
+    LW, CW, RH, X0, Y0 = 212, 136, 25, 24, 92   # Y0 は列ヘッダの分を見て下げる
+    W = X0 * 2 + LW + 3 * CW
+    H = Y0 + len(CMP_ROWS) * RH + 136
+    g = [defs(U)]
+
+    g.append(f'<text x="{X0}" y="26" font-size="12.5" font-weight="700" fill="{T}">'
+             f'機能カバー範囲の比較</text>')
+    g.append(f'<text x="{X0}" y="44" font-size="10" fill="{M}">'
+             f'公式に記載が確認できたものだけ ✓ にしている。? は確認できていないという意味で、無いという意味ではない</text>')
+
+    for i, (name, src) in enumerate(CMP_COLS):
+        x = X0 + LW + i * CW
+        hl = (i == 2)
+        g.append(f'<rect x="{x}" y="{Y0-32}" width="{CW-6}" height="30" rx="7" '
+                 f'fill="{"color-mix(in srgb,"+AC2+" 16%,transparent)" if hl else BG4}" '
+                 f'stroke="{AC2 if hl else BD}" stroke-width="{1.8 if hl else 1}"/>')
+        g.append(f'<text x="{x+(CW-6)/2}" y="{Y0-16}" text-anchor="middle" font-size="12" '
+                 f'font-weight="700" fill="{T}">{name}</text>')
+        g.append(f'<text x="{x+(CW-6)/2}" y="{Y0-4}" text-anchor="middle" font-size="8.5" '
+                 f'fill="{M}">{src}</text>')
+
+    for r, (label, *vals) in enumerate(CMP_ROWS):
+        y = Y0 + r * RH
+        if r % 2 == 0:
+            g.append(f'<rect x="{X0}" y="{y}" width="{LW+3*CW-6}" height="{RH}" '
+                     f'fill="color-mix(in srgb,{BG3} 60%,transparent)"/>')
+        g.append(f'<text x="{X0+8}" y="{y+17}" font-size="11" fill="{T}">{label}</text>')
+        for c, v in enumerate(vals):
+            mark, tone = MARKS[v]
+            col = CM[tone]
+            cx = X0 + LW + c * CW + (CW - 6) / 2
+            g.append(f'<circle cx="{cx}" cy="{y+12.5}" r="9" '
+                     f'fill="color-mix(in srgb,{col} 16%,transparent)" stroke="{col}" stroke-width="1.3"/>')
+            g.append(f'<text x="{cx}" y="{y+17}" text-anchor="middle" font-size="10.5" '
+                     f'font-weight="700" fill="{col}">{mark}</text>')
+
+    ly = Y0 + len(CMP_ROWS) * RH + 16
+    leg = [("✓", OK, "公式に記載あり"), ("P", OK, "上位プランのみ（BC は Premium）"),
+           ("△", WARN, "別製品で可（Power Platform）"), ("?", M, "確認できていない"), ("—", NG, "記載なし")]
+    # 1 段に並べると幅を超えて右端で切れる（実測 2026-12-08）。3 件ずつ 2 段にする
+    x, row = X0, 0
+    for i, (mark, col, txt) in enumerate(leg):
+        if i == 3:
+            x, row = X0, 1
+        yy = ly + row * 22
+        g.append(f'<circle cx="{x+9}" cy="{yy}" r="9" fill="color-mix(in srgb,{col} 16%,transparent)" '
+                 f'stroke="{col}" stroke-width="1.3"/>')
+        g.append(f'<text x="{x+9}" y="{yy+4}" text-anchor="middle" font-size="10" '
+                 f'font-weight="700" fill="{col}">{mark}</text>')
+        g.append(f'<text x="{x+24}" y="{yy+4}" font-size="10" fill="{M}">{txt}</text>')
+        x += 42 + sum(10 if ord(ch) > 0x2E80 else 5.6 for ch in txt)
+    g.append(f'<rect x="{X0}" y="{ly+44}" width="{W-X0*2}" height="54" rx="10" fill="{BG3}" '
+             f'stroke="{AC2}" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="{X0+16}" y="{ly+64}" font-size="11" font-weight="700" fill="{T}">'
+             f'読み取れること: D365 BC は範囲が最も広い。だが<tspan fill="{AC2}">勤怠と給与計算は持たない</tspan>'
+             f'（人事は記録が中心）</text>')
+    g.append(f'<text x="{X0+16}" y="{ly+84}" font-size="10.5" fill="{M}">'
+             f'GEN も人事まわりは公式サイトで確認できなかった。'
+             f'GrowthNow の列は ? が多い — <tspan fill="{WARN}">まだ決めていないということ</tspan></text>')
+
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="D365 Business Central、GEN、GrowthNow の'
+            f'機能カバー範囲の比較表。22 領域について、公式に記載が確認できたもの、上位プランのみのもの、'
+            f'確認できていないもの、記載がないものを区別して示している。" '
+            f'style="width:100%;height:auto;max-width:{W}px;display:block;margin:4px auto;'
+            f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
 # 差し込み
 # ════════════════════════════════════════════════════════════
 def inject(path: Path, did: str, svg: str) -> bool:
@@ -1183,7 +1289,8 @@ if __name__ == "__main__":
         "diagram-inventory": [("o-01", positioning("diagram-inventory"))],
         "basics/01-erp-toha": [("b-01", erp_solves()), ("b-02", journal_sources())],
         "basics/04-invoice-denchoho": [("b-03", tax_credit())],
-        "basics/06-erp-landscape": [("y-02", positioning_price())],
+        "basics/06-erp-landscape": [("y-02", positioning_price()),
+                                    ("y-04", feature_matrix())],
     }
     n = 0
     for slug, items in targets.items():
