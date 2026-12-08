@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-08T11:18:27",
-  "case_count": 364,
+  "updated_at": "2026-12-08T12:08:17",
+  "case_count": 365,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -11301,6 +11301,33 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-08T12:30:00"
+      }
+    },
+    {
+      "id": "20261208-120714-erp-basics",
+      "state": {
+        "request_keywords": [
+          "ERPシステムについて初学者向けに資料をまとめてHTMLで配信したい",
+          "既存のERP",
+          "GrowthNow",
+          "ドキュメント配下にカードを追加してその配下で管理する感じで対応してほしい",
+          "※GrowthNow目線で必要な内容を中心にERPの学習内容をまとめてほしい"
+        ],
+        "request_head": "ERPシステムについて初学者向けに資料をまとめてHTMLで配信したい。既存のERP / GrowthNow ドキュメント",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 1
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/{series}/*.md"
+        ],
+        "started": "2026-12-08T11:30:00"
       }
     }
   ],
