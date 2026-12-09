@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-09T14:38:47",
-  "case_count": 370,
+  "updated_at": "2026-12-09T14:51:49",
+  "case_count": 371,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -11474,6 +11474,34 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-09T14:00:00"
+      }
+    },
+    {
+      "id": "20261209-145114-zoom-and-arrows",
+      "state": {
+        "request_keywords": [
+          "拡大がでかくなりすぎ",
+          "少しずつ",
+          "+-",
+          "ボタンで調整できる仕組みに",
+          "アーキテクチャ全体図の取込ワーカーの矢印がつぶれてる",
+          "明日以降でビジネスアーキテクチャと",
+          "AWS",
+          "インフラアーキテクチャを整理したいのでメモリに残して"
+        ],
+        "request_head": "拡大がでかくなりすぎ。少しずつ +- ボタンで調整できる仕組みに / アーキテクチャ全体図の取込ワーカーの矢印がつぶれて",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-09T15:20:00"
       }
     }
   ],
