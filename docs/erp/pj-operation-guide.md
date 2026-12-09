@@ -344,17 +344,17 @@
   <path d="M473,96 H617 L630,119.0 L617,142 H473 L460,119.0 Z" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/>
   <text x="545.0" y="116" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">共通マスタ API</text>
   <text x="545.0" y="130" text-anchor="middle" font-size="9" fill="var(--muted)">採番・承認・照会</text>
-  <rect x="468" y="154" width="170" height="46" rx="8" fill="var(--bg3)" stroke="var(--accent)" stroke-width="1.1" opacity=".55"/><rect x="464" y="158" width="170" height="46" rx="8" fill="var(--bg3)" stroke="var(--accent)" stroke-width="1.1" opacity=".55"/><rect x="460" y="162" width="170" height="46" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/>
-  <text x="549.0" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">イベント配信</text>
-  <text x="549.0" y="196" text-anchor="middle" font-size="9" fill="var(--muted)">確定した業務イベント</text>
-  <rect x="654" y="162" width="92" height="46" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/>
-  <text x="700.0" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">取込ワーカー</text>
-  <text x="700.0" y="196" text-anchor="middle" font-size="9" fill="var(--muted)">伝票関連付け</text>
-  <path d="M748,95 a59.0,11 0 0 1 118,0 v118 a59.0,11 0 0 1 -118,0 Z" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/><ellipse cx="807.0" cy="95" rx="59.0" ry="11" fill="var(--bg3)" stroke="var(--accent)" stroke-width="1.8"/>
-  <text x="807.0" y="143" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">PostgreSQL（MDM）</text>
-  <text x="807.0" y="157" text-anchor="middle" font-size="9" fill="var(--muted)">mdm 共通マスタ</text>
-  <text x="807.0" y="171" text-anchor="middle" font-size="9" fill="var(--muted)">integration 連携履歴</text>
-  <text x="807.0" y="185" text-anchor="middle" font-size="9" fill="var(--muted)">ods 横断照会</text>
+  <rect x="468" y="154" width="140" height="46" rx="8" fill="var(--bg3)" stroke="var(--accent)" stroke-width="1.1" opacity=".55"/><rect x="464" y="158" width="140" height="46" rx="8" fill="var(--bg3)" stroke="var(--accent)" stroke-width="1.1" opacity=".55"/><rect x="460" y="162" width="140" height="46" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="534.0" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">イベント配信</text>
+  <text x="534.0" y="196" text-anchor="middle" font-size="9" fill="var(--muted)">確定した業務イベント</text>
+  <rect x="636" y="162" width="90" height="46" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="681.0" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">取込ワーカー</text>
+  <text x="681.0" y="196" text-anchor="middle" font-size="9" fill="var(--muted)">伝票関連付け</text>
+  <path d="M754,95 a56.0,11 0 0 1 112,0 v118 a56.0,11 0 0 1 -112,0 Z" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/><ellipse cx="810.0" cy="95" rx="56.0" ry="11" fill="var(--bg3)" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="810.0" y="143" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">PostgreSQL（MDM）</text>
+  <text x="810.0" y="157" text-anchor="middle" font-size="9" fill="var(--muted)">mdm 共通マスタ</text>
+  <text x="810.0" y="171" text-anchor="middle" font-size="9" fill="var(--muted)">integration 連携履歴</text>
+  <text x="810.0" y="185" text-anchor="middle" font-size="9" fill="var(--muted)">ods 横断照会</text>
   <path d="M305,240 H519 L532,263.0 L519,286 H305 L292,263.0 Z" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/>
   <text x="412.0" y="260" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">業務 API</text>
   <text x="412.0" y="274" text-anchor="middle" font-size="9" fill="var(--muted)">権限確認・署名付き URL</text>
@@ -418,13 +418,13 @@
   <line x1="246" y1="330" x2="290" y2="190" stroke="var(--ok)" stroke-width="1.8" marker-start="url(#arSA1)" marker-end="url(#arEA1)"/>
   <line x1="440" y1="128" x2="458" y2="120" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
   <line x1="440" y1="172" x2="458" y2="180" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
-  <line x1="630" y1="118" x2="746" y2="126" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
-  <line x1="638" y1="185" x2="652" y2="185" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
-  <line x1="746" y1="185" x2="752" y2="182" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
+  <line x1="630" y1="118" x2="752" y2="126" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
+  <line x1="608" y1="185" x2="634" y2="185" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
+  <line x1="726" y1="185" x2="752" y2="180" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
   <line x1="246" y1="481" x2="290" y2="430" stroke="var(--accent2)" stroke-width="1.8" marker-end="url(#arEA1)"/>
   <line x1="246" y1="419" x2="290" y2="300" stroke="var(--accent2)" stroke-width="1.8" marker-start="url(#arSA1)" marker-end="url(#arEA1)"/>
   <line x1="532" y1="263" x2="554" y2="263" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#arEA1)"/>
-  <path d="M807,224 V306 H730" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
+  <path d="M810,224 V306 H730" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
   <line x1="858" y1="130" x2="898" y2="122" stroke="var(--ok)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arEA1)"/>
   <path d="M728,266 H874 V480 H898" fill="none" stroke="var(--ok)" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arEA1)"/>
   <text x="20" y="728" font-size="10.5" font-weight="700" fill="var(--text)">形の意味</text>

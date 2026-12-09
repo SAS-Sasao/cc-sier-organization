@@ -1404,9 +1404,9 @@ def architecture() -> str:
     g.append(item("proc", 292, 100, 148, 86, "アダプタ群", "Python / Java",
                   "API・イベント・ファイル変換", col=AC))
     g.append(item("api", 460, 96, 170, 46, "共通マスタ API", "採番・承認・照会", col=AC))
-    g.append(item("queue", 460, 162, 178, 46, "イベント配信", "確定した業務イベント", col=AC))
-    g.append(item("proc", 654, 162, 92, 46, "取込ワーカー", "伝票関連付け", col=AC))
-    g.append(item("db", 748, 84, 118, 140, "PostgreSQL（MDM）", "mdm 共通マスタ",
+    g.append(item("queue", 460, 162, 148, 46, "イベント配信", "確定した業務イベント", col=AC))
+    g.append(item("proc", 636, 162, 90, 46, "取込ワーカー", "伝票関連付け", col=AC))
+    g.append(item("db", 754, 84, 112, 140, "PostgreSQL（MDM）", "mdm 共通マスタ",
                   "integration 連携履歴", "ods 横断照会", col=AC))
     g.append(item("api", 292, 240, 240, 46, "業務 API", "権限確認・署名付き URL", col=AC))
     g.append(item("store", 556, 230, 172, 72, "オブジェクトストレージ", "画像・動画の原本", col=AC))
@@ -1463,13 +1463,13 @@ def architecture() -> str:
     g.append(arr(246, 330, 290, 190, OK, bidi=True))
     g.append(arr(440, 128, 458, 120, AC))
     g.append(arr(440, 172, 458, 180, AC))
-    g.append(arr(630, 118, 746, 126, AC))
-    g.append(arr(638, 185, 652, 185, AC))
-    g.append(arr(746, 185, 752, 182, AC))
+    g.append(arr(630, 118, 752, 126, AC))
+    g.append(arr(608, 185, 634, 185, AC))   # 以前は 14px で潰れていた
+    g.append(arr(726, 185, 752, 180, AC))   # 以前は 6px で潰れていた
     g.append(arr(246, 481, 290, 430, AC2))
     g.append(arr(246, 419, 290, 300, AC2, bidi=True))
     g.append(arr(532, 263, 554, 263, OK))
-    g.append(f'<path d="M807,224 V306 H730" fill="none" stroke="{AC}" stroke-width="1.8" '
+    g.append(f'<path d="M810,224 V306 H730" fill="none" stroke="{AC}" stroke-width="1.8" '
              f'marker-end="url(#arE{U})"/>')
     g.append(arr(858, 130, 898, 122, OK, dash=True))
     g.append(f'<path d="M728,266 H874 V480 H898" fill="none" stroke="{OK}" stroke-width="1.6" '
