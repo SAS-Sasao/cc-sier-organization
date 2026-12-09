@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-08T13:28:04",
-  "case_count": 367,
+  "updated_at": "2026-12-09T13:55:20",
+  "case_count": 369,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -11386,6 +11386,66 @@
           ".companies/domain-tech-collection/docs/erp/basics/06-erp-landscape.md"
         ],
         "started": "2026-12-08T13:40:00"
+      }
+    },
+    {
+      "id": "20261208-164632-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "workflow",
+          "による日次ダイジェスト自動生成",
+          "2026-12-08"
+        ],
+        "request_head": "daily-digest-automation.yml workflow による日次ダイジェスト自動生成（2026-12",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.9,
+        "accuracy": 0.98,
+        "clarity": 0.98,
+        "total": 0.95,
+        "failure_reason": "",
+        "judge_comment": "/company-daily-digest l2_scores から自動マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-12-08T17:15:00+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-08T16:46:32"
+      }
+    },
+    {
+      "id": "20261209-134114-growthnow-architecture",
+      "state": {
+        "request_keywords": [
+          "GrowthNow",
+          "のアーキテクチャブループリント作成",
+          "販売管理=Python/PostgreSQL",
+          "他は",
+          "Java",
+          "系か",
+          "Python",
+          "DWH"
+        ],
+        "request_head": "GrowthNow のアーキテクチャブループリント作成（販売管理=Python/PostgreSQL、他は Java 系",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "data-architect,standards-lead,cloud-engineer,system-architect",
+        "mode": "subagent",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-09T13:05:00"
       }
     }
   ],
