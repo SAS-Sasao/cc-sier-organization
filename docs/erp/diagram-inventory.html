@@ -126,13 +126,43 @@ tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border)
 .b-mute{color:var(--muted);background:transparent;}
 
 /* ---- 図 ---- */
-svg{max-width:100%;height:auto;}
+svg{height:auto;}
+.fig{
+  margin:28px 0;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.fig>svg{display:block;margin:0 auto;}
 .wrap > svg, p > svg{
   display:block;margin:28px auto;padding:18px;background:var(--bg3);
   border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
 }
+@media print{ .fig{overflow:visible;} .fig>svg{min-width:0 !important;} }
 figure{margin:28px 0;}
 figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ---- 折りたたみ（詳細補足）---- */
+details{
+  margin:18px 0;background:var(--bg3);border:1px solid var(--border2);
+  border-left:4px solid var(--accent2);border-radius:0 12px 12px 0;
+  box-shadow:var(--lift);overflow:hidden;
+}
+details>summary{
+  cursor:pointer;list-style:none;padding:13px 18px;font-size:13.5px;font-weight:700;
+  color:var(--text);display:flex;align-items:center;gap:10px;user-select:none;
+  transition:background .14s;
+}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{
+  content:"▶";font-size:10px;color:var(--accent2);transition:transform .16s;flex:0 0 auto;
+}
+details[open]>summary::before{transform:rotate(90deg);}
+details>summary:hover{background:color-mix(in srgb,var(--accent2) 8%,transparent);}
+details[open]>summary{border-bottom:1px solid var(--border);}
+details>*:not(summary){margin-left:18px;margin-right:18px;}
+details>*:first-of-type:not(summary){margin-top:14px;}
+details>*:last-child{margin-bottom:16px;}
+details .table-wrap{box-shadow:none;}
 
 /* ---- 目次 ---- */
 .toc{
@@ -197,7 +227,8 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <hr>
 <h2 id="h1">1. 立ち位置図（実装済み）</h2>
 <!-- diagram:o-01 -->
-<svg viewBox="0 0 944 696" role="img" aria-label="ERP ドキュメント体系図。縦軸は段階（入力・計画・基準・状態・成果）、横軸は問い（どう進めるか・どう作るか・何を出すか）。現在開いているページを現在地として強調している。" style="width:100%;height:auto;max-width:944px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<div class="fig">
+<svg viewBox="0 0 944 696" role="img" aria-label="ERP ドキュメント体系図。縦軸は段階（入力・計画・基準・状態・成果）、横軸は問い（どう進めるか・どう作るか・何を出すか）。現在開いているページを現在地として強調している。" style="width:100%;height:auto;min-width:774px;max-width:944px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><filter id="shD" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter></defs>
   <rect x="96" y="30" width="836" height="38" rx="8" fill="var(--bg4)" stroke="var(--border2)"/>
   <text x="52" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent2)" letter-spacing="2">問い</text>
@@ -257,7 +288,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 31 / 決定 7</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38 / 決定 7</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -284,6 +315,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
   <text x="863" y="613" text-anchor="middle" font-size="10.5" fill="var(--muted)">両方の締切</text>
   <text x="446" y="672" text-anchor="middle" font-size="10.5" fill="var(--muted)">どちらも 1 冊ではない。章ごとに版を切り、要件が固まった章から設計へ送る</text>
 </svg>
+</div>
 <!-- /diagram:o-01 -->
 <div class="table-wrap"><table>
 <tr><td>ID</td><td>O-01</td></tr>
@@ -354,10 +386,11 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <tr><td>O-03</td><td>3 層レビュー</td><td>L0 / L1 / L2 と致命軸</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 <tr><td><strong>O-04</strong></td><td><strong>顧客改修受付の仕組み</strong></td><td>画面 → 受理 → CI → AI → 記録。安全策 8 項目つき</td><td>インプリメント設計</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-05</strong></td><td><strong>標準化の単位</strong></td><td><code>.claude/</code> 12 分類の標準あり／一部／無し</td><td>インプリメント設計</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-01</strong></td><td><strong>システムアーキテクチャ全体図</strong></td><td>3 ゾーン（業務モジュール / データハブ / 分析基盤）。正本の所在と未決を示す</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-07</strong></td><td><strong>開発のループ</strong></td><td>誰が・いつ・どこで・何を使って。外側＝案件の周回／内側＝やり直しの周回</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td>O-06</td><td>仕組み 28 項目の充足状況</td><td>✅3 / 🔶13 / ❌12 の分布</td><td>インプリメント設計</td><td>SVG（ヒートマップ）</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
-<tr><td><strong>R-01</strong></td><td><strong>文書への束ね方</strong></td><td>成果物 34 件 → 6 文書群。読み手と形式つき</td><td>成果物一覧</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>R-02</strong></td><td><strong>成果物の紐づき</strong></td><td>何が決まらないと何が書けないか。C-4 ⟷ C-6 の衝突</td><td>成果物一覧</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>O-08</strong></td><td><strong>標準化の 2 軸</strong></td><td>開発環境（直せる）とプロダクト（直せない）の対比</td><td>インプリメント設計</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td>O-06</td><td>仕組み 33 項目の充足状況</td><td>✅3 / 🔶13 / ❌12 の分布</td><td>インプリメント設計</td><td>SVG（ヒートマップ）</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
+<tr><td><strong>R-03</strong></td><td><strong>フェーズ × 成果物</strong></td><td>横軸=フェーズ / 縦軸=成果物の系統 / 矢印=依存。束ね方と紐づきを統合</td><td>成果物一覧</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 </tbody></table></div>
 <h3>How much — いくら</h3>
 <div class="table-wrap"><table>
@@ -375,11 +408,12 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <tr><td>Who</td><td>3</td><td>2</td></tr>
 <tr><td>When</td><td>3</td><td>1</td></tr>
 <tr><td>Where</td><td>4</td><td>4</td></tr>
-<tr><td>How</td><td>10</td><td>8</td></tr>
+<tr><td>How</td><td>11</td><td>9</td></tr>
 <tr><td>How much</td><td>3</td><td>1</td></tr>
 <tr><td><strong>合計</strong></td><td><strong>36</strong></td><td><strong>27</strong></td></tr>
 </tbody></table></div>
-<p><strong>実装済みは 13 件</strong>（O-01 / O-04 / O-05 / O-07 / E-04 / E-05 / R-01 / R-02 / Y-02 / Y-04 / B-01 / B-02 / B-03）、<strong>残り 23 件</strong>。★★ 27 件のうち 13 件が済みです。</p>
+<p><strong>実装済みは 14 件</strong>（A-01 / O-01 / O-04 / O-05 / O-07 / O-08 / E-04 / E-05 / R-03 / Y-02 / Y-04 / B-01 / B-02 / B-03）、<strong>残り 22 件</strong>。★★ 27 件のうち 14 件が済みです。</p>
+<blockquote><strong>2026-12-09</strong>: R-01（束ね方）と R-02（紐づき）を <strong>R-03 に統合</strong>しました。2 枚に分けると 「どのフェーズで作るか」と「何に依存するか」が別々になって判断できないためです。 新規に <strong>A-01 システムアーキテクチャ全体図</strong>を追加しました。</blockquote>
 <hr>
 <h2 id="h4">4. 作る順</h2>
 <div class="table-wrap"><table>
@@ -456,7 +490,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">要件定義で必要な成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-08 13:07</p>
+  <p class="updated">生成: 2026-12-09 13:52</p>
 </div>
 </body>
 </html>

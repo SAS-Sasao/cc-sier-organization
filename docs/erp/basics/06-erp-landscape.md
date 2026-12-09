@@ -167,7 +167,7 @@ kintone / Microsoft Power Platform など。**ERP ではありません。**
 
 <!-- diagram:y-04 -->
 
-<svg viewBox="0 0 668 778" role="img" aria-label="D365 Business Central、GEN、GrowthNow の機能カバー範囲の比較表。22 領域について、公式に記載が確認できたもの、上位プランのみのもの、確認できていないもの、記載がないものを区別して示している。" style="width:100%;height:auto;max-width:668px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 668 778" role="img" aria-label="D365 Business Central、GEN、GrowthNow の機能カバー範囲の比較表。22 領域について、公式に記載が確認できたもの、上位プランのみのもの、確認できていないもの、記載がないものを区別して示している。" style="width:100%;height:auto;min-width:min(100%,547px);max-width:668px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arY4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
   <marker id="arAY4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
@@ -416,7 +416,7 @@ GrowthNow はブループリントと想定しか根拠がないため、?（未
 
 <!-- diagram:y-02 -->
 
-<svg viewBox="0 0 880 470" role="img" aria-label="価格と業務範囲のポジショニング図。縦軸が月額単価、横軸がカバーする業務範囲。Microsoft Dynamics 365 Business Central の 3 プランと、ブループリント記載の現状クラウドサービスおよび GrowthNow の目標価格をプロットしている。" style="width:100%;height:auto;max-width:880px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 880 470" role="img" aria-label="価格と業務範囲のポジショニング図。縦軸が月額単価、横軸がカバーする業務範囲。Microsoft Dynamics 365 Business Central の 3 プランと、ブループリント記載の現状クラウドサービスおよび GrowthNow の目標価格をプロットしている。" style="width:100%;height:auto;min-width:min(100%,721px);max-width:880px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arY2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
   <marker id="arAY2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
@@ -492,6 +492,11 @@ Microsoft 公式（日本）の価格は次のとおりでした（2026-12-08 �
 
 単位が総額の下限だとすると、ユーザー数が増えるほど 1 人あたり単価は下がります。
 **@8,000 円との比較は、人数を置かないと成立しません。**
+
+> **【2026-12-09】ブループリントの数字そのものが噛み合っていません。**
+> 18 万 Lic × @400 円 × 12 か月 = **8.64 億円/年** で、記載の **6 億円**と 1.44 倍ずれます。
+> 6 億から逆算すると単価は **278 円/月**です。**120 億（＝6 億 × 20 倍）の根拠がここに依存**しているため、
+> 比較に使う前に確定が要ります（Q-15）。
 
 > **ブループリントの記載（D365(BC) @20,000 円/月）は公式価格より高めです。**
 > 税込み・パートナー経由・古い情報のいずれかかもしれませんが、**確認していません**（§7-2）。

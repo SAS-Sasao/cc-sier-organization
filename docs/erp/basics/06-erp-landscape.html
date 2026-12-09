@@ -126,13 +126,43 @@ tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border)
 .b-mute{color:var(--muted);background:transparent;}
 
 /* ---- 図 ---- */
-svg{max-width:100%;height:auto;}
+svg{height:auto;}
+.fig{
+  margin:28px 0;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.fig>svg{display:block;margin:0 auto;}
 .wrap > svg, p > svg{
   display:block;margin:28px auto;padding:18px;background:var(--bg3);
   border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
 }
+@media print{ .fig{overflow:visible;} .fig>svg{min-width:0 !important;} }
 figure{margin:28px 0;}
 figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ---- 折りたたみ（詳細補足）---- */
+details{
+  margin:18px 0;background:var(--bg3);border:1px solid var(--border2);
+  border-left:4px solid var(--accent2);border-radius:0 12px 12px 0;
+  box-shadow:var(--lift);overflow:hidden;
+}
+details>summary{
+  cursor:pointer;list-style:none;padding:13px 18px;font-size:13.5px;font-weight:700;
+  color:var(--text);display:flex;align-items:center;gap:10px;user-select:none;
+  transition:background .14s;
+}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{
+  content:"▶";font-size:10px;color:var(--accent2);transition:transform .16s;flex:0 0 auto;
+}
+details[open]>summary::before{transform:rotate(90deg);}
+details>summary:hover{background:color-mix(in srgb,var(--accent2) 8%,transparent);}
+details[open]>summary{border-bottom:1px solid var(--border);}
+details>*:not(summary){margin-left:18px;margin-right:18px;}
+details>*:first-of-type:not(summary){margin-top:14px;}
+details>*:last-child{margin-bottom:16px;}
+details .table-wrap{box-shadow:none;}
 
 /* ---- 目次 ---- */
 .toc{
@@ -297,7 +327,8 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <h2 id="h3">4. GrowthNow の差別化 — 主張を 1 つずつ検証する</h2>
 <h3>4.0 3 製品の機能カバー範囲</h3>
 <!-- diagram:y-04 -->
-<svg viewBox="0 0 668 778" role="img" aria-label="D365 Business Central、GEN、GrowthNow の機能カバー範囲の比較表。22 領域について、公式に記載が確認できたもの、上位プランのみのもの、確認できていないもの、記載がないものを区別して示している。" style="width:100%;height:auto;max-width:668px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<div class="fig">
+<svg viewBox="0 0 668 778" role="img" aria-label="D365 Business Central、GEN、GrowthNow の機能カバー範囲の比較表。22 領域について、公式に記載が確認できたもの、上位プランのみのもの、確認できていないもの、記載がないものを区別して示している。" style="width:100%;height:auto;min-width:min(100%,547px);max-width:668px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arY4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
   <marker id="arAY4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
@@ -502,6 +533,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
   <text x="40" y="722" font-size="11" font-weight="700" fill="var(--text)">読み取れること: D365 BC は範囲が最も広い。だが<tspan fill="var(--accent2)">勤怠と給与計算は持たない</tspan>（人事は記録が中心）</text>
   <text x="40" y="742" font-size="10.5" fill="var(--muted)">GEN も人事まわりは公式サイトで確認できなかった。GrowthNow の列は ? が多い — <tspan fill="var(--warn)">まだ決めていないということ</tspan></text>
 </svg>
+</div>
 <!-- /diagram:y-04 -->
 <p><strong>? は「確認できていない」であって「無い」ではありません。</strong> GEN は公式サイト 2 ページ、 GrowthNow はブループリントと想定しか根拠がないため、?（未確認）が多くなっています。</p>
 <p>読み取れることは 3 つです。</p>
@@ -534,7 +566,8 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <blockquote><strong>これは「似た製品がある」という話ではありません。</strong> GrowthNow が差別化として挙げている 項目の多くが、<strong>同じ市場の既存製品に実装済み</strong>だということです。 何で勝つのかを、ここから組み直す必要があります。</blockquote>
 <h3>4.2 価格は差別化になる（唯一、数字で確認できた点）</h3>
 <!-- diagram:y-02 -->
-<svg viewBox="0 0 880 470" role="img" aria-label="価格と業務範囲のポジショニング図。縦軸が月額単価、横軸がカバーする業務範囲。Microsoft Dynamics 365 Business Central の 3 プランと、ブループリント記載の現状クラウドサービスおよび GrowthNow の目標価格をプロットしている。" style="width:100%;height:auto;max-width:880px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<div class="fig">
+<svg viewBox="0 0 880 470" role="img" aria-label="価格と業務範囲のポジショニング図。縦軸が月額単価、横軸がカバーする業務範囲。Microsoft Dynamics 365 Business Central の 3 プランと、ブループリント記載の現状クラウドサービスおよび GrowthNow の目標価格をプロットしている。" style="width:100%;height:auto;min-width:min(100%,721px);max-width:880px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arY2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
   <marker id="arAY2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
@@ -590,6 +623,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
   <text x="40" y="422" font-size="10.5" fill="var(--text)"><tspan font-weight="700">現状クラウド / GrowthNow の 2 点</tspan>: ブループリント（画像 PDF の目視読み取り）。<tspan fill="var(--warn)">数値は Q-15 / D-03 で要確認</tspan></text>
   <text x="40" y="440" font-size="10" fill="var(--warn)">SAP / Oracle / 国産統合型 / 業務特化クラウド / kintone は<tspan font-weight="700">価格を確認していないため非表示</tspan>。推測で点を置かない</text>
 </svg>
+</div>
 <!-- /diagram:y-02 -->
 <p>Microsoft 公式（日本）の価格は次のとおりでした（2026-12-08 取得、年払い・税別）。</p>
 <div class="table-wrap"><table>
@@ -601,6 +635,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <p><strong>GrowthNow の @8,000 円は、Premium の約 1/2、Essentials の約 2/3 です。</strong> 価格差は実在します。</p>
 <p><strong>GEN の価格は月額 23,500 円〜</strong>（GEN TRADING の場合・税別・GMSP 除く）です。 ただし <strong>ユーザー単価なのか総額の下限なのかが読み取れませんでした</strong>。 公式には「ユーザー数に応じた柔軟な課金」とあるため、<strong>基本料金の下限</strong>である可能性が高いものの、 <strong>確認できていないので図にはプロットしていません</strong>（§7-3）。</p>
 <p>単位が総額の下限だとすると、ユーザー数が増えるほど 1 人あたり単価は下がります。 <strong>@8,000 円との比較は、人数を置かないと成立しません。</strong></p>
+<blockquote><strong>【2026-12-09】ブループリントの数字そのものが噛み合っていません。</strong> 18 万 Lic × @400 円 × 12 か月 = <strong>8.64 億円/年</strong> で、記載の <strong>6 億円</strong>と 1.44 倍ずれます。 6 億から逆算すると単価は <strong>278 円/月</strong>です。<strong>120 億（＝6 億 × 20 倍）の根拠がここに依存</strong>しているため、 比較に使う前に確定が要ります（Q-15）。</blockquote>
 <blockquote><strong>ブループリントの記載（D365(BC) @20,000 円/月）は公式価格より高めです。</strong> 税込み・パートナー経由・古い情報のいずれかかもしれませんが、<strong>確認していません</strong>（§7-2）。 <strong>比較の根拠になる数字なので、どちらを使うかを決める必要があります。</strong></blockquote>
 <p><strong>製造を含むのは Premium だけ</strong>という点も重要です。笹尾さんの担当である生産管理は、 <strong>D365 では上位プランの機能</strong>にあたります。ここが直接の比較相手です。</p>
 <h3>4.3 「BI ツール不要」が差別化になる条件</h3>
@@ -726,7 +761,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <ol>
 <li><strong>競合が GrowthNow をどう評価するかは分かりません。</strong> 本資料は自社側から見た整理です</li>
 </ol>
-  <p class="updated">生成: 2026-12-08 13:07</p>
+  <p class="updated">生成: 2026-12-09 13:52</p>
 </div>
 </body>
 </html>

@@ -126,13 +126,43 @@ tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border)
 .b-mute{color:var(--muted);background:transparent;}
 
 /* ---- 図 ---- */
-svg{max-width:100%;height:auto;}
+svg{height:auto;}
+.fig{
+  margin:28px 0;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.fig>svg{display:block;margin:0 auto;}
 .wrap > svg, p > svg{
   display:block;margin:28px auto;padding:18px;background:var(--bg3);
   border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
 }
+@media print{ .fig{overflow:visible;} .fig>svg{min-width:0 !important;} }
 figure{margin:28px 0;}
 figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ---- 折りたたみ（詳細補足）---- */
+details{
+  margin:18px 0;background:var(--bg3);border:1px solid var(--border2);
+  border-left:4px solid var(--accent2);border-radius:0 12px 12px 0;
+  box-shadow:var(--lift);overflow:hidden;
+}
+details>summary{
+  cursor:pointer;list-style:none;padding:13px 18px;font-size:13.5px;font-weight:700;
+  color:var(--text);display:flex;align-items:center;gap:10px;user-select:none;
+  transition:background .14s;
+}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{
+  content:"▶";font-size:10px;color:var(--accent2);transition:transform .16s;flex:0 0 auto;
+}
+details[open]>summary::before{transform:rotate(90deg);}
+details>summary:hover{background:color-mix(in srgb,var(--accent2) 8%,transparent);}
+details[open]>summary{border-bottom:1px solid var(--border);}
+details>*:not(summary){margin-left:18px;margin-right:18px;}
+details>*:first-of-type:not(summary){margin-top:14px;}
+details>*:last-child{margin-bottom:16px;}
+details .table-wrap{box-shadow:none;}
 
 /* ---- 目次 ---- */
 .toc{
@@ -203,7 +233,8 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <h3>2.2 ERP が解くこと</h3>
 <p><strong>1 つの取引を 1 回だけ記録し、各部門がそれぞれの見方で同じデータを見る。</strong></p>
 <!-- diagram:b-01 -->
-<svg viewBox="0 0 880 330" role="img" aria-label="ERP が解くこと。受注を 1 回だけ入力すると、営業・在庫・会計・経営がそれぞれの見方で同じデータを見る。" style="width:100%;height:auto;max-width:880px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<div class="fig">
+<svg viewBox="0 0 880 330" role="img" aria-label="ERP が解くこと。受注を 1 回だけ入力すると、営業・在庫・会計・経営がそれぞれの見方で同じデータを見る。" style="width:100%;height:auto;min-width:min(100%,721px);max-width:880px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arB1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
   <marker id="arAB1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
@@ -243,6 +274,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
   <text x="440" y="275" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">見え方は部門ごとに違うが、元になっているデータは同じ 1 件</text>
   <text x="440" y="291" text-anchor="middle" font-size="10" fill="var(--muted)">これが無いと、二重入力・数字の不一致・月次の遅れが起きる</text>
 </svg>
+</div>
 <!-- /diagram:b-01 -->
 <h3>2.3 代表的なモジュール</h3>
 <div class="table-wrap"><table>
@@ -324,7 +356,8 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <h3>4.4 会計への仕訳はどこから来るか</h3>
 <p>販売管理・生産管理を持つなら、<strong>売上と原価の仕訳はそこから流れてきます</strong>。</p>
 <!-- diagram:b-02 -->
-<svg viewBox="0 0 880 352" role="img" aria-label="会計への仕訳の出どころ。販売管理の売上、生産管理の原価、経費管理の費用、勤怠と給与の人件費が会計の総勘定元帳へ集まり、試算表と決算書になる。販売と生産は既存アプリのため既存システム連携になる。" style="width:100%;height:auto;max-width:880px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<div class="fig">
+<svg viewBox="0 0 880 352" role="img" aria-label="会計への仕訳の出どころ。販売管理の売上、生産管理の原価、経費管理の費用、勤怠と給与の人件費が会計の総勘定元帳へ集まり、試算表と決算書になる。販売と生産は既存アプリのため既存システム連携になる。" style="width:100%;height:auto;min-width:min(100%,721px);max-width:880px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arB2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
   <marker id="arAB2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
@@ -378,6 +411,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
   <rect x="24" y="306" width="830" height="34" rx="10" fill="var(--bg3)" stroke="var(--warn)" stroke-dasharray="6 5"/>
   <text x="40" y="327" font-size="10.5" fill="var(--text)">販売管理・生産管理は既存アプリ。会計へ渡す仕訳の IF は「モジュール間」ではなく「既存システム連携」になる（Q-30）</text>
 </svg>
+</div>
 <!-- /diagram:b-02 -->
 <p>既存アプリから仕訳を受け取る場合、<strong>モジュール間 IF（外部 IF 一覧の A 系）が内部ではなく 既存システム連携</strong>になります。外部 IF 一覧の見直しが必要です。</p>
 <hr>
@@ -416,7 +450,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <li>§4.3 の「要件定義の量が倍近く変わる」は<strong>見積もりであって試算していない</strong></li>
 <li>GrowthNow が既存のどの製品と比較されるか（D365 以外）を<strong>確認していない</strong></li>
 </ol>
-  <p class="updated">生成: 2026-12-08 13:07</p>
+  <p class="updated">生成: 2026-12-09 13:52</p>
 </div>
 </body>
 </html>

@@ -28,7 +28,7 @@
 
 <!-- diagram:o-01 -->
 
-<svg viewBox="0 0 944 696" role="img" aria-label="ERP ドキュメント体系図。縦軸は段階（入力・計画・基準・状態・成果）、横軸は問い（どう進めるか・どう作るか・何を出すか）。現在開いているページを現在地として強調している。" style="width:100%;height:auto;max-width:944px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 944 696" role="img" aria-label="ERP ドキュメント体系図。縦軸は段階（入力・計画・基準・状態・成果）、横軸は問い（どう進めるか・どう作るか・何を出すか）。現在開いているページを現在地として強調している。" style="width:100%;height:auto;min-width:774px;max-width:944px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><filter id="shD" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter></defs>
   <rect x="96" y="30" width="836" height="38" rx="8" fill="var(--bg4)" stroke="var(--border2)"/>
   <text x="52" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent2)" letter-spacing="2">問い</text>
@@ -88,7 +88,7 @@
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 31 / 決定 7</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38 / 決定 7</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -128,7 +128,7 @@
 
 <!-- diagram:e-04 -->
 
-<svg viewBox="0 0 900 610" role="img" aria-label="前提とする構成。手元のローカル端末でオーナーが決め Claude Code が作り、クラウドの GitHub で回し、AWS または Vercel の実行環境に載せる。" style="width:100%;height:auto;max-width:900px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 900 610" role="img" aria-label="前提とする構成。手元のローカル端末でオーナーが決め Claude Code が作り、クラウドの GitHub で回し、AWS または Vercel の実行環境に載せる。" style="width:100%;height:auto;min-width:min(100%,738px);max-width:900px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
   <marker id="arAS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
@@ -229,6 +229,9 @@
 | L-16 | ドキュメント生成 | HTML / Word / Excel / PowerPoint |
 | L-17 | 図の生成 | 構成図、業務フロー、ER 図 |
 | L-18 | **顧客からの改修受付** | 顧客操作を起点に安全に変更を起こす |
+| **L-19** | **マスタ統合（データハブ）** | 共通マスタの採番・承認・配信 |
+| **L-20** | **イベント連携基盤** | 確定した業務イベントを配り、取りこぼさない |
+| **L-21** | **既存アプリの統合／連携** | 動いている販売・生産をどう組み込むか |
 
 ### 2.2 横断の仕組み
 
@@ -244,6 +247,8 @@
 | X-08 | 完了判定の規律 | 主張ではなく証拠（[運営ガイド §6](pj-operation-guide.md)） |
 | X-09 | 記録と学習 | 実行記録の蓄積と再利用 |
 | X-10 | コスト管理 | AI 実行コストの制御 |
+| **X-11** | **共通データ構造の標準** | 共通マスタ・共通トランザクションのスキーマと採番 |
+| **X-12** | **イベント定義の版管理** | イベント名・項目・互換性の決まり |
 
 ---
 
@@ -295,8 +300,14 @@
 | X-08 | 完了判定 | ❌ **機能していない** | `completed` 237 件中 **92.4%** が未検証事項を書いていない |
 | X-09 | 記録と学習 | ✅ あり | タスク記録 + 学習蓄積の仕組みあり |
 | X-10 | コスト管理 | 🔶 一部 | 方針設定のみ |
+| L-19 | マスタ統合 | ❌ **無し** | 方式案は [PJ 運営ガイド §1.5](pj-operation-guide.md)。標準は未着手 |
+| L-20 | イベント連携 | ❌ **無し** | 基盤の選定も未（Q-34） |
+| L-21 | 既存アプリ統合 | ❌ **無し** | 既存の中身が未確認（Q-29 / Q-30） |
+| X-11 | 共通データ構造 | ❌ **無し** | §4.6 で扱う |
+| X-12 | イベント定義 | ❌ **無し** | §4.6 で扱う |
 
-**集計: ✅ 3 / 🔶 13 / ❌ 12。** 案件実装の中核（要件定義・設計・受入・リリース）がまとまって空いています。
+**集計: ✅ 3 / 🔶 13 / ❌ 17（計 33 項目）。** 案件実装の中核（要件定義・設計・受入・リリース）に加え、
+**2026-12-09 に追加したプロダクト側の 5 項目（L-19〜L-21 / X-11・X-12）も全て未着手**です。
 
 ---
 
@@ -304,7 +315,7 @@
 
 <!-- diagram:o-05 -->
 
-<svg viewBox="0 0 900 514" role="img" aria-label="Claude Code で標準化すべきファイルの一覧。.claude 配下の 12 分類について、標準あり・一部・無しを色で示している。" style="width:100%;height:auto;max-width:900px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 900 514" role="img" aria-label="Claude Code で標準化すべきファイルの一覧。.claude 配下の 12 分類について、標準あり・一部・無しを色で示している。" style="width:100%;height:auto;min-width:738px;max-width:900px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <text x="24" y="26" font-size="13" font-weight="700" fill="var(--text)">.claude/ で標準化する単位</text>
   <rect x="24" y="42" width="272" height="86" rx="11" fill="var(--bg3)" stroke="var(--ok)" stroke-width="1.8"/>
   <rect x="24" y="42" width="5" height="86" rx="2.5" fill="var(--ok)"/>
@@ -427,7 +438,7 @@
 
 ### 4.3 Skill カタログ（X-02）
 
-工程（L-01〜L-18）に対応させます。足りないものは §10 で作ります。
+工程（L-01〜L-21）に対応させます。足りないものは §10 で作ります。
 
 | 決めること | 論点 |
 |---|---|
@@ -453,6 +464,156 @@
 | 更新 | 案件側で改変されたものを本体へ戻す道筋 |
 
 ---
+
+### 4.6 プロダクト側の標準化単位
+
+§4.1〜4.5 は **開発環境**（`.claude/` 配下）の標準化でした。
+[アーキテクチャ全体図](pj-operation-guide.md)が決まったことで、
+**プロダクトそのものの標準化**という別の軸が立ちます。
+
+<!-- diagram:o-08 -->
+
+<svg viewBox="0 0 1000 486" role="img" aria-label="標準化の 2 軸。左が開発環境の標準化（いつでも直せる）、右がプロダクトの標準化（後から直せない）。右の 8 単位はすべて未着手で、概要設計までに決める必要がある。" style="width:100%;height:auto;min-width:min(100%,820px);max-width:1000px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arO8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <marker id="arAO8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
+  <marker id="arWO8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <marker id="arNO8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
+  <filter id="shO8" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
+  <filter id="shlO8" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
+  <linearGradient id="gAO8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
+  </defs>
+  <text x="20" y="24" font-size="14" font-weight="700" fill="var(--text)">標準化の 2 軸 — 直せるものと、直せないもの</text>
+  <rect x="20" y="44" width="418" height="300" rx="14" fill="color-mix(in srgb,var(--accent) 6%,var(--bg3))" stroke="var(--accent)" stroke-width="1.8"/>
+  <rect x="20" y="44" width="418" height="36" rx="14" fill="var(--accent)"/>
+  <rect x="20" y="66" width="418" height="14" fill="var(--accent)"/>
+  <text x="36" y="68" font-size="13.5" font-weight="700" fill="#fff">開発環境の標準化</text>
+  <text x="422" y="67" text-anchor="end" font-size="10.5" fill="#fff" opacity=".9">いつでも直せる</text>
+  <text x="36" y="100" font-size="10.5" fill="var(--muted)">Claude Code / GitHub / クラウド の使い方</text>
+  <rect x="36" y="74" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="96" y="94" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">CLAUDE.md</text>
+  <rect x="166" y="74" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="226" y="94" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">settings.json</text>
+  <rect x="296" y="74" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="356" y="94" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">.mcp.json</text>
+  <rect x="36" y="116" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="96" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">rules/</text>
+  <rect x="166" y="116" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="226" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">skills/</text>
+  <rect x="296" y="116" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="356" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">agents/</text>
+  <rect x="36" y="158" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="96" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">hooks/</text>
+  <rect x="166" y="158" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="226" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">plugins/</text>
+  <rect x="296" y="158" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="356" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">memory</text>
+  <rect x="36" y="200" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="96" y="220" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">agent-teams</text>
+  <rect x="166" y="200" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="226" y="220" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">keybindings</text>
+  <rect x="296" y="200" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="356" y="220" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">statusline 他</text>
+  <text x="36" y="262" font-size="10" fill="var(--muted)">変えると開発のやり方が変わる。走りながら直してよい</text>
+  <rect x="36" y="276" width="386" height="52" rx="9" fill="var(--bg2)" stroke="var(--accent)" stroke-dasharray="5 4"/>
+  <text x="50" y="296" font-size="10.5" font-weight="700" fill="var(--text)">現状: 標準あり 5 / 一部 4 / 無し 3</text>
+  <text x="50" y="314" font-size="9.5" fill="var(--muted)">詳細は §4.1〜4.5 と O-05 の図</text>
+  <rect x="462" y="44" width="518" height="368" rx="14" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg3))" stroke="var(--accent2)" stroke-width="1.8"/>
+  <rect x="462" y="44" width="518" height="36" rx="14" fill="var(--accent2)"/>
+  <rect x="462" y="66" width="518" height="14" fill="var(--accent2)"/>
+  <text x="478" y="68" font-size="13.5" font-weight="700" fill="#fff">プロダクトの標準化</text>
+  <text x="964" y="67" text-anchor="end" font-size="10.5" fill="#fff" opacity=".9">後から直せない</text>
+  <text x="478" y="100" font-size="10.5" fill="var(--muted)">製品のデータ構造・API・イベント</text>
+  <rect x="478" y="74" width="236" height="52" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shO8)"/>
+  <circle cx="504" cy="100" r="14" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.56"><ellipse cx="504" cy="95.66" rx="5.7288" ry="2.2568"/><path d="M498.2712,95.66 v8.68 a5.7288,2.2568 0 0 0 11.4576,0 v-8.68"/><path d="M498.2712,100 a5.7288,2.2568 0 0 0 11.4576,0"/></g>
+  <text x="528" y="96" font-size="11.5" font-weight="700" fill="var(--text)">共通マスタ DB</text>
+  <text x="528" y="113" font-size="9" fill="var(--muted)">スキーマ・命名・全社 ID の採番</text>
+  <rect x="724" y="74" width="236" height="52" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shO8)"/>
+  <circle cx="750" cy="100" r="14" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.56" stroke-linejoin="round"><path d="M745.4864,93.056 h5.9024 l3.1247999999999996,3.1247999999999996 v10.7632 h-9.0272 Z"/><path d="M747.5696,100.3472 h4.8608"/><path d="M747.5696,103.1248 h4.8608"/></g>
+  <text x="774" y="96" font-size="11.5" font-weight="700" fill="var(--text)">共通トランザクション</text>
+  <text x="774" y="113" font-size="9" fill="var(--muted)">伝票明細どうしの関連</text>
+  <rect x="478" y="136" width="236" height="52" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shO8)"/>
+  <circle cx="504" cy="162" r="14" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.65" stroke-linecap="round"><circle cx="499.66" cy="157.226" r="1.9964"/><circle cx="499.66" cy="167.3816" r="1.9964"/><circle cx="509.0344" cy="157.226" r="1.9964"/><path d="M499.66,159.2224 V165.3852"/><path d="M509.0344,159.2224 v2.7776 a3.906,3.906 0 0 1 -3.906,3.906 h-1.5623999999999998"/></g>
+  <text x="528" y="158" font-size="11.5" font-weight="700" fill="var(--text)">イベント定義</text>
+  <text x="528" y="175" font-size="9" fill="var(--muted)">名前・項目・版・互換性</text>
+  <rect x="724" y="136" width="236" height="52" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shO8)"/>
+  <circle cx="750" cy="162" r="14" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.56" stroke-linecap="round"><path d="M745.66,155.924 v4.34 a4.34,4.34 0 0 0 8.68,0 v-4.34"/><path d="M748.0904,154.7088 v2.6039999999999996"/><path d="M751.9096,154.7088 v2.6039999999999996"/><path d="M750,164.604 v4.34"/></g>
+  <text x="774" y="158" font-size="11.5" font-weight="700" fill="var(--text)">API 規約</text>
+  <text x="774" y="175" font-size="9" fill="var(--muted)">OpenAPI・エラー・認可</text>
+  <rect x="478" y="198" width="236" height="52" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shO8)"/>
+  <circle cx="504" cy="224" r="14" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.56" stroke-linejoin="round"><path d="M504,217.056 l5.3816,2.2568 v4.34 a7.812,7.812 0 0 1 -5.3816,7.2912 a7.812,7.812 0 0 1 -5.3816,-7.2912 v-4.34 Z"/></g>
+  <text x="528" y="220" font-size="11.5" font-weight="700" fill="var(--text)">テナント分離の実装</text>
+  <text x="528" y="237" font-size="9" fill="var(--muted)">判定の置き場所・漏れない保証</text>
+  <rect x="724" y="198" width="236" height="52" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shO8)"/>
+  <circle cx="750" cy="224" r="14" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.56" stroke-linejoin="round"><path d="M750,217.056 l5.3816,2.2568 v4.34 a7.812,7.812 0 0 1 -5.3816,7.2912 a7.812,7.812 0 0 1 -5.3816,-7.2912 v-4.34 Z"/></g>
+  <text x="774" y="220" font-size="11.5" font-weight="700" fill="var(--text)">監査証跡の形式</text>
+  <text x="774" y="237" font-size="9" fill="var(--muted)">誰が・いつ・何を</text>
+  <rect x="478" y="260" width="236" height="52" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shO8)"/>
+  <circle cx="504" cy="286" r="14" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.56" stroke-linejoin="round"><path d="M499.4864,279.056 h5.9024 l3.1247999999999996,3.1247999999999996 v10.7632 h-9.0272 Z"/><path d="M501.5696,286.3472 h4.8608"/><path d="M501.5696,289.1248 h4.8608"/></g>
+  <text x="528" y="282" font-size="11.5" font-weight="700" fill="var(--text)">法令要件の実装</text>
+  <text x="528" y="299" font-size="9" fill="var(--muted)">電帳法・インボイス</text>
+  <rect x="724" y="260" width="236" height="52" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shO8)"/>
+  <circle cx="750" cy="286" r="14" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.56"><ellipse cx="750" cy="281.66" rx="5.7288" ry="2.2568"/><path d="M744.2712,281.66 v8.68 a5.7288,2.2568 0 0 0 11.4576,0 v-8.68"/><path d="M744.2712,286 a5.7288,2.2568 0 0 0 11.4576,0"/></g>
+  <text x="774" y="282" font-size="11.5" font-weight="700" fill="var(--text)">マスタの履歴</text>
+  <text x="774" y="299" font-size="9" fill="var(--muted)">有効期間 / バイテンポラル</text>
+  <rect x="478" y="332" width="486" height="62" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="492" y="352" font-size="10.5" font-weight="700" fill="var(--text)">現状: 8 単位すべて未着手</text>
+  <text x="492" y="370" font-size="9.5" fill="var(--muted)">変えると顧客のデータが影響を受ける。移行が必要になる</text>
+  <text x="492" y="386" font-size="9.5" fill="var(--warn)">だから概要設計までに決める（1 月の対象）</text>
+  <rect x="20" y="424" width="960" height="46" rx="11" fill="var(--bg3)" stroke="var(--accent2)" stroke-dasharray="6 5"/>
+  <text x="38" y="444" font-size="11.5" font-weight="700" fill="var(--text)">先に決めるのは右側。取り返しがつかないのは右側だから</text>
+  <text x="38" y="462" font-size="10" fill="var(--muted)">左は後から直しても開発者が困るだけだが、右を後から直すと顧客のデータ移行が発生する</text>
+</svg>
+
+<!-- /diagram:o-08 -->
+
+| 単位 | 標準化すること | 決めないと起きること |
+|---|---|---|
+| **共通マスタ DB** | スキーマ名・テーブル命名・全社 ID の採番・コード対応表の形 | モジュールごとに別のマスタができ、統合が成立しない |
+| **共通トランザクション** | 伝票明細の関連（元明細 → 先明細 → 関係種別） | 分納・合算計上を表現できず、追跡が切れる |
+| **イベント定義** | 名前・項目・版の付け方・互換性の壊し方 | 片方を直すともう片方が壊れる |
+| **API 規約** | OpenAPI・エラーの返し方・認可の単位 | アダプタごとに作法が違い、保守できない |
+| **テナント分離の実装** | テナント判定の置き場所・漏れない保証 | 1 箇所の書き忘れで他社データが見える |
+| **監査証跡の形式** | 誰が・いつ・何を・どう変えたか | 監査で答えられない。後付けは困難 |
+| **法令要件の実装** | 電帳法・インボイスの保存と記載事項 | データモデルからやり直しになる |
+| **マスタの履歴** | 有効期間かバイテンポラルか、全マスタで統一するか | 時点指定で引くと層ごとに答えが違う |
+
+<details>
+<summary>詳細: なぜ「共通マスタ DB」が標準化の単位なのか</summary>
+
+GrowthNow は**複数のモジュールが 1 つの製品として売られます**。
+販売管理が持つ得意先と、会計が持つ取引先が別物なら「全データを保有」は名乗れません。
+
+共通マスタをハブに置く方式を採るなら、**次を製品の標準として固定**する必要があります。
+
+| 決めること | 例 |
+|---|---|
+| スキーマの分け方 | `mdm`（共通マスタ）/ `integration`（連携履歴）/ `ods`（横断照会） |
+| 全社 ID の形 | 取引先 `BP-00042` のような、モジュール非依存の識別子 |
+| コード対応表 | 販売の `C-015` と会計の `V-098` を同じ全社 ID に結ぶ表 |
+| 請求先・納入先・支払先 | **同一法人でも別に識別する**（1 つにまとめると請求と配送が破綻する） |
+| 配信方式 | 同期 API / イベント / CDC のどれで配るか（Q-33） |
+
+**ここを個別モジュールの都合で決めさせると、後から統一できません。**
+
+</details>
+
+<details>
+<summary>詳細: 開発環境の標準化との違い</summary>
+
+| | 開発環境の標準化（§4.1〜4.5） | プロダクトの標準化（§4.6） |
+|---|---|---|
+| 対象 | `.claude/` 配下・GitHub・クラウド | 製品のデータ構造・API・イベント |
+| 変えたときの影響 | 開発のやり方が変わる | **顧客のデータが影響を受ける** |
+| 変更の自由度 | 高い。いつでも直せる | **低い。移行が必要になる** |
+| 決める時期 | 走りながらでよい | **概要設計までに決める** |
+
+**右側のほうが取り返しがつきません。** だから 1 月の対象に入れています。
+
+</details>
+
+---
+
 
 ## 5. GitHub 運用の標準
 
@@ -509,7 +670,7 @@
 
 <!-- diagram:e-05 -->
 
-<svg viewBox="0 0 840 250" role="img" aria-label="ドキュメントの変換。Markdown を原本として HTML・Word・PowerPoint を生成する。HTML は実装済み、Word と PowerPoint は未実装。" style="width:100%;height:auto;max-width:840px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 840 292" role="img" aria-label="ドキュメントの変換。Markdown を原本として HTML・Word・PowerPoint を生成する。HTML は実装済み、Word と PowerPoint は未実装。" style="width:100%;height:auto;min-width:min(100%,688px);max-width:840px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arE5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
   <marker id="arAE5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
@@ -542,9 +703,9 @@
   <text x="424" y="208" font-size="10" fill="var(--muted)">企画・投資判断資料</text>
   <rect x="642" y="184" width="54" height="20" rx="10" fill="color-mix(in srgb,var(--ng) 15%,transparent)" stroke="var(--ng)"/>
   <text x="669" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ng)">無し</text>
-  <rect x="24" y="196" width="792" height="40" rx="10" fill="var(--bg3)" stroke="var(--warn)" stroke-dasharray="6 5"/>
-  <text x="40" y="214" font-size="10.5" font-weight="700" fill="var(--text)">Office 側を直接編集しないこと。原本が 2 つに割れる</text>
-  <text x="40" y="230" font-size="10" fill="var(--muted)">Word / PowerPoint の生成は未実装（Q-10 / Q-11）。社内フォーマットを再現できるかも未検証（Q-12）</text>
+  <rect x="24" y="234" width="792" height="44" rx="10" fill="var(--bg3)" stroke="var(--warn)" stroke-dasharray="6 5"/>
+  <text x="40" y="254" font-size="10.5" font-weight="700" fill="var(--text)">Office 側を直接編集しないこと。原本が 2 つに割れる</text>
+  <text x="40" y="270" font-size="10" fill="var(--muted)">Word / PowerPoint の生成は未実装（Q-10 / Q-11）。社内フォーマットを再現できるかも未検証（Q-12）</text>
 </svg>
 
 <!-- /diagram:e-05 -->
@@ -572,7 +733,7 @@
 
 <!-- diagram:o-04 -->
 
-<svg viewBox="0 0 958 364" role="img" aria-label="顧客からの改修受付の仕組み。画面のカードから受理、CI の起動、AI の実行、結果の記録まで 5 段で進み、認可や同時実行制限など 8 項目の安全策が入っている。" style="width:100%;height:auto;max-width:958px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 958 364" role="img" aria-label="顧客からの改修受付の仕組み。画面のカードから受理、CI の起動、AI の実行、結果の記録まで 5 段で進み、認可や同時実行制限など 8 項目の安全策が入っている。" style="width:100%;height:auto;min-width:min(100%,785px);max-width:958px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
   <marker id="arAR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
@@ -738,7 +899,7 @@
 4. §6 の AWS / Vercel 選択基準は**一般論**。社内の制約・既存契約を確認していない
 5. **社内に既存の開発標準があるかを確認していない**。あれば本書と衝突する
 6. §3.2 の充足判定は**キーワード検索と目視**によるもので、取りこぼしの可能性がある
-7. 必要な仕組み（L-01〜L-18 / X-01〜X-10）の**粒度が適切かは未検証**。実際に使うと割り直しが要るはず
+7. 必要な仕組み（L-01〜L-21 / X-01〜X-12）の**粒度が適切かは未検証**。実際に使うと割り直しが要るはず
 8. 工数を**見積もっていない**。§10 の各段階が何日かは不明
 
 ---

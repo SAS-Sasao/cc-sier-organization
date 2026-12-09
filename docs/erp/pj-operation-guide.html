@@ -126,13 +126,43 @@ tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border)
 .b-mute{color:var(--muted);background:transparent;}
 
 /* ---- 図 ---- */
-svg{max-width:100%;height:auto;}
+svg{height:auto;}
+.fig{
+  margin:28px 0;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.fig>svg{display:block;margin:0 auto;}
 .wrap > svg, p > svg{
   display:block;margin:28px auto;padding:18px;background:var(--bg3);
   border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
 }
+@media print{ .fig{overflow:visible;} .fig>svg{min-width:0 !important;} }
 figure{margin:28px 0;}
 figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ---- 折りたたみ（詳細補足）---- */
+details{
+  margin:18px 0;background:var(--bg3);border:1px solid var(--border2);
+  border-left:4px solid var(--accent2);border-radius:0 12px 12px 0;
+  box-shadow:var(--lift);overflow:hidden;
+}
+details>summary{
+  cursor:pointer;list-style:none;padding:13px 18px;font-size:13.5px;font-weight:700;
+  color:var(--text);display:flex;align-items:center;gap:10px;user-select:none;
+  transition:background .14s;
+}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{
+  content:"▶";font-size:10px;color:var(--accent2);transition:transform .16s;flex:0 0 auto;
+}
+details[open]>summary::before{transform:rotate(90deg);}
+details>summary:hover{background:color-mix(in srgb,var(--accent2) 8%,transparent);}
+details[open]>summary{border-bottom:1px solid var(--border);}
+details>*:not(summary){margin-left:18px;margin-right:18px;}
+details>*:first-of-type:not(summary){margin-top:14px;}
+details>*:last-child{margin-bottom:16px;}
+details .table-wrap{box-shadow:none;}
 
 /* ---- 目次 ---- */
 .toc{
@@ -177,7 +207,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
   <div class="crumb"><a href="../index.html">トップ</a> › <a href="./index.html">ERP / GrowthNow</a></div>
   <h1>PJ 運営ガイド（AI 駆動開発前提）</h1>
   <div class="metabar"><span class="tag">作成日: 2026-12-07</span><span class="tag">ドキュメント種別: 運営ガイド（v0.1 素案）</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. このガイドの立ち位置</a></li><li><a href="#h1">1. 体制と役割</a></li><li><a href="#h2">2. 進め方</a></li><li><a href="#h3">3. 意思決定と未決管理</a></li><li><a href="#h4">4. ドキュメント運用</a></li><li><a href="#h5">5. GitHub 運用</a></li><li><a href="#h6">6. レビューと完了判定</a></li><li><a href="#h7">7. 進捗の可視化</a></li><li><a href="#h8">8. コスト管理</a></li><li><a href="#h9">9. 標準化資産の管理</a></li><li><a href="#h10">10. このガイドで確認していないこと</a></li><li><a href="#h11">関連</a></li></ol></nav>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. このガイドの立ち位置</a></li><li><a href="#h1">1. 体制と役割</a></li><li><a href="#h2">1.5 アーキテクチャ全体図（ブループリント）</a></li><li><a href="#h3">2. 進め方</a></li><li><a href="#h4">3. 意思決定と未決管理</a></li><li><a href="#h5">4. ドキュメント運用</a></li><li><a href="#h6">5. GitHub 運用</a></li><li><a href="#h7">6. レビューと完了判定</a></li><li><a href="#h8">7. 進捗の可視化</a></li><li><a href="#h9">8. コスト管理</a></li><li><a href="#h10">9. 標準化資産の管理</a></li><li><a href="#h11">10. このガイドで確認していないこと</a></li><li><a href="#h12">関連</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-07</td></tr>
@@ -198,7 +228,8 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <hr>
 <h3>文書の立ち位置</h3>
 <!-- diagram:o-01 -->
-<svg viewBox="0 0 944 696" role="img" aria-label="ERP ドキュメント体系図。縦軸は段階（入力・計画・基準・状態・成果）、横軸は問い（どう進めるか・どう作るか・何を出すか）。現在開いているページを現在地として強調している。" style="width:100%;height:auto;max-width:944px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<div class="fig">
+<svg viewBox="0 0 944 696" role="img" aria-label="ERP ドキュメント体系図。縦軸は段階（入力・計画・基準・状態・成果）、横軸は問い（どう進めるか・どう作るか・何を出すか）。現在開いているページを現在地として強調している。" style="width:100%;height:auto;min-width:774px;max-width:944px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><filter id="shD" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter></defs>
   <rect x="96" y="30" width="836" height="38" rx="8" fill="var(--bg4)" stroke="var(--border2)"/>
   <text x="52" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent2)" letter-spacing="2">問い</text>
@@ -258,7 +289,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 31 / 決定 7</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38 / 決定 7</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -285,6 +316,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
   <text x="863" y="613" text-anchor="middle" font-size="10.5" fill="var(--muted)">両方の締切</text>
   <text x="446" y="672" text-anchor="middle" font-size="10.5" fill="var(--muted)">どちらも 1 冊ではない。章ごとに版を切り、要件が固まった章から設計へ送る</text>
 </svg>
+</div>
 <!-- /diagram:o-01 -->
 <p><strong>3 本の基準文書は「どう進めるか / どう作るか / 何を出すか」で割れています。</strong> 本書は左の「どう進めるか」にあたります。必要な図の一覧は<a href="diagram-inventory.html">図の棚卸し</a>を参照してください。</p>
 <hr>
@@ -300,7 +332,8 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 </tbody></table></div>
 <p>中心の<strong>記録</strong>（未決事項台帳 / task-log / Case Bank）が、周回をまたいで残る唯一のものです。 ここが更新されないまま回ると、<strong>同じ議論と同じ失敗を繰り返します</strong>。</p>
 <!-- diagram:o-07 -->
-<svg viewBox="0 0 900 806" role="img" aria-label="開発のループ図。決める・作る・検証する・レビューする・公開する・動かすの 6 段が円環に並び、最後から最初へ戻って次の開発につながる。内側には作ると検証を往復するやり直しのループがあり、中心には周回をまたいで残る記録が置かれている。" style="width:100%;height:auto;max-width:900px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<div class="fig">
+<svg viewBox="0 0 900 806" role="img" aria-label="開発のループ図。決める・作る・検証する・レビューする・公開する・動かすの 6 段が円環に並び、最後から最初へ戻って次の開発につながる。内側には作ると検証を往復するやり直しのループがあり、中心には周回をまたいで残る記録が置かれている。" style="width:100%;height:auto;min-width:min(100%,738px);max-width:900px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
   <marker id="arAL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
@@ -391,6 +424,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
   <text x="654" y="774" font-size="11" fill="var(--muted)">実行環境・記録</text>
   <text x="24" y="794" font-size="10" fill="var(--muted)">外側＝案件の周回（レビューの指摘と記録が次の入力になる）／内側＝やり直しの周回（CI/CD・L0/L1/L2。1 周の中で何度も回る）</text>
 </svg>
+</div>
 <!-- /diagram:o-07 -->
 <h3>1.1 人と AI の分担</h3>
 <div class="table-wrap"><table>
@@ -411,7 +445,398 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 </tbody></table></div>
 <p><strong>人の体制図と AI の体制定義を別管理にしないこと。</strong> 片方だけ更新されると、誰も気づかないまま分担がズレます。</p>
 <hr>
-<h2 id="h2">2. 進め方</h2>
+<h2 id="h2">1.5 アーキテクチャ全体図（ブループリント）</h2>
+<p><strong>何をどこに置き、どこが何の正本になるか</strong>を 1 枚にしたものです。 技術前提（Python / PostgreSQL）はオーナー確認済み、<strong>DWH とインフラとテナント分離は未決</strong>です。</p>
+<blockquote><strong>【前提のズレ 2 件】</strong> <code>system-architect</code> の指摘により判明しました。  | # | 本図が確定として扱っているもの | 台帳の状態 | |---|---|---| | 1 | マスタはデータハブ方式 | <strong>Q-02 は未決</strong>（12/19） | | 2 | 販売管理は Python / PostgreSQL | <strong>Q-29 は未決</strong>（規模・スキーマ・CDC 可否は未確認） |  オーナー発言を根拠に確定として描いていますが、<strong>台帳側は未決のままです</strong>。 どちらかに揃える必要があります。</blockquote>
+<!-- diagram:a-01 -->
+<div class="fig">
+<svg viewBox="0 0 1160 742" role="img" aria-label="GrowthNow のシステムアーキテクチャ全体図。左に業務モジュール、中央に業務連携・データハブ、右に分析基盤の 3 ゾーン。共通マスタの正本はハブ、業務トランザクションの正本は各モジュールに置く。DWH とインフラとテナント分離は未決として破線で示している。" style="width:100%;height:auto;min-width:min(100%,951px);max-width:1160px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs><marker id="arEA1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="arSA1" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
+  <defs>
+  <marker id="arA1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <marker id="arAA1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
+  <marker id="arWA1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <marker id="arNA1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
+  <filter id="shA1" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
+  <filter id="shlA1" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
+  <linearGradient id="gAA1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
+  </defs>
+  <text x="20" y="24" font-size="15" font-weight="700" fill="var(--text)">GrowthNow システムアーキテクチャ全体図</text>
+  <text x="20" y="42" font-size="10" fill="var(--warn)">橙の破線＝まだ決まっていない要素。実線＝前提が確定しているもの</text>
+  <rect x="20" y="56" width="230" height="540" rx="14" fill="color-mix(in srgb,var(--accent2) 7%,var(--bg3))" stroke="var(--accent2)" stroke-width="1.4" opacity=".95"/>
+  <rect x="20" y="56" width="230" height="34" rx="14" fill="var(--accent2)"/>
+  <rect x="20" y="76" width="230" height="14" fill="var(--accent2)"/>
+  <text x="34" y="79" font-size="13.5" font-weight="700" fill="#fff">業務モジュール</text>
+  <text x="236" y="78" text-anchor="end" font-size="10" fill="#fff" opacity=".85">正本はここ</text>
+  <rect x="266" y="56" width="600" height="600" rx="14" fill="color-mix(in srgb,var(--accent) 7%,var(--bg3))" stroke="var(--accent)" stroke-width="1.4" opacity=".95"/>
+  <rect x="266" y="56" width="600" height="34" rx="14" fill="var(--accent)"/>
+  <rect x="266" y="76" width="600" height="14" fill="var(--accent)"/>
+  <text x="280" y="79" font-size="13.5" font-weight="700" fill="#fff">業務連携・データハブ</text>
+  <text x="852" y="78" text-anchor="end" font-size="10" fill="#fff" opacity=".85">共通マスタの正本</text>
+  <rect x="882" y="56" width="258" height="600" rx="14" fill="color-mix(in srgb,var(--ok) 7%,var(--bg3))" stroke="var(--ok)" stroke-width="1.4" opacity=".95"/>
+  <rect x="882" y="56" width="258" height="34" rx="14" fill="var(--ok)"/>
+  <rect x="882" y="76" width="258" height="14" fill="var(--ok)"/>
+  <text x="896" y="79" font-size="13.5" font-weight="700" fill="#fff">分析基盤</text>
+  <text x="1126" y="78" text-anchor="end" font-size="10" fill="#fff" opacity=".85">DWH は未決</text>
+  <rect x="34" y="104" width="202" height="46" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shA1)"/>
+  <text x="46" y="124.0" font-size="11.5" font-weight="700" fill="var(--text)">販売管理</text>
+  <text x="46" y="139.0" font-size="9" fill="var(--muted)">Python / PostgreSQL</text>
+  <rect x="192" y="109" width="39" height="15" rx="7.5" fill="color-mix(in srgb,var(--accent2) 18%,transparent)" stroke="var(--accent2)" stroke-width="1"/>
+  <text x="211.5" y="120" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--accent2)">既存</text>
+  <rect x="34" y="162" width="202" height="46" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shA1)"/>
+  <text x="46" y="182.0" font-size="11.5" font-weight="700" fill="var(--text)">生産管理</text>
+  <text x="46" y="197.0" font-size="9" fill="var(--muted)">既存アプリ</text>
+  <rect x="192" y="167" width="39" height="15" rx="7.5" fill="color-mix(in srgb,var(--accent2) 18%,transparent)" stroke="var(--accent2)" stroke-width="1"/>
+  <text x="211.5" y="178" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--accent2)">既存</text>
+  <rect x="34" y="220" width="202" height="46" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shA1)"/>
+  <text x="46" y="240.0" font-size="11.5" font-weight="700" fill="var(--text)">店舗管理</text>
+  <text x="46" y="255.0" font-size="9" fill="var(--muted)">Java 系 または Python</text>
+  <rect x="34" y="278" width="202" height="46" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shA1)"/>
+  <text x="46" y="298.0" font-size="11.5" font-weight="700" fill="var(--text)">会計</text>
+  <text x="46" y="313.0" font-size="9" fill="var(--muted)">仕訳の正本</text>
+  <rect x="34" y="336" width="202" height="46" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shA1)"/>
+  <text x="46" y="356.0" font-size="11.5" font-weight="700" fill="var(--text)">HCM・GW</text>
+  <text x="46" y="371.0" font-size="9" fill="var(--muted)">人事・労務・評価</text>
+  <rect x="34" y="394" width="202" height="46" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shA1)"/>
+  <text x="46" y="421.0" font-size="11.5" font-weight="700" fill="var(--text)">勤怠 / 経費 / 明細</text>
+  <rect x="34" y="470" width="202" height="46" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shA1)"/>
+  <circle cx="56" cy="493.0" r="13" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.77" stroke-linecap="round"><circle cx="56" cy="489.6148" r="2.7404"/><path d="M51.0028,498.8032 a4.9972,4.6748 0 0 1 9.9944,0"/></g>
+  <text x="76" y="490.0" font-size="11.5" font-weight="700" fill="var(--text)">業務ポータル</text>
+  <text x="76" y="505.0" font-size="9" fill="var(--muted)">利用者の入口</text>
+  <rect x="34" y="530" width="202" height="52" rx="10" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="6 4" filter="url(#shA1)"/>
+  <circle cx="56" cy="556.0" r="13" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.45" stroke-linecap="round"><rect x="51.3252" y="551.3252" width="9.3496" height="9.3496" rx="1.4508"/><rect x="54.0656" y="554.0656" width="3.8688000000000002" height="3.8688000000000002" rx="0.6448"/><path d="M53.582,551.3252 V549.2296"/><path d="M53.582,560.6748 V562.7704"/><path d="M51.3252,553.582 H49.2296"/><path d="M60.6748,553.582 H62.7704"/><path d="M56,551.3252 V549.2296"/><path d="M56,560.6748 V562.7704"/><path d="M51.3252,556.0 H49.2296"/><path d="M60.6748,556.0 H62.7704"/><path d="M58.418,551.3252 V549.2296"/><path d="M58.418,560.6748 V562.7704"/><path d="M51.3252,558.418 H49.2296"/><path d="M60.6748,558.418 H62.7704"/></g>
+  <text x="76" y="553.0" font-size="11.5" font-weight="700" fill="var(--text)">顧客改修機構</text>
+  <text x="76" y="568.0" font-size="9" fill="var(--muted)">ノーコード / AI</text>
+  <rect x="282" y="104" width="150" height="92" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.6" filter="url(#shA1)"/>
+  <circle cx="304" cy="150.0" r="13" fill="color-mix(in srgb,var(--accent) 16%,transparent)" stroke="var(--accent)" stroke-width="1.6"/><g fill="none" stroke="var(--accent)" stroke-width="1.45" stroke-linecap="round"><path d="M299.97,144.358 v4.03 a4.03,4.03 0 0 0 8.06,0 v-4.03"/><path d="M302.2268,143.2296 v2.418"/><path d="M305.7732,143.2296 v2.418"/><path d="M304,152.418 v4.03"/></g>
+  <text x="324" y="154.0" font-size="11.5" font-weight="700" fill="var(--text)">アダプタ群</text>
+  <text x="324" y="158" font-size="9" fill="var(--muted)">Python / Java</text>
+  <text x="324" y="171" font-size="9" fill="var(--muted)">API・イベント・</text>
+  <text x="324" y="184" font-size="9" fill="var(--muted)">ファイル変換</text>
+  <rect x="452" y="100" width="164" height="44" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.6" filter="url(#shA1)"/>
+  <circle cx="474" cy="122.0" r="13" fill="color-mix(in srgb,var(--accent) 16%,transparent)" stroke="var(--accent)" stroke-width="1.6"/><g fill="none" stroke="var(--accent)" stroke-width="1.45" stroke-linejoin="round"><path d="M469.8088,115.55199999999999 h5.4808 l2.9016,2.9016 v9.9944 h-8.3824 Z"/><path d="M471.7432,122.3224 h4.5136"/><path d="M471.7432,124.9016 h4.5136"/></g>
+  <text x="494" y="119.0" font-size="11.5" font-weight="700" fill="var(--text)">共通マスタ API</text>
+  <text x="494" y="134.0" font-size="9" fill="var(--muted)">採番・承認・照会</text>
+  <rect x="452" y="156" width="164" height="44" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.6" filter="url(#shA1)"/>
+  <circle cx="474" cy="178.0" r="13" fill="color-mix(in srgb,var(--accent) 16%,transparent)" stroke="var(--accent)" stroke-width="1.6"/><g fill="none" stroke="var(--accent)" stroke-width="1.53" stroke-linecap="round"><circle cx="469.97" cy="173.567" r="1.8538000000000001"/><circle cx="469.97" cy="182.9972" r="1.8538000000000001"/><circle cx="478.6748" cy="173.567" r="1.8538000000000001"/><path d="M469.97,175.42079999999999 V181.1434"/><path d="M478.6748,175.42079999999999 v2.5792 a3.6270000000000002,3.6270000000000002 0 0 1 -3.6270000000000002,3.6270000000000002 h-1.4508"/></g>
+  <text x="494" y="175.0" font-size="11.5" font-weight="700" fill="var(--text)">イベント配信</text>
+  <text x="494" y="190.0" font-size="9" fill="var(--muted)">確定した業務イベント</text>
+  <rect x="628" y="156" width="104" height="44" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.6" filter="url(#shA1)"/>
+  <text x="640" y="175.0" font-size="11.5" font-weight="700" fill="var(--text)">取込ワーカー</text>
+  <text x="640" y="190.0" font-size="9" fill="var(--muted)">伝票関連付け</text>
+  <path d="M748,106 a52.0,14 0 0 1 104,0 v100 a52.0,14 0 0 1 -104,0 Z" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.2" filter="url(#shlA1)"/>
+  <ellipse cx="800.0" cy="106" rx="52.0" ry="14" fill="var(--bg3)" stroke="var(--accent)" stroke-width="2.2"/>
+  <text x="800.0" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">PostgreSQL</text>
+  <text x="800.0" y="156" text-anchor="middle" font-size="9" fill="var(--muted)">mdm — 共通マスタ</text>
+  <text x="800.0" y="174" text-anchor="middle" font-size="9" fill="var(--muted)">integration — 連携履歴</text>
+  <text x="800.0" y="192" text-anchor="middle" font-size="9" fill="var(--muted)">ods — 横断照会</text>
+  <rect x="282" y="236" width="250" height="46" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.6" filter="url(#shA1)"/>
+  <circle cx="304" cy="259.0" r="13" fill="color-mix(in srgb,var(--accent) 16%,transparent)" stroke="var(--accent)" stroke-width="1.6"/><g fill="none" stroke="var(--accent)" stroke-width="1.45" stroke-linejoin="round"><path d="M304,252.552 l4.9972,2.0956 v4.03 a7.2540000000000004,7.2540000000000004 0 0 1 -4.9972,6.7704 a7.2540000000000004,7.2540000000000004 0 0 1 -4.9972,-6.7704 v-4.03 Z"/></g>
+  <text x="324" y="256.0" font-size="11.5" font-weight="700" fill="var(--text)">業務 API</text>
+  <text x="324" y="271.0" font-size="9" fill="var(--muted)">権限確認・署名付き URL</text>
+  <rect x="560" y="236" width="172" height="46" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.6" filter="url(#shA1)"/>
+  <circle cx="582" cy="259.0" r="13" fill="color-mix(in srgb,var(--accent) 16%,transparent)" stroke="var(--accent)" stroke-width="1.6"/><g fill="none" stroke="var(--accent)" stroke-width="1.37"><rect x="575.7132" y="252.3908" width="12.5736" height="3.3852" rx="0.8866"/><circle cx="577.8088" cy="254.0834" r="0.5642" fill="var(--accent)" stroke="none"/><rect x="575.7132" y="257.22679999999997" width="12.5736" height="3.3852" rx="0.8866"/><circle cx="577.8088" cy="258.9194" r="0.5642" fill="var(--accent)" stroke="none"/><rect x="575.7132" y="262.0628" width="12.5736" height="3.3852" rx="0.8866"/><circle cx="577.8088" cy="263.7554" r="0.5642" fill="var(--accent)" stroke="none"/></g>
+  <text x="602" y="256.0" font-size="11.5" font-weight="700" fill="var(--text)">オブジェクトストレージ</text>
+  <text x="602" y="271.0" font-size="9" fill="var(--muted)">画像・動画の原本</text>
+  <rect x="282" y="310" width="450" height="44" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.6" filter="url(#shA1)"/>
+  <circle cx="304" cy="332.0" r="13" fill="color-mix(in srgb,var(--accent) 16%,transparent)" stroke="var(--accent)" stroke-width="1.6"/><g fill="none" stroke="var(--accent)" stroke-width="1.45"><ellipse cx="304" cy="327.97" rx="5.3196" ry="2.0956"/><path d="M298.6804,327.97 v8.06 a5.3196,2.0956 0 0 0 10.6392,0 v-8.06"/><path d="M298.6804,332.0 a5.3196,2.0956 0 0 0 10.6392,0"/></g>
+  <text x="324" y="329.0" font-size="11.5" font-weight="700" fill="var(--text)">共通トランザクション（受注・出荷・仕訳の対応）</text>
+  <text x="324" y="344.0" font-size="9" fill="var(--muted)">document_line / document_link で伝票明細どうしを結ぶ</text>
+  <rect x="282" y="376" width="568" height="86" rx="11" fill="var(--bg3)" stroke="var(--border2)" stroke-dasharray="6 5"/>
+  <text x="296" y="396" font-size="11" font-weight="700" fill="var(--text)">横断（全モジュール共通）</text>
+  <rect x="296" y="406" width="128" height="44" rx="9" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="360" y="425" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">認証・権限</text>
+  <text x="360" y="439" text-anchor="middle" font-size="8.5" fill="var(--muted)">SSO / ロール</text>
+  <rect x="435" y="406" width="128" height="44" rx="9" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="499" y="425" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">監査証跡</text>
+  <text x="499" y="439" text-anchor="middle" font-size="8.5" fill="var(--muted)">誰が何を</text>
+  <rect x="574" y="406" width="128" height="44" rx="9" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="638" y="425" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">テナント分離</text>
+  <text x="638" y="439" text-anchor="middle" font-size="8.5" fill="var(--muted)">方式は未決</text>
+  <rect x="713" y="406" width="128" height="44" rx="9" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="777" y="425" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">ジョブ基盤</text>
+  <text x="777" y="439" text-anchor="middle" font-size="8.5" fill="var(--muted)">締め・夜間</text>
+  <rect x="282" y="478" width="568" height="56" rx="11" fill="var(--bg3)" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="296" y="500" font-size="11" font-weight="700" fill="var(--text)">インフラ: AWS または Vercel（未決 Q-20）</text>
+  <text x="296" y="518" font-size="9.5" fill="var(--muted)">基幹データと監査証跡の所在をどちらに置くかで、以降の選択がすべて決まる</text>
+  <rect x="282" y="550" width="568" height="90" rx="11" fill="var(--bg3)" stroke="var(--accent2)" stroke-dasharray="6 5"/>
+  <text x="296" y="570" font-size="11" font-weight="700" fill="var(--text)">この構成の要点</text>
+  <text x="296" y="588" font-size="9.5" fill="var(--muted)">・各モジュールはハブのテーブルを直接更新しない。公開 API とイベント経由でのみ連携する</text>
+  <text x="296" y="605" font-size="9.5" fill="var(--muted)">・共通マスタの正本はハブ。業務トランザクションの正本は各モジュール</text>
+  <text x="296" y="622" font-size="9.5" fill="var(--muted)">・伝票は明細どうしを結ぶ（分納・合算計上を表現するため、ヘッダに 1 対 1 で持たせない）</text>
+  <rect x="896" y="100" width="230" height="44" rx="10" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.6" filter="url(#shA1)"/>
+  <circle cx="918" cy="122.0" r="13" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.6"/><g fill="none" stroke="var(--ok)" stroke-width="1.45" stroke-linecap="round"><rect x="913.3252" y="117.3252" width="9.3496" height="9.3496" rx="1.4508"/><rect x="916.0656" y="120.0656" width="3.8688000000000002" height="3.8688000000000002" rx="0.6448"/><path d="M915.582,117.3252 V115.2296"/><path d="M915.582,126.6748 V128.7704"/><path d="M913.3252,119.582 H911.2296"/><path d="M922.6748,119.582 H924.7704"/><path d="M918,117.3252 V115.2296"/><path d="M918,126.6748 V128.7704"/><path d="M913.3252,122.0 H911.2296"/><path d="M922.6748,122.0 H924.7704"/><path d="M920.418,117.3252 V115.2296"/><path d="M920.418,126.6748 V128.7704"/><path d="M913.3252,124.418 H911.2296"/><path d="M922.6748,124.418 H924.7704"/></g>
+  <text x="938" y="119.0" font-size="11.5" font-weight="700" fill="var(--text)">差分抽出</text>
+  <text x="938" y="134.0" font-size="9" fill="var(--muted)">業務データを分析側へ</text>
+  <rect x="896" y="158" width="230" height="44" rx="10" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.6" filter="url(#shA1)"/>
+  <circle cx="918" cy="180.0" r="13" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.6"/><g fill="none" stroke="var(--ok)" stroke-width="1.37"><rect x="911.7132" y="173.3908" width="12.5736" height="3.3852" rx="0.8866"/><circle cx="913.8088" cy="175.0834" r="0.5642" fill="var(--ok)" stroke="none"/><rect x="911.7132" y="178.2268" width="12.5736" height="3.3852" rx="0.8866"/><circle cx="913.8088" cy="179.9194" r="0.5642" fill="var(--ok)" stroke="none"/><rect x="911.7132" y="183.0628" width="12.5736" height="3.3852" rx="0.8866"/><circle cx="913.8088" cy="184.7554" r="0.5642" fill="var(--ok)" stroke="none"/></g>
+  <text x="938" y="177.0" font-size="11.5" font-weight="700" fill="var(--text)">分析用ストレージ</text>
+  <text x="938" y="192.0" font-size="9" fill="var(--muted)">列指向 / パーティション</text>
+  <rect x="896" y="216" width="230" height="52" rx="10" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="6 4" filter="url(#shA1)"/>
+  <text x="908" y="239.0" font-size="11.5" font-weight="700" fill="var(--text)">DWH・クエリ基盤</text>
+  <text x="908" y="254.0" font-size="9" fill="var(--muted)">候補は未決（Q-32）</text>
+  <rect x="896" y="282" width="230" height="44" rx="10" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.6" filter="url(#shA1)"/>
+  <circle cx="918" cy="304.0" r="13" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.6"/><g fill="none" stroke="var(--ok)" stroke-width="1.45" stroke-linejoin="round"><path d="M913.8088,297.552 h5.4808 l2.9016,2.9016 v9.9944 h-8.3824 Z"/><path d="M915.7432,304.3224 h4.5136"/><path d="M915.7432,306.9016 h4.5136"/></g>
+  <text x="938" y="301.0" font-size="11.5" font-weight="700" fill="var(--text)">メタデータカタログ</text>
+  <text x="938" y="316.0" font-size="9" fill="var(--muted)">テーブル定義</text>
+  <rect x="896" y="340" width="230" height="52" rx="10" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.6" filter="url(#shA1)"/>
+  <circle cx="918" cy="366.0" r="13" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.6"/><g fill="none" stroke="var(--ok)" stroke-width="1.45" stroke-linecap="round"><circle cx="918" cy="366.0" r="4.9972"/><path d="M913.0028,366.0 h9.9944"/><path d="M918,361.0028 v9.9944"/><circle cx="918" cy="366.0" r="1.4508" fill="var(--ok)" stroke="none"/></g>
+  <text x="938" y="363.0" font-size="11.5" font-weight="700" fill="var(--text)">組み込み BI</text>
+  <text x="938" y="378.0" font-size="9" fill="var(--muted)">「BI ツール不要」の実体</text>
+  <rect x="896" y="406" width="230" height="44" rx="10" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.6" filter="url(#shA1)"/>
+  <circle cx="918" cy="428.0" r="13" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.6"/><g fill="none" stroke="var(--ok)" stroke-width="1.45" stroke-linejoin="round"><path d="M913.8088,421.552 h5.4808 l2.9016,2.9016 v9.9944 h-8.3824 Z"/><path d="M915.7432,428.3224 h4.5136"/><path d="M915.7432,430.9016 h4.5136"/></g>
+  <text x="938" y="425.0" font-size="11.5" font-weight="700" fill="var(--text)">非構造データ処理</text>
+  <text x="938" y="440.0" font-size="9" fill="var(--muted)">OCR・文字起こし</text>
+  <rect x="896" y="466" width="230" height="174" rx="11" fill="var(--bg3)" stroke="var(--ok)" stroke-dasharray="6 5"/>
+  <text x="910" y="486" font-size="10.5" font-weight="700" fill="var(--text)">分析側で先に決めること</text>
+  <text x="910" y="506" font-size="9" fill="var(--muted)">・DWH をどれにするか（Q-32）</text>
+  <text x="910" y="523" font-size="9" fill="var(--muted)">・更新はバッチか CDC か</text>
+  <text x="910" y="540" font-size="9" fill="var(--muted)">・テナント横断の集計を</text>
+  <text x="910" y="557" font-size="9" fill="var(--muted)">  行うか（契約の論点）</text>
+  <text x="910" y="574" font-size="9" fill="var(--muted)">・指標定義を誰が持つか（Q-06）</text>
+  <text x="910" y="591" font-size="9" fill="var(--muted)">・画像・動画を分析に</text>
+  <text x="910" y="608" font-size="9" fill="var(--muted)">  含めるか</text>
+  <line x1="236" y1="150" x2="280" y2="150" stroke="var(--accent2)" stroke-width="1.8" marker-start="url(#arSA1)" marker-end="url(#arEA1)"/>
+  <line x1="432" y1="128" x2="450" y2="122" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
+  <line x1="432" y1="172" x2="450" y2="178" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
+  <line x1="616" y1="122" x2="746" y2="130" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
+  <text x="681.0" y="120.0" text-anchor="middle" font-size="8.5" fill="var(--muted)">採番・照会</text>
+  <line x1="616" y1="178" x2="626" y2="178" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
+  <line x1="732" y1="178" x2="748" y2="172" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
+  <line x1="236" y1="493" x2="280" y2="400" stroke="var(--accent2)" stroke-width="1.8" marker-end="url(#arEA1)"/>
+  <line x1="236" y1="259" x2="280" y2="259" stroke="var(--accent2)" stroke-width="1.8" marker-start="url(#arSA1)" marker-end="url(#arEA1)"/>
+  <line x1="532" y1="259" x2="558" y2="259" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#arEA1)"/>
+  <path d="M800,220 V300 H736" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
+  <line x1="852" y1="130" x2="894" y2="122" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#arEA1)"/>
+  <line x1="1011" y1="144" x2="1011" y2="156" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#arEA1)"/>
+  <line x1="1011" y1="202" x2="1011" y2="216" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#arEA1)"/>
+  <line x1="1011" y1="268" x2="1011" y2="282" stroke="var(--ok)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arEA1)"/>
+  <line x1="1011" y1="326" x2="1011" y2="340" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#arEA1)"/>
+  <path d="M732,259 H866 V428 H894" fill="none" stroke="var(--ok)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arEA1)"/>
+  <text x="20" y="710" font-size="10.5" font-weight="700" fill="var(--text)">凡例</text>
+  <rect x="64" y="700" width="13" height="13" rx="4" fill="var(--accent2)"/>
+  <text x="84" y="710" font-size="10" fill="var(--muted)">業務モジュール（正本）</text>
+  <rect x="260" y="700" width="13" height="13" rx="4" fill="var(--accent)"/>
+  <text x="280" y="710" font-size="10" fill="var(--muted)">連携・ハブ</text>
+  <rect x="456" y="700" width="13" height="13" rx="4" fill="var(--ok)"/>
+  <text x="476" y="710" font-size="10" fill="var(--muted)">分析</text>
+  <rect x="652" y="700" width="13" height="13" rx="4" fill="var(--warn)"/>
+  <text x="672" y="710" font-size="10" fill="var(--muted)">未決（破線）</text>
+  <text x="20" y="730" font-size="9.5" fill="var(--muted)">矢印の色は発信元のゾーン色。既存バッジ＝すでに動いているアプリ（ブラッシュアップ対象）。製品名を入れていないのは、インフラ（Q-20）が決まっていないため</text>
+</svg>
+</div>
+<!-- /diagram:a-01 -->
+<h3>1.5.1 この構成の核 — 「正本をどこに置くか」</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>問い</th><th>答えるのは</th><th>理由</th></tr></thead><tbody>
+<tr><td>この得意先は全社でどの法人か</td><td><strong>データハブ</strong></td><td>コード体系が各モジュールで違うため、対応表が要る</td></tr>
+<tr><td>この受注を変更できるか</td><td><strong>販売管理</strong></td><td>業務ルールを持つのは各モジュール</td></tr>
+<tr><td>この売上は仕訳計上済みか</td><td><strong>会計</strong></td><td>計上の確定は会計の責務</td></tr>
+</tbody></table></div>
+<p><strong>共通マスタの正本はハブ、業務トランザクションの正本は各モジュール</strong>です。 ハブは「確定した結果」のうち部門をまたいで要るものだけを集め、共通 ID で結びます。</p>
+<details>
+<summary>詳細: ゴールデンマスタを「項目単位」で割り当てる</summary>
+<p>「得意先マスタはどのシステムが持つか」では粗すぎます。<strong>項目ごとに決定権を割り当てる</strong>と設計できます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>データ</th><th>確定する側</th><th>ハブが保持・配信するもの</th></tr></thead><tbody>
+<tr><td>取引先</td><td>営業・購買が申請 → マスタ管理が承認</td><td>全社取引先 ID、正式名称、法人番号、各モジュールのコード対応</td></tr>
+<tr><td>商品・品目</td><td>採番はマスタ管理、製造仕様は生産管理</td><td>全社品目 ID、標準名称、基準単位、販売単位との換算</td></tr>
+<tr><td>組織・従業員</td><td>所属・異動は人事、原価センタは会計</td><td>組織 ID、従業員 ID、<strong>適用期間</strong>、原価センタ対応</td></tr>
+<tr><td>受注・出荷</td><td>販売管理</td><td>受注明細 ID、出荷明細 ID、数量、確定・取消の履歴</td></tr>
+<tr><td>製造・在庫</td><td>生産管理が実績、在庫は入出庫側</td><td>製造指図 ID、完了数量、入出庫伝票 ID</td></tr>
+<tr><td>仕訳・会計期間</td><td>会計</td><td>仕訳 ID、計上日、金額、元伝票対応、計上ステータス</td></tr>
+</tbody></table></div>
+<p><strong>同一法人でも請求先・納入先・支払先は別に識別します。</strong> 法人 ID ひとつにまとめると、 名寄せはできても請求や配送が正しく処理できなくなります。</p>
+</details>
+<h3>1.5.2 連携のしかた</h3>
+<p><strong>各モジュールはハブのテーブルを直接更新しません。</strong> 公開 API とイベントだけを経由します。 これを崩すと、モジュールを差し替えたときに連携が全部壊れます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>経路</th><th>使う場面</th></tr></thead><tbody>
+<tr><td>同期 API</td><td>採番、マスタ照会、権限確認</td></tr>
+<tr><td>非同期イベント</td><td>確定した業務イベント（受注確定・出荷確定・仕訳計上）</td></tr>
+<tr><td>ファイル</td><td>標準 API を持たない相手。件数・合計の照合を必ず入れる</td></tr>
+</tbody></table></div>
+<details>
+<summary>詳細: 伝票は「明細どうし」を結ぶ（分納があるため）</summary>
+<p>受注 100 個を 60 個と 40 個に分納し、出荷基準で売上計上する場合を考えます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>順</th><th>起きること</th><th>ハブで追えること</th></tr></thead><tbody>
+<tr><td>①</td><td>販売管理が受注明細 SO-100/1（100 個）を確定</td><td>受注明細を識別できる</td></tr>
+<tr><td>②</td><td>出荷明細 SH-201/1（60 個）を確定</td><td>受注 100 / 出荷済 60 / 未出荷 40</td></tr>
+<tr><td>③</td><td>会計が計上し、仕訳 ID を返す</td><td>SH-201/1 から仕訳まで辿れる</td></tr>
+<tr><td>④</td><td>残り 40 を SH-202/1 で確定</td><td>出荷ごとの計上状況を個別に追える</td></tr>
+</tbody></table></div>
+<p><strong>受注ヘッダに仕訳 ID を 1 つ持たせる設計では、分納も合算計上も表現できません。</strong> 「元の伝票種別・明細 ID」「先の伝票種別・明細 ID」「関係種別」を<strong>行として</strong>持ちます。</p>
+</details>
+<details>
+<summary>詳細: 本番で先に決める 3 点</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>決めること</th><th>中身</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>ハブが止まったとき何を続けるか</strong></td><td>各モジュールに承認済みマスタのローカルコピーを持たせ、既存取引先の受注は継続可能にする。新規採番は復旧待ち。画面に最終反映時刻を出す</td></tr>
+<tr><td>2</td><td><strong>再送しても二重計上しない</strong></td><td>業務更新と送信イベントを<strong>同じトランザクション</strong>で保存する（Transactional Outbox）。受信側はイベント ID で重複排除。会計へは一意の外部参照番号を渡し、タイムアウト時はその番号で結果照会してから再送</td></tr>
+<tr><td>3</td><td><strong>現在値と取引当時の値を分ける</strong></td><td>社名が変わっても過去の請求書は当時の宛名が要る。ハブは変更履歴と適用日を持ち、各モジュールは確定時の値を保存する</td></tr>
+</tbody></table></div>
+<p>2 を外すと、タイムアウトのたびに二重計上の調査が発生します。<strong>後から入れるのは困難です。</strong></p>
+</details>
+<h3>1.5.4 データベース構成（提案）</h3>
+<p><code>data-architect</code> の検討結果です。<strong>全体方針は「分析以外は PostgreSQL 1 系統に寄せる」</strong>。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>用途</th><th>第一候補</th><th>理由</th></tr></thead><tbody>
+<tr><td>基幹（販売・生産・会計）</td><td><strong>Aurora PostgreSQL</strong></td><td>締め期間のロックを<strong>DB 側にも置ける</strong>（CONSTRAINT TRIGGER / <code>REVOKE UPDATE,DELETE</code> / <code>numeric</code> / RLS / EXCLUDE 制約）。MySQL は RLS と範囲型が無く落選</td></tr>
+<tr><td>マスタ管理ハブ</td><td><strong>同一クラスタ内の <code>hub</code> スキーマ</strong></td><td>伝票登録と<strong>同一トランザクション</strong>でマスタ整合を検査できる。MDM 製品は単価に乗らない</td></tr>
+<tr><td>在庫（高頻度更新・引当）</td><td><strong>同じ PostgreSQL。ただし設計を変える</strong></td><td>残高 UPDATE をやめ「<strong>在庫移動の追記台帳 + 残高集約</strong>」に。競合は製品でなく設計で消す</td></tr>
+<tr><td>分析 / DWH</td><td><strong>S3 + Iceberg（Bronze/Silver）+ Redshift Serverless（Gold）</strong></td><td>OSS 仕様で「データを引き取れる」と説明できる。監査が 1 クラウドに収まる</td></tr>
+<tr><td>検索・全文</td><td><strong>PostgreSQL 内製</strong>（<code>tsvector</code> + GIN / <code>pg_trgm</code>）</td><td>OpenSearch は必要になってから</td></tr>
+<tr><td>キュー</td><td><strong>PostgreSQL のジョブテーブル</strong> + <code>FOR UPDATE SKIP LOCKED</code></td><td>テナント別の公平性制御は SQS の標準機能では表現しにくい</td></tr>
+<tr><td>キャッシュ</td><td><strong>まず入れない</strong></td><td>入れると「キャッシュとマスタ履歴の時点がずれる」事故を抱える</td></tr>
+</tbody></table></div>
+<blockquote><strong>製品を足す前に、設計で殴る。</strong> @8,000 円/月では<strong>運用対象の数がそのまま粗利を削る</strong>ためです。 ただし<strong>分析だけは最初から外します</strong>。会計は追記専用かつ法令で消せないので単調増加し、 <strong>後から剥がすのが最も高くつく</strong>からです。</blockquote>
+<details>
+<summary>詳細: ハブからの配信方式は段階的に外す</summary>
+<p><strong>「読みは共有スキーマ、書きは API」から始めます。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>段階</th><th>方式</th><th>いつ</th></tr></thead><tbody>
+<tr><td>1</td><td>書き込みは hub サービス経由 ／ 読み取りは各アプリが <code>hub</code> スキーマを<strong>読み取り専用ロール</strong>で直接参照</td><td>〜1 月</td></tr>
+<tr><td>2</td><td><strong>PostgreSQL 論理レプリケーション</strong>で射影</td><td>別クラスタに分かれたら</td></tr>
+<tr><td>3</td><td>Outbox + EventBridge</td><td>非 PostgreSQL のモジュールが出たら</td></tr>
+</tbody></table></div>
+<p><strong>捨てた案</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>案</th><th>捨てた理由</th></tr></thead><tbody>
+<tr><td>各アプリが hub に直接書く</td><td>所有権が消えて、ハブでなくなる</td></tr>
+<tr><td>全部を同期 API</td><td>明細入力で N+1、かつ単一障害点になる</td></tr>
+<tr><td>Debezium + マネージド Kafka</td><td><strong>運用コストが @8,000 円/月に乗らない</strong>（Q-34）</td></tr>
+</tbody></table></div>
+<p><strong>配信遅延が会計を壊さないための押さえ</strong>: 伝票の税率・科目・宛名は確定時にスナップショットで焼き込む。 加えて、hub の版ラグ = 0 を<strong>月次締めのゲート条件</strong>にする。</p>
+</details>
+<details>
+<summary>詳細: Vercel にはデータウェアハウスが無い</summary>
+<p>Vercel を選ぶと DWH は必ず外部になり、<strong>データの所在が 2 箇所に割れます</strong>。</p>
+<p>問題は性能ではなく、<strong>監査証跡が 2 系統になること</strong>です。会計を扱う以上、 分離の単位（データ / 処理 / ファイル / ログ / バックアップ / 鍵）を 2 クラウドに割ると、 「誰が何をしたか」を 1 本で説明できなくなります。</p>
+<p>→ <strong>データ層は AWS 一本を推奨</strong>（Q-20 の判断材料）。</p>
+</details>
+<h3>1.5.5 先に動かすべきこと</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>やること</th><th>なぜ</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>既存 DB の 6 項目を調べる</strong>（Q-29 / Q-30）</td><td><code>tenant_id</code> の有無 / 金額列に浮動小数を使っていないか / マスタに有効期間列があるか / 伝票を UPDATE・DELETE しているか / 制約の有無 / テーブル数とデータ量。<strong>接続できれば数時間</strong>。これなしに移行工数は 1 桁の精度でも出ない</td></tr>
+<tr><td>2</td><td><strong>Q-15 の数字を確定させる</strong></td><td>テナント数とライセンス数は、パーティション設計とコスト試算の<strong>入力</strong>でもある</td></tr>
+</tbody></table></div>
+<hr>
+<h3>1.5.6 レイヤー定義（7 層 + 入口バー + 横断 3 帯）</h3>
+<p><code>system-architect</code> の提案です。上の図は 3 ゾーンで描いていますが、<strong>設計上の層としては 7 層</strong>になります。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>層</th><th>置くもの</th><th>技術の当て先</th></tr></thead><tbody>
+<tr><td>L1</td><td>利用者接点（チャネル）</td><td>Vercel を使うならここだけが素直</td></tr>
+<tr><td><strong>L2</strong></td><td><strong>拡張・自動化（ノーコード / AI）</strong></td><td><strong>本体の外側</strong>に置く</td></tr>
+<tr><td><strong>＝</strong></td><td><strong>API ゲートウェイ（同期の単一入口）</strong></td><td>層ではなく<strong>層間のバー</strong></td></tr>
+<tr><td>L3</td><td>業務アプリケーション［既存 ｜ 新規］</td><td><strong>Python / Java はここだけ</strong></td></tr>
+<tr><td>L4</td><td>統合（イベント / 仕訳 / マスタ配信 / 取込）</td><td>契約は<strong>言語非依存</strong>（HTTP/JSON + イベントスキーマ）</td></tr>
+<tr><td>L5</td><td>共通データ基盤（データハブ）</td><td>PostgreSQL</td></tr>
+<tr><td>L6</td><td>分析・活用</td><td>DWH（未決 Q-32）</td></tr>
+<tr><td>L7</td><td>実行基盤</td><td>AWS / Vercel（未決 Q-20）</td></tr>
+</tbody></table></div>
+<p>横断帯: <strong>A 認証・認可・テナント</strong> / <strong>B 監査・記録・法令対応</strong> / <strong>C 運用（ジョブ・監視・課金・リリース）</strong></p>
+<details>
+<summary>詳細: なぜこの切り方なのか（捨てた案つき）</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>判断</th><th>理由</th></tr></thead><tbody>
+<tr><td><strong>拡張・自動化を L3 の内側に置かない</strong></td><td>内側だと「全データ保有 ⇔ 個社アドオン」の衝突が<strong>コードの中で起きる</strong></td></tr>
+<tr><td><strong>分析をデータ層から分離する</strong></td><td>データ層の一部にすると、<strong>指標定義を誰が持つか（Q-06）が図から消える</strong></td></tr>
+<tr><td><strong>API ゲートウェイを層にしない</strong></td><td>L1 からも L2 からも通る単一入口にしないと、<strong>認証・監査・課金計測を取りこぼす</strong></td></tr>
+<tr><td><strong>横断を層にしない</strong></td><td>テナント分離は「L1 で識別 → 入口バーで確定 → <strong>L5 で RLS 強制</strong>」の 3 点が揃って成立する。1 層に押し込むと実装点の抜けに気づけない</td></tr>
+</tbody></table></div>
+<p><strong>言語は Python 統一が第一候補</strong>です（既存販売管理と同じで人が行き来できる）。 Java 統一は既存と別言語になり担当が分断されるため捨てます。混在は境界 1 本に限る場合のみ。 ただし<strong>社内のスキル分布は未確認</strong>です。</p>
+</details>
+<h3>1.5.7 既存アプリをどう組み込むか — 推奨は B2</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>観点</th><th>A 作り直し</th><th><strong>B2 統合層で包む</strong></th><th>C そのまま連携</th></tr></thead><tbody>
+<tr><td>マスタの一意性</td><td>保証</td><td><strong>ハブが真。アプリは読む側へ</strong></td><td><strong>二重のまま</strong></td></tr>
+<tr><td>「全データ保有」</td><td>成立</td><td>成立</td><td><strong>実質不成立</strong></td></tr>
+<tr><td>D-07「ブラッシュアップ」との整合</td><td><strong>食い違う</strong></td><td>整合</td><td>整合</td></tr>
+<tr><td>Q-29 未決下で進めるか</td><td><strong>As-Is 分析が先に立ち締切と衝突</strong></td><td>方針だけで概要設計へ進める</td><td>進める</td></tr>
+<tr><td>本体更新の自由度</td><td>高</td><td>中</td><td><strong>低</strong></td></tr>
+</tbody></table></div>
+<p><strong>B2 = ファサードを立て、マスタの所有権を先にハブへ移し、取引は CDC で寄せたうえで機能単位に順次ハブ側へ移す。</strong></p>
+<details>
+<summary>詳細: 所有権の割り当てと、捨てた案の理由</summary>
+<p><strong>データの真の持ち主</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>データ</th><th>真の持ち主</th><th>他のモジュール</th></tr></thead><tbody>
+<tr><td>取引先・商品・組織・従業員・勘定科目・税区分</td><td><strong>ハブ</strong></td><td>読むだけ。更新はハブ API 経由</td></tr>
+<tr><td>受注・出荷・請求／製造指示・原価</td><td>発生元モジュール</td><td>正規化コピーをハブへ。仕訳はハブ経由で会計へ</td></tr>
+<tr><td>仕訳・総勘定元帳</td><td><strong>会計</strong></td><td>ハブは参照のみ</td></tr>
+<tr><td>拡張データ（顧客が足した項目）</td><td><strong>ハブの拡張格納域</strong></td><td><strong>アプリ本体のテーブルに入れない</strong></td></tr>
+</tbody></table></div>
+<p><strong>捨てた案</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>案</th><th>捨てた理由</th></tr></thead><tbody>
+<tr><td>A 作り直し</td><td><strong>D-07「ブラッシュアップ」と正面から食い違う。</strong> Q-29 未決で As-Is 工数が出ず、1 月に対してリスクが取れない</td></tr>
+<tr><td>B1（CDC を恒久構成に）</td><td>ハブとアプリ双方がデータを持ち続け、<strong>「どちらが真か」が曖昧なまま固定</strong>される</td></tr>
+<tr><td>C そのまま連携</td><td>統合の 3 要素のうち <strong>①マスタ共有と③参照整合が満たせない</strong>。取引先が販売と会計で別物のまま残り、中核主張が崩れる</td></tr>
+</tbody></table></div>
+</details>
+<h3>1.5.8 連携で守る 5 つの規則</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>規則</th><th>破るとどうなる</th></tr></thead><tbody>
+<tr><td><strong>1</strong></td><td><strong>仕訳は「イベント → 仕訳ゲートウェイ → 会計」の 1 経路のみ</strong></td><td>同期 API で会計に直接書かせると、<strong>二重仕訳と締め競合が同時に起きる</strong></td></tr>
+<tr><td>2</td><td>マスタはハブが真。アプリ側で更新させない</td><td>所有権が消えてハブでなくなる</td></tr>
+<tr><td><strong>3</strong></td><td><strong>マスタ参照 API は基準日を必須引数にする</strong></td><td>「今の所属を取る」API は<strong>必ず誤用され</strong>、履歴が崩れる</td></tr>
+<tr><td>4</td><td>CDC は移行期限定。恒久化するなら「ハブは真ではない」と明記する</td><td>どちらが真か分からなくなる</td></tr>
+<tr><td>5</td><td>同じデータに 2 本の経路を作らない</td><td>片方の障害が<strong>検出されなくなる</strong></td></tr>
+</tbody></table></div>
+<h3>1.5.9 顧客改修機構はどこに置くか</h3>
+<p><strong>L2（本体の外側・入口バーの手前）＋ L5 の拡張データ格納域。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>原則</th><th>破ると</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>メタデータ駆動</strong>（定義はデータ。コード生成して本体に混ぜない）</td><td>本体更新で顧客の生成物が壊れ、個社保守が無限化する（Q-17）</td></tr>
+<tr><td>2</td><td><strong>拡張データは専用格納域。本体テーブルの列を増やさない</strong></td><td>スキーマが顧客ごとに分裂し、横断分析が不可能になる</td></tr>
+<tr><td>3</td><td><strong>本体 → 拡張は一方向依存</strong></td><td>本体のリファクタが拡張に引っかかる</td></tr>
+<tr><td>4</td><td><strong>実行は分離</strong>（サンドボックス・タイムアウト・テナント別クォータ）</td><td>1 社の重い拡張が他テナントの締めを待たせる</td></tr>
+</tbody></table></div>
+<blockquote>Q-01 の線引きで推奨されたのは <strong>「既定の拡張枠まで」</strong>（分析可能な範囲）。 任意項目・任意テーブルの追加は「申請・審査つき例外」とする案ですが、 <strong>これは売り文句のどちらを優先するかという経営判断</strong>で、アーキだけでは決められません。</blockquote>
+<h3>1.5.10 クラウド配置 — AWS 一本化を推奨</h3>
+<p><code>cloud-engineer</code> の結論です。</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>推奨</th></tr></thead><tbody>
+<tr><td>配置</td><td><strong>AWS 一本化。</strong> Vercel は画面層の高速反復が明確に必要になった時点で再検討</td></tr>
+<tr><td>テナント分離</td><td><strong>インフラ層（RLS）で強制し、アプリ層はそれに乗る。</strong> ベースはプール方式</td></tr>
+<tr><td>最初の一歩</td><td><strong>「RLS によるテナント分離 PoC」。インフラ選択より先に検証する価値がある</strong></td></tr>
+</tbody></table></div>
+<p>理由は 3 つです。①会計・監査証跡を持つ基幹は、法令対応機能（WORM・RLS・CloudTrail）が ネイティブで揃う側に置くべき。Vercel 単独では DB・WORM ストレージ・テナント別ジョブ分離の いずれも満たせず、<strong>AWS 相当を外付けすることになって併用の利点が消える</strong>。 ②本リポジトリに <strong>Vercel の標準が 0 件</strong>で、1 月のスケジュールへの影響が大きい。 ③Python / Java はいずれも AWS との親和性が高い。</p>
+<blockquote><strong>@8,000 円/月で成立するかは未試算です。</strong> 言えるのは構造だけで、 AWS は固定費を 18 万ライセンスで希釈できる可能性がある一方、 Vercel の使用量課金はトラフィック増で跳ねやすい、という理解にとどまります（<strong>出典未確認</strong>）。</blockquote>
+<details>
+<summary>詳細: バックアップ・復元で「できないこと」</summary>
+<p>プール方式を選ぶと、<strong>構造的にできないことがあります</strong>。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>要求</th><th>答え</th></tr></thead><tbody>
+<tr><td>インフラ障害からの復旧</td><td>PITR 等。<strong>復元単位は全テナント。1 社だけの切り出し復元はできない</strong></td></tr>
+<tr><td>1 テナントの入力ミスを戻したい</td><td><strong>インフラの復元では対応しない。</strong> 会計は追記専用なので、<strong>アプリ機能として「訂正」を用意</strong>する（戻すのではなく訂正を追記する運用に倒す）</td></tr>
+<tr><td>1 テナントの過去状態を見たい</td><td><code>tenant_id</code> でフィルタした論理エクスポート（<strong>本番への書き戻しではない</strong>）</td></tr>
+</tbody></table></div>
+<p><strong>「顧客 A だけ昨日の状態に戻す」には、インフラのバックアップ機能だけでは応えられません。</strong> これは契約・SLA に関わるので、<strong>関係者に先に明示しておく必要があります</strong>（Q-36）。</p>
+</details>
+<details>
+<summary>詳細: 段階的に始める順序</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>段階</th><th>構成</th><th>検証すること</th></tr></thead><tbody>
+<tr><td><strong>1 最小（PoC）</strong></td><td>単一 AWS アカウント / RDS PostgreSQL（Single-AZ）/ ECS Fargate 1 サービス / S3 1 本</td><td><strong>RLS が実際に機能するか。Q-03 の判断材料にする</strong></td></tr>
+<tr><td>2 検証</td><td>Multi-AZ / 環境分離（dev・staging アカウント）/ S3 Object Lock / CloudTrail</td><td>電帳法・インボイス対応を<strong>機能として</strong>満たせるか</td></tr>
+<tr><td>3 本番</td><td>本番アカウント / WAF / テナント別ジョブキュー分離 / 監視強化</td><td>830 社・18 万ライセンス規模への移行</td></tr>
+</tbody></table></div>
+</details>
+<hr>
+<h3>1.5.3 未決と、この図のどこに効くか</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>未決</th><th>図のどこ</th><th>決まらないと</th></tr></thead><tbody>
+<tr><td>Q-20 インフラ（AWS / Vercel）</td><td>中央下の破線</td><td><strong>他のほぼ全部が決まらない</strong></td></tr>
+<tr><td>Q-03 テナント分離</td><td>横断の「テナント分離」</td><td>DB 構成とバックアップ単位が決まらない</td></tr>
+<tr><td>Q-02 全データ保有の持ち方</td><td>ハブの PostgreSQL</td><td>スキーマ設計が始まらない</td></tr>
+<tr><td>Q-32 DWH</td><td>分析基盤の破線</td><td>分析側が組めない</td></tr>
+<tr><td>Q-01 顧客改修の線引き</td><td>左下の破線</td><td>データモデルを固定できない</td></tr>
+<tr><td>Q-29 / Q-30 既存アプリ</td><td>左の「既存」バッジ</td><td>統合か連携かでアダプタの重さが変わる</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h3">2. 進め方</h2>
 <h3>2.1 フェーズとゲート</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>フェーズ</th><th>主な成果物</th><th>抜けるための条件（ゲート）</th></tr></thead><tbody>
@@ -427,7 +852,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <h3>2.2 スコープの扱い</h3>
 <p><strong>対象を書くだけでは足りず、対象外を明記します。</strong> 本件のように案件が未確定で製品構想が大きい場合、境界を書かないと要件は際限なく広がります。</p>
 <hr>
-<h2 id="h3">3. 意思決定と未決管理</h2>
+<h2 id="h4">3. 意思決定と未決管理</h2>
 <h3>3.1 未決事項は隠さず台帳にする</h3>
 <p>未決事項は <a href="open-questions.html">未決事項台帳</a> に一元管理し、<strong>HTML で公開</strong>します。</p>
 <div class="table-wrap"><table>
@@ -449,7 +874,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 </ol>
 <p>載っていない未決は、「決まった」ものとして扱われます。</p>
 <hr>
-<h2 id="h4">4. ドキュメント運用</h2>
+<h2 id="h5">4. ドキュメント運用</h2>
 <h3>4.1 原本は Markdown、Git 管理</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>形式</th><th>役割</th></tr></thead><tbody>
@@ -470,7 +895,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <h3>4.3 文書の鮮度</h3>
 <p><strong>更新されない文書は害になります。</strong> 「いつ時点の情報か」を全文書の冒頭に置き、古いものは古いと分かるようにします。</p>
 <hr>
-<h2 id="h5">5. GitHub 運用</h2>
+<h2 id="h6">5. GitHub 運用</h2>
 <h3>5.1 原則</h3>
 <ul>
 <li>操作は <strong><code>gh</code> コマンド</strong>で行う（画面操作は再現性が無く、AI も実行できない）</li>
@@ -489,7 +914,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <h3>5.3 自動マージの条件</h3>
 <p>レビューを通さずに自動マージしないこと。<strong>ただし「レビュー通過 = 実用可」ではありません</strong>（§6）。</p>
 <hr>
-<h2 id="h6">6. レビューと完了判定</h2>
+<h2 id="h7">6. レビューと完了判定</h2>
 <h3>6.1 完了は主張ではなく証拠で判定する</h3>
 <blockquote>AI の「終わりました」は事実ではなく、ただの主張である。</blockquote>
 <p><strong>実測（2026-08-16）</strong>: 本リポジトリの <code>status: completed</code> のタスク記録 <strong>237 件のうち、未検証事項を書いていたのは 18 件（7.6%）</strong>。<strong>92.4% が、確認していないことを書かないまま「完了」と記録していました。</strong></p>
@@ -514,7 +939,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 </tbody></table></div>
 <blockquote><strong>実測（2026-08-09）</strong>: 統制系（hooks / rules / CLAUDE.md / skills）を含む PR が 60 件中 10 件（16.7%）あり、<strong>そのすべてが機械レビューも人間レビューも通っていませんでした</strong>。AI が自分を縛るルールを自分で書き換えている状態です。</blockquote>
 <hr>
-<h2 id="h7">7. 進捗の可視化</h2>
+<h2 id="h8">7. 進捗の可視化</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>単位</th><th>方法</th><th>頻度</th></tr></thead><tbody>
 <tr><td>日</td><td>作業記録（タスクログ）</td><td>都度</td></tr>
@@ -523,7 +948,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 </tbody></table></div>
 <p><strong>週次配信には「今週決まったこと」と「今週も決まらなかったこと」を両方載せること。</strong> 後者が溜まっているときほど、進んでいるように見えて止まっています。</p>
 <hr>
-<h2 id="h8">8. コスト管理</h2>
+<h2 id="h9">8. コスト管理</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>対象</th><th>考え方</th></tr></thead><tbody>
 <tr><td>AI 実行コスト</td><td>並列実行は便利だが消費が大きい。既定は単体、並列は明示指定時</td></tr>
@@ -531,7 +956,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <tr><td>人のコスト</td><td><strong>レビュー待ちが最大のコスト</strong>。判断の期限を台帳に入れる</td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h9">9. 標準化資産の管理</h2>
+<h2 id="h10">9. 標準化資産の管理</h2>
 <p>AI 駆動開発では、Skill・Subagent・ルール・Memory 自体が<strong>成果物であり資産</strong>です。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>資産</th><th>管理</th></tr></thead><tbody>
@@ -543,7 +968,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <blockquote><strong>実測（2026-12-07）</strong>: 本リポジトリは真ソース（<code>plugins/</code>）とランタイム（<code>.claude/skills/</code>）が <strong>3 件ずれて</strong>います。<strong>「同期する」と規約に書いてあるのに守られていません。</strong> 手動コピーに頼る設計自体を見直す必要があります（Q-07）。</blockquote>
 <p>詳細は<a href="system-implementation-design.html">システムインプリメント設計</a>。</p>
 <hr>
-<h2 id="h10">10. このガイドで確認していないこと</h2>
+<h2 id="h11">10. このガイドで確認していないこと</h2>
 <ol>
 <li><strong>社内の既存 PJ 運営ルール・標準を確認していない</strong>。本ガイドと衝突する可能性がある</li>
 <li>実際の<strong>体制（人員・役割・決裁者）を聞いていない</strong>。§1 は一般論に留まる</li>
@@ -553,14 +978,14 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <li>本ガイドは<strong>運用して検証していない</strong>。v0.1 素案</li>
 </ol>
 <hr>
-<h2 id="h11">関連</h2>
+<h2 id="h12">関連</h2>
 <ul>
 <li><a href="system-implementation-design.html">システムインプリメント設計</a></li>
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">要件定義で必要な成果物一覧</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-08 13:07</p>
+  <p class="updated">生成: 2026-12-09 13:52</p>
 </div>
 </body>
 </html>

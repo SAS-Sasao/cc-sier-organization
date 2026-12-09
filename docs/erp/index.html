@@ -126,13 +126,43 @@ tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border)
 .b-mute{color:var(--muted);background:transparent;}
 
 /* ---- 図 ---- */
-svg{max-width:100%;height:auto;}
+svg{height:auto;}
+.fig{
+  margin:28px 0;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.fig>svg{display:block;margin:0 auto;}
 .wrap > svg, p > svg{
   display:block;margin:28px auto;padding:18px;background:var(--bg3);
   border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
 }
+@media print{ .fig{overflow:visible;} .fig>svg{min-width:0 !important;} }
 figure{margin:28px 0;}
 figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ---- 折りたたみ（詳細補足）---- */
+details{
+  margin:18px 0;background:var(--bg3);border:1px solid var(--border2);
+  border-left:4px solid var(--accent2);border-radius:0 12px 12px 0;
+  box-shadow:var(--lift);overflow:hidden;
+}
+details>summary{
+  cursor:pointer;list-style:none;padding:13px 18px;font-size:13.5px;font-weight:700;
+  color:var(--text);display:flex;align-items:center;gap:10px;user-select:none;
+  transition:background .14s;
+}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{
+  content:"▶";font-size:10px;color:var(--accent2);transition:transform .16s;flex:0 0 auto;
+}
+details[open]>summary::before{transform:rotate(90deg);}
+details>summary:hover{background:color-mix(in srgb,var(--accent2) 8%,transparent);}
+details[open]>summary{border-bottom:1px solid var(--border);}
+details>*:not(summary){margin-left:18px;margin-right:18px;}
+details>*:first-of-type:not(summary){margin-top:14px;}
+details>*:last-child{margin-bottom:16px;}
+details .table-wrap{box-shadow:none;}
 
 /* ---- 目次 ---- */
 .toc{
@@ -187,26 +217,26 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
     </a>
     <a href="./diagram-inventory.html" class="card">
       <div class="card-title">図の棚卸し（5W2H）</div>
-      <div class="card-meta">2026-12-07 ・ 棚卸し（随時更新） ・ 17,851 字</div>
+      <div class="card-meta">2026-12-07 ・ 棚卸し（随時更新） ・ 18,146 字</div>
     </a>
     <a href="./open-questions.html" class="card">
       <div class="card-title">未決事項台帳</div>
-      <div class="card-meta">2026-12-07 ・ 未決事項台帳（随時更新） ・ 16,309 字</div>
+      <div class="card-meta">2026-12-07 ・ 未決事項台帳（随時更新） ・ 17,827 字</div>
     </a>
     <a href="./pj-operation-guide.html" class="card">
       <div class="card-title">PJ 運営ガイド（AI 駆動開発前提）</div>
-      <div class="card-meta">2026-12-07 ・ 運営ガイド（v0.1 素案） ・ 29,194 字</div>
+      <div class="card-meta">2026-12-07 ・ 運営ガイド（v0.1 素案） ・ 62,425 字</div>
     </a>
     <a href="./requirements-deliverables.html" class="card">
       <div class="card-title">要件定義で必要な成果物一覧</div>
-      <div class="card-meta">2026-12-07 ・ 成果物一覧（要件定義フェーズ） ・ 38,267 字</div>
+      <div class="card-meta">2026-12-07 ・ 成果物一覧（要件定義フェーズ） ・ 30,644 字</div>
     </a>
     <a href="./system-implementation-design.html" class="card">
       <div class="card-title">システムインプリメント設計（AI 駆動開発の標準化）</div>
-      <div class="card-meta">2026-12-07 ・ 方式設計（v0.1 素案） ・ 54,009 字</div>
+      <div class="card-meta">2026-12-07 ・ 方式設計（v0.1 素案） ・ 68,342 字</div>
     </a>
   </div>
-  <p class="updated">5 件 + シリーズ 7 本 — 生成: 2026-12-08 13:07</p>
+  <p class="updated">5 件 + シリーズ 7 本 — 生成: 2026-12-09 13:52</p>
 </div>
 </body>
 </html>
