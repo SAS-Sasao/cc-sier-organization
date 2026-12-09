@@ -277,7 +277,7 @@ details .table-wrap{box-shadow:none;}
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="color-mix(in srgb,var(--warn) 12%,var(--bg3))" stroke="var(--warn)" stroke-width="3" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--warn)" stroke-width="2" opacity="1"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 34 / 決定 7</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 35 / 決定 7</text>
   <rect x="634.0" y="423" width="60" height="21" rx="10.5" fill="var(--warn)"/>
   <text x="664.0" y="438" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">現在地</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
@@ -331,7 +331,7 @@ details .table-wrap{box-shadow:none;}
 <tr><td>Q-06</td><td>「BI ツール不要」の水準は（定型帳票 / アドホック分析 / 予実）。<strong>指標定義は誰が持つか</strong></td><td>機能範囲が決まらない。指標定義を製品に載せないと「コンサル不要」は成立しない</td><td>企画 + 業務</td><td>12/26</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-13</td><td>既存の 830 社・18 万 Lic は<strong>移行対象か、新規開拓か</strong></td><td>移行機能を作るかが決まらない。優先順位が逆転する</td><td>企画</td><td>12/26</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-14</td><td>@8,000 円（現状比 20 倍）を正当化する価値は何か</td><td>要件の優先順位の根拠が無い</td><td>企画</td><td>12/26</td><td><span class="badge b-ng">🔴</span></td></tr>
-<tr><td>Q-15</td><td>現状クラウドサービス（6 億 / 830 社 / @400 円）は<strong>何のサービスか</strong></td><td>Q-13・Q-14 の前提</td><td>笹尾（要確認）</td><td>12/12</td><td><span class="badge b-ng">🔴</span></td></tr>
+<tr><td>Q-15</td><td>現状クラウドサービス（6 億 / 830 社 / @400 円）は<strong>何のサービスか</strong>。<strong>数字が噛み合わない</strong>（下記）</td><td>Q-13・Q-14 の前提。<strong>120 億の根拠が崩れる</strong>。テナント数とデータ量はデータ設計の入力でもある</td><td>笹尾（要確認）</td><td>12/12</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-16</td><td>ブループリントの位置づけは（正式決定 / 構想メモ）。他に資料はあるか</td><td>前提の確からしさが分からない</td><td>笹尾（要確認）</td><td>12/12</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-17</td><td>個社カスタムが製品本体を侵食しない構造をどう作るか</td><td>保守コストの上限が決まらない</td><td>アーキ</td><td>1/9</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-18</td><td>会計の正しさ（監査証跡・職務分離）をどう担保するか</td><td><strong>AI 開発が最も効きにくい領域</strong>。方式が要る</td><td>業務</td><td>1/9</td><td><span class="badge b-ng">🔴</span></td></tr>
@@ -341,7 +341,9 @@ details .table-wrap{box-shadow:none;}
 <tr><td>Q-32</td><td><strong>DWH / クエリ基盤を何にするか</strong></td><td>分析基盤が組めない。「BI ツール不要」の実装方式が決まらない</td><td>アーキ</td><td>1/9</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-33</td><td>共通マスタハブと各モジュールの<strong>配信方式</strong>（同期 API / イベント / CDC / 共有スキーマ）</td><td>アダプタの作り方が決まらない。既存アプリの改修量に直結</td><td>アーキ</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-34</td><td>イベント配信基盤に<strong>何を使うか</strong>。@8,000 円/月で運用費が成立するか</td><td>マネージド Kafka は低単価 SaaS では費用が重い可能性がある（未試算）</td><td>アーキ</td><td>1/9</td><td><span class="badge b-ng">🔴</span></td></tr>
+<tr><td>Q-35</td><td>既存 DB の <strong>6 項目</strong>（tenant_id / 金額列の型 / 有効期間列 / 伝票の UPDATE・DELETE / 制約 / テーブル数とデータ量）</td><td><strong>接続できれば数時間で埋まる</strong>。これなしに移行工数は 1 桁の精度でも出ない</td><td>笹尾</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
 </tbody></table></div>
+<blockquote><strong>【算術の不整合 2026-12-09】</strong> ブループリントの 3 つの数字が噛み合いません。  | 計算 | 結果 | |---|---| | 18 万 Lic × @400 円 × 12 か月 | <strong>8.64 億円/年</strong> | | ブループリント記載 | <strong>6 億円</strong> | | 6 億から逆算した単価 | <strong>278 円/月</strong>（@400 ではない） | | 1 社あたり | <strong>217 ライセンス</strong>（中小企業としては多い） |  <strong>120 億の算出根拠「6 億 × 20 倍」は、この 6 億に依存しています。</strong> 6 億が年額でないのか、Lic 数が稼働ベースでないのか、@400 が平均でないのか、 <strong>どれも確認できていません</strong>。</blockquote>
 <h3>1.2 開発標準・仕組み</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>問い</th><th>これが決まらないと</th><th>決める人</th><th>期限</th><th>状態</th></tr></thead><tbody>
@@ -386,14 +388,14 @@ details .table-wrap{box-shadow:none;}
 <h2 id="h3">3. 集計</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>状態</th><th>件数</th></tr></thead><tbody>
-<tr><td><span class="badge b-ng">🔴 未決</span></td><td><strong>34</strong></td></tr>
+<tr><td><span class="badge b-ng">🔴 未決</span></td><td><strong>35</strong></td></tr>
 <tr><td><span class="badge b-ok">✅ 決定</span></td><td>7</td></tr>
 </tbody></table></div>
 <h3>期限別</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>期限</th><th>件数</th><th>内容</th></tr></thead><tbody>
 <tr><td><strong>12/12</strong></td><td><strong>6</strong></td><td>Q-15, Q-16, Q-24, Q-25, Q-27, <strong>Q-31</strong></td></tr>
-<tr><td>12/19</td><td>15</td><td>Q-01〜Q-05, Q-07〜Q-10, Q-12, Q-26, Q-28, Q-29, Q-30, <strong>Q-33</strong></td></tr>
+<tr><td>12/19</td><td>16</td><td>Q-01〜Q-05, Q-07〜Q-10, Q-12, Q-26, Q-28, Q-29, Q-30, Q-33, <strong>Q-35</strong></td></tr>
 <tr><td>12/26</td><td>5</td><td>Q-06, Q-11, Q-13, Q-14, Q-23</td></tr>
 <tr><td>1/9</td><td>6</td><td>Q-17, Q-18, Q-20, Q-21, <strong>Q-32, Q-34</strong></td></tr>
 <tr><td>1/16</td><td>1</td><td>Q-22</td></tr>
@@ -403,7 +405,7 @@ details .table-wrap{box-shadow:none;}
 <hr>
 <h2 id="h4">4. この台帳で確認していないこと</h2>
 <ol>
-<li><strong>34 件で網羅できているかは分からない</strong>。要件定義を進めると増えるはず</li>
+<li><strong>35 件で網羅できているかは分からない</strong>。要件定義を進めると増えるはず</li>
 <li>期限は<strong>こちらで割り振った案</strong>で、関係者と合意していない</li>
 <li>「決める人」の多くが<strong>笹尾さん</strong>になっている。実際の決裁者は Q-25 が埋まるまで不明</li>
 <li><strong>Q-29 / Q-30 / Q-31 は 2026-12-08 に追加したもの</strong>で、既存アプリの存在が判明したことによる。同様に<strong>まだ出ていない前提</strong>が他にもある可能性がある</li>
@@ -417,7 +419,7 @@ details .table-wrap{box-shadow:none;}
 <li><a href="requirements-deliverables.html">要件定義で必要な成果物一覧</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-09 13:39</p>
+  <p class="updated">生成: 2026-12-09 13:45</p>
 </div>
 </body>
 </html>

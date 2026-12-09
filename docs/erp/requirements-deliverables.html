@@ -280,7 +280,7 @@ details .table-wrap{box-shadow:none;}
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 34 / 決定 7</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 35 / 決定 7</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -374,12 +374,62 @@ details .table-wrap{box-shadow:none;}
 <tr><td>E-3</td><td><strong>AI 駆動開発の標準</strong></td><td><a href="system-implementation-design.html">別紙</a>。Skill/Subagent/Plugin/Memory</td><td>開</td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>E-4</td><td>ドキュメント運用ルール</td><td>HTML と MS365 の使い分け</td><td>合 開</td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td><strong>E-5</strong></td><td><strong>AI 駆動開発標準</strong></td><td>使うツールと機能の標準化。Skill / Subagent / Memory / Plugin の作り方と置き場所</td><td>開</td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td><strong>E-6</strong></td><td><strong>GitHub 運用標準</strong></td><td>リポジトリ構成・ブランチ・権限・PR・Actions・Pages</td><td>開</td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td><strong>E-6</strong></td><td><strong>GitHub 運用標準</strong></td><td>リポジトリ構成・ブランチ・権限・PR・Actions・Pages</td><td>開</td><td><span class="badge b-info">○</span></td></tr>
 <tr><td><strong>E-7</strong></td><td><strong>クラウド標準（AWS / Vercel）</strong></td><td>環境構成・IaC・命名・ネットワーク・監視・コスト管理</td><td>開</td><td><span class="badge b-info">○</span></td></tr>
 <tr><td><strong>E-8</strong></td><td><strong>アーキテクチャ全体図（ブループリント）</strong></td><td>正本の所在・連携方式・ゾーン構成。<a href="pj-operation-guide.html">PJ 運営ガイド §1.5</a> に初版あり</td><td>合 開</td><td><span class="badge b-key">◎</span></td></tr>
 </tbody></table></div>
 <blockquote><strong>E-5〜E-7 は「作りながら決める」種類の文書です。</strong> 案件が始まってから書くのでは遅く、 1 月の時点で<strong>叩き台があること</strong>が目的です。完成度より、<strong>判断が必要な箇所が明示されていること</strong>を優先します。</blockquote>
-<blockquote><strong>E-7（クラウド標準）だけ ○ にしてあります。</strong> インフラが AWS か Vercel かが未決（Q-20）で、 決まらないと中身の大半が書けないためです。</blockquote>
+<blockquote><strong>E-6 / E-7 は ○ です。</strong> E-6 は章 1・2（ブランチ運用 / コミット・PR 規約）が実質 ◎ ですが、 章 5〜7（Actions / 権限 / Pages）は 2 月以降でも間に合います。 E-7 はインフラが未決（Q-20）で、決まらないと中身の大半が書けません。</blockquote>
+<details>
+<summary>E-5 AI 駆動開発標準 — 章立て（◎）</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>章</th><th>内容</th><th>必須度</th></tr></thead><tbody>
+<tr><td>0</td><td>位置づけ</td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>1</td><td>リポジトリ初期構成標準</td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>2</td><td>CLAUDE.md・rules/ の作成・改訂ルール</td><td><span class="badge b-info">○</span></td></tr>
+<tr><td><strong>3</strong></td><td><strong>Subagent カタログ標準</strong></td><td><strong>◎</strong></td></tr>
+<tr><td><strong>4</strong></td><td><strong>Skill カタログ標準</strong></td><td><strong>◎</strong></td></tr>
+<tr><td>5</td><td>Memory 運用標準</td><td><span class="badge b-info">○</span></td></tr>
+<tr><td><strong>6</strong></td><td><strong>権限設計標準</strong></td><td><strong>◎</strong></td></tr>
+<tr><td><strong>7</strong></td><td><strong>完了判定・受入判定の規律</strong></td><td><strong>◎</strong></td></tr>
+<tr><td>8</td><td>秘密情報管理標準</td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>9</td><td>Plugin 配布標準</td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>10</td><td>AI 実行コスト管理</td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>11</td><td>確認していないこと</td><td><span class="badge b-mute">—</span></td></tr>
+</tbody></table></div>
+<p><strong>章 3・4・6・7 が核です。</strong> 残りは 1 月時点で ○ まで落としてよい、という判断です。 既存の <a href="system-implementation-design.html">システムインプリメント設計</a> §4.1〜4.5 と重複させず、そこを参照します。</p>
+</details>
+<details>
+<summary>E-6 GitHub 運用標準 — 章立て（○）</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>章</th><th>内容</th></tr></thead><tbody>
+<tr><td>0</td><td>位置づけ</td></tr>
+<tr><td><strong>1</strong></td><td><strong>リポジトリ構成とブランチ運用</strong></td></tr>
+<tr><td><strong>2</strong></td><td><strong>コミット・PR 規約</strong></td></tr>
+<tr><td>3</td><td>レビューと auto-merge 基準</td></tr>
+<tr><td>4</td><td>Issue / Projects 運用</td></tr>
+<tr><td>5</td><td>GitHub Actions 標準（CI/CD）</td></tr>
+<tr><td>6</td><td>権限とシークレット管理</td></tr>
+<tr><td>7</td><td>GitHub Pages 配信ルール</td></tr>
+<tr><td>8</td><td>確認していないこと</td></tr>
+</tbody></table></div>
+<p>章 1・2 が実質 ◎、章 5〜7 は 2 月以降でも可。 本リポジトリの <code>.claude/rules/git-workflow.md</code> から流用できます。</p>
+</details>
+<details>
+<summary>E-7 クラウド標準（AWS / Vercel）— 章立て（○）</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>章</th><th>内容</th></tr></thead><tbody>
+<tr><td>0</td><td>位置づけ</td></tr>
+<tr><td><strong>1</strong></td><td><strong>選択基準（AWS / Vercel の使い分け）</strong></td></tr>
+<tr><td><strong>2</strong></td><td><strong>データ所在とテナント分離方針</strong></td></tr>
+<tr><td><strong>3</strong></td><td><strong>認証基盤方針</strong></td></tr>
+<tr><td>4</td><td>IaC 標準</td></tr>
+<tr><td>5</td><td>環境分離（開発 / 検証 / 本番）</td></tr>
+<tr><td>6</td><td>セキュリティ・監査要件への対応</td></tr>
+<tr><td>7</td><td>確認していないこと</td></tr>
+</tbody></table></div>
+<p>章 0〜3 が実質 ◎、章 4〜6 は △。 <strong>章 1 は Q-20 そのもの</strong>で、<a href="pj-operation-guide.html">PJ 運営ガイド §1.5.4</a> に 「データ層は AWS 一本を推奨」という材料があります。</p>
+</details>
 <h3>F. 管理</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>必須度</th></tr></thead><tbody>
@@ -392,8 +442,8 @@ details .table-wrap{box-shadow:none;}
 <h2 id="h2">2. 集計</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>必須度</th><th>件数</th></tr></thead><tbody>
-<tr><td>◎ 1 月必須</td><td><strong>23</strong></td></tr>
-<tr><td>○ 1 月に素案</td><td>12</td></tr>
+<tr><td>◎ 1 月必須</td><td><strong>22</strong></td></tr>
+<tr><td>○ 1 月に素案</td><td>13</td></tr>
 <tr><td>△ 2 月以降</td><td>3</td></tr>
 <tr><td>合計</td><td><strong>38</strong></td></tr>
 </tbody></table></div>
@@ -404,11 +454,11 @@ details .table-wrap{box-shadow:none;}
 <tr><td>B 業務要件</td><td>6</td><td>3</td></tr>
 <tr><td>C 機能要件</td><td>7</td><td>5</td></tr>
 <tr><td>D 非機能要件</td><td>6</td><td>1</td></tr>
-<tr><td>E 方式・前提</td><td>8</td><td>7</td></tr>
+<tr><td>E 方式・前提</td><td>8</td><td>6</td></tr>
 <tr><td>F 管理</td><td>4</td><td>1</td></tr>
 </tbody></table></div>
 <blockquote><strong>【訂正 2026-12-08】</strong> 以前ここに「33 件 / ◎ 18 / △ 4」と書いていましたが<strong>誤り</strong>でした。 表の行を数え直した結果が上記です。手で集計していたため、行を足したときに更新し損ねていました。  <strong>【追加 2026-12-09】</strong> E 群に <strong>E-5〜E-8 の 4 件</strong>（AI 駆動開発標準 / GitHub 運用標準 / クラウド標準 / アーキテクチャ全体図）を追加しました。34 → 38 件。</blockquote>
-<p><strong>実働約 7 週で ◎ 23 件です。</strong> 単純割りで週 3.3 件。A 系（企画・投資判断）は笹尾さん単独では決められないものが多いため、<strong>12 月中に判断を仰ぐ段取りを先に組む</strong>必要があります。</p>
+<p><strong>実働約 7 週で ◎ 22 件です。</strong> 単純割りで週 3.1 件。A 系（企画・投資判断）は笹尾さん単独では決められないものが多いため、<strong>12 月中に判断を仰ぐ段取りを先に組む</strong>必要があります。</p>
 <hr>
 <h2 id="h3">3. 文書への束ね方（案）</h2>
 <p>38 件を 38 ファイルにすると読めないので束ねます。ただし <strong>1 件 = 1 冊ではありません。</strong></p>
@@ -579,7 +629,7 @@ details .table-wrap{box-shadow:none;}
 <li><strong>社内の要件定義書フォーマットを確認していない</strong>。標準テンプレート・承認フローがあれば本一覧の束ね方（§3）は変わる</li>
 <li>投資判断の決裁プロセス（誰が、どの数字を見て決めるか）を<strong>聞いていない</strong></li>
 <li>IPA 非機能要求グレードを下敷きにする前提で書いたが、<strong>社内でその慣行があるかは未確認</strong></li>
-<li>必須度 ◎ 23 件の工数を<strong>見積もっていない</strong>。「7 週で足りるか」は答えられていない</li>
+<li>必須度 ◎ 22 件の工数を<strong>見積もっていない</strong>。「7 週で足りるか」は答えられていない</li>
 <li>既存の社内資料（他のブループリント・議事録・企画書）の有無を<strong>確認していない</strong></li>
 </ol>
 <hr>
@@ -589,7 +639,7 @@ details .table-wrap{box-shadow:none;}
 <li><a href="system-implementation-design.html">システムインプリメント設計</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-09 13:39</p>
+  <p class="updated">生成: 2026-12-09 13:45</p>
 </div>
 </body>
 </html>
