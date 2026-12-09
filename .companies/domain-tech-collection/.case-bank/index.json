@@ -1,25 +1,25 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-08T13:19:44",
+  "updated_at": "2026-12-08T13:28:04",
   "case_count": 367,
   "failure_patterns": [
     {
       "subagent": "general",
-      "failure_reason": "フィーチャーブランチで git add -A を使うと hook 生成の観測データを巻き込み、main とコンフリクトする",
+      "failure_reason": "hook が生成する観測データがフィーチャーブランチと main の両方で更新され、ほぼ毎回コンフリクトする",
       "count": 1,
       "avg_score": 0.0,
       "source": "feedback-memory",
       "feedback_id": "branch-observation-data-conflict",
-      "how_to_apply": "1. **ブランチを切る前に**観測データを main へ直コミットして clean 化する（`git-workflow.md` の main 直コミット許可対象）\n2. フィーチャーブランチでは `git add -A` を使わず、**成果物のパスを明示**して add する\n3. それでも競合したら、`.case-bank/index.json` は生成物なので `git checkout -",
+      "how_to_apply": "1. ブランチを切る前に観測データを main へ直コミットして clean 化する（`git-workflow.md` の許可対象）\n2. フィーチャーブランチでは `git add -A` を使わず、**成果物のパスを明示**して add する\n3. **ブランチ切替は必ず失敗を想定する。** `git checkout main` が弾かれたら、対象ファイルを `git stash push",
       "match_keywords": [
         "branch",
         "observation",
         "data",
         "conflict",
-        "フィーチャーブランチで",
-        "git",
-        "add",
-        "を使うと"
+        "hook",
+        "が生成する観測データがフィーチャーブランチと",
+        "main",
+        "の両方で更新され"
       ]
     },
     {
