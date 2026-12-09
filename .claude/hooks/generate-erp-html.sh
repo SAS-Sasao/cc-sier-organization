@@ -419,6 +419,40 @@ svg{height:auto;}
 figure{margin:28px 0;}
 figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
 
+/* ---- 図の拡大 ---- */
+.fig{position:relative;}
+.fig-zoom{
+  position:absolute;top:10px;right:12px;z-index:3;
+  background:var(--bg2);border:1px solid var(--border2);color:var(--muted);
+  border-radius:8px;padding:4px 10px;font-size:11.5px;font-weight:700;cursor:pointer;
+  opacity:.75;transition:opacity .14s,border-color .14s;font-family:inherit;
+}
+.fig-zoom:hover{opacity:1;border-color:var(--accent);color:var(--accent);}
+#figOverlay{
+  position:fixed;inset:0;z-index:9999;display:none;
+  background:color-mix(in srgb,var(--bg) 92%,#000);
+  overflow:auto;padding:56px 20px 20px;
+}
+#figOverlay.on{display:block;}
+#figOverlay svg{
+  display:block;margin:0 auto;height:auto;
+  width:var(--zw,160%);max-width:none !important;min-width:0 !important;
+}
+#figBar{
+  position:fixed;top:0;left:0;right:0;height:46px;z-index:10000;display:none;
+  align-items:center;gap:10px;padding:0 18px;
+  background:var(--bg2);border-bottom:1px solid var(--border);
+}
+#figBar.on{display:flex;}
+#figBar button{
+  background:var(--bg3);border:1px solid var(--border2);color:var(--text);
+  border-radius:8px;padding:5px 13px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+}
+#figBar button:hover{border-color:var(--accent);color:var(--accent);}
+#figBar .sp{flex:1;}
+#figBar .hint{font-size:11.5px;color:var(--muted);}
+@media print{ .fig-zoom,#figOverlay,#figBar{display:none !important;} }
+
 /* ---- 折りたたみ（詳細補足）---- */
 details{
   margin:18px 0;background:var(--bg3);border:1px solid var(--border2);
@@ -516,6 +550,7 @@ def build_page(r, crumb):
   {r['content']}
   <p class="updated">生成: {now}</p>
 </div>
+{ZOOM_JS}
 </body>
 </html>
 """
@@ -534,6 +569,63 @@ def build_cards(reports, href_prefix=""):
 
 
 # ---- 上位のドキュメント ----
+ZOOM_JS = """
+<div id="figBar">
+  <button type="button" data-z="-">− 縮小</button>
+  <button type="button" data-z="+">＋ 拡大</button>
+  <button type="button" data-z="1">等倍</button>
+  <span class="sp"></span>
+  <span class="hint">Esc または背景クリックで閉じる</span>
+  <button type="button" id="figClose">閉じる</button>
+</div>
+<div id="figOverlay"></div>
+<script>
+(function(){
+  var ov = document.getElementById('figOverlay'),
+      bar = document.getElementById('figBar'), z = 160;
+  function apply(){ ov.style.setProperty('--zw', z + '%'); }
+  function open(svg){
+    ov.innerHTML = ''; z = 160; apply();
+    var c = svg.cloneNode(true);
+    c.removeAttribute('style');
+    ov.appendChild(c);
+    ov.classList.add('on'); bar.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    ov.classList.remove('on'); bar.classList.remove('on');
+    ov.innerHTML = ''; document.body.style.overflow = '';
+  }
+  // 各図に拡大ボタンを付ける
+  document.querySelectorAll('.fig').forEach(function(f){
+    var svg = f.querySelector('svg'); if(!svg) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'fig-zoom'; b.textContent = '⤢ 拡大';
+    b.addEventListener('click', function(e){ e.stopPropagation(); open(svg); });
+    f.appendChild(b);
+    svg.style.cursor = 'zoom-in';
+    svg.addEventListener('click', function(){ open(svg); });
+  });
+  bar.addEventListener('click', function(e){
+    var t = e.target.closest('button'); if(!t) return;
+    if(t.id === 'figClose'){ close(); return; }
+    var d = t.getAttribute('data-z');
+    if(d === '+') z = Math.min(z + 40, 600);
+    else if(d === '-') z = Math.max(z - 40, 60);
+    else z = 100;
+    apply();
+  });
+  ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') close();
+    if(!ov.classList.contains('on')) return;
+    if(e.key === '+' || e.key === '='){ z = Math.min(z + 40, 600); apply(); }
+    if(e.key === '-'){ z = Math.max(z - 40, 60); apply(); }
+  });
+})();
+</script>
+"""
+
 slugs = {p.stem for p in md_files}
 reports = [parse_report(p, slugs) for p in md_files]
 reports.sort(key=lambda r: r['meta'].get('作成日', ''), reverse=True)

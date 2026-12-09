@@ -141,6 +141,74 @@ def iconbadge(cx, cy, r, col, fn):
 
 
 
+# ════════════════════════════════════════════════════════════
+# 種別ごとの形（箱を全部同じにすると、何がアプリで何がデータか読めない）
+#   app     ウィンドウ（上にタイトルバー）
+#   db      円柱
+#   store   バケツ（オブジェクトストレージ）
+#   api     六角形（IF・ゲートウェイ）
+#   queue   重ねた札（イベント・キュー）
+#   proc    角丸（処理・ワーカー）
+#   ext     雲（外部システム）
+# ════════════════════════════════════════════════════════════
+def sh_app(x, y, w, h, col, fill=None, dash=""):
+    f = fill or BG2
+    return (f'<path d="M{x+10},{y} H{x+w-10} A10,10 0 0 1 {x+w},{y+10} V{y+h-10} '
+            f'A10,10 0 0 1 {x+w-10},{y+h} H{x+10} A10,10 0 0 1 {x},{y+h-10} V{y+10} '
+            f'A10,10 0 0 1 {x+10},{y} Z" fill="{f}" stroke="{col}" stroke-width="1.8"{dash}/>'
+            f'<path d="M{x},{y+14} H{x+w}" stroke="{col}" stroke-width="1.2" opacity=".55"/>'
+            f'<circle cx="{x+11}" cy="{y+7.5}" r="2.4" fill="{col}" opacity=".7"/>'
+            f'<circle cx="{x+20}" cy="{y+7.5}" r="2.4" fill="{col}" opacity=".45"/>')
+
+
+def sh_db(x, y, w, h, col, fill=None, dash=""):
+    f, ry = fill or BG2, 11
+    return (f'<path d="M{x},{y+ry} a{w/2},{ry} 0 0 1 {w},0 v{h-2*ry} a{w/2},{ry} 0 0 1 -{w},0 Z" '
+            f'fill="{f}" stroke="{col}" stroke-width="1.8"{dash}/>'
+            f'<ellipse cx="{x+w/2}" cy="{y+ry}" rx="{w/2}" ry="{ry}" fill="{BG3}" '
+            f'stroke="{col}" stroke-width="1.8"{dash}/>')
+
+
+def sh_store(x, y, w, h, col, fill=None, dash=""):
+    f, ry = fill or BG2, 9
+    return (f'<path d="M{x},{y+ry} a{w/2},{ry} 0 0 1 {w},0 l-{w*0.09:.1f},{h-2*ry} '
+            f'a{w*0.41:.1f},{ry*0.85:.1f} 0 0 1 -{w*0.82:.1f},0 Z" '
+            f'fill="{f}" stroke="{col}" stroke-width="1.8"{dash}/>'
+            f'<ellipse cx="{x+w/2}" cy="{y+ry}" rx="{w/2}" ry="{ry}" fill="{BG3}" '
+            f'stroke="{col}" stroke-width="1.8"{dash}/>')
+
+
+def sh_api(x, y, w, h, col, fill=None, dash=""):
+    f, n = fill or BG2, 13
+    return (f'<path d="M{x+n},{y} H{x+w-n} L{x+w},{y+h/2} L{x+w-n},{y+h} H{x+n} '
+            f'L{x},{y+h/2} Z" fill="{f}" stroke="{col}" stroke-width="1.8"{dash}/>')
+
+
+def sh_queue(x, y, w, h, col, fill=None, dash=""):
+    f = fill or BG2
+    o = []
+    for d in (8, 4):
+        o.append(f'<rect x="{x+d}" y="{y-d}" width="{w-8}" height="{h}" rx="8" fill="{BG3}" '
+                 f'stroke="{col}" stroke-width="1.1" opacity=".55"/>')
+    o.append(f'<rect x="{x}" y="{y}" width="{w-8}" height="{h}" rx="8" fill="{f}" '
+             f'stroke="{col}" stroke-width="1.8"{dash}/>')
+    return "".join(o)
+
+
+def sh_proc(x, y, w, h, col, fill=None, dash=""):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{fill or BG2}" '
+            f'stroke="{col}" stroke-width="1.8"{dash}/>')
+
+
+def sh_ext(x, y, w, h, col, fill=None, dash=""):
+    return cloud(x, y, w, h, col, fill or BG2, dash=dash.replace(' stroke-dasharray="', '').replace('"', '') or None)
+
+
+SHAPES = {"app": sh_app, "db": sh_db, "store": sh_store, "api": sh_api,
+          "queue": sh_queue, "proc": sh_proc, "ext": sh_ext}
+SHAPE_LABEL = {"app": "アプリ", "db": "データベース", "store": "ストレージ",
+               "api": "IF・ゲートウェイ", "queue": "イベント・キュー", "proc": "処理", "ext": "外部"}
+
 def docpath(x, y, w, h):
     """書類の形（下辺が波打つ長方形）。パワポの資料アイコンに寄せた。"""
     r = 8
@@ -258,7 +326,7 @@ def positioning(current: str) -> str:
 
     # ── 状態 ──
     g.append(docbox(cx[1] - 180, 434, 360, 72, "未決事項台帳",
-                    [("何が決まっていないか — 未決 38 / 決定 7", 11, M, 400)],
+                    [("何が決まっていないか — 未決 39 / 決定 9", 11, M, 400)],
                     current=(current == "open-questions"), accent=WARN, tone=BG3))
     g.append(f'<text x="{cx[1]}" y="{524}" text-anchor="middle" font-size="10.5" fill="{M}">'
              f'台帳に載っていない未決は「決まった」ものとして扱われる</text>')
@@ -1256,193 +1324,181 @@ def feature_matrix() -> str:
 
 # ════════════════════════════════════════════════════════════
 # A-01 システムアーキテクチャ全体図（GrowthNow ブループリント）
-#   3 ゾーン構成: 業務モジュール / 業務連携・データハブ / 分析基盤
-#   未決のものは橙の破線で囲み、決まっているものと見分けられるようにする。
+#   3 ゾーン構成 / 種別ごとに形を変える / 未決は橙の破線
+#   分析基盤は「将来」扱い（作るかどうか自体が未決のため）
 # ════════════════════════════════════════════════════════════
 def architecture() -> str:
     U = "A1"
-    W, H = 1160, 742
+    W, H = 1180, 790
     g = [defs(U)]
     INFO = "var(--info)"
 
-    def zone(x, y, w, h, title, sub, col):
+    def zone(x, y, w, h, title, sub, col, future=False):
+        d = ' stroke-dasharray="8 6"' if future else ''
+        op = '.55' if future else '.95'
         o = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" '
-             f'fill="color-mix(in srgb,{col} 7%,{BG3})" stroke="{col}" stroke-width="1.4" opacity=".95"/>',
-             f'<rect x="{x}" y="{y}" width="{w}" height="34" rx="14" fill="{col}"/>',
-             f'<rect x="{x}" y="{y+20}" width="{w}" height="14" fill="{col}"/>',
+             f'fill="color-mix(in srgb,{col} 6%,{BG3})" stroke="{col}" stroke-width="1.6"{d} opacity="{op}"/>',
+             f'<rect x="{x}" y="{y}" width="{w}" height="34" rx="14" fill="{col}" opacity="{".7" if future else "1"}"/>',
+             f'<rect x="{x}" y="{y+20}" width="{w}" height="14" fill="{col}" opacity="{".7" if future else "1"}"/>',
              f'<text x="{x+14}" y="{y+23}" font-size="13.5" font-weight="700" fill="#fff">{title}</text>']
         if sub:
             o.append(f'<text x="{x+w-14}" y="{y+22}" text-anchor="end" font-size="10" '
-                     f'fill="#fff" opacity=".85">{sub}</text>')
+                     f'fill="#fff" opacity=".9">{sub}</text>')
         return "\n  ".join(o)
 
-    def node(x, y, w, h, name, sub, col, icn=None, *, undecided=False, exist=False):
-        dash = ' stroke-dasharray="6 4"' if undecided else ''
-        o = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{BG2}" '
-             f'stroke="{WARN if undecided else col}" stroke-width="{1.8 if undecided else 1.6}"'
-             f'{dash} filter="url(#sh{U})"/>']
-        tx = x + 12
-        if icn:
-            o.append(iconbadge(x + 22, y + h / 2, 13, col, icn))
-            tx = x + 42
-        o.append(f'<text x="{tx}" y="{y + (h/2 - 3 if sub else h/2 + 4)}" font-size="11.5" '
+    def item(kind, x, y, w, h, name, *lines, col=AC, badge=None, undecided=False, faded=False):
+        c = WARN if undecided else col
+        d = ' stroke-dasharray="6 4"' if undecided or faded else ''
+        o = [SHAPES[kind](x, y, w, h, c, None, d)]
+        # 円柱・バケツは上下とも絞られるので、上下に余白を取る
+        top = 26 if kind in ("db", "store") else (20 if kind == "app" else 0)
+        bot = 14 if kind in ("db", "store") else 0
+        ty = y + top + (h - top - bot) / 2 - (len(lines) * 7) + 4
+        o.append(f'<text x="{x+w/2}" y="{ty:.0f}" text-anchor="middle" font-size="11.5" '
                  f'font-weight="700" fill="{T}">{name}</text>')
-        if sub:
-            o.append(f'<text x="{tx}" y="{y + h/2 + 12}" font-size="9" fill="{M}">{sub}</text>')
-        if exist:
-            o.append(f'<rect x="{x+w-44}" y="{y+5}" width="39" height="15" rx="7.5" '
-                     f'fill="color-mix(in srgb,{AC2} 18%,transparent)" stroke="{AC2}" stroke-width="1"/>')
-            o.append(f'<text x="{x+w-24.5}" y="{y+16}" text-anchor="middle" font-size="8.5" '
-                     f'font-weight="700" fill="{AC2}">既存</text>')
+        for ln in lines:
+            ty += 14
+            o.append(f'<text x="{x+w/2}" y="{ty:.0f}" text-anchor="middle" font-size="9" fill="{M}">{ln}</text>')
+        if badge:
+            bc = {"ほぼ完成": OK, "ベータ": AC, "PoC": WARN}.get(badge, M)
+            bw = sum(10 if ord(ch) > 0x2E80 else 6 for ch in badge) + 14
+            o.append(f'<rect x="{x+w-bw-6}" y="{y+3}" width="{bw}" height="14" rx="7" '
+                     f'fill="color-mix(in srgb,{bc} 20%,{BG2})" stroke="{bc}" stroke-width="1"/>')
+            o.append(f'<text x="{x+w-bw/2-6}" y="{y+13.5}" text-anchor="middle" font-size="8.5" '
+                     f'font-weight="700" fill="{bc}">{badge}</text>')
         return "\n  ".join(o)
 
-    def arr(x1, y1, x2, y2, col=None, label=None, dash=False, bidi=False):
+    def arr(x1, y1, x2, y2, col=None, bidi=False, dash=False):
         c = col or M
         d = ' stroke-dasharray="5 4"' if dash else ''
         ms = f' marker-start="url(#arS{U})"' if bidi else ''
-        o = [f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{c}" stroke-width="1.8"{d}'
-             f'{ms} marker-end="url(#arE{U})"/>']
-        if label:
-            mx, my = (x1 + x2) / 2, (y1 + y2) / 2
-            o.append(f'<text x="{mx}" y="{my - 6}" text-anchor="middle" font-size="8.5" fill="{M}">{label}</text>')
-        return "\n  ".join(o)
-
-    def elbow(x1, y1, x2, y2, col=None, label=None):
-        c = col or M
-        mx = (x1 + x2) / 2
-        o = [f'<path d="M{x1},{y1} H{mx} V{y2} H{x2}" fill="none" stroke="{c}" stroke-width="1.8" '
-             f'marker-end="url(#arE{U})"/>']
-        if label:
-            o.append(f'<text x="{mx+6}" y="{(y1+y2)/2}" font-size="8.5" fill="{M}">{label}</text>')
-        return "\n  ".join(o)
+        return (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{c}" stroke-width="1.8"{d}'
+                f'{ms} marker-end="url(#arE{U})"/>')
 
     g.append(f'<text x="20" y="24" font-size="15" font-weight="700" fill="{T}">'
              f'GrowthNow システムアーキテクチャ全体図</text>')
     g.append(f'<text x="20" y="42" font-size="10" fill="{WARN}">'
-             f'橙の破線＝まだ決まっていない要素。実線＝前提が確定しているもの</text>')
+             f'橙の破線＝まだ決まっていない要素。形は種別を表す（下の凡例）</text>')
 
-    # ── ゾーン ──
-    g.append(zone(20, 56, 230, 540, "業務モジュール", "正本はここ", AC2))
-    g.append(zone(266, 56, 600, 600, "業務連携・データハブ", "共通マスタの正本", AC))
-    g.append(zone(882, 56, 258, 600, "分析基盤", "DWH は未決", OK))
+    g.append(zone(20, 56, 240, 560, "業務モジュール", "正本はここ", AC2))
+    g.append(zone(276, 56, 594, 620, "業務連携・データハブ", "共通マスタの正本", AC))
+    g.append(zone(886, 56, 274, 620, "分析基盤", "将来的には", OK, future=True))
 
-    # ── Z1 業務モジュール ──
-    MODS = [("販売管理", "Python / PostgreSQL", True), ("生産管理", "既存アプリ", True),
-            ("店舗管理", "Java 系 または Python", False), ("会計", "仕訳の正本", False),
-            ("HCM・GW", "人事・労務・評価", False), ("勤怠 / 経費 / 明細", "", False)]
-    for i, (nm, sb, ex) in enumerate(MODS):
-        g.append(node(34, 104 + i * 58, 202, 46, nm, sb, AC2, None, exist=ex))
-    g.append(node(34, 470, 202, 46, "業務ポータル", "利用者の入口", AC2, ic_person))
-    g.append(node(34, 530, 202, 52, "顧客改修機構", "ノーコード / AI", AC2, ic_chip, undecided=True))
+    # ── Z1 業務モジュール（アプリ形）──
+    # ERP / HCM / 位置づけ未確認 の 3 群に分ける（オーナー確認 2026-12-09）
+    g.append(f'<text x="34" y="{96}" font-size="10" font-weight="700" fill="{AC2}">ERP</text>')
+    for i, (nm, sb, bd) in enumerate([("販売管理", "Python / PostgreSQL", "ベータ"),
+                                      ("生産管理", "製造指図・実績・原価", "PoC"),
+                                      ("店舗管理", "店舗の売上・在庫", None)]):
+        g.append(item("app", 34, 104 + i * 58, 212, 50, nm, sb, col=AC2, badge=bd))
+    g.append(f'<text x="34" y="{296}" font-size="10" font-weight="700" fill="{OK}">HCM</text>')
+    g.append(item("app", 34, 304, 212, 62, "HCM", "人事・労務・評価・給与",
+                  "タレントマネジメント", col=OK, badge="ほぼ完成"))
+    g.append(f'<text x="34" y="{388}" font-size="10" font-weight="700" fill="{WARN}">位置づけ未確認（Q-39）</text>')
+    g.append(item("app", 34, 396, 212, 46, "会計 / 経費 / 明細発行", "どちらの群かが未確認",
+                  col=AC2, undecided=True))
+    g.append(item("app", 34, 460, 212, 46, "業務ポータル", "利用者の入口", col=AC2))
+    g.append(item("proc", 34, 518, 212, 52, "顧客改修機構", "ノーコード / AI", col=AC2, undecided=True))
 
     # ── Z2 データハブ ──
-    g.append(node(282, 104, 150, 92, "アダプタ群", "", AC, ic_plug))
-    g.append(f'<text x="324" y="158" font-size="9" fill="{M}">Python / Java</text>')
-    g.append(f'<text x="324" y="171" font-size="9" fill="{M}">API・イベント・</text>')
-    g.append(f'<text x="324" y="184" font-size="9" fill="{M}">ファイル変換</text>')
-    g.append(node(452, 100, 164, 44, "共通マスタ API", "採番・承認・照会", AC, ic_doc))
-    g.append(node(452, 156, 164, 44, "イベント配信", "確定した業務イベント", AC, ic_git))
-    g.append(node(628, 156, 104, 44, "取込ワーカー", "伝票関連付け", AC))
+    g.append(item("proc", 292, 100, 148, 86, "アダプタ群", "Python / Java",
+                  "API・イベント・ファイル変換", col=AC))
+    g.append(item("api", 460, 96, 170, 46, "共通マスタ API", "採番・承認・照会", col=AC))
+    g.append(item("queue", 460, 162, 178, 46, "イベント配信", "確定した業務イベント", col=AC))
+    g.append(item("proc", 654, 162, 92, 46, "取込ワーカー", "伝票関連付け", col=AC))
+    g.append(item("db", 748, 84, 118, 140, "PostgreSQL（MDM）", "mdm 共通マスタ",
+                  "integration 連携履歴", "ods 横断照会", col=AC))
+    g.append(item("api", 292, 240, 240, 46, "業務 API", "権限確認・署名付き URL", col=AC))
+    g.append(item("store", 556, 230, 172, 72, "オブジェクトストレージ", "画像・動画の原本", col=AC))
+    g.append(item("proc", 292, 316, 434, 54, "共通トランザクション（ods スキーマ内）",
+                  "document_line / document_link で伝票明細どうしを結ぶ", col=AC))
 
-    # PostgreSQL（円柱）
-    px, py, pw, ph = 748, 92, 104, 128
-    g.append(f'<path d="M{px},{py+14} a{pw/2},14 0 0 1 {pw},0 v{ph-28} a{pw/2},14 0 0 1 -{pw},0 Z" '
-             f'fill="{BG2}" stroke="{AC}" stroke-width="2.2" filter="url(#shl{U})"/>')
-    g.append(f'<ellipse cx="{px+pw/2}" cy="{py+14}" rx="{pw/2}" ry="14" fill="{BG3}" stroke="{AC}" stroke-width="2.2"/>')
-    g.append(f'<text x="{px+pw/2}" y="{py+46}" text-anchor="middle" font-size="11.5" '
-             f'font-weight="700" fill="{T}">PostgreSQL</text>')
-    for k, (sc, desc) in enumerate([("mdm", "共通マスタ"), ("integration", "連携履歴"), ("ods", "横断照会")]):
-        g.append(f'<text x="{px+pw/2}" y="{py+64+k*18}" text-anchor="middle" font-size="9" fill="{M}">'
-                 f'{sc} — {desc}</text>')
-
-    g.append(node(282, 236, 250, 46, "業務 API", "権限確認・署名付き URL", AC, ic_shield))
-    g.append(node(560, 236, 172, 46, "オブジェクトストレージ", "画像・動画の原本", AC, ic_server))
-    g.append(node(282, 310, 450, 44, "共通トランザクション（受注・出荷・仕訳の対応）",
-                  "document_line / document_link で伝票明細どうしを結ぶ", AC, ic_db))
-
-    # 横断（Z2 下部）
-    g.append(f'<rect x="282" y="376" width="568" height="86" rx="11" fill="{BG3}" '
-             f'stroke="{BD2 if False else BD}" stroke-dasharray="6 5"/>')
-    g.append(f'<text x="296" y="396" font-size="11" font-weight="700" fill="{T}">横断（全モジュール共通）</text>')
+    g.append(f'<rect x="292" y="394" width="564" height="86" rx="11" fill="{BG3}" '
+             f'stroke="{BD}" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="306" y="414" font-size="11" font-weight="700" fill="{T}">横断（全モジュール共通）</text>')
     for i, (nm, sb) in enumerate([("認証・権限", "SSO / ロール"), ("監査証跡", "誰が何を"),
                                   ("テナント分離", "方式は未決"), ("ジョブ基盤", "締め・夜間")]):
-        x = 296 + i * 139
-        g.append(f'<rect x="{x}" y="{406}" width="128" height="44" rx="9" fill="{BG2}" stroke="{BD}"/>')
-        g.append(f'<text x="{x+64}" y="{425}" text-anchor="middle" font-size="10" '
+        x = 306 + i * 138
+        g.append(f'<rect x="{x}" y="{424}" width="126" height="44" rx="9" fill="{BG2}" stroke="{BD}"/>')
+        g.append(f'<text x="{x+63}" y="{443}" text-anchor="middle" font-size="10" '
                  f'font-weight="700" fill="{T}">{nm}</text>')
-        g.append(f'<text x="{x+64}" y="{439}" text-anchor="middle" font-size="8.5" fill="{M}">{sb}</text>')
+        g.append(f'<text x="{x+63}" y="{457}" text-anchor="middle" font-size="8.5" fill="{M}">{sb}</text>')
 
-    g.append(f'<rect x="282" y="478" width="568" height="56" rx="11" fill="{BG3}" '
+    g.append(f'<rect x="292" y="494" width="564" height="54" rx="11" fill="{BG3}" '
              f'stroke="{WARN}" stroke-width="1.6" stroke-dasharray="6 4"/>')
-    g.append(f'<text x="296" y="500" font-size="11" font-weight="700" fill="{T}">'
-             f'インフラ: AWS または Vercel（未決 Q-20）</text>')
-    g.append(f'<text x="296" y="518" font-size="9.5" fill="{M}">'
-             f'基幹データと監査証跡の所在をどちらに置くかで、以降の選択がすべて決まる</text>')
+    g.append(f'<text x="306" y="515" font-size="11" font-weight="700" fill="{T}">'
+             f'インフラ: AWS 一本化を推奨（Q-20 は未決）</text>')
+    g.append(f'<text x="306" y="533" font-size="9.5" fill="{M}">'
+             f'Vercel 単独では DB・WORM・テナント別ジョブ分離が満たせず、併用の利点が消える</text>')
 
-    g.append(f'<rect x="282" y="550" width="568" height="90" rx="11" fill="{BG3}" '
+    g.append(f'<rect x="292" y="562" width="564" height="100" rx="11" fill="{BG3}" '
              f'stroke="{AC2}" stroke-dasharray="6 5"/>')
-    g.append(f'<text x="296" y="570" font-size="11" font-weight="700" fill="{T}">'
-             f'この構成の要点</text>')
+    g.append(f'<text x="306" y="582" font-size="11" font-weight="700" fill="{T}">この構成の要点</text>')
     for i, t in enumerate([
         "各モジュールはハブのテーブルを直接更新しない。公開 API とイベント経由でのみ連携する",
         "共通マスタの正本はハブ。業務トランザクションの正本は各モジュール",
-        "伝票は明細どうしを結ぶ（分納・合算計上を表現するため、ヘッダに 1 対 1 で持たせない）"]):
-        g.append(f'<text x="296" y="{588+i*17}" font-size="9.5" fill="{M}">・{t}</text>')
+        "仕訳は「イベント → 仕訳ゲートウェイ → 会計」の 1 経路のみ",
+        "マスタ参照 API は基準日を必須引数にする（履歴が崩れるため）"]):
+        g.append(f'<text x="306" y="{600+i*17}" font-size="9.5" fill="{M}">・{t}</text>')
 
-    # ── Z3 分析基盤 ──
-    g.append(node(896, 100, 230, 44, "差分抽出", "業務データを分析側へ", OK, ic_chip))
-    g.append(node(896, 158, 230, 44, "分析用ストレージ", "列指向 / パーティション", OK, ic_server))
-    g.append(node(896, 216, 230, 52, "DWH・クエリ基盤", "候補は未決（Q-32）", OK, None, undecided=True))
-    g.append(node(896, 282, 230, 44, "メタデータカタログ", "テーブル定義", OK, ic_doc))
-    g.append(node(896, 340, 230, 52, "組み込み BI", "「BI ツール不要」の実体", OK, ic_brain))
-    g.append(node(896, 406, 230, 44, "非構造データ処理", "OCR・文字起こし", OK, ic_doc))
-    g.append(f'<rect x="896" y="466" width="230" height="174" rx="11" fill="{BG3}" '
+    # ── Z3 分析基盤（将来）──
+    g.append(item("proc", 900, 100, 246, 44, "差分抽出", "業務データを分析側へ", col=OK, faded=True))
+    g.append(item("store", 900, 156, 246, 74, "分析用ストレージ", "列指向 / パーティション", col=OK, faded=True))
+    g.append(item("db", 900, 244, 246, 72, "DWH・クエリ基盤", "候補は未決（Q-32）", col=OK, undecided=True))
+    g.append(item("proc", 900, 330, 246, 44, "メタデータカタログ", "テーブル定義", col=OK, faded=True))
+    g.append(item("app", 900, 388, 246, 56, "組み込み BI", "「BI ツール不要」の実体", col=OK, faded=True))
+    g.append(item("proc", 900, 458, 246, 44, "非構造データ処理", "OCR・文字起こし", col=OK, faded=True))
+    g.append(f'<rect x="900" y="514" width="246" height="150" rx="11" fill="{BG3}" '
              f'stroke="{OK}" stroke-dasharray="6 5"/>')
-    g.append(f'<text x="910" y="486" font-size="10.5" font-weight="700" fill="{T}">分析側で先に決めること</text>')
-    for i, t in enumerate(["DWH をどれにするか（Q-32）", "更新はバッチか CDC か",
-                           "テナント横断の集計を", "  行うか（契約の論点）",
-                           "指標定義を誰が持つか（Q-06）", "画像・動画を分析に", "  含めるか"]):
-        g.append(f'<text x="910" y="{506+i*17}" font-size="9" fill="{M}">{t if t.startswith("  ") else "・"+t}</text>')
+    g.append(f'<text x="914" y="534" font-size="10.5" font-weight="700" fill="{T}">'
+             f'作るかどうかから決める</text>')
+    for i, t in enumerate(["・そもそも 1 月の対象に入れるか", "・DWH をどれにするか（Q-32）",
+                           "・更新はバッチか CDC か", "・テナント横断の集計を行うか",
+                           "  （契約の論点）", "・指標定義を誰が持つか（Q-06）",
+                           "・画像・動画を分析に含めるか"]):
+        g.append(f'<text x="914" y="{554+i*16}" font-size="9" fill="{M}">{t}</text>')
 
     # ── 結線 ──
-    g.append(arr(236, 150, 280, 150, AC2, bidi=True))   # ラベルは置かない（ゾーン間 16px で必ず重なる）
-    g.append(arr(432, 128, 450, 122, AC))
-    g.append(arr(432, 172, 450, 178, AC))
-    g.append(arr(616, 122, 746, 130, AC, "採番・照会"))
-    g.append(arr(616, 178, 626, 178, AC))
-    g.append(arr(732, 178, 748, 172, AC))
-    g.append(arr(236, 493, 280, 400, AC2))
-    g.append(arr(236, 259, 280, 259, AC2, bidi=True))
-    g.append(arr(532, 259, 558, 259, OK))
-    g.append(f'<path d="M800,220 V300 H736" fill="none" stroke="{AC}" stroke-width="1.8" '
+    g.append(arr(246, 150, 290, 150, AC2, bidi=True))
+    g.append(arr(246, 330, 290, 190, OK, bidi=True))
+    g.append(arr(440, 128, 458, 120, AC))
+    g.append(arr(440, 172, 458, 180, AC))
+    g.append(arr(630, 118, 746, 126, AC))
+    g.append(arr(638, 185, 652, 185, AC))
+    g.append(arr(746, 185, 752, 182, AC))
+    g.append(arr(246, 481, 290, 430, AC2))
+    g.append(arr(246, 419, 290, 300, AC2, bidi=True))
+    g.append(arr(532, 263, 554, 263, OK))
+    g.append(f'<path d="M807,224 V306 H730" fill="none" stroke="{AC}" stroke-width="1.8" '
              f'marker-end="url(#arE{U})"/>')
-    g.append(arr(852, 130, 894, 122, OK))
-    g.append(arr(1011, 144, 1011, 156, OK))
-    g.append(arr(1011, 202, 1011, 216, OK))
-    g.append(arr(1011, 268, 1011, 282, OK, dash=True))
-    g.append(arr(1011, 326, 1011, 340, OK))
-    g.append(f'<path d="M732,259 H866 V428 H894" fill="none" stroke="{OK}" stroke-width="1.8" '
+    g.append(arr(858, 130, 898, 122, OK, dash=True))
+    g.append(f'<path d="M728,266 H874 V480 H898" fill="none" stroke="{OK}" stroke-width="1.6" '
              f'stroke-dasharray="5 4" marker-end="url(#arE{U})"/>')
-    g.append(arr(896, 428, 880, 428, OK) if False else "")
 
-    # ── 凡例 ──
-    g.append(f'<text x="20" y="{H-32}" font-size="10.5" font-weight="700" fill="{T}">凡例</text>')
+    # ── 凡例（形 + 色）──
+    ly = H - 74
+    g.append(f'<text x="20" y="{ly+12}" font-size="10.5" font-weight="700" fill="{T}">形の意味</text>')
+    for i, k in enumerate(["app", "db", "store", "api", "queue", "proc"]):
+        x = 86 + i * 176
+        g.append(SHAPES[k](x, ly - 2, 30, 20, M))
+        g.append(f'<text x="{x+38}" y="{ly+12}" font-size="10" fill="{M}">{SHAPE_LABEL[k]}</text>')
+    g.append(f'<text x="20" y="{ly+40}" font-size="10.5" font-weight="700" fill="{T}">色の意味</text>')
     for i, (c, t) in enumerate([(AC2, "業務モジュール（正本）"), (AC, "連携・ハブ"),
-                                (OK, "分析"), (WARN, "未決（破線）")]):
-        x = 64 + i * 196
-        g.append(f'<rect x="{x}" y="{H-42}" width="13" height="13" rx="4" fill="{c}"/>')
-        g.append(f'<text x="{x+20}" y="{H-32}" font-size="10" fill="{M}">{t}</text>')
-    g.append(f'<text x="20" y="{H-12}" font-size="9.5" fill="{M}">'
-             f'矢印の色は発信元のゾーン色。既存バッジ＝すでに動いているアプリ（ブラッシュアップ対象）。'
-             f'製品名を入れていないのは、インフラ（Q-20）が決まっていないため</text>')
+                                (OK, "分析（将来）"), (WARN, "未決・PoC")]):
+        x = 86 + i * 230
+        g.append(f'<rect x="{x}" y="{ly+30}" width="13" height="13" rx="4" fill="{c}"/>')
+        g.append(f'<text x="{x+19}" y="{ly+40}" font-size="10" fill="{M}">{t}</text>')
+    g.append(f'<text x="20" y="{ly+60}" font-size="9.5" fill="{M}">'
+             f'矢印の色は発信元のゾーン色。バッジはモジュールの成熟度。'
+             f'<tspan fill="{WARN}">連携機能はどのモジュールでも未実装</tspan></text>')
 
     body = "\n  ".join([x for x in g if x])
     return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="GrowthNow のシステムアーキテクチャ全体図。'
-            f'左に業務モジュール、中央に業務連携・データハブ、右に分析基盤の 3 ゾーン。'
-            f'共通マスタの正本はハブ、業務トランザクションの正本は各モジュールに置く。'
-            f'DWH とインフラとテナント分離は未決として破線で示している。" '
-            f'style="width:100%;height:auto;min-width:min(100%,{int(W*0.82)}px);max-width:{W}px;display:block;margin:4px auto;'
-            f'font-family:system-ui,sans-serif">\n'
+            f'左に業務モジュール、中央に業務連携・データハブ、右に将来の分析基盤。'
+            f'形はアプリ・データベース・ストレージ・IF・イベント・処理の種別を表す。'
+            f'共通マスタの正本はハブ、業務トランザクションの正本は各モジュール。" '
+            f'style="width:100%;height:auto;min-width:min(100%,{int(W*0.84)}px);max-width:{W}px;'
+            f'display:block;margin:4px auto;font-family:system-ui,sans-serif">\n'
             f'  <defs><marker id="arE{U}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" '
             f'markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{M}"/></marker>'
             f'<marker id="arS{U}" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" '
@@ -1524,10 +1580,10 @@ def phase_map() -> str:
     # 全フェーズ帯（ノードより先に描く）
     for r, title, body_, ck in PH_BANDS:
         col = COL[ck]
-        g.append(f'<rect x="{cx(0)+4}" y="{cy(r)+14}" width="{5*CW-12}" height="{RH-34}" rx="10" '
+        g.append(f'<rect x="{cx(0)+10}" y="{cy(r)+14}" width="{5*CW-24}" height="{RH-34}" rx="10" '
                  f'fill="color-mix(in srgb,{col} 8%,{BG3})" stroke="{col}" stroke-dasharray="6 5"/>')
-        g.append(f'<text x="{cx(0)+18}" y="{cy(r)+36}" font-size="11.5" font-weight="700" fill="{T}">{title}</text>')
-        g.append(f'<text x="{cx(0)+18}" y="{cy(r)+52}" font-size="10" fill="{M}">{body_}</text>')
+        g.append(f'<text x="{cx(0)+24}" y="{cy(r)+36}" font-size="11.5" font-weight="700" fill="{T}">{title}</text>')
+        g.append(f'<text x="{cx(0)+24}" y="{cy(r)+52}" font-size="10" fill="{M}">{body_}</text>')
         # c3/c4 にノードがある行では、右端に置くとラベルが隠れる（実測 2026-12-09）
         g.append(f'<text x="{cx(3)-14}" y="{cy(r)+44}" text-anchor="end" font-size="9.5" '
                  f'fill="{col}">全フェーズで使う</text>')
@@ -1536,8 +1592,8 @@ def phase_map() -> str:
     for a, b, lab in PH_EDGES:
         ra, ca, *_ = PH_NODES[a]
         rb, cb, *_ = PH_NODES[b]
-        x1, y1 = cx(ca) + CW - 10, cy(ra) + RH / 2
-        x2, y2 = cx(cb) + 8, cy(rb) + RH / 2
+        x1, y1 = cx(ca) + CW - 28, cy(ra) + RH / 2
+        x2, y2 = cx(cb) + 26, cy(rb) + RH / 2
         mx = (x1 + x2) / 2
         g.append(f'<path d="M{x1},{y1} C{mx},{y1} {mx},{y2} {x2},{y2}" fill="none" stroke="{M}" '
                  f'stroke-width="1.6" opacity=".85" marker-end="url(#arE{U})"/>')
@@ -1548,7 +1604,8 @@ def phase_map() -> str:
     # ノード
     for key, (r, c, name, sub, span) in PH_NODES.items():
         col = COL[PH_ROWS[r][1]]
-        x, y, w = cx(c) + 8, cy(r) + 14, CW * span - 16
+        # 隙間を 52px 取る。16px だと矢印の曲線が潰れて見えない（実測 2026-12-09）
+        x, y, w = cx(c) + 26, cy(r) + 14, CW * span - 52
         hl = (key == "next")
         g.append(f'<rect x="{x}" y="{y}" width="{w}" height="{RH-34}" rx="10" fill="{BG2}" '
                  f'stroke="{col}" stroke-width="{2.4 if hl else 1.8}" filter="url(#sh{U})"/>')
@@ -1674,6 +1731,240 @@ def std_axes() -> str:
 
 
 # ════════════════════════════════════════════════════════════
+# A-02 モジュールの成熟度と、欠けている連携
+#   「単体は進んでいるが繋がっていない」を 1 枚で示す。
+#   モジュールごとの進み具合より、**連携の列が全部空いている**ことが要点。
+# ════════════════════════════════════════════════════════════
+# (モジュール, 単体機能の状態, 連携機能の状態, 備考)
+MATURITY = [
+    ("HCM・GW",        "done", "none", "人事・労務・評価・給与"),
+    ("販売管理",        "beta", "none", "Python / PostgreSQL"),
+    ("生産管理",        "poc",  "none", "PoC レベル"),
+    ("店舗管理",        "na",   "none", "既存の有無は未確認（Q-31）"),
+    ("会計",            "na",   "none", "仕訳の正本になる"),
+    ("勤怠 / 経費 / 明細", "na", "none", "未確認"),
+]
+MAT_STATE = {
+    "done": ("ほぼ完成", 0.88, "OK"),
+    "beta": ("ベータ", 0.60, "AC"),
+    "poc":  ("PoC", 0.30, "WARN"),
+    "na":   ("未確認 / 未着手", 0.0, "MUTE"),
+    "none": ("未実装", 0.0, "NG"),
+}
+
+
+def module_maturity() -> str:
+    U = "A2"
+    CM = {"OK": OK, "AC": AC, "WARN": WARN, "NG": NG, "MUTE": M}
+    W = 960
+    LX, LW, BW, GAP, RH, Y0 = 24, 176, 300, 28, 50, 108
+    H = Y0 + len(MATURITY) * RH + 150
+    g = [defs(U)]
+
+    g.append(f'<text x="{LX}" y="28" font-size="14" font-weight="700" fill="{T}">'
+             f'モジュールの成熟度と、欠けている連携</text>')
+    g.append(f'<text x="{LX}" y="48" font-size="10.5" fill="{M}">'
+             f'オーナー確認（2026-12-09）。単体の作り込みは進んでいるが、'
+             f'<tspan font-weight="700" fill="{NG}">連携機能はどのモジュールでも未実装</tspan></text>')
+
+    x1, x2 = LX + LW, LX + LW + BW + GAP
+    for i, (lab, col_) in enumerate([("単体機能", AC), ("他システムとの連携", NG)]):
+        x = x1 if i == 0 else x2
+        g.append(f'<rect x="{x}" y="{Y0-38}" width="{BW}" height="30" rx="8" '
+                 f'fill="color-mix(in srgb,{col_} 12%,transparent)" stroke="{col_}" stroke-width="1.6"/>')
+        g.append(f'<text x="{x+BW/2}" y="{Y0-18}" text-anchor="middle" font-size="12.5" '
+                 f'font-weight="700" fill="{T}">{lab}</text>')
+
+    for r, (name, solo, integ, note) in enumerate(MATURITY):
+        y = Y0 + r * RH
+        if r % 2 == 0:
+            g.append(f'<rect x="{LX}" y="{y}" width="{LW+2*BW+GAP}" height="{RH}" '
+                     f'fill="color-mix(in srgb,{BG3} 55%,transparent)"/>')
+        g.append(f'<text x="{LX+8}" y="{y+22}" font-size="12" font-weight="700" fill="{T}">{name}</text>')
+        g.append(f'<text x="{LX+8}" y="{y+38}" font-size="8.5" fill="{M}">{note}</text>')
+        for k, st in enumerate((solo, integ)):
+            lab, frac, ck = MAT_STATE[st]
+            col = CM[ck]
+            x = x1 if k == 0 else x2
+            g.append(f'<rect x="{x}" y="{y+13}" width="{BW}" height="24" rx="12" fill="{BG2}" '
+                     f'stroke="{BD}"/>')
+            if frac > 0:
+                # 塗りに枠線を付けない。付けると別のピルに見え、ラベル位置が不揃いに見える
+                g.append(f'<rect x="{x}" y="{y+13}" width="{BW*frac:.0f}" height="24" rx="12" '
+                         f'fill="color-mix(in srgb,{col} 26%,transparent)"/>')
+            g.append(f'<text x="{x+BW/2}" y="{y+29}" text-anchor="middle" font-size="10.5" '
+                     f'font-weight="700" fill="{col}">{lab}</text>')
+
+    by = Y0 + len(MATURITY) * RH + 14
+    g.append(f'<rect x="{LX}" y="{by}" width="{W-LX*2}" height="62" rx="11" fill="{BG3}" '
+             f'stroke="{NG}" stroke-width="1.8" stroke-dasharray="7 5"/>')
+    g.append(f'<text x="{LX+18}" y="{by+24}" font-size="12.5" font-weight="700" fill="{T}">'
+             f'残っている仕事の本体は「連携層」</text>')
+    g.append(f'<text x="{LX+18}" y="{by+43}" font-size="10.5" fill="{M}">'
+             f'右の列が 1 つも埋まっていない。共通マスタ・イベント配信・仕訳の受け渡しが無いため、'
+             f'モジュールが個別に完成しても「全データを保有」は成立しない</text>')
+    g.append(f'<text x="{LX+18}" y="{by+57}" font-size="10" fill="{WARN}">'
+             f'HCM がほぼ完成していながら連携だけ残っているのが、この構図を端的に示している</text>')
+
+    ly = by + 78
+    g.append(f'<text x="{LX}" y="{ly+11}" font-size="10.5" font-weight="700" fill="{T}">凡例</text>')
+    for i, (ck, t) in enumerate([("OK", "ほぼ完成"), ("AC", "ベータ"), ("WARN", "PoC"),
+                                 ("MUTE", "未確認 / 未着手"), ("NG", "未実装")]):
+        x = LX + 56 + i * 160
+        g.append(f'<rect x="{x}" y="{ly}" width="13" height="13" rx="4" fill="{CM[ck]}"/>')
+        g.append(f'<text x="{x+19}" y="{ly+11}" font-size="10" fill="{M}">{t}</text>')
+
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="モジュールの成熟度と連携の状況。'
+            f'HCM はほぼ完成、販売管理はベータ、生産管理は PoC、残りは未確認または未着手。'
+            f'一方で他システムとの連携機能はどのモジュールでも未実装であり、'
+            f'残っている仕事の本体は連携層である。" '
+            f'style="width:100%;height:auto;min-width:min(100%,{int(W*0.82)}px);max-width:{W}px;'
+            f'display:block;margin:4px auto;font-family:system-ui,sans-serif">\n  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
+# A-03 製品構成と MDM が共有するもの
+#   オーナー確認（2026-12-09）: GrowthNow が「ERP」と呼ぶのは
+#   販売管理・生産管理・店舗管理。「HCM」と呼ぶのは人の管理一式。
+#   そこから共通化すべきものが MDM になり、両方のアプリが共有する。
+#   **MDM にはマスタだけでなくトランザクションも入る**（在庫情報など）。
+# ════════════════════════════════════════════════════════════
+ERP_APPS = [("販売管理", "受注・出荷・請求", "beta"),
+            ("生産管理", "製造指図・実績・原価", "poc"),
+            ("店舗管理", "店舗の売上・在庫", "na")]
+HCM_APPS = [("人事", "組織・社員"), ("労務管理", "勤怠・社会保険"),
+            ("評価制度", "目標・考課"), ("給与管理", "計算・明細"),
+            ("タレントマネジメント", "スキル・配置")]
+MDM_MASTER = ["会社", "所属部署", "社員番号", "取引先", "品目", "勘定科目", "税区分"]
+MDM_TRAN = ["在庫情報", "受注・出荷の対応", "仕訳との対応"]
+
+
+def product_structure() -> str:
+    U = "A3"
+    W, H = 1080, 614
+    BADGE = {"beta": ("ベータ", AC), "poc": ("PoC", WARN), "na": (None, None)}
+    g = [defs(U)]
+
+    g.append(f'<text x="36" y="26" font-size="14" font-weight="700" fill="{T}">'
+             f'製品構成と、MDM が共有するもの</text>')
+    g.append(f'<text x="36" y="46" font-size="10.5" fill="{M}">'
+             f'オーナー確認 2026-12-09。<tspan font-weight="700" fill="{WARN}">'
+             f'MDM にはマスタだけでなくトランザクションも入る</tspan></text>')
+
+    def group(x, y, w, h, title, sub, col):
+        return "\n  ".join([
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" '
+            f'fill="color-mix(in srgb,{col} 7%,{BG3})" stroke="{col}" stroke-width="1.8"/>',
+            f'<rect x="{x}" y="{y}" width="{w}" height="32" rx="14" fill="{col}"/>',
+            f'<rect x="{x}" y="{y+18}" width="{w}" height="14" fill="{col}"/>',
+            f'<text x="{x+16}" y="{y+22}" font-size="13.5" font-weight="700" fill="#fff">{title}</text>',
+            f'<text x="{x+w-16}" y="{y+21}" text-anchor="end" font-size="10" fill="#fff" opacity=".9">{sub}</text>'])
+
+    # ── ERP 群 ──
+    g.append(group(36, 64, 492, 182, "ERP", "GrowthNow が ERP と呼ぶ範囲", AC2))
+    for i, (nm, sb, st) in enumerate(ERP_APPS):
+        x = 52 + i * 158
+        g.append(sh_app(x, 108, 146, 66, AC2))
+        g.append(f'<text x="{x+73}" y="142" text-anchor="middle" font-size="12" '
+                 f'font-weight="700" fill="{T}">{nm}</text>')
+        g.append(f'<text x="{x+73}" y="158" text-anchor="middle" font-size="8.5" fill="{M}">{sb}</text>')
+        lab, bc = BADGE[st]
+        if lab:
+            bw = sum(10 if ord(c) > 0x2E80 else 6 for c in lab) + 12
+            g.append(f'<rect x="{x+146-bw-5}" y="111" width="{bw}" height="13" rx="6.5" '
+                     f'fill="color-mix(in srgb,{bc} 20%,{BG2})" stroke="{bc}" stroke-width="1"/>')
+            g.append(f'<text x="{x+146-bw/2-5}" y="121" text-anchor="middle" font-size="8" '
+                     f'font-weight="700" fill="{bc}">{lab}</text>')
+    g.append(f'<text x="52" y="200" font-size="9.5" fill="{M}">'
+             f'笹尾さんがメインで担当する範囲</text>')
+    g.append(f'<rect x="52" y="210" width="460" height="24" rx="8" fill="{BG2}" '
+             f'stroke="{WARN}" stroke-dasharray="5 4"/>')
+    g.append(f'<text x="64" y="226" font-size="9.5" fill="{WARN}">'
+             f'会計 / 経費 / 明細発行 がこの群に入るかは未確認（Q-39）</text>')
+
+    # ── HCM 群 ──
+    g.append(group(560, 64, 484, 182, "HCM", "人の管理", OK))
+    for i, (nm, sb) in enumerate(HCM_APPS):
+        c, r = i % 3, i // 3
+        x, y = 576 + c * 154, 106 + r * 62
+        g.append(sh_app(x, y, 142, 54, OK))
+        g.append(f'<text x="{x+71}" y="{y+32}" text-anchor="middle" font-size="11" '
+                 f'font-weight="700" fill="{T}">{nm}</text>')
+        g.append(f'<text x="{x+71}" y="{y+46}" text-anchor="middle" font-size="8.5" fill="{M}">{sb}</text>')
+    g.append(f'<rect x="884" y="168" width="142" height="54" rx="9" fill="{BG2}" '
+             f'stroke="{OK}" stroke-dasharray="5 4"/>')
+    g.append(f'<text x="955" y="190" text-anchor="middle" font-size="10" fill="{OK}">ほぼ完成</text>')
+    g.append(f'<text x="955" y="205" text-anchor="middle" font-size="8.5" fill="{M}">連携機能はまだ</text>')
+
+    # ── 矢印 ──
+    for x in (284, 800):
+        g.append(f'<line x1="{x}" y1="248" x2="{x}" y2="286" stroke="{M}" stroke-width="2" '
+                 f'marker-start="url(#arS{U})" marker-end="url(#arE{U})"/>')
+    g.append(f'<text x="300" y="272" font-size="9.5" fill="{M}">共有</text>')
+    g.append(f'<text x="816" y="272" font-size="9.5" fill="{M}">共有</text>')
+
+    # ── MDM ──
+    g.append(group(36, 290, 1008, 196, "MDM（共通データ基盤）", "ERP と HCM の両方が参照する", AC))
+    g.append(f'<rect x="56" y="332" width="486" height="136" rx="11" fill="{BG2}" '
+             f'stroke="{AC}" stroke-width="1.6"/>')
+    g.append(iconbadge(86, 358, 14, AC, ic_db))
+    g.append(f'<text x="110" y="363" font-size="12.5" font-weight="700" fill="{T}">共通マスタ</text>')
+    g.append(f'<text x="110" y="379" font-size="9" fill="{M}">正本はここ。各アプリは参照のみ</text>')
+    for i, t in enumerate(MDM_MASTER):
+        c, r = i % 4, i // 4
+        x, y = 72 + c * 116, 394 + r * 32
+        g.append(f'<rect x="{x}" y="{y}" width="106" height="24" rx="12" '
+                 f'fill="color-mix(in srgb,{AC} 12%,transparent)" stroke="{AC}" stroke-width="1"/>')
+        g.append(f'<text x="{x+53}" y="{y+16}" text-anchor="middle" font-size="9.5" '
+                 f'font-weight="700" fill="{AC}">{t}</text>')
+
+    g.append(f'<rect x="562" y="332" width="462" height="136" rx="11" fill="{BG2}" '
+             f'stroke="{WARN}" stroke-width="1.8"/>')
+    g.append(iconbadge(592, 358, 14, WARN, ic_doc))
+    g.append(f'<text x="616" y="363" font-size="12.5" font-weight="700" fill="{T}">共通トランザクション</text>')
+    g.append(f'<text x="616" y="379" font-size="9" fill="{WARN}">'
+             f'マスタだけではない。ここが見落とされやすい</text>')
+    for i, t in enumerate(MDM_TRAN):
+        x, y = 578, 394 + i * 24
+        g.append(f'<rect x="{x}" y="{y}" width="150" height="20" rx="10" '
+                 f'fill="color-mix(in srgb,{WARN} 12%,transparent)" stroke="{WARN}" stroke-width="1"/>')
+        g.append(f'<text x="{x+75}" y="{y+14}" text-anchor="middle" font-size="9" '
+                 f'font-weight="700" fill="{WARN}">{t}</text>')
+    g.append(f'<text x="744" y="408" font-size="9.5" fill="{M}">'
+             f'例: 在庫は販売・生産・店舗の 3 つが</text>')
+    g.append(f'<text x="744" y="424" font-size="9.5" fill="{M}">'
+             f'見るため、どれか 1 つの中に置けない</text>')
+    g.append(f'<text x="744" y="446" font-size="9.5" fill="{WARN}">'
+             f'どこを MDM に上げるかが Q-40</text>')
+
+    # ── 注記 ──
+    byy = 502
+    g.append(f'<rect x="36" y="{byy}" width="1008" height="88" rx="11" fill="{BG3}" '
+             f'stroke="{AC}" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="54" y="{byy+24}" font-size="11.5" font-weight="700" fill="{T}">'
+             f'MDM の線引きが、この製品の設計そのもの</text>')
+    for i, t in enumerate([
+        "ERP 側と HCM 側で同じものを別々に持つと、「全データを保有」は名乗れない",
+        "マスタは分かりやすいが、**トランザクションのどこを共通化するか**が難しい（在庫・受注と仕訳の対応など）",
+        "上げすぎると各アプリが身動きできず、上げ足りないと統合が成立しない"]):
+        g.append(f'<text x="54" y="{byy+44+i*17}" font-size="10" fill="{M}">・{t}</text>'.replace("**", ""))
+
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="GrowthNow の製品構成。'
+            f'ERP は販売管理・生産管理・店舗管理、HCM は人事・労務・評価・給与・タレントマネジメント。'
+            f'両方が MDM を共有し、MDM には共通マスタだけでなく在庫情報などの'
+            f'共通トランザクションも含まれる。" '
+            f'style="width:100%;height:auto;min-width:min(100%,{int(W*0.84)}px);max-width:{W}px;'
+            f'display:block;margin:4px auto;font-family:system-ui,sans-serif">\n'
+            f'  <defs><marker id="arE{U}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" '
+            f'markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{M}"/></marker>'
+            f'<marker id="arS{U}" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" '
+            f'markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="{M}"/></marker></defs>\n'
+            f'  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
 # 差し込み
 # ════════════════════════════════════════════════════════════
 def inject(path: Path, did: str, svg: str) -> bool:
@@ -1694,7 +1985,9 @@ if __name__ == "__main__":
     targets = {
         "pj-operation-guide": [("o-01", positioning("pj-operation-guide")),
                                ("o-07", dev_overview()),
-                               ("a-01", architecture())],
+                               ("a-01", architecture()),
+                               ("a-02", module_maturity()),
+                               ("a-03", product_structure())],
         "system-implementation-design": [
             ("o-01", positioning("system-implementation-design")),
             ("e-04", stack()),
