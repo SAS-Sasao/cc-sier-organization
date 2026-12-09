@@ -258,7 +258,7 @@ def positioning(current: str) -> str:
 
     # ── 状態 ──
     g.append(docbox(cx[1] - 180, 434, 360, 72, "未決事項台帳",
-                    [("何が決まっていないか — 未決 35 / 決定 7", 11, M, 400)],
+                    [("何が決まっていないか — 未決 38 / 決定 7", 11, M, 400)],
                     current=(current == "open-questions"), accent=WARN, tone=BG3))
     g.append(f'<text x="{cx[1]}" y="{524}" text-anchor="middle" font-size="10.5" fill="{M}">'
              f'台帳に載っていない未決は「決まった」ものとして扱われる</text>')
