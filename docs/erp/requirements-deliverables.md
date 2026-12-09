@@ -74,7 +74,7 @@
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38 / 決定 7</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 39 / 決定 9</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -376,50 +376,50 @@
   <rect x="20" y="604" width="142" height="64" rx="9" fill="var(--bg4)" stroke="var(--warn)" stroke-width="1.6"/>
   <rect x="20" y="604" width="5" height="64" rx="2.5" fill="var(--warn)"/>
   <text x="38" y="642.0" font-size="12" font-weight="700" fill="var(--text)">管理</text>
-  <rect x="176" y="526" width="978" height="50" rx="10" fill="color-mix(in srgb,var(--ok) 8%,var(--bg3))" stroke="var(--ok)" stroke-dasharray="6 5"/>
-  <text x="190" y="548" font-size="11.5" font-weight="700" fill="var(--text)">標準ドキュメント</text>
-  <text x="190" y="564" font-size="10" fill="var(--muted)">AI 駆動開発標準 ／ GitHub 運用標準 ／ クラウド標準</text>
+  <rect x="182" y="526" width="966" height="50" rx="10" fill="color-mix(in srgb,var(--ok) 8%,var(--bg3))" stroke="var(--ok)" stroke-dasharray="6 5"/>
+  <text x="196" y="548" font-size="11.5" font-weight="700" fill="var(--text)">標準ドキュメント</text>
+  <text x="196" y="564" font-size="10" fill="var(--muted)">AI 駆動開発標準 ／ GitHub 運用標準 ／ クラウド標準</text>
   <text x="752" y="556" text-anchor="end" font-size="9.5" fill="var(--ok)">全フェーズで使う</text>
-  <rect x="176" y="610" width="978" height="50" rx="10" fill="color-mix(in srgb,var(--warn) 8%,var(--bg3))" stroke="var(--warn)" stroke-dasharray="6 5"/>
-  <text x="190" y="632" font-size="11.5" font-weight="700" fill="var(--text)">管理ドキュメント</text>
-  <text x="190" y="648" font-size="10" fill="var(--muted)">未決事項台帳 ／ PJ 運営ガイド ／ WBS・体制図</text>
+  <rect x="182" y="610" width="966" height="50" rx="10" fill="color-mix(in srgb,var(--warn) 8%,var(--bg3))" stroke="var(--warn)" stroke-dasharray="6 5"/>
+  <text x="196" y="632" font-size="11.5" font-weight="700" fill="var(--text)">管理ドキュメント</text>
+  <text x="196" y="648" font-size="10" fill="var(--muted)">未決事項台帳 ／ PJ 運営ガイド ／ WBS・体制図</text>
   <text x="752" y="640" text-anchor="end" font-size="9.5" fill="var(--warn)">全フェーズで使う</text>
-  <path d="M360,134.0 C369.0,134.0 369.0,218.0 378,218.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
-  <path d="M558,218.0 C567.0,218.0 567.0,302.0 576,302.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
-  <path d="M558,218.0 C567.0,218.0 567.0,386.0 576,386.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
+  <path d="M342,134.0 C369.0,134.0 369.0,218.0 396,218.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
+  <path d="M540,218.0 C567.0,218.0 567.0,302.0 594,302.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
+  <path d="M540,218.0 C567.0,218.0 567.0,386.0 594,386.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
   <text x="567.0" y="297.0" text-anchor="middle" font-size="8.5" fill="var(--muted)">法令要件</text>
-  <path d="M756,302.0 C666.0,302.0 666.0,386.0 576,386.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
-  <path d="M756,302.0 C666.0,302.0 666.0,470.0 576,470.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
-  <path d="M756,386.0 C765.0,386.0 765.0,386.0 774,386.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
-  <path d="M756,470.0 C765.0,470.0 765.0,470.0 774,470.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
-  <path d="M954,386.0 C864.0,386.0 864.0,554.0 774,554.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
-  <path d="M954,470.0 C864.0,470.0 864.0,554.0 774,554.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
-  <path d="M954,554.0 C963.0,554.0 963.0,554.0 972,554.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
-  <rect x="180" y="106" width="182" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8" filter="url(#shR3)"/>
+  <path d="M738,302.0 C666.0,302.0 666.0,386.0 594,386.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
+  <path d="M738,302.0 C666.0,302.0 666.0,470.0 594,470.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
+  <path d="M738,386.0 C765.0,386.0 765.0,386.0 792,386.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
+  <path d="M738,470.0 C765.0,470.0 765.0,470.0 792,470.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
+  <path d="M936,386.0 C864.0,386.0 864.0,554.0 792,554.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
+  <path d="M936,470.0 C864.0,470.0 864.0,554.0 792,554.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
+  <path d="M936,554.0 C963.0,554.0 963.0,554.0 990,554.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
+  <rect x="198" y="106" width="146" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8" filter="url(#shR3)"/>
   <text x="271.0" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">企画書</text>
   <text x="271.0" y="145" text-anchor="middle" font-size="9" fill="var(--muted)">背景・市場・競合・価格・ロードマップ</text>
-  <rect x="378" y="190" width="182" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shR3)"/>
+  <rect x="396" y="190" width="146" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shR3)"/>
   <text x="469.0" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">業務要件定義書</text>
   <text x="469.0" y="229" text-anchor="middle" font-size="9" fill="var(--muted)">業務一覧・業務フロー・法令要件</text>
-  <rect x="576" y="274" width="182" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shR3)"/>
+  <rect x="594" y="274" width="146" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shR3)"/>
   <text x="667.0" y="297" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">システム要件定義書</text>
   <text x="667.0" y="313" text-anchor="middle" font-size="9" fill="var(--muted)">機能一覧・権限・非機能</text>
-  <rect x="576" y="358" width="182" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shR3)"/>
+  <rect x="594" y="358" width="146" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shR3)"/>
   <text x="667.0" y="381" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">概念データモデル</text>
   <text x="667.0" y="397" text-anchor="middle" font-size="9" fill="var(--muted)">主要エンティティと関連</text>
-  <rect x="774" y="358" width="182" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shR3)"/>
+  <rect x="792" y="358" width="146" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shR3)"/>
   <text x="865.0" y="381" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">論理データモデル</text>
   <text x="865.0" y="397" text-anchor="middle" font-size="9" fill="var(--muted)">共通マスタ・テナント方式</text>
-  <rect x="576" y="442" width="182" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shR3)"/>
+  <rect x="594" y="442" width="146" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shR3)"/>
   <text x="667.0" y="465" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">外部 IF 一覧</text>
   <text x="667.0" y="481" text-anchor="middle" font-size="9" fill="var(--muted)">内部 8 / 外部 11 / 商流 3</text>
-  <rect x="774" y="442" width="182" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shR3)"/>
+  <rect x="792" y="442" width="146" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shR3)"/>
   <text x="865.0" y="465" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">外部 IF 設計</text>
   <text x="865.0" y="481" text-anchor="middle" font-size="9" fill="var(--muted)">項目・電文・エラー処理</text>
-  <rect x="774" y="526" width="182" height="50" rx="10" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.8" filter="url(#shR3)"/>
+  <rect x="792" y="526" width="146" height="50" rx="10" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.8" filter="url(#shR3)"/>
   <text x="865.0" y="549" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">アーキテクチャ方針</text>
   <text x="865.0" y="565" text-anchor="middle" font-size="9" fill="var(--muted)">A-01 の確定版</text>
-  <rect x="972" y="526" width="182" height="50" rx="10" fill="var(--bg2)" stroke="var(--ok)" stroke-width="2.4" filter="url(#shR3)"/>
+  <rect x="990" y="526" width="146" height="50" rx="10" fill="var(--bg2)" stroke="var(--ok)" stroke-width="2.4" filter="url(#shR3)"/>
   <text x="1063.0" y="549" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">詳細設計・実装</text>
   <text x="1063.0" y="565" text-anchor="middle" font-size="9" fill="var(--muted)">ここから先</text>
   <rect x="20" y="694" width="1142" height="58" rx="11" fill="var(--bg3)" stroke="var(--accent2)" stroke-dasharray="6 5"/>
