@@ -34,7 +34,7 @@
 
 <!-- diagram:b-03 -->
 
-<svg viewBox="0 0 840 206" role="img" aria-label="消費税の計算。売上時に受け取った消費税から仕入等で支払った消費税を差し引いた残りが納付する税額で、この差し引きが仕入税額控除。控除にはインボイスの保存が必要。" style="width:100%;height:auto;max-width:840px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 840 206" role="img" aria-label="消費税の計算。売上時に受け取った消費税から仕入等で支払った消費税を差し引いた残りが納付する税額で、この差し引きが仕入税額控除。控除にはインボイスの保存が必要。" style="width:100%;height:auto;min-width:min(100%,688px);max-width:840px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arB3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
   <marker id="arAB3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>

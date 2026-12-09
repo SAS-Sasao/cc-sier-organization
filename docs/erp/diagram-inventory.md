@@ -25,7 +25,7 @@
 
 <!-- diagram:o-01 -->
 
-<svg viewBox="0 0 944 696" role="img" aria-label="ERP ドキュメント体系図。縦軸は段階（入力・計画・基準・状態・成果）、横軸は問い（どう進めるか・どう作るか・何を出すか）。現在開いているページを現在地として強調している。" style="width:100%;height:auto;max-width:944px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 944 696" role="img" aria-label="ERP ドキュメント体系図。縦軸は段階（入力・計画・基準・状態・成果）、横軸は問い（どう進めるか・どう作るか・何を出すか）。現在開いているページを現在地として強調している。" style="width:100%;height:auto;min-width:774px;max-width:944px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><filter id="shD" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter></defs>
   <rect x="96" y="30" width="836" height="38" rx="8" fill="var(--bg4)" stroke="var(--border2)"/>
   <text x="52" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent2)" letter-spacing="2">問い</text>
@@ -85,7 +85,7 @@
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 31 / 決定 7</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 34 / 決定 7</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -201,10 +201,11 @@
 | O-03 | 3 層レビュー | L0 / L1 / L2 と致命軸 | PJ 運営ガイド | SVG | ★ | ⬜ |
 | **O-04** | **顧客改修受付の仕組み** | 画面 → 受理 → CI → AI → 記録。安全策 8 項目つき | インプリメント設計 | SVG | ★★ | **✅** |
 | **O-05** | **標準化の単位** | `.claude/` 12 分類の標準あり／一部／無し | インプリメント設計 | SVG | ★★ | **✅** |
+| **A-01** | **システムアーキテクチャ全体図** | 3 ゾーン（業務モジュール / データハブ / 分析基盤）。正本の所在と未決を示す | PJ 運営ガイド | SVG | ★★ | **✅** |
 | **O-07** | **開発のループ** | 誰が・いつ・どこで・何を使って。外側＝案件の周回／内側＝やり直しの周回 | PJ 運営ガイド | SVG | ★★ | **✅** |
-| O-06 | 仕組み 28 項目の充足状況 | ✅3 / 🔶13 / ❌12 の分布 | インプリメント設計 | SVG（ヒートマップ） | ★ | ⬜ |
-| **R-01** | **文書への束ね方** | 成果物 34 件 → 6 文書群。読み手と形式つき | 成果物一覧 | SVG | ★★ | **✅** |
-| **R-02** | **成果物の紐づき** | 何が決まらないと何が書けないか。C-4 ⟷ C-6 の衝突 | 成果物一覧 | SVG | ★★ | **✅** |
+| **O-08** | **標準化の 2 軸** | 開発環境（直せる）とプロダクト（直せない）の対比 | インプリメント設計 | SVG | ★★ | **✅** |
+| O-06 | 仕組み 33 項目の充足状況 | ✅3 / 🔶13 / ❌12 の分布 | インプリメント設計 | SVG（ヒートマップ） | ★ | ⬜ |
+| **R-03** | **フェーズ × 成果物** | 横軸=フェーズ / 縦軸=成果物の系統 / 矢印=依存。束ね方と紐づきを統合 | 成果物一覧 | SVG | ★★ | **✅** |
 
 ### How much — いくら
 
@@ -225,11 +226,15 @@
 | Who | 3 | 2 |
 | When | 3 | 1 |
 | Where | 4 | 4 |
-| How | 10 | 8 |
+| How | 11 | 9 |
 | How much | 3 | 1 |
 | **合計** | **36** | **27** |
 
-**実装済みは 13 件**（O-01 / O-04 / O-05 / O-07 / E-04 / E-05 / R-01 / R-02 / Y-02 / Y-04 / B-01 / B-02 / B-03）、**残り 23 件**。★★ 27 件のうち 13 件が済みです。
+**実装済みは 14 件**（A-01 / O-01 / O-04 / O-05 / O-07 / O-08 / E-04 / E-05 / R-03 / Y-02 / Y-04 / B-01 / B-02 / B-03）、**残り 22 件**。★★ 27 件のうち 14 件が済みです。
+
+> **2026-12-09**: R-01（束ね方）と R-02（紐づき）を **R-03 に統合**しました。2 枚に分けると
+> 「どのフェーズで作るか」と「何に依存するか」が別々になって判断できないためです。
+> 新規に **A-01 システムアーキテクチャ全体図**を追加しました。
 
 ---
 

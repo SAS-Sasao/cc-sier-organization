@@ -38,7 +38,7 @@ ERP は Enterprise Resource Planning の略ですが、**名前から意味を�
 
 <!-- diagram:b-01 -->
 
-<svg viewBox="0 0 880 330" role="img" aria-label="ERP が解くこと。受注を 1 回だけ入力すると、営業・在庫・会計・経営がそれぞれの見方で同じデータを見る。" style="width:100%;height:auto;max-width:880px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 880 330" role="img" aria-label="ERP が解くこと。受注を 1 回だけ入力すると、営業・在庫・会計・経営がそれぞれの見方で同じデータを見る。" style="width:100%;height:auto;min-width:min(100%,721px);max-width:880px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arB1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
   <marker id="arAB1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
@@ -204,7 +204,7 @@ ERP で分割を選ぶ場合、**「仕訳が二重に立たない」「マス�
 
 <!-- diagram:b-02 -->
 
-<svg viewBox="0 0 880 352" role="img" aria-label="会計への仕訳の出どころ。販売管理の売上、生産管理の原価、経費管理の費用、勤怠と給与の人件費が会計の総勘定元帳へ集まり、試算表と決算書になる。販売と生産は既存アプリのため既存システム連携になる。" style="width:100%;height:auto;max-width:880px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 880 352" role="img" aria-label="会計への仕訳の出どころ。販売管理の売上、生産管理の原価、経費管理の費用、勤怠と給与の人件費が会計の総勘定元帳へ集まり、試算表と決算書になる。販売と生産は既存アプリのため既存システム連携になる。" style="width:100%;height:auto;min-width:min(100%,721px);max-width:880px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arB2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
   <marker id="arAB2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>

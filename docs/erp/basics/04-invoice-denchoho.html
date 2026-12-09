@@ -126,13 +126,43 @@ tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border)
 .b-mute{color:var(--muted);background:transparent;}
 
 /* ---- 図 ---- */
-svg{max-width:100%;height:auto;}
+svg{height:auto;}
+.fig{
+  margin:28px 0;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.fig>svg{display:block;margin:0 auto;}
 .wrap > svg, p > svg{
   display:block;margin:28px auto;padding:18px;background:var(--bg3);
   border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
 }
+@media print{ .fig{overflow:visible;} .fig>svg{min-width:0 !important;} }
 figure{margin:28px 0;}
 figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ---- 折りたたみ（詳細補足）---- */
+details{
+  margin:18px 0;background:var(--bg3);border:1px solid var(--border2);
+  border-left:4px solid var(--accent2);border-radius:0 12px 12px 0;
+  box-shadow:var(--lift);overflow:hidden;
+}
+details>summary{
+  cursor:pointer;list-style:none;padding:13px 18px;font-size:13.5px;font-weight:700;
+  color:var(--text);display:flex;align-items:center;gap:10px;user-select:none;
+  transition:background .14s;
+}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{
+  content:"▶";font-size:10px;color:var(--accent2);transition:transform .16s;flex:0 0 auto;
+}
+details[open]>summary::before{transform:rotate(90deg);}
+details>summary:hover{background:color-mix(in srgb,var(--accent2) 8%,transparent);}
+details[open]>summary{border-bottom:1px solid var(--border);}
+details>*:not(summary){margin-left:18px;margin-right:18px;}
+details>*:first-of-type:not(summary){margin-top:14px;}
+details>*:last-child{margin-bottom:16px;}
+details .table-wrap{box-shadow:none;}
 
 /* ---- 目次 ---- */
 .toc{
@@ -197,7 +227,8 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <blockquote>令和5年(2023年)10月1日からスタート。税率が複数あっても、事業者の方が消費税を正確に 納めていただけるように、消費税の金額等を書いた請求書・領収書等（インボイス）を基に 計算する仕組みです。</blockquote>
 <p>消費税の納付額は次で計算されます。</p>
 <!-- diagram:b-03 -->
-<svg viewBox="0 0 840 206" role="img" aria-label="消費税の計算。売上時に受け取った消費税から仕入等で支払った消費税を差し引いた残りが納付する税額で、この差し引きが仕入税額控除。控除にはインボイスの保存が必要。" style="width:100%;height:auto;max-width:840px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<div class="fig">
+<svg viewBox="0 0 840 206" role="img" aria-label="消費税の計算。売上時に受け取った消費税から仕入等で支払った消費税を差し引いた残りが納付する税額で、この差し引きが仕入税額控除。控除にはインボイスの保存が必要。" style="width:100%;height:auto;min-width:min(100%,688px);max-width:840px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arB3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
   <marker id="arAB3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
@@ -225,6 +256,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
   <rect x="24" y="164" width="792" height="32" rx="10" fill="var(--bg3)" stroke="var(--warn)" stroke-dasharray="6 5"/>
   <text x="40" y="184" font-size="10.5" fill="var(--text)">仕入税額控除を受けるには<tspan font-weight="700">インボイスの保存が必要</tspan>。インボイスが無い仕入れ・経費は原則として控除できない（国税庁）</text>
 </svg>
+</div>
 <!-- /diagram:b-03 -->
 <p><strong>仕入税額控除を受けるには、インボイスの保存が必要です。</strong> 国税庁は「インボイスがない仕入れや経費については、原則として、仕入税額控除ができません」と 明記しています。</p>
 <h3>2.2 インボイスに必要な記載事項（6 項目）</h3>
@@ -370,7 +402,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 <ol>
 <li>本資料は<strong>税務の専門家のレビューを受けていない</strong>。要件定義に使う前に確認が要る</li>
 </ol>
-  <p class="updated">生成: 2026-12-08 13:07</p>
+  <p class="updated">生成: 2026-12-09 13:39</p>
 </div>
 </body>
 </html>

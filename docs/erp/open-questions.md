@@ -13,7 +13,7 @@
 
 <!-- diagram:o-01 -->
 
-<svg viewBox="0 0 944 696" role="img" aria-label="ERP ドキュメント体系図。縦軸は段階（入力・計画・基準・状態・成果）、横軸は問い（どう進めるか・どう作るか・何を出すか）。現在開いているページを現在地として強調している。" style="width:100%;height:auto;max-width:944px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 944 696" role="img" aria-label="ERP ドキュメント体系図。縦軸は段階（入力・計画・基準・状態・成果）、横軸は問い（どう進めるか・どう作るか・何を出すか）。現在開いているページを現在地として強調している。" style="width:100%;height:auto;min-width:774px;max-width:944px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><filter id="shD" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter></defs>
   <rect x="96" y="30" width="836" height="38" rx="8" fill="var(--bg4)" stroke="var(--border2)"/>
   <text x="52" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent2)" letter-spacing="2">問い</text>
@@ -71,7 +71,7 @@
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="color-mix(in srgb,var(--warn) 12%,var(--bg3))" stroke="var(--warn)" stroke-width="3" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--warn)" stroke-width="2" opacity="1"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 31 / 決定 7</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 34 / 決定 7</text>
   <rect x="634.0" y="423" width="60" height="21" rx="10.5" fill="var(--warn)"/>
   <text x="664.0" y="438" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">現在地</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
@@ -139,6 +139,9 @@
 | Q-29 | 既存の販売管理・生産管理アプリは**何か**（技術・規模・稼働状況・データ構造） | 既存を活かすか作り直すかが判断できない。**As-Is を読む工数も見積もれない** | 笹尾 | 12/19 | 🔴 |
 | Q-30 | 既存アプリを GrowthNow に**統合するのか、連携するのか** | 「全データを保有」が成立するかが決まる。Q-02 の前提条件 | 企画 + アーキ | 12/19 | 🔴 |
 | Q-31 | **店舗管理に既存アプリはあるか。購買・在庫は対象か** | 対象範囲が確定しない | 笹尾 | 12/12 | 🔴 |
+| Q-32 | **DWH / クエリ基盤を何にするか** | 分析基盤が組めない。「BI ツール不要」の実装方式が決まらない | アーキ | 1/9 | 🔴 |
+| Q-33 | 共通マスタハブと各モジュールの**配信方式**（同期 API / イベント / CDC / 共有スキーマ） | アダプタの作り方が決まらない。既存アプリの改修量に直結 | アーキ | 12/19 | 🔴 |
+| Q-34 | イベント配信基盤に**何を使うか**。@8,000 円/月で運用費が成立するか | マネージド Kafka は低単価 SaaS では費用が重い可能性がある（未試算） | アーキ | 1/9 | 🔴 |
 
 ### 1.2 開発標準・仕組み
 
@@ -191,7 +194,7 @@
 
 | 状態 | 件数 |
 |---|---|
-| 🔴 未決 | **31** |
+| 🔴 未決 | **34** |
 | ✅ 決定 | 7 |
 
 ### 期限別
@@ -199,9 +202,9 @@
 | 期限 | 件数 | 内容 |
 |---|---|---|
 | **12/12** | **6** | Q-15, Q-16, Q-24, Q-25, Q-27, **Q-31** |
-| 12/19 | 14 | Q-01〜Q-05, Q-07〜Q-10, Q-12, Q-26, Q-28, **Q-29, Q-30** |
+| 12/19 | 15 | Q-01〜Q-05, Q-07〜Q-10, Q-12, Q-26, Q-28, Q-29, Q-30, **Q-33** |
 | 12/26 | 5 | Q-06, Q-11, Q-13, Q-14, Q-23 |
-| 1/9 | 4 | Q-17, Q-18, Q-20, Q-21 |
+| 1/9 | 6 | Q-17, Q-18, Q-20, Q-21, **Q-32, Q-34** |
 | 1/16 | 1 | Q-22 |
 
 > **12/12 の 5 件は、どれも「聞けば分かる」類です。** とくに **Q-25（体制）が埋まらないと、他の 23 件の「決める人」が埋まりません**。ここが最初の詰まりどころになります。
@@ -212,7 +215,7 @@
 
 ## 4. この台帳で確認していないこと
 
-1. **31 件で網羅できているかは分からない**。要件定義を進めると増えるはず
+1. **34 件で網羅できているかは分からない**。要件定義を進めると増えるはず
 2. 期限は**こちらで割り振った案**で、関係者と合意していない
 3. 「決める人」の多くが**笹尾さん**になっている。実際の決裁者は Q-25 が埋まるまで不明
 5. **Q-29 / Q-30 / Q-31 は 2026-12-08 に追加したもの**で、既存アプリの存在が判明したことによる。同様に**まだ出ていない前提**が他にもある可能性がある
