@@ -451,6 +451,7 @@ figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px
 #figBar button:hover{border-color:var(--accent);color:var(--accent);}
 #figBar .sp{flex:1;}
 #figBar .hint{font-size:11.5px;color:var(--muted);}
+#figPct{font-size:12px;font-weight:700;color:var(--accent);min-width:46px;text-align:center;}
 @media print{ .fig-zoom,#figOverlay,#figBar{display:none !important;} }
 
 /* ---- 折りたたみ（詳細補足）---- */
@@ -574,6 +575,7 @@ ZOOM_JS = """
   <button type="button" data-z="-">− 縮小</button>
   <button type="button" data-z="+">＋ 拡大</button>
   <button type="button" data-z="1">等倍</button>
+  <span id="figPct">100%</span>
   <span class="sp"></span>
   <span class="hint">Esc または背景クリックで閉じる</span>
   <button type="button" id="figClose">閉じる</button>
@@ -582,10 +584,11 @@ ZOOM_JS = """
 <script>
 (function(){
   var ov = document.getElementById('figOverlay'),
-      bar = document.getElementById('figBar'), z = 160;
-  function apply(){ ov.style.setProperty('--zw', z + '%'); }
+      bar = document.getElementById('figBar'), z = 100,
+      pct = document.getElementById('figPct');
+  function apply(){ ov.style.setProperty('--zw', z + '%'); if(pct) pct.textContent = z + '%'; }
   function open(svg){
-    ov.innerHTML = ''; z = 160; apply();
+    ov.innerHTML = ''; z = 100; apply();
     var c = svg.cloneNode(true);
     c.removeAttribute('style');
     ov.appendChild(c);
@@ -610,8 +613,8 @@ ZOOM_JS = """
     var t = e.target.closest('button'); if(!t) return;
     if(t.id === 'figClose'){ close(); return; }
     var d = t.getAttribute('data-z');
-    if(d === '+') z = Math.min(z + 40, 600);
-    else if(d === '-') z = Math.max(z - 40, 60);
+    if(d === '+') z = Math.min(z + 15, 400);
+    else if(d === '-') z = Math.max(z - 15, 40);
     else z = 100;
     apply();
   });
@@ -619,8 +622,8 @@ ZOOM_JS = """
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape') close();
     if(!ov.classList.contains('on')) return;
-    if(e.key === '+' || e.key === '='){ z = Math.min(z + 40, 600); apply(); }
-    if(e.key === '-'){ z = Math.max(z - 40, 60); apply(); }
+    if(e.key === '+' || e.key === '='){ z = Math.min(z + 15, 400); apply(); }
+    if(e.key === '-'){ z = Math.max(z - 15, 40); apply(); }
   });
 })();
 </script>
