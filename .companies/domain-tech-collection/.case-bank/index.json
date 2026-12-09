@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-09T13:55:20",
-  "case_count": 369,
+  "updated_at": "2026-12-09T14:37:13",
+  "case_count": 370,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -11446,6 +11446,34 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-09T13:05:00"
+      }
+    },
+    {
+      "id": "20261209-143603-module-maturity",
+      "state": {
+        "request_keywords": [
+          "既存システムは",
+          "HCM",
+          "がほぼ完成",
+          "連携機能はまだ",
+          "販売管理はベータ版",
+          "生産管理は",
+          "PoC",
+          "レベル"
+        ],
+        "request_head": "既存システムは HCM がほぼ完成（連携機能はまだ）、販売管理はベータ版、生産管理は PoC レベル / 業務アプリケー",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-09T14:00:00"
       }
     }
   ],
