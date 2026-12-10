@@ -242,7 +242,7 @@ details .table-wrap{box-shadow:none;}
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">アーキテクチャ</a></div>
   <h1>00 — アーキテクチャ全体像（ブループリント）</h1>
   <div class="metabar"><span class="tag">作成日: 2026-12-10</span><span class="tag">ドキュメント種別: アーキテクチャ（v0.1 素案）</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. この文書の立ち位置</a></li><li><a href="#h1">1. アーキテクチャ全体図</a></li><li><a href="#h2">2. いま何がどこまでできているか</a></li><li><a href="#h3">3. 製品構成 — ERP / HCM / MDM</a></li><li><a href="#h4">4. 未決と、この図のどこに効くか</a></li><li><a href="#h5">5. このドキュメントで確認していないこと</a></li><li><a href="#h6">関連</a></li></ol></nav>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. この文書の立ち位置</a></li><li><a href="#h1">1. アーキテクチャ全体図</a></li><li><a href="#h2">2. いま何がどこまでできているか</a></li><li><a href="#h3">3. 製品構成 — ERP / HCM / MDM</a></li><li><a href="#h4">4. 未決と、全体図（§1）のどこに効くか</a></li><li><a href="#h5">5. このドキュメントで確認していないこと</a></li><li><a href="#h6">関連</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-10</td></tr>
@@ -757,7 +757,7 @@ details .table-wrap{box-shadow:none;}
 <blockquote><strong>MDM にはマスタだけでなくトランザクションも入ります。</strong> ここが見落とされやすい箇所です。 所属部署・会社・社員番号のようなマスタは分かりやすいのですが、 <strong>在庫情報のように複数アプリが見るトランザクション</strong>も共通化が要ります。 在庫は販売・生産・店舗の 3 つが見るため、<strong>どれか 1 つの中には置けません</strong>。</blockquote>
 <p><strong>MDM の線引きがこの製品の設計そのものです。</strong> 上げすぎると各アプリが身動きできず、 上げ足りないと統合が成立しません（Q-40）。</p>
 <hr>
-<h2 id="h4">4. 未決と、この図のどこに効くか</h2>
+<h2 id="h4">4. 未決と、全体図（§1）のどこに効くか</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>未決</th><th>図のどこ</th><th>決まらないと</th></tr></thead><tbody>
 <tr><td>Q-20 インフラ（AWS / Vercel）</td><td>中央下の破線</td><td><strong>他のほぼ全部が決まらない</strong></td></tr>
@@ -765,7 +765,7 @@ details .table-wrap{box-shadow:none;}
 <tr><td>Q-02 全データ保有の持ち方</td><td>ハブの PostgreSQL</td><td>スキーマ設計が始まらない</td></tr>
 <tr><td>Q-32 DWH</td><td>分析基盤の破線</td><td>分析側が組めない</td></tr>
 <tr><td>Q-01 顧客改修の線引き</td><td>左下の破線</td><td>データモデルを固定できない</td></tr>
-<tr><td>Q-29 / Q-30 既存アプリ</td><td>左の「既存」バッジ</td><td>統合か連携かでアダプタの重さが変わる</td></tr>
+<tr><td>Q-29 / Q-30 既存アプリ</td><td>左の成熟度バッジ（ベータ版 / PoC）</td><td>統合か連携かでアダプタの重さが変わる</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h5">5. このドキュメントで確認していないこと</h2>
@@ -786,7 +786,7 @@ details .table-wrap{box-shadow:none;}
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 <li><a href="../diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-10 16:00</p>
+  <p class="updated">生成: 2026-12-10 16:04</p>
 </div>
 
 <div id="figBar">

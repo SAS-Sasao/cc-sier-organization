@@ -248,10 +248,11 @@ details .table-wrap{box-shadow:none;}
 <tr><td>作成日</td><td>2026-12-10</td></tr>
 <tr><td>ドキュメント種別</td><td>アーキテクチャ（v0.1 素案）</td></tr>
 <tr><td>対象</td><td>正本の所在、モジュール間の連携、データベース構成、レイヤー定義、既存アプリの組み込み方</td></tr>
-<tr><td>経緯</td><td>2026-12-09 まで <a href="../pj-operation-guide.html">PJ 運営ガイド</a> §1.5.1〜1.5.9 に置いていた内容を移設</td></tr>
+<tr><td>経緯</td><td>2026-12-09 まで <a href="../pj-operation-guide.html">PJ 運営ガイド</a> §1.5.1〜1.5.2・§1.5.4〜1.5.9 に置いていた内容を移設</td></tr>
 <tr><td>関連</td><td><a href="00-overview.html">全体像</a> / <a href="03-infrastructure.html">インフラ構成</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
 <hr>
+<blockquote><strong>本書は「マスタはデータハブ方式」という前提で書いています。</strong> オーナー発言が根拠ですが、 台帳では <strong>Q-02 が未決</strong>（12/19）のままです。経緯は<a href="00-overview.html">全体像</a> §1。</blockquote>
 <h2 id="h0">1. この構成の核 — 「正本をどこに置くか」</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>問い</th><th>答えるのは</th><th>理由</th></tr></thead><tbody>
@@ -311,7 +312,7 @@ details .table-wrap{box-shadow:none;}
 <tr><td><strong>1</strong></td><td><strong>仕訳は「イベント → 仕訳ゲートウェイ → 会計」の 1 経路のみ</strong></td><td>同期 API で会計に直接書かせると、<strong>二重仕訳と締め競合が同時に起きる</strong></td></tr>
 <tr><td>2</td><td>マスタはハブが真。アプリ側で更新させない</td><td>所有権が消えてハブでなくなる</td></tr>
 <tr><td><strong>3</strong></td><td><strong>マスタ参照 API は基準日を必須引数にする</strong></td><td>「今の所属を取る」API は<strong>必ず誤用され</strong>、履歴が崩れる</td></tr>
-<tr><td>4</td><td>CDC は移行期限定。恒久化するなら「ハブは真ではない」と明記する</td><td>どちらが真か分からなくなる</td></tr>
+<tr><td>4</td><td>CDC は移行期限定（§5）。恒久化するなら「ハブは真ではない」と明記する</td><td>どちらが真か分からなくなる</td></tr>
 <tr><td>5</td><td>同じデータに 2 本の経路を作らない</td><td>片方の障害が<strong>検出されなくなる</strong></td></tr>
 </tbody></table></div>
 <hr>
@@ -434,6 +435,7 @@ details .table-wrap{box-shadow:none;}
 <li>§4 の言語方針（Python 統一が第一候補）は、<strong>社内のスキル分布を確認していない</strong></li>
 <li>§2 の Transactional Outbox、§3 の在庫の追記台帳方式は、<strong>本件で動かして確かめていない</strong></li>
 <li>DWH（Q-32）とインフラ（Q-20）は未決で、§3・§4 の該当行は仮置き</li>
+<li><strong>ハブ方式そのもの（Q-02）、顧客改修の線引き（Q-01）、MDM に上げる範囲（Q-40）も未決</strong>で、§1・§5・§6 は仮置き</li>
 <li>本書は 2026-12-10 に PJ 運営ガイドから<strong>移設しただけ</strong>で、内容の再検証はしていない</li>
 </ol>
 <hr>
@@ -443,7 +445,7 @@ details .table-wrap{box-shadow:none;}
 <li><a href="03-infrastructure.html">インフラ構成</a></li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-10 16:00</p>
+  <p class="updated">生成: 2026-12-10 16:04</p>
 </div>
 
 <div id="figBar">
