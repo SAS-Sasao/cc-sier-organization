@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-10T15:27:54",
-  "case_count": 371,
+  "updated_at": "2026-12-10T16:20:06",
+  "case_count": 373,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -11502,6 +11502,61 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-09T15:20:00"
+      }
+    },
+    {
+      "id": "20261209-155312-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "GitHub",
+          "Actions",
+          "による日次ダイジェスト自動生成",
+          "Phase",
+          "2-5"
+        ],
+        "request_head": "GitHub Actions による日次ダイジェスト自動生成（Phase 2-5）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-09T15:53:12"
+      }
+    },
+    {
+      "id": "20261210-153657-erp-architecture-split",
+      "state": {
+        "request_keywords": [
+          "昨日のネクストアクションを実行",
+          "システムアーキテクチャ図は",
+          "PJ",
+          "運営ガイドにも残す",
+          "製品構成などの詳細はアーキテクチャページ側で管理",
+          "全体図はアーキテクチャページにも載せる",
+          "全体図は",
+          "PJ"
+        ],
+        "request_head": "昨日のネクストアクションを実行。システムアーキテクチャ図は PJ 運営ガイドにも残す。製品構成などの詳細はアーキテクチャ",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 1
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/open-questions.md"
+        ],
+        "started": "2026-12-10T15:36:57"
       }
     }
   ],

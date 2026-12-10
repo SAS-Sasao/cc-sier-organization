@@ -78,6 +78,7 @@ org: domain-tech-collection
 
 | タスクID | 内容 | 担当 | NG日時 | 問題ファイル | Issue |
 |---------|------|------|--------|------------|-------|
+| 01-business | 01-business | SAS-Sasao | 2026-12-10 15:48 | `01-business.md` | — |
 | origin | origin | SAS-Sasao | 2026-08-02 09:40 | `origin.md` | — |
 | — | — | — | — | — | — |
 

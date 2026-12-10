@@ -1,0 +1,15 @@
+{
+  "session_id": "eb565a02-6761-4bc6-aaa7-0784cf3f2210",
+  "org_slug": "domain-tech-collection",
+  "date": "2026-12-10",
+  "datetime": "2026-12-10 16:19:57",
+  "tool_count": 140,
+  "by_type": {
+    "write": 3,
+    "read": 30,
+    "bash": 97,
+    "other": 10
+  },
+  "files_written": [],
+  "log_file": ".companies/domain-tech-collection/.interaction-log/2026-12-10.md"
+}
