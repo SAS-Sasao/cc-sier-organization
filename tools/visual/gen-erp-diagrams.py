@@ -2151,6 +2151,236 @@ def revenue_path() -> str:
 
 
 # ════════════════════════════════════════════════════════════
+# E-01 システム全体構成（AWS サービスレベル・仮案）
+#   A-01 は「何をどこに置くか」まで。こちらは使うサービスと、
+#   データがどの口から入りどこへ流れるかを番号つきの線で示す。
+#   線を増やすと読めなくなるので、主経路 13 本に絞り、残りは本文の表に回す。
+# ════════════════════════════════════════════════════════════
+def system_landscape() -> str:
+    U = "E1"
+    W, H = 1412, 884
+    INFO = "var(--info)"
+    R = {1: 142, 2: 210, 3: 278, 4: 346, 5: 414}     # 行の中心
+    W1, W2 = 666, 722                                  # ワーカーの行
+    NH = 46
+    PLACE = {"pub": WARN, "pri": AC, "iso": NG, "out": M}
+    STY = {"api": (AC, "", 2.0), "evt": (AC2, "6 4", 2.0), "file": (WARN, "", 2.8),
+           "ana": (INFO, "2 4", 2.2), "sql": (M, "", 1.5)}
+    g = ["<defs>"]
+    for k, (col, _, _) in STY.items():
+        g.append(f'<marker id="m{k}{U}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" '
+                 f'markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="{col}"/></marker>')
+    g.append(f'<filter id="sh{U}" x="-25%" y="-25%" width="150%" height="160%">'
+             f'<feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter>')
+    g.append("</defs>")
+
+    def zone(x, y, w, h, title, sub=""):
+        g.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{BG3}" stroke="{BD}"/>')
+        g.append(f'<text x="{x+12}" y="{y+19}" font-size="11.5" font-weight="700" fill="{AC2}">{title}'
+                 f'<tspan font-weight="400" fill="{M}" font-size="10">　{sub}</tspan></text>')
+
+    TOFF = {"app": 7, "store": 9, "db": 15}
+
+    def node(kind, x, cy, w, title, sub, col=AC, place=None, dash="", h=NH, fs=11.5):
+        y = cy - h / 2
+        g.append(SHAPES[kind](x, y, w, h, col, BG2, f' stroke-dasharray="{dash}"' if dash else ""))
+        o = TOFF.get(kind, 0)
+        g.append(f'<text x="{x+w/2}" y="{cy-2+o if sub else cy+4+o}" text-anchor="middle" font-size="{fs}" '
+                 f'font-weight="700" fill="{T}">{title}</text>')
+        if sub:
+            g.append(f'<text x="{x+w/2}" y="{cy+11+o}" text-anchor="middle" font-size="9.5" fill="{M}">{sub}</text>')
+        if place:
+            pc = PLACE[place]
+            g.append(f'<circle cx="{x+w-5}" cy="{y+3}" r="5" fill="{pc if place != "out" else BG2}" '
+                     f'stroke="{pc}" stroke-width="1.6"/>')
+
+    def flow(kind, pts, no=None, bpos=None, both=False):
+        col, dash, sw = STY[kind]
+        d = "M" + " L".join(f"{x},{y}" for x, y in pts)
+        da = f' stroke-dasharray="{dash}"' if dash else ""
+        ms = f' marker-start="url(#m{kind}{U})"' if both else ""
+        g.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{sw}"{da} '
+                 f'marker-end="url(#m{kind}{U})"{ms}/>')
+        if no is not None:
+            bx, by = bpos or ((pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2)
+            g.append(f'<circle cx="{bx}" cy="{by}" r="10" fill="{col}" stroke="{BG3}" stroke-width="2"/>')
+            g.append(f'<text x="{bx}" y="{by+3.8}" text-anchor="middle" font-size="10.5" font-weight="700" '
+                     f'fill="#fff">{no}</text>')
+
+    g.append(f'<text x="16" y="26" font-size="15" font-weight="700" fill="{T}">'
+             f'システム全体構成（AWS サービスレベル・仮案）</text>')
+    g.append(f'<text x="16" y="46" font-size="11" fill="{M}">'
+             f'番号は本文 §2 の「データの流れ」と対応する。破線の箱は未確認・未着手・未決</text>')
+
+    # ── AWS の外枠 ──
+    g.append(f'<rect x="222" y="60" width="1184" height="762" rx="16" fill="none" stroke="{BD}" '
+             f'stroke-width="1.6" stroke-dasharray="8 6"/>')
+    g.append(f'<text x="236" y="80" font-size="11.5" font-weight="700" fill="{M}">'
+             f'AWS（東京リージョンを想定・単一リージョン）</text>')
+
+    # ── 利用者・外部 ──
+    zone(12, 88, 184, 666, "利用者・外部")
+    for cy, title, sub, icn in ((R[1], "利用者", "ブラウザ", ic_person), (R[2], "顧客の ID 基盤", "SAML / OIDC", ic_shield)):
+        g.append(f'<rect x="20" y="{cy-23}" width="168" height="46" rx="10" fill="{BG2}" stroke="{BD}" '
+                 f'stroke-width="1.4"/>')
+        g.append(iconbadge(44, cy, 14, M, icn))
+        g.append(f'<text x="66" y="{cy-2}" font-size="11.5" font-weight="700" fill="{T}">{title}</text>')
+        g.append(f'<text x="66" y="{cy+12}" font-size="9.5" fill="{M}">{sub}</text>')
+    for py, ph, title, items in (
+            (250, 196, "API でつなぐ相手", ["決済代行", "電子インボイス（Peppol）", "行政の電子申請（e-Gov）", "銀行 API（将来）"]),
+            (560, 188, "ファイルでつなぐ相手", ["顧客の現行システム（移行）", "銀行（振込・入金明細）", "行政（e-Tax・eLTAX）",
+                                       "会計事務所（仕訳）", "取引先（EDI）"])):
+        g.append(f'<rect x="20" y="{py}" width="168" height="{ph}" rx="10" fill="{BG2}" stroke="{BD}" stroke-width="1.4"/>')
+        g.append(f'<text x="30" y="{py+20}" font-size="10.5" font-weight="700" fill="{T}">{title}</text>')
+        for i, it in enumerate(items):
+            g.append(f'<circle cx="33" cy="{py+40+i*22}" r="2.2" fill="{M}"/>')
+            g.append(f'<text x="41" y="{py+44+i*22}" font-size="10" fill="{T}">{it}</text>')
+
+    # ── 入口（VPC の外）──
+    zone(228, 88, 188, 666, "入口", "VPC の外")
+    node("api", 240, R[1], 164, "CloudFront + AWS WAF", "画面の配信・防御", AC, "out")
+    node("proc", 240, R[2], 164, "Amazon Cognito", "利用者認証・企業 SSO", AC, "out")
+    node("api", 240, 606, 164, "AWS Transfer Family", "SFTP の受け口", WARN, "out")
+    node("store", 240, W1, 164, "S3 取込バケット", "", WARN, "out")
+    node("store", 240, W2, 164, "S3 出力バケット", "", WARN, "out")
+    g.append(f'<text x="322" y="{R[3]+6}" text-anchor="middle" font-size="9.5" fill="{M}">画面の静的ファイルは</text>')
+    g.append(f'<text x="322" y="{R[3]+20}" text-anchor="middle" font-size="9.5" fill="{M}">S3 から CloudFront で配信</text>')
+
+    # ── 業務アプリ ──
+    zone(440, 88, 390, 358, "業務アプリ", "ECS on Fargate")
+    node("proc", 450, R[1], 106, "ALB", "負荷分散", AC, "pub")
+    node("proc", 450, R[4], 106, "NAT Gateway", "外向きの通信", AC, "pub", fs=11)
+    node("api", 572, R[1], 246, "API ゲートウェイ（自作の薄い層）", "認証の検証・テナント確定・監査・計測", AC, "pri", fs=11)
+    APPS = [(572, R[2], "販売管理", "Python・ベータ版", AC2, ""), (700, R[2], "生産管理", "PoC・言語未確認", AC2, ""),
+            (572, R[3], "HCM", "ほぼ完成・言語未確認", AC2, ""), (700, R[3], "会計", "有無が未確認 Q-39", M, "5 4"),
+            (572, R[4], "店舗管理", "未着手", M, "5 4"), (700, R[4], "拡張・AI", "顧客改修・エージェント", AC, "")]
+    for x, cy, t_, s_, col, dash in APPS:
+        node("app", x, cy, 118, t_, s_, col, "pri", dash)
+    y5 = R[5] - 23
+    g.append(f'<rect x="700" y="{y5}" width="118" height="46" rx="10" fill="{BG2}" stroke="{AC}" stroke-width="1.8"/>')
+    g.append(f'<circle cx="813" cy="{y5+3}" r="5" fill="{BG2}" stroke="{M}" stroke-width="1.6"/>')
+    g.append(f'<text x="759" y="{R[5]-3}" text-anchor="middle" font-size="9.8" font-weight="700" fill="{T}">AWS Lambda（拡張実行）</text>')
+    g.append(f'<text x="759" y="{R[5]+12}" text-anchor="middle" font-size="9.8" font-weight="700" fill="{T}">Amazon Bedrock（AI）</text>')
+
+    # ── 統合 ──
+    zone(846, 88, 214, 358, "統合（連携層）")
+    node("app", 862, R[2], 186, "ハブサービス（MDM）", "共通マスタの正本・採番", AC, "pri")
+    node("api", 862, R[3], 186, "仕訳ゲートウェイ", "仕訳の唯一の経路", AC, "pri")
+    node("queue", 862, R[4], 186, "EventBridge → SQS", "イベントバス・購読ごとのキュー", AC2, "out")
+    node("proc", 862, R[5], 186, "Outbox リレー", "未送信イベントを取り出して送る", AC2, "pri")
+
+    # ── データ ──
+    zone(440, 454, 620, 152, "データ", "隔離サブネット。すべてのサービスが接続し、スキーマごとに所有者を分ける")
+    g.append(sh_db(572, 482, 476, 116, AC, BG2))
+    g.append(f'<circle cx="1043" cy="493" r="5" fill="{NG}" stroke="{NG}" stroke-width="1.6"/>')
+    g.append(f'<text x="810" y="524" text-anchor="middle" font-size="13" font-weight="700" fill="{T}">'
+             f'Amazon Aurora PostgreSQL</text>')
+    g.append(f'<text x="810" y="541" text-anchor="middle" font-size="10" fill="{M}">'
+             f'書き込み 1 + 読み取り 1（複数 AZ）／行レベルセキュリティでテナントを分離</text>')
+    for i, sc in enumerate(["hub", "sales", "production", "hcm", "accounting", "integration", "ext"]):
+        x = 583 + i * 65
+        g.append(f'<rect x="{x}" y="552" width="60" height="22" rx="6" fill="{BG3}" stroke="{BD}"/>')
+        g.append(f'<text x="{x+30}" y="567" text-anchor="middle" font-size="9.5" fill="{T}">{sc}</text>')
+    g.append(f'<text x="506" y="561" text-anchor="middle" font-size="9.5" fill="{M}">スキーマ</text>')
+    g.append(f'<text x="506" y="575" text-anchor="middle" font-size="9.5" fill="{M}">（7 つ・仮）</text>')
+
+    # ── ワーカー ──
+    zone(440, 614, 620, 140, "ワーカー", "ECS on Fargate")
+    node("proc", 572, W1, 180, "取込ワーカー", "件数・合計を照合して登録", WARN, "pri")
+    node("proc", 868, W1, 180, "ジョブワーカー", "締め・集計などの非同期処理", AC, "pri")
+    node("proc", 700, W2, 210, "出力・外部連携ワーカー", "ファイル生成・外部 API 呼び出し", WARN, "pri")
+
+    # ── 保存・横断・分析 ──
+    zone(1076, 88, 324, 666, "保存・横断・分析")
+    node("store", 1092, R[1], 296, "S3 証憑・帳票バケット（Object Lock）", "", AC, "out", fs=11)
+    g.append(f'<rect x="1088" y="176" width="300" height="270" rx="10" fill="{BG2}" stroke="{BD}"/>')
+    g.append(f'<text x="1100" y="196" font-size="10.5" font-weight="700" fill="{T}">横断（全体にかかる）</text>')
+    CROSS = [("AWS CloudTrail", "操作の記録"), ("Amazon CloudWatch", "監視・ログ"), ("AWS KMS", "暗号鍵"),
+             ("Secrets Manager", "接続情報"), ("AWS Backup", "復元は全テナント単位"), ("Amazon GuardDuty", "脅威の検知"),
+             ("EventBridge Scheduler", "定期ジョブの起動"), ("Amazon SES", "メール送信")]
+    for i, (t_, s_) in enumerate(CROSS):
+        x, y = 1098 + (i % 2) * 144, 206 + (i // 2) * 58
+        g.append(f'<rect x="{x}" y="{y}" width="136" height="46" rx="8" fill="{BG3}" stroke="{BD}"/>')
+        g.append(f'<text x="{x+68}" y="{y+20}" text-anchor="middle" font-size="10.5" font-weight="700" fill="{T}">{t_}</text>')
+        g.append(f'<text x="{x+68}" y="{y+35}" text-anchor="middle" font-size="9.5" fill="{M}">{s_}</text>')
+    g.append(f'<rect x="1088" y="462" width="300" height="284" rx="10" fill="none" stroke="{INFO}" '
+             f'stroke-width="1.6" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="1100" y="482" font-size="10.5" font-weight="700" fill="{INFO}">分析基盤（Q-32 未決）</text>')
+    node("store", 1100, 520, 276, "S3 データレイク（Iceberg）＋ AWS Glue", "", INFO, "out", "5 4", fs=10.5)
+    node("db", 1100, 610, 276, "Amazon Redshift Serverless", "集計済みのデータ", INFO, "out", "5 4", h=68)
+    flow("ana", [(1238, 545), (1238, 573)])
+    g.append(f'<text x="1238" y="676" text-anchor="middle" font-size="10" fill="{T}">組み込み分析の画面は</text>')
+    g.append(f'<text x="1238" y="692" text-anchor="middle" font-size="10" fill="{T}">API ゲートウェイ経由でここを照会する</text>')
+    g.append(f'<text x="1238" y="718" text-anchor="middle" font-size="9.5" fill="{M}">BI ツールを別に持たない前提</text>')
+
+    # ── 流れ ──
+    flow("api", [(190, R[1]), (238, R[1])], 1, (214, R[1]))
+    flow("api", [(190, R[2]), (238, R[2])], 2, (214, R[2]), both=True)
+    flow("api", [(406, R[1]), (448, R[1])], 3, (427, R[1]))
+    flow("api", [(558, R[1]), (570, R[1])])
+    flow("api", [(695, R[1]+25), (695, R[2]-27)])
+    flow("api", [(820, R[2]), (860, R[2])], 4, (840, R[2]), both=True)
+    flow("sql", [(631, R[4]+25), (631, 480)], 5, (631, 436))
+    flow("evt", [(955, 480), (955, R[5]+25)], 6, (955, 460))
+    flow("evt", [(955, R[5]-25), (955, R[4]+25)])
+    flow("evt", [(955, R[4]-33), (955, R[3]+25)])
+    flow("evt", [(860, R[3]), (820, R[3])], 7, (840, R[3]))
+    flow("api", [(759, R[4]+25), (759, R[5]-25)])
+    flow("file", [(190, 606), (238, 606)], 8, (214, 606))
+    flow("file", [(322, 631), (322, 641)])
+    flow("file", [(406, W1), (570, W1)], 9, (492, W1))
+    flow("file", [(662, W1-25), (662, 600)])
+    flow("sql", [(958, W1-25), (958, 600)], both=True)
+    flow("file", [(810, 600), (810, W2-25)])
+    flow("file", [(698, W2), (406, W2)], 10, (556, W2))
+    flow("file", [(238, W2), (190, W2)])
+    flow("api", [(448, R[4]), (190, R[4])], 11, (214, R[4]), both=True)
+    flow("api", [(820, R[1]), (1090, R[1])], 12, (955, R[1]))
+    flow("ana", [(1050, 520), (1098, 520)], 13, (1070, 520))
+
+    # ── 開発・リリース ──
+    g.append(f'<rect x="12" y="770" width="{W-24}" height="44" rx="10" fill="{BG3}" stroke="{BD}" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="28" y="797" font-size="11.5" font-weight="700" fill="{AC2}">開発・リリース</text>')
+    DEV = ["GitHub（原本）", "GitHub Actions（OIDC で AWS に入る）", "Amazon ECR（コンテナイメージ）", "ECS on Fargate へ配置"]
+    DX = [140, 330, 620, 880]
+    DW = [160, 260, 230, 190]
+    for i, (lab, x, w) in enumerate(zip(DEV, DX, DW)):
+        g.append(f'<rect x="{x}" y="779" width="{w}" height="26" rx="8" fill="{BG2}" stroke="{BD}"/>')
+        g.append(f'<text x="{x+w/2}" y="796" text-anchor="middle" font-size="10.5" fill="{T}">{lab}</text>')
+        if i:
+            g.append(f'<path d="M{DX[i-1]+DW[i-1]+4},792 L{x-4},792" stroke="{M}" stroke-width="1.5" '
+                     f'marker-end="url(#msql{U})"/>')
+    g.append(f'<text x="1100" y="796" font-size="10.5" fill="{M}">構成のコード化（IaC）の方式は未決</text>')
+
+    # ── 凡例 ──
+    LG = [("api", "同期 API（HTTPS）"), ("evt", "非同期イベント"), ("file", "ファイル"), ("ana", "分析への抽出"), ("sql", "SQL")]
+    x = 16
+    for k, lab in LG:
+        col, dash, sw = STY[k]
+        da = f' stroke-dasharray="{dash}"' if dash else ""
+        g.append(f'<path d="M{x},848 L{x+34},848" stroke="{col}" stroke-width="{sw}"{da}/>')
+        g.append(f'<text x="{x+42}" y="852" font-size="10.5" fill="{T}">{lab}</text>')
+        x += 54 + len(lab) * 10.5
+    x += 20
+    g.append(f'<text x="{x}" y="852" font-size="10.5" font-weight="700" fill="{M}">右上の点 = 置き場所</text>')
+    x += 132
+    for k, lab in (("pub", "公開サブネット"), ("pri", "プライベートサブネット"), ("iso", "隔離サブネット"), ("out", "VPC の外")):
+        pc = PLACE[k]
+        g.append(f'<circle cx="{x}" cy="848" r="5" fill="{pc if k != "out" else BG2}" stroke="{pc}" stroke-width="1.6"/>')
+        g.append(f'<text x="{x+10}" y="852" font-size="10.5" fill="{T}">{lab}</text>')
+        x += 26 + len(lab) * 10.5
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="GrowthNow のシステム全体構成（AWS サービスレベルの仮案）。'
+            f'左に利用者と外部システム、入口に CloudFront と WAF、Cognito、Transfer Family、S3 の取込・出力バケット。'
+            f'業務アプリは ECS on Fargate で動き、ALB と自作の API ゲートウェイを通る。統合層にハブサービス、仕訳ゲートウェイ、'
+            f'EventBridge と SQS、Outbox リレー。データは Aurora PostgreSQL に 7 つのスキーマで置き、行レベルセキュリティでテナントを分離する。'
+            f'ファイルは取込ワーカーと出力・外部連携ワーカーが扱う。右に証憑用の S3 Object Lock、横断サービス、未決の分析基盤。'
+            f'データの流れを 13 本の番号つきの線で示している。" '
+            f'style="width:100%;height:auto;min-width:min(100%,{int(W*0.82)}px);max-width:{W}px;display:block;margin:4px auto;'
+            f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
 # 差し込み
 # ════════════════════════════════════════════════════════════
 def inject(path: Path, did: str, svg: str) -> bool:
@@ -2179,6 +2409,7 @@ if __name__ == "__main__":
                                      ("a-02", module_maturity()),
                                      ("a-03", product_structure())],
         "architecture/01-business": [("y-05", biz_flow()), ("y-01", revenue_path())],
+        "architecture/03-infrastructure": [("e-01", system_landscape())],
         "system-implementation-design": [
             ("o-01", positioning("system-implementation-design")),
             ("e-04", stack()),
