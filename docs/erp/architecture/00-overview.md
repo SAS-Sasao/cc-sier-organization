@@ -6,7 +6,7 @@
 | ドキュメント種別 | アーキテクチャ（v0.1 素案） |
 | 対象 | GrowthNow の製品構造。何をどこに置き、どこが何の正本になるか |
 | 経緯 | 2026-12-09 まで [PJ 運営ガイド](../pj-operation-guide.md) §1.5 に置いていた内容を移設 |
-| 関連 | [システム構成](02-system.md) / [インフラ構成](03-infrastructure.md) / [未決事項台帳](../open-questions.md) |
+| 関連 | [ビジネスアーキテクチャ](01-business.md) / [システム構成](02-system.md) / [インフラ構成](03-infrastructure.md) / [未決事項台帳](../open-questions.md) |
 
 ---
 
@@ -81,7 +81,7 @@
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 39 / 決定 9</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 40 / 決定 9</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -116,7 +116,7 @@
 | # | 文書 | 答える問い | 状態 |
 |---|---|---|---|
 | 00 | **全体像**（本書） | 何をどこに置くか。いまどこまでできているか | 初版 |
-| 01 | ビジネスアーキテクチャ | この仕組みで業務の何が減り、何が売上になるか | **未作成** |
+| 01 | [ビジネスアーキテクチャ](01-business.md) | この仕組みで業務の何が減り、何が売上になるか | 初版（**削減額は未算出**） |
 | 02 | [システム構成](02-system.md) | 正本・連携・データベース・レイヤーをどう切るか | 初版 |
 | 03 | [インフラ構成](03-infrastructure.md) | どのクラウドに何を置くか | **方針のみ**（構成の詳細は未作成） |
 
@@ -586,6 +586,7 @@
 
 ## 関連
 
+- [ビジネスアーキテクチャ](01-business.md)
 - [システム構成](02-system.md)
 - [インフラ構成](03-infrastructure.md)
 - [PJ 運営ガイド](../pj-operation-guide.md)

@@ -334,7 +334,7 @@ def positioning(current: str) -> str:
 
     # ── 状態 ──
     g.append(docbox(cx[1] - 180, 434, 360, 72, "未決事項台帳",
-                    [("何が決まっていないか — 未決 39 / 決定 9", 11, M, 400)],
+                    [("何が決まっていないか — 未決 40 / 決定 9", 11, M, 400)],
                     current=(current == "open-questions"), accent=WARN, tone=BG3))
     g.append(f'<text x="{cx[1]}" y="{524}" text-anchor="middle" font-size="10.5" fill="{M}">'
              f'台帳に載っていない未決は「決まった」ものとして扱われる</text>')
@@ -1973,6 +1973,184 @@ def product_structure() -> str:
 
 
 # ════════════════════════════════════════════════════════════
+# Y-05 業務の流れと、人手が挟まっている箇所
+#   「何が減るか」を文章で並べると、どの工程の間の話かが消える。
+#   流れの上に番号を打ち、現状（上段）と GrowthNow（下段）を同じ場所に置く。
+# ════════════════════════════════════════════════════════════
+def biz_flow() -> str:
+    U = "Y5"
+    W, H = 1200, 800
+    INFO = "var(--info)"
+    PITCH, SW, SH, X0 = 186, 128, 58, 126        # 列の送り / 工程の幅・高さ / 左端
+    CW, CH = 176, 108                             # カード
+    TYPE = {"dup": ("二重入力", NG), "chk": ("突合・確認", WARN), "agg": ("集計・待ち", AC2),
+            "mst": ("マスタ個別保守", INFO), "unk": ("未確認", M)}
+    LANES = [
+        ("モノとカネ", ("受注から", "月次締めまで"), 56,
+         [("見積・受注", "販売管理", AC2), ("製造指示・在庫引当", "生産管理", AC2),
+          ("出荷", "販売管理", AC2), ("請求・入金消込", "販売管理", AC2),
+          ("仕訳計上", "会計", AC), ("月次締め", "会計", AC)],
+         [(1, "dup", ("受注内容を生産側へ", "打ち直す"), ("受注確定イベントで", "製造指示へ自動連携")),
+          (2, "chk", ("在庫と製造の進みを", "電話・Excel で確認"), ("在庫は共通基盤に 1 つ", "販売からも直接見える")),
+          (3, "dup", ("出荷実績を請求へ転記", "分納は手で按分"), ("出荷明細の ID で", "請求へそのまま連結")),
+          (4, "dup", ("売上・入金を会計へ", "CSV 取込か手入力"), ("仕訳ゲートウェイが", "自動で起票")),
+          (5, "chk", ("販売と会計の数字を", "月末に突き合わせる"), ("仕訳から元伝票まで", "ID で辿れる"))]),
+        ("ヒト", ("入社から", "人件費の計上まで"), 276,
+         [("入社・異動", "人事", OK), ("勤怠", "労務管理", OK),
+          ("給与計算", "給与管理", OK), ("仕訳計上（人件費）", "会計", AC)],
+         [(6, "mst", ("社員・所属を", "システムごとに登録"), ("組織・従業員マスタを", "ハブが全体へ配信")),
+          (7, "unk", ("HCM の中の受け渡し", "連携の実装状況が未確認"), ("確認してから記載", "")),
+          (8, "dup", ("給与結果を部門別に", "集計して会計へ入力"), ("人件費の仕訳を自動起票", "（最初の連携候補）"))]),
+        ("経営", ("締めから", "判断まで"), 496,
+         [("月次締め", "会計", AC), ("経営レポート作成", "経営企画", INFO), ("意思決定", "経営", INFO)],
+         [(9, "agg", ("各システムから抽出し", "Excel で集計"), ("データが 1 箇所に揃い", "組み込み分析で出る")),
+          (10, "agg", ("指標の定義が人で違い", "数字の説明に時間"), ("指標定義を製品が持つ", "（水準は Q-06 で未決）"))]),
+    ]
+    g = [defs(U)]
+    g.append(f'<text x="16" y="24" font-size="15" font-weight="700" fill="{T}">'
+             f'業務の流れと、人手が挟まっている 10 箇所</text>')
+    g.append(f'<text x="16" y="43" font-size="11.5" fill="{M}">'
+             f'番号の箇所は、いま人が繋いでいる。カードの上段が現状、下段が GrowthNow での扱い</text>')
+
+    for name, sub, y0, steps, hands in LANES:
+        g.append(f'<rect x="12" y="{y0}" width="{W-24}" height="210" rx="12" fill="{BG3}" stroke="{BD}"/>')
+        g.append(f'<rect x="12" y="{y0}" width="100" height="210" rx="12" fill="{BG4}" stroke="{BD}"/>')
+        g.append(f'<text x="62" y="{y0+88}" text-anchor="middle" font-size="14" font-weight="700" '
+                 f'fill="{T}">{name}</text>')
+        for i, s in enumerate(sub):
+            g.append(f'<text x="62" y="{y0+108+i*14}" text-anchor="middle" font-size="10" fill="{M}">{s}</text>')
+        sy = y0 + 14
+        for i, (title, mod, col) in enumerate(steps):
+            x = X0 + i * PITCH
+            g.append(f'<rect x="{x}" y="{sy}" width="{SW}" height="{SH}" rx="10" fill="{BG2}" '
+                     f'stroke="{col}" stroke-width="1.8" filter="url(#sh{U})"/>')
+            g.append(f'<text x="{x+SW/2}" y="{sy+26}" text-anchor="middle" font-size="13" '
+                     f'font-weight="700" fill="{T}">{title}</text>')
+            g.append(f'<text x="{x+SW/2}" y="{sy+44}" text-anchor="middle" font-size="10.5" fill="{M}">{mod}</text>')
+            if i:
+                g.append(f'<line x1="{x-PITCH+SW+3}" y1="{sy+SH/2}" x2="{x-4}" y2="{sy+SH/2}" '
+                         f'stroke="{M}" stroke-width="1.6" marker-end="url(#ar{U})"/>')
+        for k, (no, ty, now, then) in enumerate(hands):
+            tname, tcol = TYPE[ty]
+            cx = X0 + k * PITCH + SW + (PITCH - SW) / 2
+            cy = sy + SH / 2
+            cx0, cy0 = cx - CW / 2, sy + SH + 18
+            g.append(f'<line x1="{cx}" y1="{cy+11}" x2="{cx}" y2="{cy0}" stroke="{tcol}" '
+                     f'stroke-width="1.4" stroke-dasharray="3 3"/>')
+            g.append(f'<circle cx="{cx}" cy="{cy}" r="11" fill="{tcol}" stroke="{BG3}" stroke-width="2"/>')
+            g.append(f'<text x="{cx}" y="{cy+4}" text-anchor="middle" font-size="11" font-weight="700" '
+                     f'fill="#fff">{no}</text>')
+            g.append(f'<rect x="{cx0}" y="{cy0}" width="{CW}" height="{CH}" rx="9" fill="{BG2}" '
+                     f'stroke="{tcol}" stroke-width="1.4"/>')
+            g.append(f'<path d="M{cx0+1},{cy0+56} H{cx0+CW-1}" stroke="{BD}" stroke-dasharray="3 3"/>')
+            # 上段: いま
+            g.append(f'<text x="{cx0+10}" y="{cy0+16}" font-size="10.5" font-weight="700" fill="{tcol}">いま</text>')
+            pw = len(tname) * 10 + 14
+            g.append(f'<rect x="{cx0+CW-pw-7}" y="{cy0+5}" width="{pw}" height="16" rx="8" '
+                     f'fill="color-mix(in srgb,{tcol} 16%,transparent)" stroke="{tcol}" stroke-width=".8"/>')
+            g.append(f'<text x="{cx0+CW-pw/2-7}" y="{cy0+17}" text-anchor="middle" font-size="9.5" '
+                     f'font-weight="700" fill="{tcol}">{tname}</text>')
+            for j, ln in enumerate(now):
+                g.append(f'<text x="{cx0+10}" y="{cy0+34+j*15}" font-size="11.5" fill="{T}">{ln}</text>')
+            # 下段: GrowthNow
+            lowc = OK if ty != "unk" else M
+            g.append(f'<text x="{cx0+10}" y="{cy0+72}" font-size="10.5" font-weight="700" fill="{lowc}">GrowthNow</text>')
+            for j, ln in enumerate(then):
+                g.append(f'<text x="{cx0+10}" y="{cy0+88+j*15}" font-size="11.5" fill="{T}">{ln}</text>')
+
+    # ── 削減の型（経営レーンの右の空き）──
+    lx, ly = 668, 496 + 14
+    g.append(f'<rect x="{lx}" y="{ly}" width="504" height="182" rx="10" fill="{BG2}" stroke="{BD}"/>')
+    g.append(f'<text x="{lx+16}" y="{ly+24}" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'人手の型と、当たる箇所</text>')
+    LEG = [("dup", "同じ内容を別のシステムへ打ち直す", "1 / 3 / 4 / 8"),
+           ("chk", "システム間で数字や状況を合わせる", "2 / 5"),
+           ("agg", "集めて揃えるまで見えない", "9 / 10"),
+           ("mst", "同じマスタを複数箇所で持つ", "6"),
+           ("unk", "現状を確認できていない", "7")]
+    for i, (ty, desc, nos) in enumerate(LEG):
+        tname, tcol = TYPE[ty]
+        y = ly + 50 + i * 27
+        g.append(f'<rect x="{lx+16}" y="{y-12}" width="104" height="18" rx="9" '
+                 f'fill="color-mix(in srgb,{tcol} 16%,transparent)" stroke="{tcol}" stroke-width=".9"/>')
+        g.append(f'<text x="{lx+68}" y="{y+1}" text-anchor="middle" font-size="10.5" font-weight="700" '
+                 f'fill="{tcol}">{tname}</text>')
+        g.append(f'<text x="{lx+132}" y="{y+1}" font-size="11.5" fill="{T}">{desc}</text>')
+        g.append(f'<text x="{lx+488}" y="{y+1}" text-anchor="end" font-size="11.5" font-weight="700" '
+                 f'fill="{tcol}">{nos}</text>')
+
+    # ── 提供側で減るもの ──
+    g.append(f'<rect x="12" y="718" width="{W-24}" height="42" rx="10" fill="{BG3}" '
+             f'stroke="{BD}" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="28" y="744" font-size="12" fill="{T}">'
+             f'<tspan font-weight="700">提供側（自社）で減るもの</tspan>'
+             f'　個社カスタムの保守（拡張を本体の外に置く）／顧客ごとの環境運用（共有の 1 環境に寄せる）</text>')
+    g.append(f'<text x="16" y="784" font-size="11" fill="{M}">'
+             f'「いま」は、モジュール間の連携が未実装（D-08）であることからの想定。顧客の実業務は未確認</text>')
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="業務の流れと人手が挟まっている 10 箇所。'
+            f'モノとカネの流れ（受注、製造指示、出荷、請求、仕訳、月次締め）、ヒトの流れ（入社、勤怠、給与、仕訳）、'
+            f'経営の流れ（締め、レポート、意思決定）の 3 本について、工程の間で人が繋いでいる箇所に番号を付け、'
+            f'現状の作業と GrowthNow での扱いを対比している。型は二重入力 4、突合・確認 2、集計・待ち 2、'
+            f'マスタ個別保守 1、未確認 1。" '
+            f'style="width:100%;height:auto;min-width:min(100%,{int(W*0.82)}px);max-width:{W}px;display:block;margin:4px auto;'
+            f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
+# Y-01 目標 120 億への道筋（ライセンス収入のみ）
+#   「6 億 × 20 倍」だと掛け算 1 つで終わり、何割が移れば届くかが見えない。
+#   移行率を刻んで並べ、目標線を引く。
+# ════════════════════════════════════════════════════════════
+def revenue_path() -> str:
+    U = "Y1"
+    W, H = 920, 432
+    BX, K = 352, 2.75                      # 棒の左端 / 1 億あたりの px
+    ROWS = [("現状（ブループリントの記載）", "6 億", 6.0, M, ""),
+            ("現状（18 万 Lic × @400 円 × 12 か月）", "8.64 億", 8.64, M, "記載と 1.44 倍ずれる（Q-15）"),
+            ("@8,000 円で 30% が移行（5.4 万 Lic）", "51.8 億", 51.84, AC2, ""),
+            ("@8,000 円で 50% が移行（9 万 Lic）", "86.4 億", 86.4, AC2, ""),
+            ("@8,000 円で 69% が移行（12.5 万 Lic）", "120 億", 120.0, OK, "ここで目標に届く"),
+            ("@8,000 円で全数が移行（18 万 Lic）", "172.8 億", 172.8, AC2, "")]
+    g = [defs(U)]
+    g.append(f'<text x="20" y="26" font-size="15" font-weight="700" fill="{T}">'
+             f'既存 18 万ライセンスの何割が移れば、年 120 億か</text>')
+    g.append(f'<text x="20" y="45" font-size="10.5" fill="{M}">'
+             f'ライセンス数 × 月額 × 12 か月。ライセンス収入だけを数えている</text>')
+    tx = BX + 120 * K
+    y0, P = 78, 44
+    g.append(f'<line x1="{tx:.0f}" y1="{y0-12}" x2="{tx:.0f}" y2="{y0+len(ROWS)*P-8}" stroke="#ef4444" '
+             f'stroke-width="1.8" stroke-dasharray="5 4"/>')
+    g.append(f'<text x="{tx:.0f}" y="{y0-18}" text-anchor="middle" font-size="11.5" font-weight="700" '
+             f'fill="#ef4444">目標 120 億</text>')
+    for i, (lab, val, v, col, note) in enumerate(ROWS):
+        y = y0 + i * P
+        g.append(f'<text x="20" y="{y+16}" font-size="11.5" fill="{T}" '
+                 f'font-weight="{700 if col == OK else 400}">{lab}</text>')
+        w = max(v * K, 3)
+        g.append(f'<rect x="{BX}" y="{y}" width="{w:.1f}" height="24" rx="5" '
+                 f'fill="color-mix(in srgb,{col} {55 if col != M else 40}%,transparent)" stroke="{col}" stroke-width="1.4"/>')
+        g.append(f'<text x="{BX+w+8:.1f}" y="{y+17}" font-size="12.5" font-weight="700" fill="{T}">{val}</text>')
+        if note:
+            nx = BX + w + 8 + len(val) * 9 + 12
+            g.append(f'<text x="{nx:.1f}" y="{y+17}" font-size="10.5" fill="{col if col == OK else WARN}" '
+                     f'font-weight="700">{note}</text>')
+    by = y0 + len(ROWS) * P + 8
+    g.append(f'<rect x="20" y="{by}" width="{W-40}" height="58" rx="10" fill="{BG3}" '
+             f'stroke="{WARN}" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="36" y="{by+23}" font-size="10.5" fill="{T}">'
+             f'含めていないもの: 新規顧客の獲得 ／ 初期移行費用 ／ 受託追加開発 ／ AX コンサルフィー</text>')
+    g.append(f'<text x="36" y="{by+43}" font-size="10.5" fill="{T}">'
+             f'確認できていないこと: 120 億が年額か 5 年累計か ／ 18 万 Lic が何を数えた数字か（Q-15）</text>')
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="目標 120 億への道筋。現状はブループリント記載で 6 億、'
+            f'18 万ライセンス × 400 円 × 12 か月の計算では 8.64 億。月額 8,000 円で既存 18 万ライセンスの 30% が移行すると 51.8 億、'
+            f'50% で 86.4 億、69%（12.5 万ライセンス）で 120 億、全数で 172.8 億。ライセンス収入のみで、新規獲得や初期移行費用は含まない。" '
+            f'style="width:100%;height:auto;min-width:min(100%,{int(W*0.82)}px);max-width:{W}px;display:block;margin:4px auto;'
+            f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
 # 差し込み
 # ════════════════════════════════════════════════════════════
 def inject(path: Path, did: str, svg: str) -> bool:
@@ -2000,6 +2178,7 @@ if __name__ == "__main__":
                                      ("a-01", architecture()),
                                      ("a-02", module_maturity()),
                                      ("a-03", product_structure())],
+        "architecture/01-business": [("y-05", biz_flow()), ("y-01", revenue_path())],
         "system-implementation-design": [
             ("o-01", positioning("system-implementation-design")),
             ("e-04", stack()),

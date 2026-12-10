@@ -315,7 +315,7 @@ details .table-wrap{box-shadow:none;}
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="color-mix(in srgb,var(--warn) 12%,var(--bg3))" stroke="var(--warn)" stroke-width="3" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--warn)" stroke-width="2" opacity="1"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 39 / 決定 9</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 40 / 決定 9</text>
   <rect x="634.0" y="423" width="60" height="21" rx="10.5" fill="var(--warn)"/>
   <text x="664.0" y="438" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">現在地</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
@@ -385,6 +385,7 @@ details .table-wrap{box-shadow:none;}
 <tr><td>Q-38</td><td>言語を <strong>Python 統一</strong>にするか、Java 併存を認めるか</td><td>採用・育成と担当の分断に関わる。<strong>社内スキル分布が未確認</strong></td><td>笹尾</td><td>12/26</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-39</td><td><strong>会計 / 経費 / 明細発行は ERP 群か HCM 群か、それとも対象外か</strong></td><td>対象範囲が確定しない。仕訳の正本がどこかも決まらない</td><td>笹尾</td><td>12/12</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-40</td><td><strong>MDM にどこまで上げるか</strong>（マスタ ＋ どのトランザクション）</td><td><strong>この製品の設計そのもの</strong>。上げすぎると各アプリが動けず、足りないと統合が成立しない</td><td>企画 + アーキ</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
+<tr><td>Q-41</td><td><strong>@8,000 円の課金単位は何か</strong>（全従業員 / 業務を行う利用者 / モジュール別）</td><td><strong>120 億の計算と、価格が見合うかの判断の両方が変わる</strong>。1 社平均 217 Lic は全従業員を数えているように見えるが、D365 BC の @20,000 円は利用者単価で、比較の前提が揃っていない（<a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §3.3）</td><td>企画</td><td>12/26</td><td><span class="badge b-ng">🔴</span></td></tr>
 </tbody></table></div>
 <blockquote><strong>【算術の不整合 2026-12-09】</strong> ブループリントの 3 つの数字が噛み合いません。  | 計算 | 結果 | |---|---| | 18 万 Lic × @400 円 × 12 か月 | <strong>8.64 億円/年</strong> | | ブループリント記載 | <strong>6 億円</strong> | | 6 億から逆算した単価 | <strong>278 円/月</strong>（@400 ではない） | | 1 社あたり | <strong>217 ライセンス</strong>（中小企業としては多い） |  <strong>120 億の算出根拠「6 億 × 20 倍」は、この 6 億に依存しています。</strong> 6 億が年額でないのか、Lic 数が稼働ベースでないのか、@400 が平均でないのか、 <strong>どれも確認できていません</strong>。</blockquote>
 <h3>1.2 開発標準・仕組み</h3>
@@ -433,7 +434,7 @@ details .table-wrap{box-shadow:none;}
 <h2 id="h3">3. 集計</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>状態</th><th>件数</th></tr></thead><tbody>
-<tr><td><span class="badge b-ng">🔴 未決</span></td><td><strong>39</strong></td></tr>
+<tr><td><span class="badge b-ng">🔴 未決</span></td><td><strong>40</strong></td></tr>
 <tr><td><span class="badge b-warn">🟡 確認中</span></td><td>1</td></tr>
 <tr><td><span class="badge b-ok">✅ 決定</span></td><td>9</td></tr>
 </tbody></table></div>
@@ -442,7 +443,7 @@ details .table-wrap{box-shadow:none;}
 <thead><tr><th>期限</th><th>件数</th><th>内容</th></tr></thead><tbody>
 <tr><td><strong>12/12</strong></td><td><strong>7</strong></td><td>Q-15, Q-16, Q-24, Q-25, Q-27, Q-31, <strong>Q-39</strong></td></tr>
 <tr><td>12/19</td><td>20</td><td>Q-01〜Q-05, Q-07〜Q-10, Q-12, Q-26, Q-28, Q-29, Q-30, Q-33, Q-35, Q-36, Q-37, <strong>Q-40</strong></td></tr>
-<tr><td>12/26</td><td>6</td><td>Q-06, Q-11, Q-13, Q-14, Q-23, <strong>Q-38</strong></td></tr>
+<tr><td>12/26</td><td>7</td><td>Q-06, Q-11, Q-13, Q-14, Q-23, <strong>Q-38</strong>, <strong>Q-41</strong></td></tr>
 <tr><td>1/9</td><td>6</td><td>Q-17, Q-18, Q-20, Q-21, <strong>Q-32, Q-34</strong></td></tr>
 <tr><td>1/16</td><td>1</td><td>Q-22</td></tr>
 </tbody></table></div>
@@ -451,7 +452,7 @@ details .table-wrap{box-shadow:none;}
 <hr>
 <h2 id="h4">4. この台帳で確認していないこと</h2>
 <ol>
-<li><strong>39 件で網羅できているかは分からない</strong>。要件定義を進めると増えるはず</li>
+<li><strong>40 件で網羅できているかは分からない</strong>。要件定義を進めると増えるはず</li>
 <li>期限は<strong>こちらで割り振った案</strong>で、関係者と合意していない</li>
 <li>「決める人」の多くが<strong>笹尾さん</strong>になっている。実際の決裁者は Q-25 が埋まるまで不明</li>
 <li><strong>本台帳と他の文書で前提が食い違っている箇所がある</strong>（2026-12-09 に <code>system-architect</code> が指摘）。</li>
@@ -469,7 +470,7 @@ details .table-wrap{box-shadow:none;}
 <li><a href="requirements-deliverables.html">要件定義で必要な成果物一覧</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-10 15:42</p>
+  <p class="updated">生成: 2026-12-10 15:49</p>
 </div>
 
 <div id="figBar">

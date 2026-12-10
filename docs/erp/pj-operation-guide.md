@@ -89,7 +89,7 @@
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 39 / 決定 9</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 40 / 決定 9</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -327,6 +327,7 @@
 | 知りたいこと | 読む文書 |
 |---|---|
 | 製品構成（ERP / HCM / MDM）、いまどこまでできているか | [アーキテクチャ 00 全体像](architecture/00-overview.md) |
+| 業務のどこが減り、何が売上になるか | [アーキテクチャ 01 ビジネス](architecture/01-business.md) |
 | 正本の所在、連携方式、データベース、レイヤー、既存アプリの組み込み | [アーキテクチャ 02 システム構成](architecture/02-system.md) |
 | クラウド配置、テナント分離、バックアップの制約 | [アーキテクチャ 03 インフラ構成](architecture/03-infrastructure.md) |
 
