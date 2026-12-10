@@ -58,6 +58,7 @@ GrowthNow（自社 ERP + AX 化）の要件定義・概要設計を 2027-01-31 �
 | `open-questions.md` | 未決事項台帳（**全モードで参照する**） |
 | `diagram-inventory.md` | 図の棚卸し（5W2H）|
 | `basics/*.md` | **ERP 入門シリーズ**。学習順にファイル名を `NN-` で始める |
+| `architecture/*.md` | **アーキテクチャシリーズ**（全体像 / ビジネス / システム構成 / インフラ）。**製品の構造はここに書き、`pj-operation-guide.md` には全体図 A-01 だけを置く** |
 
 ---
 

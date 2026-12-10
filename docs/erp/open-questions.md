@@ -31,15 +31,15 @@
   <text x="46" y="306" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">基準</text>
   <text x="46" y="460" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">状態</text>
   <text x="46" y="574" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">成果</text>
-  <path d="M372.0,80 H656.0 A8,8 0 0 1 664.0,88 V131 C580.0,149 448.0,117 364.0,131 V88 A8,8 0 0 1 372.0,80 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M372.0,80 H656.0 A8,8 0 0 1 664.0,88 V136 C580.0,145 448.0,127 364.0,136 V88 A8,8 0 0 1 372.0,80 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M365.0,106 H663.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">GrowthNow ブループリント</text>
-  <text x="514.0" y="122" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">画像 PDF・テキスト層なし / 目視で書き起こし</text>
+  <text x="514.0" y="120" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">画像 PDF・テキスト層なし / 目視で書き起こし</text>
   <line x1="514.0" y1="146" x2="514.0" y2="172" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
-  <path d="M372.0,176 H656.0 A8,8 0 0 1 664.0,184 V227 C580.0,245 448.0,213 364.0,227 V184 A8,8 0 0 1 372.0,176 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M372.0,176 H656.0 A8,8 0 0 1 664.0,184 V232 C580.0,241 448.0,223 364.0,232 V184 A8,8 0 0 1 372.0,176 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M365.0,202 H663.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">プログラム計画</text>
-  <text x="514.0" y="218" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">読解・外部 IF・論点・スケジュール</text>
+  <text x="514.0" y="216" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">読解・外部 IF・論点・スケジュール</text>
   <line x1="514.0" y1="242" x2="514.0" y2="256" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="236.0" y1="256" x2="792.0" y2="256" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="236.0" y1="256" x2="236.0" y2="274" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
@@ -50,19 +50,22 @@
   <text x="236.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PJ 運営ガイド</text>
   <text x="236.0" y="324" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent)">どう進めるか</text>
   <text x="236.0" y="345" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">体制・ゲート・完了判定</text>
-  <path d="M404,278 H624 A8,8 0 0 1 632,286 V379 C565.9,397 462.1,365 396,379 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,304 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
-  <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">インプリメント設計</text>
-  <text x="514.0" y="324" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent)">どう作るか</text>
-  <text x="514.0" y="345" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">仕組み 28 項目・標準化</text>
-  <path d="M682,278 H902 A8,8 0 0 1 910,286 V319 C843.9,337 740.1,305 674,319 V286 A8,8 0 0 1 682,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">アーキテクチャ</text>
+  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">製品の構造 — 正本・連携・配置</text>
+  <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
+  <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">インプリメント設計</text>
+  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">開発の仕組み 28 項目・標準化</text>
+  <path d="M682,278 H902 A8,8 0 0 1 910,286 V324 C843.9,333 740.1,315 674,324 V286 A8,8 0 0 1 682,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,304 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">成果物一覧</text>
-  <text x="792.0" y="320" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">文書 34 件 / 1 月必須 20</text>
-  <path d="M682,338 H902 A8,8 0 0 1 910,346 V379 C843.9,397 740.1,365 674,379 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <text x="792.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">文書 34 件 / 1 月必須 20</text>
+  <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">図の棚卸し</text>
-  <text x="792.0" y="380" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 31 件 / 1 月必須 22</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 31 件 / 1 月必須 22</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -71,7 +74,7 @@
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="color-mix(in srgb,var(--warn) 12%,var(--bg3))" stroke="var(--warn)" stroke-width="3" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--warn)" stroke-width="2" opacity="1"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 39 / 決定 9</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 40 / 決定 9</text>
   <rect x="634.0" y="423" width="60" height="21" rx="10.5" fill="var(--warn)"/>
   <text x="664.0" y="438" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">現在地</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
@@ -103,7 +106,7 @@
 
 <!-- /diagram:o-01 -->
 
-本書は「状態」段にあたります。3 本の基準文書すべてから参照され、**ここに載っていない未決は「決まった」ものとして扱われます**。
+本書は「状態」段にあたります。基準文書すべてから参照され、**ここに載っていない未決は「決まった」ものとして扱われます**。
 
 ---
 
@@ -148,6 +151,7 @@
 | Q-38 | 言語を **Python 統一**にするか、Java 併存を認めるか | 採用・育成と担当の分断に関わる。**社内スキル分布が未確認** | 笹尾 | 12/26 | 🔴 |
 | Q-39 | **会計 / 経費 / 明細発行は ERP 群か HCM 群か、それとも対象外か** | 対象範囲が確定しない。仕訳の正本がどこかも決まらない | 笹尾 | 12/12 | 🔴 |
 | Q-40 | **MDM にどこまで上げるか**（マスタ ＋ どのトランザクション） | **この製品の設計そのもの**。上げすぎると各アプリが動けず、足りないと統合が成立しない | 企画 + アーキ | 12/19 | 🔴 |
+| Q-41 | **@8,000 円の課金単位は何か**（全従業員 / 業務を行う利用者 / モジュール別） | **120 億の計算と、価格が見合うかの判断の両方が変わる**。1 社平均 217 Lic は全従業員を数えているように見えるが、D365 BC の @20,000 円は利用者単価で、比較の前提が揃っていない（[ビジネスアーキテクチャ](architecture/01-business.md) §3.3） | 企画 | 12/26 | 🔴 |
 
 > **【算術の不整合 2026-12-09】** ブループリントの 3 つの数字が噛み合いません。
 >
@@ -215,7 +219,7 @@
 
 | 状態 | 件数 |
 |---|---|
-| 🔴 未決 | **39** |
+| 🔴 未決 | **40** |
 | 🟡 確認中 | 1 |
 | ✅ 決定 | 9 |
 
@@ -224,12 +228,12 @@
 | 期限 | 件数 | 内容 |
 |---|---|---|
 | **12/12** | **7** | Q-15, Q-16, Q-24, Q-25, Q-27, Q-31, **Q-39** |
-| 12/19 | 20 | Q-01〜Q-05, Q-07〜Q-10, Q-12, Q-26, Q-28, Q-29, Q-30, Q-33, Q-35, Q-36, Q-37, **Q-40** |
-| 12/26 | 6 | Q-06, Q-11, Q-13, Q-14, Q-23, **Q-38** |
+| 12/19 | 19 | Q-01〜Q-05, Q-07〜Q-10, Q-12, Q-19, Q-26, Q-28, Q-30, Q-33, Q-35, Q-36, Q-37, **Q-40** |
+| 12/26 | 7 | Q-06, Q-11, Q-13, Q-14, Q-23, **Q-38**, **Q-41** |
 | 1/9 | 6 | Q-17, Q-18, Q-20, Q-21, **Q-32, Q-34** |
 | 1/16 | 1 | Q-22 |
 
-> **12/12 の 5 件は、どれも「聞けば分かる」類です。** とくに **Q-25（体制）が埋まらないと、他の 23 件の「決める人」が埋まりません**。ここが最初の詰まりどころになります。
+> **12/12 の 7 件は、どれも「聞けば分かる」類です。** とくに **Q-25（体制）が埋まらないと、他の 23 件の「決める人」が埋まりません**。ここが最初の詰まりどころになります。
 
 > **Q-24（社内に既存標準があるか）も先に潰すべきです。** あれば [PJ 運営ガイド](pj-operation-guide.md) と [システムインプリメント設計](system-implementation-design.md) は作り直しになります。
 
@@ -237,11 +241,11 @@
 
 ## 4. この台帳で確認していないこと
 
-1. **39 件で網羅できているかは分からない**。要件定義を進めると増えるはず
+1. **40 件で網羅できているかは分からない**。要件定義を進めると増えるはず
 2. 期限は**こちらで割り振った案**で、関係者と合意していない
 3. 「決める人」の多くが**笹尾さん**になっている。実際の決裁者は Q-25 が埋まるまで不明
 5. **本台帳と他の文書で前提が食い違っている箇所がある**（2026-12-09 に `system-architect` が指摘）。
-   [PJ 運営ガイド §1.5](pj-operation-guide.md) は「マスタはデータハブ方式」「販売管理は Python / PostgreSQL」を
+   [アーキテクチャ 全体像 §1](architecture/00-overview.md) は「マスタはデータハブ方式」「販売管理は Python / PostgreSQL」を
    **確定として**描いているが、本台帳では **Q-02 と Q-29 が未決**のまま。
    オーナー発言を根拠にしているが、**どちらかに揃える必要がある**
 6. **Q-29 / Q-30 / Q-31 は 2026-12-08 に追加したもの**で、既存アプリの存在が判明したことによる。同様に**まだ出ていない前提**が他にもある可能性がある

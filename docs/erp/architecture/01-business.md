@@ -1,0 +1,518 @@
+# 01 — ビジネスアーキテクチャ（業務の流れと、減るもの・増えるもの）
+
+| 項目 | 内容 |
+|---|---|
+| 作成日 | 2026-12-10 |
+| ドキュメント種別 | アーキテクチャ（v0.1 素案） |
+| 対象 | GrowthNow にすることで、業務のどこが減り、何が売上になるか |
+| 答える問い | **Q-14**「@8,000 円（現状比 20 倍）を正当化する価値は何か」 |
+| 数字の出どころ | [プログラム計画](../../../.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md) §1.1（ブループリントの目視書き起こし） |
+| 関連 | [全体像](00-overview.md) / [システム構成](02-system.md) / [世の中の ERP と差別化](../basics/06-erp-landscape.md) / [未決事項台帳](../open-questions.md) |
+
+---
+
+## 0. 先に結論
+
+| 問い | いま言えること | 言えないこと |
+|---|---|---|
+| **どこが減るか** | 工程の間の受け渡しを **10 箇所**洗い出した。9 箇所は人手を**想定**、1 箇所は現状が未確認。業務側の未決に依存せず消せるのは 2 箇所 | **顧客の実業務は 1 社も見ていない。何時間減るかは 1 件も測っていない** |
+| **何が売上になるか** | 全ライセンス一律 @8,000 円なら、既存 18 万ライセンスの **69%（12.5 万）が移れば年 120 億** | 何割が移るか。120 億が年額か累計か |
+| **@8,000 円は見合うか** | 自社のライセンス料だけで見ると、1 社あたり**年 約 1,979 万円**増える（**置き換わる他製品の費用は引いていない**） | 課金の単位（全従業員か、業務を行う人か）が未決 |
+
+**金額に直せたのは売上側の掛け算だけです。** 削減側は「どこで」までを特定し、「いくら」は入力待ちです（§3）。
+
+---
+
+## 1. 業務の流れと、人手が挟まっていると想定した箇所
+
+**3 本の流れを追い、工程の間で人が繋いでいると想定した箇所に番号を打ちました。**
+
+<!-- diagram:y-05 -->
+
+<svg viewBox="0 0 1200 800" role="img" aria-label="業務の流れと、工程の間の受け渡し 10 箇所。現状の人手は想定で、1 箇所は未確認。モノとカネの流れ（受注、製造指示、出荷、請求、仕訳、月次締め）、ヒトの流れ（入社、勤怠、給与、仕訳）、経営の流れ（締め、レポート、意思決定）の 3 本について、工程の間で人が繋いでいると想定した箇所に番号を付け、現状の作業と GrowthNow での扱いを対比している。型は二重入力 4、突合・確認 2、集計・待ち 2、マスタ個別保守 1、未確認 1。" style="width:100%;height:auto;min-width:min(100%,983px);max-width:1200px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arY5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <marker id="arAY5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
+  <marker id="arWY5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <marker id="arNY5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
+  <filter id="shY5" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
+  <filter id="shlY5" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
+  <linearGradient id="gAY5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
+  </defs>
+  <text x="16" y="24" font-size="15" font-weight="700" fill="var(--text)">業務の流れと、工程の間の受け渡し 10 箇所（人手は想定・1 箇所は未確認）</text>
+  <text x="16" y="43" font-size="11.5" fill="var(--muted)">番号の箇所は、いま人が繋いでいると想定した箇所。カードの上段が現状（想定）、下段が GrowthNow での扱い</text>
+  <rect x="12" y="56" width="1176" height="210" rx="12" fill="var(--bg3)" stroke="var(--border2)"/>
+  <rect x="12" y="56" width="100" height="210" rx="12" fill="var(--bg4)" stroke="var(--border2)"/>
+  <text x="62" y="144" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">モノとカネ</text>
+  <text x="62" y="164" text-anchor="middle" font-size="10" fill="var(--muted)">受注から</text>
+  <text x="62" y="178" text-anchor="middle" font-size="10" fill="var(--muted)">月次締めまで</text>
+  <rect x="126" y="70" width="128" height="58" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8" filter="url(#shY5)"/>
+  <text x="190.0" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">見積・受注</text>
+  <text x="190.0" y="114" text-anchor="middle" font-size="10.5" fill="var(--muted)">販売管理</text>
+  <rect x="312" y="70" width="128" height="58" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8" filter="url(#shY5)"/>
+  <text x="376.0" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">製造指示・在庫引当</text>
+  <text x="376.0" y="114" text-anchor="middle" font-size="10.5" fill="var(--muted)">生産管理</text>
+  <line x1="257" y1="99.0" x2="308" y2="99.0" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arY5)"/>
+  <rect x="498" y="70" width="128" height="58" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8" filter="url(#shY5)"/>
+  <text x="562.0" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">出荷</text>
+  <text x="562.0" y="114" text-anchor="middle" font-size="10.5" fill="var(--muted)">販売管理</text>
+  <line x1="443" y1="99.0" x2="494" y2="99.0" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arY5)"/>
+  <rect x="684" y="70" width="128" height="58" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8" filter="url(#shY5)"/>
+  <text x="748.0" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">請求・入金消込</text>
+  <text x="748.0" y="114" text-anchor="middle" font-size="10.5" fill="var(--muted)">販売管理</text>
+  <line x1="629" y1="99.0" x2="680" y2="99.0" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arY5)"/>
+  <rect x="870" y="70" width="128" height="58" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shY5)"/>
+  <text x="934.0" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">仕訳計上</text>
+  <text x="934.0" y="114" text-anchor="middle" font-size="10.5" fill="var(--muted)">会計</text>
+  <line x1="815" y1="99.0" x2="866" y2="99.0" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arY5)"/>
+  <rect x="1056" y="70" width="128" height="58" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shY5)"/>
+  <text x="1120.0" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">月次締め</text>
+  <text x="1120.0" y="114" text-anchor="middle" font-size="10.5" fill="var(--muted)">会計</text>
+  <line x1="1001" y1="99.0" x2="1052" y2="99.0" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arY5)"/>
+  <line x1="283.0" y1="110.0" x2="283.0" y2="146" stroke="var(--ng)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <circle cx="283.0" cy="99.0" r="11" fill="var(--ng)" stroke="var(--bg3)" stroke-width="2"/>
+  <text x="283.0" y="103.0" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text>
+  <rect x="195.0" y="146" width="176" height="108" rx="9" fill="var(--bg2)" stroke="var(--ng)" stroke-width="1.4"/>
+  <path d="M196.0,202 H370.0" stroke="var(--border2)" stroke-dasharray="3 3"/>
+  <text x="205.0" y="162" font-size="10.5" font-weight="700" fill="var(--ng)">いま</text>
+  <rect x="310.0" y="151" width="54" height="16" rx="8" fill="color-mix(in srgb,var(--ng) 16%,transparent)" stroke="var(--ng)" stroke-width=".8"/>
+  <text x="337.0" y="163" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ng)">二重入力</text>
+  <text x="205.0" y="180" font-size="11.5" fill="var(--text)">受注内容を生産側へ</text>
+  <text x="205.0" y="195" font-size="11.5" fill="var(--text)">打ち直す</text>
+  <text x="205.0" y="218" font-size="10.5" font-weight="700" fill="var(--ok)">GrowthNow</text>
+  <text x="205.0" y="234" font-size="11.5" fill="var(--text)">受注確定イベントで</text>
+  <text x="205.0" y="249" font-size="11.5" fill="var(--text)">製造指示へ自動連携</text>
+  <line x1="469.0" y1="110.0" x2="469.0" y2="146" stroke="var(--warn)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <circle cx="469.0" cy="99.0" r="11" fill="var(--warn)" stroke="var(--bg3)" stroke-width="2"/>
+  <text x="469.0" y="103.0" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text>
+  <rect x="381.0" y="146" width="176" height="108" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <path d="M382.0,202 H556.0" stroke="var(--border2)" stroke-dasharray="3 3"/>
+  <text x="391.0" y="162" font-size="10.5" font-weight="700" fill="var(--warn)">いま</text>
+  <rect x="486.0" y="151" width="64" height="16" rx="8" fill="color-mix(in srgb,var(--warn) 16%,transparent)" stroke="var(--warn)" stroke-width=".8"/>
+  <text x="518.0" y="163" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn)">突合・確認</text>
+  <text x="391.0" y="180" font-size="11.5" fill="var(--text)">在庫と製造の進みを</text>
+  <text x="391.0" y="195" font-size="11.5" fill="var(--text)">電話・Excel で確認</text>
+  <text x="391.0" y="218" font-size="10.5" font-weight="700" fill="var(--ok)">GrowthNow</text>
+  <text x="391.0" y="234" font-size="11.5" fill="var(--text)">在庫は共通基盤に 1 つ</text>
+  <text x="391.0" y="249" font-size="11.5" fill="var(--text)">販売からも直接見える</text>
+  <line x1="655.0" y1="110.0" x2="655.0" y2="146" stroke="var(--ng)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <circle cx="655.0" cy="99.0" r="11" fill="var(--ng)" stroke="var(--bg3)" stroke-width="2"/>
+  <text x="655.0" y="103.0" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text>
+  <rect x="567.0" y="146" width="176" height="108" rx="9" fill="var(--bg2)" stroke="var(--ng)" stroke-width="1.4"/>
+  <path d="M568.0,202 H742.0" stroke="var(--border2)" stroke-dasharray="3 3"/>
+  <text x="577.0" y="162" font-size="10.5" font-weight="700" fill="var(--ng)">いま</text>
+  <rect x="682.0" y="151" width="54" height="16" rx="8" fill="color-mix(in srgb,var(--ng) 16%,transparent)" stroke="var(--ng)" stroke-width=".8"/>
+  <text x="709.0" y="163" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ng)">二重入力</text>
+  <text x="577.0" y="180" font-size="11.5" fill="var(--text)">出荷実績を請求へ転記</text>
+  <text x="577.0" y="195" font-size="11.5" fill="var(--text)">分納は手で按分</text>
+  <text x="577.0" y="218" font-size="10.5" font-weight="700" fill="var(--ok)">GrowthNow</text>
+  <text x="577.0" y="234" font-size="11.5" fill="var(--text)">出荷明細の ID で</text>
+  <text x="577.0" y="249" font-size="11.5" fill="var(--text)">請求へそのまま連結</text>
+  <line x1="841.0" y1="110.0" x2="841.0" y2="146" stroke="var(--ng)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <circle cx="841.0" cy="99.0" r="11" fill="var(--ng)" stroke="var(--bg3)" stroke-width="2"/>
+  <text x="841.0" y="103.0" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text>
+  <rect x="753.0" y="146" width="176" height="108" rx="9" fill="var(--bg2)" stroke="var(--ng)" stroke-width="1.4"/>
+  <path d="M754.0,202 H928.0" stroke="var(--border2)" stroke-dasharray="3 3"/>
+  <text x="763.0" y="162" font-size="10.5" font-weight="700" fill="var(--ng)">いま</text>
+  <rect x="868.0" y="151" width="54" height="16" rx="8" fill="color-mix(in srgb,var(--ng) 16%,transparent)" stroke="var(--ng)" stroke-width=".8"/>
+  <text x="895.0" y="163" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ng)">二重入力</text>
+  <text x="763.0" y="180" font-size="11.5" fill="var(--text)">売上・入金を会計へ</text>
+  <text x="763.0" y="195" font-size="11.5" fill="var(--text)">CSV 取込か手入力</text>
+  <text x="763.0" y="218" font-size="10.5" font-weight="700" fill="var(--ok)">GrowthNow</text>
+  <text x="763.0" y="234" font-size="11.5" fill="var(--text)">仕訳ゲートウェイが</text>
+  <text x="763.0" y="249" font-size="11.5" fill="var(--text)">自動で起票</text>
+  <line x1="1027.0" y1="110.0" x2="1027.0" y2="146" stroke="var(--warn)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <circle cx="1027.0" cy="99.0" r="11" fill="var(--warn)" stroke="var(--bg3)" stroke-width="2"/>
+  <text x="1027.0" y="103.0" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5</text>
+  <rect x="939.0" y="146" width="176" height="108" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <path d="M940.0,202 H1114.0" stroke="var(--border2)" stroke-dasharray="3 3"/>
+  <text x="949.0" y="162" font-size="10.5" font-weight="700" fill="var(--warn)">いま</text>
+  <rect x="1044.0" y="151" width="64" height="16" rx="8" fill="color-mix(in srgb,var(--warn) 16%,transparent)" stroke="var(--warn)" stroke-width=".8"/>
+  <text x="1076.0" y="163" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn)">突合・確認</text>
+  <text x="949.0" y="180" font-size="11.5" fill="var(--text)">販売と会計の数字を</text>
+  <text x="949.0" y="195" font-size="11.5" fill="var(--text)">月末に突き合わせる</text>
+  <text x="949.0" y="218" font-size="10.5" font-weight="700" fill="var(--ok)">GrowthNow</text>
+  <text x="949.0" y="234" font-size="11.5" fill="var(--text)">仕訳から元伝票まで</text>
+  <text x="949.0" y="249" font-size="11.5" fill="var(--text)">ID で辿れる</text>
+  <rect x="12" y="276" width="1176" height="210" rx="12" fill="var(--bg3)" stroke="var(--border2)"/>
+  <rect x="12" y="276" width="100" height="210" rx="12" fill="var(--bg4)" stroke="var(--border2)"/>
+  <text x="62" y="364" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">ヒト</text>
+  <text x="62" y="384" text-anchor="middle" font-size="10" fill="var(--muted)">入社から</text>
+  <text x="62" y="398" text-anchor="middle" font-size="10" fill="var(--muted)">人件費の計上まで</text>
+  <rect x="126" y="290" width="128" height="58" rx="10" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.8" filter="url(#shY5)"/>
+  <text x="190.0" y="316" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">入社・異動</text>
+  <text x="190.0" y="334" text-anchor="middle" font-size="10.5" fill="var(--muted)">人事</text>
+  <rect x="312" y="290" width="128" height="58" rx="10" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.8" filter="url(#shY5)"/>
+  <text x="376.0" y="316" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">勤怠</text>
+  <text x="376.0" y="334" text-anchor="middle" font-size="10.5" fill="var(--muted)">労務管理</text>
+  <line x1="257" y1="319.0" x2="308" y2="319.0" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arY5)"/>
+  <rect x="498" y="290" width="128" height="58" rx="10" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.8" filter="url(#shY5)"/>
+  <text x="562.0" y="316" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">給与計算</text>
+  <text x="562.0" y="334" text-anchor="middle" font-size="10.5" fill="var(--muted)">給与管理</text>
+  <line x1="443" y1="319.0" x2="494" y2="319.0" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arY5)"/>
+  <rect x="684" y="290" width="128" height="58" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shY5)"/>
+  <text x="748.0" y="316" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">仕訳計上（人件費）</text>
+  <text x="748.0" y="334" text-anchor="middle" font-size="10.5" fill="var(--muted)">会計</text>
+  <line x1="629" y1="319.0" x2="680" y2="319.0" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arY5)"/>
+  <line x1="283.0" y1="330.0" x2="283.0" y2="366" stroke="var(--info)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <circle cx="283.0" cy="319.0" r="11" fill="var(--info)" stroke="var(--bg3)" stroke-width="2"/>
+  <text x="283.0" y="323.0" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">6</text>
+  <rect x="195.0" y="366" width="176" height="108" rx="9" fill="var(--bg2)" stroke="var(--info)" stroke-width="1.4"/>
+  <path d="M196.0,422 H370.0" stroke="var(--border2)" stroke-dasharray="3 3"/>
+  <text x="205.0" y="382" font-size="10.5" font-weight="700" fill="var(--info)">いま</text>
+  <rect x="280.0" y="371" width="84" height="16" rx="8" fill="color-mix(in srgb,var(--info) 16%,transparent)" stroke="var(--info)" stroke-width=".8"/>
+  <text x="322.0" y="383" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--info)">マスタ個別保守</text>
+  <text x="205.0" y="400" font-size="11.5" fill="var(--text)">社員・所属を</text>
+  <text x="205.0" y="415" font-size="11.5" fill="var(--text)">システムごとに登録</text>
+  <text x="205.0" y="438" font-size="10.5" font-weight="700" fill="var(--ok)">GrowthNow</text>
+  <text x="205.0" y="454" font-size="11.5" fill="var(--text)">組織・従業員マスタを</text>
+  <text x="205.0" y="469" font-size="11.5" fill="var(--text)">ハブが全体へ配信</text>
+  <line x1="469.0" y1="330.0" x2="469.0" y2="366" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <circle cx="469.0" cy="319.0" r="11" fill="var(--muted)" stroke="var(--bg3)" stroke-width="2"/>
+  <text x="469.0" y="323.0" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">7</text>
+  <rect x="381.0" y="366" width="176" height="108" rx="9" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.4"/>
+  <path d="M382.0,422 H556.0" stroke="var(--border2)" stroke-dasharray="3 3"/>
+  <text x="391.0" y="382" font-size="10.5" font-weight="700" fill="var(--muted)">いま</text>
+  <rect x="506.0" y="371" width="44" height="16" rx="8" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width=".8"/>
+  <text x="528.0" y="383" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--muted)">未確認</text>
+  <text x="391.0" y="400" font-size="11.5" fill="var(--text)">HCM の中の受け渡し</text>
+  <text x="391.0" y="415" font-size="11.5" fill="var(--text)">連携の実装状況が未確認</text>
+  <text x="391.0" y="438" font-size="10.5" font-weight="700" fill="var(--muted)">GrowthNow</text>
+  <text x="391.0" y="454" font-size="11.5" fill="var(--text)">確認してから記載</text>
+  <text x="391.0" y="469" font-size="11.5" fill="var(--text)"></text>
+  <line x1="655.0" y1="330.0" x2="655.0" y2="366" stroke="var(--ng)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <circle cx="655.0" cy="319.0" r="11" fill="var(--ng)" stroke="var(--bg3)" stroke-width="2"/>
+  <text x="655.0" y="323.0" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">8</text>
+  <rect x="567.0" y="366" width="176" height="108" rx="9" fill="var(--bg2)" stroke="var(--ng)" stroke-width="1.4"/>
+  <path d="M568.0,422 H742.0" stroke="var(--border2)" stroke-dasharray="3 3"/>
+  <text x="577.0" y="382" font-size="10.5" font-weight="700" fill="var(--ng)">いま</text>
+  <rect x="682.0" y="371" width="54" height="16" rx="8" fill="color-mix(in srgb,var(--ng) 16%,transparent)" stroke="var(--ng)" stroke-width=".8"/>
+  <text x="709.0" y="383" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ng)">二重入力</text>
+  <text x="577.0" y="400" font-size="11.5" fill="var(--text)">給与結果を部門別に</text>
+  <text x="577.0" y="415" font-size="11.5" fill="var(--text)">集計して会計へ入力</text>
+  <text x="577.0" y="438" font-size="10.5" font-weight="700" fill="var(--ok)">GrowthNow</text>
+  <text x="577.0" y="454" font-size="11.5" fill="var(--text)">人件費の仕訳を自動起票</text>
+  <text x="577.0" y="469" font-size="11.5" fill="var(--text)">（最初の連携候補）</text>
+  <rect x="12" y="496" width="1176" height="210" rx="12" fill="var(--bg3)" stroke="var(--border2)"/>
+  <rect x="12" y="496" width="100" height="210" rx="12" fill="var(--bg4)" stroke="var(--border2)"/>
+  <text x="62" y="584" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">経営</text>
+  <text x="62" y="604" text-anchor="middle" font-size="10" fill="var(--muted)">締めから</text>
+  <text x="62" y="618" text-anchor="middle" font-size="10" fill="var(--muted)">判断まで</text>
+  <rect x="126" y="510" width="128" height="58" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shY5)"/>
+  <text x="190.0" y="536" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">月次締め</text>
+  <text x="190.0" y="554" text-anchor="middle" font-size="10.5" fill="var(--muted)">会計</text>
+  <rect x="312" y="510" width="128" height="58" rx="10" fill="var(--bg2)" stroke="var(--info)" stroke-width="1.8" filter="url(#shY5)"/>
+  <text x="376.0" y="536" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">経営レポート作成</text>
+  <text x="376.0" y="554" text-anchor="middle" font-size="10.5" fill="var(--muted)">経営企画</text>
+  <line x1="257" y1="539.0" x2="308" y2="539.0" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arY5)"/>
+  <rect x="498" y="510" width="128" height="58" rx="10" fill="var(--bg2)" stroke="var(--info)" stroke-width="1.8" filter="url(#shY5)"/>
+  <text x="562.0" y="536" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">意思決定</text>
+  <text x="562.0" y="554" text-anchor="middle" font-size="10.5" fill="var(--muted)">経営</text>
+  <line x1="443" y1="539.0" x2="494" y2="539.0" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arY5)"/>
+  <line x1="283.0" y1="550.0" x2="283.0" y2="586" stroke="var(--accent2)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <circle cx="283.0" cy="539.0" r="11" fill="var(--accent2)" stroke="var(--bg3)" stroke-width="2"/>
+  <text x="283.0" y="543.0" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">9</text>
+  <rect x="195.0" y="586" width="176" height="108" rx="9" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.4"/>
+  <path d="M196.0,642 H370.0" stroke="var(--border2)" stroke-dasharray="3 3"/>
+  <text x="205.0" y="602" font-size="10.5" font-weight="700" fill="var(--accent2)">いま</text>
+  <rect x="300.0" y="591" width="64" height="16" rx="8" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width=".8"/>
+  <text x="332.0" y="603" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent2)">集計・待ち</text>
+  <text x="205.0" y="620" font-size="11.5" fill="var(--text)">各システムから抽出し</text>
+  <text x="205.0" y="635" font-size="11.5" fill="var(--text)">Excel で集計</text>
+  <text x="205.0" y="658" font-size="10.5" font-weight="700" fill="var(--ok)">GrowthNow</text>
+  <text x="205.0" y="674" font-size="11.5" fill="var(--text)">データが 1 箇所に揃い</text>
+  <text x="205.0" y="689" font-size="11.5" fill="var(--text)">組み込み分析で出る</text>
+  <line x1="469.0" y1="550.0" x2="469.0" y2="586" stroke="var(--accent2)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <circle cx="469.0" cy="539.0" r="11" fill="var(--accent2)" stroke="var(--bg3)" stroke-width="2"/>
+  <text x="469.0" y="543.0" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">10</text>
+  <rect x="381.0" y="586" width="176" height="108" rx="9" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.4"/>
+  <path d="M382.0,642 H556.0" stroke="var(--border2)" stroke-dasharray="3 3"/>
+  <text x="391.0" y="602" font-size="10.5" font-weight="700" fill="var(--accent2)">いま</text>
+  <rect x="486.0" y="591" width="64" height="16" rx="8" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width=".8"/>
+  <text x="518.0" y="603" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent2)">集計・待ち</text>
+  <text x="391.0" y="620" font-size="11.5" fill="var(--text)">指標の定義が人で違い</text>
+  <text x="391.0" y="635" font-size="11.5" fill="var(--text)">数字の説明に時間</text>
+  <text x="391.0" y="658" font-size="10.5" font-weight="700" fill="var(--ok)">GrowthNow</text>
+  <text x="391.0" y="674" font-size="11.5" fill="var(--text)">指標定義を製品が持つ</text>
+  <text x="391.0" y="689" font-size="11.5" fill="var(--text)">（水準は Q-06 で未決）</text>
+  <rect x="668" y="510" width="504" height="182" rx="10" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="684" y="534" font-size="12.5" font-weight="700" fill="var(--accent2)">人手の型と、当たる箇所</text>
+  <rect x="684" y="548" width="104" height="18" rx="9" fill="color-mix(in srgb,var(--ng) 16%,transparent)" stroke="var(--ng)" stroke-width=".9"/>
+  <text x="736" y="561" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ng)">二重入力</text>
+  <text x="800" y="561" font-size="11.5" fill="var(--text)">同じ内容を別のシステムへ打ち直す</text>
+  <text x="1156" y="561" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--ng)">1 / 3 / 4 / 8</text>
+  <rect x="684" y="575" width="104" height="18" rx="9" fill="color-mix(in srgb,var(--warn) 16%,transparent)" stroke="var(--warn)" stroke-width=".9"/>
+  <text x="736" y="588" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warn)">突合・確認</text>
+  <text x="800" y="588" font-size="11.5" fill="var(--text)">システム間で数字や状況を合わせる</text>
+  <text x="1156" y="588" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--warn)">2 / 5</text>
+  <rect x="684" y="602" width="104" height="18" rx="9" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width=".9"/>
+  <text x="736" y="615" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent2)">集計・待ち</text>
+  <text x="800" y="615" font-size="11.5" fill="var(--text)">集めて揃えるまで見えない</text>
+  <text x="1156" y="615" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--accent2)">9 / 10</text>
+  <rect x="684" y="629" width="104" height="18" rx="9" fill="color-mix(in srgb,var(--info) 16%,transparent)" stroke="var(--info)" stroke-width=".9"/>
+  <text x="736" y="642" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--info)">マスタ個別保守</text>
+  <text x="800" y="642" font-size="11.5" fill="var(--text)">同じマスタを複数箇所で持つ</text>
+  <text x="1156" y="642" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--info)">6</text>
+  <rect x="684" y="656" width="104" height="18" rx="9" fill="color-mix(in srgb,var(--muted) 16%,transparent)" stroke="var(--muted)" stroke-width=".9"/>
+  <text x="736" y="669" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">未確認</text>
+  <text x="800" y="669" font-size="11.5" fill="var(--text)">現状を確認できていない</text>
+  <text x="1156" y="669" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--muted)">7</text>
+  <rect x="12" y="718" width="1176" height="42" rx="10" fill="var(--bg3)" stroke="var(--border2)" stroke-dasharray="6 5"/>
+  <text x="28" y="744" font-size="12" fill="var(--text)"><tspan font-weight="700">提供側（自社）で減るもの</tspan>　個社カスタムの保守（拡張を本体の外に置けた場合。Q-01 未決。いまの保守量は未確認）</text>
+  <text x="16" y="784" font-size="11" fill="var(--muted)">「いま」は、モジュール間の連携が未実装（D-08）であることからの想定。顧客の実業務は未確認</text>
+</svg>
+
+<!-- /diagram:y-05 -->
+
+> **「いま」の欄は想定です。** [モジュール間の連携はどれも未実装](00-overview.md)（D-08）なので、
+> モジュールをまたぐ受け渡しは人が行っているはず、という推論で書いています。
+> **顧客が実際にどう運用しているかは確認していません。** 顧客がいま販売・生産・会計を**何で**運用しているかも
+> 分かっていません（Q-15）。他社の統合 ERP を使っている顧客なら、この二重入力は元から無い可能性があります。
+
+### 1.1 10 箇所の内訳
+
+| # | どこからどこへ | 型 | GrowthNow での扱い | 支える構造 |
+|---|---|---|---|---|
+| 1 | 受注 → 製造指示 | 二重入力 | 受注確定イベントで自動連携 | 非同期イベント（[システム構成](02-system.md) §2） |
+| 2 | 製造・在庫 → 出荷 | 突合・確認 | 在庫を共通基盤に 1 つ持つ | MDM にトランザクションも置く（[全体像](00-overview.md) §3 / Q-40） |
+| 3 | 出荷 → 請求 | 二重入力 | 出荷明細の ID で請求へ連結 | 伝票は明細どうしを結ぶ（[システム構成](02-system.md) §2） |
+| 4 | 請求・入金 → 仕訳 | 二重入力 | 仕訳ゲートウェイが自動起票 | 仕訳は 1 経路のみ（[システム構成](02-system.md) §2.1 規則 1）。会計の有無は Q-39 |
+| 5 | 仕訳 → 月次締め | 突合・確認 | 仕訳から元伝票まで ID で辿れる | 伝票の連結 + 再送しても二重計上しない仕組み。Q-39 |
+| 6 | 入社・異動 → 各システム | マスタ個別保守 | 組織・従業員マスタをハブが配信 | 共通マスタの正本はハブ（[システム構成](02-system.md) §1）。Q-37 |
+| 7 | 勤怠 → 給与 | **未確認** | — | HCM の中の連携が実装済みかを確認していない |
+| 8 | 給与 → 仕訳 | 二重入力 | 人件費の仕訳を自動起票 | 規則 1。**最初の連携候補**（[全体像](00-overview.md) §2.1）。Q-39 |
+| 9 | 月次締め → 経営レポート | 集計・待ち | 組み込みの分析で出す | 分析基盤（**Q-32 未決**） |
+| 10 | 経営レポート → 意思決定 | 集計・待ち | 指標の定義を製品が持つ | **Q-06 未決** |
+
+### 1.2 型ごとに見ると
+
+| 型 | 箇所 | 何が無くなるか | 無くなる条件 |
+|---|---|---|---|
+| **二重入力** | 1 / 3 / 4 / 8 | 同じ内容の打ち直しと、打ち間違いの訂正 | 連携層（イベントと仕訳ゲートウェイ）が動くこと。4・8 は会計が中にあること（Q-39） |
+| **突合・確認** | 2 / 5 | システム間の数字合わせ、状況の問い合わせ | 共通 ID で伝票が繋がっていること。2 は在庫を共通側に置く範囲（Q-40）、5 は Q-39 |
+| **集計・待ち** | 9 / 10 | 抽出・加工・定義の擦り合わせ、月次までの待ち | **分析基盤と指標定義が決まること**（未決 2 件） |
+| **マスタ個別保守** | 6 | 同じ取引先・社員を複数箇所へ登録する作業 | マスタの所有権をハブへ移す合意（Q-37） |
+
+**10 箇所すべてが同じ確度で消えるわけではありません。** 9 と 10 は未決 2 件が決まらないと「標準帳票が出る」止まりになり、7 は現状が分かりません。
+
+| 区分 | 箇所 | 数 |
+|---|---|---|
+| 連携層ができれば消せる（残る未決は方式だけ。Q-33 / Q-34） | 1 / 3 | **2** |
+| 連携層に加えて、業務側の未決が決まれば消せる（Q-37 / Q-39 / Q-40） | 2 / 4 / 5 / 6 / 8 | **5** |
+| 分析側の未決が決まれば消せる（Q-32 / Q-06） | 9 / 10 | 2 |
+| 現状を確認できていない | 7 | 1 |
+
+> **残っている仕事の本体が連携層である**（[全体像](00-overview.md) §2.1）ことと、**10 箇所のうち 7 箇所が連携層を
+> 前提にしている**ことは、同じ事実を裏表から見たものです（7 は箇所の数で、削減量の割合ではありません）。連携層を後回しにすると、売り文句の中身が出ません。
+
+### 1.3 減らないもの、増えるもの
+
+**減る話だけを並べると見積もりを誤ります。**
+
+| | 中身 | 理由 |
+|---|---|---|
+| **増える** | マスタの申請・承認 | 所有権をハブへ寄せると、各部門が自由に登録できなくなる |
+| **増える** | 移行時の名寄せ・コード対応づけ | 各システムで別々だった取引先・品目を 1 つにする作業。**1 回きりだが重い** |
+| 減らない | 業務上の判断（与信・値引き・例外処理） | 連携で消えるのは転記であって、判断ではない |
+| 減らない | 締めの確認そのもの | 突合は消えるが、締めてよいかの確認は残る |
+| 提供側で減る | 個社カスタムの保守 | 拡張を本体の外に置けた場合（Q-01 未決）。**いまの保守量は確認していない** |
+
+---
+
+## 2. 売上につながる内容
+
+### 2.1 目標 120 億への道筋
+
+<!-- diagram:y-01 -->
+
+<svg viewBox="0 0 920 432" role="img" aria-label="目標 120 億への道筋。現状はブループリント記載で 6 億、18 万ライセンス × 400 円 × 12 か月の計算では 8.64 億。月額 8,000 円で既存 18 万ライセンスの 30% が移行すると 51.8 億、50% で 86.4 億、69%（12.5 万ライセンス）で 120 億、全数で 172.8 億。ライセンス収入のみで、新規獲得や初期移行費用は含まない。" style="width:100%;height:auto;min-width:min(100%,754px);max-width:920px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arY1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <marker id="arAY1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
+  <marker id="arWY1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <marker id="arNY1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
+  <filter id="shY1" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
+  <filter id="shlY1" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
+  <linearGradient id="gAY1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
+  </defs>
+  <text x="20" y="26" font-size="15" font-weight="700" fill="var(--text)">既存 18 万ライセンスの何割が移れば、年 120 億か</text>
+  <text x="20" y="45" font-size="10.5" fill="var(--muted)">ライセンス数 × 月額 × 12 か月。ライセンス収入だけを数えている</text>
+  <line x1="682" y1="66" x2="682" y2="334" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <text x="682" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ef4444">目標 120 億</text>
+  <text x="20" y="94" font-size="11.5" fill="var(--text)" font-weight="400">現状（ブループリントの記載）</text>
+  <rect x="352" y="78" width="16.5" height="24" rx="5" fill="color-mix(in srgb,var(--muted) 40%,transparent)" stroke="var(--muted)" stroke-width="1.4"/>
+  <text x="376.5" y="95" font-size="12.5" font-weight="700" fill="var(--text)">6 億</text>
+  <text x="20" y="138" font-size="11.5" fill="var(--text)" font-weight="400">現状（18 万 Lic × @400 円 × 12 か月）</text>
+  <rect x="352" y="122" width="23.8" height="24" rx="5" fill="color-mix(in srgb,var(--muted) 40%,transparent)" stroke="var(--muted)" stroke-width="1.4"/>
+  <text x="383.8" y="139" font-size="12.5" font-weight="700" fill="var(--text)">8.64 億</text>
+  <text x="449.8" y="139" font-size="10.5" fill="var(--warn)" font-weight="700">記載と 1.44 倍ずれる（Q-15）</text>
+  <text x="20" y="182" font-size="11.5" fill="var(--text)" font-weight="400">@8,000 円で 30% が移行（5.4 万 Lic）</text>
+  <rect x="352" y="166" width="142.6" height="24" rx="5" fill="color-mix(in srgb,var(--accent2) 55%,transparent)" stroke="var(--accent2)" stroke-width="1.4"/>
+  <text x="502.6" y="183" font-size="12.5" font-weight="700" fill="var(--text)">51.8 億</text>
+  <text x="20" y="226" font-size="11.5" fill="var(--text)" font-weight="400">@8,000 円で 50% が移行（9 万 Lic）</text>
+  <rect x="352" y="210" width="237.6" height="24" rx="5" fill="color-mix(in srgb,var(--accent2) 55%,transparent)" stroke="var(--accent2)" stroke-width="1.4"/>
+  <text x="597.6" y="227" font-size="12.5" font-weight="700" fill="var(--text)">86.4 億</text>
+  <text x="20" y="270" font-size="11.5" fill="var(--text)" font-weight="700">@8,000 円で 69% が移行（12.5 万 Lic）</text>
+  <rect x="352" y="254" width="330.0" height="24" rx="5" fill="color-mix(in srgb,var(--ok) 55%,transparent)" stroke="var(--ok)" stroke-width="1.4"/>
+  <text x="690.0" y="271" font-size="12.5" font-weight="700" fill="var(--text)">120 億</text>
+  <text x="747.0" y="271" font-size="10.5" fill="var(--ok)" font-weight="700">ここで目標に届く</text>
+  <text x="20" y="314" font-size="11.5" fill="var(--text)" font-weight="400">@8,000 円で全数が移行（18 万 Lic）</text>
+  <rect x="352" y="298" width="475.2" height="24" rx="5" fill="color-mix(in srgb,var(--accent2) 55%,transparent)" stroke="var(--accent2)" stroke-width="1.4"/>
+  <text x="835.2" y="315" font-size="12.5" font-weight="700" fill="var(--text)">172.8 億</text>
+  <rect x="20" y="350" width="880" height="58" rx="10" fill="var(--bg3)" stroke="var(--warn)" stroke-dasharray="6 5"/>
+  <text x="36" y="373" font-size="10.5" fill="var(--text)">含めていないもの: 新規顧客の獲得 ／ 初期移行費用 ／ 受託追加開発 ／ AX コンサルフィー</text>
+  <text x="36" y="393" font-size="10.5" fill="var(--text)">確認できていないこと: 120 億が年額か 5 年累計か ／ 18 万 Lic が何を数えた数字か（Q-15）</text>
+</svg>
+
+<!-- /diagram:y-01 -->
+
+**ブループリントの「6 億 × 20 倍 = 120 億」は、土台の 6 億をどう読むかで意味が変わります。**
+
+| 読み方 | 現状 | @8,000 円で 120 億に届く条件 |
+|---|---|---|
+| ブループリントの記載どおり | 6 億 | **全数が移行**（6 億 × 20） |
+| ライセンス数 × 単価で計算 | 8.64 億 | **69% が移行**（12.5 万 Lic）。全数なら 172.8 億 |
+
+**どちらの読み方でも、要るのは 12.5 万ライセンスです**（120 億 ÷ @8,000 円 ÷ 12 か月）。
+違うのは、それが全数なのか、18 万のうちの 69% なのかだけです。
+
+**「全員が移る」前提の目標なのか、「7 割が移れば届く」目標なのかが、Q-15 が決まるまで分かりません。**
+必要な移行率が 3 割違うと、移行機能にかける投資の重みが変わります（Q-13）。
+
+### 2.2 収益源と、アーキテクチャへの要求
+
+ブループリントが挙げる収益源は 4 つです。
+
+| 収益源 | 中身 | アーキテクチャへの要求 | 注意 |
+|---|---|---|---|
+| **ライセンスフィー** | 既存 830 社の単価向上（@400 → @8,000）と新規獲得 | 既存データを持ち込める移行機能。運用費が単価に収まる構成 | §2.1 のとおり移行率が効く |
+| 初期移行費用 | 現行システムからの移行 | 取込 IF、名寄せ、照合の仕組み | §1.3 の「増える」作業の裏返し |
+| 受託追加開発 | 個社向けの拡張 | 拡張を本体の外に置く（[システム構成](02-system.md) §6） | **顧客が自分で改修できるほど減る** |
+| AX コンサルフィー | 導入・活用の支援 | — | **「コンサル不要」を進めるほど減る** |
+
+> **下の 2 つは、製品の売り文句と逆向きの収益源です。** 「顧客が自分で改修できる」「コンサル不要」を
+> 実現するほど、受託とコンサルの売上は減ります。**どちらを主にするかは経営判断**で、
+> アーキテクチャだけでは決められません（Q-01 / Q-06）。
+
+### 2.3 競合に対して言えること
+
+[世の中の ERP と差別化](../basics/06-erp-landscape.md) §4.6 が**差別化の軸として提案している** 3 つです。06 側の判断で、決定ではありません。
+
+| # | 条件 | 売上のどこに効くか |
+|---|---|---|
+| 1 | 既存 830 社への到達可能性 | §2.1 の移行率そのもの |
+| 2 | 安く届けられること（@8,000 円） | 新規獲得。ただし**運用費が収まることが前提**（Q-34）。競合の価格は 06 でも一部未確認 |
+| 3 | 販売・生産から日本の勤怠・給与まで 1 つで持つこと | §1 の箇所 8（給与 → 仕訳）が実際に繋がって初めて言える |
+
+**「全データ保有」「データドリブン」は競合も同じことを言っているため、ここには入れていません。**
+
+---
+
+## 3. @8,000 円は見合うか — 1 社あたりで見る
+
+Q-14 に答えるための枠組みです。**数字はブループリントの平均値を割っただけ**で、実在の顧客のものではありません。
+
+### 3.1 負担の増え方
+
+| | 計算 | 年額 |
+|---|---|---|
+| 平均ライセンス数 | 18 万 Lic ÷ 830 社 | **217 Lic / 社** |
+| 現状 | 217 × @400 円 × 12 か月 | 約 104 万円 |
+| GrowthNow | 217 × @8,000 円 × 12 か月 | 約 2,083 万円 |
+| **差額** | | **約 1,979 万円** |
+
+**これは自社のライセンス料だけの差です。** GrowthNow に替えることで要らなくなる他製品の費用は引いていません。
+顧客がいま何を使っているかが分からないためです。ブループリントは比較対象として
+D365 BC（@20,000 円/月）と SAS 導入（初期 7,000 万円 / ランニング 1,000 万円）を挙げています。
+
+### 3.2 何が見合えばよいか
+
+**差額はライセンスあたり月 7,600 円です。** これを業務の削減だけで埋めるとすると、次の水準になります。
+
+| 見方 | 仮定 | 必要な削減 |
+|---|---|---|
+| 1 ライセンスあたり | 人件費 時給 3,000 円 | **月 2.5 時間** |
+| 1 社あたり（217 Lic） | 人件費 年 600 万円 / 人 | **3.3 人分** |
+| 割合 | 同上 | **全員の人件費の約 1.5%** |
+
+> **時給と年収は仮定です。** 時給 2,500 円なら月 3.0 時間、4,000 円なら月 1.9 時間になります。
+> 重要なのは水準ではなく、**「全従業員の 1〜2% の工数」という桁**です。
+
+### 3.3 ここで前提が割れる
+
+**上の計算は「ライセンス＝全従業員」と置いています。** 1 社 217 ライセンスという数字が、
+勤怠の打刻や給与明細の閲覧のように**全員に配るもの**を数えているように見えるためです。
+
+| 課金の単位 | 何が起きるか |
+|---|---|
+| **全従業員** | 打刻しかしない人にも @8,000 円がかかる。§1 の削減は経理・営業事務など**一部の人の作業**なので、3.3 人分を少人数で出す必要がある |
+| **業務を行う利用者だけ** | ライセンス数が大きく減り、**§2.1 の 120 億の計算が成り立たなくなる** |
+| モジュール別 | HCM は全員・低単価、ERP は利用者・高単価、という組み合わせ。計算は作り直し |
+
+**D365 BC の公式価格は、業務を行う利用者ごとのプラン別です**（06 §4.2）。ブループリントの @20,000 円が
+何を指すかは確認していません（06 §7）。数え方が揃っていないと、「@20,000 円に対して @8,000 円は安い」という比較自体が成立しません。
+
+**こちらの素案は「モジュール別」です。** 全従業員に一律だと打刻だけの人の分を削減で埋められず、
+利用者だけにすると §2.1 の計算が崩れるためです。**根拠は上の表の消去法だけ**で、顧客の受け止めも競合の課金も確かめていません。
+モジュール別にすると、§2.1 の掛け算（18 万 × @8,000 円）も作り直しになります。
+
+→ **Q-41 として台帳に追加しました。** Q-15（現状サービスの正体）と組で決まる問いです。
+
+### 3.4 削減を金額に直すために要るもの
+
+§1 の 10 箇所を金額にするには、次の 3 つが要ります。**いずれも手元にありません。**
+
+| # | 要るもの | 取り方 |
+|---|---|---|
+| 1 | 箇所ごとの**月あたり件数**（受注件数・出荷件数・仕訳件数など） | 既存アプリのデータから数える（Q-35 と同じ接続で取れる） |
+| 2 | 箇所ごとの **1 件あたり作業時間** | 既存顧客 2〜3 社への聞き取り |
+| 3 | その作業をしている**人数** | 同上 |
+
+---
+
+## 4. ビジネスからアーキテクチャへの要求
+
+| ビジネス上の狙い | 必要な構造 | 書いてある場所 | 状態 |
+|---|---|---|---|
+| 二重入力をなくす | イベント連携と仕訳ゲートウェイ | [システム構成](02-system.md) §2 | 方式案あり・未実装（Q-33 / Q-34 / Q-39） |
+| 突合をなくす | 共通 ID と、明細どうしの連結 | [システム構成](02-system.md) §1・§2 | 方式案あり（Q-39 / Q-40） |
+| マスタを 1 つにする | ハブが正本を持つ | [システム構成](02-system.md) §1・§5 | Q-37 未決 |
+| 月次を待たずに見える | 分析基盤 | [システム構成](02-system.md) §3 | **Q-32 未決** |
+| 説明の手間をなくす | 指標定義を製品に載せる | — | **Q-06 未決。文書なし** |
+| 既存 830 社を移す | 移行機能・取込 IF | — | **Q-13 未決。文書なし** |
+| @8,000 円で利益を出す | 運用対象を増やさない構成 | [システム構成](02-system.md) §3 / [インフラ構成](03-infrastructure.md) | **未試算** |
+| 個社対応を本体に入れない | 拡張機構を本体の外に置く | [システム構成](02-system.md) §6 | Q-01 未決 |
+
+**「文書なし」の 2 行（指標定義・移行）は、売上と削減の両方に直結するのに、設計がまだ無い箇所です。**
+
+---
+
+## 5. このドキュメントで確認していないこと
+
+1. **§1 の「いま」の作業内容は想定**で、顧客の実業務を 1 社も確認していない。連携が未実装であることからの推論
+2. **削減時間・削減額は 1 件も算出していない**。§3.4 の 3 つの入力がどれも無い
+3. §1 の箇所 7（勤怠 → 給与）は、**HCM の中の連携が実装済みかどうかを確認していない**
+4. **会計モジュールの有無が未確認**（Q-39）。箇所 4・5・8 は会計が GrowthNow の中にある前提で描いている
+5. §2・§3 の数字（6 億 / 830 社 / 18 万 Lic / @400 円 / @8,000 円）は**ブループリントを目視で書き起こしたもの**（[プログラム計画](../../../.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md) §1.1）で、桁の誤読がありうる。互いに噛み合ってもいない（Q-15）
+6. **120 億が年額か 5 年累計かを確認していない**。§2.1 は年額として計算した
+7. §3.1 の 217 Lic / 社は**平均**で、分布は分からない。少数の大口が平均を引き上げている可能性がある
+8. §3.2 の時給 3,000 円・年 600 万円は**こちらで置いた仮定**
+9. §3.3 の「ライセンス＝全従業員」は 217 という数字からの**推測**
+10. 新規顧客の獲得見込み、解約率、移行にかかる期間は扱っていない
+11. D365 BC・GEN の価格と機能は[世の中の ERP と差別化](../basics/06-erp-landscape.md)の調査に依存しており、本書では再確認していない
+12. **顧客がいま販売・生産・会計を何で運用しているかを確認していない**（Q-15）。§1 の推論はこれに依存する。既存アプリに実取引のデータがあるかも未確認で、§3.4 の 1 はそれが前提
+13. §3.1 の差額は**自社のライセンス料だけ**で、置き換わる他製品の費用を見ていない
+14. ブループリントの D365 BC @20,000 円が**何の単価か**は未確認。06 でも公式価格（¥11,994 / ¥16,491）との差を確認できていない
+15. §1.3 の提供側の保守量と、§3.3 の課金単位の素案には裏付けがない
+16. §1.2 の区分（2 / 5 / 2 / 1）は、台帳の未決との対応を机上で付けたもので、各箇所の実装の難しさは見ていない。ハブ方式そのもの（Q-02）は全箇所の前提
+
+---
+
+## 関連
+
+- [全体像](00-overview.md)
+- [システム構成](02-system.md)
+- [インフラ構成](03-infrastructure.md)
+- [世の中の ERP と GrowthNow の差別化](../basics/06-erp-landscape.md)
+- [未決事項台帳](../open-questions.md)
+- [プログラム計画](../../../.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md)

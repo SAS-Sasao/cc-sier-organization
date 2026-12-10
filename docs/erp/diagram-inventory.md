@@ -43,15 +43,15 @@
   <text x="46" y="306" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">基準</text>
   <text x="46" y="460" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">状態</text>
   <text x="46" y="574" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">成果</text>
-  <path d="M372.0,80 H656.0 A8,8 0 0 1 664.0,88 V131 C580.0,149 448.0,117 364.0,131 V88 A8,8 0 0 1 372.0,80 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M372.0,80 H656.0 A8,8 0 0 1 664.0,88 V136 C580.0,145 448.0,127 364.0,136 V88 A8,8 0 0 1 372.0,80 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M365.0,106 H663.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">GrowthNow ブループリント</text>
-  <text x="514.0" y="122" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">画像 PDF・テキスト層なし / 目視で書き起こし</text>
+  <text x="514.0" y="120" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">画像 PDF・テキスト層なし / 目視で書き起こし</text>
   <line x1="514.0" y1="146" x2="514.0" y2="172" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
-  <path d="M372.0,176 H656.0 A8,8 0 0 1 664.0,184 V227 C580.0,245 448.0,213 364.0,227 V184 A8,8 0 0 1 372.0,176 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M372.0,176 H656.0 A8,8 0 0 1 664.0,184 V232 C580.0,241 448.0,223 364.0,232 V184 A8,8 0 0 1 372.0,176 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M365.0,202 H663.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">プログラム計画</text>
-  <text x="514.0" y="218" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">読解・外部 IF・論点・スケジュール</text>
+  <text x="514.0" y="216" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">読解・外部 IF・論点・スケジュール</text>
   <line x1="514.0" y1="242" x2="514.0" y2="256" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="236.0" y1="256" x2="792.0" y2="256" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="236.0" y1="256" x2="236.0" y2="274" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
@@ -62,19 +62,22 @@
   <text x="236.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PJ 運営ガイド</text>
   <text x="236.0" y="324" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent)">どう進めるか</text>
   <text x="236.0" y="345" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">体制・ゲート・完了判定</text>
-  <path d="M404,278 H624 A8,8 0 0 1 632,286 V379 C565.9,397 462.1,365 396,379 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,304 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
-  <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">インプリメント設計</text>
-  <text x="514.0" y="324" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent)">どう作るか</text>
-  <text x="514.0" y="345" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">仕組み 28 項目・標準化</text>
-  <path d="M682,278 H902 A8,8 0 0 1 910,286 V319 C843.9,337 740.1,305 674,319 V286 A8,8 0 0 1 682,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">アーキテクチャ</text>
+  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">製品の構造 — 正本・連携・配置</text>
+  <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
+  <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">インプリメント設計</text>
+  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">開発の仕組み 28 項目・標準化</text>
+  <path d="M682,278 H902 A8,8 0 0 1 910,286 V324 C843.9,333 740.1,315 674,324 V286 A8,8 0 0 1 682,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,304 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">成果物一覧</text>
-  <text x="792.0" y="320" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">文書 34 件 / 1 月必須 20</text>
-  <path d="M682,338 H902 A8,8 0 0 1 910,346 V379 C843.9,397 740.1,365 674,379 V346 A8,8 0 0 1 682,338 Z" fill="color-mix(in srgb,var(--accent) 12%,var(--bg2))" stroke="var(--accent)" stroke-width="3" filter="url(#shD)"/>
+  <text x="792.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">文書 34 件 / 1 月必須 20</text>
+  <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="color-mix(in srgb,var(--accent) 12%,var(--bg2))" stroke="var(--accent)" stroke-width="3" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--accent)" stroke-width="2" opacity="1"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">図の棚卸し</text>
-  <text x="792.0" y="380" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 31 件 / 1 月必須 22</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 31 件 / 1 月必須 22</text>
   <rect x="850" y="327" width="60" height="21" rx="10.5" fill="var(--accent)"/>
   <text x="880" y="342" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">現在地</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -85,7 +88,7 @@
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 39 / 決定 9</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 40 / 決定 9</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -119,11 +122,11 @@
 | | |
 |---|---|
 | ID | O-01 |
-| 載せる文書 | 本書 / PJ 運営ガイド / システムインプリメント設計 |
+| 載せる文書 | 本書 / PJ 運営ガイド / システムインプリメント設計 / アーキテクチャ 全体像 / 成果物一覧 / 未決事項台帳 |
 | 種類 | 階層・流れ |
 | 手段 | インライン SVG |
 
-**3 本の基準文書は「どう進めるか / どう作るか / 何を出すか」で割れています。** 重なっているように見えたら、どちらかに寄せてください。
+**基準文書は「どう進めるか / どう作るか / 何を出すか」の 3 つの問いで割れています。** 重なっているように見えたら、どちらかに寄せてください。
 
 ---
 
@@ -136,10 +139,11 @@
 
 | ID | 図 | 伝えること | 載せる文書 | 手段 | 優先 | 状態 |
 |---|---|---|---|---|---|---|
-| Y-01 | 目標 120 億の分解 | 6 億 × 20 倍の内訳。新規 / 単価向上 / 移行の比率 | 企画書 | SVG（ウォーターフォール） | ★★ | ⬜ |
+| **Y-01** | **目標 120 億への道筋** | 既存 18 万 Lic の何割が移れば届くか。移行率 30 / 50 / 69 / 100% と目標線 | アーキテクチャ ビジネス | SVG（棒） | ★★ | **✅** |
 | **Y-02** | **価格と業務範囲のポジショニング** | D365 3 プラン（公式価格）と GrowthNow・現状クラウド。価格未確認の製品は置かない | ERP 入門 06 | SVG（散布） | ★★ | **✅** |
 | Y-03 | 市場規模 | 233 万社 / 163 万社 / 7,000 万人の関係 | 企画書 | SVG（入れ子） | ★ | ⬜ |
 | **Y-04** | **機能カバー範囲の比較** | D365 BC / GEN / GrowthNow を 22 領域で比較。未確認を未確認として示す | ERP 入門 06 | SVG（マトリクス） | ★★ | **✅** |
+| **Y-05** | **業務の流れと人手が挟まっている箇所** | モノとカネ / ヒト / 経営の 3 本。工程の間の 10 箇所に、現状と GrowthNow での扱いを対比 | アーキテクチャ ビジネス | SVG | ★★ | **✅** |
 
 > **Y-01 は未決 Q-13・Q-14 が決まらないと描けません。** 描こうとすると何が決まっていないかが露出するので、**議論の道具として先に枠だけ描く**のが有効です。
 
@@ -186,7 +190,7 @@
 
 | ID | 図 | 伝えること | 載せる文書 | 手段 | 優先 | 状態 |
 |---|---|---|---|---|---|---|
-| E-01 | システム配置 | AWS と Vercel の分割。データの所在 | 概要設計書 | SVG | ★★ | ⬜ |
+| **E-01** | **システム全体構成（AWS サービスレベル）** | 使うサービス、入口 2 系統、データの流れ 13 本。前提 7 件を仮置き | アーキテクチャ インフラ構成 | SVG | ★★ | **✅** |
 | E-02 | **ドキュメント配置** | MD 原本 → HTML / Word / PowerPoint | PJ 運営ガイド | SVG | ★★ | ⬜ |
 | **E-05** | **ドキュメントの変換** | Markdown 原本 → HTML / Word / PowerPoint。実装状況つき | インプリメント設計 | SVG | ★★ | **✅** |
 | E-03 | マルチテナント分離方式の比較 | 完全分離 / 共有 / 中間 | 概要設計書 | SVG | ★★ | ⬜ |
@@ -195,15 +199,15 @@
 
 | ID | 図 | 伝えること | 載せる文書 | 手段 | 優先 | 状態 |
 |---|---|---|---|---|---|---|
-| **O-01** | **ドキュメント立ち位置** | 本書 §1 | 3 文書 | SVG | ★★ | **✅** |
+| **O-01** | **ドキュメント立ち位置** | 本書 §1 | 6 文書 | SVG | ★★ | **✅** |
 | O-02 | 開発プロセスとゲート | 7 フェーズと抜ける条件 | PJ 運営ガイド | SVG | ★★ | ⬜ |
 | **E-04** | **前提とする構成** | 人 → Claude Code → GitHub → AWS/Vercel | インプリメント設計 | SVG | ★★ | **✅** |
 | O-03 | 3 層レビュー | L0 / L1 / L2 と致命軸 | PJ 運営ガイド | SVG | ★ | ⬜ |
 | **O-04** | **顧客改修受付の仕組み** | 画面 → 受理 → CI → AI → 記録。安全策 8 項目つき | インプリメント設計 | SVG | ★★ | **✅** |
 | **O-05** | **標準化の単位** | `.claude/` 12 分類の標準あり／一部／無し | インプリメント設計 | SVG | ★★ | **✅** |
-| **A-01** | **システムアーキテクチャ全体図** | 3 ゾーン（業務モジュール / データハブ / 分析基盤）。正本の所在と未決を示す | PJ 運営ガイド | SVG | ★★ | **✅** |
-| **A-02** | **モジュールの成熟度と欠けている連携** | 単体は進んでいるが連携は全て未実装 | PJ 運営ガイド | SVG | ★★ | **✅** |
-| **A-03** | **製品構成（ERP / HCM / MDM）** | 括り方と、MDM が共有するマスタ・トランザクション | PJ 運営ガイド | SVG | ★★ | **✅** |
+| **A-01** | **システムアーキテクチャ全体図** | 3 ゾーン（業務モジュール / データハブ / 分析基盤）。正本の所在と未決を示す | PJ 運営ガイド §1 / アーキテクチャ 全体像 | SVG | ★★ | **✅** |
+| **A-02** | **モジュールの成熟度と欠けている連携** | 単体は進んでいるが連携は全て未実装 | アーキテクチャ 全体像 | SVG | ★★ | **✅** |
+| **A-03** | **製品構成（ERP / HCM / MDM）** | 括り方と、MDM が共有するマスタ・トランザクション | アーキテクチャ 全体像 | SVG | ★★ | **✅** |
 | **O-07** | **開発のループ** | 誰が・いつ・どこで・何を使って。外側＝案件の周回／内側＝やり直しの周回 | PJ 運営ガイド | SVG | ★★ | **✅** |
 | **O-08** | **標準化の 2 軸** | 開発環境（直せる）とプロダクト（直せない）の対比 | インプリメント設計 | SVG | ★★ | **✅** |
 | O-06 | 仕組み 33 項目の充足状況 | ✅3 / 🔶13 / ❌12 の分布 | インプリメント設計 | SVG（ヒートマップ） | ★ | ⬜ |
@@ -213,7 +217,7 @@
 
 | ID | 図 | 伝えること | 載せる文書 | 手段 | 優先 | 状態 |
 |---|---|---|---|---|---|---|
-| M-01 | 価格比較 | D365 @20,000 / 現状 @400 / GrowthNow @8,000 | 企画書 | SVG（棒） | ★★ | ⬜ |
+| M-01 | 価格比較 | D365 @20,000 / 現状 @400 / GrowthNow @8,000 | 企画書 | SVG（棒） | ★★ | ⬜（Y-02 が同じ内容を扱うため、作るかは未定） |
 | M-02 | 収益モデル | ライセンス / 初期移行 / 受託 / コンサルの構成 | 企画書 | SVG | ★ | ⬜ |
 | M-03 | 開発費と回収 | 投資とリターンの時系列 | 企画書 | SVG | ★ | ⬜ |
 
@@ -223,16 +227,16 @@
 
 | 観点 | 件数 | うち ★★ |
 |---|---|---|
-| Why | 4 | 3 |
+| Why | 5 | 4 |
 | What | 6 | 5 |
 | Who | 3 | 2 |
 | When | 3 | 1 |
 | Where | 4 | 4 |
 | How | 13 | 11 |
 | How much | 3 | 1 |
-| **合計** | **38** | **29** |
+| **合計** | **39** | **30** |
 
-**実装済みは 16 件**（A-01 / A-02 / A-03 / O-01 / O-04 / O-05 / O-07 / O-08 / E-04 / E-05 / R-03 / Y-02 / Y-04 / B-01 / B-02 / B-03）、**残り 22 件**。★★ 29 件のうち 16 件が済みです。
+**実装済みは 19 件**（A-01 / A-02 / A-03 / O-01 / O-04 / O-05 / O-07 / O-08 / E-01 / E-04 / E-05 / R-03 / Y-01 / Y-02 / Y-04 / Y-05 / B-01 / B-02 / B-03）、**残り 20 件**。★★ 30 件のうち 19 件が済みです。
 
 > **2026-12-09**: R-01（束ね方）と R-02（紐づき）を **R-03 に統合**しました。2 枚に分けると
 > 「どのフェーズで作るか」と「何に依存するか」が別々になって判断できないためです。

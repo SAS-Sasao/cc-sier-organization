@@ -335,7 +335,7 @@ details .table-wrap{box-shadow:none;}
 <p>出どころ: ブループリント（モジュールの一覧）＋ <strong>オーナー確認 2026-12-09</strong>（成熟度）</p>
 <blockquote><strong>ブループリントの ERP 箱に書かれているのは下半分だけです。</strong> 担当の中心である 販売管理・生産管理は図に明記されておらず、オーナー確認で判明しました。 <strong>図だけを読むと範囲を取り違えます。</strong></blockquote>
 <blockquote><strong>「既存アプリのブラッシュアップ」の意味が、モジュールごとに違います。</strong> HCM は仕上げ、販売管理は改良、<strong>生産管理は実質これから作る</strong>（PoC レベル）。 同じ扱いで工数を見積もると外します。</blockquote>
-<blockquote><strong>連携機能はどのモジュールでも未実装です。</strong> HCM がほぼ完成していながら連携だけ残っている、 という状態が、この案件の構図を端的に示しています。 <strong>残っている仕事の本体はモジュールではなく連携層</strong>です （<a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/pj-operation-guide.md">PJ 運営ガイド §1.5.0</a>）。</blockquote>
+<blockquote><strong>連携機能はどのモジュールでも未実装です。</strong> HCM がほぼ完成していながら連携だけ残っている、 という状態が、この案件の構図を端的に示しています。 <strong>残っている仕事の本体はモジュールではなく連携層</strong>です （<a href="../architecture/00-overview.html">アーキテクチャ 全体像 §2</a>）。</blockquote>
 <hr>
 <h2 id="h2">3. エンジニアの視点</h2>
 <h3>3.1 「統合」の実体は 3 つ</h3>
@@ -389,7 +389,7 @@ details .table-wrap{box-shadow:none;}
 <tr><td>工数</td><td>作る量で決まる</td><td><strong>現状を読む時間が加わる</strong></td></tr>
 </tbody></table></div>
 <p><strong>とくに 3 行目が重いです。</strong> 既存の販売管理・生産管理が別のデータ構造を持っているなら、 「全業務アプリ＋全データを保有」という主張は、<strong>既存アプリを作り直すか、統合層を挟むか</strong>の どちらかを選ばないと成立しません。</p>
-<p>→ これは <a href="05-data-tenant.html">05 全データ保有とマルチテナント</a> §4.1（Q-02 / Q-03）に <strong>既存アプリという条件が加わった</strong>ということです。新しい未決として <strong>Q-29 / Q-30 / Q-31</strong> を <a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/open-questions.md">未決事項台帳</a> に立てました。</p>
+<p>→ これは <a href="05-data-tenant.html">05 全データ保有とマルチテナント</a> §4.1（Q-02 / Q-03）に <strong>既存アプリという条件が加わった</strong>ということです。新しい未決として <strong>Q-29 / Q-30 / Q-31</strong> を <a href="../open-questions.html">未決事項台帳</a> に立てました。</p>
 <h3>4.4 会計への仕訳はどこから来るか</h3>
 <p>販売管理・生産管理を持つなら、<strong>売上と原価の仕訳はそこから流れてきます</strong>。</p>
 <!-- diagram:b-02 -->
@@ -487,7 +487,7 @@ details .table-wrap{box-shadow:none;}
 <li>§4.3 の「要件定義の量が倍近く変わる」は<strong>見積もりであって試算していない</strong></li>
 <li>GrowthNow が既存のどの製品と比較されるか（D365 以外）を<strong>確認していない</strong></li>
 </ol>
-  <p class="updated">生成: 2026-12-09 14:47</p>
+  <p class="updated">生成: 2026-12-10 16:17</p>
 </div>
 
 <div id="figBar">
