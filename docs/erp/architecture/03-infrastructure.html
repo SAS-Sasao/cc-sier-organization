@@ -588,7 +588,7 @@ details .table-wrap{box-shadow:none;}
 <tr><td>1</td><td>利用者 → CloudFront + WAF</td><td>HTTPS</td><td>画面の表示、API 呼び出し</td></tr>
 <tr><td>2</td><td>顧客の ID 基盤 ⇔ Cognito</td><td>SAML 2.0 / OIDC</td><td>企業のアカウントでのサインイン</td></tr>
 <tr><td>3</td><td>CloudFront → ALB → API ゲートウェイ → 業務アプリ</td><td>HTTPS・JSON</td><td>画面からの照会と更新。<strong>ここでテナントを確定する</strong></td></tr>
-<tr><td>4</td><td>業務アプリ ⇔ ハブサービス</td><td>内部 API・JSON</td><td>採番、マスタの登録・更新。<strong>照会は当面、<code>hub</code> スキーマを読み取り専用で直接読む</strong>（<a href="02-system.html">システム構成</a> §3 の配信方式 段階 1）。どちらの経路でも基準日を付ける</td></tr>
+<tr><td>4</td><td>業務アプリ ⇔ ハブサービス</td><td>内部 API・JSON</td><td>採番、マスタの登録・更新。<strong>照会は当面、<code>hub</code> スキーマを読み取り専用で直接読む</strong>（<a href="02-system.html">システム構成</a> §3 の配信方式 段階 1）。どちらの経路でも基準日を付ける（<strong>直接読む経路でそれを強制する手段は未定</strong>）</td></tr>
 <tr><td>5</td><td>業務アプリ → Aurora</td><td>SQL</td><td>業務データの更新。<strong>送るイベントも同じトランザクションで書く</strong></td></tr>
 <tr><td>6</td><td>Aurora → Outbox リレー → EventBridge → SQS</td><td>JSON イベント</td><td>受注確定・出荷確定・給与確定などの「確定した事実」</td></tr>
 <tr><td>7</td><td>仕訳ゲートウェイ → 会計</td><td>内部 API・JSON</td><td>仕訳。<strong>会計へ書く経路はここだけ</strong></td></tr>
@@ -670,6 +670,7 @@ details .table-wrap{box-shadow:none;}
 </ul>
 <p>どのトランザクションまで共通側に上げるかは Q-40 で決まります</p>
 <ul>
+<li><strong>在庫を <code>hub</code> に置くと、在庫の引当は受注登録と別のトランザクションになります。</strong> どのサービスが引当を行うかは Q-40 と合わせて決めます</li>
 <li><strong>スキーマの呼び名は文書間で揃っていません。</strong> 全体図は <code>mdm</code> / <code>ods</code> / <code>integration</code>、<a href="02-system.html">システム構成</a>は <code>hub</code>。本書は後者に合わせました</li>
 </ul>
 <p><strong>全テーブルに <code>tenant_id</code> を持たせ、行レベルセキュリティで絞ります。</strong> 既存アプリのテーブルに <code>tenant_id</code> があるかは未確認です（Q-35）。</p>
@@ -726,6 +727,7 @@ details .table-wrap{box-shadow:none;}
 <tr><td>隔離サブネット</td><td>Aurora</td><td><strong>外と通信しない</strong>。コンテナからのみ</td></tr>
 </tbody></table></div>
 <p>複数の AZ にまたがって同じ区画を作ります。S3 など AWS のサービスへは VPC エンドポイントでつなぎ、 NAT Gateway を通る通信を外部 API の呼び出しだけに絞ります。</p>
+<p>段階 1 だけは、コンテナも公開サブネットに置きます（§5）。</p>
 <p>ALB は公開サブネットに置くため、<strong>CloudFront を通らない直接のアクセスを塞ぐ設定</strong>が別に要ります（方法は未確認）。</p>
 <h3>6.2 アカウント</h3>
 <div class="table-wrap"><table>
@@ -806,7 +808,7 @@ details .table-wrap{box-shadow:none;}
 <li>§7 の「830 社・18 万ライセンス」は<strong>ブループリントの記載値</strong>で、互いに噛み合っていない（Q-13 / Q-15 が未決）</li>
 <li><strong>既存アプリがいま何の基盤・何の DB で動いているかを見ていない</strong>。図は移行後の形で、移行期の部品（包む層・CDC）は描いていない</li>
 <li>§3 の「いつから」と §5 の「段階」は<strong>案で、合意していない</strong></li>
-<li><strong>Cognito は、1 つのユーザープールにつなげる企業の ID 基盤の数に上限がある</strong>（既定 300、引き上げて 1,000。L2 レビューで公式ドキュメントを確認）。830 社がそれぞれつなぐと既定値を超える。何社が SSO を使うかは未確認</li>
+<li><strong>Cognito は、1 つのユーザープールにつなげる企業の ID 基盤の数に上限がある</strong>（既定 300、引き上げて 1,000。Amazon Cognito Developer Guide「Quotas」を L2 レビュアーが 2026-12-10 に取得して確認）。830 社がそれぞれつなぐと既定値を超える。何社が SSO を使うかは未確認</li>
 <li><strong>EventBridge と SQS がイベントの順序を保つかを確認していない</strong>。会計のイベントが順序に依存するなら設計が変わる</li>
 <li>S3 Object Lock で電子帳簿保存法の保存要件を満たせるかは未確認（Q-04）</li>
 <li>イベント配信を PostgreSQL だけで済ませる案と比べていない（§5.1 / §8）</li>
@@ -822,7 +824,7 @@ details .table-wrap{box-shadow:none;}
 <li><a href="02-system.html">システム構成</a></li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-10 16:15</p>
+  <p class="updated">生成: 2026-12-10 16:17</p>
 </div>
 
 <div id="figBar">

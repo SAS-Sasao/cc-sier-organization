@@ -242,7 +242,7 @@ details .table-wrap{box-shadow:none;}
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">アーキテクチャ</a></div>
   <h1>01 — ビジネスアーキテクチャ（業務の流れと、減るもの・増えるもの）</h1>
   <div class="metabar"><span class="tag">作成日: 2026-12-10</span><span class="tag">ドキュメント種別: アーキテクチャ（v0.1 素案）</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. 先に結論</a></li><li><a href="#h1">1. 業務の流れと、人手が挟まっている箇所</a></li><li><a href="#h2">2. 売上につながる内容</a></li><li><a href="#h3">3. @8,000 円は見合うか — 1 社あたりで見る</a></li><li><a href="#h4">4. ビジネスからアーキテクチャへの要求</a></li><li><a href="#h5">5. このドキュメントで確認していないこと</a></li><li><a href="#h6">関連</a></li></ol></nav>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. 先に結論</a></li><li><a href="#h1">1. 業務の流れと、人手が挟まっていると想定した箇所</a></li><li><a href="#h2">2. 売上につながる内容</a></li><li><a href="#h3">3. @8,000 円は見合うか — 1 社あたりで見る</a></li><li><a href="#h4">4. ビジネスからアーキテクチャへの要求</a></li><li><a href="#h5">5. このドキュメントで確認していないこと</a></li><li><a href="#h6">関連</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-10</td></tr>
@@ -257,16 +257,16 @@ details .table-wrap{box-shadow:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>問い</th><th>いま言えること</th><th>言えないこと</th></tr></thead><tbody>
 <tr><td><strong>どこが減るか</strong></td><td>工程の間の受け渡しを <strong>10 箇所</strong>洗い出した。9 箇所は人手を<strong>想定</strong>、1 箇所は現状が未確認。業務側の未決に依存せず消せるのは 2 箇所</td><td><strong>顧客の実業務は 1 社も見ていない。何時間減るかは 1 件も測っていない</strong></td></tr>
-<tr><td><strong>何が売上になるか</strong></td><td>@8,000 円なら、既存 18 万ライセンスの <strong>69%（12.5 万）が移れば年 120 億</strong></td><td>何割が移るか。120 億が年額か累計か</td></tr>
+<tr><td><strong>何が売上になるか</strong></td><td>全ライセンス一律 @8,000 円なら、既存 18 万ライセンスの <strong>69%（12.5 万）が移れば年 120 億</strong></td><td>何割が移るか。120 億が年額か累計か</td></tr>
 <tr><td><strong>@8,000 円は見合うか</strong></td><td>自社のライセンス料だけで見ると、1 社あたり<strong>年 約 1,979 万円</strong>増える（<strong>置き換わる他製品の費用は引いていない</strong>）</td><td>課金の単位（全従業員か、業務を行う人か）が未決</td></tr>
 </tbody></table></div>
 <p><strong>金額に直せたのは売上側の掛け算だけです。</strong> 削減側は「どこで」までを特定し、「いくら」は入力待ちです（§3）。</p>
 <hr>
-<h2 id="h1">1. 業務の流れと、人手が挟まっている箇所</h2>
-<p><strong>3 本の流れを追い、工程の間で人が繋いでいる箇所に番号を打ちました。</strong></p>
+<h2 id="h1">1. 業務の流れと、人手が挟まっていると想定した箇所</h2>
+<p><strong>3 本の流れを追い、工程の間で人が繋いでいると想定した箇所に番号を打ちました。</strong></p>
 <!-- diagram:y-05 -->
 <div class="fig">
-<svg viewBox="0 0 1200 800" role="img" aria-label="業務の流れと、工程の間の受け渡し 10 箇所。現状の人手は想定で、1 箇所は未確認。モノとカネの流れ（受注、製造指示、出荷、請求、仕訳、月次締め）、ヒトの流れ（入社、勤怠、給与、仕訳）、経営の流れ（締め、レポート、意思決定）の 3 本について、工程の間で人が繋いでいる箇所に番号を付け、現状の作業と GrowthNow での扱いを対比している。型は二重入力 4、突合・確認 2、集計・待ち 2、マスタ個別保守 1、未確認 1。" style="width:100%;height:auto;min-width:min(100%,983px);max-width:1200px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1200 800" role="img" aria-label="業務の流れと、工程の間の受け渡し 10 箇所。現状の人手は想定で、1 箇所は未確認。モノとカネの流れ（受注、製造指示、出荷、請求、仕訳、月次締め）、ヒトの流れ（入社、勤怠、給与、仕訳）、経営の流れ（締め、レポート、意思決定）の 3 本について、工程の間で人が繋いでいると想定した箇所に番号を付け、現状の作業と GrowthNow での扱いを対比している。型は二重入力 4、突合・確認 2、集計・待ち 2、マスタ個別保守 1、未確認 1。" style="width:100%;height:auto;min-width:min(100%,983px);max-width:1200px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arY5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
   <marker id="arAY5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
@@ -644,7 +644,7 @@ details .table-wrap{box-shadow:none;}
 <tr><td>モジュール別</td><td>HCM は全員・低単価、ERP は利用者・高単価、という組み合わせ。計算は作り直し</td></tr>
 </tbody></table></div>
 <p><strong>D365 BC の公式価格は、業務を行う利用者ごとのプラン別です</strong>（06 §4.2）。ブループリントの @20,000 円が 何を指すかは確認していません（06 §7）。数え方が揃っていないと、「@20,000 円に対して @8,000 円は安い」という比較自体が成立しません。</p>
-<p><strong>こちらの素案は「モジュール別」です。</strong> 全従業員に一律だと打刻だけの人の分を削減で埋められず、 利用者だけにすると §2.1 の計算が崩れるためです。<strong>根拠は上の表の消去法だけ</strong>で、顧客の受け止めも競合の課金も確かめていません。</p>
+<p><strong>こちらの素案は「モジュール別」です。</strong> 全従業員に一律だと打刻だけの人の分を削減で埋められず、 利用者だけにすると §2.1 の計算が崩れるためです。<strong>根拠は上の表の消去法だけ</strong>で、顧客の受け止めも競合の課金も確かめていません。 モジュール別にすると、§2.1 の掛け算（18 万 × @8,000 円）も作り直しになります。</p>
 <p>→ <strong>Q-41 として台帳に追加しました。</strong> Q-15（現状サービスの正体）と組で決まる問いです。</p>
 <h3>3.4 削減を金額に直すために要るもの</h3>
 <p>§1 の 10 箇所を金額にするには、次の 3 つが要ります。<strong>いずれも手元にありません。</strong></p>
@@ -686,7 +686,7 @@ details .table-wrap{box-shadow:none;}
 <li>§3.1 の差額は<strong>自社のライセンス料だけ</strong>で、置き換わる他製品の費用を見ていない</li>
 <li>ブループリントの D365 BC @20,000 円が<strong>何の単価か</strong>は未確認。06 でも公式価格（¥11,994 / ¥16,491）との差を確認できていない</li>
 <li>§1.3 の提供側の保守量と、§3.3 の課金単位の素案には裏付けがない</li>
-<li>§1.2 の区分（2 / 5 / 2 / 1）は、台帳の未決との対応を机上で付けたもので、各箇所の実装の難しさは見ていない</li>
+<li>§1.2 の区分（2 / 5 / 2 / 1）は、台帳の未決との対応を机上で付けたもので、各箇所の実装の難しさは見ていない。ハブ方式そのもの（Q-02）は全箇所の前提</li>
 </ol>
 <hr>
 <h2 id="h6">関連</h2>
@@ -698,7 +698,7 @@ details .table-wrap{box-shadow:none;}
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 <li><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-10 16:15</p>
+  <p class="updated">生成: 2026-12-10 16:17</p>
 </div>
 
 <div id="figBar">
