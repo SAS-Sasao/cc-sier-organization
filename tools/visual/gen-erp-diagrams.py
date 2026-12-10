@@ -2008,9 +2008,9 @@ def biz_flow() -> str:
     ]
     g = [defs(U)]
     g.append(f'<text x="16" y="24" font-size="15" font-weight="700" fill="{T}">'
-             f'業務の流れと、人手が挟まっている 10 箇所</text>')
+             f'業務の流れと、工程の間の受け渡し 10 箇所（人手は想定・1 箇所は未確認）</text>')
     g.append(f'<text x="16" y="43" font-size="11.5" fill="{M}">'
-             f'番号の箇所は、いま人が繋いでいる。カードの上段が現状、下段が GrowthNow での扱い</text>')
+             f'番号の箇所は、いま人が繋いでいると想定した箇所。カードの上段が現状（想定）、下段が GrowthNow での扱い</text>')
 
     for name, sub, y0, steps, hands in LANES:
         g.append(f'<rect x="12" y="{y0}" width="{W-24}" height="210" rx="12" fill="{BG3}" stroke="{BD}"/>')
@@ -2084,11 +2084,11 @@ def biz_flow() -> str:
              f'stroke="{BD}" stroke-dasharray="6 5"/>')
     g.append(f'<text x="28" y="744" font-size="12" fill="{T}">'
              f'<tspan font-weight="700">提供側（自社）で減るもの</tspan>'
-             f'　個社カスタムの保守（拡張を本体の外に置く）／顧客ごとの環境運用（共有の 1 環境に寄せる）</text>')
+             f'　個社カスタムの保守（拡張を本体の外に置けた場合。Q-01 未決。いまの保守量は未確認）</text>')
     g.append(f'<text x="16" y="784" font-size="11" fill="{M}">'
              f'「いま」は、モジュール間の連携が未実装（D-08）であることからの想定。顧客の実業務は未確認</text>')
     body = "\n  ".join(g)
-    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="業務の流れと人手が挟まっている 10 箇所。'
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="業務の流れと、工程の間の受け渡し 10 箇所。現状の人手は想定で、1 箇所は未確認。'
             f'モノとカネの流れ（受注、製造指示、出荷、請求、仕訳、月次締め）、ヒトの流れ（入社、勤怠、給与、仕訳）、'
             f'経営の流れ（締め、レポート、意思決定）の 3 本について、工程の間で人が繋いでいる箇所に番号を付け、'
             f'現状の作業と GrowthNow での扱いを対比している。型は二重入力 4、突合・確認 2、集計・待ち 2、'
@@ -2227,8 +2227,8 @@ def system_landscape() -> str:
         g.append(f'<text x="66" y="{cy-2}" font-size="11.5" font-weight="700" fill="{T}">{title}</text>')
         g.append(f'<text x="66" y="{cy+12}" font-size="9.5" fill="{M}">{sub}</text>')
     for py, ph, title, items in (
-            (250, 196, "API でつなぐ相手", ["決済代行", "電子インボイス（Peppol）", "行政の電子申請（e-Gov）", "銀行 API（将来）"]),
-            (560, 188, "ファイルでつなぐ相手", ["顧客の現行システム（移行）", "銀行（振込・入金明細）", "行政（e-Tax・eLTAX）",
+            (250, 196, "API でつなぐ相手", ["決済代行", "電子インボイス（Peppol）", "行政の電子申請（将来）", "銀行 API（将来）"]),
+            (560, 188, "ファイルでつなぐ相手", ["顧客の現行システム（移行）", "銀行（振込・入金明細）", "行政（e-Tax・eLTAX・e-Gov）",
                                        "会計事務所（仕訳）", "取引先（EDI）"])):
         g.append(f'<rect x="20" y="{py}" width="168" height="{ph}" rx="10" fill="{BG2}" stroke="{BD}" stroke-width="1.4"/>')
         g.append(f'<text x="30" y="{py+20}" font-size="10.5" font-weight="700" fill="{T}">{title}</text>')
@@ -2253,7 +2253,7 @@ def system_landscape() -> str:
     node("api", 572, R[1], 246, "API ゲートウェイ（自作の薄い層）", "認証の検証・テナント確定・監査・計測", AC, "pri", fs=11)
     APPS = [(572, R[2], "販売管理", "Python・ベータ版", AC2, ""), (700, R[2], "生産管理", "PoC・言語未確認", AC2, ""),
             (572, R[3], "HCM", "ほぼ完成・言語未確認", AC2, ""), (700, R[3], "会計", "有無が未確認 Q-39", M, "5 4"),
-            (572, R[4], "店舗管理", "未着手", M, "5 4"), (700, R[4], "拡張・AI", "顧客改修・エージェント", AC, "")]
+            (572, R[4], "店舗管理", "有無が未確認 Q-31", M, "5 4"), (700, R[4], "拡張・AI", "顧客改修・エージェント", AC, "")]
     for x, cy, t_, s_, col, dash in APPS:
         node("app", x, cy, 118, t_, s_, col, "pri", dash)
     y5 = R[5] - 23
@@ -2307,7 +2307,7 @@ def system_landscape() -> str:
              f'stroke-width="1.6" stroke-dasharray="6 5"/>')
     g.append(f'<text x="1100" y="482" font-size="10.5" font-weight="700" fill="{INFO}">分析基盤（Q-32 未決）</text>')
     node("store", 1100, 520, 276, "S3 データレイク（Iceberg）＋ AWS Glue", "", INFO, "out", "5 4", fs=10.5)
-    node("db", 1100, 610, 276, "Amazon Redshift Serverless", "集計済みのデータ", INFO, "out", "5 4", h=68)
+    node("db", 1100, 610, 276, "Amazon Redshift Serverless", "集計済みのデータ", INFO, "pri", "5 4", h=68)
     flow("ana", [(1238, 545), (1238, 573)])
     g.append(f'<text x="1238" y="676" text-anchor="middle" font-size="10" fill="{T}">組み込み分析の画面は</text>')
     g.append(f'<text x="1238" y="692" text-anchor="middle" font-size="10" fill="{T}">API ゲートウェイ経由でここを照会する</text>')
@@ -2324,7 +2324,7 @@ def system_landscape() -> str:
     flow("evt", [(955, 480), (955, R[5]+25)], 6, (955, 460))
     flow("evt", [(955, R[5]-25), (955, R[4]+25)])
     flow("evt", [(955, R[4]-33), (955, R[3]+25)])
-    flow("evt", [(860, R[3]), (820, R[3])], 7, (840, R[3]))
+    flow("api", [(860, R[3]), (820, R[3])], 7, (840, R[3]))
     flow("api", [(759, R[4]+25), (759, R[5]-25)])
     flow("file", [(190, 606), (238, 606)], 8, (214, 606))
     flow("file", [(322, 631), (322, 641)])

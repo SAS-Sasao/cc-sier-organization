@@ -253,7 +253,7 @@ details .table-wrap{box-shadow:none;}
 </tbody></table></div>
 <hr>
 <h2 id="h0">0. この文書の前提 — 仮置きしたもの</h2>
-<p><strong>未決のまま構成を描いています。</strong> 決まるのを待つと何も描けないので、推奨案を仮置きしました。 <strong>下の 6 つが変わると、図は描き直しになります。</strong></p>
+<p><strong>未決のまま構成を描いています。</strong> 決まるのを待つと何も描けないので、推奨案を仮置きしました。 <strong>下の 7 つが変わると、図は描き直しになります。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>仮置き</th><th>置いた内容</th><th>台帳</th><th>変わるとどうなるか</th></tr></thead><tbody>
 <tr><td>クラウド</td><td>AWS 一本（Vercel を使わない）</td><td>Q-20</td><td>入口と画面の配信が変わる</td></tr>
@@ -262,7 +262,9 @@ details .table-wrap{box-shadow:none;}
 <tr><td>分析基盤</td><td>S3（Iceberg）+ Redshift Serverless</td><td>Q-32</td><td>右下の破線枠が丸ごと変わる</td></tr>
 <tr><td>言語</td><td>Python を第一候補</td><td>Q-38</td><td>コンテナの中身が変わる。構成は変わらない</td></tr>
 <tr><td>会計</td><td>GrowthNow の中にある</td><td>Q-39</td><td>仕訳ゲートウェイの相手が外部になる</td></tr>
+<tr><td>既存アプリの載せ方</td><td>販売管理・生産管理・HCM を同じ実行基盤・同じ DB に載せた<strong>移行後の形</strong></td><td>Q-30 / Q-37 / Q-02</td><td>連携だけにとどめるなら、既存アプリは図の外に出て、間にアダプタが入る</td></tr>
 </tbody></table></div>
+<p><strong>移行期の部品は描いていません。</strong> 既存アプリを包む層と、移行期限定の CDC（<a href="02-system.html">システム構成</a> §5）は、この図の外です。</p>
 <hr>
 <h2 id="h1">1. システム全体構成</h2>
 <!-- diagram:e-01 -->
@@ -297,7 +299,7 @@ details .table-wrap{box-shadow:none;}
   <circle cx="33" cy="312" r="2.2" fill="var(--muted)"/>
   <text x="41" y="316" font-size="10" fill="var(--text)">電子インボイス（Peppol）</text>
   <circle cx="33" cy="334" r="2.2" fill="var(--muted)"/>
-  <text x="41" y="338" font-size="10" fill="var(--text)">行政の電子申請（e-Gov）</text>
+  <text x="41" y="338" font-size="10" fill="var(--text)">行政の電子申請（将来）</text>
   <circle cx="33" cy="356" r="2.2" fill="var(--muted)"/>
   <text x="41" y="360" font-size="10" fill="var(--text)">銀行 API（将来）</text>
   <rect x="20" y="560" width="168" height="188" rx="10" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
@@ -307,7 +309,7 @@ details .table-wrap{box-shadow:none;}
   <circle cx="33" cy="622" r="2.2" fill="var(--muted)"/>
   <text x="41" y="626" font-size="10" fill="var(--text)">銀行（振込・入金明細）</text>
   <circle cx="33" cy="644" r="2.2" fill="var(--muted)"/>
-  <text x="41" y="648" font-size="10" fill="var(--text)">行政（e-Tax・eLTAX）</text>
+  <text x="41" y="648" font-size="10" fill="var(--text)">行政（e-Tax・eLTAX・e-Gov）</text>
   <circle cx="33" cy="666" r="2.2" fill="var(--muted)"/>
   <text x="41" y="670" font-size="10" fill="var(--text)">会計事務所（仕訳）</text>
   <circle cx="33" cy="688" r="2.2" fill="var(--muted)"/>
@@ -366,7 +368,7 @@ details .table-wrap{box-shadow:none;}
   <circle cx="813" cy="258.0" r="5" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6"/>
   <path d="M582,323.0 H680 A10,10 0 0 1 690,333.0 V359.0 A10,10 0 0 1 680,369.0 H582 A10,10 0 0 1 572,359.0 V333.0 A10,10 0 0 1 582,323.0 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M572,337.0 H690" stroke="var(--muted)" stroke-width="1.2" opacity=".55"/><circle cx="583" cy="330.5" r="2.4" fill="var(--muted)" opacity=".7"/><circle cx="592" cy="330.5" r="2.4" fill="var(--muted)" opacity=".45"/>
   <text x="631.0" y="351" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">店舗管理</text>
-  <text x="631.0" y="364" text-anchor="middle" font-size="9.5" fill="var(--muted)">未着手</text>
+  <text x="631.0" y="364" text-anchor="middle" font-size="9.5" fill="var(--muted)">有無が未確認 Q-31</text>
   <circle cx="685" cy="326.0" r="5" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6"/>
   <path d="M710,323.0 H808 A10,10 0 0 1 818,333.0 V359.0 A10,10 0 0 1 808,369.0 H710 A10,10 0 0 1 700,359.0 V333.0 A10,10 0 0 1 710,323.0 Z" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/><path d="M700,337.0 H818" stroke="var(--accent)" stroke-width="1.2" opacity=".55"/><circle cx="711" cy="330.5" r="2.4" fill="var(--accent)" opacity=".7"/><circle cx="720" cy="330.5" r="2.4" fill="var(--accent)" opacity=".45"/>
   <text x="759.0" y="351" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">拡張・AI</text>
@@ -469,7 +471,7 @@ details .table-wrap{box-shadow:none;}
   <path d="M1100,587.0 a138.0,11 0 0 1 276,0 v46 a138.0,11 0 0 1 -276,0 Z" fill="var(--bg2)" stroke="var(--info)" stroke-width="1.8" stroke-dasharray="5 4"/><ellipse cx="1238.0" cy="587.0" rx="138.0" ry="11" fill="var(--bg3)" stroke="var(--info)" stroke-width="1.8" stroke-dasharray="5 4"/>
   <text x="1238.0" y="623" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">Amazon Redshift Serverless</text>
   <text x="1238.0" y="636" text-anchor="middle" font-size="9.5" fill="var(--muted)">集計済みのデータ</text>
-  <circle cx="1371" cy="579.0" r="5" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.6"/>
+  <circle cx="1371" cy="579.0" r="5" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6"/>
   <path d="M1238,545 L1238,573" fill="none" stroke="var(--info)" stroke-width="2.2" stroke-dasharray="2 4" marker-end="url(#manaE1)"/>
   <text x="1238" y="676" text-anchor="middle" font-size="10" fill="var(--text)">組み込み分析の画面は</text>
   <text x="1238" y="692" text-anchor="middle" font-size="10" fill="var(--text)">API ゲートウェイ経由でここを照会する</text>
@@ -496,8 +498,8 @@ details .table-wrap{box-shadow:none;}
   <text x="955" y="463.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">6</text>
   <path d="M955,389 L955,371" fill="none" stroke="var(--accent2)" stroke-width="2.0" stroke-dasharray="6 4" marker-end="url(#mevtE1)"/>
   <path d="M955,313 L955,303" fill="none" stroke="var(--accent2)" stroke-width="2.0" stroke-dasharray="6 4" marker-end="url(#mevtE1)"/>
-  <path d="M860,278 L820,278" fill="none" stroke="var(--accent2)" stroke-width="2.0" stroke-dasharray="6 4" marker-end="url(#mevtE1)"/>
-  <circle cx="840" cy="278" r="10" fill="var(--accent2)" stroke="var(--bg3)" stroke-width="2"/>
+  <path d="M860,278 L820,278" fill="none" stroke="var(--accent)" stroke-width="2.0" marker-end="url(#mapiE1)"/>
+  <circle cx="840" cy="278" r="10" fill="var(--accent)" stroke="var(--bg3)" stroke-width="2"/>
   <text x="840" y="281.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">7</text>
   <path d="M759,371 L759,389" fill="none" stroke="var(--accent)" stroke-width="2.0" marker-end="url(#mapiE1)"/>
   <path d="M190,606 L238,606" fill="none" stroke="var(--warn)" stroke-width="2.8" marker-end="url(#mfileE1)"/>
@@ -568,14 +570,15 @@ details .table-wrap{box-shadow:none;}
 <tr><td><strong>箱の右上の点</strong></td><td>置き場所。橙＝公開サブネット ／ 青＝プライベートサブネット ／ 赤＝隔離サブネット ／ 白抜き＝VPC の外（AWS が運用する）</td></tr>
 <tr><td><strong>破線の箱</strong></td><td>未確認・未着手・未決</td></tr>
 </tbody></table></div>
-<h3>1.2 この構成で決めていること</h3>
+<h3>1.2 この構成で仮に置いていること</h3>
+<p><strong>決定ではありません。</strong> 図を描くために置いた前提です。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>#</th><th>決めたこと</th><th>理由</th></tr></thead><tbody>
-<tr><td>1</td><td><strong>サーバ（EC2）を 1 台も持たない</strong></td><td>OS の更新・パッチを自分でやる対象をゼロにする。@8,000 円/月では運用対象の数がそのまま粗利を削る</td></tr>
-<tr><td>2</td><td><strong>入口は画面・API とファイルの 2 系統だけ</strong></td><td>入口が増えるほど、認証・監査・課金計測の取りこぼしが増える</td></tr>
-<tr><td>3</td><td><strong>ファイルは必ず S3 に一度置く</strong></td><td>受け取った原本を残し、取込の失敗をやり直せるようにする</td></tr>
-<tr><td>4</td><td><strong>DB は 1 つ。スキーマで所有者を分ける</strong></td><td>伝票登録とマスタ整合の検査を同じトランザクションでできる（<a href="02-system.html">システム構成</a> §3）</td></tr>
-<tr><td>5</td><td><strong>分析だけは最初から外に出す</strong></td><td>会計データは消せず増え続けるので、後から剥がすのが最も高くつく</td></tr>
+<thead><tr><th>#</th><th>置いたこと</th><th>理由</th><th>依存する未決</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>サーバ（EC2）を 1 台も持たない</strong></td><td>ホスト OS の更新を自分の仕事にしない（<strong>コンテナイメージの中の更新は残る</strong>）。@8,000 円/月では運用対象の数がそのまま粗利を削る</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>2</td><td><strong>入口は画面・API とファイルの 2 系統だけ</strong></td><td>入口が増えるほど、認証・監査・課金計測の取りこぼしが増える</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>3</td><td><strong>ファイルは必ず S3 に一度置く</strong></td><td>受け取った原本を残し、取込の失敗をやり直せるようにする</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>4</td><td><strong>DB は 1 つ。スキーマで所有者を分ける</strong></td><td>伝票登録とマスタ整合の検査を同じトランザクションでできる（<a href="02-system.html">システム構成</a> §3）</td><td>Q-03 / Q-36 / Q-30</td></tr>
+<tr><td>5</td><td><strong>分析だけは最初から外に出す</strong></td><td>会計データは消せず増え続けるので、後から剥がすのが最も高くつく</td><td>Q-32</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h2">2. データの流れ（13 本）</h2>
@@ -585,34 +588,34 @@ details .table-wrap{box-shadow:none;}
 <tr><td>1</td><td>利用者 → CloudFront + WAF</td><td>HTTPS</td><td>画面の表示、API 呼び出し</td></tr>
 <tr><td>2</td><td>顧客の ID 基盤 ⇔ Cognito</td><td>SAML 2.0 / OIDC</td><td>企業のアカウントでのサインイン</td></tr>
 <tr><td>3</td><td>CloudFront → ALB → API ゲートウェイ → 業務アプリ</td><td>HTTPS・JSON</td><td>画面からの照会と更新。<strong>ここでテナントを確定する</strong></td></tr>
-<tr><td>4</td><td>業務アプリ ⇔ ハブサービス</td><td>内部 API・JSON</td><td>採番、マスタ照会（<strong>基準日を必ず付ける</strong>）</td></tr>
+<tr><td>4</td><td>業務アプリ ⇔ ハブサービス</td><td>内部 API・JSON</td><td>採番、マスタの登録・更新。<strong>照会は当面、<code>hub</code> スキーマを読み取り専用で直接読む</strong>（<a href="02-system.html">システム構成</a> §3 の配信方式 段階 1）。どちらの経路でも基準日を付ける</td></tr>
 <tr><td>5</td><td>業務アプリ → Aurora</td><td>SQL</td><td>業務データの更新。<strong>送るイベントも同じトランザクションで書く</strong></td></tr>
 <tr><td>6</td><td>Aurora → Outbox リレー → EventBridge → SQS</td><td>JSON イベント</td><td>受注確定・出荷確定・給与確定などの「確定した事実」</td></tr>
 <tr><td>7</td><td>仕訳ゲートウェイ → 会計</td><td>内部 API・JSON</td><td>仕訳。<strong>会計へ書く経路はここだけ</strong></td></tr>
-<tr><td>8</td><td>ファイルの相手 → Transfer Family → S3 取込バケット</td><td>SFTP</td><td>移行データ、入金明細、取引先からの受発注</td></tr>
+<tr><td>8</td><td>ファイルの相手 → Transfer Family → S3 取込バケット</td><td>SFTP</td><td>移行データ、取引先からの受発注（入金明細は画面から上げる。下の表）</td></tr>
 <tr><td>9</td><td>S3 取込バケット → 取込ワーカー → Aurora</td><td>ファイル読み込み → SQL</td><td><strong>件数と合計を照合してから</strong>登録する</td></tr>
 <tr><td>10</td><td>Aurora → 出力・外部連携ワーカー → S3 出力バケット → 相手</td><td>ファイル</td><td>振込データ、仕訳データ、行政への提出ファイル</td></tr>
-<tr><td>11</td><td>出力・外部連携ワーカー ⇔ NAT Gateway ⇔ API の相手</td><td>HTTPS</td><td>決済、電子インボイスの送受信、電子申請</td></tr>
-<tr><td>12</td><td>業務アプリ → S3 証憑・帳票バケット</td><td>HTTPS（署名付き URL）</td><td>請求書・領収書などの証憑、発行した帳票</td></tr>
+<tr><td>11</td><td>出力・外部連携ワーカー ⇔ NAT Gateway ⇔ API の相手</td><td>HTTPS</td><td>決済、電子インボイスの送受信（行政の電子申請と銀行の API 接続は将来）</td></tr>
+<tr><td>12</td><td>業務アプリ → S3 証憑・帳票バケット</td><td>HTTPS（AWS の API）</td><td>請求書・領収書などの証憑、発行した帳票。<strong>利用者はアプリ経由で上げ下ろしする</strong>（ブラウザと S3 を直接つなぐかは未定）</td></tr>
 <tr><td>13</td><td>Aurora → S3 データレイク → Redshift Serverless</td><td>抽出（<strong>方式は未決</strong>）</td><td>分析用のデータ</td></tr>
 </tbody></table></div>
-<blockquote><strong>図に線を引いていない経路が 4 つあります。</strong> 線が増えると読めなくなるため、表で補います。  | 経路 | 中身 | |---|---| | SQS → 各業務アプリ | イベントを受け取るのは仕訳ゲートウェイだけではない（在庫引当など） | | ハブサービス・ワーカー → Aurora | すべてのサービスが Aurora に接続する | | 画面 → S3 取込バケット / S3 出力バケット | SFTP を使わず、画面から上げ下ろしする経路 | | 外部からの通知（Webhook）→ ALB | 決済などの相手から呼ばれる経路。1 と同じ入口を通す |</blockquote>
+<blockquote><strong>図に線を引いていない経路が 4 つあります。</strong> 線が増えると読めなくなるため、表で補います。  | 経路 | 中身 | |---|---| | SQS → 各業務アプリ | イベントを受け取るのは仕訳ゲートウェイだけではない（在庫引当など） | | ハブサービス・ワーカー → Aurora | すべてのサービスが Aurora に接続する | | 画面 → S3 取込バケット / S3 出力バケット | SFTP を使わず、画面から上げ下ろしする経路（入金明細・仕訳データなど）。1 と同じ入口を通り、アプリが S3 に置く | | 外部からの通知（Webhook）→ ALB | 決済などの相手から呼ばれる経路。1 と同じ入口を通す |</blockquote>
 <hr>
 <h2 id="h3">3. 外部とのつなぎ方と、ファイルのやり取り</h2>
 <p><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画</a>の外部 IF（B1〜B11）を、上の構成のどこで受けるかに割り当てました。</p>
-<p><strong>ファイル形式の列は想定です。</strong> 各制度・各機関の仕様書を確認していません（§9-3）。</p>
+<p><strong>ファイル形式の列は想定です。</strong> 各制度・各機関の仕様書を確認していません（§9-3）。<strong>「いつから」の列も案で、合意していません。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>相手</th><th>向き</th><th>つなぎ方</th><th>ファイル形式（想定）</th><th>受け口</th><th>いつから</th></tr></thead><tbody>
 <tr><td>B1</td><td>銀行（振込）</td><td>出</td><td>振込ファイルを出力し、<strong>利用者が自分でネットバンキングへ上げる</strong></td><td>全銀フォーマット（固定長テキスト）</td><td>S3 出力バケット</td><td>段階 2</td></tr>
 <tr><td>B1</td><td>銀行（入金明細）</td><td>入</td><td>明細ファイルを画面から上げる</td><td>全銀フォーマット / CSV</td><td>S3 取込バケット</td><td>段階 2</td></tr>
-<tr><td>B2</td><td>電子インボイス</td><td>双方向</td><td><strong>接続事業者の API を呼ぶ</strong>（自社では接続点にならない）</td><td>JP PINT（XML）</td><td>出力・外部連携ワーカー</td><td>段階 3</td></tr>
-<tr><td>B3</td><td>電子帳簿保存法</td><td>保存</td><td><span class="badge b-mute">—</span></td><td>PDF・画像・XML</td><td>S3 証憑・帳票バケット</td><td>段階 2</td></tr>
+<tr><td>B2</td><td>電子インボイス</td><td>双方向</td><td><strong>接続事業者の API を呼ぶ</strong>（自社では接続点にならない）</td><td>JP PINT（XML）</td><td>出力・外部連携ワーカー</td><td>段階 3（対応水準は Q-04）</td></tr>
+<tr><td>B3</td><td>電子帳簿保存法</td><td>保存</td><td><span class="badge b-mute">—</span></td><td>PDF・画像・XML</td><td>S3 証憑・帳票バケット</td><td>段階 2（対応水準は Q-04。<strong>Object Lock で保存要件を満たせるかは未確認</strong>）</td></tr>
 <tr><td>B4</td><td>e-Tax / eLTAX</td><td>出</td><td>提出用ファイルを出力し、利用者が提出する</td><td>各システムの取込形式（CSV / XML）</td><td>S3 出力バケット</td><td>段階 3</td></tr>
 <tr><td>B5</td><td>e-Gov</td><td>出</td><td>同上。API 接続は後回し</td><td>同上</td><td>S3 出力バケット</td><td>段階 3</td></tr>
 <tr><td>B6</td><td>会計事務所・税理士</td><td>双方向</td><td>仕訳データの出力と取込</td><td>CSV</td><td>S3 取込 / 出力バケット</td><td>段階 2</td></tr>
-<tr><td>B7</td><td>販売・購買 EDI</td><td>双方向</td><td>SFTP（業種によって違う）</td><td>業種ごとの標準</td><td>Transfer Family</td><td><strong>未定</strong></td></tr>
+<tr><td>B7</td><td>販売・購買 EDI</td><td>双方向</td><td><strong>未確認</strong>。SFTP を仮に置いたが、業種の標準手順に従う</td><td>業種ごとの標準</td><td>Transfer Family</td><td><strong>未定</strong></td></tr>
 <tr><td>B8</td><td>決済</td><td>双方向</td><td>決済代行の API と通知</td><td>JSON</td><td>ALB / NAT Gateway</td><td><strong>未定</strong></td></tr>
-<tr><td>B9</td><td>現行システムからの移行</td><td>入</td><td>抽出ファイルを SFTP か画面で受ける</td><td>CSV / データベースの書き出し</td><td>Transfer Family / S3 取込バケット</td><td><strong>段階 1</strong>（1 社分で試す）</td></tr>
+<tr><td>B9</td><td>現行システムからの移行</td><td>入</td><td>抽出ファイルを SFTP か画面で受ける</td><td>CSV / データベースの書き出し</td><td>Transfer Family / S3 取込バケット</td><td>段階 2（段階 1 では試験データを S3 に直接置く）</td></tr>
 <tr><td>B10</td><td>企業の ID 基盤</td><td>入</td><td>SAML 2.0 / OIDC</td><td><span class="badge b-mute">—</span></td><td>Cognito</td><td>段階 2</td></tr>
 <tr><td>B11</td><td>GitHub</td><td>入</td><td>GitHub Actions から OIDC で AWS に入る</td><td>コンテナイメージ</td><td>ECR</td><td>段階 1</td></tr>
 </tbody></table></div>
@@ -636,7 +639,7 @@ details .table-wrap{box-shadow:none;}
 </tbody></table></div>
 <hr>
 <h2 id="h4">4. 使う技術 — OS / ミドルウェア / ソフトウェア</h2>
-<p><strong>自分で OS を管理する箇所はありません。</strong> コンテナの中身（下の表の「ミドルウェア」と「載せるもの」）だけを持ちます。</p>
+<p><strong>ホストの OS は持ちません。</strong> 持つのはコンテナイメージの中身（土台の Linux・ミドルウェア・載せるもの）で、 <strong>イメージの中の更新は自分の仕事として残ります。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>部品</th><th>動かす場所</th><th>OS</th><th>ミドルウェア・実行環境</th><th>載せるもの</th></tr></thead><tbody>
 <tr><td>画面</td><td>S3 + CloudFront</td><td>持たない</td><td><span class="badge b-mute">—</span></td><td>画面のプログラム（TypeScript。<strong>枠組みは未決</strong>）</td></tr>
@@ -654,14 +657,21 @@ details .table-wrap{box-shadow:none;}
 <h3>4.1 スキーマの割り当て（仮）</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>スキーマ</th><th>持ち主</th><th>中身</th><th>他からの扱い</th></tr></thead><tbody>
-<tr><td><code>hub</code></td><td>ハブサービス</td><td>取引先・品目・組織・従業員、コードの対応、伝票どうしの連結</td><td>読み取り専用で直接参照。書き込みは API 経由</td></tr>
+<tr><td><code>hub</code></td><td>ハブサービス</td><td>取引先・品目・組織・従業員、コードの対応、伝票どうしの連結、<strong>共通トランザクション（在庫の移動と残高。範囲は Q-40）</strong></td><td>読み取り専用で直接参照。書き込みは API 経由</td></tr>
 <tr><td><code>sales</code></td><td>販売管理</td><td>見積・受注・出荷・請求</td><td>触らない</td></tr>
-<tr><td><code>production</code></td><td>生産管理</td><td>製造指示・実績・在庫の移動</td><td>触らない</td></tr>
+<tr><td><code>production</code></td><td>生産管理</td><td>製造指示・実績</td><td>触らない</td></tr>
 <tr><td><code>hcm</code></td><td>HCM</td><td>人事・勤怠・給与・評価</td><td>触らない</td></tr>
 <tr><td><code>accounting</code></td><td>会計</td><td>仕訳・元帳・会計期間</td><td>触らない。<strong>書くのは仕訳ゲートウェイ経由のみ</strong></td></tr>
-<tr><td><code>integration</code></td><td>統合層</td><td>送信待ちイベント（Outbox）、ジョブ、取込の履歴</td><td>各アプリは自分のイベントを書くだけ</td></tr>
+<tr><td><code>integration</code></td><td>統合層</td><td>送信待ちイベント（Outbox）、ジョブテーブル、取込の履歴</td><td>各アプリは自分のイベントを書くだけ</td></tr>
 <tr><td><code>ext</code></td><td>拡張機構</td><td>顧客が足した項目</td><td>本体のテーブルに列を足さない</td></tr>
 </tbody></table></div>
+<ul>
+<li><strong>在庫は仮に <code>hub</code> へ置きました。</strong> 販売・生産・店舗の 3 つが見るため、1 つのアプリの中には置けません（D-09 / <a href="00-overview.html">全体像</a> §3）。</li>
+</ul>
+<p>どのトランザクションまで共通側に上げるかは Q-40 で決まります</p>
+<ul>
+<li><strong>スキーマの呼び名は文書間で揃っていません。</strong> 全体図は <code>mdm</code> / <code>ods</code> / <code>integration</code>、<a href="02-system.html">システム構成</a>は <code>hub</code>。本書は後者に合わせました</li>
+</ul>
 <p><strong>全テーブルに <code>tenant_id</code> を持たせ、行レベルセキュリティで絞ります。</strong> 既存アプリのテーブルに <code>tenant_id</code> があるかは未確認です（Q-35）。</p>
 <hr>
 <h2 id="h5">5. AWS のサービス一覧</h2>
@@ -674,7 +684,7 @@ details .table-wrap{box-shadow:none;}
 <tr><td>入口</td><td>Amazon Cognito</td><td>利用者認証、企業 SSO</td><td>VPC の外</td><td>2</td></tr>
 <tr><td>入口</td><td>Application Load Balancer</td><td>コンテナへの振り分け</td><td>公開サブネット</td><td><strong>1</strong></td></tr>
 <tr><td>入口</td><td>AWS Transfer Family</td><td>SFTP の受け口</td><td>VPC の外</td><td>2</td></tr>
-<tr><td>実行</td><td>Amazon ECS on AWS Fargate</td><td>業務アプリ・統合・ワーカー</td><td>プライベートサブネット</td><td><strong>1</strong></td></tr>
+<tr><td>実行</td><td>Amazon ECS on AWS Fargate</td><td>業務アプリ・統合・ワーカー</td><td>プライベートサブネット（<strong>段階 1 だけ公開サブネット</strong>）</td><td><strong>1</strong></td></tr>
 <tr><td>実行</td><td>Amazon ECR</td><td>コンテナイメージの置き場</td><td>VPC の外</td><td><strong>1</strong></td></tr>
 <tr><td>実行</td><td>AWS Lambda</td><td>顧客の拡張の実行</td><td>VPC の外</td><td>3</td></tr>
 <tr><td>実行</td><td>Amazon Bedrock</td><td>生成 AI の呼び出し</td><td>VPC の外</td><td>3</td></tr>
@@ -682,10 +692,10 @@ details .table-wrap{box-shadow:none;}
 <tr><td>データ</td><td>Amazon S3</td><td>取込・出力・証憑・データレイク</td><td>VPC の外</td><td><strong>1</strong>（最小は 1 本）</td></tr>
 <tr><td>データ</td><td>S3 Object Lock</td><td>証憑を消せない形で保存</td><td><span class="badge b-mute">—</span></td><td>2</td></tr>
 <tr><td>統合</td><td>Amazon EventBridge</td><td>イベントの配り先を決める</td><td>VPC の外</td><td>2</td></tr>
-<tr><td>統合</td><td>Amazon SQS</td><td>受け手ごとのキュー、失敗の退避</td><td>VPC の外</td><td>2</td></tr>
+<tr><td>統合</td><td>Amazon SQS</td><td>イベントの受け手ごとのキュー、失敗の退避（<strong>ジョブには使わない</strong>）</td><td>VPC の外</td><td>2</td></tr>
 <tr><td>統合</td><td>Amazon EventBridge Scheduler</td><td>定期ジョブの起動</td><td>VPC の外</td><td>2</td></tr>
 <tr><td>分析</td><td>AWS Glue</td><td>データレイクの目録と変換</td><td>VPC の外</td><td>3</td></tr>
-<tr><td>分析</td><td>Amazon Redshift Serverless</td><td>集計済みデータの照会</td><td>VPC の外</td><td>3</td></tr>
+<tr><td>分析</td><td>Amazon Redshift Serverless</td><td>集計済みデータの照会</td><td>プライベートサブネット</td><td>3</td></tr>
 <tr><td>通信</td><td>NAT Gateway</td><td>外部 API を呼ぶ出口</td><td>公開サブネット</td><td>2</td></tr>
 <tr><td>通信</td><td>VPC エンドポイント</td><td>S3 などへ外に出ずにつなぐ</td><td>プライベートサブネット</td><td>2</td></tr>
 <tr><td>横断</td><td>AWS CloudTrail</td><td>AWS 上の操作の記録</td><td><span class="badge b-mute">—</span></td><td>2</td></tr>
@@ -698,16 +708,25 @@ details .table-wrap{box-shadow:none;}
 <tr><td>横断</td><td>AWS Organizations / IAM Identity Center</td><td>アカウントの分離と入り方</td><td><span class="badge b-mute">—</span></td><td>2</td></tr>
 </tbody></table></div>
 <p><strong>段階 1 で使うのは 7 つです</strong>（ALB / ECS on Fargate / ECR / PostgreSQL / S3 / CloudWatch / Secrets Manager）。 ここで確かめるのは 1 点、<strong>行レベルセキュリティでテナントが本当に分かれるか</strong>です。</p>
+<p><strong>段階 1 だけは、コンテナを公開サブネットに置いてパブリック IP を付けます。</strong> プライベートサブネットのコンテナが ECR からイメージを取るには NAT Gateway か VPC エンドポイントが要り、どちらも段階 2 に回しているためです。 ALB からの通信だけを受ける設定にし、段階 2 でプライベートサブネットへ移します。</p>
+<h3>5.1 キューとイベントの使い分け</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>用途</th><th>使うもの</th><th>理由</th></tr></thead><tbody>
+<tr><td>ジョブ（締め・集計・取込の実行待ち）</td><td><strong>PostgreSQL のジョブテーブル</strong>（<code>integration</code> スキーマ）</td><td><a href="02-system.html">システム構成</a> §3 のとおり。テナントごとの順番の制御を自分で書ける</td></tr>
+<tr><td>モジュール間のイベント</td><td>Outbox → EventBridge → SQS（<strong>仮置き。Q-34</strong>）</td><td>失敗の退避と再送を自作しないため</td></tr>
+</tbody></table></div>
+<p><strong>イベントも PostgreSQL だけで済ませる案とは比べていません</strong>（§8）。</p>
 <hr>
 <h2 id="h6">6. ネットワークとアカウント</h2>
 <h3>6.1 ネットワーク</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>区画</th><th>置くもの</th><th>外との通信</th></tr></thead><tbody>
 <tr><td>公開サブネット</td><td>ALB、NAT Gateway</td><td>外から入れる</td></tr>
-<tr><td>プライベートサブネット</td><td>コンテナ（業務アプリ・統合・ワーカー）</td><td>外からは入れない。外へは NAT Gateway 経由</td></tr>
+<tr><td>プライベートサブネット</td><td>コンテナ（業務アプリ・統合・ワーカー）、Redshift Serverless（段階 3）</td><td>外からは入れない。外へは NAT Gateway 経由</td></tr>
 <tr><td>隔離サブネット</td><td>Aurora</td><td><strong>外と通信しない</strong>。コンテナからのみ</td></tr>
 </tbody></table></div>
 <p>複数の AZ にまたがって同じ区画を作ります。S3 など AWS のサービスへは VPC エンドポイントでつなぎ、 NAT Gateway を通る通信を外部 API の呼び出しだけに絞ります。</p>
+<p>ALB は公開サブネットに置くため、<strong>CloudFront を通らない直接のアクセスを塞ぐ設定</strong>が別に要ります（方法は未確認）。</p>
 <h3>6.2 アカウント</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>アカウント</th><th>用途</th><th>段階</th></tr></thead><tbody>
@@ -753,19 +772,20 @@ details .table-wrap{box-shadow:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>案</th><th>採らなかった理由</th><th>見直す条件</th></tr></thead><tbody>
 <tr><td>Amazon API Gateway を入口にする</td><td>コンテナの前段としては ALB で足りる。入口を自作の薄い層 1 つに寄せたい</td><td>利用量に応じた課金や公開 API が要るとき</td></tr>
+<tr><td>イベント配信も PostgreSQL だけで済ませる</td><td><strong>比べていない。</strong> 「製品を足す前に設計で」（<a href="02-system.html">システム構成</a> §3）に沿うのはこちら。EventBridge + SQS を置いたのは、失敗の退避と再送を自作しないため</td><td>Q-34 の費用試算の結果で決める</td></tr>
 <tr><td>マネージド Kafka（Amazon MSK）</td><td>常時動かす基盤が増える。<strong>費用が単価に乗るか未試算</strong>（Q-34）</td><td>イベントの量が SQS で捌けなくなったとき</td></tr>
 <tr><td>Kubernetes（Amazon EKS）</td><td>運用の対象が増える。今の規模では Fargate で足りる</td><td>コンテナの数や配置の制御が Fargate で足りなくなったとき</td></tr>
 <tr><td>キャッシュ（Amazon ElastiCache）</td><td>マスタ履歴と時点がずれる事故を抱える（<a href="02-system.html">システム構成</a> §3）</td><td>実測で DB の読み取りが詰まったとき</td></tr>
 <tr><td>全文検索（Amazon OpenSearch Service）</td><td>PostgreSQL の機能で始められる</td><td>検索の要件が PostgreSQL で満たせなくなったとき</td></tr>
 <tr><td>テナントごとに DB を分ける</td><td>830 社分の DB を運用することになる</td><td>「顧客 A だけ昨日に戻す」に応えると決めたとき（Q-36）</td></tr>
-<tr><td>画面だけ Vercel に置く</td><td>監査の記録が 2 系統に割れる（§7）</td><td>画面の反復速度が明確に足りなくなったとき</td></tr>
+<tr><td>画面だけ Vercel に置く</td><td>運用する基盤と標準が 2 つになる。本リポジトリに Vercel の標準が無い（§7）。<strong>画面層だけなら技術的には素直に載る</strong>（<a href="02-system.html">システム構成</a> §4）</td><td>画面の反復速度が明確に足りなくなったとき</td></tr>
 <tr><td>EC2 にアプリを載せる</td><td>OS の更新が自分の仕事になる</td><td>Fargate で動かせないソフトウェアが出たとき</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h9">9. このドキュメントで確認していないこと</h2>
 <ol>
 <li><strong>この構成は机上の案で、1 つも動かしていない</strong>。段階 1 の PoC も未実施</li>
-<li><strong>費用を試算していない</strong>。@8,000 円/月で成立するかは分からない。ALB・NAT Gateway・Transfer Family・Aurora は使わなくても時間で課金されるが、金額は取得していない</li>
+<li><strong>費用を試算していない</strong>。@8,000 円/月で成立するかは分からない。ALB・NAT Gateway・Transfer Family・Aurora・常駐するコンテナ・インターフェイス型の VPC エンドポイントは、使わなくても時間で課金されるが、金額は取得していない</li>
 <li><strong>§3 のファイル形式は想定</strong>で、全銀フォーマット・JP PINT・e-Tax・eLTAX・e-Gov の仕様書を確認していない</li>
 <li><strong>各サービスの仕様を公式ドキュメントで確認していない</strong>。とくに次の 4 点は前提にしているが未確認</li>
 </ol>
@@ -778,12 +798,21 @@ details .table-wrap{box-shadow:none;}
 <ol>
 <li><strong>既存アプリの言語・枠組み・DB の構造を見ていない</strong>（Q-29 / Q-35）。§4 の「Python か Java」はそのため</li>
 <li><strong><code>tenant_id</code> が既存テーブルにあるかを確認していない</strong>。無ければ §4.1 の前提が崩れ、移行の作業量が変わる</li>
-<li>§0 の 6 つは<strong>仮置き</strong>で、決定ではない</li>
+<li>§0 の 7 つと §1.2 の 5 つは<strong>仮置き</strong>で、決定ではない</li>
 <li><strong>性能・可用性・復旧時間の目標を置いていない</strong>。複数 AZ にする以外の設計根拠が無い</li>
 <li>§8 の「見直す条件」は目安で、数値の基準を決めていない</li>
 <li>災害対策（別リージョンへの退避）は扱っていない</li>
 <li>「Vercel の使用量課金はトラフィック増で跳ねやすい」（§7）は<strong>出典未確認</strong></li>
 <li>§7 の「830 社・18 万ライセンス」は<strong>ブループリントの記載値</strong>で、互いに噛み合っていない（Q-13 / Q-15 が未決）</li>
+<li><strong>既存アプリがいま何の基盤・何の DB で動いているかを見ていない</strong>。図は移行後の形で、移行期の部品（包む層・CDC）は描いていない</li>
+<li>§3 の「いつから」と §5 の「段階」は<strong>案で、合意していない</strong></li>
+<li><strong>Cognito は、1 つのユーザープールにつなげる企業の ID 基盤の数に上限がある</strong>（既定 300、引き上げて 1,000。L2 レビューで公式ドキュメントを確認）。830 社がそれぞれつなぐと既定値を超える。何社が SSO を使うかは未確認</li>
+<li><strong>EventBridge と SQS がイベントの順序を保つかを確認していない</strong>。会計のイベントが順序に依存するなら設計が変わる</li>
+<li>S3 Object Lock で電子帳簿保存法の保存要件を満たせるかは未確認（Q-04）</li>
+<li>イベント配信を PostgreSQL だけで済ませる案と比べていない（§5.1 / §8）</li>
+<li>取引先 EDI の接続手順、ALB への直接アクセスを塞ぐ方法は未確認</li>
+<li>スキーマの呼び名（<code>hub</code> と <code>mdm</code> / <code>ods</code>）を文書間で揃えていない</li>
+<li>証憑の上げ下ろしをアプリ経由にした場合のファイルサイズの上限を見ていない</li>
 </ol>
 <hr>
 <h2 id="h10">関連</h2>
@@ -793,7 +822,7 @@ details .table-wrap{box-shadow:none;}
 <li><a href="02-system.html">システム構成</a></li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-10 16:04</p>
+  <p class="updated">生成: 2026-12-10 16:14</p>
 </div>
 
 <div id="figBar">
