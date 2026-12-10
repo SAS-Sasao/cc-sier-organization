@@ -46,15 +46,15 @@
   <text x="46" y="306" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">基準</text>
   <text x="46" y="460" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">状態</text>
   <text x="46" y="574" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">成果</text>
-  <path d="M372.0,80 H656.0 A8,8 0 0 1 664.0,88 V131 C580.0,149 448.0,117 364.0,131 V88 A8,8 0 0 1 372.0,80 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M372.0,80 H656.0 A8,8 0 0 1 664.0,88 V136 C580.0,145 448.0,127 364.0,136 V88 A8,8 0 0 1 372.0,80 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M365.0,106 H663.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">GrowthNow ブループリント</text>
-  <text x="514.0" y="122" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">画像 PDF・テキスト層なし / 目視で書き起こし</text>
+  <text x="514.0" y="120" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">画像 PDF・テキスト層なし / 目視で書き起こし</text>
   <line x1="514.0" y1="146" x2="514.0" y2="172" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
-  <path d="M372.0,176 H656.0 A8,8 0 0 1 664.0,184 V227 C580.0,245 448.0,213 364.0,227 V184 A8,8 0 0 1 372.0,176 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M372.0,176 H656.0 A8,8 0 0 1 664.0,184 V232 C580.0,241 448.0,223 364.0,232 V184 A8,8 0 0 1 372.0,176 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M365.0,202 H663.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">プログラム計画</text>
-  <text x="514.0" y="218" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">読解・外部 IF・論点・スケジュール</text>
+  <text x="514.0" y="216" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">読解・外部 IF・論点・スケジュール</text>
   <line x1="514.0" y1="242" x2="514.0" y2="256" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="236.0" y1="256" x2="792.0" y2="256" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="236.0" y1="256" x2="236.0" y2="274" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
@@ -65,21 +65,24 @@
   <text x="236.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PJ 運営ガイド</text>
   <text x="236.0" y="324" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent)">どう進めるか</text>
   <text x="236.0" y="345" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">体制・ゲート・完了判定</text>
-  <path d="M404,278 H624 A8,8 0 0 1 632,286 V379 C565.9,397 462.1,365 396,379 V286 A8,8 0 0 1 404,278 Z" fill="color-mix(in srgb,var(--accent) 12%,var(--bg2))" stroke="var(--accent)" stroke-width="3" filter="url(#shD)"/>
-  <path d="M397,304 H631" stroke="var(--accent)" stroke-width="2" opacity="1"/>
-  <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">インプリメント設計</text>
-  <text x="514.0" y="324" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent)">どう作るか</text>
-  <text x="514.0" y="345" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">仕組み 28 項目・標準化</text>
-  <rect x="572" y="267" width="60" height="21" rx="10.5" fill="var(--accent)"/>
-  <text x="602" y="282" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">現在地</text>
-  <path d="M682,278 H902 A8,8 0 0 1 910,286 V319 C843.9,337 740.1,305 674,319 V286 A8,8 0 0 1 682,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M397,304 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
+  <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">アーキテクチャ</text>
+  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">製品の構造 — 正本・連携・配置</text>
+  <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="color-mix(in srgb,var(--accent) 12%,var(--bg2))" stroke="var(--accent)" stroke-width="3" filter="url(#shD)"/>
+  <path d="M397,364 H631" stroke="var(--accent)" stroke-width="2" opacity="1"/>
+  <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">インプリメント設計</text>
+  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">開発の仕組み 28 項目・標準化</text>
+  <rect x="572" y="327" width="60" height="21" rx="10.5" fill="var(--accent)"/>
+  <text x="602" y="342" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">現在地</text>
+  <path d="M682,278 H902 A8,8 0 0 1 910,286 V324 C843.9,333 740.1,315 674,324 V286 A8,8 0 0 1 682,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,304 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">成果物一覧</text>
-  <text x="792.0" y="320" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">文書 34 件 / 1 月必須 20</text>
-  <path d="M682,338 H902 A8,8 0 0 1 910,346 V379 C843.9,397 740.1,365 674,379 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <text x="792.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">文書 34 件 / 1 月必須 20</text>
+  <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">図の棚卸し</text>
-  <text x="792.0" y="380" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 31 件 / 1 月必須 22</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 31 件 / 1 月必須 22</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -119,7 +122,7 @@
 <!-- /diagram:o-01 -->
 
 
-**3 本の基準文書は「どう進めるか / どう作るか / 何を出すか」で割れています。**
+**基準文書は「どう進めるか / どう作るか / 何を出すか」の 3 つの問いで割れています。**
 本書は中央の「どう作るか」にあたります。必要な図の一覧は[図の棚卸し](diagram-inventory.md)を参照してください。
 
 ---
@@ -244,7 +247,7 @@
 | X-05 | Plugin 配布 | 他メンバー・他案件への展開 |
 | X-06 | 秘密情報管理 | トークン・鍵の扱い |
 | X-07 | 権限設計 | AI に何を許すか／許さないか |
-| X-08 | 完了判定の規律 | 主張ではなく証拠（[運営ガイド §6](pj-operation-guide.md)） |
+| X-08 | 完了判定の規律 | 主張ではなく証拠（[運営ガイド §7](pj-operation-guide.md)） |
 | X-09 | 記録と学習 | 実行記録の蓄積と再利用 |
 | X-10 | コスト管理 | AI 実行コストの制御 |
 | **X-11** | **共通データ構造の標準** | 共通マスタ・共通トランザクションのスキーマと採番 |
@@ -300,7 +303,7 @@
 | X-08 | 完了判定 | ❌ **機能していない** | `completed` 237 件中 **92.4%** が未検証事項を書いていない |
 | X-09 | 記録と学習 | ✅ あり | タスク記録 + 学習蓄積の仕組みあり |
 | X-10 | コスト管理 | 🔶 一部 | 方針設定のみ |
-| L-19 | マスタ統合 | ❌ **無し** | 方式案は [PJ 運営ガイド §1.5](pj-operation-guide.md)。標準は未着手 |
+| L-19 | マスタ統合 | ❌ **無し** | 方式案は [アーキテクチャ システム構成](architecture/02-system.md)。標準は未着手 |
 | L-20 | イベント連携 | ❌ **無し** | 基盤の選定も未（Q-34） |
 | L-21 | 既存アプリ統合 | ❌ **無し** | 既存の中身が未確認（Q-29 / Q-30） |
 | X-11 | 共通データ構造 | ❌ **無し** | §4.6 で扱う |
@@ -862,7 +865,7 @@ GrowthNow は**複数のモジュールが 1 つの製品として売られま�
 
 ## 9. 検証と完了判定（X-08）
 
-[運営ガイド §6](pj-operation-guide.md) の規律を、仕組みとして埋め込みます。
+[運営ガイド §7](pj-operation-guide.md) の規律を、仕組みとして埋め込みます。
 
 | 仕組み | 内容 |
 |---|---|

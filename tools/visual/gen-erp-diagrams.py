@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ERP ドキュメント群の図を生成し、各 MD のマーカー間へ差し込む。
 
-手で SVG を複製しないための生成器。立ち位置図は 4 文書に載せ、
+手で SVG を複製しないための生成器。立ち位置図は 6 文書に載せ、
 **開いているページだけを現在地として強調する**ため、同じ図の変種が複数要る。
 複製すると必ずどれかが古くなるので、ここで一元生成する。
 
@@ -212,8 +212,11 @@ SHAPE_LABEL = {"app": "アプリ", "db": "データベース", "store": "スト�
 def docpath(x, y, w, h):
     """書類の形（下辺が波打つ長方形）。パワポの資料アイコンに寄せた。"""
     r = 8
-    return (f"M{x+r},{y} H{x+w-r} A{r},{r} 0 0 1 {x+w},{y+r} V{y+h-13} "
-            f"C{x+w*0.72:.1f},{y+h+5} {x+w*0.28:.1f},{y+h-27} {x},{y+h-13} "
+    # 低い箱は波を浅くする。同じ振幅だと左半分で本文に波が重なる
+    # （実測 2026-12-10: 高さ 54 の箱を現在地にすると太線が文字を横切った）。
+    e, c1, c2 = (13, 5, -27) if h >= 70 else (8, 1, -17)
+    return (f"M{x+r},{y} H{x+w-r} A{r},{r} 0 0 1 {x+w},{y+r} V{y+h-e} "
+            f"C{x+w*0.72:.1f},{y+h+c1} {x+w*0.28:.1f},{y+h+c2} {x},{y+h-e} "
             f"V{y+r} A{r},{r} 0 0 1 {x+r},{y} Z")
 
 
@@ -229,7 +232,7 @@ def docbox(x, y, w, h, title, lines, *, current=False, accent=AC, tone=BG2):
              f'font-weight="700" fill="{T}">{title}</text>')
     # 本文の開始位置は箱の高さから決める。固定値 46 だと高さ 48 の箱で
     # 波打つ下辺の外に文字が出る（実測 2026-12-08: 成果物一覧・図の棚卸しで発生）。
-    ty = y + (42 if h < 70 else 46)
+    ty = y + (40 if h < 70 else 46)
     for i, (txt, sz, col, wt) in enumerate(lines):
         o.append(f'<text x="{x+w/2}" y="{ty}" text-anchor="middle" font-size="{sz}" '
                  f'font-weight="{wt}" fill="{col}">{txt}</text>')
@@ -309,8 +312,13 @@ def positioning(current: str) -> str:
     g.append(docbox(COLS[0][0], 278, COLS[0][1], 114, "PJ 運営ガイド",
                     [("どう進めるか", 15, AC, 700), ("体制・ゲート・完了判定", 10.5, M, 400)],
                     current=(current == "pj-operation-guide")))
-    g.append(docbox(COLS[1][0], 278, COLS[1][1], 114, "インプリメント設計",
-                    [("どう作るか", 15, AC, 700), ("仕組み 28 項目・標準化", 10.5, M, 400)],
+    # 「どう作るか」は 2 冊。製品の構造（アーキテクチャ）と開発の仕組み（インプリメント設計）。
+    # 2026-12-09 までアーキテクチャを PJ 運営ガイドに積んでいたため、列が 1 冊だった。
+    g.append(docbox(COLS[1][0], 278, COLS[1][1], 54, "アーキテクチャ",
+                    [("製品の構造 — 正本・連携・配置", 10.5, M, 400)],
+                    current=(current == "architecture")))
+    g.append(docbox(COLS[1][0], 338, COLS[1][1], 54, "インプリメント設計",
+                    [("開発の仕組み 28 項目・標準化", 10.5, M, 400)],
                     current=(current == "system-implementation-design")))
     g.append(docbox(COLS[2][0], 278, COLS[2][1], 54, "成果物一覧",
                     [("文書 34 件 / 1 月必須 20", 10.5, M, 400)],
@@ -1983,11 +1991,15 @@ def inject(path: Path, did: str, svg: str) -> bool:
 
 if __name__ == "__main__":
     targets = {
+        # A-01 は 2 箇所に載せる（運営ガイド §1 とアーキテクチャ 全体像）。
+        # 詳細（A-02 / A-03）はアーキテクチャ側だけ。
         "pj-operation-guide": [("o-01", positioning("pj-operation-guide")),
                                ("o-07", dev_overview()),
-                               ("a-01", architecture()),
-                               ("a-02", module_maturity()),
-                               ("a-03", product_structure())],
+                               ("a-01", architecture())],
+        "architecture/00-overview": [("o-01", positioning("architecture")),
+                                     ("a-01", architecture()),
+                                     ("a-02", module_maturity()),
+                                     ("a-03", product_structure())],
         "system-implementation-design": [
             ("o-01", positioning("system-implementation-design")),
             ("e-04", stack()),

@@ -40,6 +40,11 @@ if not md_files:
 def esc(t):
     return htmlmod.escape(t, quote=False)
 
+CUR_DIR = analyses_dir          # 変換中の MD が置かれているディレクトリ（parse_report が設定）
+ERP_ROOT = analyses_dir.resolve()
+REPO_ROOT = Path.cwd().resolve()
+
+
 def fix_link(url, slugs):
     """レポート間リンクは .html へ、組織スコープへのリンクは GitHub blob へ向ける。"""
     if url.startswith(("http://", "https://", "#", "mailto:")):
@@ -47,6 +52,18 @@ def fix_link(url, slugs):
     # 相対パスに .companies/ が含まれるものはリポジトリを直接見せる
     if ".companies/" in url:
         return f"{repo_blob}/.companies/" + url.split(".companies/", 1)[1]
+    # ディレクトリをまたぐリンク（シリーズ ⇔ 上位文書）。docs/erp 配下の MD は
+    # すべて HTML になるので、相対パスを保ったまま拡張子だけ替える。
+    # 実測 2026-12-10: basics/ から ../open-questions.md へのリンクが
+    # blob/main/open-questions.md（存在しない）になっていた。
+    path, _, frag = url.partition('#')
+    if path.endswith(".md") and "/" in path:
+        tgt = (CUR_DIR / path).resolve()
+        suffix = ('#' + frag) if frag else ''
+        if tgt.is_relative_to(ERP_ROOT):
+            return path[:-3] + ".html" + suffix
+        if tgt.is_relative_to(REPO_ROOT):
+            return f"{repo_blob}/{tgt.relative_to(REPO_ROOT).as_posix()}{suffix}"
     # 兄弟レポートへのリンク
     base = url.split("/")[-1]
     if base.endswith(".md") and base[:-3] in slugs:
@@ -261,6 +278,8 @@ def md_to_html(body, slugs):
 # ============================================================
 
 def parse_report(path, slugs):
+    global CUR_DIR
+    CUR_DIR = path.parent
     raw = path.read_text(encoding='utf-8')
     title_m = re.search(r'^#\s+(.+)$', raw, re.M)
     title = title_m.group(1).strip() if title_m else path.stem
@@ -523,6 +542,7 @@ details .table-wrap{box-shadow:none;}
 # ============================================================
 SERIES = {
     "basics": ("ERP 入門", "初学者向け。GrowthNow を作る立場から必要な範囲に絞った ERP の学習資料。"),
+    "architecture": ("アーキテクチャ", "GrowthNow をどう作るか。全体図・製品構成・システム構成・クラウド配置。"),
 }
 
 

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 — インフラ構成（クラウド配置） | ERP / GrowthNow</title>
+<style>
+/* ---- パレット（ダーク既定 / ライト上書き）---- */
+:root{
+  --bg:#0c1320; --bg2:#141d2c; --bg3:#1a2434; --bg4:#222f44;
+  --text:#e6edf7; --muted:#97a6bd; --border:#27344a; --border2:#38485f;
+  --accent:#5b8def; --accent2:#8b6cf6; --code:#ffcb6b;
+  --ok:#3cc08d; --warn:#f0a93b; --ng:#ef5f6b; --info:#4cc4e0;
+  --dot:rgba(255,255,255,.05);
+  --sheet:0 14px 40px rgba(0,0,0,.45);
+  --lift:0 2px 12px rgba(0,0,0,.26);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#eef2f7; --bg2:#ffffff; --bg3:#f4f7fb; --bg4:#e8eef7;
+    --text:#111a28; --muted:#55657d; --border:#dde4ee; --border2:#c3cedd;
+    --accent:#2f6fe4; --accent2:#6d4ae0; --code:#a8570b;
+    --ok:#1b9c6d; --warn:#c77c10; --ng:#d63d4c; --info:#1b8fae;
+    --dot:rgba(23,43,77,.07);
+    --sheet:0 10px 30px rgba(23,43,77,.10);
+    --lift:0 2px 10px rgba(23,43,77,.08);
+  }
+}
+*{box-sizing:border-box;}
+
+/* ---- キャンバス（draw.io 風のドットグリッド）---- */
+body{
+  margin:0; color:var(--text); line-height:1.9;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-feature-settings:"palt" 1;
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+
+/* ---- シート（キャンバスに置かれた紙）---- */
+.wrap{
+  max-width:1060px; margin:28px auto 64px; padding:40px 46px 56px;
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:16px; box-shadow:var(--sheet);
+}
+@media(max-width:720px){ .wrap{margin:0;border-radius:0;border-left:0;border-right:0;padding:26px 18px 40px;} }
+
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;}
+a:hover{border-bottom-color:currentColor;}
+
+.crumb{font-size:12.5px;color:var(--muted);margin-bottom:22px;letter-spacing:.02em;}
+.crumb a{color:var(--muted);}
+
+/* ---- 見出し ---- */
+h1{
+  font-size:28px;line-height:1.5;margin:0 0 10px;padding:0 0 16px;letter-spacing:.01em;
+  border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--accent),var(--accent2) 55%,transparent) 1;
+}
+h2{
+  font-size:19.5px;margin:52px 0 16px;padding:10px 14px;scroll-margin-top:16px;letter-spacing:.01em;
+  background:linear-gradient(90deg,var(--bg3),transparent 70%);
+  border-left:4px solid var(--accent); border-radius:0 8px 8px 0;
+}
+h3{font-size:16.5px;margin:32px 0 10px;padding-left:12px;border-left:3px solid var(--border2);}
+h4{font-size:14.5px;margin:22px 0 8px;color:var(--muted);letter-spacing:.03em;}
+p{margin:13px 0;}
+hr{border:0;border-top:1px dashed var(--border2);margin:38px 0;}
+strong{color:var(--text);font-weight:700;}
+
+/* ---- コード ---- */
+code{
+  background:var(--bg3);color:var(--code);padding:2px 7px;border:1px solid var(--border);
+  border-radius:5px;font-size:.85em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  word-break:break-all;
+}
+pre{
+  background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:16px 18px;overflow-x:auto;box-shadow:var(--lift);position:relative;
+}
+pre code{background:none;color:var(--text);padding:0;border:0;font-size:12.8px;line-height:1.75;}
+
+/* ---- 引用＝注記パネル ---- */
+blockquote{
+  margin:20px 0;padding:14px 18px;background:var(--bg3);
+  border:1px solid var(--border);border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0;color:var(--muted);box-shadow:var(--lift);
+}
+blockquote strong{color:var(--text);}
+blockquote p{margin:6px 0;}
+
+ul,ol{padding-left:26px;margin:13px 0;}
+li{margin:7px 0;}
+li::marker{color:var(--accent);}
+
+/* ---- テーブル ---- */
+.table-wrap{
+  margin:22px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:12px;box-shadow:var(--lift);
+}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.6px;min-width:520px;}
+thead th{
+  position:sticky;top:0;z-index:2;background:var(--bg4);
+  font-weight:700;white-space:nowrap;text-align:left;letter-spacing:.02em;
+  padding:11px 14px;border-bottom:2px solid var(--accent);color:var(--text);
+}
+tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:0;}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
+tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
+
+/* ---- バッジ（状態・優先度）---- */
+.badge{
+  display:inline-block;font-size:11.5px;font-weight:700;line-height:1.7;
+  padding:1px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;
+}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);}
+.b-ng{color:var(--ng);background:color-mix(in srgb,var(--ng) 14%,transparent);}
+.b-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);}
+.b-info{color:var(--info);background:color-mix(in srgb,var(--info) 14%,transparent);}
+.b-key{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);}
+.b-mute{color:var(--muted);background:transparent;}
+
+/* ---- 図 ---- */
+svg{height:auto;}
+.fig{
+  margin:28px 0;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.fig>svg{display:block;margin:0 auto;}
+.wrap > svg, p > svg{
+  display:block;margin:28px auto;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+}
+@media print{ .fig{overflow:visible;} .fig>svg{min-width:0 !important;} }
+figure{margin:28px 0;}
+figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ---- 図の拡大 ---- */
+.fig{position:relative;}
+.fig-zoom{
+  position:absolute;top:10px;right:12px;z-index:3;
+  background:var(--bg2);border:1px solid var(--border2);color:var(--muted);
+  border-radius:8px;padding:4px 10px;font-size:11.5px;font-weight:700;cursor:pointer;
+  opacity:.75;transition:opacity .14s,border-color .14s;font-family:inherit;
+}
+.fig-zoom:hover{opacity:1;border-color:var(--accent);color:var(--accent);}
+#figOverlay{
+  position:fixed;inset:0;z-index:9999;display:none;
+  background:color-mix(in srgb,var(--bg) 92%,#000);
+  overflow:auto;padding:56px 20px 20px;
+}
+#figOverlay.on{display:block;}
+#figOverlay svg{
+  display:block;margin:0 auto;height:auto;
+  width:var(--zw,160%);max-width:none !important;min-width:0 !important;
+}
+#figBar{
+  position:fixed;top:0;left:0;right:0;height:46px;z-index:10000;display:none;
+  align-items:center;gap:10px;padding:0 18px;
+  background:var(--bg2);border-bottom:1px solid var(--border);
+}
+#figBar.on{display:flex;}
+#figBar button{
+  background:var(--bg3);border:1px solid var(--border2);color:var(--text);
+  border-radius:8px;padding:5px 13px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+}
+#figBar button:hover{border-color:var(--accent);color:var(--accent);}
+#figBar .sp{flex:1;}
+#figBar .hint{font-size:11.5px;color:var(--muted);}
+#figPct{font-size:12px;font-weight:700;color:var(--accent);min-width:46px;text-align:center;}
+@media print{ .fig-zoom,#figOverlay,#figBar{display:none !important;} }
+
+/* ---- 折りたたみ（詳細補足）---- */
+details{
+  margin:18px 0;background:var(--bg3);border:1px solid var(--border2);
+  border-left:4px solid var(--accent2);border-radius:0 12px 12px 0;
+  box-shadow:var(--lift);overflow:hidden;
+}
+details>summary{
+  cursor:pointer;list-style:none;padding:13px 18px;font-size:13.5px;font-weight:700;
+  color:var(--text);display:flex;align-items:center;gap:10px;user-select:none;
+  transition:background .14s;
+}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{
+  content:"▶";font-size:10px;color:var(--accent2);transition:transform .16s;flex:0 0 auto;
+}
+details[open]>summary::before{transform:rotate(90deg);}
+details>summary:hover{background:color-mix(in srgb,var(--accent2) 8%,transparent);}
+details[open]>summary{border-bottom:1px solid var(--border);}
+details>*:not(summary){margin-left:18px;margin-right:18px;}
+details>*:first-of-type:not(summary){margin-top:14px;}
+details>*:last-child{margin-bottom:16px;}
+details .table-wrap{box-shadow:none;}
+
+/* ---- 目次 ---- */
+.toc{
+  background:var(--bg3);border:1px solid var(--border);border-left:4px solid var(--accent2);
+  border-radius:0 12px 12px 0;padding:18px 24px;margin:26px 0 40px;box-shadow:var(--lift);
+}
+.toc-title{font-size:11.5px;color:var(--muted);margin-bottom:10px;letter-spacing:.14em;text-transform:uppercase;}
+.toc ol{margin:0;padding-left:20px;font-size:13.6px;columns:2;column-gap:32px;}
+.toc li{margin:5px 0;break-inside:avoid;}
+@media(max-width:720px){ .toc ol{columns:1;} }
+
+/* ---- メタ情報チップ ---- */
+.metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;}
+.tag{
+  font-size:11.5px;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:6px;padding:4px 11px;color:var(--muted);letter-spacing:.02em;
+}
+
+/* ---- 一覧カード ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;margin-top:26px;}
+.card{
+  display:block;background:var(--bg3);border:1px solid var(--border2);
+  border-top:3px solid var(--accent);border-radius:12px;padding:20px 22px;
+  transition:transform .16s,box-shadow .16s,border-color .16s;box-shadow:var(--lift);
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
+.card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
+.card-meta{font-size:11.8px;color:var(--muted);}
+.updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
+
+/* ---- 印刷 ---- */
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;border:0;max-width:none;margin:0;padding:0;}
+  .toc,.crumb{display:none;}
+  h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">アーキテクチャ</a></div>
+  <h1>03 — インフラ構成（クラウド配置）</h1>
+  <div class="metabar"><span class="tag">作成日: 2026-12-10</span><span class="tag">ドキュメント種別: アーキテクチャ（v0.1 素案）</span></div>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. クラウド配置 — AWS 一本化を推奨</a></li><li><a href="#h1">2. このドキュメントで確認していないこと</a></li><li><a href="#h2">関連</a></li></ol></nav>
+  <div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-10</td></tr>
+<tr><td>ドキュメント種別</td><td>アーキテクチャ（v0.1 素案）</td></tr>
+<tr><td>対象</td><td>どのクラウドに何を置くか。テナント分離とバックアップの制約</td></tr>
+<tr><td>経緯</td><td>2026-12-09 まで <a href="../pj-operation-guide.html">PJ 運営ガイド</a> §1.5.10 に置いていた内容を移設</td></tr>
+<tr><td>関連</td><td><a href="00-overview.html">全体像</a> / <a href="02-system.html">システム構成</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
+</tbody></table></div>
+<hr>
+<blockquote><strong>本書はまだ方針だけです。</strong> 使うサービス・OS・ミドルウェア・外部 IF・ファイルのやり取りまで 落とした構成は未作成で、次の版で追加します。</blockquote>
+<h2 id="h0">1. クラウド配置 — AWS 一本化を推奨</h2>
+<p><code>cloud-engineer</code> の結論です。</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>推奨</th></tr></thead><tbody>
+<tr><td>配置</td><td><strong>AWS 一本化。</strong> Vercel は画面層の高速反復が明確に必要になった時点で再検討</td></tr>
+<tr><td>テナント分離</td><td><strong>インフラ層（RLS）で強制し、アプリ層はそれに乗る。</strong> ベースはプール方式</td></tr>
+<tr><td>最初の一歩</td><td><strong>「RLS によるテナント分離 PoC」。インフラ選択より先に検証する価値がある</strong></td></tr>
+</tbody></table></div>
+<p>理由は 3 つです。①会計・監査証跡を持つ基幹は、法令対応機能（WORM・RLS・CloudTrail）が ネイティブで揃う側に置くべき。Vercel 単独では DB・WORM ストレージ・テナント別ジョブ分離の いずれも満たせず、<strong>AWS 相当を外付けすることになって併用の利点が消える</strong>。 ②本リポジトリに <strong>Vercel の標準が 0 件</strong>で、1 月のスケジュールへの影響が大きい。 ③Python / Java はいずれも AWS との親和性が高い。</p>
+<blockquote><strong>@8,000 円/月で成立するかは未試算です。</strong> 言えるのは構造だけで、 AWS は固定費を 18 万ライセンスで希釈できる可能性がある一方、 Vercel の使用量課金はトラフィック増で跳ねやすい、という理解にとどまります（<strong>出典未確認</strong>）。</blockquote>
+<details>
+<summary>詳細: バックアップ・復元で「できないこと」</summary>
+<p>プール方式を選ぶと、<strong>構造的にできないことがあります</strong>。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>要求</th><th>答え</th></tr></thead><tbody>
+<tr><td>インフラ障害からの復旧</td><td>PITR 等。<strong>復元単位は全テナント。1 社だけの切り出し復元はできない</strong></td></tr>
+<tr><td>1 テナントの入力ミスを戻したい</td><td><strong>インフラの復元では対応しない。</strong> 会計は追記専用なので、<strong>アプリ機能として「訂正」を用意</strong>する（戻すのではなく訂正を追記する運用に倒す）</td></tr>
+<tr><td>1 テナントの過去状態を見たい</td><td><code>tenant_id</code> でフィルタした論理エクスポート（<strong>本番への書き戻しではない</strong>）</td></tr>
+</tbody></table></div>
+<p><strong>「顧客 A だけ昨日の状態に戻す」には、インフラのバックアップ機能だけでは応えられません。</strong> これは契約・SLA に関わるので、<strong>関係者に先に明示しておく必要があります</strong>（Q-36）。</p>
+</details>
+<details>
+<summary>詳細: 段階的に始める順序</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>段階</th><th>構成</th><th>検証すること</th></tr></thead><tbody>
+<tr><td><strong>1 最小（PoC）</strong></td><td>単一 AWS アカウント / RDS PostgreSQL（Single-AZ）/ ECS Fargate 1 サービス / S3 1 本</td><td><strong>RLS が実際に機能するか。Q-03 の判断材料にする</strong></td></tr>
+<tr><td>2 検証</td><td>Multi-AZ / 環境分離（dev・staging アカウント）/ S3 Object Lock / CloudTrail</td><td>電帳法・インボイス対応を<strong>機能として</strong>満たせるか</td></tr>
+<tr><td>3 本番</td><td>本番アカウント / WAF / テナント別ジョブキュー分離 / 監視強化</td><td>830 社・18 万ライセンス規模への移行</td></tr>
+</tbody></table></div>
+</details>
+<hr>
+<h2 id="h1">2. このドキュメントで確認していないこと</h2>
+<ol>
+<li><strong>@8,000 円/月で成立するかは未試算</strong>。費用の試算はこれまで一度も実施していない</li>
+<li>「Vercel の使用量課金はトラフィック増で跳ねやすい」は<strong>出典未確認</strong></li>
+<li><strong>RLS によるテナント分離は動かして確かめていない</strong>（PoC 未実施）</li>
+<li>インフラ（Q-20）・テナント分離（Q-03）・個社復元の要否（Q-36）は<strong>未決</strong>で、本書の推奨は仮置き</li>
+<li><strong>使うサービスの一覧・構成図・外部 IF・データの流れは未作成</strong></li>
+<li>本書は 2026-12-10 に PJ 運営ガイドから<strong>移設しただけ</strong>で、内容の再検証はしていない</li>
+</ol>
+<hr>
+<h2 id="h2">関連</h2>
+<ul>
+<li><a href="00-overview.html">全体像</a></li>
+<li><a href="02-system.html">システム構成</a></li>
+<li><a href="../open-questions.html">未決事項台帳</a></li>
+</ul>
+  <p class="updated">生成: 2026-12-10 15:42</p>
+</div>
+
+<div id="figBar">
+  <button type="button" data-z="-">− 縮小</button>
+  <button type="button" data-z="+">＋ 拡大</button>
+  <button type="button" data-z="1">等倍</button>
+  <span id="figPct">100%</span>
+  <span class="sp"></span>
+  <span class="hint">Esc または背景クリックで閉じる</span>
+  <button type="button" id="figClose">閉じる</button>
+</div>
+<div id="figOverlay"></div>
+<script>
+(function(){
+  var ov = document.getElementById('figOverlay'),
+      bar = document.getElementById('figBar'), z = 100,
+      pct = document.getElementById('figPct');
+  function apply(){ ov.style.setProperty('--zw', z + '%'); if(pct) pct.textContent = z + '%'; }
+  function open(svg){
+    ov.innerHTML = ''; z = 100; apply();
+    var c = svg.cloneNode(true);
+    c.removeAttribute('style');
+    ov.appendChild(c);
+    ov.classList.add('on'); bar.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    ov.classList.remove('on'); bar.classList.remove('on');
+    ov.innerHTML = ''; document.body.style.overflow = '';
+  }
+  // 各図に拡大ボタンを付ける
+  document.querySelectorAll('.fig').forEach(function(f){
+    var svg = f.querySelector('svg'); if(!svg) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'fig-zoom'; b.textContent = '⤢ 拡大';
+    b.addEventListener('click', function(e){ e.stopPropagation(); open(svg); });
+    f.appendChild(b);
+    svg.style.cursor = 'zoom-in';
+    svg.addEventListener('click', function(){ open(svg); });
+  });
+  bar.addEventListener('click', function(e){
+    var t = e.target.closest('button'); if(!t) return;
+    if(t.id === 'figClose'){ close(); return; }
+    var d = t.getAttribute('data-z');
+    if(d === '+') z = Math.min(z + 15, 400);
+    else if(d === '-') z = Math.max(z - 15, 40);
+    else z = 100;
+    apply();
+  });
+  ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') close();
+    if(!ov.classList.contains('on')) return;
+    if(e.key === '+' || e.key === '='){ z = Math.min(z + 15, 400); apply(); }
+    if(e.key === '-'){ z = Math.max(z - 15, 40); apply(); }
+  });
+})();
+</script>
+
+</body>
+</html>

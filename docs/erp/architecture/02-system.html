@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 — システム構成（正本・連携・データベース・レイヤー） | ERP / GrowthNow</title>
+<style>
+/* ---- パレット（ダーク既定 / ライト上書き）---- */
+:root{
+  --bg:#0c1320; --bg2:#141d2c; --bg3:#1a2434; --bg4:#222f44;
+  --text:#e6edf7; --muted:#97a6bd; --border:#27344a; --border2:#38485f;
+  --accent:#5b8def; --accent2:#8b6cf6; --code:#ffcb6b;
+  --ok:#3cc08d; --warn:#f0a93b; --ng:#ef5f6b; --info:#4cc4e0;
+  --dot:rgba(255,255,255,.05);
+  --sheet:0 14px 40px rgba(0,0,0,.45);
+  --lift:0 2px 12px rgba(0,0,0,.26);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#eef2f7; --bg2:#ffffff; --bg3:#f4f7fb; --bg4:#e8eef7;
+    --text:#111a28; --muted:#55657d; --border:#dde4ee; --border2:#c3cedd;
+    --accent:#2f6fe4; --accent2:#6d4ae0; --code:#a8570b;
+    --ok:#1b9c6d; --warn:#c77c10; --ng:#d63d4c; --info:#1b8fae;
+    --dot:rgba(23,43,77,.07);
+    --sheet:0 10px 30px rgba(23,43,77,.10);
+    --lift:0 2px 10px rgba(23,43,77,.08);
+  }
+}
+*{box-sizing:border-box;}
+
+/* ---- キャンバス（draw.io 風のドットグリッド）---- */
+body{
+  margin:0; color:var(--text); line-height:1.9;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-feature-settings:"palt" 1;
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+
+/* ---- シート（キャンバスに置かれた紙）---- */
+.wrap{
+  max-width:1060px; margin:28px auto 64px; padding:40px 46px 56px;
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:16px; box-shadow:var(--sheet);
+}
+@media(max-width:720px){ .wrap{margin:0;border-radius:0;border-left:0;border-right:0;padding:26px 18px 40px;} }
+
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;}
+a:hover{border-bottom-color:currentColor;}
+
+.crumb{font-size:12.5px;color:var(--muted);margin-bottom:22px;letter-spacing:.02em;}
+.crumb a{color:var(--muted);}
+
+/* ---- 見出し ---- */
+h1{
+  font-size:28px;line-height:1.5;margin:0 0 10px;padding:0 0 16px;letter-spacing:.01em;
+  border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--accent),var(--accent2) 55%,transparent) 1;
+}
+h2{
+  font-size:19.5px;margin:52px 0 16px;padding:10px 14px;scroll-margin-top:16px;letter-spacing:.01em;
+  background:linear-gradient(90deg,var(--bg3),transparent 70%);
+  border-left:4px solid var(--accent); border-radius:0 8px 8px 0;
+}
+h3{font-size:16.5px;margin:32px 0 10px;padding-left:12px;border-left:3px solid var(--border2);}
+h4{font-size:14.5px;margin:22px 0 8px;color:var(--muted);letter-spacing:.03em;}
+p{margin:13px 0;}
+hr{border:0;border-top:1px dashed var(--border2);margin:38px 0;}
+strong{color:var(--text);font-weight:700;}
+
+/* ---- コード ---- */
+code{
+  background:var(--bg3);color:var(--code);padding:2px 7px;border:1px solid var(--border);
+  border-radius:5px;font-size:.85em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  word-break:break-all;
+}
+pre{
+  background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:16px 18px;overflow-x:auto;box-shadow:var(--lift);position:relative;
+}
+pre code{background:none;color:var(--text);padding:0;border:0;font-size:12.8px;line-height:1.75;}
+
+/* ---- 引用＝注記パネル ---- */
+blockquote{
+  margin:20px 0;padding:14px 18px;background:var(--bg3);
+  border:1px solid var(--border);border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0;color:var(--muted);box-shadow:var(--lift);
+}
+blockquote strong{color:var(--text);}
+blockquote p{margin:6px 0;}
+
+ul,ol{padding-left:26px;margin:13px 0;}
+li{margin:7px 0;}
+li::marker{color:var(--accent);}
+
+/* ---- テーブル ---- */
+.table-wrap{
+  margin:22px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:12px;box-shadow:var(--lift);
+}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.6px;min-width:520px;}
+thead th{
+  position:sticky;top:0;z-index:2;background:var(--bg4);
+  font-weight:700;white-space:nowrap;text-align:left;letter-spacing:.02em;
+  padding:11px 14px;border-bottom:2px solid var(--accent);color:var(--text);
+}
+tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:0;}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
+tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
+
+/* ---- バッジ（状態・優先度）---- */
+.badge{
+  display:inline-block;font-size:11.5px;font-weight:700;line-height:1.7;
+  padding:1px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;
+}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);}
+.b-ng{color:var(--ng);background:color-mix(in srgb,var(--ng) 14%,transparent);}
+.b-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);}
+.b-info{color:var(--info);background:color-mix(in srgb,var(--info) 14%,transparent);}
+.b-key{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);}
+.b-mute{color:var(--muted);background:transparent;}
+
+/* ---- 図 ---- */
+svg{height:auto;}
+.fig{
+  margin:28px 0;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.fig>svg{display:block;margin:0 auto;}
+.wrap > svg, p > svg{
+  display:block;margin:28px auto;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+}
+@media print{ .fig{overflow:visible;} .fig>svg{min-width:0 !important;} }
+figure{margin:28px 0;}
+figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ---- 図の拡大 ---- */
+.fig{position:relative;}
+.fig-zoom{
+  position:absolute;top:10px;right:12px;z-index:3;
+  background:var(--bg2);border:1px solid var(--border2);color:var(--muted);
+  border-radius:8px;padding:4px 10px;font-size:11.5px;font-weight:700;cursor:pointer;
+  opacity:.75;transition:opacity .14s,border-color .14s;font-family:inherit;
+}
+.fig-zoom:hover{opacity:1;border-color:var(--accent);color:var(--accent);}
+#figOverlay{
+  position:fixed;inset:0;z-index:9999;display:none;
+  background:color-mix(in srgb,var(--bg) 92%,#000);
+  overflow:auto;padding:56px 20px 20px;
+}
+#figOverlay.on{display:block;}
+#figOverlay svg{
+  display:block;margin:0 auto;height:auto;
+  width:var(--zw,160%);max-width:none !important;min-width:0 !important;
+}
+#figBar{
+  position:fixed;top:0;left:0;right:0;height:46px;z-index:10000;display:none;
+  align-items:center;gap:10px;padding:0 18px;
+  background:var(--bg2);border-bottom:1px solid var(--border);
+}
+#figBar.on{display:flex;}
+#figBar button{
+  background:var(--bg3);border:1px solid var(--border2);color:var(--text);
+  border-radius:8px;padding:5px 13px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+}
+#figBar button:hover{border-color:var(--accent);color:var(--accent);}
+#figBar .sp{flex:1;}
+#figBar .hint{font-size:11.5px;color:var(--muted);}
+#figPct{font-size:12px;font-weight:700;color:var(--accent);min-width:46px;text-align:center;}
+@media print{ .fig-zoom,#figOverlay,#figBar{display:none !important;} }
+
+/* ---- 折りたたみ（詳細補足）---- */
+details{
+  margin:18px 0;background:var(--bg3);border:1px solid var(--border2);
+  border-left:4px solid var(--accent2);border-radius:0 12px 12px 0;
+  box-shadow:var(--lift);overflow:hidden;
+}
+details>summary{
+  cursor:pointer;list-style:none;padding:13px 18px;font-size:13.5px;font-weight:700;
+  color:var(--text);display:flex;align-items:center;gap:10px;user-select:none;
+  transition:background .14s;
+}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{
+  content:"▶";font-size:10px;color:var(--accent2);transition:transform .16s;flex:0 0 auto;
+}
+details[open]>summary::before{transform:rotate(90deg);}
+details>summary:hover{background:color-mix(in srgb,var(--accent2) 8%,transparent);}
+details[open]>summary{border-bottom:1px solid var(--border);}
+details>*:not(summary){margin-left:18px;margin-right:18px;}
+details>*:first-of-type:not(summary){margin-top:14px;}
+details>*:last-child{margin-bottom:16px;}
+details .table-wrap{box-shadow:none;}
+
+/* ---- 目次 ---- */
+.toc{
+  background:var(--bg3);border:1px solid var(--border);border-left:4px solid var(--accent2);
+  border-radius:0 12px 12px 0;padding:18px 24px;margin:26px 0 40px;box-shadow:var(--lift);
+}
+.toc-title{font-size:11.5px;color:var(--muted);margin-bottom:10px;letter-spacing:.14em;text-transform:uppercase;}
+.toc ol{margin:0;padding-left:20px;font-size:13.6px;columns:2;column-gap:32px;}
+.toc li{margin:5px 0;break-inside:avoid;}
+@media(max-width:720px){ .toc ol{columns:1;} }
+
+/* ---- メタ情報チップ ---- */
+.metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;}
+.tag{
+  font-size:11.5px;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:6px;padding:4px 11px;color:var(--muted);letter-spacing:.02em;
+}
+
+/* ---- 一覧カード ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;margin-top:26px;}
+.card{
+  display:block;background:var(--bg3);border:1px solid var(--border2);
+  border-top:3px solid var(--accent);border-radius:12px;padding:20px 22px;
+  transition:transform .16s,box-shadow .16s,border-color .16s;box-shadow:var(--lift);
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
+.card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
+.card-meta{font-size:11.8px;color:var(--muted);}
+.updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
+
+/* ---- 印刷 ---- */
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;border:0;max-width:none;margin:0;padding:0;}
+  .toc,.crumb{display:none;}
+  h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">アーキテクチャ</a></div>
+  <h1>02 — システム構成（正本・連携・データベース・レイヤー）</h1>
+  <div class="metabar"><span class="tag">作成日: 2026-12-10</span><span class="tag">ドキュメント種別: アーキテクチャ（v0.1 素案）</span></div>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. この構成の核 — 「正本をどこに置くか」</a></li><li><a href="#h1">2. 連携のしかた</a></li><li><a href="#h2">3. データベース構成（提案）</a></li><li><a href="#h3">4. レイヤー定義（7 層 + 入口バー + 横断 3 帯）</a></li><li><a href="#h4">5. 既存アプリをどう組み込むか — 推奨は B2</a></li><li><a href="#h5">6. 顧客改修機構はどこに置くか</a></li><li><a href="#h6">7. 先に動かすべきこと</a></li><li><a href="#h7">8. このドキュメントで確認していないこと</a></li><li><a href="#h8">関連</a></li></ol></nav>
+  <div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-10</td></tr>
+<tr><td>ドキュメント種別</td><td>アーキテクチャ（v0.1 素案）</td></tr>
+<tr><td>対象</td><td>正本の所在、モジュール間の連携、データベース構成、レイヤー定義、既存アプリの組み込み方</td></tr>
+<tr><td>経緯</td><td>2026-12-09 まで <a href="../pj-operation-guide.html">PJ 運営ガイド</a> §1.5.1〜1.5.9 に置いていた内容を移設</td></tr>
+<tr><td>関連</td><td><a href="00-overview.html">全体像</a> / <a href="03-infrastructure.html">インフラ構成</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h0">1. この構成の核 — 「正本をどこに置くか」</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>問い</th><th>答えるのは</th><th>理由</th></tr></thead><tbody>
+<tr><td>この得意先は全社でどの法人か</td><td><strong>データハブ</strong></td><td>コード体系が各モジュールで違うため、対応表が要る</td></tr>
+<tr><td>この受注を変更できるか</td><td><strong>販売管理</strong></td><td>業務ルールを持つのは各モジュール</td></tr>
+<tr><td>この売上は仕訳計上済みか</td><td><strong>会計</strong></td><td>計上の確定は会計の責務</td></tr>
+</tbody></table></div>
+<p><strong>共通マスタの正本はハブ、業務トランザクションの正本は各モジュール</strong>です。 ハブは「確定した結果」のうち部門をまたいで要るものだけを集め、共通 ID で結びます。</p>
+<details>
+<summary>詳細: ゴールデンマスタを「項目単位」で割り当てる</summary>
+<p>「得意先マスタはどのシステムが持つか」では粗すぎます。<strong>項目ごとに決定権を割り当てる</strong>と設計できます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>データ</th><th>確定する側</th><th>ハブが保持・配信するもの</th></tr></thead><tbody>
+<tr><td>取引先</td><td>営業・購買が申請 → マスタ管理が承認</td><td>全社取引先 ID、正式名称、法人番号、各モジュールのコード対応</td></tr>
+<tr><td>商品・品目</td><td>採番はマスタ管理、製造仕様は生産管理</td><td>全社品目 ID、標準名称、基準単位、販売単位との換算</td></tr>
+<tr><td>組織・従業員</td><td>所属・異動は人事、原価センタは会計</td><td>組織 ID、従業員 ID、<strong>適用期間</strong>、原価センタ対応</td></tr>
+<tr><td>受注・出荷</td><td>販売管理</td><td>受注明細 ID、出荷明細 ID、数量、確定・取消の履歴</td></tr>
+<tr><td>製造・在庫</td><td>生産管理が実績、在庫は入出庫側</td><td>製造指図 ID、完了数量、入出庫伝票 ID</td></tr>
+<tr><td>仕訳・会計期間</td><td>会計</td><td>仕訳 ID、計上日、金額、元伝票対応、計上ステータス</td></tr>
+</tbody></table></div>
+<p><strong>同一法人でも請求先・納入先・支払先は別に識別します。</strong> 法人 ID ひとつにまとめると、 名寄せはできても請求や配送が正しく処理できなくなります。</p>
+</details>
+<hr>
+<h2 id="h1">2. 連携のしかた</h2>
+<p><strong>各モジュールはハブのテーブルを直接更新しません。</strong> 公開 API とイベントだけを経由します。 これを崩すと、モジュールを差し替えたときに連携が全部壊れます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>経路</th><th>使う場面</th></tr></thead><tbody>
+<tr><td>同期 API</td><td>採番、マスタ照会、権限確認</td></tr>
+<tr><td>非同期イベント</td><td>確定した業務イベント（受注確定・出荷確定・仕訳計上）</td></tr>
+<tr><td>ファイル</td><td>標準 API を持たない相手。件数・合計の照合を必ず入れる</td></tr>
+</tbody></table></div>
+<details>
+<summary>詳細: 伝票は「明細どうし」を結ぶ（分納があるため）</summary>
+<p>受注 100 個を 60 個と 40 個に分納し、出荷基準で売上計上する場合を考えます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>順</th><th>起きること</th><th>ハブで追えること</th></tr></thead><tbody>
+<tr><td>①</td><td>販売管理が受注明細 SO-100/1（100 個）を確定</td><td>受注明細を識別できる</td></tr>
+<tr><td>②</td><td>出荷明細 SH-201/1（60 個）を確定</td><td>受注 100 / 出荷済 60 / 未出荷 40</td></tr>
+<tr><td>③</td><td>会計が計上し、仕訳 ID を返す</td><td>SH-201/1 から仕訳まで辿れる</td></tr>
+<tr><td>④</td><td>残り 40 を SH-202/1 で確定</td><td>出荷ごとの計上状況を個別に追える</td></tr>
+</tbody></table></div>
+<p><strong>受注ヘッダに仕訳 ID を 1 つ持たせる設計では、分納も合算計上も表現できません。</strong> 「元の伝票種別・明細 ID」「先の伝票種別・明細 ID」「関係種別」を<strong>行として</strong>持ちます。</p>
+</details>
+<details>
+<summary>詳細: 本番で先に決める 3 点</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>決めること</th><th>中身</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>ハブが止まったとき何を続けるか</strong></td><td>各モジュールに承認済みマスタのローカルコピーを持たせ、既存取引先の受注は継続可能にする。新規採番は復旧待ち。画面に最終反映時刻を出す</td></tr>
+<tr><td>2</td><td><strong>再送しても二重計上しない</strong></td><td>業務更新と送信イベントを<strong>同じトランザクション</strong>で保存する（Transactional Outbox）。受信側はイベント ID で重複排除。会計へは一意の外部参照番号を渡し、タイムアウト時はその番号で結果照会してから再送</td></tr>
+<tr><td>3</td><td><strong>現在値と取引当時の値を分ける</strong></td><td>社名が変わっても過去の請求書は当時の宛名が要る。ハブは変更履歴と適用日を持ち、各モジュールは確定時の値を保存する</td></tr>
+</tbody></table></div>
+<p>2 を外すと、タイムアウトのたびに二重計上の調査が発生します。<strong>後から入れるのは困難です。</strong></p>
+</details>
+<h3>2.1 連携で守る 5 つの規則</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>規則</th><th>破るとどうなる</th></tr></thead><tbody>
+<tr><td><strong>1</strong></td><td><strong>仕訳は「イベント → 仕訳ゲートウェイ → 会計」の 1 経路のみ</strong></td><td>同期 API で会計に直接書かせると、<strong>二重仕訳と締め競合が同時に起きる</strong></td></tr>
+<tr><td>2</td><td>マスタはハブが真。アプリ側で更新させない</td><td>所有権が消えてハブでなくなる</td></tr>
+<tr><td><strong>3</strong></td><td><strong>マスタ参照 API は基準日を必須引数にする</strong></td><td>「今の所属を取る」API は<strong>必ず誤用され</strong>、履歴が崩れる</td></tr>
+<tr><td>4</td><td>CDC は移行期限定。恒久化するなら「ハブは真ではない」と明記する</td><td>どちらが真か分からなくなる</td></tr>
+<tr><td>5</td><td>同じデータに 2 本の経路を作らない</td><td>片方の障害が<strong>検出されなくなる</strong></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h2">3. データベース構成（提案）</h2>
+<p><code>data-architect</code> の検討結果です。<strong>全体方針は「分析以外は PostgreSQL 1 系統に寄せる」</strong>。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>用途</th><th>第一候補</th><th>理由</th></tr></thead><tbody>
+<tr><td>基幹（販売・生産・会計）</td><td><strong>Aurora PostgreSQL</strong></td><td>締め期間のロックを<strong>DB 側にも置ける</strong>（CONSTRAINT TRIGGER / <code>REVOKE UPDATE,DELETE</code> / <code>numeric</code> / RLS / EXCLUDE 制約）。MySQL は RLS と範囲型が無く落選</td></tr>
+<tr><td>マスタ管理ハブ</td><td><strong>同一クラスタ内の <code>hub</code> スキーマ</strong></td><td>伝票登録と<strong>同一トランザクション</strong>でマスタ整合を検査できる。MDM 製品は単価に乗らない</td></tr>
+<tr><td>在庫（高頻度更新・引当）</td><td><strong>同じ PostgreSQL。ただし設計を変える</strong></td><td>残高 UPDATE をやめ「<strong>在庫移動の追記台帳 + 残高集約</strong>」に。競合は製品でなく設計で消す</td></tr>
+<tr><td>分析 / DWH</td><td><strong>S3 + Iceberg（Bronze/Silver）+ Redshift Serverless（Gold）</strong></td><td>OSS 仕様で「データを引き取れる」と説明できる。監査が 1 クラウドに収まる</td></tr>
+<tr><td>検索・全文</td><td><strong>PostgreSQL 内製</strong>（<code>tsvector</code> + GIN / <code>pg_trgm</code>）</td><td>OpenSearch は必要になってから</td></tr>
+<tr><td>キュー</td><td><strong>PostgreSQL のジョブテーブル</strong> + <code>FOR UPDATE SKIP LOCKED</code></td><td>テナント別の公平性制御は SQS の標準機能では表現しにくい</td></tr>
+<tr><td>キャッシュ</td><td><strong>まず入れない</strong></td><td>入れると「キャッシュとマスタ履歴の時点がずれる」事故を抱える</td></tr>
+</tbody></table></div>
+<blockquote><strong>製品を足す前に、設計で殴る。</strong> @8,000 円/月では<strong>運用対象の数がそのまま粗利を削る</strong>ためです。 ただし<strong>分析だけは最初から外します</strong>。会計は追記専用かつ法令で消せないので単調増加し、 <strong>後から剥がすのが最も高くつく</strong>からです。</blockquote>
+<details>
+<summary>詳細: ハブからの配信方式は段階的に外す</summary>
+<p><strong>「読みは共有スキーマ、書きは API」から始めます。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>段階</th><th>方式</th><th>いつ</th></tr></thead><tbody>
+<tr><td>1</td><td>書き込みは hub サービス経由 ／ 読み取りは各アプリが <code>hub</code> スキーマを<strong>読み取り専用ロール</strong>で直接参照</td><td>〜1 月</td></tr>
+<tr><td>2</td><td><strong>PostgreSQL 論理レプリケーション</strong>で射影</td><td>別クラスタに分かれたら</td></tr>
+<tr><td>3</td><td>Outbox + EventBridge</td><td>非 PostgreSQL のモジュールが出たら</td></tr>
+</tbody></table></div>
+<p><strong>捨てた案</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>案</th><th>捨てた理由</th></tr></thead><tbody>
+<tr><td>各アプリが hub に直接書く</td><td>所有権が消えて、ハブでなくなる</td></tr>
+<tr><td>全部を同期 API</td><td>明細入力で N+1、かつ単一障害点になる</td></tr>
+<tr><td>Debezium + マネージド Kafka</td><td><strong>運用コストが @8,000 円/月に乗らない</strong>（Q-34）</td></tr>
+</tbody></table></div>
+<p><strong>配信遅延が会計を壊さないための押さえ</strong>: 伝票の税率・科目・宛名は確定時にスナップショットで焼き込む。 加えて、hub の版ラグ = 0 を<strong>月次締めのゲート条件</strong>にする。</p>
+</details>
+<details>
+<summary>詳細: Vercel にはデータウェアハウスが無い</summary>
+<p>Vercel を選ぶと DWH は必ず外部になり、<strong>データの所在が 2 箇所に割れます</strong>。</p>
+<p>問題は性能ではなく、<strong>監査証跡が 2 系統になること</strong>です。会計を扱う以上、 分離の単位（データ / 処理 / ファイル / ログ / バックアップ / 鍵）を 2 クラウドに割ると、 「誰が何をしたか」を 1 本で説明できなくなります。</p>
+<p>→ <strong>データ層は AWS 一本を推奨</strong>（Q-20 の判断材料）。</p>
+</details>
+<hr>
+<h2 id="h3">4. レイヤー定義（7 層 + 入口バー + 横断 3 帯）</h2>
+<p><code>system-architect</code> の提案です。<a href="00-overview.html">全体図</a>は 3 ゾーンで描いていますが、<strong>設計上の層としては 7 層</strong>になります。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>層</th><th>置くもの</th><th>技術の当て先</th></tr></thead><tbody>
+<tr><td>L1</td><td>利用者接点（チャネル）</td><td>Vercel を使うならここだけが素直</td></tr>
+<tr><td><strong>L2</strong></td><td><strong>拡張・自動化（ノーコード / AI）</strong></td><td><strong>本体の外側</strong>に置く</td></tr>
+<tr><td><strong>＝</strong></td><td><strong>API ゲートウェイ（同期の単一入口）</strong></td><td>層ではなく<strong>層間のバー</strong></td></tr>
+<tr><td>L3</td><td>業務アプリケーション［既存 ｜ 新規］</td><td><strong>Python / Java はここだけ</strong></td></tr>
+<tr><td>L4</td><td>統合（イベント / 仕訳 / マスタ配信 / 取込）</td><td>契約は<strong>言語非依存</strong>（HTTP/JSON + イベントスキーマ）</td></tr>
+<tr><td>L5</td><td>共通データ基盤（データハブ）</td><td>PostgreSQL</td></tr>
+<tr><td>L6</td><td>分析・活用</td><td>DWH（未決 Q-32）</td></tr>
+<tr><td>L7</td><td>実行基盤</td><td>AWS / Vercel（未決 Q-20）</td></tr>
+</tbody></table></div>
+<p>横断帯: <strong>A 認証・認可・テナント</strong> / <strong>B 監査・記録・法令対応</strong> / <strong>C 運用（ジョブ・監視・課金・リリース）</strong></p>
+<details>
+<summary>詳細: なぜこの切り方なのか（捨てた案つき）</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>判断</th><th>理由</th></tr></thead><tbody>
+<tr><td><strong>拡張・自動化を L3 の内側に置かない</strong></td><td>内側だと「全データ保有 ⇔ 個社アドオン」の衝突が<strong>コードの中で起きる</strong></td></tr>
+<tr><td><strong>分析をデータ層から分離する</strong></td><td>データ層の一部にすると、<strong>指標定義を誰が持つか（Q-06）が図から消える</strong></td></tr>
+<tr><td><strong>API ゲートウェイを層にしない</strong></td><td>L1 からも L2 からも通る単一入口にしないと、<strong>認証・監査・課金計測を取りこぼす</strong></td></tr>
+<tr><td><strong>横断を層にしない</strong></td><td>テナント分離は「L1 で識別 → 入口バーで確定 → <strong>L5 で RLS 強制</strong>」の 3 点が揃って成立する。1 層に押し込むと実装点の抜けに気づけない</td></tr>
+</tbody></table></div>
+<p><strong>言語は Python 統一が第一候補</strong>です（既存販売管理と同じで人が行き来できる）。 Java 統一は既存と別言語になり担当が分断されるため捨てます。混在は境界 1 本に限る場合のみ。 ただし<strong>社内のスキル分布は未確認</strong>です。</p>
+</details>
+<hr>
+<h2 id="h4">5. 既存アプリをどう組み込むか — 推奨は B2</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>観点</th><th>A 作り直し</th><th><strong>B2 統合層で包む</strong></th><th>C そのまま連携</th></tr></thead><tbody>
+<tr><td>マスタの一意性</td><td>保証</td><td><strong>ハブが真。アプリは読む側へ</strong></td><td><strong>二重のまま</strong></td></tr>
+<tr><td>「全データ保有」</td><td>成立</td><td>成立</td><td><strong>実質不成立</strong></td></tr>
+<tr><td>D-07「ブラッシュアップ」との整合</td><td><strong>食い違う</strong></td><td>整合</td><td>整合</td></tr>
+<tr><td>Q-29 未決下で進めるか</td><td><strong>As-Is 分析が先に立ち締切と衝突</strong></td><td>方針だけで概要設計へ進める</td><td>進める</td></tr>
+<tr><td>本体更新の自由度</td><td>高</td><td>中</td><td><strong>低</strong></td></tr>
+</tbody></table></div>
+<p><strong>B2 = ファサードを立て、マスタの所有権を先にハブへ移し、取引は CDC で寄せたうえで機能単位に順次ハブ側へ移す。</strong></p>
+<details>
+<summary>詳細: 所有権の割り当てと、捨てた案の理由</summary>
+<p><strong>データの真の持ち主</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>データ</th><th>真の持ち主</th><th>他のモジュール</th></tr></thead><tbody>
+<tr><td>取引先・商品・組織・従業員・勘定科目・税区分</td><td><strong>ハブ</strong></td><td>読むだけ。更新はハブ API 経由</td></tr>
+<tr><td>受注・出荷・請求／製造指示・原価</td><td>発生元モジュール</td><td>正規化コピーをハブへ。仕訳はハブ経由で会計へ</td></tr>
+<tr><td>仕訳・総勘定元帳</td><td><strong>会計</strong></td><td>ハブは参照のみ</td></tr>
+<tr><td>拡張データ（顧客が足した項目）</td><td><strong>ハブの拡張格納域</strong></td><td><strong>アプリ本体のテーブルに入れない</strong></td></tr>
+</tbody></table></div>
+<p><strong>捨てた案</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>案</th><th>捨てた理由</th></tr></thead><tbody>
+<tr><td>A 作り直し</td><td><strong>D-07「ブラッシュアップ」と正面から食い違う。</strong> Q-29 未決で As-Is 工数が出ず、1 月に対してリスクが取れない</td></tr>
+<tr><td>B1（CDC を恒久構成に）</td><td>ハブとアプリ双方がデータを持ち続け、<strong>「どちらが真か」が曖昧なまま固定</strong>される</td></tr>
+<tr><td>C そのまま連携</td><td>統合の 3 要素のうち <strong>①マスタ共有と③参照整合が満たせない</strong>。取引先が販売と会計で別物のまま残り、中核主張が崩れる</td></tr>
+</tbody></table></div>
+</details>
+<hr>
+<h2 id="h5">6. 顧客改修機構はどこに置くか</h2>
+<p><strong>L2（本体の外側・入口バーの手前）＋ L5 の拡張データ格納域。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>原則</th><th>破ると</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>メタデータ駆動</strong>（定義はデータ。コード生成して本体に混ぜない）</td><td>本体更新で顧客の生成物が壊れ、個社保守が無限化する（Q-17）</td></tr>
+<tr><td>2</td><td><strong>拡張データは専用格納域。本体テーブルの列を増やさない</strong></td><td>スキーマが顧客ごとに分裂し、横断分析が不可能になる</td></tr>
+<tr><td>3</td><td><strong>本体 → 拡張は一方向依存</strong></td><td>本体のリファクタが拡張に引っかかる</td></tr>
+<tr><td>4</td><td><strong>実行は分離</strong>（サンドボックス・タイムアウト・テナント別クォータ）</td><td>1 社の重い拡張が他テナントの締めを待たせる</td></tr>
+</tbody></table></div>
+<blockquote>Q-01 の線引きで推奨されたのは <strong>「既定の拡張枠まで」</strong>（分析可能な範囲）。 任意項目・任意テーブルの追加は「申請・審査つき例外」とする案ですが、 <strong>これは売り文句のどちらを優先するかという経営判断</strong>で、アーキだけでは決められません。</blockquote>
+<hr>
+<h2 id="h6">7. 先に動かすべきこと</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>やること</th><th>なぜ</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>既存 DB の 6 項目を調べる</strong>（Q-29 / Q-30）</td><td><code>tenant_id</code> の有無 / 金額列に浮動小数を使っていないか / マスタに有効期間列があるか / 伝票を UPDATE・DELETE しているか / 制約の有無 / テーブル数とデータ量。<strong>接続できれば数時間</strong>。これなしに移行工数は 1 桁の精度でも出ない</td></tr>
+<tr><td>2</td><td><strong>Q-15 の数字を確定させる</strong></td><td>テナント数とライセンス数は、パーティション設計とコスト試算の<strong>入力</strong>でもある</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h7">8. このドキュメントで確認していないこと</h2>
+<ol>
+<li><strong>既存 DB の中身を見ていない</strong>（§7 の 6 項目。Q-29 / Q-30）。§5 の B2 推奨は As-Is を確認せずに出している</li>
+<li>§3 のデータベース構成は <code>data-architect</code> の<strong>机上の提案</strong>で、性能・費用とも実測していない</li>
+<li><strong>@8,000 円/月に運用費が乗るかは未試算</strong>（Q-34）。「Kafka は乗らない」も試算に基づかない</li>
+<li>§4 の言語方針（Python 統一が第一候補）は、<strong>社内のスキル分布を確認していない</strong></li>
+<li>§2 の Transactional Outbox、§3 の在庫の追記台帳方式は、<strong>本件で動かして確かめていない</strong></li>
+<li>DWH（Q-32）とインフラ（Q-20）は未決で、§3・§4 の該当行は仮置き</li>
+<li>本書は 2026-12-10 に PJ 運営ガイドから<strong>移設しただけ</strong>で、内容の再検証はしていない</li>
+</ol>
+<hr>
+<h2 id="h8">関連</h2>
+<ul>
+<li><a href="00-overview.html">全体像</a></li>
+<li><a href="03-infrastructure.html">インフラ構成</a></li>
+<li><a href="../open-questions.html">未決事項台帳</a></li>
+</ul>
+  <p class="updated">生成: 2026-12-10 15:42</p>
+</div>
+
+<div id="figBar">
+  <button type="button" data-z="-">− 縮小</button>
+  <button type="button" data-z="+">＋ 拡大</button>
+  <button type="button" data-z="1">等倍</button>
+  <span id="figPct">100%</span>
+  <span class="sp"></span>
+  <span class="hint">Esc または背景クリックで閉じる</span>
+  <button type="button" id="figClose">閉じる</button>
+</div>
+<div id="figOverlay"></div>
+<script>
+(function(){
+  var ov = document.getElementById('figOverlay'),
+      bar = document.getElementById('figBar'), z = 100,
+      pct = document.getElementById('figPct');
+  function apply(){ ov.style.setProperty('--zw', z + '%'); if(pct) pct.textContent = z + '%'; }
+  function open(svg){
+    ov.innerHTML = ''; z = 100; apply();
+    var c = svg.cloneNode(true);
+    c.removeAttribute('style');
+    ov.appendChild(c);
+    ov.classList.add('on'); bar.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    ov.classList.remove('on'); bar.classList.remove('on');
+    ov.innerHTML = ''; document.body.style.overflow = '';
+  }
+  // 各図に拡大ボタンを付ける
+  document.querySelectorAll('.fig').forEach(function(f){
+    var svg = f.querySelector('svg'); if(!svg) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'fig-zoom'; b.textContent = '⤢ 拡大';
+    b.addEventListener('click', function(e){ e.stopPropagation(); open(svg); });
+    f.appendChild(b);
+    svg.style.cursor = 'zoom-in';
+    svg.addEventListener('click', function(){ open(svg); });
+  });
+  bar.addEventListener('click', function(e){
+    var t = e.target.closest('button'); if(!t) return;
+    if(t.id === 'figClose'){ close(); return; }
+    var d = t.getAttribute('data-z');
+    if(d === '+') z = Math.min(z + 15, 400);
+    else if(d === '-') z = Math.max(z - 15, 40);
+    else z = 100;
+    apply();
+  });
+  ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') close();
+    if(!ov.classList.contains('on')) return;
+    if(e.key === '+' || e.key === '='){ z = Math.min(z + 15, 400); apply(); }
+    if(e.key === '-'){ z = Math.max(z - 15, 40); apply(); }
+  });
+})();
+</script>
+
+</body>
+</html>
