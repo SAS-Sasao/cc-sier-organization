@@ -96,7 +96,6 @@ diff -rq plugins/cc-sier/skills/{name}/ .claude/skills/{name}/
 ```
 
 ### L0 レビュースクリプト
-
 ```bash
 node .claude/skills/company-drawio/references/review-drawio.js docs/drawio/{filename}.drawio
 ```
@@ -144,7 +143,7 @@ cc-sier-organization/
 - **コミット本文形式**: `{type}: {概要} [{org-slug}] by {operator}`
 - **ブランチ命名**: `{org-slug}/{type}/{YYYY-MM-DD}-{summary}`
 - **SKILL.md の長さ**: 1,500〜2,000 語以内（プログレッシブ・ディスクロージャ、詳細は `references/` に外出し）
-- **MD リンクタイトル**: 半角 `[...]` は全角 `【...】` に置換（HTML 変換時のリンク消失防止）
+- **MD リンクタイトル**: リンク表示文中の半角 `[...]` は全角 `【...】` に置換（HTML 変換時のリンク消失防止）。**リンク構文 `[text](url)` の角括弧自体は置換禁止**（#1028 で 23 箇所リンク死亡、L0 検出不可）
 - **インデント**: 2 スペース（HTML/YAML/Markdown）、タブ使用禁止
 
 詳細: @.claude/rules/git-workflow.md / @.claude/rules/skill-development.md
