@@ -226,14 +226,15 @@
   <path d="M643.9,179.0 H651.0 V575.0 H656.1" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arB11)"/>
   <path d="M732.1,575.0 H739.2 V113.0 H744.2" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arB11)"/>
   <path d="M732.1,575.0 H739.2 V641.0 H744.2" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arB11)"/>
-  <path d="M996.6,575.0 H1003.7 V641.0 H1008.8" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arB11)"/>
+  <path d="M908.4,575.0 H959.6 V641.0 H1008.8" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arB11)"/>
   <path d="M1084.8,641.0 H1091.8 V245.0 H1096.9" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arB11)"/>
-  <path d="M871.4,596.0 V618.0" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arB11)"/>
+  <path d="M959.6,596.0 V618.0" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arB11)"/>
   <path d="M342.4,464.0 V668.0 H1047.8 V664.0" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arB11)"/>
   <text x="518.8" y="663.0" text-anchor="middle" font-size="10" fill="var(--muted)">作業の実績・材料の消費</text>
   <path d="M430.6,224.0 V218.0 H180.1 V222.0" fill="none" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arWB11)"/>
   <text x="304.3" y="233.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warn)">遅れたら順番を見直す</text>
   <text x="1135.9" y="204.0" text-anchor="middle" font-size="10" fill="var(--muted)">↑ 翌月の 1・2 へ</text>
+  <path d="M871.4,464.0 V542.0" fill="none" stroke="var(--accent2)" stroke-width="1.4" stroke-dasharray="4 3"/>
   <rect x="129.1" y="224.0" width="74" height="42" rx="9" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4" filter="url(#shB11)"/>
   <text x="166.1" y="242.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">指図を</text>
   <text x="166.1" y="257.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">現場へ出す</text>
@@ -276,14 +277,14 @@
   <text x="783.2" y="646.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">売上・請求</text>
   <circle cx="748.2" cy="619.0" r="10" fill="var(--accent2)"/>
   <text x="748.2" y="623.0" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">22</text>
-  <rect x="834.4" y="620.0" width="74" height="42" rx="9" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8" filter="url(#shB11)"/>
-  <text x="871.4" y="646.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">支払</text>
-  <circle cx="836.4" cy="619.0" r="10" fill="var(--accent2)"/>
-  <text x="836.4" y="623.0" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">24</text>
-  <rect x="922.6" y="554.0" width="74" height="42" rx="9" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8" filter="url(#shB11)"/>
-  <text x="959.6" y="580.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">棚卸し</text>
-  <circle cx="924.6" cy="553.0" r="10" fill="var(--accent2)"/>
-  <text x="924.6" y="557.0" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">23</text>
+  <rect x="834.4" y="554.0" width="74" height="42" rx="9" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8" filter="url(#shB11)"/>
+  <text x="871.4" y="580.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">棚卸し</text>
+  <circle cx="836.4" cy="553.0" r="10" fill="var(--accent2)"/>
+  <text x="836.4" y="557.0" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">23</text>
+  <rect x="922.6" y="620.0" width="74" height="42" rx="9" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8" filter="url(#shB11)"/>
+  <text x="959.6" y="646.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">支払</text>
+  <circle cx="924.6" cy="619.0" r="10" fill="var(--accent2)"/>
+  <text x="924.6" y="623.0" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">24</text>
   <rect x="1010.8" y="620.0" width="74" height="42" rx="9" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8" filter="url(#shB11)"/>
   <text x="1047.8" y="638.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">原価計算</text>
   <text x="1047.8" y="653.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">月の締め</text>
@@ -293,9 +294,12 @@
   <text x="1135.9" y="250.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">振り返り</text>
   <circle cx="1100.9" cy="223.0" r="10" fill="var(--accent)"/>
   <text x="1100.9" y="227.0" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">26</text>
-  <rect x="834.4" y="554.0" width="74" height="42" rx="21" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" stroke-dasharray="4 3"/>
-  <text x="871.4" y="572.0" text-anchor="middle" font-size="10" fill="var(--muted)">11 の</text>
-  <text x="871.4" y="587.0" text-anchor="middle" font-size="10" fill="var(--muted)">受入の記録</text>
+  <rect x="922.6" y="554.0" width="74" height="42" rx="21" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="959.6" y="572.0" text-anchor="middle" font-size="10" fill="var(--muted)">11 の</text>
+  <text x="959.6" y="587.0" text-anchor="middle" font-size="10" fill="var(--muted)">受入の記録</text>
+  <rect x="834.4" y="422.0" width="74" height="42" rx="21" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="871.4" y="440.0" text-anchor="middle" font-size="10" fill="var(--muted)">23 作りかけ</text>
+  <text x="871.4" y="455.0" text-anchor="middle" font-size="10" fill="var(--muted)">も数える</text>
   <rect x="20" y="688" width="1160" height="34" rx="10" fill="var(--bg3)" stroke="var(--warn)" stroke-dasharray="6 5"/><text x="36" y="709" font-size="11" fill="var(--text)"><tspan font-weight="700">15 の記録が遅れると、16 の判断と 25 の締めの両方が止まる。</tspan>完成（18）から出荷（20）までに営業を 1 回はさむ。売上と請求（22）は、会社によって出荷か検収のどちらかを起点にする</text>
 </svg>
 
@@ -327,7 +331,7 @@
 |---|---|---|---|---|---|---|
 | 7 | 毎週。急ぎの注文があれば随時 | 生産管理 | 所要量計算を回し、出てきた手配の案を確かめる | 生産計画、受注、部品表、在庫、注文済みで未着の数 | 手配の案（作る物・買う物の一覧） | 6 |
 | 8 | 案を確かめたあと | 生産管理 | 社内で作る分を、製造指図として確定する | 手配の案、工程の順序、負荷 | 製造指図 | 8 |
-| 9 | 案を確かめたあと | 購買 | 買う物・外に出す物を注文する。外注は、内容・金額・支払期日などを書面や電子データで示す | 手配の案、仕入先ごとの単価と納入までの日数 | 注文書 | 9 |
+| 9 | 案を確かめたあと | 購買 | 買う物・外に出す物を注文する。取適法の対象になる外注では、内容・金額・支払期日などを書面や電子データで示す | 手配の案、仕入先ごとの単価と納入までの日数 | 注文書 | 9 |
 | 10 | 注文した納期 | 仕入先・外注先 | 納入する | 注文書 | 納品書 | — |
 | 11 | 納入のつど | 倉庫 | 受け取り、品目と数量を注文と照らし合わせる | 注文書、納品書 | 受入の記録 | 9・11 |
 | 12 | 受入のあと | 品質管理 | 受入検査をする。合格して初めて、使える在庫になる | 検査の基準 | 検査の記録、入庫 | 12・11 |
@@ -357,7 +361,7 @@
 | # | いつ | だれが | 何をする | 見るもの | 残るもの | 機能 |
 |---|---|---|---|---|---|---|
 | 23 | 月末 | 倉庫・製造 | 現物を数えて、帳簿の数と合わせる。作りかけの物も数える | 帳簿上の在庫 | 棚卸しの結果、差の調整 | 11 |
-| 24 | 支払日。外注先へは受け取りから 60 日以内 | 経理 | 仕入先・外注先へ支払う | 受入の記録、請求書 | 支払の記録 | （会計） |
+| 24 | 支払日。取適法の対象になる外注では、受け取った日から 60 日以内 | 経理 | 仕入先・外注先へ支払う | 受入の記録、請求書 | 支払の記録 | （会計） |
 | 25 | 月末〜月初 | 経理 | 製品ごとの原価を計算し、月を締める | 作業の実績、材料の消費、棚卸しの結果 | 原価、仕訳 | 13 |
 | 26 | 締めのあと | 生産管理 | 予定と実績の差（納期・数量・時間・原価）を振り返り、次の計画に反映する | 計画、実績、原価 | 見直した計画と標準 | 14 |
 
@@ -367,7 +371,7 @@
 
 <!-- diagram:b-12 -->
 
-<svg viewBox="0 0 1040 432" role="img" aria-label="生産管理の 26 工程を周期で並べ直した図。月次は月初の販売見込みと生産計画、月末から月初の棚卸し、支払、原価計算と締め、振り返り。週次は計画の見直し、所要量計算、指図の確定、注文を毎週くり返す。日次は指図を出す、材料の出庫、製造と記録、進み具合の確認、完成品検査、製品の入庫を毎日くり返す。随時は、注文が来る、納入される、出荷する、の 3 種類で、いつ起きるかは決まっていない。" style="width:100%;height:auto;min-width:min(100%,852px);max-width:1040px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1040 432" role="img" aria-label="生産管理の 26 工程を周期で並べ直した図。月次は月初の販売見込みと生産計画、月末から月初の棚卸し、支払、原価計算と締め、振り返り。週次は計画の見直し、所要量計算、指図の確定、注文を毎週くり返す。日次は指図を出す、材料の出庫、製造と記録、進み具合の確認、完成品検査、製品の入庫を毎日くり返す。随時は、注文が来る、納入される、出荷する、の 3 種類で、注文と納期に合わせて起きる。" style="width:100%;height:auto;min-width:min(100%,852px);max-width:1040px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arB12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
   <marker id="arAB12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
@@ -400,7 +404,7 @@
   <text x="71.0" y="283.0" text-anchor="middle" font-size="9.5" fill="var(--muted)">現場が毎日回す</text>
   <rect x="20" y="306" width="1000" height="76" fill="var(--bg2)" stroke="var(--border)"/>
   <text x="71.0" y="342.0" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">随時</text>
-  <text x="71.0" y="359.0" text-anchor="middle" font-size="9.5" fill="var(--muted)">外の都合で起きる</text>
+  <text x="71.0" y="359.0" text-anchor="middle" font-size="9.5" fill="var(--muted)">注文・納期しだい</text>
   <line x1="122" y1="78" x2="122" y2="382" stroke="var(--border2)" stroke-width="1.2"/>
   <rect x="144.0" y="92.0" width="196.0" height="48" rx="9" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2" filter="url(#shB12)"/>
   <text x="242.0" y="112.0" text-anchor="middle" font-size="10.5" fill="var(--text)"><tspan font-weight="700">1</tspan> 販売見込み</text>
@@ -466,8 +470,8 @@
   <text x="386.0" y="372" font-size="10.5" fill="var(--text)">納入される（<tspan font-weight="700">10 → 11 → 12</tspan>）</text>
   <circle cx="590.0" cy="368.0" r="5.5" fill="var(--accent)"/>
   <text x="602.0" y="372" font-size="10.5" fill="var(--text)">出荷する（<tspan font-weight="700">19 → 20 → 21 → 22</tspan>）</text>
-  <text x="1002" y="372" text-anchor="end" font-size="9.5" fill="var(--muted)">印の位置は例。いつ起きるかは決まっていない</text>
-  <text x="24" y="406" font-size="10.5" fill="var(--muted)">周期の長さは会社によって違う（所要量計算を毎日回す会社も、月 1 回の会社もある）。上の 3 段は自分たちで決められる周期、いちばん下は外から飛び込んでくる仕事</text>
+  <text x="1002" y="372" text-anchor="end" font-size="9.5" fill="var(--muted)">印の位置は例。日付は注文と納期で決まる</text>
+  <text x="24" y="406" font-size="10.5" fill="var(--muted)">周期の長さは会社によって違う（所要量計算を毎日回す会社も、月 1 回の会社もある）。上の 3 段は自分たちで決められる周期、いちばん下は注文や納期に合わせて起きる仕事</text>
 </svg>
 
 <!-- /diagram:b-12 -->
@@ -477,10 +481,10 @@
 | **月次** | 1・2（月初）、23・24・25・26（月末〜月初） | 日程が決まっている。締めに間に合わせる必要がある |
 | **週次** | 2 の見直し、7・8・9 | 「先週からの変化」をまとめて反映する |
 | **日次** | 13・14・15・16・17・18 | 現場が毎日回す。記録の遅れが翌日の判断を狂わせる |
-| **随時** | 3・4・5・6、10・11・12、19・20・21・22 | 外（顧客・仕入先）の都合で起きる。いつ来るか分からない |
+| **随時** | 3・4・5・6、10・11・12、19・20・21・22 | 注文や納期に合わせて起きる。注文（3）はいつ来るか分からない。納入（10）と出荷（19）は日付を約束済みだが、相手の都合や遅れでずれる |
 
 > **周期の長さは会社によって違います。** 所要量計算を毎日回す会社も、月に 1 度の会社もあります。
-> ここで押さえたいのは「**自分たちで決められる周期の仕事**」と「**外から飛び込んでくる随時の仕事**」が混ざっている、という点です。
+> ここで押さえたいのは「**自分たちで決められる周期の仕事**」と「**注文や納期に合わせて起きる随時の仕事**」が混ざっている、という点です。
 
 ### 2.6 予定どおりに進まないとき
 
@@ -527,8 +531,8 @@
 | 9 | 購買の注文 | 確定 |
 | 11・12 | 受入、検査、在庫の移動（入庫） | 注文の未着の数が減り、在庫が増える |
 | 13 | 製造指図 | **リリース** |
-| 14 | 在庫の移動（出庫） | 材料の在庫が減り、作りかけが増える |
-| 15 | 実績（時間・完成数・不良） | 指図が着手 |
+| 14 | 在庫の移動（出庫） | 材料が倉庫から現場の置き場へ移る |
+| 15 | 実績（時間・完成数・不良）、材料の消費 | 指図が着手。材料と作業時間の消費を計上し、作りかけ（仕掛品）が増える |
 | 17・18 | 検査、在庫の移動（入庫） | 指図が**完了報告**。製品の在庫が増える |
 | 20 | 在庫の移動（出庫）、出荷 | 製品の在庫が減る |
 | 23 | 棚卸し、在庫の移動（調整） | 帳簿が現物に合う |
@@ -600,11 +604,25 @@
 
 | モジュール | 工程 | 未決との関係 |
 |---|---|---|
-| 販売管理 | 3・4・6・19・21・22 の一部 | ベータ版あり（D-08） |
-| 生産管理 | 2・5・7・8・13・15・16・17・26 | PoC レベル（D-08） |
-| 購買 | 9・10・11・12・24 の一部 | **対象かどうかが未決**（Q-31） |
-| 在庫（共有する層） | 11・14・18・20・23 | **どこまで上げるかが未決**（Q-40） |
+| 販売管理 | 1・3・4・6・19・20・21・22 | ベータ版あり（D-08） |
+| 生産管理 | 1・2・5・7・8・12・13・15・16・17・25・26 | PoC レベル（D-08） |
+| 購買 | 9・10・11・24 | **対象かどうかが未決**（Q-31） |
+| 在庫（共有する層） | 11・14・18・20・23 | **対象かどうか**（Q-31）と、**どこまで上げるか**（Q-40）が未決 |
 | 会計 | 22・24・25 | **対象かどうかが未決**（Q-39） |
+
+1 つの工程が複数のモジュールにまたがるものがあります。
+
+| 工程 | またがり方 |
+|---|---|
+| 1 | 販売見込みは営業が出し（販売管理）、生産計画の入力になる（生産管理） |
+| 11 | 注文に対する受入の確認は購買、在庫が増える記録は在庫 |
+| 12 | 受入検査は品質の機能（[31 §2.2](31-seisan-kinou.md) の 12）として生産管理に置いた。購買に置く製品もある |
+| 20 | 出荷の指示と記録は販売管理、製品の在庫が減る記録は在庫 |
+| 22 | 売上と請求は販売管理、売上の仕訳は会計 |
+| 24 | 支払の予定は購買、支払と仕訳は会計 |
+| 25 | 製品ごとの原価計算は生産管理（31 の機能 13）、仕訳と月の締めは会計 |
+
+**この割り振りは本書の整理です。** どのモジュールに何を持たせるかは、GrowthNow では決まっていません。
 
 [ビジネスアーキテクチャ](../architecture/01-business.md) §1.1 が挙げた受け渡しのうち、生産に関わる 3 つは次の箇所に当たります。
 
@@ -631,7 +649,7 @@
 ### 4.4 役割を人に固定しない
 
 §3.2 のとおり、顧客が小さな会社であれば 1 人が複数の役割を持ちます。権限の設計（成果物 C-3）で、
-「役割を部署に固定する」作りにすると、こうした会社で使えません。**既存 830 社の規模の分布を確認していない**（Q-15）ため、どちらに寄せるべきかは分かっていません。
+「役割を部署に固定する」作りにすると、こうした会社で使えません。**既存 830 社の規模の分布を確認していない**（台帳に無い問い。前提になる「830 社は何のサービスの顧客か」は Q-15）ため、どちらに寄せるべきかは分かっていません。
 
 ### 4.5 生産形態が変わると、図のどこが変わるか
 
@@ -651,7 +669,7 @@
 | 業務用語 | 技術的には | 注意 |
 |---|---|---|
 | 作業票 | 現場へ出す作業の指示。指図をリリースした結果 | 紙でも画面でも役割は同じ |
-| 検収 | 受け取った物が注文どおりだと認めること | 納入とは別の時点。支払や売上計上の起点になる |
+| 検収 | 受け取った物が注文どおりだと認めること | 納入とは別の時点。多くの会社が支払や売上計上の起点にする。ただし取適法の対象になる外注では、支払期日は検収ではなく受け取った日から数える |
 | 受入 | 届いた物を受け取り、数量を確かめること | 検査の前。まだ使える在庫ではない |
 | 納期の回答 | 生産管理が見積もった「いつ納められるか」 | 顧客の希望納期とは別のデータ |
 | 締め | その月の数字を確定させること | 締めたあとは原則として動かさない |
@@ -667,7 +685,7 @@
 | 指図のリリース・着手・完了報告・終了という状態と、品質検査・入庫がそのあとに続くこと | [Microsoft Learn: Production process overview](https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/production-process-overview) | curl で原文取得（13,718 字、英語版） |
 | 外注先への明示と、受け取りから 60 日以内の支払期日 | [e-Gov 法令検索: 昭和三十一年法律第百二十号](https://laws.e-gov.go.jp/law/331AC0000000120)（取適法 第 3・4 条） | 法令 API で条文を取得（11,715 字） |
 | D-07 / D-08 / Q-15 / Q-29 / Q-31 / Q-33 / Q-39 / Q-40、成果物 B-3・C-3 | [未決事項台帳](../open-questions.md) / [成果物一覧](../requirements-deliverables.md) | — |
-| **26 工程の区切り方と順序、だれが担当するか、いつ行うか（周期）、§2.6、§2.7、§3、§4.3、§4.5** | **外部の一次情報を取得していない**。モデルの知識と、こちらの整理に基づく記述 | — |
+| **§2.1 の想定、26 工程の区切り方と順序、だれが担当するか、いつ行うか（周期）、§2.4 の「機能」列の対応付け、§2.6、§2.7、§3、§4.2 のモジュールへの割り振り、§4.3、§4.5、§5 の説明** | **外部の一次情報を取得していない**。モデルの知識と、こちらの整理に基づく記述 | — |
 
 出典は [30](30-seisan-gyomu.md)・[31](31-seisan-kinou.md) を書いたときに取得した原文を使っています。このトピックのために新しく取得したものはありません。
 
@@ -684,3 +702,5 @@
 7. **§4.2 の「人の手で繋がれている」は想定**で、確認していない（[ビジネスアーキテクチャ](../architecture/01-business.md) §5 と同じ）
 8. 成果物 B-3 に生産のシナリオを足すかどうかは**決めていない**。提案として書いただけで、成果物一覧は変更していない
 9. 見込生産・個別受注設計・プロセス型の流れは**図にしていない**（§4.5 の表だけ）
+10. **§4.2 のモジュールへの割り振りと、§2.4 の「機能」列の対応付けは本書の整理**で、GrowthNow の既存モジュールの範囲とは照らし合わせていない
+11. 検査と入庫の順序（17 検査 → 18 入庫）は本書の想定。Dynamics 365 では完了報告で在庫が増え、品質検査はそのあとに行う流れも取れる。どちらにするかは製品の設計で決まる
