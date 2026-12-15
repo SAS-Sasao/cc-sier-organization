@@ -2852,13 +2852,22 @@ def _lane_frame(U, W, ncol, title, phases):
                      f'fill="{M}">社外</text>')
     g.append(f'<line x1="{LX}" y1="{TOP}" x2="{LX}" y2="{TOP + LH*n}" stroke="{BD}" stroke-width="1.2"/>')
 
-    def elbow(a, b):
-        x1, y1, x2, y2 = R(a), Y(a), L(b), Y(b)
-        if abs(y1 - y2) < 1:
-            return (f'<path d="M{x1:.1f},{y1:.1f} H{x2-2:.1f}" fill="none" stroke="{M}" stroke-width="1.6" '
+    def elbow(a, b, dx=0):
+        """同じ帯なら水平。帯をまたぐときは、元の箱の上端か下端から縦に出て、
+        相手の帯の高さで右へ曲がり、相手の箱の左端に入る（矢じりは必ず右向き）。"""
+        if abs(Y(a) - Y(b)) < 1:
+            return (f'<path d="M{R(a):.1f},{Y(a):.1f} H{L(b)-2:.1f}" fill="none" stroke="{M}" stroke-width="1.6" '
                     f'marker-end="url(#ar{U})"/>')
-        mx = (x1 + x2) / 2
-        return (f'<path d="M{x1:.1f},{y1:.1f} H{mx:.1f} V{y2:.1f} H{x2-2:.1f}" fill="none" stroke="{M}" '
+        down = Y(b) > Y(a)
+        x0 = X(a) + dx
+        y0 = Y(a) + (BH / 2 if down else -BH / 2)
+        return (f'<path d="M{x0:.1f},{y0:.1f} V{Y(b):.1f} H{L(b)-2:.1f}" fill="none" stroke="{M}" '
+                f'stroke-width="1.6" marker-end="url(#ar{U})"/>')
+
+    def corner(a, b, enter_top):
+        """元の箱の右端から水平に出て、相手の箱の真上（または真下）で縦に曲がって入る。"""
+        y1 = Y(b) - BH / 2 - 2 if enter_top else Y(b) + BH / 2 + 2
+        return (f'<path d="M{R(a):.1f},{Y(a):.1f} H{X(b):.1f} V{y1:.1f}" fill="none" stroke="{M}" '
                 f'stroke-width="1.6" marker-end="url(#ar{U})"/>')
 
     def box(k, no, lines):
@@ -2899,7 +2908,8 @@ def _lane_frame(U, W, ncol, title, phases):
                 f'stroke="{WARN}" stroke-dasharray="6 5"/>'
                 f'<text x="36" y="{ny + 21}" font-size="11" fill="{T}">{text}</text>')
 
-    geo = dict(cx=cx, cy=cy, L=L, R=R, X=X, Y=Y, LH=LH, BH=BH, BW=BW, TOP=TOP, H=TOP + LH * n + 14 + 34 + 14)
+    geo = dict(cx=cx, cy=cy, L=L, R=R, X=X, Y=Y, LH=LH, BH=BH, BW=BW, TOP=TOP, H=TOP + LH * n + 14 + 34 + 14,
+               corner=corner)
     return g, pos, geo, elbow, box, pill, note
 
 
@@ -2921,20 +2931,20 @@ def seisan_swim_a() -> str:
         pos[k] = (c, l)
     pos["out"] = (11, 2)
     L, R, X, Y, BH, LH = G["L"], G["R"], G["X"], G["Y"], G["BH"], G["LH"]
-    for a, b in [("1", "2"), ("3", "4"), ("4", "5"), ("5", "6"), ("6", "7"), ("7", "8"), ("7", "9"),
+    for a, b in [("1", "2"), ("3", "4"), ("4", "5"), ("5", "6"), ("6", "7"), ("7", "8"),
                  ("9", "10"), ("10", "11"), ("11", "12"), ("8", "out"), ("12", "out")]:
         g.append(elbow(a, b))
-    # 2 → 7（計画が所要量計算の入力になる。5 の下を通す）
+    g.append(elbow("7", "9", dx=14))
+    # 2 → 7（計画が所要量計算の入力になる。5 の下を通し、7 の下から入る）
     yb = Y("2") + LH / 2 - 6
-    g.append(f'<path d="M{X("2"):.1f},{Y("2") + BH/2:.1f} V{yb:.1f} H{X("7"):.1f} V{Y("7") + BH/2 + 2:.1f}" '
+    g.append(f'<path d="M{X("2") + 14:.1f},{Y("2") + BH/2:.1f} V{yb:.1f} H{X("7") - 14:.1f} V{Y("7") + BH/2 + 2:.1f}" '
              f'fill="none" stroke="{M}" stroke-width="1.6" marker-end="url(#ar{U})"/>')
     g.append(f'<text x="{(X("2") + X("5"))/2:.1f}" y="{yb - 5:.1f}" text-anchor="middle" font-size="10" '
              f'fill="{M}">生産計画</text>')
     # 矢印の名前
     g.append(f'<text x="{(X("8") + X("out"))/2:.1f}" y="{Y("8") - 7:.1f}" text-anchor="middle" font-size="10" '
              f'fill="{M}">確定した指図</text>')
-    mx = (R("12") + L("out")) / 2
-    g.append(f'<text x="{mx - 7:.1f}" y="{G["cy"](4) + 4:.1f}" text-anchor="end" font-size="10" '
+    g.append(f'<text x="{X("12") + 7:.1f}" y="{G["cy"](4) + 4:.1f}" font-size="10" '
              f'fill="{M}">検査に合格した材料</text>')
     for k, (c, l, lines) in ST.items():
         g.append(box(k, k, lines))
@@ -2965,18 +2975,18 @@ def seisan_swim_b() -> str:
     }
     for k, (c, l, _) in ST.items():
         pos[k] = (c, l)
-    pos["in"] = (9, 7)
+    pos["in"] = (8, 8)
     pos["23m"] = (8, 5)
     L, R, X, Y, BH, LH, TOP = G["L"], G["R"], G["X"], G["Y"], G["BH"], G["LH"], G["TOP"]
     for a, b in [("13", "14"), ("14", "15"), ("15", "16"), ("15", "17"), ("17", "18"), ("18", "19"),
-                 ("19", "20"), ("20", "21"), ("20", "22"), ("23", "25"), ("25", "26")]:
+                 ("19", "20"), ("20", "21"), ("20", "22"), ("in", "24")]:
         g.append(elbow(a, b))
-    # 受入の記録（前半 11）→ 24 支払
-    g.append(f'<path d="M{X("in"):.1f},{Y("in") + BH/2:.1f} V{Y("24") - BH/2 - 2:.1f}" fill="none" '
-             f'stroke="{M}" stroke-width="1.6" marker-end="url(#ar{U})"/>')
-    # 15 → 25（実績が原価計算へ。経理の帯の下端を通す）
+    # 23 → 25（倉庫の帯を右へ進み、25 の真上から入る）／ 25 → 26（右へ出て、26 の真下から入る）
+    g.append(G["corner"]("23", "25", enter_top=True))
+    g.append(G["corner"]("25", "26", enter_top=False))
+    # 15 → 25（実績が原価計算へ。経理の帯の下端を通し、25 の下から入る）
     yb = Y("25") + LH / 2 - 6
-    g.append(f'<path d="M{X("15"):.1f},{Y("15") + BH/2:.1f} V{yb:.1f} H{X("25"):.1f} V{Y("25") + BH/2 + 2:.1f}" '
+    g.append(f'<path d="M{X("15") - 14:.1f},{Y("15") + BH/2:.1f} V{yb:.1f} H{X("25") - 14:.1f} V{Y("25") + BH/2 + 2:.1f}" '
              f'fill="none" stroke="{M}" stroke-width="1.6" marker-end="url(#ar{U})"/>')
     g.append(f'<text x="{X("18"):.1f}" y="{yb - 5:.1f}" text-anchor="middle" font-size="10" fill="{M}">'
              f'作業の実績・材料の消費</text>')
