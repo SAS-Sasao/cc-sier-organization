@@ -2381,6 +2381,425 @@ def system_landscape() -> str:
 
 
 # ════════════════════════════════════════════════════════════
+# 入門 30 / 31（生産管理）の図
+# ════════════════════════════════════════════════════════════
+def _svg(W, H, label, body):
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{label}" '
+            f'style="width:100%;height:auto;min-width:min(100%,{int(W*0.82)}px);max-width:{W}px;'
+            f'display:block;margin:4px auto;font-family:system-ui,sans-serif">\n  {body}\n</svg>')
+
+
+# ── B-04 生産管理の業務の流れ（部門別） ──
+def seisan_flow() -> str:
+    U = "B4"
+    W, H = 1150, 584
+    LX, TOP, LH = 116, 52, 78
+    LANES = ["営業", "生産管理", "購買", "製造", "品質・倉庫", "経理"]
+    PITCH = (W - LX - 20) / 8
+    BW, BH = 104, 44
+    # (番号, 列, レーン, 見出し, 補足, 生産管理の範囲か)
+    ST = {
+        "1":  ("1", 0, 0, "需要を掴む", "受注・内示・予測", False),
+        "2":  ("2", 1, 1, "生産計画", "いつ・いくつ作るか", True),
+        "3":  ("3", 2, 1, "所要量計算", "何がいくつ足りないか", True),
+        "4a": ("4", 3, 2, "購買・外注の手配", "買う・外に出す", False),
+        "4b": ("4", 3, 1, "製造指示", "社内で作る", True),
+        "5":  ("5", 4, 3, "製造と記録", "着手・完了・不良を記録", True),
+        "6":  ("6", 5, 4, "検査・入庫", "合否と保管", True),
+        "7":  ("7", 6, 0, "出荷", "ここから販売管理", False),
+        "8":  ("8", 7, 5, "原価計算", "会計の仕訳へ", False),
+    }
+
+    def cx(c): return LX + PITCH * (c + 0.5)
+    def cy(l): return TOP + LH * l + LH / 2
+    def L(k): return cx(ST[k][1]) - BW / 2
+    def R(k): return cx(ST[k][1]) + BW / 2
+    def Y(k): return cy(ST[k][2])
+
+    g = [defs(U)]
+    g.append(f'<text x="24" y="26" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'生産管理の業務の流れ（誰が、どの順に）</text>')
+    # 凡例
+    g.append(f'<rect x="{W-372}" y="13" width="16" height="16" rx="4" fill="{BG2}" stroke="{AC}" stroke-width="2"/>')
+    g.append(f'<text x="{W-350}" y="26" font-size="10.5" fill="{M}">生産管理の仕事</text>')
+    g.append(f'<rect x="{W-252}" y="13" width="16" height="16" rx="4" fill="{BG2}" stroke="{AC2}" '
+             f'stroke-width="2" stroke-dasharray="4 3"/>')
+    g.append(f'<text x="{W-230}" y="26" font-size="10.5" fill="{M}">隣の業務（販売・購買・会計）</text>')
+    # レーン
+    for i, name in enumerate(LANES):
+        y = TOP + LH * i
+        g.append(f'<rect x="20" y="{y}" width="{W-40}" height="{LH}" fill="{BG3 if i % 2 == 0 else BG2}" '
+                 f'stroke="{B}" stroke-width="1"/>')
+        g.append(f'<text x="{20 + (LX-20)/2}" y="{y + LH/2 + 4}" text-anchor="middle" font-size="12" '
+                 f'font-weight="700" fill="{T}">{name}</text>')
+    g.append(f'<line x1="{LX}" y1="{TOP}" x2="{LX}" y2="{TOP + LH*len(LANES)}" stroke="{BD}" stroke-width="1.2"/>')
+
+    def elbow(k1, k2, mid=None):
+        x1, y1, x2, y2 = R(k1), Y(k1), L(k2), Y(k2)
+        mx = mid if mid is not None else (x1 + x2) / 2
+        return (f'<path d="M{x1:.1f},{y1:.1f} H{mx:.1f} V{y2:.1f} H{x2-2:.1f}" fill="none" stroke="{M}" '
+                f'stroke-width="1.6" marker-end="url(#ar{U})"/>')
+    for a, b in [("1", "2"), ("2", "3"), ("3", "4b"), ("3", "4a"), ("4b", "5"), ("4a", "5"),
+                 ("5", "6"), ("6", "7")]:
+        g.append(elbow(a, b))
+    # 5 → 8（実績が原価計算へ）
+    x5, yb5 = cx(4), Y("5") + BH / 2
+    g.append(f'<path d="M{x5:.1f},{yb5:.1f} V{Y("8"):.1f} H{L("8")-2:.1f}" fill="none" stroke="{M}" '
+             f'stroke-width="1.6" marker-end="url(#ar{U})"/>')
+    g.append(f'<text x="{x5 + 12:.1f}" y="{Y("8") - 7:.1f}" font-size="10" fill="{M}">'
+             f'実績（材料・時間・完成数）</text>')
+    # 5 → 2（ずれを計画へ戻す）
+    yf = TOP + LH * 1 + 4
+    x2c = cx(1)
+    g.append(f'<path d="M{x5:.1f},{Y("5") - BH/2:.1f} V{yf:.1f} H{x2c:.1f} V{Y("2") - BH/2 - 2:.1f}" '
+             f'fill="none" stroke="{WARN}" stroke-width="1.8" stroke-dasharray="6 4" '
+             f'marker-end="url(#arW{U})"/>')
+    g.append(f'<text x="{cx(3):.1f}" y="{TOP + LH - 8:.1f}" text-anchor="middle" font-size="10.5" '
+             f'font-weight="700" fill="{WARN}">ずれを見つけて計画へ戻す（生産統制）</text>')
+    # 箱
+    for k, (no, c, l, title, sub, own) in ST.items():
+        x, y = L(k), Y(k) - BH / 2
+        col = AC if own else AC2
+        dash = "" if own else ' stroke-dasharray="5 3"'
+        g.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{BW}" height="{BH}" rx="9" fill="{BG2}" '
+                 f'stroke="{col}" stroke-width="2"{dash} filter="url(#sh{U})"/>')
+        g.append(f'<text x="{x + BW/2:.1f}" y="{y + 19:.1f}" text-anchor="middle" font-size="12" '
+                 f'font-weight="700" fill="{T}">{title}</text>')
+        g.append(f'<text x="{x + BW/2:.1f}" y="{y + 34:.1f}" text-anchor="middle" font-size="9" '
+                 f'fill="{M}">{sub}</text>')
+        g.append(f'<circle cx="{x:.1f}" cy="{y - 3:.1f}" r="9.5" fill="{col}"/>')
+        g.append(f'<text x="{x:.1f}" y="{y + 1:.1f}" text-anchor="middle" font-size="10.5" '
+                 f'font-weight="700" fill="#fff">{no}</text>')
+    # 注記
+    ny = TOP + LH * len(LANES) + 14
+    g.append(f'<rect x="20" y="{ny}" width="{W-40}" height="34" rx="10" fill="{BG3}" '
+             f'stroke="{WARN}" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="36" y="{ny + 21}" font-size="11" fill="{T}">'
+             f'一直線には進まない。<tspan font-weight="700">5 の途中で必ずずれる</tspan>'
+             f'（機械が止まる・材料が遅れる・不良が出る・急ぎの注文が入る）。'
+             f'ずれを見つけて 2・3 をやり直すのが生産管理の日常</text>')
+    return _svg(W, H, "生産管理の業務の流れ。営業が需要を掴み、生産管理が生産計画と所要量計算を行い、"
+                "購買と外注の手配と製造指示に分かれ、製造が作って実績を記録し、品質と倉庫が検査して入庫し、"
+                "営業が出荷する。製造の実績は経理の原価計算へ流れる。製造の途中でずれが出るたびに、"
+                "生産管理が計画をやり直す。", "\n  ".join(g))
+
+
+# ── B-05 生産形態と、注文を受けてから作り始める位置 ──
+def seisan_types() -> str:
+    U = "B5"
+    W, H = 940, 372
+    SX, SW = 214, 100
+    STAGES = ["設計", "材料の調達", "部品の加工", "組立", "出荷"]
+    # (名前, 英語, 注文より前に済ませる工程数, 先に持っておくもの)
+    ROWS = [("見込生産", "MTS", 4, "製品の在庫"),
+            ("受注生産", "MTO", 2, "材料の在庫"),
+            ("受注仕様組立", "CTO", 3, "部品・ユニットの在庫"),
+            ("個別受注設計", "ETO", 0, "持たない")]
+    RY, RH = 84, 58
+    g = [defs(U)]
+    g.append(f'<text x="24" y="26" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'生産形態の違いは「注文を受けてから、どこから作り始めるか」</text>')
+    for i, s in enumerate(STAGES):
+        g.append(f'<text x="{SX + SW*i + SW/2}" y="66" text-anchor="middle" font-size="11.5" '
+                 f'font-weight="700" fill="{T}">{s}</text>')
+    g.append(f'<text x="{SX + SW*5 + 18}" y="66" font-size="11" font-weight="700" fill="{T}">'
+             f'先に持っておくもの</text>')
+    for r, (name, en, pre, stock) in enumerate(ROWS):
+        y = RY + RH * r
+        g.append(f'<text x="24" y="{y + 22}" font-size="13" font-weight="700" fill="{T}">{name}</text>')
+        g.append(f'<text x="24" y="{y + 38}" font-size="10" fill="{M}">{en}</text>')
+        for i in range(5):
+            x = SX + SW * i
+            before = i < pre
+            fill = BG3 if before else f"color-mix(in srgb,{AC} 22%,{BG2})"
+            stroke = BD if before else AC
+            g.append(f'<rect x="{x + 3}" y="{y + 6}" width="{SW - 6}" height="34" rx="7" fill="{fill}" '
+                     f'stroke="{stroke}" stroke-width="{1.2 if before else 1.8}"/>')
+            g.append(f'<text x="{x + SW/2}" y="{y + 27}" text-anchor="middle" font-size="10" '
+                     f'font-weight="{400 if before else 700}" fill="{M if before else T}">'
+                     f'{"見込みで先に" if before else "注文を受けてから"}</text>')
+        # 注文の位置
+        ox = SX + SW * pre
+        g.append(f'<line x1="{ox}" y1="{y - 1}" x2="{ox}" y2="{y + 46}" stroke="{WARN}" stroke-width="2.4"/>')
+        g.append(f'<path d="M{ox - 6},{y - 7} L{ox + 6},{y - 7} L{ox},{y + 2} Z" fill="{WARN}"/>')
+        tx = ox + 9 if pre == 0 else ox - 9
+        anc = "start" if pre == 0 else "end"
+        g.append(f'<text x="{tx}" y="{y - 1}" text-anchor="{anc}" font-size="9.5" font-weight="700" '
+                 f'fill="{WARN}">注文</text>')
+        g.append(f'<text x="{SX + SW*5 + 18}" y="{y + 27}" font-size="11" fill="{T}">{stock}</text>')
+    ny = RY + RH * 4 + 10
+    g.append(f'<rect x="20" y="{ny}" width="{W-40}" height="34" rx="10" fill="{BG3}" '
+             f'stroke="{WARN}" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="36" y="{ny + 21}" font-size="11" fill="{T}">'
+             f'注文の位置が右にあるほど、<tspan font-weight="700">顧客が待つ時間は短いが、'
+             f'売れ残る危険が大きい</tspan>。左にあるほどその逆。1 つの会社に複数の形態が混ざることも多い</text>')
+    return _svg(W, H, "生産形態の比較。設計、材料の調達、部品の加工、組立、出荷の 5 段階のうち、"
+                "見込生産は組立までを注文の前に済ませて製品を在庫する。受注生産は材料の調達までを先に済ませる。"
+                "受注仕様組立は部品の加工までを先に済ませる。個別受注設計は注文を受けてから設計を始める。",
+                "\n  ".join(g))
+
+
+# ── B-06 生産管理システムの機能の全体図 ──
+def seisan_functions() -> str:
+    U = "B6"
+    W, H = 1060, 508
+    BX, BWID = 150, 664          # 帯の左端・幅
+    BAND_H, GAP, TOP = 84, 22, 48
+    FW, FH = 120, 50
+    # (段, 補足, [(番号, 名前, 中核か)])
+    BANDS = [
+        ("定義する", "何を、どう作るか",
+         [(1, "品目", False), (2, "部品表（BOM）", True), (3, "工順", False), (4, "設備・カレンダー", False)]),
+        ("計画する", "いつ・何を・いくつ",
+         [(5, "需要と生産計画", False), (6, "所要量計算（MRP）", True), (7, "負荷・日程計画", False)]),
+        ("指示して記録する", "確定と、起きた事実",
+         [(8, "製造指図", True), (9, "購買・外注の手配", False), (10, "実績の収集", True),
+          (11, "在庫・現品", False), (12, "品質検査", False)]),
+        ("評価する", "いくら・予定との差",
+         [(13, "原価", True), (14, "進捗・予実の表示", False)]),
+    ]
+    NEIGH = [
+        [("共有する層", "品目の番号・名称")],
+        [("販売管理", "受注・内示")],
+        [("仕入先・外注先", "注文・納入"), ("現場の端末・MES", "作業の実績"), ("共有する層", "在庫")],
+        [("会計", "原価の仕訳")],
+    ]
+    g = [defs(U)]
+    g.append(f'<text x="24" y="26" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'生産管理システムの機能（4 段・14 機能）</text>')
+    g.append(f'<rect x="{BX + BWID - 150}" y="13" width="16" height="16" rx="4" fill="{BG2}" '
+             f'stroke="{AC}" stroke-width="2.6"/>')
+    g.append(f'<text x="{BX + BWID - 128}" y="26" font-size="10.5" fill="{M}">太枠 ＝ 中核の 5 機能</text>')
+    g.append(f'<text x="{BX + BWID + 26}" y="26" font-size="11" font-weight="700" fill="{T}">'
+             f'つながる相手</text>')
+    for b, (title, cap, funcs) in enumerate(BANDS):
+        y = TOP + (BAND_H + GAP) * b
+        g.append(f'<rect x="20" y="{y}" width="{BX + BWID - 20}" height="{BAND_H}" rx="12" '
+                 f'fill="{BG3}" stroke="{B}"/>')
+        g.append(f'<text x="34" y="{y + 36}" font-size="13" font-weight="700" fill="{T}">{title}</text>')
+        g.append(f'<text x="34" y="{y + 54}" font-size="9.5" fill="{M}">{cap}</text>')
+        n = len(funcs)
+        gap = (BWID - 14 - n * FW) / (n + 1)
+        for i, (no, name, core) in enumerate(funcs):
+            x = BX + gap * (i + 1) + FW * i
+            fy = y + (BAND_H - FH) / 2
+            g.append(f'<rect x="{x:.1f}" y="{fy:.1f}" width="{FW}" height="{FH}" rx="9" fill="{BG2}" '
+                     f'stroke="{AC if core else BD}" stroke-width="{2.6 if core else 1.4}" '
+                     f'filter="url(#sh{U})"/>')
+            g.append(f'<text x="{x + 11:.1f}" y="{fy + 18:.1f}" font-size="10" font-weight="700" '
+                     f'fill="{AC if core else M}">{no}</text>')
+            g.append(f'<text x="{x + FW/2:.1f}" y="{fy + 36:.1f}" text-anchor="middle" font-size="11.5" '
+                     f'font-weight="700" fill="{T}">{name}</text>')
+        # 隣の相手
+        ns = NEIGH[b]
+        nh = 24 if len(ns) > 1 else 40
+        tot = len(ns) * nh + (len(ns) - 1) * 4
+        ny0 = y + (BAND_H - tot) / 2
+        for j, (who, what) in enumerate(ns):
+            ny = ny0 + j * (nh + 4)
+            nx = BX + BWID + 26
+            g.append(f'<line x1="{BX + BWID}" y1="{ny + nh/2:.1f}" x2="{nx - 2}" y2="{ny + nh/2:.1f}" '
+                     f'stroke="{AC2}" stroke-width="1.5" stroke-dasharray="4 3"/>')
+            g.append(f'<rect x="{nx}" y="{ny:.1f}" width="{W - nx - 20}" height="{nh}" rx="8" fill="{BG2}" '
+                     f'stroke="{AC2}" stroke-width="1.5" stroke-dasharray="5 3"/>')
+            if nh > 30:
+                g.append(f'<text x="{nx + 12}" y="{ny + 17:.1f}" font-size="11.5" font-weight="700" '
+                         f'fill="{T}">{who}</text>')
+                g.append(f'<text x="{nx + 12}" y="{ny + 32:.1f}" font-size="9.5" fill="{M}">{what}</text>')
+            else:
+                g.append(f'<text x="{nx + 12}" y="{ny + 16:.1f}" font-size="10.5" fill="{T}">'
+                         f'<tspan font-weight="700">{who}</tspan>'
+                         f'<tspan fill="{M}" font-size="9.5">　{what}</tspan></text>')
+    # 段の間の矢印（帯の四角に隠れないよう、全段を描いたあとに重ねる）
+    for b in range(len(BANDS) - 1):
+        ya = TOP + (BAND_H + GAP) * b + BAND_H
+        g.append(f'<line x1="84" y1="{ya + 2}" x2="84" y2="{ya + GAP - 3}" stroke="{M}" '
+                 f'stroke-width="2" marker-end="url(#ar{U})"/>')
+    # 実績 → 計画 への戻り
+    y2 = TOP + (BAND_H + GAP) * 2
+    y1 = TOP + (BAND_H + GAP) * 1
+    rx = BX + BWID - 8
+    g.append(f'<path d="M{rx},{y2 + 14} V{y1 + BAND_H - 14}" fill="none" stroke="{WARN}" stroke-width="1.8" '
+             f'stroke-dasharray="6 4" marker-end="url(#arW{U})"/>')
+    ny = TOP + (BAND_H + GAP) * 4 + 4
+    g.append(f'<rect x="20" y="{ny}" width="{W-40}" height="34" rx="10" fill="{BG3}" '
+             f'stroke="{WARN}" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="36" y="{ny + 21}" font-size="11" fill="{T}">'
+             f'橙の破線 ＝ <tspan font-weight="700">記録した実績と在庫が、次の計画の入力になる</tspan>。'
+             f'記録が合っていなければ、計画の計算は間違った答えを出す</text>')
+    return _svg(W, H, "生産管理システムの機能の全体図。定義する段に品目、部品表、工順、設備とカレンダー。"
+                "計画する段に需要と生産計画、所要量計算、負荷と日程計画。指示して記録する段に製造指図、"
+                "購買と外注の手配、実績の収集、在庫と現品、品質検査。評価する段に原価と進捗・予実の表示。"
+                "中核は部品表、所要量計算、製造指図、実績の収集、原価の 5 つ。販売管理、仕入先と外注先、"
+                "現場の端末、共有する層、会計とつながる。", "\n  ".join(g))
+
+
+# ── B-07 所要量計算: 納期からさかのぼる ──
+def mrp_backward() -> str:
+    U = "B7"
+    W, H = 940, 318
+    TX, WK = 312, 112            # 週の左端・1 週の幅
+    ROWS = [("A", "製品 A", "100 個を出荷", 82),
+            ("B", "部品 B　× 2", "手持 50", 144),
+            ("C", "部品 C　× 1", "手持 20・発注残 30", 206)]
+    g = [defs(U)]
+    g.append(f'<text x="24" y="26" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'所要量計算は、出荷日からさかのぼって着手日・発注日を決める</text>')
+    # 週の目盛
+    for i in range(5):
+        x = TX + WK * i
+        g.append(f'<rect x="{x}" y="44" width="{WK}" height="218" fill="{BG3 if i % 2 == 0 else BG2}" '
+                 f'stroke="{B}"/>')
+        g.append(f'<text x="{x + WK/2}" y="62" text-anchor="middle" font-size="11" font-weight="700" '
+                 f'fill="{T}">第 {i+1} 週</text>')
+    # 部品表（左）
+    g.append(f'<path d="M44,{ROWS[0][3] + 34} V{ROWS[2][3] + 17} H64 M44,{ROWS[1][3] + 17} H64" fill="none" '
+             f'stroke="{M}" stroke-width="1.5"/>')
+    for k, name, sub, y in ROWS:
+        x = 28 if k == "A" else 64
+        w = 250 if k == "A" else 214
+        g.append(f'<rect x="{x}" y="{y}" width="{w}" height="34" rx="8" fill="{BG2}" '
+                 f'stroke="{AC if k == "A" else BD}" stroke-width="{2 if k == "A" else 1.4}"/>')
+        g.append(f'<text x="{x + 12}" y="{y + 21}" font-size="12" font-weight="700" fill="{T}">{name}</text>')
+        g.append(f'<text x="{x + w - 10}" y="{y + 21}" text-anchor="end" font-size="9.5" fill="{M}">{sub}</text>')
+    # 棒
+    def bar(x1, x2, y, col, text):
+        return (f'<rect x="{x1 + 2}" y="{y + 4}" width="{x2 - x1 - 4}" height="26" rx="6" '
+                f'fill="color-mix(in srgb,{col} 24%,{BG2})" stroke="{col}" stroke-width="1.8"/>'
+                f'<text x="{(x1 + x2)/2}" y="{y + 22}" text-anchor="middle" font-size="10.5" '
+                f'font-weight="700" fill="{T}">{text}</text>')
+    w4, w5 = TX + WK * 3, TX + WK * 4
+    g.append(bar(w4, w5, ROWS[0][3], AC, "組立に 1 週"))
+    g.append(bar(TX + WK * 1, w4, ROWS[1][3], OK, "納入まで 2 週"))
+    g.append(bar(TX + WK * 2, w4, ROWS[2][3], OK, "納入まで 1 週"))
+    # 出荷日・着手日の線
+    g.append(f'<line x1="{w5}" y1="70" x2="{w5}" y2="262" stroke="{NG}" stroke-width="2"/>')
+    g.append(f'<text x="{w5 + 6}" y="{ROWS[0][3] + 22}" font-size="10.5" font-weight="700" fill="{NG}">'
+             f'出荷日</text>')
+    g.append(f'<line x1="{w4}" y1="70" x2="{w4}" y2="262" stroke="{WARN}" stroke-width="2" '
+             f'stroke-dasharray="6 4"/>')
+    g.append(f'<text x="{w4 - 6}" y="255" text-anchor="end" font-size="10.5" font-weight="700" '
+             f'fill="{WARN}">A の着手日 ＝ B と C が揃っているべき日</text>')
+    # 発注の印
+    for xs, y, lab in [(TX + WK * 1, ROWS[1][3], "150 個発注"), (TX + WK * 2, ROWS[2][3], "100 個発注")]:
+        g.append(f'<circle cx="{xs}" cy="{y + 17}" r="5" fill="{OK}"/>')
+        g.append(f'<text x="{xs - 9}" y="{y + 21}" text-anchor="end" font-size="10" font-weight="700" '
+                 f'fill="{OK}">{lab}</text>')
+    # さかのぼる向き
+    g.append(f'<path d="M{w5 - 8},76 H{TX + WK + 30}" fill="none" stroke="{M}" stroke-width="1.6" '
+             f'stroke-dasharray="3 3" marker-end="url(#ar{U})"/>')
+    g.append(f'<text x="{TX + WK + 22}" y="80" text-anchor="end" font-size="10" fill="{M}">さかのぼる</text>')
+    g.append(f'<rect x="20" y="274" width="{W-40}" height="34" rx="10" fill="{BG3}" '
+             f'stroke="{WARN}" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="36" y="295" font-size="11" fill="{T}">'
+             f'部品が要るのは出荷日ではなく<tspan font-weight="700">親の着手日</tspan>。'
+             f'そこからリードタイムの分だけ前が発注日になる。階層が深いほど、手配は早く始めなければならない</text>')
+    return _svg(W, H, "所要量計算の例。製品 A を第 5 週に 100 個出荷するには、組立に 1 週かかるので第 4 週に着手する。"
+                "部品 B と部品 C は第 4 週に揃っている必要があり、納入に 2 週かかる B は第 2 週に 150 個、"
+                "1 週かかる C は第 3 週に 100 個を発注する。", "\n  ".join(g))
+
+
+# ── B-08 製造指図の状態 ──
+def order_states() -> str:
+    U = "B8"
+    W, H = 1020, 232
+    BW, GAP, X0, Y0, BH = 114, 22, 42, 52, 72
+    ST = [("作成", "手で作る／", "計算の案を確定"),
+          ("見積", "材料の予定が立つ", "見積原価を計算"),
+          ("日程確定", "着手日・完了日を", "決める"),
+          ("リリース", "現場へ出す", "作業票を印刷"),
+          ("着手", "材料・時間の", "消費を計上できる"),
+          ("完了報告", "完成品の在庫が", "増える"),
+          ("終了", "実際原価が確定", "以後は計上不可")]
+    def bx(i): return X0 + (BW + GAP) * i
+    g = [defs(U)]
+    g.append(f'<text x="24" y="26" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'製造指図は状態を持って進む（状態は Dynamics 365 の例。下の 3 区間は本書の整理）</text>')
+    for i, (name, s1, s2) in enumerate(ST):
+        x = bx(i)
+        col = M if i < 3 else (AC if i < 6 else NG)
+        g.append(f'<rect x="{x}" y="{Y0}" width="{BW}" height="{BH}" rx="10" fill="{BG2}" '
+                 f'stroke="{col}" stroke-width="2" filter="url(#sh{U})"/>')
+        g.append(f'<text x="{x + BW/2}" y="{Y0 + 24}" text-anchor="middle" font-size="13" '
+                 f'font-weight="700" fill="{T}">{name}</text>')
+        g.append(f'<text x="{x + BW/2}" y="{Y0 + 44}" text-anchor="middle" font-size="9.5" fill="{M}">{s1}</text>')
+        g.append(f'<text x="{x + BW/2}" y="{Y0 + 58}" text-anchor="middle" font-size="9.5" fill="{M}">{s2}</text>')
+        if i < len(ST) - 1:
+            g.append(f'<line x1="{x + BW + 2}" y1="{Y0 + BH/2}" x2="{x + BW + GAP - 3}" y2="{Y0 + BH/2}" '
+                     f'stroke="{M}" stroke-width="1.8" marker-end="url(#ar{U})"/>')
+    # 区間
+    def span(i1, i2, col, text):
+        x1, x2 = bx(i1), bx(i2) + BW
+        y = Y0 + BH + 16
+        return (f'<path d="M{x1},{y - 6} V{y} H{x2} V{y - 6}" fill="none" stroke="{col}" stroke-width="2"/>'
+                f'<text x="{(x1 + x2)/2}" y="{y + 18}" text-anchor="middle" font-size="11" '
+                f'font-weight="700" fill="{col}">{text}</text>')
+    g.append(span(0, 2, M, "現場に出す前 — 人が見直せる"))
+    g.append(span(3, 5, AC, "現場で進行中 — 実績を積む。原則見直さない"))
+    g.append(span(6, 6, NG, "締め"))
+    g.append(f'<rect x="20" y="186" width="{W-40}" height="34" rx="10" fill="{BG3}" '
+             f'stroke="{WARN}" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="36" y="207" font-size="11" fill="{T}">'
+             f'外せない区切りは 2 つ。<tspan font-weight="700">「現場に出す前と後」</tspan>と'
+             f'<tspan font-weight="700">「完成の報告と、原価の確定」</tspan>。'
+             f'状態の名前と数は製品によって違う</text>')
+    return _svg(W, H, "製造指図の状態遷移。作成、見積、日程確定までは現場に出す前の段階で、人が見直せる。"
+                "リリース、着手、完了報告は現場で進行中の段階で、実績を積み、原則見直さない。"
+                "終了で実際原価が確定し、以後は原価を計上できない。", "\n  ".join(g))
+
+
+# ── B-09 原価の流れ ──
+def cost_flow() -> str:
+    U = "B9"
+    W, H = 960, 312
+    SRC = [("材料費", "材料の消費実績 × 単価", ic_doc),
+           ("労務費", "作業時間の実績 × 時間単価", ic_person),
+           ("間接費", "家賃・償却・電気代などを配賦", ic_chip)]
+    g = [defs(U)]
+    g.append(f'<text x="24" y="26" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'原価の流れ — 実績が、在庫の金額と費用になる</text>')
+    for i, (name, sub, icn) in enumerate(SRC):
+        y = 58 + i * 66
+        g.append(f'<rect x="24" y="{y}" width="258" height="54" rx="11" fill="{BG2}" '
+                 f'stroke="{AC2}" stroke-width="1.8" filter="url(#sh{U})"/>')
+        g.append(iconbadge(54, y + 27, 16, AC2, icn))
+        g.append(f'<text x="80" y="{y + 24}" font-size="13" font-weight="700" fill="{T}">{name}</text>')
+        g.append(f'<text x="80" y="{y + 41}" font-size="9.5" fill="{M}">{sub}</text>')
+        g.append(f'<path d="M290,{y + 27} C330,{y + 27} 322,151 356,151" fill="none" stroke="{M}" '
+                 f'stroke-width="1.6" opacity=".85" marker-end="url(#ar{U})"/>')
+    def stage(x, w, title, sub1, sub2, col, sw):
+        return (f'<rect x="{x}" y="111" width="{w}" height="80" rx="13" fill="{BG2}" stroke="{col}" '
+                f'stroke-width="{sw}" filter="url(#shl{U})"/>'
+                f'<text x="{x + w/2}" y="141" text-anchor="middle" font-size="15" font-weight="700" '
+                f'fill="{T}">{title}</text>'
+                f'<text x="{x + w/2}" y="161" text-anchor="middle" font-size="10" fill="{M}">{sub1}</text>'
+                f'<text x="{x + w/2}" y="176" text-anchor="middle" font-size="10" fill="{M}">{sub2}</text>')
+    g.append(stage(364, 150, "仕掛品", "作りかけの在庫", "（工場の中）", AC, 2.6))
+    g.append(stage(578, 150, "製品", "完成した在庫", "（倉庫の中）", AC, 2))
+    g.append(stage(792, 148, "売上原価", "売れた分の", "費用", OK, 2))
+    for x1, x2, lab in [(516, 574, "完了報告"), (730, 788, "出荷")]:
+        g.append(f'<line x1="{x1}" y1="151" x2="{x2}" y2="151" stroke="{M}" stroke-width="1.8" '
+                 f'marker-end="url(#ar{U})"/>')
+        g.append(f'<text x="{(x1 + x2)/2}" y="142" text-anchor="middle" font-size="10" font-weight="700" '
+                 f'fill="{M}">{lab}</text>')
+    # 上の括り
+    g.append(f'<path d="M364,98 V90 H728 V98" fill="none" stroke="{AC}" stroke-width="1.8"/>')
+    g.append(f'<text x="546" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="{AC}">'
+             f'まだ売れていない ＝ 会社の資産（在庫）</text>')
+    g.append(f'<path d="M792,98 V90 H940 V98" fill="none" stroke="{OK}" stroke-width="1.8"/>')
+    g.append(f'<text x="866" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="{OK}">'
+             f'売れた ＝ 費用</text>')
+    g.append(f'<rect x="20" y="264" width="{W-40}" height="34" rx="10" fill="{BG3}" '
+             f'stroke="{WARN}" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="36" y="285" font-size="11" fill="{T}">'
+             f'月末にまだ完成していない分は<tspan font-weight="700">仕掛品の金額として残る</tspan>。'
+             f'実績の入力が締めに間に合わないと、この金額と月の利益が狂う</text>')
+    return _svg(W, H, "原価の流れ。材料費、労務費、間接費が仕掛品に集まり、完了報告で製品になり、"
+                "出荷で売上原価になる。仕掛品と製品はまだ売れていない在庫で会社の資産、売上原価は売れた分の費用。"
+                "月末に完成していない分は仕掛品の金額として残る。", "\n  ".join(g))
+
+
+# ════════════════════════════════════════════════════════════
 # 差し込み
 # ════════════════════════════════════════════════════════════
 def inject(path: Path, did: str, svg: str) -> bool:
@@ -2426,6 +2845,9 @@ if __name__ == "__main__":
         "basics/04-invoice-denchoho": [("b-03", tax_credit())],
         "basics/06-erp-landscape": [("y-02", positioning_price()),
                                     ("y-04", feature_matrix())],
+        "basics/30-seisan-gyomu": [("b-04", seisan_flow()), ("b-05", seisan_types())],
+        "basics/31-seisan-kinou": [("b-06", seisan_functions()), ("b-07", mrp_backward()),
+                                   ("b-08", order_states()), ("b-09", cost_flow())],
     }
     n = 0
     for slug, items in targets.items():

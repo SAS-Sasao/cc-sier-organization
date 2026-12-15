@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31 — 生産管理システムに必要な機能 | ERP / GrowthNow</title>
+<style>
+/* ---- パレット（ダーク既定 / ライト上書き）---- */
+:root{
+  --bg:#0c1320; --bg2:#141d2c; --bg3:#1a2434; --bg4:#222f44;
+  --text:#e6edf7; --muted:#97a6bd; --border:#27344a; --border2:#38485f;
+  --accent:#5b8def; --accent2:#8b6cf6; --code:#ffcb6b;
+  --ok:#3cc08d; --warn:#f0a93b; --ng:#ef5f6b; --info:#4cc4e0;
+  --dot:rgba(255,255,255,.05);
+  --sheet:0 14px 40px rgba(0,0,0,.45);
+  --lift:0 2px 12px rgba(0,0,0,.26);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#eef2f7; --bg2:#ffffff; --bg3:#f4f7fb; --bg4:#e8eef7;
+    --text:#111a28; --muted:#55657d; --border:#dde4ee; --border2:#c3cedd;
+    --accent:#2f6fe4; --accent2:#6d4ae0; --code:#a8570b;
+    --ok:#1b9c6d; --warn:#c77c10; --ng:#d63d4c; --info:#1b8fae;
+    --dot:rgba(23,43,77,.07);
+    --sheet:0 10px 30px rgba(23,43,77,.10);
+    --lift:0 2px 10px rgba(23,43,77,.08);
+  }
+}
+*{box-sizing:border-box;}
+
+/* ---- キャンバス（draw.io 風のドットグリッド）---- */
+body{
+  margin:0; color:var(--text); line-height:1.9;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-feature-settings:"palt" 1;
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+
+/* ---- シート（キャンバスに置かれた紙）---- */
+.wrap{
+  max-width:1060px; margin:28px auto 64px; padding:40px 46px 56px;
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:16px; box-shadow:var(--sheet);
+}
+@media(max-width:720px){ .wrap{margin:0;border-radius:0;border-left:0;border-right:0;padding:26px 18px 40px;} }
+
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;}
+a:hover{border-bottom-color:currentColor;}
+
+.crumb{font-size:12.5px;color:var(--muted);margin-bottom:22px;letter-spacing:.02em;}
+.crumb a{color:var(--muted);}
+
+/* ---- 見出し ---- */
+h1{
+  font-size:28px;line-height:1.5;margin:0 0 10px;padding:0 0 16px;letter-spacing:.01em;
+  border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--accent),var(--accent2) 55%,transparent) 1;
+}
+h2{
+  font-size:19.5px;margin:52px 0 16px;padding:10px 14px;scroll-margin-top:16px;letter-spacing:.01em;
+  background:linear-gradient(90deg,var(--bg3),transparent 70%);
+  border-left:4px solid var(--accent); border-radius:0 8px 8px 0;
+}
+h3{font-size:16.5px;margin:32px 0 10px;padding-left:12px;border-left:3px solid var(--border2);}
+h4{font-size:14.5px;margin:22px 0 8px;color:var(--muted);letter-spacing:.03em;}
+p{margin:13px 0;}
+hr{border:0;border-top:1px dashed var(--border2);margin:38px 0;}
+strong{color:var(--text);font-weight:700;}
+
+/* ---- コード ---- */
+code{
+  background:var(--bg3);color:var(--code);padding:2px 7px;border:1px solid var(--border);
+  border-radius:5px;font-size:.85em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  word-break:break-all;
+}
+pre{
+  background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:16px 18px;overflow-x:auto;box-shadow:var(--lift);position:relative;
+}
+pre code{background:none;color:var(--text);padding:0;border:0;font-size:12.8px;line-height:1.75;}
+
+/* ---- 引用＝注記パネル ---- */
+blockquote{
+  margin:20px 0;padding:14px 18px;background:var(--bg3);
+  border:1px solid var(--border);border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0;color:var(--muted);box-shadow:var(--lift);
+}
+blockquote strong{color:var(--text);}
+blockquote p{margin:6px 0;}
+
+ul,ol{padding-left:26px;margin:13px 0;}
+li{margin:7px 0;}
+li::marker{color:var(--accent);}
+
+/* ---- テーブル ---- */
+.table-wrap{
+  margin:22px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:12px;box-shadow:var(--lift);
+}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.6px;min-width:520px;}
+thead th{
+  position:sticky;top:0;z-index:2;background:var(--bg4);
+  font-weight:700;white-space:nowrap;text-align:left;letter-spacing:.02em;
+  padding:11px 14px;border-bottom:2px solid var(--accent);color:var(--text);
+}
+tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:0;}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
+tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
+
+/* ---- バッジ（状態・優先度）---- */
+.badge{
+  display:inline-block;font-size:11.5px;font-weight:700;line-height:1.7;
+  padding:1px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;
+}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);}
+.b-ng{color:var(--ng);background:color-mix(in srgb,var(--ng) 14%,transparent);}
+.b-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);}
+.b-info{color:var(--info);background:color-mix(in srgb,var(--info) 14%,transparent);}
+.b-key{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);}
+.b-mute{color:var(--muted);background:transparent;}
+
+/* ---- 図 ---- */
+svg{height:auto;}
+.fig{
+  margin:28px 0;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.fig>svg{display:block;margin:0 auto;}
+.wrap > svg, p > svg{
+  display:block;margin:28px auto;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+}
+@media print{ .fig{overflow:visible;} .fig>svg{min-width:0 !important;} }
+figure{margin:28px 0;}
+figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ---- 図の拡大 ---- */
+.fig{position:relative;}
+.fig-zoom{
+  position:absolute;top:10px;right:12px;z-index:3;
+  background:var(--bg2);border:1px solid var(--border2);color:var(--muted);
+  border-radius:8px;padding:4px 10px;font-size:11.5px;font-weight:700;cursor:pointer;
+  opacity:.75;transition:opacity .14s,border-color .14s;font-family:inherit;
+}
+.fig-zoom:hover{opacity:1;border-color:var(--accent);color:var(--accent);}
+#figOverlay{
+  position:fixed;inset:0;z-index:9999;display:none;
+  background:color-mix(in srgb,var(--bg) 92%,#000);
+  overflow:auto;padding:56px 20px 20px;
+}
+#figOverlay.on{display:block;}
+#figOverlay svg{
+  display:block;margin:0 auto;height:auto;
+  width:var(--zw,160%);max-width:none !important;min-width:0 !important;
+}
+#figBar{
+  position:fixed;top:0;left:0;right:0;height:46px;z-index:10000;display:none;
+  align-items:center;gap:10px;padding:0 18px;
+  background:var(--bg2);border-bottom:1px solid var(--border);
+}
+#figBar.on{display:flex;}
+#figBar button{
+  background:var(--bg3);border:1px solid var(--border2);color:var(--text);
+  border-radius:8px;padding:5px 13px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+}
+#figBar button:hover{border-color:var(--accent);color:var(--accent);}
+#figBar .sp{flex:1;}
+#figBar .hint{font-size:11.5px;color:var(--muted);}
+#figPct{font-size:12px;font-weight:700;color:var(--accent);min-width:46px;text-align:center;}
+@media print{ .fig-zoom,#figOverlay,#figBar{display:none !important;} }
+
+/* ---- 折りたたみ（詳細補足）---- */
+details{
+  margin:18px 0;background:var(--bg3);border:1px solid var(--border2);
+  border-left:4px solid var(--accent2);border-radius:0 12px 12px 0;
+  box-shadow:var(--lift);overflow:hidden;
+}
+details>summary{
+  cursor:pointer;list-style:none;padding:13px 18px;font-size:13.5px;font-weight:700;
+  color:var(--text);display:flex;align-items:center;gap:10px;user-select:none;
+  transition:background .14s;
+}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{
+  content:"▶";font-size:10px;color:var(--accent2);transition:transform .16s;flex:0 0 auto;
+}
+details[open]>summary::before{transform:rotate(90deg);}
+details>summary:hover{background:color-mix(in srgb,var(--accent2) 8%,transparent);}
+details[open]>summary{border-bottom:1px solid var(--border);}
+details>*:not(summary){margin-left:18px;margin-right:18px;}
+details>*:first-of-type:not(summary){margin-top:14px;}
+details>*:last-child{margin-bottom:16px;}
+details .table-wrap{box-shadow:none;}
+
+/* ---- 目次 ---- */
+.toc{
+  background:var(--bg3);border:1px solid var(--border);border-left:4px solid var(--accent2);
+  border-radius:0 12px 12px 0;padding:18px 24px;margin:26px 0 40px;box-shadow:var(--lift);
+}
+.toc-title{font-size:11.5px;color:var(--muted);margin-bottom:10px;letter-spacing:.14em;text-transform:uppercase;}
+.toc ol{margin:0;padding-left:20px;font-size:13.6px;columns:2;column-gap:32px;}
+.toc li{margin:5px 0;break-inside:avoid;}
+@media(max-width:720px){ .toc ol{columns:1;} }
+
+/* ---- メタ情報チップ ---- */
+.metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;}
+.tag{
+  font-size:11.5px;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:6px;padding:4px 11px;color:var(--muted);letter-spacing:.02em;
+}
+
+/* ---- 一覧カード ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;margin-top:26px;}
+.card{
+  display:block;background:var(--bg3);border:1px solid var(--border2);
+  border-top:3px solid var(--accent);border-radius:12px;padding:20px 22px;
+  transition:transform .16s,box-shadow .16s,border-color .16s;box-shadow:var(--lift);
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
+.card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
+.card-meta{font-size:11.8px;color:var(--muted);}
+.updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
+
+/* ---- 印刷 ---- */
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;border:0;max-width:none;margin:0;padding:0;}
+  .toc,.crumb{display:none;}
+  h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">ERP 入門</a></div>
+  <h1>31 — 生産管理システムに必要な機能</h1>
+  <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: ERP 入門（第 3 部 生産管理）</span></div>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点 — 機能は「誰の、どの困りごとを解くか」で読む</a></li><li><a href="#h2">3. エンジニアの視点 — 主な機能の中身</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li><li><a href="#h6">7. 未確認事項</a></li></ol></nav>
+  <div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-15</td></tr>
+<tr><td>ドキュメント種別</td><td>ERP 入門（第 3 部 生産管理）</td></tr>
+<tr><td>対象</td><td>初学者（業務・エンジニア両方）。<a href="30-seisan-gyomu.html">30 生産管理の業務</a> を読んだ人</td></tr>
+<tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="30-seisan-gyomu.html">30 生産管理の業務</a> / <a href="03-master-rireki.html">03 マスタと履歴</a> / <a href="06-erp-landscape.html">06 世の中の ERP</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
+</tbody></table></div>
+<blockquote><strong>この資料は一般論です。</strong> 機能の構成は、公開されている他社製品のドキュメントと JIS の用語定義から組み立てました。 GrowthNow の既存の生産管理アプリ（PoC レベル）がどの機能を持っているかは見ていません（§7）。</blockquote>
+<hr>
+<h2 id="h0">1. ひとことで</h2>
+<p><strong>生産管理システムの機能は、「定義する → 計画する → 指示して記録する → 評価する」の 4 段に並びます。</strong></p>
+<p>中核は次の 5 つです。ほかの機能はこの 5 つの入力を作るか、出力を使うかのどちらかです。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>中核</th><th>ひとことで</th></tr></thead><tbody>
+<tr><td>部品表（BOM）</td><td>何を作るのに、何がいくつ要るか</td></tr>
+<tr><td>所要量計算（MRP）</td><td>いつ・何を・いくつ手配すべきか</td></tr>
+<tr><td>製造指図</td><td>確定した「これを作れ」</td></tr>
+<tr><td>実績</td><td>実際に何が起きたか</td></tr>
+<tr><td>原価</td><td>いくらかかったか</td></tr>
+</tbody></table></div>
+<p><strong>全部が最初から要るわけではありません。</strong> 生産形態（<a href="30-seisan-gyomu.html">30 §2.3</a>）で必須の機能が変わります。</p>
+<hr>
+<h2 id="h1">2. 業務の視点 — 機能は「誰の、どの困りごとを解くか」で読む</h2>
+<h3>2.1 機能の全体図</h3>
+<!-- diagram:b-06 -->
+<div class="fig">
+<svg viewBox="0 0 1060 508" role="img" aria-label="生産管理システムの機能の全体図。定義する段に品目、部品表、工順、設備とカレンダー。計画する段に需要と生産計画、所要量計算、負荷と日程計画。指示して記録する段に製造指図、購買と外注の手配、実績の収集、在庫と現品、品質検査。評価する段に原価と進捗・予実の表示。中核は部品表、所要量計算、製造指図、実績の収集、原価の 5 つ。販売管理、仕入先と外注先、現場の端末、共有する層、会計とつながる。" style="width:100%;height:auto;min-width:min(100%,869px);max-width:1060px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arB6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <marker id="arAB6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
+  <marker id="arWB6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <marker id="arNB6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
+  <filter id="shB6" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
+  <filter id="shlB6" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
+  <linearGradient id="gAB6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
+  </defs>
+  <text x="24" y="26" font-size="12.5" font-weight="700" fill="var(--accent2)">生産管理システムの機能（4 段・14 機能）</text>
+  <rect x="664" y="13" width="16" height="16" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="686" y="26" font-size="10.5" fill="var(--muted)">太枠 ＝ 中核の 5 機能</text>
+  <text x="840" y="26" font-size="11" font-weight="700" fill="var(--text)">つながる相手</text>
+  <rect x="20" y="48" width="794" height="84" rx="12" fill="var(--bg3)" stroke="var(--border)"/>
+  <text x="34" y="84" font-size="13" font-weight="700" fill="var(--text)">定義する</text>
+  <text x="34" y="102" font-size="9.5" fill="var(--muted)">何を、どう作るか</text>
+  <rect x="184.0" y="65.0" width="120" height="50" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shB6)"/>
+  <text x="195.0" y="83.0" font-size="10" font-weight="700" fill="var(--muted)">1</text>
+  <text x="244.0" y="101.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">品目</text>
+  <rect x="338.0" y="65.0" width="120" height="50" rx="9" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6" filter="url(#shB6)"/>
+  <text x="349.0" y="83.0" font-size="10" font-weight="700" fill="var(--accent)">2</text>
+  <text x="398.0" y="101.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">部品表（BOM）</text>
+  <rect x="492.0" y="65.0" width="120" height="50" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shB6)"/>
+  <text x="503.0" y="83.0" font-size="10" font-weight="700" fill="var(--muted)">3</text>
+  <text x="552.0" y="101.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">工順</text>
+  <rect x="646.0" y="65.0" width="120" height="50" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shB6)"/>
+  <text x="657.0" y="83.0" font-size="10" font-weight="700" fill="var(--muted)">4</text>
+  <text x="706.0" y="101.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">設備・カレンダー</text>
+  <line x1="814" y1="90.0" x2="838" y2="90.0" stroke="var(--accent2)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="840" y="70.0" width="200" height="40" rx="8" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="852" y="87.0" font-size="11.5" font-weight="700" fill="var(--text)">共有する層</text>
+  <text x="852" y="102.0" font-size="9.5" fill="var(--muted)">品目の番号・名称</text>
+  <rect x="20" y="154" width="794" height="84" rx="12" fill="var(--bg3)" stroke="var(--border)"/>
+  <text x="34" y="190" font-size="13" font-weight="700" fill="var(--text)">計画する</text>
+  <text x="34" y="208" font-size="9.5" fill="var(--muted)">いつ・何を・いくつ</text>
+  <rect x="222.5" y="171.0" width="120" height="50" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shB6)"/>
+  <text x="233.5" y="189.0" font-size="10" font-weight="700" fill="var(--muted)">5</text>
+  <text x="282.5" y="207.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">需要と生産計画</text>
+  <rect x="415.0" y="171.0" width="120" height="50" rx="9" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6" filter="url(#shB6)"/>
+  <text x="426.0" y="189.0" font-size="10" font-weight="700" fill="var(--accent)">6</text>
+  <text x="475.0" y="207.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">所要量計算（MRP）</text>
+  <rect x="607.5" y="171.0" width="120" height="50" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shB6)"/>
+  <text x="618.5" y="189.0" font-size="10" font-weight="700" fill="var(--muted)">7</text>
+  <text x="667.5" y="207.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">負荷・日程計画</text>
+  <line x1="814" y1="196.0" x2="838" y2="196.0" stroke="var(--accent2)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="840" y="176.0" width="200" height="40" rx="8" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="852" y="193.0" font-size="11.5" font-weight="700" fill="var(--text)">販売管理</text>
+  <text x="852" y="208.0" font-size="9.5" fill="var(--muted)">受注・内示</text>
+  <rect x="20" y="260" width="794" height="84" rx="12" fill="var(--bg3)" stroke="var(--border)"/>
+  <text x="34" y="296" font-size="13" font-weight="700" fill="var(--text)">指示して記録する</text>
+  <text x="34" y="314" font-size="9.5" fill="var(--muted)">確定と、起きた事実</text>
+  <rect x="158.3" y="277.0" width="120" height="50" rx="9" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6" filter="url(#shB6)"/>
+  <text x="169.3" y="295.0" font-size="10" font-weight="700" fill="var(--accent)">8</text>
+  <text x="218.3" y="313.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">製造指図</text>
+  <rect x="286.7" y="277.0" width="120" height="50" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shB6)"/>
+  <text x="297.7" y="295.0" font-size="10" font-weight="700" fill="var(--muted)">9</text>
+  <text x="346.7" y="313.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">購買・外注の手配</text>
+  <rect x="415.0" y="277.0" width="120" height="50" rx="9" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6" filter="url(#shB6)"/>
+  <text x="426.0" y="295.0" font-size="10" font-weight="700" fill="var(--accent)">10</text>
+  <text x="475.0" y="313.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">実績の収集</text>
+  <rect x="543.3" y="277.0" width="120" height="50" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shB6)"/>
+  <text x="554.3" y="295.0" font-size="10" font-weight="700" fill="var(--muted)">11</text>
+  <text x="603.3" y="313.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">在庫・現品</text>
+  <rect x="671.7" y="277.0" width="120" height="50" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shB6)"/>
+  <text x="682.7" y="295.0" font-size="10" font-weight="700" fill="var(--muted)">12</text>
+  <text x="731.7" y="313.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">品質検査</text>
+  <line x1="814" y1="274.0" x2="838" y2="274.0" stroke="var(--accent2)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="840" y="262.0" width="200" height="24" rx="8" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="852" y="278.0" font-size="10.5" fill="var(--text)"><tspan font-weight="700">仕入先・外注先</tspan><tspan fill="var(--muted)" font-size="9.5">　注文・納入</tspan></text>
+  <line x1="814" y1="302.0" x2="838" y2="302.0" stroke="var(--accent2)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="840" y="290.0" width="200" height="24" rx="8" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="852" y="306.0" font-size="10.5" fill="var(--text)"><tspan font-weight="700">現場の端末・MES</tspan><tspan fill="var(--muted)" font-size="9.5">　作業の実績</tspan></text>
+  <line x1="814" y1="330.0" x2="838" y2="330.0" stroke="var(--accent2)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="840" y="318.0" width="200" height="24" rx="8" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="852" y="334.0" font-size="10.5" fill="var(--text)"><tspan font-weight="700">共有する層</tspan><tspan fill="var(--muted)" font-size="9.5">　在庫</tspan></text>
+  <rect x="20" y="366" width="794" height="84" rx="12" fill="var(--bg3)" stroke="var(--border)"/>
+  <text x="34" y="402" font-size="13" font-weight="700" fill="var(--text)">評価する</text>
+  <text x="34" y="420" font-size="9.5" fill="var(--muted)">いくら・予定との差</text>
+  <rect x="286.7" y="383.0" width="120" height="50" rx="9" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6" filter="url(#shB6)"/>
+  <text x="297.7" y="401.0" font-size="10" font-weight="700" fill="var(--accent)">13</text>
+  <text x="346.7" y="419.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">原価</text>
+  <rect x="543.3" y="383.0" width="120" height="50" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shB6)"/>
+  <text x="554.3" y="401.0" font-size="10" font-weight="700" fill="var(--muted)">14</text>
+  <text x="603.3" y="419.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">進捗・予実の表示</text>
+  <line x1="814" y1="408.0" x2="838" y2="408.0" stroke="var(--accent2)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="840" y="388.0" width="200" height="40" rx="8" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="852" y="405.0" font-size="11.5" font-weight="700" fill="var(--text)">会計</text>
+  <text x="852" y="420.0" font-size="9.5" fill="var(--muted)">原価の仕訳</text>
+  <line x1="84" y1="134" x2="84" y2="151" stroke="var(--muted)" stroke-width="2" marker-end="url(#arB6)"/>
+  <line x1="84" y1="240" x2="84" y2="257" stroke="var(--muted)" stroke-width="2" marker-end="url(#arB6)"/>
+  <line x1="84" y1="346" x2="84" y2="363" stroke="var(--muted)" stroke-width="2" marker-end="url(#arB6)"/>
+  <path d="M806,274 V224" fill="none" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arWB6)"/>
+  <rect x="20" y="476" width="1020" height="34" rx="10" fill="var(--bg3)" stroke="var(--warn)" stroke-dasharray="6 5"/>
+  <text x="36" y="497" font-size="11" fill="var(--text)">橙の破線 ＝ <tspan font-weight="700">記録した実績と在庫が、次の計画の入力になる</tspan>。記録が合っていなければ、計画の計算は間違った答えを出す</text>
+</svg>
+</div>
+<!-- /diagram:b-06 -->
+<p>図の右側の「共有する層」は GrowthNow の構成（D-09）を先取りして描いたものです。<strong>在庫をそこに置くのは仮置き</strong>で、どこまで上げるかは未決です（Q-40。§4.4）。</p>
+<h3>2.2 機能の一覧</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>段</th><th>#</th><th>機能</th><th>何をするか</th><th>主に使う人</th><th>無いと何が起きるか</th></tr></thead><tbody>
+<tr><td><strong>定義する</strong></td><td>1</td><td>品目</td><td>製品・部品・材料を登録する。単位、作るか買うか、リードタイムを持つ</td><td>生産管理・設計</td><td>同じ物が別の名前で二重に登録される</td></tr>
+<tr><td></td><td>2</td><td>部品表（BOM）</td><td>親 1 つに子がいくつ要るかを登録する</td><td>設計・生産技術</td><td>必要な部品を人が毎回拾い出す</td></tr>
+<tr><td></td><td>3</td><td>工順</td><td>工程の順序、設備、段取り時間と加工時間を登録する</td><td>生産技術</td><td>日程も労務費も計算できない</td></tr>
+<tr><td></td><td>4</td><td>設備・カレンダー</td><td>設備の能力、稼働日を登録する</td><td>生産管理</td><td>休日に完成する計画ができる</td></tr>
+<tr><td><strong>計画する</strong></td><td>5</td><td>需要と生産計画</td><td>受注・内示・予測をまとめ、製品をいつ・いくつ作るか決める</td><td>生産管理・営業</td><td>何を根拠に作っているかが人によって違う</td></tr>
+<tr><td></td><td>6</td><td>所要量計算（MRP）</td><td>生産計画を部品表で展開し、在庫を引いて、手配の案を作る</td><td>生産管理</td><td>欠品と過剰在庫が同時に起きる</td></tr>
+<tr><td></td><td>7</td><td>負荷・日程計画</td><td>設備や人の能力に対して仕事量が収まるかを見て、順番と日時を決める</td><td>生産管理・製造</td><td>計画はあるが、能力的に実行できない</td></tr>
+<tr><td><strong>指示して記録する</strong></td><td>8</td><td>製造指図</td><td>「これを、いつまでに、いくつ作れ」を発行し、状態を追う</td><td>生産管理・製造</td><td>口頭と紙で指示が伝わる。進捗が見えない</td></tr>
+<tr><td></td><td>9</td><td>購買・外注の手配</td><td>買う物・外に出す物を注文し、納入を管理する</td><td>購買</td><td>手配漏れ。納入遅れに気づかない</td></tr>
+<tr><td></td><td>10</td><td>実績の収集</td><td>着手・完了、使った材料、作業時間、不良を記録する</td><td>製造</td><td>在庫も進捗も原価も、すべて推定になる</td></tr>
+<tr><td></td><td>11</td><td>在庫・現品</td><td>入出庫を記録し、どこに・いくつあるかを持つ。ロットの追跡</td><td>倉庫・生産管理</td><td>帳簿と現物が合わない。不良の影響範囲を追えない</td></tr>
+<tr><td></td><td>12</td><td>品質検査</td><td>受入・工程内・出荷前の検査の合否を記録する</td><td>品質</td><td>不合格品が次工程や顧客へ流れる</td></tr>
+<tr><td><strong>評価する</strong></td><td>13</td><td>原価</td><td>材料費・労務費・間接費を製品ごとに集計する。予定との差を出す</td><td>経理・生産管理</td><td>儲かっている製品と損をしている製品が分からない</td></tr>
+<tr><td></td><td>14</td><td>進捗・予実の表示</td><td>計画と実績の差を、指図・工程・設備・期間の単位で見せる</td><td>全員</td><td>問題に気づくのが納期の当日になる</td></tr>
+</tbody></table></div>
+<p>機能の区切り方は、Microsoft Dynamics 365 の構成（部品表・工順・製造オーダー・原価管理・マスター プラン）と Business Central の製造機能の説明（計画・日程・実行・分析、外注、品質、原価）を参考にしています（§6）。<strong>14 という数に根拠はなく、区切り方しだいで増減します。</strong></p>
+<h3>2.3 生産形態で要る機能が変わる</h3>
+<p>◎ 無いと業務が回らない ／ ○ あると効く ／ △ 場合による ／ — 該当しない</p>
+<div class="table-wrap"><table>
+<thead><tr><th>機能</th><th>見込・繰り返し</th><th>受注生産</th><th>受注仕様組立</th><th>個別受注設計</th><th>プロセス型</th></tr></thead><tbody>
+<tr><td>品目・部品表の<strong>事前登録</strong></td><td><span class="badge b-key">◎</span></td><td><span class="badge b-key">◎</span></td><td><span class="badge b-key">◎</span></td><td><strong>△</strong>（注文ごとに部品表ができる）</td><td>◎（配合表）</td></tr>
+<tr><td>需要予測</td><td><span class="badge b-key">◎</span></td><td><span class="badge b-info">○</span></td><td><span class="badge b-info">○</span></td><td><span class="badge b-mute">△</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>所要量計算（MRP）</td><td><span class="badge b-key">◎</span></td><td><span class="badge b-key">◎</span></td><td><span class="badge b-key">◎</span></td><td><span class="badge b-info">○</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>製番（注文ごとの紐付け）</td><td><span class="badge b-mute">△</span></td><td><span class="badge b-info">○</span></td><td><span class="badge b-info">○</span></td><td><strong>◎</strong></td><td><span class="badge b-mute">△</span></td></tr>
+<tr><td>仕様の選択（コンフィグレーション）</td><td><span class="badge b-mute">△</span></td><td><span class="badge b-mute">△</span></td><td><strong>◎</strong></td><td><span class="badge b-mute">△</span></td><td><span class="badge b-mute">△</span></td></tr>
+<tr><td>負荷・日程計画</td><td><span class="badge b-info">○</span></td><td><span class="badge b-key">◎</span></td><td><span class="badge b-info">○</span></td><td><span class="badge b-key">◎</span></td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>案件ごとの原価</td><td><span class="badge b-mute">△</span></td><td><span class="badge b-info">○</span></td><td><span class="badge b-info">○</span></td><td><strong>◎</strong></td><td><span class="badge b-mute">△</span></td></tr>
+<tr><td>ロット追跡・有効期限</td><td><span class="badge b-info">○</span></td><td><span class="badge b-info">○</span></td><td><span class="badge b-info">○</span></td><td><span class="badge b-mute">△</span></td><td><strong>◎</strong></td></tr>
+<tr><td>連産品・副産物</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td><td><strong>◎</strong></td></tr>
+</tbody></table></div>
+<p>列は <a href="30-seisan-gyomu.html">30 §2.3</a> の 4 分類に、プロセス型を足したものです。</p>
+<blockquote><strong>この表はこちらの整理です。</strong> 製品ベンダーの資料で確かめられたのは 2 点だけです。 個別受注向けの TECHS-S NOA が「部品マスタなどの事前登録なしで運用できる」「仕掛中の原価と完成時予測原価が把握できる」ことを掲げていること、 GEN が「MRP と製番のハイブリッド運用」を掲げていることです（§6）。</blockquote>
+<h3>2.4 どこから作るか</h3>
+<p>機能には依存の順があります。後ろの機能は、前の機能のデータが正しいことを前提にします。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>順</th><th>機能</th><th>前提になるもの</th><th>これで初めて言えること</th></tr></thead><tbody>
+<tr><td>1</td><td>品目、在庫・現品</td><td><span class="badge b-mute">—</span></td><td>「何が、どこに、いくつある」</td></tr>
+<tr><td>2</td><td>製造指図、実績の収集</td><td>1</td><td>「何を、いくつ作っていて、どこまで進んだ」</td></tr>
+<tr><td>3</td><td>部品表、所要量計算</td><td>1・2（在庫と仕掛りが正しいこと）</td><td>「何を、いつ、いくつ手配すべきか」</td></tr>
+<tr><td>4</td><td>工順、原価</td><td>2・3（実績の時間と材料が取れていること）</td><td>「いくらかかった。予定と比べてどうか」</td></tr>
+<tr><td>5</td><td>負荷・日程計画</td><td>3・4（工順と設備能力が正しいこと）</td><td>「能力的に実行できる計画か」</td></tr>
+</tbody></table></div>
+<p>14 機能のうち主な 9 つだけを並べました。残りは、設備・カレンダーが 5 の前提、需要と生産計画が 3 の入力、購買・外注の手配が 3 の出力の受け皿、品質検査が 2 の実績の一部、進捗・予実の表示が 2 以降のどこにでも載る、という位置づけです。</p>
+<blockquote><strong>在庫の数字が合っていない状態で所要量計算を入れても、間違った手配が速く出るだけです。</strong> 計算の機能は、記録の機能が回ってから載せるものです。</blockquote>
+<hr>
+<h2 id="h2">3. エンジニアの視点 — 主な機能の中身</h2>
+<h3>3.1 部品表（BOM）</h3>
+<p>親の品目 1 つを作るのに必要な子の品目と数量（<strong>員数</strong>）の一覧です。子がさらに子を持つので、全体は木の形になります。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>論点</th><th>中身</th></tr></thead><tbody>
+<tr><td>階層の持ち方</td><td><strong>1 つの部品表は 1 階層だけ</strong>を持ち、子の品目が自分の部品表を持つことで多段になる（Dynamics 365 の方式）</td></tr>
+<tr><td>版と有効期間</td><td>部品表は設計変更で変わる。<strong>版</strong>を持ち、期間・数量・拠点などで「どの版を使うか」を決める</td></tr>
+<tr><td>承認</td><td>承認された版だけが、計画と製造に使える</td></tr>
+<tr><td>種類</td><td>設計用（E-BOM）、製造用、計画用、原価計算用。<strong>単純な導入では計画用・製造用・原価計算用を 1 つで兼ねられる</strong>。設計変更が頻繁だと分かれる</td></tr>
+<tr><td>見せ方</td><td>親子の連鎖を木で見せる<strong>ストラクチャ型</strong>と、表で見せる<strong>サマリー型</strong>（JIS）</td></tr>
+</tbody></table></div>
+<p><strong>製造指図を作るとき、部品表をその指図にコピーします。</strong> 指図ができたあとに部品表が改版されても、 その指図は当時の構成のまま残ります。<a href="03-master-rireki.html">03 マスタと履歴</a> のスナップショットと同じ考え方です。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>よくある失敗</th><th>結果</th></tr></thead><tbody>
+<tr><td>版を持たず上書きする</td><td>過去の指図・原価が再現できない</td></tr>
+<tr><td>親子が循環する（A の子に A がある）</td><td>展開が終わらない。登録時に検査が要る</td></tr>
+<tr><td>歩留りを持たない</td><td>不良の分だけ必ず足りなくなる</td></tr>
+</tbody></table></div>
+<h3>3.2 工順</h3>
+<p>製品を作る工程の順序です。Dynamics 365 では、工程ごとに次を定義します。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>意味</th><th>使われる先</th></tr></thead><tbody>
+<tr><td>工程の順序</td><td>次にどの工程へ進むか。直列が基本で、並行して進む形も定義できる</td><td>日程計画</td></tr>
+<tr><td>必要な資源</td><td>どの設備・作業者が要るか</td><td>負荷計画</td></tr>
+<tr><td>段取り時間・加工時間</td><td>準備にかかる時間と、1 個あたりにかかる時間</td><td>日程計画・原価</td></tr>
+<tr><td>原価の計算方法</td><td>時間にどの単価を掛けるか</td><td>原価</td></tr>
+</tbody></table></div>
+<p><strong>部品表が「物」の定義なら、工順は「時間と能力」の定義です。</strong> 両方が揃って初めて、製品の見積原価が計算できます。</p>
+<h3>3.3 所要量計算（MRP）</h3>
+<p>JIS の定義では、<strong>生産計画・部品構成表・在庫の 3 つの情報</strong>に基づいて、資材の必要量と時期を求める仕組みです。</p>
+<p>品目は 2 種類に分けて扱います。</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>意味</th><th>数量の決まり方</th></tr></thead><tbody>
+<tr><td>独立需要品目</td><td>外から需要が来る品目（製品など）</td><td>受注や予測で決まる</td></tr>
+<tr><td>従属需要品目</td><td>上位の品目の需要から決まる品目（部品・材料）</td><td><strong>計算で決まる</strong></td></tr>
+</tbody></table></div>
+<p>計算の手順は 4 つです。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>手順</th><th>すること</th></tr></thead><tbody>
+<tr><td>1. 総所要量</td><td>親の計画数量 × 員数</td></tr>
+<tr><td>2. 正味所要量</td><td>総所要量 − 有効在庫。JIS の式では、有効在庫 ＝ 手持在庫 − 引当量 ＋ 発注残</td></tr>
+<tr><td>3. ロットまとめ</td><td>最小発注数や発注単位に丸める</td></tr>
+<tr><td>4. 先行</td><td>必要な日からリードタイムの分だけさかのぼって、着手日・発注日を決める</td></tr>
+</tbody></table></div>
+<h4>計算例</h4>
+<p>製品 A を第 5 週に 100 個出荷します。A は部品 B を 2 個と部品 C を 1 個使います。 話を簡単にするため、<strong>引当量（ほかの使い道が決まっている数）は 0</strong> とし、C の発注残 30 個は第 4 週までに納入される前提にします。</p>
+<!-- diagram:b-07 -->
+<div class="fig">
+<svg viewBox="0 0 940 318" role="img" aria-label="所要量計算の例。製品 A を第 5 週に 100 個出荷するには、組立に 1 週かかるので第 4 週に着手する。部品 B と部品 C は第 4 週に揃っている必要があり、納入に 2 週かかる B は第 2 週に 150 個、1 週かかる C は第 3 週に 100 個を発注する。" style="width:100%;height:auto;min-width:min(100%,770px);max-width:940px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arB7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <marker id="arAB7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
+  <marker id="arWB7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <marker id="arNB7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
+  <filter id="shB7" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
+  <filter id="shlB7" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
+  <linearGradient id="gAB7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
+  </defs>
+  <text x="24" y="26" font-size="12.5" font-weight="700" fill="var(--accent2)">所要量計算は、出荷日からさかのぼって着手日・発注日を決める</text>
+  <rect x="312" y="44" width="112" height="218" fill="var(--bg3)" stroke="var(--border)"/>
+  <text x="368.0" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">第 1 週</text>
+  <rect x="424" y="44" width="112" height="218" fill="var(--bg2)" stroke="var(--border)"/>
+  <text x="480.0" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">第 2 週</text>
+  <rect x="536" y="44" width="112" height="218" fill="var(--bg3)" stroke="var(--border)"/>
+  <text x="592.0" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">第 3 週</text>
+  <rect x="648" y="44" width="112" height="218" fill="var(--bg2)" stroke="var(--border)"/>
+  <text x="704.0" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">第 4 週</text>
+  <rect x="760" y="44" width="112" height="218" fill="var(--bg3)" stroke="var(--border)"/>
+  <text x="816.0" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">第 5 週</text>
+  <path d="M44,116 V223 H64 M44,161 H64" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="28" y="82" width="250" height="34" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="40" y="103" font-size="12" font-weight="700" fill="var(--text)">製品 A</text>
+  <text x="268" y="103" text-anchor="end" font-size="9.5" fill="var(--muted)">100 個を出荷</text>
+  <rect x="64" y="144" width="214" height="34" rx="8" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
+  <text x="76" y="165" font-size="12" font-weight="700" fill="var(--text)">部品 B　× 2</text>
+  <text x="268" y="165" text-anchor="end" font-size="9.5" fill="var(--muted)">手持 50</text>
+  <rect x="64" y="206" width="214" height="34" rx="8" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
+  <text x="76" y="227" font-size="12" font-weight="700" fill="var(--text)">部品 C　× 1</text>
+  <text x="268" y="227" text-anchor="end" font-size="9.5" fill="var(--muted)">手持 20・発注残 30</text>
+  <rect x="650" y="86" width="108" height="26" rx="6" fill="color-mix(in srgb,var(--accent) 24%,var(--bg2))" stroke="var(--accent)" stroke-width="1.8"/><text x="704.0" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">組立に 1 週</text>
+  <rect x="426" y="148" width="220" height="26" rx="6" fill="color-mix(in srgb,var(--ok) 24%,var(--bg2))" stroke="var(--ok)" stroke-width="1.8"/><text x="536.0" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">納入まで 2 週</text>
+  <rect x="538" y="210" width="108" height="26" rx="6" fill="color-mix(in srgb,var(--ok) 24%,var(--bg2))" stroke="var(--ok)" stroke-width="1.8"/><text x="592.0" y="228" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">納入まで 1 週</text>
+  <line x1="760" y1="70" x2="760" y2="262" stroke="var(--ng)" stroke-width="2"/>
+  <text x="766" y="104" font-size="10.5" font-weight="700" fill="var(--ng)">出荷日</text>
+  <line x1="648" y1="70" x2="648" y2="262" stroke="var(--warn)" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="642" y="255" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--warn)">A の着手日 ＝ B と C が揃っているべき日</text>
+  <circle cx="424" cy="161" r="5" fill="var(--ok)"/>
+  <text x="415" y="165" text-anchor="end" font-size="10" font-weight="700" fill="var(--ok)">150 個発注</text>
+  <circle cx="536" cy="223" r="5" fill="var(--ok)"/>
+  <text x="527" y="227" text-anchor="end" font-size="10" font-weight="700" fill="var(--ok)">100 個発注</text>
+  <path d="M752,76 H454" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#arB7)"/>
+  <text x="446" y="80" text-anchor="end" font-size="10" fill="var(--muted)">さかのぼる</text>
+  <rect x="20" y="274" width="900" height="34" rx="10" fill="var(--bg3)" stroke="var(--warn)" stroke-dasharray="6 5"/>
+  <text x="36" y="295" font-size="11" fill="var(--text)">部品が要るのは出荷日ではなく<tspan font-weight="700">親の着手日</tspan>。そこからリードタイムの分だけ前が発注日になる。階層が深いほど、手配は早く始めなければならない</text>
+</svg>
+</div>
+<!-- /diagram:b-07 -->
+<div class="table-wrap"><table>
+<thead><tr><th>品目</th><th>必要な週</th><th>総所要量</th><th>手持在庫</th><th>発注残</th><th>正味所要量</th><th>ロットまとめ</th><th>リードタイム</th><th>着手・発注する週</th></tr></thead><tbody>
+<tr><td>A（製品）</td><td>第 5 週</td><td>100</td><td>0</td><td>0</td><td><strong>100</strong></td><td>100</td><td>1 週</td><td><strong>第 4 週に着手</strong></td></tr>
+<tr><td>B（部品）</td><td>第 4 週</td><td>100 × 2 = 200</td><td>50</td><td>0</td><td><strong>150</strong></td><td>150</td><td>2 週</td><td><strong>第 2 週に発注</strong></td></tr>
+<tr><td>C（部品）</td><td>第 4 週</td><td>100 × 1 = 100</td><td>20</td><td>30</td><td><strong>50</strong></td><td>100（発注は 100 個単位）</td><td>1 週</td><td><strong>第 3 週に発注</strong></td></tr>
+</tbody></table></div>
+<p>B と C が必要な週は第 5 週ではなく<strong>第 4 週</strong>です。A の着手日に揃っていなければならないためです。 C は 50 個足りないだけですが、100 個単位でしか買えないので 100 個を発注し、50 個が在庫に残ります。</p>
+<h4>MRP の弱点</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>弱点</th><th>中身</th><th>対処する機能</th></tr></thead><tbody>
+<tr><td><strong>能力を見ない</strong></td><td>材料の数と時期だけを計算する。設備や人が足りるかは考えない</td><td>負荷・日程計画（§2.2 の 7）</td></tr>
+<tr><td>計画が動く</td><td>需要や在庫が変わると、再計算で手配の案が変わる</td><td>確定した指図・発注は動かさない、という区切り</td></tr>
+<tr><td>入力が正しい前提</td><td>部品表・在庫・リードタイムのどれかが違えば、答えも違う</td><td>記録の機能の精度（§2.4）</td></tr>
+<tr><td>出どころが見えにくい</td><td>「この部品はどの注文のためか」が、まとめた時点で分からなくなる</td><td>親の所要をたどる機能（JIS の用語でペギング）</td></tr>
+</tbody></table></div>
+<p>資材だけでなく要員・設備も計画の対象にした考え方を、JIS は従来の MRP と区別して <strong>MRP II</strong> と呼ぶことがあるとしています。</p>
+<h3>3.4 製造指図と状態</h3>
+<p>製造指図は「作って終わり」のデータではなく、<strong>状態を持って進みます</strong>。Dynamics 365 の例です。</p>
+<!-- diagram:b-08 -->
+<div class="fig">
+<svg viewBox="0 0 1020 232" role="img" aria-label="製造指図の状態遷移。作成、見積、日程確定までは現場に出す前の段階で、人が見直せる。リリース、着手、完了報告は現場で進行中の段階で、実績を積み、原則見直さない。終了で実際原価が確定し、以後は原価を計上できない。" style="width:100%;height:auto;min-width:min(100%,836px);max-width:1020px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arB8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <marker id="arAB8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
+  <marker id="arWB8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <marker id="arNB8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
+  <filter id="shB8" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
+  <filter id="shlB8" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
+  <linearGradient id="gAB8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
+  </defs>
+  <text x="24" y="26" font-size="12.5" font-weight="700" fill="var(--accent2)">製造指図は状態を持って進む（状態は Dynamics 365 の例。下の 3 区間は本書の整理）</text>
+  <rect x="42" y="52" width="114" height="72" rx="10" fill="var(--bg2)" stroke="var(--muted)" stroke-width="2" filter="url(#shB8)"/>
+  <text x="99.0" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">作成</text>
+  <text x="99.0" y="96" text-anchor="middle" font-size="9.5" fill="var(--muted)">手で作る／</text>
+  <text x="99.0" y="110" text-anchor="middle" font-size="9.5" fill="var(--muted)">計算の案を確定</text>
+  <line x1="158" y1="88.0" x2="175" y2="88.0" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arB8)"/>
+  <rect x="178" y="52" width="114" height="72" rx="10" fill="var(--bg2)" stroke="var(--muted)" stroke-width="2" filter="url(#shB8)"/>
+  <text x="235.0" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">見積</text>
+  <text x="235.0" y="96" text-anchor="middle" font-size="9.5" fill="var(--muted)">材料の予定が立つ</text>
+  <text x="235.0" y="110" text-anchor="middle" font-size="9.5" fill="var(--muted)">見積原価を計算</text>
+  <line x1="294" y1="88.0" x2="311" y2="88.0" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arB8)"/>
+  <rect x="314" y="52" width="114" height="72" rx="10" fill="var(--bg2)" stroke="var(--muted)" stroke-width="2" filter="url(#shB8)"/>
+  <text x="371.0" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">日程確定</text>
+  <text x="371.0" y="96" text-anchor="middle" font-size="9.5" fill="var(--muted)">着手日・完了日を</text>
+  <text x="371.0" y="110" text-anchor="middle" font-size="9.5" fill="var(--muted)">決める</text>
+  <line x1="430" y1="88.0" x2="447" y2="88.0" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arB8)"/>
+  <rect x="450" y="52" width="114" height="72" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2" filter="url(#shB8)"/>
+  <text x="507.0" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">リリース</text>
+  <text x="507.0" y="96" text-anchor="middle" font-size="9.5" fill="var(--muted)">現場へ出す</text>
+  <text x="507.0" y="110" text-anchor="middle" font-size="9.5" fill="var(--muted)">作業票を印刷</text>
+  <line x1="566" y1="88.0" x2="583" y2="88.0" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arB8)"/>
+  <rect x="586" y="52" width="114" height="72" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2" filter="url(#shB8)"/>
+  <text x="643.0" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">着手</text>
+  <text x="643.0" y="96" text-anchor="middle" font-size="9.5" fill="var(--muted)">材料・時間の</text>
+  <text x="643.0" y="110" text-anchor="middle" font-size="9.5" fill="var(--muted)">消費を計上できる</text>
+  <line x1="702" y1="88.0" x2="719" y2="88.0" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arB8)"/>
+  <rect x="722" y="52" width="114" height="72" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2" filter="url(#shB8)"/>
+  <text x="779.0" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">完了報告</text>
+  <text x="779.0" y="96" text-anchor="middle" font-size="9.5" fill="var(--muted)">完成品の在庫が</text>
+  <text x="779.0" y="110" text-anchor="middle" font-size="9.5" fill="var(--muted)">増える</text>
+  <line x1="838" y1="88.0" x2="855" y2="88.0" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arB8)"/>
+  <rect x="858" y="52" width="114" height="72" rx="10" fill="var(--bg2)" stroke="var(--ng)" stroke-width="2" filter="url(#shB8)"/>
+  <text x="915.0" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">終了</text>
+  <text x="915.0" y="96" text-anchor="middle" font-size="9.5" fill="var(--muted)">実際原価が確定</text>
+  <text x="915.0" y="110" text-anchor="middle" font-size="9.5" fill="var(--muted)">以後は計上不可</text>
+  <path d="M42,134 V140 H428 V134" fill="none" stroke="var(--muted)" stroke-width="2"/><text x="235.0" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">現場に出す前 — 人が見直せる</text>
+  <path d="M450,134 V140 H836 V134" fill="none" stroke="var(--accent)" stroke-width="2"/><text x="643.0" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">現場で進行中 — 実績を積む。原則見直さない</text>
+  <path d="M858,134 V140 H972 V134" fill="none" stroke="var(--ng)" stroke-width="2"/><text x="915.0" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ng)">締め</text>
+  <rect x="20" y="186" width="980" height="34" rx="10" fill="var(--bg3)" stroke="var(--warn)" stroke-dasharray="6 5"/>
+  <text x="36" y="207" font-size="11" fill="var(--text)">外せない区切りは 2 つ。<tspan font-weight="700">「現場に出す前と後」</tspan>と<tspan font-weight="700">「完成の報告と、原価の確定」</tspan>。状態の名前と数は製品によって違う</text>
+</svg>
+</div>
+<!-- /diagram:b-08 -->
+<div class="table-wrap"><table>
+<thead><tr><th>状態</th><th>何が起きるか</th></tr></thead><tbody>
+<tr><td>作成</td><td>手で作るか、所要量計算の案を確定して作る</td></tr>
+<tr><td>見積</td><td>材料と資源の消費量を見積もる。<strong>原材料に出庫の予定が立つ</strong>（引当をいつ行うかは設定による）。完成品の見積原価が計算される</td></tr>
+<tr><td>日程確定</td><td>着手日・完了日を決める。粗く決める方法と、工程を設備・時刻まで割り付ける方法がある</td></tr>
+<tr><td>リリース</td><td>現場に出す。材料が揃っているかを確かめ、<strong>ピッキングリストや作業票を印刷できる</strong></td></tr>
+<tr><td>着手</td><td><strong>ここから材料と作業時間の消費を計上できる</strong></td></tr>
+<tr><td>完了報告</td><td><strong>完成品の在庫が増える</strong>。仕掛品の会計を使う場合、仕掛品を減らして製品を増やす仕訳が起きる</td></tr>
+<tr><td>終了</td><td>実際原価を計算し、見積原価と置き換える。<strong>これ以降、その指図に原価を計上できない</strong></td></tr>
+</tbody></table></div>
+<p>状態の名前と各状態で起きることは Dynamics 365 のドキュメントに拠ります。<strong>図の下の 3 つの区間分けは、こちらの整理です。</strong></p>
+<p>計算や人が計画を動かしてよい範囲は、次の 3 段で考えます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>段階</th><th>動かしてよいか</th></tr></thead><tbody>
+<tr><td>計画オーダ（計算が出した案）</td><td>再計算のたびに作り直してよい</td></tr>
+<tr><td>確定した指図・発注（リリース前）</td><td><strong>再計算では動かさない</strong>。人が日程や数量を見直すことはできる</td></tr>
+<tr><td>リリース後</td><td>現場が動いているので、人による見直しも原則しない。実績を積むだけ</td></tr>
+</tbody></table></div>
+<blockquote><strong>これは 1 製品の例で、状態の名前と数は製品ごとに違います。</strong> ただし 「現場に出す前と後を分ける」「完成の報告と、原価の確定を分ける」という 2 つの区切りは外せない、とこちらは考えます。 前者は人が見直してよい範囲を、後者は会計の締め（<a href="02-kaikei.html">02</a>）との関係を決めるためです。</blockquote>
+<h3>3.5 実績の収集と、現場システムとの境界</h3>
+<p>記録する実績は 4 種類です（Business Central の説明による）。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>実績</th><th>何に使うか</th></tr></thead><tbody>
+<tr><td>材料の消費</td><td>在庫を減らす。材料費</td></tr>
+<tr><td>作業時間</td><td>進捗。労務費</td></tr>
+<tr><td>完成数</td><td>在庫を増やす。進捗</td></tr>
+<tr><td>不良（仕損）</td><td>歩留り。品質</td></tr>
+</tbody></table></div>
+<p>材料の消費は、1 件ずつ入力する方法のほかに、<strong>自動で引き落とす</strong>方法があります。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>方法</th><th>いつ引き落とすか</th><th>向く場面</th></tr></thead><tbody>
+<tr><td>個別に計上</td><td>使うたび</td><td>高価な材料、使用量がばらつく材料</td></tr>
+<tr><td>先引き（フォワードフラッシュ）</td><td>指図の着手時に、予定量をまとめて</td><td>予定どおり使う前提の材料</td></tr>
+<tr><td>後引き（バックフラッシュ）</td><td>完成の報告時に、完成数 × 員数で</td><td>安価で数えるのが割に合わない材料（ねじ等）</td></tr>
+</tbody></table></div>
+<p><strong>自動引き落としは入力の手間を減らしますが、「実際に何個使ったか」というデータは残りません</strong>（残るのは理論値です）。</p>
+<h4>ERP と現場システム（MES）の境界</h4>
+<p>国際規格 ISA-95 は、工場のシステムを 5 つの階層（レベル 0〜4）に分けています。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>階層</th><th>中身</th><th>システムの例</th></tr></thead><tbody>
+<tr><td>レベル 4</td><td>事業の計画と物流</td><td><strong>ERP</strong></td></tr>
+<tr><td>レベル 3</td><td>製造の運用管理</td><td><strong>MES</strong>（製造実行システム）など</td></tr>
+<tr><td>レベル 0〜2</td><td>物理的な工程そのもの、検知と操作、監視と制御</td><td>機械、センサー、PLC などの制御機器</td></tr>
+</tbody></table></div>
+<p>ISA-95 は主に<strong>レベル 3 と 4 の間の受け渡し</strong>を扱う規格です。</p>
+<blockquote><strong>生産管理システム（ERP 側）は「何をいくつ作れ」を出し、「いくつできた」を受け取ります。</strong> 設備が秒単位で何をしたかはレベル 3 以下の仕事です。どこまでを自分で持つかを決めないと、範囲が際限なく広がります。</blockquote>
+<h3>3.6 購買・外注の手配</h3>
+<p>所要量計算の出力のうち「買う物」「外に出す物」は、注文になります。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>論点</th><th>中身</th></tr></thead><tbody>
+<tr><td>案から注文へ</td><td>計算の案をそのまま注文にせず、人が確かめて確定する段階を挟む</td></tr>
+<tr><td>納入の管理</td><td>注文した数に対して、いつ・いくつ納入されたか。<strong>発注残</strong>は所要量計算の入力になる（§3.3）</td></tr>
+<tr><td>外注</td><td>指図の全部または一部の工程を、外の会社に出す</td></tr>
+<tr><td>法令</td><td>外注は取適法の対象になりうる（<a href="30-seisan-gyomu.html">30 §2.6</a>）</td></tr>
+</tbody></table></div>
+<p>取適法の条文から、外注の発注データに要る項目を引くと次のとおりです。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>条文</th><th>発注データに要る項目</th></tr></thead><tbody>
+<tr><td>第 4 条（明示）</td><td>給付の内容、代金の額、支払期日、支払方法。<strong>示した日時と方法</strong>（書面か電磁的方法か）</td></tr>
+<tr><td>第 3 条（支払期日）</td><td><strong>受領日</strong>、支払期日。受領日から 60 日以内であることの検査</td></tr>
+<tr><td>第 5 条（遵守事項）</td><td>支払手段（手形でないこと）、代金を減額した場合の理由</td></tr>
+<tr><td>第 7 条（記録の保存）</td><td>上記と、受領・支払の記録を保存する仕組み</td></tr>
+</tbody></table></div>
+<p>項目の細目は公正取引委員会規則で定められており、<strong>そちらは読んでいません</strong>（§7）。</p>
+<h3>3.7 在庫・現品</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>論点</th><th>中身</th></tr></thead><tbody>
+<tr><td>残高ではなく移動を記録する</td><td>在庫数は「入出庫の記録を足し引きした結果」として持つ。数を直接書き換えない</td></tr>
+<tr><td>場所</td><td>倉庫、棚、工程のそば。仕掛品は工場の中にある</td></tr>
+<tr><td>ロット・シリアル</td><td>同じ品目でも「いつ作った・どの材料で作った」を区別する。不良が出たときに影響範囲をたどるため</td></tr>
+<tr><td>引当</td><td>まだ出庫していないが、使い道が決まっている数。<strong>「在庫はあるのに使えない」を表す</strong></td></tr>
+<tr><td>棚卸し</td><td>帳簿と現物の差を記録し、差の分を調整の移動として計上する</td></tr>
+</tbody></table></div>
+<h3>3.8 原価</h3>
+<!-- diagram:b-09 -->
+<div class="fig">
+<svg viewBox="0 0 960 312" role="img" aria-label="原価の流れ。材料費、労務費、間接費が仕掛品に集まり、完了報告で製品になり、出荷で売上原価になる。仕掛品と製品はまだ売れていない在庫で会社の資産、売上原価は売れた分の費用。月末に完成していない分は仕掛品の金額として残る。" style="width:100%;height:auto;min-width:min(100%,787px);max-width:960px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arB9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <marker id="arAB9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
+  <marker id="arWB9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <marker id="arNB9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
+  <filter id="shB9" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
+  <filter id="shlB9" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
+  <linearGradient id="gAB9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
+  </defs>
+  <text x="24" y="26" font-size="12.5" font-weight="700" fill="var(--accent2)">原価の流れ — 実績が、在庫の金額と費用になる</text>
+  <rect x="24" y="58" width="258" height="54" rx="11" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8" filter="url(#shB9)"/>
+  <circle cx="54" cy="85" r="16" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.79" stroke-linejoin="round"><path d="M48.8416,77.064 h6.7456000000000005 l3.5711999999999997,3.5711999999999997 v12.3008 h-10.3168 Z"/><path d="M51.2224,85.3968 h5.5552"/><path d="M51.2224,88.5712 h5.5552"/></g>
+  <text x="80" y="82" font-size="13" font-weight="700" fill="var(--text)">材料費</text>
+  <text x="80" y="99" font-size="9.5" fill="var(--muted)">材料の消費実績 × 単価</text>
+  <path d="M290,85 C330,85 322,151 356,151" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arB9)"/>
+  <rect x="24" y="124" width="258" height="54" rx="11" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8" filter="url(#shB9)"/>
+  <circle cx="54" cy="151" r="16" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="2.18" stroke-linecap="round"><circle cx="54" cy="146.8336" r="3.3728000000000002"/><path d="M47.8496,158.1424 a6.1504,5.7536 0 0 1 12.3008,0"/></g>
+  <text x="80" y="148" font-size="13" font-weight="700" fill="var(--text)">労務費</text>
+  <text x="80" y="165" font-size="9.5" fill="var(--muted)">作業時間の実績 × 時間単価</text>
+  <path d="M290,151 C330,151 322,151 356,151" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arB9)"/>
+  <rect x="24" y="190" width="258" height="54" rx="11" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8" filter="url(#shB9)"/>
+  <circle cx="54" cy="217" r="16" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.79" stroke-linecap="round"><rect x="48.2464" y="211.2464" width="11.5072" height="11.5072" rx="1.7855999999999999"/><rect x="51.6192" y="214.6192" width="4.7616" height="4.7616" rx="0.7936"/><path d="M51.024,211.2464 V208.6672"/><path d="M51.024,222.7536 V225.3328"/><path d="M48.2464,214.024 H45.6672"/><path d="M59.7536,214.024 H62.3328"/><path d="M54,211.2464 V208.6672"/><path d="M54,222.7536 V225.3328"/><path d="M48.2464,217 H45.6672"/><path d="M59.7536,217 H62.3328"/><path d="M56.976,211.2464 V208.6672"/><path d="M56.976,222.7536 V225.3328"/><path d="M48.2464,219.976 H45.6672"/><path d="M59.7536,219.976 H62.3328"/></g>
+  <text x="80" y="214" font-size="13" font-weight="700" fill="var(--text)">間接費</text>
+  <text x="80" y="231" font-size="9.5" fill="var(--muted)">家賃・償却・電気代などを配賦</text>
+  <path d="M290,217 C330,217 322,151 356,151" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arB9)"/>
+  <rect x="364" y="111" width="150" height="80" rx="13" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6" filter="url(#shlB9)"/><text x="439.0" y="141" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)">仕掛品</text><text x="439.0" y="161" text-anchor="middle" font-size="10" fill="var(--muted)">作りかけの在庫</text><text x="439.0" y="176" text-anchor="middle" font-size="10" fill="var(--muted)">（工場の中）</text>
+  <rect x="578" y="111" width="150" height="80" rx="13" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2" filter="url(#shlB9)"/><text x="653.0" y="141" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)">製品</text><text x="653.0" y="161" text-anchor="middle" font-size="10" fill="var(--muted)">完成した在庫</text><text x="653.0" y="176" text-anchor="middle" font-size="10" fill="var(--muted)">（倉庫の中）</text>
+  <rect x="792" y="111" width="148" height="80" rx="13" fill="var(--bg2)" stroke="var(--ok)" stroke-width="2" filter="url(#shlB9)"/><text x="866.0" y="141" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)">売上原価</text><text x="866.0" y="161" text-anchor="middle" font-size="10" fill="var(--muted)">売れた分の</text><text x="866.0" y="176" text-anchor="middle" font-size="10" fill="var(--muted)">費用</text>
+  <line x1="516" y1="151" x2="574" y2="151" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arB9)"/>
+  <text x="545.0" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)">完了報告</text>
+  <line x1="730" y1="151" x2="788" y2="151" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arB9)"/>
+  <text x="759.0" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)">出荷</text>
+  <path d="M364,98 V90 H728 V98" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="546" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">まだ売れていない ＝ 会社の資産（在庫）</text>
+  <path d="M792,98 V90 H940 V98" fill="none" stroke="var(--ok)" stroke-width="1.8"/>
+  <text x="866" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ok)">売れた ＝ 費用</text>
+  <rect x="20" y="264" width="920" height="34" rx="10" fill="var(--bg3)" stroke="var(--warn)" stroke-dasharray="6 5"/>
+  <text x="36" y="285" font-size="11" fill="var(--text)">月末にまだ完成していない分は<tspan font-weight="700">仕掛品の金額として残る</tspan>。実績の入力が締めに間に合わないと、この金額と月の利益が狂う</text>
+</svg>
+</div>
+<!-- /diagram:b-09 -->
+<p>製品の原価は、材料費・労務費・間接費の 3 つで組み立てます（Dynamics 365 は material / labor / overhead と呼んでいます）。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>要素</th><th>元になるデータ</th><th>計算</th></tr></thead><tbody>
+<tr><td>材料費</td><td>材料の消費実績（§3.5）</td><td>消費数 × 材料の単価</td></tr>
+<tr><td>労務費</td><td>作業時間の実績、工順（§3.2）</td><td>時間 × 時間あたりの単価</td></tr>
+<tr><td>間接費</td><td>工場の家賃・設備の償却・電気代など、製品に直接ひも付かない費用</td><td>決めた基準で製品に割り振る（<strong>配賦</strong>）</td></tr>
+</tbody></table></div>
+<p>評価の方式は大きく 2 つです。</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>標準原価</th><th>実際原価</th></tr></thead><tbody>
+<tr><td>考え方</td><td>あらかじめ決めた単価で計算し、実際との<strong>差</strong>を別に出す</td><td>実際にかかった額で計算する</td></tr>
+<tr><td>長所</td><td>月の途中でも原価が分かる。差が管理の材料になる</td><td>実態に近い</td></tr>
+<tr><td>短所</td><td>標準の決め方と見直しに手間がかかる</td><td>締めるまで確定しない。単価の決め方（先入先出・移動平均など）で結果が変わる</td></tr>
+</tbody></table></div>
+<p>Dynamics 365 は両方に対応しており、実際原価の側で先入先出・後入先出・移動平均・期間の加重平均を挙げています。</p>
+<blockquote><strong>原価は、生産管理が作って会計が使うデータです。</strong> 指図の終了（§3.4）で実際原価が確定し、仕訳になります。 月をまたぐ指図は、月末時点の仕掛品の金額を出す必要があります。<strong>締めの日程に合わせて実績が入力されていること</strong>が前提です。</blockquote>
+<h3>3.9 データの骨格</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>データ</th><th>種類（<a href="30-seisan-gyomu.html">30 §3.1</a> を細分）</th><th>履歴の持ち方</th><th>注意</th></tr></thead><tbody>
+<tr><td>品目</td><td>定義</td><td>有効期間</td><td>単位の換算を持つ</td></tr>
+<tr><td>部品表・工順</td><td>定義</td><td><strong>版 ＋ 有効期間 ＋ 承認</strong></td><td>指図にコピーする</td></tr>
+<tr><td>需要（受注・内示・予測）</td><td>計画の入力</td><td>変更の履歴</td><td>内示と受注を区別する</td></tr>
+<tr><td>計画オーダ</td><td>計画</td><td><strong>再計算で作り直す</strong>。比較に使うなら、ある時点の写しを残す</td><td>確定前は消えてよい</td></tr>
+<tr><td>製造指図・購買発注</td><td>計画 → 確定</td><td>状態の遷移を記録</td><td>確定後は再計算で動かさない（§3.4）</td></tr>
+<tr><td>実績（消費・時間・完成・不良）</td><td>実績</td><td><strong>追記のみ</strong>。訂正は取消と再計上</td><td>入力日と作業日を分ける</td></tr>
+<tr><td>在庫移動</td><td>実績</td><td>追記のみ</td><td>残高（在庫数）はここから導く</td></tr>
+<tr><td>原価</td><td>実績から導く</td><td>締めで確定</td><td>確定後は動かさない</td></tr>
+</tbody></table></div>
+<p>30 §3.1 の 4 種類（定義・計画・実績・残高）のうち、計画を「入力」「案」「確定」に分けて書いています。残高にあたる在庫数と仕掛りの金額は、在庫移動と原価の行に含めました。</p>
+<hr>
+<h2 id="h3">4. データドリブンな ERP を作る立場からの論点</h2>
+<h3>4.1 機能の数では競いにくい</h3>
+<p>GrowthNow の生産管理は PoC レベルです（D-08）。一方、<a href="06-erp-landscape.html">06</a> で最も近い競合とした GEN は、生産管理の公式ページで次の機能を公開しています。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>GEN が公開している機能</th><th>§2.2 との対応</th></tr></thead><tbody>
+<tr><td>MRP エンジン（製番管理と併用できる）</td><td>6</td></tr>
+<tr><td>進捗管理・工程管理の見える化</td><td>8・14</td></tr>
+<tr><td>原価管理（間接費の配賦を含む）</td><td>13</td></tr>
+<tr><td>QR コード・バーコードでの処理</td><td>10・11</td></tr>
+<tr><td>スマートフォンからの実績登録（製造残数・作業者・設備・不適合理由）</td><td>10</td></tr>
+<tr><td>工程・設備・人員の負荷管理（山崩し）</td><td>7</td></tr>
+<tr><td>会計・EDI・EC とのデータ連携、API</td><td>連携</td></tr>
+<tr><td>ノーコードでの帳票・画面・項目・計算式の追加</td><td>拡張</td></tr>
+<tr><td>AI（レポートデータの分析、数式の助言）</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>「その他の主な機能」の一覧に載っているもの: 計画生産、製番管理、購買管理、外注管理、在庫管理、品質管理、<strong>構成表</strong>、BI 分析 など</td><td>2・5・9・11・12・14</td></tr>
+</tbody></table></div>
+<p>§1 の中核 5 つは、<strong>どれも公式ページに記載があります</strong>（部品表は「構成表」として機能一覧に、製造指図は負荷管理の説明の中に「製造指示」として出てきます）。ただし記載があることを確かめただけで、中身の深さは見ていません。</p>
+<p><strong>PoC から同じ機能を積み上げても、追いつくだけで差にはなりません。</strong></p>
+<h3>4.2 差になりうるのは「作業時間」と「勤怠・給与」が同じ製品にあること</h3>
+<p><a href="06-erp-landscape.html">06 §4.6</a> は、機能面の差を「販売・生産から日本の勤怠・給与まで 1 つで持つこと」としました。 これを生産管理の言葉に直すと、次のようになります。</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>一般の生産管理システム</th><th>勤怠・給与を同じ製品に持つ場合</th></tr></thead><tbody>
+<tr><td>労務費の単価</td><td>あらかじめ決めた時間単価（賃率）を掛ける</td><td><strong>給与の実績から出せる可能性がある</strong></td></tr>
+<tr><td>作業時間</td><td>現場が生産管理に入力する</td><td>勤怠の打刻と突き合わせられる。<strong>二重入力を無くせる可能性がある</strong></td></tr>
+<tr><td>直接作業と間接作業の割合</td><td>別に集計する</td><td>勤怠の総時間 − 指図に計上した時間、で出せる</td></tr>
+</tbody></table></div>
+<blockquote><strong>これは仮説で、成り立つかは確かめていません。</strong> 少なくとも次の 3 つが条件になります。 勤怠が指図・工程の単位で時間を持てること。給与の情報を原価計算に使ってよい権限の設計ができること（個人の給与が原価の明細から逆算できてはいけない）。 HCM と生産管理の連携が実装されること（D-08 のとおり、連携機能はどのモジュールでも未実装）。</blockquote>
+<h3>4.3 「BI ツール不要」は、計画の写しを残す設計を要求する</h3>
+<p>所要量計算の案は再計算で作り直されます（§3.3）。そのまま作ると、<strong>「当初の計画に対して実績はどうだったか」に答えられません。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>見せたい指標</th><th>要るデータ</th><th>落とし穴</th></tr></thead><tbody>
+<tr><td>納期遵守率</td><td>指図の<strong>当初の</strong>完成予定日、実績の完了日</td><td>予定日を上書きで直すと、常に 100% になる</td></tr>
+<tr><td>製造リードタイム</td><td>着手と完了の実績</td><td>実績をあとからまとめて入力すると、入力日になってしまう</td></tr>
+<tr><td>歩留り</td><td>投入数、完成数、不良数</td><td>後引き（§3.5）だと投入数が理論値になり、<strong>歩留りが常に標準どおりに見える</strong></td></tr>
+<tr><td>原価差異</td><td>標準原価、実際原価</td><td>標準を持たない方式では出せない</td></tr>
+<tr><td>設備の稼働率</td><td>設備ごとの作業時間、カレンダー上の稼働可能時間</td><td>設備単位で実績を取っていなければ出ない</td></tr>
+</tbody></table></div>
+<p><strong>どの指標を製品として見せるか（Q-06）を先に決めないと、実績の粒度も、計画の写しを残す要否も決まりません。</strong></p>
+<h3>4.4 共有する層との境界</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>データ</th><th>置き場所の案</th><th>根拠</th></tr></thead><tbody>
+<tr><td>品目の番号・名称・基準単位</td><td>共有する層（MDM）</td><td><a href="../architecture/02-system.html">システム構成</a> は「採番はマスタ管理、製造仕様は生産管理」としている</td></tr>
+<tr><td>部品表・工順</td><td>生産管理</td><td>同上</td></tr>
+<tr><td>在庫</td><td>共有する層（仮置き）</td><td>D-09。<a href="../architecture/03-infrastructure.html">インフラ構成</a> は <code>hub</code> に仮置き</td></tr>
+<tr><td>製造指図・実績</td><td>生産管理</td><td>同上（<code>production</code>）</td></tr>
+</tbody></table></div>
+<p><strong>完了報告（§3.4）は、生産管理の実績と、共有する層の在庫を同時に動かします。</strong> 2 つの置き場所にまたがる更新になるため、 「実績は入ったが在庫は増えていない」状態をどう防ぐかが設計の論点になります。Q-40（MDM にどこまで上げるか）と Q-33（配信方式）に依存します。</p>
+<h3>4.5 所要量計算は重い処理になりうる（未試算）</h3>
+<p>所要量計算は、全品目・全階層・全期間を対象にする計算です。複数の顧客が同じ基盤を共有する構成（Q-03）では、 <strong>ある顧客の計算が他の顧客の画面を遅くしない</strong>仕組みが要ります。</p>
+<p><a href="../architecture/03-infrastructure.html">インフラ構成</a> の仮案は、時間のかかる処理をジョブとして切り出す方式です。 <strong>所要量計算がこの方式に収まるかは試算していません</strong>（品目数・階層の深さ・顧客数のどれも分かっていないため）。</p>
+<h3>4.6 部品表の版は、履歴の設計と同じ場で決める</h3>
+<p>Q-05（マスタの履歴をどう持つか）は人事マスタを題材にしていますが、部品表と工順も同じ問題を持ちます（§3.1）。 Dynamics 365 は「版 ＋ 有効期間 ＋ 承認」で持っており、<strong>有効期間だけの設計では承認前の版を表せません</strong>。 人事マスタと別の仕組みにするか、共通の仕組みにするかは決まっていません。</p>
+<h3>4.7 AI の使いどころは、実績が溜まってから</h3>
+<p>AI の活用の候補として、需要予測、日程の調整案、不良や遅れの兆候の検知が考えられます。 GEN は生産管理のページで、すでに AI 機能を 2 つ掲げています（レポートデータの分析と、数式の助言）。 ただし<strong>どれも過去の実績データを前提にします</strong>。PoC レベルの生産管理には、まだその実績がありません。</p>
+<p><strong>先に要るのは §4.3 の実績の粒度です。</strong> AI の機能を要件に書くのは、その後になります。この節は検証していない見通しです。</p>
+<h3>4.8 台帳にまだ無い問い</h3>
+<p><a href="30-seisan-gyomu.html">30 §4.2</a> の 2 件に加えて、本トピックから次の問いが出ます。<strong>いずれも起票していません。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>起票の候補</th><th>決まらないと何が止まるか</th><th>決める人（案）</th><th>期限（案）</th></tr></thead><tbody>
+<tr><td>現場の実績を<strong>どの粒度まで</strong>製品で取るか（§4.3）。現場システム（MES）との境界はどこか（§3.5）</td><td>機能一覧と、現場の入力画面の範囲が決まらない</td><td>企画 + 笹尾</td><td>1/9</td></tr>
+<tr><td>外注を機能として持つか。持つなら取適法の項目を持つか（§3.6）</td><td>購買・外注のデータ項目が決まらない</td><td>業務 + 笹尾</td><td>1/9</td></tr>
+<tr><td>労務費を給与の実績から出すか、時間単価で出すか（§4.2）</td><td>HCM との連携の中身と、権限の設計が決まらない</td><td>企画 + アーキ</td><td>1/9</td></tr>
+</tbody></table></div>
+<p>決める人と期限は<strong>こちらの案</strong>で、関係者と合意したものではありません。</p>
+<hr>
+<h2 id="h4">5. 用語（業務用語 ↔ 技術用語）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>業務用語</th><th>読み・英語</th><th>技術的には</th><th>注意</th></tr></thead><tbody>
+<tr><td>部品表</td><td>BOM（Bill of Materials）、部品構成表</td><td>親子と員数を持つ自己参照の構造</td><td>プロセス型では配合表（フォーミュラ）</td></tr>
+<tr><td>員数</td><td>いんずう</td><td>親 1 に対する子の数量</td><td>単位に注意（個・kg・m）</td></tr>
+<tr><td>E-BOM / M-BOM</td><td>設計部品表 / 製造部品表</td><td>同じ製品の別の構成表現</td><td>単純な場合は 1 つで兼ねる</td></tr>
+<tr><td>工順</td><td>こうじゅん、ルーティング</td><td>工程の順序と所要時間の定義</td><td>「工程表」「手順」とも</td></tr>
+<tr><td>所要量計算</td><td>MRP、資材所要量計画</td><td>需要を部品表で展開するバッチ計算</td><td>能力は見ない</td></tr>
+<tr><td>総所要量 / 正味所要量</td><td><span class="badge b-mute">—</span></td><td>展開した必要数 / そこから有効在庫を引いた不足数</td><td>手配するのは正味のほう</td></tr>
+<tr><td>有効在庫</td><td><span class="badge b-mute">—</span></td><td>手持在庫 − 引当量 ＋ 発注残</td><td>手持在庫とは別物</td></tr>
+<tr><td>加工費</td><td><span class="badge b-mute">—</span></td><td>材料費以外（労務費と間接費）をまとめて呼ぶ用法が多い</td><td>労務費と同じ意味で使わない</td></tr>
+<tr><td>発注残</td><td>はっちゅうざん</td><td>注文済みで未納入の数量</td><td>有効在庫に含める</td></tr>
+<tr><td>計画オーダ</td><td><span class="badge b-mute">—</span></td><td>計算が出した手配の案。未確定</td><td>再計算で消える・変わる</td></tr>
+<tr><td>製造指図</td><td>製造オーダ</td><td>確定した製造の指示。状態を持つ</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>リリース</td><td>指図の発行</td><td>現場へ出す状態遷移</td><td>これ以降は人による見直しも原則しない</td></tr>
+<tr><td>バックフラッシュ</td><td>後引き</td><td>完成報告を起点にした材料消費の自動計上</td><td>実消費のデータは残らない</td></tr>
+<tr><td>仕掛品</td><td>WIP</td><td>着手済み・未完成の在庫とその金額</td><td>月末の評価が要る</td></tr>
+<tr><td>配賦</td><td>はいふ</td><td>間接費を基準に従って製品へ割り振る計算</td><td>基準の選び方で製品別の損益が変わる</td></tr>
+<tr><td>標準原価</td><td><span class="badge b-mute">—</span></td><td>事前に決めた単価による原価</td><td>実際との差（原価差異）を管理する</td></tr>
+<tr><td>ペギング</td><td><span class="badge b-mute">—</span></td><td>下位品目の所要が、どの親の所要から来たかをたどること</td><td>製番管理なら最初から紐づいている</td></tr>
+<tr><td>山積み / 山崩し</td><td><span class="badge b-mute">—</span></td><td>期間ごとに負荷を積み上げる / 能力を超えた分を前後へずらす</td><td>負荷計画の作業</td></tr>
+<tr><td>MES</td><td>製造実行システム</td><td>ISA-95 のレベル 3</td><td>ERP の外に置くことが多い</td></tr>
+</tbody></table></div>
+<blockquote><strong>「オーダ」は 3 つの意味で使われます。</strong> ①顧客からの注文（受注）、②仕入先への注文（発注）、③社内への製造の指示（製造オーダ＝製造指図）。 会話では必ずどれかを言い添えてください。</blockquote>
+<hr>
+<h2 id="h5">6. 出典</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>内容</th><th>出典</th><th>取得方法</th></tr></thead><tbody>
+<tr><td>MRP・独立需要品目・従属需要品目・総所要量・正味所要量・有効在庫（式）・ペギング・MRP II・部品表のストラクチャ型とサマリー型の定義</td><td>JIS Z 8141:2001 生産管理用語。<a href="https://kikakurui.com/z8/Z8141-2001-01.html">kikakurui.com の転載</a></td><td>curl で原文取得（46,227 字）。<strong>旧版</strong>。現行の 2022 年版は未確認</td></tr>
+<tr><td>製造指図の段階と各段階で起きること、先引き・後引き、原価の 3 要素、評価方式</td><td><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/production-process-overview">Microsoft Learn: Production process overview</a></td><td>curl で原文取得（13,718 字、英語版）</td></tr>
+<tr><td>部品表の階層・版・承認・種類、指図作成時の展開</td><td><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/bill-of-material-bom">Microsoft Learn: Bills of materials and formulas</a></td><td>curl で原文取得（11,163 字、英語版）</td></tr>
+<tr><td>工順の構成要素（順序・資源・段取り時間と加工時間・原価の計算方法）</td><td><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/routes-operations">Microsoft Learn: Routes and operations</a></td><td>curl で原文取得（26,477 字、英語版）。冒頭の概要部分だけを読んだ</td></tr>
+<tr><td>原価管理の方針（在庫評価の方式）</td><td><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/cost-management-home-page">Microsoft Learn: Cost management home page</a></td><td>curl で原文取得（3,971 字、英語版）</td></tr>
+<tr><td>実績の 4 種類、製造機能の範囲（計画・日程・実行・分析、外注、品質、原価）</td><td><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing">Microsoft Learn: Manufacturing overview（Business Central）</a></td><td>curl で原文取得（4,707 字、英語版）</td></tr>
+<tr><td>ISA-95 の階層と、レベル 3・4 の間を扱うこと</td><td><a href="https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard">ISA-95 Standard（ISA 公式）</a></td><td>curl で原文取得（14,765 字）。<strong>規格本文ではなく紹介ページ</strong></td></tr>
+<tr><td>取適法 第 3・4・5・7 条</td><td><a href="https://laws.e-gov.go.jp/law/331AC0000000120">e-Gov 法令検索: 昭和三十一年法律第百二十号</a></td><td>法令 API で条文を取得（11,715 字）</td></tr>
+<tr><td>GEN の生産管理の機能</td><td><a href="https://www.gen-square.com/seisan/">クラウド生産管理システム GEN</a></td><td>curl で原文取得（5,665 字）</td></tr>
+<tr><td>TECHS-S NOA の特徴</td><td><a href="https://www.techs-s.com/product/techs-s-noa">TECHS-S NOA（テクノア）</a></td><td>curl で原文取得（3,887 字）</td></tr>
+<tr><td>D-08 / D-09 / Q-03 / Q-05 / Q-06 / Q-33 / Q-40</td><td><a href="../open-questions.html">未決事項台帳</a></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>§2.2 の「無いと何が起きるか」、§2.3 の表、§2.4 の順序、§3.1 の「よくある失敗」、§3.3 の計算例と弱点、§3.4 の区間分け・3 段の表・引用枠、§3.5 の「向く場面」と境界の引用枠、§3.6 の論点の表、§3.7、§3.8 の長所・短所、§3.9、§4.2〜§4.7、§5（加工費の用法を含む）</td><td><strong>外部の一次情報を取得していない</strong>。モデルの知識と、こちらの判断に基づく記述</td><td><span class="badge b-mute">—</span></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h6">7. 未確認事項</h2>
+<ol>
+<li><strong>既存の生産管理アプリ（PoC）がどの機能を持っているかを見ていない</strong>（Q-29）。§2.2 の 14 機能のうち何があるのか分からない</li>
+<li><strong>JIS Z 8141 は 2001 年版を読んだ。</strong> 現行の 2022 年版との差は未確認。転載サイト経由で、原本とは照合していない</li>
+<li><strong>製品の例が Microsoft の 2 製品に偏っている。</strong> SAP・国産の統合型（mcframe 等）の機能構成は取得していない。§3.4 の状態は 1 製品の例にすぎない</li>
+<li><strong>§2.3 の「生産形態で要る機能」は、こちらの整理</strong>で、ベンダー資料で確かめたのは 2 点だけ。実際の顧客に当てて検証していない</li>
+<li><strong>§2.4 の「作る順」は一般的な考え方</strong>で、GrowthNow の開発順として合意したものではない</li>
+<li><strong>§4.2（労務費を給与の実績から出す）は仮説。</strong> 勤怠が指図単位の時間を持てるか、権限の設計ができるか、他社が同じことをしていないかのいずれも確認していない</li>
+<li><strong>§4.5 の計算負荷は試算していない。</strong> 品目数・階層の深さ・顧客数が分からない</li>
+<li><strong>取適法は条文だけを読んだ。</strong> 明示事項の細目と保存期間を定める公正取引委員会規則は読んでいない。§3.6 の項目は条文から引いた範囲に限られる</li>
+<li><strong>ISA-95 は規格本文を読んでいない</strong>（有償）。紹介ページの記述による</li>
+<li><strong>原価計算の制度上の基準（原価計算基準）と突き合わせていない。</strong> §3.8 は製品ドキュメントと一般的な知識による。費目の呼び名（労務費・加工費・間接費）も照合していない</li>
+<li><strong>GEN の機能は公式ページの記載</strong>で、実際に動かして確かめたものではない。§4.1 の表は記載の抜き書きで、ページの全機能ではない</li>
+<li>かんばん方式（後工程引取り）・需要予測の手法・スケジューラの計算方式には<strong>踏み込んでいない</strong></li>
+<li>§4.8 の問いは<strong>起票していない</strong>。決める人と期限は案を書いただけで、合意していない</li>
+</ol>
+  <p class="updated">生成: 2026-12-15 14:50</p>
+</div>
+
+<div id="figBar">
+  <button type="button" data-z="-">− 縮小</button>
+  <button type="button" data-z="+">＋ 拡大</button>
+  <button type="button" data-z="1">等倍</button>
+  <span id="figPct">100%</span>
+  <span class="sp"></span>
+  <span class="hint">Esc または背景クリックで閉じる</span>
+  <button type="button" id="figClose">閉じる</button>
+</div>
+<div id="figOverlay"></div>
+<script>
+(function(){
+  var ov = document.getElementById('figOverlay'),
+      bar = document.getElementById('figBar'), z = 100,
+      pct = document.getElementById('figPct');
+  function apply(){ ov.style.setProperty('--zw', z + '%'); if(pct) pct.textContent = z + '%'; }
+  function open(svg){
+    ov.innerHTML = ''; z = 100; apply();
+    var c = svg.cloneNode(true);
+    c.removeAttribute('style');
+    ov.appendChild(c);
+    ov.classList.add('on'); bar.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    ov.classList.remove('on'); bar.classList.remove('on');
+    ov.innerHTML = ''; document.body.style.overflow = '';
+  }
+  // 各図に拡大ボタンを付ける
+  document.querySelectorAll('.fig').forEach(function(f){
+    var svg = f.querySelector('svg'); if(!svg) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'fig-zoom'; b.textContent = '⤢ 拡大';
+    b.addEventListener('click', function(e){ e.stopPropagation(); open(svg); });
+    f.appendChild(b);
+    svg.style.cursor = 'zoom-in';
+    svg.addEventListener('click', function(){ open(svg); });
+  });
+  bar.addEventListener('click', function(e){
+    var t = e.target.closest('button'); if(!t) return;
+    if(t.id === 'figClose'){ close(); return; }
+    var d = t.getAttribute('data-z');
+    if(d === '+') z = Math.min(z + 15, 400);
+    else if(d === '-') z = Math.max(z - 15, 40);
+    else z = 100;
+    apply();
+  });
+  ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') close();
+    if(!ov.classList.contains('on')) return;
+    if(e.key === '+' || e.key === '='){ z = Math.min(z + 15, 400); apply(); }
+    if(e.key === '-'){ z = Math.max(z - 15, 40); apply(); }
+  });
+})();
+</script>
+
+</body>
+</html>

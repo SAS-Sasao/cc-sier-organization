@@ -392,6 +392,12 @@ details .table-wrap{box-shadow:none;}
 <tr><td><strong>B-01</strong></td><td><strong>ERP が解くこと</strong></td><td>1 回入力 → 各部門が同じデータを見る</td><td>入門 01</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>B-02</strong></td><td><strong>会計への仕訳の出どころ</strong></td><td>販売・生産・経費・給与 → GL。既存／新規の別つき</td><td>入門 01</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>B-03</strong></td><td><strong>消費税と仕入税額控除</strong></td><td>受け取った税 − 払った税 = 納付額</td><td>入門 04</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>B-04</strong></td><td><strong>生産管理の業務の流れ</strong></td><td>部門別に、需要 → 計画 → 手配 → 製造 → 検査 → 出荷 → 原価。ずれを計画へ戻す</td><td>入門 30</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>B-05</strong></td><td><strong>生産形態と注文の位置</strong></td><td>見込・受注・受注仕様組立・個別受注設計で、注文を受けてから作り始める位置が違う</td><td>入門 30</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>B-06</strong></td><td><strong>生産管理システムの機能の全体図</strong></td><td>4 段・14 機能と、中核の 5 機能。つながる相手</td><td>入門 31</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>B-07</strong></td><td><strong>所要量計算（さかのぼり）</strong></td><td>出荷日からリードタイム分だけ前に着手日・発注日が決まる</td><td>入門 31</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>B-08</strong></td><td><strong>製造指図の状態</strong></td><td>計画の段階／現場で進行中／締め、の 3 区間</td><td>入門 31</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>B-09</strong></td><td><strong>原価の流れ</strong></td><td>材料費・労務費・間接費 → 仕掛品 → 製品 → 売上原価</td><td>入門 31</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 </tbody></table></div>
 <h3>Who — 誰が</h3>
 <div class="table-wrap"><table>
@@ -451,9 +457,11 @@ details .table-wrap{box-shadow:none;}
 <tr><td>Where</td><td>4</td><td>4</td></tr>
 <tr><td>How</td><td>13</td><td>11</td></tr>
 <tr><td>How much</td><td>3</td><td>1</td></tr>
-<tr><td><strong>合計</strong></td><td><strong>39</strong></td><td><strong>30</strong></td></tr>
+<tr><td>ERP 入門シリーズ</td><td>9</td><td>9</td></tr>
+<tr><td><strong>合計</strong></td><td><strong>46</strong></td><td><strong>37</strong></td></tr>
 </tbody></table></div>
-<p><strong>実装済みは 19 件</strong>（A-01 / A-02 / A-03 / O-01 / O-04 / O-05 / O-07 / O-08 / E-01 / E-04 / E-05 / R-03 / Y-01 / Y-02 / Y-04 / Y-05 / B-01 / B-02 / B-03）、<strong>残り 20 件</strong>。★★ 30 件のうち 19 件が済みです。</p>
+<p><strong>実装済みは 25 件</strong>（A-01 / A-02 / A-03 / O-01 / O-04 / O-05 / O-07 / O-08 / E-01 / E-04 / E-05 / R-03 / Y-01 / Y-02 / Y-04 / Y-05 / B-01〜B-09）、<strong>残り 21 件</strong>。★★ 37 件のうち 25 件が済みです。</p>
+<blockquote><strong>2026-12-15</strong>: 入門 30・31（生産管理）の図 B-04〜B-09 を追加しました。あわせて集計表に「ERP 入門シリーズ」の行を足し、合計を数え直しています。 従来の「合計 39 / ★★ 30」は入門シリーズの 3 件を足すと 40 / 31 になるはずで、<strong>1 件ずつ少なく書かれていました</strong>。</blockquote>
 <blockquote><strong>2026-12-09</strong>: R-01（束ね方）と R-02（紐づき）を <strong>R-03 に統合</strong>しました。2 枚に分けると 「どのフェーズで作るか」と「何に依存するか」が別々になって判断できないためです。 新規に <strong>A-01 システムアーキテクチャ全体図</strong>を追加しました。</blockquote>
 <hr>
 <h2 id="h4">4. 作る順</h2>
@@ -545,7 +553,7 @@ details .table-wrap{box-shadow:none;}
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">要件定義で必要な成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-10 16:17</p>
+  <p class="updated">生成: 2026-12-15 14:50</p>
 </div>
 
 <div id="figBar">
