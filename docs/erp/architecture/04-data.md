@@ -668,3 +668,4 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形で�
 - [未決事項台帳](../open-questions.md) — Q-40 ほか
 - [入門 03 マスタと履歴](../basics/03-master-rireki.md)
 - [成果物一覧](../requirements-deliverables.md) — C-4 概念データモデル
+- [05 データ管理の将来像](05-data-future.md) — 本書の仕分けを、カタログ（意味の台帳）にどう載せるか

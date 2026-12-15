@@ -3356,6 +3356,261 @@ def master_decision() -> str:
 
 
 # ════════════════════════════════════════════════════════════
+# アーキテクチャ 05 データ管理の将来像（A-07 / A-08 / A-09）
+# ════════════════════════════════════════════════════════════
+# 提供元の色。GitHub=灰 / AWS=accent / Claude=accent2。破線=候補・未提供
+VENDOR = {
+    "gh": (BG3, T),
+    "aws": (f"color-mix(in srgb,{AC} 20%,{BG2})", AC),
+    "cl": (f"color-mix(in srgb,{AC2} 18%,{BG2})", AC2),
+}
+
+
+def _vbox(U, x, y, w, h, vendor, title, sub="", sub2="", dashed=False, shadow=True):
+    fill, stroke = VENDOR[vendor]
+    dash = ' stroke-dasharray="6 4"' if dashed else ""
+    sh = f' filter="url(#sh{U})"' if shadow and not dashed else ""
+    s = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{fill if not dashed else "none"}" '
+         f'stroke="{stroke}" stroke-width="1.5"{dash}{sh}/>'
+         f'<text x="{x + w/2}" y="{y + (22 if sub else h/2 + 4)}" text-anchor="middle" font-size="12" '
+         f'font-weight="700" fill="{T}">{title}</text>')
+    if sub:
+        s += (f'<text x="{x + w/2}" y="{y + 40}" text-anchor="middle" font-size="9.8" fill="{T}">{sub}</text>')
+    if sub2:
+        s += (f'<text x="{x + w/2}" y="{y + 55}" text-anchor="middle" font-size="9.2" fill="{M}">{sub2}</text>')
+    return s
+
+
+# ── A-07 データ管理の将来像（全体図） ──
+def data_future() -> str:
+    U = "A7"
+    W, H = 1180, 612
+    g = [defs(U)]
+    ar = f'fill="none" stroke="{M}" stroke-width="1.5" marker-end="url(#ar{U})"'
+    ard = f'fill="none" stroke="{M}" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#ar{U})"'
+
+    def lab(x, y, t, anc="middle", col=None):
+        return (f'<text x="{x}" y="{y}" text-anchor="{anc}" font-size="9.5" '
+                f'fill="{col or M}">{t}</text>')
+
+    g.append(f'<text x="20" y="22" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'定義の原本は GitHub、意味の台帳は Glue Data Catalog、値の正本は Aurora のハブ。人も AI も同じカタログを見る</text>')
+    # GitHub 枠
+    g.append(f'<rect x="20" y="60" width="240" height="262" rx="12" fill="none" stroke="{BD}" stroke-width="1.3"/>')
+    g.append(f'<text x="34" y="80" font-size="11.5" font-weight="700" fill="{T}">GitHub — 定義の原本</text>')
+    g.append(_vbox(U, 34, 92, 212, 50, "gh", "用語集", "Markdown（純売上・ゴールデンマスタ…）"))
+    g.append(_vbox(U, 34, 152, 212, 50, "gh", "データの約束ごと", "YAML（04 の区分・決める人・正本）"))
+    g.append(_vbox(U, 34, 212, 212, 50, "gh", "スキーマの定義", "マイグレーション"))
+    g.append(f'<rect x="34" y="274" width="212" height="34" rx="17" fill="{BG2}" stroke="{BD}"/>')
+    g.append(f'<text x="140" y="295" text-anchor="middle" font-size="10" font-weight="700" fill="{T}">'
+             f'PR で承認（CODEOWNERS = スチュワード）</text>')
+    # Actions
+    g.append(_vbox(U, 284, 150, 150, 60, "gh", "GitHub Actions", "検査して反映する"))
+    g.append(f'<path d="M246,117 H264 V170 H280" {ar}/>')
+    g.append(f'<path d="M246,177 H280" {ar}/>')
+    g.append(f'<path d="M246,237 H264 V190 H280" {ar}/>')
+    # Glue
+    gx, gy, gw, gh = 490, 44, 400, 290
+    g.append(f'<rect x="{gx}" y="{gy}" width="{gw}" height="{gh}" rx="12" fill="{VENDOR["aws"][0]}" '
+             f'stroke="{AC}" stroke-width="1.8" filter="url(#sh{U})"/>')
+    g.append(f'<text x="{gx + 16}" y="{gy + 22}" font-size="12.5" font-weight="700" fill="{T}">'
+             f'AWS Glue Data Catalog — 意味の台帳</text>')
+    g.append(f'<text x="{gx + 16}" y="{gy + 38}" font-size="9.5" fill="{M}">業務文脈・検索は一般提供（32 リージョン。東京は未確認）</text>')
+    cells = [("資産（自動検出）", "Aurora の列・制約はプレビュー"), ("用語集", "業務の言葉と定義"),
+             ("フォーム", "区分・決める人・正本"), ("参照リンク", "Git の 04-data.md・見本 SQL"),
+             ("リネージ", "どこから作られたか"), ("システムテーブル", "SQL で登録漏れを点検")]
+    for i, (t, s) in enumerate(cells):
+        cx = gx + 16 + (i % 2) * 188
+        cy = gy + 52 + (i // 2) * 76
+        g.append(f'<rect x="{cx}" y="{cy}" width="178" height="62" rx="9" fill="{BG2}" stroke="{AC}" stroke-width="1"/>')
+        g.append(f'<text x="{cx + 89}" y="{cy + 26}" text-anchor="middle" font-size="11.5" font-weight="700" fill="{T}">{t}</text>')
+        g.append(f'<text x="{cx + 89}" y="{cy + 45}" text-anchor="middle" font-size="9.6" fill="{M}">{s}</text>')
+    g.append(f'<path d="M434,180 H486" {ar}/>')
+    g.append(lab(460, 172, "書き込む"))
+    # 参照リンクが Git を指す（上を回る）
+    g.append(f'<path d="M{gx + 300},{gy} V36 H140 V56" {ard}/>')
+    g.append(lab(470, 32, "参照リンクは GitHub の文書を指す"))
+    # 使う側
+    ux = 930
+    g.append(f'<text x="{ux}" y="58" font-size="11.5" font-weight="700" fill="{T}">使う側</text>')
+    g.append(_vbox(U, ux, 68, 230, 62, "gh", "人（スチュワード・分析者）", "コンソール・Athena の SQL"))
+    g.append(_vbox(U, ux, 146, 230, 62, "cl", "Claude Code + Skill", "SearchAssets → GetAsset → 照会", "re:Invent のデモの形（東京は未確認）"))
+    g.append(_vbox(U, ux, 224, 230, 62, "aws", "AWS Context（MCP）", "コンテキストグラフ・出典つきの答え", "", dashed=True))
+    g.append(f'<rect x="{ux + 128}" y="276" width="96" height="20" rx="10" fill="{WARN}"/>')
+    g.append(f'<text x="{ux + 176}" y="290" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">東京は未提供</text>')
+    g.append(f'<path d="M890,99 H926" {ar}/>')
+    g.append(f'<path d="M890,177 H926" {ar}/>')
+    g.append(f'<path d="M890,255 H926" {ard}/>')
+    # データ帯
+    g.append(f'<rect x="20" y="372" width="{W - 40}" height="150" rx="12" fill="none" stroke="{BD}" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="34" y="392" font-size="11.5" font-weight="700" fill="{T}">データ — 値の正本（AWS・東京を想定）</text>')
+    g.append(_vbox(U, 34, 410, 212, 92, "aws", "AWS Entity Resolution", "名寄せの候補を出す", "承認してからハブへ（東京は未確認）", dashed=True))
+    g.append(_vbox(U, 296, 410, 270, 92, "aws", "Aurora PostgreSQL", "hub / sales / production / hcm / ext", "04 の仕分けどおり"))
+    g.append(_vbox(U, 606, 410, 270, 92, "aws", "S3・Iceberg・Redshift", "分析基盤（Q-32）", "Lake Formation で権限・Data Quality で検査"))
+    g.append(_vbox(U, 916, 410, 230, 92, "cl", "製品の画面（顧客向け）", "テナントごとの用語・指標", "Q-06・N8。カタログとは別", dashed=True))
+    g.append(f'<path d="M246,456 H292" {ard}/>')
+    g.append(f'<path d="M359,210 V406" {ar}/>')
+    g.append(lab(367, 300, "スキーマを適用", "start"))
+    g.append(f'<path d="M520,410 V338" {ar}/>')
+    g.append(lab(528, 360, "自動検出", "start"))
+    g.append(f'<path d="M720,410 V338" {ar}/>')
+    g.append(lab(728, 360, "自動検出", "start"))
+    # 凡例
+    ly = 548
+    lx = 20
+    for v, t in [("gh", "GitHub ／ 人"), ("aws", "AWS"), ("cl", "Claude ／ 製品")]:
+        fill, stroke = VENDOR[v]
+        g.append(f'<rect x="{lx}" y="{ly}" width="22" height="16" rx="5" fill="{fill}" stroke="{stroke}" stroke-width="1.4"/>')
+        g.append(f'<text x="{lx + 30}" y="{ly + 12}" font-size="10.5" fill="{T}">{t}</text>')
+        lx += 150
+    g.append(f'<rect x="{lx}" y="{ly}" width="22" height="16" rx="5" fill="none" stroke="{M}" stroke-dasharray="4 3"/>')
+    g.append(f'<text x="{lx + 30}" y="{ly + 12}" font-size="10.5" fill="{T}">破線 = 候補・未提供・別の仕組み</text>')
+    g.append(f'<text x="20" y="{ly + 40}" font-size="10" fill="{M}">どれも決定ではない。'
+             f'段階 1（GitHub と Claude Code）はクラウドの選定（Q-20）を待たずに始められる</text>')
+    return _svg(W, H, "データ管理の将来像。GitHub に用語集・データの約束ごと・スキーマの定義を置き、PR でスチュワードが承認する。"
+                "GitHub Actions が検査して、AWS Glue Data Catalog に用語・フォーム・参照リンクを書き込み、Aurora にスキーマを適用する。"
+                "Glue Data Catalog は Aurora と分析基盤から資産を自動で取り込み（Aurora のテーブルの中身はプレビュー）、用語集・フォーム・参照リンク・リネージ・"
+                "システムテーブルを持つ。参照リンクは GitHub の文書を指す。人はコンソールと SQL で、Claude Code は Skill を読んで"
+                "検索 API で同じカタログを使う。AWS Context は東京リージョンで提供されていないため破線。AWS Entity Resolution は"
+                "名寄せの候補を出す役で、東京で使えるかは未確認。顧客向けの用語・指標は製品の画面に別に持つ。", "\n  ".join(g))
+
+
+# ── A-08 04 の 1 行がカタログでどう見えるか ──
+def catalog_asset() -> str:
+    U = "A8"
+    W, H = 1120, 560
+    g = [defs(U)]
+    ar = f'fill="none" stroke="{M}" stroke-width="1.4" marker-end="url(#ar{U})"'
+    g.append(f'<text x="20" y="24" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'04 の表の列は、そのままカタログのフォームと用語になる（品目 I3 の例。テーブル名は仮）</text>')
+    # 左: 04 の行
+    g.append(f'<rect x="20" y="44" width="300" height="490" rx="12" fill="{BG2}" stroke="{BD}"/>')
+    g.append(f'<text x="36" y="68" font-size="12" font-weight="700" fill="{T}">04 §3.3 の 1 行（I3 品目）</text>')
+    ROWS = [("区分", "ゴールデン"), ("決める（業務）", "マスタ管理が採番"), ("正本", "ハブ"),
+            ("使うアプリ", "全アプリ"), ("履歴", "有効期間"), ("範囲", "テナント"),
+            ("用語（04 §8）", "ゴールデンマスタ・全社 ID"), ("判定の理由（§3.2・§4）", "本文"),
+            ("照会の規則（§5.2）", "基準日を付ける")]
+    ys = []
+    for i, (k, v) in enumerate(ROWS):
+        y = 84 + i * 48
+        ys.append(y + 18)
+        g.append(f'<rect x="34" y="{y}" width="272" height="36" rx="7" fill="{BG3}" stroke="{BD}"/>')
+        g.append(f'<text x="44" y="{y + 15}" font-size="9.5" fill="{M}">{k}</text>')
+        g.append(f'<text x="44" y="{y + 30}" font-size="11" font-weight="700" fill="{T}">{v}</text>')
+    # 右: カタログの資産カード
+    cx, cy, cw, ch = 420, 44, 680, 490
+    g.append(f'<rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="14" fill="{VENDOR["aws"][0]}" '
+             f'stroke="{AC}" stroke-width="1.8" filter="url(#sh{U})"/>')
+    g.append(f'<text x="{cx + 20}" y="{cy + 28}" font-size="13.5" font-weight="700" fill="{T}">hub.item_version</text>')
+    g.append(f'<text x="{cx + 190}" y="{cy + 28}" font-size="10" fill="{M}">資産の種類 amazon.rds::Table（Aurora から自動検出。プレビュー）</text>')
+    g.append(f'<text x="{cx + 20}" y="{cy + 48}" font-size="10" fill="{T}">説明: 全社品目の属性。有効期間つきの版。'
+             f'<tspan font-weight="700">販売価格・部品表はここに無い</tspan>（各アプリ）</text>')
+
+    def sect(y, h, title):
+        return (f'<rect x="{cx + 16}" y="{y}" width="{cw - 32}" height="{h}" rx="9" fill="{BG2}" stroke="{B}"/>'
+                f'<text x="{cx + 30}" y="{y + 19}" font-size="10.5" font-weight="700" fill="{AC}">{title}</text>')
+    # フォーム
+    fy = cy + 62
+    g.append(sect(fy, 196, "フォーム「MDM 台帳」（スチュワードが入れる）"))
+    FORM = [("区分", "ゴールデンマスタ"), ("スチュワード", "マスタ管理"), ("正本", "ハブ（hub スキーマ）"),
+            ("使うアプリ", "全アプリ"), ("履歴", "有効期間"), ("範囲", "テナント")]
+    for i, (k, v) in enumerate(FORM):
+        y = fy + 30 + i * 27
+        g.append(f'<text x="{cx + 34}" y="{y + 12}" font-size="10" fill="{M}">{k}</text>')
+        g.append(f'<rect x="{cx + 150}" y="{y}" width="230" height="20" rx="5" fill="{BG3}" stroke="{BD}"/>')
+        g.append(f'<text x="{cx + 158}" y="{y + 14}" font-size="10.5" font-weight="700" fill="{T}">{v}</text>')
+    g.append(f'<text x="{cx + 400}" y="{fy + 48}" font-size="9.5" fill="{M}">自動で入るもの（プレビュー）</text>')
+    for i, t in enumerate(["列・型・主キー・外部キー", "制約・インデックス", "行レベルセキュリティの設定"]):
+        g.append(f'<text x="{cx + 400}" y="{fy + 70 + i * 20}" font-size="10" fill="{T}">・{t}</text>')
+    # 用語
+    ty = fy + 206
+    g.append(sect(ty, 58, "用語集"))
+    lx = cx + 34
+    for t in ["ゴールデンマスタ", "全社 ID", "品目", "有効期間"]:
+        w = 18 + len(t) * 11
+        g.append(f'<rect x="{lx}" y="{ty + 28}" width="{w}" height="20" rx="10" fill="color-mix(in srgb,{AC} 24%,{BG2})" stroke="{AC}"/>')
+        g.append(f'<text x="{lx + w/2}" y="{ty + 42}" text-anchor="middle" font-size="10" font-weight="700" fill="{T}">{t}</text>')
+        lx += w + 8
+    # 参照リンク
+    ry = ty + 68
+    g.append(sect(ry, 74, "参照リンク（AI エージェントが読む）"))
+    g.append(f'<text x="{cx + 34}" y="{ry + 40}" font-size="10.5" fill="{T}">・GitHub の docs/erp/architecture/04-data.md（§3.2 判定の理由・§4.1 属性の割り振り）</text>')
+    g.append(f'<text x="{cx + 34}" y="{ry + 60}" font-size="10.5" fill="{T}">・基準日を付けて版を引く見本の SQL</text>')
+    # リネージ
+    ly2 = ry + 84
+    g.append(sect(ly2, 50, "リネージ"))
+    g.append(f'<text x="{cx + 34}" y="{ly2 + 38}" font-size="10.5" fill="{T}">'
+             f'ハブの API → hub.item_version → 分析基盤の品目（取り込みの方式は Q-32）</text>')
+    # 対応の矢印
+    mapping = [(0, fy + 40), (1, fy + 67), (2, fy + 94), (3, fy + 121), (4, fy + 148), (5, fy + 175),
+               (6, ty + 38), (7, ry + 36), (8, ry + 56)]
+    for i, ty2 in mapping:
+        y0 = ys[i]
+        mid = 360 + (i % 3) * 14
+        g.append(f'<path d="M306,{y0} H{mid} V{ty2} H{cx + 26}" {ar} stroke-opacity="0.7"/>')
+    return _svg(W, H, "04 の 1 行がカタログでどう見えるか。品目 I3 を例に、04 の表の区分・決める人・正本・使うアプリ・履歴・範囲を、"
+                "Glue Data Catalog の資産 hub.item_version（Aurora から自動検出したテーブル。この取り込みはプレビュー。名前は仮）のフォーム「MDM 台帳」の項目に写す。"
+                "列・制約・行レベルセキュリティの設定は自動で入る。04 の用語は用語集に、判定の理由と照会の規則は"
+                "GitHub の 04-data.md と見本の SQL への参照リンクにする。リネージはハブの API から分析基盤までをつなぐ。",
+                "\n  ".join(g))
+
+
+# ── A-09 段階 — いつ何を使うか ──
+def future_stages() -> str:
+    U = "A9"
+    W, H = 1100, 404
+    g = [defs(U)]
+    LX, CW, TOP, RH = 150, 312, 74, 86
+    STAGES = [("段階 1", "要件定義中（〜1 月）"), ("段階 2", "検証環境"), ("段階 3", "本番・製品機能")]
+    LANES = [("GitHub", "gh"), ("AWS", "aws"), ("Claude", "cl")]
+    CELLS = {
+        (0, 0): [("用語集・約束ごとの YAML", False), ("PR + CODEOWNERS で承認・Actions で検査", False)],
+        (0, 1): [("Actions から Glue へ書き込み", False)],
+        (0, 2): [("申請の受付を Issues か画面か", True)],
+        (1, 0): [("（使わない）", None)],
+        (1, 1): [("Glue 自動検出・業務文脈", False), ("システムテーブルで点検", False)],
+        (1, 2): [("Entity Resolution で名寄せ", True), ("AWS Context（東京提供後）", True)],
+        (2, 0): [("Claude Code の Skill で YAML を読む", False)],
+        (2, 1): [("Skill で Glue の検索 API", False)],
+        (2, 2): [("スチュワード補助のエージェント", True), ("顧客向けの用語・指標（Q-06）", True)],
+    }
+    g.append(f'<text x="20" y="26" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'段階 1 は GitHub と Claude Code だけで始められる。AWS の製品は段階 2 から（Q-20 の後）</text>')
+    for si, (s, sub) in enumerate(STAGES):
+        x = LX + CW * si
+        g.append(f'<rect x="{x + 4}" y="40" width="{CW - 8}" height="28" rx="7" fill="{BG3}" stroke="{BD}"/>')
+        g.append(f'<text x="{x + CW/2}" y="58" text-anchor="middle" font-size="11.5" fill="{T}">'
+                 f'<tspan font-weight="700">{s}</tspan>　{sub}</text>')
+    for li, (lname, v) in enumerate(LANES):
+        y = TOP + li * (RH + 8)
+        fill, stroke = VENDOR[v]
+        g.append(f'<rect x="20" y="{y}" width="{W - 40}" height="{RH}" rx="10" fill="none" stroke="{B}"/>')
+        g.append(f'<rect x="20" y="{y}" width="118" height="{RH}" rx="10" fill="{fill}" stroke="{stroke}" stroke-width="1.4"/>')
+        g.append(f'<text x="79" y="{y + RH/2 + 5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="{T}">{lname}</text>')
+        for si in range(3):
+            items = CELLS[(li, si)]
+            x = LX + CW * si + 10
+            for k, (t, dashed) in enumerate(items):
+                py = y + 12 + k * 36
+                if dashed is None:
+                    g.append(f'<text x="{x + 6}" y="{py + 18}" font-size="10.5" fill="{M}">{t}</text>')
+                    continue
+                dash = ' stroke-dasharray="5 4"' if dashed else ""
+                g.append(f'<rect x="{x}" y="{py}" width="{CW - 28}" height="28" rx="8" '
+                         f'fill="{"none" if dashed else fill}" stroke="{stroke}" stroke-width="1.3"{dash}/>')
+                g.append(f'<text x="{x + 10}" y="{py + 18}" font-size="10.5" font-weight="{400 if dashed else 700}" '
+                         f'fill="{T}">{t}</text>')
+    by = TOP + 3 * (RH + 8) + 4
+    g.append(f'<text x="20" y="{by + 12}" font-size="10" fill="{M}">破線 = 条件つき（東京での提供・費用の試算・Q-06 などが先）。'
+             f'時期はすべて案で、合意していない</text>')
+    return _svg(W, H, "データ管理の段階。段階 1（要件定義中）は GitHub に用語集と約束ごとの YAML を置き、Actions で検査し、"
+                "Claude Code の Skill で読む。AWS は使わない。段階 2（検証環境）は Actions から Glue Data Catalog へ書き込み、"
+                "自動検出と業務文脈、システムテーブルでの点検を使い、Claude Code の Skill から Glue の検索 API を呼ぶ。"
+                "段階 3（本番・製品機能）は条件つきで、Entity Resolution での名寄せ、東京で提供された後の AWS Context、"
+                "スチュワード補助のエージェント、顧客向けの用語・指標を検討する。", "\n  ".join(g))
+
+
+# ════════════════════════════════════════════════════════════
 # 差し込み
 # ════════════════════════════════════════════════════════════
 def inject(path: Path, did: str, svg: str) -> bool:
@@ -3387,6 +3642,8 @@ if __name__ == "__main__":
         "architecture/03-infrastructure": [("e-01", system_landscape())],
         "architecture/04-data": [("a-04", data_matrix()), ("a-05", golden_pattern()),
                                  ("a-06", master_decision())],
+        "architecture/05-data-future": [("a-07", data_future()), ("a-08", catalog_asset()),
+                                        ("a-09", future_stages())],
         "system-implementation-design": [
             ("o-01", positioning("system-implementation-design")),
             ("e-04", stack()),
