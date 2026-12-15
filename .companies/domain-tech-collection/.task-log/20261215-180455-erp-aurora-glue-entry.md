@@ -2,13 +2,13 @@
 task_id: "20261215-180455-erp-aurora-glue-entry"
 org: "domain-tech-collection"
 operator: "SAS-Sasao"
-status: in-progress
+status: completed
 mode: "direct"
 started: "2026-12-15T18:04:55"
-completed: ""
+completed: "2026-12-15T18:10:12"
 request: "Aurora・Glueへの導入/反映の入口や方法論についてインフラ構成アーキテクチャ側で詳細/具体にしてほしい（素案ベースでよいから）絵にしてほしい ／ 04-data の 3.3 エンティティ一覧（63 件）の表がハブとゴールデンの違いがよくわからない。どこで何を管理するのかもう少し直感的に分かるように整理してほしい"
-issue_number: null
-pr_number: null
+issue_number: 1072
+pr_number: 1071
 subagents: [general-purpose]
 l0_gate: pass
 l0_retries: 0
@@ -38,17 +38,6 @@ l2_retries: 0
 - 04 §3.3 に「ハブ = 置き場所、ゴールデン = ハブに入れるものの 1 種類」の説明、置き場所ごとの一覧表、図 A-15 を追加。4 つの表の列を「置き場所（正本）→ 区分 → 層」の順に並べ替え（63 行とも値は不変）
 - 前提の確認: PostgreSQL 5.9 Row Security Policies（表の所有者は RLS を素通り）と GitHub Docs OpenID Connect（Environments 使用時の sub の形式）を curl で取得して確認。RDS Data API のページは本文が取れず未確認
 
-## reward
-```yaml
-score: 0.2
-signals:
-    completed: false
-    artifacts_exist: false
-    excessive_edits: false
-    retry_detected: false
-evaluated_at: "2026-12-15T18:05:36"
-```
-
 ### [2026-12-15 18:09:44] general-purpose → secretary
 L2（opus・独立文脈）: composite 0.86 pass、critical なし。04 §3.3 の 63 行は並べ替えの前後で値が同じ、一覧表の件数は §3.4 と一致、章の繰り下げに伴う参照切れなし。指摘 8 件（段階 1 は公開サブネット・RDS なのに §8 が触れていない、③ が 05 の N7 に依存することの明記、クローラの資産に業務文脈を付けられるか未確認、Glue のカタログの数の出典、04 §9 の図の数、移行用ロールでの ② の upsert、V1〜V8 の参照先、A-15 の I12・P14）をすべて反映。**修正後の再採点はしていない**
 
@@ -63,3 +52,14 @@ L2（opus・独立文脈）: composite 0.86 pass、critical なし。04 §3.3 �
 - §8 の経路は動かしていない（03 §10 の 22〜30）
 - A-13〜A-15 の draw.io を draw.io アプリで開いた見た目は確認していない
 - 修正後の L2 再採点はしていない
+
+## reward
+```yaml
+score: 1.0
+signals:
+    completed: true
+    artifacts_exist: true
+    excessive_edits: false
+    retry_detected: false
+evaluated_at: "2026-12-15T18:10:13"
+```
