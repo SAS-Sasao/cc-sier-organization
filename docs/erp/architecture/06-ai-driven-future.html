@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06 AI 駆動開発の将来像 — 業務とデータの知識から、データモデルとアプリ構成を作る | ERP / GrowthNow</title>
+<style>
+/* ---- パレット（ダーク既定 / ライト上書き）---- */
+:root{
+  --bg:#0c1320; --bg2:#141d2c; --bg3:#1a2434; --bg4:#222f44;
+  --text:#e6edf7; --muted:#97a6bd; --border:#27344a; --border2:#38485f;
+  --accent:#5b8def; --accent2:#8b6cf6; --code:#ffcb6b;
+  --ok:#3cc08d; --warn:#f0a93b; --ng:#ef5f6b; --info:#4cc4e0;
+  --dot:rgba(255,255,255,.05);
+  --sheet:0 14px 40px rgba(0,0,0,.45);
+  --lift:0 2px 12px rgba(0,0,0,.26);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#eef2f7; --bg2:#ffffff; --bg3:#f4f7fb; --bg4:#e8eef7;
+    --text:#111a28; --muted:#55657d; --border:#dde4ee; --border2:#c3cedd;
+    --accent:#2f6fe4; --accent2:#6d4ae0; --code:#a8570b;
+    --ok:#1b9c6d; --warn:#c77c10; --ng:#d63d4c; --info:#1b8fae;
+    --dot:rgba(23,43,77,.07);
+    --sheet:0 10px 30px rgba(23,43,77,.10);
+    --lift:0 2px 10px rgba(23,43,77,.08);
+  }
+}
+*{box-sizing:border-box;}
+
+/* ---- キャンバス（draw.io 風のドットグリッド）---- */
+body{
+  margin:0; color:var(--text); line-height:1.9;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-feature-settings:"palt" 1;
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+
+/* ---- シート（キャンバスに置かれた紙）---- */
+.wrap{
+  max-width:1060px; margin:28px auto 64px; padding:40px 46px 56px;
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:16px; box-shadow:var(--sheet);
+}
+@media(max-width:720px){ .wrap{margin:0;border-radius:0;border-left:0;border-right:0;padding:26px 18px 40px;} }
+
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;}
+a:hover{border-bottom-color:currentColor;}
+
+.crumb{font-size:12.5px;color:var(--muted);margin-bottom:22px;letter-spacing:.02em;}
+.crumb a{color:var(--muted);}
+
+/* ---- 見出し ---- */
+h1{
+  font-size:28px;line-height:1.5;margin:0 0 10px;padding:0 0 16px;letter-spacing:.01em;
+  border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--accent),var(--accent2) 55%,transparent) 1;
+}
+h2{
+  font-size:19.5px;margin:52px 0 16px;padding:10px 14px;scroll-margin-top:16px;letter-spacing:.01em;
+  background:linear-gradient(90deg,var(--bg3),transparent 70%);
+  border-left:4px solid var(--accent); border-radius:0 8px 8px 0;
+}
+h3{font-size:16.5px;margin:32px 0 10px;padding-left:12px;border-left:3px solid var(--border2);}
+h4{font-size:14.5px;margin:22px 0 8px;color:var(--muted);letter-spacing:.03em;}
+p{margin:13px 0;}
+hr{border:0;border-top:1px dashed var(--border2);margin:38px 0;}
+strong{color:var(--text);font-weight:700;}
+
+/* ---- コード ---- */
+code{
+  background:var(--bg3);color:var(--code);padding:2px 7px;border:1px solid var(--border);
+  border-radius:5px;font-size:.85em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  word-break:break-all;
+}
+pre{
+  background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:16px 18px;overflow-x:auto;box-shadow:var(--lift);position:relative;
+}
+pre code{background:none;color:var(--text);padding:0;border:0;font-size:12.8px;line-height:1.75;}
+
+/* ---- 引用＝注記パネル ---- */
+blockquote{
+  margin:20px 0;padding:14px 18px;background:var(--bg3);
+  border:1px solid var(--border);border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0;color:var(--muted);box-shadow:var(--lift);
+}
+blockquote strong{color:var(--text);}
+blockquote p{margin:6px 0;}
+
+ul,ol{padding-left:26px;margin:13px 0;}
+li{margin:7px 0;}
+li::marker{color:var(--accent);}
+
+/* ---- テーブル ---- */
+.table-wrap{
+  margin:22px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:12px;box-shadow:var(--lift);
+}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.6px;min-width:520px;}
+thead th{
+  position:sticky;top:0;z-index:2;background:var(--bg4);
+  font-weight:700;white-space:nowrap;text-align:left;letter-spacing:.02em;
+  padding:11px 14px;border-bottom:2px solid var(--accent);color:var(--text);
+}
+tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:0;}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
+tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
+
+/* ---- バッジ（状態・優先度）---- */
+.badge{
+  display:inline-block;font-size:11.5px;font-weight:700;line-height:1.7;
+  padding:1px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;
+}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);}
+.b-ng{color:var(--ng);background:color-mix(in srgb,var(--ng) 14%,transparent);}
+.b-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);}
+.b-info{color:var(--info);background:color-mix(in srgb,var(--info) 14%,transparent);}
+.b-key{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);}
+.b-mute{color:var(--muted);background:transparent;}
+
+/* ---- 図 ---- */
+svg{height:auto;}
+.fig{
+  margin:28px 0;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.fig>svg{display:block;margin:0 auto;}
+.wrap > svg, p > svg{
+  display:block;margin:28px auto;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+}
+@media print{ .fig{overflow:visible;} .fig>svg{min-width:0 !important;} }
+figure{margin:28px 0;}
+figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ---- 図の拡大 ---- */
+.fig{position:relative;}
+.fig-zoom{
+  position:absolute;top:10px;right:12px;z-index:3;
+  background:var(--bg2);border:1px solid var(--border2);color:var(--muted);
+  border-radius:8px;padding:4px 10px;font-size:11.5px;font-weight:700;cursor:pointer;
+  opacity:.75;transition:opacity .14s,border-color .14s;font-family:inherit;
+}
+.fig-zoom:hover{opacity:1;border-color:var(--accent);color:var(--accent);}
+#figOverlay{
+  position:fixed;inset:0;z-index:9999;display:none;
+  background:color-mix(in srgb,var(--bg) 92%,#000);
+  overflow:auto;padding:56px 20px 20px;
+}
+#figOverlay.on{display:block;}
+#figOverlay svg{
+  display:block;margin:0 auto;height:auto;
+  width:var(--zw,160%);max-width:none !important;min-width:0 !important;
+}
+#figBar{
+  position:fixed;top:0;left:0;right:0;height:46px;z-index:10000;display:none;
+  align-items:center;gap:10px;padding:0 18px;
+  background:var(--bg2);border-bottom:1px solid var(--border);
+}
+#figBar.on{display:flex;}
+#figBar button{
+  background:var(--bg3);border:1px solid var(--border2);color:var(--text);
+  border-radius:8px;padding:5px 13px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+}
+#figBar button:hover{border-color:var(--accent);color:var(--accent);}
+#figBar .sp{flex:1;}
+#figBar .hint{font-size:11.5px;color:var(--muted);}
+#figPct{font-size:12px;font-weight:700;color:var(--accent);min-width:46px;text-align:center;}
+@media print{ .fig-zoom,#figOverlay,#figBar{display:none !important;} }
+
+/* ---- 折りたたみ（詳細補足）---- */
+details{
+  margin:18px 0;background:var(--bg3);border:1px solid var(--border2);
+  border-left:4px solid var(--accent2);border-radius:0 12px 12px 0;
+  box-shadow:var(--lift);overflow:hidden;
+}
+details>summary{
+  cursor:pointer;list-style:none;padding:13px 18px;font-size:13.5px;font-weight:700;
+  color:var(--text);display:flex;align-items:center;gap:10px;user-select:none;
+  transition:background .14s;
+}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{
+  content:"▶";font-size:10px;color:var(--accent2);transition:transform .16s;flex:0 0 auto;
+}
+details[open]>summary::before{transform:rotate(90deg);}
+details>summary:hover{background:color-mix(in srgb,var(--accent2) 8%,transparent);}
+details[open]>summary{border-bottom:1px solid var(--border);}
+details>*:not(summary){margin-left:18px;margin-right:18px;}
+details>*:first-of-type:not(summary){margin-top:14px;}
+details>*:last-child{margin-bottom:16px;}
+details .table-wrap{box-shadow:none;}
+
+/* ---- 目次 ---- */
+.toc{
+  background:var(--bg3);border:1px solid var(--border);border-left:4px solid var(--accent2);
+  border-radius:0 12px 12px 0;padding:18px 24px;margin:26px 0 40px;box-shadow:var(--lift);
+}
+.toc-title{font-size:11.5px;color:var(--muted);margin-bottom:10px;letter-spacing:.14em;text-transform:uppercase;}
+.toc ol{margin:0;padding-left:20px;font-size:13.6px;columns:2;column-gap:32px;}
+.toc li{margin:5px 0;break-inside:avoid;}
+@media(max-width:720px){ .toc ol{columns:1;} }
+
+/* ---- メタ情報チップ ---- */
+.metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;}
+.tag{
+  font-size:11.5px;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:6px;padding:4px 11px;color:var(--muted);letter-spacing:.02em;
+}
+
+/* ---- 一覧カード ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;margin-top:26px;}
+.card{
+  display:block;background:var(--bg3);border:1px solid var(--border2);
+  border-top:3px solid var(--accent);border-radius:12px;padding:20px 22px;
+  transition:transform .16s,box-shadow .16s,border-color .16s;box-shadow:var(--lift);
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
+.card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
+.card-meta{font-size:11.8px;color:var(--muted);}
+.updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
+
+/* ---- 印刷 ---- */
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;border:0;max-width:none;margin:0;padding:0;}
+  .toc,.crumb{display:none;}
+  h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">アーキテクチャ</a></div>
+  <h1>06 AI 駆動開発の将来像 — 業務とデータの知識から、データモデルとアプリ構成を作る</h1>
+  <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: 将来像 + インプリメント設計（素案。決まったものではありません）</span></div>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. 先に結論</a></li><li><a href="#h1">1. 何をしたいか</a></li><li><a href="#h2">2. ブループリント（全体図）</a></li><li><a href="#h3">3. Claude Code に渡す知識</a></li><li><a href="#h4">4. 生成の流れ</a></li><li><a href="#h5">5. インプリメント設計</a></li><li><a href="#h6">6. 段階（G1〜G3）</a></li><li><a href="#h7">7. 選択肢と、採らなかった案</a></li><li><a href="#h8">8. 注意点</a></li><li><a href="#h9">9. 未決と、この文書が出す論点</a></li><li><a href="#h10">10. 用語</a></li><li><a href="#h11">11. このドキュメントで確認していないこと</a></li><li><a href="#h12">関連</a></li></ol></nav>
+  <div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-15</td></tr>
+<tr><td>ドキュメント種別</td><td>将来像 + インプリメント設計（素案。<strong>決まったものではありません</strong>）</td></tr>
+<tr><td>対象</td><td>Claude Code に業務・メタデータ・データモデルの知識を渡し、案件に合ったデータモデルとアプリ構成を作らせる仕組み。GitHub での作業とソース管理を含むブループリント</td></tr>
+<tr><td>前提</td><td><a href="05-data-future.html">05 データ管理の将来像</a>（意味の正本を GitHub に置く）、<a href="04-data.html">04 データアーキテクチャ</a>（63 エンティティの仕分け）</td></tr>
+<tr><td>関連</td><td><a href="../system-implementation-design.html">システムインプリメント設計</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
+</tbody></table></div>
+<blockquote><strong>05 との違い</strong>: 05 は「用語・定義・判定理由を、誰がどこで管理するか」の話です。本書は、<strong>その同じ知識を AI 駆動開発の入力として使う</strong>話です。管理の仕組み（05）と使う仕組み（本書）は同じ GitHub のリポジトリに載ります。</blockquote>
+<hr>
+<h2 id="h0">0. 先に結論</h2>
+<ol>
+<li><strong>05 で整理した「意味の正本」は、そのまま Claude Code の入力になります。</strong> 業務用語・エンティティ台帳・判定ルール・決定と未決を Claude Code が読み、案件ごとにデータモデル案とアプリ構成案を作ります（§2）</li>
+<li><strong>知識は GitHub に置き、生成物は Pull Request の差分として出します。</strong> 決めるのは人です。承認された差分だけが main に入り、次の案件の入力になります（還流。§4）</li>
+<li><strong>品質は知識の形と機械検査で守ります。</strong> 04 の判定基準（2 つ以上のアプリが、業務の処理中に同じ値を使うか）などを検査 V1〜V8 にして、PR ごとに Actions で走らせます。LLM の判断だけには頼りません（§5.4）</li>
+<li><strong>最初の検証は GrowthNow 自身で行います。</strong> 知識から 04 の仕分けを作り直させ、手で書いた 04 と突き合わせます（再現テスト。§5.7）。差が出たところが、知識に書けていないことです</li>
+<li><strong>本書の段階は G1〜G3 と呼び、05 の段階 1〜3 と区別します</strong>（§6 に対応表）。<strong>G1・G2 は GitHub と Claude Code だけで始められます。</strong> AWS（Glue Data Catalog）を使うのは G3（= 05 の段階 2 以降）で、05 の段階 2 の前提であるクラウドの選定（Q-20）を待ちます</li>
+<li><strong>決めることは 5 つです</strong>（N10〜N14。§9）。前提として 05 の N7（定義の原本を GitHub に置くか）が要ります</li>
+</ol>
+<hr>
+<h2 id="h1">1. 何をしたいか</h2>
+<h3>1.1 いまの作り方と、目指す作り方</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>いま（2026-12-15）</th><th>目指す形</th></tr></thead><tbody>
+<tr><td>入力</td><td>人の頭の中と、既存の文書（00〜05）</td><td><strong>knowledge/ の構造化された知識</strong> + 案件の入力（Issue）</td></tr>
+<tr><td>データモデル</td><td>人と Claude Code が対話で書く（04 の 63 行）</td><td>Claude Code が台帳の差分として<strong>提案</strong>する</td></tr>
+<tr><td>判定の根拠</td><td>文書の本文に書く</td><td>台帳の項目（使うアプリ・処理中か）に書き、<strong>検査が読む</strong></td></tr>
+<tr><td>確かめ方</td><td>L2 の独立レビュー（04 は 1 回目 0.84 で不合格）</td><td>機械検査 V1〜V8 + L2 + 人の承認</td></tr>
+<tr><td>次の案件</td><td>文書を読み直す</td><td><strong>承認済みの知識をそのまま読む</strong></td></tr>
+</tbody></table></div>
+<p>04 の初版は、独立レビューで<strong>判定基準と仕分けの食い違い</strong>を指摘されました。2 つ以上のアプリが関わるのに理由なく個別にしたものが 7 件ありました（いまは <a href="04-data.html">04</a> §3.2 に理由の表があります）。全行を基準に当てる確認は、人が書くと漏れます。目指す形では、これを検査 V3 の (b)（個別なのに複数のアプリが処理中に使う行には理由を必須にする）にします。</p>
+<h3>1.2 AI に任せること・任せないこと</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>任せる（提案まで）</th><th>任せない（人が決める）</th></tr></thead><tbody>
+<tr><td>業務とエンティティの対応づけの候補</td><td>区分（ゴールデン／個別）の<strong>確定</strong>（データスチュワード）</td></tr>
+<tr><td>区分の判定案と、その根拠（使うアプリ・処理中か）</td><td>未決事項（Q-NN）の決定（台帳の「決める人」）</td></tr>
+<tr><td>ER 図・DDL の案</td><td>main へのマージ</td></tr>
+<tr><td>アプリ構成案（どのスキーマに置くか・イベント・API）</td><td>顧客の業務データ（値）を読ませるか — <strong>読ませない</strong>（§3.3）</td></tr>
+<tr><td>ADR の下書き（採った案・捨てた案）</td><td>知識の削除</td></tr>
+<tr><td>検査結果の要約、未検証事項の列挙</td><td></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h2">2. ブループリント（全体図）</h2>
+<!-- diagram:a-10 -->
+<div class="fig">
+<svg viewBox="0 0 1190 654" role="img" aria-label="AI 駆動開発のブループリント。上段は GitHub の作業とソース管理の流れ（Issue・Projects、ブランチ、Pull Request、レビュー・承認、main、Actions・リリース）。中段は左から、Claude Code に渡す知識（業務、データの型、エンティティ台帳、判定ルール、アーキ標準、決定と未決、案件の入力）、Claude Code の部品（Skill、Subagent、ルール、Hooks、外部の接続、Plugin）、提案（データモデル、アプリ構成、ADR、検証結果、作業の記録）。1 Issue で依頼し、2 知識を必要な分だけ読み、3 生成し、4 PR で出し、5 人が承認し、6 承認された差分が知識に戻る。下段は決める人の役割と、AWS の Aurora・Glue Data Catalog・分析基盤。" style="width:100%;height:auto;min-width:min(100%,975px);max-width:1190px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arA10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <marker id="arAA10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
+  <marker id="arWA10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <marker id="arNA10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
+  <filter id="shA10" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
+  <filter id="shlA10" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
+  <linearGradient id="gAA10" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
+  </defs>
+  <text x="20" y="24" font-size="12.5" font-weight="700" fill="var(--accent2)">知識は GitHub に置き、Claude Code が読み、提案は PR で出す。人が承認した差分だけが知識と製品に入る</text>
+  <rect x="20" y="36" width="1150" height="102" rx="12" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.6"/><text x="34" y="56" font-size="12" font-weight="700" fill="var(--text)">GitHub — 作業とソースの管理</text>
+  <rect x="40" y="58" width="160" height="66" rx="10" fill="var(--bg3)" stroke="var(--text)" stroke-width="1.5" filter="url(#shA10)"/><text x="120.0" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Issue・Projects</text><text x="120.0" y="98" text-anchor="middle" font-size="9.8" fill="var(--text)">案件・要求・論点・作業</text>
+  <path d="M200,91 L226,91" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arA10)"/>
+  <rect x="228" y="58" width="160" height="66" rx="10" fill="var(--bg3)" stroke="var(--text)" stroke-width="1.5" filter="url(#shA10)"/><text x="308.0" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">ブランチ</text><text x="308.0" y="98" text-anchor="middle" font-size="9.8" fill="var(--text)">1 件の作業 = 1 本</text>
+  <path d="M388,91 L414,91" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arA10)"/>
+  <rect x="416" y="58" width="160" height="66" rx="10" fill="var(--bg3)" stroke="var(--text)" stroke-width="1.5" filter="url(#shA10)"/><text x="496.0" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Pull Request</text><text x="496.0" y="98" text-anchor="middle" font-size="9.8" fill="var(--text)">差分・検証結果・理由</text>
+  <path d="M576,91 L602,91" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arA10)"/>
+  <rect x="604" y="58" width="160" height="66" rx="10" fill="var(--bg3)" stroke="var(--text)" stroke-width="1.5" filter="url(#shA10)"/><text x="684.0" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">レビュー・承認</text><text x="684.0" y="98" text-anchor="middle" font-size="9.8" fill="var(--text)">CODEOWNERS</text>
+  <path d="M764,91 L790,91" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arA10)"/>
+  <rect x="792" y="58" width="160" height="66" rx="10" fill="var(--bg3)" stroke="var(--text)" stroke-width="1.5" filter="url(#shA10)"/><text x="872.0" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">main</text><text x="872.0" y="98" text-anchor="middle" font-size="9.8" fill="var(--text)">知識と製品の正本</text>
+  <path d="M952,91 L978,91" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arA10)"/>
+  <rect x="980" y="58" width="160" height="66" rx="10" fill="var(--bg3)" stroke="var(--text)" stroke-width="1.5" filter="url(#shA10)"/><text x="1060.0" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Actions・リリース</text><text x="1060.0" y="98" text-anchor="middle" font-size="9.8" fill="var(--text)">検証・反映・公開</text>
+  <rect x="30" y="196" width="320" height="262" rx="12" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.6"/><text x="44" y="216" font-size="12" font-weight="700" fill="var(--accent)">知識（knowledge/）— 渡すもの</text>
+  <rect x="42" y="226" width="296" height="28" rx="6" fill="var(--bg3)" stroke="var(--border)"/><text x="52" y="244" font-size="10.5" font-weight="700" fill="var(--text)">業務</text><text x="154" y="244" font-size="9.8" fill="var(--muted)">業務フロー・業務用語</text>
+  <rect x="42" y="258" width="296" height="28" rx="6" fill="var(--bg3)" stroke="var(--border)"/><text x="52" y="276" font-size="10.5" font-weight="700" fill="var(--text)">データの型</text><text x="154" y="276" font-size="9.8" fill="var(--muted)">5 層 × 4 主題・共通の型</text>
+  <rect x="42" y="290" width="296" height="28" rx="6" fill="var(--bg3)" stroke="var(--border)"/><text x="52" y="308" font-size="10.5" font-weight="700" fill="var(--text)">エンティティ台帳</text><text x="154" y="308" font-size="9.8" fill="var(--muted)">04 の 63 行（区分・正本）</text>
+  <rect x="42" y="322" width="296" height="28" rx="6" fill="var(--bg3)" stroke="var(--border)"/><text x="52" y="340" font-size="10.5" font-weight="700" fill="var(--text)">判定ルール</text><text x="154" y="340" font-size="9.8" fill="var(--muted)">ゴールデンの条件・命名</text>
+  <rect x="42" y="354" width="296" height="28" rx="6" fill="var(--bg3)" stroke="var(--border)"/><text x="52" y="372" font-size="10.5" font-weight="700" fill="var(--text)">アーキ標準</text><text x="154" y="372" font-size="9.8" fill="var(--muted)">アプリ・スキーマ・イベント</text>
+  <rect x="42" y="386" width="296" height="28" rx="6" fill="var(--bg3)" stroke="var(--border)"/><text x="52" y="404" font-size="10.5" font-weight="700" fill="var(--text)">決定と未決</text><text x="154" y="404" font-size="9.8" fill="var(--muted)">D-NN・Q-NN・ADR</text>
+  <rect x="42" y="418" width="296" height="28" rx="6" fill="var(--bg3)" stroke="var(--border)"/><text x="52" y="436" font-size="10.5" font-weight="700" fill="var(--text)">案件の入力</text><text x="154" y="436" font-size="9.8" fill="var(--muted)">要求・規模・既存システム</text>
+  <rect x="430" y="196" width="320" height="262" rx="12" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6"/><text x="444" y="216" font-size="12" font-weight="700" fill="var(--accent2)">Claude Code — 組み立てて生成する</text>
+  <rect x="442" y="226" width="296" height="28" rx="6" fill="var(--bg3)" stroke="var(--border)"/><text x="452" y="244" font-size="10.5" font-weight="700" fill="var(--text)">Skill</text><text x="554" y="244" font-size="9.8" fill="var(--muted)">手順と、読む範囲を決める</text>
+  <rect x="442" y="263" width="296" height="28" rx="6" fill="var(--bg3)" stroke="var(--border)"/><text x="452" y="281" font-size="10.5" font-weight="700" fill="var(--text)">Subagent</text><text x="554" y="281" font-size="9.8" fill="var(--muted)">データ・アプリ・レビュー役</text>
+  <rect x="442" y="300" width="296" height="28" rx="6" fill="var(--bg3)" stroke="var(--border)"/><text x="452" y="318" font-size="10.5" font-weight="700" fill="var(--text)">ルール</text><text x="554" y="318" font-size="9.8" fill="var(--muted)">守らせる制約（CLAUDE.md）</text>
+  <rect x="442" y="337" width="296" height="28" rx="6" fill="var(--bg3)" stroke="var(--border)"/><text x="452" y="355" font-size="10.5" font-weight="700" fill="var(--text)">Hooks</text><text x="554" y="355" font-size="9.8" fill="var(--muted)">書き込み前後の機械検査</text>
+  <rect x="442" y="374" width="296" height="28" rx="6" fill="var(--bg3)" stroke="var(--border)"/><text x="452" y="392" font-size="10.5" font-weight="700" fill="var(--text)">外部の接続</text><text x="554" y="392" font-size="9.8" fill="var(--muted)">gh・Glue の検索 API（G3）</text>
+  <rect x="442" y="411" width="296" height="28" rx="6" fill="var(--bg3)" stroke="var(--border)"/><text x="452" y="429" font-size="10.5" font-weight="700" fill="var(--text)">Plugin</text><text x="554" y="429" font-size="9.8" fill="var(--muted)">他案件へ同じ型で配る</text>
+  <rect x="830" y="196" width="330" height="262" rx="12" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.6"/><text x="844" y="216" font-size="12" font-weight="700" fill="var(--text)">提案 — PR の差分として出す</text>
+  <rect x="842" y="226" width="306" height="28" rx="6" fill="var(--bg3)" stroke="var(--border)"/><text x="852" y="244" font-size="10.5" font-weight="700" fill="var(--text)">データモデル</text><text x="954" y="244" font-size="9.8" fill="var(--muted)">台帳の差分・ER・DDL 案</text>
+  <rect x="842" y="270" width="306" height="28" rx="6" fill="var(--bg3)" stroke="var(--border)"/><text x="852" y="288" font-size="10.5" font-weight="700" fill="var(--text)">アプリ構成</text><text x="954" y="288" font-size="9.8" fill="var(--muted)">アプリ・スキーマ・イベント・API</text>
+  <rect x="842" y="314" width="306" height="28" rx="6" fill="var(--bg3)" stroke="var(--border)"/><text x="852" y="332" font-size="10.5" font-weight="700" fill="var(--text)">ADR</text><text x="954" y="332" font-size="9.8" fill="var(--muted)">採った案・捨てた案と理由</text>
+  <rect x="842" y="358" width="306" height="28" rx="6" fill="var(--bg3)" stroke="var(--border)"/><text x="852" y="376" font-size="10.5" font-weight="700" fill="var(--text)">検証結果</text><text x="954" y="376" font-size="9.8" fill="var(--muted)">L0・L2・未検証事項</text>
+  <rect x="842" y="402" width="306" height="28" rx="6" fill="var(--bg3)" stroke="var(--border)"/><text x="852" y="420" font-size="10.5" font-weight="700" fill="var(--text)">作業の記録</text><text x="954" y="420" font-size="9.8" fill="var(--muted)">読んだ知識・問い・前提</text>
+  <path d="M120,124 L120,166 L470,166 L470,194" fill="none" stroke="var(--accent2)" stroke-width="1.8" marker-end="url(#arAA10)"/>
+  <circle cx="140" cy="158" r="9" fill="var(--accent2)"/><text x="140" y="161.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)">1</text><text x="152" y="161" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">依頼（Issue 番号）</text>
+  <path d="M350,327 L428,327" fill="none" stroke="var(--accent2)" stroke-width="1.8" marker-end="url(#arAA10)"/><circle cx="389" cy="314" r="9" fill="var(--accent2)"/><text x="389" y="317.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)">2</text><text x="389" y="346" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">必要な分だけ読む</text>
+  <path d="M750,327 L828,327" fill="none" stroke="var(--accent2)" stroke-width="1.8" marker-end="url(#arAA10)"/><circle cx="789" cy="314" r="9" fill="var(--accent2)"/><text x="789" y="317.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)">3</text><text x="789" y="346" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">生成</text>
+  <path d="M990,196 L990,178 L496,178 L496,126" fill="none" stroke="var(--accent2)" stroke-width="1.8" marker-end="url(#arAA10)"/>
+  <circle cx="760" cy="178" r="9" fill="var(--accent2)"/><text x="760" y="181.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)">4</text><text x="774" y="174" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">ブランチに置いて PR を出す</text>
+  <circle cx="610" cy="62" r="9" fill="var(--accent2)"/><text x="610" y="65.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)">5</text>
+  <path d="M900,126 L900,148 L1172,148 L1172,478 L190,478 L190,460" fill="none" stroke="var(--accent2)" stroke-width="1.8" marker-end="url(#arAA10)"/>
+  <circle cx="660" cy="478" r="9" fill="var(--accent2)"/><text x="660" y="481.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)">6</text><text x="676" y="494" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">承認された差分が知識になる（還流）</text>
+  <rect x="20" y="526" width="400" height="110" rx="12" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.6"/><text x="34" y="546" font-size="12" font-weight="700" fill="var(--warn)">人 — 決めるのは人</text>
+  <text x="34" y="566" text-anchor="start" font-size="10" font-weight="400" fill="var(--text)">PM: Issue を立て、作業の範囲を決める</text>
+  <text x="34" y="588" text-anchor="start" font-size="10" font-weight="400" fill="var(--text)">データスチュワード: データモデルを承認</text>
+  <text x="34" y="610" text-anchor="start" font-size="10" font-weight="400" fill="var(--text)">アーキ担当: アプリ構成と ADR を承認</text>
+  <rect x="440" y="526" width="730" height="110" rx="12" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.6"/><text x="454" y="546" font-size="12" font-weight="700" fill="var(--accent)">AWS — 値と意味の台帳（G3 = 05 の段階 2〜3）</text>
+  <rect x="460" y="558" width="220" height="62" rx="10" fill="color-mix(in srgb,var(--accent) 20%,var(--bg2))" stroke="var(--accent)" stroke-width="1.5" filter="url(#shA10)"/><text x="570.0" y="580" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Aurora</text><text x="570.0" y="598" text-anchor="middle" font-size="9.8" fill="var(--text)">hub・各アプリのスキーマ</text>
+  <rect x="700" y="558" width="220" height="62" rx="10" fill="color-mix(in srgb,var(--accent) 20%,var(--bg2))" stroke="var(--accent)" stroke-width="1.5" filter="url(#shA10)"/><text x="810.0" y="580" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Glue Data Catalog</text><text x="810.0" y="598" text-anchor="middle" font-size="9.8" fill="var(--text)">意味の台帳（一部プレビュー）</text>
+  <rect x="940" y="558" width="210" height="62" rx="10" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="1045.0" y="580" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">分析基盤</text><text x="1045.0" y="598" text-anchor="middle" font-size="9.8" fill="var(--text)">S3・Iceberg・Redshift（Q-32）</text>
+  <path d="M680,458 L680,472 M680,484 L680,512 L770,512 L770,556" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arA10)"/>
+  <text x="690" y="470" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">検索 API で引く（G3。東京は未確認）</text>
+  <path d="M1140,104 L1182,104 L1182,500 L600,500 L600,556" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arA10)"/>
+  <text x="1160" y="494" text-anchor="end" font-size="10" font-weight="400" fill="var(--muted)">Actions が反映（DDL・カタログ）</text>
+</svg>
+</div>
+<!-- /diagram:a-10 -->
+<p>番号は図の丸数字と対応します。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>何が起きるか</th><th>GitHub 上の形</th></tr></thead><tbody>
+<tr><td>1</td><td>PM が案件・要求を Issue に書く</td><td>Issue テンプレート（§5.5）。Projects の案件ボードに載る</td></tr>
+<tr><td>2</td><td>Claude Code が、案件に関係する知識だけを読む</td><td>Skill が読む範囲を決め、<strong>読んだファイルの一覧を記録する</strong></td></tr>
+<tr><td>3</td><td>データモデル案・アプリ構成案・ADR を作る</td><td><code>proposals/{案件}/</code> 配下のファイル</td></tr>
+<tr><td>4</td><td>ブランチに置き、PR を出す</td><td>PR 本文に「読んだ知識・前提・未検証事項」</td></tr>
+<tr><td>5</td><td>人がレビューし、承認する</td><td>CODEOWNERS で、データはスチュワード、構成はアーキ担当</td></tr>
+<tr><td>6</td><td>承認された差分が main に入り、知識になる</td><td><code>knowledge/</code> の更新。次の案件の 2 で読まれる</td></tr>
+</tbody></table></div>
+<p><strong>下段の AWS は G3 です</strong>（§6。05 の段階 2〜3 に当たる）。Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を想定しています（05 §0 の 3）。MCP でつなぐ AWS Context は東京に提供されていません。Glue Data Catalog の業務文脈の機能が東京で使えるかは未確認で、Aurora のテーブルの中身の取り込みはプレビューです（<a href="05-data-future.html">05</a> §6.1）。</p>
+<hr>
+<h2 id="h3">3. Claude Code に渡す知識</h2>
+<h3>3.1 知識の一覧</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>知識</th><th>中身</th><th>いまある場所</th><th>目標の形（案）</th><th>持ち主</th></tr></thead><tbody>
+<tr><td>K1</td><td>業務</td><td>業務プロセス・業務用語</td><td><a href="01-business.html">01 ビジネス</a>、<a href="../basics/00-curriculum.html">入門シリーズ</a>の用語集</td><td><code>knowledge/business/*.yaml</code></td><td>業務の担当</td></tr>
+<tr><td>K2</td><td>データの型</td><td>5 層 × 4 主題、ゴールデンの共通の型</td><td><a href="04-data.html">04</a> §1・§2.2</td><td><code>knowledge/model/metamodel.yaml</code></td><td>アーキ担当</td></tr>
+<tr><td>K3</td><td>エンティティ台帳</td><td>63 行（区分・決める人・正本・履歴・範囲）</td><td>04 §3.3</td><td><code>knowledge/model/entities/*.yaml</code>（1 件 1 ファイル）</td><td>データスチュワード</td></tr>
+<tr><td>K4</td><td>判定ルール</td><td>ゴールデンの条件、命名、テナント</td><td>04 §3.2・§1.3</td><td><code>knowledge/rules/*.yaml</code> + 検査（§5.4）</td><td>アーキ担当</td></tr>
+<tr><td>K5</td><td>アーキ標準</td><td>アプリ・スキーマ・イベント・API の決まり</td><td><a href="02-system.html">02 システム構成</a>、<a href="03-infrastructure.html">03 インフラ</a></td><td><code>knowledge/arch/</code></td><td>アーキ担当</td></tr>
+<tr><td>K6</td><td>決定と未決</td><td>D-NN・Q-NN・ADR</td><td><a href="../open-questions.html">未決事項台帳</a></td><td><code>knowledge/decisions/</code></td><td>PM</td></tr>
+<tr><td>K7</td><td>案件の入力</td><td>対象業務・規模・既存システム・期限</td><td>（無し）</td><td>Issue テンプレート</td><td>PM</td></tr>
+<tr><td>K8</td><td>実物の形</td><td>動いている DB のスキーマ</td><td>（まだ無い）</td><td>マイグレーションのファイル。G3 で Glue Data Catalog</td><td>開発</td></tr>
+</tbody></table></div>
+<p><strong>K1〜K6 は、いまは Markdown の文章です。</strong> Claude Code は文章も読めますが、検査（§5.4）が読めるのは項目に分かれた形だけです。そのため K3・K4 から YAML にします（G1）。</p>
+<h3>3.2 知識のつながり（メタモデル）</h3>
+<!-- diagram:a-11 -->
+<div class="fig">
+<svg viewBox="0 0 1110 560" role="img" aria-label="Claude Code に渡す知識のメタモデルを ER 風に描いた図。業務の知識（案件、要求、業務プロセス、業務用語）、データの知識（分類、利用、エンティティ、属性、ビジネスルール、関連）、アーキの知識（アプリ）、判断の知識（決定・未決、ADR）の 13 個。要求は案件を指し、要求と業務プロセス、業務用語と業務プロセスは多対多。案件とアプリは多対多（導入する）。エンティティは分類を指し、属性はエンティティと業務用語を指す。利用はアプリとエンティティを結び、ゴールデンマスタかどうかの判定に使う。関連はエンティティどうしを結び、ビジネスルールはエンティティを制約する。決定・未決はアプリとルールを決め、エンティティは未決に依存することがある。ADR は決定を記録する。" style="width:100%;height:auto;min-width:min(100%,910px);max-width:1110px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arA11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <marker id="arAA11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
+  <marker id="arWA11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <marker id="arNA11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
+  <filter id="shA11" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
+  <filter id="shlA11" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
+  <linearGradient id="gAA11" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
+  </defs>
+  <text x="20" y="24" font-size="12.5" font-weight="700" fill="var(--accent2)">Claude Code に渡す知識のつながり。「利用」がゴールデンマスタの判定を、「関連」と「ルール」がデータモデルの骨格を決める</text>
+  <path d="M250,98 L202,98" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arA11)"/><line x1="241.0" y1="98.0" x2="250.0" y2="93.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="241.0" y1="98.0" x2="250.0" y2="98.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="241.0" y1="98.0" x2="250.0" y2="103.0" stroke="var(--muted)" stroke-width="1.3"/>
+  <path d="M420,98 L470,98" fill="none" stroke="var(--muted)" stroke-width="1.4"/><line x1="429.0" y1="98.0" x2="420.0" y2="103.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="429.0" y1="98.0" x2="420.0" y2="98.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="429.0" y1="98.0" x2="420.0" y2="93.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="461.0" y1="98.0" x2="470.0" y2="93.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="461.0" y1="98.0" x2="470.0" y2="98.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="461.0" y1="98.0" x2="470.0" y2="103.0" stroke="var(--muted)" stroke-width="1.3"/><text x="445" y="90" text-anchor="middle" font-size="9.5" fill="var(--muted)">対象</text>
+  <path d="M690,98 L640,98" fill="none" stroke="var(--muted)" stroke-width="1.4"/><line x1="681.0" y1="98.0" x2="690.0" y2="93.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="681.0" y1="98.0" x2="690.0" y2="98.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="681.0" y1="98.0" x2="690.0" y2="103.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="649.0" y1="98.0" x2="640.0" y2="103.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="649.0" y1="98.0" x2="640.0" y2="98.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="649.0" y1="98.0" x2="640.0" y2="93.0" stroke="var(--muted)" stroke-width="1.3"/><text x="665" y="90" text-anchor="middle" font-size="9.5" fill="var(--muted)">使う</text>
+  <path d="M600,216 L600,186 L995,186 L995,148" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arA11)"/><line x1="600.0" y1="207.0" x2="605.0" y2="216.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="600.0" y1="207.0" x2="600.0" y2="216.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="600.0" y1="207.0" x2="595.0" y2="216.0" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="880" y="180" text-anchor="middle" font-size="9.5" fill="var(--muted)">分類される</text>
+  <path d="M775,216 L775,148" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arA11)"/><line x1="775.0" y1="207.0" x2="780.0" y2="216.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="775.0" y1="207.0" x2="775.0" y2="216.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="775.0" y1="207.0" x2="770.0" y2="216.0" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="800" y="208" text-anchor="middle" font-size="9.5" fill="var(--muted)">表す</text>
+  <path d="M690,264 L642,264" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arA11)"/><line x1="681.0" y1="264.0" x2="690.0" y2="259.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="681.0" y1="264.0" x2="690.0" y2="264.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="681.0" y1="264.0" x2="690.0" y2="269.0" stroke="var(--muted)" stroke-width="1.3"/>
+  <path d="M420,264 L468,264" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arA11)"/><line x1="429.0" y1="264.0" x2="420.0" y2="269.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="429.0" y1="264.0" x2="420.0" y2="264.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="429.0" y1="264.0" x2="420.0" y2="259.0" stroke="var(--muted)" stroke-width="1.3"/>
+  <path d="M250,264 L202,264" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arA11)"/><line x1="241.0" y1="264.0" x2="250.0" y2="259.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="241.0" y1="264.0" x2="250.0" y2="264.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="241.0" y1="264.0" x2="250.0" y2="269.0" stroke="var(--muted)" stroke-width="1.3"/>
+  <path d="M706,382 L706,346 L612,346 L612,314" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arA11)"/><line x1="706.0" y1="373.0" x2="711.0" y2="382.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="706.0" y1="373.0" x2="706.0" y2="382.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="706.0" y1="373.0" x2="701.0" y2="382.0" stroke="var(--muted)" stroke-width="1.3"/>
+  <path d="M726,382 L726,356 L628,356 L628,314" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arA11)"/><line x1="726.0" y1="373.0" x2="731.0" y2="382.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="726.0" y1="373.0" x2="726.0" y2="382.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="726.0" y1="373.0" x2="721.0" y2="382.0" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="668" y="340" text-anchor="middle" font-size="9.5" fill="var(--muted)">元・先</text>
+  <path d="M540,382 L540,312" fill="none" stroke="var(--muted)" stroke-width="1.4"/><line x1="540.0" y1="373.0" x2="545.0" y2="382.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="540.0" y1="373.0" x2="540.0" y2="382.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="540.0" y1="373.0" x2="535.0" y2="382.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="540.0" y1="321.0" x2="535.0" y2="312.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="540.0" y1="321.0" x2="540.0" y2="312.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="540.0" y1="321.0" x2="545.0" y2="312.0" stroke="var(--muted)" stroke-width="1.3"/><text x="576" y="350" text-anchor="middle" font-size="9.5" fill="var(--muted)">制約する</text>
+  <path d="M115,146 L115,216" fill="none" stroke="var(--muted)" stroke-width="1.4"/><line x1="115.0" y1="155.0" x2="110.0" y2="146.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="115.0" y1="155.0" x2="115.0" y2="146.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="115.0" y1="155.0" x2="120.0" y2="146.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="115.0" y1="207.0" x2="120.0" y2="216.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="115.0" y1="207.0" x2="115.0" y2="216.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="115.0" y1="207.0" x2="110.0" y2="216.0" stroke="var(--muted)" stroke-width="1.3"/><text x="150" y="186" text-anchor="middle" font-size="9.5" fill="var(--muted)">導入する</text>
+  <path d="M115,382 L115,312" fill="none" stroke="var(--muted)" stroke-width="1.4"/><line x1="115.0" y1="373.0" x2="120.0" y2="382.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="115.0" y1="373.0" x2="115.0" y2="382.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="115.0" y1="373.0" x2="110.0" y2="382.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="115.0" y1="321.0" x2="110.0" y2="312.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="115.0" y1="321.0" x2="115.0" y2="312.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="115.0" y1="321.0" x2="120.0" y2="312.0" stroke="var(--muted)" stroke-width="1.3"/><text x="146" y="350" text-anchor="middle" font-size="9.5" fill="var(--muted)">決める</text>
+  <path d="M115,478 L115,500 L555,500 L555,478" fill="none" stroke="var(--muted)" stroke-width="1.4"/><line x1="115.0" y1="487.0" x2="110.0" y2="478.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="115.0" y1="487.0" x2="115.0" y2="478.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="115.0" y1="487.0" x2="120.0" y2="478.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="555.0" y1="487.0" x2="550.0" y2="478.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="555.0" y1="487.0" x2="555.0" y2="478.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="555.0" y1="487.0" x2="560.0" y2="478.0" stroke="var(--muted)" stroke-width="1.3"/><text x="335" y="516" text-anchor="middle" font-size="9.5" fill="var(--muted)">決める</text>
+  <path d="M250,430 L202,430" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arA11)"/><line x1="241.0" y1="430.0" x2="250.0" y2="425.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="241.0" y1="430.0" x2="250.0" y2="430.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="241.0" y1="430.0" x2="250.0" y2="435.0" stroke="var(--muted)" stroke-width="1.3"/>
+  <path d="M185,382 L185,358 L490,358 L490,312" fill="none" stroke="var(--muted)" stroke-width="1.4"/><line x1="185.0" y1="373.0" x2="190.0" y2="382.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="185.0" y1="373.0" x2="185.0" y2="382.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="185.0" y1="373.0" x2="180.0" y2="382.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="490.0" y1="321.0" x2="485.0" y2="312.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="490.0" y1="321.0" x2="490.0" y2="312.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="490.0" y1="321.0" x2="495.0" y2="312.0" stroke="var(--muted)" stroke-width="1.3"/><text x="330" y="352" text-anchor="middle" font-size="9.5" fill="var(--muted)">依存する</text>
+  <rect x="30" y="50" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6"/><path d="M30,58 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="var(--bg3)"/><line x1="30" y1="76" x2="200" y2="76" stroke="var(--border2)"/><text x="40" y="68" font-size="11.5" font-weight="700" fill="var(--text)">案件</text><text x="192" y="68" text-anchor="end" font-size="9" fill="var(--muted)">業務</text><text x="40" y="94" font-size="9.8" fill="var(--text)">案件 ID・顧客（テナント）</text><text x="40" y="111" font-size="9.8" fill="var(--text)">規模・既存システム</text><text x="40" y="128" font-size="9.8" fill="var(--text)">対象の業務</text>
+  <rect x="250" y="50" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6"/><path d="M250,58 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="var(--bg3)"/><line x1="250" y1="76" x2="420" y2="76" stroke="var(--border2)"/><text x="260" y="68" font-size="11.5" font-weight="700" fill="var(--text)">要求</text><text x="412" y="68" text-anchor="end" font-size="9" fill="var(--muted)">業務</text><text x="260" y="94" font-size="9.8" fill="var(--text)">要求 ID・内容</text><text x="260" y="111" font-size="9.8" fill="var(--text)">優先度</text><text x="260" y="128" font-size="9.8" fill="var(--text)">案件 ID</text>
+  <rect x="470" y="50" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6"/><path d="M470,58 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="var(--bg3)"/><line x1="470" y1="76" x2="640" y2="76" stroke="var(--border2)"/><text x="480" y="68" font-size="11.5" font-weight="700" fill="var(--text)">業務プロセス</text><text x="632" y="68" text-anchor="end" font-size="9" fill="var(--muted)">業務</text><text x="480" y="94" font-size="9.8" fill="var(--text)">プロセス ID・名前</text><text x="480" y="111" font-size="9.8" fill="var(--text)">部門・頻度</text><text x="480" y="128" font-size="9.8" fill="var(--text)">入力と出力</text>
+  <rect x="690" y="50" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6"/><path d="M690,58 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="var(--bg3)"/><line x1="690" y1="76" x2="860" y2="76" stroke="var(--border2)"/><text x="700" y="68" font-size="11.5" font-weight="700" fill="var(--text)">業務用語</text><text x="852" y="68" text-anchor="end" font-size="9" fill="var(--muted)">業務</text><text x="700" y="94" font-size="9.8" fill="var(--text)">用語・定義</text><text x="700" y="111" font-size="9.8" fill="var(--text)">同義語・使う部門</text><text x="700" y="128" font-size="9.8" fill="var(--text)">出典</text>
+  <rect x="910" y="50" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.6"/><path d="M910,58 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="color-mix(in srgb,var(--accent) 20%,var(--bg2))"/><line x1="910" y1="76" x2="1080" y2="76" stroke="var(--accent)"/><text x="920" y="68" font-size="11.5" font-weight="700" fill="var(--text)">分類</text><text x="1072" y="68" text-anchor="end" font-size="9" fill="var(--muted)">データ</text><text x="920" y="94" font-size="9.8" fill="var(--text)">層（5）・主題（4）</text><text x="920" y="111" font-size="9.8" fill="var(--text)">区分（ゴールデン等）</text><text x="920" y="128" font-size="9.8" fill="var(--text)">04 §1・§3.1</text>
+  <rect x="30" y="216" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6"/><path d="M30,224 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="color-mix(in srgb,var(--accent2) 18%,var(--bg2))"/><line x1="30" y1="242" x2="200" y2="242" stroke="var(--accent2)"/><text x="40" y="234" font-size="11.5" font-weight="700" fill="var(--text)">アプリ</text><text x="192" y="234" text-anchor="end" font-size="9" fill="var(--muted)">アーキ</text><text x="40" y="260" font-size="9.8" fill="var(--text)">アプリ ID・スキーマ</text><text x="40" y="277" font-size="9.8" fill="var(--text)">持ち主の部門</text><text x="40" y="294" font-size="9.8" fill="var(--text)">販売・生産・HCM…</text>
+  <rect x="250" y="216" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.6"/><path d="M250,224 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="color-mix(in srgb,var(--accent) 20%,var(--bg2))"/><line x1="250" y1="242" x2="420" y2="242" stroke="var(--accent)"/><text x="260" y="234" font-size="11.5" font-weight="700" fill="var(--text)">利用</text><text x="412" y="234" text-anchor="end" font-size="9" fill="var(--muted)">データ</text><text x="260" y="260" font-size="9.8" fill="var(--text)">アプリ × エンティティ</text><text x="260" y="277" font-size="9.8" fill="var(--text)">読む・書く・正本</text><text x="260" y="294" font-size="9.8" fill="var(--text)">処理中か・同じ値か</text>
+  <rect x="470" y="216" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.6"/><path d="M470,224 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="color-mix(in srgb,var(--accent) 20%,var(--bg2))"/><line x1="470" y1="242" x2="640" y2="242" stroke="var(--accent)"/><text x="480" y="234" font-size="11.5" font-weight="700" fill="var(--text)">エンティティ</text><text x="632" y="234" text-anchor="end" font-size="9" fill="var(--muted)">データ</text><text x="480" y="260" font-size="9.8" fill="var(--text)">エンティティ ID・名前</text><text x="480" y="277" font-size="9.8" fill="var(--text)">分類・決める人</text><text x="480" y="294" font-size="9.8" fill="var(--text)">正本・履歴・範囲</text>
+  <rect x="690" y="216" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.6"/><path d="M690,224 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="color-mix(in srgb,var(--accent) 20%,var(--bg2))"/><line x1="690" y1="242" x2="860" y2="242" stroke="var(--accent)"/><text x="700" y="234" font-size="11.5" font-weight="700" fill="var(--text)">属性</text><text x="852" y="234" text-anchor="end" font-size="9" fill="var(--muted)">データ</text><text x="700" y="260" font-size="9.8" fill="var(--text)">属性名・型・必須</text><text x="700" y="277" font-size="9.8" fill="var(--text)">用語</text><text x="700" y="294" font-size="9.8" fill="var(--text)">個人情報か</text>
+  <rect x="30" y="382" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.6"/><path d="M30,390 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="color-mix(in srgb,var(--warn) 18%,var(--bg2))"/><line x1="30" y1="408" x2="200" y2="408" stroke="var(--warn)"/><text x="40" y="400" font-size="11.5" font-weight="700" fill="var(--text)">決定・未決</text><text x="192" y="400" text-anchor="end" font-size="9" fill="var(--muted)">判断</text><text x="40" y="426" font-size="9.8" fill="var(--text)">D-NN・Q-NN・N-NN</text><text x="40" y="443" font-size="9.8" fill="var(--text)">決める人・期限</text><text x="40" y="460" font-size="9.8" fill="var(--text)">状態</text>
+  <rect x="250" y="382" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.6"/><path d="M250,390 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="color-mix(in srgb,var(--warn) 18%,var(--bg2))"/><line x1="250" y1="408" x2="420" y2="408" stroke="var(--warn)"/><text x="260" y="400" font-size="11.5" font-weight="700" fill="var(--text)">ADR</text><text x="412" y="400" text-anchor="end" font-size="9" fill="var(--muted)">判断</text><text x="260" y="426" font-size="9.8" fill="var(--text)">採った案</text><text x="260" y="443" font-size="9.8" fill="var(--text)">捨てた案と理由</text><text x="260" y="460" font-size="9.8" fill="var(--text)">決定 ID</text>
+  <rect x="470" y="382" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.6"/><path d="M470,390 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="color-mix(in srgb,var(--accent) 20%,var(--bg2))"/><line x1="470" y1="408" x2="640" y2="408" stroke="var(--accent)"/><text x="480" y="400" font-size="11.5" font-weight="700" fill="var(--text)">ビジネスルール</text><text x="632" y="400" text-anchor="end" font-size="9" fill="var(--muted)">データ</text><text x="480" y="426" font-size="9.8" fill="var(--text)">ルール ID・条件・値</text><text x="480" y="443" font-size="9.8" fill="var(--text)">有効期間</text><text x="480" y="460" font-size="9.8" fill="var(--text)">対象のエンティティ</text>
+  <rect x="690" y="382" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.6"/><path d="M690,390 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="color-mix(in srgb,var(--accent) 20%,var(--bg2))"/><line x1="690" y1="408" x2="860" y2="408" stroke="var(--accent)"/><text x="700" y="400" font-size="11.5" font-weight="700" fill="var(--text)">関連</text><text x="852" y="400" text-anchor="end" font-size="9" fill="var(--muted)">データ</text><text x="700" y="426" font-size="9.8" fill="var(--text)">元・先のエンティティ</text><text x="700" y="443" font-size="9.8" fill="var(--text)">多重度</text><text x="700" y="460" font-size="9.8" fill="var(--text)">有効期間の有無</text>
+  <rect x="900" y="216" width="190" height="262" rx="10" fill="none" stroke="var(--border2)" stroke-dasharray="5 4"/>
+  <text x="912" y="240" font-size="10.5" font-weight="700" fill="var(--text)">どの知識が何を決めるか</text>
+  <text x="912" y="258" font-size="9.8" font-weight="400" fill="var(--muted)"></text>
+  <text x="912" y="276" font-size="9.8" font-weight="400" fill="var(--text)">利用 → ゴールデンか個別か</text>
+  <text x="912" y="294" font-size="9.8" font-weight="400" fill="var(--muted)">（処理中に同じ値を使うか）</text>
+  <text x="912" y="312" font-size="9.8" font-weight="400" fill="var(--muted)"></text>
+  <text x="912" y="330" font-size="9.8" font-weight="400" fill="var(--text)">関連 → 外部キーと多重度</text>
+  <text x="912" y="348" font-size="9.8" font-weight="400" fill="var(--muted)"></text>
+  <text x="912" y="366" font-size="9.8" font-weight="400" fill="var(--text)">ルール → アプリに残す処理</text>
+  <text x="912" y="384" font-size="9.8" font-weight="400" fill="var(--muted)"></text>
+  <text x="912" y="402" font-size="9.8" font-weight="400" fill="var(--text)">決定・未決 → 仮置きの印</text>
+  <text x="912" y="420" font-size="9.8" font-weight="400" fill="var(--muted)"></text>
+  <text x="912" y="438" font-size="9.8" font-weight="400" fill="var(--text)">業務用語 → テーブル・列の名前</text>
+  <rect x="20" y="524" width="18" height="13" rx="3" fill="var(--bg3)" stroke="var(--border2)"/><text x="44" y="534" font-size="10.5" fill="var(--text)">業務</text>
+  <rect x="110" y="524" width="18" height="13" rx="3" fill="color-mix(in srgb,var(--accent) 20%,var(--bg2))" stroke="var(--accent)"/><text x="134" y="534" font-size="10.5" fill="var(--text)">データ</text>
+  <rect x="200" y="524" width="18" height="13" rx="3" fill="color-mix(in srgb,var(--accent2) 18%,var(--bg2))" stroke="var(--accent2)"/><text x="224" y="534" font-size="10.5" fill="var(--text)">アーキ</text>
+  <rect x="290" y="524" width="18" height="13" rx="3" fill="color-mix(in srgb,var(--warn) 18%,var(--bg2))" stroke="var(--warn)"/><text x="314" y="534" font-size="10.5" fill="var(--text)">判断</text>
+  <line x1="380" y1="530" x2="420" y2="530" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arA11)"/><line x1="389.0" y1="530.0" x2="380.0" y2="535.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="389.0" y1="530.0" x2="380.0" y2="530.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="389.0" y1="530.0" x2="380.0" y2="525.0" stroke="var(--muted)" stroke-width="1.3"/><text x="428" y="534" font-size="10.5" fill="var(--text)">多対 1（矢印の先が 1）</text>
+  <path d="M580,530 L620,530" fill="none" stroke="var(--muted)" stroke-width="1.4"/><line x1="589.0" y1="530.0" x2="580.0" y2="535.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="589.0" y1="530.0" x2="580.0" y2="530.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="589.0" y1="530.0" x2="580.0" y2="525.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="611.0" y1="530.0" x2="620.0" y2="525.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="611.0" y1="530.0" x2="620.0" y2="530.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="611.0" y1="530.0" x2="620.0" y2="535.0" stroke="var(--muted)" stroke-width="1.3"/><text x="628" y="534" font-size="10.5" fill="var(--text)">多対多</text>
+  <text x="690" y="534" font-size="10" fill="var(--muted)">項目は例。形式は §5.2（N10 で決める）</text>
+</svg>
+</div>
+<!-- /diagram:a-11 -->
+<div class="table-wrap"><table>
+<thead><tr><th>知識</th><th>生成で何を決めるか</th></tr></thead><tbody>
+<tr><td><strong>利用</strong>（アプリ × エンティティ。読む・書く・正本・処理中か・同じ値か）</td><td>ゴールデンマスタか個別アプリか（04 §3.2 の判定基準）</td></tr>
+<tr><td><strong>関連</strong>（元・先・多重度・有効期間）</td><td>外部キーと、関係テーブルの形</td></tr>
+<tr><td><strong>ビジネスルール</strong></td><td>アプリに残す処理と、表の形（04 §6.3 で汎用の表にしないと推奨）</td></tr>
+<tr><td><strong>決定・未決</strong></td><td>仮置きにする箇所。未決に依存する列や表に印を付ける</td></tr>
+<tr><td><strong>業務用語</strong></td><td>テーブル名・列名。用語集に無い名前は使わない（V7）</td></tr>
+<tr><td><strong>分類</strong>（層・主題・区分）</td><td>履歴の型、置くスキーマ（履歴は 04 §5.3、スキーマは 04 §5.1）</td></tr>
+</tbody></table></div>
+<p><strong>「利用」が一番効きます。</strong> 04 の判定は「2 つ以上のアプリが、業務の処理中に<strong>同じ値を</strong>使うか」が中心で、そのうえで「書くか」「同じものだと識別する必要があるか」も問うていました（04 §3.2）。この項目が知識に無いと、生成は名前の印象で区分を決めることになります。</p>
+<h3>3.3 渡さないもの</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>渡さない</th><th>理由</th></tr></thead><tbody>
+<tr><td>顧客の業務データの値（取引・個人情報）</td><td>生成に要るのは形（メタデータ）だけ。マルチテナントの製品で、顧客のデータを他の顧客の設計に使わないため（04 §1.3）</td></tr>
+<tr><td>秘密情報（接続文字列・鍵）</td><td><a href="../system-implementation-design.html">システムインプリメント設計</a> X-06</td></tr>
+<tr><td>決まっていないことを、決まったものとして書いた文書</td><td>生成が確定扱いで広げる。未決は K6 で印を付けて渡す</td></tr>
+</tbody></table></div>
+<p>例が要るときは、作ったサンプルデータを使います（想定。<strong>作り方は決めていません</strong>）。</p>
+<hr>
+<h2 id="h4">4. 生成の流れ</h2>
+<!-- diagram:a-12 -->
+<div class="fig">
+<svg viewBox="0 0 1190 452" role="img" aria-label="AI でデータモデルとアプリ構成を作る 9 手順を、人・GitHub・Claude Code・Actions の 4 レーンに置いた図。1 人が Issue を起票、2 Claude Code が読む知識を選ぶ、3 データモデル案、4 アプリ構成案、5 PR を作る、6 Actions が検証（L0 と L2）、7 人がレビュー・承認、8 main へマージ、9 Actions が反映（G3）。6 の不合格や 7 の差し戻しは 3 に戻る。8 でマージした知識は次の案件の 2 で読まれる。" style="width:100%;height:auto;min-width:min(100%,975px);max-width:1190px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arA12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <marker id="arAA12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
+  <marker id="arWA12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <marker id="arNA12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
+  <filter id="shA12" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
+  <filter id="shlA12" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
+  <linearGradient id="gAA12" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
+  </defs>
+  <text x="20" y="24" font-size="12.5" font-weight="700" fill="var(--accent2)">1 件の案件を、Issue から main まで 9 手順で通す。AI が書くのは 2〜5、決めるのは 7 の人</text>
+  <rect x="14" y="44" width="1164" height="72" rx="8" fill="var(--bg2)" stroke="var(--border)"/><rect x="14" y="44" width="104" height="72" rx="8" fill="var(--bg3)" stroke="var(--border)"/><text x="66" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--warn)">人</text>
+  <text x="66" y="96" text-anchor="middle" font-size="9.2" fill="var(--muted)">PM・スチュワード</text>
+  <rect x="14" y="124" width="1164" height="72" rx="8" fill="var(--bg2)" stroke="var(--border)"/><rect x="14" y="124" width="104" height="72" rx="8" fill="var(--bg3)" stroke="var(--border)"/><text x="66" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">GitHub</text>
+  <rect x="14" y="204" width="1164" height="72" rx="8" fill="var(--bg2)" stroke="var(--border)"/><rect x="14" y="204" width="104" height="72" rx="8" fill="var(--bg3)" stroke="var(--border)"/><text x="66" y="244" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent2)">Claude Code</text>
+  <rect x="14" y="284" width="1164" height="72" rx="8" fill="var(--bg2)" stroke="var(--border)"/><rect x="14" y="284" width="104" height="72" rx="8" fill="var(--bg3)" stroke="var(--border)"/><text x="66" y="318" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">Actions</text>
+  <text x="66" y="336" text-anchor="middle" font-size="9.2" fill="var(--muted)">検証・反映</text>
+  <rect x="130" y="52" width="104" height="56" rx="8" fill="var(--bg)" stroke="var(--warn)" stroke-width="1.6" filter="url(#shA12)"/><text x="182" y="71" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">Issue を起票</text><text x="182" y="86" text-anchor="middle" font-size="8.8" fill="var(--muted)">案件・要求</text><text x="182" y="99" text-anchor="middle" font-size="8.8" fill="var(--muted)"></text>
+  <circle cx="134" cy="54" r="9" fill="var(--warn)"/><text x="134" y="57.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)">1</text>
+  <rect x="246" y="212" width="104" height="56" rx="8" fill="var(--bg)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shA12)"/><text x="298" y="231" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">知識を選ぶ</text><text x="298" y="246" text-anchor="middle" font-size="8.8" fill="var(--muted)">Skill が読む範囲</text><text x="298" y="259" text-anchor="middle" font-size="8.8" fill="var(--muted)">を決める</text>
+  <circle cx="250" cy="214" r="9" fill="var(--accent2)"/><text x="250" y="217.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)">2</text>
+  <rect x="362" y="212" width="104" height="56" rx="8" fill="var(--bg)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shA12)"/><text x="414" y="231" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">データモデル案</text><text x="414" y="246" text-anchor="middle" font-size="8.8" fill="var(--muted)">data-architect</text><text x="414" y="259" text-anchor="middle" font-size="8.8" fill="var(--muted)">台帳差分・ER・DDL</text>
+  <circle cx="366" cy="214" r="9" fill="var(--accent2)"/><text x="366" y="217.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)">3</text>
+  <rect x="478" y="212" width="104" height="56" rx="8" fill="var(--bg)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shA12)"/><text x="530" y="231" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">アプリ構成案</text><text x="530" y="246" text-anchor="middle" font-size="8.8" fill="var(--muted)">system-architect</text><text x="530" y="259" text-anchor="middle" font-size="8.8" fill="var(--muted)">スキーマ・イベント</text>
+  <circle cx="482" cy="214" r="9" fill="var(--accent2)"/><text x="482" y="217.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)">4</text>
+  <rect x="594" y="132" width="104" height="56" rx="8" fill="var(--bg)" stroke="var(--text)" stroke-width="1.6" filter="url(#shA12)"/><text x="646" y="151" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">PR を作る</text><text x="646" y="166" text-anchor="middle" font-size="8.8" fill="var(--muted)">差分・検証結果</text><text x="646" y="179" text-anchor="middle" font-size="8.8" fill="var(--muted)">・理由を添える</text>
+  <circle cx="598" cy="134" r="9" fill="var(--text)"/><text x="598" y="137.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)">5</text>
+  <rect x="710" y="292" width="104" height="56" rx="8" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.6" filter="url(#shA12)"/><text x="762" y="311" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">検証</text><text x="762" y="326" text-anchor="middle" font-size="8.8" fill="var(--muted)">L0（V1〜V8）</text><text x="762" y="339" text-anchor="middle" font-size="8.8" fill="var(--muted)">L2 独立レビュー</text>
+  <circle cx="714" cy="294" r="9" fill="var(--accent)"/><text x="714" y="297.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)">6</text>
+  <rect x="826" y="52" width="104" height="56" rx="8" fill="var(--bg)" stroke="var(--warn)" stroke-width="1.6" filter="url(#shA12)"/><text x="878" y="71" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">レビュー・承認</text><text x="878" y="86" text-anchor="middle" font-size="8.8" fill="var(--muted)">CODEOWNERS</text><text x="878" y="99" text-anchor="middle" font-size="8.8" fill="var(--muted)">の担当が判断</text>
+  <circle cx="830" cy="54" r="9" fill="var(--warn)"/><text x="830" y="57.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)">7</text>
+  <rect x="942" y="132" width="104" height="56" rx="8" fill="var(--bg)" stroke="var(--text)" stroke-width="1.6" filter="url(#shA12)"/><text x="994" y="151" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">main へマージ</text><text x="994" y="166" text-anchor="middle" font-size="8.8" fill="var(--muted)">knowledge/ と</text><text x="994" y="179" text-anchor="middle" font-size="8.8" fill="var(--muted)">製品のコード</text>
+  <circle cx="946" cy="134" r="9" fill="var(--text)"/><text x="946" y="137.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)">8</text>
+  <rect x="1058" y="292" width="104" height="56" rx="8" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.6" filter="url(#shA12)"/><text x="1110" y="311" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">反映</text><text x="1110" y="326" text-anchor="middle" font-size="8.8" fill="var(--muted)">DDL・カタログ</text><text x="1110" y="339" text-anchor="middle" font-size="8.8" fill="var(--muted)">（G3）</text>
+  <circle cx="1062" cy="294" r="9" fill="var(--accent)"/><text x="1062" y="297.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)">9</text>
+  <path d="M234,80 L240,80 L240,240 L244,240" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arA12)"/>
+  <path d="M350,240 L360,240" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arA12)"/>
+  <path d="M466,240 L476,240" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arA12)"/>
+  <path d="M582,240 L588,240 L588,160 L592,160" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arA12)"/>
+  <path d="M698,160 L704,160 L704,320 L708,320" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arA12)"/>
+  <path d="M814,320 L820,320 L820,80 L824,80" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arA12)"/>
+  <path d="M930,80 L936,80 L936,160 L940,160" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arA12)"/>
+  <path d="M1046,160 L1052,160 L1052,320 L1056,320" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arA12)"/>
+  <path d="M762,348 L762,368 L402,368 L402,270" fill="none" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arWA12)"/>
+  <text x="576.0" y="384" text-anchor="middle" font-size="9.8" fill="var(--warn)">不合格・差し戻しは 3 に戻る（自動の直しは 1 回まで）</text>
+  <path d="M982,188 L982,198 L1062,198 L1062,424 L298,424 L298,270" fill="none" stroke="var(--accent2)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arAA12)"/>
+  <text x="316" y="418" font-size="9.8" fill="var(--accent2)">還流: 次の案件の 2 は、承認済みの知識から読む</text>
+</svg>
+</div>
+<!-- /diagram:a-12 -->
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>誰が</th><th>何をする</th><th>出るもの</th></tr></thead><tbody>
+<tr><td>1</td><td>PM</td><td>Issue を起票する（対象業務・規模・既存システム・期限）</td><td>Issue（ラベル <code>ai:model-gen</code>）</td></tr>
+<tr><td>2</td><td>Claude Code（Skill）</td><td>案件の業務から K1 → K3 → K4・K6 を辿り、関係する知識だけ読む</td><td>読んだファイルの一覧</td></tr>
+<tr><td>3</td><td>Claude Code（data-architect）</td><td>台帳の差分（追加・変更・区分の判定と根拠）、ER、DDL 案</td><td><code>proposals/{案件}/entities-diff.yaml</code> ほか</td></tr>
+<tr><td>4</td><td>Claude Code（system-architect）</td><td>どのアプリ・スキーマに置くか、イベント、API</td><td><code>arch.md</code>・<code>adr.md</code></td></tr>
+<tr><td>5</td><td>Claude Code</td><td>手元で検査を走らせ、ブランチに置いて PR を出す</td><td>PR（読んだ知識・前提・未検証事項つき）</td></tr>
+<tr><td>6</td><td>Actions</td><td>検査 V1〜V8 と L2 の独立レビュー</td><td>PR のチェック結果とコメント</td></tr>
+<tr><td>7</td><td>人</td><td>レビューして承認、または差し戻す</td><td>承認（CODEOWNERS）</td></tr>
+<tr><td>8</td><td>GitHub</td><td>main へマージする</td><td>knowledge/ の更新</td></tr>
+<tr><td>9</td><td>Actions（G3）</td><td>DDL の適用、カタログへの同期</td><td><span class="badge b-mute">—</span></td></tr>
+</tbody></table></div>
+<p><strong>3 と 4 を分けて、それぞれ別の PR にする案を推します</strong>（§7.2）。データモデルが決まらないうちにアプリ構成を作ると、差し戻しのたびに両方を作り直すことになるためです。</p>
+<hr>
+<h2 id="h5">5. インプリメント設計</h2>
+<h3>5.1 リポジトリの構成（案）</h3>
+<pre><code>knowledge-repo/            ← 製品リポジトリの中か、知識専用か（N11）
+├── knowledge/
+│   ├── business/          … 業務プロセス・業務用語（K1）
+│   ├── model/
+│   │   ├── metamodel.yaml … 層・主題・区分の定義（K2）
+│   │   └── entities/      … 1 エンティティ 1 ファイル（K3）
+│   ├── rules/             … 判定ルール・命名・テナント（K4）
+│   ├── arch/              … アプリ・スキーマ・イベントの標準（K5）
+│   └── decisions/         … D-NN・Q-NN・ADR（K6）
+├── schemas/               … 上の YAML の JSON Schema（V1）
+├── proposals/{案件}/       … 生成物。PR で入る
+├── tools/validate/        … 検査 V1〜V8
+├── .claude/
+│   ├── skills/            … model-gen・arch-gen・knowledge-import
+│   ├── agents/            … data-architect・system-architect
+│   └── rules/
+├── .github/
+│   ├── CODEOWNERS
+│   ├── ISSUE_TEMPLATE/    … case-intake
+│   └── workflows/         … validate・review・publish・sync
+└── CLAUDE.md</code></pre>
+<p><strong>エンティティを 1 件 1 ファイルにする理由</strong>: 63 行の表 1 つだと、2 つの案件が同時に別の行を直しても同じファイルの衝突になります。1 件 1 ファイルなら、PR の差分がそのままレビューの単位になります。</p>
+<h3>5.2 エンティティ台帳の項目（案）</h3>
+<p>04 §3.3 の列を、そのまま項目にします。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>例（I3 品目）</th><th>04 での列</th></tr></thead><tbody>
+<tr><td><code>id</code> / <code>name</code></td><td><code>I3</code> / 品目</td><td># / エンティティ</td></tr>
+<tr><td><code>layer</code> / <code>theme</code> / <code>kind</code></td><td>リソース / 品目 / ゴールデン</td><td>層 / （見出し） / 区分</td></tr>
+<tr><td><code>owner_business</code></td><td>マスタ管理が採番</td><td>決める（業務）</td></tr>
+<tr><td><code>source_of_truth</code></td><td>ハブ</td><td>正本</td></tr>
+<tr><td><code>uses[]</code></td><td><code>{app: 販売, use: 読む, in_process: true, same_value: true}</code> を 2 件以上</td><td>使うアプリ</td></tr>
+<tr><td><code>history</code> / <code>scope</code></td><td>有効期間 / テナント</td><td>履歴 / 範囲</td></tr>
+<tr><td><code>terms[]</code></td><td>品目、商品</td><td>（新規。業務用語への参照）</td></tr>
+<tr><td><code>depends_on[]</code></td><td>Q-40</td><td>（本文の Q-NN）</td></tr>
+<tr><td><code>identity_needed</code></td><td>true（同じ品目だと識別する必要がある）</td><td>（新規。04 §3.2 の問い）</td></tr>
+<tr><td><code>exception_reason</code></td><td>空（V3 の (a)・(b) に当たる行だけ必須）</td><td>（新規。(a) を満たさない理由、または複数のアプリが処理中に使うのに個別にした理由。04 §3.2 の 7 件の「値が別」「照会だけ」など）</td></tr>
+</tbody></table></div>
+<p><strong><code>in_process</code>・<code>same_value</code>・<code>identity_needed</code> が 04 に無かった列です。</strong> 04 では本文で判断していました。04 で個別にした理由「値が別」（I7・I10・I12・P6 など）は <code>same_value: false</code> で表します。<strong><code>same_value: false</code> の行も、V3 の (b) に当たれば理由の記入が要ります</strong>（04 の初版の見落としを拾うため、あえて人に一言書かせる）。<strong>この 3 項目で 04 §3.2 の判定をすべて表せるかは確かめていません</strong>（§11）。</p>
+<h3>5.3 Skill と Subagent（案）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>部品</th><th>役割</th><th>手元の資産</th></tr></thead><tbody>
+<tr><td>Skill <code>knowledge-import</code></td><td>04 の Markdown の表を YAML 台帳に変換する（G1 で 1 度）</td><td>無し</td></tr>
+<tr><td>Skill <code>model-gen</code></td><td>手順 1〜5 を通す。読む範囲を決め、data-architect に渡し、検査して PR を出す</td><td>本リポジトリの <code>/company-erp</code> が近い形（L0〜L2・PR）</td></tr>
+<tr><td>Skill <code>arch-gen</code></td><td>データモデルの承認後に、アプリ構成と ADR を作る</td><td>無し</td></tr>
+<tr><td>Subagent <code>data-architect</code></td><td>台帳の差分・ER・DDL 案</td><td>本リポジトリにある（<code>.claude/agents/</code>）</td></tr>
+<tr><td>Subagent <code>system-architect</code></td><td>アプリ構成・イベント・API</td><td>本リポジトリにある</td></tr>
+<tr><td>L2 レビュー</td><td>独立した文脈で採点する</td><td><code>/company-erp</code> の L2 と同じ形</td></tr>
+</tbody></table></div>
+<p><a href="../system-implementation-design.html">システムインプリメント設計</a> §2 では、L-05 基本設計・L-07 設計レビュー・L-17 図の生成・X-03 ルール体系・X-11 共通データ構造の標準に当たります。§3.2 の実測では、L-05 と L-07 は<strong>本リポジトリに無し</strong>（decision-cockpit にあり）でした。</p>
+<h3>5.4 機械検査 V1〜V8（案）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>検査</th><th>何を見るか</th><th>元になる決まり</th></tr></thead><tbody>
+<tr><td>V1</td><td>形式</td><td>YAML が JSON Schema に合うか</td><td>§5.2</td></tr>
+<tr><td>V2</td><td>分類</td><td>全エンティティに層・主題・区分があるか</td><td>04 §1</td></tr>
+<tr><td>V3</td><td><strong>区分と根拠の両向き</strong></td><td>(a) 区分がゴールデンなら、<code>in_process</code> かつ <code>same_value</code> のアプリが 2 つ以上あるか。(b) 区分が個別なのに <code>in_process</code> のアプリが 2 つ以上あるか。(a) を満たさない行と (b) に当たる行は <code>exception_reason</code> が必須</td><td>04 §3.2</td></tr>
+<tr><td>V4</td><td>参照の向き</td><td>個別アプリのテーブルが、他のアプリのテーブルを直接参照していないか（ハブの ID 台帳を指す）</td><td>04 §5.1</td></tr>
+<tr><td>V5</td><td>テナント</td><td>テナント範囲の表にテナントの列と行レベルセキュリティがあるか</td><td>04 §1.3、Q-03</td></tr>
+<tr><td>V6</td><td>履歴</td><td>台帳の履歴の型と DDL の列（有効期間など）が合っているか</td><td>04 §5.3、Q-05</td></tr>
+<tr><td>V7</td><td>用語</td><td>表・列の名前が業務用語集にあるか（無ければ同じ PR に用語の追加があるか）</td><td>K1</td></tr>
+<tr><td>V8</td><td>未決と決定</td><td>未決（Q-NN）に依存する箇所に印があるか。決定済み（D-NN）と矛盾しないか</td><td>K6</td></tr>
+</tbody></table></div>
+<p><strong>V1〜V3 は G1 で作れます</strong>（YAML と台帳だけで判定できるため）。V4〜V6 は DDL が要るので G2、V7・V8 は用語集と決定の YAML ができてからです。</p>
+<h3>5.5 GitHub の設定（案）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>設定</th><th>中身</th><th>本リポジトリでの実績</th></tr></thead><tbody>
+<tr><td>Issue テンプレート <code>case-intake</code></td><td>対象業務・規模・既存システム・期限・依存する未決</td><td>無し（テンプレートは未使用）</td></tr>
+<tr><td>Projects</td><td>案件ボード。手順の状態（生成中・検査中・承認待ち）</td><td><strong>あり</strong>（TODO の同期で Projects v2 を使用）</td></tr>
+<tr><td>ブランチの命名</td><td><code>{案件}/model/{日付}</code>、<code>{案件}/arch/{日付}</code></td><td>あり（<code>{組織}/{種別}/{日付}-{概要}</code>）</td></tr>
+<tr><td><strong>CODEOWNERS</strong></td><td><code>knowledge/model/</code> → データスチュワード、<code>knowledge/arch/</code> → アーキ担当、<code>knowledge/decisions/</code> → PM</td><td><strong>無し</strong>（本リポジトリに CODEOWNERS は無い。2026-12-15 確認）</td></tr>
+<tr><td><strong>ルールセット（main の保護）</strong></td><td>PR 必須、検査 V1〜V8 の合格が必須、CODEOWNERS の承認が必須</td><td><strong>無し</strong>（ルールセット 0 件。2026-12-15 に API で確認）</td></tr>
+<tr><td>Actions <code>validate</code></td><td>V1〜V8 を PR ごとに</td><td><strong>無し</strong>（L0 に当たる検査はスクリプトで手元実行。Actions では動かしていない）</td></tr>
+<tr><td>Actions <code>review</code></td><td>Claude による PR レビュー（L2）</td><td><strong>あり</strong>（<code>claude-code-review.yml</code>）</td></tr>
+<tr><td>Actions <code>publish</code></td><td>台帳と ER を Pages に公開</td><td>一部（日次ダイジェスト <code>daily-digest-automation.yml</code> と TodoInsights <code>daily-insights-sync.yml</code> は Actions で HTML を作り main に commit して Pages で配信。ERP の HTML（<code>docs/erp/</code>）は手元で生成して commit しており、Actions では作っていない）</td></tr>
+<tr><td>Actions <code>sync</code>（G3）</td><td>Glue Data Catalog へ同期</td><td>無し</td></tr>
+<tr><td>タグ（知識の版）</td><td>生成時にどの版の知識を読んだかを PR に記録し、再現できるようにする</td><td>無し</td></tr>
+</tbody></table></div>
+<p><strong>CODEOWNERS とルールセットは、本リポジトリで使ったことがありません。</strong> 本リポジトリはオーナー 1 人の運用で、承認者を分ける必要がなかったためです。人が承認する仕組みの中心なので、G1 で最初に試す対象です。</p>
+<h3>5.6 人の役割</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>人</th><th>承認するもの</th><th>見るところ</th></tr></thead><tbody>
+<tr><td>PM</td><td>案件の範囲（Issue）、未決の決定</td><td>Issue・<code>knowledge/decisions/</code></td></tr>
+<tr><td>データスチュワード</td><td>台帳の差分（区分・正本・履歴）</td><td><code>knowledge/model/</code>・<code>proposals/*/entities-diff.yaml</code></td></tr>
+<tr><td>アーキ担当</td><td>アプリ構成・ADR・判定ルールの変更</td><td><code>knowledge/arch/</code>・<code>knowledge/rules/</code></td></tr>
+<tr><td>業務の担当</td><td>業務用語・業務プロセス</td><td><code>knowledge/business/</code></td></tr>
+</tbody></table></div>
+<p><strong>誰がスチュワードになるかは決まっていません。</strong> 台帳にも 05 の候補にも無い論点なので、§9.2 に N14 として足しました。</p>
+<h3>5.7 再現テスト（GrowthNow 自身で確かめる）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>中身</th></tr></thead><tbody>
+<tr><td>入力</td><td>K2（04 §1・§2.2）、K4（04 §3.2 の判定基準）、K5（02 のアプリ一覧）、K1 の用語。<strong>04 §3.3 の仕分け結果は渡さない</strong></td></tr>
+<tr><td>させること</td><td>63 エンティティの区分・正本・履歴を判定させる</td></tr>
+<tr><td>比べるもの</td><td>手で書いた 04 §3.3。<strong>ただし 04 §3.3 自体が To-Be の想定</strong>（購買・在庫が対象か Q-31、会計が中にあるか Q-39 が未決）で、正解ではなく比較の基準</td></tr>
+<tr><td>見るところ</td><td>区分の一致の割合。食い違った行ごとに、知識が足りないのか、04 が間違っているのか</td></tr>
+<tr><td>合格の基準</td><td><strong>決めていません</strong>（N13）</td></tr>
+</tbody></table></div>
+<p>食い違いの中身が、<strong>知識に書けていないこと</strong>の一覧になります。04 を書いたときに本文で判断した「処理中か」などが、ここで表に出ると想定しています。</p>
+<hr>
+<h2 id="h6">6. 段階（G1〜G3）</h2>
+<p>05 の段階 1〜3 と区別するため、本書の段階は G（生成の段階）を付けて呼びます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>本書</th><th>05 の段階との対応</th></tr></thead><tbody>
+<tr><td>G1</td><td>05 の段階 1 と同じ作業（台帳の YAML 化・CODEOWNERS・Actions の検査）</td></tr>
+<tr><td>G2</td><td>05 の段階 1 の範囲の中（AWS を使わない）</td></tr>
+<tr><td>G3</td><td>05 の段階 2〜3（Glue Data Catalog。AWS Context は東京に無く、使うかは 05 の N9 次第）</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead><tr><th>段階</th><th>時期（案）</th><th>やること</th><th>前提</th></tr></thead><tbody>
+<tr><td><strong>G1</strong></td><td>要件定義中（〜1 月）</td><td>04 の表を YAML 台帳にする（<code>knowledge-import</code>）。V1〜V3 を Actions で動かす。CODEOWNERS とルールセットを仮の承認者で試す（正式な承認者は N14）</td><td><strong>N7</strong>（定義の原本を GitHub に置くか）、N10、N11</td></tr>
+<tr><td><strong>G2</strong></td><td>要件定義の後半〜概要設計</td><td><code>model-gen</code> を作り、再現テスト（§5.7）。L2 を Actions で。V4〜V8</td><td>G1、N13、N14</td></tr>
+<tr><td><strong>G3</strong></td><td>概要設計以降</td><td>他の案件・顧客の導入へ（Plugin で配る）。DDL の適用、Glue Data Catalog への同期（05 の段階 2〜3）</td><td>Q-20（クラウドの選定。05 の段階 2 の前提）、Glue の業務文脈・検索が東京で使えること（未確認）、N12</td></tr>
+</tbody></table></div>
+<p><strong>G1 は 05 の段階 1 と同じ作業です。</strong> 台帳の YAML は、管理（05）にも生成（本書）にも使います。</p>
+<hr>
+<h2 id="h7">7. 選択肢と、採らなかった案</h2>
+<p><strong>判断の列は案です。</strong></p>
+<h3>7.1 知識をどう渡すか</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>案</th><th>中身</th><th>判断（案）</th></tr></thead><tbody>
+<tr><td><strong>A ファイル + Skill で選ぶ</strong></td><td>Skill が案件から辿って、読むファイルを決める</td><td><strong>推す</strong>。読んだものを PR に記録でき、レビューと再現ができる</td></tr>
+<tr><td>B ベクトル検索（RAG）</td><td>知識を細切れにして、似た文を検索する</td><td>採らない。台帳の行や判定ルールは、似た文でなく<strong>決まった項目</strong>で引くほうが確実。何を読んだかも追いにくい</td></tr>
+<tr><td>C Glue Data Catalog の検索</td><td>カタログの業務文脈を検索する</td><td>G3。東京で使えるかは未確認（05 §9）</td></tr>
+</tbody></table></div>
+<h3>7.2 1 度に作るか、分けるか</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>案</th><th>判断（案）</th></tr></thead><tbody>
+<tr><td>A データモデルとアプリ構成を 1 度に作る</td><td>採らない。差し戻しのたびに両方を作り直す</td></tr>
+<tr><td><strong>B データモデル → 承認 → アプリ構成</strong></td><td><strong>推す</strong>。人の判断を間に挟む</td></tr>
+</tbody></table></div>
+<h3>7.3 何を正本にするか</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>案</th><th>判断（案）</th></tr></thead><tbody>
+<tr><td><strong>A YAML 台帳を正本にし、DDL は台帳から作る</strong></td><td><strong>推す</strong>。判定の根拠（利用・例外の理由）は DDL に書けない</td></tr>
+<tr><td>B DDL を正本にし、台帳を後から作る</td><td>採らない。区分や決める人が DDL から読み取れない</td></tr>
+</tbody></table></div>
+<h3>7.4 知識をどのリポジトリに置くか（N11）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>案</th><th>良い点</th><th>弱い点</th></tr></thead><tbody>
+<tr><td>A 製品リポジトリの <code>knowledge/</code></td><td>コードと知識が同じ PR で変わる</td><td>業務の担当が触るには、製品のコードが多すぎる</td></tr>
+<tr><td>B 知識専用のリポジトリ</td><td>業務の担当・スチュワードが触りやすい。他案件でも使い回せる</td><td>製品のコードとの整合を、リポジトリをまたいで確かめる必要がある</td></tr>
+</tbody></table></div>
+<p><strong>こちらからは推しません。</strong> 業務の担当がどれだけ GitHub を触るか（05 §5.1 の弱点）で変わるため、オーナーに決めていただきます。</p>
+<hr>
+<h2 id="h8">8. 注意点</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>注意</th><th>対策（案）</th></tr></thead><tbody>
+<tr><td>生成物の誤りは、もっともらしい形で出る</td><td>機械検査と人の承認。PR 本文に未検証事項を必ず書かせる</td></tr>
+<tr><td>モデルや知識の版で、同じ入力から違う出力が出る</td><td>読んだ知識の版（タグ）とモデル名を PR に記録する</td></tr>
+<tr><td>未決を決定として広げる</td><td>V8。未決に依存する箇所に印</td></tr>
+<tr><td>知識が古くなる</td><td>知識を変える経路を、マージだけにする（§4 の 8）</td></tr>
+<tr><td>顧客 A の用語や決まりが、顧客 B の生成に混ざる</td><td>製品の標準と顧客の追加を分けて置く（N12）</td></tr>
+<tr><td>AI の実行費用</td><td><strong>試算していません</strong></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h9">9. 未決と、この文書が出す論点</h2>
+<h3>9.1 依存する未決</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>中身</th><th>本書で効くところ</th></tr></thead><tbody>
+<tr><td>Q-20</td><td>クラウドの選定</td><td>G3（05 の段階 2 の前提）</td></tr>
+<tr><td>Q-31</td><td>購買・在庫が対象か</td><td>再現テストの比較の基準（04 §3.3 の「使うアプリ」）</td></tr>
+<tr><td>Q-39</td><td>会計が GrowthNow の中にあるか</td><td>同上</td></tr>
+<tr><td>Q-32</td><td>分析基盤</td><td>A-10 の分析基盤の箱</td></tr>
+<tr><td>N9（05）</td><td>メタデータや照会を東京の外で扱ってよいか</td><td>G3 で AWS Context を使うか</td></tr>
+<tr><td>Q-03</td><td>テナント分離の方式</td><td>V5</td></tr>
+<tr><td>Q-05</td><td>履歴の持ち方</td><td>V6</td></tr>
+<tr><td>Q-06</td><td>BI ツール不要の水準</td><td>N12（顧客ごとの知識）</td></tr>
+<tr><td>Q-40</td><td>MDM にどこまで上げるか</td><td>K3 の区分そのもの</td></tr>
+<tr><td>N7（05）</td><td>定義の原本を GitHub に置くか</td><td>本書の全体の前提</td></tr>
+</tbody></table></div>
+<h3>9.2 起票していない候補</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>問い</th><th>決まらないと何が止まるか</th><th>決める人（案）</th><th>期限（案）</th></tr></thead><tbody>
+<tr><td>N10</td><td>知識の形式（YAML + JSON Schema）を標準にするか</td><td>G1 の台帳と検査 V1 が作れない</td><td>アーキ</td><td>1/9</td></tr>
+<tr><td>N11</td><td>知識を製品リポジトリに置くか、専用のリポジトリにするか（§7.4）</td><td>リポジトリの構成と CODEOWNERS が決まらない</td><td>オーナー</td><td>1/9</td></tr>
+<tr><td>N12</td><td>顧客ごとの知識（顧客が足した用語・区分）をどう分けて置くか</td><td>G3（他の案件・顧客への展開）が始められない</td><td>企画 + アーキ</td><td>1/16</td></tr>
+<tr><td>N13</td><td>再現テストの合格の基準をどうするか</td><td>G2 の終わりが判定できない</td><td>オーナー</td><td>1/16</td></tr>
+<tr><td>N14</td><td>データスチュワード（台帳の差分を承認する人）を誰にするか</td><td>CODEOWNERS が書けず、承認の流れ（§4 の 7）が回らない</td><td>オーナー + 業務</td><td>1/9</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h10">10. 用語</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>用語</th><th>意味</th></tr></thead><tbody>
+<tr><td>ブループリント</td><td>本書では、人・GitHub・Claude Code・AWS の役割と流れをまとめた全体の型</td></tr>
+<tr><td>知識（knowledge/）</td><td>Claude Code に渡す、業務・データ・アーキ・判断の構造化された情報。本書の §3</td></tr>
+<tr><td>メタモデル</td><td>知識どうしのつながり（何が何を指すか）の型。A-11</td></tr>
+<tr><td>提案</td><td>Claude Code が作り、PR で出す差分。承認されるまでは正本ではない</td></tr>
+<tr><td>還流</td><td>承認された差分が知識に戻り、次の案件の入力になること</td></tr>
+<tr><td>再現テスト</td><td>仕分け結果を伏せて知識から作り直させ、手で書いたものと比べる確かめ方</td></tr>
+<tr><td>CODEOWNERS</td><td>GitHub で、パスごとにレビューする人を決めるファイル</td></tr>
+<tr><td>ルールセット</td><td>GitHub で、main への変更の条件（PR 必須・検査必須など）を決める設定</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h11">11. このドキュメントで確認していないこと</h2>
+<ol>
+<li><strong>本書の仕組みは、どれも作っていません。</strong> Skill・検査・Actions・リポジトリの構成はすべて案です</li>
+<li><strong>Claude Code に知識を渡して、04 と同じ水準の仕分けができるかは確かめていません。</strong> それを確かめるのが再現テスト（§5.7）です</li>
+<li>CODEOWNERS とルールセットを本リポジトリで使ったことがありません（§5.5）。承認の流れが実際に回るかは未確認です</li>
+<li>GitHub の機能（CODEOWNERS・ルールセット・Projects・Issue テンプレート）の最新の仕様を、公式の文書で確かめていません</li>
+<li>Claude Code の機能（Skill・Subagent・Hooks・MCP・Plugin）は本リポジトリで使っているものですが、他の案件・顧客へ配るときの Plugin の運用は試していません</li>
+<li>ベクトル検索（§7.1 の B）を採らない判断は、比べて試した結果ではありません</li>
+<li>1 件 1 ファイルの台帳で、エンティティが何百件になったときに読みやすいかは確かめていません</li>
+<li>検査 V4〜V6 は DDL を読む必要があり、どう作るか（DDL の解析か、台帳からの生成か）は決めていません</li>
+<li>サンプルデータの作り方（§3.3）は決めていません</li>
+<li>AI の実行費用は試算していません</li>
+<li>業務の担当が YAML を直接直せるかは確かめていません（05 §5.1 と同じ弱点）</li>
+<li>図 A-10〜A-12 と、04 の A-04 の描き直しはこちらの整理で、決まったものではありません</li>
+<li><strong><code>in_process</code>・<code>same_value</code>・<code>identity_needed</code> の 3 項目で、04 §3.2 の判定（同じ値を使うか・書くか・識別が要るか）をすべて表せるかは確かめていません</strong></li>
+<li>本書の段階（G1〜G3）と 05 の段階（1〜3）の対応は §6 の表に書きましたが、05 の側には書いていません</li>
+</ol>
+<hr>
+<h2 id="h12">関連</h2>
+<ul>
+<li><a href="05-data-future.html">05 データ管理の将来像</a> — 意味の正本を誰がどこで管理するか</li>
+<li><a href="04-data.html">04 データアーキテクチャ</a> — 台帳の中身（63 エンティティ）と判定基準</li>
+<li><a href="02-system.html">02 システム構成</a> — アプリとスキーマ</li>
+<li><a href="../system-implementation-design.html">システムインプリメント設計</a> — AI 駆動開発の標準化（L-05・L-07・X-03・X-11）</li>
+<li><a href="../open-questions.html">未決事項台帳</a></li>
+</ul>
+  <p class="updated">生成: 2026-12-15 17:10</p>
+</div>
+
+<div id="figBar">
+  <button type="button" data-z="-">− 縮小</button>
+  <button type="button" data-z="+">＋ 拡大</button>
+  <button type="button" data-z="1">等倍</button>
+  <span id="figPct">100%</span>
+  <span class="sp"></span>
+  <span class="hint">Esc または背景クリックで閉じる</span>
+  <button type="button" id="figClose">閉じる</button>
+</div>
+<div id="figOverlay"></div>
+<script>
+(function(){
+  var ov = document.getElementById('figOverlay'),
+      bar = document.getElementById('figBar'), z = 100,
+      pct = document.getElementById('figPct');
+  function apply(){ ov.style.setProperty('--zw', z + '%'); if(pct) pct.textContent = z + '%'; }
+  function open(svg){
+    ov.innerHTML = ''; z = 100; apply();
+    var c = svg.cloneNode(true);
+    c.removeAttribute('style');
+    ov.appendChild(c);
+    ov.classList.add('on'); bar.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    ov.classList.remove('on'); bar.classList.remove('on');
+    ov.innerHTML = ''; document.body.style.overflow = '';
+  }
+  // 各図に拡大ボタンを付ける
+  document.querySelectorAll('.fig').forEach(function(f){
+    var svg = f.querySelector('svg'); if(!svg) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'fig-zoom'; b.textContent = '⤢ 拡大';
+    b.addEventListener('click', function(e){ e.stopPropagation(); open(svg); });
+    f.appendChild(b);
+    svg.style.cursor = 'zoom-in';
+    svg.addEventListener('click', function(){ open(svg); });
+  });
+  bar.addEventListener('click', function(e){
+    var t = e.target.closest('button'); if(!t) return;
+    if(t.id === 'figClose'){ close(); return; }
+    var d = t.getAttribute('data-z');
+    if(d === '+') z = Math.min(z + 15, 400);
+    else if(d === '-') z = Math.max(z - 15, 40);
+    else z = 100;
+    apply();
+  });
+  ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') close();
+    if(!ov.classList.contains('on')) return;
+    if(e.key === '+' || e.key === '='){ z = Math.min(z + 15, 400); apply(); }
+    if(e.key === '-'){ z = Math.max(z - 15, 40); apply(); }
+  });
+})();
+</script>
+
+</body>
+</html>

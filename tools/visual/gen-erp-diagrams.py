@@ -3138,87 +3138,178 @@ def _data_pill(x, y, w, h, kind, label):
             f'<text x="{x + 7}" y="{y + h/2 + 3.6}" font-size="10" font-weight="{fw}" fill="{fg}">{label}</text>')
 
 
-# ── A-04 汎化したデータモデル（5 層 × 4 主題） ──
+# ── ER 風の図の共通部品（A-04 / A-11） ──
+def _erbox(x, y, w, h, kind, title, sub="", dashed=False):
+    fill, stroke, sw, dash, fg, fw = DATA_KIND[kind]
+    if dashed:
+        dash = ' stroke-dasharray="5 3"'
+    s = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{fill}" stroke="{stroke}" '
+         f'stroke-width="{sw}"{dash}/>'
+         f'<text x="{x + w/2}" y="{y + (16 if sub else h/2 + 4)}" text-anchor="middle" font-size="10.2" '
+         f'font-weight="700" fill="{T if kind != "i" else M}">{title}</text>')
+    if sub:
+        s += (f'<text x="{x + w/2}" y="{y + 30}" text-anchor="middle" font-size="8.6" '
+              f'fill="{M}">{sub}</text>')
+    return s
+
+
+def _crow(p, q, col):
+    """多（N）の側に鳥の足を描く。p が端点、q が次の点。"""
+    dx, dy = q[0] - p[0], q[1] - p[1]
+    ln = (dx * dx + dy * dy) ** 0.5 or 1
+    ux, uy = dx / ln, dy / ln
+    nx, ny = -uy, ux
+    bx, by = p[0] + ux * 9, p[1] + uy * 9
+    pts = [(p[0] + nx * 5, p[1] + ny * 5), p, (p[0] - nx * 5, p[1] - ny * 5)]
+    return "".join(f'<line x1="{bx:.1f}" y1="{by:.1f}" x2="{a:.1f}" y2="{b:.1f}" stroke="{col}" '
+                   f'stroke-width="1.3"/>' for a, b in pts)
+
+
+def _eredge(U, pts, crow=True, dashed=False, col=None):
+    col = col or M
+    d = "M" + " L".join(f"{a},{b}" for a, b in pts)
+    dash = ' stroke-dasharray="5 4"' if dashed else ""
+    s = (f'<path d="{d}" fill="none" stroke="{col}" stroke-width="1.4"{dash} '
+         f'marker-end="url(#ar{U})"/>')
+    if crow:
+        s += _crow(pts[0], pts[1], col)
+    return s
+
+
+# ── A-04 汎化したデータモデル（ER 風。5 層 × 4 主題） ──
 def data_matrix() -> str:
     U = "A4"
-    COLS = ["自社組織", "取引先", "品目", "横断"]
-    LAYERS = ["リファレンス", "リソース", "関係", "ビジネスルール", "トランザクション・残高"]
-    CELLS = {
-        (0, 0): [("c", "O1 役職・等級"), ("c", "O2 組織の種別"), ("i", "O3 雇用区分")],
-        (0, 1): [("g", "O4 会社"), ("g", "O5 事業所・拠点"), ("g", "O6 組織"), ("g", "O7 従業員"),
-                 ("g", "O8 倉庫"), ("g", "O9 店舗"), ("g", "O10 原価センタ"), ("i", "O11 設備・作業区")],
-        (0, 2): [("g", "O12 組織の階層"), ("g", "O13 所属"), ("g", "O14 組織×原価C")],
-        (0, 3): [("i", "O15 承認経路 ※"), ("i", "O16 勤務体系"), ("i", "O17 給与・評価規程")],
-        (0, 4): [("i", "O18 勤怠・給与・評価")],
-        (1, 0): [("c", "P1 取引先区分"), ("c", "P2 締め・支払区分")],
-        (1, 1): [("g", "P3 取引先"), ("g", "P4 取引先の拠点"), ("g", "P5 銀行口座"), ("i", "P6 担当者")],
-        (1, 2): [("g", "P7 役割"), ("g", "P8 取引先どうし"), ("g", "P9 取引口座"), ("i", "P10 担当営業")],
-        (1, 3): [("g", "P11 取引条件"), ("i", "P12 与信限度"), ("i", "P13 得意先別価格"),
-                 ("i", "P14 仕入・外注単価")],
-        (1, 4): [("i", "P15 受注・出荷・請求"), ("i", "P16 発注・受入")],
-        (2, 0): [("c", "I1 品目区分"), ("c", "I2 品目分類")],
-        (2, 1): [("g", "I3 品目"), ("t", "I4 ロット・シリアル")],
-        (2, 2): [("g", "I5 品目×拠点"), ("g", "I6 代替品・後継品"), ("i", "I7 取引先の品番")],
-        (2, 3): [("g", "I8 単位換算"), ("g", "I9 在庫管理ルール"), ("i", "I10 販売価格"),
-                 ("i", "I11 部品表・工順"), ("i", "I12 生産・補充条件")],
-        (2, 4): [("t", "I13 在庫の移動・残高"), ("t", "I14 引当 ※"), ("i", "I15 製造指図・実績"),
-                 ("i", "I16 POS の売上")],
-        (3, 0): [("c", "X1 通貨"), ("c", "X2 国・地域"), ("c", "X3 単位"), ("c", "X4 税区分・税率"),
-                 ("c", "X5 カレンダー"), ("c", "X6 勘定科目")],
-        (3, 1): [],
-        (3, 2): [("g", "X7 コード対応表")],
-        (3, 3): [("c", "X9 採番の規則"), ("c", "X10 税の端数処理"), ("i", "X11 仕訳の決め方")],
-        (3, 4): [("t", "X8 伝票の連結"), ("i", "X12 仕訳・元帳")],
+    W, H = 1244, 532
+    COLS = [("自社組織", 116, 372), ("取引先", 488, 248), ("品目", 736, 248), ("横断", 984, 248)]
+    BANDS = [("リファレンス", "", 74, 52), ("リソース", "", 132, 124), ("関係", "", 262, 62),
+             ("ビジネス", "ルール", 330, 62), ("トランザク", "ション・残高", 398, 62)]
+    BW, BH = 100, 38
+    # (x, y, 区分, 名前, 補足, 破線)
+    E = {
+        "hrc": (248, 82, "c", "役職・組織種別", "O1・O2"),
+        "emt": (372, 82, "i", "雇用区分", "O3（HCM）"),
+        "pc": (496, 82, "c", "取引先区分・締め", "P1・P2"),
+        "ic": (744, 82, "c", "品目区分・分類", "I1・I2"),
+        "xc": (992, 82, "c", "通貨・税・単位・暦", "X1〜X5"),
+        "acct": (1116, 82, "c", "勘定科目", "X6"),
+        "org": (124, 144, "g", "組織", "O6"),
+        "co": (248, 144, "g", "会社", "O4"),
+        "legal": (372, 144, "g", "法人", "共通の台帳（N2）", True),
+        "bp": (496, 144, "g", "取引先", "P3"),
+        "bps": (620, 144, "g", "取引先の拠点・口座", "P4・P5"),
+        "item": (744, 144, "g", "品目", "I3"),
+        "lot": (868, 144, "t", "ロット・シリアル", "I4"),
+        "emp": (124, 206, "g", "従業員", "O7"),
+        "site": (248, 206, "g", "拠点・倉庫・店舗", "O5・O8・O9"),
+        "cc": (372, 206, "g", "原価センタ", "O10"),
+        "ct": (620, 206, "i", "取引先の担当者", "P6"),
+        "asg": (124, 274, "g", "所属", "O13 ×組織×役職"),
+        "occ": (372, 274, "g", "組織×原価センタ", "O14"),
+        "acc": (496, 274, "g", "取引口座・役割", "P9 会社×取引先・P7"),
+        "its": (744, 274, "g", "品目×拠点", "I5（仮）"),
+        "alt": (868, 274, "g", "代替・後継", "I6"),
+        "xref": (992, 274, "g", "コード対応表", "X7 全社 ID↔各アプリ"),
+        "hrr": (124, 342, "i", "承認・人事の規程", "O15〜O17 ※"),
+        "term": (496, 342, "g", "取引条件", "P11 付帯"),
+        "price": (620, 342, "i", "与信・価格・単価", "P12〜P14"),
+        "uom": (744, 342, "g", "換算・在庫ルール", "I8・I9 付帯"),
+        "bom": (868, 342, "i", "部品表・価格・補充", "I10〜I12"),
+        "numr": (992, 342, "c", "採番・端数処理", "X9・X10"),
+        "jr": (1116, 342, "i", "仕訳の決め方", "X11"),
+        "att": (124, 410, "i", "勤怠・給与・評価", "O18"),
+        "vch": (496, 410, "i", "各アプリの伝票", "P15・P16・I15・I16"),
+        "stk": (744, 410, "t", "在庫の移動・残高", "I13（仮）"),
+        "alc": (868, 410, "t", "引当", "I14 ※"),
+        "lnk": (992, 410, "t", "伝票の連結", "X8"),
+        "jnl": (1116, 410, "i", "仕訳・元帳", "X12"),
     }
-    LX, CW, TOP = 150, 258, 74
-    PW, PH, GAP, PADY = 122, 22, 4, 10
-    W = LX + CW * 4 + 18
-    rows = []
-    for li in range(5):
-        n = max(len(CELLS[(ci, li)]) for ci in range(4))
-        rows.append(max(1, (n + 1) // 2))
     g = [defs(U)]
-    g.append(f'<text x="20" y="26" font-size="12.5" font-weight="700" fill="{AC2}">'
-             f'ゴールデンマスタはリソースと関係の段に集まり、ビジネスルールの段はほとんど個別アプリに残る</text>')
-    for ci, c in enumerate(COLS):
-        x = LX + CW * ci
-        g.append(f'<rect x="{x + 3}" y="40" width="{CW - 6}" height="26" rx="7" fill="{BG3}" stroke="{BD}"/>')
-        g.append(f'<text x="{x + CW/2}" y="57" text-anchor="middle" font-size="12" font-weight="700" '
-                 f'fill="{T}">{c}</text>')
-    y = TOP
-    for li, lname in enumerate(LAYERS):
-        hh = rows[li] * (PH + GAP) - GAP + PADY * 2
-        g.append(f'<rect x="18" y="{y}" width="{W - 36}" height="{hh}" rx="8" '
-                 f'fill="{BG2 if li % 2 == 0 else "none"}" stroke="{B}"/>')
-        g.append(f'<text x="30" y="{y + hh/2 + 4}" font-size="11.5" font-weight="700" fill="{T}">{lname}</text>')
-        for ci in range(4):
-            items = CELLS[(ci, li)]
-            x0 = LX + CW * ci + 4
-            for k, (kind, label) in enumerate(items):
-                px = x0 + (k % 2) * (PW + 4)
-                py = y + PADY + (k // 2) * (PH + GAP)
-                g.append(_data_pill(px, py, PW, PH, kind, label))
-            if not items:
-                g.append(f'<text x="{x0 + 6}" y="{y + hh/2 + 4}" font-size="10" fill="{M}">（該当なし）</text>')
-        y += hh + 6
+    g.append(f'<text x="20" y="24" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'全社 ID を持つリソース（上）を、関係・ルール・伝票（下）が指す。'
+             f'ゴールデンマスタはリソースと関係の段に集まる</text>')
+    for name, x, w in COLS:
+        g.append(f'<rect x="{x + 3}" y="38" width="{w - 6}" height="26" rx="7" fill="{BG3}" stroke="{BD}"/>'
+                 f'<text x="{x + w/2}" y="55" text-anchor="middle" font-size="12" font-weight="700" '
+                 f'fill="{T}">{name}</text>')
+    for i, (l1, l2, y, h) in enumerate(BANDS):
+        g.append(f'<rect x="14" y="{y}" width="{W - 26}" height="{h}" rx="8" '
+                 f'fill="{BG2 if i % 2 == 0 else "none"}" stroke="{B}"/>')
+        if l2:
+            g.append(f'<text x="22" y="{y + h/2 - 3}" font-size="10.5" font-weight="700" fill="{T}">{l1}</text>'
+                     f'<text x="22" y="{y + h/2 + 11}" font-size="10.5" font-weight="700" fill="{T}">{l2}</text>')
+        else:
+            g.append(f'<text x="22" y="{y + h/2 + 4}" font-size="11" font-weight="700" fill="{T}">{l1}</text>')
+    for x0 in (480, 728, 976):
+        g.append(f'<line x1="{x0}" y1="70" x2="{x0}" y2="464" stroke="{BD}" stroke-dasharray="2 5" opacity=".7"/>')
+
+    # 線を先に描き、箱で上書きする
+    ed = []
+    ed.append(_eredge(U, [(348, 163), (370, 163)], crow=False))            # 会社 → 法人
+    ed.append(_eredge(U, [(496, 163), (474, 163)], crow=False))            # 取引先 → 法人
+    ed.append(_eredge(U, [(224, 163), (246, 163)]))                        # 組織 → 会社
+    ed.append(_eredge(U, [(290, 206), (290, 184)]))                        # 拠点 → 会社
+    ed.append(_eredge(U, [(174, 274), (174, 246)]))                        # 所属 → 従業員
+    ed.append(_eredge(U, [(124, 300), (108, 300), (108, 172), (122, 172)]))  # 所属 → 組織
+    ed.append(_eredge(U, [(546, 274), (546, 184)]))                        # 取引口座 → 取引先
+    ed.append(_eredge(U, [(496, 300), (484, 300), (484, 194), (330, 194), (330, 184)]))  # 取引口座 → 会社
+    ed.append(_eredge(U, [(620, 163), (598, 163)]))                        # 取引先の拠点 → 取引先
+    ed.append(_eredge(U, [(620, 225), (574, 225), (574, 184)]))            # 担当者 → 取引先
+    ed.append(_eredge(U, [(546, 342), (546, 314)], crow=False))            # 取引条件 → 取引口座
+    ed.append(_eredge(U, [(670, 342), (670, 296), (598, 296)], dashed=True))  # 価格 → 取引口座
+    ed.append(_eredge(U, [(596, 420), (608, 420), (608, 306), (598, 306)], dashed=True))  # 伝票 → 取引口座
+    ed.append(_eredge(U, [(794, 144), (794, 122)]))                        # 品目 → 品目区分
+    ed.append(_eredge(U, [(868, 163), (846, 163)]))                        # ロット → 品目
+    ed.append(_eredge(U, [(794, 274), (794, 184)]))                        # 品目×拠点 → 品目
+    ed.append(_eredge(U, [(760, 274), (760, 254), (320, 254), (320, 246)]))  # 品目×拠点 → 拠点
+    ed.append(_eredge(U, [(900, 274), (900, 228), (832, 228), (832, 184)]))  # 代替 → 品目
+    ed.append(_eredge(U, [(744, 361), (732, 361), (732, 172), (742, 172)]))  # 換算・在庫ルール → 品目
+    ed.append(_eredge(U, [(422, 274), (422, 246)]))                        # 組織×原価C → 原価センタ
+    ed.append(_eredge(U, [(372, 293), (236, 293), (236, 178), (226, 178)]))  # 組織×原価C → 組織
+    ed.append(_eredge(U, [(844, 420), (856, 420), (856, 300), (846, 300)]))  # 在庫 → 品目×拠点
+    ed.append(_eredge(U, [(868, 438), (846, 438)]))                        # 引当 → 在庫
+    ed.append(_eredge(U, [(1042, 448), (1042, 456), (560, 456), (560, 450)]))  # 伝票の連結 → 伝票
+    ed.append(_eredge(U, [(800, 456), (800, 450)], crow=False))            # 伝票の連結 → 在庫（分岐）
+    ed.append(_eredge(U, [(1166, 342), (1166, 122)], dashed=True))         # 仕訳の決め方 → 勘定科目
+    ed.append(_eredge(U, [(1216, 429), (1228, 429), (1228, 101), (1218, 101)], dashed=True))  # 仕訳 → 勘定科目
+    # 自己参照: 組織の階層（O12）・取引先どうし（P8）
+    ed.append(f'<path d="M150,144 C150,122 198,122 198,142" fill="none" stroke="{M}" stroke-width="1.4" '
+              f'marker-end="url(#ar{U})"/>'
+              f'<text x="174" y="118" text-anchor="middle" font-size="8.8" fill="{M}">親子 O12</text>')
+    ed.append(f'<path d="M506,182 C506,204 530,204 530,184" fill="none" stroke="{M}" stroke-width="1.4" '
+              f'marker-end="url(#ar{U})"/>'
+              f'<text x="518" y="214" text-anchor="middle" font-size="8.8" fill="{M}">P8</text>')
+    g.extend(ed)
+    for v in E.values():
+        x, y, k, t, s = v[:5]
+        g.append(_erbox(x, y, BW, BH, k, t, s, dashed=len(v) > 5))
+
     # 凡例
-    ly = y + 8
-    LEG = [("g", "ゴールデンマスタ 23（ハブ）"), ("c", "共通コード 14"), ("t", "共通トランザクション 4（仮）"),
-           ("i", "個別アプリ 21")]
+    ly = 476
+    LEG = [("g", "ゴールデンマスタ（ハブ）"), ("c", "共通コード"), ("t", "共通トランザクション（仮）"),
+           ("i", "個別アプリ")]
     lx = 20
     for kind, label in LEG:
-        g.append(_data_pill(lx, ly, 20, 16, kind, ""))
-        g.append(f'<text x="{lx + 26}" y="{ly + 12}" font-size="10.5" fill="{T}">{label}</text>')
-        lx += 200
-    g.append(f'<text x="{lx}" y="{ly + 12}" font-size="10" fill="{M}">※ 要判断。'
-             f'X13 利用者・権限は MDM の外（認証基盤）</text>')
-    H = ly + 30
-    return _svg(W, H, "汎化したデータモデルの全体配置。横は自社組織・取引先・品目・横断の 4 列、"
+        g.append(_data_pill(lx, ly, 20, 14, kind, ""))
+        g.append(f'<text x="{lx + 26}" y="{ly + 11}" font-size="10.5" fill="{T}">{label}</text>')
+        lx += 170
+    g.append(f'<line x1="{lx}" y1="{ly + 7}" x2="{lx + 40}" y2="{ly + 7}" stroke="{M}" stroke-width="1.4" '
+             f'marker-end="url(#ar{U})"/>' + _crow((lx, ly + 7), (lx + 40, ly + 7), M) +
+             f'<text x="{lx + 48}" y="{ly + 11}" font-size="10.5" fill="{T}">参照（鳥の足 = 多、矢印の先 = 1）</text>')
+    lx += 260
+    g.append(f'<line x1="{lx}" y1="{ly + 7}" x2="{lx + 34}" y2="{ly + 7}" stroke="{M}" stroke-width="1.4" '
+             f'stroke-dasharray="5 4" marker-end="url(#ar{U})"/>'
+             f'<text x="{lx + 42}" y="{ly + 11}" font-size="10.5" fill="{T}">個別アプリからの参照（主なもの）</text>')
+    g.append(f'<text x="20" y="{ly + 34}" font-size="10" fill="{M}">63 件のうち 57 件を 35 箱に汎化（ID は §3.3）。'
+             f'O12・P8 は自己参照の線、O11・P10・I7（個別）は省略、X13 は MDM の外。法人は推奨案で未決（N2）。※ 要判断。'
+             f'個別アプリの多くは全社 ID でハブを指すが、矢印は主なものだけ描いた</text>')
+    return _svg(W, H, "汎化したデータモデルの全体配置を ER 風に描いた図。横は自社組織・取引先・品目・横断の 4 列、"
                 "縦はリファレンス・リソース・関係・ビジネスルール・トランザクションと残高の 5 段。"
-                "63 のエンティティを、ゴールデンマスタ 23、共通コード 14、共通トランザクション 4、"
-                "個別アプリ 21、MDM の外 1 に仕分けた。ゴールデンマスタはリソースと関係の段に集まり、"
-                "ビジネスルールの段は価格・部品表・給与規程など多くが個別アプリに残る。"
-                "リファレンスの段はほとんどが共通コード。", "\n  ".join(g))
+                "63 のエンティティのうち 57 件を 35 の箱にまとめ、参照の向きを矢印で示した（鳥の足が多の側）。"
+                "会社と取引先はどちらも法人を指す（推奨案 N2）。組織・拠点は会社を、所属は従業員と組織を、組織×原価センタは組織と原価センタを、担当者は取引先を、"
+                "取引口座は会社と取引先を、取引条件は取引口座を指す。品目×拠点は品目と拠点を、"
+                "換算・在庫ルールは品目を、在庫の移動は品目×拠点を、引当は在庫を指す。伝票の連結は各アプリの伝票と在庫を結ぶ。"
+                "ゴールデンマスタはリソースと関係の段に集まり、ビジネスルールの段は多くが個別アプリに残る。",
+                "\n  ".join(g))
 
 
 # ── A-05 ゴールデンマスタの共通の型 ──
@@ -3613,6 +3704,287 @@ def future_stages() -> str:
 # ════════════════════════════════════════════════════════════
 # 差し込み
 # ════════════════════════════════════════════════════════════
+# ════════════════════════════════════════════════════════════
+# アーキテクチャ 06 AI 駆動開発の将来像（A-10 / A-11 / A-12）
+# ════════════════════════════════════════════════════════════
+def _panel(x, y, w, h, title, col):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{BG2}" stroke="{col}" '
+            f'stroke-width="1.6"/>'
+            f'<text x="{x + 14}" y="{y + 20}" font-size="12" font-weight="700" fill="{col}">{title}</text>')
+
+
+def _item(x, y, w, head, desc):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="28" rx="6" fill="{BG3}" stroke="{B}"/>'
+            f'<text x="{x + 10}" y="{y + 18}" font-size="10.5" font-weight="700" fill="{T}">{head}</text>'
+            f'<text x="{x + 112}" y="{y + 18}" font-size="9.8" fill="{M}">{desc}</text>')
+
+
+def _num(x, y, n, col=None):
+    col = col or AC2
+    return (f'<circle cx="{x}" cy="{y}" r="9" fill="{col}"/>'
+            f'<text x="{x}" y="{y + 3.6}" text-anchor="middle" font-size="10" font-weight="700" '
+            f'fill="var(--bg)">{n}</text>')
+
+
+# ── A-10 AI 駆動開発のブループリント ──
+def ai_blueprint() -> str:
+    U = "A10"
+    W, H = 1190, 654
+    g = [defs(U)]
+    ar = f'fill="none" stroke="{M}" stroke-width="1.6" marker-end="url(#ar{U})"'
+    arA = f'fill="none" stroke="{AC2}" stroke-width="1.8" marker-end="url(#arA{U})"'
+    ard = f'fill="none" stroke="{M}" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#ar{U})"'
+
+    def lab(x, y, t, anc="middle", col=None, fw=400):
+        return (f'<text x="{x}" y="{y}" text-anchor="{anc}" font-size="10" font-weight="{fw}" '
+                f'fill="{col or M}">{t}</text>')
+
+    g.append(f'<text x="20" y="24" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'知識は GitHub に置き、Claude Code が読み、提案は PR で出す。'
+             f'人が承認した差分だけが知識と製品に入る</text>')
+    # GitHub の帯
+    g.append(_panel(20, 36, 1150, 102, "GitHub — 作業とソースの管理", T))
+    LANE = [("Issue・Projects", "案件・要求・論点・作業"), ("ブランチ", "1 件の作業 = 1 本"),
+            ("Pull Request", "差分・検証結果・理由"), ("レビュー・承認", "CODEOWNERS"),
+            ("main", "知識と製品の正本"), ("Actions・リリース", "検証・反映・公開")]
+    for i, (t, s) in enumerate(LANE):
+        x = 40 + i * 188
+        g.append(_vbox(U, x, 58, 160, 66, "gh", t, s))
+        if i < 5:
+            g.append(f'<path d="M{x + 160},{91} L{x + 186},{91}" {ar}/>')
+    # 中段の 3 枚
+    g.append(_panel(30, 196, 320, 262, "知識（knowledge/）— 渡すもの", AC))
+    KN = [("業務", "業務フロー・業務用語"), ("データの型", "5 層 × 4 主題・共通の型"),
+          ("エンティティ台帳", "04 の 63 行（区分・正本）"), ("判定ルール", "ゴールデンの条件・命名"),
+          ("アーキ標準", "アプリ・スキーマ・イベント"), ("決定と未決", "D-NN・Q-NN・ADR"),
+          ("案件の入力", "要求・規模・既存システム")]
+    for i, (h, d) in enumerate(KN):
+        g.append(_item(42, 226 + i * 32, 296, h, d))
+    g.append(_panel(430, 196, 320, 262, "Claude Code — 組み立てて生成する", AC2))
+    CC = [("Skill", "手順と、読む範囲を決める"), ("Subagent", "データ・アプリ・レビュー役"),
+          ("ルール", "守らせる制約（CLAUDE.md）"), ("Hooks", "書き込み前後の機械検査"),
+          ("外部の接続", "gh・Glue の検索 API（G3）"), ("Plugin", "他案件へ同じ型で配る")]
+    for i, (h, d) in enumerate(CC):
+        g.append(_item(442, 226 + i * 37, 296, h, d))
+    g.append(_panel(830, 196, 330, 262, "提案 — PR の差分として出す", T))
+    PR = [("データモデル", "台帳の差分・ER・DDL 案"), ("アプリ構成", "アプリ・スキーマ・イベント・API"),
+          ("ADR", "採った案・捨てた案と理由"), ("検証結果", "L0・L2・未検証事項"),
+          ("作業の記録", "読んだ知識・問い・前提")]
+    for i, (h, d) in enumerate(PR):
+        g.append(_item(842, 226 + i * 44, 306, h, d))
+    # 矢印
+    g.append(f'<path d="M120,124 L120,166 L470,166 L470,194" {arA}/>')
+    g.append(_num(140, 158, 1) + lab(152, 161, "依頼（Issue 番号）", "start", T, 700))
+    g.append(f'<path d="M350,327 L428,327" {arA}/>' + _num(389, 314, 2) +
+             lab(389, 346, "必要な分だけ読む", col=T, fw=700))
+    g.append(f'<path d="M750,327 L828,327" {arA}/>' + _num(789, 314, 3) + lab(789, 346, "生成", col=T, fw=700))
+    g.append(f'<path d="M990,196 L990,178 L496,178 L496,126" {arA}/>')
+    g.append(_num(760, 178, 4) + lab(774, 174, "ブランチに置いて PR を出す", "start", T, 700))
+    g.append(_num(610, 62, 5))
+    g.append(f'<path d="M900,126 L900,148 L1172,148 L1172,478 L190,478 L190,460" {arA}/>')
+    g.append(_num(660, 478, 6) + lab(676, 494, "承認された差分が知識になる（還流）", "start", T, 700))
+    # 下段: 人と AWS
+    g.append(_panel(20, 526, 400, 110, "人 — 決めるのは人", WARN))
+    for i, t in enumerate(["PM: Issue を立て、作業の範囲を決める",
+                           "データスチュワード: データモデルを承認",
+                           "アーキ担当: アプリ構成と ADR を承認"]):
+        g.append(lab(34, 566 + i * 22, t, "start", T))
+    g.append(_panel(440, 526, 730, 110, "AWS — 値と意味の台帳（G3 = 05 の段階 2〜3）", AC))
+    g.append(_vbox(U, 460, 558, 220, 62, "aws", "Aurora", "hub・各アプリのスキーマ"))
+    g.append(_vbox(U, 700, 558, 220, 62, "aws", "Glue Data Catalog", "意味の台帳（一部プレビュー）"))
+    g.append(_vbox(U, 940, 558, 210, 62, "aws", "分析基盤", "S3・Iceberg・Redshift（Q-32）", dashed=True))
+    g.append(f'<path d="M680,458 L680,472 M680,484 L680,512 L770,512 L770,556" {ard}/>')
+    g.append(lab(690, 470, "検索 API で引く（G3。東京は未確認）", "start"))
+    g.append(f'<path d="M1140,104 L1182,104 L1182,500 L600,500 L600,556" {ard}/>')
+    g.append(lab(1160, 494, "Actions が反映（DDL・カタログ）", "end"))
+    return _svg(W, H, "AI 駆動開発のブループリント。上段は GitHub の作業とソース管理の流れ"
+                "（Issue・Projects、ブランチ、Pull Request、レビュー・承認、main、Actions・リリース）。"
+                "中段は左から、Claude Code に渡す知識（業務、データの型、エンティティ台帳、判定ルール、"
+                "アーキ標準、決定と未決、案件の入力）、Claude Code の部品（Skill、Subagent、ルール、Hooks、"
+                "外部の接続、Plugin）、提案（データモデル、アプリ構成、ADR、検証結果、作業の記録）。"
+                "1 Issue で依頼し、2 知識を必要な分だけ読み、3 生成し、4 PR で出し、5 人が承認し、"
+                "6 承認された差分が知識に戻る。下段は決める人の役割と、AWS の Aurora・Glue Data Catalog・分析基盤。",
+                "\n  ".join(g))
+
+
+# ── A-11 知識のメタモデル（ER 風） ──
+KN_KIND = {
+    "biz": (BG3, BD, "業務"),
+    "data": (f"color-mix(in srgb,{AC} 20%,{BG2})", AC, "データ"),
+    "arch": (f"color-mix(in srgb,{AC2} 18%,{BG2})", AC2, "アーキ"),
+    "dec": (f"color-mix(in srgb,{WARN} 18%,{BG2})", WARN, "判断"),
+}
+
+
+def _kbox(x, y, kind, name, attrs, w=170, h=96):
+    fill, stroke, tag = KN_KIND[kind]
+    s = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{BG2}" stroke="{stroke}" stroke-width="1.6"/>'
+         f'<path d="M{x},{y + 8} a8,8 0 0 1 8,-8 h{w - 16} a8,8 0 0 1 8,8 v18 h-{w} z" fill="{fill}"/>'
+         f'<line x1="{x}" y1="{y + 26}" x2="{x + w}" y2="{y + 26}" stroke="{stroke}"/>'
+         f'<text x="{x + 10}" y="{y + 18}" font-size="11.5" font-weight="700" fill="{T}">{name}</text>'
+         f'<text x="{x + w - 8}" y="{y + 18}" text-anchor="end" font-size="9" fill="{M}">{tag}</text>')
+    for i, a in enumerate(attrs):
+        s += f'<text x="{x + 10}" y="{y + 44 + i * 17}" font-size="9.8" fill="{T}">{a}</text>'
+    return s
+
+
+def _nn(U, pts, label="", lx=None, ly=None):
+    """多対多。両端に鳥の足、矢印なし。"""
+    d = "M" + " L".join(f"{a},{b}" for a, b in pts)
+    s = (f'<path d="{d}" fill="none" stroke="{M}" stroke-width="1.4"/>' + _crow(pts[0], pts[1], M) +
+         _crow(pts[-1], pts[-2], M))
+    if label:
+        s += f'<text x="{lx}" y="{ly}" text-anchor="middle" font-size="9.5" fill="{M}">{label}</text>'
+    return s
+
+
+def knowledge_model() -> str:
+    U = "A11"
+    W, H = 1110, 560
+    g = [defs(U)]
+
+    def lab(x, y, t):
+        return f'<text x="{x}" y="{y}" text-anchor="middle" font-size="9.5" fill="{M}">{t}</text>'
+
+    g.append(f'<text x="20" y="24" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'Claude Code に渡す知識のつながり。「利用」がゴールデンマスタの判定を、'
+             f'「関連」と「ルール」がデータモデルの骨格を決める</text>')
+    E = [
+        (30, 50, "biz", "案件", ["案件 ID・顧客（テナント）", "規模・既存システム", "対象の業務"]),
+        (250, 50, "biz", "要求", ["要求 ID・内容", "優先度", "案件 ID"]),
+        (470, 50, "biz", "業務プロセス", ["プロセス ID・名前", "部門・頻度", "入力と出力"]),
+        (690, 50, "biz", "業務用語", ["用語・定義", "同義語・使う部門", "出典"]),
+        (910, 50, "data", "分類", ["層（5）・主題（4）", "区分（ゴールデン等）", "04 §1・§3.1"]),
+        (30, 216, "arch", "アプリ", ["アプリ ID・スキーマ", "持ち主の部門", "販売・生産・HCM…"]),
+        (250, 216, "data", "利用", ["アプリ × エンティティ", "読む・書く・正本", "処理中か・同じ値か"]),
+        (470, 216, "data", "エンティティ", ["エンティティ ID・名前", "分類・決める人", "正本・履歴・範囲"]),
+        (690, 216, "data", "属性", ["属性名・型・必須", "用語", "個人情報か"]),
+        (30, 382, "dec", "決定・未決", ["D-NN・Q-NN・N-NN", "決める人・期限", "状態"]),
+        (250, 382, "dec", "ADR", ["採った案", "捨てた案と理由", "決定 ID"]),
+        (470, 382, "data", "ビジネスルール", ["ルール ID・条件・値", "有効期間", "対象のエンティティ"]),
+        (690, 382, "data", "関連", ["元・先のエンティティ", "多重度", "有効期間の有無"]),
+    ]
+    ed = []
+    ed.append(_eredge(U, [(250, 98), (202, 98)]))                                   # 要求 → 案件
+    ed.append(_nn(U, [(420, 98), (470, 98)], "対象", 445, 90))                      # 要求 — 業務プロセス
+    ed.append(_nn(U, [(690, 98), (640, 98)], "使う", 665, 90))                      # 業務用語 — 業務プロセス
+    ed.append(_eredge(U, [(600, 216), (600, 186), (995, 186), (995, 148)]))         # エンティティ → 分類
+    ed.append(f'<text x="880" y="180" text-anchor="middle" font-size="9.5" fill="{M}">分類される</text>')
+    ed.append(_eredge(U, [(775, 216), (775, 148)]))                                 # 属性 → 業務用語
+    ed.append(lab(800, 208, "表す"))
+    ed.append(_eredge(U, [(690, 264), (642, 264)]))                                 # 属性 → エンティティ
+    ed.append(_eredge(U, [(420, 264), (468, 264)]))                                 # 利用 → エンティティ
+    ed.append(_eredge(U, [(250, 264), (202, 264)]))                                 # 利用 → アプリ
+    ed.append(_eredge(U, [(706, 382), (706, 346), (612, 346), (612, 314)]))         # 関連 → エンティティ（元）
+    ed.append(_eredge(U, [(726, 382), (726, 356), (628, 356), (628, 314)]))         # 関連 → エンティティ（先）
+    ed.append(lab(668, 340, "元・先"))
+    ed.append(_nn(U, [(540, 382), (540, 312)], "制約する", 576, 350))               # ルール — エンティティ
+    ed.append(_nn(U, [(115, 146), (115, 216)], "導入する", 150, 186))              # 案件 — アプリ
+    ed.append(_nn(U, [(115, 382), (115, 312)], "決める", 146, 350))                 # 決定 — アプリ
+    ed.append(_nn(U, [(115, 478), (115, 500), (555, 500), (555, 478)], "決める", 335, 516))  # 決定 — ルール
+    ed.append(_eredge(U, [(250, 430), (202, 430)]))                                 # ADR → 決定
+    ed.append(_nn(U, [(185, 382), (185, 358), (490, 358), (490, 312)], "依存する", 330, 352))  # 決定 — エンティティ
+    g.extend(ed)
+    for x, y, k, n, a in E:
+        g.append(_kbox(x, y, k, n, a))
+    # 右下: 判定と生成への効き方
+    g.append(f'<rect x="900" y="216" width="190" height="262" rx="10" fill="none" stroke="{BD}" '
+             f'stroke-dasharray="5 4"/>')
+    NOTE = ["どの知識が何を決めるか", "", "利用 → ゴールデンか個別か", "（処理中に同じ値を使うか）",
+            "", "関連 → 外部キーと多重度", "", "ルール → アプリに残す処理", "", "決定・未決 → 仮置きの印",
+            "", "業務用語 → テーブル・列の名前"]
+    for i, t in enumerate(NOTE):
+        g.append(f'<text x="912" y="{240 + i * 18}" font-size="{10.5 if i == 0 else 9.8}" '
+                 f'font-weight="{700 if i == 0 else 400}" fill="{T if i == 0 or "→" in t else M}">{t}</text>')
+    # 凡例
+    lx, ly = 20, 534
+    for kind in ("biz", "data", "arch", "dec"):
+        fill, stroke, tag = KN_KIND[kind]
+        g.append(f'<rect x="{lx}" y="{ly - 10}" width="18" height="13" rx="3" fill="{fill}" stroke="{stroke}"/>'
+                 f'<text x="{lx + 24}" y="{ly}" font-size="10.5" fill="{T}">{tag}</text>')
+        lx += 90
+    g.append(f'<line x1="{lx}" y1="{ly - 4}" x2="{lx + 40}" y2="{ly - 4}" stroke="{M}" stroke-width="1.4" '
+             f'marker-end="url(#ar{U})"/>' + _crow((lx, ly - 4), (lx + 40, ly - 4), M) +
+             f'<text x="{lx + 48}" y="{ly}" font-size="10.5" fill="{T}">多対 1（矢印の先が 1）</text>')
+    lx += 200
+    g.append(_nn(U, [(lx, ly - 4), (lx + 40, ly - 4)]) +
+             f'<text x="{lx + 48}" y="{ly}" font-size="10.5" fill="{T}">多対多</text>')
+    g.append(f'<text x="{lx + 110}" y="{ly}" font-size="10" fill="{M}">項目は例。形式は §5.2（N10 で決める）</text>')
+    return _svg(W, H, "Claude Code に渡す知識のメタモデルを ER 風に描いた図。業務の知識（案件、要求、業務プロセス、業務用語）、"
+                "データの知識（分類、利用、エンティティ、属性、ビジネスルール、関連）、アーキの知識（アプリ）、"
+                "判断の知識（決定・未決、ADR）の 13 個。要求は案件を指し、要求と業務プロセス、業務用語と業務プロセスは多対多。"
+                "案件とアプリは多対多（導入する）。エンティティは分類を指し、属性はエンティティと業務用語を指す。利用はアプリとエンティティを結び、"
+                "ゴールデンマスタかどうかの判定に使う。関連はエンティティどうしを結び、ビジネスルールはエンティティを制約する。"
+                "決定・未決はアプリとルールを決め、エンティティは未決に依存することがある。ADR は決定を記録する。",
+                "\n  ".join(g))
+
+
+# ── A-12 生成の流れ（GitHub 上の 9 手順） ──
+def ai_flow() -> str:
+    U = "A12"
+    W, H = 1190, 452
+    g = [defs(U)]
+    ar = f'fill="none" stroke="{M}" stroke-width="1.5" marker-end="url(#ar{U})"'
+    arW = f'fill="none" stroke="{WARN}" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arW{U})"'
+    arA = f'fill="none" stroke="{AC2}" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arA{U})"'
+    g.append(f'<text x="20" y="24" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'1 件の案件を、Issue から main まで 9 手順で通す。'
+             f'AI が書くのは 2〜5、決めるのは 7 の人</text>')
+    LANES = [("人", "PM・スチュワード", WARN), ("GitHub", "", T), ("Claude Code", "", AC2), ("Actions", "検証・反映", AC)]
+    LY = [44, 124, 204, 284]
+    for (n, s, col), y in zip(LANES, LY):
+        g.append(f'<rect x="14" y="{y}" width="{W - 26}" height="72" rx="8" fill="{BG2}" stroke="{B}"/>'
+                 f'<rect x="14" y="{y}" width="104" height="72" rx="8" fill="{BG3}" stroke="{B}"/>'
+                 f'<text x="66" y="{y + (34 if s else 40)}" text-anchor="middle" font-size="11.5" '
+                 f'font-weight="700" fill="{col}">{n}</text>')
+        if s:
+            g.append(f'<text x="66" y="{y + 52}" text-anchor="middle" font-size="9.2" fill="{M}">{s}</text>')
+    STEPS = [(0, "Issue を起票", "案件・要求", ""), (2, "知識を選ぶ", "Skill が読む範囲", "を決める"),
+             (2, "データモデル案", "data-architect", "台帳差分・ER・DDL"),
+             (2, "アプリ構成案", "system-architect", "スキーマ・イベント"),
+             (1, "PR を作る", "差分・検証結果", "・理由を添える"), (3, "検証", "L0（V1〜V8）", "L2 独立レビュー"),
+             (0, "レビュー・承認", "CODEOWNERS", "の担当が判断"), (1, "main へマージ", "knowledge/ と", "製品のコード"),
+             (3, "反映", "DDL・カタログ", "（G3）")]
+    pos = []
+    for i, (lane, t, s1, s2) in enumerate(STEPS):
+        x, y = 130 + i * 116, LY[lane] + 8
+        pos.append((x, y))
+        col = [WARN, T, AC2, AC][lane]
+        g.append(f'<rect x="{x}" y="{y}" width="104" height="56" rx="8" fill="var(--bg)" stroke="{col}" '
+                 f'stroke-width="1.6" filter="url(#sh{U})"/>'
+                 f'<text x="{x + 52}" y="{y + 19}" text-anchor="middle" font-size="10.5" font-weight="700" '
+                 f'fill="{T}">{t}</text>'
+                 f'<text x="{x + 52}" y="{y + 34}" text-anchor="middle" font-size="8.8" fill="{M}">{s1}</text>'
+                 f'<text x="{x + 52}" y="{y + 47}" text-anchor="middle" font-size="8.8" fill="{M}">{s2}</text>')
+        g.append(_num(x + 4, y + 2, i + 1, col))
+    for i in range(8):
+        (x1, y1), (x2, y2) = pos[i], pos[i + 1]
+        if y1 == y2:
+            g.append(f'<path d="M{x1 + 104},{y1 + 28} L{x2 - 2},{y2 + 28}" {ar}/>')
+        else:
+            mx = x1 + 110
+            g.append(f'<path d="M{x1 + 104},{y1 + 28} L{mx},{y1 + 28} L{mx},{y2 + 28} L{x2 - 2},{y2 + 28}" {ar}/>')
+    # 不合格・差し戻し → 3 へ
+    x6, y6 = pos[5]
+    x3, y3 = pos[2]
+    g.append(f'<path d="M{x6 + 52},{y6 + 56} L{x6 + 52},{y6 + 76} L{x3 + 40},{y6 + 76} L{x3 + 40},{y3 + 58}" {arW}/>')
+    g.append(f'<text x="{(x6 + x3) / 2 + 40}" y="{y6 + 92}" text-anchor="middle" font-size="9.8" fill="{WARN}">'
+             f'不合格・差し戻しは 3 に戻る（自動の直しは 1 回まで）</text>')
+    # 還流 8 → 2
+    x8, y8 = pos[7]
+    x2, y2 = pos[1]
+    g.append(f'<path d="M{x8 + 40},{y8 + 56} L{x8 + 40},{y8 + 66} L{x8 + 120},{y8 + 66} L{x8 + 120},{424} '
+             f'L{x2 + 52},{424} L{x2 + 52},{y2 + 58}" {arA}/>')
+    g.append(f'<text x="{x2 + 70}" y="{418}" font-size="9.8" fill="{AC2}">'
+             f'還流: 次の案件の 2 は、承認済みの知識から読む</text>')
+    return _svg(W, H, "AI でデータモデルとアプリ構成を作る 9 手順を、人・GitHub・Claude Code・Actions の 4 レーンに置いた図。"
+                "1 人が Issue を起票、2 Claude Code が読む知識を選ぶ、3 データモデル案、4 アプリ構成案、"
+                "5 PR を作る、6 Actions が検証（L0 と L2）、7 人がレビュー・承認、8 main へマージ、9 Actions が反映（G3）。"
+                "6 の不合格や 7 の差し戻しは 3 に戻る。8 でマージした知識は次の案件の 2 で読まれる。",
+                "\n  ".join(g))
+
+
+
 def inject(path: Path, did: str, svg: str) -> bool:
     s = path.read_text(encoding="utf-8")
     open_m, close_m = f"<!-- diagram:{did} -->", f"<!-- /diagram:{did} -->"
@@ -3644,6 +4016,8 @@ if __name__ == "__main__":
                                  ("a-06", master_decision())],
         "architecture/05-data-future": [("a-07", data_future()), ("a-08", catalog_asset()),
                                         ("a-09", future_stages())],
+        "architecture/06-ai-driven-future": [("a-10", ai_blueprint()), ("a-11", knowledge_model()),
+                                             ("a-12", ai_flow())],
         "system-implementation-design": [
             ("o-01", positioning("system-implementation-design")),
             ("e-04", stack()),

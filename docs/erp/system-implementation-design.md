@@ -913,3 +913,4 @@ GrowthNow は**複数のモジュールが 1 つの製品として売られま�
 - [未決事項台帳](open-questions.md)
 - [要件定義で必要な成果物一覧](requirements-deliverables.md)
 - [図の棚卸し（5W2H）](diagram-inventory.md)
+- [AI 駆動開発の将来像](architecture/06-ai-driven-future.md) — 知識からデータモデルとアプリ構成を作る仕組み（L-05・L-07・X-11 の具体案）
