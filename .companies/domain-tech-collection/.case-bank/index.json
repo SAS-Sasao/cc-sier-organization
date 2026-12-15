@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-15T14:57:29",
-  "case_count": 379,
+  "updated_at": "2026-12-15T15:33:48",
+  "case_count": 380,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -11740,6 +11740,34 @@
           ".companies/domain-tech-collection/docs/erp/diagram-inventory.md"
         ],
         "started": "2026-12-15T14:28:09"
+      }
+    },
+    {
+      "id": "20261215-150408-erp-seisan-flow-glossary",
+      "state": {
+        "request_keywords": [
+          "生産管理の業務フロー図もほしい",
+          "だれがいつどの時点で何をするかを整理したい",
+          "あと用語集はもっと記載してほしい解説を諸学者でもわかる粒度で記載してほしい"
+        ],
+        "request_head": "生産管理の業務フロー図もほしい。だれがいつどの時点で何をするかを整理したい。あと用語集はもっと記載してほしい解説を諸学者",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 4
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/basics/30-seisan-gyomu.md",
+          ".companies/domain-tech-collection/docs/erp/open-questions.md",
+          ".companies/domain-tech-collection/docs/erp/basics/32-seisan-flow.md",
+          ".companies/domain-tech-collection/docs/erp/basics/33-seisan-yogo.md"
+        ],
+        "started": "2026-12-15T15:04:08"
       }
     }
   ],
