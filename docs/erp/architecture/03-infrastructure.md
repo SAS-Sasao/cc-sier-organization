@@ -3,8 +3,9 @@
 | 項目 | 内容 |
 |---|---|
 | 作成日 | 2026-12-10 |
+| 更新日 | 2026-12-15（§8 Aurora・Glue への導入と反映を追加） |
 | ドキュメント種別 | アーキテクチャ（v0.2 仮案） |
-| 対象 | 使う技術とサービス、外部とのつなぎ方、ファイルのやり取り、データの流れ |
+| 対象 | 使う技術とサービス、外部とのつなぎ方、ファイルのやり取り、データの流れ、Aurora・Glue への導入と反映 |
 | 位置づけ | [全体図](00-overview.md)を **AWS のサービス単位まで**落としたもの |
 | 関連 | [全体像](00-overview.md) / [システム構成](02-system.md) / [ビジネスアーキテクチャ](01-business.md) / [未決事項台帳](../open-questions.md) |
 
@@ -386,7 +387,7 @@
 
 [プログラム計画](../../../.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md)の外部 IF（B1〜B11）を、上の構成のどこで受けるかに割り当てました。
 
-**ファイル形式の列は想定です。** 各制度・各機関の仕様書を確認していません（§9-3）。**「いつから」の列も案で、合意していません。**
+**ファイル形式の列は想定です。** 各制度・各機関の仕様書を確認していません（§10-3）。**「いつから」の列も案で、合意していません。**
 
 | ID | 相手 | 向き | つなぎ方 | ファイル形式（想定） | 受け口 | いつから |
 |---|---|---|---|---|---|---|
@@ -518,7 +519,7 @@ ALB からの通信だけを受ける設定にし、段階 2 でプライベー�
 | ジョブ（締め・集計・取込の実行待ち） | **PostgreSQL のジョブテーブル**（`integration` スキーマ） | [システム構成](02-system.md) §3 のとおり。テナントごとの順番の制御を自分で書ける |
 | モジュール間のイベント | Outbox → EventBridge → SQS（**仮置き。Q-34**） | 失敗の退避と再送を自作しないため |
 
-**イベントも PostgreSQL だけで済ませる案とは比べていません**（§8）。
+**イベントも PostgreSQL だけで済ませる案とは比べていません**（§9）。
 
 ---
 
@@ -599,9 +600,252 @@ ALB は公開サブネットに置くため、**CloudFront を通らない直接
 
 </details>
 
+## 8. Aurora・Glue への導入と反映（素案）
+
+**この章は素案です。1 つも動かしていません。** 何を・どこから・どの経路で Aurora と Glue Data Catalog に入れるかを、経路と承認の順番まで具体にしました。
+[06 AI 駆動開発の将来像](06-ai-driven-future.md) の ⑥ 反映（A-10 の下段）と、[インプリメント設計 04](../implementation/04-cloud.md) §3 の「G3 で AWS を使うところ」の中身がこの章です。
+06 の G3 は「AI が作った DDL をこの経路に乗せる」段階で、**経路そのものは製品の開発で段階 1 から使います**（AI が作ったかどうかで経路を変えません）。
+
+<!-- diagram:a-13 -->
+
+<svg viewBox="0 0 1360 700" role="img" aria-label="Aurora と Glue Data Catalog への入口と経路（素案）。入口は 5 つ。① 構造（版番号つき SQL）・② リファレンス値・③ 意味（用語集・フォーム・参照リンク）はGitHub が原本で、同じ PR で審査し、マージ後に Actions の deploy-db と sync-catalog が OIDC で環境ごとの IAM ロールを引き受ける。Aurora は隔離サブネットにあり外と通信しないため、deploy-db は ECS の 1 回実行タスクを動かし、タスクが DDL を当ててからリファレンス値を upsert する。Glue は VPC の外の API なので sync-catalog が直接書く。技術メタは Glue が Aurora から自動検出する（プレビュー、破線）。④ 業務の値は画面・API から業務アプリとハブサービスを通って、⑤ 初期移行は S3 取込バケットと取込ワーカーを通って Aurora に入る。④⑤ は GitHub を通さない。" style="width:100%;height:auto;min-width:min(100%,1115px);max-width:1360px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arA130" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--info)"/></marker>
+  <marker id="arA131" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker>
+  <marker id="arA132" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <filter id="shA13" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter>
+  </defs>
+  <text x="20" y="18.5" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--accent2)">定義（①②③）は GitHub から Actions で、業務の値（④⑤）は製品の入口から。Aurora へは VPC の中のタスクが、Glue へは API で書く</text>
+  <rect x="20" y="30" width="240" height="640" rx="7.2" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.6"/>
+  <text x="32" y="49.3" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">入口（何を入れるか）</text>
+  <rect x="280" y="30" width="340" height="640" rx="10.2" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.6"/>
+  <text x="292" y="49.3" text-anchor="start" font-size="12" font-weight="700" fill="var(--ok)">GitHub（定義の原本と承認）</text>
+  <rect x="640" y="30" width="700" height="640" rx="12" fill="var(--bg2)" stroke="var(--info)" stroke-width="1.6"/>
+  <text x="652" y="49.3" text-anchor="start" font-size="12" font-weight="700" fill="var(--info)">AWS（環境ごとのアカウント: 開発・検証・本番）</text>
+  <rect x="32" y="84" width="216" height="58" rx="5.8" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3" filter="url(#shA13)"/><text x="140" y="102.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">① 構造</text><text x="140" y="116.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">db/migrations/（版番号つき SQL）</text><text x="140" y="131.1" text-anchor="middle" font-size="9.7" fill="var(--muted)">表・列・制約・RLS・権限</text>
+  <rect x="32" y="150" width="216" height="58" rx="5.8" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3" filter="url(#shA13)"/><text x="140" y="168.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">② リファレンス値</text><text x="140" y="182.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">db/reference/*.yaml</text><text x="140" y="197.1" text-anchor="middle" font-size="9.7" fill="var(--muted)">区分・コード体系・税率</text>
+  <rect x="32" y="216" width="216" height="58" rx="5.8" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3" filter="url(#shA13)"/><text x="140" y="234.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">③ 意味（カタログ）</text><text x="140" y="248.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">catalog/*.yaml</text><text x="140" y="263.1" text-anchor="middle" font-size="9.7" fill="var(--muted)">用語集・フォーム・参照リンク</text>
+  <rect x="32" y="326" width="216" height="58" rx="5.8" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" filter="url(#shA13)"/><text x="140" y="344.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">④ 業務の値</text><text x="140" y="358.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">取引先・品目・従業員・伝票</text><text x="140" y="373.1" text-anchor="middle" font-size="9.7" fill="var(--muted)">利用者・外部システム</text>
+  <rect x="32" y="596" width="216" height="58" rx="5.8" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" filter="url(#shA13)"/><text x="140" y="614.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">⑤ 初期移行</text><text x="140" y="628.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">既存アプリ・顧客の旧システム</text><text x="140" y="643.1" text-anchor="middle" font-size="9.7" fill="var(--muted)">一括のファイル</text>
+  <rect x="296" y="84" width="170" height="190" rx="12" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3" filter="url(#shA13)"/><text x="381" y="147.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">Pull Request</text><text x="381" y="161.4" text-anchor="middle" font-size="9.7" fill="var(--muted)">①②③ を同じ PR で審査</text><text x="381" y="175.6" text-anchor="middle" font-size="9.7" fill="var(--muted)">Actions validate:</text><text x="381" y="189.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">使い捨て PostgreSQL に当てる</text><text x="381" y="204.2" text-anchor="middle" font-size="9.7" fill="var(--muted)">V1〜V8・SQL の静的検査</text><text x="381" y="218.5" text-anchor="middle" font-size="9.7" fill="var(--muted)">CODEOWNERS が承認</text>
+  <rect x="486" y="84" width="120" height="66" rx="6.6" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3" filter="url(#shA13)"/><text x="546" y="113.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">deploy-db</text><text x="546" y="127.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">マージ後・①②</text>
+  <rect x="486" y="180" width="120" height="66" rx="6.6" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3" filter="url(#shA13)"/><text x="546" y="209.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">sync-catalog</text><text x="546" y="223.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">deploy-db の後・③</text>
+  <text x="292" y="293.4" text-anchor="start" font-size="9.5" fill="var(--muted)">検証・本番は GitHub Environments の承認後に動く</text>
+  <text x="292" y="309.4" text-anchor="start" font-size="9.5" fill="var(--muted)">OIDC のトークンに環境名が入り、ロールを環境ごとに絞る</text>
+  <text x="292" y="431.8" text-anchor="start" font-size="10.5" font-weight="700" fill="var(--warn)">④⑤ は GitHub を通さない</text>
+  <text x="292" y="449.6" text-anchor="start" font-size="10" fill="var(--warn)">顧客の値を GitHub に置かない（§6.2）</text>
+  <rect x="1120" y="84" width="204" height="66" rx="6.6" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA13)"/><text x="1222" y="106.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">IAM ロール</text><text x="1222" y="120.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">GitHub の OIDC で引き受ける</text><text x="1222" y="135.1" text-anchor="middle" font-size="9.7" fill="var(--muted)">環境ごとに別ロール</text>
+  <rect x="1120" y="300" width="204" height="170" rx="12" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA13)"/><text x="1222" y="345.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">AWS Glue Data Catalog</text><text x="1222" y="360.2" text-anchor="middle" font-size="9.7" fill="var(--muted)">VPC の外（API で書く）</text><text x="1222" y="374.5" text-anchor="middle" font-size="9.7" fill="var(--muted)">技術メタ: Aurora から自動検出</text><text x="1222" y="388.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">（Aurora の取り込みはプレビュー）</text><text x="1222" y="403.1" text-anchor="middle" font-size="9.7" fill="var(--muted)">業務文脈: 用語集・フォーム・</text><text x="1222" y="417.3" text-anchor="middle" font-size="9.7" fill="var(--muted)">参照リンク（③ で書く）</text><text x="1222" y="431.6" text-anchor="middle" font-size="9.7" fill="var(--muted)">アカウント × リージョンに 1 つ</text>
+  <rect x="652" y="150" width="448" height="430" rx="12" fill="var(--bg2)" stroke="var(--info)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="660" y="163.6" text-anchor="start" font-size="10" font-weight="700" fill="var(--info)">VPC（環境ごと）</text>
+  <rect x="664" y="174" width="220" height="396" rx="6.6" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6"/>
+  <text x="672" y="187.4" text-anchor="start" font-size="9.5" fill="var(--muted)">プライベートサブネット</text>
+  <rect x="892" y="260" width="200" height="310" rx="6" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6"/>
+  <text x="900" y="559.4" text-anchor="start" font-size="9.5" fill="var(--muted)">隔離サブネット（外と通信しない）</text>
+  <rect x="676" y="200" width="196" height="76" rx="7.6" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA13)"/><text x="774" y="227.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">マイグレーション用タスク</text><text x="774" y="241.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">ECS Fargate・1 回だけ動く</text><text x="774" y="256.1" text-anchor="middle" font-size="9.7" fill="var(--muted)">接続情報は Secrets Manager</text>
+  <rect x="676" y="322" width="196" height="66" rx="6.6" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA13)"/><text x="774" y="351.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">業務アプリ・ハブサービス</text><text x="774" y="365.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">ECS（§1 の図）</text>
+  <rect x="676" y="440" width="196" height="66" rx="6.6" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA13)"/><text x="774" y="469.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">取込ワーカー</text><text x="774" y="483.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">件数と合計を照合してから登録</text>
+  <rect x="904" y="290" width="176" height="240" rx="12" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="2" filter="url(#shA13)"/><text x="992" y="378.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">Amazon Aurora</text><text x="992" y="392.4" text-anchor="middle" font-size="9.7" fill="var(--muted)">PostgreSQL</text><text x="992" y="406.6" text-anchor="middle" font-size="9.7" fill="var(--muted)">hub / sales / production</text><text x="992" y="420.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">hcm / accounting</text><text x="992" y="435.2" text-anchor="middle" font-size="9.7" fill="var(--muted)">integration / ext</text><text x="992" y="449.5" text-anchor="middle" font-size="9.7" fill="var(--muted)">ロール: 所有者・アプリ・読み取り</text>
+  <rect x="676" y="600" width="196" height="52" rx="5.2" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA13)"/><text x="774" y="622.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">S3 取込バケット</text><text x="774" y="636.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">VPC エンドポイント経由</text>
+  <text x="760" y="97.4" text-anchor="start" font-size="9.5" fill="var(--ok)">OIDC で引き受け</text>
+  <text x="1000" y="217.4" text-anchor="start" font-size="9.5" fill="var(--info)">ecs:RunTask</text>
+  <text x="878" y="269.4" text-anchor="start" font-size="9.5" fill="var(--info)">①DDL → ②upsert</text>
+  <text x="1268" y="231.4" text-anchor="start" font-size="9.5" fill="var(--info)">③ API</text>
+  <text x="380" y="347.4" text-anchor="start" font-size="9.5" fill="var(--warn)">画面・API（CloudFront → ALB）</text>
+  <text x="420" y="617.4" text-anchor="start" font-size="9.5" fill="var(--warn)">ファイル（一括）</text>
+  <text x="1082" y="432.2" text-anchor="start" font-size="9" fill="var(--info)">自動検出</text>
+  <text x="20" y="688.6" text-anchor="start" font-size="10" fill="var(--muted)">緑 = 定義（GitHub が原本）　橙 = 業務の値（製品が正本）　青 = AWS の中の経路　破線 = プレビュー・未確認　④ の線は §2 の 3〜5、⑤ は §2 の 9 と同じ経路</text>
+  <path d="M248,113 L296,113" fill="none" stroke="var(--ok)" stroke-width="1.5" marker-end="url(#arA131)"/>
+  <path d="M248,179 L296,179" fill="none" stroke="var(--ok)" stroke-width="1.5" marker-end="url(#arA131)"/>
+  <path d="M248,245 L296,245" fill="none" stroke="var(--ok)" stroke-width="1.5" marker-end="url(#arA131)"/>
+  <path d="M466,117 L486,117" fill="none" stroke="var(--ok)" stroke-width="1.5" marker-end="url(#arA131)"/>
+  <path d="M466,213 L486,213" fill="none" stroke="var(--ok)" stroke-width="1.5" marker-end="url(#arA131)"/>
+  <path d="M606,104 L1120,104" fill="none" stroke="var(--ok)" stroke-width="2" marker-end="url(#arA131)"/>
+  <path d="M606,213 L630,213 L630,138 L1120,138" fill="none" stroke="var(--ok)" stroke-width="2" marker-end="url(#arA131)"/>
+  <path d="M1140,150 L1140,222 L872,222" fill="none" stroke="var(--info)" stroke-width="2" marker-end="url(#arA130)"/>
+  <path d="M1262,150 L1262,300" fill="none" stroke="var(--info)" stroke-width="2" marker-end="url(#arA130)"/>
+  <path d="M872,254 L992,254 L992,290" fill="none" stroke="var(--info)" stroke-width="2" marker-end="url(#arA130)"/>
+  <path d="M1080,410 L1120,410" fill="none" stroke="var(--info)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arA130)"/>
+  <path d="M248,355 L676,355" fill="none" stroke="var(--warn)" stroke-width="2" marker-end="url(#arA132)"/>
+  <path d="M872,355 L904,355" fill="none" stroke="var(--warn)" stroke-width="2" marker-end="url(#arA132)"/>
+  <path d="M248,626 L676,626" fill="none" stroke="var(--warn)" stroke-width="2" marker-end="url(#arA132)"/>
+  <path d="M774,600 L774,506" fill="none" stroke="var(--warn)" stroke-width="2" marker-end="url(#arA132)"/>
+  <path d="M872,473 L904,473" fill="none" stroke="var(--warn)" stroke-width="2" marker-end="url(#arA132)"/>
+</svg>
+
+<!-- /diagram:a-13 -->
+
+### 8.1 入口は 5 つ
+
+| 入口 | 入れるもの | 原本 | 通り道 | 入れる先 | 段階（§7） |
+|---|---|---|---|---|---|
+| ① 構造 | 表・列・制約・索引、RLS のポリシー、ロールと権限 | GitHub `db/migrations/`（版番号つきの SQL） | PR → Actions `deploy-db` → OIDC → ECS の 1 回実行タスク | Aurora の全スキーマ（段階 1 は RDS PostgreSQL。§7） | 1 |
+| ② リファレンス値 | 区分・コード体系・税率・通貨・祝日など、製品として持つ値 | GitHub `db/reference/*.yaml` | ① と同じタスクの後半で upsert | Aurora（置き場所は [04](04-data.md) の N1 で未決） | 1 |
+| ③ 意味 | 用語集、フォーム（[04](04-data.md) の区分・決める人・正本・履歴）、参照リンク | GitHub `catalog/*.yaml`（**定義の原本を GitHub に置く前提。[05](05-data-future.md) §5.1 の N7 で未決**） | PR → Actions `sync-catalog` → OIDC → Glue の API | Glue Data Catalog | 2 |
+| ④ 業務の値 | 取引先・品目・組織・従業員・伝票 | 製品（Aurora が正本） | 画面・API・ファイル取込（§2 の 3〜5） | Aurora | 1 |
+| ⑤ 初期移行 | 既存アプリ・顧客の旧システムの値 | 移行元 | S3 取込バケット → 取込ワーカー（§2 の 9。件数と合計を照合） | Aurora | 2〜3 |
+
+PR の検査 V1〜V8 は [インプリメント設計 02](../implementation/02-knowledge-generation.md) §5 の機械検査です。
+
+**GitHub を通すのは定義（①②③）だけです。業務の値（④⑤）は GitHub に置きません。** 理由は 3 つです。
+
+- 顧客のデータを開発の道具に持ち込まない（§6.2「本番のデータを開発に持ち込まない」）
+- 量と頻度が違う。定義は月に数回の PR、業務の値は毎日の入力
+- 承認する人が違う。定義はアーキ担当・スチュワード、業務の値は各業務の担当（[04](04-data.md) §3.3「決める（業務）」）
+
+**② と ④ の境目は決まっていません。** 本書では「全テナントに共通、または製品として出荷する値（税率・通貨など）」を ②、「テナントごとに顧客が決める値（顧客の勘定科目の追加・品目分類など）」を ④ と置きました。共通コードの置き場所（[04](04-data.md) の N1）と一緒に決めます（N16）。
+
+### 8.2 Aurora に構造を入れる（①②）
+
+**Aurora は隔離サブネットにあり、外と通信しません**（§6.1）。GitHub が用意する Actions の実行環境からは届かないので、**VPC の中で SQL を流す役**が要ります。
+
+| 案 | 中身 | 良い点 | 弱い点 | 判定 |
+|---|---|---|---|---|
+| **A ECS の 1 回実行タスク** | Actions が `aws ecs run-task` で、マイグレーション用のタスクを 1 回だけ動かす。アプリと同じイメージに移行ツールを入れる | 業務アプリと同じ経路を通る（段階 1 は公開サブネット → DB、段階 2 以降はプライベート → 隔離）。**GitHub に DB の接続情報を置かない**。基盤が増えない | タスクの終了を待って結果を拾う処理を書く。ログは CloudWatch Logs で見る | **推す** |
+| B VPC の中で Actions のランナーを動かす | ジョブそのものを VPC の中で動かす | ワークフローに SQL の実行を直接書ける | 動かす基盤が 1 つ増える。ランナーに広い権限が付きやすい | 次点 |
+| C RDS Data API | HTTPS の API で SQL を送る | ネットワークの経路が要らない | Aurora のどの構成で使えるか、DDL を流せるかを**確認していない** | 保留 |
+| D 人が踏み台から流す | 作業者が手で流す | すぐできる | 記録が残らず、承認と実行が切れる | 採らない（段階 1 の PoC の初回だけ可） |
+| E アプリの起動時に流す | コンテナの起動時にマイグレーションを流す | 仕組みが要らない | 複数のタスクが同時に流す。失敗するとアプリが起動しない | 採らない |
+
+**段階 1 の扱い**: 段階 1 はコンテナを公開サブネットに置き（§5）、DB は RDS PostgreSQL（§7）です。プライベートのコンテナがイメージを取るための NAT Gateway・VPC エンドポイントを段階 2 に回しているので、**マイグレーション用タスクも段階 1 では公開サブネット（パブリック IP あり、ALB からの通信は受けない）で動かし、段階 2 でプライベートへ移します**。A-13 は段階 2 以降の形です。
+
+**タスクの中の手順（案 A）:**
+
+1. タスクのロールで、Secrets Manager から**移行用のロール**の接続情報を読む
+2. ロックの待ち時間に上限をかける（業務を止めないため。値は未定）
+3. 適用済みの版を表で管理し、**未適用の版だけを順に当てる**
+4. ② の YAML を upsert する（同じ内容を何度流しても結果が同じになるように書く）
+5. 当てた版と件数を出力し、Actions が拾って記録に残す
+
+**DB のロールを 3 つに分けます。**
+
+| ロール | 使うもの | 権限 | 行レベルセキュリティ |
+|---|---|---|---|
+| 所有者（移行用） | マイグレーションのタスクだけ | 表の作成・変更、ポリシーの定義、② の upsert | **表の所有者は既定で RLS を素通りする**。このロールで業務の値（④）を読み書きしない。② のリファレンス値の upsert だけはこのロールで行う（全テナント共通の値を RLS の対象にするかは [04](04-data.md) の N1・N16 で決める） |
+| アプリ用 | 業務アプリ・ハブサービス・ワーカー | 自分のスキーマの読み書き（§4.1 の「他からの扱い」に従う） | かかる。**所有者にしない** |
+| 読み取り用 | 分析への抽出・調査 | 読むだけ | かかる |
+
+> PostgreSQL の公式ドキュメント（5.9 Row Security Policies、2026-12-15 に curl で取得）: 表の所有者は通常 RLS を素通りし、`ALTER TABLE ... FORCE ROW LEVEL SECURITY` を付けると所有者にもかかる。スーパーユーザーと `BYPASSRLS` 属性のロールは常に素通りする。
+
+**移行ツールは選んでいません**（N15）。言語（Q-38）が Python なら Alembic、言語に依らないなら Flyway などが候補です。条件は「版の順序と適用履歴を持つ」「SQL をそのまま書ける（RLS のポリシーを書くため）」「当てずに差分を見られる」の 3 つと置きました。
+
+### 8.3 Glue に意味を入れる（③）
+
+Glue Data Catalog に入るものは 2 種類あり、**入れ方が違います。**
+
+| 種類 | 中身 | 入れ方 | 状態 |
+|---|---|---|---|
+| 技術メタ | 表・列・キー・制約・RLS の設定 | **Glue が Aurora から自動検出する**。こちらから書かない | Aurora PostgreSQL のスキーマ情報の取り込みは**プレビュー**（東京は対象。[05](05-data-future.md) §6.1） |
+| 業務文脈 | 用語集・フォーム・参照リンク | **Actions `sync-catalog` が GitHub の YAML から書く** | 業務文脈は一般提供。東京で使えるかは未確認（[05](05-data-future.md) §9 の 2） |
+
+- **Glue は VPC の外の API なので、Actions から OIDC で直接呼べます。** Aurora と違い、VPC の中に処理を置く必要がありません
+- **自動検出が間に合わないときの代わりは、Glue のクローラ（JDBC 接続で VPC の中の Aurora を読む）です。** 従来からある機能と理解していますが、今回は確認していません。**クローラが作る従来型のテーブルに業務文脈（フォーム・用語集）を付けられるかも確認していません**。付けられなければ代わりになりません
+- **技術メタを migrations から自前で書く案は採りません。** DB の実体とずれたときに、どちらが正しいか分からなくなるためです
+
+**順番の問題があります。** `sync-catalog` は `deploy-db` の成功後に動きますが、自動検出が新しい表を取り込む前に走ると、フォームを付ける相手の資産がまだありません。
+そこで、**資産が見つからない表は失敗にせず保留にし、次の実行で付けます。** 付け漏れは ⑤ の点検（システムテーブルで「フォームの無い表」を抜き出す、[05](05-data-future.md) §5）で拾います。自動検出がどのくらいの間隔で取り込むかは確認していません。
+
+**Glue の既定のカタログはアカウント × リージョンに 1 つ**（[05](05-data-future.md) §0 の 6 の記述による。本書では原文を確かめていない）なので、環境ごとに 3 つできます。原本は GitHub なので 3 つに同じ内容を書けますが、検証・開発のカタログまで要るかは決めていません（N18）。
+
+### 8.4 反映の順番と承認
+
+<!-- diagram:a-14 -->
+
+<svg viewBox="0 0 1220 540" role="img" aria-label="スキーマ変更を反映する順番（素案）。列は ① PR・② 開発・③ 検証・④ 本番・⑤ 点検、行は人・GitHub Actions・Aurora・Glue Data Catalog。PR はアーキ担当とスチュワードが承認し、validate が使い捨ての PostgreSQL に全版を当て直す。マージで開発に自動適用し、検証と本番は承認者が承認してから適用する。本番は適用前にスナップショットを取り、全テナントに同時に効く。各環境で DB が成功してからカタログを同期し、最後にシステムテーブルでフォームの無い表を抜き出してスチュワードが直す。下段は変え方で、拡張・移行・縮約の 3 回に分け、本番で戻す版は流さない。" style="width:100%;height:auto;min-width:min(100%,1000px);max-width:1220px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arA140" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--info)"/></marker>
+  <marker id="arA141" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker>
+  <marker id="arA142" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--text)"/></marker>
+  <marker id="arA143" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <filter id="shA14" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter>
+  </defs>
+  <text x="20" y="18.5" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--accent2)">同じ版を 開発 → 検証 → 本番 の順に当て、DB が成功してからカタログを同期する。本番は全テナントに同時に効く</text>
+  <text x="245" y="46.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">① PR</text>
+  <text x="455" y="46.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">② 開発</text>
+  <text x="665" y="46.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">③ 検証</text>
+  <text x="875" y="46.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">④ 本番</text>
+  <text x="1085" y="46.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">⑤ 点検</text>
+  <rect x="20" y="60" width="1180" height="74" rx="2.22" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.6"/>
+  <text x="28" y="101.0" text-anchor="start" font-size="11" font-weight="700" fill="var(--warn)">人</text>
+  <rect x="20" y="140" width="1180" height="94" rx="2.82" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.6"/>
+  <text x="28" y="191.0" text-anchor="start" font-size="11" font-weight="700" fill="var(--ok)">GitHub Actions</text>
+  <rect x="20" y="240" width="1180" height="62" rx="1.86" fill="var(--bg2)" stroke="var(--info)" stroke-width="1.6"/>
+  <text x="28" y="275.0" text-anchor="start" font-size="11" font-weight="700" fill="var(--info)">Aurora</text>
+  <rect x="20" y="308" width="1180" height="62" rx="1.86" fill="var(--bg2)" stroke="var(--info)" stroke-width="1.6"/>
+  <text x="28" y="343.0" text-anchor="start" font-size="11" font-weight="700" fill="var(--info)">Glue Data Catalog</text>
+  <rect x="150" y="68" width="190" height="58" rx="5.8" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" filter="url(#shA14)"/><text x="245" y="93.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">アーキ担当・スチュワード</text><text x="245" y="107.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">PR を承認（CODEOWNERS）</text>
+  <rect x="570" y="68" width="190" height="58" rx="5.8" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" filter="url(#shA14)"/><text x="665" y="93.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">検証の承認者</text><text x="665" y="107.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">Environments で承認</text>
+  <rect x="780" y="68" width="190" height="58" rx="5.8" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" filter="url(#shA14)"/><text x="875" y="93.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">本番の承認者</text><text x="875" y="107.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">作業の時間帯を決めて承認</text>
+  <rect x="990" y="68" width="190" height="58" rx="5.8" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" filter="url(#shA14)"/><text x="1085" y="93.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">スチュワード</text><text x="1085" y="107.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">登録漏れを直す</text>
+  <rect x="150" y="150" width="190" height="74" rx="7.4" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3" filter="url(#shA14)"/><text x="245" y="176.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">validate</text><text x="245" y="190.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">使い捨て PostgreSQL に</text><text x="245" y="205.1" text-anchor="middle" font-size="9.7" fill="var(--muted)">全版を当て直す・V1〜V8</text>
+  <rect x="360" y="150" width="190" height="74" rx="7.4" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3" filter="url(#shA14)"/><text x="455" y="183.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">deploy-db（開発）</text><text x="455" y="197.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">main へのマージで自動</text>
+  <rect x="570" y="150" width="190" height="74" rx="7.4" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3" filter="url(#shA14)"/><text x="665" y="183.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">deploy-db（検証）</text><text x="665" y="197.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">開発で成功した版だけ</text>
+  <rect x="780" y="150" width="190" height="74" rx="7.4" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3" filter="url(#shA14)"/><text x="875" y="183.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">deploy-db（本番）</text><text x="875" y="197.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">適用前にスナップショット</text>
+  <rect x="360" y="248" width="190" height="46" rx="4.6" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA14)"/><text x="455" y="274.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">開発の DB</text>
+  <rect x="570" y="248" width="190" height="46" rx="4.6" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA14)"/><text x="665" y="274.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">検証の DB</text>
+  <rect x="780" y="248" width="190" height="46" rx="4.6" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA14)"/><text x="875" y="267.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">本番の DB</text><text x="875" y="281.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">全テナントに同時に効く</text>
+  <rect x="360" y="316" width="190" height="46" rx="4.6" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA14)"/><text x="455" y="342.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">sync（開発）</text>
+  <rect x="570" y="316" width="190" height="46" rx="4.6" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA14)"/><text x="665" y="342.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">sync（検証）</text>
+  <rect x="780" y="316" width="190" height="46" rx="4.6" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA14)"/><text x="875" y="342.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">sync（本番）</text>
+  <rect x="990" y="316" width="190" height="46" rx="4.6" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA14)"/><text x="1085" y="335.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">システムテーブルで点検</text><text x="1085" y="349.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">フォームの無い表を抜き出す</text>
+  <rect x="20" y="392" width="1180" height="126" rx="3.78" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6"/>
+  <text x="28" y="444.0" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">変え方</text>
+  <text x="150" y="410.6" text-anchor="start" font-size="10" fill="var(--muted)">1 回のリリースで列を消さない。どの環境でも同じ順で当てる</text>
+  <rect x="150" y="424" width="220" height="70" rx="7" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA14)"/><text x="260" y="448.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">1 拡張</text><text x="260" y="462.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">列・表を足す。古い列は残す</text><text x="260" y="477.1" text-anchor="middle" font-size="9.7" fill="var(--muted)">アプリは新旧の両方に書く</text>
+  <rect x="410" y="424" width="220" height="70" rx="7" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA14)"/><text x="520" y="448.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">2 移行</text><text x="520" y="462.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">既存の行を小分けに埋め戻す</text><text x="520" y="477.1" text-anchor="middle" font-size="9.7" fill="var(--muted)">読む先を新しい列へ切り替える</text>
+  <rect x="670" y="424" width="220" height="70" rx="7" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA14)"/><text x="780" y="448.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">3 縮約</text><text x="780" y="462.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">古い列を消す</text><text x="780" y="477.1" text-anchor="middle" font-size="9.7" fill="var(--muted)">全アプリが新しい列だけを使ってから</text>
+  <text x="920" y="440.6" text-anchor="start" font-size="10" fill="var(--text)">・本番で「戻す版」は流さない。誤りは次の版で直す</text>
+  <text x="920" y="462.6" text-anchor="start" font-size="10" fill="var(--text)">・RLS のポリシーは表を作る版に一緒に書く</text>
+  <text x="920" y="484.6" text-anchor="start" font-size="10" fill="var(--text)">・1 つの版に 1 つの目的</text>
+  <path d="M340,187 L360,187" fill="none" stroke="var(--ok)" stroke-width="2" marker-end="url(#arA141)"/>
+  <path d="M550,187 L570,187" fill="none" stroke="var(--ok)" stroke-width="2" marker-end="url(#arA141)"/>
+  <path d="M760,187 L780,187" fill="none" stroke="var(--ok)" stroke-width="2" marker-end="url(#arA141)"/>
+  <path d="M245,126 L245,150" fill="none" stroke="var(--warn)" stroke-width="1.5" marker-end="url(#arA143)"/>
+  <path d="M665,126 L665,150" fill="none" stroke="var(--warn)" stroke-width="1.5" marker-end="url(#arA143)"/>
+  <path d="M875,126 L875,150" fill="none" stroke="var(--warn)" stroke-width="1.5" marker-end="url(#arA143)"/>
+  <path d="M455,224 L455,248" fill="none" stroke="var(--info)" stroke-width="1.5" marker-end="url(#arA140)"/>
+  <path d="M455,294 L455,316" fill="none" stroke="var(--info)" stroke-width="1.5" marker-end="url(#arA140)"/>
+  <path d="M665,224 L665,248" fill="none" stroke="var(--info)" stroke-width="1.5" marker-end="url(#arA140)"/>
+  <path d="M665,294 L665,316" fill="none" stroke="var(--info)" stroke-width="1.5" marker-end="url(#arA140)"/>
+  <path d="M875,224 L875,248" fill="none" stroke="var(--info)" stroke-width="1.5" marker-end="url(#arA140)"/>
+  <path d="M875,294 L875,316" fill="none" stroke="var(--info)" stroke-width="1.5" marker-end="url(#arA140)"/>
+  <path d="M970,339 L990,339" fill="none" stroke="var(--info)" stroke-width="1.5" marker-end="url(#arA140)"/>
+  <path d="M1085,316 L1085,126" fill="none" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arA143)"/>
+  <path d="M370,459 L410,459" fill="none" stroke="var(--text)" stroke-width="1.5" marker-end="url(#arA142)"/>
+  <path d="M630,459 L670,459" fill="none" stroke="var(--text)" stroke-width="1.5" marker-end="url(#arA142)"/>
+</svg>
+
+<!-- /diagram:a-14 -->
+
+| 環境 | いつ動くか | 承認 | Aurora | Glue |
+|---|---|---|---|---|
+| 開発 | main へのマージで自動 | PR の承認（CODEOWNERS） | 適用 | 同期 |
+| 検証 | 開発で成功した後 | GitHub Environments の承認者 | 適用 | 同期 |
+| 本番 | 検証で成功した後 | 本番の承認者。作業の時間帯を決める（N17） | **適用前にスナップショットを取り**、適用 | 同期 |
+
+- **環境ごとに IAM ロールを分け、信頼ポリシーで OIDC のトークンの `sub` を絞ります。** GitHub のトークンは、Environments を使うジョブでは `sub` が `repo:{組織}/{リポジトリ}:environment:{環境名}` になります（GitHub Docs「OpenID Connect」、2026-12-15 に curl で取得）。これで開発のジョブが本番のロールを引き受けられなくなります
+- **本番の適用は全テナントに同時に効きます。** 1 つの DB を共有するプール方式なので（§7）、テナントごとに順に出すことはできません
+- **戻すときは前に進めて直します。** 本番で「戻す版」を流さず、誤りは次の版で直します。スナップショットからの復元は最後の手段で、**全テナントが同じ時点に戻ります**（§7「バックアップ・復元でできないこと」）
+- 段階 1（§7）は開発のアカウントだけなので、検証・本番の行は段階 2・3 から使います
+
+**表の変え方は「拡張 → 移行 → 縮約」に揃えます**（A-14 の下段）。列の名前や型を変えるときも、1 回のリリースでは消さずに、足す・埋め戻す・消すの 3 回に分けます。業務アプリが新旧どちらの版の DB でも動く時間を作るためです。
+大きな表に索引を足すときはロックを避ける作り方（PostgreSQL の `CREATE INDEX CONCURRENTLY`）を使います。これはトランザクションの中で使えないと理解していますが、今回は原文で確かめていません。版の書き方に影響します。
+
+### 8.5 決めること
+
+起票はしていません。[04](04-data.md) の N1〜N6、[06](06-ai-driven-future.md) の N10〜N14 と同じ扱いの候補です。**前提として [05](05-data-future.md) の N7（定義の原本を GitHub に置くか）が要ります**（③ の経路がこれに依存する）。
+
+| # | 決めること | 決まらないと何が止まるか | 決める人（案） | 期限（案） |
+|---|---|---|---|---|
+| N15 | 移行ツールを何にするか | ① の版の書き方と、タスクのイメージが決まらない | アーキ担当 | Q-38 の後 |
+| N16 | リファレンス値（②）と業務の値（④）の境目 | 区分やコードを GitHub と画面のどちらで直すかが決まらない | アーキ担当 + 業務 | N1 と同時 |
+| N17 | 本番の適用の承認者と作業の時間帯 | 本番の Environments を設定できない | オーナー + 運用 | 段階 3 の前 |
+| N18 | Glue のカタログを全環境に持つか、本番だけか | `sync-catalog` の対象と費用が決まらない | アーキ担当 | 段階 2 の前 |
+| N19 | Aurora の自動検出の一般提供を待つか、クローラで始めるか | 技術メタが載る時期が決まらない | アーキ担当 | 段階 2 の前 |
+
 ---
 
-## 8. 採らなかった構成
+## 9. 採らなかった構成
 
 | 案 | 採らなかった理由 | 見直す条件 |
 |---|---|---|
@@ -617,7 +861,7 @@ ALB は公開サブネットに置くため、**CloudFront を通らない直接
 
 ---
 
-## 9. このドキュメントで確認していないこと
+## 10. このドキュメントで確認していないこと
 
 1. **この構成は机上の案で、1 つも動かしていない**。段階 1 の PoC も未実施
 2. **費用を試算していない**。@8,000 円/月で成立するかは分からない。ALB・NAT Gateway・Transfer Family・Aurora・常駐するコンテナ・インターフェイス型の VPC エンドポイントは、使わなくても時間で課金されるが、金額は取得していない
@@ -631,7 +875,7 @@ ALB は公開サブネットに置くため、**CloudFront を通らない直接
 6. **`tenant_id` が既存テーブルにあるかを確認していない**。無ければ §4.1 の前提が崩れ、移行の作業量が変わる
 7. §0 の 7 つと §1.2 の 5 つは**仮置き**で、決定ではない
 8. **性能・可用性・復旧時間の目標を置いていない**。複数 AZ にする以外の設計根拠が無い
-9. §8 の「見直す条件」は目安で、数値の基準を決めていない
+9. §9 の「見直す条件」は目安で、数値の基準を決めていない
 10. 災害対策（別リージョンへの退避）は扱っていない
 11. 「Vercel の使用量課金はトラフィック増で跳ねやすい」（§7）は**出典未確認**
 12. §7 の「830 社・18 万ライセンス」は**ブループリントの記載値**で、互いに噛み合っていない（Q-13 / Q-15 が未決）
@@ -640,10 +884,19 @@ ALB は公開サブネットに置くため、**CloudFront を通らない直接
 15. **Cognito は、1 つのユーザープールにつなげる企業の ID 基盤の数に上限がある**（既定 300、引き上げて 1,000。Amazon Cognito Developer Guide「Quotas」を L2 レビュアーが 2026-12-10 に取得して確認）。830 社がそれぞれつなぐと既定値を超える。何社が SSO を使うかは未確認
 16. **EventBridge と SQS がイベントの順序を保つかを確認していない**。会計のイベントが順序に依存するなら設計が変わる
 17. S3 Object Lock で電子帳簿保存法の保存要件を満たせるかは未確認（Q-04）
-18. イベント配信を PostgreSQL だけで済ませる案と比べていない（§5.1 / §8）
+18. イベント配信を PostgreSQL だけで済ませる案と比べていない（§5.1 / §9）
 19. 取引先 EDI の接続手順、ALB への直接アクセスを塞ぐ方法は未確認
 20. スキーマの呼び名（`hub` と `mdm` / `ods`）を文書間で揃えていない
 21. 証憑の上げ下ろしをアプリ経由にした場合のファイルサイズの上限を見ていない
+22. **§8 の経路は 1 つも動かしていない。** ECS の 1 回実行タスクから隔離サブネットの Aurora に届くかも、Actions がタスクの終了を待てるかも試していない
+23. RDS Data API が Aurora のどの構成で使えるか、DDL を流せるかを確認していない（公式ページを curl したが本文が取れなかった）
+24. Glue の業務文脈を書く API の名前と必要な権限、自動検出が新しい表を取り込むまでの時間を確認していない
+25. Glue のクローラ（JDBC 接続）で Aurora PostgreSQL を読めるかを今回は確認していない
+26. `CREATE INDEX CONCURRENTLY` がトランザクションの中で使えないことを原文で確かめていない
+27. GitHub Environments の承認者（required reviewers）が、このリポジトリのプランと公開範囲で使えるかを確認していない
+28. ② と ④ の境目（§8.1）、ロールの分け方（§8.2）、承認の順番（§8.4）は**案で、合意していない**
+29. Glue のクローラが作る従来型のテーブルに、業務文脈（フォーム・用語集）を付けられるかを確認していない。付けられなければ N19 のクローラ案は代わりにならない
+30. 「Glue の既定のカタログはアカウント × リージョンに 1 つ」（§8.3）を本書では原文で確かめていない（05 の記述に依っている）
 
 ---
 
@@ -652,4 +905,8 @@ ALB は公開サブネットに置くため、**CloudFront を通らない直接
 - [全体像](00-overview.md)
 - [ビジネスアーキテクチャ](01-business.md)
 - [システム構成](02-system.md)
+- [データアーキテクチャ](04-data.md)
+- [データ管理の将来像](05-data-future.md)
+- [AI 駆動開発の将来像](06-ai-driven-future.md)
+- [インプリメント設計 04 クラウド](../implementation/04-cloud.md)
 - [未決事項台帳](../open-questions.md)

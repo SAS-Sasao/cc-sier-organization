@@ -446,6 +446,9 @@ details .table-wrap{box-shadow:none;}
 <tr><td><strong>A-10</strong></td><td><strong>AI 駆動開発のブループリント</strong></td><td>縦に人・AI（Claude Code）・ソリューション（GitHub・AWS）、横に 6 段階（依頼〜反映・還流）。各マスに使う製品・機能</td><td>アーキテクチャ AI 駆動</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-11</strong></td><td><strong>知識のメタモデル（ER 風）</strong></td><td>案件・要求・業務・用語・分類・アプリ・利用・エンティティ・属性・ルール・関連・決定・ADR の 13 個のつながり</td><td>アーキテクチャ AI 駆動</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-12</strong></td><td><strong>生成の流れ（9 手順）</strong></td><td>人・GitHub・Claude Code・Actions の 4 レーン。差し戻しと還流</td><td>アーキテクチャ AI 駆動</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-13</strong></td><td><strong>Aurora・Glue への入口と経路（素案）</strong></td><td>入口 5 つ（構造・リファレンス値・意味・業務の値・初期移行）。GitHub → Actions → OIDC → ECS の 1 回実行タスク → Aurora、Actions → Glue の API。原本は draw.io</td><td>アーキテクチャ インフラ構成</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-14</strong></td><td><strong>スキーマ変更を反映する順番（素案）</strong></td><td>人・Actions・Aurora・Glue × PR・開発・検証・本番・点検。下段に拡張 → 移行 → 縮約</td><td>アーキテクチャ インフラ構成</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-15</strong></td><td><strong>どこで何を管理するか</strong></td><td>置き場所（製品共通・ハブ・各アプリ・ハブの外）× 区分。ハブの中にゴールデン・共通コード・共通トランザクション</td><td>アーキテクチャ データ</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-07</strong></td><td><strong>開発のループ</strong></td><td>誰が・いつ・どこで・何を使って。外側＝案件の周回／内側＝やり直しの周回</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-08</strong></td><td><strong>標準化の 2 軸</strong></td><td>開発環境（直せる）とプロダクト（直せない）の対比</td><td>インプリメント 05</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-09</strong></td><td><strong>インプリメント設計の親とサブ</strong></td><td>親 1 本とサブ 7 本を 3 つのまとまりで。扱う仕組みの ID つき</td><td>インプリメント設計（親）</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
@@ -468,12 +471,13 @@ details .table-wrap{box-shadow:none;}
 <tr><td>Who</td><td>3</td><td>2</td></tr>
 <tr><td>When</td><td>3</td><td>1</td></tr>
 <tr><td>Where</td><td>4</td><td>4</td></tr>
-<tr><td>How</td><td>23</td><td>21</td></tr>
+<tr><td>How</td><td>26</td><td>24</td></tr>
 <tr><td>How much</td><td>3</td><td>1</td></tr>
 <tr><td>ERP 入門シリーズ</td><td>12</td><td>12</td></tr>
-<tr><td><strong>合計</strong></td><td><strong>59</strong></td><td><strong>50</strong></td></tr>
+<tr><td><strong>合計</strong></td><td><strong>62</strong></td><td><strong>53</strong></td></tr>
 </tbody></table></div>
-<p><strong>実装済みは 38 件</strong>（A-01〜A-12 / O-01 / O-04 / O-05 / O-07 / O-08 / O-09 / E-01 / E-04 / E-05 / R-03 / Y-01 / Y-02 / Y-04 / Y-05 / B-01〜B-12）、<strong>残り 21 件</strong>。★★ 50 件のうち 38 件が済みです。</p>
+<p><strong>実装済みは 41 件</strong>（A-01〜A-15 / O-01 / O-04 / O-05 / O-07 / O-08 / O-09 / E-01 / E-04 / E-05 / R-03 / Y-01 / Y-02 / Y-04 / Y-05 / B-01〜B-12）、<strong>残り 21 件</strong>。★★ 53 件のうち 41 件が済みです。</p>
+<blockquote><strong>2026-12-15（夕方）</strong>: インフラ構成 03 に §8「Aurora・Glue への導入と反映（素案）」を足し、A-13（入口と経路）と A-14（反映の順番）を加えました。データアーキテクチャ 04 §3.3 に A-15（どこで何を管理するか）を加えました。3 枚とも draw.io が原本です。</blockquote>
 <blockquote><strong>2026-12-15（午後）</strong>: インプリメント設計を親 + サブ 7 本に分け、O-04・O-05・O-08・E-05 をサブへ移しました。親に O-09 を足しました。A-10 は draw.io を原本にして描き直し（人・AI・ソリューションの観点を追加）、O-09 も draw.io で作りました。原本は <code>docs/erp/**/drawio/*.drawio</code>、SVG への変換は <code>tools/visual/drawio2svg.py</code> です。</blockquote>
 <blockquote><strong>2026-12-15</strong>: アーキテクチャ 04（データアーキテクチャ）の図 A-04〜A-06 と、05（データ管理の将来像）の図 A-07〜A-09 を追加しました（How の行に計上）。同日、06（AI 駆動開発の将来像）の図 A-10〜A-12 を追加し、A-04 を ER 風に描き直しました。</blockquote>
 <blockquote><strong>2026-12-15</strong>: 入門 30・31（生産管理）の図 B-04〜B-09 を追加しました。あわせて集計表に「ERP 入門シリーズ」の行を足し、合計を数え直しています。 従来の「合計 39 / ★★ 30」は入門シリーズの 3 件を足すと 40 / 31 になるはずで、<strong>1 件ずつ少なく書かれていました</strong>。 同日、入門 32（業務フロー）の図 B-10〜B-12 を追加しました。B-10・B-11 は一般的なモデルケースの図で、成果物 B-3（To-Be 業務フロー）の図ではありません。</blockquote>
@@ -568,7 +572,7 @@ details .table-wrap{box-shadow:none;}
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">要件定義で必要な成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-15 17:44</p>
+  <p class="updated">生成: 2026-12-15 18:08</p>
 </div>
 
 <div id="figBar">
