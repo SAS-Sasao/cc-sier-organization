@@ -437,6 +437,12 @@ details .table-wrap{box-shadow:none;}
 <tr><td><strong>A-01</strong></td><td><strong>システムアーキテクチャ全体図</strong></td><td>3 ゾーン（業務モジュール / データハブ / 分析基盤）。正本の所在と未決を示す</td><td>PJ 運営ガイド §1 / アーキテクチャ 全体像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-02</strong></td><td><strong>モジュールの成熟度と欠けている連携</strong></td><td>単体は進んでいるが連携は全て未実装</td><td>アーキテクチャ 全体像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-03</strong></td><td><strong>製品構成（ERP / HCM / MDM）</strong></td><td>括り方と、MDM が共有するマスタ・トランザクション</td><td>アーキテクチャ 全体像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-04</strong></td><td><strong>汎化したデータモデル（5 層 × 4 主題）</strong></td><td>63 エンティティの配置と、ゴールデン / 共通コード / 共通トランザクション / 個別の仕分け</td><td>アーキテクチャ データ</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-05</strong></td><td><strong>ゴールデンマスタの共通の型</strong></td><td>ID 台帳・版・関係・共通コード・アプリの属性の関係</td><td>アーキテクチャ データ</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-06</strong></td><td><strong>ゴールデンか個別かの判定</strong></td><td>5 つの問いで 4 区分に振り分ける</td><td>アーキテクチャ データ</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-07</strong></td><td><strong>データ管理の将来像</strong></td><td>原本（GitHub）→ 反映（Actions）→ 意味の台帳（Glue Data Catalog）→ 使う側（人・Claude Code・AWS Context）と値の正本（Aurora）</td><td>アーキテクチャ 将来像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-08</strong></td><td><strong>04 の 1 行がカタログでどう見えるか</strong></td><td>04 の列 → フォーム・用語集・参照リンク・リネージ</td><td>アーキテクチャ 将来像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-09</strong></td><td><strong>データ管理の段階</strong></td><td>GitHub / AWS / Claude × 段階 1〜3</td><td>アーキテクチャ 将来像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-07</strong></td><td><strong>開発のループ</strong></td><td>誰が・いつ・どこで・何を使って。外側＝案件の周回／内側＝やり直しの周回</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-08</strong></td><td><strong>標準化の 2 軸</strong></td><td>開発環境（直せる）とプロダクト（直せない）の対比</td><td>インプリメント設計</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>O-06</td><td>仕組み 33 項目の充足状況</td><td>✅3 / 🔶13 / ❌12 の分布</td><td>インプリメント設計</td><td>SVG（ヒートマップ）</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
@@ -458,12 +464,13 @@ details .table-wrap{box-shadow:none;}
 <tr><td>Who</td><td>3</td><td>2</td></tr>
 <tr><td>When</td><td>3</td><td>1</td></tr>
 <tr><td>Where</td><td>4</td><td>4</td></tr>
-<tr><td>How</td><td>13</td><td>11</td></tr>
+<tr><td>How</td><td>19</td><td>17</td></tr>
 <tr><td>How much</td><td>3</td><td>1</td></tr>
 <tr><td>ERP 入門シリーズ</td><td>12</td><td>12</td></tr>
-<tr><td><strong>合計</strong></td><td><strong>49</strong></td><td><strong>40</strong></td></tr>
+<tr><td><strong>合計</strong></td><td><strong>55</strong></td><td><strong>46</strong></td></tr>
 </tbody></table></div>
-<p><strong>実装済みは 28 件</strong>（A-01 / A-02 / A-03 / O-01 / O-04 / O-05 / O-07 / O-08 / E-01 / E-04 / E-05 / R-03 / Y-01 / Y-02 / Y-04 / Y-05 / B-01〜B-12）、<strong>残り 21 件</strong>。★★ 40 件のうち 28 件が済みです。</p>
+<p><strong>実装済みは 34 件</strong>（A-01〜A-09 / O-01 / O-04 / O-05 / O-07 / O-08 / E-01 / E-04 / E-05 / R-03 / Y-01 / Y-02 / Y-04 / Y-05 / B-01〜B-12）、<strong>残り 21 件</strong>。★★ 46 件のうち 34 件が済みです。</p>
+<blockquote><strong>2026-12-15</strong>: アーキテクチャ 04（データアーキテクチャ）の図 A-04〜A-06 と、05（データ管理の将来像）の図 A-07〜A-09 を追加しました（How の行に計上）。</blockquote>
 <blockquote><strong>2026-12-15</strong>: 入門 30・31（生産管理）の図 B-04〜B-09 を追加しました。あわせて集計表に「ERP 入門シリーズ」の行を足し、合計を数え直しています。 従来の「合計 39 / ★★ 30」は入門シリーズの 3 件を足すと 40 / 31 になるはずで、<strong>1 件ずつ少なく書かれていました</strong>。 同日、入門 32（業務フロー）の図 B-10〜B-12 を追加しました。B-10・B-11 は一般的なモデルケースの図で、成果物 B-3（To-Be 業務フロー）の図ではありません。</blockquote>
 <blockquote><strong>2026-12-09</strong>: R-01（束ね方）と R-02（紐づき）を <strong>R-03 に統合</strong>しました。2 枚に分けると 「どのフェーズで作るか」と「何に依存するか」が別々になって判断できないためです。 新規に <strong>A-01 システムアーキテクチャ全体図</strong>を追加しました。</blockquote>
 <hr>
@@ -556,7 +563,7 @@ details .table-wrap{box-shadow:none;}
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">要件定義で必要な成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-15 15:42</p>
+  <p class="updated">生成: 2026-12-15 16:29</p>
 </div>
 
 <div id="figBar">

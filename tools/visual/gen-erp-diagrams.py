@@ -3120,6 +3120,497 @@ def seisan_cycles() -> str:
 
 
 # ════════════════════════════════════════════════════════════
+# アーキテクチャ 04 データアーキテクチャ（A-04 / A-05 / A-06）
+# ════════════════════════════════════════════════════════════
+# 区分ごとの見た目。ゴールデン=塗り / 共通コード=灰 / 共通トランザクション=橙 / 個別=破線
+DATA_KIND = {
+    "g": (f"color-mix(in srgb,{AC} 26%,{BG2})", AC, "1.6", "", T, 700),
+    "c": (BG3, BD, "1.1", "", T, 400),
+    "t": (f"color-mix(in srgb,{WARN} 22%,{BG2})", WARN, "1.5", "", T, 700),
+    "i": ("none", M, "1.1", ' stroke-dasharray="4 3"', M, 400),
+}
+
+
+def _data_pill(x, y, w, h, kind, label):
+    fill, stroke, sw, dash, fg, fw = DATA_KIND[kind]
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{fill}" stroke="{stroke}" '
+            f'stroke-width="{sw}"{dash}/>'
+            f'<text x="{x + 7}" y="{y + h/2 + 3.6}" font-size="10" font-weight="{fw}" fill="{fg}">{label}</text>')
+
+
+# ── A-04 汎化したデータモデル（5 層 × 4 主題） ──
+def data_matrix() -> str:
+    U = "A4"
+    COLS = ["自社組織", "取引先", "品目", "横断"]
+    LAYERS = ["リファレンス", "リソース", "関係", "ビジネスルール", "トランザクション・残高"]
+    CELLS = {
+        (0, 0): [("c", "O1 役職・等級"), ("c", "O2 組織の種別"), ("i", "O3 雇用区分")],
+        (0, 1): [("g", "O4 会社"), ("g", "O5 事業所・拠点"), ("g", "O6 組織"), ("g", "O7 従業員"),
+                 ("g", "O8 倉庫"), ("g", "O9 店舗"), ("g", "O10 原価センタ"), ("i", "O11 設備・作業区")],
+        (0, 2): [("g", "O12 組織の階層"), ("g", "O13 所属"), ("g", "O14 組織×原価C")],
+        (0, 3): [("i", "O15 承認経路 ※"), ("i", "O16 勤務体系"), ("i", "O17 給与・評価規程")],
+        (0, 4): [("i", "O18 勤怠・給与・評価")],
+        (1, 0): [("c", "P1 取引先区分"), ("c", "P2 締め・支払区分")],
+        (1, 1): [("g", "P3 取引先"), ("g", "P4 取引先の拠点"), ("g", "P5 銀行口座"), ("i", "P6 担当者")],
+        (1, 2): [("g", "P7 役割"), ("g", "P8 取引先どうし"), ("g", "P9 取引口座"), ("i", "P10 担当営業")],
+        (1, 3): [("g", "P11 取引条件"), ("i", "P12 与信限度"), ("i", "P13 得意先別価格"),
+                 ("i", "P14 仕入・外注単価")],
+        (1, 4): [("i", "P15 受注・出荷・請求"), ("i", "P16 発注・受入")],
+        (2, 0): [("c", "I1 品目区分"), ("c", "I2 品目分類")],
+        (2, 1): [("g", "I3 品目"), ("t", "I4 ロット・シリアル")],
+        (2, 2): [("g", "I5 品目×拠点"), ("g", "I6 代替品・後継品"), ("i", "I7 取引先の品番")],
+        (2, 3): [("g", "I8 単位換算"), ("g", "I9 在庫管理ルール"), ("i", "I10 販売価格"),
+                 ("i", "I11 部品表・工順"), ("i", "I12 生産・補充条件")],
+        (2, 4): [("t", "I13 在庫の移動・残高"), ("t", "I14 引当 ※"), ("i", "I15 製造指図・実績"),
+                 ("i", "I16 POS の売上")],
+        (3, 0): [("c", "X1 通貨"), ("c", "X2 国・地域"), ("c", "X3 単位"), ("c", "X4 税区分・税率"),
+                 ("c", "X5 カレンダー"), ("c", "X6 勘定科目")],
+        (3, 1): [],
+        (3, 2): [("g", "X7 コード対応表")],
+        (3, 3): [("c", "X9 採番の規則"), ("c", "X10 税の端数処理"), ("i", "X11 仕訳の決め方")],
+        (3, 4): [("t", "X8 伝票の連結"), ("i", "X12 仕訳・元帳")],
+    }
+    LX, CW, TOP = 150, 258, 74
+    PW, PH, GAP, PADY = 122, 22, 4, 10
+    W = LX + CW * 4 + 18
+    rows = []
+    for li in range(5):
+        n = max(len(CELLS[(ci, li)]) for ci in range(4))
+        rows.append(max(1, (n + 1) // 2))
+    g = [defs(U)]
+    g.append(f'<text x="20" y="26" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'ゴールデンマスタはリソースと関係の段に集まり、ビジネスルールの段はほとんど個別アプリに残る</text>')
+    for ci, c in enumerate(COLS):
+        x = LX + CW * ci
+        g.append(f'<rect x="{x + 3}" y="40" width="{CW - 6}" height="26" rx="7" fill="{BG3}" stroke="{BD}"/>')
+        g.append(f'<text x="{x + CW/2}" y="57" text-anchor="middle" font-size="12" font-weight="700" '
+                 f'fill="{T}">{c}</text>')
+    y = TOP
+    for li, lname in enumerate(LAYERS):
+        hh = rows[li] * (PH + GAP) - GAP + PADY * 2
+        g.append(f'<rect x="18" y="{y}" width="{W - 36}" height="{hh}" rx="8" '
+                 f'fill="{BG2 if li % 2 == 0 else "none"}" stroke="{B}"/>')
+        g.append(f'<text x="30" y="{y + hh/2 + 4}" font-size="11.5" font-weight="700" fill="{T}">{lname}</text>')
+        for ci in range(4):
+            items = CELLS[(ci, li)]
+            x0 = LX + CW * ci + 4
+            for k, (kind, label) in enumerate(items):
+                px = x0 + (k % 2) * (PW + 4)
+                py = y + PADY + (k // 2) * (PH + GAP)
+                g.append(_data_pill(px, py, PW, PH, kind, label))
+            if not items:
+                g.append(f'<text x="{x0 + 6}" y="{y + hh/2 + 4}" font-size="10" fill="{M}">（該当なし）</text>')
+        y += hh + 6
+    # 凡例
+    ly = y + 8
+    LEG = [("g", "ゴールデンマスタ 23（ハブ）"), ("c", "共通コード 14"), ("t", "共通トランザクション 4（仮）"),
+           ("i", "個別アプリ 21")]
+    lx = 20
+    for kind, label in LEG:
+        g.append(_data_pill(lx, ly, 20, 16, kind, ""))
+        g.append(f'<text x="{lx + 26}" y="{ly + 12}" font-size="10.5" fill="{T}">{label}</text>')
+        lx += 200
+    g.append(f'<text x="{lx}" y="{ly + 12}" font-size="10" fill="{M}">※ 要判断。'
+             f'X13 利用者・権限は MDM の外（認証基盤）</text>')
+    H = ly + 30
+    return _svg(W, H, "汎化したデータモデルの全体配置。横は自社組織・取引先・品目・横断の 4 列、"
+                "縦はリファレンス・リソース・関係・ビジネスルール・トランザクションと残高の 5 段。"
+                "63 のエンティティを、ゴールデンマスタ 23、共通コード 14、共通トランザクション 4、"
+                "個別アプリ 21、MDM の外 1 に仕分けた。ゴールデンマスタはリソースと関係の段に集まり、"
+                "ビジネスルールの段は価格・部品表・給与規程など多くが個別アプリに残る。"
+                "リファレンスの段はほとんどが共通コード。", "\n  ".join(g))
+
+
+# ── A-05 ゴールデンマスタの共通の型 ──
+def golden_pattern() -> str:
+    U = "A5"
+    W, H = 1100, 488
+    g = [defs(U)]
+
+    def box(x, y, w, h, title, sub, kind="c", sub2=""):
+        fill, stroke, sw, dash, fg, _ = DATA_KIND[kind]
+        s = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{fill}" stroke="{stroke}" '
+             f'stroke-width="{sw}"{dash} filter="url(#sh{U})"/>'
+             f'<text x="{x + w/2}" y="{y + 24}" text-anchor="middle" font-size="12.5" font-weight="700" '
+             f'fill="{T}">{title}</text>'
+             f'<text x="{x + w/2}" y="{y + 43}" text-anchor="middle" font-size="10" fill="{T}">{sub}</text>')
+        if sub2:
+            s += (f'<text x="{x + w/2}" y="{y + 59}" text-anchor="middle" font-size="9.5" '
+                  f'fill="{M}">{sub2}</text>')
+        return s
+
+    def lab(x, y, t, anc="middle"):
+        return f'<text x="{x}" y="{y}" text-anchor="{anc}" font-size="9.5" fill="{M}">{t}</text>'
+
+    arrow = f'fill="none" stroke="{M}" stroke-width="1.5" marker-end="url(#ar{U})"'
+    # 枠
+    g.append(f'<rect x="16" y="44" width="{W - 32}" height="262" rx="12" fill="{BG2}" stroke="{AC}" '
+             f'stroke-width="1.4"/>')
+    g.append(f'<text x="30" y="64" font-size="11.5" font-weight="700" fill="{AC}">'
+             f'hub スキーマ — ゴールデンマスタ（品目の例）</text>')
+    g.append(f'<rect x="16" y="326" width="{W - 32}" height="146" rx="12" fill="none" stroke="{BD}" '
+             f'stroke-dasharray="6 5"/>')
+    g.append(f'<text x="30" y="346" font-size="11.5" font-weight="700" fill="{T}">'
+             f'各アプリのスキーマ — アプリだけが使う属性</text>')
+    g.append(f'<text x="20" y="28" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'変わらない ID 台帳を中心に置き、変わるもの（版・関係）と区分（共通コード）を外に出す</text>')
+    # 1 段目
+    g.append(box(40, 92, 200, 70, "コード対応表", "販売の商品コード ↔ 全社 ID", "g", "移行期は必須"))
+    g.append(box(310, 92, 200, 70, "ID 台帳", "全社品目 ID・作った日・廃止した日", "g", "中身は変えない"))
+    for k in (2, 1):
+        g.append(f'<rect x="{590 + 6*k}" y="{92 - 6*k}" width="200" height="70" rx="10" '
+                 f'fill="{BG3}" stroke="{BD}"/>')
+    g.append(box(590, 92, 200, 70, "版", "名称・基準単位・税区分・JAN", "g", "有効期間 4/1〜（版を足していく）"))
+    g.append(box(860, 92, 200, 70, "共通コード", "品目区分・単位・税区分", "c", "区分の名前が変わっても版は直さない"))
+    g.append(f'<path d="M240,127 H306" {arrow}/>')
+    g.append(lab(273, 120, "対応"))
+    g.append(f'<path d="M590,127 H514" {arrow}/>')
+    g.append(lab(552, 120, "ID を持つ"))
+    g.append(f'<path d="M790,127 H856" {arrow}/>')
+    g.append(lab(823, 120, "コード値"))
+    # 2 段目
+    g.append(box(590, 206, 200, 70, "関係", "ID・ID・種類・有効期間", "g", "品目 × 拠点、代替品など"))
+    g.append(box(860, 206, 200, 70, "別の ID 台帳", "拠点・組織・取引先", "g", "同じ型で作る"))
+    g.append(f'<path d="M590,241 H490 V166" {arrow}/>')
+    g.append(f'<path d="M790,241 H856" {arrow}/>')
+    g.append(box(40, 206, 200, 70, "付帯ルール", "単位換算・在庫の管理ルール", "g", "1 件に付く値だけハブ（§3.2）"))
+    # アプリ
+    apps = [(40, "販売（sales）", "販売単位・標準売価・販売の可否"),
+            (390, "生産（production）", "部品表・工順・リードタイム"),
+            (760, "拡張（ext）", "顧客が足した項目")]
+    for x, t, s in apps:
+        g.append(box(x, 372, 300, 70, t, s, "i", "全社品目 ID を外部キーで持つ"))
+    g.append(f'<path d="M330,372 V166" {arrow}/>')
+    g.append(f'<path d="M410,372 V166" {arrow}/>')
+    g.append(f'<path d="M790,372 V318 H455 V166" {arrow}/>')
+    g.append(lab(322, 296, "ID 台帳を指す（版は指さない）", "end"))
+    return _svg(W, H, "ゴールデンマスタの共通の型。品目を例に、hub スキーマの中心に全社 ID だけを持つ ID 台帳を置く。"
+                "名称や税区分などの属性は有効期間つきの版として足していき、版は ID 台帳を指す。"
+                "版は区分を共通コードのコード値で持つ。関係は 2 つの ID と種類と有効期間を持ち、別の ID 台帳と結ぶ。"
+                "コード対応表は各アプリのコードと全社 ID を結ぶ。販売・生産・拡張の各スキーマは、"
+                "アプリだけが使う属性を持ち、版ではなく ID 台帳を外部キーで指す。ハブには品目 1 件に付く付帯ルール（単位換算・在庫の管理ルール）だけを置き、価格表や部品表は各アプリの専用の表にする。",
+                "\n  ".join(g))
+
+
+# ── A-06 ゴールデンマスタか、個別アプリかの判定 ──
+def master_decision() -> str:
+    U = "A6"
+    W, H = 1010, 478
+    g = [defs(U)]
+    arrow = f'fill="none" stroke="{M}" stroke-width="1.5" marker-end="url(#ar{U})"'
+
+    def q(x, y, t1, t2):
+        return (f'<rect x="{x}" y="{y}" width="180" height="70" rx="12" fill="{BG3}" stroke="{BD}" '
+                f'stroke-width="1.3" filter="url(#sh{U})"/>'
+                f'<text x="{x + 90}" y="{y + 30}" text-anchor="middle" font-size="11.5" font-weight="700" '
+                f'fill="{T}">{t1}</text>'
+                f'<text x="{x + 90}" y="{y + 50}" text-anchor="middle" font-size="9.5" fill="{M}">{t2}</text>')
+
+    def out(x, y, kind, t1, t2):
+        fill, stroke, sw, dash, fg, _ = DATA_KIND[kind]
+        return (f'<rect x="{x}" y="{y}" width="180" height="66" rx="10" fill="{fill}" stroke="{stroke}" '
+                f'stroke-width="{sw}"{dash}/>'
+                f'<text x="{x + 90}" y="{y + 28}" text-anchor="middle" font-size="12" font-weight="700" '
+                f'fill="{T}">{t1}</text>'
+                f'<text x="{x + 90}" y="{y + 47}" text-anchor="middle" font-size="9.5" fill="{M}">{t2}</text>')
+
+    def yn(x, y, t, anc="start"):
+        return (f'<text x="{x}" y="{y}" text-anchor="{anc}" font-size="10" font-weight="700" '
+                f'fill="{AC2}">{t}</text>')
+
+    g.append(f'<text x="20" y="28" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'最初の問いで「照会だけ・分析だけ」と「アプリごとに別の値」は数えない。数えると、ほとんどのデータがハブに上がる</text>')
+    g.append(q(30, 60, "2 つ以上のアプリが", "処理中に同じ値を使うか"))
+    g.append(q(280, 60, "日々増える記録か", "受注・在庫の移動など"))
+    g.append(q(530, 60, "名寄せが要るか", "またはその 1 件に付く値か"))
+    g.append(q(780, 60, "法令や標準で", "決まるか"))
+    g.append(q(280, 196, "2 つ以上のアプリが", "書くか（増減させるか）"))
+    g.append(f'<path d="M210,95 H276" {arrow}/>' + yn(222, 88, "はい"))
+    g.append(f'<path d="M460,95 H526" {arrow}/>' + yn(472, 88, "いいえ"))
+    g.append(f'<path d="M710,95 H776" {arrow}/>' + yn(722, 88, "いいえ"))
+    g.append(f'<path d="M370,130 V192" {arrow}/>' + yn(378, 166, "はい"))
+    # 結果
+    g.append(out(30, 340, "i", "個別アプリ", "そのアプリのスキーマ（全社 ID は持つ）"))
+    g.append(out(280, 340, "t", "共通トランザクション", "ハブ（仮。Q-40）例: 在庫"))
+    g.append(out(530, 340, "g", "ゴールデンマスタ", "ハブ。申請と承認で更新"))
+    g.append(out(780, 196, "c", "共通コード（製品共通）", "提供元が全テナントへ配る"))
+    g.append(out(780, 340, "c", "共通コード（テナント設定）", "ハブ。顧客が管理画面で設定"))
+    g.append(f'<path d="M90,130 V336" {arrow}/>' + yn(98, 240, "いいえ"))
+    g.append(f'<path d="M280,231 H160 V336" {arrow}/>' + yn(266, 224, "いいえ", "end"))
+    g.append(f'<text x="168" y="300" font-size="9" fill="{M}">ハブには伝票の連結だけ</text>')
+    g.append(f'<path d="M370,266 V336" {arrow}/>' + yn(378, 306, "はい"))
+    g.append(f'<path d="M620,130 V336" {arrow}/>' + yn(628, 240, "はい"))
+    g.append(f'<path d="M870,130 V192" {arrow}/>' + yn(878, 166, "はい"))
+    g.append(f'<path d="M960,95 H988 V373 H964" {arrow}/>' + yn(992, 240, "いいえ", "end"))
+    g.append(f'<rect x="20" y="424" width="{W - 40}" height="38" rx="10" fill="{BG3}" stroke="{WARN}" '
+             f'stroke-dasharray="6 5"/>')
+    g.append(f'<text x="36" y="447" font-size="10.5" fill="{T}">1 つのエンティティを丸ごと仕分けるのではない。'
+             f'<tspan font-weight="700">属性ごとに同じ問いを当てる</tspan>'
+             f'（品目なら、税区分はゴールデン・部品表は個別。§4）</text>')
+    return _svg(W, H, "ゴールデンマスタか個別アプリかの判定の流れ。2 つ以上のアプリが業務の処理中に同じ値を使わなければ個別アプリ（照会だけ・分析だけ・アプリごとに別の値は数えない）。"
+                "使う場合、日々増える記録なら、2 つ以上のアプリが書くときは共通トランザクション、"
+                "書かないときは個別アプリでハブには伝票の連結だけを置く。記録でない場合、"
+                "名寄せが要るか、ゴールデンマスタの 1 件に付く値ならゴールデンマスタ。必要がなく、法令や標準で決まるなら"
+                "製品共通の共通コード、決まらないならテナント設定の共通コード。属性ごとに同じ問いを当てる。",
+                "\n  ".join(g))
+
+
+# ════════════════════════════════════════════════════════════
+# アーキテクチャ 05 データ管理の将来像（A-07 / A-08 / A-09）
+# ════════════════════════════════════════════════════════════
+# 提供元の色。GitHub=灰 / AWS=accent / Claude=accent2。破線=候補・未提供
+VENDOR = {
+    "gh": (BG3, T),
+    "aws": (f"color-mix(in srgb,{AC} 20%,{BG2})", AC),
+    "cl": (f"color-mix(in srgb,{AC2} 18%,{BG2})", AC2),
+}
+
+
+def _vbox(U, x, y, w, h, vendor, title, sub="", sub2="", dashed=False, shadow=True):
+    fill, stroke = VENDOR[vendor]
+    dash = ' stroke-dasharray="6 4"' if dashed else ""
+    sh = f' filter="url(#sh{U})"' if shadow and not dashed else ""
+    s = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{fill if not dashed else "none"}" '
+         f'stroke="{stroke}" stroke-width="1.5"{dash}{sh}/>'
+         f'<text x="{x + w/2}" y="{y + (22 if sub else h/2 + 4)}" text-anchor="middle" font-size="12" '
+         f'font-weight="700" fill="{T}">{title}</text>')
+    if sub:
+        s += (f'<text x="{x + w/2}" y="{y + 40}" text-anchor="middle" font-size="9.8" fill="{T}">{sub}</text>')
+    if sub2:
+        s += (f'<text x="{x + w/2}" y="{y + 55}" text-anchor="middle" font-size="9.2" fill="{M}">{sub2}</text>')
+    return s
+
+
+# ── A-07 データ管理の将来像（全体図） ──
+def data_future() -> str:
+    U = "A7"
+    W, H = 1180, 612
+    g = [defs(U)]
+    ar = f'fill="none" stroke="{M}" stroke-width="1.5" marker-end="url(#ar{U})"'
+    ard = f'fill="none" stroke="{M}" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#ar{U})"'
+
+    def lab(x, y, t, anc="middle", col=None):
+        return (f'<text x="{x}" y="{y}" text-anchor="{anc}" font-size="9.5" '
+                f'fill="{col or M}">{t}</text>')
+
+    g.append(f'<text x="20" y="22" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'定義の原本は GitHub、意味の台帳は Glue Data Catalog、値の正本は Aurora のハブ。人も AI も同じカタログを見る</text>')
+    # GitHub 枠
+    g.append(f'<rect x="20" y="60" width="240" height="262" rx="12" fill="none" stroke="{BD}" stroke-width="1.3"/>')
+    g.append(f'<text x="34" y="80" font-size="11.5" font-weight="700" fill="{T}">GitHub — 定義の原本</text>')
+    g.append(_vbox(U, 34, 92, 212, 50, "gh", "用語集", "Markdown（純売上・ゴールデンマスタ…）"))
+    g.append(_vbox(U, 34, 152, 212, 50, "gh", "データの約束ごと", "YAML（04 の区分・決める人・正本）"))
+    g.append(_vbox(U, 34, 212, 212, 50, "gh", "スキーマの定義", "マイグレーション"))
+    g.append(f'<rect x="34" y="274" width="212" height="34" rx="17" fill="{BG2}" stroke="{BD}"/>')
+    g.append(f'<text x="140" y="295" text-anchor="middle" font-size="10" font-weight="700" fill="{T}">'
+             f'PR で承認（CODEOWNERS = スチュワード）</text>')
+    # Actions
+    g.append(_vbox(U, 284, 150, 150, 60, "gh", "GitHub Actions", "検査して反映する"))
+    g.append(f'<path d="M246,117 H264 V170 H280" {ar}/>')
+    g.append(f'<path d="M246,177 H280" {ar}/>')
+    g.append(f'<path d="M246,237 H264 V190 H280" {ar}/>')
+    # Glue
+    gx, gy, gw, gh = 490, 44, 400, 290
+    g.append(f'<rect x="{gx}" y="{gy}" width="{gw}" height="{gh}" rx="12" fill="{VENDOR["aws"][0]}" '
+             f'stroke="{AC}" stroke-width="1.8" filter="url(#sh{U})"/>')
+    g.append(f'<text x="{gx + 16}" y="{gy + 22}" font-size="12.5" font-weight="700" fill="{T}">'
+             f'AWS Glue Data Catalog — 意味の台帳</text>')
+    g.append(f'<text x="{gx + 16}" y="{gy + 38}" font-size="9.5" fill="{M}">業務文脈・検索は一般提供（32 リージョン。東京は未確認）</text>')
+    cells = [("資産（自動検出）", "Aurora の列・制約はプレビュー"), ("用語集", "業務の言葉と定義"),
+             ("フォーム", "区分・決める人・正本"), ("参照リンク", "Git の 04-data.md・見本 SQL"),
+             ("リネージ", "どこから作られたか"), ("システムテーブル", "SQL で登録漏れを点検")]
+    for i, (t, s) in enumerate(cells):
+        cx = gx + 16 + (i % 2) * 188
+        cy = gy + 52 + (i // 2) * 76
+        g.append(f'<rect x="{cx}" y="{cy}" width="178" height="62" rx="9" fill="{BG2}" stroke="{AC}" stroke-width="1"/>')
+        g.append(f'<text x="{cx + 89}" y="{cy + 26}" text-anchor="middle" font-size="11.5" font-weight="700" fill="{T}">{t}</text>')
+        g.append(f'<text x="{cx + 89}" y="{cy + 45}" text-anchor="middle" font-size="9.6" fill="{M}">{s}</text>')
+    g.append(f'<path d="M434,180 H486" {ar}/>')
+    g.append(lab(460, 172, "書き込む"))
+    # 参照リンクが Git を指す（上を回る）
+    g.append(f'<path d="M{gx + 300},{gy} V36 H140 V56" {ard}/>')
+    g.append(lab(470, 32, "参照リンクは GitHub の文書を指す"))
+    # 使う側
+    ux = 930
+    g.append(f'<text x="{ux}" y="58" font-size="11.5" font-weight="700" fill="{T}">使う側</text>')
+    g.append(_vbox(U, ux, 68, 230, 62, "gh", "人（スチュワード・分析者）", "コンソール・Athena の SQL"))
+    g.append(_vbox(U, ux, 146, 230, 62, "cl", "Claude Code + Skill", "SearchAssets → GetAsset → 照会", "re:Invent のデモの形（東京は未確認）"))
+    g.append(_vbox(U, ux, 224, 230, 62, "aws", "AWS Context（MCP）", "コンテキストグラフ・出典つきの答え", "", dashed=True))
+    g.append(f'<rect x="{ux + 128}" y="276" width="96" height="20" rx="10" fill="{WARN}"/>')
+    g.append(f'<text x="{ux + 176}" y="290" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">東京は未提供</text>')
+    g.append(f'<path d="M890,99 H926" {ar}/>')
+    g.append(f'<path d="M890,177 H926" {ar}/>')
+    g.append(f'<path d="M890,255 H926" {ard}/>')
+    # データ帯
+    g.append(f'<rect x="20" y="372" width="{W - 40}" height="150" rx="12" fill="none" stroke="{BD}" stroke-dasharray="6 5"/>')
+    g.append(f'<text x="34" y="392" font-size="11.5" font-weight="700" fill="{T}">データ — 値の正本（AWS・東京を想定）</text>')
+    g.append(_vbox(U, 34, 410, 212, 92, "aws", "AWS Entity Resolution", "名寄せの候補を出す", "承認してからハブへ（東京は未確認）", dashed=True))
+    g.append(_vbox(U, 296, 410, 270, 92, "aws", "Aurora PostgreSQL", "hub / sales / production / hcm / ext", "04 の仕分けどおり"))
+    g.append(_vbox(U, 606, 410, 270, 92, "aws", "S3・Iceberg・Redshift", "分析基盤（Q-32）", "Lake Formation で権限・Data Quality で検査"))
+    g.append(_vbox(U, 916, 410, 230, 92, "cl", "製品の画面（顧客向け）", "テナントごとの用語・指標", "Q-06・N8。カタログとは別", dashed=True))
+    g.append(f'<path d="M246,456 H292" {ard}/>')
+    g.append(f'<path d="M359,210 V406" {ar}/>')
+    g.append(lab(367, 300, "スキーマを適用", "start"))
+    g.append(f'<path d="M520,410 V338" {ar}/>')
+    g.append(lab(528, 360, "自動検出", "start"))
+    g.append(f'<path d="M720,410 V338" {ar}/>')
+    g.append(lab(728, 360, "自動検出", "start"))
+    # 凡例
+    ly = 548
+    lx = 20
+    for v, t in [("gh", "GitHub ／ 人"), ("aws", "AWS"), ("cl", "Claude ／ 製品")]:
+        fill, stroke = VENDOR[v]
+        g.append(f'<rect x="{lx}" y="{ly}" width="22" height="16" rx="5" fill="{fill}" stroke="{stroke}" stroke-width="1.4"/>')
+        g.append(f'<text x="{lx + 30}" y="{ly + 12}" font-size="10.5" fill="{T}">{t}</text>')
+        lx += 150
+    g.append(f'<rect x="{lx}" y="{ly}" width="22" height="16" rx="5" fill="none" stroke="{M}" stroke-dasharray="4 3"/>')
+    g.append(f'<text x="{lx + 30}" y="{ly + 12}" font-size="10.5" fill="{T}">破線 = 候補・未提供・別の仕組み</text>')
+    g.append(f'<text x="20" y="{ly + 40}" font-size="10" fill="{M}">どれも決定ではない。'
+             f'段階 1（GitHub と Claude Code）はクラウドの選定（Q-20）を待たずに始められる</text>')
+    return _svg(W, H, "データ管理の将来像。GitHub に用語集・データの約束ごと・スキーマの定義を置き、PR でスチュワードが承認する。"
+                "GitHub Actions が検査して、AWS Glue Data Catalog に用語・フォーム・参照リンクを書き込み、Aurora にスキーマを適用する。"
+                "Glue Data Catalog は Aurora と分析基盤から資産を自動で取り込み（Aurora のテーブルの中身はプレビュー）、用語集・フォーム・参照リンク・リネージ・"
+                "システムテーブルを持つ。参照リンクは GitHub の文書を指す。人はコンソールと SQL で、Claude Code は Skill を読んで"
+                "検索 API で同じカタログを使う。AWS Context は東京リージョンで提供されていないため破線。AWS Entity Resolution は"
+                "名寄せの候補を出す役で、東京で使えるかは未確認。顧客向けの用語・指標は製品の画面に別に持つ。", "\n  ".join(g))
+
+
+# ── A-08 04 の 1 行がカタログでどう見えるか ──
+def catalog_asset() -> str:
+    U = "A8"
+    W, H = 1120, 560
+    g = [defs(U)]
+    ar = f'fill="none" stroke="{M}" stroke-width="1.4" marker-end="url(#ar{U})"'
+    g.append(f'<text x="20" y="24" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'04 の表の列は、そのままカタログのフォームと用語になる（品目 I3 の例。テーブル名は仮）</text>')
+    # 左: 04 の行
+    g.append(f'<rect x="20" y="44" width="300" height="490" rx="12" fill="{BG2}" stroke="{BD}"/>')
+    g.append(f'<text x="36" y="68" font-size="12" font-weight="700" fill="{T}">04 §3.3 の 1 行（I3 品目）</text>')
+    ROWS = [("区分", "ゴールデン"), ("決める（業務）", "マスタ管理が採番"), ("正本", "ハブ"),
+            ("使うアプリ", "全アプリ"), ("履歴", "有効期間"), ("範囲", "テナント"),
+            ("用語（04 §8）", "ゴールデンマスタ・全社 ID"), ("判定の理由（§3.2・§4）", "本文"),
+            ("照会の規則（§5.2）", "基準日を付ける")]
+    ys = []
+    for i, (k, v) in enumerate(ROWS):
+        y = 84 + i * 48
+        ys.append(y + 18)
+        g.append(f'<rect x="34" y="{y}" width="272" height="36" rx="7" fill="{BG3}" stroke="{BD}"/>')
+        g.append(f'<text x="44" y="{y + 15}" font-size="9.5" fill="{M}">{k}</text>')
+        g.append(f'<text x="44" y="{y + 30}" font-size="11" font-weight="700" fill="{T}">{v}</text>')
+    # 右: カタログの資産カード
+    cx, cy, cw, ch = 420, 44, 680, 490
+    g.append(f'<rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="14" fill="{VENDOR["aws"][0]}" '
+             f'stroke="{AC}" stroke-width="1.8" filter="url(#sh{U})"/>')
+    g.append(f'<text x="{cx + 20}" y="{cy + 28}" font-size="13.5" font-weight="700" fill="{T}">hub.item_version</text>')
+    g.append(f'<text x="{cx + 190}" y="{cy + 28}" font-size="10" fill="{M}">資産の種類 amazon.rds::Table（Aurora から自動検出。プレビュー）</text>')
+    g.append(f'<text x="{cx + 20}" y="{cy + 48}" font-size="10" fill="{T}">説明: 全社品目の属性。有効期間つきの版。'
+             f'<tspan font-weight="700">販売価格・部品表はここに無い</tspan>（各アプリ）</text>')
+
+    def sect(y, h, title):
+        return (f'<rect x="{cx + 16}" y="{y}" width="{cw - 32}" height="{h}" rx="9" fill="{BG2}" stroke="{B}"/>'
+                f'<text x="{cx + 30}" y="{y + 19}" font-size="10.5" font-weight="700" fill="{AC}">{title}</text>')
+    # フォーム
+    fy = cy + 62
+    g.append(sect(fy, 196, "フォーム「MDM 台帳」（スチュワードが入れる）"))
+    FORM = [("区分", "ゴールデンマスタ"), ("スチュワード", "マスタ管理"), ("正本", "ハブ（hub スキーマ）"),
+            ("使うアプリ", "全アプリ"), ("履歴", "有効期間"), ("範囲", "テナント")]
+    for i, (k, v) in enumerate(FORM):
+        y = fy + 30 + i * 27
+        g.append(f'<text x="{cx + 34}" y="{y + 12}" font-size="10" fill="{M}">{k}</text>')
+        g.append(f'<rect x="{cx + 150}" y="{y}" width="230" height="20" rx="5" fill="{BG3}" stroke="{BD}"/>')
+        g.append(f'<text x="{cx + 158}" y="{y + 14}" font-size="10.5" font-weight="700" fill="{T}">{v}</text>')
+    g.append(f'<text x="{cx + 400}" y="{fy + 48}" font-size="9.5" fill="{M}">自動で入るもの（プレビュー）</text>')
+    for i, t in enumerate(["列・型・主キー・外部キー", "制約・インデックス", "行レベルセキュリティの設定"]):
+        g.append(f'<text x="{cx + 400}" y="{fy + 70 + i * 20}" font-size="10" fill="{T}">・{t}</text>')
+    # 用語
+    ty = fy + 206
+    g.append(sect(ty, 58, "用語集"))
+    lx = cx + 34
+    for t in ["ゴールデンマスタ", "全社 ID", "品目", "有効期間"]:
+        w = 18 + len(t) * 11
+        g.append(f'<rect x="{lx}" y="{ty + 28}" width="{w}" height="20" rx="10" fill="color-mix(in srgb,{AC} 24%,{BG2})" stroke="{AC}"/>')
+        g.append(f'<text x="{lx + w/2}" y="{ty + 42}" text-anchor="middle" font-size="10" font-weight="700" fill="{T}">{t}</text>')
+        lx += w + 8
+    # 参照リンク
+    ry = ty + 68
+    g.append(sect(ry, 74, "参照リンク（AI エージェントが読む）"))
+    g.append(f'<text x="{cx + 34}" y="{ry + 40}" font-size="10.5" fill="{T}">・GitHub の docs/erp/architecture/04-data.md（§3.2 判定の理由・§4.1 属性の割り振り）</text>')
+    g.append(f'<text x="{cx + 34}" y="{ry + 60}" font-size="10.5" fill="{T}">・基準日を付けて版を引く見本の SQL</text>')
+    # リネージ
+    ly2 = ry + 84
+    g.append(sect(ly2, 50, "リネージ"))
+    g.append(f'<text x="{cx + 34}" y="{ly2 + 38}" font-size="10.5" fill="{T}">'
+             f'ハブの API → hub.item_version → 分析基盤の品目（取り込みの方式は Q-32）</text>')
+    # 対応の矢印
+    mapping = [(0, fy + 40), (1, fy + 67), (2, fy + 94), (3, fy + 121), (4, fy + 148), (5, fy + 175),
+               (6, ty + 38), (7, ry + 36), (8, ry + 56)]
+    for i, ty2 in mapping:
+        y0 = ys[i]
+        mid = 360 + (i % 3) * 14
+        g.append(f'<path d="M306,{y0} H{mid} V{ty2} H{cx + 26}" {ar} stroke-opacity="0.7"/>')
+    return _svg(W, H, "04 の 1 行がカタログでどう見えるか。品目 I3 を例に、04 の表の区分・決める人・正本・使うアプリ・履歴・範囲を、"
+                "Glue Data Catalog の資産 hub.item_version（Aurora から自動検出したテーブル。この取り込みはプレビュー。名前は仮）のフォーム「MDM 台帳」の項目に写す。"
+                "列・制約・行レベルセキュリティの設定は自動で入る。04 の用語は用語集に、判定の理由と照会の規則は"
+                "GitHub の 04-data.md と見本の SQL への参照リンクにする。リネージはハブの API から分析基盤までをつなぐ。",
+                "\n  ".join(g))
+
+
+# ── A-09 段階 — いつ何を使うか ──
+def future_stages() -> str:
+    U = "A9"
+    W, H = 1100, 404
+    g = [defs(U)]
+    LX, CW, TOP, RH = 150, 312, 74, 86
+    STAGES = [("段階 1", "要件定義中（〜1 月）"), ("段階 2", "検証環境"), ("段階 3", "本番・製品機能")]
+    LANES = [("GitHub", "gh"), ("AWS", "aws"), ("Claude", "cl")]
+    CELLS = {
+        (0, 0): [("用語集・約束ごとの YAML", False), ("PR + CODEOWNERS で承認・Actions で検査", False)],
+        (0, 1): [("Actions から Glue へ書き込み", False)],
+        (0, 2): [("申請の受付を Issues か画面か", True)],
+        (1, 0): [("（使わない）", None)],
+        (1, 1): [("Glue 自動検出・業務文脈", False), ("システムテーブルで点検", False)],
+        (1, 2): [("Entity Resolution で名寄せ", True), ("AWS Context（東京提供後）", True)],
+        (2, 0): [("Claude Code の Skill で YAML を読む", False)],
+        (2, 1): [("Skill で Glue の検索 API", False)],
+        (2, 2): [("スチュワード補助のエージェント", True), ("顧客向けの用語・指標（Q-06）", True)],
+    }
+    g.append(f'<text x="20" y="26" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'段階 1 は GitHub と Claude Code だけで始められる。AWS の製品は段階 2 から（Q-20 の後）</text>')
+    for si, (s, sub) in enumerate(STAGES):
+        x = LX + CW * si
+        g.append(f'<rect x="{x + 4}" y="40" width="{CW - 8}" height="28" rx="7" fill="{BG3}" stroke="{BD}"/>')
+        g.append(f'<text x="{x + CW/2}" y="58" text-anchor="middle" font-size="11.5" fill="{T}">'
+                 f'<tspan font-weight="700">{s}</tspan>　{sub}</text>')
+    for li, (lname, v) in enumerate(LANES):
+        y = TOP + li * (RH + 8)
+        fill, stroke = VENDOR[v]
+        g.append(f'<rect x="20" y="{y}" width="{W - 40}" height="{RH}" rx="10" fill="none" stroke="{B}"/>')
+        g.append(f'<rect x="20" y="{y}" width="118" height="{RH}" rx="10" fill="{fill}" stroke="{stroke}" stroke-width="1.4"/>')
+        g.append(f'<text x="79" y="{y + RH/2 + 5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="{T}">{lname}</text>')
+        for si in range(3):
+            items = CELLS[(li, si)]
+            x = LX + CW * si + 10
+            for k, (t, dashed) in enumerate(items):
+                py = y + 12 + k * 36
+                if dashed is None:
+                    g.append(f'<text x="{x + 6}" y="{py + 18}" font-size="10.5" fill="{M}">{t}</text>')
+                    continue
+                dash = ' stroke-dasharray="5 4"' if dashed else ""
+                g.append(f'<rect x="{x}" y="{py}" width="{CW - 28}" height="28" rx="8" '
+                         f'fill="{"none" if dashed else fill}" stroke="{stroke}" stroke-width="1.3"{dash}/>')
+                g.append(f'<text x="{x + 10}" y="{py + 18}" font-size="10.5" font-weight="{400 if dashed else 700}" '
+                         f'fill="{T}">{t}</text>')
+    by = TOP + 3 * (RH + 8) + 4
+    g.append(f'<text x="20" y="{by + 12}" font-size="10" fill="{M}">破線 = 条件つき（東京での提供・費用の試算・Q-06 などが先）。'
+             f'時期はすべて案で、合意していない</text>')
+    return _svg(W, H, "データ管理の段階。段階 1（要件定義中）は GitHub に用語集と約束ごとの YAML を置き、Actions で検査し、"
+                "Claude Code の Skill で読む。AWS は使わない。段階 2（検証環境）は Actions から Glue Data Catalog へ書き込み、"
+                "自動検出と業務文脈、システムテーブルでの点検を使い、Claude Code の Skill から Glue の検索 API を呼ぶ。"
+                "段階 3（本番・製品機能）は条件つきで、Entity Resolution での名寄せ、東京で提供された後の AWS Context、"
+                "スチュワード補助のエージェント、顧客向けの用語・指標を検討する。", "\n  ".join(g))
+
+
+# ════════════════════════════════════════════════════════════
 # 差し込み
 # ════════════════════════════════════════════════════════════
 def inject(path: Path, did: str, svg: str) -> bool:
@@ -3149,6 +3640,10 @@ if __name__ == "__main__":
                                      ("a-03", product_structure())],
         "architecture/01-business": [("y-05", biz_flow()), ("y-01", revenue_path())],
         "architecture/03-infrastructure": [("e-01", system_landscape())],
+        "architecture/04-data": [("a-04", data_matrix()), ("a-05", golden_pattern()),
+                                 ("a-06", master_decision())],
+        "architecture/05-data-future": [("a-07", data_future()), ("a-08", catalog_asset()),
+                                        ("a-09", future_stages())],
         "system-implementation-design": [
             ("o-01", positioning("system-implementation-design")),
             ("e-04", stack()),
