@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-15T15:46:01",
-  "case_count": 381,
+  "updated_at": "2026-12-15T16:31:06",
+  "case_count": 383,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -11798,6 +11798,64 @@
           ".companies/domain-tech-collection/docs/erp/basics/32-seisan-flow.md"
         ],
         "started": "2026-12-15T15:43:15"
+      }
+    },
+    {
+      "id": "20261215-155522-erp-data-architecture",
+      "state": {
+        "request_keywords": [
+          "OKではグロースナウのデータアーキテクチャを考えたい",
+          "先ずはゴールデンマスタの内容を整理する為データモデルの概要作成が必要だと思う",
+          "横軸として自社組織",
+          "取引先",
+          "品目",
+          "縦軸をリファレンス",
+          "リソース",
+          "ビジネスルールなどで整理した上で汎化したデータモデル整理をし"
+        ],
+        "request_head": "OKではグロースナウのデータアーキテクチャを考えたい。先ずはゴールデンマスタの内容を整理する為データモデルの概要作成が必",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 1
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/architecture/04-data.md"
+        ],
+        "started": "2026-12-15T15:55:22"
+      }
+    },
+    {
+      "id": "20261215-161809-erp-data-future",
+      "state": {
+        "request_keywords": [
+          "https://dev.classmethod.jp/articles/aws-context-glossary/",
+          "https://dev.classmethod.jp/articles/reinvent-2026-ant313-aws-glue-data-catalog-metadata-hub/",
+          "ここら辺のAWSソリューションってメタデータ管理やマスタデータ管理に使用できると思うこのPRに将来像として整理してドキュメント追加してほしいかも",
+          "この2つに限らずAWSやGh",
+          "claudeのソリューションで使用できるものは解説整理してほしい",
+          "絵にもしてほしい"
+        ],
+        "request_head": "https://dev.classmethod.jp/articles/aws-context-glossary/ ht",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 1
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/architecture/05-data-future.md"
+        ],
+        "started": "2026-12-15T16:18:09"
       }
     }
   ],
