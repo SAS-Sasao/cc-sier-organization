@@ -78,6 +78,7 @@ org: domain-tech-collection
 
 | タスクID | 内容 | 担当 | NG日時 | 問題ファイル | Issue |
 |---------|------|------|--------|------------|-------|
+| 06-ai-driven-future | 06-ai-driven-future | SAS-Sasao | 2026-12-15 16:57 | `06-ai-driven-future.md` | — |
 | 05-data-future | 05-data-future | SAS-Sasao | 2026-12-15 16:19 | `05-data-future.md` | — |
 | 04-data | 04-data | SAS-Sasao | 2026-12-15 16:01 | `04-data.md` | — |
 | 01-business | 01-business | SAS-Sasao | 2026-12-10 15:48 | `01-business.md` | — |

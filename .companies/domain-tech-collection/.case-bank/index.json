@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-15T16:34:51",
-  "case_count": 383,
+  "updated_at": "2026-12-15T17:11:43",
+  "case_count": 384,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -11856,6 +11856,36 @@
           ".companies/domain-tech-collection/docs/erp/architecture/05-data-future.md"
         ],
         "started": "2026-12-15T16:18:09"
+      }
+    },
+    {
+      "id": "20261215-164859-erp-ai-model-gen",
+      "state": {
+        "request_keywords": [
+          "05-data-future.html",
+          "をAI駆動開発の将来像としても整理して絵にしてほしい",
+          "Claude",
+          "Code",
+          "に業務データ/メタデータ/データモデルの整理などの情報を渡し",
+          "業務や案件に合った最適なデータモデルやアプリアーキテクチャを生成させる形にしたい",
+          "そのためのインプリメント設計も考えたい",
+          "全体の配置の図は関連性もERっぽく表現したい"
+        ],
+        "request_head": "05-data-future.html をAI駆動開発の将来像としても整理して絵にしてほしい。Claude Code に",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 1
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/architecture/06-ai-driven-future.md"
+        ],
+        "started": "2026-12-15T16:48:59"
       }
     }
   ],
