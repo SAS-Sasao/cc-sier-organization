@@ -2,13 +2,13 @@
 task_id: "20261215-155522-erp-data-architecture"
 org: "domain-tech-collection"
 operator: "SAS-Sasao"
-status: in-progress
+status: completed
 mode: "direct"
 started: "2026-12-15T15:55:22"
-completed: ""
+completed: "2026-12-15T16:13:02"
 request: "OKではグロースナウのデータアーキテクチャを考えたい。先ずはゴールデンマスタの内容を整理する為データモデルの概要作成が必要だと思う。横軸として自社組織、取引先、品目。縦軸をリファレンス、リソース、ビジネスルールなどで整理した上で汎化したデータモデル整理をし、その中でMDMでゴールデンマスタとして扱うべきエンティティ（テーブル）を整理したい。個別アプリでのみ管理するべきマスタなのか共通として扱うべきマスタなのかで整理する。アーキ全体やインフラ構成/アプリ構成など全体を確認しながら整理してほしい"
-issue_number: null
-pr_number: null
+issue_number: 1063
+pr_number: 1062
 subagents: [general-purpose]
 l0_gate: pass
 l0_retries: 0
@@ -61,6 +61,10 @@ L2 2 回目: composite 0.89 pass（s1 0.95 / s2 0.88 / s3 0.85 / s4 0.82 / s5 0.
 ### [2026-12-15 16:12] secretary
 
 HTML 生成、カード 1 件、視覚確認 PASS（致命 0・警告 0、図 3 点と表・スマホを目視）。
+
+### [2026-12-15 16:13] secretary
+
+PR #1062 / Issue #1063 を作成。マージはオーナーが行う。
 
 ### 検証していないこと
 
