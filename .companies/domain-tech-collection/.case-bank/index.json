@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-10T16:25:54",
-  "case_count": 373,
+  "updated_at": "2026-12-15T14:53:07",
+  "case_count": 379,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -11557,6 +11557,189 @@
           ".companies/domain-tech-collection/docs/erp/open-questions.md"
         ],
         "started": "2026-12-10T15:36:57"
+      }
+    },
+    {
+      "id": "20261210-193306-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト自動生成",
+          "2026-12-10",
+          "daily-digest-automation",
+          "workflow",
+          "Phase",
+          "2-5"
+        ],
+        "request_head": "日次ダイジェスト自動生成（2026-12-10）— daily-digest-automation workflow P",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.98,
+        "clarity": 0.98,
+        "total": 0.97,
+        "failure_reason": "",
+        "judge_comment": "/company-daily-digest l2_scores から自動マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-12-10T20:15:00+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-10T19:33:06+09:00"
+      }
+    },
+    {
+      "id": "20261211-203813-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.95,
+        "accuracy": 0.95,
+        "clarity": 0.975,
+        "total": 0.96,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup)=avg(0.95,0.95), accuracy=avg(s2_links,s3_summary)=avg(1.00,0.90), clarity=avg(s4_cross_domain,s6_violations)=avg(0.95,1.00)",
+        "judged_at": "2026-12-11T20:52:09+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-11T20:38:13+09:00"
+      }
+    },
+    {
+      "id": "20261212-205346-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.975,
+        "accuracy": 0.95,
+        "clarity": 0.975,
+        "total": 0.97,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup), accuracy=avg(s2_links,s3_summary), clarity=avg(s4_cross_domain,s6_violations)",
+        "judged_at": "2026-12-12T21:15:49+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-12T20:53:46+09:00"
+      }
+    },
+    {
+      "id": "20261213-184235-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.9,
+        "accuracy": 0.975,
+        "clarity": 0.925,
+        "total": 0.93,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup)=0.90, accuracy=avg(s2_links,s3_summary)=0.975, clarity=avg(s4_cross_domain,s6_violations)=0.925",
+        "judged_at": "2026-12-13T19:03:06+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-13T18:42:35+09:00"
+      }
+    },
+    {
+      "id": "20261214-190312-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト",
+          "2026-12-14",
+          "自動生成",
+          "GitHub",
+          "Actions"
+        ],
+        "request_head": "日次ダイジェスト 2026-12-14 自動生成（GitHub Actions）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": null,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-14T19:03:12+09:00"
+      }
+    },
+    {
+      "id": "20261215-142809-erp-basics-seisan",
+      "state": {
+        "request_keywords": [
+          "ERPの勉強資料に生産管理システムで必要な機能についての解説および",
+          "業務についての解説ページを用意して欲しい"
+        ],
+        "request_head": "ERPの勉強資料に生産管理システムで必要な機能についての解説および、業務についての解説ページを用意して欲しい",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 5
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/basics/00-curriculum.md",
+          ".companies/domain-tech-collection/docs/erp/open-questions.md",
+          ".companies/domain-tech-collection/docs/erp/basics/30-seisan-gyomu.md",
+          ".companies/domain-tech-collection/docs/erp/basics/31-seisan-kinou.md",
+          ".companies/domain-tech-collection/docs/erp/diagram-inventory.md"
+        ],
+        "started": "2026-12-15T14:28:09"
       }
     }
   ],
