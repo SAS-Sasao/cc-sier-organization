@@ -3728,6 +3728,22 @@ O09_LABEL = ("インプリメント設計の構成。親のシステムインプ
 
 # ── A-10 AI 駆動開発のブループリント ──
 # 原本は draw.io（docs/erp/architecture/drawio/a-10-blueprint.drawio）。人が draw.io で直し、ここで SVG にする。
+A13_DRAWIO = ERP / "architecture/drawio/a-13-aurora-glue-entry.drawio"
+A13_LABEL = ("Aurora と Glue Data Catalog への入口と経路（素案）。入口は 5 つ。① 構造（版番号つき SQL）・② リファレンス値・③ 意味（用語集・フォーム・参照リンク）は"
+             "GitHub が原本で、同じ PR で審査し、マージ後に Actions の deploy-db と sync-catalog が OIDC で環境ごとの IAM ロールを引き受ける。"
+             "Aurora は隔離サブネットにあり外と通信しないため、deploy-db は ECS の 1 回実行タスクを動かし、タスクが DDL を当ててからリファレンス値を upsert する。"
+             "Glue は VPC の外の API なので sync-catalog が直接書く。技術メタは Glue が Aurora から自動検出する（プレビュー、破線）。"
+             "④ 業務の値は画面・API から業務アプリとハブサービスを通って、⑤ 初期移行は S3 取込バケットと取込ワーカーを通って Aurora に入る。④⑤ は GitHub を通さない。")
+A14_DRAWIO = ERP / "architecture/drawio/a-14-schema-release.drawio"
+A14_LABEL = ("スキーマ変更を反映する順番（素案）。列は ① PR・② 開発・③ 検証・④ 本番・⑤ 点検、行は人・GitHub Actions・Aurora・Glue Data Catalog。"
+             "PR はアーキ担当とスチュワードが承認し、validate が使い捨ての PostgreSQL に全版を当て直す。マージで開発に自動適用し、"
+             "検証と本番は承認者が承認してから適用する。本番は適用前にスナップショットを取り、全テナントに同時に効く。各環境で DB が成功してからカタログを同期し、"
+             "最後にシステムテーブルでフォームの無い表を抜き出してスチュワードが直す。下段は変え方で、拡張・移行・縮約の 3 回に分け、本番で戻す版は流さない。")
+A15_DRAWIO = ERP / "architecture/drawio/a-15-where-managed.drawio"
+A15_LABEL = ("どこで何を管理するか。置き場所は 4 つ。製品共通には法令・標準で決まるコード（通貨・国・税率・祝日）と、標準を配って顧客が足すコードの標準部分。"
+             "ハブ（hub スキーマ・ハブサービス）にはゴールデンマスタ 23 件（自社組織・取引先・品目・コード対応表）、共通コード（テナント設定）、"
+             "共通トランザクション（在庫の移動と残高・伝票の連結など）が入る。各アプリのスキーマには個別の 21 件（販売・購買・生産・店舗・HCM・会計）。"
+             "ハブの外は認証基盤の利用者・権限。各アプリはハブの API で書き、ハブの値は読み取り専用で読む。")
 A10_DRAWIO = ERP / "architecture/drawio/a-10-blueprint.drawio"
 A10_LABEL = ("AI 駆動開発のブループリント。縦に観点（人・AI＝Claude Code・ソリューション＝GitHub と AWS）、"
              "横に段階（1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流）を取った表。"
@@ -3944,9 +3960,12 @@ if __name__ == "__main__":
                                      ("a-02", module_maturity()),
                                      ("a-03", product_structure())],
         "architecture/01-business": [("y-05", biz_flow()), ("y-01", revenue_path())],
-        "architecture/03-infrastructure": [("e-01", system_landscape())],
+        "architecture/03-infrastructure": [("e-01", system_landscape()),
+                                          ("a-13", drawio_svg(A13_DRAWIO, "A13", A13_LABEL)),
+                                          ("a-14", drawio_svg(A14_DRAWIO, "A14", A14_LABEL))],
         "architecture/04-data": [("a-04", data_matrix()), ("a-05", golden_pattern()),
-                                 ("a-06", master_decision())],
+                                 ("a-06", master_decision()),
+                                 ("a-15", drawio_svg(A15_DRAWIO, "A15", A15_LABEL))],
         "architecture/05-data-future": [("a-07", data_future()), ("a-08", catalog_asset()),
                                         ("a-09", future_stages())],
         "architecture/06-ai-driven-future": [("a-10", drawio_svg(A10_DRAWIO, "A10", A10_LABEL)), ("a-11", knowledge_model()),

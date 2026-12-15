@@ -246,6 +246,7 @@ details .table-wrap{box-shadow:none;}
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-15</td></tr>
+<tr><td>更新日</td><td>2026-12-15（§3.3 に置き場所の見方と図 A-15 を追加）</td></tr>
 <tr><td>ドキュメント種別</td><td>アーキテクチャ（v0.1 叩き台）</td></tr>
 <tr><td>対象</td><td>汎化したデータモデルの枠組みと、MDM でゴールデンマスタとして扱うエンティティ／個別アプリだけで持つエンティティの仕分け</td></tr>
 <tr><td>決めたいこと</td><td><strong>Q-40「MDM にどこまで上げるか」（期限 12/19）</strong>の判断材料。成果物 C-4（概念データモデル）の手前の整理</td></tr>
@@ -297,7 +298,7 @@ details .table-wrap{box-shadow:none;}
 <tr><td><strong>テナント</strong></td><td>取引先、品目、従業員、組織</td><td>顧客</td></tr>
 </tbody></table></div>
 <p><strong>ゴールデンマスタはテナントごとに作ります。</strong> 名寄せはテナントの中だけで行い、テナントをまたいで「同じ取引先だ」と結ぶことはしません（顧客のデータを他社の処理に使わないため。<strong>推奨で、Q-03 / Q-36 に依存</strong>）。</p>
-<p><strong>「製品が標準を配り、テナントが足す」コードは 2 か所に分けて置きます</strong>（推奨）。標準は製品共通の置き場所（§5.4 の食い違い 1。案 a なら <code>ref</code>）に置き、テナントが足した分だけをハブに置きます。テナントを作るときに標準をハブへ写すことはしません（写すと、標準の改定を全テナントへ配り直すことになるため）。§3.3 の正本の列で「製品共通 + ハブ」と書いたものがこれに当たります。</p>
+<p><strong>「製品が標準を配り、テナントが足す」コードは 2 か所に分けて置きます</strong>（推奨）。標準は製品共通の置き場所（§5.4 の食い違い 1。案 a なら <code>ref</code>）に置き、テナントが足した分だけをハブに置きます。テナントを作るときに標準をハブへ写すことはしません（写すと、標準の改定を全テナントへ配り直すことになるため）。§3.3 の「置き場所（正本）」の列で「製品共通 + ハブ」と書いたものがこれに当たります。</p>
 <hr>
 <h2 id="h2">2. 汎化したデータモデル</h2>
 <h3>2.1 全体の配置</h3>
@@ -552,86 +553,154 @@ details .table-wrap{box-shadow:none;}
 <tr><td>I9</td><td>在庫の管理ルール</td><td>品目（I3）</td><td>在庫を共通に置く場合（仮）、ロット・期限の扱いは在庫と一体</td></tr>
 </tbody></table></div>
 <p><strong>同じルールの段でも、X9 採番の規則と X10 税の端数処理は共通コード（テナント設定）にしました。</strong> 1 件ごとに付く値ではなく、テナントに 1 つの設定だからです。</p>
-<h3>3.3 エンティティ一覧（63 件）</h3>
-<p>「使うアプリ」は To-Be の想定です。購買・在庫が対象か（Q-31）、会計が GrowthNow の中にあるか（Q-39）は決まっていません。</p>
+<h3>3.3 どこで何を管理するか — エンティティ一覧（63 件）</h3>
+<p><strong>「ハブ」と「ゴールデンマスタ」は別の軸です。</strong></p>
+<ul>
+<li><strong>ハブは置き場所です。</strong> <code>hub</code> スキーマと、それを持つハブサービスのことで、全アプリが共有する 1 か所です（<a href="03-infrastructure.html">インフラ構成</a> §4.1）</li>
+<li><strong>ゴールデンマスタは、ハブに入れるものの 1 種類です。</strong> 取引先・品目・従業員のように、アプリごとにコードが違っても「同じもの」と分かる必要があるデータを、名寄せして 1 件にしたものです</li>
+<li><strong>ハブにはほかに 2 種類が入ります。</strong> 共通コード（テナント設定）と、共通トランザクション（在庫のように 2 つ以上のアプリが書く記録）です</li>
+</ul>
+<p>下の表の列で言うと、<strong>「置き場所」が「どこで」、「区分」が「何として」</strong>です。まず置き場所ごとに見てください。</p>
+<!-- diagram:a-15 -->
+<div class="fig">
+<svg viewBox="0 0 1360 600" role="img" aria-label="どこで何を管理するか。置き場所は 4 つ。製品共通には法令・標準で決まるコード（通貨・国・税率・祝日）と、標準を配って顧客が足すコードの標準部分。ハブ（hub スキーマ・ハブサービス）にはゴールデンマスタ 23 件（自社組織・取引先・品目・コード対応表）、共通コード（テナント設定）、共通トランザクション（在庫の移動と残高・伝票の連結など）が入る。各アプリのスキーマには個別の 21 件（販売・購買・生産・店舗・HCM・会計）。ハブの外は認証基盤の利用者・権限。各アプリはハブの API で書き、ハブの値は読み取り専用で読む。" style="width:100%;height:auto;min-width:min(100%,1115px);max-width:1360px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arA150" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <marker id="arA151" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <filter id="shA15" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter>
+  </defs>
+  <text x="20" y="18.5" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--accent2)">ハブは「置き場所」、ゴールデンマスタは「ハブに入れるものの 1 種類」。ハブにはほかに共通コードと共通トランザクションが入る</text>
+  <rect x="20" y="36" width="210" height="516" rx="6.3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6"/>
+  <text x="32" y="55.5" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--text)">製品共通</text>
+  <text x="32" y="71.4" text-anchor="start" font-size="9.5" fill="var(--muted)">全テナント共通。当社が配る</text>
+  <rect x="250" y="36" width="470" height="516" rx="12" fill="var(--bg2)" stroke="var(--info)" stroke-width="1.6"/>
+  <text x="262" y="55.5" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--info)">ハブ（hub スキーマ・ハブサービス）</text>
+  <text x="262" y="71.4" text-anchor="start" font-size="9.5" fill="var(--muted)">全アプリが共有する 1 か所</text>
+  <rect x="840" y="36" width="360" height="516" rx="10.8" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6"/>
+  <text x="852" y="55.5" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--text)">各アプリのスキーマ（個別）</text>
+  <text x="852" y="71.4" text-anchor="start" font-size="9.5" fill="var(--muted)">そのアプリだけが書く</text>
+  <rect x="1220" y="36" width="120" height="516" rx="3.6" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="1230" y="55.5" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--text)">ハブの外</text>
+  <rect x="32" y="88" width="186" height="120" rx="12" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA15)"/><text x="125" y="123.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">法令・標準で決まる</text><text x="125" y="137.5" text-anchor="middle" font-size="9.7" fill="var(--muted)">通貨 X1</text><text x="125" y="151.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">国・地域 X2</text><text x="125" y="166.1" text-anchor="middle" font-size="9.7" fill="var(--muted)">税区分・税率 X4</text><text x="125" y="180.3" text-anchor="middle" font-size="9.7" fill="var(--muted)">祝日 X5</text>
+  <rect x="32" y="226" width="186" height="160" rx="12" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA15)"/><text x="125" y="266.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">標準を配り、顧客が足す</text><text x="125" y="281.2" text-anchor="middle" font-size="9.7" fill="var(--muted)">組織の種別 O2</text><text x="125" y="295.5" text-anchor="middle" font-size="9.7" fill="var(--muted)">取引先の区分 P1</text><text x="125" y="309.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">締め・支払の区分 P2</text><text x="125" y="324.1" text-anchor="middle" font-size="9.7" fill="var(--muted)">品目区分 I1</text><text x="125" y="338.3" text-anchor="middle" font-size="9.7" fill="var(--muted)">単位 X3</text><text x="125" y="352.6" text-anchor="middle" font-size="9.7" fill="var(--muted)">勘定科目 X6</text>
+  <text x="32" y="411.4" text-anchor="start" font-size="9.5" fill="var(--muted)">置き場所は未決（N1）</text>
+  <text x="32" y="427.4" text-anchor="start" font-size="9.5" fill="var(--muted)">tenant_id を持たない</text>
+  <rect x="262" y="84" width="446" height="278" rx="8.34" fill="var(--bg2)" stroke="var(--info)" stroke-width="1.6"/>
+  <text x="274" y="101.0" text-anchor="start" font-size="11" font-weight="700" fill="var(--info)">ゴールデンマスタ（23 件）— 名寄せして 1 件にする</text>
+  <rect x="274" y="112" width="206" height="116" rx="11.6" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA15)"/><text x="377" y="138.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">自社組織</text><text x="377" y="152.4" text-anchor="middle" font-size="9.7" fill="var(--muted)">会社 O4・事業所 O5</text><text x="377" y="166.6" text-anchor="middle" font-size="9.7" fill="var(--muted)">組織 O6・階層 O12</text><text x="377" y="180.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">従業員 O7・所属 O13</text><text x="377" y="195.2" text-anchor="middle" font-size="9.7" fill="var(--muted)">倉庫 O8・店舗 O9</text><text x="377" y="209.5" text-anchor="middle" font-size="9.7" fill="var(--muted)">原価センタ O10・O14</text>
+  <rect x="492" y="112" width="206" height="116" rx="11.6" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA15)"/><text x="595" y="138.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">取引先</text><text x="595" y="152.4" text-anchor="middle" font-size="9.7" fill="var(--muted)">取引先 P3・拠点 P4</text><text x="595" y="166.6" text-anchor="middle" font-size="9.7" fill="var(--muted)">銀行口座 P5</text><text x="595" y="180.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">役割 P7・関係 P8</text><text x="595" y="195.2" text-anchor="middle" font-size="9.7" fill="var(--muted)">取引口座 P9</text><text x="595" y="209.5" text-anchor="middle" font-size="9.7" fill="var(--muted)">取引条件 P11（付帯）</text>
+  <rect x="274" y="236" width="206" height="116" rx="11.6" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA15)"/><text x="377" y="262.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">品目</text><text x="377" y="276.4" text-anchor="middle" font-size="9.7" fill="var(--muted)">品目 I3</text><text x="377" y="290.6" text-anchor="middle" font-size="9.7" fill="var(--muted)">品目 × 拠点 I5</text><text x="377" y="304.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">代替品・後継品 I6</text><text x="377" y="319.2" text-anchor="middle" font-size="9.7" fill="var(--muted)">単位換算 I8（付帯）</text><text x="377" y="333.5" text-anchor="middle" font-size="9.7" fill="var(--muted)">在庫の管理ルール I9（付帯）</text>
+  <rect x="492" y="236" width="206" height="116" rx="11.6" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA15)"/><text x="595" y="283.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">横断</text><text x="595" y="297.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">コード対応表 X7</text><text x="595" y="312.1" text-anchor="middle" font-size="9.7" fill="var(--muted)">（各アプリのコード ↔ 全社 ID）</text>
+  <rect x="262" y="374" width="446" height="76" rx="7.6" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA15)"/><text x="485" y="401.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">共通コード（テナント設定）</text><text x="485" y="415.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">役職 O1・品目分類 I2・採番 X9・端数処理 X10・稼働日 X5</text><text x="485" y="430.1" text-anchor="middle" font-size="9.7" fill="var(--muted)">製品標準に顧客が足した分（O2・P1・P2・I1・X3・X6）</text>
+  <rect x="262" y="462" width="446" height="76" rx="7.6" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" filter="url(#shA15)"/><text x="485" y="489.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">共通トランザクション — 2 つ以上のアプリが書く</text><text x="485" y="503.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">在庫の移動と残高 I13・伝票の連結 X8</text><text x="485" y="518.1" text-anchor="middle" font-size="9.7" fill="var(--muted)">ロット・シリアル I4（仮）・引当 I14（未定）</text>
+  <rect x="852" y="88" width="336" height="112" rx="11.2" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA15)"/><text x="1020" y="119.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">販売・購買</text><text x="1020" y="133.5" text-anchor="middle" font-size="9.7" fill="var(--muted)">担当者 P6・担当営業 P10・与信 P12</text><text x="1020" y="147.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">価格・値引 P13・価格表 I10</text><text x="1020" y="162.1" text-anchor="middle" font-size="9.7" fill="var(--muted)">取引先品番 I7・仕入単価 P14（生産も）</text><text x="1020" y="176.3" text-anchor="middle" font-size="9.7" fill="var(--muted)">受注・出荷・請求 P15・発注・受入 P16</text>
+  <rect x="852" y="210" width="336" height="74" rx="7.4" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA15)"/><text x="1020" y="236.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">生産</text><text x="1020" y="250.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">設備・作業区 O11・部品表・工順 I11</text><text x="1020" y="265.1" text-anchor="middle" font-size="9.7" fill="var(--muted)">補充の条件 I12（店舗も）・製造指図・実績 I15</text>
+  <rect x="852" y="294" width="336" height="56" rx="5.6" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA15)"/><text x="1020" y="318.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">店舗</text><text x="1020" y="332.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">POS の売上 I16・店舗の売価（I10）</text>
+  <rect x="852" y="360" width="336" height="74" rx="7.4" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA15)"/><text x="1020" y="386.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">HCM</text><text x="1020" y="400.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">雇用区分 O3・勤務体系 O16</text><text x="1020" y="415.1" text-anchor="middle" font-size="9.7" fill="var(--muted)">給与・評価の規程 O17・勤怠・給与の記録 O18</text>
+  <rect x="852" y="444" width="336" height="56" rx="5.6" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA15)"/><text x="1020" y="468.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">会計</text><text x="1020" y="482.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">仕訳の決め方 X11・仕訳・元帳 X12（Q-39）</text>
+  <text x="852" y="520.4" text-anchor="start" font-size="9.5" fill="var(--muted)">承認経路 O15 は各アプリが持つ（要判断）</text>
+  <rect x="1230" y="88" width="100" height="70" rx="7" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA15)"/><text x="1280" y="119.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">認証基盤</text><text x="1280" y="133.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">利用者・権限 X13</text>
+  <text x="726" y="158.9" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--warn)">書く: ハブの API</text>
+  <text x="726" y="173.9" text-anchor="start" font-size="9.5" fill="var(--warn)">取引先・品目は</text>
+  <text x="726" y="188.9" text-anchor="start" font-size="9.5" fill="var(--warn)">申請 → 承認</text>
+  <text x="722" y="43.4" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--muted)">読む: 読み取り専用</text>
+  <text x="20" y="578.6" text-anchor="start" font-size="10" fill="var(--muted)">青 = ゴールデンマスタ（アプリごとにコードが違っても同じものと分かる必要がある）　白 = 共通コード（区分の一覧と設定値。名寄せは要らない）　橙 = 共通トランザクション　灰 = 個別（1 つのアプリだけ）</text>
+  <path d="M852,140 L780,140 L780,97 L694,97" fill="none" stroke="var(--warn)" stroke-width="2" marker-end="url(#arA151)"/>
+  <path d="M682,51 L852,51" fill="none" stroke="var(--muted)" stroke-width="2" marker-end="url(#arA150)"/>
+  <path d="M218,376 L240,376 L240,412 L262,412" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arA150)"/>
+</svg>
+</div>
+<!-- /diagram:a-15 -->
+<div class="table-wrap"><table>
+<thead><tr><th>置き場所</th><th>入るもの（区分）</th><th>件数</th><th>誰が・どう書くか</th><th>誰が読むか</th></tr></thead><tbody>
+<tr><td>製品共通</td><td>共通コード（法令・標準で決まる）</td><td>3 件（X1・X2・X4）と X5 の祝日</td><td>当社がリリースで配る</td><td>全アプリ</td></tr>
+<tr><td>製品共通 + ハブ</td><td>共通コード（標準を配り、顧客が足す）</td><td>6 件（O2・P1・P2・I1・X3・X6）</td><td>標準は当社。足した分は顧客が管理画面で</td><td>全アプリ</td></tr>
+<tr><td><strong>ハブ</strong></td><td><strong>ゴールデンマスタ</strong></td><td><strong>23 件</strong></td><td>マスタ管理・人事・経理などが<strong>ハブの API で</strong>。取引先・品目は申請 → 承認</td><td>全アプリ（読み取り専用）</td></tr>
+<tr><td><strong>ハブ</strong></td><td>共通コード（テナント設定）</td><td>4 件（O1・I2・X9・X10）と X5 の稼働日</td><td>顧客が管理画面で</td><td>全アプリ</td></tr>
+<tr><td><strong>ハブ</strong></td><td>共通トランザクション</td><td>3 件（I13・X8・I4 は仮）。I14 は置き場所が未定</td><td>各アプリがハブの API で記録する</td><td>販売・生産・店舗</td></tr>
+<tr><td>各アプリ</td><td>個別</td><td>21 件</td><td>そのアプリだけ</td><td>そのアプリ。他のアプリは API・イベントで受け取る</td></tr>
+<tr><td>ハブの外</td><td>MDM の外</td><td>1 件（X13）</td><td>管理者が認証基盤で</td><td>全アプリ</td></tr>
+</tbody></table></div>
+<p><strong>見分け方の目安:</strong> 「2 つ以上のアプリが同じ値を使う」だけならハブに置く候補です。そのうち「同じものだと突き合わせる必要がある」のがゴールデンマスタ、「区分の一覧や設定値で、分かれば足りる」のが共通コードです（判定の手順は §3.2）。</p>
+<p>「使うアプリ」は To-Be の想定です。購買・在庫が対象か（Q-31）、会計が GrowthNow の中にあるか（Q-39）は決まっていません。 各表は、置き場所 → 区分の順に読めるよう列を並べています。</p>
 <h4>自社組織（18 件）</h4>
 <div class="table-wrap"><table>
-<thead><tr><th>#</th><th>エンティティ</th><th>層</th><th>区分</th><th>決める（業務）</th><th>正本</th><th>使うアプリ</th><th>履歴</th><th>範囲</th></tr></thead><tbody>
-<tr><td>O1</td><td>役職・職位・等級</td><td>リファレンス</td><td>共通コード</td><td>人事</td><td>ハブ</td><td>HCM、全アプリ（承認）</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>O2</td><td>組織の種別（本部・部・課）</td><td>リファレンス</td><td>共通コード</td><td>人事</td><td>製品共通 + ハブ</td><td>全アプリ</td><td><span class="badge b-mute">—</span></td><td>製品標準 + テナント</td></tr>
-<tr><td>O3</td><td>雇用区分・勤務形態</td><td>リファレンス</td><td>個別</td><td>人事</td><td>HCM</td><td>HCM</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>O4</td><td>会社（自社の法人）</td><td>リソース</td><td>ゴールデン</td><td>経営企画・経理</td><td>ハブ</td><td>全アプリ</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>O5</td><td>事業所・拠点</td><td>リソース</td><td>ゴールデン</td><td>総務</td><td>ハブ</td><td>全アプリ</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>O6</td><td>組織（部門）</td><td>リソース</td><td>ゴールデン</td><td>人事</td><td>ハブ</td><td>全アプリ</td><td>有効期間 + 遡及訂正</td><td>テナント</td></tr>
-<tr><td>O7</td><td>従業員</td><td>リソース</td><td>ゴールデン</td><td>人事</td><td>ハブ</td><td>全アプリ</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>O8</td><td>倉庫・保管場所</td><td>リソース</td><td>ゴールデン</td><td>物流・各拠点</td><td>ハブ</td><td>販売・生産・店舗</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>O9</td><td>店舗</td><td>リソース</td><td>ゴールデン</td><td>店舗運営</td><td>ハブ（運営の属性は店舗管理）</td><td>店舗・販売</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>O10</td><td>原価センタ</td><td>リソース</td><td>ゴールデン</td><td>経理</td><td>ハブ</td><td>会計・生産・HCM</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>O11</td><td>設備・作業区</td><td>リソース</td><td>個別</td><td>生産技術</td><td>生産</td><td>生産</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>O12</td><td>組織の階層</td><td>関係</td><td>ゴールデン</td><td>人事</td><td>ハブ</td><td>全アプリ</td><td>有効期間 + 遡及訂正</td><td>テナント</td></tr>
-<tr><td>O13</td><td>所属（従業員 × 組織 × 役職）</td><td>関係</td><td>ゴールデン</td><td>人事</td><td>ハブ</td><td>全アプリ</td><td>有効期間 + 遡及訂正</td><td>テナント</td></tr>
-<tr><td>O14</td><td>組織 × 原価センタ</td><td>関係</td><td>ゴールデン</td><td>経理</td><td>ハブ</td><td>会計・生産・HCM</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>O15</td><td>承認経路</td><td>ルール</td><td>個別（<strong>要判断</strong>）</td><td>各部門</td><td>各アプリ</td><td>全アプリ</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>O16</td><td>勤務体系・就業規則</td><td>ルール</td><td>個別</td><td>人事</td><td>HCM</td><td>HCM</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>O17</td><td>給与・評価の規程</td><td>ルール</td><td>個別</td><td>人事</td><td>HCM</td><td>HCM</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>O18</td><td>勤怠・給与・評価の記録</td><td>トランザクション</td><td>個別</td><td><span class="badge b-mute">—</span></td><td>HCM</td><td>HCM（人件費の仕訳は会計へ）</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
+<thead><tr><th>#</th><th>エンティティ</th><th>置き場所（正本）</th><th>区分</th><th>層</th><th>決める（業務）</th><th>使うアプリ</th><th>履歴</th><th>範囲</th></tr></thead><tbody>
+<tr><td>O1</td><td>役職・職位・等級</td><td>ハブ</td><td>共通コード</td><td>リファレンス</td><td>人事</td><td>HCM、全アプリ（承認）</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>O2</td><td>組織の種別（本部・部・課）</td><td>製品共通 + ハブ</td><td>共通コード</td><td>リファレンス</td><td>人事</td><td>全アプリ</td><td><span class="badge b-mute">—</span></td><td>製品標準 + テナント</td></tr>
+<tr><td>O3</td><td>雇用区分・勤務形態</td><td>HCM</td><td>個別</td><td>リファレンス</td><td>人事</td><td>HCM</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>O4</td><td>会社（自社の法人）</td><td>ハブ</td><td>ゴールデン</td><td>リソース</td><td>経営企画・経理</td><td>全アプリ</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>O5</td><td>事業所・拠点</td><td>ハブ</td><td>ゴールデン</td><td>リソース</td><td>総務</td><td>全アプリ</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>O6</td><td>組織（部門）</td><td>ハブ</td><td>ゴールデン</td><td>リソース</td><td>人事</td><td>全アプリ</td><td>有効期間 + 遡及訂正</td><td>テナント</td></tr>
+<tr><td>O7</td><td>従業員</td><td>ハブ</td><td>ゴールデン</td><td>リソース</td><td>人事</td><td>全アプリ</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>O8</td><td>倉庫・保管場所</td><td>ハブ</td><td>ゴールデン</td><td>リソース</td><td>物流・各拠点</td><td>販売・生産・店舗</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>O9</td><td>店舗</td><td>ハブ（運営の属性は店舗管理）</td><td>ゴールデン</td><td>リソース</td><td>店舗運営</td><td>店舗・販売</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>O10</td><td>原価センタ</td><td>ハブ</td><td>ゴールデン</td><td>リソース</td><td>経理</td><td>会計・生産・HCM</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>O11</td><td>設備・作業区</td><td>生産</td><td>個別</td><td>リソース</td><td>生産技術</td><td>生産</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>O12</td><td>組織の階層</td><td>ハブ</td><td>ゴールデン</td><td>関係</td><td>人事</td><td>全アプリ</td><td>有効期間 + 遡及訂正</td><td>テナント</td></tr>
+<tr><td>O13</td><td>所属（従業員 × 組織 × 役職）</td><td>ハブ</td><td>ゴールデン</td><td>関係</td><td>人事</td><td>全アプリ</td><td>有効期間 + 遡及訂正</td><td>テナント</td></tr>
+<tr><td>O14</td><td>組織 × 原価センタ</td><td>ハブ</td><td>ゴールデン</td><td>関係</td><td>経理</td><td>会計・生産・HCM</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>O15</td><td>承認経路</td><td>各アプリ</td><td>個別（<strong>要判断</strong>）</td><td>ルール</td><td>各部門</td><td>全アプリ</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>O16</td><td>勤務体系・就業規則</td><td>HCM</td><td>個別</td><td>ルール</td><td>人事</td><td>HCM</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>O17</td><td>給与・評価の規程</td><td>HCM</td><td>個別</td><td>ルール</td><td>人事</td><td>HCM</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>O18</td><td>勤怠・給与・評価の記録</td><td>HCM</td><td>個別</td><td>トランザクション</td><td><span class="badge b-mute">—</span></td><td>HCM（人件費の仕訳は会計へ）</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
 </tbody></table></div>
 <h4>取引先（16 件）</h4>
 <div class="table-wrap"><table>
-<thead><tr><th>#</th><th>エンティティ</th><th>層</th><th>区分</th><th>決める（業務）</th><th>正本</th><th>使うアプリ</th><th>履歴</th><th>範囲</th></tr></thead><tbody>
-<tr><td>P1</td><td>取引先の区分・業種</td><td>リファレンス</td><td>共通コード</td><td>マスタ管理</td><td>製品共通 + ハブ</td><td>販売・購買</td><td><span class="badge b-mute">—</span></td><td>製品標準 + テナント</td></tr>
-<tr><td>P2</td><td>締め・支払の区分（月末締め翌月末払いなど）</td><td>リファレンス</td><td>共通コード</td><td>経理</td><td>製品共通 + ハブ</td><td>販売・購買・会計</td><td><span class="badge b-mute">—</span></td><td>製品標準 + テナント</td></tr>
-<tr><td>P3</td><td>取引先（法人・個人事業主）</td><td>リソース</td><td>ゴールデン</td><td>営業・購買が申請 → マスタ管理が承認</td><td>ハブ</td><td>販売・購買・生産・会計</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>P4</td><td>取引先の拠点（請求先・納入先・支払先）</td><td>リソース</td><td>ゴールデン</td><td>同上</td><td>ハブ</td><td>販売・購買・会計</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>P5</td><td>取引先の銀行口座</td><td>リソース</td><td>ゴールデン</td><td>経理</td><td>ハブ</td><td>会計・購買・販売（入金の消込）</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>P6</td><td>取引先の担当者</td><td>リソース</td><td>個別</td><td>営業・購買</td><td>販売・購買</td><td>販売・購買</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
-<tr><td>P7</td><td>取引先の役割（得意先・仕入先・外注先など）</td><td>関係</td><td>ゴールデン</td><td>P3 と同じ</td><td>ハブ</td><td>全アプリ</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>P8</td><td>取引先どうしの関係（請求先・親会社）</td><td>関係</td><td>ゴールデン</td><td>P3 と同じ</td><td>ハブ</td><td>販売・購買・会計</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>P9</td><td>自社の会社 × 取引先（取引口座）</td><td>関係</td><td>ゴールデン</td><td>営業・購買 + 経理</td><td>ハブ</td><td>販売・購買・会計</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>P10</td><td>得意先 × 担当営業</td><td>関係</td><td>個別</td><td>営業</td><td>販売</td><td>販売</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>P11</td><td>取引条件（締め・支払・支払方法）</td><td>ルール</td><td>ゴールデン（付帯。取引口座に付く。<strong>推奨。N4</strong>）</td><td>営業・購買が決め、経理が承認</td><td>ハブ</td><td>販売・購買・会計</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>P12</td><td>与信限度</td><td>ルール</td><td>個別</td><td>営業・経理</td><td>販売</td><td>販売（会計は読むだけ）</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>P13</td><td>得意先別の価格・値引</td><td>ルール</td><td>個別</td><td>営業</td><td>販売</td><td>販売</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>P14</td><td>仕入・外注の単価と条件</td><td>ルール</td><td>個別</td><td>購買</td><td>購買（Q-31）・生産</td><td>購買・生産</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>P15</td><td>受注・出荷・請求</td><td>トランザクション</td><td>個別</td><td><span class="badge b-mute">—</span></td><td>販売</td><td>販売（ハブには伝票の連結だけ）</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
-<tr><td>P16</td><td>発注・受入</td><td>トランザクション</td><td>個別</td><td><span class="badge b-mute">—</span></td><td>購買（Q-31）</td><td>購買</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
+<thead><tr><th>#</th><th>エンティティ</th><th>置き場所（正本）</th><th>区分</th><th>層</th><th>決める（業務）</th><th>使うアプリ</th><th>履歴</th><th>範囲</th></tr></thead><tbody>
+<tr><td>P1</td><td>取引先の区分・業種</td><td>製品共通 + ハブ</td><td>共通コード</td><td>リファレンス</td><td>マスタ管理</td><td>販売・購買</td><td><span class="badge b-mute">—</span></td><td>製品標準 + テナント</td></tr>
+<tr><td>P2</td><td>締め・支払の区分（月末締め翌月末払いなど）</td><td>製品共通 + ハブ</td><td>共通コード</td><td>リファレンス</td><td>経理</td><td>販売・購買・会計</td><td><span class="badge b-mute">—</span></td><td>製品標準 + テナント</td></tr>
+<tr><td>P3</td><td>取引先（法人・個人事業主）</td><td>ハブ</td><td>ゴールデン</td><td>リソース</td><td>営業・購買が申請 → マスタ管理が承認</td><td>販売・購買・生産・会計</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>P4</td><td>取引先の拠点（請求先・納入先・支払先）</td><td>ハブ</td><td>ゴールデン</td><td>リソース</td><td>同上</td><td>販売・購買・会計</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>P5</td><td>取引先の銀行口座</td><td>ハブ</td><td>ゴールデン</td><td>リソース</td><td>経理</td><td>会計・購買・販売（入金の消込）</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>P6</td><td>取引先の担当者</td><td>販売・購買</td><td>個別</td><td>リソース</td><td>営業・購買</td><td>販売・購買</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
+<tr><td>P7</td><td>取引先の役割（得意先・仕入先・外注先など）</td><td>ハブ</td><td>ゴールデン</td><td>関係</td><td>P3 と同じ</td><td>全アプリ</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>P8</td><td>取引先どうしの関係（請求先・親会社）</td><td>ハブ</td><td>ゴールデン</td><td>関係</td><td>P3 と同じ</td><td>販売・購買・会計</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>P9</td><td>自社の会社 × 取引先（取引口座）</td><td>ハブ</td><td>ゴールデン</td><td>関係</td><td>営業・購買 + 経理</td><td>販売・購買・会計</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>P10</td><td>得意先 × 担当営業</td><td>販売</td><td>個別</td><td>関係</td><td>営業</td><td>販売</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>P11</td><td>取引条件（締め・支払・支払方法）</td><td>ハブ</td><td>ゴールデン（付帯。取引口座に付く。<strong>推奨。N4</strong>）</td><td>ルール</td><td>営業・購買が決め、経理が承認</td><td>販売・購買・会計</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>P12</td><td>与信限度</td><td>販売</td><td>個別</td><td>ルール</td><td>営業・経理</td><td>販売（会計は読むだけ）</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>P13</td><td>得意先別の価格・値引</td><td>販売</td><td>個別</td><td>ルール</td><td>営業</td><td>販売</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>P14</td><td>仕入・外注の単価と条件</td><td>購買（Q-31）・生産</td><td>個別</td><td>ルール</td><td>購買</td><td>購買・生産</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>P15</td><td>受注・出荷・請求</td><td>販売</td><td>個別</td><td>トランザクション</td><td><span class="badge b-mute">—</span></td><td>販売（ハブには伝票の連結だけ）</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
+<tr><td>P16</td><td>発注・受入</td><td>購買（Q-31）</td><td>個別</td><td>トランザクション</td><td><span class="badge b-mute">—</span></td><td>購買</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
 </tbody></table></div>
 <h4>品目（16 件）</h4>
 <div class="table-wrap"><table>
-<thead><tr><th>#</th><th>エンティティ</th><th>層</th><th>区分</th><th>決める（業務）</th><th>正本</th><th>使うアプリ</th><th>履歴</th><th>範囲</th></tr></thead><tbody>
-<tr><td>I1</td><td>品目区分（製品・部品・原材料・商品・サービス）</td><td>リファレンス</td><td>共通コード</td><td>マスタ管理</td><td>製品共通 + ハブ</td><td>全アプリ</td><td><span class="badge b-mute">—</span></td><td>製品標準 + テナント</td></tr>
-<tr><td>I2</td><td>品目分類（カテゴリの階層）</td><td>リファレンス</td><td>共通コード</td><td>マスタ管理</td><td>ハブ</td><td>販売・店舗・生産</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>I3</td><td>品目（全社品目 ID・名称・基準単位・税区分・JAN）</td><td>リソース</td><td>ゴールデン</td><td>マスタ管理が採番</td><td>ハブ</td><td>全アプリ</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>I4</td><td>ロット・シリアル</td><td>リソース</td><td>共通トランザクション（受入・製造のたびに増え、在庫の移動と同じ記録に付くため）</td><td>受入・製造</td><td>ハブ（<strong>仮</strong>）</td><td>販売・生産・店舗</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
-<tr><td>I5</td><td>品目 × 拠点（扱うか・在庫を管理するか）</td><td>関係</td><td>ゴールデン（<strong>仮</strong>）</td><td>各拠点</td><td>ハブ</td><td>販売・生産・店舗</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>I6</td><td>代替品・後継品</td><td>関係</td><td>ゴールデン</td><td>営業・生産</td><td>ハブ</td><td>販売・生産</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>I7</td><td>取引先の品番（得意先品番・仕入先品番）</td><td>関係</td><td>個別</td><td>営業・購買</td><td>販売・購買</td><td>販売・購買</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>I8</td><td>単位換算（1 箱 = 12 個）</td><td>ルール</td><td>ゴールデン（付帯）</td><td>マスタ管理</td><td>ハブ</td><td>全アプリ</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>I9</td><td>在庫の管理ルール（ロット管理・期限管理・引当の順）</td><td>ルール</td><td>ゴールデン（付帯。<strong>仮</strong>）</td><td>物流</td><td>ハブ</td><td>販売・生産・店舗</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>I10</td><td>販売価格・価格表</td><td>ルール</td><td>個別</td><td>営業</td><td>販売（店舗の売価は店舗管理）</td><td>販売・店舗</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>I11</td><td>部品表・工順</td><td>ルール</td><td>個別</td><td>設計・生産技術</td><td>生産</td><td>生産</td><td>版 + 有効期間</td><td>テナント</td></tr>
-<tr><td>I12</td><td>生産・補充の条件（リードタイム・ロット・安全在庫・内外製）</td><td>ルール</td><td>個別</td><td>生産管理・店舗</td><td>生産・店舗</td><td>生産・店舗</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>I13</td><td>在庫の移動と残高</td><td>トランザクション</td><td>共通トランザクション（<strong>仮。Q-40</strong>）</td><td><span class="badge b-mute">—</span></td><td>ハブ</td><td>販売・生産・店舗</td><td>追記のみ</td><td>テナント</td></tr>
-<tr><td>I14</td><td>引当</td><td>トランザクション</td><td>共通トランザクション（<strong>要判断</strong>）</td><td><span class="badge b-mute">—</span></td><td>未定</td><td>販売・生産・店舗</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
-<tr><td>I15</td><td>製造指図・実績</td><td>トランザクション</td><td>個別</td><td><span class="badge b-mute">—</span></td><td>生産</td><td>生産（原価は会計へ）</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
-<tr><td>I16</td><td>POS の売上</td><td>トランザクション</td><td>個別</td><td><span class="badge b-mute">—</span></td><td>店舗</td><td>店舗</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
+<thead><tr><th>#</th><th>エンティティ</th><th>置き場所（正本）</th><th>区分</th><th>層</th><th>決める（業務）</th><th>使うアプリ</th><th>履歴</th><th>範囲</th></tr></thead><tbody>
+<tr><td>I1</td><td>品目区分（製品・部品・原材料・商品・サービス）</td><td>製品共通 + ハブ</td><td>共通コード</td><td>リファレンス</td><td>マスタ管理</td><td>全アプリ</td><td><span class="badge b-mute">—</span></td><td>製品標準 + テナント</td></tr>
+<tr><td>I2</td><td>品目分類（カテゴリの階層）</td><td>ハブ</td><td>共通コード</td><td>リファレンス</td><td>マスタ管理</td><td>販売・店舗・生産</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>I3</td><td>品目（全社品目 ID・名称・基準単位・税区分・JAN）</td><td>ハブ</td><td>ゴールデン</td><td>リソース</td><td>マスタ管理が採番</td><td>全アプリ</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>I4</td><td>ロット・シリアル</td><td>ハブ（<strong>仮</strong>）</td><td>共通トランザクション（受入・製造のたびに増え、在庫の移動と同じ記録に付くため）</td><td>リソース</td><td>受入・製造</td><td>販売・生産・店舗</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
+<tr><td>I5</td><td>品目 × 拠点（扱うか・在庫を管理するか）</td><td>ハブ</td><td>ゴールデン（<strong>仮</strong>）</td><td>関係</td><td>各拠点</td><td>販売・生産・店舗</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>I6</td><td>代替品・後継品</td><td>ハブ</td><td>ゴールデン</td><td>関係</td><td>営業・生産</td><td>販売・生産</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>I7</td><td>取引先の品番（得意先品番・仕入先品番）</td><td>販売・購買</td><td>個別</td><td>関係</td><td>営業・購買</td><td>販売・購買</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>I8</td><td>単位換算（1 箱 = 12 個）</td><td>ハブ</td><td>ゴールデン（付帯）</td><td>ルール</td><td>マスタ管理</td><td>全アプリ</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>I9</td><td>在庫の管理ルール（ロット管理・期限管理・引当の順）</td><td>ハブ</td><td>ゴールデン（付帯。<strong>仮</strong>）</td><td>ルール</td><td>物流</td><td>販売・生産・店舗</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>I10</td><td>販売価格・価格表</td><td>販売（店舗の売価は店舗管理）</td><td>個別</td><td>ルール</td><td>営業</td><td>販売・店舗</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>I11</td><td>部品表・工順</td><td>生産</td><td>個別</td><td>ルール</td><td>設計・生産技術</td><td>生産</td><td>版 + 有効期間</td><td>テナント</td></tr>
+<tr><td>I12</td><td>生産・補充の条件（リードタイム・ロット・安全在庫・内外製）</td><td>生産・店舗</td><td>個別</td><td>ルール</td><td>生産管理・店舗</td><td>生産・店舗</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>I13</td><td>在庫の移動と残高</td><td>ハブ</td><td>共通トランザクション（<strong>仮。Q-40</strong>）</td><td>トランザクション</td><td><span class="badge b-mute">—</span></td><td>販売・生産・店舗</td><td>追記のみ</td><td>テナント</td></tr>
+<tr><td>I14</td><td>引当</td><td>未定</td><td>共通トランザクション（<strong>要判断</strong>）</td><td>トランザクション</td><td><span class="badge b-mute">—</span></td><td>販売・生産・店舗</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
+<tr><td>I15</td><td>製造指図・実績</td><td>生産</td><td>個別</td><td>トランザクション</td><td><span class="badge b-mute">—</span></td><td>生産（原価は会計へ）</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
+<tr><td>I16</td><td>POS の売上</td><td>店舗</td><td>個別</td><td>トランザクション</td><td><span class="badge b-mute">—</span></td><td>店舗</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
 </tbody></table></div>
 <h4>横断（13 件）</h4>
 <div class="table-wrap"><table>
-<thead><tr><th>#</th><th>エンティティ</th><th>層</th><th>区分</th><th>決める（業務）</th><th>正本</th><th>使うアプリ</th><th>履歴</th><th>範囲</th></tr></thead><tbody>
-<tr><td>X1</td><td>通貨</td><td>リファレンス</td><td>共通コード</td><td>製品</td><td>製品共通の置き場所（§5.4）</td><td>全アプリ</td><td><span class="badge b-mute">—</span></td><td>製品</td></tr>
-<tr><td>X2</td><td>国・地域</td><td>リファレンス</td><td>共通コード</td><td>製品</td><td>同上</td><td>全アプリ</td><td><span class="badge b-mute">—</span></td><td>製品</td></tr>
-<tr><td>X3</td><td>単位（個・kg・箱）</td><td>リファレンス</td><td>共通コード</td><td>製品が標準、顧客が追加</td><td>製品共通 + ハブ</td><td>全アプリ</td><td><span class="badge b-mute">—</span></td><td>製品標準 + テナント</td></tr>
-<tr><td>X4</td><td>税区分・税率</td><td>リファレンス</td><td>共通コード</td><td>製品（法令）</td><td>製品共通の置き場所</td><td>販売・購買・店舗・会計</td><td><strong>有効期間が必須</strong></td><td>製品</td></tr>
-<tr><td>X5</td><td>カレンダー（祝日・稼働日）</td><td>リファレンス</td><td>共通コード</td><td>祝日は製品、稼働日は各拠点</td><td>祝日は製品共通、稼働日はハブ</td><td>全アプリ</td><td>年ごと</td><td>製品 + テナント</td></tr>
-<tr><td>X6</td><td>勘定科目</td><td>リファレンス</td><td>共通コード</td><td>経理</td><td>製品共通 + ハブ</td><td>会計・仕訳ゲートウェイ・経費</td><td>有効期間</td><td>製品標準 + テナント</td></tr>
-<tr><td>X7</td><td>コード対応表（各アプリのコード ↔ 全社 ID）</td><td>関係</td><td>ゴールデン</td><td>マスタ管理</td><td>ハブ</td><td>全アプリ（<strong>移行期は必須</strong>）</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>X8</td><td>伝票の連結（元の伝票 ↔ 先の伝票）</td><td>トランザクション</td><td>共通トランザクション</td><td><span class="badge b-mute">—</span></td><td>ハブ</td><td>全アプリ</td><td>追記のみ</td><td>テナント</td></tr>
-<tr><td>X9</td><td>採番の規則</td><td>ルール</td><td>共通コード（テナント設定）</td><td>マスタ管理</td><td>ハブ</td><td>全アプリ</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
-<tr><td>X10</td><td>税の端数処理</td><td>ルール</td><td>共通コード</td><td>経理</td><td>ハブ</td><td>販売・購買・店舗・会計</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>X11</td><td>仕訳の決め方（どの取引をどの科目へ）</td><td>ルール</td><td>個別</td><td>経理</td><td>会計・仕訳ゲートウェイ</td><td>会計</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>X12</td><td>仕訳・元帳</td><td>トランザクション</td><td>個別</td><td><span class="badge b-mute">—</span></td><td>会計（Q-39）</td><td>会計</td><td>追記のみ</td><td>テナント</td></tr>
-<tr><td>X13</td><td>利用者・権限</td><td><span class="badge b-mute">—</span></td><td><strong>MDM の外</strong>（横断帯 A 認証・認可）</td><td>管理者</td><td>認証基盤</td><td>全アプリ</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
+<thead><tr><th>#</th><th>エンティティ</th><th>置き場所（正本）</th><th>区分</th><th>層</th><th>決める（業務）</th><th>使うアプリ</th><th>履歴</th><th>範囲</th></tr></thead><tbody>
+<tr><td>X1</td><td>通貨</td><td>製品共通の置き場所（§5.4）</td><td>共通コード</td><td>リファレンス</td><td>製品</td><td>全アプリ</td><td><span class="badge b-mute">—</span></td><td>製品</td></tr>
+<tr><td>X2</td><td>国・地域</td><td>製品共通の置き場所</td><td>共通コード</td><td>リファレンス</td><td>製品</td><td>全アプリ</td><td><span class="badge b-mute">—</span></td><td>製品</td></tr>
+<tr><td>X3</td><td>単位（個・kg・箱）</td><td>製品共通 + ハブ</td><td>共通コード</td><td>リファレンス</td><td>製品が標準、顧客が追加</td><td>全アプリ</td><td><span class="badge b-mute">—</span></td><td>製品標準 + テナント</td></tr>
+<tr><td>X4</td><td>税区分・税率</td><td>製品共通の置き場所</td><td>共通コード</td><td>リファレンス</td><td>製品（法令）</td><td>販売・購買・店舗・会計</td><td><strong>有効期間が必須</strong></td><td>製品</td></tr>
+<tr><td>X5</td><td>カレンダー（祝日・稼働日）</td><td>祝日は製品共通、稼働日はハブ</td><td>共通コード</td><td>リファレンス</td><td>祝日は製品、稼働日は各拠点</td><td>全アプリ</td><td>年ごと</td><td>製品 + テナント</td></tr>
+<tr><td>X6</td><td>勘定科目</td><td>製品共通 + ハブ</td><td>共通コード</td><td>リファレンス</td><td>経理</td><td>会計・仕訳ゲートウェイ・経費</td><td>有効期間</td><td>製品標準 + テナント</td></tr>
+<tr><td>X7</td><td>コード対応表（各アプリのコード ↔ 全社 ID）</td><td>ハブ</td><td>ゴールデン</td><td>関係</td><td>マスタ管理</td><td>全アプリ（<strong>移行期は必須</strong>）</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>X8</td><td>伝票の連結（元の伝票 ↔ 先の伝票）</td><td>ハブ</td><td>共通トランザクション</td><td>トランザクション</td><td><span class="badge b-mute">—</span></td><td>全アプリ</td><td>追記のみ</td><td>テナント</td></tr>
+<tr><td>X9</td><td>採番の規則</td><td>ハブ</td><td>共通コード（テナント設定）</td><td>ルール</td><td>マスタ管理</td><td>全アプリ</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
+<tr><td>X10</td><td>税の端数処理</td><td>ハブ</td><td>共通コード</td><td>ルール</td><td>経理</td><td>販売・購買・店舗・会計</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>X11</td><td>仕訳の決め方（どの取引をどの科目へ）</td><td>会計・仕訳ゲートウェイ</td><td>個別</td><td>ルール</td><td>経理</td><td>会計</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>X12</td><td>仕訳・元帳</td><td>会計（Q-39）</td><td>個別</td><td>トランザクション</td><td><span class="badge b-mute">—</span></td><td>会計</td><td>追記のみ</td><td>テナント</td></tr>
+<tr><td>X13</td><td>利用者・権限</td><td>認証基盤</td><td><strong>MDM の外</strong>（横断帯 A 認証・認可）</td><td><span class="badge b-mute">—</span></td><td>管理者</td><td>全アプリ</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
 </tbody></table></div>
 <h3>3.4 集計</h3>
 <div class="table-wrap"><table>
@@ -721,7 +790,7 @@ details .table-wrap{box-shadow:none;}
 <tr><td>1</td><td><a href="03-infrastructure.html">インフラ構成</a> §4.1 は「<strong>全テーブルに <code>tenant_id</code></strong>」としている。しかし税率・通貨・祝日のような<strong>全テナント共通のコード</strong>はどのテナントにも属さない</td><td>置き場所を<strong>未定</strong>とし、案を 2 つ挙げた（下の表）</td><td>候補 N1 を決めて、03 §4.1 にスキーマを足す</td></tr>
 <tr><td>2</td><td><a href="02-system.html">システム構成</a> §5 は「受注・出荷・請求／製造指示・原価は<strong>正規化コピーをハブへ</strong>」とし、§1 の詳細表はハブが受注明細 ID・数量・確定と取消の履歴、製造指図 ID・完了数量、<strong>仕訳 ID・計上日・金額・計上ステータス</strong>まで持つとする。<a href="03-infrastructure.html">インフラ構成</a> §4.1 のハブは「伝票どうしの連結」と在庫だけ</td><td>03 に合わせ、<strong>ハブには伝票の連結（ID・数量・関係）だけ</strong>を置いた（P15・I15・X8）</td><td>Q-40 で決め、02 の §1 と §5 の両方を直す</td></tr>
 <tr><td>3</td><td>（Q-33 の段階 1 を前提にした指摘）<a href="02-system.html">システム構成</a> §2 の 1 は「ハブが止まっても続けられるよう、各アプリに承認済みマスタの<strong>ローカルコピー</strong>を持たせる」。一方、段階 1 は<strong>同じ DB の <code>hub</code> スキーマを直接読む</strong></td><td>段階 1 ではハブのサービスが止まっても DB が動いていれば読めるので、<strong>ローカルコピーは要らない</strong>と判断した。止まるのは登録・変更だけ</td><td>02 §2 の 1 を「段階 2 以降」と限定する。<strong>02 の「本番で先に決める 3 点」を覆すので、§7.2 の N6 として判断を仰ぐ</strong></td></tr>
-<tr><td>4</td><td><a href="00-overview.html">全体像</a> の図は <code>mdm</code> / <code>ods</code>、02・03 は <code>hub</code> と呼んでいる</td><td>本書は <code>hub</code> に合わせた</td><td><a href="03-infrastructure.html">インフラ構成</a> §9 の 20 と同じ。未対応</td></tr>
+<tr><td>4</td><td><a href="00-overview.html">全体像</a> の図は <code>mdm</code> / <code>ods</code>、02・03 は <code>hub</code> と呼んでいる</td><td>本書は <code>hub</code> に合わせた</td><td><a href="03-infrastructure.html">インフラ構成</a> §10 の 20 と同じ。未対応</td></tr>
 <tr><td>5</td><td><a href="02-system.html">システム構成</a> §5 は「勘定科目・税区分の真の持ち主はハブ」。本書では税区分・税率を<strong>製品共通</strong>とした</td><td>税率は法令で決まり全テナント共通なので、テナントの中のハブとは分けた。勘定科目は製品が標準の体系を配り、テナントが足す（製品共通 + ハブ。X6・§1.3）</td><td>食い違い 1 と一緒に決める</td></tr>
 <tr><td>6</td><td>顧客が足した項目の置き場所が、<a href="02-system.html">システム構成</a> §5 では「<strong>ハブの拡張格納域</strong>」、<a href="03-infrastructure.html">インフラ構成</a> §4.1 では独立した <strong><code>ext</code> スキーマ</strong>（持ち主は拡張機構）</td><td>03 に合わせ <code>ext</code> とした（§4.1・図 A-05）</td><td>Q-01 と合わせて決め、02 §5 を直す</td></tr>
 </tbody></table></div>
@@ -823,7 +892,7 @@ details .table-wrap{box-shadow:none;}
 <li>取引条件（P11）・単位換算（I8）・在庫の管理ルール（I9）をゴールデンにしたのは、2 つ以上のアプリが同じ値で計算するという想定による。逆に §3.2 で個別にした 7 件の「値が別」「照会するだけ」も想定。<strong>どちらも実際の業務で確かめていない</strong></li>
 <li>個人情報の扱い（従業員・取引先の担当者・銀行口座）について、法令や社内規程と照らし合わせていない</li>
 <li>性能（ハブを全アプリが読むときの負荷）と費用は見積もっていない</li>
-<li>本書の 3 つの図はこちらの整理で、決まったものではない</li>
+<li>本書の 4 つの図（A-04 / A-05 / A-06 / A-15）はこちらの整理で、決まったものではない</li>
 <li><strong>D-09 を「ERP の中のアプリどうしの共有も MDM に含む」と読んだのは本書の解釈</strong>で、オーナーに確認していない（§1.1）</li>
 </ol>
 <hr>
@@ -837,7 +906,7 @@ details .table-wrap{box-shadow:none;}
 <li><a href="../requirements-deliverables.html">成果物一覧</a> — C-4 概念データモデル</li>
 <li><a href="05-data-future.html">05 データ管理の将来像</a> — 本書の仕分けを、カタログ（意味の台帳）にどう載せるか</li>
 </ul>
-  <p class="updated">生成: 2026-12-15 17:10</p>
+  <p class="updated">生成: 2026-12-15 18:08</p>
 </div>
 
 <div id="figBar">
