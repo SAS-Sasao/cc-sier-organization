@@ -512,5 +512,6 @@ AWS Context の記事（記事 1）は、**顧客 40 件・注文 551 件のデ�
 
 - [04 データアーキテクチャ](04-data.md) — 何をゴールデンマスタにするか
 - [03 インフラ構成](03-infrastructure.md) — AWS の構成とスキーマの割り当て
+- [06 AI 駆動開発の将来像](06-ai-driven-future.md) — 同じ知識を Claude Code の入力として使う
 - [00 全体像](00-overview.md)
 - [未決事項台帳](../open-questions.md)
