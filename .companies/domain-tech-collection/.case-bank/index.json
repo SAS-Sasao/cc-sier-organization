@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-15T17:13:59",
-  "case_count": 384,
+  "updated_at": "2026-12-15T17:46:51",
+  "case_count": 385,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -11886,6 +11886,39 @@
           ".companies/domain-tech-collection/docs/erp/architecture/06-ai-driven-future.md"
         ],
         "started": "2026-12-15T16:48:59"
+      }
+    },
+    {
+      "id": "20261215-172941-erp-impl-split",
+      "state": {
+        "request_keywords": [
+          "2.",
+          "ブループリント",
+          "全体図",
+          "は人/AI/ソリューションの観点も加えたい",
+          "絵にするのは",
+          "draw.io",
+          "skill",
+          "なども使用してビジュアル的に見やすく整理してほしい"
+        ],
+        "request_head": "2. ブループリント（全体図）は人/AI/ソリューションの観点も加えたい。絵にするのは draw.io の skill ",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 4
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/system-implementation-design.md",
+          ".companies/domain-tech-collection/docs/erp/implementation/01-claude-code.md",
+          ".companies/domain-tech-collection/docs/erp/implementation/07-change-intake.md",
+          ".companies/domain-tech-collection/docs/erp/architecture/06-ai-driven-future.md"
+        ],
+        "started": "2026-12-15T17:29:41"
       }
     }
   ],
