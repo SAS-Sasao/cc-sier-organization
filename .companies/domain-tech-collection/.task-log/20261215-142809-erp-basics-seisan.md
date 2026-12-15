@@ -2,13 +2,13 @@
 task_id: "20261215-142809-erp-basics-seisan"
 org: "domain-tech-collection"
 operator: "SAS-Sasao"
-status: in-progress
+status: completed
 mode: "direct"
 started: "2026-12-15T14:28:09"
-completed: ""
+completed: "2026-12-15T14:52:16"
 request: "ERPの勉強資料に生産管理システムで必要な機能についての解説および、業務についての解説ページを用意して欲しい"
-issue_number: null
-pr_number: null
+issue_number: 1056
+pr_number: 1055
 subagents: [general-purpose]
 l0_gate: pass
 l0_retries: 0
@@ -70,17 +70,6 @@ Microsoft Learn の日本語版は機械翻訳で用語が崩れていた（か�
 - L1: 7 章構成・メタ表・Q 番号の付与・出典の別を自己確認
 - 視覚確認: 21 ページ × 3 表示で致命 0 / 警告 0。図 6 点を目視し、3 点を修正（B-04 の番号の丸が見出しに重なる、B-06 の段間の矢印が帯に隠れる、B-09 の矢印の名前が遠い）
 
-## reward
-```yaml
-score: 0.4
-signals:
-    completed: false
-    artifacts_exist: true
-    excessive_edits: false
-    retry_detected: false
-evaluated_at: "2026-12-15T14:42:16"
-```
-
 ### [2026-12-15 14:51] general-purpose — L2 独立レビュー
 
 | 対象 | composite | 判定 | s1 | s2 | s3 | s4 | s5 | s6 |
@@ -110,3 +99,14 @@ evaluated_at: "2026-12-15T14:42:16"
 - 既存の生産管理アプリ（PoC）の機能、顧客の業種・生産形態
 - L2 合格後に入れた修正の再採点
 - 公開後のページ表示（マージ後に確認する）
+
+## reward
+```yaml
+score: 1.0
+signals:
+    completed: true
+    artifacts_exist: true
+    excessive_edits: false
+    retry_detected: false
+evaluated_at: "2026-12-15T14:52:29"
+```
