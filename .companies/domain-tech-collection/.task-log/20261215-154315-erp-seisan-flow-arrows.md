@@ -2,13 +2,13 @@
 task_id: "20261215-154315-erp-seisan-flow-arrows"
 org: "domain-tech-collection"
 operator: "SAS-Sasao"
-status: in-progress
+status: completed
 mode: "direct"
 started: "2026-12-15T15:43:15"
-completed: ""
+completed: "2026-12-15T15:43:36"
 request: "2.2 前半 — 計画する・注文を受ける・手配する　2.3 後半 — 作る・出荷する・締める　これ矢印のむきがおかしいしたから右に行く矢印の向きなど修正してほしい"
-issue_number: null
-pr_number: null
+issue_number: 1060
+pr_number: 1059
 subagents: []
 l0_gate: pass
 l0_retries: 0
@@ -42,3 +42,14 @@ L0 pass、視覚確認 致命 0 / 警告 0。図 2 点を目視した。
 
 - L2 の採点（線の引き方だけの修正のため省略）
 - スマホ表示の図の目視
+
+## reward
+```yaml
+score: 1.0
+signals:
+    completed: true
+    artifacts_exist: true
+    excessive_edits: false
+    retry_detected: false
+evaluated_at: "2026-12-15T15:43:38"
+```
