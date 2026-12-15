@@ -2799,6 +2799,316 @@ def cost_flow() -> str:
                 "月末に完成していない分は仕掛品の金額として残る。", "\n  ".join(g))
 
 
+# ── B-10 / B-11 生産管理の業務フロー（だれが・いつ・何を） ──
+SEISAN_LANES = ["顧客", "営業", "生産管理", "購買", "仕入先・外注先", "製造", "品質管理", "倉庫", "経理"]
+SEISAN_EXT = {0, 4}      # 社外の立場
+SEISAN_OWN = 2           # 生産管理
+
+
+def _lane_frame(U, W, ncol, title, phases):
+    """9 つの立場の帯と、上の時期の見出しを描く。部品と座標の関数を返す。"""
+    LX, TOP, LH = 122, 80, 66
+    BW, BH = 74, 42
+    n = len(SEISAN_LANES)
+    PITCH = (W - LX - 20) / ncol
+    pos = {}
+
+    def cx(c): return LX + PITCH * (c + 0.5)
+    def cy(l): return TOP + LH * l + LH / 2
+    def L(k): return cx(pos[k][0]) - BW / 2
+    def R(k): return cx(pos[k][0]) + BW / 2
+    def X(k): return cx(pos[k][0])
+    def Y(k): return cy(pos[k][1])
+
+    g = [defs(U)]
+    g.append(f'<text x="24" y="26" font-size="12.5" font-weight="700" fill="{AC2}">{title}</text>')
+    # 凡例
+    lx = W - 446
+    g.append(f'<rect x="{lx}" y="13" width="16" height="16" rx="4" fill="{BG2}" stroke="{AC}" stroke-width="2.4"/>')
+    g.append(f'<text x="{lx+22}" y="26" font-size="10.5" fill="{M}">生産管理の担当</text>')
+    g.append(f'<rect x="{lx+118}" y="13" width="16" height="16" rx="4" fill="{BG2}" stroke="{AC2}" stroke-width="1.8"/>')
+    g.append(f'<text x="{lx+140}" y="26" font-size="10.5" fill="{M}">社内のほかの立場</text>')
+    g.append(f'<rect x="{lx+248}" y="13" width="16" height="16" rx="4" fill="{BG2}" stroke="{M}" '
+             f'stroke-width="1.8" stroke-dasharray="4 3"/>')
+    g.append(f'<text x="{lx+270}" y="26" font-size="10.5" fill="{M}">社外（顧客・仕入先・外注先）</text>')
+    # 時期の見出し
+    g.append(f'<text x="{20 + (LX-20)/2}" y="60" text-anchor="middle" font-size="10.5" fill="{M}">いつ</text>')
+    for c0, c1, name, when in phases:
+        x0, x1 = LX + PITCH * c0 + 4, LX + PITCH * (c1 + 1) - 4
+        g.append(f'<rect x="{x0:.1f}" y="42" width="{x1-x0:.1f}" height="28" rx="8" fill="{BG3}" stroke="{BD}"/>')
+        g.append(f'<text x="{(x0+x1)/2:.1f}" y="60" text-anchor="middle" font-size="11.5" fill="{T}">'
+                 f'<tspan font-weight="700">{name}</tspan><tspan fill="{M}" font-size="10.5">　{when}</tspan></text>')
+    # 帯
+    for i, name in enumerate(SEISAN_LANES):
+        y = TOP + LH * i
+        fill = BG3 if i % 2 == 0 else BG2
+        g.append(f'<rect x="20" y="{y}" width="{W-40}" height="{LH}" fill="{fill}" stroke="{B}" stroke-width="1"/>')
+        wt = "700"
+        col = AC if i == SEISAN_OWN else T
+        g.append(f'<text x="{20 + (LX-20)/2}" y="{y + LH/2 + 4}" text-anchor="middle" font-size="12" '
+                 f'font-weight="{wt}" fill="{col}">{name}</text>')
+        if i in SEISAN_EXT:
+            g.append(f'<text x="{20 + (LX-20)/2}" y="{y + LH/2 + 19}" text-anchor="middle" font-size="9" '
+                     f'fill="{M}">社外</text>')
+    g.append(f'<line x1="{LX}" y1="{TOP}" x2="{LX}" y2="{TOP + LH*n}" stroke="{BD}" stroke-width="1.2"/>')
+
+    def elbow(a, b):
+        x1, y1, x2, y2 = R(a), Y(a), L(b), Y(b)
+        if abs(y1 - y2) < 1:
+            return (f'<path d="M{x1:.1f},{y1:.1f} H{x2-2:.1f}" fill="none" stroke="{M}" stroke-width="1.6" '
+                    f'marker-end="url(#ar{U})"/>')
+        mx = (x1 + x2) / 2
+        return (f'<path d="M{x1:.1f},{y1:.1f} H{mx:.1f} V{y2:.1f} H{x2-2:.1f}" fill="none" stroke="{M}" '
+                f'stroke-width="1.6" marker-end="url(#ar{U})"/>')
+
+    def box(k, no, lines):
+        c, l = pos[k]
+        x, y = cx(c) - BW / 2, cy(l) - BH / 2
+        if l == SEISAN_OWN:
+            st = f'stroke="{AC}" stroke-width="2.4"'
+        elif l in SEISAN_EXT:
+            st = f'stroke="{M}" stroke-width="1.8" stroke-dasharray="5 3"'
+        else:
+            st = f'stroke="{AC2}" stroke-width="1.8"'
+        o = [f'<rect x="{x:.1f}" y="{y:.1f}" width="{BW}" height="{BH}" rx="9" fill="{BG2}" {st} '
+             f'filter="url(#sh{U})"/>']
+        ys = [y + 26] if len(lines) == 1 else [y + 18, y + 33]
+        for ln, ty in zip(lines, ys):
+            o.append(f'<text x="{x + BW/2:.1f}" y="{ty:.1f}" text-anchor="middle" font-size="11" '
+                     f'font-weight="700" fill="{T}">{ln}</text>')
+        bc = AC if l == SEISAN_OWN else (M if l in SEISAN_EXT else AC2)
+        o.append(f'<circle cx="{x + 2:.1f}" cy="{y - 1:.1f}" r="10" fill="{bc}"/>')
+        o.append(f'<text x="{x + 2:.1f}" y="{y + 3:.1f}" text-anchor="middle" font-size="10" '
+                 f'font-weight="700" fill="#fff">{no}</text>')
+        return "\n  ".join(o)
+
+    def pill(k, lines):
+        c, l = pos[k]
+        x, y = cx(c) - BW / 2, cy(l) - BH / 2
+        o = [f'<rect x="{x:.1f}" y="{y:.1f}" width="{BW}" height="{BH}" rx="21" fill="{BG3}" '
+             f'stroke="{BD}" stroke-width="1.4" stroke-dasharray="4 3"/>']
+        ys = [y + 26] if len(lines) == 1 else [y + 18, y + 33]
+        for ln, ty in zip(lines, ys):
+            o.append(f'<text x="{x + BW/2:.1f}" y="{ty:.1f}" text-anchor="middle" font-size="10" '
+                     f'fill="{M}">{ln}</text>')
+        return "\n  ".join(o)
+
+    def note(text):
+        ny = TOP + LH * n + 14
+        return (f'<rect x="20" y="{ny}" width="{W-40}" height="34" rx="10" fill="{BG3}" '
+                f'stroke="{WARN}" stroke-dasharray="6 5"/>'
+                f'<text x="36" y="{ny + 21}" font-size="11" fill="{T}">{text}</text>')
+
+    geo = dict(cx=cx, cy=cy, L=L, R=R, X=X, Y=Y, LH=LH, BH=BH, BW=BW, TOP=TOP, H=TOP + LH * n + 14 + 34 + 14)
+    return g, pos, geo, elbow, box, pill, note
+
+
+def seisan_swim_a() -> str:
+    U, W = "B10", 1200
+    g, pos, G, elbow, box, pill, note = _lane_frame(
+        U, W, 12, "業務フロー 前半 — 計画する・注文を受ける・手配する（工程 1〜12）",
+        [(0, 1, "計画する", "月初・毎週"), (2, 5, "注文を受ける", "随時"),
+         (6, 10, "手配する", "毎週。急ぎは随時"), (11, 11, "後半へ", "")])
+    ST = {
+        "1": (0, 1, ["販売見込み"]), "2": (1, 2, ["生産計画"]),
+        "3": (2, 0, ["注文・内示"]), "4": (3, 1, ["受注登録"]),
+        "5": (4, 2, ["納期を", "見積もる"]), "6": (5, 1, ["納期を回答"]),
+        "7": (6, 2, ["所要量計算"]), "8": (7, 2, ["製造指図を", "確定"]),
+        "9": (7, 3, ["購買・外注", "の注文"]), "10": (8, 4, ["納入"]),
+        "11": (9, 7, ["受入"]), "12": (10, 6, ["受入検査"]),
+    }
+    for k, (c, l, _) in ST.items():
+        pos[k] = (c, l)
+    pos["out"] = (11, 2)
+    L, R, X, Y, BH, LH = G["L"], G["R"], G["X"], G["Y"], G["BH"], G["LH"]
+    for a, b in [("1", "2"), ("3", "4"), ("4", "5"), ("5", "6"), ("6", "7"), ("7", "8"), ("7", "9"),
+                 ("9", "10"), ("10", "11"), ("11", "12"), ("8", "out"), ("12", "out")]:
+        g.append(elbow(a, b))
+    # 2 → 7（計画が所要量計算の入力になる。5 の下を通す）
+    yb = Y("2") + LH / 2 - 6
+    g.append(f'<path d="M{X("2"):.1f},{Y("2") + BH/2:.1f} V{yb:.1f} H{X("7"):.1f} V{Y("7") + BH/2 + 2:.1f}" '
+             f'fill="none" stroke="{M}" stroke-width="1.6" marker-end="url(#ar{U})"/>')
+    g.append(f'<text x="{(X("2") + X("5"))/2:.1f}" y="{yb - 5:.1f}" text-anchor="middle" font-size="10" '
+             f'fill="{M}">生産計画</text>')
+    # 矢印の名前
+    g.append(f'<text x="{(X("8") + X("out"))/2:.1f}" y="{Y("8") - 7:.1f}" text-anchor="middle" font-size="10" '
+             f'fill="{M}">確定した指図</text>')
+    mx = (R("12") + L("out")) / 2
+    g.append(f'<text x="{mx - 7:.1f}" y="{G["cy"](4) + 4:.1f}" text-anchor="end" font-size="10" '
+             f'fill="{M}">検査に合格した材料</text>')
+    for k, (c, l, lines) in ST.items():
+        g.append(box(k, k, lines))
+    g.append(pill("out", ["13 指図を", "現場へ出す"]))
+    g.append(note('横の帯は部署ではなく<tspan font-weight="700">役割</tspan>。小さな会社では 1 人が複数の帯を兼ねる。'
+                  '矢印が帯をまたぐところが<tspan font-weight="700">受け渡し</tspan>で、待ちと連絡漏れが起きやすい。'
+                  '製造と経理は前半には出てこない'))
+    return _svg(W, G["H"], "生産管理の業務フローの前半。月初に営業が販売見込みを出し、生産管理が生産計画を立てる。"
+                "顧客から注文や内示が来ると、営業が受注を登録し、生産管理が納期を見積もり、営業が納期を回答する。"
+                "生産管理が毎週、所要量計算を回し、社内で作る分は製造指図として確定し、買う物と外に出す物は購買が注文する。"
+                "仕入先と外注先が納入し、倉庫が受け入れ、品質管理が受入検査をする。"
+                "確定した指図と検査に合格した材料が、後半の工程 13 へ進む。", "\n  ".join(g))
+
+
+def seisan_swim_b() -> str:
+    U, W = "B11", 1200
+    g, pos, G, elbow, box, pill, note = _lane_frame(
+        U, W, 12, "業務フロー 後半 — 作る・出荷する・締める（工程 13〜26）",
+        [(0, 4, "作る", "毎日"), (5, 7, "出荷する", "納期の日"), (8, 11, "締める", "月末〜月初")])
+    ST = {
+        "13": (0, 2, ["指図を", "現場へ出す"]), "14": (1, 7, ["材料の出庫"]),
+        "15": (2, 5, ["製造と記録"]), "16": (3, 2, ["進み具合の", "確認"]),
+        "17": (3, 6, ["完成品検査"]), "18": (4, 7, ["製品の入庫"]),
+        "19": (5, 1, ["出荷指示"]), "20": (6, 7, ["出荷"]),
+        "21": (7, 0, ["検収"]), "22": (7, 8, ["売上・請求"]),
+        "23": (8, 7, ["棚卸し"]), "24": (9, 8, ["支払"]),
+        "25": (10, 8, ["原価計算", "月の締め"]), "26": (11, 2, ["振り返り"]),
+    }
+    for k, (c, l, _) in ST.items():
+        pos[k] = (c, l)
+    pos["in"] = (9, 7)
+    pos["23m"] = (8, 5)
+    L, R, X, Y, BH, LH, TOP = G["L"], G["R"], G["X"], G["Y"], G["BH"], G["LH"], G["TOP"]
+    for a, b in [("13", "14"), ("14", "15"), ("15", "16"), ("15", "17"), ("17", "18"), ("18", "19"),
+                 ("19", "20"), ("20", "21"), ("20", "22"), ("23", "25"), ("25", "26")]:
+        g.append(elbow(a, b))
+    # 受入の記録（前半 11）→ 24 支払
+    g.append(f'<path d="M{X("in"):.1f},{Y("in") + BH/2:.1f} V{Y("24") - BH/2 - 2:.1f}" fill="none" '
+             f'stroke="{M}" stroke-width="1.6" marker-end="url(#ar{U})"/>')
+    # 15 → 25（実績が原価計算へ。経理の帯の下端を通す）
+    yb = Y("25") + LH / 2 - 6
+    g.append(f'<path d="M{X("15"):.1f},{Y("15") + BH/2:.1f} V{yb:.1f} H{X("25"):.1f} V{Y("25") + BH/2 + 2:.1f}" '
+             f'fill="none" stroke="{M}" stroke-width="1.6" marker-end="url(#ar{U})"/>')
+    g.append(f'<text x="{X("18"):.1f}" y="{yb - 5:.1f}" text-anchor="middle" font-size="10" fill="{M}">'
+             f'作業の実績・材料の消費</text>')
+    # 16 → 13（遅れたら順番を見直す）
+    yf = TOP + LH * SEISAN_OWN + 6
+    g.append(f'<path d="M{X("16"):.1f},{Y("16") - BH/2:.1f} V{yf:.1f} H{X("13") + 14:.1f} V{Y("13") - BH/2 - 2:.1f}" '
+             f'fill="none" stroke="{WARN}" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arW{U})"/>')
+    g.append(f'<text x="{(X("13") + X("16"))/2 + 6:.1f}" y="{yf + 15:.1f}" text-anchor="middle" font-size="10.5" '
+             f'font-weight="700" fill="{WARN}">遅れたら順番を見直す</text>')
+    # 26 → 翌月
+    g.append(f'<text x="{X("26"):.1f}" y="{TOP + LH * SEISAN_OWN - 8:.1f}" text-anchor="middle" font-size="10" '
+             f'fill="{M}">↑ 翌月の 1・2 へ</text>')
+    # 23 は倉庫と製造の両方で行う。製造の帯に点線の箱を置いて結ぶ
+    g.append(f'<path d="M{X("23m"):.1f},{Y("23m") + BH/2:.1f} V{Y("23") - BH/2 - 12:.1f}" fill="none" '
+             f'stroke="{AC2}" stroke-width="1.4" stroke-dasharray="4 3"/>')
+    for k, (c, l, lines) in ST.items():
+        g.append(box(k, k, lines))
+    g.append(pill("in", ["11 の", "受入の記録"]))
+    g.append(pill("23m", ["23 作りかけ", "も数える"]))
+    g.append(note('<tspan font-weight="700">15 の記録が遅れると、16 の判断と 25 の締めの両方が止まる。</tspan>'
+                  '完成（18）から出荷（20）までに営業を 1 回はさむ。売上と請求（22）は、会社によって出荷か検収のどちらかを起点にする'))
+    return _svg(W, G["H"], "生産管理の業務フローの後半。生産管理が指図を現場へ出し、倉庫が材料を出庫し、"
+                "製造が作って実績を記録する。生産管理が毎日進み具合を確認し、遅れていれば作る順番を見直す。"
+                "品質管理が完成品を検査し、倉庫が製品を入庫する。営業が出荷を指示し、倉庫が出荷し、顧客が検収し、"
+                "経理が売上を計上して請求する。月末に倉庫と製造が棚卸しをし、経理が受入の記録をもとに支払い、"
+                "作業の実績と棚卸しの結果から原価を計算して月を締める。最後に生産管理が振り返り、翌月の計画へ反映する。",
+                "\n  ".join(g))
+
+
+# ── B-12 周期で見る（月・週・日・随時） ──
+def seisan_cycles() -> str:
+    U = "B12"
+    W, H = 1040, 432
+    LX, AX0, AX1 = 122, 140, W - 30
+    AW = AX1 - AX0
+    RH, TOP = 76, 78
+    g = [defs(U)]
+    g.append(f'<text x="24" y="26" font-size="12.5" font-weight="700" fill="{AC2}">'
+             f'同じ 26 工程を「いつやるか」で並べ直す（1 か月の例）</text>')
+    # 時間の軸
+    g.append(f'<line x1="{AX0}" y1="62" x2="{AX1}" y2="62" stroke="{M}" stroke-width="1.6" marker-end="url(#ar{U})"/>')
+    for i, name in enumerate(["第 1 週", "第 2 週", "第 3 週", "第 4 週"]):
+        x = AX0 + AW * i / 4
+        g.append(f'<line x1="{x:.1f}" y1="56" x2="{x:.1f}" y2="68" stroke="{M}" stroke-width="1.4"/>')
+        g.append(f'<text x="{x + AW/8:.1f}" y="52" text-anchor="middle" font-size="10.5" fill="{M}">{name}</text>')
+    g.append(f'<text x="{AX0}" y="44" font-size="10.5" font-weight="700" fill="{T}">月初</text>')
+    g.append(f'<text x="{AX1 - 6}" y="44" text-anchor="end" font-size="10.5" font-weight="700" fill="{T}">月末 → 翌月初</text>')
+    rows = [("月次", "日程が決まっている"), ("週次", "変化をまとめて反映"),
+            ("日次", "現場が毎日回す"), ("随時", "注文・納期しだい")]
+    for i, (name, sub) in enumerate(rows):
+        y = TOP + RH * i
+        g.append(f'<rect x="20" y="{y}" width="{W-40}" height="{RH}" fill="{BG3 if i % 2 == 0 else BG2}" stroke="{B}"/>')
+        g.append(f'<text x="{20 + (LX-20)/2}" y="{y + RH/2 - 2}" text-anchor="middle" font-size="13" '
+                 f'font-weight="700" fill="{T}">{name}</text>')
+        g.append(f'<text x="{20 + (LX-20)/2}" y="{y + RH/2 + 15}" text-anchor="middle" font-size="9.5" '
+                 f'fill="{M}">{sub}</text>')
+    g.append(f'<line x1="{LX}" y1="{TOP}" x2="{LX}" y2="{TOP + RH*4}" stroke="{BD}" stroke-width="1.2"/>')
+
+    def chip(x, y, w, h, lines, col, dash=""):
+        d = f' stroke-dasharray="{dash}"' if dash else ""
+        o = [f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h}" rx="9" fill="{BG2}" stroke="{col}" '
+             f'stroke-width="2"{d} filter="url(#sh{U})"/>']
+        ys = [y + h/2 + 4] if len(lines) == 1 else [y + h/2 - 4, y + h/2 + 11]
+        for ln, ty in zip(lines, ys):
+            o.append(f'<text x="{x + w/2:.1f}" y="{ty:.1f}" text-anchor="middle" font-size="10.5" fill="{T}">{ln}</text>')
+        return "\n  ".join(o)
+
+    # 月次: 月初と月末
+    y = TOP + 14
+    g.append(chip(AX0 + 4, y, 196, 48, ['<tspan font-weight="700">1</tspan> 販売見込み',
+                                         '<tspan font-weight="700">2</tspan> 生産計画'], AC))
+    g.append(chip(AX1 - 316, y, 312, 48,
+                  ['<tspan font-weight="700">23</tspan> 棚卸し　<tspan font-weight="700">24</tspan> 支払　'
+                   '<tspan font-weight="700">25</tspan> 原価計算・締め',
+                   '<tspan font-weight="700">26</tspan> 振り返り → 翌月の計画へ'], AC))
+    # 週次: 4 回
+    y = TOP + RH + 14
+    for i in range(4):
+        x = AX0 + AW * i / 4 + 4
+        g.append(chip(x, y, AW / 4 - 12, 48,
+                      ['<tspan font-weight="700">2</tspan> 計画の見直し　<tspan font-weight="700">7</tspan> 所要量計算',
+                       '<tspan font-weight="700">8</tspan> 指図の確定　<tspan font-weight="700">9</tspan> 注文'], AC2))
+    # 日次: 20 日ぶんの目盛りと 1 本の帯
+    y = TOP + RH * 2 + 12
+    g.append(f'<rect x="{AX0 + 4}" y="{y}" width="{AW - 12}" height="36" rx="9" fill="{BG2}" stroke="{OK}" '
+             f'stroke-width="2" filter="url(#sh{U})"/>')
+    g.append(f'<text x="{AX0 + AW/2:.1f}" y="{y + 23}" text-anchor="middle" font-size="10.5" fill="{T}">'
+             f'<tspan font-weight="700">13</tspan> 指図を出す → <tspan font-weight="700">14</tspan> 材料の出庫 → '
+             f'<tspan font-weight="700">15</tspan> 製造と記録 → <tspan font-weight="700">16</tspan> 進み具合の確認 → '
+             f'<tspan font-weight="700">17</tspan> 完成品検査 → <tspan font-weight="700">18</tspan> 製品の入庫</text>')
+    for d in range(20):
+        x = AX0 + 10 + (AW - 24) * (d + 0.5) / 20
+        g.append(f'<circle cx="{x:.1f}" cy="{y + 46}" r="3.2" fill="{OK}"/>')
+    g.append(f'<text x="{AX1 - 8}" y="{y + 66}" text-anchor="end" font-size="9.5" fill="{M}">点 1 つが 1 日。毎日くり返す</text>')
+    # 随時: 不規則な印
+    y = TOP + RH * 3
+    kinds = [("注文が来る", "3 → 4 → 5 → 6", WARN, [0.06, 0.21, 0.27, 0.52, 0.70, 0.74, 0.93]),
+             ("納入される", "10 → 11 → 12", AC2, [0.12, 0.33, 0.46, 0.63, 0.81]),
+             ("出荷する", "19 → 20 → 21 → 22", AC, [0.17, 0.39, 0.57, 0.66, 0.87])]
+    for j, (name, steps, col, xs) in enumerate(kinds):
+        my = y + 16 + j * 12
+        for f in xs:
+            x = AX0 + AW * f
+            if j == 0:
+                g.append(f'<path d="M{x-6:.1f},{my-5:.1f} h12 l-6,10 z" fill="{col}"/>')
+            elif j == 1:
+                g.append(f'<rect x="{x-5:.1f}" y="{my-5:.1f}" width="10" height="10" fill="{col}"/>')
+            else:
+                g.append(f'<circle cx="{x:.1f}" cy="{my:.1f}" r="5.5" fill="{col}"/>')
+    lx = AX0 + 4
+    ly = y + RH - 10
+    g.append(f'<path d="M{lx:.1f},{ly-9:.1f} h12 l-6,10 z" fill="{WARN}"/>')
+    g.append(f'<text x="{lx + 18:.1f}" y="{ly}" font-size="10.5" fill="{T}">注文が来る（'
+             f'<tspan font-weight="700">3 → 4 → 5 → 6</tspan>）</text>')
+    g.append(f'<rect x="{lx + 226:.1f}" y="{ly-9:.1f}" width="10" height="10" fill="{AC2}"/>')
+    g.append(f'<text x="{lx + 242:.1f}" y="{ly}" font-size="10.5" fill="{T}">納入される（'
+             f'<tspan font-weight="700">10 → 11 → 12</tspan>）</text>')
+    g.append(f'<circle cx="{lx + 446:.1f}" cy="{ly-4:.1f}" r="5.5" fill="{AC}"/>')
+    g.append(f'<text x="{lx + 458:.1f}" y="{ly}" font-size="10.5" fill="{T}">出荷する（'
+             f'<tspan font-weight="700">19 → 20 → 21 → 22</tspan>）</text>')
+    g.append(f'<text x="{AX1 - 8}" y="{ly}" text-anchor="end" font-size="9.5" fill="{M}">印の位置は例。日付は注文と納期で決まる</text>')
+    # 注記
+    ny = TOP + RH * 4 + 12
+    g.append(f'<text x="24" y="{ny + 12}" font-size="10.5" fill="{M}">'
+             f'周期の長さは会社によって違う（所要量計算を毎日回す会社も、月 1 回の会社もある）。'
+             f'上の 3 段は自分たちで決められる周期、いちばん下は注文や納期に合わせて起きる仕事</text>')
+    return _svg(W, H, "生産管理の 26 工程を周期で並べ直した図。月次は月初の販売見込みと生産計画、"
+                "月末から月初の棚卸し、支払、原価計算と締め、振り返り。週次は計画の見直し、所要量計算、指図の確定、注文を毎週くり返す。"
+                "日次は指図を出す、材料の出庫、製造と記録、進み具合の確認、完成品検査、製品の入庫を毎日くり返す。"
+                "随時は、注文が来る、納入される、出荷する、の 3 種類で、注文と納期に合わせて起きる。", "\n  ".join(g))
+
+
 # ════════════════════════════════════════════════════════════
 # 差し込み
 # ════════════════════════════════════════════════════════════
@@ -2848,6 +3158,8 @@ if __name__ == "__main__":
         "basics/30-seisan-gyomu": [("b-04", seisan_flow()), ("b-05", seisan_types())],
         "basics/31-seisan-kinou": [("b-06", seisan_functions()), ("b-07", mrp_backward()),
                                    ("b-08", order_states()), ("b-09", cost_flow())],
+        "basics/32-seisan-flow": [("b-10", seisan_swim_a()), ("b-11", seisan_swim_b()),
+                                  ("b-12", seisan_cycles())],
     }
     n = 0
     for slug, items in targets.items():
