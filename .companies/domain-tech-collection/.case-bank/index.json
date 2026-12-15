@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-15T15:33:48",
-  "case_count": 380,
+  "updated_at": "2026-12-15T15:43:53",
+  "case_count": 381,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -11768,6 +11768,36 @@
           ".companies/domain-tech-collection/docs/erp/basics/33-seisan-yogo.md"
         ],
         "started": "2026-12-15T15:04:08"
+      }
+    },
+    {
+      "id": "20261215-154315-erp-seisan-flow-arrows",
+      "state": {
+        "request_keywords": [
+          "2.2",
+          "前半",
+          "計画する",
+          "注文を受ける",
+          "手配する",
+          "2.3",
+          "後半",
+          "作る"
+        ],
+        "request_head": "2.2 前半 — 計画する・注文を受ける・手配する　2.3 後半 — 作る・出荷する・締める　これ矢印のむきがおかしいし",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 1
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/basics/32-seisan-flow.md"
+        ],
+        "started": "2026-12-15T15:43:15"
       }
     }
   ],
