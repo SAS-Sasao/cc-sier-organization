@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>インプリメント設計 06 ドキュメント生成 | ERP / GrowthNow</title>
+<style>
+/* ---- パレット（ダーク既定 / ライト上書き）---- */
+:root{
+  --bg:#0c1320; --bg2:#141d2c; --bg3:#1a2434; --bg4:#222f44;
+  --text:#e6edf7; --muted:#97a6bd; --border:#27344a; --border2:#38485f;
+  --accent:#5b8def; --accent2:#8b6cf6; --code:#ffcb6b;
+  --ok:#3cc08d; --warn:#f0a93b; --ng:#ef5f6b; --info:#4cc4e0;
+  --dot:rgba(255,255,255,.05);
+  --sheet:0 14px 40px rgba(0,0,0,.45);
+  --lift:0 2px 12px rgba(0,0,0,.26);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#eef2f7; --bg2:#ffffff; --bg3:#f4f7fb; --bg4:#e8eef7;
+    --text:#111a28; --muted:#55657d; --border:#dde4ee; --border2:#c3cedd;
+    --accent:#2f6fe4; --accent2:#6d4ae0; --code:#a8570b;
+    --ok:#1b9c6d; --warn:#c77c10; --ng:#d63d4c; --info:#1b8fae;
+    --dot:rgba(23,43,77,.07);
+    --sheet:0 10px 30px rgba(23,43,77,.10);
+    --lift:0 2px 10px rgba(23,43,77,.08);
+  }
+}
+*{box-sizing:border-box;}
+
+/* ---- キャンバス（draw.io 風のドットグリッド）---- */
+body{
+  margin:0; color:var(--text); line-height:1.9;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-feature-settings:"palt" 1;
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+
+/* ---- シート（キャンバスに置かれた紙）---- */
+.wrap{
+  max-width:1060px; margin:28px auto 64px; padding:40px 46px 56px;
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:16px; box-shadow:var(--sheet);
+}
+@media(max-width:720px){ .wrap{margin:0;border-radius:0;border-left:0;border-right:0;padding:26px 18px 40px;} }
+
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;}
+a:hover{border-bottom-color:currentColor;}
+
+.crumb{font-size:12.5px;color:var(--muted);margin-bottom:22px;letter-spacing:.02em;}
+.crumb a{color:var(--muted);}
+
+/* ---- 見出し ---- */
+h1{
+  font-size:28px;line-height:1.5;margin:0 0 10px;padding:0 0 16px;letter-spacing:.01em;
+  border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--accent),var(--accent2) 55%,transparent) 1;
+}
+h2{
+  font-size:19.5px;margin:52px 0 16px;padding:10px 14px;scroll-margin-top:16px;letter-spacing:.01em;
+  background:linear-gradient(90deg,var(--bg3),transparent 70%);
+  border-left:4px solid var(--accent); border-radius:0 8px 8px 0;
+}
+h3{font-size:16.5px;margin:32px 0 10px;padding-left:12px;border-left:3px solid var(--border2);}
+h4{font-size:14.5px;margin:22px 0 8px;color:var(--muted);letter-spacing:.03em;}
+p{margin:13px 0;}
+hr{border:0;border-top:1px dashed var(--border2);margin:38px 0;}
+strong{color:var(--text);font-weight:700;}
+
+/* ---- コード ---- */
+code{
+  background:var(--bg3);color:var(--code);padding:2px 7px;border:1px solid var(--border);
+  border-radius:5px;font-size:.85em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  word-break:break-all;
+}
+pre{
+  background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:16px 18px;overflow-x:auto;box-shadow:var(--lift);position:relative;
+}
+pre code{background:none;color:var(--text);padding:0;border:0;font-size:12.8px;line-height:1.75;}
+
+/* ---- 引用＝注記パネル ---- */
+blockquote{
+  margin:20px 0;padding:14px 18px;background:var(--bg3);
+  border:1px solid var(--border);border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0;color:var(--muted);box-shadow:var(--lift);
+}
+blockquote strong{color:var(--text);}
+blockquote p{margin:6px 0;}
+
+ul,ol{padding-left:26px;margin:13px 0;}
+li{margin:7px 0;}
+li::marker{color:var(--accent);}
+
+/* ---- テーブル ---- */
+.table-wrap{
+  margin:22px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:12px;box-shadow:var(--lift);
+}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.6px;min-width:520px;}
+thead th{
+  position:sticky;top:0;z-index:2;background:var(--bg4);
+  font-weight:700;white-space:nowrap;text-align:left;letter-spacing:.02em;
+  padding:11px 14px;border-bottom:2px solid var(--accent);color:var(--text);
+}
+tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:0;}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
+tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
+
+/* ---- バッジ（状態・優先度）---- */
+.badge{
+  display:inline-block;font-size:11.5px;font-weight:700;line-height:1.7;
+  padding:1px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;
+}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);}
+.b-ng{color:var(--ng);background:color-mix(in srgb,var(--ng) 14%,transparent);}
+.b-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);}
+.b-info{color:var(--info);background:color-mix(in srgb,var(--info) 14%,transparent);}
+.b-key{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);}
+.b-mute{color:var(--muted);background:transparent;}
+
+/* ---- 図 ---- */
+svg{height:auto;}
+.fig{
+  margin:28px 0;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.fig>svg{display:block;margin:0 auto;}
+.wrap > svg, p > svg{
+  display:block;margin:28px auto;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+}
+@media print{ .fig{overflow:visible;} .fig>svg{min-width:0 !important;} }
+figure{margin:28px 0;}
+figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ---- 図の拡大 ---- */
+.fig{position:relative;}
+.fig-zoom{
+  position:absolute;top:10px;right:12px;z-index:3;
+  background:var(--bg2);border:1px solid var(--border2);color:var(--muted);
+  border-radius:8px;padding:4px 10px;font-size:11.5px;font-weight:700;cursor:pointer;
+  opacity:.75;transition:opacity .14s,border-color .14s;font-family:inherit;
+}
+.fig-zoom:hover{opacity:1;border-color:var(--accent);color:var(--accent);}
+#figOverlay{
+  position:fixed;inset:0;z-index:9999;display:none;
+  background:color-mix(in srgb,var(--bg) 92%,#000);
+  overflow:auto;padding:56px 20px 20px;
+}
+#figOverlay.on{display:block;}
+#figOverlay svg{
+  display:block;margin:0 auto;height:auto;
+  width:var(--zw,160%);max-width:none !important;min-width:0 !important;
+}
+#figBar{
+  position:fixed;top:0;left:0;right:0;height:46px;z-index:10000;display:none;
+  align-items:center;gap:10px;padding:0 18px;
+  background:var(--bg2);border-bottom:1px solid var(--border);
+}
+#figBar.on{display:flex;}
+#figBar button{
+  background:var(--bg3);border:1px solid var(--border2);color:var(--text);
+  border-radius:8px;padding:5px 13px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+}
+#figBar button:hover{border-color:var(--accent);color:var(--accent);}
+#figBar .sp{flex:1;}
+#figBar .hint{font-size:11.5px;color:var(--muted);}
+#figPct{font-size:12px;font-weight:700;color:var(--accent);min-width:46px;text-align:center;}
+@media print{ .fig-zoom,#figOverlay,#figBar{display:none !important;} }
+
+/* ---- 折りたたみ（詳細補足）---- */
+details{
+  margin:18px 0;background:var(--bg3);border:1px solid var(--border2);
+  border-left:4px solid var(--accent2);border-radius:0 12px 12px 0;
+  box-shadow:var(--lift);overflow:hidden;
+}
+details>summary{
+  cursor:pointer;list-style:none;padding:13px 18px;font-size:13.5px;font-weight:700;
+  color:var(--text);display:flex;align-items:center;gap:10px;user-select:none;
+  transition:background .14s;
+}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{
+  content:"▶";font-size:10px;color:var(--accent2);transition:transform .16s;flex:0 0 auto;
+}
+details[open]>summary::before{transform:rotate(90deg);}
+details>summary:hover{background:color-mix(in srgb,var(--accent2) 8%,transparent);}
+details[open]>summary{border-bottom:1px solid var(--border);}
+details>*:not(summary){margin-left:18px;margin-right:18px;}
+details>*:first-of-type:not(summary){margin-top:14px;}
+details>*:last-child{margin-bottom:16px;}
+details .table-wrap{box-shadow:none;}
+
+/* ---- 目次 ---- */
+.toc{
+  background:var(--bg3);border:1px solid var(--border);border-left:4px solid var(--accent2);
+  border-radius:0 12px 12px 0;padding:18px 24px;margin:26px 0 40px;box-shadow:var(--lift);
+}
+.toc-title{font-size:11.5px;color:var(--muted);margin-bottom:10px;letter-spacing:.14em;text-transform:uppercase;}
+.toc ol{margin:0;padding-left:20px;font-size:13.6px;columns:2;column-gap:32px;}
+.toc li{margin:5px 0;break-inside:avoid;}
+@media(max-width:720px){ .toc ol{columns:1;} }
+
+/* ---- メタ情報チップ ---- */
+.metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;}
+.tag{
+  font-size:11.5px;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:6px;padding:4px 11px;color:var(--muted);letter-spacing:.02em;
+}
+
+/* ---- 一覧カード ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;margin-top:26px;}
+.card{
+  display:block;background:var(--bg3);border:1px solid var(--border2);
+  border-top:3px solid var(--accent);border-radius:12px;padding:20px 22px;
+  transition:transform .16s,box-shadow .16s,border-color .16s;box-shadow:var(--lift);
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
+.card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
+.card-meta{font-size:11.8px;color:var(--muted);}
+.updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
+
+/* ---- 印刷 ---- */
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;border:0;max-width:none;margin:0;padding:0;}
+  .toc,.crumb{display:none;}
+  h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">インプリメント設計（サブ）</a></div>
+  <h1>インプリメント設計 06 ドキュメント生成</h1>
+  <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: 方式設計（サブ設計・v0.1 素案）</span></div>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. 扱う仕組み</a></li><li><a href="#h1">2. 形式ごとの現状と方式</a></li><li><a href="#h2">このドキュメントで確認していないこと</a></li><li><a href="#h3">関連</a></li></ol></nav>
+  <div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-15</td></tr>
+<tr><td>ドキュメント種別</td><td>方式設計（サブ設計・v0.1 素案）</td></tr>
+<tr><td>対象</td><td>Markdown を原本にした HTML / Word / Excel / PowerPoint の書き出し</td></tr>
+<tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
+<tr><td>由来</td><td>親の旧 §7（ドキュメント生成）を 2026-12-15 に移した。中身は 2026-12-07 版のまま</td></tr>
+<tr><td>関連</td><td><a href="../requirements-deliverables.html">要件定義で必要な成果物一覧</a></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h0">1. 扱う仕組み</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>仕組み</th><th>状況（2026-12-07 実測）</th><th>根拠（実測）</th></tr></thead><tbody>
+<tr><td>L-16</td><td>ドキュメント生成</td><td>🔶 <strong>Excel のみ</strong></td><td><code>/company-sheet</code>（xlsx）。<strong>Word / PowerPoint 無し</strong>、実績も xlsx 1 本</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h1">2. 形式ごとの現状と方式</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>形式</th><th>現状</th><th>必要なもの</th></tr></thead><tbody>
+<tr><td>HTML</td><td>✅ 仕組みあり</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>Excel</td><td>✅ <code>/company-sheet</code></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td><strong>Word</strong></td><td>❌ <strong>無し</strong></td><td>要件定義書・設計書の書き出し</td></tr>
+<tr><td><strong>PowerPoint</strong></td><td>❌ <strong>無し</strong></td><td>企画・投資判断資料</td></tr>
+</tbody></table></div>
+<h3>2.1 方式の案</h3>
+<!-- diagram:e-05 -->
+<div class="fig">
+<svg viewBox="0 0 840 292" role="img" aria-label="ドキュメントの変換。Markdown を原本として HTML・Word・PowerPoint を生成する。HTML は実装済み、Word と PowerPoint は未実装。" style="width:100%;height:auto;min-width:min(100%,688px);max-width:840px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arE5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <marker id="arAE5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
+  <marker id="arWE5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <marker id="arNE5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
+  <filter id="shE5" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
+  <filter id="shlE5" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
+  <linearGradient id="gAE5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
+  </defs>
+  <rect x="24" y="78" width="250" height="84" rx="13" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6" filter="url(#shlE5)"/>
+  <circle cx="60" cy="120" r="19" fill="color-mix(in srgb,var(--accent) 16%,transparent)" stroke="var(--accent)" stroke-width="1.6"/><g fill="none" stroke="var(--accent)" stroke-width="2.12" stroke-linejoin="round"><path d="M53.8744,110.576 h8.0104 l4.240799999999999,4.240799999999999 v14.607199999999999 h-12.251199999999999 Z"/><path d="M56.7016,120.4712 h6.5968"/><path d="M56.7016,124.2408 h6.5968"/></g>
+  <text x="90" y="112" font-size="15" font-weight="700" fill="var(--text)">Markdown</text>
+  <text x="90" y="131" font-size="10.5" fill="var(--muted)">原本。Git で差分管理</text>
+  <text x="90" y="148" font-size="10" fill="var(--accent)">ここだけを編集する</text>
+  <path d="M282,120 C340,120 340,50 396,50" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arE5)"/>
+  <rect x="404" y="24" width="300" height="52" rx="11" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.8" filter="url(#shE5)"/>
+  <text x="424" y="47" font-size="13.5" font-weight="700" fill="var(--text)">HTML</text>
+  <text x="424" y="64" font-size="10" fill="var(--muted)">読む用・GitHub Pages</text>
+  <rect x="642" y="40" width="54" height="20" rx="10" fill="color-mix(in srgb,var(--ok) 15%,transparent)" stroke="var(--ok)"/>
+  <text x="669" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ok)">あり</text>
+  <path d="M282,120 C340,120 340,122 396,122" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arE5)"/>
+  <rect x="404" y="96" width="300" height="52" rx="11" fill="var(--bg2)" stroke="var(--ng)" stroke-width="1.8" filter="url(#shE5)"/>
+  <text x="424" y="119" font-size="13.5" font-weight="700" fill="var(--text)">Word</text>
+  <text x="424" y="136" font-size="10" fill="var(--muted)">要件定義書・設計書</text>
+  <rect x="642" y="112" width="54" height="20" rx="10" fill="color-mix(in srgb,var(--ng) 15%,transparent)" stroke="var(--ng)"/>
+  <text x="669" y="126" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ng)">無し</text>
+  <path d="M282,120 C340,120 340,194 396,194" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arE5)"/>
+  <rect x="404" y="168" width="300" height="52" rx="11" fill="var(--bg2)" stroke="var(--ng)" stroke-width="1.8" filter="url(#shE5)"/>
+  <text x="424" y="191" font-size="13.5" font-weight="700" fill="var(--text)">PowerPoint</text>
+  <text x="424" y="208" font-size="10" fill="var(--muted)">企画・投資判断資料</text>
+  <rect x="642" y="184" width="54" height="20" rx="10" fill="color-mix(in srgb,var(--ng) 15%,transparent)" stroke="var(--ng)"/>
+  <text x="669" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ng)">無し</text>
+  <rect x="24" y="234" width="792" height="44" rx="10" fill="var(--bg3)" stroke="var(--warn)" stroke-dasharray="6 5"/>
+  <text x="40" y="254" font-size="10.5" font-weight="700" fill="var(--text)">Office 側を直接編集しないこと。原本が 2 つに割れる</text>
+  <text x="40" y="270" font-size="10" fill="var(--muted)">Word / PowerPoint の生成は未実装（Q-10 / Q-11）。社内フォーマットを再現できるかも未検証（Q-12）</text>
+</svg>
+</div>
+<!-- /diagram:e-05 -->
+<p><strong>原本を 1 つに保つことが要点です。</strong> Office 側を直接編集すると原本が割れます。</p>
+<h3>2.2 決めること</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>論点</th></tr></thead><tbody>
+<tr><td>1</td><td>社内フォーマット（表紙・改訂履歴・承認欄）の有無</td></tr>
+<tr><td>2</td><td>変換で再現できるか。できないなら、どこまでを変換に任せるか</td></tr>
+<tr><td>3</td><td>承認後の版をどこに置くか（SharePoint か Git か）</td></tr>
+<tr><td>4</td><td>図をどう埋め込むか</td></tr>
+</tbody></table></div>
+<blockquote><strong>社内フォーマットが決まっている場合、Markdown からの変換では再現できない可能性があります。</strong> その場合は「中身は MD、体裁はテンプレート」の分離が要ります。<strong>未検証です。</strong></blockquote>
+<hr>
+<h2 id="h2">このドキュメントで確認していないこと</h2>
+<ol>
+<li>Markdown → Word / PowerPoint の変換<strong>可否を検証していない</strong></li>
+<li>社内フォーマット（表紙・改訂履歴・承認欄）があるかを確認していない</li>
+</ol>
+<hr>
+<h2 id="h3">関連</h2>
+<ul>
+<li><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></li>
+<li><a href="../requirements-deliverables.html">要件定義で必要な成果物一覧</a></li>
+</ul>
+  <p class="updated">生成: 2026-12-15 17:44</p>
+</div>
+
+<div id="figBar">
+  <button type="button" data-z="-">− 縮小</button>
+  <button type="button" data-z="+">＋ 拡大</button>
+  <button type="button" data-z="1">等倍</button>
+  <span id="figPct">100%</span>
+  <span class="sp"></span>
+  <span class="hint">Esc または背景クリックで閉じる</span>
+  <button type="button" id="figClose">閉じる</button>
+</div>
+<div id="figOverlay"></div>
+<script>
+(function(){
+  var ov = document.getElementById('figOverlay'),
+      bar = document.getElementById('figBar'), z = 100,
+      pct = document.getElementById('figPct');
+  function apply(){ ov.style.setProperty('--zw', z + '%'); if(pct) pct.textContent = z + '%'; }
+  function open(svg){
+    ov.innerHTML = ''; z = 100; apply();
+    var c = svg.cloneNode(true);
+    c.removeAttribute('style');
+    ov.appendChild(c);
+    ov.classList.add('on'); bar.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    ov.classList.remove('on'); bar.classList.remove('on');
+    ov.innerHTML = ''; document.body.style.overflow = '';
+  }
+  // 各図に拡大ボタンを付ける
+  document.querySelectorAll('.fig').forEach(function(f){
+    var svg = f.querySelector('svg'); if(!svg) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'fig-zoom'; b.textContent = '⤢ 拡大';
+    b.addEventListener('click', function(e){ e.stopPropagation(); open(svg); });
+    f.appendChild(b);
+    svg.style.cursor = 'zoom-in';
+    svg.addEventListener('click', function(){ open(svg); });
+  });
+  bar.addEventListener('click', function(e){
+    var t = e.target.closest('button'); if(!t) return;
+    if(t.id === 'figClose'){ close(); return; }
+    var d = t.getAttribute('data-z');
+    if(d === '+') z = Math.min(z + 15, 400);
+    else if(d === '-') z = Math.max(z - 15, 40);
+    else z = 100;
+    apply();
+  });
+  ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') close();
+    if(!ov.classList.contains('on')) return;
+    if(e.key === '+' || e.key === '='){ z = Math.min(z + 15, 400); apply(); }
+    if(e.key === '-'){ z = Math.max(z - 15, 40); apply(); }
+  });
+})();
+</script>
+
+</body>
+</html>

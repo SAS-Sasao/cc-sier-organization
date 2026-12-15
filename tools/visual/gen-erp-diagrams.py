@@ -9,7 +9,11 @@
 マーカー: <!-- diagram:{id} --> ... <!-- /diagram:{id} -->
 """
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from drawio2svg import drawio_svg  # noqa: E402
 
 ERP = Path("docs/erp")
 
@@ -318,7 +322,7 @@ def positioning(current: str) -> str:
                     [("製品の構造 — 正本・連携・配置", 10.5, M, 400)],
                     current=(current == "architecture")))
     g.append(docbox(COLS[1][0], 338, COLS[1][1], 54, "インプリメント設計",
-                    [("開発の仕組み 28 項目・標準化", 10.5, M, 400)],
+                    [("親 + サブ 7 本・仕組み 33 項目", 10.5, M, 400)],
                     current=(current == "system-implementation-design")))
     g.append(docbox(COLS[2][0], 278, COLS[2][1], 54, "成果物一覧",
                     [("文書 34 件 / 1 月必須 20", 10.5, M, 400)],
@@ -1700,7 +1704,7 @@ def std_axes() -> str:
     g.append(f'<text x="{LX+30}" y="{296}" font-size="10.5" font-weight="700" fill="{T}">'
              f'現状: 標準あり 5 / 一部 4 / 無し 3</text>')
     g.append(f'<text x="{LX+30}" y="{314}" font-size="9.5" fill="{M}">'
-             f'詳細は §4.1〜4.5 と O-05 の図</text>')
+             f'詳細はサブ設計 01 と O-05 の図</text>')
 
     # 右: プロダクト
     g.append(panel(RX, 44, RW, 368, "プロダクトの標準化", "製品のデータ構造・API・イベント",
@@ -3707,18 +3711,6 @@ def future_stages() -> str:
 # ════════════════════════════════════════════════════════════
 # アーキテクチャ 06 AI 駆動開発の将来像（A-10 / A-11 / A-12）
 # ════════════════════════════════════════════════════════════
-def _panel(x, y, w, h, title, col):
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{BG2}" stroke="{col}" '
-            f'stroke-width="1.6"/>'
-            f'<text x="{x + 14}" y="{y + 20}" font-size="12" font-weight="700" fill="{col}">{title}</text>')
-
-
-def _item(x, y, w, head, desc):
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="28" rx="6" fill="{BG3}" stroke="{B}"/>'
-            f'<text x="{x + 10}" y="{y + 18}" font-size="10.5" font-weight="700" fill="{T}">{head}</text>'
-            f'<text x="{x + 112}" y="{y + 18}" font-size="9.8" fill="{M}">{desc}</text>')
-
-
 def _num(x, y, n, col=None):
     col = col or AC2
     return (f'<circle cx="{x}" cy="{y}" r="9" fill="{col}"/>'
@@ -3726,85 +3718,23 @@ def _num(x, y, n, col=None):
             f'fill="var(--bg)">{n}</text>')
 
 
+# ── O-09 インプリメント設計の親とサブ ──
+O09_DRAWIO = ERP / "drawio/o-09-implementation-map.drawio"
+O09_LABEL = ("インプリメント設計の構成。親のシステムインプリメント設計（必要な仕組み 33 項目・現状・作る順・完了判定）の下に、"
+             "3 つのまとまりでサブ設計 7 本を置く。AI 駆動開発: 01 環境（Claude Code）、02 知識からの生成。"
+             "ソリューション: 03 GitHub、04 クラウド（AWS / Vercel）。プロダクトと周辺: 05 プロダクトの標準、06 ドキュメント生成、07 顧客改修受付。"
+             "各箱に扱う仕組みの ID を添えている。")
+
+
 # ── A-10 AI 駆動開発のブループリント ──
-def ai_blueprint() -> str:
-    U = "A10"
-    W, H = 1190, 654
-    g = [defs(U)]
-    ar = f'fill="none" stroke="{M}" stroke-width="1.6" marker-end="url(#ar{U})"'
-    arA = f'fill="none" stroke="{AC2}" stroke-width="1.8" marker-end="url(#arA{U})"'
-    ard = f'fill="none" stroke="{M}" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#ar{U})"'
-
-    def lab(x, y, t, anc="middle", col=None, fw=400):
-        return (f'<text x="{x}" y="{y}" text-anchor="{anc}" font-size="10" font-weight="{fw}" '
-                f'fill="{col or M}">{t}</text>')
-
-    g.append(f'<text x="20" y="24" font-size="12.5" font-weight="700" fill="{AC2}">'
-             f'知識は GitHub に置き、Claude Code が読み、提案は PR で出す。'
-             f'人が承認した差分だけが知識と製品に入る</text>')
-    # GitHub の帯
-    g.append(_panel(20, 36, 1150, 102, "GitHub — 作業とソースの管理", T))
-    LANE = [("Issue・Projects", "案件・要求・論点・作業"), ("ブランチ", "1 件の作業 = 1 本"),
-            ("Pull Request", "差分・検証結果・理由"), ("レビュー・承認", "CODEOWNERS"),
-            ("main", "知識と製品の正本"), ("Actions・リリース", "検証・反映・公開")]
-    for i, (t, s) in enumerate(LANE):
-        x = 40 + i * 188
-        g.append(_vbox(U, x, 58, 160, 66, "gh", t, s))
-        if i < 5:
-            g.append(f'<path d="M{x + 160},{91} L{x + 186},{91}" {ar}/>')
-    # 中段の 3 枚
-    g.append(_panel(30, 196, 320, 262, "知識（knowledge/）— 渡すもの", AC))
-    KN = [("業務", "業務フロー・業務用語"), ("データの型", "5 層 × 4 主題・共通の型"),
-          ("エンティティ台帳", "04 の 63 行（区分・正本）"), ("判定ルール", "ゴールデンの条件・命名"),
-          ("アーキ標準", "アプリ・スキーマ・イベント"), ("決定と未決", "D-NN・Q-NN・ADR"),
-          ("案件の入力", "要求・規模・既存システム")]
-    for i, (h, d) in enumerate(KN):
-        g.append(_item(42, 226 + i * 32, 296, h, d))
-    g.append(_panel(430, 196, 320, 262, "Claude Code — 組み立てて生成する", AC2))
-    CC = [("Skill", "手順と、読む範囲を決める"), ("Subagent", "データ・アプリ・レビュー役"),
-          ("ルール", "守らせる制約（CLAUDE.md）"), ("Hooks", "書き込み前後の機械検査"),
-          ("外部の接続", "gh・Glue の検索 API（G3）"), ("Plugin", "他案件へ同じ型で配る")]
-    for i, (h, d) in enumerate(CC):
-        g.append(_item(442, 226 + i * 37, 296, h, d))
-    g.append(_panel(830, 196, 330, 262, "提案 — PR の差分として出す", T))
-    PR = [("データモデル", "台帳の差分・ER・DDL 案"), ("アプリ構成", "アプリ・スキーマ・イベント・API"),
-          ("ADR", "採った案・捨てた案と理由"), ("検証結果", "L0・L2・未検証事項"),
-          ("作業の記録", "読んだ知識・問い・前提")]
-    for i, (h, d) in enumerate(PR):
-        g.append(_item(842, 226 + i * 44, 306, h, d))
-    # 矢印
-    g.append(f'<path d="M120,124 L120,166 L470,166 L470,194" {arA}/>')
-    g.append(_num(140, 158, 1) + lab(152, 161, "依頼（Issue 番号）", "start", T, 700))
-    g.append(f'<path d="M350,327 L428,327" {arA}/>' + _num(389, 314, 2) +
-             lab(389, 346, "必要な分だけ読む", col=T, fw=700))
-    g.append(f'<path d="M750,327 L828,327" {arA}/>' + _num(789, 314, 3) + lab(789, 346, "生成", col=T, fw=700))
-    g.append(f'<path d="M990,196 L990,178 L496,178 L496,126" {arA}/>')
-    g.append(_num(760, 178, 4) + lab(774, 174, "ブランチに置いて PR を出す", "start", T, 700))
-    g.append(_num(610, 62, 5))
-    g.append(f'<path d="M900,126 L900,148 L1172,148 L1172,478 L190,478 L190,460" {arA}/>')
-    g.append(_num(660, 478, 6) + lab(676, 494, "承認された差分が知識になる（還流）", "start", T, 700))
-    # 下段: 人と AWS
-    g.append(_panel(20, 526, 400, 110, "人 — 決めるのは人", WARN))
-    for i, t in enumerate(["PM: Issue を立て、作業の範囲を決める",
-                           "データスチュワード: データモデルを承認",
-                           "アーキ担当: アプリ構成と ADR を承認"]):
-        g.append(lab(34, 566 + i * 22, t, "start", T))
-    g.append(_panel(440, 526, 730, 110, "AWS — 値と意味の台帳（G3 = 05 の段階 2〜3）", AC))
-    g.append(_vbox(U, 460, 558, 220, 62, "aws", "Aurora", "hub・各アプリのスキーマ"))
-    g.append(_vbox(U, 700, 558, 220, 62, "aws", "Glue Data Catalog", "意味の台帳（一部プレビュー）"))
-    g.append(_vbox(U, 940, 558, 210, 62, "aws", "分析基盤", "S3・Iceberg・Redshift（Q-32）", dashed=True))
-    g.append(f'<path d="M680,458 L680,472 M680,484 L680,512 L770,512 L770,556" {ard}/>')
-    g.append(lab(690, 470, "検索 API で引く（G3。東京は未確認）", "start"))
-    g.append(f'<path d="M1140,104 L1182,104 L1182,500 L600,500 L600,556" {ard}/>')
-    g.append(lab(1160, 494, "Actions が反映（DDL・カタログ）", "end"))
-    return _svg(W, H, "AI 駆動開発のブループリント。上段は GitHub の作業とソース管理の流れ"
-                "（Issue・Projects、ブランチ、Pull Request、レビュー・承認、main、Actions・リリース）。"
-                "中段は左から、Claude Code に渡す知識（業務、データの型、エンティティ台帳、判定ルール、"
-                "アーキ標準、決定と未決、案件の入力）、Claude Code の部品（Skill、Subagent、ルール、Hooks、"
-                "外部の接続、Plugin）、提案（データモデル、アプリ構成、ADR、検証結果、作業の記録）。"
-                "1 Issue で依頼し、2 知識を必要な分だけ読み、3 生成し、4 PR で出し、5 人が承認し、"
-                "6 承認された差分が知識に戻る。下段は決める人の役割と、AWS の Aurora・Glue Data Catalog・分析基盤。",
-                "\n  ".join(g))
+# 原本は draw.io（docs/erp/architecture/drawio/a-10-blueprint.drawio）。人が draw.io で直し、ここで SVG にする。
+A10_DRAWIO = ERP / "architecture/drawio/a-10-blueprint.drawio"
+A10_LABEL = ("AI 駆動開発のブループリント。縦に観点（人・AI＝Claude Code・ソリューション＝GitHub と AWS）、"
+             "横に段階（1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流）を取った表。"
+             "PM が Issue に書き、Skill が Issue と knowledge/ を読み、Subagent がデータモデル案と構成案を作り PR を出す。"
+             "Actions が検査 V1〜V8 と L2 を走らせ、人が結果を読んで承認するか差し戻す。差し戻しは AI が直して同じ PR に push する。"
+             "承認はルールセットと CODEOWNERS で必須にし、main にマージされた差分が knowledge/ に還流して次の案件で読まれる。"
+             "AWS（Glue Data Catalog の検索、Aurora への DDL 適用とカタログ同期）は G3 から点線で示す。")
 
 
 # ── A-11 知識のメタモデル（ER 風） ──
@@ -3909,7 +3839,7 @@ def knowledge_model() -> str:
     lx += 200
     g.append(_nn(U, [(lx, ly - 4), (lx + 40, ly - 4)]) +
              f'<text x="{lx + 48}" y="{ly}" font-size="10.5" fill="{T}">多対多</text>')
-    g.append(f'<text x="{lx + 110}" y="{ly}" font-size="10" fill="{M}">項目は例。形式は §5.2（N10 で決める）</text>')
+    g.append(f'<text x="{lx + 110}" y="{ly}" font-size="10" fill="{M}">項目は例。形式はインプリメント設計 02 §3（N10 で決める）</text>')
     return _svg(W, H, "Claude Code に渡す知識のメタモデルを ER 風に描いた図。業務の知識（案件、要求、業務プロセス、業務用語）、"
                 "データの知識（分類、利用、エンティティ、属性、ビジネスルール、関連）、アーキの知識（アプリ）、"
                 "判断の知識（決定・未決、ADR）の 13 個。要求は案件を指し、要求と業務プロセス、業務用語と業務プロセスは多対多。"
@@ -3957,13 +3887,16 @@ def ai_flow() -> str:
                  f'<text x="{x + 52}" y="{y + 34}" text-anchor="middle" font-size="8.8" fill="{M}">{s1}</text>'
                  f'<text x="{x + 52}" y="{y + 47}" text-anchor="middle" font-size="8.8" fill="{M}">{s2}</text>')
         g.append(_num(x + 4, y + 2, i + 1, col))
+    # 隣の手順へは L 字でつなぐ: 箱の右端から次の箱の中心の真上（真下）まで横に進み、縦に入る。
+    # 旧版は横→縦→横で、最後の横線が 4px しかなく矢印が崩れて見えた（2026-12-15 オーナー指摘）
     for i in range(8):
         (x1, y1), (x2, y2) = pos[i], pos[i + 1]
         if y1 == y2:
             g.append(f'<path d="M{x1 + 104},{y1 + 28} L{x2 - 2},{y2 + 28}" {ar}/>')
         else:
-            mx = x1 + 110
-            g.append(f'<path d="M{x1 + 104},{y1 + 28} L{mx},{y1 + 28} L{mx},{y2 + 28} L{x2 - 2},{y2 + 28}" {ar}/>')
+            cx = x2 + 52
+            ty = y2 - 2 if y2 > y1 else y2 + 58
+            g.append(f'<path d="M{x1 + 104},{y1 + 28} L{cx},{y1 + 28} L{cx},{ty}" {ar}/>')
     # 不合格・差し戻し → 3 へ
     x6, y6 = pos[5]
     x3, y3 = pos[2]
@@ -3973,7 +3906,7 @@ def ai_flow() -> str:
     # 還流 8 → 2
     x8, y8 = pos[7]
     x2, y2 = pos[1]
-    g.append(f'<path d="M{x8 + 40},{y8 + 56} L{x8 + 40},{y8 + 66} L{x8 + 120},{y8 + 66} L{x8 + 120},{424} '
+    g.append(f'<path d="M{x8 + 40},{y8 + 56} L{x8 + 40},{424} '
              f'L{x2 + 52},{424} L{x2 + 52},{y2 + 58}" {arA}/>')
     g.append(f'<text x="{x2 + 70}" y="{418}" font-size="9.8" fill="{AC2}">'
              f'還流: 次の案件の 2 は、承認済みの知識から読む</text>')
@@ -4016,16 +3949,18 @@ if __name__ == "__main__":
                                  ("a-06", master_decision())],
         "architecture/05-data-future": [("a-07", data_future()), ("a-08", catalog_asset()),
                                         ("a-09", future_stages())],
-        "architecture/06-ai-driven-future": [("a-10", ai_blueprint()), ("a-11", knowledge_model()),
+        "architecture/06-ai-driven-future": [("a-10", drawio_svg(A10_DRAWIO, "A10", A10_LABEL)), ("a-11", knowledge_model()),
                                              ("a-12", ai_flow())],
         "system-implementation-design": [
             ("o-01", positioning("system-implementation-design")),
             ("e-04", stack()),
-            ("o-05", standard_units()),
-            ("e-05", doc_pipeline()),
-            ("o-08", std_axes()),
-            ("o-04", card_review()),
+            ("o-09", drawio_svg(O09_DRAWIO, "O09", O09_LABEL)),
         ],
+        # 2026-12-15 に親からサブ設計へ移した図
+        "implementation/01-claude-code": [("o-05", standard_units())],
+        "implementation/05-product-standards": [("o-08", std_axes())],
+        "implementation/06-docs-generation": [("e-05", doc_pipeline())],
+        "implementation/07-change-intake": [("o-04", card_review())],
         "requirements-deliverables": [("o-01", positioning("requirements-deliverables")),
                                       ("r-03", phase_map())],
         "open-questions": [("o-01", positioning("open-questions"))],

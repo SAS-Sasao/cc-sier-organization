@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>インプリメント設計 02 知識からデータモデル・アプリ構成を作る | ERP / GrowthNow</title>
+<style>
+/* ---- パレット（ダーク既定 / ライト上書き）---- */
+:root{
+  --bg:#0c1320; --bg2:#141d2c; --bg3:#1a2434; --bg4:#222f44;
+  --text:#e6edf7; --muted:#97a6bd; --border:#27344a; --border2:#38485f;
+  --accent:#5b8def; --accent2:#8b6cf6; --code:#ffcb6b;
+  --ok:#3cc08d; --warn:#f0a93b; --ng:#ef5f6b; --info:#4cc4e0;
+  --dot:rgba(255,255,255,.05);
+  --sheet:0 14px 40px rgba(0,0,0,.45);
+  --lift:0 2px 12px rgba(0,0,0,.26);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#eef2f7; --bg2:#ffffff; --bg3:#f4f7fb; --bg4:#e8eef7;
+    --text:#111a28; --muted:#55657d; --border:#dde4ee; --border2:#c3cedd;
+    --accent:#2f6fe4; --accent2:#6d4ae0; --code:#a8570b;
+    --ok:#1b9c6d; --warn:#c77c10; --ng:#d63d4c; --info:#1b8fae;
+    --dot:rgba(23,43,77,.07);
+    --sheet:0 10px 30px rgba(23,43,77,.10);
+    --lift:0 2px 10px rgba(23,43,77,.08);
+  }
+}
+*{box-sizing:border-box;}
+
+/* ---- キャンバス（draw.io 風のドットグリッド）---- */
+body{
+  margin:0; color:var(--text); line-height:1.9;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-feature-settings:"palt" 1;
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+
+/* ---- シート（キャンバスに置かれた紙）---- */
+.wrap{
+  max-width:1060px; margin:28px auto 64px; padding:40px 46px 56px;
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:16px; box-shadow:var(--sheet);
+}
+@media(max-width:720px){ .wrap{margin:0;border-radius:0;border-left:0;border-right:0;padding:26px 18px 40px;} }
+
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;}
+a:hover{border-bottom-color:currentColor;}
+
+.crumb{font-size:12.5px;color:var(--muted);margin-bottom:22px;letter-spacing:.02em;}
+.crumb a{color:var(--muted);}
+
+/* ---- 見出し ---- */
+h1{
+  font-size:28px;line-height:1.5;margin:0 0 10px;padding:0 0 16px;letter-spacing:.01em;
+  border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--accent),var(--accent2) 55%,transparent) 1;
+}
+h2{
+  font-size:19.5px;margin:52px 0 16px;padding:10px 14px;scroll-margin-top:16px;letter-spacing:.01em;
+  background:linear-gradient(90deg,var(--bg3),transparent 70%);
+  border-left:4px solid var(--accent); border-radius:0 8px 8px 0;
+}
+h3{font-size:16.5px;margin:32px 0 10px;padding-left:12px;border-left:3px solid var(--border2);}
+h4{font-size:14.5px;margin:22px 0 8px;color:var(--muted);letter-spacing:.03em;}
+p{margin:13px 0;}
+hr{border:0;border-top:1px dashed var(--border2);margin:38px 0;}
+strong{color:var(--text);font-weight:700;}
+
+/* ---- コード ---- */
+code{
+  background:var(--bg3);color:var(--code);padding:2px 7px;border:1px solid var(--border);
+  border-radius:5px;font-size:.85em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  word-break:break-all;
+}
+pre{
+  background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:16px 18px;overflow-x:auto;box-shadow:var(--lift);position:relative;
+}
+pre code{background:none;color:var(--text);padding:0;border:0;font-size:12.8px;line-height:1.75;}
+
+/* ---- 引用＝注記パネル ---- */
+blockquote{
+  margin:20px 0;padding:14px 18px;background:var(--bg3);
+  border:1px solid var(--border);border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0;color:var(--muted);box-shadow:var(--lift);
+}
+blockquote strong{color:var(--text);}
+blockquote p{margin:6px 0;}
+
+ul,ol{padding-left:26px;margin:13px 0;}
+li{margin:7px 0;}
+li::marker{color:var(--accent);}
+
+/* ---- テーブル ---- */
+.table-wrap{
+  margin:22px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:12px;box-shadow:var(--lift);
+}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.6px;min-width:520px;}
+thead th{
+  position:sticky;top:0;z-index:2;background:var(--bg4);
+  font-weight:700;white-space:nowrap;text-align:left;letter-spacing:.02em;
+  padding:11px 14px;border-bottom:2px solid var(--accent);color:var(--text);
+}
+tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:0;}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
+tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
+
+/* ---- バッジ（状態・優先度）---- */
+.badge{
+  display:inline-block;font-size:11.5px;font-weight:700;line-height:1.7;
+  padding:1px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;
+}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);}
+.b-ng{color:var(--ng);background:color-mix(in srgb,var(--ng) 14%,transparent);}
+.b-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);}
+.b-info{color:var(--info);background:color-mix(in srgb,var(--info) 14%,transparent);}
+.b-key{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);}
+.b-mute{color:var(--muted);background:transparent;}
+
+/* ---- 図 ---- */
+svg{height:auto;}
+.fig{
+  margin:28px 0;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.fig>svg{display:block;margin:0 auto;}
+.wrap > svg, p > svg{
+  display:block;margin:28px auto;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+}
+@media print{ .fig{overflow:visible;} .fig>svg{min-width:0 !important;} }
+figure{margin:28px 0;}
+figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ---- 図の拡大 ---- */
+.fig{position:relative;}
+.fig-zoom{
+  position:absolute;top:10px;right:12px;z-index:3;
+  background:var(--bg2);border:1px solid var(--border2);color:var(--muted);
+  border-radius:8px;padding:4px 10px;font-size:11.5px;font-weight:700;cursor:pointer;
+  opacity:.75;transition:opacity .14s,border-color .14s;font-family:inherit;
+}
+.fig-zoom:hover{opacity:1;border-color:var(--accent);color:var(--accent);}
+#figOverlay{
+  position:fixed;inset:0;z-index:9999;display:none;
+  background:color-mix(in srgb,var(--bg) 92%,#000);
+  overflow:auto;padding:56px 20px 20px;
+}
+#figOverlay.on{display:block;}
+#figOverlay svg{
+  display:block;margin:0 auto;height:auto;
+  width:var(--zw,160%);max-width:none !important;min-width:0 !important;
+}
+#figBar{
+  position:fixed;top:0;left:0;right:0;height:46px;z-index:10000;display:none;
+  align-items:center;gap:10px;padding:0 18px;
+  background:var(--bg2);border-bottom:1px solid var(--border);
+}
+#figBar.on{display:flex;}
+#figBar button{
+  background:var(--bg3);border:1px solid var(--border2);color:var(--text);
+  border-radius:8px;padding:5px 13px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+}
+#figBar button:hover{border-color:var(--accent);color:var(--accent);}
+#figBar .sp{flex:1;}
+#figBar .hint{font-size:11.5px;color:var(--muted);}
+#figPct{font-size:12px;font-weight:700;color:var(--accent);min-width:46px;text-align:center;}
+@media print{ .fig-zoom,#figOverlay,#figBar{display:none !important;} }
+
+/* ---- 折りたたみ（詳細補足）---- */
+details{
+  margin:18px 0;background:var(--bg3);border:1px solid var(--border2);
+  border-left:4px solid var(--accent2);border-radius:0 12px 12px 0;
+  box-shadow:var(--lift);overflow:hidden;
+}
+details>summary{
+  cursor:pointer;list-style:none;padding:13px 18px;font-size:13.5px;font-weight:700;
+  color:var(--text);display:flex;align-items:center;gap:10px;user-select:none;
+  transition:background .14s;
+}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{
+  content:"▶";font-size:10px;color:var(--accent2);transition:transform .16s;flex:0 0 auto;
+}
+details[open]>summary::before{transform:rotate(90deg);}
+details>summary:hover{background:color-mix(in srgb,var(--accent2) 8%,transparent);}
+details[open]>summary{border-bottom:1px solid var(--border);}
+details>*:not(summary){margin-left:18px;margin-right:18px;}
+details>*:first-of-type:not(summary){margin-top:14px;}
+details>*:last-child{margin-bottom:16px;}
+details .table-wrap{box-shadow:none;}
+
+/* ---- 目次 ---- */
+.toc{
+  background:var(--bg3);border:1px solid var(--border);border-left:4px solid var(--accent2);
+  border-radius:0 12px 12px 0;padding:18px 24px;margin:26px 0 40px;box-shadow:var(--lift);
+}
+.toc-title{font-size:11.5px;color:var(--muted);margin-bottom:10px;letter-spacing:.14em;text-transform:uppercase;}
+.toc ol{margin:0;padding-left:20px;font-size:13.6px;columns:2;column-gap:32px;}
+.toc li{margin:5px 0;break-inside:avoid;}
+@media(max-width:720px){ .toc ol{columns:1;} }
+
+/* ---- メタ情報チップ ---- */
+.metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;}
+.tag{
+  font-size:11.5px;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:6px;padding:4px 11px;color:var(--muted);letter-spacing:.02em;
+}
+
+/* ---- 一覧カード ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;margin-top:26px;}
+.card{
+  display:block;background:var(--bg3);border:1px solid var(--border2);
+  border-top:3px solid var(--accent);border-radius:12px;padding:20px 22px;
+  transition:transform .16s,box-shadow .16s,border-color .16s;box-shadow:var(--lift);
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
+.card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
+.card-meta{font-size:11.8px;color:var(--muted);}
+.updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
+
+/* ---- 印刷 ---- */
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;border:0;max-width:none;margin:0;padding:0;}
+  .toc,.crumb{display:none;}
+  h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">インプリメント設計（サブ）</a></div>
+  <h1>インプリメント設計 02 知識からデータモデル・アプリ構成を作る</h1>
+  <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: 方式設計（サブ設計・素案。決まったものではありません）</span></div>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. 扱う仕組み</a></li><li><a href="#h1">2. リポジトリの構成（案）</a></li><li><a href="#h2">3. エンティティ台帳の項目（案）</a></li><li><a href="#h3">4. Skill と Subagent（案）</a></li><li><a href="#h4">5. 機械検査 V1〜V8（案）</a></li><li><a href="#h5">6. GitHub の設定</a></li><li><a href="#h6">7. 人の役割</a></li><li><a href="#h7">8. 再現テスト（GrowthNow 自身で確かめる）</a></li><li><a href="#h8">このドキュメントで確認していないこと</a></li><li><a href="#h9">関連</a></li></ol></nav>
+  <div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-15</td></tr>
+<tr><td>ドキュメント種別</td><td>方式設計（サブ設計・素案。<strong>決まったものではありません</strong>）</td></tr>
+<tr><td>対象</td><td>Claude Code に業務・データ・アーキの知識を渡し、案件ごとのデータモデル案とアプリ構成案を PR で出させる仕組み</td></tr>
+<tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
+<tr><td>由来</td><td><a href="../architecture/06-ai-driven-future.html">06</a> の旧 §5（インプリメント設計）を 2026-12-15 に移した</td></tr>
+<tr><td>関連</td><td><a href="../architecture/06-ai-driven-future.html">06 AI 駆動開発の将来像</a> / <a href="../architecture/04-data.html">04 データアーキテクチャ</a> / <a href="03-github.html">03 GitHub</a></td></tr>
+</tbody></table></div>
+<hr>
+<p><strong>何を作りたいか（将来像・ブループリント・知識の一覧・生成の流れ）は <a href="../architecture/06-ai-driven-future.html">06</a> にあります。</strong> 本書はそれを動かすための部品の設計です。知識 K1〜K8、手順 1〜9、段階 G1〜G3 は 06 の番号をそのまま使います。</p>
+<p><strong>本書で「02」「04」「05」とだけ書いたものは、アーキテクチャ文書（architecture/02・04・05）を指します。</strong> サブ設計を指すときはリンクを付けます。</p>
+<hr>
+<h2 id="h0">1. 扱う仕組み</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>仕組み</th><th>状況（2026-12-07 実測）</th><th>根拠（実測）</th></tr></thead><tbody>
+<tr><td>L-05</td><td>基本設計</td><td>❌ 本リポジトリに無し</td><td>decision-cockpit に <code>basic-design</code> あり</td></tr>
+<tr><td>L-07</td><td>設計レビュー</td><td>❌ 本リポジトリに無し</td><td>decision-cockpit に多観点レビュアー 3 種あり</td></tr>
+</tbody></table></div>
+<p>親 §2 の L-05 基本設計・L-07 設計レビューを受け持ちます。L-17 図の生成（ER 図を出す。サブ設計はまだ無い、親 §4.2）と X-03 ルール体系（<a href="01-claude-code.html">01</a> が持つ）は、本書では<strong>使う側</strong>です。X-11 の中身（共通マスタの形）は <a href="05-product-standards.html">05 プロダクトの標準</a> で決め、本書はそれを検査で守らせる側です。</p>
+<hr>
+<h2 id="h1">2. リポジトリの構成（案）</h2>
+<pre><code>knowledge-repo/            ← 製品リポジトリの中か、知識専用か（N11）
+├── knowledge/
+│   ├── business/          … 業務プロセス・業務用語（K1）
+│   ├── model/
+│   │   ├── metamodel.yaml … 層・主題・区分の定義（K2）
+│   │   └── entities/      … 1 エンティティ 1 ファイル（K3）
+│   ├── rules/             … 判定ルール・命名・テナント（K4）
+│   ├── arch/              … アプリ・スキーマ・イベントの標準（K5）
+│   └── decisions/         … D-NN・Q-NN・ADR（K6）
+├── schemas/               … 上の YAML の JSON Schema（V1）
+├── proposals/{案件}/       … 生成物。PR で入る
+├── tools/validate/        … 検査 V1〜V8
+├── .claude/
+│   ├── skills/            … model-gen・arch-gen・knowledge-import
+│   ├── agents/            … data-architect・system-architect
+│   └── rules/
+├── .github/
+│   ├── CODEOWNERS
+│   ├── ISSUE_TEMPLATE/    … case-intake
+│   └── workflows/         … validate・review・publish・sync
+└── CLAUDE.md</code></pre>
+<p><strong>エンティティを 1 件 1 ファイルにする理由</strong>: 63 行の表 1 つだと、2 つの案件が同時に別の行を直しても同じファイルの衝突になります。1 件 1 ファイルなら、PR の差分がそのままレビューの単位になります。</p>
+<hr>
+<h2 id="h2">3. エンティティ台帳の項目（案）</h2>
+<p>04 §3.3 の列を、そのまま項目にします。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>例（I3 品目）</th><th>04 での列</th></tr></thead><tbody>
+<tr><td><code>id</code> / <code>name</code></td><td><code>I3</code> / 品目</td><td># / エンティティ</td></tr>
+<tr><td><code>layer</code> / <code>theme</code> / <code>kind</code></td><td>リソース / 品目 / ゴールデン</td><td>層 / （見出し） / 区分</td></tr>
+<tr><td><code>owner_business</code></td><td>マスタ管理が採番</td><td>決める（業務）</td></tr>
+<tr><td><code>source_of_truth</code></td><td>ハブ</td><td>正本</td></tr>
+<tr><td><code>uses[]</code></td><td><code>{app: 販売, use: 読む, in_process: true, same_value: true}</code> を 2 件以上</td><td>使うアプリ</td></tr>
+<tr><td><code>history</code> / <code>scope</code></td><td>有効期間 / テナント</td><td>履歴 / 範囲</td></tr>
+<tr><td><code>terms[]</code></td><td>品目、商品</td><td>（新規。業務用語への参照）</td></tr>
+<tr><td><code>depends_on[]</code></td><td>Q-40</td><td>（本文の Q-NN）</td></tr>
+<tr><td><code>identity_needed</code></td><td>true（同じ品目だと識別する必要がある）</td><td>（新規。04 §3.2 の問い）</td></tr>
+<tr><td><code>exception_reason</code></td><td>空（V3 の (a)・(b) に当たる行だけ必須）</td><td>（新規。(a) を満たさない理由、または複数のアプリが処理中に使うのに個別にした理由。04 §3.2 の 7 件の「値が別」「照会だけ」など）</td></tr>
+</tbody></table></div>
+<p><strong><code>in_process</code>・<code>same_value</code>・<code>identity_needed</code> が 04 に無かった列です。</strong> 04 では本文で判断していました。04 で個別にした理由「値が別」（I7・I10・I12・P6 など）は <code>same_value: false</code> で表します。<strong><code>same_value: false</code> の行も、V3 の (b) に当たれば理由の記入が要ります</strong>（04 の初版の見落としを拾うため、あえて人に一言書かせる）。<strong>この 3 項目で 04 §3.2 の判定をすべて表せるかは確かめていません</strong>（§9）。</p>
+<hr>
+<h2 id="h3">4. Skill と Subagent（案）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>部品</th><th>役割</th><th>手元の資産</th></tr></thead><tbody>
+<tr><td>Skill <code>knowledge-import</code></td><td>04 の Markdown の表を YAML 台帳に変換する（G1 で 1 度）</td><td>無し</td></tr>
+<tr><td>Skill <code>model-gen</code></td><td>手順 1〜5 を通す。読む範囲を決め、data-architect に渡し、検査して PR を出す</td><td>本リポジトリの <code>/company-erp</code> が近い形（L0〜L2・PR）</td></tr>
+<tr><td>Skill <code>arch-gen</code></td><td>データモデルの承認後に、アプリ構成と ADR を作る</td><td>無し</td></tr>
+<tr><td>Subagent <code>data-architect</code></td><td>台帳の差分・ER・DDL 案</td><td>本リポジトリにある（<code>.claude/agents/</code>）</td></tr>
+<tr><td>Subagent <code>system-architect</code></td><td>アプリ構成・イベント・API</td><td>本リポジトリにある</td></tr>
+<tr><td>Hooks（手元の検査）</td><td>PR を出す前に、手元で V1〜V8 を走らせる（Actions の <code>validate</code> と同じスクリプト）</td><td>本リポジトリの L0（<code>review-erp-docs.sh</code> を手で実行）が近い形。Hooks にはしていない</td></tr>
+<tr><td>L2 レビュー</td><td>独立した文脈で採点する</td><td><code>/company-erp</code> の L2 と同じ形</td></tr>
+</tbody></table></div>
+<p>L-05 と L-07 は、親 §3.2 の実測で<strong>本リポジトリに無し</strong>（decision-cockpit にあり）でした。</p>
+<hr>
+<h2 id="h4">5. 機械検査 V1〜V8（案）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>検査</th><th>何を見るか</th><th>元になる決まり</th></tr></thead><tbody>
+<tr><td>V1</td><td>形式</td><td>YAML が JSON Schema に合うか</td><td>§3</td></tr>
+<tr><td>V2</td><td>分類</td><td>全エンティティに層・主題・区分があるか</td><td>04 §1</td></tr>
+<tr><td>V3</td><td><strong>区分と根拠の両向き</strong></td><td>(a) 区分がゴールデンなら、<code>in_process</code> かつ <code>same_value</code> のアプリが 2 つ以上あるか。(b) 区分が個別なのに <code>in_process</code> のアプリが 2 つ以上あるか。(a) を満たさない行と (b) に当たる行は <code>exception_reason</code> が必須</td><td>04 §3.2</td></tr>
+<tr><td>V4</td><td>参照の向き</td><td>個別アプリのテーブルが、他のアプリのテーブルを直接参照していないか（ハブの ID 台帳を指す）</td><td>04 §5.1</td></tr>
+<tr><td>V5</td><td>テナント</td><td>テナント範囲の表にテナントの列と行レベルセキュリティがあるか</td><td>04 §1.3、Q-03</td></tr>
+<tr><td>V6</td><td>履歴</td><td>台帳の履歴の型と DDL の列（有効期間など）が合っているか</td><td>04 §5.3、Q-05</td></tr>
+<tr><td>V7</td><td>用語</td><td>表・列の名前が業務用語集にあるか（無ければ同じ PR に用語の追加があるか）</td><td>K1</td></tr>
+<tr><td>V8</td><td>未決と決定</td><td>未決（Q-NN）に依存する箇所に印があるか。決定済み（D-NN）と矛盾しないか</td><td>K6</td></tr>
+</tbody></table></div>
+<p><strong>V1〜V3 は G1 で作れます</strong>（YAML と台帳だけで判定できるため）。V4〜V6 は DDL が要るので G2、V7・V8 は用語集と決定の YAML ができてからです。</p>
+<hr>
+<h2 id="h5">6. GitHub の設定</h2>
+<p>Issue テンプレート・CODEOWNERS・ルールセット・Actions（validate / review / publish / sync）は <a href="03-github.html">03 GitHub</a> §3 にまとめました。本リポジトリでの実績も同じ表にあります。</p>
+<hr>
+<h2 id="h6">7. 人の役割</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>人</th><th>承認するもの</th><th>見るところ</th></tr></thead><tbody>
+<tr><td>PM</td><td>案件の範囲（Issue）、未決の決定</td><td>Issue・<code>knowledge/decisions/</code></td></tr>
+<tr><td>データスチュワード</td><td>台帳の差分（区分・正本・履歴）</td><td><code>knowledge/model/</code>・<code>proposals/*/entities-diff.yaml</code></td></tr>
+<tr><td>アーキ担当</td><td>アプリ構成・ADR・判定ルールの変更</td><td><code>knowledge/arch/</code>・<code>knowledge/rules/</code></td></tr>
+<tr><td>業務の担当</td><td>業務用語・業務プロセス</td><td><code>knowledge/business/</code></td></tr>
+</tbody></table></div>
+<p><strong>誰がスチュワードになるかは決まっていません。</strong> 台帳にも 05 の候補にも無い論点なので、<a href="../architecture/06-ai-driven-future.html">06</a> §9.2 に N14 として足しました。</p>
+<hr>
+<h2 id="h7">8. 再現テスト（GrowthNow 自身で確かめる）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>中身</th></tr></thead><tbody>
+<tr><td>入力</td><td>K2（04 §1・§2.2）、K4（04 §3.2 の判定基準）、K5（02 のアプリ一覧）、K1 の用語。<strong>04 §3.3 の仕分け結果は渡さない</strong></td></tr>
+<tr><td>させること</td><td>63 エンティティの区分・正本・履歴を判定させる</td></tr>
+<tr><td>比べるもの</td><td>手で書いた 04 §3.3。<strong>ただし 04 §3.3 自体が To-Be の想定</strong>（購買・在庫が対象か Q-31、会計が中にあるか Q-39 が未決）で、正解ではなく比較の基準</td></tr>
+<tr><td>見るところ</td><td>区分の一致の割合。食い違った行ごとに、知識が足りないのか、04 が間違っているのか</td></tr>
+<tr><td>合格の基準</td><td><strong>決めていません</strong>（N13）</td></tr>
+</tbody></table></div>
+<p>食い違いの中身が、<strong>知識に書けていないこと</strong>の一覧になります。04 を書いたときに本文で判断した「処理中か」などが、ここで表に出ると想定しています。</p>
+<hr>
+<h2 id="h8">このドキュメントで確認していないこと</h2>
+<ol>
+<li><strong>本書の部品は、どれも作っていません。</strong> Skill・検査・リポジトリの構成はすべて案です</li>
+<li><strong>Claude Code に知識を渡して、04 と同じ水準の仕分けができるかは確かめていません。</strong> それを確かめるのが再現テスト（§8）です</li>
+<li>1 件 1 ファイルの台帳で、エンティティが何百件になったときに読みやすいかは確かめていません</li>
+<li>検査 V4〜V6 は DDL を読む必要があり、どう作るか（DDL の解析か、台帳からの生成か）は決めていません</li>
+<li>業務の担当が YAML を直接直せるかは確かめていません（05 §5.1 と同じ弱点）</li>
+<li><strong><code>in_process</code>・<code>same_value</code>・<code>identity_needed</code> の 3 項目で、04 §3.2 の判定（同じ値を使うか・書くか・識別が要るか）をすべて表せるかは確かめていません</strong></li>
+<li>AI の実行費用は試算していません</li>
+</ol>
+<hr>
+<h2 id="h9">関連</h2>
+<ul>
+<li><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></li>
+<li><a href="../architecture/06-ai-driven-future.html">06 AI 駆動開発の将来像</a> — 何を作りたいか（ブループリント A-10・知識 A-11・流れ A-12）</li>
+<li><a href="../architecture/04-data.html">04 データアーキテクチャ</a> — 台帳の中身（63 エンティティ）と判定基準</li>
+<li><a href="03-github.html">03 GitHub</a> — 承認と検査の設定</li>
+</ul>
+  <p class="updated">生成: 2026-12-15 17:44</p>
+</div>
+
+<div id="figBar">
+  <button type="button" data-z="-">− 縮小</button>
+  <button type="button" data-z="+">＋ 拡大</button>
+  <button type="button" data-z="1">等倍</button>
+  <span id="figPct">100%</span>
+  <span class="sp"></span>
+  <span class="hint">Esc または背景クリックで閉じる</span>
+  <button type="button" id="figClose">閉じる</button>
+</div>
+<div id="figOverlay"></div>
+<script>
+(function(){
+  var ov = document.getElementById('figOverlay'),
+      bar = document.getElementById('figBar'), z = 100,
+      pct = document.getElementById('figPct');
+  function apply(){ ov.style.setProperty('--zw', z + '%'); if(pct) pct.textContent = z + '%'; }
+  function open(svg){
+    ov.innerHTML = ''; z = 100; apply();
+    var c = svg.cloneNode(true);
+    c.removeAttribute('style');
+    ov.appendChild(c);
+    ov.classList.add('on'); bar.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    ov.classList.remove('on'); bar.classList.remove('on');
+    ov.innerHTML = ''; document.body.style.overflow = '';
+  }
+  // 各図に拡大ボタンを付ける
+  document.querySelectorAll('.fig').forEach(function(f){
+    var svg = f.querySelector('svg'); if(!svg) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'fig-zoom'; b.textContent = '⤢ 拡大';
+    b.addEventListener('click', function(e){ e.stopPropagation(); open(svg); });
+    f.appendChild(b);
+    svg.style.cursor = 'zoom-in';
+    svg.addEventListener('click', function(){ open(svg); });
+  });
+  bar.addEventListener('click', function(e){
+    var t = e.target.closest('button'); if(!t) return;
+    if(t.id === 'figClose'){ close(); return; }
+    var d = t.getAttribute('data-z');
+    if(d === '+') z = Math.min(z + 15, 400);
+    else if(d === '-') z = Math.max(z - 15, 40);
+    else z = 100;
+    apply();
+  });
+  ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') close();
+    if(!ov.classList.contains('on')) return;
+    if(e.key === '+' || e.key === '='){ z = Math.min(z + 15, 400); apply(); }
+    if(e.key === '-'){ z = Math.max(z - 15, 40); apply(); }
+  });
+})();
+</script>
+
+</body>
+</html>

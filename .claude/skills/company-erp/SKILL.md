@@ -53,7 +53,8 @@ GrowthNow（自社 ERP + AX 化）の要件定義・概要設計を 2027-01-31 �
 | ファイル | 役割 |
 |---|---|
 | `pj-operation-guide.md` | 運営の型 |
-| `system-implementation-design.md` | AI 駆動開発の標準化 |
+| `system-implementation-design.md` | AI 駆動開発の標準化（**親**。必要な仕組み・現状・作る順・完了判定だけを持つ） |
+| `implementation/*.md` | **インプリメント設計のサブ**（01 Claude Code / 02 知識からの生成 / 03 GitHub / 04 クラウド / 05 プロダクトの標準 / 06 文書生成 / 07 改修受付）。**ツールや内容ごとの設計はここに書き、親には足さない** |
 | `requirements-deliverables.md` | 成果物一覧（33 件 / 1 月必須 18） |
 | `open-questions.md` | 未決事項台帳（**全モードで参照する**） |
 | `diagram-inventory.md` | 図の棚卸し（5W2H）|

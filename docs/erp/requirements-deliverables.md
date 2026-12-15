@@ -58,7 +58,7 @@
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">インプリメント設計</text>
-  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">開発の仕組み 28 項目・標準化</text>
+  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 + サブ 7 本・仕組み 33 項目</text>
   <path d="M682,278 H902 A8,8 0 0 1 910,286 V324 C843.9,333 740.1,315 674,324 V286 A8,8 0 0 1 682,278 Z" fill="color-mix(in srgb,var(--accent) 12%,var(--bg2))" stroke="var(--accent)" stroke-width="3" filter="url(#shD)"/>
   <path d="M675,304 H909" stroke="var(--accent)" stroke-width="2" opacity="1"/>
   <text x="792.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">成果物一覧</text>
@@ -218,7 +218,7 @@
 | 11 | 確認していないこと | — |
 
 **章 3・4・6・7 が核です。** 残りは 1 月時点で ○ まで落としてよい、という判断です。
-既存の [システムインプリメント設計](system-implementation-design.md) §4.1〜4.5 と重複させず、そこを参照します。
+既存の [インプリメント設計 01 AI 駆動開発の環境](implementation/01-claude-code.md) と重複させず、そこを参照します。
 
 </details>
 
