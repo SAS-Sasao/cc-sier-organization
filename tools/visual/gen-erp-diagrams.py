@@ -2705,7 +2705,7 @@ def order_states() -> str:
     W, H = 1020, 232
     BW, GAP, X0, Y0, BH = 114, 22, 42, 52, 72
     ST = [("作成", "手で作る／", "計算の案を確定"),
-          ("見積", "材料に引当が立つ", "見積原価を計算"),
+          ("見積", "材料の予定が立つ", "見積原価を計算"),
           ("日程確定", "着手日・完了日を", "決める"),
           ("リリース", "現場へ出す", "作業票を印刷"),
           ("着手", "材料・時間の", "消費を計上できる"),
@@ -2714,7 +2714,7 @@ def order_states() -> str:
     def bx(i): return X0 + (BW + GAP) * i
     g = [defs(U)]
     g.append(f'<text x="24" y="26" font-size="12.5" font-weight="700" fill="{AC2}">'
-             f'製造指図は状態を持って進む（Dynamics 365 の例）</text>')
+             f'製造指図は状態を持って進む（状態は Dynamics 365 の例。下の 3 区間は本書の整理）</text>')
     for i, (name, s1, s2) in enumerate(ST):
         x = bx(i)
         col = M if i < 3 else (AC if i < 6 else NG)
@@ -2734,8 +2734,8 @@ def order_states() -> str:
         return (f'<path d="M{x1},{y - 6} V{y} H{x2} V{y - 6}" fill="none" stroke="{col}" stroke-width="2"/>'
                 f'<text x="{(x1 + x2)/2}" y="{y + 18}" text-anchor="middle" font-size="11" '
                 f'font-weight="700" fill="{col}">{text}</text>')
-    g.append(span(0, 2, M, "計画の段階 — 計算で作り直してよい"))
-    g.append(span(3, 5, AC, "現場で進行中 — 計算では動かさない"))
+    g.append(span(0, 2, M, "現場に出す前 — 人が見直せる"))
+    g.append(span(3, 5, AC, "現場で進行中 — 実績を積む。原則見直さない"))
     g.append(span(6, 6, NG, "締め"))
     g.append(f'<rect x="20" y="186" width="{W-40}" height="34" rx="10" fill="{BG3}" '
              f'stroke="{WARN}" stroke-dasharray="6 5"/>')
@@ -2743,8 +2743,8 @@ def order_states() -> str:
              f'外せない区切りは 2 つ。<tspan font-weight="700">「現場に出す前と後」</tspan>と'
              f'<tspan font-weight="700">「完成の報告と、原価の確定」</tspan>。'
              f'状態の名前と数は製品によって違う</text>')
-    return _svg(W, H, "製造指図の状態遷移。作成、見積、日程確定までは計画の段階で、計算で作り直してよい。"
-                "リリース、着手、完了報告は現場で進行中の段階で、計算では動かさない。"
+    return _svg(W, H, "製造指図の状態遷移。作成、見積、日程確定までは現場に出す前の段階で、人が見直せる。"
+                "リリース、着手、完了報告は現場で進行中の段階で、実績を積み、原則見直さない。"
                 "終了で実際原価が確定し、以後は原価を計上できない。", "\n  ".join(g))
 
 
@@ -2753,7 +2753,7 @@ def cost_flow() -> str:
     U = "B9"
     W, H = 960, 312
     SRC = [("材料費", "材料の消費実績 × 単価", ic_doc),
-           ("労務費（加工費）", "作業時間の実績 × 時間単価", ic_person),
+           ("労務費", "作業時間の実績 × 時間単価", ic_person),
            ("間接費", "家賃・償却・電気代などを配賦", ic_chip)]
     g = [defs(U)]
     g.append(f'<text x="24" y="26" font-size="12.5" font-weight="700" fill="{AC2}">'
