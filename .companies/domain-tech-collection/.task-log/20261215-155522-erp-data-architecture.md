@@ -31,17 +31,6 @@ l2_retries: 1
 
 観測データを main に同期（e473f62）してからブランチを作成。architecture 00〜03、未決事項台帳、成果物一覧、入門 03 を読み、データに関わる既存の記述を集めた。
 
-## reward
-```yaml
-score: 0.4
-signals:
-    completed: false
-    artifacts_exist: true
-    excessive_edits: false
-    retry_detected: false
-evaluated_at: "2026-12-15T16:05:23"
-```
-
 ### [2026-12-15 16:00] secretary — 執筆
 
 `docs/erp/architecture/04-data.md` を作成。5 層（リファレンス / リソース / 関係 / ビジネスルール / トランザクション・残高）× 4 主題（自社組織 / 取引先 / 品目 / 横断）に 63 エンティティを配置し、ゴールデン・共通コード・共通トランザクション・個別・MDM の外に仕分け。図 A-04〜A-06 を生成器に追加。00-overview のシリーズ表と diagram-inventory（合計 52 / ★★ 43 / 実装済み 31）を更新。層別集計の誤り 3 か所をスクリプトで数え直して修正。
@@ -72,3 +61,14 @@ PR #1062 / Issue #1063 を作成。マージはオーナーが行う。
 - 63 件の洗い出しの網羅性（業務一覧 B-2 と未照合）
 - 「同じ値を使う／値が別／照会するだけ」の判断はすべて想定
 - L2 2 回目の軽微指摘の反映後の再採点
+
+## reward
+```yaml
+score: 1.0
+signals:
+    completed: true
+    artifacts_exist: true
+    excessive_edits: false
+    retry_detected: false
+evaluated_at: "2026-12-15T16:13:16"
+```
