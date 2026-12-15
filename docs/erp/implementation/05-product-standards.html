@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>インプリメント設計 05 プロダクトの標準 | ERP / GrowthNow</title>
+<style>
+/* ---- パレット（ダーク既定 / ライト上書き）---- */
+:root{
+  --bg:#0c1320; --bg2:#141d2c; --bg3:#1a2434; --bg4:#222f44;
+  --text:#e6edf7; --muted:#97a6bd; --border:#27344a; --border2:#38485f;
+  --accent:#5b8def; --accent2:#8b6cf6; --code:#ffcb6b;
+  --ok:#3cc08d; --warn:#f0a93b; --ng:#ef5f6b; --info:#4cc4e0;
+  --dot:rgba(255,255,255,.05);
+  --sheet:0 14px 40px rgba(0,0,0,.45);
+  --lift:0 2px 12px rgba(0,0,0,.26);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#eef2f7; --bg2:#ffffff; --bg3:#f4f7fb; --bg4:#e8eef7;
+    --text:#111a28; --muted:#55657d; --border:#dde4ee; --border2:#c3cedd;
+    --accent:#2f6fe4; --accent2:#6d4ae0; --code:#a8570b;
+    --ok:#1b9c6d; --warn:#c77c10; --ng:#d63d4c; --info:#1b8fae;
+    --dot:rgba(23,43,77,.07);
+    --sheet:0 10px 30px rgba(23,43,77,.10);
+    --lift:0 2px 10px rgba(23,43,77,.08);
+  }
+}
+*{box-sizing:border-box;}
+
+/* ---- キャンバス（draw.io 風のドットグリッド）---- */
+body{
+  margin:0; color:var(--text); line-height:1.9;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-feature-settings:"palt" 1;
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+
+/* ---- シート（キャンバスに置かれた紙）---- */
+.wrap{
+  max-width:1060px; margin:28px auto 64px; padding:40px 46px 56px;
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:16px; box-shadow:var(--sheet);
+}
+@media(max-width:720px){ .wrap{margin:0;border-radius:0;border-left:0;border-right:0;padding:26px 18px 40px;} }
+
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;}
+a:hover{border-bottom-color:currentColor;}
+
+.crumb{font-size:12.5px;color:var(--muted);margin-bottom:22px;letter-spacing:.02em;}
+.crumb a{color:var(--muted);}
+
+/* ---- 見出し ---- */
+h1{
+  font-size:28px;line-height:1.5;margin:0 0 10px;padding:0 0 16px;letter-spacing:.01em;
+  border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--accent),var(--accent2) 55%,transparent) 1;
+}
+h2{
+  font-size:19.5px;margin:52px 0 16px;padding:10px 14px;scroll-margin-top:16px;letter-spacing:.01em;
+  background:linear-gradient(90deg,var(--bg3),transparent 70%);
+  border-left:4px solid var(--accent); border-radius:0 8px 8px 0;
+}
+h3{font-size:16.5px;margin:32px 0 10px;padding-left:12px;border-left:3px solid var(--border2);}
+h4{font-size:14.5px;margin:22px 0 8px;color:var(--muted);letter-spacing:.03em;}
+p{margin:13px 0;}
+hr{border:0;border-top:1px dashed var(--border2);margin:38px 0;}
+strong{color:var(--text);font-weight:700;}
+
+/* ---- コード ---- */
+code{
+  background:var(--bg3);color:var(--code);padding:2px 7px;border:1px solid var(--border);
+  border-radius:5px;font-size:.85em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  word-break:break-all;
+}
+pre{
+  background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:16px 18px;overflow-x:auto;box-shadow:var(--lift);position:relative;
+}
+pre code{background:none;color:var(--text);padding:0;border:0;font-size:12.8px;line-height:1.75;}
+
+/* ---- 引用＝注記パネル ---- */
+blockquote{
+  margin:20px 0;padding:14px 18px;background:var(--bg3);
+  border:1px solid var(--border);border-left:4px solid var(--warn);
+  border-radius:0 10px 10px 0;color:var(--muted);box-shadow:var(--lift);
+}
+blockquote strong{color:var(--text);}
+blockquote p{margin:6px 0;}
+
+ul,ol{padding-left:26px;margin:13px 0;}
+li{margin:7px 0;}
+li::marker{color:var(--accent);}
+
+/* ---- テーブル ---- */
+.table-wrap{
+  margin:22px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:12px;box-shadow:var(--lift);
+}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.6px;min-width:520px;}
+thead th{
+  position:sticky;top:0;z-index:2;background:var(--bg4);
+  font-weight:700;white-space:nowrap;text-align:left;letter-spacing:.02em;
+  padding:11px 14px;border-bottom:2px solid var(--accent);color:var(--text);
+}
+tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:0;}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
+tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
+
+/* ---- バッジ（状態・優先度）---- */
+.badge{
+  display:inline-block;font-size:11.5px;font-weight:700;line-height:1.7;
+  padding:1px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;
+}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);}
+.b-ng{color:var(--ng);background:color-mix(in srgb,var(--ng) 14%,transparent);}
+.b-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);}
+.b-info{color:var(--info);background:color-mix(in srgb,var(--info) 14%,transparent);}
+.b-key{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);}
+.b-mute{color:var(--muted);background:transparent;}
+
+/* ---- 図 ---- */
+svg{height:auto;}
+.fig{
+  margin:28px 0;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.fig>svg{display:block;margin:0 auto;}
+.wrap > svg, p > svg{
+  display:block;margin:28px auto;padding:18px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:14px;box-shadow:var(--lift);
+}
+@media print{ .fig{overflow:visible;} .fig>svg{min-width:0 !important;} }
+figure{margin:28px 0;}
+figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* ---- 図の拡大 ---- */
+.fig{position:relative;}
+.fig-zoom{
+  position:absolute;top:10px;right:12px;z-index:3;
+  background:var(--bg2);border:1px solid var(--border2);color:var(--muted);
+  border-radius:8px;padding:4px 10px;font-size:11.5px;font-weight:700;cursor:pointer;
+  opacity:.75;transition:opacity .14s,border-color .14s;font-family:inherit;
+}
+.fig-zoom:hover{opacity:1;border-color:var(--accent);color:var(--accent);}
+#figOverlay{
+  position:fixed;inset:0;z-index:9999;display:none;
+  background:color-mix(in srgb,var(--bg) 92%,#000);
+  overflow:auto;padding:56px 20px 20px;
+}
+#figOverlay.on{display:block;}
+#figOverlay svg{
+  display:block;margin:0 auto;height:auto;
+  width:var(--zw,160%);max-width:none !important;min-width:0 !important;
+}
+#figBar{
+  position:fixed;top:0;left:0;right:0;height:46px;z-index:10000;display:none;
+  align-items:center;gap:10px;padding:0 18px;
+  background:var(--bg2);border-bottom:1px solid var(--border);
+}
+#figBar.on{display:flex;}
+#figBar button{
+  background:var(--bg3);border:1px solid var(--border2);color:var(--text);
+  border-radius:8px;padding:5px 13px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+}
+#figBar button:hover{border-color:var(--accent);color:var(--accent);}
+#figBar .sp{flex:1;}
+#figBar .hint{font-size:11.5px;color:var(--muted);}
+#figPct{font-size:12px;font-weight:700;color:var(--accent);min-width:46px;text-align:center;}
+@media print{ .fig-zoom,#figOverlay,#figBar{display:none !important;} }
+
+/* ---- 折りたたみ（詳細補足）---- */
+details{
+  margin:18px 0;background:var(--bg3);border:1px solid var(--border2);
+  border-left:4px solid var(--accent2);border-radius:0 12px 12px 0;
+  box-shadow:var(--lift);overflow:hidden;
+}
+details>summary{
+  cursor:pointer;list-style:none;padding:13px 18px;font-size:13.5px;font-weight:700;
+  color:var(--text);display:flex;align-items:center;gap:10px;user-select:none;
+  transition:background .14s;
+}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{
+  content:"▶";font-size:10px;color:var(--accent2);transition:transform .16s;flex:0 0 auto;
+}
+details[open]>summary::before{transform:rotate(90deg);}
+details>summary:hover{background:color-mix(in srgb,var(--accent2) 8%,transparent);}
+details[open]>summary{border-bottom:1px solid var(--border);}
+details>*:not(summary){margin-left:18px;margin-right:18px;}
+details>*:first-of-type:not(summary){margin-top:14px;}
+details>*:last-child{margin-bottom:16px;}
+details .table-wrap{box-shadow:none;}
+
+/* ---- 目次 ---- */
+.toc{
+  background:var(--bg3);border:1px solid var(--border);border-left:4px solid var(--accent2);
+  border-radius:0 12px 12px 0;padding:18px 24px;margin:26px 0 40px;box-shadow:var(--lift);
+}
+.toc-title{font-size:11.5px;color:var(--muted);margin-bottom:10px;letter-spacing:.14em;text-transform:uppercase;}
+.toc ol{margin:0;padding-left:20px;font-size:13.6px;columns:2;column-gap:32px;}
+.toc li{margin:5px 0;break-inside:avoid;}
+@media(max-width:720px){ .toc ol{columns:1;} }
+
+/* ---- メタ情報チップ ---- */
+.metabar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;}
+.tag{
+  font-size:11.5px;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:6px;padding:4px 11px;color:var(--muted);letter-spacing:.02em;
+}
+
+/* ---- 一覧カード ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;margin-top:26px;}
+.card{
+  display:block;background:var(--bg3);border:1px solid var(--border2);
+  border-top:3px solid var(--accent);border-radius:12px;padding:20px 22px;
+  transition:transform .16s,box-shadow .16s,border-color .16s;box-shadow:var(--lift);
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
+.card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
+.card-meta{font-size:11.8px;color:var(--muted);}
+.updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
+
+/* ---- 印刷 ---- */
+@media print{
+  body{background:#fff;}
+  .wrap{box-shadow:none;border:0;max-width:none;margin:0;padding:0;}
+  .toc,.crumb{display:none;}
+  h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">インプリメント設計（サブ）</a></div>
+  <h1>インプリメント設計 05 プロダクトの標準</h1>
+  <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: 方式設計（サブ設計・v0.1 素案）</span></div>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. 扱う仕組み</a></li><li><a href="#h1">2. 標準化の単位</a></li><li><a href="#h2">このドキュメントで確認していないこと</a></li><li><a href="#h3">関連</a></li></ol></nav>
+  <div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-15</td></tr>
+<tr><td>ドキュメント種別</td><td>方式設計（サブ設計・v0.1 素案）</td></tr>
+<tr><td>対象</td><td>製品のデータ構造・API・イベント・テナント分離・監査証跡など、後から直せない標準</td></tr>
+<tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
+<tr><td>由来</td><td>親の旧 §4.6（プロダクト側の標準化単位）を 2026-12-15 に移した。中身は 2026-12-09 版のまま</td></tr>
+<tr><td>関連</td><td><a href="../architecture/04-data.html">アーキテクチャ 04 データ</a> / <a href="02-knowledge-generation.html">02 知識からの生成</a></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h0">1. 扱う仕組み</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>仕組み</th><th>状況（2026-12-07 実測）</th><th>根拠（実測）</th></tr></thead><tbody>
+<tr><td>X-11</td><td>共通データ構造</td><td>❌ <strong>無し</strong></td><td>本書 §2 で扱う</td></tr>
+<tr><td>X-12</td><td>イベント定義</td><td>❌ <strong>無し</strong></td><td>本書 §2 で扱う</td></tr>
+<tr><td>L-19</td><td>マスタ統合</td><td>❌ <strong>無し</strong></td><td>方式案は <a href="../architecture/02-system.html">アーキテクチャ システム構成</a>。標準は未着手</td></tr>
+<tr><td>L-20</td><td>イベント連携</td><td>❌ <strong>無し</strong></td><td>基盤の選定も未（Q-34）</td></tr>
+<tr><td>L-21</td><td>既存アプリ統合</td><td>❌ <strong>無し</strong></td><td>既存の中身が未確認（Q-29 / Q-30）</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h1">2. 標準化の単位</h2>
+<p><a href="01-claude-code.html">01</a> は <strong>開発環境</strong>（<code>.claude/</code> 配下）の標準化でした。 <a href="../pj-operation-guide.html">アーキテクチャ全体図</a>が決まったことで、 <strong>プロダクトそのものの標準化</strong>という別の軸が立ちます。</p>
+<!-- diagram:o-08 -->
+<div class="fig">
+<svg viewBox="0 0 1000 486" role="img" aria-label="標準化の 2 軸。左が開発環境の標準化（いつでも直せる）、右がプロダクトの標準化（後から直せない）。右の 8 単位はすべて未着手で、概要設計までに決める必要がある。" style="width:100%;height:auto;min-width:min(100%,820px);max-width:1000px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arO8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <marker id="arAO8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
+  <marker id="arWO8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <marker id="arNO8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
+  <filter id="shO8" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
+  <filter id="shlO8" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
+  <linearGradient id="gAO8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
+  </defs>
+  <text x="20" y="24" font-size="14" font-weight="700" fill="var(--text)">標準化の 2 軸 — 直せるものと、直せないもの</text>
+  <rect x="20" y="44" width="418" height="300" rx="14" fill="color-mix(in srgb,var(--accent) 6%,var(--bg3))" stroke="var(--accent)" stroke-width="1.8"/>
+  <rect x="20" y="44" width="418" height="36" rx="14" fill="var(--accent)"/>
+  <rect x="20" y="66" width="418" height="14" fill="var(--accent)"/>
+  <text x="36" y="68" font-size="13.5" font-weight="700" fill="#fff">開発環境の標準化</text>
+  <text x="422" y="67" text-anchor="end" font-size="10.5" fill="#fff" opacity=".9">いつでも直せる</text>
+  <text x="36" y="100" font-size="10.5" fill="var(--muted)">Claude Code / GitHub / クラウド の使い方</text>
+  <rect x="36" y="74" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="96" y="94" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">CLAUDE.md</text>
+  <rect x="166" y="74" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="226" y="94" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">settings.json</text>
+  <rect x="296" y="74" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="356" y="94" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">.mcp.json</text>
+  <rect x="36" y="116" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="96" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">rules/</text>
+  <rect x="166" y="116" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="226" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">skills/</text>
+  <rect x="296" y="116" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="356" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">agents/</text>
+  <rect x="36" y="158" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="96" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">hooks/</text>
+  <rect x="166" y="158" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="226" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">plugins/</text>
+  <rect x="296" y="158" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="356" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">memory</text>
+  <rect x="36" y="200" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="96" y="220" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">agent-teams</text>
+  <rect x="166" y="200" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="226" y="220" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">keybindings</text>
+  <rect x="296" y="200" width="120" height="32" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="356" y="220" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">statusline 他</text>
+  <text x="36" y="262" font-size="10" fill="var(--muted)">変えると開発のやり方が変わる。走りながら直してよい</text>
+  <rect x="36" y="276" width="386" height="52" rx="9" fill="var(--bg2)" stroke="var(--accent)" stroke-dasharray="5 4"/>
+  <text x="50" y="296" font-size="10.5" font-weight="700" fill="var(--text)">現状: 標準あり 5 / 一部 4 / 無し 3</text>
+  <text x="50" y="314" font-size="9.5" fill="var(--muted)">詳細はサブ設計 01 と O-05 の図</text>
+  <rect x="462" y="44" width="518" height="368" rx="14" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg3))" stroke="var(--accent2)" stroke-width="1.8"/>
+  <rect x="462" y="44" width="518" height="36" rx="14" fill="var(--accent2)"/>
+  <rect x="462" y="66" width="518" height="14" fill="var(--accent2)"/>
+  <text x="478" y="68" font-size="13.5" font-weight="700" fill="#fff">プロダクトの標準化</text>
+  <text x="964" y="67" text-anchor="end" font-size="10.5" fill="#fff" opacity=".9">後から直せない</text>
+  <text x="478" y="100" font-size="10.5" fill="var(--muted)">製品のデータ構造・API・イベント</text>
+  <rect x="478" y="74" width="236" height="52" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shO8)"/>
+  <circle cx="504" cy="100" r="14" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.56"><ellipse cx="504" cy="95.66" rx="5.7288" ry="2.2568"/><path d="M498.2712,95.66 v8.68 a5.7288,2.2568 0 0 0 11.4576,0 v-8.68"/><path d="M498.2712,100 a5.7288,2.2568 0 0 0 11.4576,0"/></g>
+  <text x="528" y="96" font-size="11.5" font-weight="700" fill="var(--text)">共通マスタ DB</text>
+  <text x="528" y="113" font-size="9" fill="var(--muted)">スキーマ・命名・全社 ID の採番</text>
+  <rect x="724" y="74" width="236" height="52" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shO8)"/>
+  <circle cx="750" cy="100" r="14" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.56" stroke-linejoin="round"><path d="M745.4864,93.056 h5.9024 l3.1247999999999996,3.1247999999999996 v10.7632 h-9.0272 Z"/><path d="M747.5696,100.3472 h4.8608"/><path d="M747.5696,103.1248 h4.8608"/></g>
+  <text x="774" y="96" font-size="11.5" font-weight="700" fill="var(--text)">共通トランザクション</text>
+  <text x="774" y="113" font-size="9" fill="var(--muted)">伝票明細どうしの関連</text>
+  <rect x="478" y="136" width="236" height="52" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shO8)"/>
+  <circle cx="504" cy="162" r="14" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.65" stroke-linecap="round"><circle cx="499.66" cy="157.226" r="1.9964"/><circle cx="499.66" cy="167.3816" r="1.9964"/><circle cx="509.0344" cy="157.226" r="1.9964"/><path d="M499.66,159.2224 V165.3852"/><path d="M509.0344,159.2224 v2.7776 a3.906,3.906 0 0 1 -3.906,3.906 h-1.5623999999999998"/></g>
+  <text x="528" y="158" font-size="11.5" font-weight="700" fill="var(--text)">イベント定義</text>
+  <text x="528" y="175" font-size="9" fill="var(--muted)">名前・項目・版・互換性</text>
+  <rect x="724" y="136" width="236" height="52" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shO8)"/>
+  <circle cx="750" cy="162" r="14" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.56" stroke-linecap="round"><path d="M745.66,155.924 v4.34 a4.34,4.34 0 0 0 8.68,0 v-4.34"/><path d="M748.0904,154.7088 v2.6039999999999996"/><path d="M751.9096,154.7088 v2.6039999999999996"/><path d="M750,164.604 v4.34"/></g>
+  <text x="774" y="158" font-size="11.5" font-weight="700" fill="var(--text)">API 規約</text>
+  <text x="774" y="175" font-size="9" fill="var(--muted)">OpenAPI・エラー・認可</text>
+  <rect x="478" y="198" width="236" height="52" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shO8)"/>
+  <circle cx="504" cy="224" r="14" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.56" stroke-linejoin="round"><path d="M504,217.056 l5.3816,2.2568 v4.34 a7.812,7.812 0 0 1 -5.3816,7.2912 a7.812,7.812 0 0 1 -5.3816,-7.2912 v-4.34 Z"/></g>
+  <text x="528" y="220" font-size="11.5" font-weight="700" fill="var(--text)">テナント分離の実装</text>
+  <text x="528" y="237" font-size="9" fill="var(--muted)">判定の置き場所・漏れない保証</text>
+  <rect x="724" y="198" width="236" height="52" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shO8)"/>
+  <circle cx="750" cy="224" r="14" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.56" stroke-linejoin="round"><path d="M750,217.056 l5.3816,2.2568 v4.34 a7.812,7.812 0 0 1 -5.3816,7.2912 a7.812,7.812 0 0 1 -5.3816,-7.2912 v-4.34 Z"/></g>
+  <text x="774" y="220" font-size="11.5" font-weight="700" fill="var(--text)">監査証跡の形式</text>
+  <text x="774" y="237" font-size="9" fill="var(--muted)">誰が・いつ・何を</text>
+  <rect x="478" y="260" width="236" height="52" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shO8)"/>
+  <circle cx="504" cy="286" r="14" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.56" stroke-linejoin="round"><path d="M499.4864,279.056 h5.9024 l3.1247999999999996,3.1247999999999996 v10.7632 h-9.0272 Z"/><path d="M501.5696,286.3472 h4.8608"/><path d="M501.5696,289.1248 h4.8608"/></g>
+  <text x="528" y="282" font-size="11.5" font-weight="700" fill="var(--text)">法令要件の実装</text>
+  <text x="528" y="299" font-size="9" fill="var(--muted)">電帳法・インボイス</text>
+  <rect x="724" y="260" width="236" height="52" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" filter="url(#shO8)"/>
+  <circle cx="750" cy="286" r="14" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.56"><ellipse cx="750" cy="281.66" rx="5.7288" ry="2.2568"/><path d="M744.2712,281.66 v8.68 a5.7288,2.2568 0 0 0 11.4576,0 v-8.68"/><path d="M744.2712,286 a5.7288,2.2568 0 0 0 11.4576,0"/></g>
+  <text x="774" y="282" font-size="11.5" font-weight="700" fill="var(--text)">マスタの履歴</text>
+  <text x="774" y="299" font-size="9" fill="var(--muted)">有効期間 / バイテンポラル</text>
+  <rect x="478" y="332" width="486" height="62" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="492" y="352" font-size="10.5" font-weight="700" fill="var(--text)">現状: 8 単位すべて未着手</text>
+  <text x="492" y="370" font-size="9.5" fill="var(--muted)">変えると顧客のデータが影響を受ける。移行が必要になる</text>
+  <text x="492" y="386" font-size="9.5" fill="var(--warn)">だから概要設計までに決める（1 月の対象）</text>
+  <rect x="20" y="424" width="960" height="46" rx="11" fill="var(--bg3)" stroke="var(--accent2)" stroke-dasharray="6 5"/>
+  <text x="38" y="444" font-size="11.5" font-weight="700" fill="var(--text)">先に決めるのは右側。取り返しがつかないのは右側だから</text>
+  <text x="38" y="462" font-size="10" fill="var(--muted)">左は後から直しても開発者が困るだけだが、右を後から直すと顧客のデータ移行が発生する</text>
+</svg>
+</div>
+<!-- /diagram:o-08 -->
+<div class="table-wrap"><table>
+<thead><tr><th>単位</th><th>標準化すること</th><th>決めないと起きること</th></tr></thead><tbody>
+<tr><td><strong>共通マスタ DB</strong></td><td>スキーマ名・テーブル命名・全社 ID の採番・コード対応表の形</td><td>モジュールごとに別のマスタができ、統合が成立しない</td></tr>
+<tr><td><strong>共通トランザクション</strong></td><td>伝票明細の関連（元明細 → 先明細 → 関係種別）</td><td>分納・合算計上を表現できず、追跡が切れる</td></tr>
+<tr><td><strong>イベント定義</strong></td><td>名前・項目・版の付け方・互換性の壊し方</td><td>片方を直すともう片方が壊れる</td></tr>
+<tr><td><strong>API 規約</strong></td><td>OpenAPI・エラーの返し方・認可の単位</td><td>アダプタごとに作法が違い、保守できない</td></tr>
+<tr><td><strong>テナント分離の実装</strong></td><td>テナント判定の置き場所・漏れない保証</td><td>1 箇所の書き忘れで他社データが見える</td></tr>
+<tr><td><strong>監査証跡の形式</strong></td><td>誰が・いつ・何を・どう変えたか</td><td>監査で答えられない。後付けは困難</td></tr>
+<tr><td><strong>法令要件の実装</strong></td><td>電帳法・インボイスの保存と記載事項</td><td>データモデルからやり直しになる</td></tr>
+<tr><td><strong>マスタの履歴</strong></td><td>有効期間かバイテンポラルか、全マスタで統一するか</td><td>時点指定で引くと層ごとに答えが違う</td></tr>
+</tbody></table></div>
+<details>
+<summary>詳細: なぜ「共通マスタ DB」が標準化の単位なのか</summary>
+<p>GrowthNow は<strong>複数のモジュールが 1 つの製品として売られます</strong>。 販売管理が持つ得意先と、会計が持つ取引先が別物なら「全データを保有」は名乗れません。</p>
+<p>共通マスタをハブに置く方式を採るなら、<strong>次を製品の標準として固定</strong>する必要があります。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>決めること</th><th>例</th></tr></thead><tbody>
+<tr><td>スキーマの分け方</td><td><code>mdm</code>（共通マスタ）/ <code>integration</code>（連携履歴）/ <code>ods</code>（横断照会）</td></tr>
+<tr><td>全社 ID の形</td><td>取引先 <code>BP-00042</code> のような、モジュール非依存の識別子</td></tr>
+<tr><td>コード対応表</td><td>販売の <code>C-015</code> と会計の <code>V-098</code> を同じ全社 ID に結ぶ表</td></tr>
+<tr><td>請求先・納入先・支払先</td><td><strong>同一法人でも別に識別する</strong>（1 つにまとめると請求と配送が破綻する）</td></tr>
+<tr><td>配信方式</td><td>同期 API / イベント / CDC のどれで配るか（Q-33）</td></tr>
+</tbody></table></div>
+<p><strong>ここを個別モジュールの都合で決めさせると、後から統一できません。</strong></p>
+</details>
+<details>
+<summary>詳細: 開発環境の標準化との違い</summary>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>開発環境の標準化（<a href="01-claude-code.html">01</a>）</th><th>プロダクトの標準化（本書）</th></tr></thead><tbody>
+<tr><td>対象</td><td><code>.claude/</code> 配下・GitHub・クラウド</td><td>製品のデータ構造・API・イベント</td></tr>
+<tr><td>変えたときの影響</td><td>開発のやり方が変わる</td><td><strong>顧客のデータが影響を受ける</strong></td></tr>
+<tr><td>変更の自由度</td><td>高い。いつでも直せる</td><td><strong>低い。移行が必要になる</strong></td></tr>
+<tr><td>決める時期</td><td>走りながらでよい</td><td><strong>概要設計までに決める</strong></td></tr>
+</tbody></table></div>
+<p><strong>右側のほうが取り返しがつきません。</strong> だから 1 月の対象に入れています。</p>
+</details>
+<hr>
+<h2 id="h2">このドキュメントで確認していないこと</h2>
+<ol>
+<li>8 つの単位で足りるかは確かめていない。概要設計で割り直しが要る可能性がある</li>
+<li>「概要設計までに決める」は見込みで、各単位を決めるのに何日かかるかは見積もっていない</li>
+<li>共通マスタ DB の中身は <a href="../architecture/04-data.html">04</a> で仕分けたが、スキーマの分け方（<code>mdm</code> / <code>integration</code> / <code>ods</code>）は例であって決定ではない</li>
+</ol>
+<hr>
+<h2 id="h3">関連</h2>
+<ul>
+<li><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></li>
+<li><a href="../architecture/04-data.html">アーキテクチャ 04 データ</a> — 共通マスタの仕分け</li>
+<li><a href="01-claude-code.html">01 AI 駆動開発の環境</a> — 直せる側の標準</li>
+</ul>
+  <p class="updated">生成: 2026-12-15 17:44</p>
+</div>
+
+<div id="figBar">
+  <button type="button" data-z="-">− 縮小</button>
+  <button type="button" data-z="+">＋ 拡大</button>
+  <button type="button" data-z="1">等倍</button>
+  <span id="figPct">100%</span>
+  <span class="sp"></span>
+  <span class="hint">Esc または背景クリックで閉じる</span>
+  <button type="button" id="figClose">閉じる</button>
+</div>
+<div id="figOverlay"></div>
+<script>
+(function(){
+  var ov = document.getElementById('figOverlay'),
+      bar = document.getElementById('figBar'), z = 100,
+      pct = document.getElementById('figPct');
+  function apply(){ ov.style.setProperty('--zw', z + '%'); if(pct) pct.textContent = z + '%'; }
+  function open(svg){
+    ov.innerHTML = ''; z = 100; apply();
+    var c = svg.cloneNode(true);
+    c.removeAttribute('style');
+    ov.appendChild(c);
+    ov.classList.add('on'); bar.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    ov.classList.remove('on'); bar.classList.remove('on');
+    ov.innerHTML = ''; document.body.style.overflow = '';
+  }
+  // 各図に拡大ボタンを付ける
+  document.querySelectorAll('.fig').forEach(function(f){
+    var svg = f.querySelector('svg'); if(!svg) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'fig-zoom'; b.textContent = '⤢ 拡大';
+    b.addEventListener('click', function(e){ e.stopPropagation(); open(svg); });
+    f.appendChild(b);
+    svg.style.cursor = 'zoom-in';
+    svg.addEventListener('click', function(){ open(svg); });
+  });
+  bar.addEventListener('click', function(e){
+    var t = e.target.closest('button'); if(!t) return;
+    if(t.id === 'figClose'){ close(); return; }
+    var d = t.getAttribute('data-z');
+    if(d === '+') z = Math.min(z + 15, 400);
+    else if(d === '-') z = Math.max(z - 15, 40);
+    else z = 100;
+    apply();
+  });
+  ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') close();
+    if(!ov.classList.contains('on')) return;
+    if(e.key === '+' || e.key === '='){ z = Math.min(z + 15, 400); apply(); }
+    if(e.key === '-'){ z = Math.max(z - 15, 40); apply(); }
+  });
+})();
+</script>
+
+</body>
+</html>

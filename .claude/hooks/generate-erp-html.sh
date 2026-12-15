@@ -543,6 +543,7 @@ details .table-wrap{box-shadow:none;}
 SERIES = {
     "basics": ("ERP 入門", "初学者向け。GrowthNow を作る立場から必要な範囲に絞った ERP の学習資料。"),
     "architecture": ("アーキテクチャ", "GrowthNow をどう作るか。全体図・製品構成・システム構成・クラウド配置。"),
+    "implementation": ("インプリメント設計（サブ）", "開発の仕組みを、ツール（Claude Code・GitHub・AWS）と内容ごとに分けた設計。親はシステムインプリメント設計。"),
 }
 
 
