@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-15T17:49:18",
-  "case_count": 385,
+  "updated_at": "2026-12-15T18:10:46",
+  "case_count": 386,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -11919,6 +11919,37 @@
           ".companies/domain-tech-collection/docs/erp/architecture/06-ai-driven-future.md"
         ],
         "started": "2026-12-15T17:29:41"
+      }
+    },
+    {
+      "id": "20261215-180455-erp-aurora-glue-entry",
+      "state": {
+        "request_keywords": [
+          "Aurora",
+          "Glueへの導入/反映の入口や方法論についてインフラ構成アーキテクチャ側で詳細/具体にしてほしい",
+          "素案ベースでよいから",
+          "絵にしてほしい",
+          "04-data",
+          "3.3",
+          "エンティティ一覧",
+          "63"
+        ],
+        "request_head": "Aurora・Glueへの導入/反映の入口や方法論についてインフラ構成アーキテクチャ側で詳細/具体にしてほしい（素案ベー",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 2
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/architecture/03-infrastructure.md",
+          ".companies/domain-tech-collection/docs/erp/architecture/04-data.md"
+        ],
+        "started": "2026-12-15T18:04:55"
       }
     }
   ],
