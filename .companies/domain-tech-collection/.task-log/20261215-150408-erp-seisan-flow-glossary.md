@@ -2,13 +2,13 @@
 task_id: "20261215-150408-erp-seisan-flow-glossary"
 org: "domain-tech-collection"
 operator: "SAS-Sasao"
-status: in-progress
+status: completed
 mode: "direct"
 started: "2026-12-15T15:04:08"
-completed: ""
+completed: "2026-12-15T15:33:06"
 request: "生産管理の業務フロー図もほしい。だれがいつどの時点で何をするかを整理したい。あと用語集はもっと記載してほしい解説を諸学者でもわかる粒度で記載してほしい"
-issue_number: null
-pr_number: null
+issue_number: 1058
+pr_number: 1057
 subagents: [general-purpose]
 l0_gate: pass
 l0_retries: 0
@@ -48,16 +48,6 @@ l2_retries: 0
 - L1: 2 本とも 7 章・メタ表・未確認事項あり。相対リンク切れ 0。`docs/index.html` の ERP カード 1 件
 - 視覚確認: `capture-visual.sh docs/erp/basics` 致命 0 / 警告 0。図 3 点はライト・ダークを目視
 
-## reward
-```yaml
-score: 0.4
-signals:
-    completed: false
-    artifacts_exist: true
-    excessive_edits: false
-    retry_detected: false
-evaluated_at: "2026-12-15T15:19:25"
-```
 
 ### [2026-12-15 15:19〜15:26] secretary → general-purpose — L2（1 回目、中止）
 
@@ -93,3 +83,14 @@ L0 pass・視覚確認 pass（図 B-11・B-12 は目視）を再確認した。
 - 印「—」の 60 語（原価・品質の言葉のほぼすべて）。原価計算基準、JIS Q 9000 は読んでいない
 - 顧客の実際の業務と、既存の生産管理アプリ（PoC）の画面の流れ（Q-29）
 - 公開後のページ表示（マージ後に確認する）
+
+## reward
+```yaml
+score: 1.0
+signals:
+    completed: true
+    artifacts_exist: true
+    excessive_edits: false
+    retry_detected: false
+evaluated_at: "2026-12-15T15:33:13"
+```
