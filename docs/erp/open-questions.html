@@ -343,7 +343,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="color-mix(in srgb,var(--warn) 12%,var(--bg3))" stroke="var(--warn)" stroke-width="3" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--warn)" stroke-width="2" opacity="1"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-04 未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 39・確認中 1 / 決定 14</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 39・確認中 1 / 決定 15</text>
   <rect x="634.0" y="423" width="60" height="21" rx="10.5" fill="var(--warn)"/>
   <text x="664.0" y="438" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">現在地</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
@@ -461,7 +461,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>D-11</td><td>製品の中の AI エージェントも Claude Code に寄せるか（アーキ 00 §1.4 の AX 化の箱。旧 N30）</td><td><strong>Claude Code と Claude（チャット形式のものをカスタマイズして使う）に寄せる</strong>（オーナーの言葉は「claude code とclaude（チャット形式のをカスタマイズ）で寄せて」）。Claude を呼ぶ経路（Amazon Bedrock か Anthropic の API か）と、「チャット形式のカスタマイズ」の具体的な形は未決</td><td>2026-12-16</td><td>笹尾</td></tr>
 <tr><td>D-12</td><td>AWS と Vercel の使い分け基準は。GrowthNow はどちらか（旧 Q-20）</td><td><strong>本番（GrowthNow 本体）は AWS。Vercel は PoC 段階で使う。</strong> アーキ 03 の「PoC を含めて AWS 一本化」の推奨のうち、PoC の部分はこの決定で置き換わる。PoC から本番へ移すときの扱いと、Vercel を扱う標準（現状 0 件）は未決</td><td>2026-12-16</td><td>笹尾</td></tr>
 <tr><td>D-13</td><td>「両方」で持つデータ（在庫・引当・与信の残りなど）がデータ HUB とサービス HUB で食い違ったとき、どちらを正とするか（旧 N28。アーキ 05 §1.5）</td><td><strong>データ HUB を完全な正本とする</strong>（オーナーの言葉は「データHUBが完全な正本」）。正とするのは同期が済んだ時点の値と読む（筆者の読み）。まだ同期していないサービス HUB の値（直近の引当など）の扱いと、突き合わせの手順は未決</td><td>2026-12-16</td><td>笹尾</td></tr>
-<tr><td>D-14</td><td>個別の取引（受注・仕訳など）で、発生元のアプリの正本とデータ HUB のどちらが正か（旧 N29。アーキ 05 §1.5）</td><td><strong>個別アプリを正本とし、データ HUB へ同期する</strong>（オーナーの言葉は「個別アプリが最初の入り口のため個別アプリを正本としてデータHUBに同期して」）。訂正・取消はアプリで行い、同期で反映すると読む（筆者の読み）。<a href="architecture/02-system.html">02</a> §1 の「業務トランザクションの正本は各モジュール」と同じ向き</td><td>2026-12-16</td><td>笹尾</td></tr>
+<tr><td>D-14</td><td>個別の取引（受注・仕訳など）で、発生元のアプリの正本とデータ HUB のどちらが正か（旧 N29。アーキ 05 §1.5）</td><td><strong>個別アプリを正本とし、データ HUB へ同期する</strong>（オーナーの言葉は「個別アプリが最初の入り口のため個別アプリを正本としてデータHUBに同期して」）。訂正・取消はアプリで行い、同期で反映すると読む（筆者の読み）。<a href="architecture/02-system.html">02</a> §1 の「業務トランザクションの正本は各モジュール」と同じ向き。<strong>「正本」は取引を登録・訂正する場所、データ HUB の「唯一の正式データ」は全社で参照・集計するときの唯一の場所、と分けて使う</strong>（オーナー確認 2026-12-16）</td><td>2026-12-16</td><td>笹尾</td></tr>
+<tr><td>D-15</td><td>データ HUB に何を残すか。計算のロジックはどこに置くか</td><td><strong>データ HUB には、個別アプリの業務ロジックの結果だけを残す。データを算出するための個別の計算ロジックは、個別アプリ側で管理する</strong>（オーナーの言葉は「データHUBには個別アプリの業務ロジックの結果のみを正本として残す。※データ算出のための個別計算ロジックなどは個別アプリ側で管理する」）。どこまでを「結果」とするか（明細の全項目か、ID・数量・金額だけか）と、計算途中のデータ（所要量計算の中間など）を残さないことの確認は未決</td><td>2026-12-16</td><td>笹尾</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h3">3. 集計</h2>
@@ -469,7 +470,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <thead><tr><th>状態</th><th>件数</th></tr></thead><tbody>
 <tr><td><span class="badge b-ng">🔴 未決</span></td><td><strong>39</strong></td></tr>
 <tr><td><span class="badge b-warn">🟡 確認中</span></td><td>1</td></tr>
-<tr><td><span class="badge b-ok">✅ 決定</span></td><td>14</td></tr>
+<tr><td><span class="badge b-ok">✅ 決定</span></td><td>15</td></tr>
 </tbody></table></div>
 <h3>期限別</h3>
 <div class="table-wrap"><table>
@@ -504,7 +505,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 17:45</p>
+  <p class="updated">生成: 2026-12-16 17:48</p>
 </div>
 
 <div id="figBar">
