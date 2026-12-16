@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-16T13:24:25",
-  "case_count": 388,
+  "updated_at": "2026-12-16T14:44:39",
+  "case_count": 390,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -12032,6 +12032,73 @@
           ".companies/domain-tech-collection/docs/erp/architecture/06-ai-driven-future.md"
         ],
         "started": "2026-12-16T13:05:00"
+      }
+    },
+    {
+      "id": "20261216-134037-erp-pre-project-plan",
+      "state": {
+        "request_keywords": [
+          "PJ",
+          "計画は",
+          "月にならないと具体的なスケジュールが分からない",
+          "月までに要件定義をできる程度に整理するスケジュールで",
+          "PJ",
+          "開始前の事前整理事項の計画を立ててほしい",
+          "企画:",
+          "費用"
+        ],
+        "request_head": "PJ 計画は 2 月にならないと具体的なスケジュールが分からない。1 月までに要件定義をできる程度に整理するスケジュール",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 6
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/pre-project-plan.md",
+          ".companies/domain-tech-collection/docs/erp/architecture/07-common-transactions.md",
+          ".companies/domain-tech-collection/docs/erp/open-questions.md",
+          ".companies/domain-tech-collection/docs/erp/requirements-deliverables.md",
+          ".companies/domain-tech-collection/docs/erp/architecture/00-overview.md",
+          ".companies/domain-tech-collection/docs/erp/diagram-inventory.md"
+        ],
+        "started": "2026-12-16T13:40:37"
+      }
+    },
+    {
+      "id": "20261216-142000-erp-deliverables-reorg",
+      "state": {
+        "request_keywords": [
+          "成果物一覧などの内容も今のうちに整理し直したい",
+          "要件定義までに必要な成果物一覧と要件定義から必要な成果物一覧を整理し直して既存のカードで整理し直してほしい",
+          "成果物の位置づけも修正が必要な気がする",
+          "また",
+          "AI",
+          "駆動開発関連のドキュメントや",
+          "ERP",
+          "に関するドキュメントなども整理する必要がある"
+        ],
+        "request_head": "成果物一覧などの内容も今のうちに整理し直したい。要件定義までに必要な成果物一覧と要件定義から必要な成果物一覧を整理し直し",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 3
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/requirements-deliverables.md",
+          ".companies/domain-tech-collection/docs/erp/pre-project-plan.md",
+          ".companies/domain-tech-collection/docs/erp/diagram-inventory.md"
+        ],
+        "started": "2026-12-16T14:20:00"
       }
     }
   ],
