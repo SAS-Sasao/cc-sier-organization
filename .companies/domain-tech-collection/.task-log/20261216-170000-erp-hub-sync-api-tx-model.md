@@ -7,7 +7,7 @@ mode: "direct"
 started: "2026-12-16T17:00:00"
 completed: "2026-12-16T20:10:00"
 request: "同期APIはどのような技術を使用するのかを絵に反映してほしい（候補があれば補足）。7W2Hはテーブルではなく項目（カラム）の整理に使い、How muchはお金、Howはそれ以外。トランザクション系テーブルを汎化するデータモデルの素案（上に汎化・下に個別）。サービスHUBはSCM系とトランザクション系の共通をまとめる（SoE系）、ピアtoピアでつなぐとスパゲッティになるので整理する中継点。データHUBは時間・日次で同期した唯一の正式データ（トランザクション・マスタ含む）。データHUB/サービスHUB両管理・データHUBのみ・サービスHUBのみのデータが出る想定。追加: AWSブログ（aws-helps-agents-do-more-with-your-data）の解説を入門60メタデータハブに加える"
-issue_number: null
+issue_number: 1085
 pr_number: 1083
 subagents: [general-purpose, general-purpose, general-purpose]
 l0_gate: pass
@@ -70,3 +70,14 @@ L2: LB-60 2 回目 0.90 pass。残りの軽微な指摘（推量が断定にな�
 - 3 区分の中身・取引の 4 種への分け方は筆者の案で、既存アプリのテーブルと照らしていない（Q-29）
 - AWS ブログの英語原文・製品ページ・Aurora 新機能の公式文書は読んでいない。AWS Context のリージョン・料金はアーキ 05 の確認結果を引用
 
+
+## reward
+```yaml
+score: 1.0
+signals:
+    completed: true
+    artifacts_exist: true
+    excessive_edits: false
+    retry_detected: false
+evaluated_at: "2026-12-16T16:12:29"
+```
