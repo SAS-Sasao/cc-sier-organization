@@ -238,8 +238,11 @@ details .table-wrap{box-shadow:none;}
 .sec-d{margin:0 0 4px;font-size:13px;color:var(--muted);}
 .sec-links{font-size:13px;color:var(--muted);margin-top:14px;}
 .card.dl{border-top-color:var(--border2);padding:14px 18px;}
+.card.nolink{cursor:default;border-style:dashed;}
+.card.nolink:hover{transform:none;box-shadow:var(--lift);border-color:var(--border2);}
+a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 .card.dl .card-title{font-size:14px;margin-bottom:6px;}
-.legend{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
+.legend{background:color-mix(in srgb,var(--accent2) 9%,var(--bg2));border:1px solid color-mix(in srgb,var(--accent2) 45%,var(--border));border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
 .legend summary{cursor:pointer;font-weight:700;color:var(--text);}
 .legend table{margin:10px 0;font-size:12.5px;}
 .updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
@@ -666,7 +669,8 @@ details .table-wrap{box-shadow:none;}
 <tr><td>画面</td><td>S3 + CloudFront</td><td>持たない</td><td><span class="badge b-mute">—</span></td><td>画面のプログラム（TypeScript。<strong>枠組みは未決</strong>）</td></tr>
 <tr><td>API ゲートウェイ（自作）</td><td>ECS on Fargate</td><td>コンテナ内の Linux（<strong>土台のイメージは未決</strong>）</td><td>Python 3 系 + ASGI サーバ</td><td>認証の検証、テナント確定、監査、利用量の計測</td></tr>
 <tr><td>販売管理</td><td>ECS on Fargate</td><td>同上</td><td>Python 3 系（<strong>既存。枠組みは未確認</strong>）</td><td>既存のベータ版</td></tr>
-<tr><td>生産管理 / HCM / 会計 / 店舗管理</td><td>ECS on Fargate</td><td>同上</td><td><strong>Python か Java（既存の言語が未確認）</strong></td><td>既存または新規</td></tr>
+<tr><td>生産管理</td><td>ECS on Fargate</td><td>同上</td><td><strong>Java と仮置き</strong>（2026-12-16 オーナー。可能性が高いが実物は未確認）</td><td>既存の PoC</td></tr>
+<tr><td>HCM / 会計 / 店舗管理</td><td>ECS on Fargate</td><td>同上</td><td><strong>Python か Java（既存の言語が未確認）</strong></td><td>既存または新規</td></tr>
 <tr><td>ハブサービス / 仕訳ゲートウェイ / 各ワーカー</td><td>ECS on Fargate</td><td>同上</td><td>Python 3 系</td><td>新規</td></tr>
 <tr><td>拡張の実行</td><td>AWS Lambda</td><td>持たない</td><td>Lambda の実行環境（Python）</td><td>顧客が定義した処理。<strong>時間制限とテナント別の上限をかける</strong></td></tr>
 <tr><td>AI エージェント</td><td>Amazon Bedrock を呼ぶ</td><td>持たない</td><td><span class="badge b-mute">—</span></td><td>エージェントの定義。<strong>使うモデルは未決</strong></td></tr>
@@ -1039,7 +1043,7 @@ details .table-wrap{box-shadow:none;}
 <li>東京リージョンで Bedrock の必要なモデルが使えるか</li>
 </ul>
 <ol>
-<li><strong>既存アプリの言語・枠組み・DB の構造を見ていない</strong>（Q-29 / Q-35）。§4 の「Python か Java」はそのため</li>
+<li><strong>既存アプリの言語・枠組み・DB の構造を見ていない</strong>（Q-29 / Q-35）。§4 の「Python か Java」はそのため。生産管理の「Java」もオーナーの見込みによる仮置き</li>
 <li><strong><code>tenant_id</code> が既存テーブルにあるかを確認していない</strong>。無ければ §4.1 の前提が崩れ、移行の作業量が変わる</li>
 <li>§0 の 7 つと §1.2 の 5 つは<strong>仮置き</strong>で、決定ではない</li>
 <li><strong>性能・可用性・復旧時間の目標を置いていない</strong>。複数 AZ にする以外の設計根拠が無い</li>
@@ -1078,7 +1082,7 @@ details .table-wrap{box-shadow:none;}
 <li><a href="../implementation/04-cloud.html">インプリメント設計 04 クラウド</a></li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 14:40</p>
+  <p class="updated">生成: 2026-12-16 15:29</p>
 </div>
 
 <div id="figBar">

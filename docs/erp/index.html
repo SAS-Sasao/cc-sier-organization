@@ -238,8 +238,11 @@ details .table-wrap{box-shadow:none;}
 .sec-d{margin:0 0 4px;font-size:13px;color:var(--muted);}
 .sec-links{font-size:13px;color:var(--muted);margin-top:14px;}
 .card.dl{border-top-color:var(--border2);padding:14px 18px;}
+.card.nolink{cursor:default;border-style:dashed;}
+.card.nolink:hover{transform:none;box-shadow:var(--lift);border-color:var(--border2);}
+a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 .card.dl .card-title{font-size:14px;margin-bottom:6px;}
-.legend{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
+.legend{background:color-mix(in srgb,var(--accent2) 9%,var(--bg2));border:1px solid color-mix(in srgb,var(--accent2) 45%,var(--border));border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
 .legend summary{cursor:pointer;font-weight:700;color:var(--text);}
 .legend table{margin:10px 0;font-size:12.5px;}
 .updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
@@ -266,7 +269,7 @@ details .table-wrap{box-shadow:none;}
   <thead><tr><th>ID</th><th>意味</th><th>範囲</th></tr></thead>
   <tbody>
   <tr><td><span class="cid">PM</span></td><td>PJ 運営（Project Management）。計画・台帳・一覧</td><td>PM-01 運営ガイド / PM-02 事前整理の計画 / PM-03 成果物一覧 / PM-04 未決事項台帳 / PM-05 図の棚卸し</td></tr>
-  <tr><td><span class="cid">AR</span></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-07。AR-06 は置き場所はアーキだが領域は AI 駆動開発</td></tr>
+  <tr><td><span class="cid">AR</span></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-08。AR-06 は置き場所はアーキだが領域は AI 駆動開発</td></tr>
   <tr><td><span class="cid">AI</span></td><td>AI 駆動開発。開発の仕組み（インプリメント設計）</td><td>AI-00 親 / AI-01〜AI-07 サブ</td></tr>
   <tr><td><span class="cid">LB</span></td><td>学習（ERP 入門。Learning Basics）。番号はファイル名と同じ</td><td>LB-00〜LB-60</td></tr>
   <tr><td><span class="cid" style="background:var(--muted)">A-1</span></td><td>成果物（成果物一覧の ID）。A 企画 / B 業務 / C 機能 / D 非機能 / E 方式 / F 管理 / G 概要設計（案）</td><td>A-1〜G-5。<strong>図の ID（A-01 など 2 桁）とは別物</strong></td></tr>
@@ -280,13 +283,13 @@ details .table-wrap{box-shadow:none;}
   </details>
   <h2 class="sec-h">事前整理（〜1/29）</h2>
   <p class="sec-d">2 月に要件定義を始められる状態にするために、いま作っている文書（D-10）。</p>
-  <p class="sec-links">シリーズで読む: <a href="./architecture/index.html">アーキテクチャ（8 本）</a> ／ <a href="./implementation/index.html">インプリメント設計（サブ）（7 本）</a></p>
+  <p class="sec-links">シリーズで読む: <a href="./architecture/index.html">アーキテクチャ（9 本）</a> ／ <a href="./implementation/index.html">インプリメント設計（サブ）（7 本）</a></p>
   <p class="sec-links">ID なしの材料: <a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画（12/07、組織の決定記録）</a> — A-1・B-1・C-5 の材料</p>
   <div class="grid">
     <a href="./pre-project-plan.html" class="card">
       <div class="card-title"><span class="cid">PM-02</span>事前整理の計画 — 2 月の要件定義を始められる状態にする（〜2027-01-29）</div>
       <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">事前整理</span><span class="ctag del">成果物 F-3</span></div>
-      <div class="card-meta">2026-12-16 ・ 計画（PJ 開始前の事前整理） ・ 39,621 字</div>
+      <div class="card-meta">2026-12-16 ・ 計画（PJ 開始前の事前整理） ・ 142,396 字</div>
     </a>
     <a href="./architecture/00-overview.html" class="card">
       <div class="card-title"><span class="cid">AR-00</span>00 — アーキテクチャ全体像（ブループリント）</div>
@@ -301,12 +304,12 @@ details .table-wrap{box-shadow:none;}
     <a href="./architecture/02-system.html" class="card">
       <div class="card-title"><span class="cid">AR-02</span>02 — システム構成（正本・連携・データベース・レイヤー）</div>
       <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 E-1・E-2・G-3</span></div>
-      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.1 素案） ・ 8,250 字</div>
+      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.1 素案） ・ 50,154 字</div>
     </a>
     <a href="./architecture/03-infrastructure.html" class="card">
       <div class="card-title"><span class="cid">AR-03</span>03 — インフラ構成（システム全体構成・仮案）</div>
       <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 D-2・E-2・E-7・G-3</span></div>
-      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.2 仮案） ・ 82,917 字</div>
+      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.2 仮案） ・ 83,025 字</div>
     </a>
     <a href="./architecture/04-data.html" class="card">
       <div class="card-title"><span class="cid">AR-04</span>04 — データアーキテクチャ（ゴールデンマスタの整理）</div>
@@ -324,9 +327,14 @@ details .table-wrap{box-shadow:none;}
       <div class="card-meta">2026-12-15 ・ 将来像（素案。決まったものではありません）。実装は インプリメント設計 02 ・ 119,530 字</div>
     </a>
     <a href="./architecture/07-common-transactions.html" class="card">
-      <div class="card-title"><span class="cid">AR-07</span>07 — 共通トランザクションとサービス HUB（7W2H で洗い出し、2 案を比べる）</div>
+      <div class="card-title"><span class="cid">AR-07</span>07 — 共通トランザクションとサービス HUB・データ HUB（取引の洗い出し、同期 API、取引テーブルの汎化）</div>
       <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 C-4・E-1・G-3</span></div>
-      <div class="card-meta">2026-12-16 ・ アーキテクチャ（比較の素案。方式は未決） ・ 58,576 字</div>
+      <div class="card-meta">2026-12-16 ・ アーキテクチャ（比較の素案。方式は未決） ・ 162,364 字</div>
+    </a>
+    <a href="./architecture/08-growthnow-overview.html" class="card">
+      <div class="card-title"><span class="cid">AR-08</span>08 GrowthNow 全体イメージ詳細（素案）— ブループリントに、これまでの整理を書き込む</div>
+      <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 E-1・E-8</span></div>
+      <div class="card-meta">2026-12-16 ・ アーキテクチャ（全体像の素案。決まったものではありません） ・ 104,433 字</div>
     </a>
     <a href="./system-implementation-design.html" class="card">
       <div class="card-title"><span class="cid">AI-00</span>システムインプリメント設計（AI 駆動開発の標準化）</div>
@@ -372,138 +380,148 @@ details .table-wrap{box-shadow:none;}
   <h3 class="sec-h sub">└ まだ文書が無い成果物</h3>
   <p class="sec-d">成果物一覧 §1 の 21 件のうち 8 件。企画の柱はここから書き起こす。</p>
   <div class="grid">
-    <a href="./requirements-deliverables.html" class="card dl">
+    <a href="./requirements-deliverables.html" class="card">
+      <div class="card-title"><span class="cid">PM-03</span>成果物一覧 — 要件定義までと要件定義から</div>
+      <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">常設</span><span class="ctag del">成果物 E-4</span></div>
+      <div class="card-meta">2026-12-07 ・ 成果物一覧（事前整理・要件定義・概要設計） ・ 36,253 字</div>
+    </a>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">A-2</span>ターゲット市場・顧客像</div>
       <div class="ctags"><span class="ctag st">⚪ 未着手</span><span class="ctag">到達: 素案</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">A-4</span>価格・収益モデルと根拠</div>
       <div class="ctags"><span class="ctag st">⚪ 未着手</span><span class="ctag">到達: 素案（価格の試算）</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">A-5</span>目標と達成シナリオ</div>
       <div class="ctags"><span class="ctag st">⚪ 未着手</span><span class="ctag">到達: 素案</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">A-6</span>開発費・要員・期間の概算</div>
       <div class="ctags"><span class="ctag st">⚪ 未着手</span><span class="ctag">到達: 試算</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">A-7</span>プロダクトロードマップ</div>
       <div class="ctags"><span class="ctag st">⚪ 未着手</span><span class="ctag">到達: 素案（MVP の範囲）</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">A-8</span>ブランディング素案</div>
       <div class="ctags"><span class="ctag st">⚪ 未着手</span><span class="ctag">到達: 素案</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">A-9</span>マーケティング素案</div>
       <div class="ctags"><span class="ctag st">⚪ 未着手</span><span class="ctag">到達: 素案</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">F-2</span>前提・制約一覧</div>
       <div class="ctags"><span class="ctag st">⚪ 未着手</span><span class="ctag">到達: 素案</span></div>
-    </a>
+    </div>
   </div>
   <h2 class="sec-h">要件定義から作るもの（2 月〜）</h2>
   <p class="sec-d">成果物一覧 §2 の 24 件。まだ文書が無いものも並べている。🟡 は材料となる文書がある。</p>
   <div class="grid">
-    <a href="./requirements-deliverables.html" class="card dl">
+    <a href="./requirements-deliverables.html" class="card">
+      <div class="card-title"><span class="cid">PM-03</span>成果物一覧 — 要件定義までと要件定義から</div>
+      <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">常設</span><span class="ctag del">成果物 E-4</span></div>
+      <div class="card-meta">2026-12-07 ・ 成果物一覧（事前整理・要件定義・概要設計） ・ 36,253 字</div>
+    </a>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">B-2</span>業務一覧（会計 / HCM・GW / 勤怠 / 経費 / 明細）</div>
-      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">要件定義</span><span class="ctag del">材料 AR-01</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">要件定義</span><a class="ctag del" href="./architecture/01-business.html">材料 AR-01</a></div>
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">B-3</span>To-Be 業務フロー（主要シナリオ）</div>
-      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">要件定義</span><span class="ctag del">材料 AR-01・LB-32（生産のみ）</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">要件定義</span><a class="ctag del" href="./architecture/01-business.html">材料 AR-01</a><a class="ctag del" href="./basics/32-seisan-flow.html">材料 LB-32</a></div>
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">B-4</span>法令要件一覧</div>
-      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">要件定義</span><span class="ctag del">材料 LB-04（学習）</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">要件定義</span><a class="ctag del" href="./basics/04-invoice-denchoho.html">材料 LB-04</a></div>
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">B-5</span>帳票・画面一覧</div>
       <div class="ctags"><span class="ctag st">⚪ 未着手</span><span class="ctag">要件定義</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">B-6</span>用語集（ユビキタス言語）</div>
-      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">要件定義</span><span class="ctag del">材料 LB-33（生産のみ）</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">要件定義</span><a class="ctag del" href="./basics/33-seisan-yogo.html">材料 LB-33</a></div>
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">C-1</span>機能一覧（FBS）</div>
-      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">要件定義</span><span class="ctag del">材料 LB-31（生産のみ）</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">要件定義</span><a class="ctag del" href="./basics/31-seisan-kinou.html">材料 LB-31</a></div>
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">C-2</span>ユースケース / ユーザーストーリー</div>
       <div class="ctags"><span class="ctag st">⚪ 未着手</span><span class="ctag">要件定義</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">C-3</span>権限・ロール定義</div>
       <div class="ctags"><span class="ctag st">⚪ 未着手</span><span class="ctag">要件定義</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">C-6</span>アプリ改修機構の要件（キントーン化）</div>
-      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">要件定義</span><span class="ctag del">材料 AI-07</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">要件定義</span><a class="ctag del" href="./implementation/07-change-intake.html">材料 AI-07</a></div>
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">C-7</span>組み込み分析の要件</div>
       <div class="ctags"><span class="ctag st">⚪ 未着手</span><span class="ctag">要件定義</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">D-1</span>非機能要求一覧</div>
       <div class="ctags"><span class="ctag st">⚪ 未着手</span><span class="ctag">要件定義</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">D-3</span>セキュリティ・監査要件</div>
-      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">要件定義</span><span class="ctag del">材料 AI-05</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">要件定義</span><a class="ctag del" href="./implementation/05-product-standards.html">材料 AI-05</a></div>
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">D-4</span>性能・規模要件</div>
       <div class="ctags"><span class="ctag st">⚪ 未着手</span><span class="ctag">要件定義</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">D-5</span>移行要件</div>
       <div class="ctags"><span class="ctag st">⚪ 未着手</span><span class="ctag">要件定義</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">D-6</span>運用・保守要件</div>
       <div class="ctags"><span class="ctag st">⚪ 未着手</span><span class="ctag">要件定義</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">E-6</span>GitHub 運用標準</div>
-      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">要件定義</span><span class="ctag del">材料 AI-03</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">要件定義</span><a class="ctag del" href="./implementation/03-github.html">材料 AI-03</a></div>
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">E-7</span>クラウド標準（AWS / Vercel）</div>
-      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">要件定義</span><span class="ctag del">材料 AI-04・AR-03</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">要件定義</span><a class="ctag del" href="./implementation/04-cloud.html">材料 AI-04</a><a class="ctag del" href="./architecture/03-infrastructure.html">材料 AR-03</a></div>
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">F-3</span>WBS・体制図</div>
-      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">要件定義</span><span class="ctag del">材料 PM-02（事前整理の分）・PM-01 §2</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">要件定義</span><a class="ctag del" href="./pre-project-plan.html">材料 PM-02</a><a class="ctag del" href="./pj-operation-guide.html">材料 PM-01</a></div>
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">F-4</span>変更管理ルール</div>
       <div class="ctags"><span class="ctag st">⚪ 未着手</span><span class="ctag">要件定義</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">G-1</span>論理データモデル（案）</div>
-      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">概要設計</span><span class="ctag del">材料 AR-04</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">概要設計</span><a class="ctag del" href="./architecture/04-data.html">材料 AR-04</a></div>
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">G-2</span>外部 IF 設計（案）</div>
       <div class="ctags"><span class="ctag st">⚪ 未着手</span><span class="ctag">概要設計</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">G-3</span>アーキテクチャ方針・確定版（案）</div>
-      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">概要設計</span><span class="ctag del">材料 AR-00・AR-02・AR-03・AR-07</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">概要設計</span><a class="ctag del" href="./architecture/00-overview.html">材料 AR-00</a><a class="ctag del" href="./architecture/02-system.html">材料 AR-02</a><a class="ctag del" href="./architecture/03-infrastructure.html">材料 AR-03</a><a class="ctag del" href="./architecture/07-common-transactions.html">材料 AR-07</a></div>
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">G-4</span>テナント分離方式（案）</div>
-      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">概要設計</span><span class="ctag del">材料 LB-05・AR-04・AI-05</span></div>
-    </a>
-    <a href="./requirements-deliverables.html" class="card dl">
+      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">概要設計</span><a class="ctag del" href="./basics/05-data-tenant.html">材料 LB-05</a><a class="ctag del" href="./architecture/04-data.html">材料 AR-04</a><a class="ctag del" href="./implementation/05-product-standards.html">材料 AI-05</a></div>
+    </div>
+    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">G-5</span>移行方式（案）</div>
       <div class="ctags"><span class="ctag st">⚪ 未着手</span><span class="ctag">概要設計</span></div>
-    </a>
+    </div>
   </div>
   <h2 class="sec-h">常に使う</h2>
   <p class="sec-d">台帳・運営・一覧。段階を問わず更新し続ける。</p>
@@ -511,22 +529,22 @@ details .table-wrap{box-shadow:none;}
     <a href="./pj-operation-guide.html" class="card">
       <div class="card-title"><span class="cid">PM-01</span>PJ 運営ガイド（AI 駆動開発前提）</div>
       <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">常設</span><span class="ctag del">成果物 E-4・F-3</span></div>
-      <div class="card-meta">2026-12-07 ・ 運営ガイド（v0.1 素案） ・ 54,651 字</div>
+      <div class="card-meta">2026-12-07 ・ 運営ガイド（v0.1 素案） ・ 153,874 字</div>
     </a>
     <a href="./requirements-deliverables.html" class="card">
       <div class="card-title"><span class="cid">PM-03</span>成果物一覧 — 要件定義までと要件定義から</div>
       <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">常設</span><span class="ctag del">成果物 E-4</span></div>
-      <div class="card-meta">2026-12-07 ・ 成果物一覧（事前整理・要件定義・概要設計） ・ 36,155 字</div>
+      <div class="card-meta">2026-12-07 ・ 成果物一覧（事前整理・要件定義・概要設計） ・ 36,253 字</div>
     </a>
     <a href="./open-questions.html" class="card">
       <div class="card-title"><span class="cid">PM-04</span>未決事項台帳</div>
       <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">常設</span><span class="ctag del">成果物 F-1</span></div>
-      <div class="card-meta">2026-12-07 ・ 未決事項台帳（随時更新） ・ 20,291 字</div>
+      <div class="card-meta">2026-12-07 ・ 未決事項台帳（随時更新） ・ 20,506 字</div>
     </a>
     <a href="./diagram-inventory.html" class="card">
       <div class="card-title"><span class="cid">PM-05</span>図の棚卸し（5W2H）</div>
       <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">常設</span></div>
-      <div class="card-meta">2026-12-07 ・ 棚卸し（随時更新） ・ 25,000 字</div>
+      <div class="card-meta">2026-12-07 ・ 棚卸し（随時更新） ・ 26,411 字</div>
     </a>
   </div>
   <h2 class="sec-h">学習</h2>
@@ -537,7 +555,7 @@ details .table-wrap{box-shadow:none;}
       <div class="card-meta">初学者向け。GrowthNow を作る立場から必要な範囲に絞った ERP の学習資料。</div>
     </a>
   </div>
-  <p class="updated">6 件 + シリーズ 27 本 — 生成: 2026-12-16 14:40</p>
+  <p class="updated">6 件 + シリーズ 28 本 — 生成: 2026-12-16 16:19</p>
 </div>
 </body>
 </html>

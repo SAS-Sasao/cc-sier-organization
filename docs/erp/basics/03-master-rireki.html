@@ -238,8 +238,11 @@ details .table-wrap{box-shadow:none;}
 .sec-d{margin:0 0 4px;font-size:13px;color:var(--muted);}
 .sec-links{font-size:13px;color:var(--muted);margin-top:14px;}
 .card.dl{border-top-color:var(--border2);padding:14px 18px;}
+.card.nolink{cursor:default;border-style:dashed;}
+.card.nolink:hover{transform:none;box-shadow:var(--lift);border-color:var(--border2);}
+a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 .card.dl .card-title{font-size:14px;margin-bottom:6px;}
-.legend{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
+.legend{background:color-mix(in srgb,var(--accent2) 9%,var(--bg2));border:1px solid color-mix(in srgb,var(--accent2) 45%,var(--border));border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
 .legend summary{cursor:pointer;font-weight:700;color:var(--text);}
 .legend table{margin:10px 0;font-size:12.5px;}
 .updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
@@ -405,7 +408,7 @@ WHERE valid_from &lt;= '2026-04-15' AND '2026-04-15' &lt; valid_to</code></pre>
 <ol>
 <li>§3.2 の SQL は<strong>半開区間を前提にした例示</strong>で、実際の方式は決まっていない</li>
 </ol>
-  <p class="updated">生成: 2026-12-16 14:40</p>
+  <p class="updated">生成: 2026-12-16 15:29</p>
 </div>
 
 <div id="figBar">

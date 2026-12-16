@@ -536,8 +536,11 @@ details .table-wrap{box-shadow:none;}
 .sec-d{margin:0 0 4px;font-size:13px;color:var(--muted);}
 .sec-links{font-size:13px;color:var(--muted);margin-top:14px;}
 .card.dl{border-top-color:var(--border2);padding:14px 18px;}
+.card.nolink{cursor:default;border-style:dashed;}
+.card.nolink:hover{transform:none;box-shadow:var(--lift);border-color:var(--border2);}
+a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 .card.dl .card-title{font-size:14px;margin-bottom:6px;}
-.legend{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
+.legend{background:color-mix(in srgb,var(--accent2) 9%,var(--bg2));border:1px solid color-mix(in srgb,var(--accent2) 45%,var(--border));border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
 .legend summary{cursor:pointer;font-weight:700;color:var(--text);}
 .legend table{margin:10px 0;font-size:12.5px;}
 .updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
@@ -781,15 +784,31 @@ def deliv_rows(mark):
     return rows
 
 STATE_LABEL = {'✅': '済', '🟡': '叩き台・材料あり', '⚪': '未着手'}
+DOC_HREF = {r['meta'].get('文書 ID'): f"./{pre}{r['slug']}.html" for r, pre in all_docs if r['meta'].get('文書 ID')}
+
+def doc_chips(text):
+    """材料欄の文書 ID を、その文書へのリンクにする（ID の無い材料は文字のまま）。"""
+    if text in ('—', ''):
+        return ''
+    ids = re.findall(r'\b(?:PM|AR|AI|LB)-\d{2}\b', text)
+    chips = [f'<a class="ctag del" href="{DOC_HREF[i]}">材料 {i}</a>' for i in ids if i in DOC_HREF]
+    rest = re.sub(r'\b(?:PM|AR|AI|LB)-\d{2}\b(\s*§\d+)?', '', text).strip('・ ')
+    if rest and not ids:
+        chips.append(f'<span class="ctag del">材料 {esc(rest)}</span>')
+    return ''.join(chips)
+
 def deliv_cards(rows):
+    # 2026-12-16: まだ作成できていない成果物はリンクにしない（遷移先が無いため）。
+    # 材料になる既存文書だけをチップのリンクにする。一覧へは PM-03 のカードから行く。
     out = []
     for d in rows:
-        docs = '' if d['docs'] in ('—', '') else f'<span class="ctag del">材料 {esc(d["docs"])}</span>'
-        out.append(f"""    <a href="./requirements-deliverables.html" class="card dl">
+        out.append(f"""    <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">{esc(d['id'])}</span>{esc(d['name'])}</div>
-      <div class="ctags"><span class="ctag st">{esc(d['state'])} {STATE_LABEL.get(d['state'], '')}</span><span class="ctag">{esc(d['stage'])}</span>{docs}</div>
-    </a>""")
+      <div class="ctags"><span class="ctag st">{esc(d['state'])} {STATE_LABEL.get(d['state'], '')}</span><span class="ctag">{esc(d['stage'])}</span>{doc_chips(d['docs'])}</div>
+    </div>""")
     return out
+
+PM03_CARD = build_cards_any([(r, pre) for r, pre in all_docs if r['meta'].get('文書 ID') == 'PM-03'])
 
 rd_rows, bd_rows = deliv_rows('rd'), deliv_rows('bd')
 pre_missing = [d for d in deliv_rows('pre') if d['state'] == '⚪']
@@ -803,7 +822,7 @@ LEGEND = """  <details class="legend" open>
   <thead><tr><th>ID</th><th>意味</th><th>範囲</th></tr></thead>
   <tbody>
   <tr><td><span class="cid">PM</span></td><td>PJ 運営（Project Management）。計画・台帳・一覧</td><td>PM-01 運営ガイド / PM-02 事前整理の計画 / PM-03 成果物一覧 / PM-04 未決事項台帳 / PM-05 図の棚卸し</td></tr>
-  <tr><td><span class="cid">AR</span></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-07。AR-06 は置き場所はアーキだが領域は AI 駆動開発</td></tr>
+  <tr><td><span class="cid">AR</span></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-08。AR-06 は置き場所はアーキだが領域は AI 駆動開発</td></tr>
   <tr><td><span class="cid">AI</span></td><td>AI 駆動開発。開発の仕組み（インプリメント設計）</td><td>AI-00 親 / AI-01〜AI-07 サブ</td></tr>
   <tr><td><span class="cid">LB</span></td><td>学習（ERP 入門。Learning Basics）。番号はファイル名と同じ</td><td>LB-00〜LB-60</td></tr>
   <tr><td><span class="cid" style="background:var(--muted)">A-1</span></td><td>成果物（成果物一覧の ID）。A 企画 / B 業務 / C 機能 / D 非機能 / E 方式 / F 管理 / G 概要設計（案）</td><td>A-1〜G-5。<strong>図の ID（A-01 など 2 桁）とは別物</strong></td></tr>
@@ -831,10 +850,10 @@ sections = "\n".join([
             + '\n  <p class="sec-links">ID なしの材料: <a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画（12/07、組織の決定記録）</a> — A-1・B-1・C-5 の材料</p>'),
     section("└ まだ文書が無い成果物",
             f"成果物一覧 §1 の {len(deliv_rows('pre'))} 件のうち {len(pre_missing)} 件。企画の柱はここから書き起こす。",
-            deliv_cards(pre_missing), sub=True),
+            PM03_CARD + deliv_cards(pre_missing), sub=True),
     section("要件定義から作るもの（2 月〜）",
             f"成果物一覧 §2 の {len(rd_rows) + len(bd_rows)} 件。まだ文書が無いものも並べている。🟡 は材料となる文書がある。",
-            stage_cards("要件定義") + stage_cards("概要設計") + deliv_cards(rd_rows + bd_rows)),
+            PM03_CARD + stage_cards("要件定義") + stage_cards("概要設計") + deliv_cards(rd_rows + bd_rows)),
     section("常に使う", "台帳・運営・一覧。段階を問わず更新し続ける。", stage_cards("常設")),
     section("学習", "ERP 入門。GrowthNow を作る立場から必要な範囲に絞った学習資料。", lb_card),
 ])

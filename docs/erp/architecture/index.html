@@ -238,8 +238,11 @@ details .table-wrap{box-shadow:none;}
 .sec-d{margin:0 0 4px;font-size:13px;color:var(--muted);}
 .sec-links{font-size:13px;color:var(--muted);margin-top:14px;}
 .card.dl{border-top-color:var(--border2);padding:14px 18px;}
+.card.nolink{cursor:default;border-style:dashed;}
+.card.nolink:hover{transform:none;box-shadow:var(--lift);border-color:var(--border2);}
+a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 .card.dl .card-title{font-size:14px;margin-bottom:6px;}
-.legend{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
+.legend{background:color-mix(in srgb,var(--accent2) 9%,var(--bg2));border:1px solid color-mix(in srgb,var(--accent2) 45%,var(--border));border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
 .legend summary{cursor:pointer;font-weight:700;color:var(--text);}
 .legend table{margin:10px 0;font-size:12.5px;}
 .updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
@@ -272,12 +275,12 @@ details .table-wrap{box-shadow:none;}
     <a href="./02-system.html" class="card">
       <div class="card-title"><span class="cid">AR-02</span>02 — システム構成（正本・連携・データベース・レイヤー）</div>
       <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 E-1・E-2・G-3</span></div>
-      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.1 素案） ・ 8,250 字</div>
+      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.1 素案） ・ 50,154 字</div>
     </a>
     <a href="./03-infrastructure.html" class="card">
       <div class="card-title"><span class="cid">AR-03</span>03 — インフラ構成（システム全体構成・仮案）</div>
       <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 D-2・E-2・E-7・G-3</span></div>
-      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.2 仮案） ・ 82,917 字</div>
+      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.2 仮案） ・ 83,025 字</div>
     </a>
     <a href="./04-data.html" class="card">
       <div class="card-title"><span class="cid">AR-04</span>04 — データアーキテクチャ（ゴールデンマスタの整理）</div>
@@ -295,12 +298,17 @@ details .table-wrap{box-shadow:none;}
       <div class="card-meta">2026-12-15 ・ 将来像（素案。決まったものではありません）。実装は インプリメント設計 02 ・ 119,530 字</div>
     </a>
     <a href="./07-common-transactions.html" class="card">
-      <div class="card-title"><span class="cid">AR-07</span>07 — 共通トランザクションとサービス HUB（7W2H で洗い出し、2 案を比べる）</div>
+      <div class="card-title"><span class="cid">AR-07</span>07 — 共通トランザクションとサービス HUB・データ HUB（取引の洗い出し、同期 API、取引テーブルの汎化）</div>
       <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 C-4・E-1・G-3</span></div>
-      <div class="card-meta">2026-12-16 ・ アーキテクチャ（比較の素案。方式は未決） ・ 58,576 字</div>
+      <div class="card-meta">2026-12-16 ・ アーキテクチャ（比較の素案。方式は未決） ・ 162,364 字</div>
+    </a>
+    <a href="./08-growthnow-overview.html" class="card">
+      <div class="card-title"><span class="cid">AR-08</span>08 GrowthNow 全体イメージ詳細（素案）— ブループリントに、これまでの整理を書き込む</div>
+      <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 E-1・E-8</span></div>
+      <div class="card-meta">2026-12-16 ・ アーキテクチャ（全体像の素案。決まったものではありません） ・ 104,433 字</div>
     </a>
   </div>
-  <p class="updated">8 本 — 生成: 2026-12-16 14:40</p>
+  <p class="updated">9 本 — 生成: 2026-12-16 16:10</p>
 </div>
 </body>
 </html>
