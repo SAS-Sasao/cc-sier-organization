@@ -349,6 +349,7 @@ details .table-wrap{box-shadow:none;}
 <!-- /diagram:o-01 -->
 <p>本書は右の「何を出すか」にあたります。図で出すものは<a href="diagram-inventory.html">図の棚卸し</a>が受け持ちます。</p>
 <hr>
+<blockquote><strong>【2026-12-16 変更】1/31 の意味が変わりました（D-10）。</strong> 1/31 は「要件定義・概要設計を出し終える締切」ではなく、<strong>「2 月の PJ 開始時に要件定義を始められる状態にする期限」</strong>です。 必須度（◎○△）は変えていません。<strong>どれを事前整理で素案にし、どれを 2 月以降に書くか</strong>は <a href="pre-project-plan.html">事前整理の計画</a> §4 で振り分けました。A-8・A-9 を新しく足しています。</blockquote>
 <h2 id="h0">0. なぜ先に一覧を作るか</h2>
 <p>要件定義書は 1 冊ではありません。<strong>読み手が 3 種類いて、必要な粒度が違う</strong>ためです。</p>
 <div class="table-wrap"><table>
@@ -371,6 +372,8 @@ details .table-wrap{box-shadow:none;}
 <tr><td>A-5</td><td>目標と達成シナリオ</td><td>120 億/5 年を分解（新規 / 単価向上 / 移行）</td><td>投</td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>A-6</td><td>開発費・要員・期間の概算</td><td>投資判断の分母</td><td>投</td><td><span class="badge b-info">○</span></td></tr>
 <tr><td>A-7</td><td>プロダクトロードマップ</td><td>どの順で出すか。MVP の定義</td><td>合 投 開</td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td><strong>A-8</strong></td><td><strong>ブランディング素案</strong>（2026-12-16 追加）</td><td>誰に何を約束する製品か。名前の意味づけ・言葉づかい・タグライン</td><td>合 投</td><td><span class="badge b-info">○</span></td></tr>
+<tr><td><strong>A-9</strong></td><td><strong>マーケティング素案</strong>（2026-12-16 追加）</td><td>顧客への入口・伝える価値・価格の見せ方・最初の顧客の取り方</td><td>合 投</td><td><span class="badge b-info">○</span></td></tr>
 </tbody></table></div>
 <blockquote><strong>A-4 と A-5 は要件ではありませんが、要件の優先順位を決める根拠になります。</strong> 「単価 20 倍」が既存顧客の引き上げなら移行機能が最優先、新規開拓なら導入の軽さが最優先で、作る順番が変わります。</blockquote>
 <h3>B. 業務要件</h3>
@@ -481,22 +484,22 @@ details .table-wrap{box-shadow:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>必須度</th><th>件数</th></tr></thead><tbody>
 <tr><td>◎ 1 月必須</td><td><strong>22</strong></td></tr>
-<tr><td>○ 1 月に素案</td><td>13</td></tr>
+<tr><td>○ 1 月に素案</td><td>15</td></tr>
 <tr><td>△ 2 月以降</td><td>3</td></tr>
-<tr><td>合計</td><td><strong>38</strong></td></tr>
+<tr><td>合計</td><td><strong>40</strong></td></tr>
 </tbody></table></div>
 <p>群ごとの内訳:</p>
 <div class="table-wrap"><table>
 <thead><tr><th>群</th><th>全件</th><th>うち ◎</th></tr></thead><tbody>
-<tr><td>A 企画・投資判断</td><td>7</td><td>6</td></tr>
+<tr><td>A 企画・投資判断</td><td>9</td><td>6</td></tr>
 <tr><td>B 業務要件</td><td>6</td><td>3</td></tr>
 <tr><td>C 機能要件</td><td>7</td><td>5</td></tr>
 <tr><td>D 非機能要件</td><td>6</td><td>1</td></tr>
 <tr><td>E 方式・前提</td><td>8</td><td>6</td></tr>
 <tr><td>F 管理</td><td>4</td><td>1</td></tr>
 </tbody></table></div>
-<blockquote><strong>【訂正 2026-12-08】</strong> 以前ここに「33 件 / ◎ 18 / △ 4」と書いていましたが<strong>誤り</strong>でした。 表の行を数え直した結果が上記です。手で集計していたため、行を足したときに更新し損ねていました。  <strong>【追加 2026-12-09】</strong> E 群に <strong>E-5〜E-8 の 4 件</strong>（AI 駆動開発標準 / GitHub 運用標準 / クラウド標準 / アーキテクチャ全体図）を追加しました。34 → 38 件。</blockquote>
-<p><strong>実働約 7 週で ◎ 22 件です。</strong> 単純割りで週 3.1 件。A 系（企画・投資判断）は笹尾さん単独では決められないものが多いため、<strong>12 月中に判断を仰ぐ段取りを先に組む</strong>必要があります。</p>
+<blockquote><strong>【訂正 2026-12-08】</strong> 以前ここに「33 件 / ◎ 18 / △ 4」と書いていましたが<strong>誤り</strong>でした。 表の行を数え直した結果が上記です。手で集計していたため、行を足したときに更新し損ねていました。  <strong>【追加 2026-12-09】</strong> E 群に <strong>E-5〜E-8 の 4 件</strong>（AI 駆動開発標準 / GitHub 運用標準 / クラウド標準 / アーキテクチャ全体図）を追加しました。34 → 38 件。  <strong>【追加 2026-12-16】</strong> A 群に <strong>A-8 ブランディング素案・A-9 マーケティング素案</strong>（どちらも ○）を追加しました。38 → 40 件。</blockquote>
+<p><strong>（2026-12-16 以前の見立て）実働約 7 週で ◎ 22 件です。</strong> 単純割りで週 3.1 件。A 系（企画・投資判断）は笹尾さん単独では決められないものが多いため、<strong>12 月中に判断を仰ぐ段取りを先に組む</strong>必要があります。</p>
 <hr>
 <h2 id="h3">3. 文書への束ね方（案）</h2>
 <p>38 件を 38 ファイルにすると読めないので束ねます。ただし <strong>1 件 = 1 冊ではありません。</strong></p>
@@ -677,7 +680,7 @@ details .table-wrap{box-shadow:none;}
 <li><a href="system-implementation-design.html">システムインプリメント設計</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-15 17:44</p>
+  <p class="updated">生成: 2026-12-16 14:04</p>
 </div>
 
 <div id="figBar">
