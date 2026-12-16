@@ -2,13 +2,13 @@
 task_id: "20261216-220000-erp-impl-ai-future"
 org: "domain-tech-collection"
 operator: "SAS-Sasao"
-status: in-progress
+status: completed
 mode: "direct"
 started: "2026-12-16T22:00:00"
-completed: ""
+completed: "2026-12-17T01:30:00"
 request: "システムインプリメント設計（AI 駆動開発の標準化）に AI 駆動開発の将来像（業務とデータの知識から、データモデルとアプリ構成を作る）の内容も記載。既存の絵や記載を直しながらインプリメント設計すべき内容を整理。全体図の AI 駆動開発に、過去の受託開発・SES の業務知識を AI（Claude Code）で使うことを表現。全体図にサービス HUB・データ HUB を表現。OS/ミドルは Linux（Ubuntu）、開発環境は Docker（アイコンも）。E-01 システム全体構成・A-19 レイヤー図も修正"
-issue_number: null
-pr_number: null
+issue_number: 1092
+pr_number: 1091
 subagents: [general-purpose]
 l0_gate: pass
 l0_retries: 0
@@ -60,3 +60,14 @@ fail 0.80（s4 0.70 / s6 0.70、致命なし）。D-13（マスタを含めて�
 - A-20・E-01・A-19・A-01 の箱を 1 つずつ突き合わせてはいない
 - L2 2 回目の後の修正は再採点していない
 - A-01・05 §1.0 の「マスタも D-13」の書き方（コミット済み）は今回直していない。台帳の D-13 は「両方」のデータだけの決定
+
+## reward
+```yaml
+score: 0.8
+signals:
+    completed: true
+    artifacts_exist: false
+    excessive_edits: false
+    retry_detected: false
+evaluated_at: "2026-12-16T18:31:32"
+```
