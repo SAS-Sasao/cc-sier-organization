@@ -8,7 +8,7 @@
 | 領域 | AI 駆動開発 |
 | 段階 | 事前整理 |
 | 成果物 | E-3 |
-| 対象 | Claude Code に業務・メタデータ・データモデルの知識を渡し、案件に合ったデータモデルとアプリ構成を作らせる仕組み。GitHub での作業とソース管理を含むブループリント |
+| 対象 | Claude Code に業務・メタデータ・データモデルの知識を渡し、案件に合ったデータモデルとアプリ構成を作らせる仕組み。GitHub での作業とソース管理を含むブループリント。それを多数のループで回すソフトウェアファクトリーの将来像（§10。2026-12-16 追加） |
 | 前提 | [05 データの置き場所と管理](05-data-future.md)（意味の正本を GitHub に置く）、[04 データモデル](04-data.md)（63 エンティティの仕分け） |
 | 関連 | [システムインプリメント設計](../system-implementation-design.md)（サブ [02](../implementation/02-knowledge-generation.md) / [03 GitHub](../implementation/03-github.md) / [04 クラウド](../implementation/04-cloud.md)） / [未決事項台帳](../open-questions.md) |
 
@@ -23,7 +23,8 @@
 3. **品質は知識の形と機械検査で守ります。** 04 の判定基準（2 つ以上のアプリが、業務の処理中に同じ値を使うか）などを検査 V1〜V8 にして、PR ごとに Actions で走らせます。LLM の判断だけには頼りません（[インプリメント設計 02](../implementation/02-knowledge-generation.md) §5）
 4. **最初の検証は GrowthNow 自身で行います。** 知識から 04 の仕分けを作り直させ、手で書いた 04 と突き合わせます（再現テスト。[インプリメント設計 02](../implementation/02-knowledge-generation.md) §8）。差が出たところが、知識に書けていないことです
 5. **本書の段階は G1〜G3 と呼び、05 の段階 1〜3 と区別します**（§6 に対応表）。**G1・G2 は GitHub と Claude Code だけで始められます。** AWS（Glue Data Catalog）を使うのは G3（= 05 の段階 2 以降）で、05 の段階 2 の前提である AWS の検証環境を待ちます（クラウドは D-12 で本番 AWS と決定）
-6. **決めることは 5 つです**（N10〜N14。§9）。K9 を足したことで、起票前の候補として N31（過去の受託・SES の知識をどこまで読ませてよいか）が加わりました。前提として 05 の N7（定義の原本を GitHub に置くか）が要ります
+6. **決めることは 5 つです**（N10〜N14。§9）。K9 を足したことで、起票前の候補として N31（過去の受託・SES の知識をどこまで読ませてよいか）が加わりました。§10 で N32〜N34 の候補も加わりました。前提として 05 の N7（定義の原本を GitHub に置くか）が要ります
+7. **将来は、この流れを「ソフトウェアファクトリー」として多数のループで回します**（§10・図 A-24。素案）。入口はチケットとトリガー、実行は GitHub Actions と使い捨ての Ubuntu の上の Claude Code、ブレーキは検査とゲートです。**ERP なので会計・権限・データモデルの変更は人がレビューする側（ライト）に固定する案です（範囲は N33 で未決）。** 過去の案件と開発の仕方をメタデータ（K9・K10）にして Skill で読ませ、実行の記録から工場そのものを直します（外側のループ）
 
 ---
 
@@ -196,9 +197,9 @@
 | ⑤ 決める | `CODEOWNERS`、PR のレビュー（承認の記録） |
 | ⑥ 反映・還流 | `knowledge/` とタグ、**`db/migrations/`**（版番号つきの SQL）・`db/reference/`（リファレンス値。どちらも [03](03-infrastructure.md) §8）、台帳と ER の HTML、task-log・Memory |
 
-**製品のプログラム（API・画面・テスト）は点線にしました。** 本書の流れ（§4）が作るのはデータモデルと構成の案までで、プログラムを生成する流れはまだ設計していません。③ の DDL 案を ⑥ の `db/migrations/` にどう移すか（承認後に同じ PR で移すか、別の PR にするか）も決めていません（§11 の 17）。
+**製品のプログラム（API・画面・テスト）は点線にしました。** 本書の流れ（§4）が作るのはデータモデルと構成の案までで、プログラムを生成する流れはまだ設計していません。③ の DDL 案を ⑥ の `db/migrations/` にどう移すか（承認後に同じ PR で移すか、別の PR にするか）も決めていません（§12 の 17）。
 
-**表と図は、すべての部品が揃ったとき（G2 以降）の姿です。** いまはどれも作っていません（§11）。それぞれの設定は、AI 側が [インプリメント設計 01](../implementation/01-claude-code.md)・[インプリメント設計 02](../implementation/02-knowledge-generation.md)、GitHub が [03](../implementation/03-github.md)、AWS が [04](../implementation/04-cloud.md) です。
+**表と図は、すべての部品が揃ったとき（G2 以降）の姿です。** いまはどれも作っていません（§12）。それぞれの設定は、AI 側が [インプリメント設計 01](../implementation/01-claude-code.md)・[インプリメント設計 02](../implementation/02-knowledge-generation.md)、GitHub が [03](../implementation/03-github.md)、AWS が [04](../implementation/04-cloud.md) です。
 
 図の原本は draw.io です（[a-10-blueprint.drawio](drawio/a-10-blueprint.drawio)）。draw.io で開いて直し、`tools/visual/gen-erp-diagrams.py` で SVG にして本文に差し込みます。
 
@@ -221,6 +222,7 @@
 | K7 | 案件の入力 | 対象業務・規模・既存システム・期限 | （無し） | Issue テンプレート | PM |
 | K8 | 実物の形 | 動いている DB のスキーマ | （まだ無い） | マイグレーションのファイル。G3 で Glue Data Catalog | 開発 |
 | **K9** | **過去の受託・SES の業務知識**（オーナー 2026-12-16） | 過去の受託開発・SES で得た業務の流れ・用語・判定の決まり・つまずいた点 | 人の記憶と、各案件の手元の資料（棚卸ししていない） | `knowledge/past/*.yaml`（案）。顧客を特定できない形で | 未決（起票していない） |
+| **K10（案）** | **開発の仕方の知識**（2026-12-16 §10 で追加） | 工程の Skill・観点表・品質ゲート・繰り返す失敗の型 | cc-sier の Skill・rules・quality-gates・Case Bank（本リポジトリ） | Skill は Plugin、観点表とゲートは `knowledge/method/`（案） | 未決（起票していない）。案件をまたいだ共有は N34 の候補 |
 
 **K9 は 2026-12-16 にオーナーの指示で足しました**（過去の受託開発や SES の業務知識を Claude Code で使う）。取り込むもの・取り込まないもの（案）は [システムインプリメント設計](../system-implementation-design.md) §2.3 にあります。**どこまで使ってよいかは契約ごとに違うはずで、確かめていません（N31 の候補）。** 図 A-10 にはまだ描いていません。
 
@@ -505,10 +507,292 @@
 | N13 | 再現テストの合格の基準をどうするか | G2 の終わりが判定できない | オーナー | 1/16 |
 | N14 | データスチュワード（台帳の差分を承認する人）を誰にするか | CODEOWNERS が書けず、承認の流れ（§4 の 7）が回らない | オーナー + 業務 | 1/9 |
 | N31 | 過去の受託開発・SES の業務知識を、どの範囲まで Claude Code に読ませてよいか（契約・顧客を特定できない形の基準） | K9 を取り込めない（[システムインプリメント設計](../system-implementation-design.md) X-14）。取り込んでから問題が出ると、知識の版から消す作業になる | オーナー + 営業（案） | 1/16 |
+| N32 | 工場のオーケストレーターとランナーを、G3 以降も GitHub Actions に置くか、AWS 上やベンダーのクラウド実行に移すか（§10.7） | 長く・たくさん回す段（段 6〜7）の構成と費用が決まらない | アーキ | 2 月末（案） |
+| N33 | 人のレビューを通さない自動マージ（ダーク）をどの変更に許すか。ライトに固定する範囲はどこまでか（§10.5） | 段 5 に進めない。範囲を決めずに進むと、会計・権限の変更が人を通らずに入る | オーナー + アーキ | 2 月末（案） |
+| N34 | 開発の仕方の知識（K10）と実行の記録を、案件・顧客をまたいで共有してよいか（記録に顧客の情報が混ざる） | 外側のループで直した Skill を他の案件に配れない（X-05）。N31 と同じ線引きが要る | オーナー + 営業（案） | 1/16 |
 
 ---
 
-## 10. 用語
+## 10. ソフトウェアファクトリーとしての将来像（素案）
+
+**2026-12-16 にオーナーの指示で足しました。** §2〜§9 は「知識からデータモデルとアプリ構成を作る」**1 本の流れ**の話でした。本章はそれを、**たくさんの AI のループを並べて回す「工場」**に広げた姿です。過去の案件と開発手法をメタデータにして Skill で回す仕組み（§10.3）を、工場の部品として組み込みます。
+
+**どれも作っていません。記事の読み取りと、筆者の当てはめです**（§12 の 20〜29）。
+
+<!-- diagram:a-24 -->
+
+<svg viewBox="0 0 1720 950" role="img" aria-label="GrowthNow のソフトウェアファクトリー（将来像・素案）。上から入口（顧客の改修依頼・案件の Issue・人が始めるグリル・監視・定期・PR が出た）、受付と起動（チケットトラッカーは GitHub Issues と Projects、オーケストレーターは GitHub Actions、将来の候補として AWS 上やベンダーのクラウド実行は点線で N32 候補）。中段の左は知識ベース（製品の知識 K1〜K8、過去案件の知識 K9、開発手法の知識 K10 案）で、Skill が案件から辿って要るものだけ読む。中央はハーネス（ルール・Skill・検査・ツールと権限・共通の型・隔離）に囲まれた代表のタスク 7 つ（グリル・要件、データモデル、アプリ構成、実装、検証、移行、顧客改修。全 12 件は本文 §10.4）と、ランナー（使い捨ての Ubuntu、Claude Code、モデルは Claude（D-11 を開発にも当てはめる案）で経路は未決、手元は Docker）。状態はチケット・Git・オーケストレーターにだけ残す。その下がゲート（PR、自動チェック、AI レビュー、ライトは CODEOWNERS が承認、ダークは G3 以降の低リスクだけ点線、main、反映、打検）。右は外側のループ（実行記録、振り返りタスク、改善 PR、工場長が承認）で、承認済みの差分だけが知識ベースに戻る。下段は人（工場長）の 3 つの役目と、工場の段 0〜7 と G1〜G3 の対応（筆者の当てはめ）。" style="width:100%;height:auto;min-width:min(100%,1410px);max-width:1720px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arA240" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
+  <marker id="arA241" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <marker id="arA242" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker>
+  <marker id="arA243" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <filter id="shA24" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter>
+  </defs>
+  <text x="20" y="20.5" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--accent2)">A-24 GrowthNow のソフトウェアファクトリー（将来像・素案）— 入口からマージ・反映まで、知識ベースと外側のループ</text>
+  <rect x="20" y="34" width="1680" height="86" rx="2.58" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.6"/>
+  <rect x="30" y="42" width="150" height="70" rx="7" fill="var(--bg3)" stroke="var(--warn)" stroke-width="1.6"/><g transform="translate(95,49) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--ok)"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z M12 4a8 8 0 1 1 0 16a8 8 0 1 1 0-16z"/><path d="M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z"/></g><text x="105" y="89.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">入口</text><text x="105" y="103.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">チケットソース</text>
+  <rect x="196" y="52" width="240" height="50" rx="5" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(203,67) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--warn)"><path d="M8 3a3.5 3.5 0 1 1 0 7a3.5 3.5 0 1 1 0-7z"/><path d="M1.5 20.5c0-4.2 2.9-7.3 6.5-7.3s6.5 3.1 6.5 7.3z"/><path d="M16.8 4.2a3 3 0 1 1 0 6a3 3 0 1 1 0-6z"/><path d="M15.6 12.6c3.7-.4 6.9 2.3 6.9 6.6h-6c0-2.7-.3-4.8-.9-6.6z"/></g><text x="230" y="73.8" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">顧客の改修依頼</text><text x="230" y="87.4" text-anchor="start" font-size="9.2" fill="var(--muted)">画面の改修受付（07・L-18）</text>
+  <rect x="448" y="52" width="240" height="50" rx="5" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(455,67) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--ok)"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z M12 4a8 8 0 1 1 0 16a8 8 0 1 1 0-16z"/><path d="M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z"/></g><text x="482" y="73.8" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">案件・要件の Issue</text><text x="482" y="87.4" text-anchor="start" font-size="9.2" fill="var(--muted)">PM が起票（K7・テンプレート）</text>
+  <rect x="700" y="52" width="240" height="50" rx="5" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(707,67) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--warn)"><path d="M12 2.2a4.6 4.6 0 1 1 0 9.2a4.6 4.6 0 1 1 0-9.2z"/><path d="M2.8 22.4c0-5.3 4.1-8.9 9.2-8.9s9.2 3.6 9.2 8.9z"/></g><text x="734" y="73.8" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">人が始める</text><text x="734" y="87.4" text-anchor="start" font-size="9.2" fill="var(--muted)">グリルで意図と判定基準を詰める</text>
+  <rect x="952" y="52" width="240" height="50" rx="5" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(959,67) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--ok)"><path d="M3 20.5h18V22H3z"/><path d="M4.5 12h3.5v7H4.5z"/><path d="M10.2 7h3.6v12h-3.6z"/><path d="M16 3h3.5v16H16z"/></g><text x="986" y="73.8" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">監視・障害</text><text x="986" y="87.4" text-anchor="start" font-size="9.2" fill="var(--muted)">アラートをチケットに（L-15）</text>
+  <rect x="1204" y="52" width="240" height="50" rx="5" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(1211,67) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--warn)"><path d="M2 6h4v12H2z"/><path d="M7.5 6h4v12h-4z"/><path d="M13 6h4v12h-4z"/><path d="M18 8l4.5 4-4.5 4z"/></g><text x="1238" y="73.8" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">定期</text><text x="1238" y="87.4" text-anchor="start" font-size="9.2" fill="var(--muted)">cron の点検・ラチェット</text>
+  <rect x="1456" y="52" width="240" height="50" rx="5" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(1463,67) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--text)"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></g><text x="1490" y="73.8" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">PR が出た</text><text x="1490" y="87.4" text-anchor="start" font-size="9.2" fill="var(--muted)">出口のトリガー（レビュー）</text>
+  <rect x="20" y="130" width="1680" height="64" rx="1.92" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.6"/>
+  <rect x="30" y="136" width="150" height="52" rx="5.2" fill="var(--bg3)" stroke="var(--ok)" stroke-width="1.6"/><g transform="translate(95,143) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--ok)"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></g><text x="105" y="179.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">受付と起動</text>
+  <rect x="196" y="138" width="430" height="48" rx="4.8" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(203,152) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--text)"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></g><text x="230" y="158.8" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">チケットトラッカー: GitHub Issues・Projects</text><text x="230" y="172.4" text-anchor="start" font-size="9.2" fill="var(--muted)">ラベルでタスクを選ぶ（例: ai:model-gen）</text>
+  <rect x="660" y="138" width="430" height="48" rx="4.8" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(667,152) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--ok)"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></g><text x="694" y="158.8" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">オーケストレーター: GitHub Actions</text><text x="694" y="172.4" text-anchor="start" font-size="9.2" fill="var(--muted)">G1〜G2。起動・状態・ログも兼ねる</text>
+  <rect x="1124" y="138" width="556" height="48" rx="4.8" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" stroke-dasharray="5 4" filter="url(#shA24)"/><g transform="translate(1131,152) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--info)"><path d="M3 3h8v8H3z"/><path d="M13 3h8v8h-8z"/><path d="M3 13h8v8H3z"/><path d="M13 13h8v8h-8z"/></g><text x="1158" y="158.8" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">将来の候補: クラウドで長く動かす</text><text x="1158" y="172.4" text-anchor="start" font-size="9.2" fill="var(--muted)">AWS 上・ベンダーのクラウド実行など（N32 候補・未決）</text>
+  <rect x="20" y="204" width="330" height="488" rx="9.9" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6"/>
+  <text x="30" y="223.0" text-anchor="start" font-size="11" font-weight="700" fill="var(--accent2)">知識ベース（メタデータ）</text>
+  <text x="30" y="239.2" text-anchor="start" font-size="9" fill="var(--muted)">GitHub の knowledge/ が正本。承認とタグで版を持つ（X-13）</text>
+  <rect x="32" y="252" width="306" height="112" rx="11.2" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(39,298) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--ok)"><path d="M5 2h9l5 5v15H5z"/><path d="M8 11h8v1.6H8z"/><path d="M8 14.5h8v1.6H8z"/><path d="M8 18h5v1.6H8z"/></g><text x="66" y="291.2" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">製品の知識 K1〜K8</text><text x="66" y="304.8" text-anchor="start" font-size="9.2" fill="var(--muted)">業務・データの型・エンティティ台帳</text><text x="66" y="318.4" text-anchor="start" font-size="9.2" fill="var(--muted)">判定ルール・アーキ標準・決定と未決</text><text x="66" y="332.0" text-anchor="start" font-size="9.2" fill="var(--muted)">案件の入力・実物の形（DDL）</text>
+  <rect x="32" y="374" width="306" height="112" rx="11.2" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(39,420) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--warn)"><path d="M5 2h9l5 5v15H5z"/></g><text x="66" y="413.2" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">過去案件の知識 K9</text><text x="66" y="426.8" text-anchor="start" font-size="9.2" fill="var(--muted)">受託・SES の業務の流れ・用語</text><text x="66" y="440.4" text-anchor="start" font-size="9.2" fill="var(--muted)">判定の決まり・つまずいた点</text><text x="66" y="454.0" text-anchor="start" font-size="9.2" fill="var(--muted)">顧客を特定しない形（N31）</text>
+  <rect x="32" y="496" width="306" height="112" rx="11.2" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(39,542) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--muted)"><path d="M9 16.2l-4.2-4.2-1.4 1.4L9 19 21 7l-1.4-1.4z"/></g><text x="66" y="535.2" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">開発手法の知識 K10（案）</text><text x="66" y="548.8" text-anchor="start" font-size="9.2" fill="var(--muted)">Skill（工程の手順）・観点表</text><text x="66" y="562.4" text-anchor="start" font-size="9.2" fill="var(--muted)">品質ゲート・失敗パターン</text><text x="66" y="576.0" text-anchor="start" font-size="9.2" fill="var(--muted)">実行記録の評価（Case Bank 型）</text>
+  <text x="32" y="636.2" text-anchor="start" font-size="9" fill="var(--muted)">Skill が案件から辿り、要るものだけ読む（§7.1 案 A）</text>
+  <rect x="32" y="658" width="306" height="26" rx="2.6" fill="var(--bg)" stroke="var(--accent2)" stroke-width="1.3" stroke-dasharray="5 4"/><text x="185" y="674.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">改善が戻る（承認済みの差分だけ）</text>
+  <rect x="370" y="204" width="1000" height="300" rx="9" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6"/>
+  <text x="382" y="223.0" text-anchor="start" font-size="11" font-weight="700" fill="var(--accent2)">ハーネス — ループを囲む決まりと仕掛け（AI が道を外れないため）</text>
+  <rect x="382" y="234" width="156" height="40" rx="4" fill="var(--bg)" stroke="var(--accent2)" stroke-width="1.3"/><text x="460" y="251.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">ルール</text><text x="460" y="263.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">CLAUDE.md・rules（X-03）</text>
+  <rect x="546" y="234" width="156" height="40" rx="4" fill="var(--bg)" stroke="var(--accent2)" stroke-width="1.3"/><text x="624" y="251.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">Skill</text><text x="624" y="263.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">工程の手順（X-02）</text>
+  <rect x="710" y="234" width="156" height="40" rx="4" fill="var(--bg)" stroke="var(--accent2)" stroke-width="1.3"/><text x="788" y="251.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">検査</text><text x="788" y="263.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">V1〜V8・型・lint・テスト</text>
+  <rect x="874" y="234" width="156" height="40" rx="4" fill="var(--bg)" stroke="var(--accent2)" stroke-width="1.3"/><text x="952" y="251.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">ツールと権限</text><text x="952" y="263.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">触ってよい範囲（X-07）</text>
+  <rect x="1038" y="234" width="156" height="40" rx="4" fill="var(--bg)" stroke="var(--accent2)" stroke-width="1.3"/><text x="1116" y="251.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">スケルトン・共通の型</text><text x="1116" y="263.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">インプリ 05 の標準</text>
+  <rect x="1202" y="234" width="156" height="40" rx="4" fill="var(--bg)" stroke="var(--accent2)" stroke-width="1.3"/><text x="1280" y="251.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">隔離</text><text x="1280" y="263.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">本番の鍵を持たない（X-06）</text>
+  <rect x="382" y="288" width="130.857" height="96" rx="9.6" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(389,327) scale(0.75,0.75) translate(-0,-0)" fill="var(--warn)"><path d="M12 2.2a4.6 4.6 0 1 1 0 9.2a4.6 4.6 0 1 1 0-9.2z"/><path d="M2.8 22.4c0-5.3 4.1-8.9 9.2-8.9s9.2 3.6 9.2 8.9z"/></g><text x="416" y="347.3" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">グリル・要件</text><text x="416" y="360.2" text-anchor="start" font-size="8.7" fill="var(--muted)">意図と判定基準</text><text x="416" y="373.1" text-anchor="start" font-size="8.7" fill="var(--muted)">（0 段目・L-02）</text>
+  <rect x="522.857" y="288" width="130.857" height="96" rx="9.6" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(529.857,327) scale(0.75,0.75) translate(-0,-0)" fill="var(--info)"><path d="M2 3h8v6H2z"/><path d="M14 3h8v6h-8z"/><path d="M14 15h8v6h-8z"/><path d="M5.2 9h1.6v6.2H14v1.6H5.2z"/><path d="M10 5.2h4v1.6h-4z"/></g><text x="556.857" y="347.3" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">データモデル</text><text x="556.857" y="360.2" text-anchor="start" font-size="8.7" fill="var(--muted)">model-gen</text><text x="556.857" y="373.1" text-anchor="start" font-size="8.7" fill="var(--muted)">（AR-06 §4）</text>
+  <rect x="663.714" y="288" width="130.857" height="96" rx="9.6" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(670.714,327) scale(0.75,0.75) translate(-0,-0)" fill="var(--accent2)"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/></g><text x="697.714" y="347.3" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">アプリ構成</text><text x="697.714" y="360.2" text-anchor="start" font-size="8.7" fill="var(--muted)">arch-gen・ADR</text><text x="697.714" y="373.1" text-anchor="start" font-size="8.7" fill="var(--muted)">（AR-06 §4）</text>
+  <rect x="804.571" y="288" width="130.857" height="96" rx="9.6" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(811.571,327) scale(0.75,0.75) translate(-0,-0)" fill="var(--accent2)"><path d="M8 6l-6 6 6 6 1.4-1.4L4.8 12l4.6-4.6z"/><path d="M16 6l6 6-6 6-1.4-1.4 4.6-4.6-4.6-4.6z"/><path d="M13.4 4h2.1l-4.9 16H8.5z"/></g><text x="838.571" y="347.3" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">実装</text><text x="838.571" y="360.2" text-anchor="start" font-size="8.7" fill="var(--muted)">API・画面・テスト</text><text x="838.571" y="373.1" text-anchor="start" font-size="8.7" fill="var(--muted)">（未設計）</text>
+  <rect x="945.429" y="288" width="130.857" height="96" rx="9.6" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(952.429,327) scale(0.75,0.75) translate(-0,-0)" fill="var(--muted)"><path d="M9 16.2l-4.2-4.2-1.4 1.4L9 19 21 7l-1.4-1.4z"/></g><text x="979.429" y="347.3" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">検証</text><text x="979.429" y="360.2" text-anchor="start" font-size="8.7" fill="var(--muted)">動かして証拠を出す</text><text x="979.429" y="373.1" text-anchor="start" font-size="8.7" fill="var(--muted)">（検証スキル）</text>
+  <rect x="1086.29" y="288" width="130.857" height="96" rx="9.6" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(1093.29,327) scale(0.75,0.75) translate(-0,-0)" fill="var(--warn)"><path d="M2 6h4v12H2z"/><path d="M7.5 6h4v12h-4z"/><path d="M13 6h4v12h-4z"/><path d="M18 8l4.5 4-4.5 4z"/></g><text x="1120.29" y="347.3" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">移行</text><text x="1120.29" y="360.2" text-anchor="start" font-size="8.7" fill="var(--muted)">既存システムから</text><text x="1120.29" y="373.1" text-anchor="start" font-size="8.7" fill="var(--muted)">（請負・受託）</text>
+  <rect x="1227.14" y="288" width="130.857" height="96" rx="9.6" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(1234.14,327) scale(0.75,0.75) translate(-0,-0)" fill="var(--warn)"><path d="M8 3a3.5 3.5 0 1 1 0 7a3.5 3.5 0 1 1 0-7z"/><path d="M1.5 20.5c0-4.2 2.9-7.3 6.5-7.3s6.5 3.1 6.5 7.3z"/><path d="M16.8 4.2a3 3 0 1 1 0 6a3 3 0 1 1 0-6z"/><path d="M15.6 12.6c3.7-.4 6.9 2.3 6.9 6.6h-6c0-2.7-.3-4.8-.9-6.6z"/></g><text x="1261.14" y="347.3" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">顧客改修</text><text x="1261.14" y="360.2" text-anchor="start" font-size="8.7" fill="var(--muted)">顧客の依頼から</text><text x="1261.14" y="373.1" text-anchor="start" font-size="8.7" fill="var(--muted)">（07・L-18）</text>
+  <text x="382" y="399.2" text-anchor="start" font-size="9" fill="var(--muted)">タスク = ループ。調べる → 変える → 確かめる を判定基準まで回し、1 回の実行は人を待たずに終わる。上の 7 つは代表（全 12 件は §10.4）</text>
+  <rect x="382" y="414" width="236.5" height="50" rx="5" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(389,429) scale(0.833333,0.833333) translate(-0,-0)" fill="#e95420"><path d="M17.61.455a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zM12.92.8C8.923.777 5.137 2.941 3.148 6.451a4.5 4.5 0 0 1 .26-.007 4.92 4.92 0 0 1 2.585.737A8.316 8.316 0 0 1 12.688 3.6 4.944 4.944 0 0 1 13.723.834 11.008 11.008 0 0 0 12.92.8zm9.226 4.994a4.915 4.915 0 0 1-1.918 2.246 8.36 8.36 0 0 1-.273 8.303 4.89 4.89 0 0 1 1.632 2.54 11.156 11.156 0 0 0 .559-13.089zM3.41 7.932A3.41 3.41 0 0 0 0 11.342a3.41 3.41 0 0 0 3.41 3.409 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zm2.027 7.866a4.908 4.908 0 0 1-2.915.358 11.1 11.1 0 0 0 7.991 6.698 11.234 11.234 0 0 0 2.422.249 4.879 4.879 0 0 1-.999-2.85 8.484 8.484 0 0 1-.836-.136 8.304 8.304 0 0 1-5.663-4.32zm11.405.928a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41z"/></g><text x="416" y="436.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">ランナー: 使い捨ての Ubuntu</text><text x="416" y="448.9" text-anchor="start" font-size="8.7" fill="var(--muted)">Actions の実行環境（実行ごとに消える）</text>
+  <rect x="628.5" y="414" width="236.5" height="50" rx="5" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(635.5,429) scale(0.833333,0.833333) translate(-0,-0)" fill="#d97757"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></g><text x="662.5" y="436.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">Claude Code</text><text x="662.5" y="448.9" text-anchor="start" font-size="8.7" fill="var(--muted)">claude-code-action・Agent SDK</text>
+  <rect x="875" y="414" width="236.5" height="50" rx="5" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(882,429) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--accent2)"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/></g><text x="909" y="436.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">モデル: Claude（案）</text><text x="909" y="448.9" text-anchor="start" font-size="8.7" fill="var(--muted)">D-11 を開発にも当てはめ。経路は未決</text>
+  <rect x="1121.5" y="414" width="236.5" height="50" rx="5" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(1128.5,429) scale(0.833333,0.833333) translate(-0,-0)" fill="#2496ed"><path d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"/></g><text x="1155.5" y="436.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">手元: Docker</text><text x="1155.5" y="448.9" text-anchor="start" font-size="8.7" fill="var(--muted)">同じ土台で再現する（12/16）</text>
+  <text x="510" y="481.2" text-anchor="start" font-size="9" fill="var(--muted)">状態はチケット・Git・オーケストレーターにだけ残す（ランナーは記憶を持たない）</text>
+  <rect x="370" y="514" width="1000" height="178" rx="5.34" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.6"/>
+  <text x="510" y="533.0" text-anchor="start" font-size="11" font-weight="700" fill="var(--ok)">ゲート — PR からマージ・反映まで（ブレーキ）</text>
+  <rect x="382" y="554" width="100" height="50" rx="5" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(389,570) scale(0.75,0.75) translate(-0,-0)" fill="var(--text)"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></g><text x="416" y="576.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">PR</text><text x="416" y="588.9" text-anchor="start" font-size="8.7" fill="var(--muted)">ドラフトで出す</text>
+  <rect x="498" y="554" width="140" height="50" rx="5" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(505,570) scale(0.75,0.75) translate(-0,-0)" fill="var(--ok)"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></g><text x="532" y="576.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">自動チェック</text><text x="532" y="588.9" text-anchor="start" font-size="8.7" fill="var(--muted)">V1〜V8・テスト</text>
+  <rect x="654" y="554" width="140" height="50" rx="5" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(661,570) scale(0.75,0.75) translate(-0,-0)" fill="var(--muted)"><path d="M9 16.2l-4.2-4.2-1.4 1.4L9 19 21 7l-1.4-1.4z"/></g><text x="688" y="576.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">AI レビュー</text><text x="688" y="588.9" text-anchor="start" font-size="8.7" fill="var(--muted)">別の AI・観点表</text>
+  <rect x="810" y="544" width="180" height="42" rx="4.2" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(817,556) scale(0.75,0.75) translate(-0,-0)" fill="var(--warn)"><path d="M12 2.2a4.6 4.6 0 1 1 0 9.2a4.6 4.6 0 1 1 0-9.2z"/><path d="M2.8 22.4c0-5.3 4.1-8.9 9.2-8.9s9.2 3.6 9.2 8.9z"/></g><text x="844" y="562.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">ライト: 人のレビューゲート</text><text x="844" y="574.9" text-anchor="start" font-size="8.7" fill="var(--muted)">CODEOWNERS が承認</text>
+  <rect x="810" y="594" width="180" height="42" rx="4.2" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" stroke-dasharray="5 4" filter="url(#shA24)"/><g transform="translate(817,606) scale(0.75,0.75) translate(-0,-0)" fill="var(--ok)"><path d="M12 2l8.5 3.2v6.2c0 5.1-3.6 9.4-8.5 10.9-4.9-1.5-8.5-5.8-8.5-10.9V5.2z"/></g><text x="844" y="612.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">ダーク: 条件付き自動マージ</text><text x="844" y="624.9" text-anchor="start" font-size="8.7" fill="var(--muted)">G3 以降・低リスクだけ</text>
+  <rect x="1006" y="554" width="84" height="50" rx="5" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(1013,570) scale(0.75,0.75) translate(-0,-0)" fill="var(--text)"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></g><text x="1040" y="576.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">main</text><text x="1040" y="588.9" text-anchor="start" font-size="8.7" fill="var(--muted)">マージ</text>
+  <rect x="1106" y="554" width="130" height="50" rx="5" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(1113,570) scale(0.75,0.75) translate(-0,-0)" fill="#ff9900"><path d="M6.763 10.036c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 0 1-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 0 1-.287-.375 6.18 6.18 0 0 1-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.391-.384-.59-.894-.59-1.533 0-.678.239-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.272 0 .551.024.846.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.031-.863.103-.295.072-.583.16-.862.272a2.287 2.287 0 0 1-.28.104.488.488 0 0 1-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 0 1 .224-.167c.279-.144.614-.264 1.005-.36a4.84 4.84 0 0 1 1.246-.151c.95 0 1.644.216 2.091.647.439.43.662 1.085.662 1.963v2.586zm-3.24 1.214c.263 0 .534-.048.822-.144.287-.096.543-.271.758-.51.128-.152.224-.32.272-.512.047-.191.08-.423.08-.694v-.335a6.66 6.66 0 0 0-.735-.136 6.02 6.02 0 0 0-.75-.048c-.535 0-.926.104-1.19.32-.263.215-.39.518-.39.917 0 .375.095.655.295.846.191.2.47.296.838.296zm6.41.862c-.144 0-.24-.024-.304-.08-.064-.048-.12-.16-.168-.311L7.586 5.55a1.398 1.398 0 0 1-.072-.32c0-.128.064-.2.191-.2h.783c.151 0 .255.025.31.08.065.048.113.16.16.312l1.342 5.284 1.245-5.284c.04-.16.088-.264.151-.312a.549.549 0 0 1 .32-.08h.638c.152 0 .256.025.32.08.063.048.12.16.151.312l1.261 5.348 1.381-5.348c.048-.16.104-.264.16-.312a.52.52 0 0 1 .311-.08h.743c.127 0 .2.065.2.2 0 .04-.009.08-.017.128a1.137 1.137 0 0 1-.056.2l-1.923 6.17c-.048.16-.104.263-.168.311a.51.51 0 0 1-.303.08h-.687c-.151 0-.255-.024-.32-.08-.063-.056-.119-.16-.15-.32l-1.238-5.148-1.23 5.14c-.04.16-.087.264-.15.32-.065.056-.177.08-.32.08zm10.256.215c-.415 0-.83-.048-1.229-.143-.399-.096-.71-.2-.918-.32-.128-.071-.215-.151-.247-.223a.563.563 0 0 1-.048-.224v-.407c0-.167.064-.247.183-.247.048 0 .096.008.144.024.048.016.12.048.2.08.271.12.566.215.878.279.319.064.63.096.95.096.502 0 .894-.088 1.165-.264a.86.86 0 0 0 .415-.758.777.777 0 0 0-.215-.559c-.144-.151-.416-.287-.807-.415l-1.157-.36c-.583-.183-1.014-.454-1.277-.813a1.902 1.902 0 0 1-.4-1.158c0-.335.073-.63.216-.886.144-.255.335-.479.575-.654.24-.184.51-.32.83-.415.32-.096.655-.136 1.006-.136.175 0 .359.008.535.032.183.024.35.056.518.088.16.04.312.08.455.127.144.048.256.096.336.144a.69.69 0 0 1 .24.2.43.43 0 0 1 .071.263v.375c0 .168-.064.256-.184.256a.83.83 0 0 1-.303-.096 3.652 3.652 0 0 0-1.532-.311c-.455 0-.815.071-1.062.223-.248.152-.375.383-.375.71 0 .224.08.416.24.567.159.152.454.304.877.44l1.134.358c.574.184.99.44 1.237.767.247.327.367.702.367 1.117 0 .343-.072.655-.207.926-.144.272-.336.511-.583.703-.248.2-.543.343-.886.447-.36.111-.734.167-1.142.167zM21.698 16.207c-2.626 1.94-6.442 2.969-9.722 2.969-4.598 0-8.74-1.7-11.87-4.526-.247-.223-.024-.527.272-.351 3.384 1.963 7.559 3.153 11.877 3.153 2.914 0 6.114-.607 9.06-1.852.439-.2.814.287.383.607zM22.792 14.961c-.336-.43-2.22-.207-3.074-.103-.255.032-.295-.192-.063-.36 1.5-1.053 3.967-.75 4.254-.399.287.36-.08 2.826-1.485 4.007-.215.184-.423.088-.327-.151.32-.79 1.03-2.57.695-2.994z"/></g><text x="1140" y="576.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">反映</text><text x="1140" y="588.9" text-anchor="start" font-size="8.7" fill="var(--muted)">本番 AWS・PoC Vercel</text>
+  <rect x="1252" y="554" width="112" height="50" rx="5" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(1259,570) scale(0.75,0.75) translate(-0,-0)" fill="var(--warn)"><path d="M12 2.2a4.6 4.6 0 1 1 0 9.2a4.6 4.6 0 1 1 0-9.2z"/><path d="M2.8 22.4c0-5.3 4.1-8.9 9.2-8.9s9.2 3.6 9.2 8.9z"/></g><text x="1286" y="576.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">打検</text><text x="1286" y="588.9" text-anchor="start" font-size="8.7" fill="var(--muted)">マージ後の動作確認</text>
+  <text x="382" y="659.2" text-anchor="start" font-size="9" fill="var(--muted)">ERP では会計・税・電帳法・権限・テナント・データモデル・公開 API の契約の変更をライトに固定（案）。ダークの候補は文言・テスト追加・文書と図・lint 1 件（§10.5）</text>
+  <text x="382" y="677.2" text-anchor="start" font-size="9" fill="var(--muted)">任せるのは確かめられる範囲まで（バックプレッシャー）。レビュー待ちが溜まったら入口を絞る</text>
+  <rect x="1390" y="204" width="310" height="488" rx="9.3" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="1400" y="223.0" text-anchor="start" font-size="11" font-weight="700" fill="var(--accent2)">外側のループ — ファクトリーを直す</text>
+  <rect x="1402" y="238" width="286" height="92" rx="9.2" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(1409,274) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--info)"><path d="M3 3.5h18v4.5H3z"/><path d="M3 9.5h18v3H3z"/><path d="M3 14h18v3H3z"/><path d="M3 18.5h18v2.5H3z"/></g><text x="1436" y="274.0" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">実行記録</text><text x="1436" y="287.6" text-anchor="start" font-size="9.2" fill="var(--muted)">task-log・PR・チェック結果</text><text x="1436" y="301.2" text-anchor="start" font-size="9.2" fill="var(--muted)">やり直し回数・費用</text>
+  <rect x="1402" y="356" width="286" height="92" rx="9.2" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(1409,392) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--ok)"><path d="M3 20.5h18V22H3z"/><path d="M4.5 12h3.5v7H4.5z"/><path d="M10.2 7h3.6v12h-3.6z"/><path d="M16 3h3.5v16H16z"/></g><text x="1436" y="392.0" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">振り返りタスク（Retro）</text><text x="1436" y="405.6" text-anchor="start" font-size="9.2" fill="var(--muted)">PR n 件ごと・週次（案）</text><text x="1436" y="419.2" text-anchor="start" font-size="9.2" fill="var(--muted)">繰り返す失敗を拾う</text>
+  <rect x="1402" y="474" width="286" height="92" rx="9.2" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(1409,510) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--accent2)"><path d="M8 6l-6 6 6 6 1.4-1.4L4.8 12l4.6-4.6z"/><path d="M16 6l6 6-6 6-1.4-1.4 4.6-4.6-4.6-4.6z"/><path d="M13.4 4h2.1l-4.9 16H8.5z"/></g><text x="1436" y="510.0" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">改善 PR</text><text x="1436" y="523.6" text-anchor="start" font-size="9.2" fill="var(--muted)">Skill・検査・ルールを強くする</text><text x="1436" y="537.2" text-anchor="start" font-size="9.2" fill="var(--muted)">（ルールを閉じ込める）</text>
+  <rect x="1402" y="592" width="286" height="92" rx="9.2" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(1409,628) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--warn)"><path d="M12 2.2a4.6 4.6 0 1 1 0 9.2a4.6 4.6 0 1 1 0-9.2z"/><path d="M2.8 22.4c0-5.3 4.1-8.9 9.2-8.9s9.2 3.6 9.2 8.9z"/></g><text x="1436" y="628.0" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">工場長が承認</text><text x="1436" y="641.6" text-anchor="start" font-size="9.2" fill="var(--muted)">検査を弱める変更は</text><text x="1436" y="655.2" text-anchor="start" font-size="9.2" fill="var(--muted)">必ずライトに回す</text>
+  <rect x="20" y="718" width="1680" height="70" rx="2.1" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.6"/>
+  <rect x="30" y="724" width="150" height="58" rx="5.8" fill="var(--bg3)" stroke="var(--warn)" stroke-width="1.6"/><g transform="translate(95,731) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--warn)"><path d="M12 2.2a4.6 4.6 0 1 1 0 9.2a4.6 4.6 0 1 1 0-9.2z"/><path d="M2.8 22.4c0-5.3 4.1-8.9 9.2-8.9s9.2 3.6 9.2 8.9z"/></g><text x="105" y="759.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">人（工場長）</text><text x="105" y="773.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">書く人から決める人へ</text>
+  <rect x="196" y="730" width="484" height="46" rx="4.6" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" filter="url(#shA24)"/><text x="438" y="749.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">前で決める</text><text x="438" y="763.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">意図・判定基準・区分の確定・未決の決定（D-NN）</text>
+  <rect x="696" y="730" width="484" height="46" rx="4.6" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" filter="url(#shA24)"/><text x="938" y="749.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">打検して引き受ける</text><text x="938" y="763.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">ライトのゲートと、マージ後の動作確認</text>
+  <rect x="1196" y="730" width="484" height="46" rx="4.6" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" filter="url(#shA24)"/><text x="1438" y="749.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">ファクトリーを直す</text><text x="1438" y="763.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">改善 PR の承認。検査と権限は人だけが緩められる</text>
+  <rect x="20" y="798" width="1680" height="104" rx="3.12" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6"/>
+  <rect x="30" y="804" width="150" height="92" rx="9.2" fill="var(--bg3)" stroke="var(--muted)" stroke-width="1.6"/><g transform="translate(95,811) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--ok)"><path d="M3 20.5h18V22H3z"/><path d="M4.5 12h3.5v7H4.5z"/><path d="M10.2 7h3.6v12h-3.6z"/><path d="M16 3h3.5v16H16z"/></g><text x="105" y="859.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">工場の段</text><text x="105" y="873.6" text-anchor="middle" font-size="9.7" fill="var(--muted)">0〜7（Sae 氏の分け方）</text><text x="105" y="887.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">信頼が先・並列は後</text>
+  <rect x="196" y="808" width="179.75" height="36" rx="3.6" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><text x="285.875" y="829.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">0 意図と判定基準</text>
+  <rect x="383.75" y="808" width="179.75" height="36" rx="3.6" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><text x="473.625" y="829.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">1 人が見張る</text>
+  <rect x="571.5" y="808" width="179.75" height="36" rx="3.6" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><text x="661.375" y="829.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">2 AI が自分で確かめる</text>
+  <rect x="759.25" y="808" width="179.75" height="36" rx="3.6" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><text x="849.125" y="829.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">3 ミスを強い層で潰す</text>
+  <rect x="947" y="808" width="179.75" height="36" rx="3.6" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><text x="1036.88" y="829.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">4 レビュー観点を狭める</text>
+  <rect x="1134.75" y="808" width="179.75" height="36" rx="3.6" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><text x="1224.62" y="829.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">5 条件付き自動マージ</text>
+  <rect x="1322.5" y="808" width="179.75" height="36" rx="3.6" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><text x="1412.38" y="829.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">6 並列で回す</text>
+  <rect x="1510.25" y="808" width="179.75" height="36" rx="3.6" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><text x="1600.12" y="829.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">7 トリガーで回る</text>
+  <rect x="196" y="852" width="555.25" height="22" rx="2.2" fill="var(--bg)" stroke="var(--accent2)" stroke-width="1.3"/><text x="473.625" y="866.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">G1（要件定義中〜1 月）</text>
+  <rect x="759.25" y="852" width="367.5" height="22" rx="2.2" fill="var(--bg)" stroke="var(--info)" stroke-width="1.3"/><text x="943" y="866.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">G2（要件定義後半〜概要設計）</text>
+  <rect x="1134.75" y="852" width="555.25" height="22" rx="2.2" fill="var(--bg)" stroke="var(--ok)" stroke-width="1.3"/><text x="1412.38" y="866.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">G3（概要設計以降・本番後）</text>
+  <text x="196" y="890.2" text-anchor="start" font-size="9" fill="var(--muted)">段と G の対応は筆者の当てはめ（案）。cc-sier では図・ダイジェストの自動マージ（5 段）と cron 起動（7 段）を使っている。ERP 文書はいま 1 段（オーナーがマージ）</text>
+  <text x="20" y="928.6" text-anchor="start" font-size="10" fill="var(--muted)">紫 = AI（ループ・ハーネス・知識）　緑 = GitHub と流れ　橙 = 人の判断　青 = 実行の土台　点線 = 外側のループ・未決・G3 以降　｜　部品の名前は Matt Pocock の用語集（Qiita・Zenn の紹介から）、ループ・ハーネス・ファクトリーの 3 層とライト / ダークは Addy Osmani、段 0〜7 は Sae 氏の記事（AR-06 §10）</text>
+  <path d="M508,102 L508,138" fill="none" stroke="var(--warn)" stroke-width="2" marker-end="url(#arA243)"/>
+  <path d="M626,162 L660,162" fill="none" stroke="var(--ok)" stroke-width="2" marker-end="url(#arA242)"/>
+  <path d="M780,186 L780,210" fill="none" stroke="var(--ok)" stroke-width="2" marker-end="url(#arA242)"/>
+  <path d="M1090,162 L1124,162" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arA241)"/>
+  <path d="M338,324 L382,324" fill="none" stroke="var(--accent2)" stroke-width="2.2" marker-end="url(#arA240)"/>
+  <path d="M432,464 L432,554" fill="none" stroke="var(--accent2)" stroke-width="2" marker-end="url(#arA240)"/>
+  <path d="M482,579 L498,579" fill="none" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#arA242)"/>
+  <path d="M638,579 L654,579" fill="none" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#arA242)"/>
+  <path d="M794,566 L810,566" fill="none" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#arA243)"/>
+  <path d="M794,594 L802,594 L802,615 L810,615" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arA241)"/>
+  <path d="M990,566 L1006,566" fill="none" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#arA243)"/>
+  <path d="M990,615 L998,615 L998,594 L1006,594" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arA241)"/>
+  <path d="M1090,579 L1106,579" fill="none" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#arA242)"/>
+  <path d="M1236,579 L1252,579" fill="none" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#arA242)"/>
+  <path d="M1358,298 L1402,298" fill="none" stroke="var(--accent2)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arA240)"/>
+  <path d="M1364,579 L1380,579 L1380,308 L1402,308" fill="none" stroke="var(--accent2)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arA240)"/>
+  <path d="M1545,330 L1545,356" fill="none" stroke="var(--accent2)" stroke-width="1.8" marker-end="url(#arA240)"/>
+  <path d="M1545,448 L1545,474" fill="none" stroke="var(--accent2)" stroke-width="1.8" marker-end="url(#arA240)"/>
+  <path d="M1545,566 L1545,592" fill="none" stroke="var(--accent2)" stroke-width="1.8" marker-end="url(#arA240)"/>
+  <path d="M1545,684 L1545,705 L185,705 L185,684" fill="none" stroke="var(--accent2)" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arA240)"/>
+</svg>
+
+<!-- /diagram:a-24 -->
+
+図の原本は draw.io です（[a-24-software-factory.drawio](drawio/a-24-software-factory.drawio)）。
+
+### 10.1 ソフトウェアファクトリーとは
+
+14 本の記事・文書を curl で取得しました（2026-12-16。字数は作業記録にあります）。Qiita・Zenn の 3 本は筆者が全文を読みました。**ベンダー・論者の 11 本は、調査の Subagent が全文を読んで引用つきの要点を返し、筆者はその要点を読みました**（§12 の 30）。
+
+| 出典 | 言っていること（要点） | 本書で使うところ |
+|---|---|---|
+| Matt Pocock「[Software factory](https://www.aihero.dev/ai-coding-dictionary/software-factory)」（AI Coding Dictionary） | セッションを始めるのが**人ではなくトリガー**。人を外すのは「始める」ところだけで、他は外さなくてよい。「cron 1 本で 1 種類のセッションを回し、レビューできる PR を 1 本出す」だけでも工場。人をどこに置くかが主な設計の問い | トリガーの考え方。小さく始める。部品の呼び名（タスク・ランナー・チケットトラッカー・Git ホスト・オーケストレーター）は、Qiita・Zenn（qqpann）の記事が紹介する Matt Pocock の用語集（skills）から取った（原典は読んでいない） |
+| Addy Osmani「[Software Factories, Light and Dark](https://addyosmani.com/blog/software-factories/)」（2026-07-20） | ループ → ハーネス → ファクトリーの 3 層。工場は「作業の列が入り、レビューゲートで出ていく、ハーネスを付けたループの集まり」。高くつくのは**レビューゲート**だけ。人のいないダークは**理解負債**をためる（テストは通り続ける）。任せるのは安く確実に確かめられる分まで（**バックプレッシャー**）。認証・課金・公開 API の契約は人が見る側に残す | ライト／ダーク（§10.5）、外側のループ、理解負債 |
+| OpenAI「[Harness engineering](https://openai.com/index/harness-engineering/)」（2026-02-11） | 約 5 か月、手書きのコード 0 行で社内製品を作った（PR 約 1,500 本、当初 3 人。各社の自己申告）。「人が舵を取り、エージェントが実行する」。失敗したら「何の能力が欠けているか、それをエージェントが読めて守れる形にするには」を問う。AGENTS.md は約 100 行の**目次**にし、docs/ を正本にする。アーキの決まりは lint と構造テストで守らせ、レビューの指摘は docs や lint に**昇格**させる | 知識を目次 + 正本で渡す（§7.1 案 A と同じ向き）。ルールを強い層に閉じ込める |
+| Anthropic「[Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)」（2025-11-26） | 新しいセッションは前の記憶を持たない。進捗ファイル・git の履歴・機能一覧（JSON。合否の欄だけ書き換えさせる）で引き継ぐ。1 回に 1 機能。明示しないと E2E で確かめずに「完了」にする | 状態をコンテキストの外に置く。1 タスクを小さく |
+| Anthropic「[Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps)」（2026-03-24） | 自分の作業を甘く評価するので、**作る役と評価する役を分ける**。評価役は Playwright で実際に操作し、基準ごとに合格線を持つ。「ハーネスの部品はどれも、モデルにできないことへの仮説」で、モデルが進めば剥がす | 検証タスク・別の AI のレビュー。部品を定期的に見直す |
+| Anthropic「[Scaling Managed Agents](https://www.anthropic.com/engineering/managed-agents)」（2026-04-08） | セッションの記録（追記だけのログ）・ハーネス・サンドボックスを切り離す。認証情報はサンドボックスから届かない所に置く | ランナーに鍵を持たせない（§10.7） |
+| Cursor「[The third era](https://cursor.com/blog/third-era)」（2026-02-26）・「[Cloud Agents](https://cursor.com/blog/cloud-agents)」・「[What we've learned building cloud agents](https://cursor.com/blog/cloud-agent-lessons)」（2026-06-02） | 「ソフトウェアを作る工場を作る手伝い」へ移る。社内の PR の 35%（後の記事では 40% 超）をクラウドのエージェントが作る（自己申告）。品質を一番左右するのは**完全な開発環境**。長く回し続けるワークフローをやめ、1 タスクで終わる短いものに分けた | Docker で同じ土台を作る。1 実行 = 1 タスク |
+| GitHub Docs「[About GitHub Copilot agents](https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents)」・「[Copilot on GitHub](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github)」 | 自律の 3 段階（一緒に作業 / 任せて待つ / イベントや定期で起動）。どの段階でも「目標と制約を決め、権限を与え、レビューするのは利用者」。1 タスク = 1 ブランチ = 1 PR。agent skills・custom instructions・Memory で知識を持ち越す | 1 タスク = 1 PR。知識を持ち越す仕組み |
+| Qiita（KDDI アジャイル開発センター）「[AI駆動開発の次の段階: ソフトウェアファクトリー](https://qiita.com/Syoitu/items/9364a0a175893bb15219)」 | Issue のラベル → Actions の workflow（設計・実装・CI・プレビュー）→ claude-code-action を使い捨ての Ubuntu で実行（Bedrock 東京）。GitHub OIDC で AWS（長期の鍵を置かない）。状態は GitHub だけ（DB を持たない）。人のゲートは 2 か所。工場長の仕事は「タスクを足す・Skill（手順書）を直す・部品を足す」 | **GrowthNow に一番近い構成**。技術の組み合わせ（§10.7） |
+| Zenn（qqpann）「[ソフトウェアファクトリーとは何か — AI時代の開発ループを設計する](https://zenn.dev/qqpann/articles/software-factory-explained)」 | 要件から完了判定までを再現できる開発の過程。入力・計画・生成・検証・フィードバック・束ね・届け・**メタ改善**の 8 要素。内側のループ（成果物）と外側のループ（工場の改善。承認の境界が要る）。工場の出来を測る指標 | 外側のループ（§10.3）、指標（§10.8） |
+| Zenn（sae_eng）「[ソフトウェアファクトリーの作り方について、いま考えていること](https://zenn.dev/sae_eng/articles/1ac3696d2a77e4)」 | エンジニアは「書く」から「決める・確かめる・引き受ける」へ。0〜7 の段（意図と判定基準 → 人が全部見る → AI が自分で確かめる → 強い層に閉じ込める → 観点を狭める → 条件付き自動マージ → 並列 → トリガー）。**信頼が先、並列は後**。どれだけ自動になっても**打検**（レビューゲートとマージ後の動作確認）は残る | 段階（§10.6）、人の役目 |
+
+**共通して言われていること**（ベンダーの記事を読んだ調査の整理）:
+
+1. 詰まるのは生成ではなく**確かめるところ**（人の注意）です（OpenAI・Osmani・Cursor・Anthropic）
+2. 合否は**機械の検査**で決めさせます。lint・構造テスト・実際に操作する E2E・合格線です（OpenAI・Anthropic・Osmani）
+3. **状態はコンテキストの外**に残します。進捗ファイル・git・追記だけのログです（Anthropic・Cursor・OpenAI）
+4. ハーネスは「モデルにできないこと」の仮説なので、**モデルが進めば剥がします**（Anthropic・Cursor）
+5. **小さく短いループから始めます**（Pocock・Osmani・Anthropic・Cursor）
+
+**食い違うところ**: OpenAI は人のレビューを必須にせず、エージェント同士でレビューさせています（マージを止める関門は最小）。Osmani は判断の要る所は人が見る側に残すべきとし、GitHub はレビューを利用者の責任と書いています。**GrowthNow は ERP（会計・監査）なので、Osmani・GitHub の側に立つ案です**（§10.5。範囲は N33 で未決）。
+
+**本書での呼び方**: ソフトウェアファクトリー（工場）＝ **人やトリガーが出したチケットを、ハーネスの中の AI のループが判定基準まで回し、検査とゲートを通った差分だけを取り込む仕組み。工場そのものも、実行の記録から直す。**
+
+### 10.2 GrowthNow の工場の部品
+
+§4 の生成の流れ（`model-gen`・`arch-gen`）は、**工場の中のタスクの 1 つ**になります。工場はそれを入口・ゲート・外側のループで囲み、タスクの種類を増やします。
+
+| 部品 | 中身 | GrowthNow で使うもの（案） | 段階 |
+|---|---|---|---|
+| チケットソース（入口） | 仕事が生まれる所 | 顧客の改修依頼（[インプリ 07](../implementation/07-change-intake.md)）、PM の Issue（K7）、人が始める（グリル）、監視のアラート、定期、PR が出たこと | G1〜G3 |
+| チケットトラッカー | 仕事の置き場 | GitHub Issues・Projects。**ラベルでタスクの種類を選ぶ** | G1 |
+| Git ホスト | 正本と差分 | GitHub（[インプリ 03](../implementation/03-github.md)） | G1 |
+| オーケストレーター | 起動・状態・ログ | GitHub Actions。長く・たくさん回す段では置き場を見直す（N32 の候補） | G1〜G2 |
+| ランナー | 1 回ごとの実行環境 | 使い捨ての Ubuntu（Actions の実行環境）。手元は Docker で同じ土台 | G1 |
+| エージェント・モデル | ループを回す AI | Claude Code（claude-code-action・Agent SDK）。モデルは Claude（D-11 は製品の中の AI エージェントの決定。開発の工場にも当てはめるのは筆者の案）。経路（Bedrock 東京か API か）は未決 | G1 |
+| ハーネス | ループを囲む決まりと仕掛け | ルール（X-03）・Skill（X-02）・検査 V1〜V8・ツールと権限（X-07）・共通の型（[インプリ 05](../implementation/05-product-standards.md)）・隔離（X-06） | G1〜G2 |
+| ゲート | マージまでのブレーキ | 自動チェック → 別の AI のレビュー（L2）→ CODEOWNERS とルールセット → マージ → 打検（§10.5） | G1〜G3 |
+| 記憶・状態 | ランナーの外に残すもの | Issue・PR・Git・Actions のログ・task-log。**ランナーは記憶を持たない** | G1 |
+| 知識ベース | ループが読むもの | knowledge/ の K1〜K10（§3.1、§10.3） | G1〜G2 |
+| 外側のループ | 工場そのものを直す | 振り返りタスク → Skill・検査・ルールの改善 PR → 人が承認（§10.3） | G2 |
+
+### 10.3 過去の案件と開発手法をメタデータにして、Skill で回す
+
+**工場の差は、ループが読む知識と、工場を直す仕組みで付きます。** モデルとツールは他社も同じものを買えます。GrowthNow が持てるのは、ERP の知識（K1〜K8）・過去の受託と SES の知識（K9）・**開発の仕方の知識（K10。新しく足す案）**です。
+
+| メタデータにするもの | 中身 | 置き場所（案） | どう回すか |
+|---|---|---|---|
+| 製品の知識（K1〜K8） | 業務・データの型・台帳・判定・アーキ・決定 | `knowledge/` | §3〜§4 のとおり |
+| 過去の案件の知識（K9） | 業務の流れ・用語・判定の決まり・つまずいた点 | `knowledge/past/`（顧客を特定しない形。N31） | Skill が案件の業種・業務で引き、要るものだけ読む |
+| 過去の案件の型（K9 に含める案） | 業種・規模・対象業務・使った Skill・やり直しの回数・つまずき | `knowledge/past/cases/*.yaml`（案） | 見積もり（L-04）と計画で、似た案件を項目で引く（似た文の検索はしない。§7.1） |
+| **開発の仕方の知識（K10・案）** | 工程の Skill・観点表・品質ゲート・繰り返す失敗の型 | Skill は Plugin（X-05）、観点表とゲートは `knowledge/method/`（案） | タスクが起動時に読む。振り返りで直す |
+| 実行の記録 | どのタスクが・何を読み・何回やり直し・いくら掛かり・人が何を直したか | task-log・PR・Actions のログ（G1）。集計は Case Bank 型（X-09） | 振り返りタスクの入力 |
+
+**外側のループ**（工場を直す流れ）:
+
+1. タスクが終わるたびに、記録が残る（ランナーではなく GitHub に）
+2. 振り返りタスクが、決まった間隔（PR n 件ごと・週次などの案）で記録を読み、**繰り返す失敗**を拾う
+3. 改善を **PR で**出す。Skill を直す・検査を足す・ルールを lint に昇格させる（OpenAI の「ルールをコードに昇格させる」、Sae 氏の「強い層に閉じ込める」）
+4. **工場長（人）が承認する。検査や権限を弱める変更は必ず人が見ます**（qqpann の「外側のループには承認の境界が要る」）
+5. 承認された差分が知識と Skill に戻り、次の実行で読まれる
+
+**cc-sier に前例があります**（実測 2026-12-16）。本リポジトリには Skill 16 本（ランタイム 19 本）・Subagent 19 種・Actions の workflow 8 本（うち claude-code-action を使うもの 5 本）・task-log 397 件（2026-12-16 時点の Git 管理分）があり、Case Bank（domain-tech-collection）は 397 件・失敗の型 4 件を持っています。図は 3 層、ダイジェストは 2 層のレビューの後に自動マージし、日次の処理は cron で起動しています。**一方で、評価が作業の途中で走ると低い点が固定される不具合を経験しています**（task-log の記録規則）。記録をそのまま工場の評価に使えるかは、確かめていません。
+
+### 10.4 タスクの一覧（GrowthNow 用・案）
+
+| # | タスク | 入口 | 出すもの | ゲート | 段階 | 関係 |
+|---|---|---|---|---|---|---|
+| 1 | グリル・要件 | 人が始める | 要件の Issue と判定基準 | ライト | G1 | L-02・L-03 |
+| 2 | データモデル（`model-gen`） | Issue のラベル | 台帳の差分・ER・DDL 案 | **ライトに固定** | G2 | L-05、§4 |
+| 3 | アプリ構成（`arch-gen`） | データモデルの承認 | arch.md・ADR | ライト | G2 | L-05、§4 |
+| 4 | 実装 | Issue のラベル | API・画面・テスト | ライト（はじめは全部） | G3 | L-08・L-09 |
+| 5 | 検証 | PR が出た | 動かした証拠（ログ・画面） | — | G2〜 | L-10・X-08 |
+| 6 | レビュー | PR が出た | 観点表での講評 | — | G1 | L-07・L-11 |
+| 7 | ラチェット・定期点検 | 定期（cron） | 小さな改善の PR（lint 1 件など） | ダーク候補 | G3 | X-03 |
+| 8 | 障害の調査 | 監視のアラート | 原因の報告の Issue | ライト | G3 以降 | L-15 |
+| 9 | 顧客改修 | 顧客の依頼 | 変更の PR | ライト | G3 以降 | L-18（[インプリ 07](../implementation/07-change-intake.md)） |
+| 10 | 移行 | 請負・受託の案件 | 変換と突き合わせ | ライト | G3 以降 | — |
+| 11 | 振り返り（Retro） | PR n 件ごと・週次 | Skill・検査の改善 PR | **ライトに固定** | G2 | X-09 |
+| 12 | 文書・図 | 変更に合わせて | HTML・図 | ダーク候補 | G1 | L-16・L-17 |
+
+**実装（4）は設計していません**（§2 の点線と同じ）。タスクの切り方は、記事の例（レビュー・調査・実装・ラチェット・修正・夜間のアーキ点検・振り返り）を GrowthNow に当てはめた案です。
+
+### 10.5 ブレーキ — ライトとダークの線引き
+
+ライト＝人がレビューゲートで見てからマージ。ダーク＝条件を満たせば人を通さずに自動マージ。**どちらもマージ後に動作を確かめます（打検）。**
+
+| | ライトに固定する（案） | ダークの候補（G3 以降・案） |
+|---|---|---|
+| 変更 | 会計・税・電子帳簿保存法・権限・テナント分離・データモデル（台帳）・公開 API の契約・**検査とルールを弱める変更** | 文言・テストの追加・文書と図・lint の 1 件修正 |
+| 理由 | 誤りが監査や顧客のデータに及ぶ。Osmani も認証・課金・公開 API の契約は人が見る側に残すとしている | 検査が安い・回数が多い・ごまかしにくい（Osmani の 3 条件） |
+
+- **任せる量は、確かめられる量までにします**（バックプレッシャー）。レビュー待ちの PR がたまったら、入口（トリガー）を絞ります
+- **理解負債をためない**: 人が 2,000 行の差分より 200 行の計画を読む（Osmani）、ライトの範囲を決めて読む、打検を省かない
+- **いまの ERP 文書は 1 段目です**（すべてオーナーがマージ）。cc-sier の図・ダイジェストは 5 段目（条件付き自動マージ）まで来ています
+
+### 10.6 段階（0〜7）と G1〜G3
+
+段 0〜7 は Sae 氏の記事の分け方です。**G との対応は筆者の当てはめです。**
+
+| 段 | 中身 | GrowthNow でやること（案） | G |
+|---|---|---|---|
+| 0 | 意図と判定基準を先に決める | Issue テンプレート（K7）に判定基準の欄 | G1 |
+| 1 | 人が全部読む | いまの ERP 文書 | G1 |
+| 2 | AI が自分で確かめる | 証拠を出す検証の Skill（X-08） | G1 |
+| 3 | ミスを強い層に閉じ込める | 設計 > 型 > lint・CI > テスト > 文書の順に。V1〜V8 | G2（V1〜V3 は G1 から） |
+| 4 | レビューの観点を狭める | 観点表 + 別の AI のレビュー（L2） | G2 |
+| 5 | 条件付きの自動マージ | ダーク候補だけ（§10.5） | G3 |
+| 6 | 並列で回す | 複数のランナー・worktree | G3 |
+| 7 | トリガーで回る | Issue のラベル・cron・監視 | G3 |
+
+**信頼が先で、並列は後です。** 段 5〜7 を先に入れると、レビュー待ちと理解負債が人のところにたまります。
+
+### 10.7 使う技術（案）
+
+| 部品 | G1〜G2（いまある物で） | G3 以降の候補 | 未決・未確認 |
+|---|---|---|---|
+| チケット | GitHub Issues・Projects・Issue テンプレート | 顧客改修の画面から起票（インプリ 07） | — |
+| オーケストレーター | GitHub Actions（ラベル・PR・cron で起動） | AWS 上のワークフロー、ベンダーのクラウド実行 | N32 の候補 |
+| ランナー | GitHub が用意する Ubuntu（使い捨て） | AWS 上の自前ランナー（ECS など）。Docker のイメージを共通に | 実行時間の上限・費用は確かめていない |
+| エージェント | Claude Code（claude-code-action、Agent SDK でヘッドレス） | Managed Agents（Anthropic のホスト型） | 東京で使えるか・データの置き場所は未確認 |
+| モデル | Claude（D-11 を開発側にも当てはめる案） | 同じ | 経路（Bedrock 東京か API か）は未決 |
+| AWS への認証 | GitHub OIDC（長期の鍵を置かない。A-13 と同じ） | 同じ | — |
+| 秘密情報 | ランナーに本番の鍵を渡さない（X-06） | 鍵を外に置き、代理で呼ぶ（Managed Agents の考え方） | — |
+| 検査 | V1〜V8・型・lint・単体テスト・Playwright の E2E | 本番に近いデータでの突き合わせ（移行） | — |
+| レビュー | L2（新しい AI に採点させる）・CODEOWNERS・ルールセット | 観点ごとの複数の AI | — |
+| 記録・観測 | task-log・PR・Actions のログ | CloudWatch（03） | 集計の仕方は決めていない |
+| 開発環境 | Docker（Ubuntu の土台） | 同じイメージをランナーにも | — |
+
+### 10.8 工場の出来を測る
+
+| 指標 | 中身 | いまの記録 |
+|---|---|---|
+| 1 回目の合格率 | 最初の実行で検査とレビューを通った割合 | task-log の l0・l1・l2 のやり直し回数から出せる |
+| 最終の合格率・やり直しの回数 | 何回で通ったか | 同上 |
+| 所要時間・費用 | 実行の時間とトークン | 記録していない（X-10） |
+| 人の介入 | 人が直した・差し戻した回数 | PR のレビューから数えられる（集計していない） |
+| 誤合格・漏れた欠陥 | マージ後に見つかった不具合 | 記録していない |
+| レビュー待ち | 人の承認を待つ PR の数と時間 | 数えられる（集計していない） |
+
+### 10.9 採らない案
+
+| 案 | 判断（案） |
+|---|---|
+| 人を通さない工場（全部ダーク） | 採らない。会計・監査に関わる誤りを、人が誰も読まずに出すことになる |
+| 1 つの大きなエージェントに全部任せる | 採らない。タスクを小さく分け、流れ（グラフ）を工場側が持つ（Osmani）。1 実行を 1 タスクで終わる短いものにする（Cursor） |
+| 過去の案件を似た文で検索する | 採らない。項目で引く（§7.1 と同じ） |
+
+---
+
+## 11. 用語
 
 | 用語 | 意味 |
 |---|---|
@@ -519,12 +803,24 @@
 | 提案 | Claude Code が作り、PR で出す差分。承認されるまでは正本ではない |
 | 還流 | 承認された差分が知識に戻り、次の案件の入力になること |
 | 再現テスト | 仕分け結果を伏せて知識から作り直させ、手で書いたものと比べる確かめ方 |
+| ソフトウェアファクトリー（工場） | 人やトリガーが出したチケットを、ハーネスの中の AI のループが判定基準まで回し、検査とゲートを通った差分だけを取り込む仕組み（§10.1） |
+| ループ | AI が「調べる → 変える → 確かめる」を判定基準まで繰り返すこと。1 回の実行は人を待たずに終わる |
+| ハーネス | ループを囲む決まりと仕掛け（ルール・Skill・検査・ツールと権限・隔離） |
+| トリガー | 人の代わりに実行を始めるきっかけ（Issue のラベル・cron・アラート・PR） |
+| ランナー | 1 回の実行に使う使い捨ての環境。記憶を持たない |
+| ライト／ダーク | ライトは人がレビューしてからマージ、ダークは条件を満たせば人を通さず自動でマージ（Addy Osmani の呼び方） |
+| バックプレッシャー | 任せる量を、安く確実に確かめられる量までに抑えること |
+| 理解負債 | コードの量と、人が理解している量の差。テストが通っていてもたまる |
+| 打検 | レビューゲートとマージ後の動作確認。缶を叩いて中の異常を聞き分ける検査から（Sae 氏の記事） |
+| グリル | 作り始める前に AI に質問させ、議論してから意図と判定基準を決める進め方（Matt Pocock の grill-me） |
+| ラチェット | 定期的に小さな改善（lint 1 件など）を入れ、品質を後戻りさせない仕組み |
+| 外側のループ | 実行の記録から工場そのもの（Skill・検査・ルール）を直す流れ |
 | CODEOWNERS | GitHub で、パスごとにレビューする人を決めるファイル |
 | ルールセット | GitHub で、main への変更の条件（PR 必須・検査必須など）を決める設定 |
 
 ---
 
-## 11. このドキュメントで確認していないこと
+## 12. このドキュメントで確認していないこと
 
 1. **本書の仕組みは、どれも作っていません。** Skill・検査・Actions・リポジトリの構成はすべて案です
 2. **Claude Code に知識を渡して、04 と同じ水準の仕分けができるかは確かめていません。** それを確かめるのが再現テスト（[インプリメント設計 02](../implementation/02-knowledge-generation.md) §8）です
@@ -545,6 +841,18 @@
 17. ③ の DDL 案（`proposals/{案件}/`）を ⑥ の `db/migrations/` へ移す手順と、`db/` を知識と同じリポジトリに置くか（N11）は決めていません。製品のプログラム（API・画面・テスト）を生成する流れも設計していません
 18. A-10 のアイコンは [Simple Icons](https://simpleicons.org/)（v16.41.0、CC0-1.0）の GitHub・GitHub Actions・Claude・AWS のパスを使いました。ロゴの商標は各社に帰属します。人とオブジェクトの種類のアイコンは自作です
 19. **K9（過去の受託・SES の業務知識）はオーナーの指示（2026-12-16）を書き留めただけ**で、どんな知識がどれだけあるか、契約上使ってよいかは確かめていない（N31）。図 A-10 にも描いていない
+20. **§10（ソフトウェアファクトリー）は記事の読み取りと筆者の当てはめで、どれも作っていない・試していない。** 部品の対応（§10.2）、タスクの切り方（§10.4）、段と G の対応（§10.6）はすべて案
+21. 各社の数値（OpenAI の PR 約 1,500 本、Cursor の 35%・40% 超など）は各社の自己申告で、裏を取っていない
+22. Osmani の記事が引く Dex Horthy の講演、AI Hero の「Dark factory」の項目、GitHub Copilot Memory の詳細は読んでいない。Matt Pocock の用語集（skills）の原典は読んでいない（Qiita・Zenn の紹介から取った）。AI Coding Dictionary の「Software factory」項目は 2026-12-16 時点の版
+23. GitHub が用意するランナーの実行時間の上限と費用（GitHub Docs にある「最大 59 分」は Copilot のエージェントを Actions 上で動かす場合の値で、claude-code-action の上限ではない）、claude-code-action を Bedrock 東京で動かす設定は、本リポジトリでは確かめていない（Qiita の記事にある構成）
+24. Managed Agents が東京で使えるか、データがどこに置かれるかは確かめていない（N32）
+25. ライトに固定する範囲・ダークの候補（§10.5）は案で、どの変更なら安全かを実測していない（N33）
+26. cc-sier の数値（Skill 16 本・Case Bank 397 件など）は 2026-12-16 の実測。**Case Bank の評価が作業途中で低く固定される不具合があり**、工場の評価にそのまま使えるかは確かめていない
+27. 指標（§10.8）のうち、費用・誤合格・漏れた欠陥は記録していない。人の介入とレビュー待ちは数えられるが集計していない
+28. 「過去の案件の型」（§10.3）をどの項目で持つか、何件あれば見積もりに使えるかは決めていない
+29. A-24 のタスクは代表の 7 つで、§10.4 の 12 件のうちレビュー・ラチェット・障害の調査・振り返り・文書と図は描いていない（入口と外側のループで表した）。A-24 は A-10 と同じく draw.io の原本を自前のスクリプトで SVG にしたもので、draw.io で開いたときの見た目との一致は確かめていない。ロゴは Simple Icons（Ubuntu・Docker・Claude・GitHub・GitHub Actions・AWS）を使った
+30. **ベンダー・論者の 11 本は、調査の Subagent が curl で全文を読み、引用つきの要点を返したものを筆者が読んだ**。L2 のレビューが原文の抽出テキストと抜き取りで照合したが、筆者は全文を読んでいない
+31. D-11（Claude Code と Claude に寄せる）は製品の中の AI エージェントについての決定で、**開発の工場のモデルにも Claude を使うことは決めていない**（筆者の当てはめ）
 
 ---
 
@@ -557,3 +865,4 @@
 - [02 システム構成](02-system.md) — アプリとスキーマ
 - [システムインプリメント設計](../system-implementation-design.md) — AI 駆動開発の標準化（L-05・L-07・X-03・X-11）
 - [未決事項台帳](../open-questions.md)
+- 図 A-24 の原本: [a-24-software-factory.drawio](drawio/a-24-software-factory.drawio)

@@ -3890,6 +3890,16 @@ A10_LABEL = ("AI 駆動開発のブループリント。縦に観点（人・AI�
              "6 は knowledge/ とタグ・db/migrations/ の版番号つき SQL・db/reference/・台帳と ER の HTML・task-log と Memory。"
              "人・Claude Code・GitHub・GitHub Actions・AWS とオブジェクトの種類をアイコンで示す。")
 
+A24_DRAWIO = ERP / "architecture/drawio/a-24-software-factory.drawio"
+A24_LABEL = ("GrowthNow のソフトウェアファクトリー（将来像・素案）。上から入口（顧客の改修依頼・案件の Issue・人が始めるグリル・監視・定期・PR が出た）、"
+             "受付と起動（チケットトラッカーは GitHub Issues と Projects、オーケストレーターは GitHub Actions、将来の候補として AWS 上やベンダーのクラウド実行は点線で N32 候補）。"
+             "中段の左は知識ベース（製品の知識 K1〜K8、過去案件の知識 K9、開発手法の知識 K10 案）で、Skill が案件から辿って要るものだけ読む。"
+             "中央はハーネス（ルール・Skill・検査・ツールと権限・共通の型・隔離）に囲まれた代表のタスク 7 つ（グリル・要件、データモデル、アプリ構成、実装、検証、移行、顧客改修。全 12 件は本文 §10.4）と、"
+             "ランナー（使い捨ての Ubuntu、Claude Code、モデルは Claude（D-11 を開発にも当てはめる案）で経路は未決、手元は Docker）。状態はチケット・Git・オーケストレーターにだけ残す。"
+             "その下がゲート（PR、自動チェック、AI レビュー、ライトは CODEOWNERS が承認、ダークは G3 以降の低リスクだけ点線、main、反映、打検）。"
+             "右は外側のループ（実行記録、振り返りタスク、改善 PR、工場長が承認）で、承認済みの差分だけが知識ベースに戻る。"
+             "下段は人（工場長）の 3 つの役目と、工場の段 0〜7 と G1〜G3 の対応（筆者の当てはめ）。")
+
 
 # ── A-11 知識のメタモデル（ER 風） ──
 KN_KIND = {
@@ -4116,7 +4126,8 @@ if __name__ == "__main__":
                                         ("a-07", data_future()), ("a-08", catalog_asset()),
                                         ("a-09", future_stages())],
         "architecture/06-ai-driven-future": [("a-10", drawio_svg(A10_DRAWIO, "A10", A10_LABEL)), ("a-11", knowledge_model()),
-                                             ("a-12", ai_flow())],
+                                             ("a-12", ai_flow()),
+                                             ("a-24", drawio_svg(A24_DRAWIO, "A24", A24_LABEL))],
         "system-implementation-design": [
             ("o-01", positioning("system-implementation-design")),
             ("a-10", drawio_svg(A10_DRAWIO, "A10", A10_LABEL)),
