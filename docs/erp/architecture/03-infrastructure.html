@@ -280,7 +280,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p><strong>未決のまま構成を描いています。</strong> 決まるのを待つと何も描けないので、推奨案を仮置きしました。 <strong>下の 7 つが変わると、図は描き直しになります。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>仮置き</th><th>置いた内容</th><th>台帳</th><th>変わるとどうなるか</th></tr></thead><tbody>
-<tr><td>クラウド</td><td>AWS 一本（Vercel を使わない）</td><td>Q-20</td><td>入口と画面の配信が変わる</td></tr>
+<tr><td>クラウド</td><td>AWS 一本（Vercel を使わない）。※ オーナーのイメージ（2026-12-16）は「Vercel は PoC 段階で使う」で、本書の推奨と一部ずれる（<a href="08-growthnow-overview.html">08</a> §3）</td><td>Q-20</td><td>入口と画面の配信が変わる</td></tr>
 <tr><td>テナント分離</td><td>1 つの DB を共有し、行レベルセキュリティで分ける</td><td>Q-03 / Q-36</td><td>DB の数・バックアップ単位が変わる</td></tr>
 <tr><td>イベント配信</td><td>Outbox + EventBridge + SQS</td><td>Q-33 / Q-34</td><td>統合層の作りが変わる</td></tr>
 <tr><td>分析基盤</td><td>S3（Iceberg）+ Redshift Serverless</td><td>Q-32</td><td>右下の破線枠が丸ごと変わる</td></tr>
@@ -696,7 +696,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p>どのトランザクションまで共通側に上げるかは Q-40 で決まります</p>
 <ul>
 <li><strong>在庫を <code>hub</code> に置くと、在庫の引当は受注登録と別のトランザクションになります。</strong> どのサービスが引当を行うかは Q-40 と合わせて決めます</li>
-<li><strong>スキーマの呼び名は文書間で揃っていません。</strong> 全体図は <code>mdm</code> / <code>ods</code> / <code>integration</code>、<a href="02-system.html">システム構成</a>は <code>hub</code>。本書は後者に合わせました</li>
+<li><strong>スキーマの呼び名は <code>hub</code> に揃えました。</strong> 全体図 A-01 は以前 <code>mdm</code> / <code>ods</code> と呼んでいましたが、2026-12-16 の描き直しで <code>hub</code> / <code>integration</code> にしました（<a href="02-system.html">システム構成</a>と同じ）</li>
 </ul>
 <p><strong>全テーブルに <code>tenant_id</code> を持たせ、行レベルセキュリティで絞ります。</strong> 既存アプリのテーブルに <code>tenant_id</code> があるかは未確認です（Q-35）。</p>
 <hr>
@@ -1058,7 +1058,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li>S3 Object Lock で電子帳簿保存法の保存要件を満たせるかは未確認（Q-04）</li>
 <li>イベント配信を PostgreSQL だけで済ませる案と比べていない（§5.1 / §9）</li>
 <li>取引先 EDI の接続手順、ALB への直接アクセスを塞ぐ方法は未確認</li>
-<li>スキーマの呼び名（<code>hub</code> と <code>mdm</code> / <code>ods</code>）を文書間で揃えていない</li>
+<li>スキーマの呼び名は 2026-12-16 に A-01 を <code>hub</code> に揃えた。実装標準（<a href="../implementation/05-product-standards.html">インプリメント 05</a>）の例も合わせたが、図 A-19 の注記も直した。ほかの文書に古い呼び名が残っていないかは、<code>docs/erp</code> の MD と draw.io を <code>mdm</code> / <code>ods</code> で全文検索して確かめただけ（2026-12-16）</li>
 <li>証憑の上げ下ろしをアプリ経由にした場合のファイルサイズの上限を見ていない</li>
 <li><strong>§8 の経路は 1 つも動かしていない。</strong> ECS の 1 回実行タスクから隔離サブネットの Aurora に届くかも、Actions がタスクの終了を待てるかも試していない</li>
 <li>RDS Data API が Aurora のどの構成で使えるか、DDL を流せるかを確認していない（公式ページを curl したが本文が取れなかった）</li>
@@ -1082,7 +1082,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="../implementation/04-cloud.html">インプリメント設計 04 クラウド</a></li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 15:29</p>
+  <p class="updated">生成: 2026-12-16 17:01</p>
 </div>
 
 <div id="figBar">

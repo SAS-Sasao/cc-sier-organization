@@ -15,7 +15,7 @@
 ---
 
 > **本書は「マスタはデータハブ方式」という前提で書いています。** オーナー発言が根拠ですが、
-> 台帳では **Q-02 が未決**（12/19）のままです。経緯は[全体像](00-overview.md) §1。
+> 台帳では **Q-02 が未決**（12/19）のままです。経緯は[全体像](00-overview.md) §1.2。
 
 ## 1. この構成の核 — 「正本をどこに置くか」
 
@@ -161,7 +161,7 @@ Vercel を選ぶと DWH は必ず外部になり、**データの所在が 2 箇
 
 ## 4. レイヤー定義（7 層 + 入口バー + 横断 3 帯）
 
-`system-architect` の提案です。[全体図](00-overview.md)は 3 ゾーンで描いていますが、**設計上の層としては 7 層**になります。
+`system-architect` の提案です。[全体図](00-overview.md) §1.2 は業務アプリ・2 つの HUB・分析の 3 区画で描いていますが、**設計上の層としては 7 層**になります。
 
 | 層 | 置くもの | 技術の当て先 |
 |---|---|---|
@@ -251,7 +251,7 @@ Vercel を選ぶと DWH は必ず外部になり、**データの所在が 2 箇
   <rect x="1314" y="592" width="128" height="46" rx="4.6" fill="var(--bg)" stroke="var(--info)" stroke-width="1.3"/><text x="1378" y="612.1" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text)">課金計測</text><text x="1378" y="624.4" text-anchor="middle" font-size="8.2" fill="var(--muted)">入口で数える</text>
   <rect x="1314" y="676" width="128" height="46" rx="4.6" fill="var(--bg)" stroke="var(--info)" stroke-width="1.3"/><text x="1378" y="696.1" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text)">監視・リリース</text><text x="1378" y="708.4" text-anchor="middle" font-size="8.2" fill="var(--muted)">CloudWatch・Actions</text>
   <text x="20" y="764.6" text-anchor="start" font-size="10" fill="var(--muted)">青 = 同期 API（点線は拡張から）　両向き = 自分のスキーマを読み書き　橙 = イベントと仕訳（02 規則 1）　緑の点線 = 分析へのコピー　点線の箱 = 未確認・未決　｜　入口バーの後ろに共通サービスの層を置くか（サービス HUB）は AR-07 の 2 案（N21）</text>
-  <text x="20" y="788.6" text-anchor="start" font-size="10" fill="var(--muted)">スキーマ名は 03 §4.1（全体図 A-01 の mdm / ods とは揃っていない）。L1〜L6 はすべて L7 の上で動く。Vercel は使わない推奨（03）</text>
+  <text x="20" y="788.6" text-anchor="start" font-size="10" fill="var(--muted)">スキーマ名は 03 §4.1（全体図 A-01 も 2026-12-16 に hub に揃えた）。L1〜L6 はすべて L7 の上で動く。Vercel は PoC 段階で使う（オーナー 12/16）。03 は AWS 一本化を推奨</text>
   <path d="M285,100 L285,212" fill="none" stroke="var(--info)" stroke-width="1.6" marker-end="url(#arA190)"/>
   <path d="M515,100 L515,212" fill="none" stroke="var(--info)" stroke-width="1.6" marker-end="url(#arA190)"/>
   <path d="M745,100 L745,212" fill="none" stroke="var(--info)" stroke-width="1.6" marker-end="url(#arA190)"/>

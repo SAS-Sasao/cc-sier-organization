@@ -276,13 +276,13 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <hr>
 <h2 id="h0">0. この文書の立ち位置</h2>
-<p><a href="00-overview.html">00 全体像</a>の A-01 は、<strong>どのデータがどこで正本になるか</strong>を 3 つのゾーンで描いた図です。 本書の A-20 は、<strong>ブループリントと同じ並び</strong>で、事業（市場・数字）・製品・作る仕組み・インフラ・請負を 1 枚に載せます。 ブループリントを見慣れた人が「どこに何が足されたか」を追えるようにするためです。</p>
+<p><a href="00-overview.html">00 全体像</a>の A-01 は、本書の A-20 の「GrowthNow 本体」の段を拡大し、<strong>どのデータがどこで正本になるか</strong>をアプリケーションの範囲で描いた図です（2026-12-16 描き直し）。 本書の A-20 は、<strong>ブループリントと同じ並び</strong>で、事業（市場・数字）・製品・作る仕組み・インフラ・請負を 1 枚に載せます。 ブループリントを見慣れた人が「どこに何が足されたか」を追えるようにするためです。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>図</th><th>何を見る図か</th><th>文書</th></tr></thead><tbody>
-<tr><td>A-01</td><td>正本の所在と連携（3 ゾーン）</td><td><a href="00-overview.html">00</a> §1</td></tr>
+<tr><td>A-01</td><td>A-20 の本体の段を拡大した、正本の所在と連携（入口・業務アプリ・2 つの HUB・分析）</td><td><a href="00-overview.html">00</a> §1.2</td></tr>
 <tr><td>A-19</td><td>層の関係（7 層 + 入口バー + 横断 3 帯）</td><td><a href="02-system.html">02</a> §4</td></tr>
 <tr><td>A-16・A-17</td><td>サービス HUB の 2 案</td><td><a href="07-common-transactions.html">07</a> §5</td></tr>
-<tr><td><strong>A-20</strong></td><td><strong>ブループリントの配置での全体像（本書）</strong></td><td>本書 §1</td></tr>
+<tr><td><strong>A-20</strong></td><td><strong>ブループリントの配置での全体像（本書）</strong></td><td>本書 §1（原本）。<a href="00-overview.html">00</a> §1.1・<a href="../pj-operation-guide.html">PJ 運営ガイド</a> §1.1・<a href="../pre-project-plan.html">事前整理の計画</a> §2.2 にも同じ図を載せる</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h1">1. 全体イメージ詳細（図 A-20）</h2>
@@ -541,7 +541,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p>文書によって呼び名が違うものがあります。本図は <a href="03-infrastructure.html">03</a> §4.1 に合わせました。 群の切り方も図によって違います。会計・経費・明細をどの群に入れるかは Q-39 で未決のため、<a href="02-system.html">02</a> の A-19 は 02 の区分（会計・経費を 1 つ）、本図 A-20 はブループリント原本の配置（会計を独立、経費を勤怠・明細と並べる）に従いました。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>対象</th><th>呼び名の揺れ</th><th>本図</th></tr></thead><tbody>
-<tr><td>ハブのスキーマ</td><td><code>mdm</code> / <code>ods</code>（A-01）と <code>hub</code>（02・03・04）</td><td><code>hub</code></td></tr>
+<tr><td>ハブのスキーマ</td><td>以前は <code>mdm</code> / <code>ods</code>（A-01）と <code>hub</code>（02・03・04）。A-01 は 2026-12-16 に <code>hub</code> に揃えた</td><td><code>hub</code></td></tr>
 <tr><td>ハブそのもの</td><td>データハブ / ハブサービス（MDM）/ MDM サービス</td><td>ハブサービス（MDM）</td></tr>
 <tr><td>生産のスキーマ</td><td><code>prod</code> と <code>production</code></td><td><code>production</code></td></tr>
 <tr><td>共通トランザクションの数</td><td>4 件（04）と 6 件 + 候補 3 件（07）</td><td>04 の 4 件</td></tr>
@@ -561,9 +561,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li>公開 API・Webhook の箱は「サードパーティ化」から筆者が補ったもので、どの文書でも設計していない</li>
 <li>費用（ブループリントの比較・目標）は転記で、<strong>検算は <a href="01-business.html">01</a> に譲り本書ではしていない</strong></li>
 <li><strong>N30: 製品の中の AI エージェントも Claude Code に寄せるのか</strong>（D-01 は (a) 開発手法を先に決めただけで、(b) 製品機能は決めていない。<a href="03-infrastructure.html">03</a> §4・§5 は Bedrock）。決める人: 企画 + アーキ、期限: 12/26（筆者の仮置き）。<strong>台帳には未起票</strong>。過去のアーキテクチャ・業務知識を AWS 側に持つときの原本の置き場所も未決（05 の N7 はデータ定義の原本の問いで、知識全体に広げるかは別に決める）</li>
-<li>Vercel を「PoC 段階で使う」としたのはオーナーのイメージ（2026-12-16）で、<strong><a href="03-infrastructure.html">03</a> の「PoC を含めて AWS 一本化」の推奨（§0・§5・§7）と一部ずれる</strong>。03 と台帳 Q-20 には反映していない。PoC から本番へ移すときの扱いも決まっていない</li>
+<li>Vercel を「PoC 段階で使う」としたのはオーナーのイメージ（2026-12-16）で、<strong><a href="03-infrastructure.html">03</a> の「PoC を含めて AWS 一本化」の推奨（§0・§5・§7）と一部ずれる</strong>。03 §0 には注記を足したが推奨は変えていない。台帳 Q-20 には反映していない。PoC から本番へ移すときの扱いも決まっていない</li>
 <li>請負・受託から本体・AX 化への線は<strong>イメージだけで、移す対象・時期・方法は設計していない</strong>。受託で作ったものがアドオン環境（Q-01）に載るのか、顧客を GrowthNow のテナントに移すのかも未確認</li>
 <li>図 A-20 の製品のアイコン（AWS・GitHub・Claude・Python・PostgreSQL・Vercel・TypeScript・OpenJDK）は <a href="https://simpleicons.org/">Simple Icons</a>（v16.41.0、CC0-1.0）のパスを使った。<strong>Java のロゴは Simple Icons に無い</strong>（2026-12-16 に java.svg の取得が失敗することで確認。収録されていない理由は確かめていない）ので、Java の箱には OpenJDK のアイコンを使った。生産管理の実装が OpenJDK 系かどうかは確かめていない（Q-29）。ロゴの商標は各社に帰属する</li>
+<li><strong>A-20 は統合・ハブとデータを 1 段ずつで描いており、<a href="00-overview.html">00</a> §1.2 の A-01（2026-12-16 描き直し）の 2 つの HUB（サービス HUB / データ HUB）の分け方をまだ反映していない</strong>。反映は事前整理の計画 2-2 で行う</li>
 </ol>
 <hr>
 <h2 id="h6">関連</h2>
@@ -573,7 +574,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="07-common-transactions.html">07 共通トランザクション</a> — サービス HUB の 2 案（A-16・A-17）</li>
 <li><a href="../pre-project-plan.html">事前整理の計画</a> — 柱 2「全体図の更新」</li>
 </ul>
-  <p class="updated">生成: 2026-12-16 16:40</p>
+  <p class="updated">生成: 2026-12-16 17:01</p>
 </div>
 
 <div id="figBar">

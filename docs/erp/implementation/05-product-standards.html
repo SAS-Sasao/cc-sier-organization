@@ -400,7 +400,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p>共通マスタをハブに置く方式を採るなら、<strong>次を製品の標準として固定</strong>する必要があります。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>決めること</th><th>例</th></tr></thead><tbody>
-<tr><td>スキーマの分け方</td><td><code>mdm</code>（共通マスタ）/ <code>integration</code>（連携履歴）/ <code>ods</code>（横断照会）</td></tr>
+<tr><td>スキーマの分け方</td><td><code>hub</code>（ゴールデンマスタ・伝票の連結・在庫の移動と残高）/ <code>integration</code>（送信待ちイベント・ジョブ・取込の履歴）と、各アプリのスキーマ（<a href="../architecture/03-infrastructure.html">03</a> §4.1）</td></tr>
 <tr><td>全社 ID の形</td><td>取引先 <code>BP-00042</code> のような、モジュール非依存の識別子</td></tr>
 <tr><td>コード対応表</td><td>販売の <code>C-015</code> と会計の <code>V-098</code> を同じ全社 ID に結ぶ表</td></tr>
 <tr><td>請求先・納入先・支払先</td><td><strong>同一法人でも別に識別する</strong>（1 つにまとめると請求と配送が破綻する）</td></tr>
@@ -424,7 +424,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <ol>
 <li>8 つの単位で足りるかは確かめていない。概要設計で割り直しが要る可能性がある</li>
 <li>「概要設計までに決める」は見込みで、各単位を決めるのに何日かかるかは見積もっていない</li>
-<li>共通マスタ DB の中身は <a href="../architecture/04-data.html">04</a> で仕分けたが、スキーマの分け方（<code>mdm</code> / <code>integration</code> / <code>ods</code>）は例であって決定ではない</li>
+<li>共通マスタ DB の中身は <a href="../architecture/04-data.html">04</a> で仕分けたが、スキーマの分け方（<code>hub</code> / <code>integration</code> / 各アプリ）は例であって決定ではない（2026-12-16 に呼び名を <code>hub</code> に揃えた）</li>
 </ol>
 <hr>
 <h2 id="h3">関連</h2>
@@ -433,7 +433,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="../architecture/04-data.html">アーキテクチャ 04 データ</a> — 共通マスタの仕分け</li>
 <li><a href="01-claude-code.html">01 AI 駆動開発の環境</a> — 直せる側の標準</li>
 </ul>
-  <p class="updated">生成: 2026-12-16 15:29</p>
+  <p class="updated">生成: 2026-12-16 17:01</p>
 </div>
 
 <div id="figBar">
