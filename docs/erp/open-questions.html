@@ -322,7 +322,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,304 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AR アーキテクチャ</text>
-  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜08 製品の構造</text>
+  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜06 製品の構造</text>
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AI インプリメント設計</text>
@@ -343,7 +343,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="color-mix(in srgb,var(--warn) 12%,var(--bg3))" stroke="var(--warn)" stroke-width="3" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--warn)" stroke-width="2" opacity="1"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-04 未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 40・確認中 1 / 決定 10</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 39・確認中 1 / 決定 15</text>
   <rect x="634.0" y="423" width="60" height="21" rx="10.5" fill="var(--warn)"/>
   <text x="664.0" y="438" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">現在地</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
@@ -412,7 +412,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>Q-36</td><td><strong>「顧客 A だけ昨日の状態に戻す」に応えるか</strong>。応えるなら分離方式が変わる</td><td>プール方式では<strong>インフラのバックアップ機能だけでは応えられない</strong>。契約・SLA に関わる</td><td>企画 + アーキ</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-37</td><td>既存アプリの組み込みは <strong>A 作り直し / B2 包む / C そのまま連携</strong> のどれか</td><td>Q-30 の具体形。B2 推奨だが<strong>所有権をハブへ移す合意</strong>が要る</td><td>企画 + アーキ</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-38</td><td>言語を <strong>Python 統一</strong>にするか、Java 併存を認めるか</td><td>採用・育成と担当の分断に関わる。<strong>社内スキル分布が未確認</strong>。生産管理は <strong>Java と仮置き</strong>（12/16 オーナー。可能性が高いが未確認）なので、統一には生産管理の作り直しが要る</td><td>笹尾</td><td>12/26</td><td><span class="badge b-ng">🔴</span></td></tr>
-<tr><td>Q-39</td><td><strong>会計 / 経費 / 明細発行は ERP 群か HCM 群か、それとも対象外か</strong></td><td>対象範囲が確定しない。仕訳の正本がどこかも決まらない。<strong>手がかり（12/16）</strong>: ブループリント原本では「勤怠・経費・明細発行」から「現状クラウドサービス 6 億・830 社」へ矢印があり、会計は ERP と HCM の間の独立した箱（<a href="architecture/08-growthnow-overview.html">AR-08</a> §2。意味は未確認）</td><td>笹尾</td><td>12/12</td><td><span class="badge b-ng">🔴</span></td></tr>
+<tr><td>Q-39</td><td><strong>会計 / 経費 / 明細発行は ERP 群か HCM 群か、それとも対象外か</strong></td><td>対象範囲が確定しない。仕訳の正本がどこかも決まらない。<strong>手がかり（12/16）</strong>: ブループリント原本では「勤怠・経費・明細発行」から「現状クラウドサービス 6 億・830 社」へ矢印があり、会計は ERP と HCM の間の独立した箱（<a href="architecture/00-overview.html">AR-00</a> §1.3。意味は未確認）</td><td>笹尾</td><td>12/12</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-40</td><td><strong>MDM にどこまで上げるか</strong>（マスタ ＋ どのトランザクション）</td><td><strong>この製品の設計そのもの</strong>。上げすぎると各アプリが動けず、足りないと統合が成立しない</td><td>企画 + アーキ</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-41</td><td><strong>@8,000 円の課金単位は何か</strong>（全従業員 / 業務を行う利用者 / モジュール別）</td><td><strong>120 億の計算と、価格が見合うかの判断の両方が変わる</strong>。1 社平均 217 Lic は全従業員を数えているように見えるが、D365 BC の @20,000 円は利用者単価で、比較の前提が揃っていない（<a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §3.3）</td><td>企画</td><td>12/26</td><td><span class="badge b-ng">🔴</span></td></tr>
 </tbody></table></div>
@@ -424,7 +424,6 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>Q-08</td><td>AI に<strong>許さない操作</strong>をどう定義するか</td><td>統制系の変更が無審査で通っている（実測 16.7%）</td><td>笹尾</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-09</td><td>Subagent の命名・粒度をどう統一するか（<code>-engineer</code> / <code>-developer</code>）</td><td><strong>2 リポジトリで共通エージェント 0 件</strong>。横展開できない</td><td>笹尾</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-19</td><td>標準の置き場所はどこか（既存リポジトリ / 新規 / Plugin 配布）</td><td>作ったものがどこに溜まるか決まらない</td><td>笹尾</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
-<tr><td>Q-20</td><td>AWS と Vercel の<strong>使い分け基準</strong>は。GrowthNow はどちらか</td><td><strong>Vercel を扱う標準が現状 0 件</strong>。インフラ設計が始まらない</td><td>アーキ</td><td>1/9</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-21</td><td>受入判定の仕組みをどう作るか（受入条件 → 合否 → 証拠）</td><td>「緑なのに使えない」が止まらない。<strong>現状 0 件</strong></td><td>笹尾</td><td>1/9</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-22</td><td>Memory に何を置き、何を置かないか。鮮度はどう管理するか</td><td>古い観測が事実として扱われる</td><td>笹尾</td><td>1/16</td><td><span class="badge b-ng">🔴</span></td></tr>
 </tbody></table></div>
@@ -459,14 +458,19 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>D-07</td><td>GrowthNow の対象モジュールに販売管理・生産管理・店舗管理を含むか</td><td><strong>含む。</strong> さらに<strong>販売管理と生産管理は既存アプリが存在</strong>し、そのブラッシュアップも笹尾さんの担当範囲</td><td>2026-12-08</td><td>笹尾</td></tr>
 <tr><td>D-10</td><td>1/31 の期限は何の期限か</td><td><strong>「2 月の PJ 開始時に要件定義を始められる状態にする」期限</strong>。PJ の具体的なスケジュールは 2 月に決まる。1 月までは企画（費用・ターゲット・ブランディング・マーケティング）・アーキテクチャのブループリント・インプリメント設計の素案を整理する（<a href="pre-project-plan.html">事前整理の計画</a>）</td><td>2026-12-16</td><td>笹尾</td></tr>
 <tr><td>D-06</td><td>未決事項を残したまま 1 月に出してよいか</td><td><strong>はみ出しは許容</strong>。ただし<strong>何を確認すべきかは別途整理し、HTML で公開する</strong>（＝本台帳）</td><td>2026-12-07</td><td>笹尾</td></tr>
+<tr><td>D-11</td><td>製品の中の AI エージェントも Claude Code に寄せるか（アーキ 00 §1.4 の AX 化の箱。旧 N30）</td><td><strong>Claude Code と Claude（チャット形式のものをカスタマイズして使う）に寄せる</strong>（オーナーの言葉は「claude code とclaude（チャット形式のをカスタマイズ）で寄せて」）。Claude を呼ぶ経路（Amazon Bedrock か Anthropic の API か）と、「チャット形式のカスタマイズ」の具体的な形は未決</td><td>2026-12-16</td><td>笹尾</td></tr>
+<tr><td>D-12</td><td>AWS と Vercel の使い分け基準は。GrowthNow はどちらか（旧 Q-20）</td><td><strong>本番（GrowthNow 本体）は AWS。Vercel は PoC 段階で使う。</strong> アーキ 03 の「PoC を含めて AWS 一本化」の推奨のうち、PoC の部分はこの決定で置き換わる。PoC から本番へ移すときの扱いと、Vercel を扱う標準（現状 0 件）は未決</td><td>2026-12-16</td><td>笹尾</td></tr>
+<tr><td>D-13</td><td>「両方」で持つデータ（在庫・引当・与信の残りなど）がデータ HUB とサービス HUB で食い違ったとき、どちらを正とするか（旧 N28。アーキ 05 §1.5）</td><td><strong>データ HUB を完全な正本とする</strong>（オーナーの言葉は「データHUBが完全な正本」）。正とするのは同期が済んだ時点の値と読む（筆者の読み）。まだ同期していないサービス HUB の値（直近の引当など）の扱いと、突き合わせの手順は未決</td><td>2026-12-16</td><td>笹尾</td></tr>
+<tr><td>D-14</td><td>個別の取引（受注・仕訳など）で、発生元のアプリの正本とデータ HUB のどちらが正か（旧 N29。アーキ 05 §1.5）</td><td><strong>個別アプリを正本とし、データ HUB へ同期する</strong>（オーナーの言葉は「個別アプリが最初の入り口のため個別アプリを正本としてデータHUBに同期して」）。訂正・取消はアプリで行い、同期で反映すると読む（筆者の読み）。<a href="architecture/02-system.html">02</a> §1 の「業務トランザクションの正本は各モジュール」と同じ向き。<strong>「正本」は取引を登録・訂正する場所、データ HUB の「唯一の正式データ」は全社で参照・集計するときの唯一の場所、と分けて使う</strong>（オーナー確認 2026-12-16）</td><td>2026-12-16</td><td>笹尾</td></tr>
+<tr><td>D-15</td><td>データ HUB に何を残すか。計算のロジックはどこに置くか</td><td><strong>データ HUB には、個別アプリの業務ロジックの結果だけを残す。データを算出するための個別の計算ロジックは、個別アプリ側で管理する</strong>（オーナーの言葉は「データHUBには個別アプリの業務ロジックの結果のみを正本として残す。※データ算出のための個別計算ロジックなどは個別アプリ側で管理する」）。どこまでを「結果」とするか（明細の全項目か、ID・数量・金額だけか）と、計算途中のデータ（所要量計算の中間など）を残さないことの確認は未決</td><td>2026-12-16</td><td>笹尾</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h3">3. 集計</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>状態</th><th>件数</th></tr></thead><tbody>
-<tr><td><span class="badge b-ng">🔴 未決</span></td><td><strong>40</strong></td></tr>
+<tr><td><span class="badge b-ng">🔴 未決</span></td><td><strong>39</strong></td></tr>
 <tr><td><span class="badge b-warn">🟡 確認中</span></td><td>1</td></tr>
-<tr><td><span class="badge b-ok">✅ 決定</span></td><td>10</td></tr>
+<tr><td><span class="badge b-ok">✅ 決定</span></td><td>15</td></tr>
 </tbody></table></div>
 <h3>期限別</h3>
 <div class="table-wrap"><table>
@@ -474,7 +478,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>12/12</strong></td><td><strong>7</strong></td><td>Q-15, Q-16, Q-24, Q-25, Q-27, Q-31, <strong>Q-39</strong></td></tr>
 <tr><td>12/19</td><td>19</td><td>Q-01〜Q-05, Q-07〜Q-10, Q-12, Q-19, Q-26, Q-28, Q-30, Q-33, Q-35, Q-36, Q-37, <strong>Q-40</strong></td></tr>
 <tr><td>12/26</td><td>7</td><td>Q-06, Q-11, Q-13, Q-14, Q-23, <strong>Q-38</strong>, <strong>Q-41</strong></td></tr>
-<tr><td>1/9</td><td>6</td><td>Q-17, Q-18, Q-20, Q-21, <strong>Q-32, Q-34</strong></td></tr>
+<tr><td>1/9</td><td>5</td><td>Q-17, Q-18, Q-21, <strong>Q-32, Q-34</strong></td></tr>
 <tr><td>1/16</td><td>1</td><td>Q-22</td></tr>
 </tbody></table></div>
 <blockquote><strong>12/12 の 7 件は、どれも「聞けば分かる」類です。</strong> とくに <strong>Q-25（体制）が埋まらないと、他の 23 件の「決める人」が埋まりません</strong>。ここが最初の詰まりどころになります。</blockquote>
@@ -482,12 +486,12 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <hr>
 <h2 id="h4">4. この台帳で確認していないこと</h2>
 <ol>
-<li><strong>40 件で網羅できているかは分からない</strong>。要件定義を進めると増えるはず</li>
+<li><strong>未決 39 件で網羅できているかは分からない</strong>。要件定義を進めると増えるはず</li>
 <li>期限は<strong>こちらで割り振った案</strong>で、関係者と合意していない</li>
 <li>「決める人」の多くが<strong>笹尾さん</strong>になっている。実際の決裁者は Q-25 が埋まるまで不明</li>
 <li><strong>本台帳と他の文書で前提が食い違っている箇所がある</strong>（2026-12-09 に <code>system-architect</code> が指摘）。</li>
 </ol>
-<p><a href="architecture/00-overview.html">アーキテクチャ 全体像 §1</a> は「マスタはデータハブ方式」「販売管理は Python / PostgreSQL」を <strong>確定として</strong>描いているが、本台帳では <strong>Q-02 と Q-29 が未決</strong>のまま。 オーナー発言を根拠にしているが、<strong>どちらかに揃える必要がある</strong></p>
+<p><a href="architecture/00-overview.html">アーキテクチャ 全体像 §1.2</a> は「マスタはデータハブ方式」「販売管理は Python / PostgreSQL」を <strong>確定として</strong>描いているが、本台帳では <strong>Q-02 と Q-29 が未決</strong>のまま。 オーナー発言を根拠にしているが、<strong>どちらかに揃える必要がある</strong></p>
 <ol>
 <li><strong>Q-29 / Q-30 / Q-31 は 2026-12-08 に追加したもの</strong>で、既存アプリの存在が判明したことによる。同様に<strong>まだ出ていない前提</strong>が他にもある可能性がある</li>
 <li>各問いの<strong>難易度・調査工数を見積もっていない</strong></li>
@@ -501,7 +505,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 16:10</p>
+  <p class="updated">生成: 2026-12-16 17:48</p>
 </div>
 
 <div id="figBar">

@@ -310,11 +310,11 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p>06 のブループリント（A-10）では「ソリューション」の下段、点線の箱です。<strong>G1・G2 は GitHub と Claude Code だけで動き、AWS は使いません。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>段階（A-10）</th><th>AWS のサービス</th><th>何をするか</th><th>前提・確認していること</th></tr></thead><tbody>
-<tr><td>② 知識を読む</td><td>AWS Glue Data Catalog</td><td>Skill から検索 API を呼び、業務文脈つきのカタログを引く</td><td>業務文脈の機能が東京で使えるかは<strong>未確認</strong>（<a href="../architecture/05-data-future.html">05</a> §6.1）</td></tr>
-<tr><td>⑥ 反映</td><td>Amazon Aurora</td><td>承認された DDL を適用する（Actions から ECS の 1 回実行タスク経由。<a href="../architecture/03-infrastructure.html">アーキ 03</a> §8）</td><td>クラウドの選定（Q-20）が前提</td></tr>
-<tr><td>⑥ 反映</td><td>AWS Glue Data Catalog</td><td>承認された台帳をカタログへ同期する（Actions <code>sync</code>）</td><td>Aurora のテーブルの中身の取り込みはプレビュー（アーキ 05 §6.1）</td></tr>
+<tr><td>② 知識を読む</td><td>AWS Glue Data Catalog</td><td>Skill から検索 API を呼び、業務文脈つきのカタログを引く</td><td>業務文脈の機能が東京で使えるかは<strong>未確認</strong>（<a href="../architecture/05-data-future.html">05</a> §9.1）</td></tr>
+<tr><td>⑥ 反映</td><td>Amazon Aurora</td><td>承認された DDL を適用する（Actions から ECS の 1 回実行タスク経由。<a href="../architecture/03-infrastructure.html">アーキ 03</a> §8）</td><td>クラウドは本番 AWS（D-12、2026-12-16 決定）。検証環境の用意が前提</td></tr>
+<tr><td>⑥ 反映</td><td>AWS Glue Data Catalog</td><td>承認された台帳をカタログへ同期する（Actions <code>sync</code>）</td><td>Aurora のテーブルの中身の取り込みはプレビュー（アーキ 05 §9.1）</td></tr>
 </tbody></table></div>
-<p><strong>MCP でつなぐ AWS Context は東京に提供されていません</strong>（アーキ 05 §6.1）。使うかどうかはアーキ 05 の N9（メタデータを東京の外で扱ってよいか）次第です。</p>
+<p><strong>MCP でつなぐ AWS Context は東京に提供されていません</strong>（アーキ 05 §9.1）。使うかどうかはアーキ 05 の N9（メタデータを東京の外で扱ってよいか）次第です。</p>
 <hr>
 <h2 id="h3">このドキュメントで確認していないこと</h2>
 <ol>
@@ -328,10 +328,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <ul>
 <li><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></li>
 <li><a href="../architecture/03-infrastructure.html">アーキテクチャ 03 インフラ構成</a></li>
-<li><a href="../architecture/05-data-future.html">05 データ管理の将来像</a> — Glue Data Catalog の調査</li>
+<li><a href="../architecture/05-data-future.html">05 データの置き場所と管理</a> — Glue Data Catalog の調査</li>
 <li><a href="../architecture/06-ai-driven-future.html">06 AI 駆動開発の将来像</a> — G3</li>
 </ul>
-  <p class="updated">生成: 2026-12-16 15:29</p>
+  <p class="updated">生成: 2026-12-16 17:31</p>
 </div>
 
 <div id="figBar">

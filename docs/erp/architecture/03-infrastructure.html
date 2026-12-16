@@ -261,7 +261,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">アーキテクチャ</a></div>
   <h1>03 — インフラ構成（システム全体構成・仮案）</h1>
   <div class="metabar"><span class="tag">作成日: 2026-12-10</span><span class="tag">ドキュメント種別: アーキテクチャ（v0.2 仮案）</span><span class="tag">文書 ID: AR-03</span><span class="tag">領域: ERP 製品</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: D-2・E-2・E-7・G-3</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. この文書の前提 — 仮置きしたもの</a></li><li><a href="#h1">1. システム全体構成</a></li><li><a href="#h2">2. データの流れ（13 本）</a></li><li><a href="#h3">3. 外部とのつなぎ方と、ファイルのやり取り</a></li><li><a href="#h4">4. 使う技術 — OS / ミドルウェア / ソフトウェア</a></li><li><a href="#h5">5. AWS のサービス一覧</a></li><li><a href="#h6">6. ネットワークとアカウント</a></li><li><a href="#h7">7. クラウド配置の方針 — AWS 一本化を推奨</a></li><li><a href="#h8">8. Aurora・Glue への導入と反映（素案）</a></li><li><a href="#h9">9. 採らなかった構成</a></li><li><a href="#h10">10. このドキュメントで確認していないこと</a></li><li><a href="#h11">関連</a></li></ol></nav>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. この文書の前提 — 仮置きしたもの</a></li><li><a href="#h1">1. システム全体構成</a></li><li><a href="#h2">2. データの流れ（13 本）</a></li><li><a href="#h3">3. 外部とのつなぎ方と、ファイルのやり取り</a></li><li><a href="#h4">4. 使う技術 — OS / ミドルウェア / ソフトウェア</a></li><li><a href="#h5">5. AWS のサービス一覧</a></li><li><a href="#h6">6. ネットワークとアカウント</a></li><li><a href="#h7">7. クラウド配置の方針 — AWS 一本化を推奨</a></li><li><a href="#h8">8. Aurora・Glue への導入と反映（素案）</a></li><li><a href="#h9">9. 採らなかった構成</a></li><li><a href="#h10">10. 用語</a></li><li><a href="#h11">11. このドキュメントで確認していないこと</a></li><li><a href="#h12">関連</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-10</td></tr>
@@ -280,7 +280,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p><strong>未決のまま構成を描いています。</strong> 決まるのを待つと何も描けないので、推奨案を仮置きしました。 <strong>下の 7 つが変わると、図は描き直しになります。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>仮置き</th><th>置いた内容</th><th>台帳</th><th>変わるとどうなるか</th></tr></thead><tbody>
-<tr><td>クラウド</td><td>AWS 一本（Vercel を使わない）</td><td>Q-20</td><td>入口と画面の配信が変わる</td></tr>
+<tr><td>クラウド</td><td><strong>本番は AWS、PoC 段階は Vercel も使う</strong>（台帳 D-12、2026-12-16 にオーナーが Q-20 を決定）。本書はもともと PoC を含めて AWS 一本を推奨しており、§5 の段階 1（PoC）は AWS の構成のまま。Vercel で PoC をするときの構成は書いていない（<a href="00-overview.html">00</a> §1.4）</td><td>D-12（決定済み）</td><td>PoC から本番へ移すときの扱い</td></tr>
 <tr><td>テナント分離</td><td>1 つの DB を共有し、行レベルセキュリティで分ける</td><td>Q-03 / Q-36</td><td>DB の数・バックアップ単位が変わる</td></tr>
 <tr><td>イベント配信</td><td>Outbox + EventBridge + SQS</td><td>Q-33 / Q-34</td><td>統合層の作りが変わる</td></tr>
 <tr><td>分析基盤</td><td>S3（Iceberg）+ Redshift Serverless</td><td>Q-32</td><td>右下の破線枠が丸ごと変わる</td></tr>
@@ -627,7 +627,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <hr>
 <h2 id="h3">3. 外部とのつなぎ方と、ファイルのやり取り</h2>
 <p><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画</a>の外部 IF（B1〜B11）を、上の構成のどこで受けるかに割り当てました。</p>
-<p><strong>ファイル形式の列は想定です。</strong> 各制度・各機関の仕様書を確認していません（§10-3）。<strong>「いつから」の列も案で、合意していません。</strong></p>
+<p><strong>ファイル形式の列は想定です。</strong> 各制度・各機関の仕様書を確認していません（§11-3）。<strong>「いつから」の列も案で、合意していません。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>相手</th><th>向き</th><th>つなぎ方</th><th>ファイル形式（想定）</th><th>受け口</th><th>いつから</th></tr></thead><tbody>
 <tr><td>B1</td><td>銀行（振込）</td><td>出</td><td>振込ファイルを出力し、<strong>利用者が自分でネットバンキングへ上げる</strong></td><td>全銀フォーマット（固定長テキスト）</td><td>S3 出力バケット</td><td>段階 2</td></tr>
@@ -673,7 +673,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>HCM / 会計 / 店舗管理</td><td>ECS on Fargate</td><td>同上</td><td><strong>Python か Java（既存の言語が未確認）</strong></td><td>既存または新規</td></tr>
 <tr><td>ハブサービス / 仕訳ゲートウェイ / 各ワーカー</td><td>ECS on Fargate</td><td>同上</td><td>Python 3 系</td><td>新規</td></tr>
 <tr><td>拡張の実行</td><td>AWS Lambda</td><td>持たない</td><td>Lambda の実行環境（Python）</td><td>顧客が定義した処理。<strong>時間制限とテナント別の上限をかける</strong></td></tr>
-<tr><td>AI エージェント</td><td>Amazon Bedrock を呼ぶ</td><td>持たない</td><td><span class="badge b-mute">—</span></td><td>エージェントの定義。<strong>使うモデルは未決</strong></td></tr>
+<tr><td>AI エージェント</td><td>Amazon Bedrock を呼ぶ（仮置き。経路は D-11 で未決）</td><td>持たない</td><td><span class="badge b-mute">—</span></td><td>エージェントの定義。<strong>Claude Code と Claude に寄せる</strong>（台帳 D-11、2026-12-16）。Bedrock 経由か Anthropic の API か、製品の中で Claude Code をどう動かすかは未決で、本書の構成には反映していない</td></tr>
 <tr><td>データベース</td><td>Aurora PostgreSQL</td><td>持たない</td><td>PostgreSQL 互換（<strong>版は未決</strong>）</td><td>スキーマ 7 つ、行レベルセキュリティの定義</td></tr>
 <tr><td>イベント</td><td>EventBridge / SQS</td><td>持たない</td><td><span class="badge b-mute">—</span></td><td>イベントの定義（JSON）</td></tr>
 <tr><td>分析</td><td>S3 / Glue / Redshift Serverless</td><td>持たない</td><td>Apache Iceberg / SQL</td><td>変換の定義（<strong>道具は未決</strong>）</td></tr>
@@ -696,9 +696,9 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p>どのトランザクションまで共通側に上げるかは Q-40 で決まります</p>
 <ul>
 <li><strong>在庫を <code>hub</code> に置くと、在庫の引当は受注登録と別のトランザクションになります。</strong> どのサービスが引当を行うかは Q-40 と合わせて決めます</li>
-<li><strong>スキーマの呼び名は文書間で揃っていません。</strong> 全体図は <code>mdm</code> / <code>ods</code> / <code>integration</code>、<a href="02-system.html">システム構成</a>は <code>hub</code>。本書は後者に合わせました</li>
+<li><strong>スキーマの呼び名は <code>hub</code> に揃えました。</strong> 全体図 A-01 は以前 <code>mdm</code> / <code>ods</code> と呼んでいましたが、2026-12-16 の描き直しで <code>hub</code> / <code>integration</code> にしました（<a href="02-system.html">システム構成</a>と同じ）</li>
 </ul>
-<p><strong>全テーブルに <code>tenant_id</code> を持たせ、行レベルセキュリティで絞ります。</strong> 既存アプリのテーブルに <code>tenant_id</code> があるかは未確認です（Q-35）。</p>
+<p><strong>全テーブルに <code>tenant_id</code> を持たせ、行レベルセキュリティ（RLS。§10）で絞ります。</strong> 既存アプリのテーブルに <code>tenant_id</code> があるかは未確認です（Q-35）。</p>
 <hr>
 <h2 id="h5">5. AWS のサービス一覧</h2>
 <p>「段階」は §7 の 3 段階です。<strong>1 = 最小（PoC）／ 2 = 検証 ／ 3 = 本番</strong>。</p>
@@ -869,7 +869,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <thead><tr><th>入口</th><th>入れるもの</th><th>原本</th><th>通り道</th><th>入れる先</th><th>段階（§7）</th></tr></thead><tbody>
 <tr><td>① 構造</td><td>表・列・制約・索引、RLS のポリシー、ロールと権限</td><td>GitHub <code>db/migrations/</code>（版番号つきの SQL）</td><td>PR → Actions <code>deploy-db</code> → OIDC → ECS の 1 回実行タスク</td><td>Aurora の全スキーマ（段階 1 は RDS PostgreSQL。§7）</td><td>1</td></tr>
 <tr><td>② リファレンス値</td><td>区分・コード体系・税率・通貨・祝日など、製品として持つ値</td><td>GitHub <code>db/reference/*.yaml</code></td><td>① と同じタスクの後半で upsert</td><td>Aurora（置き場所は <a href="04-data.html">04</a> の N1 で未決）</td><td>1</td></tr>
-<tr><td>③ 意味</td><td>用語集、フォーム（<a href="04-data.html">04</a> の区分・決める人・正本・履歴）、参照リンク</td><td>GitHub <code>catalog/*.yaml</code>（<strong>定義の原本を GitHub に置く前提。<a href="05-data-future.html">05</a> §5.1 の N7 で未決</strong>）</td><td>PR → Actions <code>sync-catalog</code> → OIDC → Glue の API</td><td>Glue Data Catalog</td><td>2</td></tr>
+<tr><td>③ 意味</td><td>用語集、フォーム（<a href="04-data.html">04</a> の区分・決める人・正本・履歴）、参照リンク</td><td>GitHub <code>catalog/*.yaml</code>（<strong>定義の原本を GitHub に置く前提。<a href="05-data-future.html">05</a> §8.1 の N7 で未決</strong>）</td><td>PR → Actions <code>sync-catalog</code> → OIDC → Glue の API</td><td>Glue Data Catalog</td><td>2</td></tr>
 <tr><td>④ 業務の値</td><td>取引先・品目・組織・従業員・伝票</td><td>製品（Aurora が正本）</td><td>画面・API・ファイル取込（§2 の 3〜5）</td><td>Aurora</td><td>1</td></tr>
 <tr><td>⑤ 初期移行</td><td>既存アプリ・顧客の旧システムの値</td><td>移行元</td><td>S3 取込バケット → 取込ワーカー（§2 の 9。件数と合計を照合）</td><td>Aurora</td><td>2〜3</td></tr>
 </tbody></table></div>
@@ -913,16 +913,16 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p>Glue Data Catalog に入るものは 2 種類あり、<strong>入れ方が違います。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>種類</th><th>中身</th><th>入れ方</th><th>状態</th></tr></thead><tbody>
-<tr><td>技術メタ</td><td>表・列・キー・制約・RLS の設定</td><td><strong>Glue が Aurora から自動検出する</strong>。こちらから書かない</td><td>Aurora PostgreSQL のスキーマ情報の取り込みは<strong>プレビュー</strong>（東京は対象。<a href="05-data-future.html">05</a> §6.1）</td></tr>
-<tr><td>業務文脈</td><td>用語集・フォーム・参照リンク</td><td><strong>Actions <code>sync-catalog</code> が GitHub の YAML から書く</strong></td><td>業務文脈は一般提供。東京で使えるかは未確認（<a href="05-data-future.html">05</a> §9 の 2）</td></tr>
+<tr><td>技術メタ</td><td>表・列・キー・制約・RLS の設定</td><td><strong>Glue が Aurora から自動検出する</strong>。こちらから書かない</td><td>Aurora PostgreSQL のスキーマ情報の取り込みは<strong>プレビュー</strong>（東京は対象。<a href="05-data-future.html">05</a> §9.1）</td></tr>
+<tr><td>業務文脈</td><td>用語集・フォーム・参照リンク</td><td><strong>Actions <code>sync-catalog</code> が GitHub の YAML から書く</strong></td><td>業務文脈は一般提供。東京で使えるかは未確認（<a href="05-data-future.html">05</a> §12.1 の 2）</td></tr>
 </tbody></table></div>
 <ul>
 <li><strong>Glue は VPC の外の API なので、Actions から OIDC で直接呼べます。</strong> Aurora と違い、VPC の中に処理を置く必要がありません</li>
 <li><strong>自動検出が間に合わないときの代わりは、Glue のクローラ（JDBC 接続で VPC の中の Aurora を読む）です。</strong> 従来からある機能と理解していますが、今回は確認していません。<strong>クローラが作る従来型のテーブルに業務文脈（フォーム・用語集）を付けられるかも確認していません</strong>。付けられなければ代わりになりません</li>
 <li><strong>技術メタを migrations から自前で書く案は採りません。</strong> DB の実体とずれたときに、どちらが正しいか分からなくなるためです</li>
 </ul>
-<p><strong>順番の問題があります。</strong> <code>sync-catalog</code> は <code>deploy-db</code> の成功後に動きますが、自動検出が新しい表を取り込む前に走ると、フォームを付ける相手の資産がまだありません。 そこで、<strong>資産が見つからない表は失敗にせず保留にし、次の実行で付けます。</strong> 付け漏れは ⑤ の点検（システムテーブルで「フォームの無い表」を抜き出す、<a href="05-data-future.html">05</a> §5）で拾います。自動検出がどのくらいの間隔で取り込むかは確認していません。</p>
-<p><strong>Glue の既定のカタログはアカウント × リージョンに 1 つ</strong>（<a href="05-data-future.html">05</a> §0 の 6 の記述による。本書では原文を確かめていない）なので、環境ごとに 3 つできます。原本は GitHub なので 3 つに同じ内容を書けますが、検証・開発のカタログまで要るかは決めていません（N18）。</p>
+<p><strong>順番の問題があります。</strong> <code>sync-catalog</code> は <code>deploy-db</code> の成功後に動きますが、自動検出が新しい表を取り込む前に走ると、フォームを付ける相手の資産がまだありません。 そこで、<strong>資産が見つからない表は失敗にせず保留にし、次の実行で付けます。</strong> 付け漏れは ⑤ の点検（システムテーブルで「フォームの無い表」を抜き出す、<a href="05-data-future.html">05</a> §8）で拾います。自動検出がどのくらいの間隔で取り込むかは確認していません。</p>
+<p><strong>Glue の既定のカタログはアカウント × リージョンに 1 つ</strong>（<a href="05-data-future.html">05</a> §0 の 10 の記述による。本書では原文を確かめていない）なので、環境ごとに 3 つできます。原本は GitHub なので 3 つに同じ内容を書けますが、検証・開発のカタログまで要るかは決めていません（N18）。</p>
 <h3>8.4 反映の順番と承認</h3>
 <!-- diagram:a-14 -->
 <div class="fig">
@@ -1029,7 +1029,14 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>EC2 にアプリを載せる</td><td>OS の更新が自分の仕事になる</td><td>Fargate で動かせないソフトウェアが出たとき</td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h10">10. このドキュメントで確認していないこと</h2>
+<h2 id="h10">10. 用語</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>言葉</th><th>意味</th></tr></thead><tbody>
+<tr><td><strong>RLS</strong>（Row Level Security・行レベルセキュリティ）</td><td>PostgreSQL の機能。表ごとに「この利用者が読める・書ける行」の条件（ポリシー）を DB に置き、SQL に条件（WHERE）を書き忘れても、条件に合わない行は返さず、書き込ませない。本製品では全テーブルに <code>tenant_id</code> を持たせ、ほかのテナント（顧客企業）の行を見せない使い方を想定している（方式は Q-03）。表の所有者は既定で RLS を素通りするので、<code>FORCE ROW LEVEL SECURITY</code> を付ける（§8.2）</td></tr>
+<tr><td>テナント</td><td>製品を使う顧客企業の単位。1 つの DB を複数のテナントで共有し、行で分ける形をプール方式と呼ぶ</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h11">11. このドキュメントで確認していないこと</h2>
 <ol>
 <li><strong>この構成は机上の案で、1 つも動かしていない</strong>。段階 1 の PoC も未実施</li>
 <li><strong>費用を試算していない</strong>。@8,000 円/月で成立するかは分からない。ALB・NAT Gateway・Transfer Family・Aurora・常駐するコンテナ・インターフェイス型の VPC エンドポイントは、使わなくても時間で課金されるが、金額は取得していない</li>
@@ -1058,7 +1065,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li>S3 Object Lock で電子帳簿保存法の保存要件を満たせるかは未確認（Q-04）</li>
 <li>イベント配信を PostgreSQL だけで済ませる案と比べていない（§5.1 / §9）</li>
 <li>取引先 EDI の接続手順、ALB への直接アクセスを塞ぐ方法は未確認</li>
-<li>スキーマの呼び名（<code>hub</code> と <code>mdm</code> / <code>ods</code>）を文書間で揃えていない</li>
+<li>スキーマの呼び名は 2026-12-16 に A-01 を <code>hub</code> に揃えた。実装標準（<a href="../implementation/05-product-standards.html">インプリメント 05</a>）の例と、図 A-19 の注記も合わせて直した。ほかの文書に古い呼び名が残っていないかは、<code>docs/erp</code> の MD と draw.io を <code>mdm</code> / <code>ods</code> で全文検索して確かめただけ（2026-12-16）</li>
 <li>証憑の上げ下ろしをアプリ経由にした場合のファイルサイズの上限を見ていない</li>
 <li><strong>§8 の経路は 1 つも動かしていない。</strong> ECS の 1 回実行タスクから隔離サブネットの Aurora に届くかも、Actions がタスクの終了を待てるかも試していない</li>
 <li>RDS Data API が Aurora のどの構成で使えるか、DDL を流せるかを確認していない（公式ページを curl したが本文が取れなかった）</li>
@@ -1071,18 +1078,18 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li>「Glue の既定のカタログはアカウント × リージョンに 1 つ」（§8.3）を本書では原文で確かめていない（05 の記述に依っている）</li>
 </ol>
 <hr>
-<h2 id="h11">関連</h2>
+<h2 id="h12">関連</h2>
 <ul>
 <li><a href="00-overview.html">全体像</a></li>
 <li><a href="01-business.html">ビジネスアーキテクチャ</a></li>
 <li><a href="02-system.html">システム構成</a></li>
-<li><a href="04-data.html">データアーキテクチャ</a></li>
-<li><a href="05-data-future.html">データ管理の将来像</a></li>
+<li><a href="04-data.html">04 データモデル</a></li>
+<li><a href="05-data-future.html">05 データの置き場所と管理</a></li>
 <li><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a></li>
 <li><a href="../implementation/04-cloud.html">インプリメント設計 04 クラウド</a></li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 15:29</p>
+  <p class="updated">生成: 2026-12-16 17:31</p>
 </div>
 
 <div id="figBar">

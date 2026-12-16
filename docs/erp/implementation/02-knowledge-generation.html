@@ -273,7 +273,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>対象</td><td>Claude Code に業務・データ・アーキの知識を渡し、案件ごとのデータモデル案とアプリ構成案を PR で出させる仕組み</td></tr>
 <tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
 <tr><td>由来</td><td><a href="../architecture/06-ai-driven-future.html">06</a> の旧 §5（インプリメント設計）を 2026-12-15 に移した</td></tr>
-<tr><td>関連</td><td><a href="../architecture/06-ai-driven-future.html">06 AI 駆動開発の将来像</a> / <a href="../architecture/04-data.html">04 データアーキテクチャ</a> / <a href="03-github.html">03 GitHub</a></td></tr>
+<tr><td>関連</td><td><a href="../architecture/06-ai-driven-future.html">06 AI 駆動開発の将来像</a> / <a href="../architecture/04-data.html">04 データモデル</a> / <a href="03-github.html">03 GitHub</a></td></tr>
 </tbody></table></div>
 <hr>
 <p><strong>何を作りたいか（将来像・ブループリント・知識の一覧・生成の流れ）は <a href="../architecture/06-ai-driven-future.html">06</a> にあります。</strong> 本書はそれを動かすための部品の設計です。知識 K1〜K8、手順 1〜9、段階 G1〜G3 は 06 の番号をそのまま使います。</p>
@@ -347,9 +347,9 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>V1</td><td>形式</td><td>YAML が JSON Schema に合うか</td><td>§3</td></tr>
 <tr><td>V2</td><td>分類</td><td>全エンティティに層・主題・区分があるか</td><td>04 §1</td></tr>
 <tr><td>V3</td><td><strong>区分と根拠の両向き</strong></td><td>(a) 区分がゴールデンなら、<code>in_process</code> かつ <code>same_value</code> のアプリが 2 つ以上あるか。(b) 区分が個別なのに <code>in_process</code> のアプリが 2 つ以上あるか。(a) を満たさない行と (b) に当たる行は <code>exception_reason</code> が必須</td><td>04 §3.2</td></tr>
-<tr><td>V4</td><td>参照の向き</td><td>個別アプリのテーブルが、他のアプリのテーブルを直接参照していないか（ハブの ID 台帳を指す）</td><td>04 §5.1</td></tr>
+<tr><td>V4</td><td>参照の向き</td><td>個別アプリのテーブルが、他のアプリのテーブルを直接参照していないか（ハブの ID 台帳を指す）</td><td>05 §2.1</td></tr>
 <tr><td>V5</td><td>テナント</td><td>テナント範囲の表にテナントの列と行レベルセキュリティがあるか</td><td>04 §1.3、Q-03</td></tr>
-<tr><td>V6</td><td>履歴</td><td>台帳の履歴の型と DDL の列（有効期間など）が合っているか</td><td>04 §5.3、Q-05</td></tr>
+<tr><td>V6</td><td>履歴</td><td>台帳の履歴の型と DDL の列（有効期間など）が合っているか</td><td>05 §2.3、Q-05</td></tr>
 <tr><td>V7</td><td>用語</td><td>表・列の名前が業務用語集にあるか（無ければ同じ PR に用語の追加があるか）</td><td>K1</td></tr>
 <tr><td>V8</td><td>未決と決定</td><td>未決（Q-NN）に依存する箇所に印があるか。決定済み（D-NN）と矛盾しないか</td><td>K6</td></tr>
 </tbody></table></div>
@@ -385,7 +385,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><strong>Claude Code に知識を渡して、04 と同じ水準の仕分けができるかは確かめていません。</strong> それを確かめるのが再現テスト（§8）です</li>
 <li>1 件 1 ファイルの台帳で、エンティティが何百件になったときに読みやすいかは確かめていません</li>
 <li>検査 V4〜V6 は DDL を読む必要があり、どう作るか（DDL の解析か、台帳からの生成か）は決めていません</li>
-<li>業務の担当が YAML を直接直せるかは確かめていません（05 §5.1 と同じ弱点）</li>
+<li>業務の担当が YAML を直接直せるかは確かめていません（05 §8.1 と同じ弱点）</li>
 <li><strong><code>in_process</code>・<code>same_value</code>・<code>identity_needed</code> の 3 項目で、04 §3.2 の判定（同じ値を使うか・書くか・識別が要るか）をすべて表せるかは確かめていません</strong></li>
 <li>AI の実行費用は試算していません</li>
 </ol>
@@ -394,10 +394,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <ul>
 <li><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></li>
 <li><a href="../architecture/06-ai-driven-future.html">06 AI 駆動開発の将来像</a> — 何を作りたいか（ブループリント A-10・知識 A-11・流れ A-12）</li>
-<li><a href="../architecture/04-data.html">04 データアーキテクチャ</a> — 台帳の中身（63 エンティティ）と判定基準</li>
+<li><a href="../architecture/04-data.html">04 データモデル</a> — 台帳の中身（63 エンティティ）と判定基準</li>
 <li><a href="03-github.html">03 GitHub</a> — 承認と検査の設定</li>
 </ul>
-  <p class="updated">生成: 2026-12-16 15:29</p>
+  <p class="updated">生成: 2026-12-16 17:31</p>
 </div>
 
 <div id="figBar">

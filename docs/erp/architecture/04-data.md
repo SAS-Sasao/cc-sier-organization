@@ -1,31 +1,39 @@
-# 04 — データアーキテクチャ（ゴールデンマスタの整理）
+# 04 — データモデル（マスタと取引 — ゴールデンマスタと共通トランザクション）
 
 | 項目 | 内容 |
 |---|---|
 | 作成日 | 2026-12-15 |
-| 更新日 | 2026-12-15（§3.3 に置き場所の見方と図 A-15 を追加） |
+| 更新日 | 2026-12-16（文書の再編。旧 07 の取引の部分を §5 に統合し、旧 §5「アーキテクチャに当てはめる」を [05](05-data-future.md) §2 へ移した。オーナー指示）。2026-12-15（§3.3 に置き場所の見方と図 A-15 を追加） |
 | ドキュメント種別 | アーキテクチャ（v0.1 叩き台） |
 | 文書 ID | **AR-04** |
 | 領域 | ERP 製品 |
 | 段階 | 事前整理 |
-| 成果物 | C-4・D-2・G-1・G-4 |
-| 対象 | 汎化したデータモデルの枠組みと、MDM でゴールデンマスタとして扱うエンティティ／個別アプリだけで持つエンティティの仕分け |
+| 成果物 | C-4・D-2・E-1・G-1・G-4 |
+| 対象 | **何を持つか**。汎化したデータモデルの枠組みと、MDM でゴールデンマスタとして扱うエンティティ／個別アプリだけで持つエンティティの仕分け（マスタ）。複数のアプリにまたがる取引の洗い出し・仕分け・取引テーブルの汎化（取引）。**どこに置き・どう流すか**（2 つの HUB・スキーマ・読み書きの経路）は [05](05-data-future.md) |
 | 決めたいこと | **Q-40「MDM にどこまで上げるか」（期限 12/19）**の判断材料。成果物 C-4（概念データモデル）の手前の整理 |
-| 関連 | [全体像](00-overview.md) / [システム構成](02-system.md) / [インフラ構成](03-infrastructure.md) / [未決事項台帳](../open-questions.md) / [入門 03 マスタと履歴](../basics/03-master-rireki.md) |
+| 関連 | [全体像](00-overview.md) / [システム構成](02-system.md) / [05 データの置き場所と管理](05-data-future.md) / [インフラ構成](03-infrastructure.md) / [未決事項台帳](../open-questions.md) / [入門 03 マスタと履歴](../basics/03-master-rireki.md) |
 
 > **本書は To-Be の叩き台です。** 既存アプリ（HCM・販売管理・生産管理）が**いまどのマスタを持っているかは見ていません**（Q-29 / Q-35）。
 > また、[システム構成](02-system.md)と同じく「**マスタはデータハブ方式**」（Q-02 未決）を前提に置いています。
 
 ---
-
 ## 0. 先に結論
+
+**マスタ（§1〜§4）**
 
 1. **63 のエンティティを、5 段 × 4 列の枠に並べました**（§2）。横は自社組織・取引先・品目に「横断」を足した 4 列、縦はリファレンス・リソース・関係・ビジネスルール・トランザクションの 5 段です
 2. **仕分けは 4 区分にしました**（§3）。ゴールデンマスタ **23**、共通コード **14**、共通トランザクション **4**、個別アプリ **21**（ほか MDM の外 1）
 3. **ゴールデンマスタはリソースと関係の段に集まり、ビジネスルールの段はほとんど個別アプリに残ります。** 価格・部品表・給与規程のように 1 つのアプリの業務処理と一体のものは、MDM に上げると各アプリが身動きできなくなるためです
 4. **判定の基準は「2 つ以上のアプリが、業務の処理中に同じ値を使うか」です。照会・表示や分析だけで使うものは数えません。** 分析は分析基盤（Q-32）で全社 ID を使って結べばよく、そのために MDM へ上げると上げすぎになります
 5. **1 つのエンティティを縦に割ります**（§4）。品目なら、全社 ID と共通属性はハブ、販売属性は販売管理、部品表は生産管理に置き、全社 ID で結びます
-6. アーキテクチャに当てはめると、**既存の 3 文書と食い違う点が 6 つ**見つかりました（§5.4）。とくに、全テナントで共通の税率・通貨を置く場所がまだありません
+6. アーキテクチャに当てはめると、**既存の 3 文書と食い違う点が 6 つ**見つかりました（[05](05-data-future.md) §2.4）。とくに、全テナントで共通の税率・通貨を置く場所がまだありません
+
+**取引（§5。2026-12-16 に旧 07 から移した）**
+
+7. **取引を 23 件洗い出しました**（§5.4）。**7W2H は取引の一覧表の列ではなく、取引テーブルの項目（カラム）を整理する枠に使います**（§5.2・§5.6。オーナー指定 2026-12-16 夕）。How much はお金、How はそれ以外の「どのくらい」（数量・時間）です
+8. **仕分けの結果は、共通 6・共通の候補 3・個別 14 です**（個別のうち 1 件は他のアプリに出ない）。共通の 6 件は、§3.4 の共通トランザクション 4 件（在庫の移動・引当・ロット・伝票の連結）、在庫を**読む**側として分けた在庫の照会、[02](02-system.md) で同期 API にしていた採番です。**共通の候補 3 件のうち、与信と承認は §3（マスタの仕分け）では個別**（P12 与信限度は販売、O15 承認経路は要判断で N3）でした。取引として見直すと複数のアプリが処理の途中で使うため、共通の候補に挙げ直しました。操作の記録は §3.3 の 63 件にありません。**§3.4 の 4 件はマスタの仕分けで「2 つ以上のアプリが書く」もの、6 件は §5.1 の広げた定義（処理の途中で最新の値を読むものも含む）で取引として数えたもの**です
+9. **リアルタイムかどうかは、許容する遅れの時間で線を引きます**（オーナー指定）。案として「即時（操作の応答の中・目安 1 秒）／分／時間／日次以降」の 4 段に分け、**即時の 7 件だけを同期 API** にします（§5.3）。線の位置は案で、決めていただく論点です（N20）
+10. **取引テーブルは「上ほど汎化、下ほど個別」の 3 段で揃えます**（§5.6・図 A-22）。汎化は列の名前と意味を揃える論理の汎化で、物理の表は各アプリに置く案を推します
 
 ---
 
@@ -70,10 +78,9 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形で�
 
 **ゴールデンマスタはテナントごとに作ります。** 名寄せはテナントの中だけで行い、テナントをまたいで「同じ取引先だ」と結ぶことはしません（顧客のデータを他社の処理に使わないため。**推奨で、Q-03 / Q-36 に依存**）。
 
-**「製品が標準を配り、テナントが足す」コードは 2 か所に分けて置きます**（推奨）。標準は製品共通の置き場所（§5.4 の食い違い 1。案 a なら `ref`）に置き、テナントが足した分だけをハブに置きます。テナントを作るときに標準をハブへ写すことはしません（写すと、標準の改定を全テナントへ配り直すことになるため）。§3.3 の「置き場所（正本）」の列で「製品共通 + ハブ」と書いたものがこれに当たります。
+**「製品が標準を配り、テナントが足す」コードは 2 か所に分けて置きます**（推奨）。標準は製品共通の置き場所（[05](05-data-future.md) §2.4 の食い違い 1。案 a なら `ref`）に置き、テナントが足した分だけをハブに置きます。テナントを作るときに標準をハブへ写すことはしません（写すと、標準の改定を全テナントへ配り直すことになるため）。§3.3 の「置き場所（正本）」の列で「製品共通 + ハブ」と書いたものがこれに当たります。
 
 ---
-
 ## 2. 汎化したデータモデル
 
 ### 2.1 全体の配置
@@ -262,7 +269,6 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形で�
 **B は推奨案で、決まっていません**（§7 の候補 N2）。
 
 ---
-
 ## 3. 仕分け — ゴールデンマスタか、個別アプリか
 
 ### 3.1 4 つの区分
@@ -270,7 +276,7 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形で�
 | 区分 | 何か | 正本の置き場所 | 更新のしかた |
 |---|---|---|---|
 | **ゴールデンマスタ** | 2 つ以上のアプリが同じ値を使い、**同じものだと識別する必要がある**リソースと関係。および、その 1 件ごとに付く値で、アプリ間でずれると結果が食い違うもの（**付帯ルール**。§3.2） | ハブ（`hub` スキーマ） | ハブの API 経由。取引先・品目は申請と承認を通す |
-| **共通コード** | 2 つ以上のアプリが使う区分・コードの一覧と、テナントに 1 つずつの設定値（端数処理・採番など）。名寄せは要らない | 製品共通はハブの外（§5.4 の食い違い 1）、テナント設定はハブ | 製品共通は提供元のリリース、テナント設定は管理画面 |
+| **共通コード** | 2 つ以上のアプリが使う区分・コードの一覧と、テナントに 1 つずつの設定値（端数処理・採番など）。名寄せは要らない | 製品共通はハブの外（[05](05-data-future.md) §2.4 の食い違い 1）、テナント設定はハブ | 製品共通は提供元のリリース、テナント設定は管理画面 |
 | **共通トランザクション** | **2 つ以上のアプリが書く**取引・残高 | ハブ（**仮置き。Q-40**） | 各アプリがハブの API で記録する |
 | **個別アプリ** | 1 つのアプリの業務処理と一体のもの | そのアプリのスキーマ | そのアプリだけが更新する。**移行後は全社 ID を必ず持つ**（移行期の既存アプリはコード対応表 X7 で結ぶ。§6.2） |
 
@@ -492,7 +498,7 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形で�
 
 | # | エンティティ | 置き場所（正本） | 区分 | 層 | 決める（業務） | 使うアプリ | 履歴 | 範囲 |
 |---|---|---|---|---|---|---|---|---|
-|  X1 | 通貨 | 製品共通の置き場所（§5.4） | 共通コード | リファレンス | 製品 | 全アプリ | — | 製品  |
+|  X1 | 通貨 | 製品共通の置き場所（[05](05-data-future.md) §2.4） | 共通コード | リファレンス | 製品 | 全アプリ | — | 製品  |
 |  X2 | 国・地域 | 製品共通の置き場所 | 共通コード | リファレンス | 製品 | 全アプリ | — | 製品  |
 |  X3 | 単位（個・kg・箱） | 製品共通 + ハブ | 共通コード | リファレンス | 製品が標準、顧客が追加 | 全アプリ | — | 製品標準 + テナント  |
 |  X4 | 税区分・税率 | 製品共通の置き場所 | 共通コード | リファレンス | 製品（法令） | 販売・購買・店舗・会計 | **有効期間が必須** | 製品  |
@@ -529,7 +535,6 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形で�
 **ゴールデンマスタはリソースと関係に集まり、ルールは 15 件中 10 件が個別です。** ルールのうちゴールデンにしたのは、取引条件（P11）・単位換算（I8）・在庫の管理ルール（I9）の 3 件です。いずれもゴールデンマスタの 1 件（取引口座・品目）に付く値で、2 つ以上のアプリが同じ値で計算しないと結果が食い違います（§3.2）。
 
 ---
-
 ## 4. 1 つのエンティティを縦に割る
 
 **「品目マスタはどこに置くか」では粗すぎます。** 1 つのエンティティの属性を、決める人と使うアプリで割り振ります（[システム構成](02-system.md) §1 の「項目単位で割り当てる」を具体化したもの）。
@@ -565,89 +570,315 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形で�
 **給与や評価をハブに上げない理由**: 使うのは HCM だけで、しかも個人情報として最も厳しく扱うデータです。ハブに上げると、ハブを読む全アプリの権限設計に影響します。
 
 ---
+## 5. 取引 — 共通トランザクションの洗い出しと汎化
 
-## 5. アーキテクチャに当てはめる
+**2026-12-16 の文書再編で、旧 07（共通トランザクションとサービス HUB・データ HUB）の取引の部分をここへ移しました。** 取引を共通にしたあと、どこで受け・どこに置くか（サービス HUB・データ HUB・同期 API）は [05](05-data-future.md) §1 にあります。
 
-### 5.1 スキーマとの対応
+### 5.1 言葉の定義
 
-[インフラ構成](03-infrastructure.md) §4.1 のスキーマ割り当てに、本書の区分を当てはめると次のようになります。
+| 言葉 | 本書での意味 |
+|---|---|
+| **共通トランザクション** | 2 つ以上のアプリが**書く**、または処理の途中で**最新の値を読む**取引。正本をどれか 1 つのアプリに置けない。**§3.1 の定義（2 つ以上のアプリが書く）を広げています。** §3.2 は照会だけのものを数えていませんが、取引の整理（§5）では在庫の照会（TR-01）のように、処理の途中で最新の値が無いと進めないものも入れました |
+| 個別トランザクション | 正本が発生元のアプリにある取引。他のアプリには、確定したあとで知らせる（[05](05-data-future.md) §1.0 のデータ HUB へは、確定した取引を同期する。正本はアプリのまま。台帳 D-14、2026-12-16。送るのは業務ロジックの結果だけで、計算ロジックはアプリに置く。D-15） |
+| **サービス HUB** | アプリ同士を直接つながずに済ませるための**中継点**（ハブ＆スポーク）。**複数のアプリが使い、アプリごとに持つと項目が増えて絡まる共通**を整理して持ち、同期 API とアプリ間のイベントの通り道を受ける。ここまでが**オーナーのイメージ（12/16 夕）**。中身を在庫・引当・ロット・与信・採番・承認としたのは**筆者の当てはめ**（[05](05-data-future.md) §1.0） |
+| **データ HUB** | **唯一の正式データ**（SoR）。マスタも取引も、各アプリとサービス HUB から**時間または日次で同期**して持つ。**オーナーのイメージ 12/16 夕**。[02](02-system.md) §4 の L5「共通データ基盤（データハブ）」に当たると読む（未確認） |
+| SoE / SoR | System of Engagement（利用者とのやりとりの系）/ System of Record（正式な記録の系）。オーナーの「SOE 系」をこう解釈した（未確認） |
+| 同期 API | 呼んだ側が結果を待つ呼び出し。在庫の引当のように、答えが無いと操作が先に進めないもの |
+| イベント | 確定した事実を後から知らせる仕組み。送る側は待たない（[02](02-system.md) §2） |
 
-| 区分 | スキーマ | 読み方 | 書き方 |
+### 5.2 7W2H — 取引テーブルの項目（カラム）を整理する枠
+
+**オーナー指定（2026-12-16 夕）**: 7W2H は取引の一覧表の列ではなく、**取引テーブルが持つ項目（カラム）の整理**に使います。
+**How much はお金（金額）、How はそれ以外の「どのくらい」（数量・時間・件数）**と分けます。
+
+| 項目 | 何の列か | 列の例 | 汎化した列（§5.6 の取引ヘッダ・明細） |
 |---|---|---|---|
-| ゴールデンマスタ | `hub` | 各アプリが読み取り専用のロールで直接読む（段階 1。**配信方式は Q-33 で未決**。02 §3 の段階案に従った） | ハブの API 経由。取引先・品目は申請と承認 |
-| 共通コード（テナント設定） | `hub` | 同上 | 管理画面からハブの API 経由 |
-| 共通コード（製品共通） | **未定**（§5.4 の食い違い 1） | 全テナントが読む | 製品のリリースでのみ更新 |
-| 共通トランザクション | `hub`（仮。Q-40） | 同上 | 各アプリがハブの API で記録 |
-| 個別アプリ | `sales` / `production` / `hcm` / `accounting` ほか | そのアプリだけ | そのアプリだけ |
-| 顧客の拡張項目 | `ext` | 拡張機構 | 拡張機構 |
+| Who | 誰が・誰と | 起票者・承認者・取引先・担当 | 当事者と役割（ヘッダ） |
+| What | 何の | 品目・サービス・取引の種類 | 品目（明細）・種類（ヘッダ） |
+| When | いつ | 発生日時・計上日・納期・基準日 | 日付の組（ヘッダ） |
+| Where | どこで | 拠点・倉庫・店舗・チャネル | 場所（ヘッダ） |
+| Why | なぜ | 取引の区分・理由・元の取引 | 事由と元の取引（ヘッダ。連結は X8） |
+| **FromWhere** | どこから | 移動元の場所・支払元の口座・売り手 | 移動元（明細） |
+| **ToWhere** | どこへ | 移動先の場所・入金先の口座・買い手 | 移動先（明細） |
+| **How** | **どのくらい（お金以外）** | 数量・単位・時間（勤怠）・件数 | 量と単位（明細） |
+| **How much** | **いくら（お金）** | 単価・金額・税・通貨 | 金額の組（明細） |
 
-**同じ DB の中なので、アプリのテーブルからハブの ID 台帳へ外部キーを張れます。** 版のテーブルではなく ID 台帳を指すのは、版が有効期間ごとに増えて一意にならないためです（§2.2）。
-ただし、アプリが別のクラスタに分かれる段階（[システム構成](02-system.md) §3 の配信方式 段階 2、論理レプリケーションで射影する）では、外部キーはハブ本体ではなく**射影した写し**に張ることになります。そのときの整合の取り方は検討していません（§9）。
-
-### 5.2 読み書きの経路
-
-| 経路 | 本書での扱い | 根拠 |
-|---|---|---|
-| ゴールデンマスタの照会 | **基準日を必ず付ける**。ハブは「ある日時点の版」を返すビューまたは関数を用意する | [システム構成](02-system.md) §2.1 規則 3 |
-| 直接読む経路で基準日を強制する方法 | **未定**。ビューを経由させても、ロールが表を読めれば迂回できる | [インフラ構成](03-infrastructure.md) §2 の 4 |
-| ゴールデンマスタの登録・変更 | ハブの API だけ。取引先・品目は申請 → 承認を通す | [システム構成](02-system.md) §1 |
-| 変更の通知 | **段階 1 では通知しない**（Q-33 未決）（各アプリが `hub` スキーマを直接読むので要らない）。Outbox → EventBridge は段階 3（PostgreSQL 以外のアプリが出たとき）。**マスタ変更のイベントは、03 §2 の 6 の「確定した事実」にまだ入っていない** | [システム構成](02-system.md) §3 の配信方式 |
-| 伝票を確定したとき | 宛名・住所・税率・品名・単価は**確定時の値を伝票に写す**（スナップショット） | [システム構成](02-system.md) §2 の 3、[入門 03](../basics/03-master-rireki.md) §3.3 |
-
-### 5.3 履歴の持ち方（Q-05）
-
-| 対象 | 持ち方 | 理由 |
-|---|---|---|
-| ゴールデンマスタ全般 | 有効期間（いつからいつまで） | 過去の伝票を当時の値で説明するため |
-| 組織・組織の階層・所属 | **有効期間 + 記録した日時**（遡及訂正に備える） | 4/1 付の異動を 6/15 に登録する、といった訂正で、部門別の損益が過去に遡って変わるため（[入門 03](../basics/03-master-rireki.md) §2.3） |
-| 税率 | 有効期間（必須） | 法令の改定日で切り替わる |
-| 共通トランザクション | 追記のみ。訂正も新しい記録として足す | 在庫と会計の数字を後から説明できるようにするため |
-
-**どこまでを「有効期間 + 記録した日時」にするかは Q-05 の判断です。** 上の表は推奨で、決まっていません。
-
-### 5.4 既存の文書と食い違う点
-
-本書を書くために 00〜03 を読み合わせたところ、次の 6 点が揃っていませんでした。**本書では 00〜03 を直していません。**
-
-| # | 食い違い | 本書の扱い | 揃えるには |
-|---|---|---|---|
-| 1 | [インフラ構成](03-infrastructure.md) §4.1 は「**全テーブルに `tenant_id`**」としている。しかし税率・通貨・祝日のような**全テナント共通のコード**はどのテナントにも属さない | 置き場所を**未定**とし、案を 2 つ挙げた（下の表） | 候補 N1 を決めて、03 §4.1 にスキーマを足す |
-| 2 | [システム構成](02-system.md) §5 は「受注・出荷・請求／製造指示・原価は**正規化コピーをハブへ**」とし、§1 の詳細表はハブが受注明細 ID・数量・確定と取消の履歴、製造指図 ID・完了数量、**仕訳 ID・計上日・金額・計上ステータス**まで持つとする。[インフラ構成](03-infrastructure.md) §4.1 のハブは「伝票どうしの連結」と在庫だけ | 03 に合わせ、**ハブには伝票の連結（ID・数量・関係）だけ**を置いた（P15・I15・X8） | Q-40 で決め、02 の §1 と §5 の両方を直す |
-| 3 | （Q-33 の段階 1 を前提にした指摘）[システム構成](02-system.md) §2 の 1 は「ハブが止まっても続けられるよう、各アプリに承認済みマスタの**ローカルコピー**を持たせる」。一方、段階 1 は**同じ DB の `hub` スキーマを直接読む** | 段階 1 ではハブのサービスが止まっても DB が動いていれば読めるので、**ローカルコピーは要らない**と判断した。止まるのは登録・変更だけ | 02 §2 の 1 を「段階 2 以降」と限定する。**02 の「本番で先に決める 3 点」を覆すので、§7.2 の N6 として判断を仰ぐ** |
-| 4 | [全体像](00-overview.md) の図は `mdm` / `ods`、02・03 は `hub` と呼んでいる | 本書は `hub` に合わせた | [インフラ構成](03-infrastructure.md) §10 の 20 と同じ。未対応 |
-| 5 | [システム構成](02-system.md) §5 は「勘定科目・税区分の真の持ち主はハブ」。本書では税区分・税率を**製品共通**とした | 税率は法令で決まり全テナント共通なので、テナントの中のハブとは分けた。勘定科目は製品が標準の体系を配り、テナントが足す（製品共通 + ハブ。X6・§1.3） | 食い違い 1 と一緒に決める |
-| 6 | 顧客が足した項目の置き場所が、[システム構成](02-system.md) §5 では「**ハブの拡張格納域**」、[インフラ構成](03-infrastructure.md) §4.1 では独立した **`ext` スキーマ**（持ち主は拡張機構） | 03 に合わせ `ext` とした（§4.1・図 A-05） | Q-01 と合わせて決め、02 §5 を直す |
-
-食い違い 1 の案:
-
-| 案 | 中身 | 長所 | 短所 |
-|---|---|---|---|
-| **a 製品共通用のスキーマを別に置く** | 例えば `ref`。`tenant_id` を持たず、全テナントが読み取り専用で読む | 行レベルセキュリティに例外を作らない。税率の改定を 1 回の更新で全テナントへ配れる | スキーマが 1 つ増える。03 §4.1 の「全テーブルに `tenant_id`」の例外になる |
-| b ハブの中に置き、`tenant_id` を空にする | 行レベルセキュリティに「空なら全員が読める」規則を足す | スキーマが増えない | **セキュリティの規則に例外が入る。** 規則を誤ると、他社のデータが読める事故につながる |
-
-**推奨は a です**（決まっていません）。
-
-### 5.5 既存アプリとの関係（B2）
-
-[システム構成](02-system.md) §5 の推奨 B2（統合層で包み、マスタの所有権を先にハブへ移す）を取る場合、ゴールデンマスタ 23 件の扱いは次のようになります。
-
-| 今の持ち主（想定） | ゴールデンマスタ | 移すときに起きること |
-|---|---|---|
-| HCM（ほぼ完成） | 組織・組織の階層・所属・従業員（O6・O7・O12・O13） | **HCM がいま正本を持っていると想定される。** 人事の画面は HCM のまま残し、保存先をハブに変える形になる。HCM の改修が要る（Q-37 の「所有権をハブへ移す合意」） |
-| 販売管理（ベータ版） | 取引先・取引先の拠点・品目（P3・P4・I3） | 販売管理の得意先・商品のコードを、コード対応表（X7）で全社 ID に結ぶ |
-| 生産管理（PoC） | 品目・倉庫（I3・O8） | これから作るので、最初からハブの全社 ID を使える |
-| どこにも無い | 会社・原価センタ・取引口座・取引条件ほか | 新しく作る |
-
-**「想定」と書いた箇所はすべて、既存アプリの中身を見ていません**（Q-29 / Q-35）。
-
-### 5.6 分析基盤との関係（Q-32）
-
-**ゴールデンマスタの全社 ID が、分析の共通の軸になります。** 分析基盤は、ハブから品目・取引先・組織の版を取り込み、各アプリのトランザクションと全社 ID で結びます。
-
-逆に言えば、**分析で横断して見たいだけのデータは、MDM に上げなくても分析基盤で結べます。** §3.2 の判定で「分析だけで使うものは数えない」としたのはこのためです。
+§5.4 の取引の一覧は、この枠を使わず「起こす人・対象・きっかけ・場所・目的・発生元・連携先・頻度」の言葉で書きます。
 
 ---
+### 5.3 時間で線を引く（案）
 
+<!-- diagram:a-18 -->
+
+<svg viewBox="0 0 1320 574" role="img" aria-label="取引を許容する遅れで 4 段に並べた図。即時（操作の応答の中、目安 1 秒）は在庫の照会・引当・移動・ロット、与信（候補）、採番、承認の受付（候補）で、同期 API。分は受注の確定・出荷の確定・伝票の連結・操作の記録（候補）でイベント。時間は請求・発注・受入・POS の売上・仕訳・入金・経費でイベント（会計へは仕訳ゲートウェイの 1 経路）。日次以降は製造原価・所要量計算・勤怠の締め・給与で、定時の処理・ファイルまたは締めのイベント。与信と承認は §3.3 では個別（P12）・要判断（N3）、操作の記録は §3.3 の 63 件に無い候補。線 1〜3 の位置は案。" style="width:100%;height:auto;min-width:min(100%,1082px);max-width:1320px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arA180" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--info)"/></marker>
+  <marker id="arA181" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  <filter id="shA18" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter>
+  </defs>
+  <text x="20" y="18.5" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--info)">どれだけ遅れてよいかで線を引く。操作の中で他アプリの最新の値が要るもの（即時）だけを同期 API にする</text>
+  <rect x="20" y="36" width="330" height="52" rx="5.2" fill="var(--bg3)" stroke="var(--info)" stroke-width="2"/><text x="185" y="58.5" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">即時</text><text x="185" y="73.4" text-anchor="middle" font-size="10.2" fill="var(--muted)">操作の応答の中（目安 1 秒）</text>
+  <rect x="360" y="36" width="300" height="52" rx="5.2" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="510" y="58.5" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">分</text><text x="510" y="73.4" text-anchor="middle" font-size="10.2" fill="var(--muted)">数分のうちに他で見えればよい</text>
+  <rect x="670" y="36" width="300" height="52" rx="5.2" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="820" y="58.5" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">時間</text><text x="820" y="73.4" text-anchor="middle" font-size="10.2" fill="var(--muted)">当日のうちに</text>
+  <rect x="980" y="36" width="320" height="52" rx="5.2" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="1140" y="58.5" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">日次以降</text><text x="1140" y="73.4" text-anchor="middle" font-size="10.2" fill="var(--muted)">締め・計画の単位</text>
+  <text x="350" y="100.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn)">線 1（案）</text>
+  <text x="660" y="100.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn)">線 2（案）</text>
+  <text x="970" y="100.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn)">線 3（案）</text>
+  <rect x="30" y="110" width="310" height="40" rx="4" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA18)"/><text x="185" y="126.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-01 在庫の照会</text><text x="185" y="140.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">販売・店舗・生産 → ハブ</text>
+  <rect x="30" y="156" width="310" height="40" rx="4" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA18)"/><text x="185" y="172.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-02 在庫の引当</text><text x="185" y="186.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">二重に約束しない</text>
+  <rect x="30" y="202" width="310" height="40" rx="4" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA18)"/><text x="185" y="218.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-03 在庫の移動</text><text x="185" y="232.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">出荷・受入・製造・販売</text>
+  <rect x="30" y="248" width="310" height="40" rx="4" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA18)"/><text x="185" y="264.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-04 ロット・シリアル</text><text x="185" y="278.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">移動と同じ記録に付く</text>
+  <rect x="30" y="294" width="310" height="40" rx="4" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" stroke-dasharray="5 4" filter="url(#shA18)"/><text x="185" y="310.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-13 与信の確認・消費</text><text x="185" y="324.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">候補（§3.3 では個別 P12）</text>
+  <rect x="30" y="340" width="310" height="40" rx="4" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA18)"/><text x="185" y="356.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-71 採番</text><text x="185" y="370.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">全社 ID・伝票番号</text>
+  <rect x="30" y="386" width="310" height="40" rx="4" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" stroke-dasharray="5 4" filter="url(#shA18)"/><text x="185" y="402.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-72 承認の受付</text><text x="185" y="416.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">候補（§3.3 では要判断 N3）</text>
+  <rect x="370" y="110" width="280" height="40" rx="4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA18)"/><text x="510" y="126.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-10 受注の確定</text><text x="510" y="140.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">販売 → 生産・連結</text>
+  <rect x="370" y="156" width="280" height="40" rx="4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA18)"/><text x="510" y="172.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-11 出荷の確定</text><text x="510" y="186.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">販売 → 会計・連結</text>
+  <rect x="370" y="202" width="280" height="40" rx="4" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA18)"/><text x="510" y="218.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-70 伝票の連結</text><text x="510" y="232.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">確定イベントから作る</text>
+  <rect x="370" y="248" width="280" height="40" rx="4" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" stroke-dasharray="5 4" filter="url(#shA18)"/><text x="510" y="264.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-73 操作の記録</text><text x="510" y="278.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">共通の候補（§3.3 に無い）</text>
+  <rect x="680" y="110" width="280" height="40" rx="4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA18)"/><text x="820" y="126.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-12 請求</text><text x="820" y="140.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">販売 → 会計</text>
+  <rect x="680" y="156" width="280" height="40" rx="4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA18)"/><text x="820" y="172.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-20 発注</text><text x="820" y="186.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">購買 → 連結・会計</text>
+  <rect x="680" y="202" width="280" height="40" rx="4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA18)"/><text x="820" y="218.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-21 受入</text><text x="820" y="232.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">購買 → 会計</text>
+  <rect x="680" y="248" width="280" height="40" rx="4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA18)"/><text x="820" y="264.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-40 POS の売上</text><text x="820" y="278.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">店舗 → 会計（集計）</text>
+  <rect x="680" y="294" width="280" height="40" rx="4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA18)"/><text x="820" y="310.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-60 仕訳の計上</text><text x="820" y="324.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">仕訳ゲートウェイ → 会計</text>
+  <rect x="680" y="340" width="280" height="40" rx="4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA18)"/><text x="820" y="356.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-61 入金・消込</text><text x="820" y="370.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">会計 → 販売・与信</text>
+  <rect x="680" y="386" width="280" height="40" rx="4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA18)"/><text x="820" y="402.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-62 経費精算</text><text x="820" y="416.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">経費 → 会計</text>
+  <rect x="990" y="110" width="300" height="40" rx="4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA18)"/><text x="1140" y="126.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-30 製造の実績（原価）</text><text x="1140" y="140.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">生産 → 会計</text>
+  <rect x="990" y="156" width="300" height="40" rx="4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA18)"/><text x="1140" y="172.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-31 所要量計算の結果</text><text x="1140" y="186.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">生産 → 購買</text>
+  <rect x="990" y="202" width="300" height="40" rx="4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA18)"/><text x="1140" y="218.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-50 勤怠の締め</text><text x="1140" y="232.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">HCM の中（勤怠 → 給与）</text>
+  <rect x="990" y="248" width="300" height="40" rx="4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA18)"/><text x="1140" y="264.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-51 給与の確定</text><text x="1140" y="278.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">HCM → 会計</text>
+  <rect x="20" y="472" width="330" height="52" rx="5.2" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="2.2"/><text x="185" y="494.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">同期 API（参照・更新）</text><text x="185" y="508.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">サービス HUB／ハブが受ける</text>
+  <rect x="360" y="472" width="300" height="52" rx="5.2" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.4"/><text x="510" y="494.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">イベント（確定のあと）</text><text x="510" y="508.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">Outbox で送り、受け側で重複を除く</text>
+  <rect x="670" y="472" width="300" height="52" rx="5.2" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.4"/><text x="820" y="494.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">イベント</text><text x="820" y="508.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">会計へは仕訳ゲートウェイの 1 経路（02 規則 1）</text>
+  <rect x="980" y="472" width="320" height="52" rx="5.2" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.4"/><text x="1140" y="494.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">定時の処理・ファイル／締めのイベント</text><text x="1140" y="508.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">件数と合計を照合する</text>
+  <text x="20" y="461.8" text-anchor="start" font-size="10.5" font-weight="700" fill="var(--text)">方式</text>
+  <rect x="20" y="538" width="274" height="24" rx="2.4" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3"/><text x="157" y="553.6" text-anchor="middle" font-size="10" fill="var(--text)">共通（ハブ／サービス HUB が正本）</text>
+  <rect x="310" y="538" width="274" height="24" rx="2.4" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" stroke-dasharray="5 4"/><text x="447" y="553.6" text-anchor="middle" font-size="10" fill="var(--text)">共通の候補（§3.3 では個別・要判断、または無い）</text>
+  <rect x="600" y="538" width="274" height="24" rx="2.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><text x="737" y="553.6" text-anchor="middle" font-size="10" fill="var(--text)">個別（正本は発生元のアプリ）</text>
+  <text x="900" y="553.4" text-anchor="start" font-size="9.5" fill="var(--muted)">個別のみ（他アプリに出ない）: TR-52 評価。線の位置と各取引の置き場所は案（N20）</text>
+  <path d="M185,426 L185,472" fill="none" stroke="var(--info)" stroke-width="2.2" marker-end="url(#arA180)"/>
+  <path d="M510,288 L510,472" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arA181)"/>
+  <path d="M820,426 L820,472" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arA181)"/>
+  <path d="M1140,288 L1140,472" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arA181)"/>
+</svg>
+
+<!-- /diagram:a-18 -->
+
+| 段 | 許容する遅れ | 例 | 方式 |
+|---|---|---|---|
+| **即時** | **操作の応答の中**（目安 1 秒）。他のアプリの最新の値が無いと、操作が先に進めないか、二重に約束してしまう | 在庫の引当、与信の確認、採番 | **同期 API**（サービス HUB が受ける） |
+| 分 | 数分のうちに他で見えればよい | 受注の確定を生産が見る、伝票の連結 | イベント（確定のあと。Outbox で送る） |
+| 時間 | 当日のうちに | 請求・仕訳・入金 | イベント（会計へは仕訳ゲートウェイの 1 経路。[02](02-system.md) §2.1 規則 1） |
+| 日次以降 | 締め・計画の単位 | 勤怠の締め、給与、製造原価、所要量計算 | 定時の処理・ファイル（件数と合計を照合）、または締めのイベント（会計へは仕訳ゲートウェイ経由） |
+
+**線は 3 本です。** 線 1（即時と分の間）が「同期 API にするかどうか」を分け、線 2・線 3 は使うイベントの種類と監視のしかたを分けます。
+
+> **「1 秒」「数分」は案です。** 画面の応答として待てる長さを目安にしたもので、業務側の要求として確かめていません（N20）。
+> **線 1 を緩める（「数分」も同期 API にする）と、同期 API の数と、ハブが止まったときに止まる操作が増えます。**
+
+---
+### 5.4 取引の一覧
+
+アプリの範囲は [00](00-overview.md) §3 の製品構成（ERP = 販売・生産・店舗、HCM、両者が共有する MDM）に、**未決の購買（Q-31）と会計・経費（Q-39）を仮に入れた**ものです。
+
+#### 5.4.1 起こす人・対象・きっかけ・場所・目的
+
+| ID | 取引 | 起こす人 | 対象 | きっかけ | 場所 | 目的 |
+|---|---|---|---|---|---|---|
+| TR-01 | 在庫の照会 | 営業・店舗スタッフ・生産計画 | 品目 × 場所の利用できる数（在庫 − 引当） | 受注入力・接客・計画のたび | 本社・店舗・EC（想定） | 約束できる数を知る |
+| TR-02 | 在庫の引当 | 営業・店舗スタッフ・生産計画 | 受注・取り置き・製造指図に在庫を割り当てる | 受注・指図の確定時 | 本社・店舗・工場 | 同じ在庫を二重に約束しない |
+| TR-03 | 在庫の移動 | 倉庫・店舗・製造現場 | 入庫・出庫・移動・棚卸の差異 | 出荷・受入・製造・販売・棚卸のたび | 倉庫・店舗・工場 | 残高を 1 つに保つ |
+| TR-04 | ロット・シリアルの記録 | 倉庫・製造現場 | 受入・製造で付く番号と、どの移動に付いたか | 受入・製造のたび | 倉庫・工場 | 回収・品質問題で辿る |
+| TR-10 | 受注の確定 | 営業・顧客（EC） | 受注明細 | 受注のたび | 本社・EC | 売る約束を記録する |
+| TR-11 | 出荷の確定 | 倉庫 | 出荷明細 | 出荷のたび | 倉庫 | 売上計上の起点 |
+| TR-12 | 請求 | 経理・営業事務 | 請求書・売掛 | 締め日 | 本社 | 代金を受け取る |
+| TR-13 | 与信の確認・消費 | 営業 | 取引先ごとの与信枠の残り | 受注のたび（入金で戻る） | 本社 | 枠を超えて売らない |
+| TR-20 | 発注 | 購買担当 | 発注明細 | 所要・補充のたび | 本社 | 仕入先に頼む |
+| TR-21 | 受入 | 倉庫 | 受入明細 | 入荷のたび | 倉庫 | 受け取りと検収 |
+| TR-30 | 製造の実績（原価） | 製造現場 | 指図ごとの完成数・使った部材 | 工程の完了のたび（原価は締め） | 工場 | 原価と在庫を確定する |
+| TR-31 | 所要量計算の結果 | 生産計画 | 発注・製造の提案 | 日次・週次 | 本社 | 足りない部材を先に手当てする |
+| TR-40 | POS の売上 | 店舗スタッフ・顧客 | レシートの明細 | レジのたび | 店舗 | 店舗の売上を記録する |
+| TR-50 | 勤怠の締め | 従業員・労務担当 | 勤務実績・残業・休暇 | 月次の締め | 全拠点 | 給与を計算する |
+| TR-51 | 給与の確定 | 労務担当 | 給与・法定福利費 | 月次 | 本社 | 人件費を会計に載せる |
+| TR-52 | 評価 | 上長・人事 | 評価結果 | 期ごと | 全拠点 | 処遇を決める |
+| TR-60 | 仕訳の計上 | 会計（自動）・経理 | 仕訳 | 各アプリの確定を受けて | 本社 | 帳簿をつける |
+| TR-61 | 入金・消込 | 経理 | 入金と請求の突き合わせ | 入金のたび | 本社 | 売掛を消す |
+| TR-62 | 経費精算 | 従業員 | 経費の申請・精算 | 随時 | 全拠点 | 立替を払う |
+| TR-70 | 伝票の連結 | 自動 | 元の伝票 ↔ 先の伝票 | 確定イベントのたび | — | 受注から仕訳まで辿る |
+| TR-71 | 採番 | 自動 | 全社 ID・伝票番号 | 登録のたび | — | 番号を重複させない |
+| TR-72 | 承認の受付 | 申請者・承認者 | 申請と承認経路（組織から決まる） | 申請のたび | 全拠点 | 職務分離・統制 |
+| TR-73 | 操作の記録 | 自動 | 誰が・いつ・何をしたか | 操作のたび | — | 監査・電子帳簿保存法の訂正削除履歴 |
+
+#### 5.4.2 発生元・連携先・頻度と判定
+
+| ID | 発生元 | 連携先 | 記録と連携のしかた | 頻度 | 許容する遅れ | 区分 | 方式 |
+|---|---|---|---|---|---|---|---|
+| TR-01 | 販売・店舗・生産 | ハブ（在庫） | 参照 | 多い（書き込みより多い） | **即時** | 共通（§3.3 の I13 を読む） | **同期 API（参照）**。02 §3 の段階 1 では `hub` スキーマの直接読みでもよい（どちらにするかは Q-33） |
+| TR-02 | 販売・店舗・生産 | ハブ（在庫） | 更新 | 多い。人気の品目に同時に集中 | **即時** | 共通（I14。置き場所は N5 で未決。ここではハブに置く前提） | **同期 API（更新）** |
+| TR-03 | 販売・購買・生産・店舗 | ハブ（在庫） | 追記のみ（[05](05-data-future.md) §2.3） | 多い | **即時** | 共通（I13） | **同期 API（記録）** |
+| TR-04 | 購買・生産 | ハブ（在庫） | 追記（TR-03 と同じ記録に付ける） | 中 | **即時** | 共通（I4・仮） | **同期 API（記録）** |
+| TR-10 | 販売 | 生産（計画）・ハブ（連結） | 販売に記録し、確定をイベントで出す | 多い | 分 | 個別（P15） | イベント |
+| TR-11 | 販売 | 会計・ハブ（連結）。在庫は TR-03 | 同上 | 多い | 分 | 個別（P15） | イベント |
+| TR-12 | 販売 | 会計 | 仕訳ゲートウェイ経由 | 中 | 時間 | 個別（P15） | イベント |
+| TR-13 | 販売（使う）・会計（入金で戻す。TR-61） | ハブ（与信） | 使うときは同期で更新、戻すときは入金のイベント | 中 | **即時**（使うとき） | **共通の候補**（§3.3 では P12 与信限度が個別・販売） | **同期 API（更新）** |
+| TR-20 | 購買 | ハブ（連結）・会計 | 購買に記録し、確定をイベントで出す | 中 | 時間 | 個別（P16） | イベント |
+| TR-21 | 購買 | 会計。在庫は TR-03 | 同上 | 中 | 時間 | 個別（P16） | イベント |
+| TR-30 | 生産 | 会計。引当・在庫は TR-02・TR-03 | 原価は締めでイベント | 中 | 日次以降 | 個別（I15） | イベント（締め） |
+| TR-31 | 生産 | 購買 | 定時の処理で渡す | 少（まとめて） | 日次以降 | 個別 | 定時の処理 |
+| TR-40 | 店舗 | 会計（集計）。在庫は TR-03 | 店舗に記録し、集計をイベントで出す | 多い | 時間 | 個別（I16） | イベント |
+| TR-50 | HCM（勤怠） | HCM（給与） | 締めで渡す | 中 | 日次以降 | 個別（O18。HCM の中） | 定時の処理 |
+| TR-51 | HCM | 会計 | 仕訳ゲートウェイ経由 | 少 | 日次以降 | 個別（O18） | イベント |
+| TR-52 | HCM | 出ない | HCM の中 | 少 | — | 個別のみ | — |
+| TR-60 | 仕訳ゲートウェイ | 会計 | イベントを受けて記録（[02](02-system.md) §2.1 規則 1） | 多い | 時間 | 個別（X12） | イベント |
+| TR-61 | 会計 | 販売（請求の状態）・ハブ（与信を戻す） | 確定をイベントで出す | 中 | 時間 | 個別 | イベント |
+| TR-62 | 経費（Q-39） | 会計 | 仕訳ゲートウェイ経由 | 中 | 時間 | 個別 | イベント |
+| TR-70 | 全アプリ | ハブ（連結） | 確定イベントから作る（追記のみ） | 多い | 分 | 共通（X8） | イベント |
+| TR-71 | 全アプリ | ハブ | 更新 | 多い | **即時** | 共通（[02](02-system.md) §2） | **同期 API** |
+| TR-72 | 全アプリ | ハブ（承認） | 更新 | 中 | **即時**（受付） | **共通の候補**（§3.3 では O15 承認経路が要判断。N3） | **同期 API** |
+| TR-73 | 全アプリ | ハブ（記録） | 追記 | 多い | 分 | **共通の候補（§3.3 の 63 件に無い）** | イベント |
+
+> **「頻度」の多い／中／少は、業務の性質からの想定です。** テナントあたりの件数・ピーク時の同時実行数は確かめていません。同期 API の性能の要求は、この数で決まります。
+
+---
+### 5.5 仕分けの結果
+
+| 区分 | 件数 | ID | 方式 |
+|---|---|---|---|
+| **共通** | **6** | TR-01〜04、TR-70、TR-71 | 即時の 5 件は同期 API、TR-70 はイベント |
+| **共通の候補** | **3** | TR-13 与信、TR-72 承認、TR-73 操作の記録 | 即時の 2 件は同期 API、TR-73 はイベント |
+| 個別（連携あり） | 13 | TR-10〜12、TR-20・21、TR-30・31、TR-40、TR-50・51、TR-60〜62 | イベント 11、定時の処理 2 |
+| 個別のみ | 1 | TR-52 | — |
+| **計** | **23** | | **同期 API 7 / イベント 13 / 定時の処理 2 / なし 1** |
+
+**§3（マスタの仕分け）との違い**
+
+| §3 での扱い | §5 での扱い | 理由 |
+|---|---|---|
+| 共通トランザクション 4 件（I4・I13・I14・X8） | そのまま共通（TR-02〜04、TR-70）。I13 を「読む」側を TR-01 として分けた | 参照と更新で、API の性質（性能・止まったときの影響）が違うため |
+| 採番は 02 §2 の同期 API | 共通（TR-71） | §3.3 の表はエンティティの一覧で、採番は取引の側で拾った |
+| P12 与信限度は個別（販売。会計は読むだけ） | **与信の消費（使った額）を共通の候補に**（TR-13） | 限度額（ルール）は販売が決めるが、使った額は受注（販売）で増え、入金（会計）で減る。**会計が「読むだけ」という §3.3 の判定と食い違う**ため、限度と消費を分けて持つかを N22 で決める |
+| O15 承認経路は個別（要判断。N3） | 承認の受付を共通の候補に（TR-72） | N3（共通の承認の仕組みを作るか）と同じ問い。**N3 で決める**（新しい論点は立てない） |
+| — | 操作の記録を共通の候補に（TR-73） | §3.3 の 63 件に無い。監査と電子帳簿保存法の訂正削除履歴で、全アプリが書く（N22） |
+
+**会計へ渡す取引はすべてイベントです。** 仕訳は「イベント → 仕訳ゲートウェイ → 会計」の 1 経路という [02](02-system.md) §2.1 規則 1 を変えていません。
+
+---
+### 5.6 取引テーブルの項目と汎化（素案）
+
+#### 5.6.1 なぜ汎化するか
+
+取引は 23 件（§5.4）あり、アプリごとにテーブルを作ると、**同じ意味の列が別の名前・別の型で増えていきます**（例: 受注日・発注日・出荷日・計上日）。データ HUB（[05](05-data-future.md) §1.0）で全社の取引を 1 か所に集めるとき、列の意味が揃っていないと、集めたあとで読み替えの表が要ります。そこで、**7W2H（§5.2）で列の組を決め、上ほど汎化、下ほど個別**の 3 段で揃えます。
+
+**図 A-22** 取引テーブルの汎化（素案）
+
+<!-- diagram:a-22 -->
+
+<svg viewBox="0 0 1486 804" role="img" aria-label="取引テーブルの汎化の素案。上の段は汎化した取引で、取引ヘッダ（取引 ID・テナント・種類・Who・When・Where・Why・状態、追記のみ）と取引明細（What・FromWhere・ToWhere・How は数量などお金以外・How much はお金）。残高は明細の集計、伝票の連結は元と先の取引を結ぶ。中の段は 4 つの種類で、約定・移動・金銭・記録がそれぞれ上の列を引き継ぎ固有の列を足す。下の段は各アプリの個別テーブルで、約定は受注・発注・引当・与信の消費、移動は在庫の移動・出荷・受入・製造の実績、金銭は請求・入金と消込・経費精算・給与・仕訳・POS の売上、記録は勤怠・承認・操作の記録・評価。右に受注のテーブルへ 7W2H を当てた例。汎化は列の名前と意味を揃える論理の汎化で、物理の表は各アプリに置く。" style="width:100%;height:auto;min-width:min(100%,1218px);max-width:1486px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arA220" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
+  <marker id="arA221" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--info)"/></marker>
+  <marker id="arA222" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker>
+  <marker id="arA223" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
+  <filter id="shA22" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter>
+  </defs>
+  <text x="20" y="20.5" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--accent2)">A-22 取引テーブルの汎化（素案）— 上ほど汎化（共通の型）、下ほど個別（各アプリのテーブル）。列は 7W2H で揃える</text>
+  <rect x="20" y="36" width="130" height="206" rx="12" fill="var(--bg3)" stroke="var(--accent2)" stroke-width="1.8"/><g transform="translate(74,43) scale(0.916667,0.916667) translate(-0,-0)" fill="var(--accent2)"><path d="M4 2.5h13.5a2 2 0 0 1 2 2V19H6.2A2.2 2.2 0 0 1 4 16.8z"/><path d="M6 20h14v1.8H6z"/></g><text x="85" y="204.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">汎化</text><text x="85" y="218.6" text-anchor="middle" font-size="9.7" fill="var(--muted)">共通の型</text><text x="85" y="232.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">（論理）</text>
+  <rect x="170" y="36" width="976" height="206" rx="6.18" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6"/>
+  <text x="180" y="55.0" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">取引 — すべての取引が持つ列の組（7W2H）</text>
+  <rect x="180" y="66" width="470" height="138" rx="12" fill="var(--bg)" stroke="var(--accent2)" stroke-width="1.8" filter="url(#shA22)"/><g transform="translate(187,73) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--info)"><path d="M3 3.5h18v4.5H3z"/><path d="M3 9.5h18v3H3z"/><path d="M3 14h18v3H3z"/><path d="M3 18.5h18v2.5H3z"/></g><text x="216" y="81.5" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">取引ヘッダ（1 件の取引に 1 行）</text><text x="216" y="94.4" text-anchor="start" font-size="8.7" fill="var(--muted)">取引 ID（全社 ID）・テナント・取引の種類</text><text x="216" y="107.3" text-anchor="start" font-size="8.7" fill="var(--muted)">Who 当事者（起票者・承認者・取引先）と役割</text><text x="216" y="120.3" text-anchor="start" font-size="8.7" fill="var(--muted)">When 発生日時・計上日・基準日</text><text x="216" y="133.2" text-anchor="start" font-size="8.7" fill="var(--muted)">Where 拠点・倉庫・店舗・チャネル</text><text x="216" y="146.1" text-anchor="start" font-size="8.7" fill="var(--muted)">Why 事由（区分・理由）・元の取引</text><text x="216" y="159.0" text-anchor="start" font-size="8.7" fill="var(--muted)">状態（未確定 → 確定 → 取消）。直さず追記</text>
+  <rect x="666" y="66" width="470" height="138" rx="12" fill="var(--bg)" stroke="var(--accent2)" stroke-width="1.8" filter="url(#shA22)"/><g transform="translate(673,73) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--info)"><path d="M3 3.5h18v4.5H3z"/><path d="M3 9.5h18v3H3z"/><path d="M3 14h18v3H3z"/><path d="M3 18.5h18v2.5H3z"/></g><text x="702" y="81.5" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">取引明細（1 件の取引に複数行）</text><text x="702" y="94.4" text-anchor="start" font-size="8.7" fill="var(--muted)">What 品目・サービス</text><text x="702" y="107.3" text-anchor="start" font-size="8.7" fill="var(--muted)">FromWhere 移動元（場所・口座・相手）</text><text x="702" y="120.3" text-anchor="start" font-size="8.7" fill="var(--muted)">ToWhere 移動先（場所・口座・相手）</text><text x="702" y="133.2" text-anchor="start" font-size="8.7" fill="var(--muted)">How 数量・単位・時間（お金以外の量）</text><text x="702" y="146.1" text-anchor="start" font-size="8.7" fill="var(--muted)">How much 金額・単価・税・通貨（お金）</text>
+  <text x="658" y="227.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent2)">下の 4 種は、この列の組をそのまま引き継ぎ、種類に固有の列だけを足す</text>
+  <rect x="1166" y="66" width="300" height="66" rx="6.6" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" filter="url(#shA22)"/><g transform="translate(1173,89) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--ok)"><path d="M3 20.5h18V22H3z"/><path d="M4.5 12h3.5v7H4.5z"/><path d="M10.2 7h3.6v12h-3.6z"/><path d="M16 3h3.5v16H16z"/></g><text x="1200" y="89.5" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">残高（取引の集計）</text><text x="1200" y="102.4" text-anchor="start" font-size="8.7" fill="var(--muted)">在庫・売掛・与信の残り・休暇の残</text><text x="1200" y="115.3" text-anchor="start" font-size="8.7" fill="var(--muted)">取引から計算し、直接は書かない</text>
+  <rect x="1166" y="142" width="300" height="66" rx="6.6" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" filter="url(#shA22)"/><g transform="translate(1173,165) scale(0.833333,0.833333) translate(-0,-0)" fill="var(--warn)"><path d="M13.5 2L4 14h6.5l-1.5 8 10-12.5h-6.5z"/></g><text x="1200" y="165.5" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">伝票の連結（X8）</text><text x="1200" y="178.4" text-anchor="start" font-size="8.7" fill="var(--muted)">元の取引 ↔ 先の取引</text><text x="1200" y="191.3" text-anchor="start" font-size="8.7" fill="var(--muted)">受注 → 出荷 → 請求 → 仕訳を辿る</text>
+  <text x="1148" y="90.2" text-anchor="start" font-size="9" fill="var(--warn)">集計</text>
+  <rect x="20" y="282" width="130" height="112" rx="11.2" fill="var(--bg3)" stroke="var(--info)" stroke-width="1.8"/><g transform="translate(74,289) scale(0.916667,0.916667) translate(-0,-0)" fill="var(--info)"><path d="M3 3h8v8H3z"/><path d="M13 3h8v8h-8z"/><path d="M3 13h8v8H3z"/><path d="M13 13h8v8h-8z"/></g><text x="85" y="356.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">種類</text><text x="85" y="370.6" text-anchor="middle" font-size="9.7" fill="var(--muted)">振る舞いで</text><text x="85" y="384.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">4 つに分ける</text>
+  <rect x="170" y="282" width="233" height="112" rx="11.2" fill="var(--bg)" stroke="var(--info)" stroke-width="2" filter="url(#shA22)"/><text x="286.5" y="322.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">約定（約束）</text><text x="286.5" y="335.0" text-anchor="middle" font-size="8.7" fill="var(--muted)">相手との約束。状態が進む</text><text x="286.5" y="347.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">主な列: Who・What・How・How much</text><text x="286.5" y="360.8" text-anchor="middle" font-size="8.7" fill="var(--muted)">足す列: 納期・有効期限</text>
+  <rect x="417" y="282" width="233" height="112" rx="11.2" fill="var(--bg)" stroke="var(--ok)" stroke-width="2" filter="url(#shA22)"/><text x="533.5" y="322.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">移動（物の動き）</text><text x="533.5" y="335.0" text-anchor="middle" font-size="8.7" fill="var(--muted)">From / To が場所</text><text x="533.5" y="347.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">主な列: What・How（数量）</text><text x="533.5" y="360.8" text-anchor="middle" font-size="8.7" fill="var(--muted)">足す列: ロット（I4）</text>
+  <rect x="664" y="282" width="233" height="112" rx="11.2" fill="var(--bg)" stroke="var(--warn)" stroke-width="2" filter="url(#shA22)"/><text x="780.5" y="322.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">金銭（お金の動き）</text><text x="780.5" y="335.0" text-anchor="middle" font-size="8.7" fill="var(--muted)">From / To が勘定・口座・相手</text><text x="780.5" y="347.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">主な列: How much</text><text x="780.5" y="360.8" text-anchor="middle" font-size="8.7" fill="var(--muted)">足す列: 支払期日・税区分</text>
+  <rect x="911" y="282" width="233" height="112" rx="11.2" fill="var(--bg)" stroke="var(--accent2)" stroke-width="2" filter="url(#shA22)"/><text x="1027.5" y="322.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">記録（実績・申請）</text><text x="1027.5" y="335.0" text-anchor="middle" font-size="8.7" fill="var(--muted)">物もお金も動かない事実</text><text x="1027.5" y="347.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">主な列: Who・When・How（時間）</text><text x="1027.5" y="360.8" text-anchor="middle" font-size="8.7" fill="var(--muted)">足す列: 承認の段階</text>
+  <rect x="20" y="434" width="130" height="312" rx="12" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.8"/><g transform="translate(74,441) scale(0.916667,0.916667) translate(-0,-0)" fill="var(--info)"><path d="M12 2c-4.4 0-8 1.3-8 3v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5c0-1.7-3.6-3-8-3z"/></g><text x="85" y="708.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">個別</text><text x="85" y="722.6" text-anchor="middle" font-size="9.7" fill="var(--muted)">各アプリの</text><text x="85" y="736.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">テーブル（物理）</text>
+  <rect x="170" y="434" width="233" height="312" rx="6.99" fill="var(--bg2)" stroke="var(--info)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="286.5" y="450.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--info)">個別のテーブル（スキーマ）</text>
+  <path d="M178,467 A108.5,5 0 0 1 395,467 V497 A108.5,5 0 0 1 178,497 Z" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--border2)" stroke-width="1.3"/><path d="M178,467 A108.5,5 0 0 0 395,467" fill="none" stroke="var(--border2)" stroke-width="1.3"/><text x="286.5" y="479.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">受注</text><text x="286.5" y="491.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">sales・P15・TR-10</text>
+  <path d="M178,513 A108.5,5 0 0 1 395,513 V543 A108.5,5 0 0 1 178,543 Z" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--border2)" stroke-width="1.3" stroke-dasharray="5 4"/><path d="M178,513 A108.5,5 0 0 0 395,513" fill="none" stroke="var(--border2)" stroke-width="1.3"/><text x="286.5" y="525.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">発注</text><text x="286.5" y="537.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">未割当（Q-31）・P16・TR-20</text>
+  <path d="M178,559 A108.5,5 0 0 1 395,559 V589 A108.5,5 0 0 1 178,589 Z" fill="color-mix(in srgb,var(--info) 22%,var(--bg2))" stroke="var(--info)" stroke-width="1.3"/><path d="M178,559 A108.5,5 0 0 0 395,559" fill="none" stroke="var(--info)" stroke-width="1.3"/><text x="286.5" y="571.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">引当</text><text x="286.5" y="583.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">hub・I14・TR-02</text>
+  <path d="M178,605 A108.5,5 0 0 1 395,605 V635 A108.5,5 0 0 1 178,635 Z" fill="color-mix(in srgb,var(--info) 22%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" stroke-dasharray="5 4"/><path d="M178,605 A108.5,5 0 0 0 395,605" fill="none" stroke="var(--info)" stroke-width="1.3"/><text x="286.5" y="617.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">与信の消費</text><text x="286.5" y="629.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">hub（候補）・TR-13</text>
+  <rect x="417" y="434" width="233" height="312" rx="6.99" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="533.5" y="450.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ok)">個別のテーブル（スキーマ）</text>
+  <path d="M425,467 A108.5,5 0 0 1 642,467 V497 A108.5,5 0 0 1 425,497 Z" fill="color-mix(in srgb,var(--info) 22%,var(--bg2))" stroke="var(--info)" stroke-width="1.3"/><path d="M425,467 A108.5,5 0 0 0 642,467" fill="none" stroke="var(--info)" stroke-width="1.3"/><text x="533.5" y="479.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">在庫の移動</text><text x="533.5" y="491.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">hub・I13・TR-03</text>
+  <path d="M425,513 A108.5,5 0 0 1 642,513 V543 A108.5,5 0 0 1 425,543 Z" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--border2)" stroke-width="1.3"/><path d="M425,513 A108.5,5 0 0 0 642,513" fill="none" stroke="var(--border2)" stroke-width="1.3"/><text x="533.5" y="525.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">出荷</text><text x="533.5" y="537.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">sales・P15・TR-11</text>
+  <path d="M425,559 A108.5,5 0 0 1 642,559 V589 A108.5,5 0 0 1 425,589 Z" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--border2)" stroke-width="1.3" stroke-dasharray="5 4"/><path d="M425,559 A108.5,5 0 0 0 642,559" fill="none" stroke="var(--border2)" stroke-width="1.3"/><text x="533.5" y="571.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">受入</text><text x="533.5" y="583.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">未割当（Q-31）・P16・TR-21</text>
+  <path d="M425,605 A108.5,5 0 0 1 642,605 V635 A108.5,5 0 0 1 425,635 Z" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--border2)" stroke-width="1.3"/><path d="M425,605 A108.5,5 0 0 0 642,605" fill="none" stroke="var(--border2)" stroke-width="1.3"/><text x="533.5" y="617.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">製造の実績</text><text x="533.5" y="629.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">production・I15・TR-30</text>
+  <rect x="664" y="434" width="233" height="312" rx="6.99" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="780.5" y="450.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn)">個別のテーブル（スキーマ）</text>
+  <path d="M672,467 A108.5,5 0 0 1 889,467 V497 A108.5,5 0 0 1 672,497 Z" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--border2)" stroke-width="1.3"/><path d="M672,467 A108.5,5 0 0 0 889,467" fill="none" stroke="var(--border2)" stroke-width="1.3"/><text x="780.5" y="479.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">請求</text><text x="780.5" y="491.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">sales・P15・TR-12</text>
+  <path d="M672,513 A108.5,5 0 0 1 889,513 V543 A108.5,5 0 0 1 672,543 Z" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--border2)" stroke-width="1.3"/><path d="M672,513 A108.5,5 0 0 0 889,513" fill="none" stroke="var(--border2)" stroke-width="1.3"/><text x="780.5" y="525.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">入金・消込</text><text x="780.5" y="537.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">accounting・TR-61</text>
+  <path d="M672,559 A108.5,5 0 0 1 889,559 V589 A108.5,5 0 0 1 672,589 Z" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--border2)" stroke-width="1.3" stroke-dasharray="5 4"/><path d="M672,559 A108.5,5 0 0 0 889,559" fill="none" stroke="var(--border2)" stroke-width="1.3"/><text x="780.5" y="571.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">経費精算</text><text x="780.5" y="583.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">未割当（Q-39）・TR-62</text>
+  <path d="M672,605 A108.5,5 0 0 1 889,605 V635 A108.5,5 0 0 1 672,635 Z" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--border2)" stroke-width="1.3"/><path d="M672,605 A108.5,5 0 0 0 889,605" fill="none" stroke="var(--border2)" stroke-width="1.3"/><text x="780.5" y="617.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">給与</text><text x="780.5" y="629.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">hcm・O18・TR-51</text>
+  <path d="M672,651 A108.5,5 0 0 1 889,651 V681 A108.5,5 0 0 1 672,681 Z" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--border2)" stroke-width="1.3"/><path d="M672,651 A108.5,5 0 0 0 889,651" fill="none" stroke="var(--border2)" stroke-width="1.3"/><text x="780.5" y="663.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">仕訳</text><text x="780.5" y="675.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">accounting・X12・TR-60</text>
+  <path d="M672,697 A108.5,5 0 0 1 889,697 V727 A108.5,5 0 0 1 672,727 Z" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--border2)" stroke-width="1.3" stroke-dasharray="5 4"/><path d="M672,697 A108.5,5 0 0 0 889,697" fill="none" stroke="var(--border2)" stroke-width="1.3"/><text x="780.5" y="709.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">POS の売上</text><text x="780.5" y="721.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">未割当（Q-31）・I16・TR-40</text>
+  <rect x="911" y="434" width="233" height="312" rx="6.99" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="1027.5" y="450.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent2)">個別のテーブル（スキーマ）</text>
+  <path d="M919,467 A108.5,5 0 0 1 1136,467 V497 A108.5,5 0 0 1 919,497 Z" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--border2)" stroke-width="1.3"/><path d="M919,467 A108.5,5 0 0 0 1136,467" fill="none" stroke="var(--border2)" stroke-width="1.3"/><text x="1027.5" y="479.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">勤怠</text><text x="1027.5" y="491.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">hcm・O18・TR-50</text>
+  <path d="M919,513 A108.5,5 0 0 1 1136,513 V543 A108.5,5 0 0 1 919,543 Z" fill="color-mix(in srgb,var(--info) 22%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" stroke-dasharray="5 4"/><path d="M919,513 A108.5,5 0 0 0 1136,513" fill="none" stroke="var(--info)" stroke-width="1.3"/><text x="1027.5" y="525.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">承認</text><text x="1027.5" y="537.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">hub（候補）・TR-72</text>
+  <path d="M919,559 A108.5,5 0 0 1 1136,559 V589 A108.5,5 0 0 1 919,589 Z" fill="color-mix(in srgb,var(--info) 22%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" stroke-dasharray="5 4"/><path d="M919,559 A108.5,5 0 0 0 1136,559" fill="none" stroke="var(--info)" stroke-width="1.3"/><text x="1027.5" y="571.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">操作の記録</text><text x="1027.5" y="583.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">hub（候補）・TR-73</text>
+  <path d="M919,605 A108.5,5 0 0 1 1136,605 V635 A108.5,5 0 0 1 919,635 Z" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--border2)" stroke-width="1.3"/><path d="M919,605 A108.5,5 0 0 0 1136,605" fill="none" stroke="var(--border2)" stroke-width="1.3"/><text x="1027.5" y="617.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">評価</text><text x="1027.5" y="629.9" text-anchor="middle" font-size="8.7" fill="var(--muted)">hcm・TR-52</text>
+  <rect x="1166" y="282" width="300" height="464" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6"/>
+  <text x="1176" y="300.8" text-anchor="start" font-size="10.5" font-weight="700" fill="var(--text)">例: 受注のテーブルに当てると</text>
+  <rect x="1176" y="312" width="280" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><text x="1186" y="326.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">Who</text><text x="1186" y="338.9" text-anchor="start" font-size="8.7" fill="var(--muted)">得意先（P3）・担当営業</text>
+  <rect x="1176" y="352" width="280" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><text x="1186" y="366.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">What</text><text x="1186" y="378.9" text-anchor="start" font-size="8.7" fill="var(--muted)">品目（I3）</text>
+  <rect x="1176" y="392" width="280" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><text x="1186" y="406.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">When</text><text x="1186" y="418.9" text-anchor="start" font-size="8.7" fill="var(--muted)">受注日・納期・基準日</text>
+  <rect x="1176" y="432" width="280" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><text x="1186" y="446.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">Where</text><text x="1186" y="458.9" text-anchor="start" font-size="8.7" fill="var(--muted)">出荷する拠点（O5）・EC</text>
+  <rect x="1176" y="472" width="280" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><text x="1186" y="486.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">Why</text><text x="1186" y="498.9" text-anchor="start" font-size="8.7" fill="var(--muted)">受注の区分（通常・返品）</text>
+  <rect x="1176" y="512" width="280" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><text x="1186" y="526.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">From → To</text><text x="1186" y="538.9" text-anchor="start" font-size="8.7" fill="var(--muted)">自社 → 得意先の納入先（P4）</text>
+  <rect x="1176" y="552" width="280" height="34" rx="3.4" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3"/><text x="1186" y="566.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">How</text><text x="1186" y="578.9" text-anchor="start" font-size="8.7" fill="var(--muted)">数量・単位（I8 で換算）</text>
+  <rect x="1176" y="592" width="280" height="34" rx="3.4" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3"/><text x="1186" y="606.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">How much</text><text x="1186" y="618.9" text-anchor="start" font-size="8.7" fill="var(--muted)">単価・金額・消費税・通貨</text>
+  <rect x="1176" y="632" width="280" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><text x="1186" y="646.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">固有の列</text><text x="1186" y="658.9" text-anchor="start" font-size="8.7" fill="var(--muted)">納期・与信の確認結果</text>
+  <text x="20" y="770.6" text-anchor="start" font-size="10" fill="var(--muted)">上向きの矢印 = 汎化（下の段は上の段の列をすべて持つ）　円柱 = 物理のテーブル（青い円柱はハブ）　点線 = スキーマ未割当・候補　｜　スキーマ名は 03 §4.1（hub は今のマスタ管理ハブ。サービス HUB・データ HUB への分け方は N27）。番号は 04 §3.3・本書 §5.4</text>
+  <text x="20" y="790.6" text-anchor="start" font-size="10" fill="var(--muted)">汎化は「列の名前と意味を揃える」論理の汎化で、物理の表は各アプリに置く（§5.6.3 の案 2）。1 つの汎用の表にまとめる案は採らない</text>
+  <path d="M650,135 L666,135" fill="none" stroke="var(--accent2)" stroke-width="1.6" marker-end="url(#arA220)"/>
+  <path d="M1136,99 L1166,99" fill="none" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arA223)"/>
+  <path d="M286.5,282 L286.5,234" fill="none" stroke="var(--info)" stroke-width="2" marker-end="url(#arA221)"/>
+  <path d="M533.5,282 L533.5,234" fill="none" stroke="var(--ok)" stroke-width="2" marker-end="url(#arA222)"/>
+  <path d="M780.5,282 L780.5,234" fill="none" stroke="var(--warn)" stroke-width="2" marker-end="url(#arA223)"/>
+  <path d="M1027.5,282 L1027.5,234" fill="none" stroke="var(--accent2)" stroke-width="2" marker-end="url(#arA220)"/>
+  <path d="M286.5,438 L286.5,394" fill="none" stroke="var(--info)" stroke-width="1.6" marker-end="url(#arA221)"/>
+  <path d="M533.5,438 L533.5,394" fill="none" stroke="var(--ok)" stroke-width="1.6" marker-end="url(#arA222)"/>
+  <path d="M780.5,438 L780.5,394" fill="none" stroke="var(--warn)" stroke-width="1.6" marker-end="url(#arA223)"/>
+  <path d="M1027.5,438 L1027.5,394" fill="none" stroke="var(--accent2)" stroke-width="1.6" marker-end="url(#arA220)"/>
+</svg>
+
+<!-- /diagram:a-22 -->
+
+#### 5.6.2 3 つの段
+
+| 段 | 中身 | 持つ列 |
+|---|---|---|
+| **汎化（取引）** | すべての取引が持つ列の組。**取引ヘッダ**（1 件に 1 行）と**取引明細**（1 件に複数行） | ヘッダ: 取引 ID（全社 ID）・テナント・種類・Who・When・Where・Why・状態。明細: What・FromWhere・ToWhere・How・How much |
+| **種類（4 つ）** | 振る舞いで分ける。**約定**（相手との約束。状態が進む）・**移動**（物の動き）・**金銭**（お金の動き）・**記録**（物もお金も動かない事実） | 上の列をすべて引き継ぎ、種類に固有の列だけを足す（約定: 納期・有効期限、移動: ロット、金銭: 支払期日・税区分、記録: 承認の段階） |
+| **個別（各アプリのテーブル）** | 物理のテーブル。スキーマは [03](03-infrastructure.md) §4.1 | 種類の列をすべて持ち、業務に固有の列を足す |
+
+| 種類 | 取引（§5.4 の ID） |
+|---|---|
+| 約定 | 受注 TR-10・発注 TR-20・引当 TR-02・与信の消費 TR-13 |
+| 移動 | 在庫の移動 TR-03・出荷 TR-11・受入 TR-21・製造の実績 TR-30 |
+| 金銭 | 請求 TR-12・入金と消込 TR-61・経費精算 TR-62・給与 TR-51・仕訳 TR-60・POS の売上 TR-40 |
+| 記録 | 勤怠 TR-50・承認 TR-72・操作の記録 TR-73・評価 TR-52 |
+
+**残高**（在庫・売掛・与信の残り・休暇の残）は**取引の集計**として計算し、直接は書きません。**伝票の連結**（X8・TR-70）は取引どうしを結ぶ表で、取引そのものではないため 4 種に入れていません。**図に入れた取引は 18 件で、§5.4 の 23 件のうち次の 5 件は入れていません**: 伝票の連結 TR-70（上のとおり）、在庫の照会 TR-01 と採番 TR-71（取引の行を作らない）、ロット・シリアルの記録 TR-04（移動の明細の列「ロット」として持つ）、所要量計算の結果 TR-31（計画の計算結果で、約束も移動も起きていない）。
+
+**迷うところが 2 つあります。** 引当（TR-02）と与信の消費（TR-13）は、物は動かない「押さえ」なので約定としましたが、在庫の側から見れば移動の一種とも読めます。POS の売上（TR-40）はお金と物の両方が動きますが、お金の受け取りを主として金銭に入れ、物の動きは在庫の移動（TR-03。§5.4.2）として別に記録する前提です（[05](05-data-future.md) §12.2 の 15）。
+
+#### 5.6.3 汎化をどこまで物理に反映するか
+
+| 案 | 中身 | 長所 | 短所 | 判定 |
+|---|---|---|---|---|
+| 1. 汎用の表を 1 つ | すべての取引を 1 つの表に入れ、固有の列は JSON などで持つ | 表が少ない。データ HUB に集めやすい | 固有の列の型と制約が DB で守れない。各アプリの所有がなくなる（§3.1 の個別アプリ「そのアプリだけが更新する」と、[02](02-system.md) §4 の「各アプリが読み書きするのは自分のスキーマだけ」に合わない） | 採らない |
+| **2. 論理で汎化、物理は個別**（推し） | 列の**名前と意味**を上の段に揃えるが、表は各アプリが持つ | アプリの所有を保てる。データ HUB には列の意味が揃った形で集まる | 揃っているかを機械で確かめる仕組みが要る（AI 駆動開発の知識 K に載せる想定） | **推す** |
+| 3. 共通ヘッダ + 個別明細 | ヘッダだけを共通の表にし、明細は各アプリ | 取引の一覧と連結を 1 か所で引ける | ヘッダの表に全アプリが書くため、共通トランザクションが増える | データ HUB の側で使う候補 |
+
+**推す理由**: 各アプリは自分のデータを持つ（[05](05-data-future.md) §1.0 のオーナーのイメージ）ので、物理の表は各アプリに置くのが筋です。**データ HUB は案 3 の形（共通ヘッダ + 種類ごとの明細）で集めると、全社の取引の一覧と連結が引きやすい**と考えていますが、確かめていません（[05](05-data-future.md) §12.2 の 16）。
+
+---
 ## 6. 選択肢と、採らなかった案
 
 ### 6.1 MDM にどこまで上げるか（Q-40 の本体）
@@ -675,7 +906,6 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形で�
 | **ルールごとの専用の表** | 価格表・部品表・取引条件をそれぞれの表にする | **推奨**。汎化するのはリソースと関係だけ（§2.2） |
 
 ---
-
 ## 7. 未決と、この文書が出す論点
 
 ### 7.1 依存する未決
@@ -684,15 +914,15 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形で�
 |---|---|
 | **Q-40** MDM にどこまで上げるか（12/19） | **本書全体**。§6.1 の「中」が推奨案 |
 | Q-02 全データ保有の持ち方（12/19） | ハブ方式を前提にした。崩れると §3 の正本の列がすべて変わる |
-| Q-05 人事マスタの履歴（12/19） | §5.3 |
+| Q-05 人事マスタの履歴（12/19） | [05](05-data-future.md) §2.3 |
 | Q-01 顧客改修の線引き（12/19） | §4 の「顧客が足した項目」 |
-| Q-03 / Q-36 テナント分離（12/19） | §1.3、§5.4 の食い違い 1 |
-| Q-29 / Q-35 既存アプリの中身（12/19） | §5.5 の「想定」すべて |
-| Q-33 配信方式（12/19） | §5.1・§5.2・§5.4 の 3。すべて段階 1（`hub` を直接読む）を前提にした |
-| Q-37 既存アプリの組み込み方（12/19） | §5.5。B2 は**マスタの所有権をハブへ移す合意**が前提 |
+| Q-03 / Q-36 テナント分離（12/19） | §1.3、[05](05-data-future.md) §2.4 の食い違い 1 |
+| Q-29 / Q-35 既存アプリの中身（12/19） | [05](05-data-future.md) §2.5 の「想定」すべて |
+| Q-33 配信方式（12/19） | [05](05-data-future.md) §2.1・§2.2・§2.4 の 3。すべて段階 1（`hub` を直接読む）を前提にした |
+| Q-37 既存アプリの組み込み方（12/19） | [05](05-data-future.md) §2.5。B2 は**マスタの所有権をハブへ移す合意**が前提 |
 | Q-31 購買・在庫は対象か（12/12、期限超過） | P14・P16・I4・I13・I14 |
 | Q-39 会計は GrowthNow の中か（12/12、期限超過） | X6・X11・X12、O10・O14 |
-| Q-32 分析基盤（1/9） | §5.6 |
+| Q-32 分析基盤（1/9） | [05](05-data-future.md) §2.6 |
 
 ### 7.2 起票していない候補
 
@@ -705,10 +935,11 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形で�
 | N3 | 承認経路（O15）を共通の仕組みにするか、各アプリに持たせるか | アプリごとに承認の作りがばらばらになる | 企画 + アーキ | 1/9 |
 | N4 | 取引条件（P11）をハブに置くか | 販売の請求と会計の債権で、締め日・支払日がずれうる | 業務 + アーキ | 12/26 |
 | N5 | 在庫をハブに置く場合、引当（I14）はどのサービスが行うか | 受注と在庫の整合を誰が守るかが決まらない | アーキ | 12/19（Q-40 と同時） |
-| N6 | 段階 1（同じ DB の `hub` を直接読む）でも、各アプリにマスタのローカルコピーを持たせるか | 02 §2 の 1 と本書 §5.4 の 3 が食い違ったまま。ハブや DB が止まったときに何を続けられるかが決まらない | アーキ | 12/26 |
+| N6 | 段階 1（同じ DB の `hub` を直接読む）でも、各アプリにマスタのローカルコピーを持たせるか | 02 §2 の 1 と[05](05-data-future.md) §2.4 の 3 が食い違ったまま。ハブや DB が止まったときに何を続けられるかが決まらない | アーキ | 12/26 |
+
+**取引（§5）の未決は、旧 07 の表のまま [05](05-data-future.md) §10.3・§10.4 に置きました**（N20 リアルタイムの線、N22 与信・操作の記録を共通にするか、Q-31 購買・Q-39 会計を仮に入れたこと ほか）。2 つの HUB の論点と同じ表に載っているためです。
 
 ---
-
 ## 8. 用語
 
 | 用語 | 本書での意味 |
@@ -720,29 +951,33 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形で�
 | 名寄せ | 別々に登録された同じ相手を、1 つの全社 ID にまとめること |
 | ID 台帳 / 版 | 変わらない識別子の表 / 有効期間つきの属性の表（§2.2） |
 | 共通コード | 区分・コードの一覧。名寄せは要らない |
-| 共通トランザクション | 2 つ以上のアプリが書く取引・残高（在庫など） |
+| 共通トランザクション | 2 つ以上のアプリが書く取引・残高（在庫など）。§5.1 では、処理の途中で最新の値を読む取引も含める（§3.4 の 4 件と §5.5 の 6 件の違いはこのため） |
 | 正本 | そのデータの正しい値を持つ場所。ほかの場所の値は写し |
+| 7W2H | 本書では FromWhere・ToWhere と 5W2H（Who・What・When・Where・Why・How・How much）。**取引テーブルの項目（カラム）を整理する枠**（§5.2）。How much はお金、How はそれ以外の量 |
+| 汎化 | 複数のテーブルに共通する列の組を、上位の型としてまとめること。下位のテーブルは上位の列をすべて持つ |
+| 引当 | 受注や製造指図のために、在庫を先に押さえておくこと |
+| 与信 | 取引先ごとに、代金を後払いで受けてよい上限 |
 
 ---
-
 ## 9. このドキュメントで確認していないこと
 
-1. **既存アプリがいまどのマスタを、どのコード体系で持っているかを見ていない**（Q-29 / Q-35）。§3 の「正本」と §5.5 の「今の持ち主」は To-Be と想定
+以下はマスタ（§1〜§4）と、§6 の選択肢についてです。**§5 の取引について確認していないことは、旧 07 の一覧を番号ごと [05](05-data-future.md) §12.2 に移しました**（2 つの HUB と同じ一覧に載っているため）。
+
+1. **既存アプリがいまどのマスタを、どのコード体系で持っているかを見ていない**（Q-29 / Q-35）。§3 の「正本」と [05](05-data-future.md) §2.5 の「今の持ち主」は To-Be と想定
 2. **63 件のエンティティの洗い出しは、こちらの整理**で、業務一覧（成果物 B-2）や既存アプリの画面と突き合わせていない。抜けがありうる（例: 経費、明細発行、プロジェクト、資産）
 3. **「使うアプリ」の列は想定**。とくに店舗管理は既存アプリの有無も分かっていない（Q-31）
 4. **ハブ方式（Q-02）、MDM に上げる範囲（Q-40）、履歴の持ち方（Q-05）、配信方式（Q-33）は未決**で、本書はすべて仮置き
 5. §6.2 の MDM の方式の分類は**モデルの知識によるもので、出典を取得していない**
-6. §5.1 の「同じ DB の中で外部キーを張れる」は、行レベルセキュリティを掛けた表どうしで外部キーの検査がどう振る舞うかを**確認していない**。別クラスタに分かれた段階（射影した写しに外部キーを張る）での整合の取り方も検討していない
-7. §5.2 の「基準日を強制する方法」は未定のまま
-8. §5.4 の食い違い 3（段階 1 ではローカルコピーは要らない）は、DB 自体が止まる場合と、読み取り専用のロールでの接続数を考えていない
+6. [05](05-data-future.md) §2.1 の「同じ DB の中で外部キーを張れる」は、行レベルセキュリティを掛けた表どうしで外部キーの検査がどう振る舞うかを**確認していない**。別クラスタに分かれた段階（射影した写しに外部キーを張る）での整合の取り方も検討していない
+7. [05](05-data-future.md) §2.2 の「基準日を強制する方法」は未定のまま
+8. [05](05-data-future.md) §2.4 の食い違い 3（段階 1 ではローカルコピーは要らない）は、DB 自体が止まる場合と、読み取り専用のロールでの接続数を考えていない
 9. 取引条件（P11）・単位換算（I8）・在庫の管理ルール（I9）をゴールデンにしたのは、2 つ以上のアプリが同じ値で計算するという想定による。逆に §3.2 で個別にした 7 件の「値が別」「照会するだけ」も想定。**どちらも実際の業務で確かめていない**
 10. 個人情報の扱い（従業員・取引先の担当者・銀行口座）について、法令や社内規程と照らし合わせていない
 11. 性能（ハブを全アプリが読むときの負荷）と費用は見積もっていない
-12. 本書の 4 つの図（A-04 / A-05 / A-06 / A-15）はこちらの整理で、決まったものではない
+12. §1〜§4 の 4 つの図（A-04 / A-05 / A-06 / A-15）はこちらの整理で、決まったものではない
 13. **D-09 を「ERP の中のアプリどうしの共有も MDM に含む」と読んだのは本書の解釈**で、オーナーに確認していない（§1.1）
 
 ---
-
 ## 関連
 
 - [全体像](00-overview.md) — 製品構成（ERP / HCM / MDM）
@@ -751,4 +986,4 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形で�
 - [未決事項台帳](../open-questions.md) — Q-40 ほか
 - [入門 03 マスタと履歴](../basics/03-master-rireki.md)
 - [成果物一覧](../requirements-deliverables.md) — C-4 概念データモデル
-- [05 データ管理の将来像](05-data-future.md) — 本書の仕分けを、カタログ（意味の台帳）にどう載せるか
+- [05 データの置き場所と管理](05-data-future.md) — 2 つの HUB・スキーマ・読み書きの経路と、本書の仕分けをカタログ（意味の台帳）にどう載せるか

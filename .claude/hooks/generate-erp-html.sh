@@ -704,10 +704,13 @@ for sdir, (stitle, sdesc) in SERIES.items():
         continue
     sslugs = {q.stem for q in smds}
     sreports = [parse_report(q, sslugs) for q in smds]        # ファイル名順＝学習順
+    # 2026-12-16: 欠番（統合して移設先の案内だけ残した文書）はページだけ作り、一覧・件数には出さない
+    retired = [r for r in sreports if '欠番' in r['meta'].get('文書 ID', '')]
     crumb = ('<a href="../../index.html">トップ</a> › '
              f'<a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">{stitle}</a>')
     for r in sreports:
         (d / f"{r['slug']}.html").write_text(build_page(r, crumb), encoding='utf-8')
+    sreports = [r for r in sreports if r not in retired]
     sidx = f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -822,7 +825,7 @@ LEGEND = """  <details class="legend" open>
   <thead><tr><th>ID</th><th>意味</th><th>範囲</th></tr></thead>
   <tbody>
   <tr><td><span class="cid">PM</span></td><td>PJ 運営（Project Management）。計画・台帳・一覧</td><td>PM-01 運営ガイド / PM-02 事前整理の計画 / PM-03 成果物一覧 / PM-04 未決事項台帳 / PM-05 図の棚卸し</td></tr>
-  <tr><td><span class="cid">AR</span></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-08。AR-06 は置き場所はアーキだが領域は AI 駆動開発</td></tr>
+  <tr><td><span class="cid">AR</span></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-06（07・08 は欠番）。AR-06 は置き場所はアーキだが領域は AI 駆動開発</td></tr>
   <tr><td><span class="cid">AI</span></td><td>AI 駆動開発。開発の仕組み（インプリメント設計）</td><td>AI-00 親 / AI-01〜AI-07 サブ</td></tr>
   <tr><td><span class="cid">LB</span></td><td>学習（ERP 入門。Learning Basics）。番号はファイル名と同じ</td><td>LB-00〜LB-60</td></tr>
   <tr><td><span class="cid" style="background:var(--muted)">A-1</span></td><td>成果物（成果物一覧の ID）。A 企画 / B 業務 / C 機能 / D 非機能 / E 方式 / F 管理 / G 概要設計（案）</td><td>A-1〜G-5。<strong>図の ID（A-01 など 2 桁）とは別物</strong></td></tr>

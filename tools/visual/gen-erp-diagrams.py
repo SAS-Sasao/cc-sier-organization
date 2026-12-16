@@ -325,7 +325,7 @@ def positioning(current: str) -> str:
     # 「どう作るか」は 2 冊。製品の構造（アーキテクチャ）と開発の仕組み（インプリメント設計）。
     # 2026-12-09 までアーキテクチャを PJ 運営ガイドに積んでいたため、列が 1 冊だった。
     g.append(docbox(COLS[1][0], 278, COLS[1][1], 54, "AR アーキテクチャ",
-                    [("AR-00〜08 製品の構造", 10.5, M, 400)],
+                    [("AR-00〜06 製品の構造", 10.5, M, 400)],
                     current=(current == "architecture")))
     g.append(docbox(COLS[1][0], 338, COLS[1][1], 54, "AI インプリメント設計",
                     [("AI-00 親 + AI-01〜07 開発の仕組み", 10.5, M, 400)],
@@ -344,7 +344,7 @@ def positioning(current: str) -> str:
 
     # ── 状態 ──
     g.append(docbox(cx[1] - 180, 434, 360, 72, "PM-04 未決事項台帳",
-                    [("何が決まっていないか — 未決 40・確認中 1 / 決定 10", 11, M, 400)],
+                    [("何が決まっていないか — 未決 39・確認中 1 / 決定 15", 11, M, 400)],
                     current=(current == "open-questions"), accent=WARN, tone=BG3))
     g.append(f'<text x="{cx[1]}" y="{524}" text-anchor="middle" font-size="10.5" fill="{M}">'
              f'台帳に載っていない未決は「決まった」ものとして扱われる</text>')
@@ -470,7 +470,7 @@ def stack() -> str:
     g.append(f'<text x="450" y="528" text-anchor="middle" font-size="11.5" font-weight="700" '
              f'fill="{M}">または</text>')
     g.append(f'<text x="450" y="574" text-anchor="middle" font-size="10.5" fill="{WARN}">'
-             f'選択基準は未決（Q-20）。Vercel を扱う標準は現状 0 件</text>')
+             f'本番は AWS、PoC 段階は Vercel（D-12）。Vercel を扱う標準は現状 0 件</text>')
 
     body = "\n  ".join(g)
     return (f'<svg viewBox="0 0 {W} 610" role="img" aria-label="前提とする構成。'
@@ -1348,7 +1348,7 @@ def feature_matrix() -> str:
 # ════════════════════════════════════════════════════════════
 def architecture() -> str:
     U = "A1"
-    W, H = 1180, 790
+    W, H = 1180, 1020
     g = [defs(U)]
     INFO = "var(--info)"
 
@@ -1394,105 +1394,157 @@ def architecture() -> str:
         return (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{c}" stroke-width="1.8"{d}'
                 f'{ms} marker-end="url(#arE{U})"/>')
 
+    # ── A-20 からのスコープ（オーナー指示 2026-12-16: 全体イメージからアプリケーションへ絞った感じを出す）──
     g.append(f'<text x="20" y="24" font-size="15" font-weight="700" fill="{T}">'
-             f'GrowthNow システムアーキテクチャ全体図</text>')
+             f'GrowthNow システムアーキテクチャ全体図 — 全体イメージ（A-20）から「GrowthNow 本体」へ絞る</text>')
     g.append(f'<text x="20" y="42" font-size="10" fill="{WARN}">'
              f'橙の破線＝まだ決まっていない要素。形は種別を表す（下の凡例）</text>')
+    g.append(f'<text x="20" y="80" font-size="10" font-weight="700" fill="{M}">A-20 の段</text>')
+    g.append(f'<text x="20" y="94" font-size="9" fill="{M}">（上から順）</text>')
+    chips = [("ユーザー企業", 0), ("AX 化", 0), ("GrowthNow 本体", 1), ("データモデル", 0),
+             ("AI 駆動開発", 0), ("開発 / インフラ", 0), ("請負・受託", 0)]
+    cx, sel = 100, None
+    for nm, hi in chips:
+        w = 230 if hi else 126
+        if hi:
+            sel = (cx, cx + w)
+            g.append(f'<rect x="{cx}" y="64" width="{w}" height="36" rx="8" '
+                     f'fill="color-mix(in srgb,{AC2} 22%,{BG2})" stroke="{AC2}" stroke-width="2.6"/>')
+            g.append(f'<text x="{cx+w/2}" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="{T}">'
+                     f'{nm}（この図の範囲）</text>')
+        else:
+            g.append(f'<rect x="{cx}" y="68" width="{w}" height="28" rx="7" fill="{BG3}" stroke="{BD}" opacity=".85"/>')
+            g.append(f'<text x="{cx+w/2}" y="86" text-anchor="middle" font-size="10" fill="{M}">{nm}</text>')
+        cx += w + 10
+    FY0 = 150
+    g.append(f'<path d="M{sel[0]},100 L20,{FY0} M{sel[1]},100 L1160,{FY0}" fill="none" stroke="{AC2}" '
+             f'stroke-width="1.4" stroke-dasharray="6 5"/>')
+    g.append(f'<path d="M{sel[0]},100 L20,{FY0} L1160,{FY0} L{sel[1]},100 Z" fill="{AC2}" opacity=".06"/>')
+    g.append(f'<text x="590" y="136" text-anchor="middle" font-size="10" fill="{M}">'
+             f'本体の段だけを拡大（アプリケーションの範囲）。ほかの段は図の下「本図の外」と A-20 で見る</text>')
 
-    g.append(zone(20, 56, 240, 560, "業務モジュール", "正本はここ", AC2))
-    g.append(zone(276, 56, 594, 620, "業務連携・データハブ", "共通マスタの正本", AC))
-    g.append(zone(886, 56, 274, 620, "分析基盤", "将来的には", OK, future=True))
+    # ── 本体の枠 ──
+    FY1 = 832
+    g.append(f'<rect x="20" y="{FY0}" width="1140" height="{FY1-FY0}" rx="14" fill="none" stroke="{AC2}" stroke-width="2.4"/>')
+    g.append(f'<text x="36" y="{FY0+22}" font-size="13" font-weight="700" fill="{T}">GrowthNow 本体'
+             f'<tspan font-size="10" font-weight="400" fill="{M}">　全業務アプリ ＋ 全データを保有（★）。AWS 上（D-12）・テナント方式</tspan></text>')
+    # 入口
+    g.append(item("app", 36, 186, 230, 54, "画面", "TypeScript（枠組みは未決）", col=AC2))
+    g.append(item("proc", 284, 186, 196, 54, "企業 SSO", "Cognito（SAML / OIDC）", col=AC2))
+    g.append(item("api", 498, 186, 646, 54, "API ゲートウェイ — 同期の単一入口",
+                  "認証・テナント確定・監査・課金計測（自作 GW と仮置き。03）", col=AC))
+    g.append(arr(266, 213, 282, 213, AC2))
+    g.append(arr(480, 213, 496, 213, AC2))
 
-    # ── Z1 業務モジュール（アプリ形）──
-    # ERP / HCM / 位置づけ未確認 の 3 群に分ける（オーナー確認 2026-12-09）
-    g.append(f'<text x="34" y="{96}" font-size="10" font-weight="700" fill="{AC2}">ERP</text>')
-    for i, (nm, sb, bd) in enumerate([("販売管理", "Python / PostgreSQL", "ベータ"),
-                                      ("生産管理", "製造指図・実績・原価", "PoC"),
-                                      ("店舗管理", "店舗の売上・在庫", None)]):
-        g.append(item("app", 34, 104 + i * 58, 212, 50, nm, sb, col=AC2, badge=bd))
-    g.append(f'<text x="34" y="{296}" font-size="10" font-weight="700" fill="{OK}">HCM</text>')
-    g.append(item("app", 34, 304, 212, 62, "HCM", "人事・労務・評価・給与",
-                  "タレントマネジメント", col=OK, badge="ほぼ完成"))
-    g.append(f'<text x="34" y="{388}" font-size="10" font-weight="700" fill="{WARN}">位置づけ未確認（Q-39）</text>')
-    g.append(item("app", 34, 396, 212, 46, "会計 / 経費 / 明細発行", "どちらの群かが未確認",
-                  col=AC2, undecided=True))
-    g.append(item("app", 34, 460, 212, 46, "業務ポータル", "利用者の入口", col=AC2))
-    g.append(item("proc", 34, 518, 212, 52, "顧客改修機構", "ノーコード / AI", col=AC2, undecided=True))
+    ZY0, ZY1 = 256, 676
+    g.append(zone(36, ZY0, 240, ZY1 - ZY0, "業務アプリ", "取引の正本（D-14）", AC2))
+    g.append(zone(292, ZY0, 578, ZY1 - ZY0, "連携 — 2 つの HUB", "05 §1.0", AC))
+    g.append(zone(886, ZY0, 258, ZY1 - ZY0, "分析・活用", "将来", OK, future=True))
 
-    # ── Z2 データハブ ──
-    g.append(item("proc", 292, 100, 148, 86, "アダプタ群", "Python / Java",
-                  "API・イベント・ファイル変換", col=AC))
-    g.append(item("api", 460, 96, 170, 46, "共通マスタ API", "採番・承認・照会", col=AC))
-    g.append(item("queue", 460, 162, 148, 46, "イベント配信", "確定した業務イベント", col=AC))
-    g.append(item("proc", 636, 162, 90, 46, "取込ワーカー", "伝票関連付け", col=AC))
-    g.append(item("db", 754, 84, 112, 140, "PostgreSQL（MDM）", "mdm 共通マスタ",
-                  "integration 連携履歴", "ods 横断照会", col=AC))
-    g.append(item("api", 292, 240, 240, 46, "業務 API", "権限確認・署名付き URL", col=AC))
-    g.append(item("store", 556, 230, 172, 72, "オブジェクトストレージ", "画像・動画の原本", col=AC))
-    g.append(item("proc", 292, 316, 434, 54, "共通トランザクション（ods スキーマ内）",
-                  "document_line / document_link で伝票明細どうしを結ぶ", col=AC))
+    # 業務アプリ
+    g.append(f'<text x="50" y="{ZY0+52}" font-size="10" font-weight="700" fill="{AC2}">ERP</text>')
+    g.append(item("app", 50, ZY0 + 58, 212, 50, "販売管理", "Python", col=AC2, badge="ベータ"))
+    g.append(item("app", 50, ZY0 + 114, 212, 50, "生産管理", "Java と仮置き（Q-38）", col=AC2, badge="PoC"))
+    g.append(item("app", 50, ZY0 + 170, 212, 50, "店舗管理・購買", "有無と中身は未確認（Q-31）", col=AC2, undecided=True))
+    g.append(f'<text x="50" y="{ZY0+238}" font-size="10" font-weight="700" fill="{WARN}">位置づけ未確認（Q-39）</text>')
+    g.append(item("app", 50, ZY0 + 244, 212, 50, "会計 / 経費 / 明細発行", "仕訳を受ける側", col=AC2, undecided=True))
+    g.append(f'<text x="50" y="{ZY0+312}" font-size="10" font-weight="700" fill="{OK}">HCM</text>')
+    g.append(item("app", 50, ZY0 + 318, 212, 66, "HCM", "人事・労務・評価・給与", "タレントマネジメント",
+                  col=OK, badge="ほぼ完成"))
+    g.append(f'<text x="50" y="{ZY0+404}" font-size="8.5" fill="{M}">各アプリは自分のデータ（取引）を持つ</text>')
 
-    g.append(f'<rect x="292" y="394" width="564" height="86" rx="11" fill="{BG3}" '
-             f'stroke="{BD}" stroke-dasharray="6 5"/>')
-    g.append(f'<text x="306" y="414" font-size="11" font-weight="700" fill="{T}">横断（全モジュール共通）</text>')
-    for i, (nm, sb) in enumerate([("認証・権限", "SSO / ロール"), ("監査証跡", "誰が何を"),
-                                  ("テナント分離", "方式は未決"), ("ジョブ基盤", "締め・夜間")]):
-        x = 306 + i * 138
-        g.append(f'<rect x="{x}" y="{424}" width="126" height="44" rx="9" fill="{BG2}" stroke="{BD}"/>')
-        g.append(f'<text x="{x+63}" y="{443}" text-anchor="middle" font-size="10" '
-                 f'font-weight="700" fill="{T}">{nm}</text>')
-        g.append(f'<text x="{x+63}" y="{457}" text-anchor="middle" font-size="8.5" fill="{M}">{sb}</text>')
+    # サービス HUB
+    INFO = "var(--info)"
+    SY0, SY1 = ZY0 + 42, ZY0 + 206
+    g.append(f'<rect x="304" y="{SY0}" width="554" height="{SY1-SY0}" rx="10" fill="none" stroke="{WARN}" '
+             f'stroke-width="1.4" stroke-dasharray="6 4"/>')
+    g.append(f'<text x="316" y="{SY0+17}" font-size="11" font-weight="700" fill="{T}">サービス HUB — SoE・リアルタイムの中継点'
+             f'<tspan font-size="9" font-weight="400" fill="{WARN}">　方式（案 A / B / 折衷）は N21 で未決</tspan></text>')
+    g.append(item("api", 316, SY0 + 28, 172, 52, "同期 API", "REST＋JSON・OpenAPI", "Cognito JWT（05 §1.6）", col=INFO))
+    g.append(item("proc", 500, SY0 + 28, 192, 52, "共通トランザクション", "7W2H で汎化（04 §5.6）", "採番・冪等・引当・与信残", col=INFO))
+    g.append(item("queue", 704, SY0 + 28, 142, 52, "イベント", "Outbox →", "EventBridge・SQS（仮）", col=INFO))
+    g.append(item("proc", 704, SY0 + 96, 142, 44, "仕訳ゲートウェイ", "仕訳は 1 経路だけ", col=INFO))
+    g.append(f'<text x="316" y="{SY0+100}" font-size="9" fill="{WARN}">中は両案に共通する機能の並び。サービスの</text>')
+    g.append(f'<text x="316" y="{SY0+112}" font-size="9" fill="{WARN}">切り方・入口の位置・MDM との関係は描かない</text>')
+    g.append(f'<text x="316" y="{SY0+140}" font-size="9" fill="{M}">アプリどうしは直接つながず、ここを通す</text>')
+    g.append(f'<text x="316" y="{SY0+153}" font-size="9" fill="{M}">（P2P のスパゲッティを避ける。オーナー 12/16）</text>')
+    g.append(arr(488, SY0 + 54, 498, SY0 + 54, INFO))
+    g.append(arr(692, SY0 + 54, 702, SY0 + 54, INFO))
+    g.append(arr(775, SY0 + 80, 775, SY0 + 94, INFO))
 
-    g.append(f'<rect x="292" y="494" width="564" height="54" rx="11" fill="{BG3}" '
-             f'stroke="{WARN}" stroke-width="1.6" stroke-dasharray="6 4"/>')
-    g.append(f'<text x="306" y="515" font-size="11" font-weight="700" fill="{T}">'
-             f'インフラ: AWS 一本化を推奨（Q-20 は未決）</text>')
-    g.append(f'<text x="306" y="533" font-size="9.5" fill="{M}">'
-             f'Vercel 単独では DB・WORM・テナント別ジョブ分離が満たせず、併用の利点が消える</text>')
+    # データ HUB
+    DY0, DY1 = SY1 + 14, ZY1 - 12
+    g.append(f'<rect x="304" y="{DY0}" width="554" height="{DY1-DY0}" rx="10" fill="none" stroke="{AC}" stroke-width="1.4"/>')
+    g.append(f'<text x="316" y="{DY0+17}" font-size="11" font-weight="700" fill="{T}">データ HUB — SoR・唯一の正式データ</text>')
+    for i, t in enumerate(["業務ロジックの結果だけを残す", "（計算ロジックはアプリ。D-15）", "マスタ・両方は完全な正本（D-13）",
+                           "取引はアプリの正本から同期（D-14）", "置き場所 N27・登録の場所 N26"]):
+        g.append(f'<text x="316" y="{DY0+38+i*13}" font-size="9" fill="{M}">{t}</text>')
+    g.append(item("api", 316, DY0 + 112, 172, 48, "ハブサービス（MDM）", "ゴールデンの配信", col=AC))
+    g.append(item("db", 500, DY0 + 26, 200, 142, "Aurora PostgreSQL", "1 クラスタ（Q-02・Q-03）", "hub ゴールデンマスタ・",
+                  "伝票の連結（在庫は両方。N27）", "確定取引の結果（正本はアプリ）", col=AC))
+    g.append(item("store", 716, DY0 + 30, 130, 64, "S3（原本）", "画像・動画・帳票", col=AC))
+    g.append(f'<text x="716" y="{DY0+118}" font-size="8.5" fill="{M}">同じクラスタに各アプリの</text>')
+    g.append(f'<text x="716" y="{DY0+131}" font-size="8.5" fill="{M}">スキーマ sales・production・</text>')
+    g.append(f'<text x="716" y="{DY0+144}" font-size="8.5" fill="{M}">hcm・accounting と ext、</text>')
+    g.append(f'<text x="716" y="{DY0+157}" font-size="8.5" fill="{M}">integration（03 の仮置き。N27）</text>')
+    g.append(arr(488, DY0 + 136, 498, DY0 + 120, AC))
 
-    g.append(f'<rect x="292" y="562" width="564" height="100" rx="11" fill="{BG3}" '
-             f'stroke="{AC2}" stroke-dasharray="6 5"/>')
-    g.append(f'<text x="306" y="582" font-size="11" font-weight="700" fill="{T}">この構成の要点</text>')
-    for i, t in enumerate([
-        "各モジュールはハブのテーブルを直接更新しない。公開 API とイベント経由でのみ連携する",
-        "共通マスタの正本はハブ。業務トランザクションの正本は各モジュール",
-        "仕訳は「イベント → 仕訳ゲートウェイ → 会計」の 1 経路のみ",
-        "マスタ参照 API は基準日を必須引数にする（履歴が崩れるため）"]):
-        g.append(f'<text x="306" y="{600+i*17}" font-size="9.5" fill="{M}">・{t}</text>')
-
-    # ── Z3 分析基盤（将来）──
-    g.append(item("proc", 900, 100, 246, 44, "差分抽出", "業務データを分析側へ", col=OK, faded=True))
-    g.append(item("store", 900, 156, 246, 74, "分析用ストレージ", "列指向 / パーティション", col=OK, faded=True))
-    g.append(item("db", 900, 244, 246, 72, "DWH・クエリ基盤", "候補は未決（Q-32）", col=OK, undecided=True))
-    g.append(item("proc", 900, 330, 246, 44, "メタデータカタログ", "テーブル定義", col=OK, faded=True))
-    g.append(item("app", 900, 388, 246, 56, "組み込み BI", "「BI ツール不要」の実体", col=OK, faded=True))
-    g.append(item("proc", 900, 458, 246, 44, "非構造データ処理", "OCR・文字起こし", col=OK, faded=True))
-    g.append(f'<rect x="900" y="514" width="246" height="150" rx="11" fill="{BG3}" '
-             f'stroke="{OK}" stroke-dasharray="6 5"/>')
-    g.append(f'<text x="914" y="534" font-size="10.5" font-weight="700" fill="{T}">'
-             f'作るかどうかから決める</text>')
-    for i, t in enumerate(["・そもそも 1 月の対象に入れるか", "・DWH をどれにするか（Q-32）",
-                           "・更新はバッチか CDC か", "・テナント横断の集計を行うか",
-                           "  （契約の論点）", "・指標定義を誰が持つか（Q-06）",
-                           "・画像・動画を分析に含めるか"]):
-        g.append(f'<text x="914" y="{554+i*16}" font-size="9" fill="{M}">{t}</text>')
-
-    # ── 結線 ──
-    g.append(arr(246, 150, 290, 150, AC2, bidi=True))
-    g.append(arr(246, 330, 290, 190, OK, bidi=True))
-    g.append(arr(440, 128, 458, 120, AC))
-    g.append(arr(440, 172, 458, 180, AC))
-    g.append(arr(630, 118, 752, 126, AC))
-    g.append(arr(608, 185, 634, 185, AC))   # 以前は 14px で潰れていた
-    g.append(arr(726, 185, 752, 180, AC))   # 以前は 6px で潰れていた
-    g.append(arr(246, 481, 290, 430, AC2))
-    g.append(arr(246, 419, 290, 300, AC2, bidi=True))
-    g.append(arr(532, 263, 554, 263, OK))
-    g.append(f'<path d="M810,224 V306 H730" fill="none" stroke="{AC}" stroke-width="1.8" '
+    # 結線（入口 → アプリ・サービス HUB、アプリ ↔ HUB、仕訳 → 会計、データ HUB → 分析）
+    g.append(f'<path d="M560,240 V248 H156 V{ZY0}" fill="none" stroke="{AC}" stroke-width="1.8" marker-end="url(#arE{U})"/>')
+    g.append(arr(760, 240, 760, SY0 - 1, AC))
+    g.append(arr(262, ZY0 + 80, 314, SY0 + 52, INFO, bidi=True))
+    g.append(f'<path d="M704,{SY0+118} H284 V{ZY0+269} H264" fill="none" stroke="{INFO}" stroke-width="1.8" '
              f'marker-end="url(#arE{U})"/>')
-    g.append(arr(858, 130, 898, 122, OK, dash=True))
-    g.append(f'<path d="M728,266 H874 V480 H898" fill="none" stroke="{OK}" stroke-width="1.6" '
+    g.append(arr(262, ZY0 + 350, 314, DY0 + 136, AC, bidi=True, dash=True))
+    g.append(arr(660, SY0 + 80, 660, DY0 + 28, AC, dash=True))
+    g.append(f'<text x="666" y="{DY0+6}" font-size="8.5" fill="{AC}">同期</text>')
+    g.append(f'<path d="M700,{DY0+100} H878 V{ZY0+76} H898" fill="none" stroke="{OK}" stroke-width="1.6" '
              f'stroke-dasharray="5 4" marker-end="url(#arE{U})"/>')
+
+    # 分析・活用
+    g.append(item("store", 900, ZY0 + 44, 230, 62, "S3 データレイク", "Iceberg", col=OK, faded=True))
+    g.append(item("db", 900, ZY0 + 116, 230, 68, "DWH・クエリ基盤", "Redshift Serverless が候補（Q-32）", col=OK, undecided=True))
+    g.append(item("proc", 900, ZY0 + 194, 230, 44, "Glue Data Catalog", "意味の正本・原本は GitHub（N7）", col=OK, faded=True))
+    g.append(item("app", 900, ZY0 + 248, 230, 56, "組み込み BI", "「BI ツール不要」の実体", col=OK, faded=True))
+    g.append(item("proc", 900, ZY0 + 314, 230, 40, "非構造データ処理", "OCR・文字起こし", col=OK, faded=True))
+    g.append(f'<text x="900" y="{ZY0+376}" font-size="8.5" fill="{M}">作るかどうか・バッチか CDC か・</text>')
+    g.append(f'<text x="900" y="{ZY0+389}" font-size="8.5" fill="{M}">指標定義（Q-06）から決める</text>')
+
+    # 横断 3 帯
+    XY = ZY1 + 12
+    for i, (nm, sb, und) in enumerate([("A 認証・認可・テナント", "入口で確定・Aurora で RLS（方式は Q-03）", True),
+                                       ("B 監査・記録・法令", "操作記録・電帳法・改ざん防止（S3 Object Lock）", False),
+                                       ("C 運用", "ジョブ（締め・夜間）・監視・リリース", False)]):
+        x = 36 + i * 372
+        dd = f' stroke="{WARN}" stroke-dasharray="6 4"' if und else f' stroke="{BD}"'
+        g.append(f'<rect x="{x}" y="{XY}" width="360" height="44" rx="9" fill="{BG2}"{dd}/>')
+        g.append(f'<text x="{x+180}" y="{XY+19}" text-anchor="middle" font-size="10.5" font-weight="700" fill="{T}">{nm}</text>')
+        g.append(f'<text x="{x+180}" y="{XY+34}" text-anchor="middle" font-size="9" fill="{M}">{sb}</text>')
+    # 要点
+    PY = XY + 56
+    g.append(f'<text x="36" y="{PY+12}" font-size="10.5" font-weight="700" fill="{T}">この構成の要点</text>')
+    for i, t in enumerate([
+        "各アプリは自分の取引の正本を持ち、データ HUB へ同期する（D-14）。アプリどうしは直接つながず、リアルタイムが要る共通の取引はサービス HUB の同期 API を通す",
+        "データ HUB は、アプリの業務ロジックの結果だけを時間・日次で集めた唯一の正式データ（計算ロジックはアプリ。D-15）。マスタと両方で持つデータは完全な正本（D-13）、取引の正本はアプリ（D-14）",
+        "仕訳は「イベント → 仕訳ゲートウェイ → 会計」の 1 経路だけ。マスタの参照は基準日を必須にする（履歴が崩れるため）"]):
+        g.append(f'<text x="36" y="{PY+30+i*16}" font-size="9.5" fill="{M}">・{t}</text>')
+
+    # ── 本図の外（A-20 のほかの段）──
+    OY = FY1 + 16
+    g.append(f'<text x="20" y="{OY+14}" font-size="10.5" font-weight="700" fill="{T}">本図の外</text>')
+    g.append(f'<text x="20" y="{OY+28}" font-size="9" fill="{M}">（A-20 のほかの段）</text>')
+    outs = [("ユーザー企業", "A〜E 社・AI・市場", False),
+            ("AX 化（アドオン環境を含む）", "AI は Claude Code・改修 Q-01", True),
+            ("データモデル", "マスタと取引（04）", False),
+            ("AI 駆動開発", "Claude Code → GitHub → AWS", False),
+            ("開発 / インフラ環境", "本番 AWS・PoC は Vercel（D-12）", False),
+            ("請負・受託", "将来は本体・AX 化へ", False)]
+    for i, (nm, sb, und) in enumerate(outs):
+        x = 128 + i * 172
+        dd = f' stroke="{WARN}" stroke-dasharray="6 4"' if und else f' stroke="{BD}"'
+        g.append(f'<rect x="{x}" y="{OY}" width="164" height="40" rx="8" fill="{BG3}"{dd}/>')
+        g.append(f'<text x="{x+82}" y="{OY+17}" text-anchor="middle" font-size="9.5" font-weight="700" fill="{T}">{nm}</text>')
+        g.append(f'<text x="{x+82}" y="{OY+31}" text-anchor="middle" font-size="8" fill="{M}">{sb}</text>')
 
     # ── 凡例（形 + 色）──
     ly = H - 74
@@ -1502,20 +1554,24 @@ def architecture() -> str:
         g.append(SHAPES[k](x, ly - 2, 30, 20, M))
         g.append(f'<text x="{x+38}" y="{ly+12}" font-size="10" fill="{M}">{SHAPE_LABEL[k]}</text>')
     g.append(f'<text x="20" y="{ly+40}" font-size="10.5" font-weight="700" fill="{T}">色の意味</text>')
-    for i, (c, t) in enumerate([(AC2, "業務モジュール（正本）"), (AC, "連携・ハブ"),
+    for i, (c, t) in enumerate([(AC2, "業務アプリ・入口"), (INFO, "サービス HUB"), (AC, "データ HUB・連携"),
                                 (OK, "分析（将来）"), (WARN, "未決・PoC")]):
-        x = 86 + i * 230
+        x = 86 + i * 190
         g.append(f'<rect x="{x}" y="{ly+30}" width="13" height="13" rx="4" fill="{c}"/>')
         g.append(f'<text x="{x+19}" y="{ly+40}" font-size="10" fill="{M}">{t}</text>')
     g.append(f'<text x="20" y="{ly+60}" font-size="9.5" fill="{M}">'
-             f'矢印の色は発信元のゾーン色。バッジはモジュールの成熟度。'
-             f'<tspan fill="{WARN}">連携機能はどのモジュールでも未実装</tspan></text>')
+             f'バッジはアプリの成熟度。点線の矢印は時間・日次の同期と分析へのコピー（方式は未決）。アプリと HUB の線は代表だけを描いた。★ = ブループリントの黄色網掛け。'
+             f'<tspan fill="{WARN}">連携機能はどのアプリでも未実装</tspan></text>')
 
     body = "\n  ".join([x for x in g if x])
     return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="GrowthNow のシステムアーキテクチャ全体図。'
-            f'左に業務モジュール、中央に業務連携・データハブ、右に将来の分析基盤。'
-            f'形はアプリ・データベース・ストレージ・IF・イベント・処理の種別を表す。'
-            f'共通マスタの正本はハブ、業務トランザクションの正本は各モジュール。" '
+            f'上に全体イメージ A-20 の段（ユーザー企業・AX 化・GrowthNow 本体・データモデル・AI 駆動開発・開発 / インフラ・請負）を並べ、'
+            f'GrowthNow 本体の段だけを拡大してアプリケーションの範囲を描く。本体の中は、入口（画面・企業 SSO・API ゲートウェイ）、'
+            f'左に業務アプリ（販売 Python ベータ、生産 Java と仮置き PoC、店舗・購買は Q-31、会計・経費・明細は Q-39、HCM ほぼ完成）、'
+            f'中央に 2 つの HUB（サービス HUB は SoE のリアルタイムの中継点で同期 API・共通トランザクション・イベント・仕訳ゲートウェイ、方式は N21 で未決。'
+            f'データ HUB は SoR の唯一の正式データ（マスタと両方で持つデータは完全な正本 D-13、取引はアプリの正本から同期 D-14、残すのは業務ロジックの結果だけで計算ロジックはアプリ D-15）で Aurora PostgreSQL の hub（ゴールデンマスタ・伝票の連結）と確定取引の写し、S3 の原本、時間・日次で同期）、'
+            f'右に将来の分析（S3 データレイク、DWH は Q-32、Glue Data Catalog、組み込み BI）、下に横断 3 帯と要点。'
+            f'本図の外としてユーザー企業、AX 化（アドオン環境を含む）、データモデル、AI 駆動開発、開発 / インフラ環境（本番 AWS・PoC は Vercel。D-12）、請負・受託。" '
             f'style="width:100%;height:auto;min-width:min(100%,{int(W*0.84)}px);max-width:{W}px;'
             f'display:block;margin:4px auto;font-family:system-ui,sans-serif">\n'
             f'  <defs><marker id="arE{U}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" '
@@ -3568,7 +3624,7 @@ def data_future() -> str:
     g.append(f'<rect x="{lx}" y="{ly}" width="22" height="16" rx="5" fill="none" stroke="{M}" stroke-dasharray="4 3"/>')
     g.append(f'<text x="{lx + 30}" y="{ly + 12}" font-size="10.5" fill="{T}">破線 = 候補・未提供・別の仕組み</text>')
     g.append(f'<text x="20" y="{ly + 40}" font-size="10" fill="{M}">どれも決定ではない。'
-             f'段階 1（GitHub と Claude Code）はクラウドの選定（Q-20）を待たずに始められる</text>')
+             f'段階 1（GitHub と Claude Code）は AWS の環境（D-12）を待たずに始められる</text>')
     return _svg(W, H, "データ管理の将来像。GitHub に用語集・データの約束ごと・スキーマの定義を置き、PR でスチュワードが承認する。"
                 "GitHub Actions が検査して、AWS Glue Data Catalog に用語・フォーム・参照リンクを書き込み、Aurora にスキーマを適用する。"
                 "Glue Data Catalog は Aurora と分析基盤から資産を自動で取り込み（Aurora のテーブルの中身はプレビュー）、用語集・フォーム・参照リンク・リネージ・"
@@ -3591,7 +3647,7 @@ def catalog_asset() -> str:
     ROWS = [("区分", "ゴールデン"), ("決める（業務）", "マスタ管理が採番"), ("正本", "ハブ"),
             ("使うアプリ", "全アプリ"), ("履歴", "有効期間"), ("範囲", "テナント"),
             ("用語（04 §8）", "ゴールデンマスタ・全社 ID"), ("判定の理由（§3.2・§4）", "本文"),
-            ("照会の規則（§5.2）", "基準日を付ける")]
+            ("照会の規則（§2.2）", "基準日を付ける")]
     ys = []
     for i, (k, v) in enumerate(ROWS):
         y = 84 + i * 48
@@ -3677,7 +3733,7 @@ def future_stages() -> str:
         (2, 2): [("スチュワード補助のエージェント", True), ("顧客向けの用語・指標（Q-06）", True)],
     }
     g.append(f'<text x="20" y="26" font-size="12.5" font-weight="700" fill="{AC2}">'
-             f'段階 1 は GitHub と Claude Code だけで始められる。AWS の製品は段階 2 から（Q-20 の後）</text>')
+             f'段階 1 は GitHub と Claude Code だけで始められる。AWS の製品は段階 2 から（AWS の検証環境ができてから。D-12）</text>')
     for si, (s, sub) in enumerate(STAGES):
         x = LX + CW * si
         g.append(f'<rect x="{x + 4}" y="40" width="{CW - 8}" height="28" rx="7" fill="{BG3}" stroke="{BD}"/>')
@@ -3752,7 +3808,7 @@ A17_LABEL = ("案 B 共通ごとにサービスに分け、入口を置く（元
              "サービスの間はイベントの通り道でつながり、仕訳ゲートウェイは通り道からイベントを受けて会計へ渡す。Aurora はサービスごとにスキーマ（または DB）を分け、サービスをまたいで 1 つのトランザクションにはできない。影響を分けられるが入口が止まると全部止まる。入口の候補は自前の API ゲートウェイ（ECS）・Amazon API Gateway の HTTP API・ALB だけ、後ろのサービスへは ECS Service Connect か内部 ALB（候補）。")
 A18_LABEL = ("取引を許容する遅れで 4 段に並べた図。即時（操作の応答の中、目安 1 秒）は在庫の照会・引当・移動・ロット、与信（候補）、採番、承認の受付（候補）で、同期 API。"
              "分は受注の確定・出荷の確定・伝票の連結・操作の記録（候補）でイベント。時間は請求・発注・受入・POS の売上・仕訳・入金・経費でイベント（会計へは仕訳ゲートウェイの 1 経路）。"
-             "日次以降は製造原価・所要量計算・勤怠の締め・給与で、定時の処理・ファイルまたは締めのイベント。与信と承認は 04 では個別（P12）・要判断（N3）、操作の記録は 04 に無い候補。線 1〜3 の位置は案。")
+             "日次以降は製造原価・所要量計算・勤怠の締め・給与で、定時の処理・ファイルまたは締めのイベント。与信と承認は §3.3 では個別（P12）・要判断（N3）、操作の記録は §3.3 の 63 件に無い候補。線 1〜3 の位置は案。")
 A18_DRAWIO = ERP / "architecture/drawio/a-18-latency-map.drawio"
 A21_DRAWIO = ERP / "architecture/drawio/a-21-sync-api-tech.drawio"
 A21_LABEL = ("同期 API の技術の候補を 7 段の矢羽で並べた図。推しまたは仮置きの経路は、利用者の画面 → HTTPS と JSON の REST（契約は OpenAPI）→ Cognito が発行した利用者の JWT → "
@@ -3765,20 +3821,20 @@ A22_LABEL = ("取引テーブルの汎化の素案。上の段は汎化した取
              "下の段は各アプリの個別テーブルで、約定は受注・発注・引当・与信の消費、移動は在庫の移動・出荷・受入・製造の実績、金銭は請求・入金と消込・経費精算・給与・仕訳・POS の売上、記録は勤怠・承認・操作の記録・評価。"
              "右に受注のテーブルへ 7W2H を当てた例。汎化は列の名前と意味を揃える論理の汎化で、物理の表は各アプリに置く。")
 A23_DRAWIO = ERP / "architecture/drawio/a-23-service-data-hub.drawio"
-A23_LABEL = ("サービス HUB とデータ HUB のオーナーのイメージ。利用者と外部は業務アプリ（販売・生産・店舗・購買・HCM・会計と経費）を使い、各アプリは自分のデータを持つ（正本の扱いは N29）が、アプリ同士は直接つながない。"
+A23_LABEL = ("サービス HUB とデータ HUB のオーナーのイメージ。利用者と外部は業務アプリ（販売・生産・店舗・購買・HCM・会計と経費）を使い、各アプリは自分のデータを持ち取引の正本はアプリ（D-14）だが、アプリ同士は直接つながない。"
              "サービス HUB は複数のアプリが使い、アプリごとに持つと絡まる共通を整理する中継点で、筆者の当てはめでは SCM の共通（在庫の照会・引当・在庫の移動・ロット）と取引の共通（与信・採番・承認の受付）、アプリ間の中継を持ち、同期 API で呼ばれる。"
-             "会計・経費は同期 API を呼ばず、仕訳ゲートウェイからイベントで仕訳を受ける。確定した取引とサービス HUB の結果は、イベントと定時の同期で時間または日次にデータ HUB へ送られる。データ HUB はマスタ（MDM）・トランザクション・伝票の連結・履歴を持つ唯一の正式データで、マスタを各アプリへ配信し、分析・AI・BI が読む。"
+             "会計・経費は同期 API を呼ばず、仕訳ゲートウェイからイベントで仕訳を受ける。確定した取引とサービス HUB の結果は、イベントと定時の同期で時間または日次にデータ HUB へ送られる。データ HUB はマスタ（MDM）・トランザクション・伝票の連結・履歴を持つ唯一の正式データ（マスタと両方で持つデータは完全な正本 D-13、取引はアプリから同期した写し D-14、残すのは業務ロジックの結果だけ D-15）で、マスタを各アプリへ配信し、分析・AI・BI が読む。"
              "下段は持つ場所の 3 区分の案で、サービス HUB だけ（採番の連番・冪等キー・流量と認可の状態・中継の送り状態）、両方（在庫の数・引当・ロット・与信の残り・承認の途中。いまの値はサービス HUB、正式はデータ HUB）、データ HUB だけ（マスタのゴールデン・個別アプリの確定取引・伝票の連結・操作の記録・履歴・残高の集計）。"
              "右上は 6 アプリを直接つなぐと 15 本、サービス HUB を通すと 6 本という比較。SoE と SoR はオーナーの言葉からの解釈。")
 A19_DRAWIO = ERP / "architecture/drawio/a-19-system-layers.drawio"
 A20_DRAWIO = ERP / "architecture/drawio/a-20-growthnow-overview.drawio"
 A20_LABEL = ("GrowthNow 全体イメージ詳細（素案）。ブループリントの並びで、上からユーザー企業（A〜E 社と AI、市場は法人 233 万社・企業 163 万社・労働者 7,000 万人）、"
              "標語の帯「すべてのユーザー企業における様々な成長を GrowthNow と AX 化にてフルサポート」、"
-             "AX 化の段（AX コンサルティング、黄色の AI エージェント・AI フリー開発、BI ツール不要・コンサル不要、キントーン化、ユーザー固有アドオン環境、公開 API、D365 と SAS の比較）、"
-             "GrowthNow 本体（全業務アプリと全データを保有。入口は画面・企業 SSO・テナント方式・ツールと API ゲートウェイ。業務アプリは ERP の販売管理 Python・生産管理 Java と仮置き・店舗・購買、会計、HCM・GW の人事労務・評価・給与・タレントマネジメント、勤怠・経費・明細。"
+             "AX 化の段（AX コンサルティング、黄色の AI エージェント・AI フリー開発は Claude Code で実施し知識は AWS 側に持つ（06 では原本は GitHub）、製品内の AI エージェントも Claude Code・Claude に寄せる（D-11。経路は未決）、BI ツール不要・コンサル不要、キントーン化（顧客がアプリを改修できる仕組み）、ユーザー固有アドオン環境、公開 API、D365 と SAS の比較）、"
+             "GrowthNow 本体（全業務アプリと全データを保有。入口は画面・企業 SSO・テナント方式・ツールと API ゲートウェイ。業務アプリは ERP の販売管理 Python・生産管理 Java（OpenJDK のアイコン）と仮置き・店舗・購買、会計、HCM・GW の人事労務・評価・給与・タレントマネジメント、勤怠・経費・明細。"
              "統合・ハブは共通トランザクション・ハブサービス・イベント・仕訳ゲートウェイ。データは Aurora PostgreSQL のスキーマ 7 つ、S3 データレイク、Redshift、組み込み BI、Glue Data Catalog、S3 Object Lock。横断 3 帯）、"
-             "データモデル（縦 5 段 × 横 4 列。ゴールデンマスタと共通トランザクションに印）、AI 駆動開発（人 → Claude Code → GitHub → GitHub Actions → AWS と、行き来する札 8 種、還流）、"
-             "インフラ環境（AWS 一本化を推奨、GitHub、Claude Code、Vercel は使わない推奨、PostgreSQL、Python と Java）、請負・受託（ERP カスタマイズ、AX マイグレーション、他新規開発、AI 受託開発）。"
+             "データモデル（縦 5 段 × 横 4 列。ゴールデンマスタと共通トランザクションに印）、AI 駆動開発（人 → Claude Code → GitHub → GitHub Actions → AWS（G3 で定義の同期先）と、行き来する札 8 種、還流）、"
+             "開発 / インフラ環境（AWS 一本化を推奨、GitHub、Claude Code、Vercel は PoC 段階で使う、PostgreSQL、Python、Java（OpenJDK のアイコン）を別の箱に）、請負・受託（ERP カスタマイズ、AX マイグレーション、他新規開発、AI 受託開発。将来の移行として GrowthNow 本体と AX コンサルティングへ緑の点線）。"
              "右の列は現状クラウドサービス 6 億（@400 円/月。年額かは未確認）・830 社・18 万 Lic（勤怠・経費・明細から矢印）、目標 120 億 / 5 年以内、収益源 4 つ。")
 A19_LABEL = ("システム構成のレイヤー。上から L1 利用者接点（社員・店舗スタッフの画面、顧客企業の利用者の企業 SSO、外部システム・取引先）、"
              "L2 拡張・自動化（顧客改修機構、ノーコード設定、AI エージェント。本体の外側）、入口バーの API ゲートウェイ（同期の単一入口。認証・監査・課金計測）、"
@@ -4030,13 +4086,14 @@ def inject(path: Path, did: str, svg: str) -> bool:
 
 if __name__ == "__main__":
     targets = {
-        # A-01 は 2 箇所に載せる（運営ガイド §1 とアーキテクチャ 全体像）。A-20 は 3 箇所（アーキ 08・運営ガイド §1.2・事前整理の計画 §2.2）。
+        # A-01 は 2 箇所に載せる（運営ガイド §1.2 とアーキ 00 §1.2）。A-20 は 3 箇所（アーキ 00 §1.1・運営ガイド §1.1・事前整理の計画 §2.2）。
         # 詳細（A-02 / A-03）はアーキテクチャ側だけ。
         "pj-operation-guide": [("o-01", positioning("pj-operation-guide")),
                                ("o-07", dev_overview()),
                                ("a-01", architecture()),
                                ("a-20", drawio_svg(A20_DRAWIO, "A20", A20_LABEL))],
         "architecture/00-overview": [("o-01", positioning("architecture")),
+                                     ("a-20", drawio_svg(A20_DRAWIO, "A20", A20_LABEL)),
                                      ("a-01", architecture()),
                                      ("a-02", module_maturity()),
                                      ("a-03", product_structure())],
@@ -4044,10 +4101,17 @@ if __name__ == "__main__":
         "architecture/03-infrastructure": [("e-01", system_landscape()),
                                           ("a-13", drawio_svg(A13_DRAWIO, "A13", A13_LABEL)),
                                           ("a-14", drawio_svg(A14_DRAWIO, "A14", A14_LABEL))],
+        # 2026-12-16 再編: 旧 07 の取引（A-18・A-22）は 04、2 つの HUB（A-16・A-17・A-21・A-23）は 05、旧 08 の A-20 は 00
         "architecture/04-data": [("a-04", data_matrix()), ("a-05", golden_pattern()),
                                  ("a-06", master_decision()),
-                                 ("a-15", drawio_svg(A15_DRAWIO, "A15", A15_LABEL))],
-        "architecture/05-data-future": [("a-07", data_future()), ("a-08", catalog_asset()),
+                                 ("a-15", drawio_svg(A15_DRAWIO, "A15", A15_LABEL)),
+                                 ("a-18", drawio_svg(A18_DRAWIO, "A18", A18_LABEL)),
+                                 ("a-22", drawio_svg(A22_DRAWIO, "A22", A22_LABEL))],
+        "architecture/05-data-future": [("a-23", drawio_svg(A23_DRAWIO, "A23", A23_LABEL)),
+                                        ("a-16", drawio_svg(A16_DRAWIO, "A16", A16_LABEL)),
+                                        ("a-17", drawio_svg(A17_DRAWIO, "A17", A17_LABEL)),
+                                        ("a-21", drawio_svg(A21_DRAWIO, "A21", A21_LABEL)),
+                                        ("a-07", data_future()), ("a-08", catalog_asset()),
                                         ("a-09", future_stages())],
         "architecture/06-ai-driven-future": [("a-10", drawio_svg(A10_DRAWIO, "A10", A10_LABEL)), ("a-11", knowledge_model()),
                                              ("a-12", ai_flow())],
@@ -4074,13 +4138,6 @@ if __name__ == "__main__":
                          ("n-01", drawio_svg(N01_DRAWIO, "N01", N01_LABEL)),
                          ("a-20", drawio_svg(A20_DRAWIO, "A20", A20_LABEL))],
         "architecture/02-system": [("a-19", drawio_svg(A19_DRAWIO, "A19", A19_LABEL))],
-        "architecture/08-growthnow-overview": [("a-20", drawio_svg(A20_DRAWIO, "A20", A20_LABEL))],
-        "architecture/07-common-transactions": [("a-18", drawio_svg(A18_DRAWIO, "A18", A18_LABEL)),
-                                                ("a-16", drawio_svg(A16_DRAWIO, "A16", A16_LABEL)),
-                                                ("a-17", drawio_svg(A17_DRAWIO, "A17", A17_LABEL)),
-                                                ("a-23", drawio_svg(A23_DRAWIO, "A23", A23_LABEL)),
-                                                ("a-21", drawio_svg(A21_DRAWIO, "A21", A21_LABEL)),
-                                                ("a-22", drawio_svg(A22_DRAWIO, "A22", A22_LABEL))],
         "basics/60-metadata-hub": [("b-13", drawio_svg(B13_DRAWIO, "B13", B13_LABEL)),
                                    ("b-14", drawio_svg(B14_DRAWIO, "B14", B14_LABEL)),
                                    ("b-15", drawio_svg(B15_DRAWIO, "B15", B15_LABEL))],

@@ -64,7 +64,7 @@
   <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,304 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AR アーキテクチャ</text>
-  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜08 製品の構造</text>
+  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜06 製品の構造</text>
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AI インプリメント設計</text>
@@ -87,7 +87,7 @@
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-04 未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 40・確認中 1 / 決定 10</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 39・確認中 1 / 決定 15</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -137,7 +137,7 @@ ERP の文書と成果物には、次の ID とタグを付けています。**�
 | 接頭辞 | 意味 | 範囲 | 置き場所 |
 |---|---|---|---|
 | **PM** | PJ 運営（Project Management）。計画・台帳・一覧 | PM-01 運営ガイド / PM-02 事前整理の計画 / PM-03 成果物一覧 / PM-04 未決事項台帳 / PM-05 図の棚卸し | `docs/erp/` 直下 |
-| **AR** | アーキテクチャ（ARchitecture）。ERP 製品をどう作るか | AR-00〜AR-08 | `architecture/` |
+| **AR** | アーキテクチャ（ARchitecture）。ERP 製品をどう作るか | AR-00〜AR-06（07・08 は 2026-12-16 に 00・04・05 へ統合し欠番） | `architecture/` |
 | **AI** | AI 駆動開発。開発の仕組み（インプリメント設計） | AI-00 親 / AI-01〜AI-07 サブ | `system-implementation-design.md` と `implementation/` |
 | **LB** | 学習（ERP 入門。Learning Basics）。番号はファイル名の番号と同じ | LB-00〜LB-60 | `basics/` |
 
@@ -203,15 +203,15 @@ AR-06（AI 駆動開発の将来像）は、置き場所はアーキテクチャ
 | A-8 | ブランディング素案 | 約束する価値・名前・トーン | 合 投 | 素案 | — | ⚪ | ○ |
 | A-9 | マーケティング素案 | 誰にどう届けるか | 合 投 | 素案 | — | ⚪ | ○ |
 | B-1 | **スコープ定義（対象 / 対象外）** | 境界の明示。これが無いと際限なく広がる | 合 開 | 対象・対象外の線だけ | [プログラム計画](../../.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md)の対象 4 領域（ID なし・組織の決定記録）・AR-00 | 🟡 | ◎ |
-| C-4 | **概念データモデル** | 「全データを保有」の実体 | 開 | 叩き台 | AR-04・AR-07 | 🟡 | ◎ |
+| C-4 | **概念データモデル** | 「全データを保有」の実体 | 開 | 叩き台 | AR-04・AR-05 | 🟡 | ◎ |
 | C-5 | **外部 IF 一覧** | 内部 8 / 外部 11 / 商流 3 | 合 開 | 済 | [プログラム計画](../../.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md)§2（ID なし・組織の決定記録） | ✅ | ◎ |
 | D-2 | **マルチテナント要件** | 分離水準。後から変えられない | 開 | 方式の候補だけ | LB-05・AR-03・AR-04・AI-05 | 🟡 | ◎ |
-| E-1 | アーキテクチャ方針 | 概要設計への橋渡し | 開 | ブループリント | AR-00・AR-02・AR-07・AR-08 | 🟡 | ◎ |
-| E-2 | 技術スタック前提 | AWS or Vercel / Next.js / Claude Code × GitHub（Q-20） | 開 | 前提の素案 | AR-02・AR-03 | 🟡 | ◎ |
+| E-1 | アーキテクチャ方針 | 概要設計への橋渡し | 開 | ブループリント | AR-00・AR-02・AR-04・AR-05 | 🟡 | ◎ |
+| E-2 | 技術スタック前提 | 本番 AWS・PoC は Vercel（D-12）/ Next.js / Claude Code × GitHub | 開 | 前提の素案 | AR-02・AR-03 | 🟡 | ◎ |
 | E-3 | **AI 駆動開発の方式**（インプリメント設計） | 開発の仕組みの全体。どこで何を AI に任せるか | 開 | 素案 | AI-00・AI-02・AI-05・AR-06 | 🟡 | ◎ |
 | E-4 | ドキュメント運用ルール | HTML と MS365 の使い分け | 合 開 | 素案 | PM-01 §5・PM-03 §5・AI-06 | 🟡 | ◎ |
 | E-5 | **AI 駆動開発標準** | 使うツールと機能の標準化。Skill / Subagent / Memory / Plugin の作り方と置き場所 | 開 | 素案（章 3・4・6・7） | AI-00・AI-01 | 🟡 | ◎ |
-| E-8 | **アーキテクチャ全体図（ブループリント）** | 正本の所在・連携方式・ゾーン構成 | 合 開 | ブループリント | AR-00・AR-08 | 🟡 | ◎ |
+| E-8 | **アーキテクチャ全体図（ブループリント）** | 正本の所在・連携方式・ゾーン構成 | 合 開 | ブループリント | AR-00 | 🟡 | ◎ |
 | F-1 | **未決事項台帳** | 何が決まっていないか | 合 開 投 | 期限の引き直し（N24） | PM-04 | 🟡 | ◎ |
 | F-2 | 前提・制約一覧 | 要件が成立する条件 | 合 開 | 素案 | — | ⚪ | ○ |
 <!-- /deliverables:pre -->
@@ -276,7 +276,7 @@ AR-06（AI 駆動開発の将来像）は、置き場所はアーキテクチャ
 | F-4 | 変更管理ルール | 要件が動いたときの手続き | 合 | 要件定義 | — | ⚪ | △ |
 <!-- /deliverables:rd -->
 
-> **E-6・E-7 は 2 月以降に書きます**が、材料（AI-03 GitHub・AI-04 クラウド）は事前整理の間にあります。E-6 は章 1・2（ブランチ運用 / コミット・PR 規約）から、E-7 は Q-20（インフラ）が決まってから章 1〜3 を書きます。E-5 は §1（事前整理で素案）です。
+> **E-6・E-7 は 2 月以降に書きます**が、材料（AI-03 GitHub・AI-04 クラウド）は事前整理の間にあります。E-6 は章 1・2（ブランチ運用 / コミット・PR 規約）から、E-7 は Q-20（インフラ）が D-12（本番 AWS・PoC は Vercel、2026-12-16）で決まったので、章 1〜3 を書けます。E-5 は §1（事前整理で素案）です。
 
 <details>
 <summary>E-6 GitHub 運用標準 — 章立て（○）</summary>
@@ -313,7 +313,7 @@ AR-06（AI 駆動開発の将来像）は、置き場所はアーキテクチャ
 | 7 | 確認していないこと |
 
 章 0〜3 が実質 ◎、章 4〜6 は △。
-**章 1 は Q-20 そのもの**で、[アーキテクチャ システム構成 §3](architecture/02-system.md) に
+**章 1 は Q-20 そのもの**（2026-12-16 に D-12 で決定: 本番 AWS・PoC は Vercel）で、[アーキテクチャ システム構成 §3](architecture/02-system.md) に
 「データ層は AWS 一本を推奨」という材料があります。
 
 </details>
@@ -327,7 +327,7 @@ AR-06（AI 駆動開発の将来像）は、置き場所はアーキテクチャ
 |---|---|---|---|---|---|---|---|
 | G-1 | 論理データモデル（案） | C-4 を受けた共通マスタ・テナント方式 | 開 | 概要設計 | AR-04 | 🟡 | — |
 | G-2 | 外部 IF 設計（案） | C-5 を受けた項目・電文・エラー処理 | 開 | 概要設計 | — | ⚪ | — |
-| G-3 | アーキテクチャ方針・確定版（案） | E-1・E-8 の確定。サービス HUB の方式（N21）を含む | 開 | 概要設計 | AR-00・AR-02・AR-03・AR-07 | 🟡 | — |
+| G-3 | アーキテクチャ方針・確定版（案） | E-1・E-8 の確定。サービス HUB の方式（N21）を含む | 開 | 概要設計 | AR-00・AR-02・AR-03・AR-05 | 🟡 | — |
 | G-4 | テナント分離方式（案） | D-2 を受けた分離の実装方式 | 開 | 概要設計 | LB-05・AR-04・AI-05 | 🟡 | — |
 | G-5 | 移行方式（案） | D-5 を受けた移行の手順と順番 | 開 | 概要設計 | — | ⚪ | — |
 <!-- /deliverables:bd -->

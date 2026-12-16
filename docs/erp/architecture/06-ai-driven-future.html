@@ -271,7 +271,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>段階</td><td>事前整理</td></tr>
 <tr><td>成果物</td><td>E-3</td></tr>
 <tr><td>対象</td><td>Claude Code に業務・メタデータ・データモデルの知識を渡し、案件に合ったデータモデルとアプリ構成を作らせる仕組み。GitHub での作業とソース管理を含むブループリント</td></tr>
-<tr><td>前提</td><td><a href="05-data-future.html">05 データ管理の将来像</a>（意味の正本を GitHub に置く）、<a href="04-data.html">04 データアーキテクチャ</a>（63 エンティティの仕分け）</td></tr>
+<tr><td>前提</td><td><a href="05-data-future.html">05 データの置き場所と管理</a>（意味の正本を GitHub に置く）、<a href="04-data.html">04 データモデル</a>（63 エンティティの仕分け）</td></tr>
 <tr><td>関連</td><td><a href="../system-implementation-design.html">システムインプリメント設計</a>（サブ <a href="../implementation/02-knowledge-generation.html">02</a> / <a href="../implementation/03-github.html">03 GitHub</a> / <a href="../implementation/04-cloud.html">04 クラウド</a>） / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
 <blockquote><strong>05 との違い</strong>: 05 は「用語・定義・判定理由を、誰がどこで管理するか」の話です。本書は、<strong>その同じ知識を AI 駆動開発の入力として使う</strong>話です。管理の仕組み（05）と使う仕組み（本書）は同じ GitHub のリポジトリに載ります。</blockquote>
@@ -282,7 +282,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><strong>知識は GitHub に置き、生成物は Pull Request の差分として出します。</strong> 決めるのは人です。承認された差分だけが main に入り、次の案件の入力になります（還流。§4）</li>
 <li><strong>品質は知識の形と機械検査で守ります。</strong> 04 の判定基準（2 つ以上のアプリが、業務の処理中に同じ値を使うか）などを検査 V1〜V8 にして、PR ごとに Actions で走らせます。LLM の判断だけには頼りません（<a href="../implementation/02-knowledge-generation.html">インプリメント設計 02</a> §5）</li>
 <li><strong>最初の検証は GrowthNow 自身で行います。</strong> 知識から 04 の仕分けを作り直させ、手で書いた 04 と突き合わせます（再現テスト。<a href="../implementation/02-knowledge-generation.html">インプリメント設計 02</a> §8）。差が出たところが、知識に書けていないことです</li>
-<li><strong>本書の段階は G1〜G3 と呼び、05 の段階 1〜3 と区別します</strong>（§6 に対応表）。<strong>G1・G2 は GitHub と Claude Code だけで始められます。</strong> AWS（Glue Data Catalog）を使うのは G3（= 05 の段階 2 以降）で、05 の段階 2 の前提であるクラウドの選定（Q-20）を待ちます</li>
+<li><strong>本書の段階は G1〜G3 と呼び、05 の段階 1〜3 と区別します</strong>（§6 に対応表）。<strong>G1・G2 は GitHub と Claude Code だけで始められます。</strong> AWS（Glue Data Catalog）を使うのは G3（= 05 の段階 2 以降）で、05 の段階 2 の前提である AWS の検証環境を待ちます（クラウドは D-12 で本番 AWS と決定）</li>
 <li><strong>決めることは 5 つです</strong>（N10〜N14。§9）。前提として 05 の N7（定義の原本を GitHub に置くか）が要ります</li>
 </ol>
 <hr>
@@ -449,7 +449,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p><strong>製品のプログラム（API・画面・テスト）は点線にしました。</strong> 本書の流れ（§4）が作るのはデータモデルと構成の案までで、プログラムを生成する流れはまだ設計していません。③ の DDL 案を ⑥ の <code>db/migrations/</code> にどう移すか（承認後に同じ PR で移すか、別の PR にするか）も決めていません（§11 の 17）。</p>
 <p><strong>表と図は、すべての部品が揃ったとき（G2 以降）の姿です。</strong> いまはどれも作っていません（§11）。それぞれの設定は、AI 側が <a href="../implementation/01-claude-code.html">インプリメント設計 01</a>・<a href="../implementation/02-knowledge-generation.html">インプリメント設計 02</a>、GitHub が <a href="../implementation/03-github.html">03</a>、AWS が <a href="../implementation/04-cloud.html">04</a> です。</p>
 <p>図の原本は draw.io です（<a href="drawio/a-10-blueprint.drawio">a-10-blueprint.drawio</a>）。draw.io で開いて直し、<code>tools/visual/gen-erp-diagrams.py</code> で SVG にして本文に差し込みます。</p>
-<p><strong>ソリューションの下段（点線）の AWS は G3 です</strong>（§6。05 の段階 2〜3 に当たる）。Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を想定しています（05 §0 の 3）。MCP でつなぐ AWS Context は東京に提供されていません。Glue Data Catalog の業務文脈の機能が東京で使えるかは未確認で、Aurora のテーブルの中身の取り込みはプレビューです（<a href="05-data-future.html">05</a> §6.1）。</p>
+<p><strong>ソリューションの下段（点線）の AWS は G3 です</strong>（§6。05 の段階 2〜3 に当たる）。Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を想定しています（05 §0 の 7）。MCP でつなぐ AWS Context は東京に提供されていません。Glue Data Catalog の業務文脈の機能が東京で使えるかは未確認で、Aurora のテーブルの中身の取り込みはプレビューです（<a href="05-data-future.html">05</a> §9.1）。</p>
 <hr>
 <h2 id="h3">3. Claude Code に渡す知識</h2>
 <h3>3.1 知識の一覧</h3>
@@ -541,7 +541,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>ビジネスルール</strong></td><td>アプリに残す処理と、表の形（04 §6.3 で汎用の表にしないと推奨）</td></tr>
 <tr><td><strong>決定・未決</strong></td><td>仮置きにする箇所。未決に依存する列や表に印を付ける</td></tr>
 <tr><td><strong>業務用語</strong></td><td>テーブル名・列名。用語集に無い名前は使わない（V7）</td></tr>
-<tr><td><strong>分類</strong>（層・主題・区分）</td><td>履歴の型、置くスキーマ（履歴は 04 §5.3、スキーマは 04 §5.1）</td></tr>
+<tr><td><strong>分類</strong>（層・主題・区分）</td><td>履歴の型、置くスキーマ（履歴は 05 §2.3、スキーマは 05 §2.1）</td></tr>
 </tbody></table></div>
 <p><strong>「利用」が一番効きます。</strong> 04 の判定は「2 つ以上のアプリが、業務の処理中に<strong>同じ値を</strong>使うか」が中心で、そのうえで「書くか」「同じものだと識別する必要があるか」も問うていました（04 §3.2）。この項目が知識に無いと、生成は名前の印象で区分を決めることになります。</p>
 <h3>3.3 渡さないもの</h3>
@@ -646,7 +646,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <thead><tr><th>段階</th><th>時期（案）</th><th>やること</th><th>前提</th></tr></thead><tbody>
 <tr><td><strong>G1</strong></td><td>要件定義中（〜1 月）</td><td>04 の表を YAML 台帳にする（<code>knowledge-import</code>）。V1〜V3 を Actions で動かす。CODEOWNERS とルールセットを仮の承認者で試す（正式な承認者は N14）</td><td><strong>N7</strong>（定義の原本を GitHub に置くか）、N10、N11</td></tr>
 <tr><td><strong>G2</strong></td><td>要件定義の後半〜概要設計</td><td><code>model-gen</code> を作り、再現テスト（<a href="../implementation/02-knowledge-generation.html">インプリメント 02</a> §8）。L2 を Actions で。V4〜V8</td><td>G1、N13、N14</td></tr>
-<tr><td><strong>G3</strong></td><td>概要設計以降</td><td>他の案件・顧客の導入へ（Plugin で配る）。DDL の適用、Glue Data Catalog への同期（05 の段階 2〜3）</td><td>Q-20（クラウドの選定。05 の段階 2 の前提）、Glue の業務文脈・検索が東京で使えること（未確認）、N12</td></tr>
+<tr><td><strong>G3</strong></td><td>概要設計以降</td><td>他の案件・顧客の導入へ（Plugin で配る）。DDL の適用、Glue Data Catalog への同期（05 の段階 2〜3）</td><td>AWS の検証環境（D-12 で本番 AWS と決定。05 の段階 2 の前提）、Glue の業務文脈・検索が東京で使えること（未確認）、N12</td></tr>
 </tbody></table></div>
 <p><strong>G1 は 05 の段階 1 と同じ作業です。</strong> 台帳の YAML は、管理（05）にも生成（本書）にも使います。</p>
 <hr>
@@ -657,7 +657,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <thead><tr><th>案</th><th>中身</th><th>判断（案）</th></tr></thead><tbody>
 <tr><td><strong>A ファイル + Skill で選ぶ</strong></td><td>Skill が案件から辿って、読むファイルを決める</td><td><strong>推す</strong>。読んだものを PR に記録でき、レビューと再現ができる</td></tr>
 <tr><td>B ベクトル検索（RAG）</td><td>知識を細切れにして、似た文を検索する</td><td>採らない。台帳の行や判定ルールは、似た文でなく<strong>決まった項目</strong>で引くほうが確実。何を読んだかも追いにくい</td></tr>
-<tr><td>C Glue Data Catalog の検索</td><td>カタログの業務文脈を検索する</td><td>G3。東京で使えるかは未確認（05 §9）</td></tr>
+<tr><td>C Glue Data Catalog の検索</td><td>カタログの業務文脈を検索する</td><td>G3。東京で使えるかは未確認（05 §12.1）</td></tr>
 </tbody></table></div>
 <h3>7.2 1 度に作るか、分けるか</h3>
 <div class="table-wrap"><table>
@@ -677,7 +677,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>A 製品リポジトリの <code>knowledge/</code></td><td>コードと知識が同じ PR で変わる</td><td>業務の担当が触るには、製品のコードが多すぎる</td></tr>
 <tr><td>B 知識専用のリポジトリ</td><td>業務の担当・スチュワードが触りやすい。他案件でも使い回せる</td><td>製品のコードとの整合を、リポジトリをまたいで確かめる必要がある</td></tr>
 </tbody></table></div>
-<p><strong>こちらからは推しません。</strong> 業務の担当がどれだけ GitHub を触るか（05 §5.1 の弱点）で変わるため、オーナーに決めていただきます。</p>
+<p><strong>こちらからは推しません。</strong> 業務の担当がどれだけ GitHub を触るか（05 §8.1 の弱点）で変わるため、オーナーに決めていただきます。</p>
 <hr>
 <h2 id="h8">8. 注意点</h2>
 <div class="table-wrap"><table>
@@ -694,7 +694,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h3>9.1 依存する未決</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>中身</th><th>本書で効くところ</th></tr></thead><tbody>
-<tr><td>Q-20</td><td>クラウドの選定</td><td>G3（05 の段階 2 の前提）</td></tr>
+<tr><td>D-12（旧 Q-20。決定済み）</td><td>クラウドは本番 AWS・PoC は Vercel</td><td>G3 は AWS を前提にできる。検証環境はまだ無い</td></tr>
 <tr><td>Q-31</td><td>購買・在庫が対象か</td><td>再現テストの比較の基準（04 §3.3 の「使うアプリ」）</td></tr>
 <tr><td>Q-39</td><td>会計が GrowthNow の中にあるか</td><td>同上</td></tr>
 <tr><td>Q-32</td><td>分析基盤</td><td>A-10 の分析基盤の箱</td></tr>
@@ -718,6 +718,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h2 id="h10">10. 用語</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>用語</th><th>意味</th></tr></thead><tbody>
+<tr><td><strong>RLS</strong>（Row Level Security・行レベルセキュリティ）</td><td>PostgreSQL の機能。表ごとに「この利用者が読める・書ける行」の条件（ポリシー）を DB に置き、SQL に条件（WHERE）を書き忘れても、条件に合わない行は返さず、書き込ませない。本製品では全テーブルに <code>tenant_id</code> を持たせ、ほかのテナント（顧客企業）の行を見せない使い方を想定している（方式は Q-03）。表の所有者は既定で RLS を素通りするので、<code>FORCE ROW LEVEL SECURITY</code> を付ける（<a href="03-infrastructure.html">03</a> §8.2・§10）</td></tr>
 <tr><td>ブループリント</td><td>本書では、人・AI（Claude Code）・ソリューション（GitHub・AWS）の役割を段階ごとに並べた全体の型（A-10）</td></tr>
 <tr><td>知識（knowledge/）</td><td>Claude Code に渡す、業務・データ・アーキ・判断の構造化された情報。本書の §3</td></tr>
 <tr><td>メタモデル</td><td>知識どうしのつながり（何が何を指すか）の型。A-11</td></tr>
@@ -740,7 +741,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li>検査 V4〜V6 は DDL を読む必要があり、どう作るか（DDL の解析か、台帳からの生成か）は決めていません</li>
 <li>サンプルデータの作り方（§3.3）は決めていません</li>
 <li>AI の実行費用は試算していません</li>
-<li>業務の担当が YAML を直接直せるかは確かめていません（05 §5.1 と同じ弱点）</li>
+<li>業務の担当が YAML を直接直せるかは確かめていません（05 §8.1 と同じ弱点）</li>
 <li>図 A-10〜A-12 と、04 の A-04 の描き直しはこちらの整理で、決まったものではありません</li>
 <li><strong><code>in_process</code>・<code>same_value</code>・<code>identity_needed</code> の 3 項目で、04 §3.2 の判定（同じ値を使うか・書くか・識別が要るか）をすべて表せるかは確かめていません</strong></li>
 <li>本書の段階（G1〜G3）と 05 の段階（1〜3）の対応は §6 の表に書きましたが、05 の側には書いていません</li>
@@ -754,13 +755,13 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <ul>
 <li><a href="../implementation/02-knowledge-generation.html">インプリメント設計 02 知識からの生成</a> — 本書の実装（台帳・検査・再現テスト）</li>
 <li><a href="../implementation/03-github.html">インプリメント設計 03 GitHub</a> / <a href="../implementation/04-cloud.html">04 クラウド</a> — ブループリントのソリューション</li>
-<li><a href="05-data-future.html">05 データ管理の将来像</a> — 意味の正本を誰がどこで管理するか</li>
-<li><a href="04-data.html">04 データアーキテクチャ</a> — 台帳の中身（63 エンティティ）と判定基準</li>
+<li><a href="05-data-future.html">05 データの置き場所と管理</a> — 意味の正本を誰がどこで管理するか</li>
+<li><a href="04-data.html">04 データモデル</a> — 台帳の中身（63 エンティティ）と判定基準</li>
 <li><a href="02-system.html">02 システム構成</a> — アプリとスキーマ</li>
 <li><a href="../system-implementation-design.html">システムインプリメント設計</a> — AI 駆動開発の標準化（L-05・L-07・X-03・X-11）</li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 15:29</p>
+  <p class="updated">生成: 2026-12-16 17:31</p>
 </div>
 
 <div id="figBar">
