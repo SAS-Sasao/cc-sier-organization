@@ -2,13 +2,13 @@
 task_id: "20261216-233000-erp-software-factory"
 org: "domain-tech-collection"
 operator: "SAS-Sasao"
-status: in-progress
+status: completed
 mode: "subagent"
 started: "2026-12-16T23:30:00"
-completed: ""
+completed: "2026-12-16T23:59:59"
 request: "AI駆動開発の将来像としてソフトウェアファクトリーの形の実現という視点でも記載を増やしたい。Qiita・Zenn の記事に加え、生成AIモデル・AIコーディングエージェントのベンダー（Anthropic・OpenAI・Cursor など）の記事も探して概念理解をし、過去の案件や開発手法をメタデータとして保存しそれをSkillで回す仕組みと組み合わせ、GrowthNow 特有の AI 駆動開発のソフトウェアファクトリーの将来像（使用する技術も含め）ブループリントを描きたい。（追加）zenn.dev/sae_eng の記事も参考にして"
-issue_number: null
-pr_number: null
+issue_number: 1094
+pr_number: 1093
 subagents: [general-purpose, general-purpose-reviewer]
 l0_gate: pass
 l0_retries: 0
@@ -64,3 +64,14 @@ L1: pass（メタ表・未検証章・Q/N/D の参照・数値の出典を自己
 - D-11 を開発の工場に当てはめたのは筆者の案
 - ライト／ダークの範囲（N33）は実測していない
 - draw.io で開いた A-24 の見た目と SVG の一致は未確認
+
+## reward
+```yaml
+score: 0.8
+signals:
+    completed: true
+    artifacts_exist: false
+    excessive_edits: false
+    retry_detected: false
+evaluated_at: "2026-12-16T23:17:03"
+```
