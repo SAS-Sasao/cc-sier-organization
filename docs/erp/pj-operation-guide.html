@@ -597,7 +597,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <!-- /diagram:a-20 -->
 <blockquote><strong>素案です。</strong> ブループリントの読み取りには、オーナーに確かめていない解釈が含まれます（<a href="architecture/08-growthnow-overview.html">アーキテクチャ 08</a> §5）。製品構成や方式の決定は、この図ではなく台帳（Q-NN）と各アーキテクチャ文書に従います。A-01 と同じく台帳で未決の Q-02（全データの持ち方）を確定の形で描いており、あわせて Q-03（テナントの分離水準）も、図では 1 つの形（Aurora 1 クラスタ・RLS）で描いています。業務アプリ欄の Java は、§1.2 の A-01 と同じく生産管理の仮置きです（言語の論点 Q-38 は未決）。</blockquote>
 <h3>1.2 アーキテクチャ全体図（図 A-01）— 何をどこに置くか</h3>
-<p><strong>A-20 の「GrowthNow 本体」の段だけを拡大し、アプリケーションの範囲で「何をどこに置き、どこが何の正本になるか」</strong>を 1 枚にしたものです。図の上に A-20 の段を並べ、本体の段から本図へ絞っています。本体の外の段（AX 化・アドオン・AI 駆動開発・開発 / インフラ・請負）は、図の下に「本図の外」としてまとめました（オーナー指示 2026-12-16）。 連携は <strong>2 つの HUB</strong> で描きます。<strong>サービス HUB</strong>（SoE・リアルタイムの中継点）と、<strong>データ HUB</strong>（SoR・時間・日次で同期した唯一の正式データ）です（<a href="architecture/07-common-transactions.html">アーキテクチャ 07</a> §5.0）。<strong>サービス HUB の方式（案 A / B / 折衷）は N21 で未決</strong>です。枠は破線にし、中には両案に共通する機能（同期 API・共通トランザクション・イベント・仕訳ゲートウェイ）を並べただけで、<strong>サービスの切り方・入口の位置・MDM と同じサービスか別かは描いていません</strong>。マスタの登録の場所（N26）・データ HUB の置き場所（N27）・食い違いの正（N28・N29）も未決です（いずれも <a href="architecture/07-common-transactions.html">アーキテクチャ 07</a> §8.2 の未起票の候補）。 A-20 とあわせて運営の話より先に置くのは、<strong>以降の体制・ゲート・未決管理がすべて「これを作る」前提</strong>だからです。</p>
+<p><strong>A-20 の「GrowthNow 本体」の段だけを拡大し、アプリケーションの範囲で「何をどこに置き、どこが何の正本になるか」</strong>を 1 枚にしたものです。図の上に A-20 の段を並べ、本体の段から本図へ絞っています。本体の外の段（ユーザー企業・AX 化（アドオンを含む）・データモデル・AI 駆動開発・開発 / インフラ・請負）は、図の下に「本図の外」としてまとめました（オーナー指示 2026-12-16）。 連携は <strong>2 つの HUB</strong> で描きます。<strong>サービス HUB</strong>（SoE・リアルタイムの中継点）と、<strong>データ HUB</strong>（SoR・時間・日次で同期した唯一の正式データ）です（<a href="architecture/07-common-transactions.html">アーキテクチャ 07</a> §5.0）。<strong>サービス HUB の方式（案 A / B / 折衷）は N21 で未決</strong>です。枠は破線にし、中には両案に共通する機能（同期 API・共通トランザクション・イベント・仕訳ゲートウェイ）を並べただけで、<strong>サービスの切り方・入口の位置・MDM と同じサービスか別かは描いていません</strong>。マスタの登録の場所（N26）・データ HUB の置き場所（N27）・食い違いの正（N28・N29）も未決です（いずれも <a href="architecture/07-common-transactions.html">アーキテクチャ 07</a> §8.2 の未起票の候補）。 A-20 とあわせて運営の話より先に置くのは、<strong>以降の体制・ゲート・未決管理がすべて「これを作る」前提</strong>だからです。</p>
 <p>技術前提（Python / PostgreSQL）はオーナー確認済みで、生産管理は Java と仮置き（Q-38）です。<strong>DWH とインフラとテナント分離は未決</strong>です。 また、この図は<strong>台帳で未決の 2 点（Q-02 / Q-29）を確定として描いています</strong> （<a href="architecture/00-overview.html">アーキテクチャ 全体像</a> §1.2 に経緯）。</p>
 <!-- diagram:a-01 -->
 <div class="fig">
@@ -733,7 +733,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <text x="716" y="594" font-size="8.5" fill="var(--muted)">同じクラスタに各アプリの</text>
   <text x="716" y="607" font-size="8.5" fill="var(--muted)">スキーマ sales・production・</text>
   <text x="716" y="620" font-size="8.5" fill="var(--muted)">hcm・accounting と ext、</text>
-  <text x="716" y="633" font-size="8.5" fill="var(--muted)">integration（03 §4.1）</text>
+  <text x="716" y="633" font-size="8.5" fill="var(--muted)">integration（03 の仮置き。N27）</text>
   <line x1="488" y1="612" x2="498" y2="596" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
   <path d="M560,240 V248 H156 V256" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
   <line x1="760" y1="240" x2="760" y2="297" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
@@ -817,7 +817,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <text x="675" y="986" font-size="10" fill="var(--muted)">分析（将来）</text>
   <rect x="846" y="976" width="13" height="13" rx="4" fill="var(--warn)"/>
   <text x="865" y="986" font-size="10" fill="var(--muted)">未決・PoC</text>
-  <text x="20" y="1006" font-size="9.5" fill="var(--muted)">バッジはアプリの成熟度。点線の矢印は時間・日次の同期。★ = ブループリントの黄色網掛け。<tspan fill="var(--warn)">連携機能はどのアプリでも未実装</tspan></text>
+  <text x="20" y="1006" font-size="9.5" fill="var(--muted)">バッジはアプリの成熟度。点線の矢印は時間・日次の同期と分析へのコピー（方式は未決）。アプリと HUB の線は代表だけを描いた。★ = ブループリントの黄色網掛け。<tspan fill="var(--warn)">連携機能はどのアプリでも未実装</tspan></text>
 </svg>
 </div>
 <!-- /diagram:a-01 -->
@@ -825,7 +825,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>読み取り</th><th>運営への効き方</th></tr></thead><tbody>
 <tr><td>1</td><td><strong>残っている仕事の本体は連携層</strong>（中央の 2 つの HUB）。モジュールの作り込みではない</td><td>1 月の要件定義・概要設計は、連携層に重心を置く</td></tr>
-<tr><td>2</td><td><strong>橙の破線と「未決」表記の箇所はまだ決まっていない</strong>（サービス HUB の方式 N21 / データ HUB の置き場所 N27 / インフラ / DWH / 顧客改修の線引き / 店舗・購買 / 会計・経費・明細発行の位置づけ / テナント分離の方式）</td><td>未決のまま進める前提で、§4 の台帳運用に乗せる</td></tr>
+<tr><td>2</td><td><strong>橙の破線と「未決」表記の箇所はまだ決まっていない</strong>（サービス HUB の方式 N21 / インフラ / DWH / 顧客改修の線引き / 店舗・購買 / 会計・経費・明細発行の位置づけ / テナント分離の方式）。<strong>図の中に N 番号で示した箇所</strong>（データ HUB の置き場所・同期間隔 N27、マスタの登録の場所 N26、食い違いの正 N28・N29）も未決</td><td>未決のまま進める前提で、§4 の台帳運用に乗せる</td></tr>
 <tr><td>3</td><td>モジュールごとに成熟度が違う（HCM ほぼ完成 / 販売管理ベータ / 生産管理 PoC）</td><td><strong>同じ扱いで工数を見積もらない</strong></td></tr>
 </tbody></table></div>
 <h3>1.4 詳細はアーキテクチャ文書で管理する</h3>
@@ -1116,7 +1116,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 17:03</p>
+  <p class="updated">生成: 2026-12-16 17:05</p>
 </div>
 
 <div id="figBar">

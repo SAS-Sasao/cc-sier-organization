@@ -602,7 +602,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <!-- /diagram:a-20 -->
 <blockquote><strong>素案です。</strong> ブループリントの読み取りには、オーナーに確かめていない解釈が含まれます（<a href="08-growthnow-overview.html">08</a> §5）。製品構成や方式の決定は、この図ではなく台帳（Q-NN）と本シリーズの各文書に従います。A-01 と同じく、台帳で未決の Q-02（全データの持ち方）・Q-03（テナントの分離水準）を、図では 1 つの形（Aurora 1 クラスタ・RLS）で描いています。RLS は行レベルセキュリティ（DB が行ごとに読み書きを制限し、テナントの行を分ける仕組み。<a href="03-infrastructure.html">03</a> §10）です。業務アプリ欄の Java は生産管理の仮置きです（Q-38）。</blockquote>
 <h3>1.2 アーキテクチャ全体図（図 A-01）— 何をどこに置くか</h3>
-<p><strong>A-20 の「GrowthNow 本体」の段だけを拡大し、アプリケーションの範囲で「何をどこに置き、どこが何の正本になるか」</strong>を 1 枚にしたものです。図の上に A-20 の段を並べ、本体の段から本図へ絞っています。本体の外の段（AX 化・アドオン・AI 駆動開発・開発 / インフラ・請負）は、図の下に「本図の外」としてまとめました（オーナー指示 2026-12-16）。 連携は <strong>2 つの HUB</strong> で描きます。<strong>サービス HUB</strong>（SoE・リアルタイムの中継点）と、<strong>データ HUB</strong>（SoR・時間・日次で同期した唯一の正式データ）です（<a href="07-common-transactions.html">07</a> §5.0）。<strong>サービス HUB の方式（案 A / B / 折衷）は N21 で未決</strong>です。枠は破線にし、中には両案に共通する機能（同期 API・共通トランザクション・イベント・仕訳ゲートウェイ）を並べただけで、<strong>サービスの切り方・入口の位置・MDM と同じサービスか別かは描いていません</strong>。マスタの登録の場所（N26）・データ HUB の置き場所（N27）・食い違いの正（N28・N29）も未決です（いずれも <a href="07-common-transactions.html">07</a> §8.2 の未起票の候補）。 技術前提（Python / PostgreSQL）はオーナー確認済みで、生産管理は Java と仮置き（Q-38）です。<strong>DWH とインフラとテナント分離は未決</strong>です。</p>
+<p><strong>A-20 の「GrowthNow 本体」の段だけを拡大し、アプリケーションの範囲で「何をどこに置き、どこが何の正本になるか」</strong>を 1 枚にしたものです。図の上に A-20 の段を並べ、本体の段から本図へ絞っています。本体の外の段（ユーザー企業・AX 化（アドオンを含む）・データモデル・AI 駆動開発・開発 / インフラ・請負）は、図の下に「本図の外」としてまとめました（オーナー指示 2026-12-16）。 連携は <strong>2 つの HUB</strong> で描きます。<strong>サービス HUB</strong>（SoE・リアルタイムの中継点）と、<strong>データ HUB</strong>（SoR・時間・日次で同期した唯一の正式データ）です（<a href="07-common-transactions.html">07</a> §5.0）。<strong>サービス HUB の方式（案 A / B / 折衷）は N21 で未決</strong>です。枠は破線にし、中には両案に共通する機能（同期 API・共通トランザクション・イベント・仕訳ゲートウェイ）を並べただけで、<strong>サービスの切り方・入口の位置・MDM と同じサービスか別かは描いていません</strong>。マスタの登録の場所（N26）・データ HUB の置き場所（N27）・食い違いの正（N28・N29）も未決です（いずれも <a href="07-common-transactions.html">07</a> §8.2 の未起票の候補）。 技術前提（Python / PostgreSQL）はオーナー確認済みで、生産管理は Java と仮置き（Q-38）です。<strong>DWH とインフラとテナント分離は未決</strong>です。</p>
 <blockquote><strong>【前提のズレ 2 件】</strong> <code>system-architect</code> の指摘により判明しました。  | # | 本図が確定として扱っているもの | 台帳の状態 | |---|---|---| | 1 | マスタはデータハブ方式 | <strong>Q-02 は未決</strong>（12/19） | | 2 | 販売管理は Python / PostgreSQL | <strong>Q-29 は未決</strong>（規模・スキーマ・CDC 可否は未確認） |  オーナー発言を根拠に確定として描いていますが、<strong>台帳側は未決のままです</strong>。 どちらかに揃える必要があります。</blockquote>
 <!-- diagram:a-01 -->
 <div class="fig">
@@ -738,7 +738,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <text x="716" y="594" font-size="8.5" fill="var(--muted)">同じクラスタに各アプリの</text>
   <text x="716" y="607" font-size="8.5" fill="var(--muted)">スキーマ sales・production・</text>
   <text x="716" y="620" font-size="8.5" fill="var(--muted)">hcm・accounting と ext、</text>
-  <text x="716" y="633" font-size="8.5" fill="var(--muted)">integration（03 §4.1）</text>
+  <text x="716" y="633" font-size="8.5" fill="var(--muted)">integration（03 の仮置き。N27）</text>
   <line x1="488" y1="612" x2="498" y2="596" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
   <path d="M560,240 V248 H156 V256" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
   <line x1="760" y1="240" x2="760" y2="297" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arEA1)"/>
@@ -822,7 +822,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <text x="675" y="986" font-size="10" fill="var(--muted)">分析（将来）</text>
   <rect x="846" y="976" width="13" height="13" rx="4" fill="var(--warn)"/>
   <text x="865" y="986" font-size="10" fill="var(--muted)">未決・PoC</text>
-  <text x="20" y="1006" font-size="9.5" fill="var(--muted)">バッジはアプリの成熟度。点線の矢印は時間・日次の同期。★ = ブループリントの黄色網掛け。<tspan fill="var(--warn)">連携機能はどのアプリでも未実装</tspan></text>
+  <text x="20" y="1006" font-size="9.5" fill="var(--muted)">バッジはアプリの成熟度。点線の矢印は時間・日次の同期と分析へのコピー（方式は未決）。アプリと HUB の線は代表だけを描いた。★ = ブループリントの黄色網掛け。<tspan fill="var(--warn)">連携機能はどのアプリでも未実装</tspan></text>
 </svg>
 </div>
 <!-- /diagram:a-01 -->
@@ -912,7 +912,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>HCM</strong></td><td>人事・労務・評価・給与・タレマネ</td><td><strong>ほぼ完成</strong></td><td><strong>未実装</strong></td></tr>
 <tr><td><strong>ERP</strong></td><td>販売管理</td><td><strong>ベータ版あり</strong></td><td><strong>未実装</strong></td></tr>
 <tr><td><strong>ERP</strong></td><td>生産管理</td><td><strong>PoC レベル</strong></td><td><strong>未実装</strong></td></tr>
-<tr><td><strong>ERP</strong></td><td>店舗管理</td><td>未確認・未着手</td><td>未実装</td></tr>
+<tr><td><strong>ERP</strong></td><td>店舗管理・購買（Q-31）</td><td>未確認・未着手</td><td>未実装</td></tr>
 <tr><td>未確認</td><td>会計 / 経費 / 明細発行</td><td>未確認（Q-39）</td><td>未実装</td></tr>
 </tbody></table></div>
 <p><strong>この表で見るべきは右の列です。</strong> 1 つも埋まっていません。</p>
@@ -1052,8 +1052,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>Q-03 テナント分離</td><td>横断 A「認証・認可・テナント」（破線）</td><td>DB 構成とバックアップ単位が決まらない</td></tr>
 <tr><td>Q-02 全データ保有の持ち方</td><td>データ HUB の Aurora PostgreSQL</td><td>スキーマ設計が始まらない</td></tr>
 <tr><td>Q-32 DWH</td><td>分析・活用の「DWH・クエリ基盤」（破線）</td><td>分析側が組めない</td></tr>
-<tr><td>Q-01 顧客改修の線引き</td><td>「本図の外」のユーザー固有アドオン環境（破線）</td><td>データモデルを固定できない</td></tr>
-<tr><td>Q-29 / Q-30 既存アプリ</td><td>左の成熟度バッジ（ベータ版 / PoC）</td><td>統合か連携かでアダプタの重さが変わる</td></tr>
+<tr><td>Q-01 顧客改修の線引き</td><td>「本図の外」の AX 化（アドオン環境を含む）（破線）</td><td>データモデルを固定できない</td></tr>
+<tr><td>Q-29 / Q-30 既存アプリ</td><td>左の成熟度バッジ（ベータ版 / PoC）</td><td>統合か連携かで、連携（サービス HUB・データ HUB への同期）の重さが変わる</td></tr>
 <tr><td>N21 サービス HUB の方式（07 §8.2 の未起票の候補）</td><td>サービス HUB の枠（破線）</td><td>案 A / B / 折衷のどれかで、入口と共通サービスの描き方が変わる（07 §7）</td></tr>
 <tr><td>N26〜N29 データ HUB（07 §8.2 の未起票の候補）</td><td>データ HUB の枠と説明文</td><td>マスタの登録場所（N26）、置き場所と同期の間隔（N27）、食い違いの正（N28・N29）が決まらない</td></tr>
 <tr><td>Q-31 店舗・購買 / Q-38 言語 / Q-39 会計</td><td>業務アプリの破線とバッジ</td><td>アプリの数と言語、仕訳を受ける側が決まらない</td></tr>
@@ -1085,7 +1085,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 <li><a href="../diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 17:03</p>
+  <p class="updated">生成: 2026-12-16 17:05</p>
 </div>
 
 <div id="figBar">

@@ -1486,7 +1486,7 @@ def architecture() -> str:
     g.append(f'<text x="716" y="{DY0+118}" font-size="8.5" fill="{M}">同じクラスタに各アプリの</text>')
     g.append(f'<text x="716" y="{DY0+131}" font-size="8.5" fill="{M}">スキーマ sales・production・</text>')
     g.append(f'<text x="716" y="{DY0+144}" font-size="8.5" fill="{M}">hcm・accounting と ext、</text>')
-    g.append(f'<text x="716" y="{DY0+157}" font-size="8.5" fill="{M}">integration（03 §4.1）</text>')
+    g.append(f'<text x="716" y="{DY0+157}" font-size="8.5" fill="{M}">integration（03 の仮置き。N27）</text>')
     g.append(arr(488, DY0 + 136, 498, DY0 + 120, AC))
 
     # 結線（入口 → アプリ・サービス HUB、アプリ ↔ HUB、仕訳 → 会計、データ HUB → 分析）
@@ -1560,7 +1560,7 @@ def architecture() -> str:
         g.append(f'<rect x="{x}" y="{ly+30}" width="13" height="13" rx="4" fill="{c}"/>')
         g.append(f'<text x="{x+19}" y="{ly+40}" font-size="10" fill="{M}">{t}</text>')
     g.append(f'<text x="20" y="{ly+60}" font-size="9.5" fill="{M}">'
-             f'バッジはアプリの成熟度。点線の矢印は時間・日次の同期。★ = ブループリントの黄色網掛け。'
+             f'バッジはアプリの成熟度。点線の矢印は時間・日次の同期と分析へのコピー（方式は未決）。アプリと HUB の線は代表だけを描いた。★ = ブループリントの黄色網掛け。'
              f'<tspan fill="{WARN}">連携機能はどのアプリでも未実装</tspan></text>')
 
     body = "\n  ".join([x for x in g if x])
