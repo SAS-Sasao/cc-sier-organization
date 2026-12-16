@@ -9,10 +9,15 @@ draw.io は図の原本（人が開いて直せる）、SVG は配信用。draw.
   - text 形状（枠なしの文字）
   - ラベルの html: <b> / <br> / <font color> のみ。align / verticalAlign=top / spacingTop
   - 辺: 折れ点（<Array as="points">）をそのまま結ぶ。端点も折れ点に入れておくこと
+  - アイコン: label 形状の image に入れた SVG の data URI（data:image/svg+xml,BASE64）。
+    imageWidth / imageHeight / imageAlign（left・center・right）/ imageVerticalAlign（top・middle・bottom）。
+    SVG の中の path だけを取り出し、fill の色を CSS 変数に置き換えて <g transform> で描く（文字や画像の参照は描かない）
+  - verticalAlign=bottom（spacingBottom）
 
 色は draw.io 上の固定色を CSS 変数に置き換える（ダーク / ライト両対応のため）。
 表に無い色はそのまま出す。
 """
+import base64
 import html
 import re
 import xml.etree.ElementTree as ET
@@ -28,6 +33,8 @@ COLOR = {
     "#f7f9fb": "var(--bg2)", "#eef2f7": "var(--bg3)", "#c3ccd8": "var(--border2)",
     "#6b7280": "var(--muted)", "#1f2937": "var(--text)", "#374151": "var(--text)",
     "#ffffff": "var(--bg)",
+    # アイコンの色（ブランド色はそのまま、黒の GitHub は文字色に合わせる）
+    "#d97757": "#d97757", "#ff9900": "#ff9900",
 }
 
 
@@ -63,6 +70,28 @@ def _lines(value, default_color):
     return out
 
 
+def _icon(st, x, y, w, h):
+    """label 形状の image（SVG の data URI）を、<g transform> で描く（入れ子の svg にしない）。"""
+    img = st.get("image", "")
+    if not img.startswith("data:image/svg+xml,"):
+        return ""
+    svg = base64.b64decode(img.split(",", 1)[1]).decode()
+    vb = re.search(r'viewBox="([^"]+)"', svg).group(1)
+    m = re.search(r'fill="([^"]+)"', svg)
+    col = _c(m.group(1), "var(--text)") if m else "var(--text)"
+    iw, ih = float(st.get("imageWidth", 24)), float(st.get("imageHeight", 24))
+    sp = 7
+    ia, iva = st.get("imageAlign", "left"), st.get("imageVerticalAlign", "top")
+    ix = {"left": x + sp, "center": x + w / 2 - iw / 2}.get(ia, x + w - iw - sp)
+    iy = {"top": y + sp, "middle": y + h / 2 - ih / 2}.get(iva, y + h - ih - sp)
+    paths = "".join(f'<path d="{d}"/>' for d in re.findall(r'<path[^>]* d="([^"]+)"', svg))
+    # 入れ子の <svg> にしない（ERP の HTML 生成器は最初の </svg> で図の終わりと判定するため）
+    vx, vy, vw, vh = (float(v) for v in vb.split())
+    sx, sy = iw / vw, ih / vh
+    return (f'<g transform="translate({ix:g},{iy:g}) scale({sx:g},{sy:g}) translate({-vx:g},{-vy:g})" '
+            f'fill="{col}">{paths}</g>')
+
+
 def drawio_svg(path, uid, label):
     root = ET.parse(path).getroot()
     model = root.find(".//mxGraphModel")
@@ -88,6 +117,7 @@ def drawio_svg(path, uid, label):
                 g.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{arc:g}" '
                          f'fill="{_c(st.get("fillColor"), "var(--bg2)")}" stroke="{_c(st.get("strokeColor"))}" '
                          f'stroke-width="{sw}"{dash}{sh}/>')
+                g.append(_icon(st, x, y, w, h))
             lines = _lines(html.unescape(cell.get("value", "")), fc) if cell.get("value") else []
             if lines:
                 lh = fs * 1.36
@@ -98,6 +128,8 @@ def drawio_svg(path, uid, label):
                     tx, anchor = x + w / 2, "middle"
                 if st.get("verticalAlign") == "top":
                     ty = y + float(st.get("spacingTop", 4)) + fs
+                elif st.get("verticalAlign") == "bottom":
+                    ty = y + h - float(st.get("spacingBottom", 6)) - (len(lines) - 1) * lh - fs * 0.3
                 else:
                     ty = y + h / 2 - (len(lines) - 1) * lh / 2 + fs * 0.36
                 for i, (t, b, col) in enumerate(lines):

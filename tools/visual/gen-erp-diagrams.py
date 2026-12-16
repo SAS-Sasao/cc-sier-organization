@@ -3728,6 +3728,16 @@ O09_LABEL = ("インプリメント設計の構成。親のシステムインプ
 
 # ── A-10 AI 駆動開発のブループリント ──
 # 原本は draw.io（docs/erp/architecture/drawio/a-10-blueprint.drawio）。人が draw.io で直し、ここで SVG にする。
+B13_DRAWIO = ERP / "basics/drawio/b-13-metadata-hub.drawio"
+B13_LABEL = ("メタデータハブの全体像（re:Invent 2026 ANT313 の記事から）。上に 3 つの役割（管理者・データスチュワード・利用者）。"
+             "左のデータのある場所（AWS のサービスと、Snowflake・Databricks の外部カタログ）から、自動検出と接続による定期同期（デモでは毎日）で AWS Glue Data Catalog に情報が集まる。"
+             "カタログにはテクニカルメタデータ・ビジネスメタデータ・リネージ・参照リンクが入り、システムテーブルを SQL で点検できる。"
+             "スチュワードが業務の意味を足し（Enrich）、分析担当は業務の言葉で検索し（Discover）、AI エージェントの Claude Code は参照リンクの見本の SQL をたどる（Power Agents）。"
+             "カタログに入るのはメタデータだけで、データを読む権限は元のサービス側で管理する。")
+B14_DRAWIO = ERP / "basics/drawio/b-14-claude-demo.drawio"
+B14_LABEL = ("デモ: Claude Code が先四半期の純売上高を地域別に答えるまで。① 質問、② カタログの使い方を書いたスキルを読む、③ SearchAssets で検索、"
+             "④ GetAsset で財務部門が認定した prod_txn_fact_v2 の詳細を取る、⑤ 参照リンクから見本の SQL を読む、⑥ Athena で集計、⑦ 根拠を添えて回答。"
+             "候補の revenue_final・mktg_revenue_attribution・revenue_do_not_use は理由つきで見送った。数字はデモ用。")
 A13_DRAWIO = ERP / "architecture/drawio/a-13-aurora-glue-entry.drawio"
 A13_LABEL = ("Aurora と Glue Data Catalog への入口と経路（素案）。入口は 5 つ。① 構造（版番号つき SQL）・② リファレンス値・③ 意味（用語集・フォーム・参照リンク）は"
              "GitHub が原本で、同じ PR で審査し、マージ後に Actions の deploy-db と sync-catalog が OIDC で環境ごとの IAM ロールを引き受ける。"
@@ -3750,7 +3760,12 @@ A10_LABEL = ("AI 駆動開発のブループリント。縦に観点（人・AI�
              "PM が Issue に書き、Skill が Issue と knowledge/ を読み、Subagent がデータモデル案と構成案を作り PR を出す。"
              "Actions が検査 V1〜V8 と L2 を走らせ、人が結果を読んで承認するか差し戻す。差し戻しは AI が直して同じ PR に push する。"
              "承認はルールセットと CODEOWNERS で必須にし、main にマージされた差分が knowledge/ に還流して次の案件で読まれる。"
-             "AWS（Glue Data Catalog の検索、Aurora への DDL 適用とカタログ同期）は G3 から点線で示す。")
+             "AWS（Glue Data Catalog の検索、Aurora への DDL 適用とカタログ同期）は G3 から点線で示す。"
+             "最下段は各段階で扱うもの（オブジェクト）。1 は Issue とテンプレート、2 は knowledge/ の YAML（業務・台帳・判定・標準・決定）と CLAUDE.md、"
+             "3 は台帳の差分 entities-diff.yaml・ER 図・DDL 案・arch.md と adr.md、プログラム（API・画面・テスト）は点線で未設計、"
+             "4 は検査 tools/validate/・schemas/・チェック結果・L2 の講評、5 は CODEOWNERS と承認の記録、"
+             "6 は knowledge/ とタグ・db/migrations/ の版番号つき SQL・db/reference/・台帳と ER の HTML・task-log と Memory。"
+             "人・Claude Code・GitHub・GitHub Actions・AWS とオブジェクトの種類をアイコンで示す。")
 
 
 # ── A-11 知識のメタモデル（ER 風） ──
@@ -3989,6 +4004,8 @@ if __name__ == "__main__":
         "basics/06-erp-landscape": [("y-02", positioning_price()),
                                     ("y-04", feature_matrix())],
         "basics/30-seisan-gyomu": [("b-04", seisan_flow()), ("b-05", seisan_types())],
+        "basics/60-metadata-hub": [("b-13", drawio_svg(B13_DRAWIO, "B13", B13_LABEL)),
+                                   ("b-14", drawio_svg(B14_DRAWIO, "B14", B14_LABEL))],
         "basics/31-seisan-kinou": [("b-06", seisan_functions()), ("b-07", mrp_backward()),
                                    ("b-08", order_states()), ("b-09", cost_flow())],
         "basics/32-seisan-flow": [("b-10", seisan_swim_a()), ("b-11", seisan_swim_b()),

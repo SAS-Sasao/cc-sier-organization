@@ -300,7 +300,13 @@ details .table-wrap{box-shadow:none;}
 </tbody></table></div>
 <blockquote><strong>第 2 部（販売管理）より先に書きました</strong>（2026-12-15、オーナーの依頼による）。 生産管理は PoC レベルで、あるべき姿を自分たちで書く比重が高いためです（D-08）。 読む順としては第 2 部のあとを想定していますが、<strong>30〜33 は第 2 部を読んでいなくても読めます</strong>。 言葉が分からなくなったら、先に <a href="33-seisan-yogo.html">33 用語集</a> を開いてください。</blockquote>
 <p><strong>番号の付け方</strong>: 十の位が部を表します（第 1 部は 01〜06、第 2 部は 20 番台、第 3 部は 30 番台）。 あとから書いた部を間に挟んでも、ファイル名の順が読む順になるようにするためです。</p>
-<h3>第 2 部以降 — 未着手（第 3 部の 4 本を除く）</h3>
+<h3>第 6 部 — 横断テーマ（1 本を公開）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>トピック</th><th>何が分かるか</th><th>状態</th></tr></thead><tbody>
+<tr><td>60</td><td><a href="60-metadata-hub.html">メタデータハブ入門</a></td><td>データの「ありか・意味・使い方」を 1 か所に集める仕組み。AWS Glue Data Catalog と、Claude Code が根拠つきで集計するデモ（re:Invent 2026 ANT313 の記事を読む）</td><td>公開済み</td></tr>
+</tbody></table></div>
+<blockquote><strong>オーナーの依頼で、記事 1 本を初学者向けに読み解いたものです</strong>（2026-12-16）。<a href="../architecture/05-data-future.html">アーキ 05</a> と <a href="../architecture/03-infrastructure.html">アーキ 03 §8</a> の前提知識になります。</blockquote>
+<h3>第 2 部以降 — 未着手（第 3 部の 4 本・第 6 部の 1 本を除く）</h3>
 <p><strong>【組み替え 2026-12-08】</strong> オーナーの担当の中心が <strong>販売管理・生産管理</strong>と判明したため、 HCM 寄りだった構成を組み替えました。</p>
 <p>凡例 — <strong>担当</strong>: ◎ 自分がメインで作る / ○ 担当ではないが<strong>同じ深さで学ぶ</strong></p>
 <blockquote><strong>○ は「軽く触れる」ではありません。</strong> 連携先の仕組みを分かっていないと、 販売管理から会計へ渡す仕訳の設計も、勤怠から給与への受け渡しも決められません。 <strong>どちらも学習対象として残します。</strong></blockquote>
@@ -310,7 +316,7 @@ details .table-wrap{box-shadow:none;}
 <tr><td><strong>第 3 部</strong></td><td><strong>生産管理</strong> — 部品表（BOM）、所要量計算（MRP）、工程、原価計算。<strong>概論の 2 本（30・31）と、業務フロー（32）・用語集（33）を公開済み</strong>。個別の深掘りは未着手</td><td><span class="badge b-key">◎</span></td><td>5〜6</td></tr>
 <tr><td><strong>第 4 部</strong></td><td><strong>販売・生産 → 会計の連携</strong> — 売上・原価の仕訳、在庫評価、締めとの関係</td><td><span class="badge b-key">◎</span></td><td>3〜4</td></tr>
 <tr><td>第 5 部</td><td>HCM・勤怠・経費 — 人事マスタ、勤怠実績、給与計算、人件費が会計へ流れるまで</td><td><span class="badge b-info">○</span></td><td>5〜6</td></tr>
-<tr><td>第 6 部</td><td>店舗管理 ／ 分析（BI 不要の中身） ／ 拡張 ／ 移行</td><td><span class="badge b-key">◎ / ○</span></td><td>5〜6</td></tr>
+<tr><td>第 6 部</td><td>店舗管理 ／ 分析（BI 不要の中身） ／ 拡張 ／ 移行 ／ <strong>メタデータハブ（60 を公開済み）</strong></td><td><span class="badge b-key">◎ / ○</span></td><td>5〜6</td></tr>
 </tbody></table></div>
 <p><strong>担当の中心は第 2〜4 部ですが、第 5 部を薄くはしません。</strong> GrowthNow は「全業務アプリ＋全データを保有」を謳う製品です。 <strong>自分の担当だけ分かっていても、統合されたデータモデルの議論に参加できません。</strong></p>
 <div class="table-wrap"><table>
@@ -367,7 +373,7 @@ details .table-wrap{box-shadow:none;}
 <ol>
 <li>番号を部ごとに 10 番台で区切る付け方は<strong>今回決めたもの</strong>で、第 2 部（20 番台）はまだ 1 本も無い</li>
 </ol>
-  <p class="updated">生成: 2026-12-15 15:42</p>
+  <p class="updated">生成: 2026-12-16 13:21</p>
 </div>
 
 <div id="figBar">
