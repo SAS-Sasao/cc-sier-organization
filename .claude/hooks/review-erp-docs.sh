@@ -4,7 +4,7 @@
 #   対象: docs/erp/*.md
 #   呼び出し元: /company-erp Phase 3
 #
-# 検査する 6 項目のうち A / B / E は致命（1 つでも落ちれば exit 1）。
+# 検査項目のうち A / B / E / I は致命（1 つでも落ちれば exit 1）。
 #
 # A が致命なのは、本組織の最大の弱点が「確認していないことを書かない」ことだから。
 # 実測（2026-08-16）: status: completed のタスク記録 237 件中、未検証事項を
@@ -122,6 +122,18 @@ for p_ in mds:
     stripped = re.sub(r'\[[^\]]*\]\([^)]*\)', '', re.sub(r'`[^`\n]*`', '', body))
     if re.search(r'(?<![\w/])https?://', stripped):
         warn.append(f"H リンクになっていない裸の URL: {p_.relative_to(d)}")
+
+# --- I) 成果物タグと成果物一覧の突き合わせ（致命）---
+# 成果物一覧（PM-03）の「材料・受け持つ文書」列が正本。各文書の「成果物」タグと
+# §3 の集計は tools/erp/sync-deliverables.py が書き出す。手で直すと双方向に
+# 食い違う（2026-12-16 の L2 で 14 か所）ため、ずれていたら止める。
+import subprocess
+sync = Path("tools/erp/sync-deliverables.py")
+if sync.exists() and (d / "requirements-deliverables.md").exists():
+    r = subprocess.run([sys.executable, str(sync), "--check"], capture_output=True, text=True)
+    if r.returncode != 0:
+        for ln in (r.stdout.strip().splitlines() or [r.stderr.strip()]):
+            fatal.append(f"I 成果物タグの食い違い: {ln}（python3 {sync} で書き出す）")
 
 # --- 出力 ---
 print(f"L0 ERP ドキュメントレビュー — 対象 {len(mds)} 件")

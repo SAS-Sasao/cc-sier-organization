@@ -226,6 +226,22 @@ details .table-wrap{box-shadow:none;}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
 .card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
 .card-meta{font-size:11.8px;color:var(--muted);}
+.cid{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--accent2);
+  border-radius:5px;padding:1px 7px;margin-right:8px;vertical-align:2px;letter-spacing:.04em;}
+.ctags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
+.ctag{font-size:11px;border:1px solid var(--border2);border-radius:999px;padding:1px 9px;color:var(--muted);background:var(--bg2);}
+.ctag.dom{color:var(--accent);border-color:var(--accent);}
+.ctag.del{color:var(--ok);border-color:var(--ok);}
+.ctag.st{font-weight:700;}
+.sec-h{margin:46px 0 4px;font-size:19px;color:var(--text);border-left:5px solid var(--accent2);padding-left:12px;}
+.sec-h.sub{margin-top:30px;font-size:15.5px;border-left-width:3px;}
+.sec-d{margin:0 0 4px;font-size:13px;color:var(--muted);}
+.sec-links{font-size:13px;color:var(--muted);margin-top:14px;}
+.card.dl{border-top-color:var(--border2);padding:14px 18px;}
+.card.dl .card-title{font-size:14px;margin-bottom:6px;}
+.legend{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
+.legend summary{cursor:pointer;font-weight:700;color:var(--text);}
+.legend table{margin:10px 0;font-size:12.5px;}
 .updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
 
 /* ---- 印刷 ---- */
@@ -241,12 +257,16 @@ details .table-wrap{box-shadow:none;}
 <div class="wrap">
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">アーキテクチャ</a></div>
   <h1>00 — アーキテクチャ全体像（ブループリント）</h1>
-  <div class="metabar"><span class="tag">作成日: 2026-12-10</span><span class="tag">ドキュメント種別: アーキテクチャ（v0.1 素案）</span></div>
+  <div class="metabar"><span class="tag">作成日: 2026-12-10</span><span class="tag">ドキュメント種別: アーキテクチャ（v0.1 素案）</span><span class="tag">文書 ID: AR-00</span><span class="tag">領域: ERP 製品</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: B-1・E-1・E-8・G-3</span></div>
   <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. この文書の立ち位置</a></li><li><a href="#h1">1. アーキテクチャ全体図</a></li><li><a href="#h2">2. いま何がどこまでできているか</a></li><li><a href="#h3">3. 製品構成 — ERP / HCM / MDM</a></li><li><a href="#h4">4. 未決と、全体図（§1）のどこに効くか</a></li><li><a href="#h5">5. このドキュメントで確認していないこと</a></li><li><a href="#h6">関連</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-10</td></tr>
 <tr><td>ドキュメント種別</td><td>アーキテクチャ（v0.1 素案）</td></tr>
+<tr><td>文書 ID</td><td><strong>AR-00</strong></td></tr>
+<tr><td>領域</td><td>ERP 製品</td></tr>
+<tr><td>段階</td><td>事前整理</td></tr>
+<tr><td>成果物</td><td>B-1・E-1・E-8・G-3</td></tr>
 <tr><td>対象</td><td>GrowthNow の製品構造。何をどこに置き、どこが何の正本になるか</td></tr>
 <tr><td>経緯</td><td>2026-12-09 まで <a href="../pj-operation-guide.html">PJ 運営ガイド</a> §1.5 に置いていた内容を移設</td></tr>
 <tr><td>関連</td><td><a href="01-business.html">ビジネスアーキテクチャ</a> / <a href="02-system.html">システム構成</a> / <a href="03-infrastructure.html">インフラ構成</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
@@ -256,7 +276,7 @@ details .table-wrap{box-shadow:none;}
 <p><strong>「どう作るか」のうち、製品の構造を扱う文書群です。</strong> 開発の仕組み（AI 駆動開発の標準化）は <a href="../system-implementation-design.html">システムインプリメント設計</a>、進め方は <a href="../pj-operation-guide.html">PJ 運営ガイド</a>が扱います。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
-<svg viewBox="0 0 944 696" role="img" aria-label="ERP ドキュメント体系図。縦軸は段階（入力・計画・基準・状態・成果）、横軸は問い（どう進めるか・どう作るか・何を出すか）。現在開いているページを現在地として強調している。" style="width:100%;height:auto;min-width:774px;max-width:944px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 944 696" role="img" aria-label="ERP ドキュメント体系図。縦軸は層（入力・計画・基準・状態・成果）、横軸は問い（どう進めるか・どう作るか・何を出すか）。現在開いているページを現在地として強調している。" style="width:100%;height:auto;min-width:774px;max-width:944px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><filter id="shD" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter></defs>
   <rect x="96" y="30" width="836" height="38" rx="8" fill="var(--bg4)" stroke="var(--border2)"/>
   <text x="52" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent2)" letter-spacing="2">問い</text>
@@ -268,7 +288,7 @@ details .table-wrap{box-shadow:none;}
   <line x1="375" y1="74" x2="375" y2="652" stroke="var(--border2)" stroke-dasharray="2 6" opacity=".7"/>
   <line x1="653" y1="74" x2="653" y2="652" stroke="var(--border2)" stroke-dasharray="2 6" opacity=".7"/>
   <rect x="12" y="76" width="68" height="576" rx="8" fill="var(--bg4)" stroke="var(--border2)"/>
-  <text x="46" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent2)" letter-spacing="2">段階</text>
+  <text x="46" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent2)" letter-spacing="2">層</text>
   <text x="46" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">入力</text>
   <text x="46" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">計画</text>
   <text x="46" y="306" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">基準</text>
@@ -278,39 +298,44 @@ details .table-wrap{box-shadow:none;}
   <path d="M365.0,106 H663.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">GrowthNow ブループリント</text>
   <text x="514.0" y="120" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">画像 PDF・テキスト層なし / 目視で書き起こし</text>
-  <line x1="514.0" y1="146" x2="514.0" y2="172" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
-  <path d="M372.0,176 H656.0 A8,8 0 0 1 664.0,184 V232 C580.0,241 448.0,223 364.0,232 V184 A8,8 0 0 1 372.0,176 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
-  <path d="M365.0,202 H663.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
-  <text x="514.0" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">プログラム計画</text>
-  <text x="514.0" y="216" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">読解・外部 IF・論点・スケジュール</text>
-  <line x1="514.0" y1="242" x2="514.0" y2="256" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="374.0" y1="146" x2="374.0" y2="172" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
+  <path d="M212.0,176 H486.0 A8,8 0 0 1 494.0,184 V232 C412.8,241 285.2,223 204.0,232 V184 A8,8 0 0 1 212.0,176 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M205.0,202 H493.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
+  <text x="349.0" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">プログラム計画</text>
+  <text x="349.0" y="216" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">読解・外部 IF・論点（12/07）</text>
+  <line x1="496.0" y1="208" x2="530.0" y2="208" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
+  <path d="M542.0,176 H816.0 A8,8 0 0 1 824.0,184 V232 C742.8,241 615.2,223 534.0,232 V184 A8,8 0 0 1 542.0,176 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M535.0,202 H823.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
+  <text x="679.0" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-02 事前整理の計画</text>
+  <text x="679.0" y="216" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">〜1/29・企画 / アーキ / インプリの 3 本</text>
+  <line x1="679.0" y1="242" x2="679.0" y2="256" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="236.0" y1="256" x2="792.0" y2="256" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="236.0" y1="256" x2="236.0" y2="274" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
   <line x1="514.0" y1="256" x2="514.0" y2="274" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
   <line x1="792.0" y1="256" x2="792.0" y2="274" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
   <path d="M126,278 H346 A8,8 0 0 1 354,286 V379 C287.9,397 184.1,365 118,379 V286 A8,8 0 0 1 126,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M119,304 H353" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
-  <text x="236.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PJ 運営ガイド</text>
+  <text x="236.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-01 PJ 運営ガイド</text>
   <text x="236.0" y="324" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent)">どう進めるか</text>
   <text x="236.0" y="345" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">体制・ゲート・完了判定</text>
   <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="color-mix(in srgb,var(--accent) 12%,var(--bg2))" stroke="var(--accent)" stroke-width="3" filter="url(#shD)"/>
   <path d="M397,304 H631" stroke="var(--accent)" stroke-width="2" opacity="1"/>
-  <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">アーキテクチャ</text>
-  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">製品の構造 — 正本・連携・配置</text>
+  <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AR アーキテクチャ</text>
+  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜07 製品の構造</text>
   <rect x="572" y="267" width="60" height="21" rx="10.5" fill="var(--accent)"/>
   <text x="602" y="282" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">現在地</text>
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
-  <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">インプリメント設計</text>
-  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 + サブ 7 本・仕組み 33 項目</text>
+  <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AI インプリメント設計</text>
+  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AI-00 親 + AI-01〜07 開発の仕組み</text>
   <path d="M682,278 H902 A8,8 0 0 1 910,286 V324 C843.9,333 740.1,315 674,324 V286 A8,8 0 0 1 682,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,304 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
-  <text x="792.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">成果物一覧</text>
-  <text x="792.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">文書 34 件 / 1 月必須 20</text>
+  <text x="792.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-03 成果物一覧</text>
+  <text x="792.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">要件定義まで 21 / から 24</text>
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
-  <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 31 件 / 1 月必須 22</text>
+  <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 67 件 / 実装済み 47</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -318,8 +343,8 @@ details .table-wrap{box-shadow:none;}
   <line x1="514.0" y1="408" x2="514.0" y2="430" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
-  <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 40 / 決定 9</text>
+  <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-04 未決事項台帳</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 40・確認中 1 / 決定 10</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -331,7 +356,7 @@ details .table-wrap{box-shadow:none;}
   <path d="M119,594 H407" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="263.0" y="586" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">要件定義書（文書群）</text>
   <text x="263.0" y="614" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">業務要件 / 機能要件 / 非機能要件 / 外部 IF</text>
-  <text x="263.0" y="630.5" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">合意・投資判断・開発指示</text>
+  <text x="263.0" y="630.5" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">2 月〜・合意・投資判断・開発指示</text>
   <line x1="416" y1="608" x2="476" y2="608" stroke="var(--accent2)" stroke-width="2.4" marker-end="url(#ah)"/>
   <text x="446" y="598" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent2)">の内容を受けて</text>
   <path d="M502,558 H776 A8,8 0 0 1 784,566 V629 C702.8,647 575.2,615 494,629 V566 A8,8 0 0 1 502,558 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.2" opacity=".55"/>
@@ -339,12 +364,13 @@ details .table-wrap{box-shadow:none;}
   <path d="M492,568 H766 A8,8 0 0 1 774,576 V639 C692.8,657 565.2,625 484,639 V576 A8,8 0 0 1 492,568 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M485,594 H773" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="629.0" y="586" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">概要設計書（文書群）</text>
-  <text x="629.0" y="614" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">アーキ方針 / データモデル / テナント / 移行</text>
-  <text x="629.0" y="630.5" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">方式を決める</text>
+  <text x="629.0" y="614" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--muted)">アーキ方針 / データモデル / 外部 IF / テナント / 移行</text>
+  <text x="629.0" y="629.5" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">G 群（案）・方式を決める</text>
   <rect x="800" y="568" width="126" height="60" rx="10" fill="none" stroke="#ef4444" stroke-dasharray="4 3" stroke-width="1.6"/>
   <text x="863" y="594" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ef4444">2027-01-31</text>
-  <text x="863" y="613" text-anchor="middle" font-size="10.5" fill="var(--muted)">両方の締切</text>
-  <text x="446" y="672" text-anchor="middle" font-size="10.5" fill="var(--muted)">どちらも 1 冊ではない。章ごとに版を切り、要件が固まった章から設計へ送る</text>
+  <text x="863" y="610" text-anchor="middle" font-size="10.5" fill="var(--muted)">事前整理の期限</text>
+  <text x="863" y="623" text-anchor="middle" font-size="9.5" fill="var(--muted)">（D-10）</text>
+  <text x="446" y="672" text-anchor="middle" font-size="10.5" fill="var(--muted)">どちらも 1 冊ではなく、2 月の PJ 開始後に書く。章ごとに版を切り、要件が固まった章から設計へ送る</text>
 </svg>
 </div>
 <!-- /diagram:o-01 -->
@@ -358,6 +384,7 @@ details .table-wrap{box-shadow:none;}
 <tr><td>04</td><td><a href="04-data.html">データアーキテクチャ</a></td><td>どのデータを MDM のゴールデンマスタにし、どれを各アプリに残すか</td><td><strong>叩き台</strong>（Q-40 の判断材料。既存アプリの中身は未確認）</td></tr>
 <tr><td>05</td><td><a href="05-data-future.html">データ管理の将来像</a></td><td>意味（メタデータ）をどう管理し、人と AI が同じ定義で使うか。AWS / GitHub / Claude の候補</td><td><strong>将来像</strong>（どの製品も動かしていない）</td></tr>
 <tr><td>06</td><td><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a></td><td>業務とデータの知識を Claude Code に渡し、案件に合ったデータモデルとアプリ構成を作らせるには何が要るか。GitHub での作業の流れを含む</td><td><strong>将来像の素案</strong>（どれも作っていない）。実装はインプリメント設計のサブ 02〜04 へ移した</td></tr>
+<tr><td>07</td><td><a href="07-common-transactions.html">共通トランザクションとサービス HUB</a></td><td>複数のアプリにまたがる取引のうち、何を共通にし、リアルタイムが要るものを API でどこが受けるか</td><td><strong>比較の素案</strong>（2 案。方式は未決 N21）</td></tr>
 </tbody></table></div>
 <blockquote><strong>全体図（§1）だけは <a href="../pj-operation-guide.html">PJ 運営ガイド</a> §1 にも載せています。</strong> 運営の話は「これを作る」前提で書かれているためです。図は生成器が同じものを両方へ 差し込むので、片方だけ古くなることはありません。<strong>詳細は本シリーズだけに書きます。</strong></blockquote>
 <hr>
@@ -792,7 +819,7 @@ details .table-wrap{box-shadow:none;}
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 <li><a href="../diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-15 17:44</p>
+  <p class="updated">生成: 2026-12-16 14:40</p>
 </div>
 
 <div id="figBar">

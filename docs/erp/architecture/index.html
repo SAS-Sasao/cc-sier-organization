@@ -226,6 +226,22 @@ details .table-wrap{box-shadow:none;}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
 .card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
 .card-meta{font-size:11.8px;color:var(--muted);}
+.cid{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--accent2);
+  border-radius:5px;padding:1px 7px;margin-right:8px;vertical-align:2px;letter-spacing:.04em;}
+.ctags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
+.ctag{font-size:11px;border:1px solid var(--border2);border-radius:999px;padding:1px 9px;color:var(--muted);background:var(--bg2);}
+.ctag.dom{color:var(--accent);border-color:var(--accent);}
+.ctag.del{color:var(--ok);border-color:var(--ok);}
+.ctag.st{font-weight:700;}
+.sec-h{margin:46px 0 4px;font-size:19px;color:var(--text);border-left:5px solid var(--accent2);padding-left:12px;}
+.sec-h.sub{margin-top:30px;font-size:15.5px;border-left-width:3px;}
+.sec-d{margin:0 0 4px;font-size:13px;color:var(--muted);}
+.sec-links{font-size:13px;color:var(--muted);margin-top:14px;}
+.card.dl{border-top-color:var(--border2);padding:14px 18px;}
+.card.dl .card-title{font-size:14px;margin-bottom:6px;}
+.legend{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
+.legend summary{cursor:pointer;font-weight:700;color:var(--text);}
+.legend table{margin:10px 0;font-size:12.5px;}
 .updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
 
 /* ---- 印刷 ---- */
@@ -244,35 +260,47 @@ details .table-wrap{box-shadow:none;}
   <p>GrowthNow をどう作るか。全体図・製品構成・システム構成・クラウド配置。</p>
   <div class="grid">
     <a href="./00-overview.html" class="card">
-      <div class="card-title">00 — アーキテクチャ全体像（ブループリント）</div>
-      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.1 素案） ・ 60,620 字</div>
+      <div class="card-title"><span class="cid">AR-00</span>00 — アーキテクチャ全体像（ブループリント）</div>
+      <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 B-1・E-1・E-8・G-3</span></div>
+      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.1 素案） ・ 61,656 字</div>
     </a>
     <a href="./01-business.html" class="card">
-      <div class="card-title">01 — ビジネスアーキテクチャ（業務の流れと、減るもの・増えるもの）</div>
-      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.1 素案） ・ 38,050 字</div>
+      <div class="card-title"><span class="cid">AR-01</span>01 — ビジネスアーキテクチャ（業務の流れと、減るもの・増えるもの）</div>
+      <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 B-2・B-3</span></div>
+      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.1 素案） ・ 38,120 字</div>
     </a>
     <a href="./02-system.html" class="card">
-      <div class="card-title">02 — システム構成（正本・連携・データベース・レイヤー）</div>
-      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.1 素案） ・ 8,176 字</div>
+      <div class="card-title"><span class="cid">AR-02</span>02 — システム構成（正本・連携・データベース・レイヤー）</div>
+      <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 E-1・E-2・G-3</span></div>
+      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.1 素案） ・ 8,250 字</div>
     </a>
     <a href="./03-infrastructure.html" class="card">
-      <div class="card-title">03 — インフラ構成（システム全体構成・仮案）</div>
-      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.2 仮案） ・ 82,839 字</div>
+      <div class="card-title"><span class="cid">AR-03</span>03 — インフラ構成（システム全体構成・仮案）</div>
+      <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 D-2・E-2・E-7・G-3</span></div>
+      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.2 仮案） ・ 82,917 字</div>
     </a>
     <a href="./04-data.html" class="card">
-      <div class="card-title">04 — データアーキテクチャ（ゴールデンマスタの整理）</div>
-      <div class="card-meta">2026-12-15 ・ アーキテクチャ（v0.1 叩き台） ・ 80,545 字</div>
+      <div class="card-title"><span class="cid">AR-04</span>04 — データアーキテクチャ（ゴールデンマスタの整理）</div>
+      <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 C-4・D-2・G-1・G-4</span></div>
+      <div class="card-meta">2026-12-15 ・ アーキテクチャ（v0.1 叩き台） ・ 80,623 字</div>
     </a>
     <a href="./05-data-future.html" class="card">
-      <div class="card-title">05 — データ管理の将来像（メタデータと MDM に使える AWS / GitHub / Claude）</div>
-      <div class="card-meta">2026-12-15 ・ アーキテクチャ（将来像。v0.1 叩き台） ・ 44,508 字</div>
+      <div class="card-title"><span class="cid">AR-05</span>05 — データ管理の将来像（メタデータと MDM に使える AWS / GitHub / Claude）</div>
+      <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span></div>
+      <div class="card-meta">2026-12-15 ・ アーキテクチャ（将来像。v0.1 叩き台） ・ 44,577 字</div>
     </a>
     <a href="./06-ai-driven-future.html" class="card">
-      <div class="card-title">06 AI 駆動開発の将来像 — 業務とデータの知識から、データモデルとアプリ構成を作る</div>
-      <div class="card-meta">2026-12-15 ・ 将来像（素案。決まったものではありません）。実装は [インプリメント設計 02](../implementation/02-knowledge-generation.md) ・ 119,463 字</div>
+      <div class="card-title"><span class="cid">AR-06</span>06 AI 駆動開発の将来像 — 業務とデータの知識から、データモデルとアプリ構成を作る</div>
+      <div class="ctags"><span class="ctag dom">AI 駆動開発</span><span class="ctag">事前整理</span><span class="ctag del">成果物 E-3</span></div>
+      <div class="card-meta">2026-12-15 ・ 将来像（素案。決まったものではありません）。実装は インプリメント設計 02 ・ 119,530 字</div>
+    </a>
+    <a href="./07-common-transactions.html" class="card">
+      <div class="card-title"><span class="cid">AR-07</span>07 — 共通トランザクションとサービス HUB（7W2H で洗い出し、2 案を比べる）</div>
+      <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 C-4・E-1・G-3</span></div>
+      <div class="card-meta">2026-12-16 ・ アーキテクチャ（比較の素案。方式は未決） ・ 58,576 字</div>
     </a>
   </div>
-  <p class="updated">7 本 — 生成: 2026-12-16 13:21</p>
+  <p class="updated">8 本 — 生成: 2026-12-16 14:40</p>
 </div>
 </body>
 </html>

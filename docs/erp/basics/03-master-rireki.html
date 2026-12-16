@@ -226,6 +226,22 @@ details .table-wrap{box-shadow:none;}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
 .card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
 .card-meta{font-size:11.8px;color:var(--muted);}
+.cid{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--accent2);
+  border-radius:5px;padding:1px 7px;margin-right:8px;vertical-align:2px;letter-spacing:.04em;}
+.ctags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
+.ctag{font-size:11px;border:1px solid var(--border2);border-radius:999px;padding:1px 9px;color:var(--muted);background:var(--bg2);}
+.ctag.dom{color:var(--accent);border-color:var(--accent);}
+.ctag.del{color:var(--ok);border-color:var(--ok);}
+.ctag.st{font-weight:700;}
+.sec-h{margin:46px 0 4px;font-size:19px;color:var(--text);border-left:5px solid var(--accent2);padding-left:12px;}
+.sec-h.sub{margin-top:30px;font-size:15.5px;border-left-width:3px;}
+.sec-d{margin:0 0 4px;font-size:13px;color:var(--muted);}
+.sec-links{font-size:13px;color:var(--muted);margin-top:14px;}
+.card.dl{border-top-color:var(--border2);padding:14px 18px;}
+.card.dl .card-title{font-size:14px;margin-bottom:6px;}
+.legend{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
+.legend summary{cursor:pointer;font-weight:700;color:var(--text);}
+.legend table{margin:10px 0;font-size:12.5px;}
 .updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
 
 /* ---- 印刷 ---- */
@@ -241,12 +257,16 @@ details .table-wrap{box-shadow:none;}
 <div class="wrap">
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">ERP 入門</a></div>
   <h1>03 — マスタと履歴</h1>
-  <div class="metabar"><span class="tag">作成日: 2026-12-08</span><span class="tag">ドキュメント種別: ERP 入門</span></div>
+  <div class="metabar"><span class="tag">作成日: 2026-12-08</span><span class="tag">ドキュメント種別: ERP 入門</span><span class="tag">文書 ID: LB-03</span><span class="tag">領域: 学習</span><span class="tag">段階: 常設</span><span class="tag">成果物: —</span></div>
   <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li><li><a href="#h6">7. 未確認事項</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-08</td></tr>
 <tr><td>ドキュメント種別</td><td>ERP 入門</td></tr>
+<tr><td>文書 ID</td><td><strong>LB-03</strong></td></tr>
+<tr><td>領域</td><td>学習</td></tr>
+<tr><td>段階</td><td>常設</td></tr>
+<tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>対象</td><td>初学者（業務・エンジニア両方）</td></tr>
 <tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="02-kaikei.html">会計の基本</a></td></tr>
 </tbody></table></div>
@@ -385,7 +405,7 @@ WHERE valid_from &lt;= '2026-04-15' AND '2026-04-15' &lt; valid_to</code></pre>
 <ol>
 <li>§3.2 の SQL は<strong>半開区間を前提にした例示</strong>で、実際の方式は決まっていない</li>
 </ol>
-  <p class="updated">生成: 2026-12-15 15:42</p>
+  <p class="updated">生成: 2026-12-16 14:40</p>
 </div>
 
 <div id="figBar">

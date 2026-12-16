@@ -226,6 +226,22 @@ details .table-wrap{box-shadow:none;}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
 .card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
 .card-meta{font-size:11.8px;color:var(--muted);}
+.cid{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--accent2);
+  border-radius:5px;padding:1px 7px;margin-right:8px;vertical-align:2px;letter-spacing:.04em;}
+.ctags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
+.ctag{font-size:11px;border:1px solid var(--border2);border-radius:999px;padding:1px 9px;color:var(--muted);background:var(--bg2);}
+.ctag.dom{color:var(--accent);border-color:var(--accent);}
+.ctag.del{color:var(--ok);border-color:var(--ok);}
+.ctag.st{font-weight:700;}
+.sec-h{margin:46px 0 4px;font-size:19px;color:var(--text);border-left:5px solid var(--accent2);padding-left:12px;}
+.sec-h.sub{margin-top:30px;font-size:15.5px;border-left-width:3px;}
+.sec-d{margin:0 0 4px;font-size:13px;color:var(--muted);}
+.sec-links{font-size:13px;color:var(--muted);margin-top:14px;}
+.card.dl{border-top-color:var(--border2);padding:14px 18px;}
+.card.dl .card-title{font-size:14px;margin-bottom:6px;}
+.legend{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
+.legend summary{cursor:pointer;font-weight:700;color:var(--text);}
+.legend table{margin:10px 0;font-size:12.5px;}
 .updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
 
 /* ---- 印刷 ---- */
@@ -241,12 +257,16 @@ details .table-wrap{box-shadow:none;}
 <div class="wrap">
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">アーキテクチャ</a></div>
   <h1>02 — システム構成（正本・連携・データベース・レイヤー）</h1>
-  <div class="metabar"><span class="tag">作成日: 2026-12-10</span><span class="tag">ドキュメント種別: アーキテクチャ（v0.1 素案）</span></div>
+  <div class="metabar"><span class="tag">作成日: 2026-12-10</span><span class="tag">ドキュメント種別: アーキテクチャ（v0.1 素案）</span><span class="tag">文書 ID: AR-02</span><span class="tag">領域: ERP 製品</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: E-1・E-2・G-3</span></div>
   <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. この構成の核 — 「正本をどこに置くか」</a></li><li><a href="#h1">2. 連携のしかた</a></li><li><a href="#h2">3. データベース構成（提案）</a></li><li><a href="#h3">4. レイヤー定義（7 層 + 入口バー + 横断 3 帯）</a></li><li><a href="#h4">5. 既存アプリをどう組み込むか — 推奨は B2</a></li><li><a href="#h5">6. 顧客改修機構はどこに置くか</a></li><li><a href="#h6">7. 先に動かすべきこと</a></li><li><a href="#h7">8. このドキュメントで確認していないこと</a></li><li><a href="#h8">関連</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-10</td></tr>
 <tr><td>ドキュメント種別</td><td>アーキテクチャ（v0.1 素案）</td></tr>
+<tr><td>文書 ID</td><td><strong>AR-02</strong></td></tr>
+<tr><td>領域</td><td>ERP 製品</td></tr>
+<tr><td>段階</td><td>事前整理</td></tr>
+<tr><td>成果物</td><td>E-1・E-2・G-3</td></tr>
 <tr><td>対象</td><td>正本の所在、モジュール間の連携、データベース構成、レイヤー定義、既存アプリの組み込み方</td></tr>
 <tr><td>経緯</td><td>2026-12-09 まで <a href="../pj-operation-guide.html">PJ 運営ガイド</a> §1.5.1〜1.5.2・§1.5.4〜1.5.9 に置いていた内容を移設</td></tr>
 <tr><td>関連</td><td><a href="00-overview.html">全体像</a> / <a href="03-infrastructure.html">インフラ構成</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
@@ -445,7 +465,7 @@ details .table-wrap{box-shadow:none;}
 <li><a href="03-infrastructure.html">インフラ構成</a></li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-15 15:42</p>
+  <p class="updated">生成: 2026-12-16 14:40</p>
 </div>
 
 <div id="figBar">

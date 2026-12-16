@@ -4,10 +4,14 @@
 |---|---|
 | 作成日 | 2026-12-15 |
 | ドキュメント種別 | 方式設計（サブ設計・v0.1 素案） |
+| 文書 ID | **AI-06** |
+| 領域 | AI 駆動開発 |
+| 段階 | 事前整理 |
+| 成果物 | E-4 |
 | 対象 | Markdown を原本にした HTML / Word / Excel / PowerPoint の書き出し |
 | 親 | [システムインプリメント設計（親）](../system-implementation-design.md) |
 | 由来 | 親の旧 §7（ドキュメント生成）を 2026-12-15 に移した。中身は 2026-12-07 版のまま |
-| 関連 | [要件定義で必要な成果物一覧](../requirements-deliverables.md) |
+| 関連 | [成果物一覧](../requirements-deliverables.md) |
 
 ---
 
@@ -97,4 +101,4 @@
 ## 関連
 
 - [システムインプリメント設計（親）](../system-implementation-design.md)
-- [要件定義で必要な成果物一覧](../requirements-deliverables.md)
+- [成果物一覧](../requirements-deliverables.md)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>要件定義で必要な成果物一覧 | ERP / GrowthNow</title>
+<title>成果物一覧 — 要件定義までと要件定義から | ERP / GrowthNow</title>
 <style>
 /* ---- パレット（ダーク既定 / ライト上書き）---- */
 :root{
@@ -226,6 +226,22 @@ details .table-wrap{box-shadow:none;}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
 .card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
 .card-meta{font-size:11.8px;color:var(--muted);}
+.cid{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--accent2);
+  border-radius:5px;padding:1px 7px;margin-right:8px;vertical-align:2px;letter-spacing:.04em;}
+.ctags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
+.ctag{font-size:11px;border:1px solid var(--border2);border-radius:999px;padding:1px 9px;color:var(--muted);background:var(--bg2);}
+.ctag.dom{color:var(--accent);border-color:var(--accent);}
+.ctag.del{color:var(--ok);border-color:var(--ok);}
+.ctag.st{font-weight:700;}
+.sec-h{margin:46px 0 4px;font-size:19px;color:var(--text);border-left:5px solid var(--accent2);padding-left:12px;}
+.sec-h.sub{margin-top:30px;font-size:15.5px;border-left-width:3px;}
+.sec-d{margin:0 0 4px;font-size:13px;color:var(--muted);}
+.sec-links{font-size:13px;color:var(--muted);margin-top:14px;}
+.card.dl{border-top-color:var(--border2);padding:14px 18px;}
+.card.dl .card-title{font-size:14px;margin-bottom:6px;}
+.legend{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
+.legend summary{cursor:pointer;font-weight:700;color:var(--text);}
+.legend table{margin:10px 0;font-size:12.5px;}
 .updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
 
 /* ---- 印刷 ---- */
@@ -240,22 +256,27 @@ details .table-wrap{box-shadow:none;}
 <body>
 <div class="wrap">
   <div class="crumb"><a href="../index.html">トップ</a> › <a href="./index.html">ERP / GrowthNow</a></div>
-  <h1>要件定義で必要な成果物一覧</h1>
-  <div class="metabar"><span class="tag">作成日: 2026-12-07</span><span class="tag">ドキュメント種別: 成果物一覧（要件定義フェーズ）</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. なぜ先に一覧を作るか</a></li><li><a href="#h1">1. 成果物一覧</a></li><li><a href="#h2">2. 集計</a></li><li><a href="#h3">3. 文書への束ね方（案）</a></li><li><a href="#h4">4. HTML と MS365 の使い分け</a></li><li><a href="#h5">5. この一覧で確認していないこと</a></li><li><a href="#h6">関連</a></li></ol></nav>
+  <h1>成果物一覧 — 要件定義までと要件定義から</h1>
+  <div class="metabar"><span class="tag">作成日: 2026-12-07</span><span class="tag">ドキュメント種別: 成果物一覧（事前整理・要件定義・概要設計）</span><span class="tag">文書 ID: PM-03</span><span class="tag">領域: PJ 運営</span><span class="tag">段階: 常設</span><span class="tag">成果物: E-4</span></div>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">凡例（ID・タグ・記号）</a></li><li><a href="#h1">0. なぜ先に一覧を作るか</a></li><li><a href="#h2">1. 要件定義までに作る成果物（事前整理 〜1/29）</a></li><li><a href="#h3">2. 要件定義から作る成果物（2 月〜）</a></li><li><a href="#h4">3. 集計</a></li><li><a href="#h5">4. 文書への束ね方（案）</a></li><li><a href="#h6">5. HTML と MS365 の使い分け</a></li><li><a href="#h7">6. この一覧で確認していないこと</a></li><li><a href="#h8">関連</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-07</td></tr>
-<tr><td>ドキュメント種別</td><td>成果物一覧（要件定義フェーズ）</td></tr>
+<tr><td>ドキュメント種別</td><td>成果物一覧（事前整理・要件定義・概要設計）</td></tr>
+<tr><td>文書 ID</td><td><strong>PM-03</strong></td></tr>
+<tr><td>領域</td><td>PJ 運営</td></tr>
+<tr><td>段階</td><td>常設</td></tr>
+<tr><td>成果物</td><td>E-4</td></tr>
 <tr><td>対象</td><td>GrowthNow（データドリブン ERP）</td></tr>
-<tr><td>締切</td><td>2027-01-31（要件定義・概要設計まで）</td></tr>
+<tr><td>期限</td><td>2027-01-31 = <strong>2 月に要件定義を始められる状態にする期限</strong>（D-10）。要件定義・概要設計は 2 月以降</td></tr>
+<tr><td>更新日</td><td>2026-12-16（段階で 2 つの表に組み替え、文書 ID と G 群を追加）</td></tr>
 <tr><td>前提</td><td><strong>案件は未確定。</strong> 特定顧客向けではなく自社製品の要件定義</td></tr>
 </tbody></table></div>
 <hr>
 <h3>文書の立ち位置</h3>
 <!-- diagram:o-01 -->
 <div class="fig">
-<svg viewBox="0 0 944 696" role="img" aria-label="ERP ドキュメント体系図。縦軸は段階（入力・計画・基準・状態・成果）、横軸は問い（どう進めるか・どう作るか・何を出すか）。現在開いているページを現在地として強調している。" style="width:100%;height:auto;min-width:774px;max-width:944px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 944 696" role="img" aria-label="ERP ドキュメント体系図。縦軸は層（入力・計画・基準・状態・成果）、横軸は問い（どう進めるか・どう作るか・何を出すか）。現在開いているページを現在地として強調している。" style="width:100%;height:auto;min-width:774px;max-width:944px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><filter id="shD" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter></defs>
   <rect x="96" y="30" width="836" height="38" rx="8" fill="var(--bg4)" stroke="var(--border2)"/>
   <text x="52" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent2)" letter-spacing="2">問い</text>
@@ -267,7 +288,7 @@ details .table-wrap{box-shadow:none;}
   <line x1="375" y1="74" x2="375" y2="652" stroke="var(--border2)" stroke-dasharray="2 6" opacity=".7"/>
   <line x1="653" y1="74" x2="653" y2="652" stroke="var(--border2)" stroke-dasharray="2 6" opacity=".7"/>
   <rect x="12" y="76" width="68" height="576" rx="8" fill="var(--bg4)" stroke="var(--border2)"/>
-  <text x="46" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent2)" letter-spacing="2">段階</text>
+  <text x="46" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent2)" letter-spacing="2">層</text>
   <text x="46" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">入力</text>
   <text x="46" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">計画</text>
   <text x="46" y="306" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">基準</text>
@@ -277,39 +298,44 @@ details .table-wrap{box-shadow:none;}
   <path d="M365.0,106 H663.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">GrowthNow ブループリント</text>
   <text x="514.0" y="120" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">画像 PDF・テキスト層なし / 目視で書き起こし</text>
-  <line x1="514.0" y1="146" x2="514.0" y2="172" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
-  <path d="M372.0,176 H656.0 A8,8 0 0 1 664.0,184 V232 C580.0,241 448.0,223 364.0,232 V184 A8,8 0 0 1 372.0,176 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
-  <path d="M365.0,202 H663.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
-  <text x="514.0" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">プログラム計画</text>
-  <text x="514.0" y="216" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">読解・外部 IF・論点・スケジュール</text>
-  <line x1="514.0" y1="242" x2="514.0" y2="256" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="374.0" y1="146" x2="374.0" y2="172" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
+  <path d="M212.0,176 H486.0 A8,8 0 0 1 494.0,184 V232 C412.8,241 285.2,223 204.0,232 V184 A8,8 0 0 1 212.0,176 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M205.0,202 H493.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
+  <text x="349.0" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">プログラム計画</text>
+  <text x="349.0" y="216" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">読解・外部 IF・論点（12/07）</text>
+  <line x1="496.0" y1="208" x2="530.0" y2="208" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
+  <path d="M542.0,176 H816.0 A8,8 0 0 1 824.0,184 V232 C742.8,241 615.2,223 534.0,232 V184 A8,8 0 0 1 542.0,176 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M535.0,202 H823.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
+  <text x="679.0" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-02 事前整理の計画</text>
+  <text x="679.0" y="216" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">〜1/29・企画 / アーキ / インプリの 3 本</text>
+  <line x1="679.0" y1="242" x2="679.0" y2="256" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="236.0" y1="256" x2="792.0" y2="256" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="236.0" y1="256" x2="236.0" y2="274" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
   <line x1="514.0" y1="256" x2="514.0" y2="274" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
   <line x1="792.0" y1="256" x2="792.0" y2="274" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
   <path d="M126,278 H346 A8,8 0 0 1 354,286 V379 C287.9,397 184.1,365 118,379 V286 A8,8 0 0 1 126,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M119,304 H353" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
-  <text x="236.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PJ 運営ガイド</text>
+  <text x="236.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-01 PJ 運営ガイド</text>
   <text x="236.0" y="324" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent)">どう進めるか</text>
   <text x="236.0" y="345" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">体制・ゲート・完了判定</text>
   <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,304 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
-  <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">アーキテクチャ</text>
-  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">製品の構造 — 正本・連携・配置</text>
+  <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AR アーキテクチャ</text>
+  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜07 製品の構造</text>
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
-  <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">インプリメント設計</text>
-  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 + サブ 7 本・仕組み 33 項目</text>
+  <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AI インプリメント設計</text>
+  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AI-00 親 + AI-01〜07 開発の仕組み</text>
   <path d="M682,278 H902 A8,8 0 0 1 910,286 V324 C843.9,333 740.1,315 674,324 V286 A8,8 0 0 1 682,278 Z" fill="color-mix(in srgb,var(--accent) 12%,var(--bg2))" stroke="var(--accent)" stroke-width="3" filter="url(#shD)"/>
   <path d="M675,304 H909" stroke="var(--accent)" stroke-width="2" opacity="1"/>
-  <text x="792.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">成果物一覧</text>
-  <text x="792.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">文書 34 件 / 1 月必須 20</text>
+  <text x="792.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-03 成果物一覧</text>
+  <text x="792.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">要件定義まで 21 / から 24</text>
   <rect x="850" y="267" width="60" height="21" rx="10.5" fill="var(--accent)"/>
   <text x="880" y="282" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">現在地</text>
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
-  <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 31 件 / 1 月必須 22</text>
+  <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 67 件 / 実装済み 47</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -317,8 +343,8 @@ details .table-wrap{box-shadow:none;}
   <line x1="514.0" y1="408" x2="514.0" y2="430" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
-  <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 40 / 決定 9</text>
+  <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-04 未決事項台帳</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 40・確認中 1 / 決定 10</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -330,7 +356,7 @@ details .table-wrap{box-shadow:none;}
   <path d="M119,594 H407" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="263.0" y="586" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">要件定義書（文書群）</text>
   <text x="263.0" y="614" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">業務要件 / 機能要件 / 非機能要件 / 外部 IF</text>
-  <text x="263.0" y="630.5" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">合意・投資判断・開発指示</text>
+  <text x="263.0" y="630.5" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">2 月〜・合意・投資判断・開発指示</text>
   <line x1="416" y1="608" x2="476" y2="608" stroke="var(--accent2)" stroke-width="2.4" marker-end="url(#ah)"/>
   <text x="446" y="598" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent2)">の内容を受けて</text>
   <path d="M502,558 H776 A8,8 0 0 1 784,566 V629 C702.8,647 575.2,615 494,629 V566 A8,8 0 0 1 502,558 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.2" opacity=".55"/>
@@ -338,18 +364,50 @@ details .table-wrap{box-shadow:none;}
   <path d="M492,568 H766 A8,8 0 0 1 774,576 V639 C692.8,657 565.2,625 484,639 V576 A8,8 0 0 1 492,568 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M485,594 H773" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="629.0" y="586" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">概要設計書（文書群）</text>
-  <text x="629.0" y="614" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">アーキ方針 / データモデル / テナント / 移行</text>
-  <text x="629.0" y="630.5" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">方式を決める</text>
+  <text x="629.0" y="614" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--muted)">アーキ方針 / データモデル / 外部 IF / テナント / 移行</text>
+  <text x="629.0" y="629.5" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">G 群（案）・方式を決める</text>
   <rect x="800" y="568" width="126" height="60" rx="10" fill="none" stroke="#ef4444" stroke-dasharray="4 3" stroke-width="1.6"/>
   <text x="863" y="594" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ef4444">2027-01-31</text>
-  <text x="863" y="613" text-anchor="middle" font-size="10.5" fill="var(--muted)">両方の締切</text>
-  <text x="446" y="672" text-anchor="middle" font-size="10.5" fill="var(--muted)">どちらも 1 冊ではない。章ごとに版を切り、要件が固まった章から設計へ送る</text>
+  <text x="863" y="610" text-anchor="middle" font-size="10.5" fill="var(--muted)">事前整理の期限</text>
+  <text x="863" y="623" text-anchor="middle" font-size="9.5" fill="var(--muted)">（D-10）</text>
+  <text x="446" y="672" text-anchor="middle" font-size="10.5" fill="var(--muted)">どちらも 1 冊ではなく、2 月の PJ 開始後に書く。章ごとに版を切り、要件が固まった章から設計へ送る</text>
 </svg>
 </div>
 <!-- /diagram:o-01 -->
 <p>本書は右の「何を出すか」にあたります。図で出すものは<a href="diagram-inventory.html">図の棚卸し</a>が受け持ちます。</p>
 <hr>
-<h2 id="h0">0. なぜ先に一覧を作るか</h2>
+<blockquote><strong>【2026-12-16 変更】1/31 の意味が変わりました（D-10）。</strong> 1/31 は「要件定義・概要設計を出し終える締切」ではなく、<strong>「2 月の PJ 開始時に要件定義を始められる状態にする期限」</strong>です。 そこで本書は、<strong>§1 要件定義までに作るもの（事前整理）</strong>と <strong>§2 要件定義から作るもの</strong>の 2 つの表に組み替えました。各成果物には、受け持つ文書の ID（凡例を参照）と状態を付けています。</blockquote>
+<h2 id="h0">凡例（ID・タグ・記号）</h2>
+<p>ERP の文書と成果物には、次の ID とタグを付けています。<strong>同じ凡例を <a href="index.html">ERP トップ</a> にも載せています。</strong></p>
+<p><strong>文書 ID</strong>（ファイル名は変えず、各文書の冒頭の表とカードに出します）</p>
+<div class="table-wrap"><table>
+<thead><tr><th>接頭辞</th><th>意味</th><th>範囲</th><th>置き場所</th></tr></thead><tbody>
+<tr><td><strong>PM</strong></td><td>PJ 運営（Project Management）。計画・台帳・一覧</td><td>PM-01 運営ガイド / PM-02 事前整理の計画 / PM-03 成果物一覧 / PM-04 未決事項台帳 / PM-05 図の棚卸し</td><td><code>docs/erp/</code> 直下</td></tr>
+<tr><td><strong>AR</strong></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-07</td><td><code>architecture/</code></td></tr>
+<tr><td><strong>AI</strong></td><td>AI 駆動開発。開発の仕組み（インプリメント設計）</td><td>AI-00 親 / AI-01〜AI-07 サブ</td><td><code>system-implementation-design.md</code> と <code>implementation/</code></td></tr>
+<tr><td><strong>LB</strong></td><td>学習（ERP 入門。Learning Basics）。番号はファイル名の番号と同じ</td><td>LB-00〜LB-60</td><td><code>basics/</code></td></tr>
+</tbody></table></div>
+<p>AR-06（AI 駆動開発の将来像）は、置き場所はアーキテクチャですが、領域のタグは「AI 駆動開発」です。</p>
+<p><strong>タグ</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>タグ</th><th>値</th><th>意味</th></tr></thead><tbody>
+<tr><td>領域</td><td>ERP 製品 / AI 駆動開発 / PJ 運営 / 学習</td><td>何についての文書か</td></tr>
+<tr><td>段階</td><td>事前整理 / 要件定義 / 概要設計 / 常設</td><td>いつ作る・使うか。常設は段階を問わず使い続けるもの（台帳・運営・学習）</td></tr>
+<tr><td>成果物</td><td>A-1〜G-5</td><td>本書の成果物のうち、その文書が受け持つ（材料になる）もの。<strong>本書 §1・§2 の「材料・受け持つ文書」列が正本</strong>で、各文書のタグはそこから逆に書き出す（L0 の検査 I で突き合わせる）。<strong>学習（LB）の文書に付くタグは材料の意味で、その文書が成果物そのものではない</strong></td></tr>
+</tbody></table></div>
+<p><strong>成果物 ID</strong>: A 企画・投資判断 / B 業務要件 / C 機能要件 / D 非機能要件 / E 方式・前提 / F 管理 / G 概要設計（案）</p>
+<p><strong>ほかの ID</strong>（紛れやすいもの）</p>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>意味</th><th>例</th></tr></thead><tbody>
+<tr><td>Q-NN</td><td>未決事項（<a href="open-questions.html">台帳</a>）</td><td>Q-40</td></tr>
+<tr><td>D-NN</td><td>決定事項（台帳 §2）</td><td>D-10</td></tr>
+<tr><td>N + 番号</td><td>文書の中で挙げた、台帳に未起票の論点（ハイフンなし）</td><td>N21</td></tr>
+<tr><td>図 ID</td><td>図の棚卸しの ID。<strong>2 桁で書く</strong>（A-01、O-01）</td><td>A-16</td></tr>
+</tbody></table></div>
+<blockquote><strong>図の A-01 と成果物の A-1 は別物です。</strong> 図はアーキテクチャ図（A-01〜）、成果物は企画（A-1〜）です。図 ID は 2 桁、成果物 ID は 1 桁で区別します。</blockquote>
+<p><strong>状態</strong>: ✅ 済 / 🟡 叩き台・材料となる文書あり / ⚪ 未着手 <strong>読み手</strong>: 合 = 社内合意 / 投 = 投資判断 / 開 = 開発指示 <strong>旧必須度</strong>: 1/31 を要件定義の締切としていた頃（D-10 以前）の印。◎ 1 月必須 / ○ 1 月に素案 / △ 2 月以降</p>
+<hr>
+<h2 id="h1">0. なぜ先に一覧を作るか</h2>
 <p>要件定義書は 1 冊ではありません。<strong>読み手が 3 種類いて、必要な粒度が違う</strong>ためです。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>読み手</th><th>知りたいこと</th><th>粒度</th></tr></thead><tbody>
@@ -359,65 +417,36 @@ details .table-wrap{box-shadow:none;}
 </tbody></table></div>
 <p>1 冊に混ぜると、投資判断者には細かすぎ、開発者には粗すぎる文書になります。<strong>先に成果物を割り、それぞれの読み手を決める</strong>のが本一覧の目的です。</p>
 <hr>
-<h2 id="h1">1. 成果物一覧</h2>
-<p>凡例 — <strong>必須度</strong>: ◎ 1 月必須 / ○ 1 月に素案 / △ 2 月以降 <strong>読み手</strong>: 合=社内合意 / 投=投資判断 / 開=開発指示</p>
-<h3>A. 企画・投資判断</h3>
+<h2 id="h2">1. 要件定義までに作る成果物（事前整理 〜1/29）</h2>
+<p>2 月に要件定義を始めるために、<strong>1/29 までに素案（または線引きだけ）を揃えるもの</strong>です。ここで作るのは素案で、<strong>確定させるのは要件定義・概要設計</strong>です。週ごとの段取りは <a href="pre-project-plan.html">事前整理の計画</a>（PM-02）にあります。</p>
+<!-- deliverables:pre -->
 <div class="table-wrap"><table>
-<thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>必須度</th></tr></thead><tbody>
-<tr><td>A-1</td><td>事業背景・目的</td><td>なぜ作るのか。ブループリントの文章化</td><td>合 投</td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>A-2</td><td>ターゲット市場・顧客像</td><td>233 万社のどこを狙うのか</td><td>合 投</td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>A-3</td><td>競合比較表</td><td>D365(BC) / 現状クラウド / kintone / 国産会計クラウド</td><td>合 投</td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>A-4</td><td><strong>価格・収益モデルと根拠</strong></td><td>@8,000 円を正当化する価値の定義</td><td>投</td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>A-5</td><td>目標と達成シナリオ</td><td>120 億/5 年を分解（新規 / 単価向上 / 移行）</td><td>投</td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>A-6</td><td>開発費・要員・期間の概算</td><td>投資判断の分母</td><td>投</td><td><span class="badge b-info">○</span></td></tr>
-<tr><td>A-7</td><td>プロダクトロードマップ</td><td>どの順で出すか。MVP の定義</td><td>合 投 開</td><td><span class="badge b-key">◎</span></td></tr>
+<thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>事前整理での到達</th><th>材料・受け持つ文書</th><th>状態</th><th>旧必須度</th></tr></thead><tbody>
+<tr><td>A-1</td><td>事業背景・目的</td><td>なぜ作るのか。ブループリントの文章化</td><td>合 投</td><td>素案</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画</a>（ID なし・組織の決定記録）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>A-2</td><td>ターゲット市場・顧客像</td><td>233 万社のどこを狙うのか（Q-13）</td><td>合 投</td><td>素案</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>A-3</td><td>競合比較表</td><td>D365(BC) / 現状クラウド / kintone / 国産会計クラウド</td><td>合 投</td><td>素案</td><td>LB-06</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>A-4</td><td><strong>価格・収益モデルと根拠</strong></td><td>@8,000 円を正当化する価値の定義（Q-14・Q-41）</td><td>投</td><td>素案（価格の試算）</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>A-5</td><td>目標と達成シナリオ</td><td>120 億/5 年を分解（新規 / 単価向上 / 移行）</td><td>投</td><td>素案</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>A-6</td><td>開発費・要員・期間の概算</td><td>投資判断の分母。開発費と運用費の両方</td><td>投</td><td>試算</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>A-7</td><td>プロダクトロードマップ</td><td>どの順で出すか。MVP の定義</td><td>合 投 開</td><td>素案（MVP の範囲）</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>A-8</td><td>ブランディング素案</td><td>約束する価値・名前・トーン</td><td>合 投</td><td>素案</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>A-9</td><td>マーケティング素案</td><td>誰にどう届けるか</td><td>合 投</td><td>素案</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>B-1</td><td><strong>スコープ定義（対象 / 対象外）</strong></td><td>境界の明示。これが無いと際限なく広がる</td><td>合 開</td><td>対象・対象外の線だけ</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画</a>の対象 4 領域（ID なし・組織の決定記録）・AR-00</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>C-4</td><td><strong>概念データモデル</strong></td><td>「全データを保有」の実体</td><td>開</td><td>叩き台</td><td>AR-04・AR-07</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>C-5</td><td><strong>外部 IF 一覧</strong></td><td>内部 8 / 外部 11 / 商流 3</td><td>合 開</td><td>済</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画</a>§2（ID なし・組織の決定記録）</td><td><span class="badge b-ok">✅</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>D-2</td><td><strong>マルチテナント要件</strong></td><td>分離水準。後から変えられない</td><td>開</td><td>方式の候補だけ</td><td>LB-05・AR-03・AR-04・AI-05</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>E-1</td><td>アーキテクチャ方針</td><td>概要設計への橋渡し</td><td>開</td><td>ブループリント</td><td>AR-00・AR-02・AR-07</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>E-2</td><td>技術スタック前提</td><td>AWS or Vercel / Next.js / Claude Code × GitHub（Q-20）</td><td>開</td><td>前提の素案</td><td>AR-02・AR-03</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>E-3</td><td><strong>AI 駆動開発の方式</strong>（インプリメント設計）</td><td>開発の仕組みの全体。どこで何を AI に任せるか</td><td>開</td><td>素案</td><td>AI-00・AI-02・AI-05・AR-06</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>E-4</td><td>ドキュメント運用ルール</td><td>HTML と MS365 の使い分け</td><td>合 開</td><td>素案</td><td>PM-01 §5・PM-03 §5・AI-06</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>E-5</td><td><strong>AI 駆動開発標準</strong></td><td>使うツールと機能の標準化。Skill / Subagent / Memory / Plugin の作り方と置き場所</td><td>開</td><td>素案（章 3・4・6・7）</td><td>AI-00・AI-01</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>E-8</td><td><strong>アーキテクチャ全体図（ブループリント）</strong></td><td>正本の所在・連携方式・ゾーン構成</td><td>合 開</td><td>ブループリント</td><td>AR-00</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>F-1</td><td><strong>未決事項台帳</strong></td><td>何が決まっていないか</td><td>合 開 投</td><td>期限の引き直し（N24）</td><td>PM-04</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>F-2</td><td>前提・制約一覧</td><td>要件が成立する条件</td><td>合 開</td><td>素案</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-info">○</span></td></tr>
 </tbody></table></div>
-<blockquote><strong>A-4 と A-5 は要件ではありませんが、要件の優先順位を決める根拠になります。</strong> 「単価 20 倍」が既存顧客の引き上げなら移行機能が最優先、新規開拓なら導入の軽さが最優先で、作る順番が変わります。</blockquote>
-<h3>B. 業務要件</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>必須度</th></tr></thead><tbody>
-<tr><td>B-1</td><td><strong>スコープ定義（対象 / 対象外）</strong></td><td>境界の明示。これが無いと際限なく広がる</td><td>合 開</td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>B-2</td><td>業務一覧（会計 / HCM・GW / 勤怠 / 経費 / 明細）</td><td>ERP 全体像の把握</td><td>合 開</td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>B-3</td><td>To-Be 業務フロー（主要シナリオ）</td><td>O2C / P2P / 月次決算 / 給与サイクル</td><td>開</td><td><span class="badge b-info">○</span></td></tr>
-<tr><td>B-4</td><td><strong>法令要件一覧</strong></td><td>電帳法・インボイス・労基・社保。<strong>後から足せない</strong></td><td>合 開</td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>B-5</td><td>帳票・画面一覧</td><td>作る量の見積もり根拠</td><td>開 投</td><td><span class="badge b-mute">△</span></td></tr>
-<tr><td>B-6</td><td>用語集（ユビキタス言語）</td><td>業務用語と技術用語の対応表</td><td>合 開</td><td><span class="badge b-info">○</span></td></tr>
-</tbody></table></div>
-<h3>C. 機能要件</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>必須度</th></tr></thead><tbody>
-<tr><td>C-1</td><td>機能一覧（FBS）</td><td>機能の網羅と階層</td><td>合 開 投</td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>C-2</td><td>ユースケース / ユーザーストーリー</td><td>誰が何をするか</td><td>開</td><td><span class="badge b-info">○</span></td></tr>
-<tr><td>C-3</td><td><strong>権限・ロール定義</strong></td><td>職務分離。会計では統制要件そのもの</td><td>開</td><td><span class="badge b-info">○</span></td></tr>
-<tr><td>C-4</td><td><strong>概念データモデル</strong></td><td>「全データを保有」の実体</td><td>開</td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>C-5</td><td><strong>外部 IF 一覧</strong>（済）</td><td>内部 8 / 外部 11 / 商流 3。<a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画 §2</a></td><td>開</td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>C-6</td><td><strong>アプリ改修機構の要件</strong>（キントーン化）</td><td>顧客がどこまで変えられるかの線引き</td><td>合 開</td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>C-7</td><td>組み込み分析の要件</td><td>「BI 不要」の水準。指標定義の置き場所</td><td>合 開</td><td><span class="badge b-key">◎</span></td></tr>
-</tbody></table></div>
-<h3>D. 非機能要件</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>必須度</th></tr></thead><tbody>
-<tr><td>D-1</td><td>非機能要求一覧</td><td>IPA 非機能要求グレードを下敷きにする</td><td>開 投</td><td><span class="badge b-info">○</span></td></tr>
-<tr><td>D-2</td><td><strong>マルチテナント要件</strong></td><td>分離水準。後から変えられない</td><td>開</td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>D-3</td><td>セキュリティ・監査要件</td><td>監査証跡、アクセス制御</td><td>開 合</td><td><span class="badge b-info">○</span></td></tr>
-<tr><td>D-4</td><td>性能・規模要件</td><td>830 社 / 18 万 Lic を前提にした規模感</td><td>開</td><td><span class="badge b-info">○</span></td></tr>
-<tr><td>D-5</td><td>移行要件</td><td>現行レガシーからの AX マイグレーション</td><td>開 投</td><td><span class="badge b-info">○</span></td></tr>
-<tr><td>D-6</td><td>運用・保守要件</td><td>法改正対応のランニング含む</td><td>投 開</td><td><span class="badge b-mute">△</span></td></tr>
-</tbody></table></div>
-<h3>E. 方式・前提</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>必須度</th></tr></thead><tbody>
-<tr><td>E-1</td><td>アーキテクチャ方針</td><td>概要設計への橋渡し</td><td>開</td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>E-2</td><td>技術スタック前提</td><td>AWS or Vercel / Next.js / Claude Code × GitHub</td><td>開</td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>E-3</td><td><strong>AI 駆動開発の標準</strong></td><td><a href="system-implementation-design.html">別紙</a>。Skill/Subagent/Plugin/Memory</td><td>開</td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>E-4</td><td>ドキュメント運用ルール</td><td>HTML と MS365 の使い分け</td><td>合 開</td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td><strong>E-5</strong></td><td><strong>AI 駆動開発標準</strong></td><td>使うツールと機能の標準化。Skill / Subagent / Memory / Plugin の作り方と置き場所</td><td>開</td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td><strong>E-6</strong></td><td><strong>GitHub 運用標準</strong></td><td>リポジトリ構成・ブランチ・権限・PR・Actions・Pages</td><td>開</td><td><span class="badge b-info">○</span></td></tr>
-<tr><td><strong>E-7</strong></td><td><strong>クラウド標準（AWS / Vercel）</strong></td><td>環境構成・IaC・命名・ネットワーク・監視・コスト管理</td><td>開</td><td><span class="badge b-info">○</span></td></tr>
-<tr><td><strong>E-8</strong></td><td><strong>アーキテクチャ全体図（ブループリント）</strong></td><td>正本の所在・連携方式・ゾーン構成。<a href="architecture/00-overview.html">アーキテクチャ 全体像</a> に初版あり</td><td>合 開</td><td><span class="badge b-key">◎</span></td></tr>
-</tbody></table></div>
-<blockquote><strong>E-5〜E-7 は「作りながら決める」種類の文書です。</strong> 案件が始まってから書くのでは遅く、 1 月の時点で<strong>叩き台があること</strong>が目的です。完成度より、<strong>判断が必要な箇所が明示されていること</strong>を優先します。</blockquote>
-<blockquote><strong>E-6 / E-7 は ○ です。</strong> E-6 は章 1・2（ブランチ運用 / コミット・PR 規約）が実質 ◎ ですが、 章 5〜7（Actions / 権限 / Pages）は 2 月以降でも間に合います。 E-7 はインフラが未決（Q-20）で、決まらないと中身の大半が書けません。</blockquote>
+<!-- /deliverables:pre -->
+<blockquote><strong>B-4 法令要件は §2 に置きました。</strong> 電子帳簿保存法・インボイスは「後から足せない」ため旧必須度は ◎ ですが、事前整理では<strong>対応水準の論点（Q-04）を台帳に残すところまで</strong>とし、中身は 2 月の業務要件で書きます。</blockquote>
+<blockquote><strong>E-3 と E-5 の違い</strong>: E-3 は開発の仕組み全体の<strong>方式</strong>（どこで何を AI に任せるか。AI-00 が親）、E-5 は使うツールの<strong>標準</strong>（Skill・Subagent などの作り方と置き場所。AI-01）です。以前は E-3 も「AI 駆動開発の標準」と呼んでいて、E-5 と区別がつきませんでした。</blockquote>
 <details>
 <summary>E-5 AI 駆動開発標準 — 章立て（◎）</summary>
 <div class="table-wrap"><table>
@@ -437,6 +466,35 @@ details .table-wrap{box-shadow:none;}
 </tbody></table></div>
 <p><strong>章 3・4・6・7 が核です。</strong> 残りは 1 月時点で ○ まで落としてよい、という判断です。 既存の <a href="implementation/01-claude-code.html">インプリメント設計 01 AI 駆動開発の環境</a> と重複させず、そこを参照します。</p>
 </details>
+<hr>
+<h2 id="h3">2. 要件定義から作る成果物（2 月〜）</h2>
+<p>2 月の PJ 開始後に書き始めるものです。<strong>材料となる文書がすでにあるもの（🟡）は、そこから書き起こします。</strong></p>
+<h3>2.1 要件定義で作る</h3>
+<!-- deliverables:rd -->
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>段階</th><th>材料・受け持つ文書</th><th>状態</th><th>旧必須度</th></tr></thead><tbody>
+<tr><td>B-2</td><td>業務一覧（会計 / HCM・GW / 勤怠 / 経費 / 明細）</td><td>ERP 全体像の把握。括弧内は例示で、範囲は D-09（ERP = 販売・生産・店舗、HCM ほか）</td><td>合 開</td><td>要件定義</td><td>AR-01</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>B-3</td><td>To-Be 業務フロー（主要シナリオ）</td><td>O2C / P2P / 月次決算 / 給与サイクル</td><td>開</td><td>要件定義</td><td>AR-01・LB-32（生産のみ）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>B-4</td><td><strong>法令要件一覧</strong></td><td>電帳法・インボイス・労基・社保。<strong>後から足せない</strong>（Q-04）</td><td>合 開</td><td>要件定義</td><td>LB-04（学習）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>B-5</td><td>帳票・画面一覧</td><td>作る量の見積もり根拠</td><td>開 投</td><td>要件定義</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-mute">△</span></td></tr>
+<tr><td>B-6</td><td>用語集（ユビキタス言語）</td><td>業務用語と技術用語の対応表</td><td>合 開</td><td>要件定義</td><td>LB-33（生産のみ）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>C-1</td><td>機能一覧（FBS）</td><td>機能の網羅と階層</td><td>合 開 投</td><td>要件定義</td><td>LB-31（生産のみ）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>C-2</td><td>ユースケース / ユーザーストーリー</td><td>誰が何をするか</td><td>開</td><td>要件定義</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>C-3</td><td><strong>権限・ロール定義</strong></td><td>職務分離。会計では統制要件そのもの</td><td>開</td><td>要件定義</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>C-6</td><td><strong>アプリ改修機構の要件</strong>（キントーン化）</td><td>顧客がどこまで変えられるかの線引き（Q-01）</td><td>合 開</td><td>要件定義</td><td>AI-07</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>C-7</td><td>組み込み分析の要件</td><td>「BI 不要」の水準。指標定義の置き場所</td><td>合 開</td><td>要件定義</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>D-1</td><td>非機能要求一覧</td><td>IPA 非機能要求グレードを下敷きにする</td><td>開 投</td><td>要件定義</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>D-3</td><td>セキュリティ・監査要件</td><td>監査証跡、アクセス制御</td><td>開 合</td><td>要件定義</td><td>AI-05</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>D-4</td><td>性能・規模要件</td><td>830 社 / 18 万 Lic を前提にした規模感</td><td>開</td><td>要件定義</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>D-5</td><td>移行要件</td><td>現行レガシーからの AX マイグレーション</td><td>開 投</td><td>要件定義</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>D-6</td><td>運用・保守要件</td><td>法改正対応のランニング含む</td><td>投 開</td><td>要件定義</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-mute">△</span></td></tr>
+<tr><td>E-6</td><td><strong>GitHub 運用標準</strong></td><td>リポジトリ構成・ブランチ・権限・PR・Actions・Pages</td><td>開</td><td>要件定義</td><td>AI-03</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>E-7</td><td><strong>クラウド標準（AWS / Vercel）</strong></td><td>環境構成・IaC・命名・ネットワーク・監視・コスト管理</td><td>開</td><td>要件定義</td><td>AI-04・AR-03</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>F-3</td><td>WBS・体制図</td><td>誰がいつ何をやるか（2 月の PJ 計画）</td><td>合 投</td><td>要件定義</td><td>PM-02（事前整理の分）・PM-01 §2</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>F-4</td><td>変更管理ルール</td><td>要件が動いたときの手続き</td><td>合</td><td>要件定義</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-mute">△</span></td></tr>
+</tbody></table></div>
+<!-- /deliverables:rd -->
+<blockquote><strong>E-6・E-7 は 2 月以降に書きます</strong>が、材料（AI-03 GitHub・AI-04 クラウド）は事前整理の間にあります。E-6 は章 1・2（ブランチ運用 / コミット・PR 規約）から、E-7 は Q-20（インフラ）が決まってから章 1〜3 を書きます。E-5 は §1（事前整理で素案）です。</blockquote>
 <details>
 <summary>E-6 GitHub 運用標準 — 章立て（○）</summary>
 <div class="table-wrap"><table>
@@ -468,49 +526,46 @@ details .table-wrap{box-shadow:none;}
 </tbody></table></div>
 <p>章 0〜3 が実質 ◎、章 4〜6 は △。 <strong>章 1 は Q-20 そのもの</strong>で、<a href="architecture/02-system.html">アーキテクチャ システム構成 §3</a> に 「データ層は AWS 一本を推奨」という材料があります。</p>
 </details>
-<h3>F. 管理</h3>
+<h3>2.2 概要設計で作る（案）</h3>
+<p>要件定義を受けて方式を決める文書です。<strong>G 群は 2026-12-16 に、図 R-03 の概要設計の列（論理データモデル・外部 IF 設計・アーキテクチャ方針 → G-1〜G-3）と、図 O-01 の概要設計書の箱にあるテナント・移行（→ G-4・G-5）から起こしました</strong>。名前と範囲は案で、2 月の PJ 計画で見直します。</p>
+<!-- deliverables:bd -->
 <div class="table-wrap"><table>
-<thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>必須度</th></tr></thead><tbody>
-<tr><td>F-1</td><td><strong>未決事項台帳</strong></td><td><a href="open-questions.html">別紙</a>。D6 の指示による</td><td>合 開 投</td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>F-2</td><td>前提・制約一覧</td><td>要件が成立する条件</td><td>合 開</td><td><span class="badge b-info">○</span></td></tr>
-<tr><td>F-3</td><td>WBS・体制図</td><td>誰がいつ何をやるか</td><td>合 投</td><td><span class="badge b-info">○</span></td></tr>
-<tr><td>F-4</td><td>変更管理ルール</td><td>要件が動いたときの手続き</td><td>合</td><td><span class="badge b-mute">△</span></td></tr>
+<thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>段階</th><th>材料・受け持つ文書</th><th>状態</th><th>旧必須度</th></tr></thead><tbody>
+<tr><td>G-1</td><td>論理データモデル（案）</td><td>C-4 を受けた共通マスタ・テナント方式</td><td>開</td><td>概要設計</td><td>AR-04</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>G-2</td><td>外部 IF 設計（案）</td><td>C-5 を受けた項目・電文・エラー処理</td><td>開</td><td>概要設計</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>G-3</td><td>アーキテクチャ方針・確定版（案）</td><td>E-1・E-8 の確定。サービス HUB の方式（N21）を含む</td><td>開</td><td>概要設計</td><td>AR-00・AR-02・AR-03・AR-07</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>G-4</td><td>テナント分離方式（案）</td><td>D-2 を受けた分離の実装方式</td><td>開</td><td>概要設計</td><td>LB-05・AR-04・AI-05</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>G-5</td><td>移行方式（案）</td><td>D-5 を受けた移行の手順と順番</td><td>開</td><td>概要設計</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
+<!-- /deliverables:bd -->
 <hr>
-<h2 id="h2">2. 集計</h2>
+<h2 id="h4">3. 集計</h2>
+<p>表から数えた値です（生成時に数えています）。</p>
+<!-- deliverables:summary -->
 <div class="table-wrap"><table>
-<thead><tr><th>必須度</th><th>件数</th></tr></thead><tbody>
-<tr><td>◎ 1 月必須</td><td><strong>22</strong></td></tr>
-<tr><td>○ 1 月に素案</td><td>13</td></tr>
-<tr><td>△ 2 月以降</td><td>3</td></tr>
-<tr><td>合計</td><td><strong>38</strong></td></tr>
+<thead><tr><th>段階</th><th>件数</th><th>✅ 済</th><th>🟡 叩き台・材料あり</th><th>⚪ 未着手</th></tr></thead><tbody>
+<tr><td>§1 要件定義まで（事前整理）</td><td>21</td><td>1</td><td>12</td><td>8</td></tr>
+<tr><td>§2.1 要件定義から</td><td>19</td><td>0</td><td>10</td><td>9</td></tr>
+<tr><td>§2.2 概要設計（案）</td><td>5</td><td>0</td><td>3</td><td>2</td></tr>
+<tr><td><strong>合計</strong></td><td>45</td><td>1</td><td>25</td><td>19</td></tr>
 </tbody></table></div>
-<p>群ごとの内訳:</p>
-<div class="table-wrap"><table>
-<thead><tr><th>群</th><th>全件</th><th>うち ◎</th></tr></thead><tbody>
-<tr><td>A 企画・投資判断</td><td>7</td><td>6</td></tr>
-<tr><td>B 業務要件</td><td>6</td><td>3</td></tr>
-<tr><td>C 機能要件</td><td>7</td><td>5</td></tr>
-<tr><td>D 非機能要件</td><td>6</td><td>1</td></tr>
-<tr><td>E 方式・前提</td><td>8</td><td>6</td></tr>
-<tr><td>F 管理</td><td>4</td><td>1</td></tr>
-</tbody></table></div>
-<blockquote><strong>【訂正 2026-12-08】</strong> 以前ここに「33 件 / ◎ 18 / △ 4」と書いていましたが<strong>誤り</strong>でした。 表の行を数え直した結果が上記です。手で集計していたため、行を足したときに更新し損ねていました。  <strong>【追加 2026-12-09】</strong> E 群に <strong>E-5〜E-8 の 4 件</strong>（AI 駆動開発標準 / GitHub 運用標準 / クラウド標準 / アーキテクチャ全体図）を追加しました。34 → 38 件。</blockquote>
-<p><strong>実働約 7 週で ◎ 22 件です。</strong> 単純割りで週 3.1 件。A 系（企画・投資判断）は笹尾さん単独では決められないものが多いため、<strong>12 月中に判断を仰ぐ段取りを先に組む</strong>必要があります。</p>
+<p>群ごとの件数: A 9 / B 6 / C 7 / D 6 / E 8 / F 4 / G 5（計 45）</p>
+<!-- /deliverables:summary -->
+<blockquote><strong>【2026-12-16 組み替え】</strong> 1/31 の意味が変わった（D-10）ため、必須度（◎ 1 月必須 / ○ 1 月に素案 / △ 2 月以降）での並べ方をやめ、<strong>段階（要件定義まで / 要件定義から）</strong>で 2 つの表に分けました。旧必須度は表の右端に残しています。あわせて、各成果物を<strong>どの文書が受け持つか</strong>（文書 ID）と状態を足し、概要設計の G 群（案）を起こしました。40 → 45 件。  <strong>【訂正 2026-12-08】</strong> 以前「33 件 / ◎ 18 / △ 4」と書いていましたが誤りでした。<strong>【追加 2026-12-09】</strong> E-5〜E-8 を追加（34 → 38 件）。<strong>【追加 2026-12-16】</strong> A-8・A-9 を追加（38 → 40 件）。</blockquote>
 <hr>
-<h2 id="h3">3. 文書への束ね方（案）</h2>
-<p>38 件を 38 ファイルにすると読めないので束ねます。ただし <strong>1 件 = 1 冊ではありません。</strong></p>
-<h3>3.1 要件定義書も概要設計書も「文書群」である</h3>
-<p><strong>どちらも 1 冊の本ではなく、章ごとに版を切る文書の集まりです。</strong> そして両者には順序があります。</p>
+<h2 id="h5">4. 文書への束ね方（案）</h2>
+<p>45 件を 45 ファイルにすると読めないので束ねます。ただし <strong>1 件 = 1 冊ではありません。</strong></p>
+<h3>4.1 要件定義書も概要設計書も「文書群」である</h3>
+<p><strong>どちらも 1 冊の本ではなく、章ごとに版を切る文書の集まりです。</strong> そして両者には順序があります。<strong>要件定義書の章が固まってから、その章を受けて概要設計書の章を書きます</strong>（§4.2 の図）。</p>
 <p>これを 1 冊扱いにすると次の 2 つが起きます。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>1 冊扱いにすると</th><th>実際に困ること</th></tr></thead><tbody>
-<tr><td>全章が揃うまで設計に進めない</td><td><strong>7 週しかないのに直列になる</strong></td></tr>
+<tr><td>全章が揃うまで設計に進めない</td><td><strong>期間（2 月以降。F-3 で決める）を全部直列に使ってしまう</strong></td></tr>
 <tr><td>版が 1 つしか切れない</td><td>どの章が確定済みかを区別できない</td></tr>
 </tbody></table></div>
-<p><strong>固まった章から順に設計へ送る</strong>のが前提です。7 週で全章を同時に確定させるのは現実的ではありません。</p>
-<h3>3.2 フェーズ × 成果物</h3>
-<p><strong>どのフェーズで作るか</strong>と<strong>何に依存するか</strong>を 1 枚にしました。 以前は束ね方（§3.2）と紐づき（§3.4）で 2 枚に分けていましたが、 <strong>別々に見ても判断できない</strong>ので統合しています。</p>
+<p><strong>固まった章から順に設計へ送る</strong>のが前提です。全章を同時に確定させるのは現実的ではありません。</p>
+<h3>4.2 フェーズ × 成果物</h3>
+<p><strong>どのフェーズで作るか</strong>と<strong>何に依存するか</strong>を 1 枚にしました。 以前は束ね方と紐づきで 2 枚に分けていましたが、 <strong>別々に見ても判断できない</strong>ので統合しています。</p>
 <!-- diagram:r-03 -->
 <div class="fig">
 <svg viewBox="0 0 1182 776" role="img" aria-label="フェーズと成果物の対応図。横軸が企画・業務要件・システム要件・概要設計・詳細設計の 5 フェーズ、縦軸が企画・業務・システム・データ・外部 IF・方式標準・管理の 7 系統。矢印は依存の向きを示し、標準ドキュメントと管理ドキュメントは全フェーズにまたがる帯で表している。" style="width:100%;height:auto;min-width:min(100%,969px);max-width:1182px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
@@ -624,14 +679,14 @@ details .table-wrap{box-shadow:none;}
 <summary>詳細: 文書群への束ね方と読み手・形式</summary>
 <div class="table-wrap"><table>
 <thead><tr><th>文書群</th><th>含む成果物</th><th>読み手</th><th>形式</th></tr></thead><tbody>
-<tr><td>① 企画・投資判断</td><td>A-1〜A-7</td><td>合意・投資判断</td><td>MS365（PowerPoint）</td></tr>
+<tr><td>① 企画・投資判断</td><td>A-1〜A-9</td><td>合意・投資判断</td><td>MS365（PowerPoint）</td></tr>
 <tr><td>② 要件定義書（複数）</td><td>B-1〜B-6 / C-1〜C-7 / D-1〜D-6 / F-2</td><td>合意・開発</td><td>MD 原本 → Word</td></tr>
-<tr><td>③ 概要設計書（複数）</td><td>②を受けて作成</td><td>開発</td><td>MD 原本 → Word</td></tr>
-<tr><td>④ 方式・標準</td><td>E 群</td><td>開発</td><td>HTML（Git 管理）</td></tr>
-<tr><td>⑤ 未決事項台帳</td><td>F-1</td><td>全員</td><td>HTML（随時更新）</td></tr>
-<tr><td>⑥ PJ 運営ガイド</td><td>F-3 / F-4</td><td>合意</td><td>HTML（Git 管理）</td></tr>
+<tr><td>③ 概要設計書（複数）</td><td>G-1〜G-5（案）。②を受けて作成</td><td>開発</td><td>MD 原本 → Word</td></tr>
+<tr><td>④ 方式・標準</td><td>E 群（AR・AI の文書が受け持つ）</td><td>開発</td><td>HTML（Git 管理）</td></tr>
+<tr><td>⑤ 未決事項台帳</td><td>F-1（PM-04）</td><td>全員</td><td>HTML（随時更新）</td></tr>
+<tr><td>⑥ PJ 運営ガイド</td><td>F-3 / F-4（PM-01）</td><td>合意</td><td>HTML（Git 管理）</td></tr>
 </tbody></table></div>
-<p><strong>どちらも 1 冊の本ではありません。</strong> 章ごとに版を切る文書の集まりです（§3.1）。</p>
+<p><strong>どちらも 1 冊の本ではありません。</strong> 章ごとに版を切る文書の集まりです（§4.1）。</p>
 </details>
 <details>
 <summary>詳細: 衝突する成果物の組み合わせ</summary>
@@ -642,15 +697,15 @@ details .table-wrap{box-shadow:none;}
 </tbody></table></div>
 <p><strong>片方だけ先に決めると、もう片方で破綻します。</strong> 未決事項台帳の <strong>Q-01（改修の線引き）と Q-02（データの持ち方）は対で決める</strong>必要があります。</p>
 </details>
-<h3>3.3 章ごとの版の切り方</h3>
+<h3>4.3 章ごとの版の切り方</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>版</th><th>意味</th><th>設計へ送ってよいか</th></tr></thead><tbody>
-<tr><td>v0.x</td><td>書きかけ</td><td>送らない</td></tr>
+<tr><td>v0.x</td><td>書きかけ（事前整理の素案はここ）</td><td>送らない</td></tr>
 <tr><td><strong>v0.5</strong></td><td><strong>内容は固まったが未決が残る</strong></td><td><strong>送ってよい。未決を明記すること</strong></td></tr>
 <tr><td>v1.0</td><td>未決も解消</td><td>送ってよい</td></tr>
 </tbody></table></div>
-<blockquote><strong>v0.5 を設けるのが肝です。</strong> v1.0 を待つと 1 月に設計へ入れません。未決を抱えたまま送り、 何が未決かを <a href="open-questions.html">未決事項台帳</a> で追える状態にします。</blockquote>
-<h2 id="h4">4. HTML と MS365 の使い分け</h2>
+<blockquote><strong>v0.5 を設けるのが肝です。</strong> v1.0 を待つと要件定義から設計へ入れません。未決を抱えたまま送り、 何が未決かを <a href="open-questions.html">未決事項台帳</a> で追える状態にします。</blockquote>
+<h2 id="h6">5. HTML と MS365 の使い分け</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>観点</th><th>HTML（GitHub Pages）</th><th>MS365</th></tr></thead><tbody>
 <tr><td>向く文書</td><td>技術文書、標準、台帳、更新が頻繁なもの</td><td>承認が要る文書、社外提示、押印・版管理が商習慣のもの</td></tr>
@@ -662,22 +717,24 @@ details .table-wrap{box-shadow:none;}
 <p><strong>方針案</strong>: 原本は Markdown で Git に置き、HTML を自動生成する。MS365 が要る文書は、<strong>その Markdown から書き出す</strong>（手で二重管理しない）。</p>
 <blockquote><strong>ただし、Markdown → Word/PowerPoint の自動変換は未検証です。</strong> 社内フォーマット（表紙・改訂履歴・承認欄）が決まっていれば、変換は現実的ではない可能性があります。<strong>未決事項 Q-12 として台帳に載せました。</strong></blockquote>
 <hr>
-<h2 id="h5">5. この一覧で確認していないこと</h2>
+<h2 id="h7">6. この一覧で確認していないこと</h2>
 <ol>
-<li><strong>社内の要件定義書フォーマットを確認していない</strong>。標準テンプレート・承認フローがあれば本一覧の束ね方（§3）は変わる</li>
+<li><strong>社内の要件定義書フォーマットを確認していない</strong>。標準テンプレート・承認フローがあれば本一覧の束ね方（§4）は変わる</li>
 <li>投資判断の決裁プロセス（誰が、どの数字を見て決めるか）を<strong>聞いていない</strong></li>
 <li>IPA 非機能要求グレードを下敷きにする前提で書いたが、<strong>社内でその慣行があるかは未確認</strong></li>
-<li>必須度 ◎ 22 件の工数を<strong>見積もっていない</strong>。「7 週で足りるか」は答えられていない</li>
+<li>各成果物の工数を<strong>見積もっていない</strong>。2 月以降の要件定義に何週かかるかは答えられていない</li>
 <li>既存の社内資料（他のブループリント・議事録・企画書）の有無を<strong>確認していない</strong></li>
+<li><strong>「状態」と「材料・受け持つ文書」は、文書の主題から判断したもの</strong>で、中身が成果物の求める水準に達しているかは測っていない。🟡 は「書き起こす材料がある」以上の意味を持たない</li>
+<li>G 群（概要設計）の範囲と名前は、既存の図から起こした案で、誰とも合意していない</li>
 </ol>
 <hr>
-<h2 id="h6">関連</h2>
+<h2 id="h8">関連</h2>
 <ul>
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="system-implementation-design.html">システムインプリメント設計</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-15 17:44</p>
+  <p class="updated">生成: 2026-12-16 14:40</p>
 </div>
 
 <div id="figBar">
