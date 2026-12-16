@@ -1001,6 +1001,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>7W2H</td><td>本書では FromWhere・ToWhere と 5W2H（Who・What・When・Where・Why・How・How much）。<strong>取引テーブルの項目（カラム）を整理する枠</strong>（§1.2）。How much はお金、How はそれ以外の量</td></tr>
 <tr><td>ハブ＆スポーク</td><td>中心（ハブ）を 1 つ置き、各アプリ（スポーク）はハブとだけつなぐ形。n 個のアプリを直接つなぐと最大 n(n−1)/2 本、ハブを通すと n 本</td></tr>
 <tr><td>汎化</td><td>複数のテーブルに共通する列の組を、上位の型としてまとめること。下位のテーブルは上位の列をすべて持つ</td></tr>
+<tr><td><strong>RLS</strong>（Row Level Security・行レベルセキュリティ）</td><td>PostgreSQL の機能。表ごとに「この利用者が読める・書ける行」の条件（ポリシー）を DB に置き、SQL に条件（WHERE）を書き忘れても、条件に合わない行は返さず、書き込ませない。本製品では全テーブルに <code>tenant_id</code> を持たせ、ほかのテナント（顧客企業）の行を見せない使い方を想定している（方式は Q-03）。表の所有者は既定で RLS を素通りするので、<code>FORCE ROW LEVEL SECURITY</code> を付ける（<a href="03-infrastructure.html">03</a> §8.2・§10）</td></tr>
 <tr><td>引当</td><td>受注や製造指図のために、在庫を先に押さえておくこと</td></tr>
 <tr><td>与信</td><td>取引先ごとに、代金を後払いで受けてよい上限</td></tr>
 <tr><td>Outbox</td><td>業務の更新と送るイベントを同じトランザクションで保存し、あとで送り出す方法（<a href="02-system.html">02</a> §2）</td></tr>
@@ -1040,7 +1041,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="04-data.html">データアーキテクチャ</a> — 共通トランザクション 4 件の元</li>
 <li><a href="02-system.html">システム構成</a> — 連携の規則・DB の方針</li>
 </ul>
-  <p class="updated">生成: 2026-12-16 17:01</p>
+  <p class="updated">生成: 2026-12-16 17:03</p>
 </div>
 
 <div id="figBar">

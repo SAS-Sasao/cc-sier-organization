@@ -718,6 +718,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h2 id="h10">10. 用語</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>用語</th><th>意味</th></tr></thead><tbody>
+<tr><td><strong>RLS</strong>（Row Level Security・行レベルセキュリティ）</td><td>PostgreSQL の機能。表ごとに「この利用者が読める・書ける行」の条件（ポリシー）を DB に置き、SQL に条件（WHERE）を書き忘れても、条件に合わない行は返さず、書き込ませない。本製品では全テーブルに <code>tenant_id</code> を持たせ、ほかのテナント（顧客企業）の行を見せない使い方を想定している（方式は Q-03）。表の所有者は既定で RLS を素通りするので、<code>FORCE ROW LEVEL SECURITY</code> を付ける（<a href="03-infrastructure.html">03</a> §8.2・§10）</td></tr>
 <tr><td>ブループリント</td><td>本書では、人・AI（Claude Code）・ソリューション（GitHub・AWS）の役割を段階ごとに並べた全体の型（A-10）</td></tr>
 <tr><td>知識（knowledge/）</td><td>Claude Code に渡す、業務・データ・アーキ・判断の構造化された情報。本書の §3</td></tr>
 <tr><td>メタモデル</td><td>知識どうしのつながり（何が何を指すか）の型。A-11</td></tr>
@@ -760,7 +761,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="../system-implementation-design.html">システムインプリメント設計</a> — AI 駆動開発の標準化（L-05・L-07・X-03・X-11）</li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 15:29</p>
+  <p class="updated">生成: 2026-12-16 17:03</p>
 </div>
 
 <div id="figBar">

@@ -261,7 +261,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">アーキテクチャ</a></div>
   <h1>03 — インフラ構成（システム全体構成・仮案）</h1>
   <div class="metabar"><span class="tag">作成日: 2026-12-10</span><span class="tag">ドキュメント種別: アーキテクチャ（v0.2 仮案）</span><span class="tag">文書 ID: AR-03</span><span class="tag">領域: ERP 製品</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: D-2・E-2・E-7・G-3</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. この文書の前提 — 仮置きしたもの</a></li><li><a href="#h1">1. システム全体構成</a></li><li><a href="#h2">2. データの流れ（13 本）</a></li><li><a href="#h3">3. 外部とのつなぎ方と、ファイルのやり取り</a></li><li><a href="#h4">4. 使う技術 — OS / ミドルウェア / ソフトウェア</a></li><li><a href="#h5">5. AWS のサービス一覧</a></li><li><a href="#h6">6. ネットワークとアカウント</a></li><li><a href="#h7">7. クラウド配置の方針 — AWS 一本化を推奨</a></li><li><a href="#h8">8. Aurora・Glue への導入と反映（素案）</a></li><li><a href="#h9">9. 採らなかった構成</a></li><li><a href="#h10">10. このドキュメントで確認していないこと</a></li><li><a href="#h11">関連</a></li></ol></nav>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. この文書の前提 — 仮置きしたもの</a></li><li><a href="#h1">1. システム全体構成</a></li><li><a href="#h2">2. データの流れ（13 本）</a></li><li><a href="#h3">3. 外部とのつなぎ方と、ファイルのやり取り</a></li><li><a href="#h4">4. 使う技術 — OS / ミドルウェア / ソフトウェア</a></li><li><a href="#h5">5. AWS のサービス一覧</a></li><li><a href="#h6">6. ネットワークとアカウント</a></li><li><a href="#h7">7. クラウド配置の方針 — AWS 一本化を推奨</a></li><li><a href="#h8">8. Aurora・Glue への導入と反映（素案）</a></li><li><a href="#h9">9. 採らなかった構成</a></li><li><a href="#h10">10. 用語</a></li><li><a href="#h11">11. このドキュメントで確認していないこと</a></li><li><a href="#h12">関連</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-10</td></tr>
@@ -627,7 +627,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <hr>
 <h2 id="h3">3. 外部とのつなぎ方と、ファイルのやり取り</h2>
 <p><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画</a>の外部 IF（B1〜B11）を、上の構成のどこで受けるかに割り当てました。</p>
-<p><strong>ファイル形式の列は想定です。</strong> 各制度・各機関の仕様書を確認していません（§10-3）。<strong>「いつから」の列も案で、合意していません。</strong></p>
+<p><strong>ファイル形式の列は想定です。</strong> 各制度・各機関の仕様書を確認していません（§11-3）。<strong>「いつから」の列も案で、合意していません。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>相手</th><th>向き</th><th>つなぎ方</th><th>ファイル形式（想定）</th><th>受け口</th><th>いつから</th></tr></thead><tbody>
 <tr><td>B1</td><td>銀行（振込）</td><td>出</td><td>振込ファイルを出力し、<strong>利用者が自分でネットバンキングへ上げる</strong></td><td>全銀フォーマット（固定長テキスト）</td><td>S3 出力バケット</td><td>段階 2</td></tr>
@@ -698,7 +698,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><strong>在庫を <code>hub</code> に置くと、在庫の引当は受注登録と別のトランザクションになります。</strong> どのサービスが引当を行うかは Q-40 と合わせて決めます</li>
 <li><strong>スキーマの呼び名は <code>hub</code> に揃えました。</strong> 全体図 A-01 は以前 <code>mdm</code> / <code>ods</code> と呼んでいましたが、2026-12-16 の描き直しで <code>hub</code> / <code>integration</code> にしました（<a href="02-system.html">システム構成</a>と同じ）</li>
 </ul>
-<p><strong>全テーブルに <code>tenant_id</code> を持たせ、行レベルセキュリティで絞ります。</strong> 既存アプリのテーブルに <code>tenant_id</code> があるかは未確認です（Q-35）。</p>
+<p><strong>全テーブルに <code>tenant_id</code> を持たせ、行レベルセキュリティ（RLS。§10）で絞ります。</strong> 既存アプリのテーブルに <code>tenant_id</code> があるかは未確認です（Q-35）。</p>
 <hr>
 <h2 id="h5">5. AWS のサービス一覧</h2>
 <p>「段階」は §7 の 3 段階です。<strong>1 = 最小（PoC）／ 2 = 検証 ／ 3 = 本番</strong>。</p>
@@ -1029,7 +1029,14 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>EC2 にアプリを載せる</td><td>OS の更新が自分の仕事になる</td><td>Fargate で動かせないソフトウェアが出たとき</td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h10">10. このドキュメントで確認していないこと</h2>
+<h2 id="h10">10. 用語</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>言葉</th><th>意味</th></tr></thead><tbody>
+<tr><td><strong>RLS</strong>（Row Level Security・行レベルセキュリティ）</td><td>PostgreSQL の機能。表ごとに「この利用者が読める・書ける行」の条件（ポリシー）を DB に置き、SQL に条件（WHERE）を書き忘れても、条件に合わない行は返さず、書き込ませない。本製品では全テーブルに <code>tenant_id</code> を持たせ、ほかのテナント（顧客企業）の行を見せない使い方を想定している（方式は Q-03）。表の所有者は既定で RLS を素通りするので、<code>FORCE ROW LEVEL SECURITY</code> を付ける（§8.2）</td></tr>
+<tr><td>テナント</td><td>製品を使う顧客企業の単位。1 つの DB を複数のテナントで共有し、行で分ける形をプール方式と呼ぶ</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h11">11. このドキュメントで確認していないこと</h2>
 <ol>
 <li><strong>この構成は机上の案で、1 つも動かしていない</strong>。段階 1 の PoC も未実施</li>
 <li><strong>費用を試算していない</strong>。@8,000 円/月で成立するかは分からない。ALB・NAT Gateway・Transfer Family・Aurora・常駐するコンテナ・インターフェイス型の VPC エンドポイントは、使わなくても時間で課金されるが、金額は取得していない</li>
@@ -1071,7 +1078,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li>「Glue の既定のカタログはアカウント × リージョンに 1 つ」（§8.3）を本書では原文で確かめていない（05 の記述に依っている）</li>
 </ol>
 <hr>
-<h2 id="h11">関連</h2>
+<h2 id="h12">関連</h2>
 <ul>
 <li><a href="00-overview.html">全体像</a></li>
 <li><a href="01-business.html">ビジネスアーキテクチャ</a></li>
@@ -1082,7 +1089,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="../implementation/04-cloud.html">インプリメント設計 04 クラウド</a></li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 17:01</p>
+  <p class="updated">生成: 2026-12-16 17:03</p>
 </div>
 
 <div id="figBar">

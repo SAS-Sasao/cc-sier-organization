@@ -108,7 +108,7 @@
 
 | 用途 | 第一候補 | 理由 |
 |---|---|---|
-| 基幹（販売・生産・会計） | **Aurora PostgreSQL** | 締め期間のロックを**DB 側にも置ける**（CONSTRAINT TRIGGER / `REVOKE UPDATE,DELETE` / `numeric` / RLS / EXCLUDE 制約）。MySQL は RLS と範囲型が無く落選 |
+| 基幹（販売・生産・会計） | **Aurora PostgreSQL** | 締め期間のロックを**DB 側にも置ける**（CONSTRAINT TRIGGER / `REVOKE UPDATE,DELETE` / `numeric` / RLS（行レベルセキュリティ。DB が行ごとに読み書きを制限する。[03](03-infrastructure.md) §10） / EXCLUDE 制約）。MySQL は RLS と範囲型が無く落選 |
 | マスタ管理ハブ | **同一クラスタ内の `hub` スキーマ** | 伝票登録と**同一トランザクション**でマスタ整合を検査できる。MDM 製品は単価に乗らない |
 | 在庫（高頻度更新・引当） | **同じ PostgreSQL。ただし設計を変える** | 残高 UPDATE をやめ「**在庫移動の追記台帳 + 残高集約**」に。競合は製品でなく設計で消す |
 | 分析 / DWH | **S3 + Iceberg（Bronze/Silver）+ Redshift Serverless（Gold）** | OSS 仕様で「データを引き取れる」と説明できる。監査が 1 クラウドに収まる |

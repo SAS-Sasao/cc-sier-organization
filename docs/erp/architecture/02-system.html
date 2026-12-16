@@ -343,7 +343,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p><code>data-architect</code> の検討結果です。<strong>全体方針は「分析以外は PostgreSQL 1 系統に寄せる」</strong>。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>用途</th><th>第一候補</th><th>理由</th></tr></thead><tbody>
-<tr><td>基幹（販売・生産・会計）</td><td><strong>Aurora PostgreSQL</strong></td><td>締め期間のロックを<strong>DB 側にも置ける</strong>（CONSTRAINT TRIGGER / <code>REVOKE UPDATE,DELETE</code> / <code>numeric</code> / RLS / EXCLUDE 制約）。MySQL は RLS と範囲型が無く落選</td></tr>
+<tr><td>基幹（販売・生産・会計）</td><td><strong>Aurora PostgreSQL</strong></td><td>締め期間のロックを<strong>DB 側にも置ける</strong>（CONSTRAINT TRIGGER / <code>REVOKE UPDATE,DELETE</code> / <code>numeric</code> / RLS（行レベルセキュリティ。DB が行ごとに読み書きを制限する。<a href="03-infrastructure.html">03</a> §10） / EXCLUDE 制約）。MySQL は RLS と範囲型が無く落選</td></tr>
 <tr><td>マスタ管理ハブ</td><td><strong>同一クラスタ内の <code>hub</code> スキーマ</strong></td><td>伝票登録と<strong>同一トランザクション</strong>でマスタ整合を検査できる。MDM 製品は単価に乗らない</td></tr>
 <tr><td>在庫（高頻度更新・引当）</td><td><strong>同じ PostgreSQL。ただし設計を変える</strong></td><td>残高 UPDATE をやめ「<strong>在庫移動の追記台帳 + 残高集約</strong>」に。競合は製品でなく設計で消す</td></tr>
 <tr><td>分析 / DWH</td><td><strong>S3 + Iceberg（Bronze/Silver）+ Redshift Serverless（Gold）</strong></td><td>OSS 仕様で「データを引き取れる」と説明できる。監査が 1 クラウドに収まる</td></tr>
@@ -571,7 +571,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="03-infrastructure.html">インフラ構成</a></li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 17:01</p>
+  <p class="updated">生成: 2026-12-16 17:03</p>
 </div>
 
 <div id="figBar">
