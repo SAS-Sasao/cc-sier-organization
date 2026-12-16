@@ -78,6 +78,7 @@ org: domain-tech-collection
 
 | タスクID | 内容 | 担当 | NG日時 | 問題ファイル | Issue |
 |---------|------|------|--------|------------|-------|
+| 08-growthnow-overview | 08-growthnow-overview | SAS-Sasao | 2026-12-16 15:17 | `08-growthnow-overview.md` | — |
 | 07-common-transactions | 07-common-transactions | SAS-Sasao | 2026-12-16 13:47 | `07-common-transactions.md` | — |
 | 06-ai-driven-future | 06-ai-driven-future | SAS-Sasao | 2026-12-15 16:57 | `06-ai-driven-future.md` | — |
 | 05-data-future | 05-data-future | SAS-Sasao | 2026-12-15 16:19 | `05-data-future.md` | — |

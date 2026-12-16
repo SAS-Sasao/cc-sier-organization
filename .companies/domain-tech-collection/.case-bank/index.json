@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-16T14:44:39",
-  "case_count": 390,
+  "updated_at": "2026-12-16T16:20:44",
+  "case_count": 393,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -12099,6 +12099,101 @@
           ".companies/domain-tech-collection/docs/erp/diagram-inventory.md"
         ],
         "started": "2026-12-16T14:20:00"
+      }
+    },
+    {
+      "id": "20261216-160000-erp-diagrams-overview",
+      "state": {
+        "request_keywords": [
+          "成果物一覧の凡例の背景色変えてほしい",
+          "まだ作成できていない成果物のリンクはなくしてほしい",
+          "※成果物一覧のカードは用意して",
+          "週ごとの計画は矢羽を使用して整理してほしい",
+          "また関連性は矢印などで結んでわかるようにしてほしい",
+          "02",
+          "システム構成",
+          "これレイヤーなどの関連性がわかるように絵にしてほしい"
+        ],
+        "request_head": "成果物一覧の凡例の背景色変えてほしい / まだ作成できていない成果物のリンクはなくしてほしい ※成果物一覧のカードは用意",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "subagent",
+        "artifact_count": 6
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/requirements-deliverables.md",
+          ".companies/domain-tech-collection/docs/erp/architecture/02-system.md",
+          ".companies/domain-tech-collection/docs/erp/architecture/03-infrastructure.md",
+          ".companies/domain-tech-collection/docs/erp/open-questions.md",
+          ".companies/domain-tech-collection/docs/erp/architecture/08-growthnow-overview.md",
+          ".companies/domain-tech-collection/docs/erp/diagram-inventory.md"
+        ],
+        "started": "2026-12-16T16:00:00"
+      }
+    },
+    {
+      "id": "20261216-170000-erp-hub-sync-api-tx-model",
+      "state": {
+        "request_keywords": [
+          "同期APIはどのような技術を使用するのかを絵に反映してほしい",
+          "候補があれば補足",
+          "7W2Hはテーブルではなく項目",
+          "カラム",
+          "の整理に使い",
+          "How",
+          "muchはお金",
+          "Howはそれ以外"
+        ],
+        "request_head": "同期APIはどのような技術を使用するのかを絵に反映してほしい（候補があれば補足）。7W2Hはテーブルではなく項目（カラム",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 3
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/architecture/07-common-transactions.md",
+          ".companies/domain-tech-collection/docs/erp/basics/60-metadata-hub.md",
+          ".companies/domain-tech-collection/docs/erp/diagram-inventory.md"
+        ],
+        "started": "2026-12-16T17:00:00"
+      }
+    },
+    {
+      "id": "20261216-203000-erp-a20-pm-docs",
+      "state": {
+        "request_keywords": [
+          "GrowthNow",
+          "全体イメージ詳細",
+          "素案",
+          "はPJ計画",
+          "PJ運営ガイドラインにも載せてほしい"
+        ],
+        "request_head": "GrowthNow 全体イメージ詳細（素案）はPJ計画・PJ運営ガイドラインにも載せてほしい。",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 2
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/pj-operation-guide.md",
+          ".companies/domain-tech-collection/docs/erp/pre-project-plan.md"
+        ],
+        "started": "2026-12-16T20:30:00"
       }
     }
   ],
