@@ -344,7 +344,7 @@ def positioning(current: str) -> str:
 
     # ── 状態 ──
     g.append(docbox(cx[1] - 180, 434, 360, 72, "PM-04 未決事項台帳",
-                    [("何が決まっていないか — 未決 40・確認中 1 / 決定 10", 11, M, 400)],
+                    [("何が決まっていないか — 未決 39・確認中 1 / 決定 12", 11, M, 400)],
                     current=(current == "open-questions"), accent=WARN, tone=BG3))
     g.append(f'<text x="{cx[1]}" y="{524}" text-anchor="middle" font-size="10.5" fill="{M}">'
              f'台帳に載っていない未決は「決まった」ものとして扱われる</text>')
@@ -470,7 +470,7 @@ def stack() -> str:
     g.append(f'<text x="450" y="528" text-anchor="middle" font-size="11.5" font-weight="700" '
              f'fill="{M}">または</text>')
     g.append(f'<text x="450" y="574" text-anchor="middle" font-size="10.5" fill="{WARN}">'
-             f'選択基準は未決（Q-20）。Vercel を扱う標準は現状 0 件</text>')
+             f'本番は AWS、PoC 段階は Vercel（D-12）。Vercel を扱う標準は現状 0 件</text>')
 
     body = "\n  ".join(g)
     return (f'<svg viewBox="0 0 {W} 610" role="img" aria-label="前提とする構成。'
@@ -1427,7 +1427,7 @@ def architecture() -> str:
     FY1 = 832
     g.append(f'<rect x="20" y="{FY0}" width="1140" height="{FY1-FY0}" rx="14" fill="none" stroke="{AC2}" stroke-width="2.4"/>')
     g.append(f'<text x="36" y="{FY0+22}" font-size="13" font-weight="700" fill="{T}">GrowthNow 本体'
-             f'<tspan font-size="10" font-weight="400" fill="{M}">　全業務アプリ ＋ 全データを保有（★）。AWS 上（Q-20）・テナント方式</tspan></text>')
+             f'<tspan font-size="10" font-weight="400" fill="{M}">　全業務アプリ ＋ 全データを保有（★）。AWS 上（D-12）・テナント方式</tspan></text>')
     # 入口
     g.append(item("app", 36, 186, 230, 54, "画面", "TypeScript（枠組みは未決）", col=AC2))
     g.append(item("proc", 284, 186, 196, 54, "企業 SSO", "Cognito（SAML / OIDC）", col=AC2))
@@ -1537,7 +1537,7 @@ def architecture() -> str:
             ("AX 化（アドオン環境を含む）", "AI は Claude Code・改修 Q-01", True),
             ("データモデル", "マスタと取引（04）", False),
             ("AI 駆動開発", "Claude Code → GitHub → AWS", False),
-            ("開発 / インフラ環境", "AWS 推奨・Vercel は PoC（Q-20）", True),
+            ("開発 / インフラ環境", "本番 AWS・PoC は Vercel（D-12）", False),
             ("請負・受託", "将来は本体・AX 化へ", False)]
     for i, (nm, sb, und) in enumerate(outs):
         x = 128 + i * 172
@@ -3624,7 +3624,7 @@ def data_future() -> str:
     g.append(f'<rect x="{lx}" y="{ly}" width="22" height="16" rx="5" fill="none" stroke="{M}" stroke-dasharray="4 3"/>')
     g.append(f'<text x="{lx + 30}" y="{ly + 12}" font-size="10.5" fill="{T}">破線 = 候補・未提供・別の仕組み</text>')
     g.append(f'<text x="20" y="{ly + 40}" font-size="10" fill="{M}">どれも決定ではない。'
-             f'段階 1（GitHub と Claude Code）はクラウドの選定（Q-20）を待たずに始められる</text>')
+             f'段階 1（GitHub と Claude Code）は AWS の環境（D-12）を待たずに始められる</text>')
     return _svg(W, H, "データ管理の将来像。GitHub に用語集・データの約束ごと・スキーマの定義を置き、PR でスチュワードが承認する。"
                 "GitHub Actions が検査して、AWS Glue Data Catalog に用語・フォーム・参照リンクを書き込み、Aurora にスキーマを適用する。"
                 "Glue Data Catalog は Aurora と分析基盤から資産を自動で取り込み（Aurora のテーブルの中身はプレビュー）、用語集・フォーム・参照リンク・リネージ・"
@@ -3733,7 +3733,7 @@ def future_stages() -> str:
         (2, 2): [("スチュワード補助のエージェント", True), ("顧客向けの用語・指標（Q-06）", True)],
     }
     g.append(f'<text x="20" y="26" font-size="12.5" font-weight="700" fill="{AC2}">'
-             f'段階 1 は GitHub と Claude Code だけで始められる。AWS の製品は段階 2 から（Q-20 の後）</text>')
+             f'段階 1 は GitHub と Claude Code だけで始められる。AWS の製品は段階 2 から（AWS の検証環境ができてから。D-12）</text>')
     for si, (s, sub) in enumerate(STAGES):
         x = LX + CW * si
         g.append(f'<rect x="{x + 4}" y="40" width="{CW - 8}" height="28" rx="7" fill="{BG3}" stroke="{BD}"/>')

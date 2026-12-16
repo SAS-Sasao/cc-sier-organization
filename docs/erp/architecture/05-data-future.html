@@ -864,7 +864,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <text x="350" y="560" font-size="10.5" fill="var(--text)">Claude ／ 製品</text>
   <rect x="470" y="548" width="22" height="16" rx="5" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/>
   <text x="500" y="560" font-size="10.5" fill="var(--text)">破線 = 候補・未提供・別の仕組み</text>
-  <text x="20" y="588" font-size="10" fill="var(--muted)">どれも決定ではない。段階 1（GitHub と Claude Code）はクラウドの選定（Q-20）を待たずに始められる</text>
+  <text x="20" y="588" font-size="10" fill="var(--muted)">どれも決定ではない。段階 1（GitHub と Claude Code）は AWS の環境（D-12）を待たずに始められる</text>
 </svg>
 </div>
 <!-- /diagram:a-07 -->
@@ -1036,7 +1036,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <filter id="shlA9" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
   <linearGradient id="gAA9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
   </defs>
-  <text x="20" y="26" font-size="12.5" font-weight="700" fill="var(--accent2)">段階 1 は GitHub と Claude Code だけで始められる。AWS の製品は段階 2 から（Q-20 の後）</text>
+  <text x="20" y="26" font-size="12.5" font-weight="700" fill="var(--accent2)">段階 1 は GitHub と Claude Code だけで始められる。AWS の製品は段階 2 から（AWS の検証環境ができてから。D-12）</text>
   <rect x="154" y="40" width="304" height="28" rx="7" fill="var(--bg3)" stroke="var(--border2)"/>
   <text x="306.0" y="58" text-anchor="middle" font-size="11.5" fill="var(--text)"><tspan font-weight="700">段階 1</tspan>　要件定義中（〜1 月）</text>
   <rect x="466" y="40" width="304" height="28" rx="7" fill="var(--bg3)" stroke="var(--border2)"/>
@@ -1083,21 +1083,21 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <!-- /diagram:a-09 -->
 <div class="table-wrap"><table>
 <thead><tr><th>段階</th><th>時期（案）</th><th>やること</th><th>前提</th></tr></thead><tbody>
-<tr><td><strong>1</strong></td><td>要件定義中（〜1 月）</td><td>04 の表を YAML にして GitHub に置く。PR と CODEOWNERS で承認し、Actions で検査する。Claude Code の Skill から読む</td><td><strong>N7</strong>（定義の原本を GitHub に置くか。12/26）。クラウドの選定（Q-20）は要らない</td></tr>
-<tr><td><strong>2</strong></td><td>検証環境</td><td>Glue の自動検出を有効にし、Actions からフォーム・用語・参照リンクを書き込む。システムテーブルで登録漏れを点検する</td><td>Q-20（AWS）、Glue の業務文脈・検索が東京で使えること（未確認）、<strong>Aurora のスキーマ情報の一般提供</strong>（いまはプレビュー）</td></tr>
+<tr><td><strong>1</strong></td><td>要件定義中（〜1 月）</td><td>04 の表を YAML にして GitHub に置く。PR と CODEOWNERS で承認し、Actions で検査する。Claude Code の Skill から読む</td><td><strong>N7</strong>（定義の原本を GitHub に置くか。12/26）。クラウド（D-12）の環境は要らない</td></tr>
+<tr><td><strong>2</strong></td><td>検証環境</td><td>Glue の自動検出を有効にし、Actions からフォーム・用語・参照リンクを書き込む。システムテーブルで登録漏れを点検する</td><td>AWS の検証環境（D-12 で本番は AWS と決定）、Glue の業務文脈・検索が東京で使えること（未確認）、<strong>Aurora のスキーマ情報の一般提供</strong>（いまはプレビュー）</td></tr>
 <tr><td><strong>3</strong></td><td>本番・製品機能</td><td>Entity Resolution で名寄せ候補を出す。AWS Context でエージェントに渡す。顧客向けの用語集・指標定義を製品に載せる</td><td>東京での提供、費用の試算、Q-06</td></tr>
 </tbody></table></div>
-<p><strong>段階 1 はクラウドの選定（Q-20）を待たずに始められます</strong>（N7 で GitHub を原本にすると決めれば）。 原本が GitHub にあれば、後でどのカタログを選んでも書き込み先を変えるだけで済みます。</p>
+<p><strong>段階 1 は AWS の環境（D-12）を待たずに始められます</strong>（N7 で GitHub を原本にすると決めれば）。 原本が GitHub にあれば、後でどのカタログを選んでも書き込み先を変えるだけで済みます。</p>
 <h3>8.1 定義の原本をどこに置くか（N7）</h3>
 <p><strong>判断の行は案です。</strong> N7 で決めます。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>観点</th><th><strong>A GitHub を原本にする</strong></th><th>B Glue Data Catalog を原本にする</th><th>C 製品の DB を原本にする</th></tr></thead><tbody>
 <tr><td>承認の履歴</td><td><strong>PR とレビューで残る</strong>。差分が読める</td><td>変更の記録は残るが、承認の流れは別に作る必要がある（未確認）</td><td>自前で作る</td></tr>
-<tr><td>クラウドの選定（Q-20）への依存</td><td><strong>無い</strong>。段階 1 から始められる</td><td>AWS に決まるまで始められない</td><td>製品の設計が固まるまで始められない</td></tr>
+<tr><td>AWS の環境（D-12）への依存</td><td><strong>無い</strong>。段階 1 から始められる</td><td>本番は AWS と決まった（D-12）が、AWS の環境ができるまで始められない</td><td>製品の設計が固まるまで始められない</td></tr>
 <tr><td>AI から読めるか</td><td>Claude Code がファイルを直接読める。Glue へは参照リンクで渡せる</td><td>検索 API・AWS Context から読める</td><td>読む仕組みを自前で作る</td></tr>
 <tr><td>業務の人が直せるか</td><td><strong>Markdown・YAML を直す必要がある</strong>。人を選ぶ</td><td>コンソールの画面で直せる</td><td>画面を作れば直せる</td></tr>
 <tr><td>テナントごとの拡張</td><td>向かない（製品共通の定義用）</td><td>向かないと想定（§9.2）</td><td><strong>向く</strong>（<code>ext</code> と並べられる）</td></tr>
-<tr><td>判断</td><td><strong>推奨（製品共通の定義）</strong></td><td>採らない。原本にすると Q-20 待ちになり、承認の流れも作り直しになる。<strong>写し（台帳）として使う</strong></td><td>採らない（製品共通の定義には）。<strong>顧客ごとの用語・指標の原本としては有力</strong>（N8）</td></tr>
+<tr><td>判断</td><td><strong>推奨（製品共通の定義）</strong></td><td>採らない。原本にすると AWS の環境ができるまで待つことになり、承認の流れも作り直しになる。<strong>写し（台帳）として使う</strong></td><td>採らない（製品共通の定義には）。<strong>顧客ごとの用語・指標の原本としては有力</strong>（N8）</td></tr>
 </tbody></table></div>
 <p><strong>A の弱点は「業務の人が直しにくい」ことです。</strong> スチュワードが Markdown を直せない場合は、画面で受けて PR を作る仕組みが要ります（§6.2 の Issues の行と同じ論点）。</p>
 <hr>
@@ -1135,7 +1135,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h3>10.1 依存する未決</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>未決</th><th>本書のどこに効くか</th></tr></thead><tbody>
-<tr><td>Q-20 クラウド（AWS / Vercel）</td><td>段階 2 以降のすべて</td></tr>
+<tr><td>D-12 クラウド（旧 Q-20。2026-12-16 決定: 本番 AWS・PoC は Vercel）</td><td>段階 2 以降は AWS を前提にできる。検証環境はまだ無い</td></tr>
 <tr><td>Q-06 指標の定義は誰が持つか</td><td>§9.2 の顧客向けの用語集・指標定義</td></tr>
 <tr><td>Q-32 分析基盤</td><td>リネージ・Lake Formation・Data Quality</td></tr>
 <tr><td>Q-40 / Q-05</td><td>カタログに載せる「区分」「履歴」の値（04 で仮置き）</td></tr>
@@ -1265,7 +1265,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="../pre-project-plan.html">事前整理の計画</a> — §1〜§3 は柱 2 の 2-1</li>
 <li><a href="02-system.html">02 システム構成</a> — 連携の規則・DB の方針</li>
 </ul>
-  <p class="updated">生成: 2026-12-16 17:25</p>
+  <p class="updated">生成: 2026-12-16 17:30</p>
 </div>
 
 <div id="figBar">

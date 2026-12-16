@@ -89,7 +89,7 @@
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-04 未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 40・確認中 1 / 決定 10</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 39・確認中 1 / 決定 12</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -427,7 +427,7 @@ A-20 は **GrowthNow のブループリント（オーナー提供の PDF）の�
   <path d="M372,100 L20,150 L1160,150 L602,100 Z" fill="var(--accent2)" opacity=".06"/>
   <text x="590" y="136" text-anchor="middle" font-size="10" fill="var(--muted)">本体の段だけを拡大（アプリケーションの範囲）。ほかの段は図の下「本図の外」と A-20 で見る</text>
   <rect x="20" y="150" width="1140" height="682" rx="14" fill="none" stroke="var(--accent2)" stroke-width="2.4"/>
-  <text x="36" y="172" font-size="13" font-weight="700" fill="var(--text)">GrowthNow 本体<tspan font-size="10" font-weight="400" fill="var(--muted)">　全業務アプリ ＋ 全データを保有（★）。AWS 上（Q-20）・テナント方式</tspan></text>
+  <text x="36" y="172" font-size="13" font-weight="700" fill="var(--text)">GrowthNow 本体<tspan font-size="10" font-weight="400" fill="var(--muted)">　全業務アプリ ＋ 全データを保有（★）。AWS 上（D-12）・テナント方式</tspan></text>
   <path d="M46,186 H256 A10,10 0 0 1 266,196 V230 A10,10 0 0 1 256,240 H46 A10,10 0 0 1 36,230 V196 A10,10 0 0 1 46,186 Z" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8"/><path d="M36,200 H266" stroke="var(--accent2)" stroke-width="1.2" opacity=".55"/><circle cx="47" cy="193.5" r="2.4" fill="var(--accent2)" opacity=".7"/><circle cx="56" cy="193.5" r="2.4" fill="var(--accent2)" opacity=".45"/>
   <text x="151.0" y="220" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">画面</text>
   <text x="151.0" y="234" text-anchor="middle" font-size="9" fill="var(--muted)">TypeScript（枠組みは未決）</text>
@@ -580,9 +580,9 @@ A-20 は **GrowthNow のブループリント（オーナー提供の PDF）の�
   <rect x="644" y="848" width="164" height="40" rx="8" fill="var(--bg3)" stroke="var(--border2)"/>
   <text x="726" y="865" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">AI 駆動開発</text>
   <text x="726" y="879" text-anchor="middle" font-size="8" fill="var(--muted)">Claude Code → GitHub → AWS</text>
-  <rect x="816" y="848" width="164" height="40" rx="8" fill="var(--bg3)" stroke="var(--warn)" stroke-dasharray="6 4"/>
+  <rect x="816" y="848" width="164" height="40" rx="8" fill="var(--bg3)" stroke="var(--border2)"/>
   <text x="898" y="865" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">開発 / インフラ環境</text>
-  <text x="898" y="879" text-anchor="middle" font-size="8" fill="var(--muted)">AWS 推奨・Vercel は PoC（Q-20）</text>
+  <text x="898" y="879" text-anchor="middle" font-size="8" fill="var(--muted)">本番 AWS・PoC は Vercel（D-12）</text>
   <rect x="988" y="848" width="164" height="40" rx="8" fill="var(--bg3)" stroke="var(--border2)"/>
   <text x="1070" y="865" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">請負・受託</text>
   <text x="1070" y="879" text-anchor="middle" font-size="8" fill="var(--muted)">将来は本体・AX 化へ</text>
@@ -644,7 +644,7 @@ A-20 は **GrowthNow のブループリント（オーナー提供の PDF）の�
 | 本体: 横断 | （無し） | A 認証・テナント、B 監査・法令、C 運用 | [02](02-system.md) §4 | — |
 | データモデル | （無し） | 縦 5 段 × 横 4 列とテナントの軸。番号つきの抜粋 | [04](04-data.md) §1・§3.3 | N1 ほか 04 §7 |
 | AI 駆動開発 | （無し） | 人 → Claude Code → GitHub → Actions → AWS と、行き来する札 8 種 | [06](06-ai-driven-future.md) §2・§4 | プログラムの作り方 |
-| 開発 / インフラ環境（ブループリントでは「インフラ環境」。オーナー 2026-12-16 に改名） | AWS、Vercel、GitHub | AWS に一本化を推奨。**Vercel は PoC 段階で使う**（オーナー 2026-12-16）。Claude Code・PostgreSQL・言語（Python と Java を別の箱にした）を足した | オーナー、台帳 D-01、[03](03-infrastructure.md) §0・§5・§7・§9 | Q-20（使い分けの基準）を決定とするか |
+| 開発 / インフラ環境（ブループリントでは「インフラ環境」。オーナー 2026-12-16 に改名） | AWS、Vercel、GitHub | AWS に一本化を推奨。**Vercel は PoC 段階で使う**（オーナー 2026-12-16）。Claude Code・PostgreSQL・言語（Python と Java を別の箱にした）を足した | オーナー、台帳 D-01、[03](03-infrastructure.md) §0・§5・§7・§9 | D-12 で決定（本番 AWS・PoC は Vercel、2026-12-16）。PoC から本番へ移す扱いは未決 |
 | 請負・受託 | ERP カスタマイズ、現行レガシー AX マイグレーション、他新規開発、AI 受託開発（ERP を指す吹き出し） | 4 つを並べた。AI 受託開発をここに置いたのは筆者の解釈。**請負・受託から GrowthNow 本体と AX 化への線（将来の移行）を足した**（オーナー 2026-12-16） | ブループリント | 製品とどう線を引くか（Q-01） |
 
 **言語の仮置き（2026-12-16 オーナー）**: 生産管理は Java の可能性が高いため Java と仮置きし、販売管理と新規は Python とする。
@@ -655,13 +655,13 @@ A-20 は **GrowthNow のブループリント（オーナー提供の PDF）の�
 | オーナーのイメージ | 06 での書き方 | まだ決まっていないこと |
 |---|---|---|
 | Claude Code で実施する | AI 駆動開発の中心は Claude Code（Skill・Subagent）。人が決め、Claude Code が作り、GitHub で確かめる（06 §2 の図 A-10・§4） | — |
-| 過去のアーキテクチャ・業務知識を AWS 側に持つ | 06 は**知識の原本を GitHub に置く**（06 §0）。知識 K1〜K6 は `knowledge/` に置く想定で、いまは Markdown の文章（06 §3）。AWS（Glue Data Catalog）に載せて Claude Code から引くのは **G3**（06 §6） | 原本を GitHub に置き AWS に同期するか、AWS を原本にするか。[05](05-data-future.md) の N7 は**データ定義**の原本の問いで、アーキ標準や業務知識まで含むかは決めていない。AWS Context を使うかは、東京に無いため 05 の N9 次第。06 で AWS に置くのはデータ定義と DDL だけで、アーキ標準を AWS に置くとは書いていない。G3 で AWS を使うのはクラウドの選定 Q-20 が前提（06 §0・§6） |
+| 過去のアーキテクチャ・業務知識を AWS 側に持つ | 06 は**知識の原本を GitHub に置く**（06 §0）。知識 K1〜K6 は `knowledge/` に置く想定で、いまは Markdown の文章（06 §3）。AWS（Glue Data Catalog）に載せて Claude Code から引くのは **G3**（06 §6） | 原本を GitHub に置き AWS に同期するか、AWS を原本にするか。[05](05-data-future.md) の N7 は**データ定義**の原本の問いで、アーキ標準や業務知識まで含むかは決めていない。AWS Context を使うかは、東京に無いため 05 の N9 次第。06 で AWS に置くのはデータ定義と DDL だけで、アーキ標準を AWS に置くとは書いていない。G3 で AWS を使うのは AWS の検証環境が前提（06 §0・§6。クラウドは D-12 で本番 AWS と決定） |
 
 **台帳では D-01（2026-12-07）で「AI 駆動開発は、まず (a) 開発手法として標準化する」と決めています。** 今回のオーナーの言葉は、この (a) の具体化と読めます。一方、12/07 のプログラム計画 §3.4 は、この箱から「BI ツール不要・コンサル不要」と「キントーン化」へ伸びる矢印が **(b) 製品機能の読みを支える**と書いています。D-02（キントーン化 = 顧客がアプリを改修できる仕組み）も、参考に「UI から Claude Code を呼ぶ」実装を挙げています。また [03](03-infrastructure.md) §4・§5 は、**製品の中で動く AI エージェント**を Amazon Bedrock（使うモデルは未決）として置いています。**製品の中の AI エージェントも、Claude Code と Claude（チャット形式のものをカスタマイズして使う）に寄せる、とオーナーが決めました**（2026-12-16、台帳 [D-11](../open-questions.md)。旧 N30）。03 の Bedrock は「AWS の中から Claude を呼ぶ経路」と読めば両立しますが、Bedrock 経由か Anthropic の API か、カスタマイズの形は決めていません（§5.2 の 10）。
 
 **請負・受託から GrowthNow 本体・AX 化への線（オーナー 2026-12-16）**: 請負・受託の仕事も、将来は GrowthNow と AX 化へつながり、移行を見据える、というイメージです。図では最下段から本体と AX コンサルティングへ緑の点線で描きました。**何を・いつ・どう移すか（受託で作ったアプリをアドオン環境に載せるのか、顧客を GrowthNow のテナントに移すのか）は設計していません**（§5.2 の 12）。
 
-**開発 / インフラ環境の Vercel（オーナー 2026-12-16）**: Vercel は **PoC 段階で使う**イメージです。台帳の決定済み **D-01（2026-12-07）は、AI 駆動開発の前提を「Claude Code × GitHub × AWS/Vercel」としており**、段の名前を「開発 / インフラ環境」にしたことと合わせて、この位置づけを裏づけます。一方、[03](03-infrastructure.md) §0・§7 は **PoC を含めて AWS 一本化を推奨**しています（03 §5 の段階 1「最小（PoC）」は単一 AWS アカウント、§6.2 の開発アカウントは「日々の開発と PoC」、§7 の最初の一歩は RLS の PoC）。オーナーの「PoC で Vercel」はこの推奨と一部ずれ、03 §9 の採らなかった案「画面だけ Vercel に置く」を再検討する条件（画面層の高速反復が必要になったとき）に近いと筆者は読みます。台帳の Q-20（AWS と Vercel の使い分けの基準。アーキ、期限 1/9）をこれで決定とするかは確かめていません（§5.2 の 11）。
+**開発 / インフラ環境の Vercel（オーナー 2026-12-16）**: Vercel は **PoC 段階で使う**イメージです。台帳の決定済み **D-01（2026-12-07）は、AI 駆動開発の前提を「Claude Code × GitHub × AWS/Vercel」としており**、段の名前を「開発 / インフラ環境」にしたことと合わせて、この位置づけを裏づけます。一方、[03](03-infrastructure.md) §0・§7 は **PoC を含めて AWS 一本化を推奨**しています（03 §5 の段階 1「最小（PoC）」は単一 AWS アカウント、§6.2 の開発アカウントは「日々の開発と PoC」、§7 の最初の一歩は RLS の PoC）。オーナーの「PoC で Vercel」はこの推奨と一部ずれ、03 §9 の採らなかった案「画面だけ Vercel に置く」を再検討する条件（画面層の高速反復が必要になったとき）に近いと筆者は読みます。**オーナーの確認を経て、台帳の Q-20 は D-12「本番は AWS、Vercel は PoC 段階で使う」として決定済みにしました（2026-12-16）**（§5.2 の 11）。
 
 ### 1.5 名前が揃っていない箇所（本図での扱い）
 
@@ -921,7 +921,7 @@ A-20 は **GrowthNow のブループリント（オーナー提供の PDF）の�
 
 | 未決 | 図のどこ | 決まらないと |
 |---|---|---|
-| Q-20 インフラ（AWS / Vercel） | 下の「本図の外」の開発 / インフラ環境（破線）。Vercel は PoC で使うイメージ（オーナー 12/16） | **他のほぼ全部が決まらない** |
+| D-12 インフラ（旧 Q-20。2026-12-16 決定） | 下の「本図の外」の開発 / インフラ環境。本番は AWS、Vercel は PoC 段階 | PoC から本番へ移す扱いと、Vercel を扱う標準は未決 |
 | Q-03 テナント分離 | 横断 A「認証・認可・テナント」（破線） | DB 構成とバックアップ単位が決まらない |
 | Q-02 全データ保有の持ち方 | データ HUB の Aurora PostgreSQL | スキーマ設計が始まらない |
 | Q-32 DWH | 分析・活用の「DWH・クエリ基盤」（破線） | 分析側が組めない |
@@ -958,7 +958,7 @@ A-20 は **GrowthNow のブループリント（オーナー提供の PDF）の�
 8. 公開 API・Webhook の箱は「サードパーティ化」から筆者が補ったもので、どの文書でも設計していない
 9. 費用（ブループリントの比較・目標）は転記で、**検算は [01](01-business.md) に譲り本書ではしていない**
 10. **N30 は 2026-12-16 にオーナーが決めた（D-11: Claude Code と Claude〈チャット形式のものをカスタマイズ〉に寄せる）。** Claude を呼ぶ経路（[03](03-infrastructure.md) §4・§5 の Amazon Bedrock か、Anthropic の API か）と、「チャット形式のカスタマイズ」が何を指すか（Claude のプロジェクト・Skill のような設定か、API で作る自前の画面か）は確かめていない。過去のアーキテクチャ・業務知識を AWS 側に持つときの原本の置き場所も未決（05 の N7 はデータ定義の原本の問いで、知識全体に広げるかは別に決める）
-11. Vercel を「PoC 段階で使う」としたのはオーナーのイメージ（2026-12-16）で、**[03](03-infrastructure.md) の「PoC を含めて AWS 一本化」の推奨（§0・§5・§7）と一部ずれる**。03 §0 には注記を足したが推奨は変えていない。台帳 Q-20 には反映していない。PoC から本番へ移すときの扱いも決まっていない
+11. Vercel を「PoC 段階で使う」としたのはオーナーのイメージ（2026-12-16）で、**[03](03-infrastructure.md) の「PoC を含めて AWS 一本化」の推奨（§0・§5・§7）と一部ずれる**。03 §0 には注記を足した。**台帳では Q-20 を D-12（本番は AWS、PoC 段階は Vercel）として決定済みにした（2026-12-16、オーナー）**。03 の段階 1（PoC）の構成は AWS のまま書いてあり、Vercel で PoC をするときの構成と、PoC から本番へ移すときの扱いは決まっていない
 12. 請負・受託から本体・AX 化への線は**イメージだけで、移す対象・時期・方法は設計していない**。受託で作ったものがアドオン環境（Q-01）に載るのか、顧客を GrowthNow のテナントに移すのかも未確認
 13. 図 A-20 の製品のアイコン（AWS・GitHub・Claude・Python・PostgreSQL・Vercel・TypeScript・OpenJDK）は [Simple Icons](https://simpleicons.org/)（v16.41.0、CC0-1.0）のパスを使った。**Java のロゴは Simple Icons に無い**（2026-12-16 に java.svg の取得が失敗することで確認。収録されていない理由は確かめていない）ので、Java の箱には OpenJDK のアイコンを使った。生産管理の実装が OpenJDK 系かどうかは確かめていない（Q-29）。ロゴの商標は各社に帰属する
 14. **A-20 は統合・ハブとデータを 1 段ずつで描いており、[00](00-overview.md) §1.2 の A-01（2026-12-16 描き直し）の 2 つの HUB（サービス HUB / データ HUB）の分け方をまだ反映していない**。反映は事前整理の計画 2-2 で行う

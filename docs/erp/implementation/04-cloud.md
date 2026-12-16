@@ -62,7 +62,7 @@
 | 段階（A-10） | AWS のサービス | 何をするか | 前提・確認していること |
 |---|---|---|---|
 | ② 知識を読む | AWS Glue Data Catalog | Skill から検索 API を呼び、業務文脈つきのカタログを引く | 業務文脈の機能が東京で使えるかは**未確認**（[05](../architecture/05-data-future.md) §9.1） |
-| ⑥ 反映 | Amazon Aurora | 承認された DDL を適用する（Actions から ECS の 1 回実行タスク経由。[アーキ 03](../architecture/03-infrastructure.md) §8） | クラウドの選定（Q-20）が前提 |
+| ⑥ 反映 | Amazon Aurora | 承認された DDL を適用する（Actions から ECS の 1 回実行タスク経由。[アーキ 03](../architecture/03-infrastructure.md) §8） | クラウドは本番 AWS（D-12、2026-12-16 決定）。検証環境の用意が前提 |
 | ⑥ 反映 | AWS Glue Data Catalog | 承認された台帳をカタログへ同期する（Actions `sync`） | Aurora のテーブルの中身の取り込みはプレビュー（アーキ 05 §9.1） |
 
 **MCP でつなぐ AWS Context は東京に提供されていません**（アーキ 05 §9.1）。使うかどうかはアーキ 05 の N9（メタデータを東京の外で扱ってよいか）次第です。

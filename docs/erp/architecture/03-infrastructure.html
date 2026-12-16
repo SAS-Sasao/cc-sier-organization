@@ -280,7 +280,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p><strong>未決のまま構成を描いています。</strong> 決まるのを待つと何も描けないので、推奨案を仮置きしました。 <strong>下の 7 つが変わると、図は描き直しになります。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>仮置き</th><th>置いた内容</th><th>台帳</th><th>変わるとどうなるか</th></tr></thead><tbody>
-<tr><td>クラウド</td><td>AWS 一本（Vercel を使わない）。※ オーナーのイメージ（2026-12-16）は「Vercel は PoC 段階で使う」で、本書の推奨と一部ずれる（<a href="00-overview.html">00</a> §1.4）</td><td>Q-20</td><td>入口と画面の配信が変わる</td></tr>
+<tr><td>クラウド</td><td><strong>本番は AWS、PoC 段階は Vercel も使う</strong>（台帳 D-12、2026-12-16 にオーナーが Q-20 を決定）。本書はもともと PoC を含めて AWS 一本を推奨しており、§5 の段階 1（PoC）は AWS の構成のまま。Vercel で PoC をするときの構成は書いていない（<a href="00-overview.html">00</a> §1.4）</td><td>D-12（決定済み）</td><td>PoC から本番へ移すときの扱い</td></tr>
 <tr><td>テナント分離</td><td>1 つの DB を共有し、行レベルセキュリティで分ける</td><td>Q-03 / Q-36</td><td>DB の数・バックアップ単位が変わる</td></tr>
 <tr><td>イベント配信</td><td>Outbox + EventBridge + SQS</td><td>Q-33 / Q-34</td><td>統合層の作りが変わる</td></tr>
 <tr><td>分析基盤</td><td>S3（Iceberg）+ Redshift Serverless</td><td>Q-32</td><td>右下の破線枠が丸ごと変わる</td></tr>
@@ -1089,7 +1089,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="../implementation/04-cloud.html">インプリメント設計 04 クラウド</a></li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 17:25</p>
+  <p class="updated">生成: 2026-12-16 17:30</p>
 </div>
 
 <div id="figBar">

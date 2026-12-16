@@ -98,7 +98,7 @@
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-04 未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 40・確認中 1 / 決定 10</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 39・確認中 1 / 決定 12</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -397,7 +397,7 @@ A-20 とあわせて運営の話より先に置くのは、**以降の体制・�
   <path d="M372,100 L20,150 L1160,150 L602,100 Z" fill="var(--accent2)" opacity=".06"/>
   <text x="590" y="136" text-anchor="middle" font-size="10" fill="var(--muted)">本体の段だけを拡大（アプリケーションの範囲）。ほかの段は図の下「本図の外」と A-20 で見る</text>
   <rect x="20" y="150" width="1140" height="682" rx="14" fill="none" stroke="var(--accent2)" stroke-width="2.4"/>
-  <text x="36" y="172" font-size="13" font-weight="700" fill="var(--text)">GrowthNow 本体<tspan font-size="10" font-weight="400" fill="var(--muted)">　全業務アプリ ＋ 全データを保有（★）。AWS 上（Q-20）・テナント方式</tspan></text>
+  <text x="36" y="172" font-size="13" font-weight="700" fill="var(--text)">GrowthNow 本体<tspan font-size="10" font-weight="400" fill="var(--muted)">　全業務アプリ ＋ 全データを保有（★）。AWS 上（D-12）・テナント方式</tspan></text>
   <path d="M46,186 H256 A10,10 0 0 1 266,196 V230 A10,10 0 0 1 256,240 H46 A10,10 0 0 1 36,230 V196 A10,10 0 0 1 46,186 Z" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8"/><path d="M36,200 H266" stroke="var(--accent2)" stroke-width="1.2" opacity=".55"/><circle cx="47" cy="193.5" r="2.4" fill="var(--accent2)" opacity=".7"/><circle cx="56" cy="193.5" r="2.4" fill="var(--accent2)" opacity=".45"/>
   <text x="151.0" y="220" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">画面</text>
   <text x="151.0" y="234" text-anchor="middle" font-size="9" fill="var(--muted)">TypeScript（枠組みは未決）</text>
@@ -550,9 +550,9 @@ A-20 とあわせて運営の話より先に置くのは、**以降の体制・�
   <rect x="644" y="848" width="164" height="40" rx="8" fill="var(--bg3)" stroke="var(--border2)"/>
   <text x="726" y="865" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">AI 駆動開発</text>
   <text x="726" y="879" text-anchor="middle" font-size="8" fill="var(--muted)">Claude Code → GitHub → AWS</text>
-  <rect x="816" y="848" width="164" height="40" rx="8" fill="var(--bg3)" stroke="var(--warn)" stroke-dasharray="6 4"/>
+  <rect x="816" y="848" width="164" height="40" rx="8" fill="var(--bg3)" stroke="var(--border2)"/>
   <text x="898" y="865" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">開発 / インフラ環境</text>
-  <text x="898" y="879" text-anchor="middle" font-size="8" fill="var(--muted)">AWS 推奨・Vercel は PoC（Q-20）</text>
+  <text x="898" y="879" text-anchor="middle" font-size="8" fill="var(--muted)">本番 AWS・PoC は Vercel（D-12）</text>
   <rect x="988" y="848" width="164" height="40" rx="8" fill="var(--bg3)" stroke="var(--border2)"/>
   <text x="1070" y="865" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">請負・受託</text>
   <text x="1070" y="879" text-anchor="middle" font-size="8" fill="var(--muted)">将来は本体・AX 化へ</text>
