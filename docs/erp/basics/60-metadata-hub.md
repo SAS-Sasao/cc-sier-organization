@@ -1,4 +1,4 @@
-# 60 — メタデータハブ入門（AWS Glue Data Catalog・re:Invent 2026 ANT313 を読む）
+# 60 — メタデータハブ入門（AWS Glue Data Catalog・re:Invent 2026 ANT313・AWS Context を読む）
 
 | 項目 | 内容 |
 |---|---|
@@ -9,11 +9,12 @@
 | 段階 | 常設 |
 | 成果物 | — |
 | 対象 | 初学者（業務・エンジニア両方）。データカタログを初めて聞く人 |
-| 根拠 | クラスメソッド DevelopersIO のセッションレポート 1 本を **curl で取得**（本文 13,451 字）。AWS の公式ドキュメントと動画は今回は読んでいない（§7） |
+| 根拠 | クラスメソッド DevelopersIO のセッションレポート 1 本を **curl で取得**（本文 13,451 字）。**12/16 夜に AWS ブログ「AWS でエージェントのデータ活用能力を最大化」（2026-12-15）を追加で curl で取得**（本文 7,481 字・§3.8）。AWS の公式ドキュメントと動画は今回は読んでいない（§7） |
+| 更新 | 2026-12-16 夜: §3.8 に AWS ブログの解説と図 B-15 を追加。§1・§4〜§7 に関連の行を追加 |
 | 関連 | [ロードマップ](00-curriculum.md) / [アーキ 05 データ管理の将来像](../architecture/05-data-future.md) / [アーキ 03 インフラ構成 §8](../architecture/03-infrastructure.md) / [アーキ 04 データアーキテクチャ](../architecture/04-data.md) / [アーキ 06 AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) |
 
-> **この資料は、1 本の記事を初学者向けに読み解いたものです。** 記事は AWS re:Invent 2026 のセッション「ANT313: Architect your metadata hub with AWS Glue Data Catalog」のレポートです。
-> 書いてあることは**記事の記述**で、AWS の公式ドキュメントで確かめたものではありません。確かめていないことは §7 にまとめました。
+> **この資料は、記事 2 本を初学者向けに読み解いたものです。** 1 本目（§1〜§3.7）は AWS re:Invent 2026 のセッション「ANT313: Architect your metadata hub with AWS Glue Data Catalog」のレポート、2 本目（§3.8）は re:Invent と同じ週の AWS ブログ「AWS でエージェントのデータ活用能力を最大化」です。
+> 書いてあることは**記事の記述**で、AWS の公式ドキュメントで確かめたものではありません。ただし §3.8 の AWS Context の提供リージョン・料金・Glue との関係は、[アーキ 05](../architecture/05-data-future.md) が公式で確かめた結果を引いています。確かめていないことは §7 にまとめました。
 
 ---
 
@@ -28,6 +29,8 @@
 3. Glue Data Catalog は、AWS のサービスから**自動で**技術的な情報を集め（Connect）、業務に詳しい人が**説明・用語・フォーム**を足し（Enrich）、利用者が**業務の言葉で検索**し（Discover）、AI エージェントが**手順書へのリンク**をたどる（Power Agents）
 4. デモでは Claude Code が、名前に revenue すら入っていない**財務部門の認定テーブル**を選び、**見本の SQL** で集計し、「マーケットプレイス経由の注文を除いた」という**根拠つき**で答えた
 5. 筆者の結び: まず「この数字、どのテーブルから出しましたか？」とよく聞かれる集計を 1 つ選び、**使うテーブル・SQL・除く条件**と、**間違えやすいテーブルの使い道**を書いておくところから小さく試せる
+
+**続報（§3.8）**: re:Invent と同じ週の AWS ブログは、同じ問題（AI エージェントがデータの**意味**を知らない）を **AWS Context**（一般提供）で扱うと発表しました。あわせて、Aurora をエージェント向けにする機能（ブランチング・データグループなど）と、DuckDB を使う Athena を出しています（多くはプレビュー）。
 
 ---
 
@@ -233,6 +236,86 @@
 
 **表が持つ注文の範囲と、純売上高に含める注文の範囲は違います。** 表の説明には「マーケットプレイスを含む各チャネルの注文」とあり、だから認定済みの表を選んだあとも集計の条件（見本の SQL）が要ります。
 
+### 3.8 続報 — エージェントのためのデータ基盤（AWS ブログ 2026-12-15）
+
+re:Invent 2026 の週に、AWS のブログに「[AWS でエージェントのデータ活用能力を最大化](https://aws.amazon.com/jp/blogs/news/aws-helps-agents-do-more-with-your-data/)」（Matt Wood、2026-12-15）が出ました。**メタデータハブ（§1〜§3.7）より広く、データベース・分析・ビジネスの文脈の 3 分野で、AI エージェントが使いやすいデータ基盤にする**という発表です。
+
+**図 B-15** エージェントのためのデータ基盤（3 つの分野と、GrowthNow で当たる場所）
+
+<!-- diagram:b-15 -->
+
+<svg viewBox="0 0 1418 672" role="img" aria-label="エージェントのためのデータ基盤（AWS ブログ 2026-12-15、re:Invent 2026）。上に記事の問題意識: エージェントは人と違い、マシンの速さで DB を作りスキーマを変え、1 つの質問が数百のクエリになり得て、データの意味を知る必要がある。3 つの分野。データベース: Aurora PostgreSQL のブランチング、データグループ、データベースクラスターグループ、S3 Tables との統合（いずれもプレビュー）。分析: DuckDB を搭載した Athena と DuckDB Scales（プレビュー）、EMR と Redshift への組み込み（予定）。ビジネスの文脈: AWS Context（一般提供。東京には無い。使うほど賢くなる、IAM の継承と根拠の追跡）、オントロジーと他社カタログと自動検出（プレビュー）、Context for Code（予定）。下段は GrowthNow で当たる場所（筆者の考え）: テナント分離と AI 駆動開発とデータ HUB の抽出、分析基盤の比較、知識を Markdown とスキルで持つ今の形。" style="width:100%;height:auto;min-width:min(100%,1162px);max-width:1418px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs>
+  <marker id="arB150" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
+  <marker id="arB151" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--info)"/></marker>
+  <marker id="arB152" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker>
+  <filter id="shB15" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter>
+  </defs>
+  <text x="20" y="20.5" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--accent2)">B-15 エージェントのためのデータ基盤（AWS ブログ 2026-12-15・re:Invent 2026）— 3 つの分野と、GrowthNow で当たる場所</text>
+  <rect x="20" y="34" width="1378" height="50" rx="5" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(27,48) scale(0.916667,0.916667) translate(-0,-0)" fill="var(--warn)"><path d="M8 3a3.5 3.5 0 1 1 0 7a3.5 3.5 0 1 1 0-7z"/><path d="M1.5 20.5c0-4.2 2.9-7.3 6.5-7.3s6.5 3.1 6.5 7.3z"/><path d="M16.8 4.2a3 3 0 1 1 0 6a3 3 0 1 1 0-6z"/><path d="M15.6 12.6c3.7-.4 6.9 2.3 6.9 6.6h-6c0-2.7-.3-4.8-.9-6.6z"/></g><text x="60" y="55.8" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">記事の問題意識</text><text x="60" y="69.4" text-anchor="start" font-size="9.2" fill="var(--muted)">エージェントは人と違う使い方をする: マシンの速さで DB を作りスキーマを変える・1 つの質問が数百のクエリになり得る・データの「意味」を知る必要がある</text>
+  <rect x="150" y="104" width="400" height="50" rx="5" fill="var(--bg)" stroke="var(--info)" stroke-width="2.2" filter="url(#shB15)"/><g transform="translate(157,117) scale(1,1) translate(-0,-0)" fill="#4169e1"><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></g><text x="190" y="125.5" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">データベース</text><text x="190" y="140.4" text-anchor="start" font-size="10.2" fill="var(--muted)">Aurora をエージェント対応に</text>
+  <rect x="574" y="104" width="400" height="50" rx="5" fill="var(--bg)" stroke="var(--ok)" stroke-width="2.2" filter="url(#shB15)"/><g transform="translate(581,117) scale(1,1) translate(-0,-0)" fill="var(--ok)"><path d="M3 20.5h18V22H3z"/><path d="M4.5 12h3.5v7H4.5z"/><path d="M10.2 7h3.6v12h-3.6z"/><path d="M16 3h3.5v16H16z"/></g><text x="614" y="125.5" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">分析</text><text x="614" y="140.4" text-anchor="start" font-size="10.2" fill="var(--muted)">DuckDB で速く・安く</text>
+  <rect x="998" y="104" width="400" height="50" rx="5" fill="var(--bg)" stroke="var(--accent2)" stroke-width="2.2" filter="url(#shB15)"/><g transform="translate(1005,117) scale(1,1) translate(-0,-0)" fill="var(--accent2)"><path d="M4 2.5h13.5a2 2 0 0 1 2 2V19H6.2A2.2 2.2 0 0 1 4 16.8z"/><path d="M6 20h14v1.8H6z"/></g><text x="1038" y="125.5" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">ビジネスの文脈</text><text x="1038" y="140.4" text-anchor="start" font-size="10.2" fill="var(--muted)">AWS Context で意味を共有</text>
+  <rect x="150" y="168" width="400" height="58" rx="5.8" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" stroke-dasharray="5 4" filter="url(#shB15)"/><text x="162" y="187.5" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">データベースのブランチング（プレビュー）</text><text x="162" y="200.4" text-anchor="start" font-size="8.7" fill="var(--muted)">本番の分離されたコピーを開発者と AI に渡す</text><text x="162" y="213.3" text-anchor="start" font-size="8.7" fill="var(--muted)">アクセス制御・マスキングを引き継ぐ（PostgreSQL）</text>
+  <rect x="150" y="234" width="400" height="58" rx="5.8" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" stroke-dasharray="5 4" filter="url(#shB15)"/><text x="162" y="253.5" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">データグループ（プレビュー）</text><text x="162" y="266.4" text-anchor="start" font-size="8.7" fill="var(--muted)">1 クラスタに千個超。グループごとに暗号鍵</text><text x="162" y="279.3" text-anchor="start" font-size="8.7" fill="var(--muted)">個別に復元・別クラスタへ移動（PostgreSQL）</text>
+  <rect x="150" y="300" width="400" height="58" rx="5.8" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" stroke-dasharray="5 4" filter="url(#shB15)"/><text x="162" y="319.5" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">データベースクラスターグループ（プレビュー）</text><text x="162" y="332.4" text-anchor="start" font-size="8.7" fill="var(--muted)">多数のクラスタを 1 つとして運用</text><text x="162" y="345.3" text-anchor="start" font-size="8.7" fill="var(--muted)">MySQL でプレビュー、PostgreSQL は近日</text>
+  <rect x="150" y="366" width="400" height="58" rx="5.8" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" stroke-dasharray="5 4" filter="url(#shB15)"/><text x="162" y="385.5" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">S3 Tables との統合（プレビュー）</text><text x="162" y="398.4" text-anchor="start" font-size="8.7" fill="var(--muted)">運用データを数分で Iceberg に継続複製</text><text x="162" y="411.3" text-anchor="start" font-size="8.7" fill="var(--muted)">Glue データカタログで見つかる（ETL 不要）</text>
+  <rect x="574" y="168" width="400" height="58" rx="5.8" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" stroke-dasharray="5 4" filter="url(#shB15)"/><text x="586" y="187.5" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">DuckDB を搭載した Athena（プレビュー）</text><text x="586" y="200.4" text-anchor="start" font-size="8.7" fill="var(--muted)">Athena エンジン v3 比で最大 2 倍速い</text><text x="586" y="213.3" text-anchor="start" font-size="8.7" fill="var(--muted)">大規模データの費用は最大 50% 減（記事の値）</text>
+  <rect x="574" y="234" width="400" height="58" rx="5.8" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" stroke-dasharray="5 4" filter="url(#shB15)"/><text x="586" y="253.5" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">DuckDB Scales（プレビュー）</text><text x="586" y="266.4" text-anchor="start" font-size="8.7" fill="var(--muted)">1 つのクエリを複数サーバーへ分散</text><text x="586" y="279.3" text-anchor="start" font-size="8.7" fill="var(--muted)">2027 年にオープンソース化の予定</text>
+  <rect x="574" y="300" width="400" height="58" rx="5.8" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" stroke-dasharray="5 4" filter="url(#shB15)"/><text x="586" y="319.5" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">EMR・Redshift への組み込み（予定）</text><text x="586" y="332.4" text-anchor="start" font-size="8.7" fill="var(--muted)">DuckDB の SQL を AWS 分析の共通言語に</text><text x="586" y="345.3" text-anchor="start" font-size="8.7" fill="var(--muted)">2027 年を通して広げる</text>
+  <rect x="998" y="168" width="400" height="58" rx="5.8" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="2" filter="url(#shB15)"/><text x="1010" y="187.5" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">AWS Context（一般提供）</text><text x="1010" y="200.4" text-anchor="start" font-size="8.7" fill="var(--muted)">用語・ルール・ポリシーの「生きた地図」</text><text x="1010" y="213.3" text-anchor="start" font-size="8.7" fill="var(--muted)">東京に無い（us-east-1 など 3 つ）</text>
+  <rect x="998" y="234" width="400" height="58" rx="5.8" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="2" filter="url(#shB15)"/><text x="1010" y="253.5" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">使うほど賢くなる（一般提供）</text><text x="1010" y="266.4" text-anchor="start" font-size="8.7" fill="var(--muted)">正しい答えにつながった情報源を追跡</text><text x="1010" y="279.3" text-anchor="start" font-size="8.7" fill="var(--muted)">専門家の修正を全エージェントで共有</text>
+  <rect x="998" y="300" width="400" height="58" rx="5.8" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="2" filter="url(#shB15)"/><text x="1010" y="319.5" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">IAM の継承・根拠の追跡（一般提供）</text><text x="1010" y="332.4" text-anchor="start" font-size="8.7" fill="var(--muted)">利用者が見られるデータだけ見せる</text><text x="1010" y="345.3" text-anchor="start" font-size="8.7" fill="var(--muted)">結果を情報源まで辿れる（監査）</text>
+  <rect x="998" y="366" width="400" height="58" rx="5.8" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" stroke-dasharray="5 4" filter="url(#shB15)"/><text x="1010" y="385.5" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">オントロジー・他社カタログ・自動検出（プレビュー）</text><text x="1010" y="398.4" text-anchor="start" font-size="8.7" fill="var(--muted)">Snowflake・Databricks のカタログ</text><text x="1010" y="411.3" text-anchor="start" font-size="8.7" fill="var(--muted)">メタデータ・リネージの自動検出</text>
+  <rect x="998" y="432" width="400" height="58" rx="5.8" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" stroke-dasharray="5 4" filter="url(#shB15)"/><text x="1010" y="451.5" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">Context for Code（予定）</text><text x="1010" y="464.4" text-anchor="start" font-size="8.7" fill="var(--muted)">来年初め。開発エージェントが</text><text x="1010" y="477.3" text-anchor="start" font-size="8.7" fill="var(--muted)">アプリの作りと動き方を理解する</text>
+  <rect x="20" y="512" width="116" height="120" rx="11.6" fill="var(--bg3)" stroke="var(--accent2)" stroke-width="1.8"/><text x="78" y="562.0" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">GrowthNow</text><text x="78" y="575.6" text-anchor="middle" font-size="9.2" fill="var(--muted)">で当たる場所</text><text x="78" y="589.2" text-anchor="middle" font-size="9.2" fill="var(--muted)">（筆者の考え）</text>
+  <rect x="150" y="512" width="400" height="120" rx="12" fill="var(--bg)" stroke="var(--info)" stroke-width="1.3" filter="url(#shB15)"/><text x="160" y="527.0" text-anchor="start" font-size="9" font-weight="700" fill="var(--text)">データベース</text><text x="160" y="539.2" text-anchor="start" font-size="8.2" fill="var(--muted)">・テナント分離（Q-36）: 今は 1 DB + 行レベルセキュリティ</text><text x="160" y="551.5" text-anchor="start" font-size="8.2" fill="var(--muted)">　→ データグループが「グループ = テナント」の候補か</text><text x="160" y="563.7" text-anchor="start" font-size="8.2" fill="var(--muted)">・AI 駆動開発（アーキ 06）: Claude Code に本番の</text><text x="160" y="576.0" text-anchor="start" font-size="8.2" fill="var(--muted)">　分離コピーを渡す手段（ブランチング）</text><text x="160" y="588.2" text-anchor="start" font-size="8.2" fill="var(--muted)">・データ HUB と分析（アーキ 07・03 の線 13）:</text><text x="160" y="600.4" text-anchor="start" font-size="8.2" fill="var(--muted)">　Aurora → Iceberg の抽出方式の候補（S3 Tables 統合）</text>
+  <rect x="574" y="512" width="400" height="120" rx="12" fill="var(--bg)" stroke="var(--ok)" stroke-width="1.3" filter="url(#shB15)"/><text x="584" y="527.0" text-anchor="start" font-size="9" font-weight="700" fill="var(--text)">分析</text><text x="584" y="539.2" text-anchor="start" font-size="8.2" fill="var(--muted)">・分析基盤（Q-32）: 今の仮置きは</text><text x="584" y="551.5" text-anchor="start" font-size="8.2" fill="var(--muted)">　S3（Iceberg）+ Redshift Serverless（アーキ 03）</text><text x="584" y="563.7" text-anchor="start" font-size="8.2" fill="var(--muted)">・DuckDB の Athena は、その比較に足す候補</text><text x="584" y="576.0" text-anchor="start" font-size="8.2" fill="var(--muted)">・製品の中の AI が多数のクエリを投げる場合の</text><text x="584" y="588.2" text-anchor="start" font-size="8.2" fill="var(--muted)">　費用の比較の候補（記事の最大 50% 減のみ・試算なし）</text>
+  <rect x="998" y="512" width="400" height="120" rx="12" fill="var(--bg)" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shB15)"/><text x="1008" y="527.0" text-anchor="start" font-size="9" font-weight="700" fill="var(--text)">ビジネスの文脈</text><text x="1008" y="539.2" text-anchor="start" font-size="8.2" fill="var(--muted)">・東京に無い。国外で扱ってよいか（05 の N9）が先</text><text x="1008" y="551.5" text-anchor="start" font-size="8.2" fill="var(--muted)">・Glue のテーブルは情報源の 1 つ（05 で確認）</text><text x="1008" y="563.7" text-anchor="start" font-size="8.2" fill="var(--muted)">・知識 K1〜K8 を Markdown とスキルで持つ今の形</text><text x="1008" y="576.0" text-anchor="start" font-size="8.2" fill="var(--muted)">　（アーキ 06）は、記事が「手で書く」と呼ぶもの</text><text x="1008" y="588.2" text-anchor="start" font-size="8.2" fill="var(--muted)">・顧客ごとの用語は製品の中に持つ（マルチテナント）</text>
+  <text x="20" y="656.6" text-anchor="start" font-size="10" fill="var(--muted)">緑の実線 = 一般提供　橙の点線 = プレビュー　白の点線 = 予定（記事の記述。2026-12-15 時点）　｜　AWS Context は東京に無い（アーキ 05 で確認）。ほかの機能の東京での提供・料金は未確認。数値は記事の値</text>
+  <path d="M350,84 L350,104" fill="none" stroke="var(--info)" stroke-width="1.6" marker-end="url(#arB151)"/>
+  <path d="M774,84 L774,104" fill="none" stroke="var(--ok)" stroke-width="1.6" marker-end="url(#arB152)"/>
+  <path d="M1198,84 L1198,104" fill="none" stroke="var(--accent2)" stroke-width="1.6" marker-end="url(#arB150)"/>
+</svg>
+
+<!-- /diagram:b-15 -->
+
+#### 記事の問題意識 — エージェントは人と違う使い方をする
+
+| 人（1 行目だけ記事。2・3 行目は筆者の対比） | エージェント（記事の説明） |
+|---|---|
+| 質問して答えを見て、次に何を聞くかを決める | **一度に何十ものクエリを送り、それぞれを追いかける。1 つの質問が数百のクエリになることもある** |
+| DB を作る・スキーマを変えるのは時々 | **コードをプッシュする（git push する）のと同じ速さで DB を作り、スキーマを変える** |
+| データの意味は同僚に聞ける | 一般的な意味は知っていても、その会社での意味は知らないかもしれない。例: 「アクティブな顧客」が、ある銀行では「過去 90 日に入金があった顧客」を指すことは知らないかもしれない |
+
+記事は、今のシステムの多くは**人のために設計されている**ので、エージェントを使うほどデータ基盤がボトルネックになる、と書いています。
+
+#### 3 つの分野
+
+| 分野 | 機能 | 状態（記事の記述） | ひとことで |
+|---|---|---|---|
+| **データベース** | Aurora PostgreSQL のデータベースブランチング | プレビュー | 本番 DB の**分離されたコピー**を開発者と AI コーディングエージェントに渡す。セキュリティ設定・アクセス制御・動的なデータマスキングのポリシーを親から引き継ぐ |
+| | Aurora PostgreSQL のデータグループ | プレビュー | 1 つのクラスタに**千個を超えるデータグループ**を置ける。グループごとに**暗号鍵**を持ち、**個別に復元・別のクラスタへ移動**できる。記事はマルチテナントの用途を挙げている |
+| | データベースクラスターグループ | プレビュー（Aurora MySQL。PostgreSQL は近日） | 多数のクラスタに分けたデータを 1 つのグループとして運用し、動かしたままテーブルをクラスタ間で移す |
+| | Aurora PostgreSQL と S3 Tables の統合 | プレビュー | 運用データを**数分以内に Apache Iceberg のテーブルへ継続して複製**する。スキーマの変更も扱い、Glue データカタログで見つかる。ETL のパイプラインも、本番 DB への分析の負荷も要らない |
+| **分析** | DuckDB を搭載した Amazon Athena | プレビュー | 1 台のサーバーを使い切る設計の DuckDB で S3 のデータを引く。**Athena エンジン v3 比で最大 2 倍速く、大規模データの費用は最大 50% 減**（記事の値） |
+| | DuckDB Scales | プレビュー（2027 年にオープンソース化の予定） | 大きなクエリだけ自動で複数のサーバーに分ける |
+| | EMR・Redshift への組み込み | 予定（EMR・Redshift の時期は書かれていない。2027 年を通してほかのサービスにも広げる） | DuckDB の SQL を AWS の分析の共通の言葉にする |
+| **ビジネスの文脈** | **AWS Context** | **一般提供** | データとドキュメントを置き場所のままつなぎ、**業務用語・ルール・ポリシー**を「生きた地図」（コンテキストグラフ）にする。エージェントはグラフに聞く |
+| | オントロジー・Snowflake と Databricks のカタログ・メタデータとリネージの自動検出 | プレビュー | 専門家がドメイン知識を直接グラフに足す、など |
+| | Context for Code | 来年初め | 開発のエージェントが、アプリの作り方と動き方を理解する |
+
+#### AWS Context をもう少し
+
+- **いまのやり方への指摘**: 企業はマークダウンのファイル・ステアリングファイル・プロンプト・エージェントのスキルで文脈を渡しているが、**どれも 1 つのエージェント向けに手で書かれ**、業務が変わるたびに手で直す。エージェントはそれぞれゼロから始め、同じ間違いを繰り返す
+- **使うほど賢くなる**: どの情報源・ルール・関係が正しい答えにつながったかを追跡し、組織全体で共有する。専門家が間違いを直すと、他のエージェントは最初から正しい答えを得る
+- **権限と監査**: エージェントは利用者の IAM の権限を引き継ぎ、利用者が見られないデータは見えない。結果は情報源まで辿れる
+- **費用**: Aurora・RDS・DynamoDB・Athena・Redshift・S3 Tables で、**コンテキストグラフの作成と保存を無償**にした（記事の記述）。問い合わせなど他の費用は記事に書かれていない
+- **提供リージョンと料金（[アーキ 05](../architecture/05-data-future.md) §6.1・§6.3 で公式から確認済み）**: 一般提供は 2026-12-01、提供は **us-east-1 / us-west-2 / eu-west-1 だけで東京は無い**（2026-12-01 の発表時点）。料金は **1 agent-unit あたり 0.04 USD**（AWS のデータから作るグラフの作成・保存は無料、最初の 30 日に無料枠あり）
+- **実績として挙げた数字**（どれも記事の値）: Amazon の社内版は 1 年以上運用し、900 万超のノード・100 万超のダッシュボードとデータセット、1 日数百万件の問い合わせ。社内テストで適切なダッシュボードを見つける頻度が 40% 向上。BBVA のローン審査の試験では、生データだけのとき正答率 54% が、導入初期で 89%、修正後に最大 97%
+
+**§1〜§3.7 の Glue Data Catalog との関係は、この記事には書かれていません。** ただし [アーキ 05](../architecture/05-data-future.md) §10 で読んだ公式文書（AWS Glue tables and S3 tables - AWS Context）では、**Glue のテーブルが AWS Context の情報源の 1 つ**になっています。また、AWS Context のプレビュー機能（Snowflake・Databricks のカタログ、メタデータとリネージの自動検出）は、§3.2 の Glue Data Catalog の機能（一般提供）と名前が重なります。AWS Context が Glue の上に乗る形なのか、機能が重なる別のものなのか、全体像は確かめていません（§7 の 10）。文書（Markdown など）は Bedrock ナレッジベース（S3）を経由して取り込む形です（アーキ 05 §3.1）。
+
 ---
 
 ## 4. データドリブンな ERP を作る立場からの論点
@@ -250,6 +333,11 @@ GrowthNow の文書（アーキ 03〜06）と照らし合わせます。**ここ
 | AI の回答に根拠を添える | [アーキ 06](../architecture/06-ai-driven-future.md) の「読んだ知識の版と未検証事項を残す」と同じ考え | GrowthNow の製品の中の AI にも同じ形を求めるか |
 | 3 つの役割 | 管理者 = アーキ担当・運用、スチュワード = **未決（[アーキ 06](../architecture/06-ai-driven-future.md) の N14）**、利用者 = 開発者と Claude Code | スチュワードが決まらないと Enrich が回らない |
 | カタログはアカウント × リージョン単位 | GrowthNow は 1 つの DB を多数のテナントで共有する。**顧客ごとの用語・指標は製品の中に別に持つ**想定（[アーキ 05](../architecture/05-data-future.md) §0 の 6） | 記事は「社内の分析」の話で、マルチテナントの製品の話ではない |
+| **AWS Context**（§3.8）: マークダウン・スキルを手で書く代わりに、文脈をグラフにして全エージェントで共有 | GrowthNow の AI 駆動開発は、知識 K1〜K8 を Git の Markdown・YAML とスキルで持つ形（[アーキ 06](../architecture/06-ai-driven-future.md)）。記事が「1 つのエージェント向けに手で書く」と呼ぶやり方に近い。ただし K1〜K8 は Git で全エージェントが共有し、Actions で検査する点で、記事の言う 1 エージェント向けの手書きとは違う | **東京リージョンでは提供されていない**（2026-12-01 の発表時点。アーキ 05 §6.1）。メタデータや照会を東京の外で扱ってよいか（アーキ 05 の **N9**）が決まるまで、GrowthNow では使えない。文書はアーキ 05 §3.1 では S3 → Bedrock ナレッジベース経由で取り込む形で、**Git から直接つなげるかは未確認**。原本を Git に置く N7（[アーキ 05](../architecture/05-data-future.md)）と両立するか |
+| Aurora のデータグループ（§3.8・プレビュー） | GrowthNow は 1 つの DB を多数のテナントで共有し、**行レベルセキュリティで分ける**仮置き（[アーキ 03](../architecture/03-infrastructure.md)、Q-36） | 「データグループ = テナント」にすれば、テナントごとの暗号鍵・復元・移動ができる候補になる。**個別に復元できるなら、Q-36（顧客 A だけ昨日の状態に戻す）に応える手段の候補**（ただしプレビュー）。記事は 1 クラスタに千個を超えて置けるとだけ書いており、上限は書いていない。想定のテナント数との比較、スキーマを分ける今の設計（ハブ・販売など）との組み合わせは確かめていない |
+| Aurora のデータベースブランチング（§3.8・プレビュー） | AI 駆動開発で、Claude Code に動いている DB の形（知識 K8「実物の形」）を見せる場面（[アーキ 06](../architecture/06-ai-driven-future.md)） | マスキングを引き継いだ分離コピーなら、顧客のデータを見せずに試せる候補。顧客のデータを開発に使ってよいかは契約の論点 |
+| Aurora と S3 Tables の統合（§3.8・プレビュー） | Aurora から分析基盤への抽出（[アーキ 03](../architecture/03-infrastructure.md) の線 13、**方式は未決**）。データ HUB の同期（[アーキ 07](../architecture/07-common-transactions.md) §5.0 の N27）とは別物で、関わるのは分析用の写しだけ | 分析用の写しを作る方式の候補になる。分析のための複製なので、**データ HUB（唯一の正式データ）そのものを置き換えるものではないと筆者は見ている** |
+| DuckDB を搭載した Athena（§3.8・プレビュー） | 分析基盤の仮置きは S3（Iceberg）+ Redshift Serverless（[アーキ 03](../architecture/03-infrastructure.md)、Q-32） | 製品の中の AI が 1 つの質問で多数のクエリを投げる前提なら、比較の候補に足す。費用は記事の「最大 50% 減」しか無い |
 
 **一番効きそうなのは、記事の結びの「小さく試す」です。** GrowthNow なら、「品目の正式名称はどの表から引くか」のように**いつも聞かれる問い**を 1 つ選び、答え（使う表・SQL・除く条件）と、間違えやすい表の注意書きを書くところから始められます。
 
@@ -281,6 +369,12 @@ GrowthNow の文書（アーキ 03〜06）と照らし合わせます。**ここ
 | イベントの通り道・分割 | Kafka のトピック / パーティション | イベントを流す名前つきの通り道と、それを並行して処理するための分割 |
 | リネージの共通形式 | OpenLineage | ジョブやツールの間でリネージを受け渡すための共通の形式 |
 | AI への手順書 | スキル（Skill） | Claude Code に作業の手順を教える指示書。デモではカタログの使い方を書いた |
+| 業務の意味の地図 | コンテキストグラフ（AWS Context） | 用語・ルール・ポリシー・データのつながりをグラフにしたもの。エージェントが問い合わせる |
+| 分野の言葉の決まり | オントロジー | 用語とその関係を形式的に定めたもの。AWS Context では専門家が直接足す（プレビュー） |
+| 本番の試し用コピー | データベースブランチング | 本番の DB から分けた複製。セキュリティ設定・アクセス制御・マスキングのポリシーを引き継ぐ |
+| DB の中の区画 | データグループ（Aurora） | 1 つのクラスタの中で、暗号鍵・復元・移動を別にできる単位 |
+| 1 台で速く集計する DB | DuckDB | 1 台のサーバーを使い切るように作られたオープンソースの分析エンジン |
+| 試してよい段階 / 正式に提供 | プレビュー / 一般提供（GA） | プレビューは仕様が変わり得る段階 |
 
 ---
 
@@ -288,10 +382,14 @@ GrowthNow の文書（アーキ 03〜06）と照らし合わせます。**ここ
 
 | 内容 | 出典 | 取得 |
 |---|---|---|
-| 本資料の内容すべて | [【レポート】AWS Glue Data Catalog をメタデータハブとして活用する 〜データの自動検出から AI エージェントの活用まで〜（ANT313）](https://dev.classmethod.jp/articles/reinvent-2026-ant313-aws-glue-data-catalog-metadata-hub/)（クラスメソッド DevelopersIO、2026-12-13） | 2026-12-16 / **curl** / 本文 13,451 字を抽出して全文を読んだ |
+| §1〜§3.7 | [【レポート】AWS Glue Data Catalog をメタデータハブとして活用する 〜データの自動検出から AI エージェントの活用まで〜（ANT313）](https://dev.classmethod.jp/articles/reinvent-2026-ant313-aws-glue-data-catalog-metadata-hub/)（クラスメソッド DevelopersIO、2026-12-13） | 2026-12-16 / **curl** / 本文 13,451 字を抽出して全文を読んだ |
 | セッションの動画 | [AWS Events の公式動画](https://www.youtube.com/watch?v=7963gOK0xAg) | **見ていない** |
 | 記事が挙げた公式ドキュメント | [自動検出](https://docs.aws.amazon.com/glue/latest/dg/catalog-auto-discovery.html) / [業務文脈](https://docs.aws.amazon.com/glue/latest/dg/catalog-business-context.html) / [セマンティック検索](https://docs.aws.amazon.com/glue/latest/dg/catalog-semantic-search.html) / [システムテーブル](https://docs.aws.amazon.com/glue/latest/dg/catalog-system-tables.html) / [参照リンク](https://docs.aws.amazon.com/glue/latest/dg/catalog-reference-links.html) | **今回は取得していない**（リンクの記載のみ） |
 | 一般提供の発表 | [自動取り込み・注釈・セマンティック検索](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-semantic-search/) / [Snowflake・Databricks との連携](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-third-party-catalog-integrations/) | **今回は取得していない** |
+| §3.8 の記事の記述（提供リージョン・料金・Glue との関係を除く） | [AWS でエージェントのデータ活用能力を最大化](https://aws.amazon.com/jp/blogs/news/aws-helps-agents-do-more-with-your-data/)（AWS ブログ、Matt Wood、2026-12-15） | 2026-12-16 / **curl** / 本文 7,481 字を抽出して全文を読んだ |
+| §3.8 の提供リージョン・料金・Glue が情報源であること・Bedrock 経由 | [アーキ 05](../architecture/05-data-future.md) §10 の出典（[AWS Context is now generally available](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/)（2026-12-01）・[AWS Context pricing](https://aws.amazon.com/data/context/pricing/)・[AWS Glue tables and S3 tables - AWS Context](https://docs.aws.amazon.com/context/latest/userguide/glue-data-catalog-source.html)） | 本資料では読み直していない（アーキ 05 の確認結果を引用） |
+| §3.8 の英語の原文 | 記事末尾の「原文」リンク（[aws.amazon.com/jp/blogs/aws/…](https://aws.amazon.com/jp/blogs/aws/aws-helps-agents-do-more-with-your-data/)） | **取得していない**。訳の確認はしていない |
+| §3.8 が挙げた製品ページ | [AWS Context](https://aws.amazon.com/data/context) / [Amazon Athena](https://aws.amazon.com/athena/) / [Agent Toolkit for AWS](https://aws.amazon.com/products/developer-tools/agent-toolkit-for-aws/) / [re:Invent News Brief](https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates) | **取得していない**（リンクの記載のみ）。Aurora の新機能には記事内のリンクが無い |
 | 図のアイコン | AWS・GitHub・Claude のロゴは [Simple Icons](https://simpleicons.org/)（v16.41.0、CC0-1.0）のパスを使用。人のアイコンは自作 | 2026-12-16 |
 
 ---
@@ -303,7 +401,13 @@ GrowthNow の文書（アーキ 03〜06）と照らし合わせます。**ここ
 3. 記事の Power Agents の節に「そこで登場するのがです」と**語が抜けている箇所**があります。前後の文脈から「参照リンク」と読みました
 4. 「多くのリソースは数分以内に反映」は**登壇者の説明**で、サービスごとの間隔は確かめていません。Aurora での反映の速さも不明です
 5. 「商用 32 リージョンで一般提供」に**東京が含まれるか**は確かめていません（[アーキ 05](../architecture/05-data-future.md) §9 の 2 と同じ）。Aurora のテーブル情報の取り込みがプレビューであることは、アーキ 05 で公式ドキュメントにより確認済みです
-6. **料金を確かめていません**
+6. **Glue Data Catalog の機能（§1〜§3.7）の料金を確かめていません**
 7. デモの数字（地域別の純売上高）は**デモ用の架空の値**です
 8. §4 の GrowthNow への当てはめは**筆者の考え**で、試していません
 9. 図 B-13 の「サービスのアイコン」は AWS のロゴで代表させており、個々のサービス（S3・MSK など）の公式アイコンではありません
+10. **AWS Context（§3.8）と Glue Data Catalog（§1〜§3.7）の関係の全体像は確かめていません。** 記事は両者の関係を書いておらず、アーキ 05 の公式文書で分かっているのは「Glue のテーブルが情報源の 1 つ」という点だけです
+11. §3.8 の機能の状態（一般提供・プレビュー・予定）と数値（最大 2 倍・最大 50%・40%・54%→89%→97%・900 万ノード）は**すべて記事の記述**で、公式ドキュメントで確かめていません。BBVA の数値は顧客の発言の引用です
+12. §3.8 の**プレビュー・予定の機能**（Aurora の新機能・DuckDB の Athena など）が東京リージョンで使えるか、その料金は確かめていません。AWS Context 本体の提供リージョン（東京なし）と料金は、アーキ 05 が公式で確認した結果を引いています（本資料では公式を読み直していません）
+13. §3.8 は日本語訳の記事で、英語の原文と照らしていません
+14. §4 に足した 5 行（AWS Context・データグループ・ブランチング・S3 Tables 統合・DuckDB の Athena）の GrowthNow への当てはめは**筆者の考え**です。とくにデータグループを「テナントの単位」にできるか（行レベルセキュリティとの関係・上限）は試していません
+15. AWS Context が、行レベルセキュリティで分けたテナントの境界を守るかは確かめていません（アーキ 05 §6.2・§9 の 8 と同じ）。§3.8 の「利用者が見られないデータは見えない」は IAM の権限の話です

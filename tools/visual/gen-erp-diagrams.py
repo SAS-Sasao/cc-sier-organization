@@ -334,7 +334,7 @@ def positioning(current: str) -> str:
                     [("要件定義まで 21 / から 24", 10.5, M, 400)],
                     current=(current == "requirements-deliverables")))
     g.append(docbox(COLS[2][0], 338, COLS[2][1], 54, "PM-05 図の棚卸し",
-                    [("図 67 件 / 実装済み 47", 10.5, M, 400)],
+                    [("図 73 件 / 実装済み 53", 10.5, M, 400)],
                     current=(current == "diagram-inventory")))
 
     for i in range(3):
@@ -3745,14 +3745,31 @@ N01_LABEL = ("事前整理の週次計画（12/16〜1/29）。週は矢羽で、
 A16_DRAWIO = ERP / "architecture/drawio/a-16-hub-extend.drawio"
 A16_LABEL = ("案 A 今のハブを広げる。利用者は画面から業務アプリ（販売・生産・店舗・購買・HCM・会計と経費）を使う。販売・生産・店舗・購買は同期 API でハブサービスの共通トランザクションのモジュール（在庫の照会・引当・移動・ロット、与信は候補）を呼び、"
              "HCM は発令でマスタを更新し、仕訳ゲートウェイはイベントで会計へ仕訳を渡す。ハブには採番・伝票の連結・承認（候補）・操作の記録（候補）・イベントの送り出しもある。デプロイは 1 つで、Aurora の 1 クラスタにハブとアプリのスキーマが同居し、"
-             "ハブの中（在庫・引当・与信）は 1 トランザクションにできるが、受注と引当は別のトランザクション。ハブが止まると登録・変更（採番・引当・移動・与信）と、それを使う受注が止まる。段階 1 の照会は hub の直接読みで続く。外部向けの入口は未整理。")
+             "ハブの中（在庫・引当・与信）は 1 トランザクションにできるが、受注と引当は別のトランザクション。ハブが止まると登録・変更（採番・引当・移動・与信）と、それを使う受注が止まる。段階 1 の照会は hub の直接読みで続く。外部向けの入口は未整理。"
+             "同期 API は HTTPS と JSON（REST）、契約は OpenAPI、利用者の JWT（Cognito）。ハブは Python と ASGI で ECS Fargate に置く仮置き。スキーマは hub・sales・production・hcm・accounting で、店舗・購買は未割当。")
 A17_DRAWIO = ERP / "architecture/drawio/a-17-service-hub.drawio"
-A17_LABEL = ("案 B サービス HUB 層を新設。業務アプリ（会計・経費はイベントで受けるだけ）と外部は API の入口（認証・認可・流量の制御・操作の記録・API の版）を同期 API で呼ぶ。入口の後ろに在庫サービス・引当サービス・与信サービス（候補）・承認サービス（候補）・MDM サービス・仕訳ゲートウェイが並び、"
-             "サービスの間はイベントの通り道でつながり、仕訳ゲートウェイは通り道からイベントを受けて会計へ渡す。Aurora はサービスごとにスキーマ（または DB）を分け、サービスをまたいで 1 つのトランザクションにはできない。影響を分けられるが入口が止まると全部止まる。")
+A17_LABEL = ("案 B 共通ごとにサービスに分け、入口を置く（元の名前はサービス HUB 層を新設）。業務アプリ（会計・経費はイベントで受けるだけ）と外部は API の入口（認証・認可・流量の制御・操作の記録・API の版）を同期 API で呼ぶ。入口の後ろに在庫サービス・引当サービス・与信サービス（候補）・承認サービス（候補）・MDM サービス・仕訳ゲートウェイが並び、"
+             "サービスの間はイベントの通り道でつながり、仕訳ゲートウェイは通り道からイベントを受けて会計へ渡す。Aurora はサービスごとにスキーマ（または DB）を分け、サービスをまたいで 1 つのトランザクションにはできない。影響を分けられるが入口が止まると全部止まる。入口の候補は自前の API ゲートウェイ（ECS）・Amazon API Gateway の HTTP API・ALB だけ、後ろのサービスへは ECS Service Connect か内部 ALB（候補）。")
 A18_LABEL = ("取引を許容する遅れで 4 段に並べた図。即時（操作の応答の中、目安 1 秒）は在庫の照会・引当・移動・ロット、与信（候補）、採番、承認の受付（候補）で、同期 API。"
              "分は受注の確定・出荷の確定・伝票の連結・操作の記録（候補）でイベント。時間は請求・発注・受入・POS の売上・仕訳・入金・経費でイベント（会計へは仕訳ゲートウェイの 1 経路）。"
              "日次以降は製造原価・所要量計算・勤怠の締め・給与で、定時の処理・ファイルまたは締めのイベント。与信と承認は 04 では個別（P12）・要判断（N3）、操作の記録は 04 に無い候補。線 1〜3 の位置は案。")
 A18_DRAWIO = ERP / "architecture/drawio/a-18-latency-map.drawio"
+A21_DRAWIO = ERP / "architecture/drawio/a-21-sync-api-tech.drawio"
+A21_LABEL = ("同期 API の技術の候補を 7 段の矢羽で並べた図。推しまたは仮置きの経路は、利用者の画面 → HTTPS と JSON の REST（契約は OpenAPI）→ Cognito が発行した利用者の JWT → "
+             "自前の API ゲートウェイ（ECS Fargate・Python、03 の仮置き、CloudFront と ALB の後ろ）→ 業務アプリ（Python と ASGI、生産管理は Java の仮置き）→ 案 A では業務アプリがハブを入口を通さず直接呼ぶ → Aurora PostgreSQL（RLS）。"
+             "候補は、外部と定時の処理、gRPC と GraphQL、サービス間の OAuth 2.0 client credentials と IAM 署名、Amazon API Gateway の HTTP API（03 §9 で一度不採用）と ALB だけ、案 B の入口を通す呼び出しと ECS Service Connect か内部 ALB、RDS Proxy。"
+             "どの技術でも決めること: 版、冪等キー、時間切れと再試行、基準日、相関 ID、エラーの形。AWS の仕様と費用は公式で未確認。")
+A22_DRAWIO = ERP / "architecture/drawio/a-22-transaction-model.drawio"
+A22_LABEL = ("取引テーブルの汎化の素案。上の段は汎化した取引で、取引ヘッダ（取引 ID・テナント・種類・Who・When・Where・Why・状態、追記のみ）と取引明細（What・FromWhere・ToWhere・How は数量などお金以外・How much はお金）。"
+             "残高は明細の集計、伝票の連結は元と先の取引を結ぶ。中の段は 4 つの種類で、約定・移動・金銭・記録がそれぞれ上の列を引き継ぎ固有の列を足す。"
+             "下の段は各アプリの個別テーブルで、約定は受注・発注・引当・与信の消費、移動は在庫の移動・出荷・受入・製造の実績、金銭は請求・入金と消込・経費精算・給与・仕訳・POS の売上、記録は勤怠・承認・操作の記録・評価。"
+             "右に受注のテーブルへ 7W2H を当てた例。汎化は列の名前と意味を揃える論理の汎化で、物理の表は各アプリに置く。")
+A23_DRAWIO = ERP / "architecture/drawio/a-23-service-data-hub.drawio"
+A23_LABEL = ("サービス HUB とデータ HUB のオーナーのイメージ。利用者と外部は業務アプリ（販売・生産・店舗・購買・HCM・会計と経費）を使い、各アプリは自分のデータを持つ（正本の扱いは N29）が、アプリ同士は直接つながない。"
+             "サービス HUB は複数のアプリが使い、アプリごとに持つと絡まる共通を整理する中継点で、筆者の当てはめでは SCM の共通（在庫の照会・引当・在庫の移動・ロット）と取引の共通（与信・採番・承認の受付）、アプリ間の中継を持ち、同期 API で呼ばれる。"
+             "会計・経費は同期 API を呼ばず、仕訳ゲートウェイからイベントで仕訳を受ける。確定した取引とサービス HUB の結果は、イベントと定時の同期で時間または日次にデータ HUB へ送られる。データ HUB はマスタ（MDM）・トランザクション・伝票の連結・履歴を持つ唯一の正式データで、マスタを各アプリへ配信し、分析・AI・BI が読む。"
+             "下段は持つ場所の 3 区分の案で、サービス HUB だけ（採番の連番・冪等キー・流量と認可の状態・中継の送り状態）、両方（在庫の数・引当・ロット・与信の残り・承認の途中。いまの値はサービス HUB、正式はデータ HUB）、データ HUB だけ（マスタのゴールデン・個別アプリの確定取引・伝票の連結・操作の記録・履歴・残高の集計）。"
+             "右上は 6 アプリを直接つなぐと 15 本、サービス HUB を通すと 6 本という比較。SoE と SoR はオーナーの言葉からの解釈。")
 A19_DRAWIO = ERP / "architecture/drawio/a-19-system-layers.drawio"
 A20_DRAWIO = ERP / "architecture/drawio/a-20-growthnow-overview.drawio"
 A20_LABEL = ("GrowthNow 全体イメージ詳細（素案）。ブループリントの並びで、上からユーザー企業（A〜E 社と AI、市場は法人 233 万社・企業 163 万社・労働者 7,000 万人）、"
@@ -3777,6 +3794,12 @@ B13_LABEL = ("メタデータハブの全体像（re:Invent 2026 ANT313 の記�
              "スチュワードが業務の意味を足し（Enrich）、分析担当は業務の言葉で検索し（Discover）、AI エージェントの Claude Code は参照リンクの見本の SQL をたどる（Power Agents）。"
              "カタログに入るのはメタデータだけで、データを読む権限は元のサービス側で管理する。")
 B14_DRAWIO = ERP / "basics/drawio/b-14-claude-demo.drawio"
+B15_DRAWIO = ERP / "basics/drawio/b-15-agent-data-foundation.drawio"
+B15_LABEL = ("エージェントのためのデータ基盤（AWS ブログ 2026-12-15、re:Invent 2026）。上に記事の問題意識: エージェントは人と違い、マシンの速さで DB を作りスキーマを変え、1 つの質問が数百のクエリになり得て、データの意味を知る必要がある。"
+             "3 つの分野。データベース: Aurora PostgreSQL のブランチング、データグループ、データベースクラスターグループ、S3 Tables との統合（いずれもプレビュー）。"
+             "分析: DuckDB を搭載した Athena と DuckDB Scales（プレビュー）、EMR と Redshift への組み込み（予定）。"
+             "ビジネスの文脈: AWS Context（一般提供。東京には無い。使うほど賢くなる、IAM の継承と根拠の追跡）、オントロジーと他社カタログと自動検出（プレビュー）、Context for Code（予定）。"
+             "下段は GrowthNow で当たる場所（筆者の考え）: テナント分離と AI 駆動開発とデータ HUB の抽出、分析基盤の比較、知識を Markdown とスキルで持つ今の形。")
 B14_LABEL = ("デモ: Claude Code が先四半期の純売上高を地域別に答えるまで。① 質問、② カタログの使い方を書いたスキルを読む、③ SearchAssets で検索、"
              "④ GetAsset で財務部門が認定した prod_txn_fact_v2 の詳細を取る、⑤ 参照リンクから見本の SQL を読む、⑥ Athena で集計、⑦ 根拠を添えて回答。"
              "候補の revenue_final・mktg_revenue_attribution・revenue_do_not_use は理由つきで見送った。数字はデモ用。")
@@ -4052,9 +4075,13 @@ if __name__ == "__main__":
         "architecture/08-growthnow-overview": [("a-20", drawio_svg(A20_DRAWIO, "A20", A20_LABEL))],
         "architecture/07-common-transactions": [("a-18", drawio_svg(A18_DRAWIO, "A18", A18_LABEL)),
                                                 ("a-16", drawio_svg(A16_DRAWIO, "A16", A16_LABEL)),
-                                                ("a-17", drawio_svg(A17_DRAWIO, "A17", A17_LABEL))],
+                                                ("a-17", drawio_svg(A17_DRAWIO, "A17", A17_LABEL)),
+                                                ("a-23", drawio_svg(A23_DRAWIO, "A23", A23_LABEL)),
+                                                ("a-21", drawio_svg(A21_DRAWIO, "A21", A21_LABEL)),
+                                                ("a-22", drawio_svg(A22_DRAWIO, "A22", A22_LABEL))],
         "basics/60-metadata-hub": [("b-13", drawio_svg(B13_DRAWIO, "B13", B13_LABEL)),
-                                   ("b-14", drawio_svg(B14_DRAWIO, "B14", B14_LABEL))],
+                                   ("b-14", drawio_svg(B14_DRAWIO, "B14", B14_LABEL)),
+                                   ("b-15", drawio_svg(B15_DRAWIO, "B15", B15_LABEL))],
         "basics/31-seisan-kinou": [("b-06", seisan_functions()), ("b-07", mrp_backward()),
                                    ("b-08", order_states()), ("b-09", cost_flow())],
         "basics/32-seisan-flow": [("b-10", seisan_swim_a()), ("b-11", seisan_swim_b()),

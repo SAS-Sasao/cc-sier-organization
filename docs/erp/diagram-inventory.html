@@ -343,7 +343,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="color-mix(in srgb,var(--accent) 12%,var(--bg2))" stroke="var(--accent)" stroke-width="3" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--accent)" stroke-width="2" opacity="1"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 67 件 / 実装済み 47</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 73 件 / 実装済み 53</text>
   <rect x="850" y="327" width="60" height="21" rx="10.5" fill="var(--accent)"/>
   <text x="880" y="342" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">現在地</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -432,6 +432,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>B-12</strong></td><td><strong>周期で見る 26 工程</strong></td><td>月次・週次・日次・随時の 4 段。自分たちで決める周期と、外から来る仕事</td><td>入門 32</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>B-13</strong></td><td><strong>メタデータハブの全体像</strong></td><td>役割 3 つ × Connect・Enrich・Discover・Power Agents。カタログに入る 4 種類の情報。アイコン付き</td><td>入門 60</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>B-14</strong></td><td><strong>デモ: Claude Code が純売上高に答えるまで</strong></td><td>質問 → スキル → 検索 → 認定テーブル → 参照リンクの見本の SQL → Athena → 根拠つきの回答。見送った候補 3 つ</td><td>入門 60</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>B-15</strong></td><td><strong>エージェントのためのデータ基盤（AWS ブログ）</strong></td><td>データベース・分析・ビジネスの文脈の 3 分野の新機能を、一般提供・プレビュー・予定で色分け。下段に GrowthNow で当たる場所（筆者の考え）</td><td>入門 60</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 </tbody></table></div>
 <h3>Who — 誰が</h3>
 <div class="table-wrap"><table>
@@ -481,10 +482,13 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>A-14</strong></td><td><strong>スキーマ変更を反映する順番（素案）</strong></td><td>人・Actions・Aurora・Glue × PR・開発・検証・本番・点検。下段に拡張 → 移行 → 縮約</td><td>アーキテクチャ インフラ構成</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-15</strong></td><td><strong>どこで何を管理するか</strong></td><td>置き場所（製品共通・ハブ・各アプリ・ハブの外）× 区分。ハブの中にゴールデン・共通コード・共通トランザクション</td><td>アーキテクチャ データ</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-16</strong></td><td><strong>サービス HUB 案 A（今のハブを広げる）</strong></td><td>アプリ → 同期 API → ハブサービスのモジュール（在庫・マスタ・仕訳ゲートウェイ・採番・連結）→ Aurora 1 クラスタ。止まったときと強み</td><td>アーキテクチャ 07</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>A-17</strong></td><td><strong>サービス HUB 案 B（層を新設）</strong></td><td>アプリと外部 → API の入口 → 共通サービス 5〜6 → イベントの通り道 → サービスごとのスキーマ。A-16 と同じ骨格</td><td>アーキテクチャ 07</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-17</strong></td><td><strong>サービス HUB 案 B（共通ごとにサービスに分け、入口を置く）</strong></td><td>アプリと外部 → API の入口 → 共通サービス 5〜6 → イベントの通り道 → サービスごとのスキーマ。A-16 と同じ骨格</td><td>アーキテクチャ 07</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-18</strong></td><td><strong>取引の時間の線引き</strong></td><td>取引 23 件のうち 22 件を許容する遅れ 4 段（即時・分・時間・日次以降）に並べ（TR-52 は他のアプリに出ないため注記）、方式（同期 API・イベント・定時）を対応づけ。線の位置は案</td><td>アーキテクチャ 07</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-19</strong></td><td><strong>システム構成のレイヤー</strong></td><td>7 層 + 入口バー + 横断 3 帯。同期は入口を通る・アプリは自分のスキーマだけ・仕訳はゲートウェイ 1 経路を線で示す。生産管理は Java と仮置き</td><td>アーキテクチャ 02</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-20</strong></td><td><strong>GrowthNow 全体イメージ詳細（素案）</strong></td><td>ブループリントの配置のまま、AX 化・本体（入口・業務アプリ・統合・データ・横断）・データモデル・AI 駆動開発・インフラ・請負と右列の数字を 1 枚に。製品・言語のアイコンとストレージ・データの図形つき</td><td>アーキテクチャ 08</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-21</strong></td><td><strong>同期 API の技術（候補）</strong></td><td>呼ぶ側 → 呼び方 → 認証 → 入口 → 中の通り道 → 受ける側 → DB の 7 段に、推し・仮置き・候補を並べる。どの技術でも決める API の約束 6 点</td><td>アーキテクチャ 07</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-22</strong></td><td><strong>取引テーブルの汎化（素案）</strong></td><td>上ほど汎化（取引ヘッダ・明細を 7W2H の列で）、中は 4 種（約定・移動・金銭・記録）、下は各アプリの個別テーブル 18 件。受注に 7W2H を当てた例つき</td><td>アーキテクチャ 07</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-23</strong></td><td><strong>サービス HUB とデータ HUB</strong></td><td>オーナーのイメージ。アプリ同士は直接つながずサービス HUB（SCM と取引の共通・中継）を通し、確定した取引とマスタは時間・日次でデータ HUB（唯一の正式データ）へ。P2P 15 本とハブ 6 本の比較つき</td><td>アーキテクチャ 07</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-07</strong></td><td><strong>開発のループ</strong></td><td>誰が・いつ・どこで・何を使って。外側＝案件の周回／内側＝やり直しの周回</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-08</strong></td><td><strong>標準化の 2 軸</strong></td><td>開発環境（直せる）とプロダクト（直せない）の対比</td><td>インプリメント 05</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-09</strong></td><td><strong>インプリメント設計の親とサブ</strong></td><td>親 1 本とサブ 7 本を 3 つのまとまりで。扱う仕組みの ID つき</td><td>インプリメント設計（親）</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
@@ -507,12 +511,13 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>Who</td><td>3</td><td>2</td></tr>
 <tr><td>When</td><td>3</td><td>1</td></tr>
 <tr><td>Where</td><td>4</td><td>4</td></tr>
-<tr><td>How</td><td>31</td><td>29</td></tr>
+<tr><td>How</td><td>34</td><td>32</td></tr>
 <tr><td>How much</td><td>3</td><td>1</td></tr>
-<tr><td>ERP 入門シリーズ</td><td>14</td><td>14</td></tr>
-<tr><td><strong>合計</strong></td><td><strong>69</strong></td><td><strong>60</strong></td></tr>
+<tr><td>ERP 入門シリーズ</td><td>15</td><td>15</td></tr>
+<tr><td><strong>合計</strong></td><td><strong>73</strong></td><td><strong>64</strong></td></tr>
 </tbody></table></div>
-<p><strong>実装済みは 49 件</strong>（A-01〜A-20 / O-01 / O-04 / O-05 / O-07 / O-08 / O-09 / E-01 / E-04 / E-05 / R-03 / N-01 / Y-01 / Y-02 / Y-04 / Y-05 / B-01〜B-14）、<strong>残り 20 件</strong>。★★ 60 件のうち 49 件が済みです。</p>
+<p><strong>実装済みは 53 件</strong>（A-01〜A-23 / O-01 / O-04 / O-05 / O-07 / O-08 / O-09 / E-01 / E-04 / E-05 / R-03 / N-01 / Y-01 / Y-02 / Y-04 / Y-05 / B-01〜B-15）、<strong>残り 20 件</strong>。★★ 64 件のうち 53 件が済みです。</p>
+<blockquote><strong>2026-12-16（夜）</strong>: 入門 60 に AWS ブログ（エージェントのためのデータ基盤）の解説と図 B-15 を追加しました。アーキ 07 にサービス HUB とデータ HUB の図 A-23（オーナーのイメージ）、同期 API の技術の候補 A-21、取引テーブルの汎化の素案 A-22 を追加しました。A-16・A-17 に同期 API の技術名を書き込み、スキーマ名を 03 §4.1 に揃えました。</blockquote>
 <blockquote><strong>2026-12-16（夕方）</strong>: アーキ 02 にレイヤーの図 A-19、アーキ 08（新規）に全体イメージ詳細 A-20 を追加し、N-01 を週の矢羽と依存の矢印で描き直しました。</blockquote>
 <blockquote><strong>2026-12-16（午後）</strong>: 事前整理の計画の週次スケジュール N-01（未着手だったもの）と、アーキ 07 の A-16〜A-18（サービス HUB の 2 案・時間の線引き）を追加しました。</blockquote>
 <blockquote><strong>2026-12-16</strong>: 入門 60（メタデータハブ）の図 B-13・B-14 を追加しました。A-10 に人・Claude Code・GitHub・Actions・AWS のアイコンと、各段階で扱うもの（DDL・プログラム等）の段を付けました（<code>tools/visual/drawio2svg.py</code> が draw.io の label 形状の image を描けるようにした）。</blockquote>
@@ -611,7 +616,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 15:29</p>
+  <p class="updated">生成: 2026-12-16 16:10</p>
 </div>
 
 <div id="figBar">

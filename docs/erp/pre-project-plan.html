@@ -337,7 +337,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 67 件 / 実装済み 47</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 73 件 / 実装済み 53</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -414,7 +414,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h3>2.2 柱 2 — アーキテクチャのブループリント</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>作るもの</th><th>成果物一覧</th><th>依存する未決</th><th>中身</th></tr></thead><tbody>
-<tr><td>2-1</td><td><strong>共通トランザクションの整理とサービス HUB の方式</strong></td><td>E-8・C-4</td><td><strong>Q-40・Q-33</strong></td><td>7W2H で取引を洗い出し、共通化するもの・個別のものを分ける。リアルタイムが要るものを API で扱う構成を 2 案で比べて選ぶ（<a href="architecture/07-common-transactions.html">アーキ 07</a>、<strong>本日着手</strong>）</td></tr>
+<tr><td>2-1</td><td><strong>共通トランザクションの整理とサービス HUB の方式</strong></td><td>E-8・C-4</td><td><strong>Q-40・Q-33</strong></td><td>取引を洗い出し（7W2H は取引テーブルの項目の整理に使う）、サービス HUB とデータ HUB の分け方を決め、共通化するもの・個別のものを分ける。リアルタイムが要るものを API で扱う構成を 2 案で比べて選ぶ（<a href="architecture/07-common-transactions.html">アーキ 07</a>、<strong>本日着手</strong>）</td></tr>
 <tr><td>2-2</td><td>全体図の更新</td><td>E-8</td><td>2-1</td><td>2-1 の決定を全体図 A-01・製品構成 A-03 に反映する。ブループリントの配置での全体像は <a href="architecture/08-growthnow-overview.html">アーキ 08</a> の A-20 に素案を先に置いた（12/16）</td></tr>
 <tr><td>2-3</td><td><strong>MDM・メタデータの追加・修正・削除の入口</strong></td><td>C-4・C-6</td><td>N16</td><td>画面・一括更新・名寄せバッチ・API・初期移行。削除と無効化の扱い</td></tr>
 <tr><td>2-4</td><td>アーキの論点の起票</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td><td>04〜06・03 §8 の候補 N1〜N19 を台帳に起票するか。04 §5.4 で見つけた 02・03 との食い違い 6 点の反映</td></tr>
@@ -512,7 +512,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>P2</strong></td><td>12/21〜12/25</td><td>5 日</td><td>1-1 背景・1-3 競合・1-2 ターゲットの素案</td><td>2-2 全体図の更新、<strong>2-3 MDM の入口</strong></td><td>3-1 位置づけの案</td><td>ターゲット（Q-13）、MDM の削除の扱い、与信・操作の記録を共通にするか（N22）</td></tr>
 <tr><td><span class="badge b-mute">—</span></td><td>12/28</td><td>1 日</td><td>予備</td><td>予備</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><span class="badge b-mute">—</span></td><td>12/29〜1/4</td><td>休み（仮定）</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td><strong>P3</strong></td><td>1/5〜1/8</td><td>4 日</td><td><strong>1-4 価格・1-6 開発・運用費の試算</strong>（サービス HUB の 2 案の費用を含む）</td><td>2-5 スタックの前提、2-4 論点の起票</td><td>3-2 穴の明示</td><td>課金単位（Q-41）、クラウド（Q-20）、<strong>サービス HUB の方式（N21。費用の試算の後）</strong>、ハブが止まったときの受注（N25。04 の N6 と一緒に）</td></tr>
+<tr><td><strong>P3</strong></td><td>1/5〜1/8</td><td>4 日</td><td><strong>1-4 価格・1-6 開発・運用費の試算</strong>（サービス HUB の 2 案の費用を含む）</td><td>2-5 スタックの前提、2-4 論点の起票</td><td>3-2 穴の明示</td><td>課金単位（Q-41）、クラウド（Q-20）、<strong>サービス HUB の方式（N21。費用の試算の後）</strong>、ハブが止まったときの受注（N25。04 の N6 と一緒に）、データ HUB とサービス HUB の分け方（N26〜N29。<a href="architecture/07-common-transactions.html">アーキ 07</a> §5.0）</td></tr>
 <tr><td><strong>P4</strong></td><td>1/12〜1/15</td><td>4 日</td><td>1-5 目標シナリオ、<strong>1-7 ブランディング</strong></td><td>2-4 食い違いの反映</td><td>3-3 試行（任意）</td><td>価格（Q-14）</td></tr>
 <tr><td><strong>P5</strong></td><td>1/18〜1/22</td><td>5 日</td><td><strong>1-8 マーケティング</strong>、1-9 ロードマップ</td><td>全体の整合確認</td><td>素案の確定</td><td>MVP の範囲</td></tr>
 <tr><td><strong>P6</strong></td><td>1/25〜1/29</td><td>5 日</td><td>企画素案の通し読み</td><td>ブループリントの通し読み</td><td>インプリ素案の通し読み</td><td><strong>2 月の入口の確認</strong>（§5）</td></tr>
@@ -570,7 +570,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li>期限を過ぎた未決 7 件（Q-15・Q-16・Q-24・Q-25・Q-27・Q-31・Q-39）と、期限前でも柱を止める Q-13・Q-40 が、P1〜P2 に答えを得られる見込みは確かめていません</li>
 <li>費用試算（1-6）に必要な AWS の料金は、まだ取得していません</li>
 </ol>
-  <p class="updated">生成: 2026-12-16 15:29</p>
+  <p class="updated">生成: 2026-12-16 16:10</p>
 </div>
 
 <div id="figBar">
