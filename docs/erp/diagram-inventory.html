@@ -489,6 +489,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>A-21</strong></td><td><strong>同期 API の技術（候補）</strong></td><td>呼ぶ側 → 呼び方 → 認証 → 入口 → 中の通り道 → 受ける側 → DB の 7 段に、推し・仮置き・候補を並べる。どの技術でも決める API の約束 6 点</td><td>アーキテクチャ 05</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-22</strong></td><td><strong>取引テーブルの汎化（素案）</strong></td><td>上ほど汎化（取引ヘッダ・明細を 7W2H の列で）、中は 4 種（約定・移動・金銭・記録）、下は各アプリの個別テーブル 18 件。受注に 7W2H を当てた例つき</td><td>アーキテクチャ 04</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-23</strong></td><td><strong>サービス HUB とデータ HUB</strong></td><td>オーナーのイメージ。アプリ同士は直接つながずサービス HUB（SCM と取引の共通・中継）を通し、確定した取引とマスタは時間・日次でデータ HUB（唯一の正式データ）へ。P2P 15 本とハブ 6 本の比較つき</td><td>アーキテクチャ 05</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-24</strong></td><td><strong>GrowthNow のソフトウェアファクトリー（素案）</strong></td><td>入口（チケットソース 6 種）→ 受付と起動（Issues・Actions）→ ハーネスに囲まれた代表のタスク 7 つ（全 12 件は本文 §10.4）とランナー（Ubuntu・Claude Code・Claude・Docker）→ ゲート（ライト／ダーク・打検）。左に知識ベース（K1〜K10）、右に外側のループ（実行記録 → 振り返り → 改善 PR → 承認 → 知識へ）。下段に人の役目と段 0〜7 × G1〜G3</td><td>アーキテクチャ AI 駆動（06 §10）</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-07</strong></td><td><strong>開発のループ</strong></td><td>誰が・いつ・どこで・何を使って。外側＝案件の周回／内側＝やり直しの周回</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-08</strong></td><td><strong>標準化の 2 軸</strong></td><td>開発環境（直せる）とプロダクト（直せない）の対比</td><td>インプリメント 05</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-09</strong></td><td><strong>インプリメント設計の親とサブ</strong></td><td>親 1 本とサブ 7 本を 3 つのまとまりで。扱う仕組みの ID つき</td><td>インプリメント設計（親）</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
@@ -511,13 +512,13 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>Who</td><td>3</td><td>2</td></tr>
 <tr><td>When</td><td>3</td><td>1</td></tr>
 <tr><td>Where</td><td>4</td><td>4</td></tr>
-<tr><td>How</td><td>34</td><td>32</td></tr>
+<tr><td>How</td><td>35</td><td>33</td></tr>
 <tr><td>How much</td><td>3</td><td>1</td></tr>
 <tr><td>ERP 入門シリーズ</td><td>15</td><td>15</td></tr>
-<tr><td><strong>合計</strong></td><td><strong>73</strong></td><td><strong>64</strong></td></tr>
+<tr><td><strong>合計</strong></td><td><strong>74</strong></td><td><strong>65</strong></td></tr>
 </tbody></table></div>
-<p><strong>実装済みは 53 件</strong>（A-01〜A-23 / O-01 / O-04 / O-05 / O-07 / O-08 / O-09 / E-01 / E-04 / E-05 / R-03 / N-01 / Y-01 / Y-02 / Y-04 / Y-05 / B-01〜B-15）、<strong>残り 20 件</strong>。★★ 64 件のうち 53 件が済みです。</p>
-<blockquote><strong>2026-12-16（夜・2）</strong>: A-20 にサービス HUB・データ HUB、過去の受託・SES の業務知識（Claude Code へ）、SES、Ubuntu・Docker を描き足しました（オーナー指示）。E-01（AWS サービスレベル）と A-19（レイヤー）の呼び名を 2 つの HUB・D-11・D-12 に合わせ、Ubuntu・Docker を足しました。システムインプリメント設計に A-10（ブループリント）を載せ、E-04・O-09 を直しました。  <strong>2026-12-16（深夜）</strong>: アーキテクチャ文書を 7 本に再編しました（旧 07 → 04・05、旧 08 → 00）。A-18・A-22 はアーキ 04、A-16・A-17・A-21・A-23 はアーキ 05、A-20 の原本はアーキ 00 に移りました。以下の履歴の文書番号は当時のままです。  <strong>2026-12-16（夜）</strong>: 入門 60 に AWS ブログ（エージェントのためのデータ基盤）の解説と図 B-15 を追加しました。アーキ 07 にサービス HUB とデータ HUB の図 A-23（オーナーのイメージ）、同期 API の技術の候補 A-21、取引テーブルの汎化の素案 A-22 を追加しました。A-16・A-17 に同期 API の技術名を書き込み、スキーマ名を 03 §4.1 に揃えました。</blockquote>
+<p><strong>実装済みは 54 件</strong>（A-01〜A-24 / O-01 / O-04 / O-05 / O-07 / O-08 / O-09 / E-01 / E-04 / E-05 / R-03 / N-01 / Y-01 / Y-02 / Y-04 / Y-05 / B-01〜B-15）、<strong>残り 20 件</strong>。★★ 65 件のうち 54 件が済みです。</p>
+<blockquote><strong>2026-12-16（夜・3）</strong>: アーキ 06 §10 にソフトウェアファクトリーの将来像 A-24 を追加しました（オーナー指示）。How 34 → 35、合計 73 → 74、実装済み 53 → 54。  <strong>2026-12-16（夜・2）</strong>: A-20 にサービス HUB・データ HUB、過去の受託・SES の業務知識（Claude Code へ）、SES、Ubuntu・Docker を描き足しました（オーナー指示）。E-01（AWS サービスレベル）と A-19（レイヤー）の呼び名を 2 つの HUB・D-11・D-12 に合わせ、Ubuntu・Docker を足しました。システムインプリメント設計に A-10（ブループリント）を載せ、E-04・O-09 を直しました。  <strong>2026-12-16（深夜）</strong>: アーキテクチャ文書を 7 本に再編しました（旧 07 → 04・05、旧 08 → 00）。A-18・A-22 はアーキ 04、A-16・A-17・A-21・A-23 はアーキ 05、A-20 の原本はアーキ 00 に移りました。以下の履歴の文書番号は当時のままです。  <strong>2026-12-16（夜）</strong>: 入門 60 に AWS ブログ（エージェントのためのデータ基盤）の解説と図 B-15 を追加しました。アーキ 07 にサービス HUB とデータ HUB の図 A-23（オーナーのイメージ）、同期 API の技術の候補 A-21、取引テーブルの汎化の素案 A-22 を追加しました。A-16・A-17 に同期 API の技術名を書き込み、スキーマ名を 03 §4.1 に揃えました。</blockquote>
 <blockquote><strong>2026-12-16（夕方）</strong>: アーキ 02 にレイヤーの図 A-19、アーキ 08（新規）に全体イメージ詳細 A-20 を追加し、N-01 を週の矢羽と依存の矢印で描き直しました。</blockquote>
 <blockquote><strong>2026-12-16（午後）</strong>: 事前整理の計画の週次スケジュール N-01（未着手だったもの）と、アーキ 07 の A-16〜A-18（サービス HUB の 2 案・時間の線引き）を追加しました。</blockquote>
 <blockquote><strong>2026-12-16</strong>: 入門 60（メタデータハブ）の図 B-13・B-14 を追加しました。A-10 に人・Claude Code・GitHub・Actions・AWS のアイコンと、各段階で扱うもの（DDL・プログラム等）の段を付けました（<code>tools/visual/drawio2svg.py</code> が draw.io の label 形状の image を描けるようにした）。</blockquote>
@@ -616,7 +617,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 18:28</p>
+  <p class="updated">生成: 2026-12-16 23:13</p>
 </div>
 
 <div id="figBar">
