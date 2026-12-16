@@ -3774,11 +3774,11 @@ A19_DRAWIO = ERP / "architecture/drawio/a-19-system-layers.drawio"
 A20_DRAWIO = ERP / "architecture/drawio/a-20-growthnow-overview.drawio"
 A20_LABEL = ("GrowthNow 全体イメージ詳細（素案）。ブループリントの並びで、上からユーザー企業（A〜E 社と AI、市場は法人 233 万社・企業 163 万社・労働者 7,000 万人）、"
              "標語の帯「すべてのユーザー企業における様々な成長を GrowthNow と AX 化にてフルサポート」、"
-             "AX 化の段（AX コンサルティング、黄色の AI エージェント・AI フリー開発、BI ツール不要・コンサル不要、キントーン化、ユーザー固有アドオン環境、公開 API、D365 と SAS の比較）、"
-             "GrowthNow 本体（全業務アプリと全データを保有。入口は画面・企業 SSO・テナント方式・ツールと API ゲートウェイ。業務アプリは ERP の販売管理 Python・生産管理 Java と仮置き・店舗・購買、会計、HCM・GW の人事労務・評価・給与・タレントマネジメント、勤怠・経費・明細。"
+             "AX 化の段（AX コンサルティング、黄色の AI エージェント・AI フリー開発は Claude Code で実施し知識は AWS 側に持つ（06 では原本は GitHub、製品内の AI エージェントとの関係は未確認）、BI ツール不要・コンサル不要、キントーン化（顧客がアプリを改修できる仕組み）、ユーザー固有アドオン環境、公開 API、D365 と SAS の比較）、"
+             "GrowthNow 本体（全業務アプリと全データを保有。入口は画面・企業 SSO・テナント方式・ツールと API ゲートウェイ。業務アプリは ERP の販売管理 Python・生産管理 Java（OpenJDK のアイコン）と仮置き・店舗・購買、会計、HCM・GW の人事労務・評価・給与・タレントマネジメント、勤怠・経費・明細。"
              "統合・ハブは共通トランザクション・ハブサービス・イベント・仕訳ゲートウェイ。データは Aurora PostgreSQL のスキーマ 7 つ、S3 データレイク、Redshift、組み込み BI、Glue Data Catalog、S3 Object Lock。横断 3 帯）、"
-             "データモデル（縦 5 段 × 横 4 列。ゴールデンマスタと共通トランザクションに印）、AI 駆動開発（人 → Claude Code → GitHub → GitHub Actions → AWS と、行き来する札 8 種、還流）、"
-             "インフラ環境（AWS 一本化を推奨、GitHub、Claude Code、Vercel は使わない推奨、PostgreSQL、Python と Java）、請負・受託（ERP カスタマイズ、AX マイグレーション、他新規開発、AI 受託開発）。"
+             "データモデル（縦 5 段 × 横 4 列。ゴールデンマスタと共通トランザクションに印）、AI 駆動開発（人 → Claude Code → GitHub → GitHub Actions → AWS（G3 で定義の同期先）と、行き来する札 8 種、還流）、"
+             "開発 / インフラ環境（AWS 一本化を推奨、GitHub、Claude Code、Vercel は PoC 段階で使う、PostgreSQL、Python、Java（OpenJDK のアイコン）を別の箱に）、請負・受託（ERP カスタマイズ、AX マイグレーション、他新規開発、AI 受託開発。将来の移行として GrowthNow 本体と AX コンサルティングへ緑の点線）。"
              "右の列は現状クラウドサービス 6 億（@400 円/月。年額かは未確認）・830 社・18 万 Lic（勤怠・経費・明細から矢印）、目標 120 億 / 5 年以内、収益源 4 つ。")
 A19_LABEL = ("システム構成のレイヤー。上から L1 利用者接点（社員・店舗スタッフの画面、顧客企業の利用者の企業 SSO、外部システム・取引先）、"
              "L2 拡張・自動化（顧客改修機構、ノーコード設定、AI エージェント。本体の外側）、入口バーの API ゲートウェイ（同期の単一入口。認証・監査・課金計測）、"
@@ -4030,7 +4030,7 @@ def inject(path: Path, did: str, svg: str) -> bool:
 
 if __name__ == "__main__":
     targets = {
-        # A-01 は 2 箇所に載せる（運営ガイド §1 とアーキテクチャ 全体像）。A-20 は 3 箇所（アーキ 08・運営ガイド §1.2・事前整理の計画 §2.2）。
+        # A-01 は 2 箇所に載せる（運営ガイド §1 とアーキテクチャ 全体像）。A-20 は 3 箇所（アーキ 08・運営ガイド §1.1・事前整理の計画 §2.2）。
         # 詳細（A-02 / A-03）はアーキテクチャ側だけ。
         "pj-operation-guide": [("o-01", positioning("pj-operation-guide")),
                                ("o-07", dev_overview()),
