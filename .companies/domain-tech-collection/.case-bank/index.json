@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-16T18:37:00",
-  "case_count": 397,
+  "updated_at": "2026-12-16T23:17:44",
+  "case_count": 398,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -12289,6 +12289,34 @@
           ".companies/domain-tech-collection/docs/erp/open-questions.md"
         ],
         "started": "2026-12-16T23:00:00"
+      }
+    },
+    {
+      "id": "20261216-233000-erp-software-factory",
+      "state": {
+        "request_keywords": [
+          "AI駆動開発の将来像としてソフトウェアファクトリーの形の実現という視点でも記載を増やしたい",
+          "Qiita",
+          "Zenn",
+          "の記事に加え",
+          "生成AIモデル",
+          "AIコーディングエージェントのベンダー",
+          "Anthropic",
+          "OpenAI"
+        ],
+        "request_head": "AI駆動開発の将来像としてソフトウェアファクトリーの形の実現という視点でも記載を増やしたい。Qiita・Zenn の記事",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "subagent",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-16T23:30:00"
       }
     },
     {
