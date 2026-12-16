@@ -401,6 +401,8 @@ details .table-wrap{box-shadow:none;}
 <tr><td><strong>B-10</strong></td><td><strong>業務フロー 前半（立場別）</strong></td><td>9 つの立場 × 工程 1〜12。計画する・注文を受ける・手配する</td><td>入門 32</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>B-11</strong></td><td><strong>業務フロー 後半（立場別）</strong></td><td>9 つの立場 × 工程 13〜26。作る・出荷する・締める。遅れたら順番を見直す</td><td>入門 32</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>B-12</strong></td><td><strong>周期で見る 26 工程</strong></td><td>月次・週次・日次・随時の 4 段。自分たちで決める周期と、外から来る仕事</td><td>入門 32</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>B-13</strong></td><td><strong>メタデータハブの全体像</strong></td><td>役割 3 つ × Connect・Enrich・Discover・Power Agents。カタログに入る 4 種類の情報。アイコン付き</td><td>入門 60</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>B-14</strong></td><td><strong>デモ: Claude Code が純売上高に答えるまで</strong></td><td>質問 → スキル → 検索 → 認定テーブル → 参照リンクの見本の SQL → Athena → 根拠つきの回答。見送った候補 3 つ</td><td>入門 60</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 </tbody></table></div>
 <h3>Who — 誰が</h3>
 <div class="table-wrap"><table>
@@ -443,7 +445,7 @@ details .table-wrap{box-shadow:none;}
 <tr><td><strong>A-07</strong></td><td><strong>データ管理の将来像</strong></td><td>原本（GitHub）→ 反映（Actions）→ 意味の台帳（Glue Data Catalog）→ 使う側（人・Claude Code・AWS Context）と値の正本（Aurora）</td><td>アーキテクチャ 将来像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-08</strong></td><td><strong>04 の 1 行がカタログでどう見えるか</strong></td><td>04 の列 → フォーム・用語集・参照リンク・リネージ</td><td>アーキテクチャ 将来像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-09</strong></td><td><strong>データ管理の段階</strong></td><td>GitHub / AWS / Claude × 段階 1〜3</td><td>アーキテクチャ 将来像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>A-10</strong></td><td><strong>AI 駆動開発のブループリント</strong></td><td>縦に人・AI（Claude Code）・ソリューション（GitHub・AWS）、横に 6 段階（依頼〜反映・還流）。各マスに使う製品・機能</td><td>アーキテクチャ AI 駆動</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-10</strong></td><td><strong>AI 駆動開発のブループリント</strong></td><td>縦に人・AI（Claude Code）・ソリューション（GitHub・AWS）、横に 6 段階（依頼〜反映・還流）。各マスに使う製品・機能。最下段に各段階で扱うもの（知識の YAML・DDL・プログラム・検査・記録）。人・Claude Code・GitHub・Actions・AWS とオブジェクトの種類のアイコン付き</td><td>アーキテクチャ AI 駆動</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-11</strong></td><td><strong>知識のメタモデル（ER 風）</strong></td><td>案件・要求・業務・用語・分類・アプリ・利用・エンティティ・属性・ルール・関連・決定・ADR の 13 個のつながり</td><td>アーキテクチャ AI 駆動</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-12</strong></td><td><strong>生成の流れ（9 手順）</strong></td><td>人・GitHub・Claude Code・Actions の 4 レーン。差し戻しと還流</td><td>アーキテクチャ AI 駆動</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-13</strong></td><td><strong>Aurora・Glue への入口と経路（素案）</strong></td><td>入口 5 つ（構造・リファレンス値・意味・業務の値・初期移行）。GitHub → Actions → OIDC → ECS の 1 回実行タスク → Aurora、Actions → Glue の API。原本は draw.io</td><td>アーキテクチャ インフラ構成</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
@@ -473,10 +475,11 @@ details .table-wrap{box-shadow:none;}
 <tr><td>Where</td><td>4</td><td>4</td></tr>
 <tr><td>How</td><td>26</td><td>24</td></tr>
 <tr><td>How much</td><td>3</td><td>1</td></tr>
-<tr><td>ERP 入門シリーズ</td><td>12</td><td>12</td></tr>
-<tr><td><strong>合計</strong></td><td><strong>62</strong></td><td><strong>53</strong></td></tr>
+<tr><td>ERP 入門シリーズ</td><td>14</td><td>14</td></tr>
+<tr><td><strong>合計</strong></td><td><strong>64</strong></td><td><strong>55</strong></td></tr>
 </tbody></table></div>
-<p><strong>実装済みは 41 件</strong>（A-01〜A-15 / O-01 / O-04 / O-05 / O-07 / O-08 / O-09 / E-01 / E-04 / E-05 / R-03 / Y-01 / Y-02 / Y-04 / Y-05 / B-01〜B-12）、<strong>残り 21 件</strong>。★★ 53 件のうち 41 件が済みです。</p>
+<p><strong>実装済みは 43 件</strong>（A-01〜A-15 / O-01 / O-04 / O-05 / O-07 / O-08 / O-09 / E-01 / E-04 / E-05 / R-03 / Y-01 / Y-02 / Y-04 / Y-05 / B-01〜B-14）、<strong>残り 21 件</strong>。★★ 55 件のうち 43 件が済みです。</p>
+<blockquote><strong>2026-12-16</strong>: 入門 60（メタデータハブ）の図 B-13・B-14 を追加しました。A-10 に人・Claude Code・GitHub・Actions・AWS のアイコンと、各段階で扱うもの（DDL・プログラム等）の段を付けました（<code>tools/visual/drawio2svg.py</code> が draw.io の label 形状の image を描けるようにした）。</blockquote>
 <blockquote><strong>2026-12-15（夕方）</strong>: インフラ構成 03 に §8「Aurora・Glue への導入と反映（素案）」を足し、A-13（入口と経路）と A-14（反映の順番）を加えました。データアーキテクチャ 04 §3.3 に A-15（どこで何を管理するか）を加えました。3 枚とも draw.io が原本です。</blockquote>
 <blockquote><strong>2026-12-15（午後）</strong>: インプリメント設計を親 + サブ 7 本に分け、O-04・O-05・O-08・E-05 をサブへ移しました。親に O-09 を足しました。A-10 は draw.io を原本にして描き直し（人・AI・ソリューションの観点を追加）、O-09 も draw.io で作りました。原本は <code>docs/erp/**/drawio/*.drawio</code>、SVG への変換は <code>tools/visual/drawio2svg.py</code> です。</blockquote>
 <blockquote><strong>2026-12-15</strong>: アーキテクチャ 04（データアーキテクチャ）の図 A-04〜A-06 と、05（データ管理の将来像）の図 A-07〜A-09 を追加しました（How の行に計上）。同日、06（AI 駆動開発の将来像）の図 A-10〜A-12 を追加し、A-04 を ER 風に描き直しました。</blockquote>
@@ -572,7 +575,7 @@ details .table-wrap{box-shadow:none;}
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">要件定義で必要な成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-15 18:08</p>
+  <p class="updated">生成: 2026-12-16 13:21</p>
 </div>
 
 <div id="figBar">
