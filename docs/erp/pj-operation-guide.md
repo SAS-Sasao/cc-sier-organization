@@ -77,7 +77,7 @@
   <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,304 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AR アーキテクチャ</text>
-  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜08 製品の構造</text>
+  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜06 製品の構造</text>
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AI インプリメント設計</text>
@@ -142,7 +142,7 @@ GrowthNow の全体像を 2 枚の図で示します。**§1.1 の A-20 が一�
 ### 1.1 GrowthNow 全体イメージ詳細（素案・図 A-20）— 一番大きな概要
 
 **GrowthNow の一番大きな概要です**（オーナー指示 2026-12-16 で §1 の先頭に置いた）。§1.2 の A-01 が「何をどこに置くか」の構成図なのに対し、A-20 は **GrowthNow のブループリント（オーナー提供の PDF）の配置のまま**、AX 化・本体（入口・業務アプリ・統合・データ・横断）・データモデル・AI 駆動開発・インフラ・請負と、右列の数字（現状・目標・収益源）を 1 枚にした**素案**です。
-原本と読み方（記号・ブループリントとの違い・未確認の点）は [アーキテクチャ 08](architecture/08-growthnow-overview.md) にあります。本ガイドには図だけを載せます（オーナー指示 2026-12-16）。
+原本と読み方（記号・ブループリントとの違い・未確認の点）は [アーキテクチャ 00](architecture/00-overview.md) §1.1 にあります。本ガイドには図だけを載せます（オーナー指示 2026-12-16）。
 
 **図 A-20** GrowthNow 全体イメージ詳細（素案）
 
@@ -159,7 +159,7 @@ GrowthNow の全体像を 2 枚の図で示します。**§1.1 の A-20 が一�
   <marker id="arA206" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
   <filter id="shA20" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter>
   </defs>
-  <text x="20" y="21.7" text-anchor="start" font-size="13" font-weight="700" fill="var(--accent2)">A-20 GrowthNow 全体イメージ詳細（素案）— ブループリント（2026-08-21）の配置に、AR-00〜07 と AI-00 で整理した中身を書き込んだもの</text>
+  <text x="20" y="21.7" text-anchor="start" font-size="13" font-weight="700" fill="var(--accent2)">A-20 GrowthNow 全体イメージ詳細（素案）— ブループリント（2026-08-21）の配置に、AR-00〜06 と AI-00 で整理した中身を書き込んだもの</text>
   <rect x="20" y="38" width="1432" height="92" rx="2.76" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6"/>
   <rect x="28" y="46" width="124" height="76" rx="7.6" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.6"/><g transform="translate(79,53) scale(0.916667,0.916667) translate(-0,-0)" fill="var(--muted)"><path d="M3 22V2.5h12V22z"/><path d="M16.5 8.5H21V22h-4.5z"/></g><text x="90" y="99.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">ユーザー企業</text><text x="90" y="113.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">テナント</text>
   <rect x="176" y="50" width="120" height="66" rx="6.6" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA20)"/><g transform="translate(225,57) scale(0.916667,0.916667) translate(-0,-0)" fill="var(--muted)"><path d="M3 22V2.5h12V22z"/><path d="M16.5 8.5H21V22h-4.5z"/></g><text x="236" y="94.4" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">A 社</text><text x="236" y="108.0" text-anchor="middle" font-size="9.2" fill="var(--muted)">社員・現場・管理部門</text>
@@ -350,12 +350,12 @@ GrowthNow の全体像を 2 枚の図で示します。**§1.1 の A-20 が一�
 
 <!-- /diagram:a-20 -->
 
-> **素案です。** ブループリントの読み取りには、オーナーに確かめていない解釈が含まれます（[アーキテクチャ 08](architecture/08-growthnow-overview.md) §5）。製品構成や方式の決定は、この図ではなく台帳（Q-NN）と各アーキテクチャ文書に従います。A-01 と同じく台帳で未決の Q-02（全データの持ち方）を確定の形で描いており、あわせて Q-03（テナントの分離水準）も、図では 1 つの形（Aurora 1 クラスタ・RLS）で描いています。業務アプリ欄の Java は、§1.2 の A-01 と同じく生産管理の仮置きです（言語の論点 Q-38 は未決）。
+> **素案です。** ブループリントの読み取りには、オーナーに確かめていない解釈が含まれます（[アーキテクチャ 00](architecture/00-overview.md) §5.2）。製品構成や方式の決定は、この図ではなく台帳（Q-NN）と各アーキテクチャ文書に従います。A-01 と同じく台帳で未決の Q-02（全データの持ち方）を確定の形で描いており、あわせて Q-03（テナントの分離水準）も、図では 1 つの形（Aurora 1 クラスタ・RLS）で描いています。業務アプリ欄の Java は、§1.2 の A-01 と同じく生産管理の仮置きです（言語の論点 Q-38 は未決）。
 
 ### 1.2 アーキテクチャ全体図（図 A-01）— 何をどこに置くか
 
 **A-20 の「GrowthNow 本体」の段だけを拡大し、アプリケーションの範囲で「何をどこに置き、どこが何の正本になるか」**を 1 枚にしたものです。図の上に A-20 の段を並べ、本体の段から本図へ絞っています。本体の外の段（ユーザー企業・AX 化（アドオンを含む）・データモデル・AI 駆動開発・開発 / インフラ・請負）は、図の下に「本図の外」としてまとめました（オーナー指示 2026-12-16）。
-連携は **2 つの HUB** で描きます。**サービス HUB**（SoE・リアルタイムの中継点）と、**データ HUB**（SoR・時間・日次で同期した唯一の正式データ）です（[アーキテクチャ 07](architecture/07-common-transactions.md) §5.0）。**サービス HUB の方式（案 A / B / 折衷）は N21 で未決**です。枠は破線にし、中には両案に共通する機能（同期 API・共通トランザクション・イベント・仕訳ゲートウェイ）を並べただけで、**サービスの切り方・入口の位置・MDM と同じサービスか別かは描いていません**。マスタの登録の場所（N26）・データ HUB の置き場所（N27）・食い違いの正（N28・N29）も未決です（いずれも [アーキテクチャ 07](architecture/07-common-transactions.md) §8.2 の未起票の候補）。
+連携は **2 つの HUB** で描きます。**サービス HUB**（SoE・リアルタイムの中継点）と、**データ HUB**（SoR・時間・日次で同期した唯一の正式データ）です（[アーキテクチャ 05](architecture/05-data-future.md) §1.0）。**サービス HUB の方式（案 A / B / 折衷）は N21 で未決**です。枠は破線にし、中には両案に共通する機能（同期 API・共通トランザクション・イベント・仕訳ゲートウェイ）を並べただけで、**サービスの切り方・入口の位置・MDM と同じサービスか別かは描いていません**。マスタの登録の場所（N26）・データ HUB の置き場所（N27）・食い違いの正（N28・N29）も未決です（いずれも [アーキテクチャ 05](architecture/05-data-future.md) §10.4 の未起票の候補）。
 A-20 とあわせて運営の話より先に置くのは、**以降の体制・ゲート・未決管理がすべて「これを作る」前提**だからです。
 
 技術前提（Python / PostgreSQL）はオーナー確認済みで、生産管理は Java と仮置き（Q-38）です。**DWH とインフラとテナント分離は未決**です。
@@ -418,7 +418,7 @@ A-20 とあわせて運営の話より先に置くのは、**以降の体制・�
   <rect x="292" y="256" width="578" height="34" rx="14" fill="var(--accent)" opacity="1"/>
   <rect x="292" y="276" width="578" height="14" fill="var(--accent)" opacity="1"/>
   <text x="306" y="279" font-size="13.5" font-weight="700" fill="#fff">連携 — 2 つの HUB</text>
-  <text x="856" y="278" text-anchor="end" font-size="10" fill="#fff" opacity=".9">07 §5.0</text>
+  <text x="856" y="278" text-anchor="end" font-size="10" fill="#fff" opacity=".9">05 §1.0</text>
   <rect x="886" y="256" width="258" height="420" rx="14" fill="color-mix(in srgb,var(--ok) 6%,var(--bg3))" stroke="var(--ok)" stroke-width="1.6" stroke-dasharray="8 6" opacity=".55"/>
   <rect x="886" y="256" width="258" height="34" rx="14" fill="var(--ok)" opacity=".7"/>
   <rect x="886" y="276" width="258" height="14" fill="var(--ok)" opacity=".7"/>
@@ -455,10 +455,10 @@ A-20 とあわせて運営の話より先に置くのは、**以降の体制・�
   <path d="M329,326 H475 L488,352.0 L475,378 H329 L316,352.0 Z" fill="var(--bg2)" stroke="var(--info)" stroke-width="1.8"/>
   <text x="402.0" y="342" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">同期 API</text>
   <text x="402.0" y="356" text-anchor="middle" font-size="9" fill="var(--muted)">REST＋JSON・OpenAPI</text>
-  <text x="402.0" y="370" text-anchor="middle" font-size="9" fill="var(--muted)">Cognito JWT（07 §5.6）</text>
+  <text x="402.0" y="370" text-anchor="middle" font-size="9" fill="var(--muted)">Cognito JWT（05 §1.6）</text>
   <rect x="500" y="326" width="192" height="52" rx="10" fill="var(--bg2)" stroke="var(--info)" stroke-width="1.8"/>
   <text x="596.0" y="342" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">共通トランザクション</text>
-  <text x="596.0" y="356" text-anchor="middle" font-size="9" fill="var(--muted)">7W2H で汎化（07 §6）</text>
+  <text x="596.0" y="356" text-anchor="middle" font-size="9" fill="var(--muted)">7W2H で汎化（04 §5.6）</text>
   <text x="596.0" y="370" text-anchor="middle" font-size="9" fill="var(--muted)">採番・冪等・引当・与信残</text>
   <rect x="712" y="318" width="134" height="52" rx="8" fill="var(--bg3)" stroke="var(--info)" stroke-width="1.1" opacity=".55"/><rect x="708" y="322" width="134" height="52" rx="8" fill="var(--bg3)" stroke="var(--info)" stroke-width="1.1" opacity=".55"/><rect x="704" y="326" width="134" height="52" rx="8" fill="var(--bg2)" stroke="var(--info)" stroke-width="1.8"/>
   <text x="775.0" y="342" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">イベント</text>
@@ -534,7 +534,7 @@ A-20 とあわせて運営の話より先に置くのは、**以降の体制・�
   <text x="960" y="722" text-anchor="middle" font-size="9" fill="var(--muted)">ジョブ（締め・夜間）・監視・リリース</text>
   <text x="36" y="756" font-size="10.5" font-weight="700" fill="var(--text)">この構成の要点</text>
   <text x="36" y="774" font-size="9.5" fill="var(--muted)">・各アプリは自分の取引を持つ（アプリとデータ HUB のどちらを正本とするかは N29）。アプリどうしは直接つながず、リアルタイムが要る共通の取引はサービス HUB の同期 API を通す</text>
-  <text x="36" y="790" font-size="9.5" fill="var(--muted)">・データ HUB は、マスタ（ゴールデン）と確定した取引を時間・日次で集めた唯一の正式データ。データは HUB の片方だけ / 両方で持つものに分かれる（07 §5.0）</text>
+  <text x="36" y="790" font-size="9.5" fill="var(--muted)">・データ HUB は、マスタ（ゴールデン）と確定した取引を時間・日次で集めた唯一の正式データ。データは HUB の片方だけ / 両方で持つものに分かれる（05 §1.0）</text>
   <text x="36" y="806" font-size="9.5" fill="var(--muted)">・仕訳は「イベント → 仕訳ゲートウェイ → 会計」の 1 経路だけ。マスタの参照は基準日を必須にする（履歴が崩れるため）</text>
   <text x="20" y="862" font-size="10.5" font-weight="700" fill="var(--text)">本図の外</text>
   <text x="20" y="876" font-size="9" fill="var(--muted)">（A-20 のほかの段）</text>
@@ -937,8 +937,8 @@ AI 駆動開発では、Skill・Subagent・ルール・Memory 自体が**成果�
 4. §7.1・§7.3 の実測値は**本リポジトリのもの**で、GrowthNow 開発には別途計測が要る
 5. 工数・コストの実績値を**持っていない**。§9 は方針のみ
 6. 本ガイドは**運用して検証していない**。v0.1 素案
-7. §1.2 の全体図 A-01 は、**台帳で未決の 2 点（Q-02 / Q-29）を確定として描いている**。詳細と他の未確認事項は[アーキテクチャ 全体像](architecture/00-overview.md) §5
-8. §1.1 の A-20 は素案で、ブループリントの読み取りにオーナー未確認の解釈を含む。Aurora 1 クラスタ・RLS（行レベルセキュリティ。[アーキテクチャ 03](architecture/03-infrastructure.md) §10）の箱は Q-02・Q-03 が未決のまま描いている（詳細は [アーキテクチャ 08](architecture/08-growthnow-overview.md) §5）
+7. §1.2 の全体図 A-01 は、**台帳で未決の 2 点（Q-02 / Q-29）を確定として描いている**。詳細と他の未確認事項は[アーキテクチャ 全体像](architecture/00-overview.md) §5.1
+8. §1.1 の A-20 は素案で、ブループリントの読み取りにオーナー未確認の解釈を含む。Aurora 1 クラスタ・RLS（行レベルセキュリティ。[アーキテクチャ 03](architecture/03-infrastructure.md) §10）の箱は Q-02・Q-03 が未決のまま描いている（詳細は [アーキテクチャ 00](architecture/00-overview.md) §5.2）
 
 ---
 

@@ -449,7 +449,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p><strong>製品のプログラム（API・画面・テスト）は点線にしました。</strong> 本書の流れ（§4）が作るのはデータモデルと構成の案までで、プログラムを生成する流れはまだ設計していません。③ の DDL 案を ⑥ の <code>db/migrations/</code> にどう移すか（承認後に同じ PR で移すか、別の PR にするか）も決めていません（§11 の 17）。</p>
 <p><strong>表と図は、すべての部品が揃ったとき（G2 以降）の姿です。</strong> いまはどれも作っていません（§11）。それぞれの設定は、AI 側が <a href="../implementation/01-claude-code.html">インプリメント設計 01</a>・<a href="../implementation/02-knowledge-generation.html">インプリメント設計 02</a>、GitHub が <a href="../implementation/03-github.html">03</a>、AWS が <a href="../implementation/04-cloud.html">04</a> です。</p>
 <p>図の原本は draw.io です（<a href="drawio/a-10-blueprint.drawio">a-10-blueprint.drawio</a>）。draw.io で開いて直し、<code>tools/visual/gen-erp-diagrams.py</code> で SVG にして本文に差し込みます。</p>
-<p><strong>ソリューションの下段（点線）の AWS は G3 です</strong>（§6。05 の段階 2〜3 に当たる）。Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を想定しています（05 §0 の 3）。MCP でつなぐ AWS Context は東京に提供されていません。Glue Data Catalog の業務文脈の機能が東京で使えるかは未確認で、Aurora のテーブルの中身の取り込みはプレビューです（<a href="05-data-future.html">05</a> §6.1）。</p>
+<p><strong>ソリューションの下段（点線）の AWS は G3 です</strong>（§6。05 の段階 2〜3 に当たる）。Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を想定しています（05 §0 の 3）。MCP でつなぐ AWS Context は東京に提供されていません。Glue Data Catalog の業務文脈の機能が東京で使えるかは未確認で、Aurora のテーブルの中身の取り込みはプレビューです（<a href="05-data-future.html">05</a> §9.1）。</p>
 <hr>
 <h2 id="h3">3. Claude Code に渡す知識</h2>
 <h3>3.1 知識の一覧</h3>
@@ -541,7 +541,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>ビジネスルール</strong></td><td>アプリに残す処理と、表の形（04 §6.3 で汎用の表にしないと推奨）</td></tr>
 <tr><td><strong>決定・未決</strong></td><td>仮置きにする箇所。未決に依存する列や表に印を付ける</td></tr>
 <tr><td><strong>業務用語</strong></td><td>テーブル名・列名。用語集に無い名前は使わない（V7）</td></tr>
-<tr><td><strong>分類</strong>（層・主題・区分）</td><td>履歴の型、置くスキーマ（履歴は 04 §5.3、スキーマは 04 §5.1）</td></tr>
+<tr><td><strong>分類</strong>（層・主題・区分）</td><td>履歴の型、置くスキーマ（履歴は 05 §2.3、スキーマは 05 §2.1）</td></tr>
 </tbody></table></div>
 <p><strong>「利用」が一番効きます。</strong> 04 の判定は「2 つ以上のアプリが、業務の処理中に<strong>同じ値を</strong>使うか」が中心で、そのうえで「書くか」「同じものだと識別する必要があるか」も問うていました（04 §3.2）。この項目が知識に無いと、生成は名前の印象で区分を決めることになります。</p>
 <h3>3.3 渡さないもの</h3>
@@ -657,7 +657,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <thead><tr><th>案</th><th>中身</th><th>判断（案）</th></tr></thead><tbody>
 <tr><td><strong>A ファイル + Skill で選ぶ</strong></td><td>Skill が案件から辿って、読むファイルを決める</td><td><strong>推す</strong>。読んだものを PR に記録でき、レビューと再現ができる</td></tr>
 <tr><td>B ベクトル検索（RAG）</td><td>知識を細切れにして、似た文を検索する</td><td>採らない。台帳の行や判定ルールは、似た文でなく<strong>決まった項目</strong>で引くほうが確実。何を読んだかも追いにくい</td></tr>
-<tr><td>C Glue Data Catalog の検索</td><td>カタログの業務文脈を検索する</td><td>G3。東京で使えるかは未確認（05 §9）</td></tr>
+<tr><td>C Glue Data Catalog の検索</td><td>カタログの業務文脈を検索する</td><td>G3。東京で使えるかは未確認（05 §12.1）</td></tr>
 </tbody></table></div>
 <h3>7.2 1 度に作るか、分けるか</h3>
 <div class="table-wrap"><table>
@@ -677,7 +677,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>A 製品リポジトリの <code>knowledge/</code></td><td>コードと知識が同じ PR で変わる</td><td>業務の担当が触るには、製品のコードが多すぎる</td></tr>
 <tr><td>B 知識専用のリポジトリ</td><td>業務の担当・スチュワードが触りやすい。他案件でも使い回せる</td><td>製品のコードとの整合を、リポジトリをまたいで確かめる必要がある</td></tr>
 </tbody></table></div>
-<p><strong>こちらからは推しません。</strong> 業務の担当がどれだけ GitHub を触るか（05 §5.1 の弱点）で変わるため、オーナーに決めていただきます。</p>
+<p><strong>こちらからは推しません。</strong> 業務の担当がどれだけ GitHub を触るか（05 §8.1 の弱点）で変わるため、オーナーに決めていただきます。</p>
 <hr>
 <h2 id="h8">8. 注意点</h2>
 <div class="table-wrap"><table>
@@ -741,7 +741,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li>検査 V4〜V6 は DDL を読む必要があり、どう作るか（DDL の解析か、台帳からの生成か）は決めていません</li>
 <li>サンプルデータの作り方（§3.3）は決めていません</li>
 <li>AI の実行費用は試算していません</li>
-<li>業務の担当が YAML を直接直せるかは確かめていません（05 §5.1 と同じ弱点）</li>
+<li>業務の担当が YAML を直接直せるかは確かめていません（05 §8.1 と同じ弱点）</li>
 <li>図 A-10〜A-12 と、04 の A-04 の描き直しはこちらの整理で、決まったものではありません</li>
 <li><strong><code>in_process</code>・<code>same_value</code>・<code>identity_needed</code> の 3 項目で、04 §3.2 の判定（同じ値を使うか・書くか・識別が要るか）をすべて表せるかは確かめていません</strong></li>
 <li>本書の段階（G1〜G3）と 05 の段階（1〜3）の対応は §6 の表に書きましたが、05 の側には書いていません</li>
@@ -761,7 +761,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="../system-implementation-design.html">システムインプリメント設計</a> — AI 駆動開発の標準化（L-05・L-07・X-03・X-11）</li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 17:03</p>
+  <p class="updated">生成: 2026-12-16 17:16</p>
 </div>
 
 <div id="figBar">

@@ -324,7 +324,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,304 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AR アーキテクチャ</text>
-  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜08 製品の構造</text>
+  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜06 製品の構造</text>
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AI インプリメント設計</text>
@@ -388,7 +388,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <div class="table-wrap"><table>
 <thead><tr><th>接頭辞</th><th>意味</th><th>範囲</th><th>置き場所</th></tr></thead><tbody>
 <tr><td><strong>PM</strong></td><td>PJ 運営（Project Management）。計画・台帳・一覧</td><td>PM-01 運営ガイド / PM-02 事前整理の計画 / PM-03 成果物一覧 / PM-04 未決事項台帳 / PM-05 図の棚卸し</td><td><code>docs/erp/</code> 直下</td></tr>
-<tr><td><strong>AR</strong></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-08</td><td><code>architecture/</code></td></tr>
+<tr><td><strong>AR</strong></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-06（07・08 は 2026-12-16 に 00・04・05 へ統合し欠番）</td><td><code>architecture/</code></td></tr>
 <tr><td><strong>AI</strong></td><td>AI 駆動開発。開発の仕組み（インプリメント設計）</td><td>AI-00 親 / AI-01〜AI-07 サブ</td><td><code>system-implementation-design.md</code> と <code>implementation/</code></td></tr>
 <tr><td><strong>LB</strong></td><td>学習（ERP 入門。Learning Basics）。番号はファイル名の番号と同じ</td><td>LB-00〜LB-60</td><td><code>basics/</code></td></tr>
 </tbody></table></div>
@@ -438,15 +438,15 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>A-8</td><td>ブランディング素案</td><td>約束する価値・名前・トーン</td><td>合 投</td><td>素案</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-info">○</span></td></tr>
 <tr><td>A-9</td><td>マーケティング素案</td><td>誰にどう届けるか</td><td>合 投</td><td>素案</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-info">○</span></td></tr>
 <tr><td>B-1</td><td><strong>スコープ定義（対象 / 対象外）</strong></td><td>境界の明示。これが無いと際限なく広がる</td><td>合 開</td><td>対象・対象外の線だけ</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画</a>の対象 4 領域（ID なし・組織の決定記録）・AR-00</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>C-4</td><td><strong>概念データモデル</strong></td><td>「全データを保有」の実体</td><td>開</td><td>叩き台</td><td>AR-04・AR-07</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>C-4</td><td><strong>概念データモデル</strong></td><td>「全データを保有」の実体</td><td>開</td><td>叩き台</td><td>AR-04・AR-05</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>C-5</td><td><strong>外部 IF 一覧</strong></td><td>内部 8 / 外部 11 / 商流 3</td><td>合 開</td><td>済</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画</a>§2（ID なし・組織の決定記録）</td><td><span class="badge b-ok">✅</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>D-2</td><td><strong>マルチテナント要件</strong></td><td>分離水準。後から変えられない</td><td>開</td><td>方式の候補だけ</td><td>LB-05・AR-03・AR-04・AI-05</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>E-1</td><td>アーキテクチャ方針</td><td>概要設計への橋渡し</td><td>開</td><td>ブループリント</td><td>AR-00・AR-02・AR-07・AR-08</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>E-1</td><td>アーキテクチャ方針</td><td>概要設計への橋渡し</td><td>開</td><td>ブループリント</td><td>AR-00・AR-02・AR-05</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>E-2</td><td>技術スタック前提</td><td>AWS or Vercel / Next.js / Claude Code × GitHub（Q-20）</td><td>開</td><td>前提の素案</td><td>AR-02・AR-03</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>E-3</td><td><strong>AI 駆動開発の方式</strong>（インプリメント設計）</td><td>開発の仕組みの全体。どこで何を AI に任せるか</td><td>開</td><td>素案</td><td>AI-00・AI-02・AI-05・AR-06</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>E-4</td><td>ドキュメント運用ルール</td><td>HTML と MS365 の使い分け</td><td>合 開</td><td>素案</td><td>PM-01 §5・PM-03 §5・AI-06</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>E-5</td><td><strong>AI 駆動開発標準</strong></td><td>使うツールと機能の標準化。Skill / Subagent / Memory / Plugin の作り方と置き場所</td><td>開</td><td>素案（章 3・4・6・7）</td><td>AI-00・AI-01</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>E-8</td><td><strong>アーキテクチャ全体図（ブループリント）</strong></td><td>正本の所在・連携方式・ゾーン構成</td><td>合 開</td><td>ブループリント</td><td>AR-00・AR-08</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>E-8</td><td><strong>アーキテクチャ全体図（ブループリント）</strong></td><td>正本の所在・連携方式・ゾーン構成</td><td>合 開</td><td>ブループリント</td><td>AR-00</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>F-1</td><td><strong>未決事項台帳</strong></td><td>何が決まっていないか</td><td>合 開 投</td><td>期限の引き直し（N24）</td><td>PM-04</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>F-2</td><td>前提・制約一覧</td><td>要件が成立する条件</td><td>合 開</td><td>素案</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-info">○</span></td></tr>
 </tbody></table></div>
@@ -539,7 +539,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>段階</th><th>材料・受け持つ文書</th><th>状態</th><th>旧必須度</th></tr></thead><tbody>
 <tr><td>G-1</td><td>論理データモデル（案）</td><td>C-4 を受けた共通マスタ・テナント方式</td><td>開</td><td>概要設計</td><td>AR-04</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>G-2</td><td>外部 IF 設計（案）</td><td>C-5 を受けた項目・電文・エラー処理</td><td>開</td><td>概要設計</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>G-3</td><td>アーキテクチャ方針・確定版（案）</td><td>E-1・E-8 の確定。サービス HUB の方式（N21）を含む</td><td>開</td><td>概要設計</td><td>AR-00・AR-02・AR-03・AR-07</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>G-3</td><td>アーキテクチャ方針・確定版（案）</td><td>E-1・E-8 の確定。サービス HUB の方式（N21）を含む</td><td>開</td><td>概要設計</td><td>AR-00・AR-02・AR-03・AR-05</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>G-4</td><td>テナント分離方式（案）</td><td>D-2 を受けた分離の実装方式</td><td>開</td><td>概要設計</td><td>LB-05・AR-04・AI-05</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>G-5</td><td>移行方式（案）</td><td>D-5 を受けた移行の手順と順番</td><td>開</td><td>概要設計</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
@@ -740,7 +740,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="system-implementation-design.html">システムインプリメント設計</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 16:10</p>
+  <p class="updated">生成: 2026-12-16 17:16</p>
 </div>
 
 <div id="figBar">

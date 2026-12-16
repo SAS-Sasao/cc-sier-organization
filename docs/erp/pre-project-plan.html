@@ -272,7 +272,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>成果物</td><td>F-3</td></tr>
 <tr><td>対象</td><td>GrowthNow の PJ 開始（2 月）までに、オーナーと Claude Code が進める整理</td></tr>
 <tr><td>前提</td><td><strong>D-10</strong>（2026-12-16）: 1/31 は「要件定義を始められる状態にする」期限。PJ の具体的なスケジュールは 2 月に決まる</td></tr>
-<tr><td>関連</td><td><a href="requirements-deliverables.html">成果物一覧</a> / <a href="open-questions.html">未決事項台帳</a> / <a href="architecture/00-overview.html">アーキテクチャ 全体像</a> / <a href="architecture/07-common-transactions.html">アーキ 07 共通トランザクション</a> / <a href="system-implementation-design.html">インプリメント設計（親）</a></td></tr>
+<tr><td>関連</td><td><a href="requirements-deliverables.html">成果物一覧</a> / <a href="open-questions.html">未決事項台帳</a> / <a href="architecture/00-overview.html">アーキテクチャ 全体像</a> / <a href="architecture/05-data-future.html">アーキ 05 データの置き場所と管理</a> / <a href="system-implementation-design.html">インプリメント設計（親）</a></td></tr>
 </tbody></table></div>
 <hr>
 <h3>文書の立ち位置</h3>
@@ -325,7 +325,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,304 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AR アーキテクチャ</text>
-  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜08 製品の構造</text>
+  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜06 製品の構造</text>
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AI インプリメント設計</text>
@@ -414,14 +414,14 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h3>2.2 柱 2 — アーキテクチャのブループリント</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>作るもの</th><th>成果物一覧</th><th>依存する未決</th><th>中身</th></tr></thead><tbody>
-<tr><td>2-1</td><td><strong>共通トランザクションの整理とサービス HUB の方式</strong></td><td>E-8・C-4</td><td><strong>Q-40・Q-33</strong></td><td>取引を洗い出し（7W2H は取引テーブルの項目の整理に使う）、サービス HUB とデータ HUB の分け方を決め、共通化するもの・個別のものを分ける。リアルタイムが要るものを API で扱う構成を 2 案で比べて選ぶ（<a href="architecture/07-common-transactions.html">アーキ 07</a>、<strong>本日着手</strong>）</td></tr>
-<tr><td>2-2</td><td>全体図の更新</td><td>E-8</td><td>2-1</td><td>2-1 の決定を全体図 A-01・製品構成 A-03・全体イメージ詳細 A-20 に反映する。ブループリントの配置での全体像は <a href="architecture/08-growthnow-overview.html">アーキ 08</a> の A-20 に素案を先に置いた（12/16）</td></tr>
+<tr><td>2-1</td><td><strong>共通トランザクションの整理とサービス HUB の方式</strong></td><td>E-8・C-4</td><td><strong>Q-40・Q-33</strong></td><td>取引を洗い出し（7W2H は取引テーブルの項目の整理に使う）、サービス HUB とデータ HUB の分け方を決め、共通化するもの・個別のものを分ける。リアルタイムが要るものを API で扱う構成を 2 案で比べて選ぶ（<a href="architecture/05-data-future.html">アーキ 05</a>、<strong>本日着手</strong>）</td></tr>
+<tr><td>2-2</td><td>全体図の更新</td><td>E-8</td><td>2-1</td><td>2-1 の決定を全体図 A-01・製品構成 A-03・全体イメージ詳細 A-20 に反映する。ブループリントの配置での全体像は <a href="architecture/00-overview.html">アーキ 00</a> §1.1 の A-20 に素案を先に置いた（12/16）</td></tr>
 <tr><td>2-3</td><td><strong>MDM・メタデータの追加・修正・削除の入口</strong></td><td>C-4・C-6</td><td>N16</td><td>画面・一括更新・名寄せバッチ・API・初期移行。削除と無効化の扱い</td></tr>
 <tr><td>2-4</td><td>アーキの論点の起票</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td><td>04〜06・03 §8 の候補 N1〜N19 を台帳に起票するか。04 §5.4 で見つけた 02・03 との食い違い 6 点の反映</td></tr>
 <tr><td>2-5</td><td>技術スタックの前提</td><td>E-2</td><td>Q-20・Q-38</td><td>クラウド（AWS か Vercel か）と言語。1-6 の費用試算の前提にもなる</td></tr>
 </tbody></table></div>
 <p><strong>図 A-20</strong> GrowthNow 全体イメージ詳細（素案）— 柱 2 の出発点</p>
-<p>柱 2 で描き直す全体図（2-2）の前に、ブループリントの配置のままこれまでの整理（ERP・HCM・AI 駆動開発・データモデル）を 1 枚に置いた素案です。読み方と未確認の点は <a href="architecture/08-growthnow-overview.html">アーキテクチャ 08</a> にあります。2-1（サービス HUB とデータ HUB の分け方）と 2-5（技術スタック）が決まったら、この図も直します。</p>
+<p>柱 2 で描き直す全体図（2-2）の前に、ブループリントの配置のままこれまでの整理（ERP・HCM・AI 駆動開発・データモデル）を 1 枚に置いた素案です。読み方と未確認の点は <a href="architecture/00-overview.html">アーキテクチャ 00</a> §1.1 にあります。2-1（サービス HUB とデータ HUB の分け方）と 2-5（技術スタック）が決まったら、この図も直します。</p>
 <!-- diagram:a-20 -->
 <div class="fig">
 <svg viewBox="0 0 1740 1548" role="img" aria-label="GrowthNow 全体イメージ詳細（素案）。ブループリントの並びで、上からユーザー企業（A〜E 社と AI、市場は法人 233 万社・企業 163 万社・労働者 7,000 万人）、標語の帯「すべてのユーザー企業における様々な成長を GrowthNow と AX 化にてフルサポート」、AX 化の段（AX コンサルティング、黄色の AI エージェント・AI フリー開発は Claude Code で実施し知識は AWS 側に持つ（06 では原本は GitHub、製品内の AI エージェントとの関係は未確認）、BI ツール不要・コンサル不要、キントーン化（顧客がアプリを改修できる仕組み）、ユーザー固有アドオン環境、公開 API、D365 と SAS の比較）、GrowthNow 本体（全業務アプリと全データを保有。入口は画面・企業 SSO・テナント方式・ツールと API ゲートウェイ。業務アプリは ERP の販売管理 Python・生産管理 Java（OpenJDK のアイコン）と仮置き・店舗・購買、会計、HCM・GW の人事労務・評価・給与・タレントマネジメント、勤怠・経費・明細。統合・ハブは共通トランザクション・ハブサービス・イベント・仕訳ゲートウェイ。データは Aurora PostgreSQL のスキーマ 7 つ、S3 データレイク、Redshift、組み込み BI、Glue Data Catalog、S3 Object Lock。横断 3 帯）、データモデル（縦 5 段 × 横 4 列。ゴールデンマスタと共通トランザクションに印）、AI 駆動開発（人 → Claude Code → GitHub → GitHub Actions → AWS（G3 で定義の同期先）と、行き来する札 8 種、還流）、開発 / インフラ環境（AWS 一本化を推奨、GitHub、Claude Code、Vercel は PoC 段階で使う、PostgreSQL、Python、Java（OpenJDK のアイコン）を別の箱に）、請負・受託（ERP カスタマイズ、AX マイグレーション、他新規開発、AI 受託開発。将来の移行として GrowthNow 本体と AX コンサルティングへ緑の点線）。右の列は現状クラウドサービス 6 億（@400 円/月。年額かは未確認）・830 社・18 万 Lic（勤怠・経費・明細から矢印）、目標 120 億 / 5 年以内、収益源 4 つ。" style="width:100%;height:auto;min-width:min(100%,1426px);max-width:1740px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
@@ -435,7 +435,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <marker id="arA206" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
   <filter id="shA20" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter>
   </defs>
-  <text x="20" y="21.7" text-anchor="start" font-size="13" font-weight="700" fill="var(--accent2)">A-20 GrowthNow 全体イメージ詳細（素案）— ブループリント（2026-08-21）の配置に、AR-00〜07 と AI-00 で整理した中身を書き込んだもの</text>
+  <text x="20" y="21.7" text-anchor="start" font-size="13" font-weight="700" fill="var(--accent2)">A-20 GrowthNow 全体イメージ詳細（素案）— ブループリント（2026-08-21）の配置に、AR-00〜06 と AI-00 で整理した中身を書き込んだもの</text>
   <rect x="20" y="38" width="1432" height="92" rx="2.76" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6"/>
   <rect x="28" y="46" width="124" height="76" rx="7.6" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.6"/><g transform="translate(79,53) scale(0.916667,0.916667) translate(-0,-0)" fill="var(--muted)"><path d="M3 22V2.5h12V22z"/><path d="M16.5 8.5H21V22h-4.5z"/></g><text x="90" y="99.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">ユーザー企業</text><text x="90" y="113.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">テナント</text>
   <rect x="176" y="50" width="120" height="66" rx="6.6" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA20)"/><g transform="translate(225,57) scale(0.916667,0.916667) translate(-0,-0)" fill="var(--muted)"><path d="M3 22V2.5h12V22z"/><path d="M16.5 8.5H21V22h-4.5z"/></g><text x="236" y="94.4" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">A 社</text><text x="236" y="108.0" text-anchor="middle" font-size="9.2" fill="var(--muted)">社員・現場・管理部門</text>
@@ -717,7 +717,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>P2</strong></td><td>12/21〜12/25</td><td>5 日</td><td>1-1 背景・1-3 競合・1-2 ターゲットの素案</td><td>2-2 全体図の更新、<strong>2-3 MDM の入口</strong></td><td>3-1 位置づけの案</td><td>ターゲット（Q-13）、MDM の削除の扱い、与信・操作の記録を共通にするか（N22）</td></tr>
 <tr><td><span class="badge b-mute">—</span></td><td>12/28</td><td>1 日</td><td>予備</td><td>予備</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><span class="badge b-mute">—</span></td><td>12/29〜1/4</td><td>休み（仮定）</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td><strong>P3</strong></td><td>1/5〜1/8</td><td>4 日</td><td><strong>1-4 価格・1-6 開発・運用費の試算</strong>（サービス HUB の 2 案の費用を含む）</td><td>2-5 スタックの前提、2-4 論点の起票</td><td>3-2 穴の明示</td><td>課金単位（Q-41）、クラウド（Q-20）、<strong>サービス HUB の方式（N21。費用の試算の後）</strong>、ハブが止まったときの受注（N25。04 の N6 と一緒に）、データ HUB とサービス HUB の分け方（N26〜N29。<a href="architecture/07-common-transactions.html">アーキ 07</a> §5.0）</td></tr>
+<tr><td><strong>P3</strong></td><td>1/5〜1/8</td><td>4 日</td><td><strong>1-4 価格・1-6 開発・運用費の試算</strong>（サービス HUB の 2 案の費用を含む）</td><td>2-5 スタックの前提、2-4 論点の起票</td><td>3-2 穴の明示</td><td>課金単位（Q-41）、クラウド（Q-20）、<strong>サービス HUB の方式（N21。費用の試算の後）</strong>、ハブが止まったときの受注（N25。04 の N6 と一緒に）、データ HUB とサービス HUB の分け方（N26〜N29。<a href="architecture/05-data-future.html">アーキ 05</a> §1.0）</td></tr>
 <tr><td><strong>P4</strong></td><td>1/12〜1/15</td><td>4 日</td><td>1-5 目標シナリオ、<strong>1-7 ブランディング</strong></td><td>2-4 食い違いの反映</td><td>3-3 試行（任意）</td><td>価格（Q-14）</td></tr>
 <tr><td><strong>P5</strong></td><td>1/18〜1/22</td><td>5 日</td><td><strong>1-8 マーケティング</strong>、1-9 ロードマップ</td><td>全体の整合確認</td><td>素案の確定</td><td>MVP の範囲</td></tr>
 <tr><td><strong>P6</strong></td><td>1/25〜1/29</td><td>5 日</td><td>企画素案の通し読み</td><td>ブループリントの通し読み</td><td>インプリ素案の通し読み</td><td><strong>2 月の入口の確認</strong>（§5）</td></tr>
@@ -774,9 +774,9 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li>2 月の PJ の体制・期間は<strong>未定</strong>です（D-10）。§4 の「2 月以降に書く」は、2 月の計画で組み直す前提です</li>
 <li>期限を過ぎた未決 7 件（Q-15・Q-16・Q-24・Q-25・Q-27・Q-31・Q-39）と、期限前でも柱を止める Q-13・Q-40 が、P1〜P2 に答えを得られる見込みは確かめていません</li>
 <li>費用試算（1-6）に必要な AWS の料金は、まだ取得していません</li>
-<li>§2.2 の A-20 は素案（<a href="architecture/08-growthnow-overview.html">アーキテクチャ 08</a>）。描き直す条件として 2-1・2-5 を挙げたが、Q-39（会計・経費の位置づけ）など AR-08 §5 の未確認点も図に影響する</li>
+<li>§2.2 の A-20 は素案（<a href="architecture/00-overview.html">アーキテクチャ 00</a> §1.1）。描き直す条件として 2-1・2-5 を挙げたが、Q-39（会計・経費の位置づけ）など AR-00 §5.2 の未確認点も図に影響する</li>
 </ol>
-  <p class="updated">生成: 2026-12-16 16:40</p>
+  <p class="updated">生成: 2026-12-16 17:16</p>
 </div>
 
 <div id="figBar">

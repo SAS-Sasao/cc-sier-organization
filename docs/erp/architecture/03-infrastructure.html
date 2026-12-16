@@ -280,7 +280,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p><strong>未決のまま構成を描いています。</strong> 決まるのを待つと何も描けないので、推奨案を仮置きしました。 <strong>下の 7 つが変わると、図は描き直しになります。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>仮置き</th><th>置いた内容</th><th>台帳</th><th>変わるとどうなるか</th></tr></thead><tbody>
-<tr><td>クラウド</td><td>AWS 一本（Vercel を使わない）。※ オーナーのイメージ（2026-12-16）は「Vercel は PoC 段階で使う」で、本書の推奨と一部ずれる（<a href="08-growthnow-overview.html">08</a> §3）</td><td>Q-20</td><td>入口と画面の配信が変わる</td></tr>
+<tr><td>クラウド</td><td>AWS 一本（Vercel を使わない）。※ オーナーのイメージ（2026-12-16）は「Vercel は PoC 段階で使う」で、本書の推奨と一部ずれる（<a href="00-overview.html">00</a> §1.4）</td><td>Q-20</td><td>入口と画面の配信が変わる</td></tr>
 <tr><td>テナント分離</td><td>1 つの DB を共有し、行レベルセキュリティで分ける</td><td>Q-03 / Q-36</td><td>DB の数・バックアップ単位が変わる</td></tr>
 <tr><td>イベント配信</td><td>Outbox + EventBridge + SQS</td><td>Q-33 / Q-34</td><td>統合層の作りが変わる</td></tr>
 <tr><td>分析基盤</td><td>S3（Iceberg）+ Redshift Serverless</td><td>Q-32</td><td>右下の破線枠が丸ごと変わる</td></tr>
@@ -869,7 +869,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <thead><tr><th>入口</th><th>入れるもの</th><th>原本</th><th>通り道</th><th>入れる先</th><th>段階（§7）</th></tr></thead><tbody>
 <tr><td>① 構造</td><td>表・列・制約・索引、RLS のポリシー、ロールと権限</td><td>GitHub <code>db/migrations/</code>（版番号つきの SQL）</td><td>PR → Actions <code>deploy-db</code> → OIDC → ECS の 1 回実行タスク</td><td>Aurora の全スキーマ（段階 1 は RDS PostgreSQL。§7）</td><td>1</td></tr>
 <tr><td>② リファレンス値</td><td>区分・コード体系・税率・通貨・祝日など、製品として持つ値</td><td>GitHub <code>db/reference/*.yaml</code></td><td>① と同じタスクの後半で upsert</td><td>Aurora（置き場所は <a href="04-data.html">04</a> の N1 で未決）</td><td>1</td></tr>
-<tr><td>③ 意味</td><td>用語集、フォーム（<a href="04-data.html">04</a> の区分・決める人・正本・履歴）、参照リンク</td><td>GitHub <code>catalog/*.yaml</code>（<strong>定義の原本を GitHub に置く前提。<a href="05-data-future.html">05</a> §5.1 の N7 で未決</strong>）</td><td>PR → Actions <code>sync-catalog</code> → OIDC → Glue の API</td><td>Glue Data Catalog</td><td>2</td></tr>
+<tr><td>③ 意味</td><td>用語集、フォーム（<a href="04-data.html">04</a> の区分・決める人・正本・履歴）、参照リンク</td><td>GitHub <code>catalog/*.yaml</code>（<strong>定義の原本を GitHub に置く前提。<a href="05-data-future.html">05</a> §8.1 の N7 で未決</strong>）</td><td>PR → Actions <code>sync-catalog</code> → OIDC → Glue の API</td><td>Glue Data Catalog</td><td>2</td></tr>
 <tr><td>④ 業務の値</td><td>取引先・品目・組織・従業員・伝票</td><td>製品（Aurora が正本）</td><td>画面・API・ファイル取込（§2 の 3〜5）</td><td>Aurora</td><td>1</td></tr>
 <tr><td>⑤ 初期移行</td><td>既存アプリ・顧客の旧システムの値</td><td>移行元</td><td>S3 取込バケット → 取込ワーカー（§2 の 9。件数と合計を照合）</td><td>Aurora</td><td>2〜3</td></tr>
 </tbody></table></div>
@@ -913,15 +913,15 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p>Glue Data Catalog に入るものは 2 種類あり、<strong>入れ方が違います。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>種類</th><th>中身</th><th>入れ方</th><th>状態</th></tr></thead><tbody>
-<tr><td>技術メタ</td><td>表・列・キー・制約・RLS の設定</td><td><strong>Glue が Aurora から自動検出する</strong>。こちらから書かない</td><td>Aurora PostgreSQL のスキーマ情報の取り込みは<strong>プレビュー</strong>（東京は対象。<a href="05-data-future.html">05</a> §6.1）</td></tr>
-<tr><td>業務文脈</td><td>用語集・フォーム・参照リンク</td><td><strong>Actions <code>sync-catalog</code> が GitHub の YAML から書く</strong></td><td>業務文脈は一般提供。東京で使えるかは未確認（<a href="05-data-future.html">05</a> §9 の 2）</td></tr>
+<tr><td>技術メタ</td><td>表・列・キー・制約・RLS の設定</td><td><strong>Glue が Aurora から自動検出する</strong>。こちらから書かない</td><td>Aurora PostgreSQL のスキーマ情報の取り込みは<strong>プレビュー</strong>（東京は対象。<a href="05-data-future.html">05</a> §9.1）</td></tr>
+<tr><td>業務文脈</td><td>用語集・フォーム・参照リンク</td><td><strong>Actions <code>sync-catalog</code> が GitHub の YAML から書く</strong></td><td>業務文脈は一般提供。東京で使えるかは未確認（<a href="05-data-future.html">05</a> §12.1 の 2）</td></tr>
 </tbody></table></div>
 <ul>
 <li><strong>Glue は VPC の外の API なので、Actions から OIDC で直接呼べます。</strong> Aurora と違い、VPC の中に処理を置く必要がありません</li>
 <li><strong>自動検出が間に合わないときの代わりは、Glue のクローラ（JDBC 接続で VPC の中の Aurora を読む）です。</strong> 従来からある機能と理解していますが、今回は確認していません。<strong>クローラが作る従来型のテーブルに業務文脈（フォーム・用語集）を付けられるかも確認していません</strong>。付けられなければ代わりになりません</li>
 <li><strong>技術メタを migrations から自前で書く案は採りません。</strong> DB の実体とずれたときに、どちらが正しいか分からなくなるためです</li>
 </ul>
-<p><strong>順番の問題があります。</strong> <code>sync-catalog</code> は <code>deploy-db</code> の成功後に動きますが、自動検出が新しい表を取り込む前に走ると、フォームを付ける相手の資産がまだありません。 そこで、<strong>資産が見つからない表は失敗にせず保留にし、次の実行で付けます。</strong> 付け漏れは ⑤ の点検（システムテーブルで「フォームの無い表」を抜き出す、<a href="05-data-future.html">05</a> §5）で拾います。自動検出がどのくらいの間隔で取り込むかは確認していません。</p>
+<p><strong>順番の問題があります。</strong> <code>sync-catalog</code> は <code>deploy-db</code> の成功後に動きますが、自動検出が新しい表を取り込む前に走ると、フォームを付ける相手の資産がまだありません。 そこで、<strong>資産が見つからない表は失敗にせず保留にし、次の実行で付けます。</strong> 付け漏れは ⑤ の点検（システムテーブルで「フォームの無い表」を抜き出す、<a href="05-data-future.html">05</a> §8）で拾います。自動検出がどのくらいの間隔で取り込むかは確認していません。</p>
 <p><strong>Glue の既定のカタログはアカウント × リージョンに 1 つ</strong>（<a href="05-data-future.html">05</a> §0 の 6 の記述による。本書では原文を確かめていない）なので、環境ごとに 3 つできます。原本は GitHub なので 3 つに同じ内容を書けますが、検証・開発のカタログまで要るかは決めていません（N18）。</p>
 <h3>8.4 反映の順番と承認</h3>
 <!-- diagram:a-14 -->
@@ -1089,7 +1089,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="../implementation/04-cloud.html">インプリメント設計 04 クラウド</a></li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 17:05</p>
+  <p class="updated">生成: 2026-12-16 17:16</p>
 </div>
 
 <div id="figBar">

@@ -269,7 +269,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <thead><tr><th>ID</th><th>意味</th><th>範囲</th></tr></thead>
   <tbody>
   <tr><td><span class="cid">PM</span></td><td>PJ 運営（Project Management）。計画・台帳・一覧</td><td>PM-01 運営ガイド / PM-02 事前整理の計画 / PM-03 成果物一覧 / PM-04 未決事項台帳 / PM-05 図の棚卸し</td></tr>
-  <tr><td><span class="cid">AR</span></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-08。AR-06 は置き場所はアーキだが領域は AI 駆動開発</td></tr>
+  <tr><td><span class="cid">AR</span></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-06（07・08 は欠番）。AR-06 は置き場所はアーキだが領域は AI 駆動開発</td></tr>
   <tr><td><span class="cid">AI</span></td><td>AI 駆動開発。開発の仕組み（インプリメント設計）</td><td>AI-00 親 / AI-01〜AI-07 サブ</td></tr>
   <tr><td><span class="cid">LB</span></td><td>学習（ERP 入門。Learning Basics）。番号はファイル名と同じ</td><td>LB-00〜LB-60</td></tr>
   <tr><td><span class="cid" style="background:var(--muted)">A-1</span></td><td>成果物（成果物一覧の ID）。A 企画 / B 業務 / C 機能 / D 非機能 / E 方式 / F 管理 / G 概要設計（案）</td><td>A-1〜G-5。<strong>図の ID（A-01 など 2 桁）とは別物</strong></td></tr>
@@ -283,18 +283,18 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   </details>
   <h2 class="sec-h">事前整理（〜1/29）</h2>
   <p class="sec-d">2 月に要件定義を始められる状態にするために、いま作っている文書（D-10）。</p>
-  <p class="sec-links">シリーズで読む: <a href="./architecture/index.html">アーキテクチャ（9 本）</a> ／ <a href="./implementation/index.html">インプリメント設計（サブ）（7 本）</a></p>
+  <p class="sec-links">シリーズで読む: <a href="./architecture/index.html">アーキテクチャ（7 本）</a> ／ <a href="./implementation/index.html">インプリメント設計（サブ）（7 本）</a></p>
   <p class="sec-links">ID なしの材料: <a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画（12/07、組織の決定記録）</a> — A-1・B-1・C-5 の材料</p>
   <div class="grid">
     <a href="./pre-project-plan.html" class="card">
       <div class="card-title"><span class="cid">PM-02</span>事前整理の計画 — 2 月の要件定義を始められる状態にする（〜2027-01-29）</div>
       <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">事前整理</span><span class="ctag del">成果物 F-3</span></div>
-      <div class="card-meta">2026-12-16 ・ 計画（PJ 開始前の事前整理） ・ 147,318 字</div>
+      <div class="card-meta">2026-12-16 ・ 計画（PJ 開始前の事前整理） ・ 147,282 字</div>
     </a>
     <a href="./architecture/00-overview.html" class="card">
       <div class="card-title"><span class="cid">AR-00</span>00 — アーキテクチャ全体像（ブループリント）</div>
       <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 B-1・E-1・E-8・G-3</span></div>
-      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.1 素案） ・ 173,240 字</div>
+      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.1 素案） ・ 181,734 字</div>
     </a>
     <a href="./architecture/01-business.html" class="card">
       <div class="card-title"><span class="cid">AR-01</span>01 — ビジネスアーキテクチャ（業務の流れと、減るもの・増えるもの）</div>
@@ -304,37 +304,27 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
     <a href="./architecture/02-system.html" class="card">
       <div class="card-title"><span class="cid">AR-02</span>02 — システム構成（正本・連携・データベース・レイヤー）</div>
       <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 E-1・E-2・G-3</span></div>
-      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.1 素案） ・ 50,271 字</div>
+      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.1 素案） ・ 50,264 字</div>
     </a>
     <a href="./architecture/03-infrastructure.html" class="card">
       <div class="card-title"><span class="cid">AR-03</span>03 — インフラ構成（システム全体構成・仮案）</div>
       <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 D-2・E-2・E-7・G-3</span></div>
-      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.2 仮案） ・ 83,704 字</div>
+      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.2 仮案） ・ 83,699 字</div>
     </a>
     <a href="./architecture/04-data.html" class="card">
-      <div class="card-title"><span class="cid">AR-04</span>04 — データアーキテクチャ（ゴールデンマスタの整理）</div>
+      <div class="card-title"><span class="cid">AR-04</span>04 — データモデル（マスタと取引 — ゴールデンマスタと共通トランザクション）</div>
       <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 C-4・D-2・G-1・G-4</span></div>
-      <div class="card-meta">2026-12-15 ・ アーキテクチャ（v0.1 叩き台） ・ 80,658 字</div>
+      <div class="card-meta">2026-12-15 ・ アーキテクチャ（v0.1 叩き台） ・ 126,159 字</div>
     </a>
     <a href="./architecture/05-data-future.html" class="card">
-      <div class="card-title"><span class="cid">AR-05</span>05 — データ管理の将来像（メタデータと MDM に使える AWS / GitHub / Claude）</div>
-      <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span></div>
-      <div class="card-meta">2026-12-15 ・ アーキテクチャ（将来像。v0.1 叩き台） ・ 44,577 字</div>
+      <div class="card-title"><span class="cid">AR-05</span>05 — データの置き場所と管理（サービス HUB・データ HUB、メタデータと MDM の将来像）</div>
+      <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 C-4・E-1・G-3</span></div>
+      <div class="card-meta">2026-12-15 ・ アーキテクチャ（§1 は比較の素案。方式は未決、§4〜§9 は将来像。v0.1 叩き台） ・ 163,729 字</div>
     </a>
     <a href="./architecture/06-ai-driven-future.html" class="card">
       <div class="card-title"><span class="cid">AR-06</span>06 AI 駆動開発の将来像 — 業務とデータの知識から、データモデルとアプリ構成を作る</div>
       <div class="ctags"><span class="ctag dom">AI 駆動開発</span><span class="ctag">事前整理</span><span class="ctag del">成果物 E-3</span></div>
-      <div class="card-meta">2026-12-15 ・ 将来像（素案。決まったものではありません）。実装は インプリメント設計 02 ・ 119,833 字</div>
-    </a>
-    <a href="./architecture/07-common-transactions.html" class="card">
-      <div class="card-title"><span class="cid">AR-07</span>07 — 共通トランザクションとサービス HUB・データ HUB（取引の洗い出し、同期 API、取引テーブルの汎化）</div>
-      <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 C-4・E-1・G-3</span></div>
-      <div class="card-meta">2026-12-16 ・ アーキテクチャ（比較の素案。方式は未決） ・ 162,903 字</div>
-    </a>
-    <a href="./architecture/08-growthnow-overview.html" class="card">
-      <div class="card-title"><span class="cid">AR-08</span>08 GrowthNow 全体イメージ詳細（素案）— ブループリントに、これまでの整理を書き込む</div>
-      <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 E-1・E-8</span></div>
-      <div class="card-meta">2026-12-16 ・ アーキテクチャ（全体像の素案。決まったものではありません） ・ 113,173 字</div>
+      <div class="card-meta">2026-12-15 ・ 将来像（素案。決まったものではありません）。実装は インプリメント設計 02 ・ 119,836 字</div>
     </a>
     <a href="./system-implementation-design.html" class="card">
       <div class="card-title"><span class="cid">AI-00</span>システムインプリメント設計（AI 駆動開発の標準化）</div>
@@ -383,7 +373,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
     <a href="./requirements-deliverables.html" class="card">
       <div class="card-title"><span class="cid">PM-03</span>成果物一覧 — 要件定義までと要件定義から</div>
       <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">常設</span><span class="ctag del">成果物 E-4</span></div>
-      <div class="card-meta">2026-12-07 ・ 成果物一覧（事前整理・要件定義・概要設計） ・ 36,253 字</div>
+      <div class="card-meta">2026-12-07 ・ 成果物一覧（事前整理・要件定義・概要設計） ・ 36,279 字</div>
     </a>
     <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">A-2</span>ターゲット市場・顧客像</div>
@@ -424,7 +414,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
     <a href="./requirements-deliverables.html" class="card">
       <div class="card-title"><span class="cid">PM-03</span>成果物一覧 — 要件定義までと要件定義から</div>
       <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">常設</span><span class="ctag del">成果物 E-4</span></div>
-      <div class="card-meta">2026-12-07 ・ 成果物一覧（事前整理・要件定義・概要設計） ・ 36,253 字</div>
+      <div class="card-meta">2026-12-07 ・ 成果物一覧（事前整理・要件定義・概要設計） ・ 36,279 字</div>
     </a>
     <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">B-2</span>業務一覧（会計 / HCM・GW / 勤怠 / 経費 / 明細）</div>
@@ -512,7 +502,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
     </div>
     <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">G-3</span>アーキテクチャ方針・確定版（案）</div>
-      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">概要設計</span><a class="ctag del" href="./architecture/00-overview.html">材料 AR-00</a><a class="ctag del" href="./architecture/02-system.html">材料 AR-02</a><a class="ctag del" href="./architecture/03-infrastructure.html">材料 AR-03</a><a class="ctag del" href="./architecture/07-common-transactions.html">材料 AR-07</a></div>
+      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">概要設計</span><a class="ctag del" href="./architecture/00-overview.html">材料 AR-00</a><a class="ctag del" href="./architecture/02-system.html">材料 AR-02</a><a class="ctag del" href="./architecture/03-infrastructure.html">材料 AR-03</a><a class="ctag del" href="./architecture/05-data-future.html">材料 AR-05</a></div>
     </div>
     <div class="card dl nolink">
       <div class="card-title"><span class="cid" style="background:var(--muted)">G-4</span>テナント分離方式（案）</div>
@@ -529,22 +519,22 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
     <a href="./pj-operation-guide.html" class="card">
       <div class="card-title"><span class="cid">PM-01</span>PJ 運営ガイド（AI 駆動開発前提）</div>
       <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">常設</span><span class="ctag del">成果物 E-4・F-3</span></div>
-      <div class="card-meta">2026-12-07 ・ 運営ガイド（v0.1 素案） ・ 165,374 字</div>
+      <div class="card-meta">2026-12-07 ・ 運営ガイド（v0.1 素案） ・ 165,342 字</div>
     </a>
     <a href="./requirements-deliverables.html" class="card">
       <div class="card-title"><span class="cid">PM-03</span>成果物一覧 — 要件定義までと要件定義から</div>
       <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">常設</span><span class="ctag del">成果物 E-4</span></div>
-      <div class="card-meta">2026-12-07 ・ 成果物一覧（事前整理・要件定義・概要設計） ・ 36,253 字</div>
+      <div class="card-meta">2026-12-07 ・ 成果物一覧（事前整理・要件定義・概要設計） ・ 36,279 字</div>
     </a>
     <a href="./open-questions.html" class="card">
       <div class="card-title"><span class="cid">PM-04</span>未決事項台帳</div>
       <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">常設</span><span class="ctag del">成果物 F-1</span></div>
-      <div class="card-meta">2026-12-07 ・ 未決事項台帳（随時更新） ・ 20,508 字</div>
+      <div class="card-meta">2026-12-07 ・ 未決事項台帳（随時更新） ・ 20,500 字</div>
     </a>
     <a href="./diagram-inventory.html" class="card">
       <div class="card-title"><span class="cid">PM-05</span>図の棚卸し（5W2H）</div>
       <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">常設</span></div>
-      <div class="card-meta">2026-12-07 ・ 棚卸し（随時更新） ・ 26,515 字</div>
+      <div class="card-meta">2026-12-07 ・ 棚卸し（随時更新） ・ 26,663 字</div>
     </a>
   </div>
   <h2 class="sec-h">学習</h2>
@@ -555,7 +545,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
       <div class="card-meta">初学者向け。GrowthNow を作る立場から必要な範囲に絞った ERP の学習資料。</div>
     </a>
   </div>
-  <p class="updated">6 件 + シリーズ 28 本 — 生成: 2026-12-16 17:05</p>
+  <p class="updated">6 件 + シリーズ 26 本 — 生成: 2026-12-16 17:16</p>
 </div>
 </body>
 </html>

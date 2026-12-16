@@ -250,7 +250,7 @@ Vercel を選ぶと DWH は必ず外部になり、**データの所在が 2 箇
   <rect x="1314" y="366" width="128" height="46" rx="4.6" fill="var(--bg)" stroke="var(--info)" stroke-width="1.3"/><text x="1378" y="386.1" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text)">ジョブ</text><text x="1378" y="398.4" text-anchor="middle" font-size="8.2" fill="var(--muted)">PG のジョブ表から</text>
   <rect x="1314" y="592" width="128" height="46" rx="4.6" fill="var(--bg)" stroke="var(--info)" stroke-width="1.3"/><text x="1378" y="612.1" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text)">課金計測</text><text x="1378" y="624.4" text-anchor="middle" font-size="8.2" fill="var(--muted)">入口で数える</text>
   <rect x="1314" y="676" width="128" height="46" rx="4.6" fill="var(--bg)" stroke="var(--info)" stroke-width="1.3"/><text x="1378" y="696.1" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text)">監視・リリース</text><text x="1378" y="708.4" text-anchor="middle" font-size="8.2" fill="var(--muted)">CloudWatch・Actions</text>
-  <text x="20" y="764.6" text-anchor="start" font-size="10" fill="var(--muted)">青 = 同期 API（点線は拡張から）　両向き = 自分のスキーマを読み書き　橙 = イベントと仕訳（02 規則 1）　緑の点線 = 分析へのコピー　点線の箱 = 未確認・未決　｜　入口バーの後ろに共通サービスの層を置くか（サービス HUB）は AR-07 の 2 案（N21）</text>
+  <text x="20" y="764.6" text-anchor="start" font-size="10" fill="var(--muted)">青 = 同期 API（点線は拡張から）　両向き = 自分のスキーマを読み書き　橙 = イベントと仕訳（02 規則 1）　緑の点線 = 分析へのコピー　点線の箱 = 未確認・未決　｜　入口バーの後ろに共通サービスの層を置くか（サービス HUB）は AR-05 の 2 案（N21）</text>
   <text x="20" y="788.6" text-anchor="start" font-size="10" fill="var(--muted)">スキーマ名は 03 §4.1（全体図 A-01 も 2026-12-16 に hub に揃えた）。L1〜L6 はすべて L7 の上で動く。Vercel は PoC 段階で使う（オーナー 12/16）。03 は AWS 一本化を推奨</text>
   <path d="M285,100 L285,212" fill="none" stroke="var(--info)" stroke-width="1.6" marker-end="url(#arA190)"/>
   <path d="M515,100 L515,212" fill="none" stroke="var(--info)" stroke-width="1.6" marker-end="url(#arA190)"/>
@@ -282,7 +282,7 @@ Vercel を選ぶと DWH は必ず外部になり、**データの所在が 2 箇
 3. **横断 3 帯は層ではなく、複数の層に実装点を持つ**。たとえばテナントは L1・入口・L5 の 3 か所で効く
 
 入口バーの後ろに「サービス HUB 層」を新しく置くかどうか（在庫・引当などを共通のサービスにするか）は、
-[07 共通トランザクション](07-common-transactions.md) §5 の **A-16 案 A（今のハブを広げる）** と **A-17 案 B（サービス HUB 層を新設）** で比べています（N21・N25、1/8 までに判断）。
+[05 データの置き場所と管理](05-data-future.md) §1 の **A-16 案 A（今のハブを広げる）** と **A-17 案 B（サービス HUB 層を新設）** で比べています（N21・N25、1/8 までに判断）。
 
 <details>
 <summary>詳細: なぜこの切り方なのか（捨てた案つき）</summary>

@@ -10,7 +10,7 @@
 | 成果物 | F-3 |
 | 対象 | GrowthNow の PJ 開始（2 月）までに、オーナーと Claude Code が進める整理 |
 | 前提 | **D-10**（2026-12-16）: 1/31 は「要件定義を始められる状態にする」期限。PJ の具体的なスケジュールは 2 月に決まる |
-| 関連 | [成果物一覧](requirements-deliverables.md) / [未決事項台帳](open-questions.md) / [アーキテクチャ 全体像](architecture/00-overview.md) / [アーキ 07 共通トランザクション](architecture/07-common-transactions.md) / [インプリメント設計（親）](system-implementation-design.md) |
+| 関連 | [成果物一覧](requirements-deliverables.md) / [未決事項台帳](open-questions.md) / [アーキテクチャ 全体像](architecture/00-overview.md) / [アーキ 05 データの置き場所と管理](architecture/05-data-future.md) / [インプリメント設計（親）](system-implementation-design.md) |
 
 ---
 
@@ -65,7 +65,7 @@
   <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,304 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AR アーキテクチャ</text>
-  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜08 製品の構造</text>
+  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜06 製品の構造</text>
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AI インプリメント設計</text>
@@ -166,15 +166,15 @@
 
 | # | 作るもの | 成果物一覧 | 依存する未決 | 中身 |
 |---|---|---|---|---|
-| 2-1 | **共通トランザクションの整理とサービス HUB の方式** | E-8・C-4 | **Q-40・Q-33** | 取引を洗い出し（7W2H は取引テーブルの項目の整理に使う）、サービス HUB とデータ HUB の分け方を決め、共通化するもの・個別のものを分ける。リアルタイムが要るものを API で扱う構成を 2 案で比べて選ぶ（[アーキ 07](architecture/07-common-transactions.md)、**本日着手**） |
-| 2-2 | 全体図の更新 | E-8 | 2-1 | 2-1 の決定を全体図 A-01・製品構成 A-03・全体イメージ詳細 A-20 に反映する。ブループリントの配置での全体像は [アーキ 08](architecture/08-growthnow-overview.md) の A-20 に素案を先に置いた（12/16） |
+| 2-1 | **共通トランザクションの整理とサービス HUB の方式** | E-8・C-4 | **Q-40・Q-33** | 取引を洗い出し（7W2H は取引テーブルの項目の整理に使う）、サービス HUB とデータ HUB の分け方を決め、共通化するもの・個別のものを分ける。リアルタイムが要るものを API で扱う構成を 2 案で比べて選ぶ（[アーキ 05](architecture/05-data-future.md)、**本日着手**） |
+| 2-2 | 全体図の更新 | E-8 | 2-1 | 2-1 の決定を全体図 A-01・製品構成 A-03・全体イメージ詳細 A-20 に反映する。ブループリントの配置での全体像は [アーキ 00](architecture/00-overview.md) §1.1 の A-20 に素案を先に置いた（12/16） |
 | 2-3 | **MDM・メタデータの追加・修正・削除の入口** | C-4・C-6 | N16 | 画面・一括更新・名寄せバッチ・API・初期移行。削除と無効化の扱い |
 | 2-4 | アーキの論点の起票 | — | — | 04〜06・03 §8 の候補 N1〜N19 を台帳に起票するか。04 §5.4 で見つけた 02・03 との食い違い 6 点の反映 |
 | 2-5 | 技術スタックの前提 | E-2 | Q-20・Q-38 | クラウド（AWS か Vercel か）と言語。1-6 の費用試算の前提にもなる |
 
 **図 A-20** GrowthNow 全体イメージ詳細（素案）— 柱 2 の出発点
 
-柱 2 で描き直す全体図（2-2）の前に、ブループリントの配置のままこれまでの整理（ERP・HCM・AI 駆動開発・データモデル）を 1 枚に置いた素案です。読み方と未確認の点は [アーキテクチャ 08](architecture/08-growthnow-overview.md) にあります。2-1（サービス HUB とデータ HUB の分け方）と 2-5（技術スタック）が決まったら、この図も直します。
+柱 2 で描き直す全体図（2-2）の前に、ブループリントの配置のままこれまでの整理（ERP・HCM・AI 駆動開発・データモデル）を 1 枚に置いた素案です。読み方と未確認の点は [アーキテクチャ 00](architecture/00-overview.md) §1.1 にあります。2-1（サービス HUB とデータ HUB の分け方）と 2-5（技術スタック）が決まったら、この図も直します。
 
 <!-- diagram:a-20 -->
 
@@ -189,7 +189,7 @@
   <marker id="arA206" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
   <filter id="shA20" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter>
   </defs>
-  <text x="20" y="21.7" text-anchor="start" font-size="13" font-weight="700" fill="var(--accent2)">A-20 GrowthNow 全体イメージ詳細（素案）— ブループリント（2026-08-21）の配置に、AR-00〜07 と AI-00 で整理した中身を書き込んだもの</text>
+  <text x="20" y="21.7" text-anchor="start" font-size="13" font-weight="700" fill="var(--accent2)">A-20 GrowthNow 全体イメージ詳細（素案）— ブループリント（2026-08-21）の配置に、AR-00〜06 と AI-00 で整理した中身を書き込んだもの</text>
   <rect x="20" y="38" width="1432" height="92" rx="2.76" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6"/>
   <rect x="28" y="46" width="124" height="76" rx="7.6" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.6"/><g transform="translate(79,53) scale(0.916667,0.916667) translate(-0,-0)" fill="var(--muted)"><path d="M3 22V2.5h12V22z"/><path d="M16.5 8.5H21V22h-4.5z"/></g><text x="90" y="99.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">ユーザー企業</text><text x="90" y="113.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">テナント</text>
   <rect x="176" y="50" width="120" height="66" rx="6.6" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA20)"/><g transform="translate(225,57) scale(0.916667,0.916667) translate(-0,-0)" fill="var(--muted)"><path d="M3 22V2.5h12V22z"/><path d="M16.5 8.5H21V22h-4.5z"/></g><text x="236" y="94.4" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">A 社</text><text x="236" y="108.0" text-anchor="middle" font-size="9.2" fill="var(--muted)">社員・現場・管理部門</text>
@@ -477,7 +477,7 @@
 | **P2** | 12/21〜12/25 | 5 日 | 1-1 背景・1-3 競合・1-2 ターゲットの素案 | 2-2 全体図の更新、**2-3 MDM の入口** | 3-1 位置づけの案 | ターゲット（Q-13）、MDM の削除の扱い、与信・操作の記録を共通にするか（N22） |
 | — | 12/28 | 1 日 | 予備 | 予備 | — | — |
 | — | 12/29〜1/4 | 休み（仮定） | — | — | — | — |
-| **P3** | 1/5〜1/8 | 4 日 | **1-4 価格・1-6 開発・運用費の試算**（サービス HUB の 2 案の費用を含む） | 2-5 スタックの前提、2-4 論点の起票 | 3-2 穴の明示 | 課金単位（Q-41）、クラウド（Q-20）、**サービス HUB の方式（N21。費用の試算の後）**、ハブが止まったときの受注（N25。04 の N6 と一緒に）、データ HUB とサービス HUB の分け方（N26〜N29。[アーキ 07](architecture/07-common-transactions.md) §5.0） |
+| **P3** | 1/5〜1/8 | 4 日 | **1-4 価格・1-6 開発・運用費の試算**（サービス HUB の 2 案の費用を含む） | 2-5 スタックの前提、2-4 論点の起票 | 3-2 穴の明示 | 課金単位（Q-41）、クラウド（Q-20）、**サービス HUB の方式（N21。費用の試算の後）**、ハブが止まったときの受注（N25。04 の N6 と一緒に）、データ HUB とサービス HUB の分け方（N26〜N29。[アーキ 05](architecture/05-data-future.md) §1.0） |
 | **P4** | 1/12〜1/15 | 4 日 | 1-5 目標シナリオ、**1-7 ブランディング** | 2-4 食い違いの反映 | 3-3 試行（任意） | 価格（Q-14） |
 | **P5** | 1/18〜1/22 | 5 日 | **1-8 マーケティング**、1-9 ロードマップ | 全体の整合確認 | 素案の確定 | MVP の範囲 |
 | **P6** | 1/25〜1/29 | 5 日 | 企画素案の通し読み | ブループリントの通し読み | インプリ素案の通し読み | **2 月の入口の確認**（§5） |
@@ -544,4 +544,4 @@
 5. 2 月の PJ の体制・期間は**未定**です（D-10）。§4 の「2 月以降に書く」は、2 月の計画で組み直す前提です
 6. 期限を過ぎた未決 7 件（Q-15・Q-16・Q-24・Q-25・Q-27・Q-31・Q-39）と、期限前でも柱を止める Q-13・Q-40 が、P1〜P2 に答えを得られる見込みは確かめていません
 7. 費用試算（1-6）に必要な AWS の料金は、まだ取得していません
-8. §2.2 の A-20 は素案（[アーキテクチャ 08](architecture/08-growthnow-overview.md)）。描き直す条件として 2-1・2-5 を挙げたが、Q-39（会計・経費の位置づけ）など AR-08 §5 の未確認点も図に影響する
+8. §2.2 の A-20 は素案（[アーキテクチャ 00](architecture/00-overview.md) §1.1）。描き直す条件として 2-1・2-5 を挙げたが、Q-39（会計・経費の位置づけ）など AR-00 §5.2 の未確認点も図に影響する

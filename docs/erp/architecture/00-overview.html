@@ -271,8 +271,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>段階</td><td>事前整理</td></tr>
 <tr><td>成果物</td><td>B-1・E-1・E-8・G-3</td></tr>
 <tr><td>対象</td><td>GrowthNow の製品構造。何をどこに置き、どこが何の正本になるか</td></tr>
-<tr><td>経緯</td><td>2026-12-09 まで <a href="../pj-operation-guide.html">PJ 運営ガイド</a> §1.5 に置いていた内容を移設</td></tr>
-<tr><td>関連</td><td><a href="08-growthnow-overview.html">GrowthNow 全体イメージ詳細</a> / <a href="01-business.html">ビジネスアーキテクチャ</a> / <a href="02-system.html">システム構成</a> / <a href="03-infrastructure.html">インフラ構成</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>経緯</td><td>2026-12-09 まで <a href="../pj-operation-guide.html">PJ 運営ガイド</a> §1.5 に置いていた内容を移設。2026-12-16 に旧 08（GrowthNow 全体イメージ詳細）を §1.1・§1.3〜§1.5・§5.2 に統合（オーナー指示の文書再編）</td></tr>
+<tr><td>関連</td><td><a href="01-business.html">ビジネスアーキテクチャ</a> / <a href="02-system.html">システム構成</a> / <a href="03-infrastructure.html">インフラ構成</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h0">0. この文書の立ち位置</h2>
@@ -324,7 +324,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="color-mix(in srgb,var(--accent) 12%,var(--bg2))" stroke="var(--accent)" stroke-width="3" filter="url(#shD)"/>
   <path d="M397,304 H631" stroke="var(--accent)" stroke-width="2" opacity="1"/>
   <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AR アーキテクチャ</text>
-  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜08 製品の構造</text>
+  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜06 製品の構造</text>
   <rect x="572" y="267" width="60" height="21" rx="10.5" fill="var(--accent)"/>
   <text x="602" y="282" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">現在地</text>
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
@@ -380,22 +380,22 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h3>このシリーズの構成</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>文書</th><th>答える問い</th><th>状態</th></tr></thead><tbody>
-<tr><td>00</td><td><strong>全体像</strong>（本書）</td><td>何をどこに置くか。いまどこまでできているか</td><td>初版</td></tr>
+<tr><td>00</td><td><strong>全体像</strong>（本書）</td><td>何をどこに置くか。いまどこまでできているか。ブループリントの配置のまま、事業・製品・開発・請負までを 1 枚にするとどうなるか（図 A-20）</td><td>初版（§1.1 の A-20 は<strong>素案</strong>。読み取りにオーナー未確認の解釈を含む）</td></tr>
 <tr><td>01</td><td><a href="01-business.html">ビジネスアーキテクチャ</a></td><td>この仕組みで業務の何が減り、何が売上になるか</td><td>初版（<strong>削減額は未算出</strong>）</td></tr>
 <tr><td>02</td><td><a href="02-system.html">システム構成</a></td><td>正本・連携・データベース・レイヤーをどう切るか</td><td>初版</td></tr>
 <tr><td>03</td><td><a href="03-infrastructure.html">インフラ構成</a></td><td>どの技術とサービスを使い、データがどう流れるか</td><td><strong>仮案</strong>（前提 7 件を仮置き。費用は未試算）</td></tr>
-<tr><td>04</td><td><a href="04-data.html">データアーキテクチャ</a></td><td>どのデータを MDM のゴールデンマスタにし、どれを各アプリに残すか</td><td><strong>叩き台</strong>（Q-40 の判断材料。既存アプリの中身は未確認）</td></tr>
-<tr><td>05</td><td><a href="05-data-future.html">データ管理の将来像</a></td><td>意味（メタデータ）をどう管理し、人と AI が同じ定義で使うか。AWS / GitHub / Claude の候補</td><td><strong>将来像</strong>（どの製品も動かしていない）</td></tr>
+<tr><td>04</td><td><a href="04-data.html">データモデル — マスタと取引</a></td><td><strong>何を持つか。</strong> どのマスタを MDM のゴールデンマスタにし、どれを各アプリに残すか。複数のアプリにまたがる取引のうち何を共通にし、取引テーブルをどう汎化するか</td><td><strong>叩き台</strong>（Q-40 の判断材料。既存アプリの中身は未確認）</td></tr>
+<tr><td>05</td><td><a href="05-data-future.html">データの置き場所と管理</a></td><td><strong>どこに置き・どう流すか。</strong> リアルタイムの共通をサービス HUB、唯一の正式データをデータ HUB に置く構成と同期 API。意味（メタデータ）をどう管理し、人と AI が同じ定義で使うか（AWS / GitHub / Claude の候補）</td><td>§1 は<strong>比較の素案</strong>（方式は未決 N21）、§4 以降は<strong>将来像</strong>（どの製品も動かしていない）</td></tr>
 <tr><td>06</td><td><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a></td><td>業務とデータの知識を Claude Code に渡し、案件に合ったデータモデルとアプリ構成を作らせるには何が要るか。GitHub での作業の流れを含む</td><td><strong>将来像の素案</strong>（どれも作っていない）。実装はインプリメント設計のサブ 02〜04 へ移した</td></tr>
-<tr><td>07</td><td><a href="07-common-transactions.html">共通トランザクションとサービス HUB</a></td><td>複数のアプリにまたがる取引のうち、何を共通にし、リアルタイムが要るものを API でどこが受けるか</td><td><strong>比較の素案</strong>（2 案。方式は未決 N21）</td></tr>
-<tr><td>08</td><td><a href="08-growthnow-overview.html">GrowthNow 全体イメージ詳細</a></td><td>ブループリントの配置のまま、事業・製品・開発・請負までを 1 枚にするとどうなるか（図 A-20 の原本と読み方）</td><td><strong>素案</strong>（読み取りにオーナー未確認の解釈を含む）</td></tr>
 </tbody></table></div>
+<p><strong>07・08 は欠番です。</strong> 2026-12-16 の再編（オーナー指示）で、旧 07（共通トランザクションと 2 つの HUB）は 04（取引）と 05（HUB）へ、旧 08（全体イメージ詳細）は本書 §1.1・§1.3〜§1.5・§5.2 へ移しました。旧ファイルには移設先の案内だけを残しています。図の ID と論点の番号（N1〜N30）は変えていません。</p>
 <blockquote><strong>§1 の 2 枚（全体イメージ詳細 A-20・全体図 A-01）だけは <a href="../pj-operation-guide.html">PJ 運営ガイド</a> §1 にも載せています。</strong> 運営の話は「これを作る」前提で書かれているためです。図は生成器が同じものを両方へ 差し込むので、片方だけ古くなることはありません。<strong>詳細は本シリーズだけに書きます。</strong></blockquote>
 <hr>
 <h2 id="h1">1. アーキテクチャ全体図</h2>
 <p>GrowthNow の全体像を 2 枚の図で示します。<strong>§1.1 の A-20 が一番大きな概要</strong>（ブループリントの配置のまま、事業・製品・開発・請負まで 1 枚）で、<strong>§1.2 の A-01 が「何をどこに置き、どこが何の正本になるか」</strong>の構成図です（オーナー指示 2026-12-16 で A-20 を加えた）。</p>
 <h3>1.1 GrowthNow 全体イメージ詳細（素案・図 A-20）— 一番大きな概要</h3>
-<p>A-20 は <strong>GrowthNow のブループリント（オーナー提供の PDF）の配置のまま</strong>、AX 化・本体（入口・業務アプリ・統合・データ・横断）・データモデル・AI 駆動開発・開発 / インフラ環境・請負と、右列の数字（現状・目標・収益源）を 1 枚にした<strong>素案</strong>です。原本と読み方（記号・ブループリントとの違い・未確認の点）は <a href="08-growthnow-overview.html">08 全体イメージ詳細</a> にあります。本書には図だけを載せます。</p>
+<p>A-20 は <strong>GrowthNow のブループリント（オーナー提供の PDF）の配置のまま</strong>、AX 化・本体（入口・業務アプリ・統合・データ・横断）・データモデル・AI 駆動開発・開発 / インフラ環境・請負と、右列の数字（現状・目標・収益源）を 1 枚にした<strong>素案</strong>です。上から、ユーザー企業 → 共通の帯（ブループリントの標語）→ AX 化 → GrowthNow 本体 → データモデルと AI 駆動開発 → 開発 / インフラ環境 → 請負・受託、の順です。右の列はブループリントの右側にある数字（現状・目標・収益源）です。ブループリントを見慣れた人が「どこに何が足されたか」を追えるよう、<strong>ブループリントと同じ並び</strong>にしています。</p>
+<p>元にしたものは、ブループリントの原本（オーナー提供の PDF「GrowthNow 全体イメージ図」2026-08-21、画像 1 枚。2026-12-16 に画像を回転して読み直した）と、<a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画</a> §1.1 の書き起こしです。読み直して分かったことは §1.3、段ごとの対応は §1.4、名前が揃っていない箇所は §1.5、確認していないことは §5.2 にあります（2026-12-16 まで旧 08 にあった内容）。</p>
 <p><strong>図 A-20</strong> GrowthNow 全体イメージ詳細（素案）</p>
 <!-- diagram:a-20 -->
 <div class="fig">
@@ -410,7 +410,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <marker id="arA206" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
   <filter id="shA20" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter>
   </defs>
-  <text x="20" y="21.7" text-anchor="start" font-size="13" font-weight="700" fill="var(--accent2)">A-20 GrowthNow 全体イメージ詳細（素案）— ブループリント（2026-08-21）の配置に、AR-00〜07 と AI-00 で整理した中身を書き込んだもの</text>
+  <text x="20" y="21.7" text-anchor="start" font-size="13" font-weight="700" fill="var(--accent2)">A-20 GrowthNow 全体イメージ詳細（素案）— ブループリント（2026-08-21）の配置に、AR-00〜06 と AI-00 で整理した中身を書き込んだもの</text>
   <rect x="20" y="38" width="1432" height="92" rx="2.76" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6"/>
   <rect x="28" y="46" width="124" height="76" rx="7.6" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.6"/><g transform="translate(79,53) scale(0.916667,0.916667) translate(-0,-0)" fill="var(--muted)"><path d="M3 22V2.5h12V22z"/><path d="M16.5 8.5H21V22h-4.5z"/></g><text x="90" y="99.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">ユーザー企業</text><text x="90" y="113.8" text-anchor="middle" font-size="9.7" fill="var(--muted)">テナント</text>
   <rect x="176" y="50" width="120" height="66" rx="6.6" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA20)"/><g transform="translate(225,57) scale(0.916667,0.916667) translate(-0,-0)" fill="var(--muted)"><path d="M3 22V2.5h12V22z"/><path d="M16.5 8.5H21V22h-4.5z"/></g><text x="236" y="94.4" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">A 社</text><text x="236" y="108.0" text-anchor="middle" font-size="9.2" fill="var(--muted)">社員・現場・管理部門</text>
@@ -600,9 +600,18 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </svg>
 </div>
 <!-- /diagram:a-20 -->
-<blockquote><strong>素案です。</strong> ブループリントの読み取りには、オーナーに確かめていない解釈が含まれます（<a href="08-growthnow-overview.html">08</a> §5）。製品構成や方式の決定は、この図ではなく台帳（Q-NN）と本シリーズの各文書に従います。A-01 と同じく、台帳で未決の Q-02（全データの持ち方）・Q-03（テナントの分離水準）を、図では 1 つの形（Aurora 1 クラスタ・RLS）で描いています。RLS は行レベルセキュリティ（DB が行ごとに読み書きを制限し、テナントの行を分ける仕組み。<a href="03-infrastructure.html">03</a> §10）です。業務アプリ欄の Java は生産管理の仮置きです（Q-38）。</blockquote>
+<blockquote><strong>素案です。</strong> ブループリントの読み取りには、オーナーに確かめていない解釈が含まれます（§5.2）。製品構成や方式の決定は、この図ではなく台帳（Q-NN）と本シリーズの各文書に従います。A-01 と同じく、台帳で未決の Q-02（全データの持ち方）・Q-03（テナントの分離水準）を、図では 1 つの形（Aurora 1 クラスタ・RLS）で描いています。RLS は行レベルセキュリティ（DB が行ごとに読み書きを制限し、テナントの行を分ける仕組み。<a href="03-infrastructure.html">03</a> §10）です。業務アプリ欄の Java は生産管理の仮置きです（Q-38）。</blockquote>
+<p>図の記号は次のとおりです。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>記号</th><th>意味</th></tr></thead><tbody>
+<tr><td>★ と黄色の箱</td><td>ブループリントで黄色の網掛けになっているもの（1 月の成果物の主対象）</td></tr>
+<tr><td>点線の箱</td><td>未確認・未決（Q-NN を箱の中に書いた）</td></tr>
+<tr><td>緑の太線</td><td>ブループリントの「GrowthNow → AX 化 → 標語」の上向き矢印</td></tr>
+<tr><td>円柱</td><td>データベース（Aurora PostgreSQL とスキーマ）</td></tr>
+<tr><td>● / ◆</td><td>データモデル欄の ゴールデンマスタ / 共通トランザクション（<a href="04-data.html">04</a> §3.3 の番号）</td></tr>
+</tbody></table></div>
 <h3>1.2 アーキテクチャ全体図（図 A-01）— 何をどこに置くか</h3>
-<p><strong>A-20 の「GrowthNow 本体」の段だけを拡大し、アプリケーションの範囲で「何をどこに置き、どこが何の正本になるか」</strong>を 1 枚にしたものです。図の上に A-20 の段を並べ、本体の段から本図へ絞っています。本体の外の段（ユーザー企業・AX 化（アドオンを含む）・データモデル・AI 駆動開発・開発 / インフラ・請負）は、図の下に「本図の外」としてまとめました（オーナー指示 2026-12-16）。 連携は <strong>2 つの HUB</strong> で描きます。<strong>サービス HUB</strong>（SoE・リアルタイムの中継点）と、<strong>データ HUB</strong>（SoR・時間・日次で同期した唯一の正式データ）です（<a href="07-common-transactions.html">07</a> §5.0）。<strong>サービス HUB の方式（案 A / B / 折衷）は N21 で未決</strong>です。枠は破線にし、中には両案に共通する機能（同期 API・共通トランザクション・イベント・仕訳ゲートウェイ）を並べただけで、<strong>サービスの切り方・入口の位置・MDM と同じサービスか別かは描いていません</strong>。マスタの登録の場所（N26）・データ HUB の置き場所（N27）・食い違いの正（N28・N29）も未決です（いずれも <a href="07-common-transactions.html">07</a> §8.2 の未起票の候補）。 技術前提（Python / PostgreSQL）はオーナー確認済みで、生産管理は Java と仮置き（Q-38）です。<strong>DWH とインフラとテナント分離は未決</strong>です。</p>
+<p><strong>A-20 の「GrowthNow 本体」の段だけを拡大し、アプリケーションの範囲で「何をどこに置き、どこが何の正本になるか」</strong>を 1 枚にしたものです。図の上に A-20 の段を並べ、本体の段から本図へ絞っています。本体の外の段（ユーザー企業・AX 化（アドオンを含む）・データモデル・AI 駆動開発・開発 / インフラ・請負）は、図の下に「本図の外」としてまとめました（オーナー指示 2026-12-16）。 連携は <strong>2 つの HUB</strong> で描きます。<strong>サービス HUB</strong>（SoE・リアルタイムの中継点）と、<strong>データ HUB</strong>（SoR・時間・日次で同期した唯一の正式データ）です（<a href="05-data-future.html">05</a> §1.0）。<strong>サービス HUB の方式（案 A / B / 折衷）は N21 で未決</strong>です。枠は破線にし、中には両案に共通する機能（同期 API・共通トランザクション・イベント・仕訳ゲートウェイ）を並べただけで、<strong>サービスの切り方・入口の位置・MDM と同じサービスか別かは描いていません</strong>。マスタの登録の場所（N26）・データ HUB の置き場所（N27）・食い違いの正（N28・N29）も未決です（いずれも <a href="05-data-future.html">05</a> §10.4 の未起票の候補）。 技術前提（Python / PostgreSQL）はオーナー確認済みで、生産管理は Java と仮置き（Q-38）です。<strong>DWH とインフラとテナント分離は未決</strong>です。</p>
 <blockquote><strong>【前提のズレ 2 件】</strong> <code>system-architect</code> の指摘により判明しました。  | # | 本図が確定として扱っているもの | 台帳の状態 | |---|---|---| | 1 | マスタはデータハブ方式 | <strong>Q-02 は未決</strong>（12/19） | | 2 | 販売管理は Python / PostgreSQL | <strong>Q-29 は未決</strong>（規模・スキーマ・CDC 可否は未確認） |  オーナー発言を根拠に確定として描いていますが、<strong>台帳側は未決のままです</strong>。 どちらかに揃える必要があります。</blockquote>
 <!-- diagram:a-01 -->
 <div class="fig">
@@ -660,7 +669,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <rect x="292" y="256" width="578" height="34" rx="14" fill="var(--accent)" opacity="1"/>
   <rect x="292" y="276" width="578" height="14" fill="var(--accent)" opacity="1"/>
   <text x="306" y="279" font-size="13.5" font-weight="700" fill="#fff">連携 — 2 つの HUB</text>
-  <text x="856" y="278" text-anchor="end" font-size="10" fill="#fff" opacity=".9">07 §5.0</text>
+  <text x="856" y="278" text-anchor="end" font-size="10" fill="#fff" opacity=".9">05 §1.0</text>
   <rect x="886" y="256" width="258" height="420" rx="14" fill="color-mix(in srgb,var(--ok) 6%,var(--bg3))" stroke="var(--ok)" stroke-width="1.6" stroke-dasharray="8 6" opacity=".55"/>
   <rect x="886" y="256" width="258" height="34" rx="14" fill="var(--ok)" opacity=".7"/>
   <rect x="886" y="276" width="258" height="14" fill="var(--ok)" opacity=".7"/>
@@ -697,10 +706,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <path d="M329,326 H475 L488,352.0 L475,378 H329 L316,352.0 Z" fill="var(--bg2)" stroke="var(--info)" stroke-width="1.8"/>
   <text x="402.0" y="342" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">同期 API</text>
   <text x="402.0" y="356" text-anchor="middle" font-size="9" fill="var(--muted)">REST＋JSON・OpenAPI</text>
-  <text x="402.0" y="370" text-anchor="middle" font-size="9" fill="var(--muted)">Cognito JWT（07 §5.6）</text>
+  <text x="402.0" y="370" text-anchor="middle" font-size="9" fill="var(--muted)">Cognito JWT（05 §1.6）</text>
   <rect x="500" y="326" width="192" height="52" rx="10" fill="var(--bg2)" stroke="var(--info)" stroke-width="1.8"/>
   <text x="596.0" y="342" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">共通トランザクション</text>
-  <text x="596.0" y="356" text-anchor="middle" font-size="9" fill="var(--muted)">7W2H で汎化（07 §6）</text>
+  <text x="596.0" y="356" text-anchor="middle" font-size="9" fill="var(--muted)">7W2H で汎化（04 §5.6）</text>
   <text x="596.0" y="370" text-anchor="middle" font-size="9" fill="var(--muted)">採番・冪等・引当・与信残</text>
   <rect x="712" y="318" width="134" height="52" rx="8" fill="var(--bg3)" stroke="var(--info)" stroke-width="1.1" opacity=".55"/><rect x="708" y="322" width="134" height="52" rx="8" fill="var(--bg3)" stroke="var(--info)" stroke-width="1.1" opacity=".55"/><rect x="704" y="326" width="134" height="52" rx="8" fill="var(--bg2)" stroke="var(--info)" stroke-width="1.8"/>
   <text x="775.0" y="342" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">イベント</text>
@@ -776,7 +785,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <text x="960" y="722" text-anchor="middle" font-size="9" fill="var(--muted)">ジョブ（締め・夜間）・監視・リリース</text>
   <text x="36" y="756" font-size="10.5" font-weight="700" fill="var(--text)">この構成の要点</text>
   <text x="36" y="774" font-size="9.5" fill="var(--muted)">・各アプリは自分の取引を持つ（アプリとデータ HUB のどちらを正本とするかは N29）。アプリどうしは直接つながず、リアルタイムが要る共通の取引はサービス HUB の同期 API を通す</text>
-  <text x="36" y="790" font-size="9.5" fill="var(--muted)">・データ HUB は、マスタ（ゴールデン）と確定した取引を時間・日次で集めた唯一の正式データ。データは HUB の片方だけ / 両方で持つものに分かれる（07 §5.0）</text>
+  <text x="36" y="790" font-size="9.5" fill="var(--muted)">・データ HUB は、マスタ（ゴールデン）と確定した取引を時間・日次で集めた唯一の正式データ。データは HUB の片方だけ / 両方で持つものに分かれる（05 §1.0）</text>
   <text x="36" y="806" font-size="9.5" fill="var(--muted)">・仕訳は「イベント → 仕訳ゲートウェイ → 会計」の 1 経路だけ。マスタの参照は基準日を必須にする（履歴が崩れるため）</text>
   <text x="20" y="862" font-size="10.5" font-weight="700" fill="var(--text)">本図の外</text>
   <text x="20" y="876" font-size="9" fill="var(--muted)">（A-20 のほかの段）</text>
@@ -826,6 +835,52 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </svg>
 </div>
 <!-- /diagram:a-01 -->
+<h3>1.3 ブループリントを読み直して分かったこと（2026-12-16）</h3>
+<p>オーナーから原本の PDF を受け取り、画像を 90° 回して読み直しました。 <a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画</a> §1.1 の書き起こしと違う点が 3 つあります。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>原本で読めること</th><th>12/07 の書き起こし</th><th>影響</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>「勤怠管理・経費管理・明細発行」の列から「現状クラウドサービス 6 億（@400 円/月）・830 社・18 万 Lic」へ矢印が引かれている</strong>。根元は経費管理の右端に見え、列全体からか経費管理だけからかは判別できない</td><td>矢印は書かれていない</td><td>今の 6 億の事業は、勤怠・経費・明細の製品である可能性がある。<strong>Q-39（会計・経費・明細はどの群か）の手がかり</strong>。オーナーに確認が要る（未確認）</td></tr>
+<tr><td>2</td><td>「会計」は ERP の箱の中ではなく、<strong>ERP と HCM・GW の間に独立した縦長の箱</strong>で置かれている</td><td>ERP の下位に会計を並べていた</td><td>会計を ERP 群・HCM 群のどちらにも入れない読み方ができる。図では独立した群にした</td></tr>
+<tr><td>3</td><td>比較の吹き出し（D365・SAS）は「<strong>ツール</strong>」の箱を指し、「AI 受託開発」の吹き出しは <strong>ERP</strong> の箱を指している</td><td>AI 受託開発は ERP の箱に併記と読んでいた（プログラム計画 §3.4）。D365 の指す先は書かれていない</td><td>D365 と比べている対象が「ツール」なのか製品全体なのかが分からない（未確認）</td></tr>
+</tbody></table></div>
+<p>ほかに、「全データを保有」の帯から目標（仮に @8,000…120 億 5 年以内）への矢印と、請負 2 つ（現行レガシー AX マイグレーション・他新規開発）から収益源の箱への矢印も原本にあります。 12/07 の書き起こしはこれらを表へ転記しただけで、矢印は描いていません。 市場の数字、AX 化の流れ、ユーザー固有アドオン環境、インフラ環境の AWS・Vercel・GitHub、請負の 3 つ、収益源 4 つの文言は書き起こしのとおりでした。</p>
+<h3>1.4 段ごとの対応 — ブループリントの言葉と、書き込んだ中身</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>段</th><th>ブループリントの言葉</th><th>書き込んだ中身</th><th>出典</th><th>決まっていないこと</th></tr></thead><tbody>
+<tr><td>ユーザー企業</td><td>A〜E 社、AI、市場の数字</td><td>企業ごとにテナント。企業の中の AI も利用者に数える</td><td>ブループリント</td><td>「AI」の雲が何を指すか（未確認）</td></tr>
+<tr><td>AX 化</td><td>AX 化、AX コンサルティング、★AI エージェント・AI フリー開発、★BI ツール不要・コンサル不要、★キントーン化</td><td><strong>AI エージェント・AI フリー開発は Claude Code で実施し、過去のアーキテクチャや業務知識は AWS 側に持つ</strong>（オーナー 2026-12-16。下の注）。BI ツール不要の実体は組み込み BI。キントーン化は D-02「顧客がアプリを改修できる仕組み」</td><td>オーナー、台帳 D-01・D-02、<a href="06-ai-driven-future.html">06</a>、<a href="03-infrastructure.html">03</a> §4・§5</td><td>製品の中の AI エージェント（03 では Bedrock）との関係（N30）、Q-32、キントーン化の実現方式</td></tr>
+<tr><td>アドオン</td><td>ユーザー固有アドオン環境（サードパーティ化）</td><td>顧客改修機構（Lambda）・ext スキーマ・ノーコード設定。公開 API・Webhook</td><td><a href="02-system.html">02</a> §4 L2・§6</td><td>Q-01、外部向けの入口</td></tr>
+<tr><td>本体: 入口</td><td>テナント方式、ツール</td><td>画面（TypeScript）・企業 SSO（Cognito）・API ゲートウェイ</td><td><a href="02-system.html">02</a> §4、<a href="03-infrastructure.html">03</a> §4</td><td>Q-03、画面の枠組み、「ツール」の中身</td></tr>
+<tr><td>本体: 業務アプリ</td><td>ERP、会計、HCM・GW、勤怠・経費・明細</td><td>販売（Python・ベータ）、生産（<strong>Java と仮置き</strong>・PoC）、店舗・購買（Q-31）、HCM 4 つ</td><td><a href="00-overview.html">00</a> §2・§3</td><td>Q-31、Q-39、Q-38</td></tr>
+<tr><td>本体: 統合・ハブ</td><td>（無し）</td><td>共通トランザクション、ハブサービス、イベント、仕訳ゲートウェイ</td><td><a href="04-data.html">04</a> §3.4、<a href="05-data-future.html">05</a> §1</td><td>N21（方式）、Q-40（範囲）</td></tr>
+<tr><td>本体: データ</td><td>★全データを保有</td><td>Aurora PostgreSQL 1 クラスタ・スキーマ 7 つ、S3・Redshift・Glue、S3 Object Lock</td><td><a href="03-infrastructure.html">03</a> §4.1・§5</td><td>Q-02、Q-32</td></tr>
+<tr><td>本体: 横断</td><td>（無し）</td><td>A 認証・テナント、B 監査・法令、C 運用</td><td><a href="02-system.html">02</a> §4</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>データモデル</td><td>（無し）</td><td>縦 5 段 × 横 4 列とテナントの軸。番号つきの抜粋</td><td><a href="04-data.html">04</a> §1・§3.3</td><td>N1 ほか 04 §7</td></tr>
+<tr><td>AI 駆動開発</td><td>（無し）</td><td>人 → Claude Code → GitHub → Actions → AWS と、行き来する札 8 種</td><td><a href="06-ai-driven-future.html">06</a> §2・§4</td><td>プログラムの作り方</td></tr>
+<tr><td>開発 / インフラ環境（ブループリントでは「インフラ環境」。オーナー 2026-12-16 に改名）</td><td>AWS、Vercel、GitHub</td><td>AWS に一本化を推奨。<strong>Vercel は PoC 段階で使う</strong>（オーナー 2026-12-16）。Claude Code・PostgreSQL・言語（Python と Java を別の箱にした）を足した</td><td>オーナー、台帳 D-01、<a href="03-infrastructure.html">03</a> §0・§5・§7・§9</td><td>Q-20（使い分けの基準）を決定とするか</td></tr>
+<tr><td>請負・受託</td><td>ERP カスタマイズ、現行レガシー AX マイグレーション、他新規開発、AI 受託開発（ERP を指す吹き出し）</td><td>4 つを並べた。AI 受託開発をここに置いたのは筆者の解釈。<strong>請負・受託から GrowthNow 本体と AX 化への線（将来の移行）を足した</strong>（オーナー 2026-12-16）</td><td>ブループリント</td><td>製品とどう線を引くか（Q-01）</td></tr>
+</tbody></table></div>
+<p><strong>言語の仮置き（2026-12-16 オーナー）</strong>: 生産管理は Java の可能性が高いため Java と仮置きし、販売管理と新規は Python とする。 混在の境界は業務アプリと統合の間の 1 本に限る（<a href="02-system.html">02</a> §4）。</p>
+<p><strong>AX 化の「★ AI エージェント・AI フリー開発」について（オーナー 2026-12-16）</strong>: ここは <strong>Claude Code で実施</strong>し、過去のアーキテクチャや業務知識は <strong>AWS 側に持つ</strong>、という <a href="06-ai-driven-future.html">06 AI 駆動開発の将来像</a> のイメージです。図 A-20 では、この箱と、AI 駆動開発の区画の AWS の箱（「定義の同期先（G3）」）に書き込みました。06 との対応は次のとおりです。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>オーナーのイメージ</th><th>06 での書き方</th><th>まだ決まっていないこと</th></tr></thead><tbody>
+<tr><td>Claude Code で実施する</td><td>AI 駆動開発の中心は Claude Code（Skill・Subagent）。人が決め、Claude Code が作り、GitHub で確かめる（06 §2 の図 A-10・§1.5）</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>過去のアーキテクチャ・業務知識を AWS 側に持つ</td><td>06 は<strong>知識の原本を GitHub に置く</strong>（06 §0）。知識 K1〜K6 は <code>knowledge/</code> に置く想定で、いまは Markdown の文章（06 §3）。AWS（Glue Data Catalog）に載せて Claude Code から引くのは <strong>G3</strong>（06 §6）</td><td>原本を GitHub に置き AWS に同期するか、AWS を原本にするか。<a href="05-data-future.html">05</a> の N7 は<strong>データ定義</strong>の原本の問いで、アーキ標準や業務知識まで含むかは決めていない。AWS Context を使うかは、東京に無いため 05 の N9 次第。06 で AWS に置くのはデータ定義と DDL だけで、アーキ標準を AWS に置くとは書いていない。G3 で AWS を使うのはクラウドの選定 Q-20 が前提（06 §0・§6）</td></tr>
+</tbody></table></div>
+<p><strong>台帳では D-01（2026-12-07）で「AI 駆動開発は、まず (a) 開発手法として標準化する」と決めています。</strong> 今回のオーナーの言葉は、この (a) の具体化と読めます。一方、12/07 のプログラム計画 §3.4 は、この箱から「BI ツール不要・コンサル不要」と「キントーン化」へ伸びる矢印が <strong>(b) 製品機能の読みを支える</strong>と書いています。D-02（キントーン化 = 顧客がアプリを改修できる仕組み）も、参考に「UI から Claude Code を呼ぶ」実装を挙げています。また <a href="03-infrastructure.html">03</a> §4・§5 は、<strong>製品の中で動く AI エージェント</strong>を Amazon Bedrock（使うモデルは未決）として置いています。(b) を扱うか、製品の AI エージェントも Claude Code に寄せるのかは D-01 でも決めておらず、本書では <strong>N30</strong> として残します（§5.2 の 10）。</p>
+<p><strong>請負・受託から GrowthNow 本体・AX 化への線（オーナー 2026-12-16）</strong>: 請負・受託の仕事も、将来は GrowthNow と AX 化へつながり、移行を見据える、というイメージです。図では最下段から本体と AX コンサルティングへ緑の点線で描きました。<strong>何を・いつ・どう移すか（受託で作ったアプリをアドオン環境に載せるのか、顧客を GrowthNow のテナントに移すのか）は設計していません</strong>（§5.2 の 12）。</p>
+<p><strong>開発 / インフラ環境の Vercel（オーナー 2026-12-16）</strong>: Vercel は <strong>PoC 段階で使う</strong>イメージです。台帳の決定済み <strong>D-01（2026-12-07）は、AI 駆動開発の前提を「Claude Code × GitHub × AWS/Vercel」としており</strong>、段の名前を「開発 / インフラ環境」にしたことと合わせて、この位置づけを裏づけます。一方、<a href="03-infrastructure.html">03</a> §0・§7 は <strong>PoC を含めて AWS 一本化を推奨</strong>しています（03 §5 の段階 1「最小（PoC）」は単一 AWS アカウント、§6.2 の開発アカウントは「日々の開発と PoC」、§7 の最初の一歩は RLS の PoC）。オーナーの「PoC で Vercel」はこの推奨と一部ずれ、03 §9 の採らなかった案「画面だけ Vercel に置く」を再検討する条件（画面層の高速反復が必要になったとき）に近いと筆者は読みます。台帳の Q-20（AWS と Vercel の使い分けの基準。アーキ、期限 1/9）をこれで決定とするかは確かめていません（§5.2 の 11）。</p>
+<h3>1.5 名前が揃っていない箇所（本図での扱い）</h3>
+<p>文書によって呼び名が違うものがあります。本図は <a href="03-infrastructure.html">03</a> §4.1 に合わせました。 群の切り方も図によって違います。会計・経費・明細をどの群に入れるかは Q-39 で未決のため、<a href="02-system.html">02</a> の A-19 は 02 の区分（会計・経費を 1 つ）、本図 A-20 はブループリント原本の配置（会計を独立、経費を勤怠・明細と並べる）に従いました。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>対象</th><th>呼び名の揺れ</th><th>本図</th></tr></thead><tbody>
+<tr><td>ハブのスキーマ</td><td>以前は <code>mdm</code> / <code>ods</code>（A-01）と <code>hub</code>（02・03・04）。A-01 は 2026-12-16 に <code>hub</code> に揃えた</td><td><code>hub</code></td></tr>
+<tr><td>ハブそのもの</td><td>データハブ / ハブサービス（MDM）/ MDM サービス</td><td>ハブサービス（MDM）</td></tr>
+<tr><td>生産のスキーマ</td><td><code>prod</code> と <code>production</code></td><td><code>production</code></td></tr>
+<tr><td>共通トランザクションの数</td><td>4 件（04）と 6 件 + 候補 3 件（07）</td><td>04 の 4 件</td></tr>
+<tr><td>「段階」</td><td>PoC・検証・本番（03）、1〜3（05）、G1〜G3（06）</td><td>図では使わない</td></tr>
+</tbody></table></div>
+<p>店舗管理・購買・経費のスキーマは割り当てられていません（03 §4.1）。</p>
 <hr>
 <h2 id="h2">2. いま何がどこまでできているか</h2>
 <p><strong>【オーナー確認 2026-12-09】</strong> 既存システムの状況が判明しました。</p>
@@ -1054,27 +1109,44 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>Q-32 DWH</td><td>分析・活用の「DWH・クエリ基盤」（破線）</td><td>分析側が組めない</td></tr>
 <tr><td>Q-01 顧客改修の線引き</td><td>「本図の外」の AX 化（アドオン環境を含む）（破線）</td><td>データモデルを固定できない</td></tr>
 <tr><td>Q-29 / Q-30 既存アプリ</td><td>左の成熟度バッジ（ベータ版 / PoC）</td><td>統合か連携かで、連携（サービス HUB・データ HUB への同期）の重さが変わる</td></tr>
-<tr><td>N21 サービス HUB の方式（07 §8.2 の未起票の候補）</td><td>サービス HUB の枠（破線）</td><td>案 A / B / 折衷のどれかで、入口と共通サービスの描き方が変わる（07 §7）</td></tr>
-<tr><td>N26〜N29 データ HUB（07 §8.2 の未起票の候補）</td><td>データ HUB の枠と説明文</td><td>マスタの登録場所（N26）、置き場所と同期の間隔（N27）、食い違いの正（N28・N29）が決まらない</td></tr>
+<tr><td>N21 サービス HUB の方式（05 §10.4 の未起票の候補）</td><td>サービス HUB の枠（破線）</td><td>案 A / B / 折衷のどれかで、入口と共通サービスの描き方が変わる（05 §3）</td></tr>
+<tr><td>N26〜N29 データ HUB（05 §10.4 の未起票の候補）</td><td>データ HUB の枠と説明文</td><td>マスタの登録場所（N26）、置き場所と同期の間隔（N27）、食い違いの正（N28・N29）が決まらない</td></tr>
 <tr><td>Q-31 店舗・購買 / Q-38 言語 / Q-39 会計</td><td>業務アプリの破線とバッジ</td><td>アプリの数と言語、仕訳を受ける側が決まらない</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h5">5. このドキュメントで確認していないこと</h2>
+<h3>5.1 全体図・成熟度・製品構成</h3>
 <ol>
 <li><strong>§1.2 の図 A-01 は、台帳で未決の 2 点（Q-02 マスタの持ち方 / Q-29 既存販売管理の実態）を確定として描いている</strong>。オーナー発言が根拠で、台帳側と揃えていない</li>
 <li>§2 の成熟度（ほぼ完成 / ベータ版 / PoC）は<strong>オーナーからの聞き取り</strong>で、実物のコード・画面・データを見ていない</li>
 <li><strong>店舗管理、会計 / 経費 / 明細発行の状況は未確認</strong>（Q-31 / Q-39）</li>
 <li>§3 の MDM に入れる範囲（どのトランザクションまで共通化するか）は<strong>線引きしていない</strong>（Q-40）</li>
 <li>本書は 2026-12-10 に PJ 運営ガイドから<strong>移設しただけ</strong>で、内容の再検証はしていない</li>
-<li>§1.1 の A-20 は素案で、ブループリントの読み取りにオーナー未確認の解釈を含む（<a href="08-growthnow-overview.html">08</a> §5）。本書では図を載せただけで、§2〜§4 の記述と A-20 の箱を 1 つずつ突き合わせてはいない</li>
-<li><strong>§1.2 の A-01 は 2026-12-16 にオーナー指示で描き直した</strong>（A-20 からのスコープ、2 つの HUB、スキーマ名を <code>hub</code> に、生産の Java、店舗・購買、Vercel の PoC）。サービス HUB とデータ HUB の分け方はオーナーの言葉（12/16）からの筆者の解釈を含み（07 §5.0）、<strong>方式（N21）とデータ HUB の置き場所（N27）は未決のまま</strong>描いている。A-01 と A-20 の箱を 1 つずつ突き合わせてはいない</li>
+<li>§1.1 の A-20 は素案で、ブループリントの読み取りにオーナー未確認の解釈を含む（§5.2）。本書では図を載せただけで、§2〜§4 の記述と A-20 の箱を 1 つずつ突き合わせてはいない</li>
+<li><strong>§1.2 の A-01 は 2026-12-16 にオーナー指示で描き直した</strong>（A-20 からのスコープ、2 つの HUB、スキーマ名を <code>hub</code> に、生産の Java、店舗・購買、Vercel の PoC）。サービス HUB とデータ HUB の分け方はオーナーの言葉（12/16）からの筆者の解釈を含み（05 §1.0）、<strong>方式（N21）とデータ HUB の置き場所（N27）は未決のまま</strong>描いている。A-01 と A-20 の箱を 1 つずつ突き合わせてはいない</li>
 <li><strong>A-20（親の図）は統合・ハブとデータを 1 段ずつで描いたままで、A-01 の 2 つの HUB の分け方をまだ反映していない</strong>（ハブサービス（MDM）も A-20 では統合・ハブの段、A-01 ではデータ HUB）。反映は <a href="../pre-project-plan.html">事前整理の計画</a> 2-2 で行う</li>
-<li>A-01 でデータ HUB の中に S3（原本）を置いたのは筆者の配置で、07 §5.0 にも A-20 にも無い</li>
+<li>A-01 でデータ HUB の中に S3（原本）を置いたのは筆者の配置で、05 §1.0 にも A-20 にも無い</li>
+</ol>
+<h3>5.2 全体イメージ詳細（図 A-20。旧 08 §5。番号は旧 08 のまま）</h3>
+<ol>
+<li><strong>ブループリントの読み直しは目視で、作成者の意図は確かめていない</strong>。§1.3 の 3 点（とくに勤怠・経費・明細 → 現状クラウドサービスの矢印の意味）はオーナーへの確認が要る</li>
+<li>「AI」の雲が何を指すかは<strong>解釈していない</strong>。図には言葉をそのまま置いた。キントーン化は台帳 D-02（顧客がアプリを改修できる仕組み）に合わせたが、実現方式は決まっていない。「ツール」の箱は「中身は未確認」とだけ書いた</li>
+<li><strong>AI 受託開発を「請負・受託」の段に置いたのは筆者の解釈</strong>。12/07 §3.4 の「AI フリー開発は開発手法か製品機能か」とは別の論点で、どちらとも決めていない</li>
+<li>「現状クラウドサービス 6 億」が<strong>年額かどうかは確かめていない</strong>。原本は「6億（@400円/月）」で、18 万 Lic × 400 円 × 12 か月 = 8.64 億と合わない（<a href="01-business.html">01</a> §2.1）</li>
+<li><strong>生産管理の Java はオーナーの見込みによる仮置き</strong>で、実物（コード・リポジトリ）を見ていない（Q-29）</li>
+<li>図の中身は、オーナー 2026-12-16 の指示で書き込んだ 5 か所（AX 化の AI エージェントの箱、AI 駆動開発の区画の AWS の箱、請負・受託からの線、Vercel の箱、段の名前「開発 / インフラ環境」）を除き、既存の文書（再編前の AR-00〜07、AI-00、台帳 open-questions.md の D-01・D-02、12/07 のプログラム計画 §3.4）からの転記で、<strong>本書で新しく決めたことは無い</strong>（図に置いた解釈は 2・3・7・8 のとおりで、いずれも決定ではない）。転記元が未決のものは未決のまま</li>
+<li>データモデル欄は 63 件からの<strong>抜粋</strong>で、各セルの代表を選んだのは筆者の判断</li>
+<li>公開 API・Webhook の箱は「サードパーティ化」から筆者が補ったもので、どの文書でも設計していない</li>
+<li>費用（ブループリントの比較・目標）は転記で、<strong>検算は <a href="01-business.html">01</a> に譲り本書ではしていない</strong></li>
+<li><strong>N30: 製品の中の AI エージェントも Claude Code に寄せるのか</strong>（D-01 は (a) 開発手法を先に決めただけで、(b) 製品機能は決めていない。<a href="03-infrastructure.html">03</a> §4・§5 は Bedrock）。決める人: 企画 + アーキ、期限: 12/26（筆者の仮置き）。<strong>台帳には未起票</strong>。過去のアーキテクチャ・業務知識を AWS 側に持つときの原本の置き場所も未決（05 の N7 はデータ定義の原本の問いで、知識全体に広げるかは別に決める）</li>
+<li>Vercel を「PoC 段階で使う」としたのはオーナーのイメージ（2026-12-16）で、<strong><a href="03-infrastructure.html">03</a> の「PoC を含めて AWS 一本化」の推奨（§0・§5・§7）と一部ずれる</strong>。03 §0 には注記を足したが推奨は変えていない。台帳 Q-20 には反映していない。PoC から本番へ移すときの扱いも決まっていない</li>
+<li>請負・受託から本体・AX 化への線は<strong>イメージだけで、移す対象・時期・方法は設計していない</strong>。受託で作ったものがアドオン環境（Q-01）に載るのか、顧客を GrowthNow のテナントに移すのかも未確認</li>
+<li>図 A-20 の製品のアイコン（AWS・GitHub・Claude・Python・PostgreSQL・Vercel・TypeScript・OpenJDK）は <a href="https://simpleicons.org/">Simple Icons</a>（v16.41.0、CC0-1.0）のパスを使った。<strong>Java のロゴは Simple Icons に無い</strong>（2026-12-16 に java.svg の取得が失敗することで確認。収録されていない理由は確かめていない）ので、Java の箱には OpenJDK のアイコンを使った。生産管理の実装が OpenJDK 系かどうかは確かめていない（Q-29）。ロゴの商標は各社に帰属する</li>
+<li><strong>A-20 は統合・ハブとデータを 1 段ずつで描いており、<a href="00-overview.html">00</a> §1.2 の A-01（2026-12-16 描き直し）の 2 つの HUB（サービス HUB / データ HUB）の分け方をまだ反映していない</strong>。反映は事前整理の計画 2-2 で行う</li>
 </ol>
 <hr>
 <h2 id="h6">関連</h2>
 <ul>
-<li><a href="08-growthnow-overview.html">08 GrowthNow 全体イメージ詳細</a> — 図 A-20 の原本と読み方</li>
 <li><a href="01-business.html">ビジネスアーキテクチャ</a></li>
 <li><a href="02-system.html">システム構成</a></li>
 <li><a href="03-infrastructure.html">インフラ構成</a></li>
@@ -1085,7 +1157,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 <li><a href="../diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 17:05</p>
+  <p class="updated">生成: 2026-12-16 17:16</p>
 </div>
 
 <div id="figBar">

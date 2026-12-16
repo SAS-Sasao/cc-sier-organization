@@ -325,7 +325,7 @@ def positioning(current: str) -> str:
     # 「どう作るか」は 2 冊。製品の構造（アーキテクチャ）と開発の仕組み（インプリメント設計）。
     # 2026-12-09 までアーキテクチャを PJ 運営ガイドに積んでいたため、列が 1 冊だった。
     g.append(docbox(COLS[1][0], 278, COLS[1][1], 54, "AR アーキテクチャ",
-                    [("AR-00〜08 製品の構造", 10.5, M, 400)],
+                    [("AR-00〜06 製品の構造", 10.5, M, 400)],
                     current=(current == "architecture")))
     g.append(docbox(COLS[1][0], 338, COLS[1][1], 54, "AI インプリメント設計",
                     [("AI-00 親 + AI-01〜07 開発の仕組み", 10.5, M, 400)],
@@ -1438,7 +1438,7 @@ def architecture() -> str:
 
     ZY0, ZY1 = 256, 676
     g.append(zone(36, ZY0, 240, ZY1 - ZY0, "業務アプリ", "正本の扱いは N29", AC2))
-    g.append(zone(292, ZY0, 578, ZY1 - ZY0, "連携 — 2 つの HUB", "07 §5.0", AC))
+    g.append(zone(292, ZY0, 578, ZY1 - ZY0, "連携 — 2 つの HUB", "05 §1.0", AC))
     g.append(zone(886, ZY0, 258, ZY1 - ZY0, "分析・活用", "将来", OK, future=True))
 
     # 業務アプリ
@@ -1460,8 +1460,8 @@ def architecture() -> str:
              f'stroke-width="1.4" stroke-dasharray="6 4"/>')
     g.append(f'<text x="316" y="{SY0+17}" font-size="11" font-weight="700" fill="{T}">サービス HUB — SoE・リアルタイムの中継点'
              f'<tspan font-size="9" font-weight="400" fill="{WARN}">　方式（案 A / B / 折衷）は N21 で未決</tspan></text>')
-    g.append(item("api", 316, SY0 + 28, 172, 52, "同期 API", "REST＋JSON・OpenAPI", "Cognito JWT（07 §5.6）", col=INFO))
-    g.append(item("proc", 500, SY0 + 28, 192, 52, "共通トランザクション", "7W2H で汎化（07 §6）", "採番・冪等・引当・与信残", col=INFO))
+    g.append(item("api", 316, SY0 + 28, 172, 52, "同期 API", "REST＋JSON・OpenAPI", "Cognito JWT（05 §1.6）", col=INFO))
+    g.append(item("proc", 500, SY0 + 28, 192, 52, "共通トランザクション", "7W2H で汎化（04 §5.6）", "採番・冪等・引当・与信残", col=INFO))
     g.append(item("queue", 704, SY0 + 28, 142, 52, "イベント", "Outbox →", "EventBridge・SQS（仮）", col=INFO))
     g.append(item("proc", 704, SY0 + 96, 142, 44, "仕訳ゲートウェイ", "仕訳は 1 経路だけ", col=INFO))
     g.append(f'<text x="316" y="{SY0+100}" font-size="9" fill="{WARN}">中は両案に共通する機能の並び。サービスの</text>')
@@ -1525,7 +1525,7 @@ def architecture() -> str:
     g.append(f'<text x="36" y="{PY+12}" font-size="10.5" font-weight="700" fill="{T}">この構成の要点</text>')
     for i, t in enumerate([
         "各アプリは自分の取引を持つ（アプリとデータ HUB のどちらを正本とするかは N29）。アプリどうしは直接つながず、リアルタイムが要る共通の取引はサービス HUB の同期 API を通す",
-        "データ HUB は、マスタ（ゴールデン）と確定した取引を時間・日次で集めた唯一の正式データ。データは HUB の片方だけ / 両方で持つものに分かれる（07 §5.0）",
+        "データ HUB は、マスタ（ゴールデン）と確定した取引を時間・日次で集めた唯一の正式データ。データは HUB の片方だけ / 両方で持つものに分かれる（05 §1.0）",
         "仕訳は「イベント → 仕訳ゲートウェイ → 会計」の 1 経路だけ。マスタの参照は基準日を必須にする（履歴が崩れるため）"]):
         g.append(f'<text x="36" y="{PY+30+i*16}" font-size="9.5" fill="{M}">・{t}</text>')
 
@@ -3647,7 +3647,7 @@ def catalog_asset() -> str:
     ROWS = [("区分", "ゴールデン"), ("決める（業務）", "マスタ管理が採番"), ("正本", "ハブ"),
             ("使うアプリ", "全アプリ"), ("履歴", "有効期間"), ("範囲", "テナント"),
             ("用語（04 §8）", "ゴールデンマスタ・全社 ID"), ("判定の理由（§3.2・§4）", "本文"),
-            ("照会の規則（§5.2）", "基準日を付ける")]
+            ("照会の規則（§2.2）", "基準日を付ける")]
     ys = []
     for i, (k, v) in enumerate(ROWS):
         y = 84 + i * 48
@@ -4086,7 +4086,7 @@ def inject(path: Path, did: str, svg: str) -> bool:
 
 if __name__ == "__main__":
     targets = {
-        # A-01 は 2 箇所に載せる（運営ガイド §1.2 とアーキ 00 §1.2）。A-20 は 4 箇所（アーキ 08・アーキ 00 §1.1・運営ガイド §1.1・事前整理の計画 §2.2）。
+        # A-01 は 2 箇所に載せる（運営ガイド §1.2 とアーキ 00 §1.2）。A-20 は 3 箇所（アーキ 00 §1.1・運営ガイド §1.1・事前整理の計画 §2.2）。
         # 詳細（A-02 / A-03）はアーキテクチャ側だけ。
         "pj-operation-guide": [("o-01", positioning("pj-operation-guide")),
                                ("o-07", dev_overview()),
@@ -4101,10 +4101,17 @@ if __name__ == "__main__":
         "architecture/03-infrastructure": [("e-01", system_landscape()),
                                           ("a-13", drawio_svg(A13_DRAWIO, "A13", A13_LABEL)),
                                           ("a-14", drawio_svg(A14_DRAWIO, "A14", A14_LABEL))],
+        # 2026-12-16 再編: 旧 07 の取引（A-18・A-22）は 04、2 つの HUB（A-16・A-17・A-21・A-23）は 05、旧 08 の A-20 は 00
         "architecture/04-data": [("a-04", data_matrix()), ("a-05", golden_pattern()),
                                  ("a-06", master_decision()),
-                                 ("a-15", drawio_svg(A15_DRAWIO, "A15", A15_LABEL))],
-        "architecture/05-data-future": [("a-07", data_future()), ("a-08", catalog_asset()),
+                                 ("a-15", drawio_svg(A15_DRAWIO, "A15", A15_LABEL)),
+                                 ("a-18", drawio_svg(A18_DRAWIO, "A18", A18_LABEL)),
+                                 ("a-22", drawio_svg(A22_DRAWIO, "A22", A22_LABEL))],
+        "architecture/05-data-future": [("a-23", drawio_svg(A23_DRAWIO, "A23", A23_LABEL)),
+                                        ("a-16", drawio_svg(A16_DRAWIO, "A16", A16_LABEL)),
+                                        ("a-17", drawio_svg(A17_DRAWIO, "A17", A17_LABEL)),
+                                        ("a-21", drawio_svg(A21_DRAWIO, "A21", A21_LABEL)),
+                                        ("a-07", data_future()), ("a-08", catalog_asset()),
                                         ("a-09", future_stages())],
         "architecture/06-ai-driven-future": [("a-10", drawio_svg(A10_DRAWIO, "A10", A10_LABEL)), ("a-11", knowledge_model()),
                                              ("a-12", ai_flow())],
@@ -4131,13 +4138,6 @@ if __name__ == "__main__":
                          ("n-01", drawio_svg(N01_DRAWIO, "N01", N01_LABEL)),
                          ("a-20", drawio_svg(A20_DRAWIO, "A20", A20_LABEL))],
         "architecture/02-system": [("a-19", drawio_svg(A19_DRAWIO, "A19", A19_LABEL))],
-        "architecture/08-growthnow-overview": [("a-20", drawio_svg(A20_DRAWIO, "A20", A20_LABEL))],
-        "architecture/07-common-transactions": [("a-18", drawio_svg(A18_DRAWIO, "A18", A18_LABEL)),
-                                                ("a-16", drawio_svg(A16_DRAWIO, "A16", A16_LABEL)),
-                                                ("a-17", drawio_svg(A17_DRAWIO, "A17", A17_LABEL)),
-                                                ("a-23", drawio_svg(A23_DRAWIO, "A23", A23_LABEL)),
-                                                ("a-21", drawio_svg(A21_DRAWIO, "A21", A21_LABEL)),
-                                                ("a-22", drawio_svg(A22_DRAWIO, "A22", A22_LABEL))],
         "basics/60-metadata-hub": [("b-13", drawio_svg(B13_DRAWIO, "B13", B13_LABEL)),
                                    ("b-14", drawio_svg(B14_DRAWIO, "B14", B14_LABEL)),
                                    ("b-15", drawio_svg(B15_DRAWIO, "B15", B15_LABEL))],

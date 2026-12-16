@@ -311,10 +311,10 @@ re:Invent 2026 の週に、AWS のブログに「[AWS でエージェントの�
 - **使うほど賢くなる**: どの情報源・ルール・関係が正しい答えにつながったかを追跡し、組織全体で共有する。専門家が間違いを直すと、他のエージェントは最初から正しい答えを得る
 - **権限と監査**: エージェントは利用者の IAM の権限を引き継ぎ、利用者が見られないデータは見えない。結果は情報源まで辿れる
 - **費用**: Aurora・RDS・DynamoDB・Athena・Redshift・S3 Tables で、**コンテキストグラフの作成と保存を無償**にした（記事の記述）。問い合わせなど他の費用は記事に書かれていない
-- **提供リージョンと料金（[アーキ 05](../architecture/05-data-future.md) §6.1・§6.3 で公式から確認済み）**: 一般提供は 2026-12-01、提供は **us-east-1 / us-west-2 / eu-west-1 だけで東京は無い**（2026-12-01 の発表時点）。料金は **1 agent-unit あたり 0.04 USD**（AWS のデータから作るグラフの作成・保存は無料、最初の 30 日に無料枠あり）
+- **提供リージョンと料金（[アーキ 05](../architecture/05-data-future.md) §9.1・§9.3 で公式から確認済み）**: 一般提供は 2026-12-01、提供は **us-east-1 / us-west-2 / eu-west-1 だけで東京は無い**（2026-12-01 の発表時点）。料金は **1 agent-unit あたり 0.04 USD**（AWS のデータから作るグラフの作成・保存は無料、最初の 30 日に無料枠あり）
 - **実績として挙げた数字**（どれも記事の値）: Amazon の社内版は 1 年以上運用し、900 万超のノード・100 万超のダッシュボードとデータセット、1 日数百万件の問い合わせ。社内テストで適切なダッシュボードを見つける頻度が 40% 向上。BBVA のローン審査の試験では、生データだけのとき正答率 54% が、導入初期で 89%、修正後に最大 97%
 
-**§1〜§3.7 の Glue Data Catalog との関係は、この記事には書かれていません。** ただし [アーキ 05](../architecture/05-data-future.md) §10 で読んだ公式文書（AWS Glue tables and S3 tables - AWS Context）では、**Glue のテーブルが AWS Context の情報源の 1 つ**になっています。また、AWS Context のプレビュー機能（Snowflake・Databricks のカタログ、メタデータとリネージの自動検出）は、§3.2 の Glue Data Catalog の機能（一般提供）と名前が重なります。AWS Context が Glue の上に乗る形なのか、機能が重なる別のものなのか、全体像は確かめていません（§7 の 10）。文書（Markdown など）は Bedrock ナレッジベース（S3）を経由して取り込む形です（アーキ 05 §3.1）。
+**§1〜§3.7 の Glue Data Catalog との関係は、この記事には書かれていません。** ただし [アーキ 05](../architecture/05-data-future.md) §13 で読んだ公式文書（AWS Glue tables and S3 tables - AWS Context）では、**Glue のテーブルが AWS Context の情報源の 1 つ**になっています。また、AWS Context のプレビュー機能（Snowflake・Databricks のカタログ、メタデータとリネージの自動検出）は、§3.2 の Glue Data Catalog の機能（一般提供）と名前が重なります。AWS Context が Glue の上に乗る形なのか、機能が重なる別のものなのか、全体像は確かめていません（§7 の 10）。文書（Markdown など）は Bedrock ナレッジベース（S3）を経由して取り込む形です（アーキ 05 §6.1）。
 
 ---
 
@@ -324,8 +324,8 @@ GrowthNow の文書（アーキ 03〜06）と照らし合わせます。**ここ
 
 | 記事のポイント | GrowthNow ではどこに当たるか | 論点 |
 |---|---|---|
-| フォームで項目を揃える（Finance Certification） | [アーキ 04](../architecture/04-data.md) §3.3 の列（置き場所・区分・決める人・履歴・範囲）を、そのままフォームの項目にする案（[アーキ 05](../architecture/05-data-future.md) §4・図 A-08） | フォームの項目名と値の一覧を決めるのは誰か（[アーキ 06](../architecture/06-ai-driven-future.md) の N14「スチュワードを誰にするか」と同じ論点） |
-| 参照リンクで手順書を指す。本体は Git に置ける | 定義の原本を GitHub に置く案（[アーキ 05](../architecture/05-data-future.md) §5.1 の N7）。Glue へは Actions で同期（[アーキ 03](../architecture/03-infrastructure.md) §8.3） | 記事の形と同じ。N7 が決まれば揃う |
+| フォームで項目を揃える（Finance Certification） | [アーキ 04](../architecture/04-data.md) §3.3 の列（置き場所・区分・決める人・履歴・範囲）を、そのままフォームの項目にする案（[アーキ 05](../architecture/05-data-future.md) §7・図 A-08） | フォームの項目名と値の一覧を決めるのは誰か（[アーキ 06](../architecture/06-ai-driven-future.md) の N14「スチュワードを誰にするか」と同じ論点） |
+| 参照リンクで手順書を指す。本体は Git に置ける | 定義の原本を GitHub に置く案（[アーキ 05](../architecture/05-data-future.md) §8.1 の N7）。Glue へは Actions で同期（[アーキ 03](../architecture/03-infrastructure.md) §8.3） | 記事の形と同じ。N7 が決まれば揃う |
 | 見本の SQL（Golden query） | [アーキ 04](../architecture/04-data.md) の「照会の規則」（基準日を付けて読む等）を、見本の SQL にして参照リンクで渡す | 基準日を強制する方法がまだ無い（04 §5.2） |
 | **間違えやすいデータにも注意書き** | 各アプリにマスタのローカルコピーを持たせる場合（[アーキ 04](../architecture/04-data.md) の N6、**未決**）や、段階 2 で別の DB に写す場合は、ハブと各アプリに似た名前の表ができる。その場合は**写しの側に「正式な値はハブ」と書く**想定 | どの写しに注意書きを付けるかの一覧が無い |
 | 自動検出（数分で反映、クローラ不要） | Aurora の取り込みは**プレビュー**（東京は対象）。[アーキ 03](../architecture/03-infrastructure.md) §8.3 にクローラ案があり、一般提供を待つかクローラで始めるかは §8.5 の N19 として保留 | 記事の「数分」は登壇者の説明で、Aurora で同じかは不明 |
@@ -333,10 +333,10 @@ GrowthNow の文書（アーキ 03〜06）と照らし合わせます。**ここ
 | AI の回答に根拠を添える | [アーキ 06](../architecture/06-ai-driven-future.md) の「読んだ知識の版と未検証事項を残す」と同じ考え | GrowthNow の製品の中の AI にも同じ形を求めるか |
 | 3 つの役割 | 管理者 = アーキ担当・運用、スチュワード = **未決（[アーキ 06](../architecture/06-ai-driven-future.md) の N14）**、利用者 = 開発者と Claude Code | スチュワードが決まらないと Enrich が回らない |
 | カタログはアカウント × リージョン単位 | GrowthNow は 1 つの DB を多数のテナントで共有する。**顧客ごとの用語・指標は製品の中に別に持つ**想定（[アーキ 05](../architecture/05-data-future.md) §0 の 6） | 記事は「社内の分析」の話で、マルチテナントの製品の話ではない |
-| **AWS Context**（§3.8）: マークダウン・スキルを手で書く代わりに、文脈をグラフにして全エージェントで共有 | GrowthNow の AI 駆動開発は、知識 K1〜K8 を Git の Markdown・YAML とスキルで持つ形（[アーキ 06](../architecture/06-ai-driven-future.md)）。記事が「1 つのエージェント向けに手で書く」と呼ぶやり方に近い。ただし K1〜K8 は Git で全エージェントが共有し、Actions で検査する点で、記事の言う 1 エージェント向けの手書きとは違う | **東京リージョンでは提供されていない**（2026-12-01 の発表時点。アーキ 05 §6.1）。メタデータや照会を東京の外で扱ってよいか（アーキ 05 の **N9**）が決まるまで、GrowthNow では使えない。文書はアーキ 05 §3.1 では S3 → Bedrock ナレッジベース経由で取り込む形で、**Git から直接つなげるかは未確認**。原本を Git に置く N7（[アーキ 05](../architecture/05-data-future.md)）と両立するか |
+| **AWS Context**（§3.8）: マークダウン・スキルを手で書く代わりに、文脈をグラフにして全エージェントで共有 | GrowthNow の AI 駆動開発は、知識 K1〜K8 を Git の Markdown・YAML とスキルで持つ形（[アーキ 06](../architecture/06-ai-driven-future.md)）。記事が「1 つのエージェント向けに手で書く」と呼ぶやり方に近い。ただし K1〜K8 は Git で全エージェントが共有し、Actions で検査する点で、記事の言う 1 エージェント向けの手書きとは違う | **東京リージョンでは提供されていない**（2026-12-01 の発表時点。アーキ 05 §9.1）。メタデータや照会を東京の外で扱ってよいか（アーキ 05 の **N9**）が決まるまで、GrowthNow では使えない。文書はアーキ 05 §6.1 では S3 → Bedrock ナレッジベース経由で取り込む形で、**Git から直接つなげるかは未確認**。原本を Git に置く N7（[アーキ 05](../architecture/05-data-future.md)）と両立するか |
 | Aurora のデータグループ（§3.8・プレビュー） | GrowthNow は 1 つの DB を多数のテナントで共有し、**行レベルセキュリティで分ける**仮置き（[アーキ 03](../architecture/03-infrastructure.md)、Q-36） | 「データグループ = テナント」にすれば、テナントごとの暗号鍵・復元・移動ができる候補になる。**個別に復元できるなら、Q-36（顧客 A だけ昨日の状態に戻す）に応える手段の候補**（ただしプレビュー）。記事は 1 クラスタに千個を超えて置けるとだけ書いており、上限は書いていない。想定のテナント数との比較、スキーマを分ける今の設計（ハブ・販売など）との組み合わせは確かめていない |
 | Aurora のデータベースブランチング（§3.8・プレビュー） | AI 駆動開発で、Claude Code に動いている DB の形（知識 K8「実物の形」）を見せる場面（[アーキ 06](../architecture/06-ai-driven-future.md)） | マスキングを引き継いだ分離コピーなら、顧客のデータを見せずに試せる候補。顧客のデータを開発に使ってよいかは契約の論点 |
-| Aurora と S3 Tables の統合（§3.8・プレビュー） | Aurora から分析基盤への抽出（[アーキ 03](../architecture/03-infrastructure.md) の線 13、**方式は未決**）。データ HUB の同期（[アーキ 07](../architecture/07-common-transactions.md) §5.0 の N27）とは別物で、関わるのは分析用の写しだけ | 分析用の写しを作る方式の候補になる。分析のための複製なので、**データ HUB（唯一の正式データ）そのものを置き換えるものではないと筆者は見ている** |
+| Aurora と S3 Tables の統合（§3.8・プレビュー） | Aurora から分析基盤への抽出（[アーキ 03](../architecture/03-infrastructure.md) の線 13、**方式は未決**）。データ HUB の同期（[アーキ 05](../architecture/05-data-future.md) §1.0 の N27）とは別物で、関わるのは分析用の写しだけ | 分析用の写しを作る方式の候補になる。分析のための複製なので、**データ HUB（唯一の正式データ）そのものを置き換えるものではないと筆者は見ている** |
 | DuckDB を搭載した Athena（§3.8・プレビュー） | 分析基盤の仮置きは S3（Iceberg）+ Redshift Serverless（[アーキ 03](../architecture/03-infrastructure.md)、Q-32） | 製品の中の AI が 1 つの質問で多数のクエリを投げる前提なら、比較の候補に足す。費用は記事の「最大 50% 減」しか無い |
 
 **一番効きそうなのは、記事の結びの「小さく試す」です。** GrowthNow なら、「品目の正式名称はどの表から引くか」のように**いつも聞かれる問い**を 1 つ選び、答え（使う表・SQL・除く条件）と、間違えやすい表の注意書きを書くところから始められます。
@@ -387,7 +387,7 @@ GrowthNow の文書（アーキ 03〜06）と照らし合わせます。**ここ
 | 記事が挙げた公式ドキュメント | [自動検出](https://docs.aws.amazon.com/glue/latest/dg/catalog-auto-discovery.html) / [業務文脈](https://docs.aws.amazon.com/glue/latest/dg/catalog-business-context.html) / [セマンティック検索](https://docs.aws.amazon.com/glue/latest/dg/catalog-semantic-search.html) / [システムテーブル](https://docs.aws.amazon.com/glue/latest/dg/catalog-system-tables.html) / [参照リンク](https://docs.aws.amazon.com/glue/latest/dg/catalog-reference-links.html) | **今回は取得していない**（リンクの記載のみ） |
 | 一般提供の発表 | [自動取り込み・注釈・セマンティック検索](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-semantic-search/) / [Snowflake・Databricks との連携](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-third-party-catalog-integrations/) | **今回は取得していない** |
 | §3.8 の記事の記述（提供リージョン・料金・Glue との関係を除く） | [AWS でエージェントのデータ活用能力を最大化](https://aws.amazon.com/jp/blogs/news/aws-helps-agents-do-more-with-your-data/)（AWS ブログ、Matt Wood、2026-12-15） | 2026-12-16 / **curl** / 本文 7,481 字を抽出して全文を読んだ |
-| §3.8 の提供リージョン・料金・Glue が情報源であること・Bedrock 経由 | [アーキ 05](../architecture/05-data-future.md) §10 の出典（[AWS Context is now generally available](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/)（2026-12-01）・[AWS Context pricing](https://aws.amazon.com/data/context/pricing/)・[AWS Glue tables and S3 tables - AWS Context](https://docs.aws.amazon.com/context/latest/userguide/glue-data-catalog-source.html)） | 本資料では読み直していない（アーキ 05 の確認結果を引用） |
+| §3.8 の提供リージョン・料金・Glue が情報源であること・Bedrock 経由 | [アーキ 05](../architecture/05-data-future.md) §13 の出典（[AWS Context is now generally available](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/)（2026-12-01）・[AWS Context pricing](https://aws.amazon.com/data/context/pricing/)・[AWS Glue tables and S3 tables - AWS Context](https://docs.aws.amazon.com/context/latest/userguide/glue-data-catalog-source.html)） | 本資料では読み直していない（アーキ 05 の確認結果を引用） |
 | §3.8 の英語の原文 | 記事末尾の「原文」リンク（[aws.amazon.com/jp/blogs/aws/…](https://aws.amazon.com/jp/blogs/aws/aws-helps-agents-do-more-with-your-data/)） | **取得していない**。訳の確認はしていない |
 | §3.8 が挙げた製品ページ | [AWS Context](https://aws.amazon.com/data/context) / [Amazon Athena](https://aws.amazon.com/athena/) / [Agent Toolkit for AWS](https://aws.amazon.com/products/developer-tools/agent-toolkit-for-aws/) / [re:Invent News Brief](https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates) | **取得していない**（リンクの記載のみ）。Aurora の新機能には記事内のリンクが無い |
 | 図のアイコン | AWS・GitHub・Claude のロゴは [Simple Icons](https://simpleicons.org/)（v16.41.0、CC0-1.0）のパスを使用。人のアイコンは自作 | 2026-12-16 |
@@ -400,7 +400,7 @@ GrowthNow の文書（アーキ 03〜06）と照らし合わせます。**ここ
 2. **セッションの動画を見ていません。** 記事（動画の要約）をさらに要約しています
 3. 記事の Power Agents の節に「そこで登場するのがです」と**語が抜けている箇所**があります。前後の文脈から「参照リンク」と読みました
 4. 「多くのリソースは数分以内に反映」は**登壇者の説明**で、サービスごとの間隔は確かめていません。Aurora での反映の速さも不明です
-5. 「商用 32 リージョンで一般提供」に**東京が含まれるか**は確かめていません（[アーキ 05](../architecture/05-data-future.md) §9 の 2 と同じ）。Aurora のテーブル情報の取り込みがプレビューであることは、アーキ 05 で公式ドキュメントにより確認済みです
+5. 「商用 32 リージョンで一般提供」に**東京が含まれるか**は確かめていません（[アーキ 05](../architecture/05-data-future.md) §12.1 の 2 と同じ）。Aurora のテーブル情報の取り込みがプレビューであることは、アーキ 05 で公式ドキュメントにより確認済みです
 6. **Glue Data Catalog の機能（§1〜§3.7）の料金を確かめていません**
 7. デモの数字（地域別の純売上高）は**デモ用の架空の値**です
 8. §4 の GrowthNow への当てはめは**筆者の考え**で、試していません
@@ -410,4 +410,4 @@ GrowthNow の文書（アーキ 03〜06）と照らし合わせます。**ここ
 12. §3.8 の**プレビュー・予定の機能**（Aurora の新機能・DuckDB の Athena など）が東京リージョンで使えるか、その料金は確かめていません。AWS Context 本体の提供リージョン（東京なし）と料金は、アーキ 05 が公式で確認した結果を引いています（本資料では公式を読み直していません）
 13. §3.8 は日本語訳の記事で、英語の原文と照らしていません
 14. §4 に足した 5 行（AWS Context・データグループ・ブランチング・S3 Tables 統合・DuckDB の Athena）の GrowthNow への当てはめは**筆者の考え**です。とくにデータグループを「テナントの単位」にできるか（行レベルセキュリティとの関係・上限）は試していません
-15. AWS Context が、行レベルセキュリティで分けたテナントの境界を守るかは確かめていません（アーキ 05 §6.2・§9 の 8 と同じ）。§3.8 の「利用者が見られないデータは見えない」は IAM の権限の話です
+15. AWS Context が、行レベルセキュリティで分けたテナントの境界を守るかは確かめていません（アーキ 05 §9.2・§12.1 の 8 と同じ）。§3.8 の「利用者が見られないデータは見えない」は IAM の権限の話です
