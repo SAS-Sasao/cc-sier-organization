@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-15T18:22:51",
-  "case_count": 386,
+  "updated_at": "2026-12-16T13:24:25",
+  "case_count": 388,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -39,6 +39,25 @@
         "複数",
         "subagent",
         "で設計書を並列生成する際"
+      ]
+    },
+    {
+      "subagent": "general",
+      "failure_reason": "\"作業中に hook が task-log へ ## reward を差し込むので、完了時に「## reward 以降を削除」すると後から追記した節まで消える\"",
+      "count": 1,
+      "avg_score": 0.0,
+      "source": "feedback-memory",
+      "feedback_id": "task-log-reward-midfile",
+      "how_to_apply": "reward を消すときは、末尾までではなく ```` ## reward\\n```yaml ... ``` ```` のブロックだけを正規表現で取り除く。消したあとに `grep -n '^##'` で節が残っているかを見てから evaluate_session を実行する。[[cc-sier-pending-items]]",
+      "match_keywords": [
+        "task",
+        "log",
+        "reward",
+        "midfile",
+        "\"作業中に",
+        "hook",
+        "task",
+        "log"
       ]
     },
     {
@@ -11950,6 +11969,69 @@
           ".companies/domain-tech-collection/docs/erp/architecture/04-data.md"
         ],
         "started": "2026-12-15T18:04:55"
+      }
+    },
+    {
+      "id": "20261216-010549-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.9,
+        "accuracy": 0.95,
+        "clarity": 1.0,
+        "total": 0.95,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup)=0.90, accuracy=avg(s2_links,s3_summary)=0.95, clarity=avg(s4_cross_domain,s6_violations)=1.00",
+        "judged_at": "2026-12-16T01:26:02+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-16T01:05:49+09:00"
+      }
+    },
+    {
+      "id": "20261216-131253-erp-metadata-hub-icons",
+      "state": {
+        "request_keywords": [
+          "classmethod",
+          "ANT313",
+          "レポート記事を要約し",
+          "初学者向けに学習用のドキュメントを作成してほしい",
+          "また",
+          "06",
+          "2.",
+          "ブループリント"
+        ],
+        "request_head": "classmethod の ANT313 レポート記事を要約し、初学者向けに学習用のドキュメントを作成してほしい。また ",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 2
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/basics/60-metadata-hub.md",
+          ".companies/domain-tech-collection/docs/erp/architecture/06-ai-driven-future.md"
+        ],
+        "started": "2026-12-16T13:05:00"
       }
     }
   ],
