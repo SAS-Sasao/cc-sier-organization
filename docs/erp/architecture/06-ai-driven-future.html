@@ -283,7 +283,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><strong>品質は知識の形と機械検査で守ります。</strong> 04 の判定基準（2 つ以上のアプリが、業務の処理中に同じ値を使うか）などを検査 V1〜V8 にして、PR ごとに Actions で走らせます。LLM の判断だけには頼りません（<a href="../implementation/02-knowledge-generation.html">インプリメント設計 02</a> §5）</li>
 <li><strong>最初の検証は GrowthNow 自身で行います。</strong> 知識から 04 の仕分けを作り直させ、手で書いた 04 と突き合わせます（再現テスト。<a href="../implementation/02-knowledge-generation.html">インプリメント設計 02</a> §8）。差が出たところが、知識に書けていないことです</li>
 <li><strong>本書の段階は G1〜G3 と呼び、05 の段階 1〜3 と区別します</strong>（§6 に対応表）。<strong>G1・G2 は GitHub と Claude Code だけで始められます。</strong> AWS（Glue Data Catalog）を使うのは G3（= 05 の段階 2 以降）で、05 の段階 2 の前提である AWS の検証環境を待ちます（クラウドは D-12 で本番 AWS と決定）</li>
-<li><strong>決めることは 5 つです</strong>（N10〜N14。§9）。前提として 05 の N7（定義の原本を GitHub に置くか）が要ります</li>
+<li><strong>決めることは 5 つです</strong>（N10〜N14。§9）。K9 を足したことで、起票前の候補として N31（過去の受託・SES の知識をどこまで読ませてよいか）が加わりました。前提として 05 の N7（定義の原本を GitHub に置くか）が要ります</li>
 </ol>
 <hr>
 <h2 id="h1">1. 何をしたいか</h2>
@@ -463,7 +463,9 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>K6</td><td>決定と未決</td><td>D-NN・Q-NN・ADR</td><td><a href="../open-questions.html">未決事項台帳</a></td><td><code>knowledge/decisions/</code></td><td>PM</td></tr>
 <tr><td>K7</td><td>案件の入力</td><td>対象業務・規模・既存システム・期限</td><td>（無し）</td><td>Issue テンプレート</td><td>PM</td></tr>
 <tr><td>K8</td><td>実物の形</td><td>動いている DB のスキーマ</td><td>（まだ無い）</td><td>マイグレーションのファイル。G3 で Glue Data Catalog</td><td>開発</td></tr>
+<tr><td><strong>K9</strong></td><td><strong>過去の受託・SES の業務知識</strong>（オーナー 2026-12-16）</td><td>過去の受託開発・SES で得た業務の流れ・用語・判定の決まり・つまずいた点</td><td>人の記憶と、各案件の手元の資料（棚卸ししていない）</td><td><code>knowledge/past/*.yaml</code>（案）。顧客を特定できない形で</td><td>未決（起票していない）</td></tr>
 </tbody></table></div>
+<p><strong>K9 は 2026-12-16 にオーナーの指示で足しました</strong>（過去の受託開発や SES の業務知識を Claude Code で使う）。取り込むもの・取り込まないもの（案）は <a href="../system-implementation-design.html">システムインプリメント設計</a> §2.3 にあります。<strong>どこまで使ってよいかは契約ごとに違うはずで、確かめていません（N31 の候補）。</strong> 図 A-10 にはまだ描いていません。</p>
 <p><strong>K1〜K6 は、いまは Markdown の文章です。</strong> Claude Code は文章も読めますが、検査（V1〜V8）が読めるのは項目に分かれた形だけです。そのため K3・K4 から YAML にします（G1）。</p>
 <h3>3.2 知識のつながり（メタモデル）</h3>
 <!-- diagram:a-11 -->
@@ -713,6 +715,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>N12</td><td>顧客ごとの知識（顧客が足した用語・区分）をどう分けて置くか</td><td>G3（他の案件・顧客への展開）が始められない</td><td>企画 + アーキ</td><td>1/16</td></tr>
 <tr><td>N13</td><td>再現テストの合格の基準をどうするか</td><td>G2 の終わりが判定できない</td><td>オーナー</td><td>1/16</td></tr>
 <tr><td>N14</td><td>データスチュワード（台帳の差分を承認する人）を誰にするか</td><td>CODEOWNERS が書けず、承認の流れ（§4 の 7）が回らない</td><td>オーナー + 業務</td><td>1/9</td></tr>
+<tr><td>N31</td><td>過去の受託開発・SES の業務知識を、どの範囲まで Claude Code に読ませてよいか（契約・顧客を特定できない形の基準）</td><td>K9 を取り込めない（<a href="../system-implementation-design.html">システムインプリメント設計</a> X-14）。取り込んでから問題が出ると、知識の版から消す作業になる</td><td>オーナー + 営業（案）</td><td>1/16</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h10">10. 用語</h2>
@@ -749,6 +752,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li>A-10 の SVG は draw.io の原本を自前のスクリプト（<code>tools/visual/drawio2svg.py</code>）で変換したものです。draw.io で開いたときの見た目（文字の折り返し・角の丸み・アイコンの位置）と一致するかは、draw.io 側では確かめていません</li>
 <li>③ の DDL 案（<code>proposals/{案件}/</code>）を ⑥ の <code>db/migrations/</code> へ移す手順と、<code>db/</code> を知識と同じリポジトリに置くか（N11）は決めていません。製品のプログラム（API・画面・テスト）を生成する流れも設計していません</li>
 <li>A-10 のアイコンは <a href="https://simpleicons.org/">Simple Icons</a>（v16.41.0、CC0-1.0）の GitHub・GitHub Actions・Claude・AWS のパスを使いました。ロゴの商標は各社に帰属します。人とオブジェクトの種類のアイコンは自作です</li>
+<li><strong>K9（過去の受託・SES の業務知識）はオーナーの指示（2026-12-16）を書き留めただけ</strong>で、どんな知識がどれだけあるか、契約上使ってよいかは確かめていない（N31）。図 A-10 にも描いていない</li>
 </ol>
 <hr>
 <h2 id="h12">関連</h2>
@@ -761,7 +765,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="../system-implementation-design.html">システムインプリメント設計</a> — AI 駆動開発の標準化（L-05・L-07・X-03・X-11）</li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 17:31</p>
+  <p class="updated">生成: 2026-12-16 18:28</p>
 </div>
 
 <div id="figBar">

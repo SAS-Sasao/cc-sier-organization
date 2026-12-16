@@ -276,7 +276,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>関連</td><td><a href="../architecture/06-ai-driven-future.html">06 AI 駆動開発の将来像</a> / <a href="../architecture/04-data.html">04 データモデル</a> / <a href="03-github.html">03 GitHub</a></td></tr>
 </tbody></table></div>
 <hr>
-<p><strong>何を作りたいか（将来像・ブループリント・知識の一覧・生成の流れ）は <a href="../architecture/06-ai-driven-future.html">06</a> にあります。</strong> 本書はそれを動かすための部品の設計です。知識 K1〜K8、手順 1〜9、段階 G1〜G3 は 06 の番号をそのまま使います。</p>
+<p><strong>何を作りたいか（将来像・ブループリント・知識の一覧・生成の流れ）は <a href="../architecture/06-ai-driven-future.html">06</a> にあります。</strong> 本書はそれを動かすための部品の設計です。知識 K1〜K9（K9 は 2026-12-16 追加）、手順 1〜9、段階 G1〜G3 は 06 の番号をそのまま使います。</p>
 <p><strong>本書で「02」「04」「05」とだけ書いたものは、アーキテクチャ文書（architecture/02・04・05）を指します。</strong> サブ設計を指すときはリンクを付けます。</p>
 <hr>
 <h2 id="h0">1. 扱う仕組み</h2>
@@ -284,8 +284,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <thead><tr><th>#</th><th>仕組み</th><th>状況（2026-12-07 実測）</th><th>根拠（実測）</th></tr></thead><tbody>
 <tr><td>L-05</td><td>基本設計</td><td>❌ 本リポジトリに無し</td><td>decision-cockpit に <code>basic-design</code> あり</td></tr>
 <tr><td>L-07</td><td>設計レビュー</td><td>❌ 本リポジトリに無し</td><td>decision-cockpit に多観点レビュアー 3 種あり</td></tr>
+<tr><td>X-13</td><td>知識の正本と版管理</td><td>❌ 無し（2026-12-16 追加）</td><td><code>knowledge/</code> は未作成。構成案は §2</td></tr>
+<tr><td>X-14</td><td>過去の受託・SES の知識の取り込み</td><td>❌ 無し（2026-12-16 追加）</td><td>棚卸し未着手。使ってよい範囲（N31）が未決</td></tr>
 </tbody></table></div>
-<p>親 §2 の L-05 基本設計・L-07 設計レビューを受け持ちます。L-17 図の生成（ER 図を出す。サブ設計はまだ無い、親 §4.2）と X-03 ルール体系（<a href="01-claude-code.html">01</a> が持つ）は、本書では<strong>使う側</strong>です。X-11 の中身（共通マスタの形）は <a href="05-product-standards.html">05 プロダクトの標準</a> で決め、本書はそれを検査で守らせる側です。</p>
+<p>親 §3 の L-05 基本設計・L-07 設計レビューと、2026-12-16 に足した X-13・X-14 を受け持ちます。X-14 は<strong>親 §2.3 の K9（過去の受託開発・SES の業務知識）を <code>knowledge/past/</code> に取り込む仕組み</strong>で、取り込む前に N31（使ってよい範囲）を決める必要があり、本書ではまだ中身を書きません。L-17 図の生成（ER 図を出す。サブ設計はまだ無い、親 §5.2）と X-03 ルール体系（<a href="01-claude-code.html">01</a> が持つ）は、本書では<strong>使う側</strong>です。X-11 の中身（共通マスタの形）は <a href="05-product-standards.html">05 プロダクトの標準</a> で決め、本書はそれを検査で守らせる側です。</p>
 <hr>
 <h2 id="h1">2. リポジトリの構成（案）</h2>
 <pre><code>knowledge-repo/            ← 製品リポジトリの中か、知識専用か（N11）
@@ -296,7 +298,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 │   │   └── entities/      … 1 エンティティ 1 ファイル（K3）
 │   ├── rules/             … 判定ルール・命名・テナント（K4）
 │   ├── arch/              … アプリ・スキーマ・イベントの標準（K5）
-│   └── decisions/         … D-NN・Q-NN・ADR（K6）
+│   ├── decisions/         … D-NN・Q-NN・ADR（K6）
+│   └── past/              … 過去の受託・SES の業務知識（K9。案。N31 が決まるまで作らない）
 ├── schemas/               … 上の YAML の JSON Schema（V1）
 ├── proposals/{案件}/       … 生成物。PR で入る
 ├── tools/validate/        … 検査 V1〜V8
@@ -339,7 +342,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>Hooks（手元の検査）</td><td>PR を出す前に、手元で V1〜V8 を走らせる（Actions の <code>validate</code> と同じスクリプト）</td><td>本リポジトリの L0（<code>review-erp-docs.sh</code> を手で実行）が近い形。Hooks にはしていない</td></tr>
 <tr><td>L2 レビュー</td><td>独立した文脈で採点する</td><td><code>/company-erp</code> の L2 と同じ形</td></tr>
 </tbody></table></div>
-<p>L-05 と L-07 は、親 §3.2 の実測で<strong>本リポジトリに無し</strong>（decision-cockpit にあり）でした。</p>
+<p>L-05 と L-07 は、親 §4.2 の実測で<strong>本リポジトリに無し</strong>（decision-cockpit にあり）でした。</p>
 <hr>
 <h2 id="h4">5. 機械検査 V1〜V8（案）</h2>
 <div class="table-wrap"><table>
@@ -388,6 +391,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li>業務の担当が YAML を直接直せるかは確かめていません（05 §8.1 と同じ弱点）</li>
 <li><strong><code>in_process</code>・<code>same_value</code>・<code>identity_needed</code> の 3 項目で、04 §3.2 の判定（同じ値を使うか・書くか・識別が要るか）をすべて表せるかは確かめていません</strong></li>
 <li>AI の実行費用は試算していません</li>
+<li><strong>K9（過去の受託・SES の知識）の取り込み方は書いていません。</strong> 顧客を特定できない形にする手順（誰が・何を消すか）、契約ごとの可否の確認、<code>knowledge/past/</code> を他の知識と同じリポジトリに置いてよいかは、いずれも未決（N31）</li>
 </ol>
 <hr>
 <h2 id="h9">関連</h2>
@@ -397,7 +401,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="../architecture/04-data.html">04 データモデル</a> — 台帳の中身（63 エンティティ）と判定基準</li>
 <li><a href="03-github.html">03 GitHub</a> — 承認と検査の設定</li>
 </ul>
-  <p class="updated">生成: 2026-12-16 17:31</p>
+  <p class="updated">生成: 2026-12-16 18:28</p>
 </div>
 
 <div id="figBar">
