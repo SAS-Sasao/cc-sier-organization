@@ -415,7 +415,7 @@ def stack() -> str:
              f'stroke="{BD}" stroke-width="1.6" stroke-dasharray="7 5"/>')
     g.append(iconbadge(52, 52, 16, AC2, ic_laptop))
     g.append(f'<text x="76" y="51" font-size="12.5" font-weight="700" fill="{T}">手元（ローカル端末）</text>')
-    g.append(f'<text x="76" y="67" font-size="10.5" fill="{M}">オーナーの PC。ここで対話し、ここで AI が動く</text>')
+    g.append(f'<text x="76" y="67" font-size="10.5" fill="{M}">オーナーの PC。ここで対話し、ここで AI が動く。開発環境は Docker（土台は Ubuntu と仮置き）</text>')
 
     g.append(card(44, 90, 230, 112, "オーナー", "人 — 決める・確かめる", AC2, ic_person, big=True))
     g.append(f'<text x="68" y="174" font-size="10.5" fill="{M}">範囲 / 優先順位 / 受入判定</text>')
@@ -460,22 +460,22 @@ def stack() -> str:
     g.append(f'<text x="450" y="478" text-anchor="middle" font-size="12.5" font-weight="700" '
              f'fill="{T}">実行環境（クラウド）</text>')
     # 箱は 180px 取り、中央の「または」とは 50px 空ける（以前は本文と重なっていた）
-    for bx, name, note, icn in ((224, "AWS", "基幹データ・長時間処理", ic_server),
-                                (496, "Vercel", "画面・素早い提供", ic_plug)):
+    for bx, name, note, icn in ((224, "AWS", "本番（D-12）・基幹データ", ic_server),
+                                (496, "Vercel", "PoC 段階（D-12）・画面", ic_plug)):
         g.append(f'<rect x="{bx}" y="492" width="180" height="62" rx="12" fill="{BG2}" '
                  f'stroke="{BD}" stroke-width="1.6" filter="url(#sh{U})"/>')
         g.append(iconbadge(bx + 32, 523, 17, INFO, icn))
         g.append(f'<text x="{bx+58}" y="517" font-size="13.5" font-weight="700" fill="{T}">{name}</text>')
         g.append(f'<text x="{bx+58}" y="535" font-size="9.5" fill="{M}">{note}</text>')
     g.append(f'<text x="450" y="528" text-anchor="middle" font-size="11.5" font-weight="700" '
-             f'fill="{M}">または</text>')
+             f'fill="{M}">＋</text>')
     g.append(f'<text x="450" y="574" text-anchor="middle" font-size="10.5" fill="{WARN}">'
-             f'本番は AWS、PoC 段階は Vercel（D-12）。Vercel を扱う標準は現状 0 件</text>')
+             f'本番は AWS、PoC 段階は Vercel（D-12）。PoC から本番へ移す扱いと、Vercel を扱う標準は未整備</text>')
 
     body = "\n  ".join(g)
     return (f'<svg viewBox="0 0 {W} 610" role="img" aria-label="前提とする構成。'
             f'手元のローカル端末でオーナーが決め Claude Code が作り、'
-            f'クラウドの GitHub で回し、AWS または Vercel の実行環境に載せる。" '
+            f'クラウドの GitHub で回し、本番は AWS、PoC 段階は Vercel の実行環境に載せる（D-12）。手元の開発環境は Docker（土台は Ubuntu と仮置き）。" '
             f'style="width:100%;height:auto;min-width:min(100%,{int(W*0.82)}px);max-width:{W}px;display:block;margin:4px auto;'
             f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
 
@@ -2283,7 +2283,7 @@ def system_landscape() -> str:
     g.append(f'<rect x="222" y="60" width="1184" height="762" rx="16" fill="none" stroke="{BD}" '
              f'stroke-width="1.6" stroke-dasharray="8 6"/>')
     g.append(f'<text x="236" y="80" font-size="11.5" font-weight="700" fill="{M}">'
-             f'AWS（東京リージョンを想定・単一リージョン）</text>')
+             f'AWS（東京リージョンを想定・単一リージョン）— 本番（D-12）。PoC 段階の Vercel はこの図の外</text>')
 
     # ── 利用者・外部 ──
     zone(12, 88, 184, 666, "利用者・外部")
@@ -2314,30 +2314,30 @@ def system_landscape() -> str:
     g.append(f'<text x="322" y="{R[3]+20}" text-anchor="middle" font-size="9.5" fill="{M}">S3 から CloudFront で配信</text>')
 
     # ── 業務アプリ ──
-    zone(440, 88, 390, 358, "業務アプリ", "ECS on Fargate")
+    zone(440, 88, 390, 358, "業務アプリ", "ECS on Fargate・コンテナの土台は Ubuntu（仮）")
     node("proc", 450, R[1], 106, "ALB", "負荷分散", AC, "pub")
     node("proc", 450, R[4], 106, "NAT Gateway", "外向きの通信", AC, "pub", fs=11)
     node("api", 572, R[1], 246, "API ゲートウェイ（自作の薄い層）", "認証の検証・テナント確定・監査・計測", AC, "pri", fs=11)
-    APPS = [(572, R[2], "販売管理", "Python・ベータ版", AC2, ""), (700, R[2], "生産管理", "PoC・言語未確認", AC2, ""),
+    APPS = [(572, R[2], "販売管理", "Python・ベータ版", AC2, ""), (700, R[2], "生産管理", "PoC・Java と仮置き", AC2, ""),
             (572, R[3], "HCM", "ほぼ完成・言語未確認", AC2, ""), (700, R[3], "会計", "有無が未確認 Q-39", M, "5 4"),
-            (572, R[4], "店舗管理", "有無が未確認 Q-31", M, "5 4"), (700, R[4], "拡張・AI", "顧客改修・エージェント", AC, "")]
+            (572, R[4], "店舗管理", "有無が未確認 Q-31", M, "5 4"), (700, R[4], "拡張・AI", "顧客改修・Claude", AC, "")]
     for x, cy, t_, s_, col, dash in APPS:
         node("app", x, cy, 118, t_, s_, col, "pri", dash)
     y5 = R[5] - 23
     g.append(f'<rect x="700" y="{y5}" width="118" height="46" rx="10" fill="{BG2}" stroke="{AC}" stroke-width="1.8"/>')
     g.append(f'<circle cx="813" cy="{y5+3}" r="5" fill="{BG2}" stroke="{M}" stroke-width="1.6"/>')
     g.append(f'<text x="759" y="{R[5]-3}" text-anchor="middle" font-size="9.8" font-weight="700" fill="{T}">AWS Lambda（拡張実行）</text>')
-    g.append(f'<text x="759" y="{R[5]+12}" text-anchor="middle" font-size="9.8" font-weight="700" fill="{T}">Amazon Bedrock（AI）</text>')
+    g.append(f'<text x="759" y="{R[5]+12}" text-anchor="middle" font-size="9.8" font-weight="700" fill="{T}">Claude（経路は未決）</text>')
 
     # ── 統合 ──
-    zone(846, 88, 214, 358, "統合（連携層）")
-    node("app", 862, R[2], 186, "ハブサービス（MDM）", "共通マスタの正本・採番", AC, "pri")
+    zone(846, 88, 214, 358, "サービス HUB", "SoE・方式 N21")
+    node("app", 862, R[2], 186, "ハブサービス（MDM）", "実行はここ・データはデータ HUB", AC, "pri", fs=11)
     node("api", 862, R[3], 186, "仕訳ゲートウェイ", "仕訳の唯一の経路", AC, "pri")
     node("queue", 862, R[4], 186, "EventBridge → SQS", "イベントバス・購読ごとのキュー", AC2, "out")
     node("proc", 862, R[5], 186, "Outbox リレー", "未送信イベントを取り出して送る", AC2, "pri")
 
     # ── データ ──
-    zone(440, 454, 620, 152, "データ", "隔離サブネット。すべてのサービスが接続し、スキーマごとに所有者を分ける")
+    zone(440, 454, 620, 152, "データ", "隔離サブネット。hub スキーマ = データ HUB（SoR）、他は各アプリ（N27）")
     g.append(sh_db(572, 482, 476, 116, AC, BG2))
     g.append(f'<circle cx="1043" cy="493" r="5" fill="{NG}" stroke="{NG}" stroke-width="1.6"/>')
     g.append(f'<text x="810" y="524" text-anchor="middle" font-size="13" font-weight="700" fill="{T}">'
@@ -2408,16 +2408,17 @@ def system_landscape() -> str:
     # ── 開発・リリース ──
     g.append(f'<rect x="12" y="770" width="{W-24}" height="44" rx="10" fill="{BG3}" stroke="{BD}" stroke-dasharray="6 5"/>')
     g.append(f'<text x="28" y="797" font-size="11.5" font-weight="700" fill="{AC2}">開発・リリース</text>')
-    DEV = ["GitHub（原本）", "GitHub Actions（OIDC で AWS に入る）", "Amazon ECR（コンテナイメージ）", "ECS on Fargate へ配置"]
-    DX = [140, 330, 620, 880]
-    DW = [160, 260, 230, 190]
+    DEV = ["Docker（開発環境・Ubuntu）", "GitHub（原本）", "GitHub Actions（OIDC で AWS に入る）",
+           "Amazon ECR（コンテナイメージ）", "ECS on Fargate へ配置"]
+    DX = [128, 318, 464, 732, 960]
+    DW = [176, 130, 252, 212, 168]
     for i, (lab, x, w) in enumerate(zip(DEV, DX, DW)):
         g.append(f'<rect x="{x}" y="779" width="{w}" height="26" rx="8" fill="{BG2}" stroke="{BD}"/>')
         g.append(f'<text x="{x+w/2}" y="796" text-anchor="middle" font-size="10.5" fill="{T}">{lab}</text>')
         if i:
             g.append(f'<path d="M{DX[i-1]+DW[i-1]+4},792 L{x-4},792" stroke="{M}" stroke-width="1.5" '
                      f'marker-end="url(#msql{U})"/>')
-    g.append(f'<text x="1100" y="796" font-size="10.5" fill="{M}">構成のコード化（IaC）の方式は未決</text>')
+    g.append(f'<text x="1146" y="796" font-size="10.5" fill="{M}">構成のコード化（IaC）は未決</text>')
 
     # ── 凡例 ──
     LG = [("api", "同期 API（HTTPS）"), ("evt", "非同期イベント"), ("file", "ファイル"), ("ana", "分析への抽出"), ("sql", "SQL")]
@@ -2439,10 +2440,11 @@ def system_landscape() -> str:
     body = "\n  ".join(g)
     return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="GrowthNow のシステム全体構成（AWS サービスレベルの仮案）。'
             f'左に利用者と外部システム、入口に CloudFront と WAF、Cognito、Transfer Family、S3 の取込・出力バケット。'
-            f'業務アプリは ECS on Fargate で動き、ALB と自作の API ゲートウェイを通る。統合層にハブサービス、仕訳ゲートウェイ、'
-            f'EventBridge と SQS、Outbox リレー。データは Aurora PostgreSQL に 7 つのスキーマで置き、行レベルセキュリティでテナントを分離する。'
+            f'業務アプリは ECS on Fargate（コンテナの土台は Ubuntu と仮置き）で動き、ALB と自作の API ゲートウェイを通る。生産管理は Java と仮置き、製品の中の AI は Claude（D-11、経路は未決）。'
+            f'サービス HUB（SoE、方式は N21）にハブサービス（実行のみ。データはデータ HUB）、仕訳ゲートウェイ、EventBridge と SQS、Outbox リレー。'
+            f'データは Aurora PostgreSQL に 7 つのスキーマで置き、行レベルセキュリティでテナントを分離する。そのうち hub スキーマがデータ HUB（SoR）で、両方で持つデータの正本（D-13）とアプリの業務ロジックの結果（D-14・D-15）を持つ。取引の正本は各アプリのスキーマ。置き場所は N27 で未決。'
             f'ファイルは取込ワーカーと出力・外部連携ワーカーが扱う。右に証憑用の S3 Object Lock、横断サービス、未決の分析基盤。'
-            f'データの流れを 13 本の番号つきの線で示している。" '
+            f'データの流れを 13 本の番号つきの線で示している。下段の開発・リリースは Docker（開発環境）→ GitHub → GitHub Actions → ECR → ECS。AWS は本番で、PoC 段階の Vercel は図の外（D-12）。" '
             f'style="width:100%;height:auto;min-width:min(100%,{int(W*0.82)}px);max-width:{W}px;display:block;margin:4px auto;'
             f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
 
@@ -3783,8 +3785,8 @@ def _num(x, y, n, col=None):
 
 # ── O-09 インプリメント設計の親とサブ ──
 O09_DRAWIO = ERP / "drawio/o-09-implementation-map.drawio"
-O09_LABEL = ("インプリメント設計の構成。親のシステムインプリメント設計（必要な仕組み 33 項目・現状・作る順・完了判定）の下に、"
-             "3 つのまとまりでサブ設計 7 本を置く。AI 駆動開発: 01 環境（Claude Code）、02 知識からの生成。"
+O09_LABEL = ("インプリメント設計の構成。親のシステムインプリメント設計（目指す姿・必要な仕組み 35 項目・現状・作る順・完了判定）の下に、"
+             "3 つのまとまりでサブ設計 7 本を置く。AI 駆動開発: 01 環境（Claude Code）、02 知識からの生成（知識の正本と、過去の受託・SES の知識の取り込みを含む）。"
              "ソリューション: 03 GitHub、04 クラウド（AWS / Vercel）。プロダクトと周辺: 05 プロダクトの標準、06 ドキュメント生成、07 顧客改修受付。"
              "各箱に扱う仕組みの ID を添えている。")
 
@@ -3831,16 +3833,16 @@ A20_DRAWIO = ERP / "architecture/drawio/a-20-growthnow-overview.drawio"
 A20_LABEL = ("GrowthNow 全体イメージ詳細（素案）。ブループリントの並びで、上からユーザー企業（A〜E 社と AI、市場は法人 233 万社・企業 163 万社・労働者 7,000 万人）、"
              "標語の帯「すべてのユーザー企業における様々な成長を GrowthNow と AX 化にてフルサポート」、"
              "AX 化の段（AX コンサルティング、黄色の AI エージェント・AI フリー開発は Claude Code で実施し知識は AWS 側に持つ（06 では原本は GitHub）、製品内の AI エージェントも Claude Code・Claude に寄せる（D-11。経路は未決）、BI ツール不要・コンサル不要、キントーン化（顧客がアプリを改修できる仕組み）、ユーザー固有アドオン環境、公開 API、D365 と SAS の比較）、"
-             "GrowthNow 本体（全業務アプリと全データを保有。入口は画面・企業 SSO・テナント方式・ツールと API ゲートウェイ。業務アプリは ERP の販売管理 Python・生産管理 Java（OpenJDK のアイコン）と仮置き・店舗・購買、会計、HCM・GW の人事労務・評価・給与・タレントマネジメント、勤怠・経費・明細。"
-             "統合・ハブは共通トランザクション・ハブサービス・イベント・仕訳ゲートウェイ。データは Aurora PostgreSQL のスキーマ 7 つ、S3 データレイク、Redshift、組み込み BI、Glue Data Catalog、S3 Object Lock。横断 3 帯）、"
-             "データモデル（縦 5 段 × 横 4 列。ゴールデンマスタと共通トランザクションに印）、AI 駆動開発（人 → Claude Code → GitHub → GitHub Actions → AWS（G3 で定義の同期先）と、行き来する札 8 種、還流）、"
-             "開発 / インフラ環境（AWS 一本化を推奨、GitHub、Claude Code、Vercel は PoC 段階で使う、PostgreSQL、Python、Java（OpenJDK のアイコン）を別の箱に）、請負・受託（ERP カスタマイズ、AX マイグレーション、他新規開発、AI 受託開発。将来の移行として GrowthNow 本体と AX コンサルティングへ緑の点線）。"
+             "GrowthNow 本体（全業務アプリと全データを保有。本番は AWS（D-12）。入口は画面・企業 SSO・テナント方式・ツールと API ゲートウェイ。業務アプリは ERP の販売管理 Python・生産管理 Java（OpenJDK のアイコン）と仮置き・店舗・購買、会計、HCM・GW の人事労務・評価・給与・タレントマネジメント、勤怠・経費・明細。"
+             "サービス HUB（SoE・リアルタイムの中継点。方式は N21）は同期 API・共通トランザクション・イベント・仕訳ゲートウェイで、アプリどうしは直接つながずここを通す。データ HUB（SoR・唯一の正式データ）は業務ロジックの結果だけを残し（D-15）、両方で持つデータは完全な正本（D-13）、取引の正本はアプリで結果を同期する（D-14。間隔は N27）。マスタも置くのは 05 §1.0 の解釈（登録の場所は N26）。ハブサービス（MDM）と Aurora PostgreSQL（置き場所は N27）。分析・活用（将来）は S3 データレイク、Redshift、組み込み BI、Glue Data Catalog、S3 Object Lock。横断 3 帯）、"
+             "データモデル（縦 5 段 × 横 4 列。ゴールデンマスタと共通トランザクションに印）、AI 駆動開発（人 → Claude Code → GitHub → GitHub Actions → AWS（G3 で定義の同期先）と、行き来する札 8 種、還流。過去の受託・SES の業務知識を Claude Code が読む（オーナー 12/16。請負・受託・SES の段から紫の点線））、"
+             "開発 / インフラ環境（AWS は本番（D-12）、OS・ミドルは Ubuntu（Linux）と仮置き、開発環境で Docker、GitHub、Claude Code、Vercel は PoC 段階、PostgreSQL、Python、Java（OpenJDK のアイコン））、請負・受託・SES（ERP カスタマイズ、AX マイグレーション、他新規開発、SES、AI 受託開発。将来の移行として GrowthNow 本体と AX コンサルティングへ緑の点線）。"
              "右の列は現状クラウドサービス 6 億（@400 円/月。年額かは未確認）・830 社・18 万 Lic（勤怠・経費・明細から矢印）、目標 120 億 / 5 年以内、収益源 4 つ。")
 A19_LABEL = ("システム構成のレイヤー。上から L1 利用者接点（社員・店舗スタッフの画面、顧客企業の利用者の企業 SSO、外部システム・取引先）、"
-             "L2 拡張・自動化（顧客改修機構、ノーコード設定、AI エージェント。本体の外側）、入口バーの API ゲートウェイ（同期の単一入口。認証・監査・課金計測）、"
+             "L2 拡張・自動化（顧客改修機構、ノーコード設定、AI エージェントは Claude（D-11、経路は未決）。本体の外側）、入口バーの API ゲートウェイ（同期の単一入口。認証・監査・課金計測）、"
              "L3 業務アプリ（販売管理は既存ベータで Python、生産管理は既存 PoC で Java と仮置き、店舗管理は未確認、HCM は既存、会計・経費は Q-39）、"
-             "L4 統合（マスタ配信、イベントの Outbox、仕訳ゲートウェイ、取込）、L5 共通データ基盤（Aurora PostgreSQL 1 クラスタに sales・production・hcm・accounting のスキーマと hub・integration・ext）、"
-             "L6 分析・活用（S3 データレイク、Glue Data Catalog、Redshift Serverless）、L7 実行基盤（ECS on Fargate、Lambda、EventBridge と SQS、S3・Secrets・KMS）。"
+             "L4 サービス HUB（SoE、方式は N21。マスタ配信、イベントの Outbox、仕訳ゲートウェイ、取込。アプリどうしは直接つながずここを通す）、L5 データ基盤（Aurora PostgreSQL 1 クラスタに sales・production・hcm・accounting のスキーマと hub・integration・ext。hub がデータ HUB〈SoR〉で「両方」で持つデータの正本〈D-13〉とアプリの業務ロジックの結果〈D-14・D-15〉を持ち（マスタもここに置くのは 05 §1.0 の解釈、登録の場所は N26）、取引の正本は各アプリのスキーマ）、"
+             "L6 分析・活用（S3 データレイク、Glue Data Catalog、Redshift Serverless）、L7 実行基盤（本番 AWS〈D-12〉。ECS on Fargate〈コンテナの土台は Ubuntu と仮置き〉、Lambda、EventBridge と SQS、S3・Secrets・KMS）。"
              "右に横断 3 帯（A 認証・認可・テナントは L1 で識別・入口で確定・L5 で RLS、B 監査・記録・法令、C 運用）。"
              "線は L1 と L2 から入口へ、入口から各アプリへ、アプリと自分のスキーマの読み書き、hub からマスタ配信、イベントから仕訳ゲートウェイを経て accounting へ、integration から S3 へのコピー。")
 B13_DRAWIO = ERP / "basics/drawio/b-13-metadata-hub.drawio"
@@ -4117,6 +4119,7 @@ if __name__ == "__main__":
                                              ("a-12", ai_flow())],
         "system-implementation-design": [
             ("o-01", positioning("system-implementation-design")),
+            ("a-10", drawio_svg(A10_DRAWIO, "A10", A10_LABEL)),
             ("e-04", stack()),
             ("o-09", drawio_svg(O09_DRAWIO, "O09", O09_LABEL)),
         ],

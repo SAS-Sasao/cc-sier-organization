@@ -18,7 +18,7 @@
 ## 0. この文書の前提 — 仮置きしたもの
 
 **未決のまま構成を描いています。** 決まるのを待つと何も描けないので、推奨案を仮置きしました。
-**下の 7 つが変わると、図は描き直しになります。**
+**下の 8 つが変わると、図は描き直しになります。**
 
 | 仮置き | 置いた内容 | 台帳 | 変わるとどうなるか |
 |---|---|---|---|
@@ -27,6 +27,7 @@
 | イベント配信 | Outbox + EventBridge + SQS | Q-33 / Q-34 | 統合層の作りが変わる |
 | 分析基盤 | S3（Iceberg）+ Redshift Serverless | Q-32 | 右下の破線枠が丸ごと変わる |
 | 言語 | Python を第一候補 | Q-38 | コンテナの中身が変わる。構成は変わらない |
+| コンテナの土台 | Ubuntu（オーナー 2026-12-16「使うと思う」）。開発環境は Docker | 台帳なし | イメージの更新手順・サイズが変わる。構成は変わらない |
 | 会計 | GrowthNow の中にある | Q-39 | 仕訳ゲートウェイの相手が外部になる |
 | 既存アプリの載せ方 | 販売管理・生産管理・HCM を同じ実行基盤・同じ DB に載せた**移行後の形** | Q-30 / Q-37 / Q-02 | 連携だけにとどめるなら、既存アプリは図の外に出て、間にアダプタが入る |
 
@@ -38,7 +39,7 @@
 
 <!-- diagram:e-01 -->
 
-<svg viewBox="0 0 1412 884" role="img" aria-label="GrowthNow のシステム全体構成（AWS サービスレベルの仮案）。左に利用者と外部システム、入口に CloudFront と WAF、Cognito、Transfer Family、S3 の取込・出力バケット。業務アプリは ECS on Fargate で動き、ALB と自作の API ゲートウェイを通る。統合層にハブサービス、仕訳ゲートウェイ、EventBridge と SQS、Outbox リレー。データは Aurora PostgreSQL に 7 つのスキーマで置き、行レベルセキュリティでテナントを分離する。ファイルは取込ワーカーと出力・外部連携ワーカーが扱う。右に証憑用の S3 Object Lock、横断サービス、未決の分析基盤。データの流れを 13 本の番号つきの線で示している。" style="width:100%;height:auto;min-width:min(100%,1157px);max-width:1412px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1412 884" role="img" aria-label="GrowthNow のシステム全体構成（AWS サービスレベルの仮案）。左に利用者と外部システム、入口に CloudFront と WAF、Cognito、Transfer Family、S3 の取込・出力バケット。業務アプリは ECS on Fargate（コンテナの土台は Ubuntu と仮置き）で動き、ALB と自作の API ゲートウェイを通る。生産管理は Java と仮置き、製品の中の AI は Claude（D-11、経路は未決）。サービス HUB（SoE、方式は N21）にハブサービス（実行のみ。データはデータ HUB）、仕訳ゲートウェイ、EventBridge と SQS、Outbox リレー。データは Aurora PostgreSQL に 7 つのスキーマで置き、行レベルセキュリティでテナントを分離する。そのうち hub スキーマがデータ HUB（SoR）で、両方で持つデータの正本（D-13）とアプリの業務ロジックの結果（D-14・D-15）を持つ。取引の正本は各アプリのスキーマ。置き場所は N27 で未決。ファイルは取込ワーカーと出力・外部連携ワーカーが扱う。右に証憑用の S3 Object Lock、横断サービス、未決の分析基盤。データの流れを 13 本の番号つきの線で示している。下段の開発・リリースは Docker（開発環境）→ GitHub → GitHub Actions → ECR → ECS。AWS は本番で、PoC 段階の Vercel は図の外（D-12）。" style="width:100%;height:auto;min-width:min(100%,1157px);max-width:1412px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="mapiE1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
   <marker id="mevtE1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
@@ -50,7 +51,7 @@
   <text x="16" y="26" font-size="15" font-weight="700" fill="var(--text)">システム全体構成（AWS サービスレベル・仮案）</text>
   <text x="16" y="46" font-size="11" fill="var(--muted)">番号は本文 §2 の「データの流れ」と対応する。破線の箱は未確認・未着手・未決</text>
   <rect x="222" y="60" width="1184" height="762" rx="16" fill="none" stroke="var(--border2)" stroke-width="1.6" stroke-dasharray="8 6"/>
-  <text x="236" y="80" font-size="11.5" font-weight="700" fill="var(--muted)">AWS（東京リージョンを想定・単一リージョン）</text>
+  <text x="236" y="80" font-size="11.5" font-weight="700" fill="var(--muted)">AWS（東京リージョンを想定・単一リージョン）— 本番（D-12）。PoC 段階の Vercel はこの図の外</text>
   <rect x="12" y="88" width="184" height="666" rx="12" fill="var(--bg3)" stroke="var(--border2)"/>
   <text x="24" y="107" font-size="11.5" font-weight="700" fill="var(--accent2)">利用者・外部<tspan font-weight="400" fill="var(--muted)" font-size="10">　</tspan></text>
   <rect x="20" y="119" width="168" height="46" rx="10" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
@@ -106,7 +107,7 @@
   <text x="322" y="284" text-anchor="middle" font-size="9.5" fill="var(--muted)">画面の静的ファイルは</text>
   <text x="322" y="298" text-anchor="middle" font-size="9.5" fill="var(--muted)">S3 から CloudFront で配信</text>
   <rect x="440" y="88" width="390" height="358" rx="12" fill="var(--bg3)" stroke="var(--border2)"/>
-  <text x="452" y="107" font-size="11.5" font-weight="700" fill="var(--accent2)">業務アプリ<tspan font-weight="400" fill="var(--muted)" font-size="10">　ECS on Fargate</tspan></text>
+  <text x="452" y="107" font-size="11.5" font-weight="700" fill="var(--accent2)">業務アプリ<tspan font-weight="400" fill="var(--muted)" font-size="10">　ECS on Fargate・コンテナの土台は Ubuntu（仮）</tspan></text>
   <rect x="450" y="119.0" width="106" height="46" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/>
   <text x="503.0" y="140" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">ALB</text>
   <text x="503.0" y="153" text-anchor="middle" font-size="9.5" fill="var(--muted)">負荷分散</text>
@@ -125,7 +126,7 @@
   <circle cx="685" cy="190.0" r="5" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6"/>
   <path d="M710,187.0 H808 A10,10 0 0 1 818,197.0 V223.0 A10,10 0 0 1 808,233.0 H710 A10,10 0 0 1 700,223.0 V197.0 A10,10 0 0 1 710,187.0 Z" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8"/><path d="M700,201.0 H818" stroke="var(--accent2)" stroke-width="1.2" opacity=".55"/><circle cx="711" cy="194.5" r="2.4" fill="var(--accent2)" opacity=".7"/><circle cx="720" cy="194.5" r="2.4" fill="var(--accent2)" opacity=".45"/>
   <text x="759.0" y="215" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">生産管理</text>
-  <text x="759.0" y="228" text-anchor="middle" font-size="9.5" fill="var(--muted)">PoC・言語未確認</text>
+  <text x="759.0" y="228" text-anchor="middle" font-size="9.5" fill="var(--muted)">PoC・Java と仮置き</text>
   <circle cx="813" cy="190.0" r="5" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6"/>
   <path d="M582,255.0 H680 A10,10 0 0 1 690,265.0 V291.0 A10,10 0 0 1 680,301.0 H582 A10,10 0 0 1 572,291.0 V265.0 A10,10 0 0 1 582,255.0 Z" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8"/><path d="M572,269.0 H690" stroke="var(--accent2)" stroke-width="1.2" opacity=".55"/><circle cx="583" cy="262.5" r="2.4" fill="var(--accent2)" opacity=".7"/><circle cx="592" cy="262.5" r="2.4" fill="var(--accent2)" opacity=".45"/>
   <text x="631.0" y="283" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">HCM</text>
@@ -141,17 +142,17 @@
   <circle cx="685" cy="326.0" r="5" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6"/>
   <path d="M710,323.0 H808 A10,10 0 0 1 818,333.0 V359.0 A10,10 0 0 1 808,369.0 H710 A10,10 0 0 1 700,359.0 V333.0 A10,10 0 0 1 710,323.0 Z" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/><path d="M700,337.0 H818" stroke="var(--accent)" stroke-width="1.2" opacity=".55"/><circle cx="711" cy="330.5" r="2.4" fill="var(--accent)" opacity=".7"/><circle cx="720" cy="330.5" r="2.4" fill="var(--accent)" opacity=".45"/>
   <text x="759.0" y="351" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">拡張・AI</text>
-  <text x="759.0" y="364" text-anchor="middle" font-size="9.5" fill="var(--muted)">顧客改修・エージェント</text>
+  <text x="759.0" y="364" text-anchor="middle" font-size="9.5" fill="var(--muted)">顧客改修・Claude</text>
   <circle cx="813" cy="326.0" r="5" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6"/>
   <rect x="700" y="391" width="118" height="46" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/>
   <circle cx="813" cy="394" r="5" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.6"/>
   <text x="759" y="411" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--text)">AWS Lambda（拡張実行）</text>
-  <text x="759" y="426" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--text)">Amazon Bedrock（AI）</text>
+  <text x="759" y="426" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--text)">Claude（経路は未決）</text>
   <rect x="846" y="88" width="214" height="358" rx="12" fill="var(--bg3)" stroke="var(--border2)"/>
-  <text x="858" y="107" font-size="11.5" font-weight="700" fill="var(--accent2)">統合（連携層）<tspan font-weight="400" fill="var(--muted)" font-size="10">　</tspan></text>
+  <text x="858" y="107" font-size="11.5" font-weight="700" fill="var(--accent2)">サービス HUB<tspan font-weight="400" fill="var(--muted)" font-size="10">　SoE・方式 N21</tspan></text>
   <path d="M872,187.0 H1038 A10,10 0 0 1 1048,197.0 V223.0 A10,10 0 0 1 1038,233.0 H872 A10,10 0 0 1 862,223.0 V197.0 A10,10 0 0 1 872,187.0 Z" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/><path d="M862,201.0 H1048" stroke="var(--accent)" stroke-width="1.2" opacity=".55"/><circle cx="873" cy="194.5" r="2.4" fill="var(--accent)" opacity=".7"/><circle cx="882" cy="194.5" r="2.4" fill="var(--accent)" opacity=".45"/>
-  <text x="955.0" y="215" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">ハブサービス（MDM）</text>
-  <text x="955.0" y="228" text-anchor="middle" font-size="9.5" fill="var(--muted)">共通マスタの正本・採番</text>
+  <text x="955.0" y="215" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">ハブサービス（MDM）</text>
+  <text x="955.0" y="228" text-anchor="middle" font-size="9.5" fill="var(--muted)">実行はここ・データはデータ HUB</text>
   <circle cx="1043" cy="190.0" r="5" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6"/>
   <path d="M875,255.0 H1035 L1048,278.0 L1035,301.0 H875 L862,278.0 Z" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/>
   <text x="955.0" y="276" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">仕訳ゲートウェイ</text>
@@ -166,7 +167,7 @@
   <text x="955.0" y="425" text-anchor="middle" font-size="9.5" fill="var(--muted)">未送信イベントを取り出して送る</text>
   <circle cx="1043" cy="394.0" r="5" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6"/>
   <rect x="440" y="454" width="620" height="152" rx="12" fill="var(--bg3)" stroke="var(--border2)"/>
-  <text x="452" y="473" font-size="11.5" font-weight="700" fill="var(--accent2)">データ<tspan font-weight="400" fill="var(--muted)" font-size="10">　隔離サブネット。すべてのサービスが接続し、スキーマごとに所有者を分ける</tspan></text>
+  <text x="452" y="473" font-size="11.5" font-weight="700" fill="var(--accent2)">データ<tspan font-weight="400" fill="var(--muted)" font-size="10">　隔離サブネット。hub スキーマ = データ HUB（SoR）、他は各アプリ（N27）</tspan></text>
   <path d="M572,493 a238.0,11 0 0 1 476,0 v94 a238.0,11 0 0 1 -476,0 Z" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/><ellipse cx="810.0" cy="493" rx="238.0" ry="11" fill="var(--bg3)" stroke="var(--accent)" stroke-width="1.8"/>
   <circle cx="1043" cy="493" r="5" fill="var(--ng)" stroke="var(--ng)" stroke-width="1.6"/>
   <text x="810" y="524" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Amazon Aurora PostgreSQL</text>
@@ -296,18 +297,21 @@
   <text x="1070" y="523.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">13</text>
   <rect x="12" y="770" width="1388" height="44" rx="10" fill="var(--bg3)" stroke="var(--border2)" stroke-dasharray="6 5"/>
   <text x="28" y="797" font-size="11.5" font-weight="700" fill="var(--accent2)">開発・リリース</text>
-  <rect x="140" y="779" width="160" height="26" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
-  <text x="220.0" y="796" text-anchor="middle" font-size="10.5" fill="var(--text)">GitHub（原本）</text>
-  <rect x="330" y="779" width="260" height="26" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
-  <text x="460.0" y="796" text-anchor="middle" font-size="10.5" fill="var(--text)">GitHub Actions（OIDC で AWS に入る）</text>
-  <path d="M304,792 L326,792" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#msqlE1)"/>
-  <rect x="620" y="779" width="230" height="26" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
-  <text x="735.0" y="796" text-anchor="middle" font-size="10.5" fill="var(--text)">Amazon ECR（コンテナイメージ）</text>
-  <path d="M594,792 L616,792" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#msqlE1)"/>
-  <rect x="880" y="779" width="190" height="26" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
-  <text x="975.0" y="796" text-anchor="middle" font-size="10.5" fill="var(--text)">ECS on Fargate へ配置</text>
-  <path d="M854,792 L876,792" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#msqlE1)"/>
-  <text x="1100" y="796" font-size="10.5" fill="var(--muted)">構成のコード化（IaC）の方式は未決</text>
+  <rect x="128" y="779" width="176" height="26" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="216.0" y="796" text-anchor="middle" font-size="10.5" fill="var(--text)">Docker（開発環境・Ubuntu）</text>
+  <rect x="318" y="779" width="130" height="26" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="383.0" y="796" text-anchor="middle" font-size="10.5" fill="var(--text)">GitHub（原本）</text>
+  <path d="M308,792 L314,792" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#msqlE1)"/>
+  <rect x="464" y="779" width="252" height="26" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="590.0" y="796" text-anchor="middle" font-size="10.5" fill="var(--text)">GitHub Actions（OIDC で AWS に入る）</text>
+  <path d="M452,792 L460,792" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#msqlE1)"/>
+  <rect x="732" y="779" width="212" height="26" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="838.0" y="796" text-anchor="middle" font-size="10.5" fill="var(--text)">Amazon ECR（コンテナイメージ）</text>
+  <path d="M720,792 L728,792" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#msqlE1)"/>
+  <rect x="960" y="779" width="168" height="26" rx="8" fill="var(--bg2)" stroke="var(--border2)"/>
+  <text x="1044.0" y="796" text-anchor="middle" font-size="10.5" fill="var(--text)">ECS on Fargate へ配置</text>
+  <path d="M948,792 L956,792" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#msqlE1)"/>
+  <text x="1146" y="796" font-size="10.5" fill="var(--muted)">構成のコード化（IaC）は未決</text>
   <path d="M16,848 L50,848" stroke="var(--accent)" stroke-width="2.0"/>
   <text x="58" y="852" font-size="10.5" fill="var(--text)">同期 API（HTTPS）</text>
   <path d="M206.5,848 L240.5,848" stroke="var(--accent2)" stroke-width="2.0" stroke-dasharray="6 4"/>
@@ -337,7 +341,9 @@
 
 | 見るところ | 意味 |
 |---|---|
-| **列** | 左から、利用者・外部 → 入口 → 業務アプリ → 統合 → 保存・分析。データは左から右へ入り、ファイルは下段を通る |
+| **列** | 左から、利用者・外部 → 入口 → 業務アプリ → サービス HUB → 保存・分析。業務アプリの下の帯がデータで、そのうち **`hub` スキーマがデータ HUB**（他のスキーマは各アプリの取引の正本。D-14）。データは左から右へ入り、ファイルは下段を通る |
+| **2 つの HUB** | **サービス HUB**（SoE・リアルタイムの中継点）と**データ HUB**（SoR・唯一の正式データ）は [05](05-data-future.md) §1.0 の分け方。ハブサービス（MDM）は**動く場所**がサービス HUB の列、**持つデータ**はデータ HUB（[05](05-data-future.md) §1.0 の解釈。マスタの登録の場所は N26）。データ HUB を同じ Aurora に置くか別にするかは N27 で未決 |
+| **最下段** | 開発・リリース。手元の Docker（土台は Ubuntu と仮置き。オーナー 2026-12-16）→ GitHub → Actions → ECR → ECS。**AWS は本番**で、PoC 段階の Vercel はこの図の外（D-12） |
 | **線の種類** | 青の実線＝同期 API ／ 紫の破線＝非同期イベント ／ 橙の太線＝ファイル ／ 水色の点線＝分析への抽出 |
 | **箱の右上の点** | 置き場所。橙＝公開サブネット ／ 青＝プライベートサブネット ／ 赤＝隔離サブネット ／ 白抜き＝VPC の外（AWS が運用する） |
 | **破線の箱** | 未確認・未着手・未決 |
@@ -441,7 +447,7 @@
 | 部品 | 動かす場所 | OS | ミドルウェア・実行環境 | 載せるもの |
 |---|---|---|---|---|
 | 画面 | S3 + CloudFront | 持たない | — | 画面のプログラム（TypeScript。**枠組みは未決**） |
-| API ゲートウェイ（自作） | ECS on Fargate | コンテナ内の Linux（**土台のイメージは未決**） | Python 3 系 + ASGI サーバ | 認証の検証、テナント確定、監査、利用量の計測 |
+| API ゲートウェイ（自作） | ECS on Fargate | コンテナ内の Linux（**土台は Ubuntu と仮置き**。オーナー 2026-12-16「使うと思う」） | Python 3 系 + ASGI サーバ | 認証の検証、テナント確定、監査、利用量の計測 |
 | 販売管理 | ECS on Fargate | 同上 | Python 3 系（**既存。枠組みは未確認**） | 既存のベータ版 |
 | 生産管理 | ECS on Fargate | 同上 | **Java と仮置き**（2026-12-16 オーナー。可能性が高いが実物は未確認） | 既存の PoC |
 | HCM / 会計 / 店舗管理 | ECS on Fargate | 同上 | **Python か Java（既存の言語が未確認）** | 既存または新規 |
@@ -452,6 +458,7 @@
 | イベント | EventBridge / SQS | 持たない | — | イベントの定義（JSON） |
 | 分析 | S3 / Glue / Redshift Serverless | 持たない | Apache Iceberg / SQL | 変換の定義（**道具は未決**） |
 | リリース | GitHub Actions | GitHub が用意する実行環境 | Docker | ワークフロー |
+| 開発環境 | 開発者の手元 | 手元の OS | **Docker**（オーナー 2026-12-16） | 本番と同じ土台（Ubuntu）のコンテナで動かす想定。Dev Container か Compose かは未決 |
 
 ### 4.1 スキーマの割り当て（仮）
 
@@ -911,6 +918,9 @@ Glue Data Catalog に入るものは 2 種類あり、**入れ方が違います
 28. ② と ④ の境目（§8.1）、ロールの分け方（§8.2）、承認の順番（§8.4）は**案で、合意していない**
 29. Glue のクローラが作る従来型のテーブルに、業務文脈（フォーム・用語集）を付けられるかを確認していない。付けられなければ N19 のクローラ案は代わりにならない
 30. 「Glue の既定のカタログはアカウント × リージョンに 1 つ」（§8.3）を本書では原文で確かめていない（05 の記述に依っている）
+31. **E-01 の 2026-12-16（夜）の修正は文言と下段だけ**で、箱の配置は変えていない。ハブサービス（MDM）の箱はサービス HUB の列に残し「データはデータ HUB」と書き添えたが、A-01・A-20 ではデータ HUB の中に描いている（描き方の違いで、矛盾ではないつもりだが、読み手が混同しないかは確かめていない）
+32. コンテナの土台を Ubuntu としたのはオーナーの「使うと思う」からの仮置き。Fargate で使うイメージの版（LTS のどれか）、サイズ・脆弱性対応の手間と比べた検討はしていない。開発環境の Docker の使い方（Dev Container か Compose か）も未決
+33. 製品の中の AI を「Claude（経路は未決）」と書き換えたが、§5 の AWS サービス一覧の Amazon Bedrock の行は、Bedrock 経由を採る場合の候補として残した（D-11 の経路が決まるまで）
 
 ---
 

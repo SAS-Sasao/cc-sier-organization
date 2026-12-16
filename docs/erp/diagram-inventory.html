@@ -452,7 +452,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h3>Where — どこに</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>図</th><th>伝えること</th><th>載せる文書</th><th>手段</th><th>優先</th><th>状態</th></tr></thead><tbody>
-<tr><td><strong>E-01</strong></td><td><strong>システム全体構成（AWS サービスレベル）</strong></td><td>使うサービス、入口 2 系統、データの流れ 13 本。前提 7 件を仮置き</td><td>アーキテクチャ インフラ構成</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>E-01</strong></td><td><strong>システム全体構成（AWS サービスレベル）</strong></td><td>使うサービス、入口 2 系統、データの流れ 13 本。前提 8 件を仮置き。2026-12-16 にサービス HUB・データ HUB（hub スキーマ）・Claude（D-11）・本番 AWS（D-12）・Docker / Ubuntu を反映</td><td>アーキテクチャ インフラ構成</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>E-02</td><td><strong>ドキュメント配置</strong></td><td>MD 原本 → HTML / Word / PowerPoint</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 <tr><td><strong>E-05</strong></td><td><strong>ドキュメントの変換</strong></td><td>Markdown 原本 → HTML / Word / PowerPoint。実装状況つき</td><td>インプリメント 06</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>E-03</td><td>マルチテナント分離方式の比較</td><td>完全分離 / 共有 / 中間</td><td>概要設計書</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
@@ -462,7 +462,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <thead><tr><th>ID</th><th>図</th><th>伝えること</th><th>載せる文書</th><th>手段</th><th>優先</th><th>状態</th></tr></thead><tbody>
 <tr><td><strong>O-01</strong></td><td><strong>ドキュメント立ち位置</strong></td><td>本書 §1。2026-12-16 に文書 ID を入れ、事前整理の計画（PM-02）と 1/31 の意味（D-10）を反映</td><td>7 文書</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>O-02</td><td>開発プロセスとゲート</td><td>7 フェーズと抜ける条件</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
-<tr><td><strong>E-04</strong></td><td><strong>前提とする構成</strong></td><td>人 → Claude Code → GitHub → AWS/Vercel</td><td>インプリメント設計</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>E-04</strong></td><td><strong>前提とする構成</strong></td><td>人 → Claude Code → GitHub → 本番 AWS・PoC Vercel（D-12）。手元の開発環境は Docker</td><td>インプリメント設計</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>O-03</td><td>3 層レビュー</td><td>L0 / L1 / L2 と致命軸</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 <tr><td><strong>O-04</strong></td><td><strong>顧客改修受付の仕組み</strong></td><td>画面 → 受理 → CI → AI → 記録。安全策 8 項目つき</td><td>インプリメント 07</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-05</strong></td><td><strong>標準化の単位</strong></td><td><code>.claude/</code> 12 分類の標準あり／一部／無し</td><td>インプリメント 01</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
@@ -475,7 +475,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>A-07</strong></td><td><strong>データ管理の将来像</strong></td><td>原本（GitHub）→ 反映（Actions）→ 意味の台帳（Glue Data Catalog）→ 使う側（人・Claude Code・AWS Context）と値の正本（Aurora）</td><td>アーキテクチャ 将来像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-08</strong></td><td><strong>04 の 1 行がカタログでどう見えるか</strong></td><td>04 の列 → フォーム・用語集・参照リンク・リネージ</td><td>アーキテクチャ 将来像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-09</strong></td><td><strong>データ管理の段階</strong></td><td>GitHub / AWS / Claude × 段階 1〜3</td><td>アーキテクチャ 将来像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>A-10</strong></td><td><strong>AI 駆動開発のブループリント</strong></td><td>縦に人・AI（Claude Code）・ソリューション（GitHub・AWS）、横に 6 段階（依頼〜反映・還流）。各マスに使う製品・機能。最下段に各段階で扱うもの（知識の YAML・DDL・プログラム・検査・記録）。人・Claude Code・GitHub・Actions・AWS とオブジェクトの種類のアイコン付き</td><td>アーキテクチャ AI 駆動</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-10</strong></td><td><strong>AI 駆動開発のブループリント</strong></td><td>縦に人・AI（Claude Code）・ソリューション（GitHub・AWS）、横に 6 段階（依頼〜反映・還流）。各マスに使う製品・機能。最下段に各段階で扱うもの（知識の YAML・DDL・プログラム・検査・記録）。人・Claude Code・GitHub・Actions・AWS とオブジェクトの種類のアイコン付き</td><td>アーキテクチャ AI 駆動・インプリメント設計（親）§2.2</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-11</strong></td><td><strong>知識のメタモデル（ER 風）</strong></td><td>案件・要求・業務・用語・分類・アプリ・利用・エンティティ・属性・ルール・関連・決定・ADR の 13 個のつながり</td><td>アーキテクチャ AI 駆動</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-12</strong></td><td><strong>生成の流れ（9 手順）</strong></td><td>人・GitHub・Claude Code・Actions の 4 レーン。差し戻しと還流</td><td>アーキテクチャ AI 駆動</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-13</strong></td><td><strong>Aurora・Glue への入口と経路（素案）</strong></td><td>入口 5 つ（構造・リファレンス値・意味・業務の値・初期移行）。GitHub → Actions → OIDC → ECS の 1 回実行タスク → Aurora、Actions → Glue の API。原本は draw.io</td><td>アーキテクチャ インフラ構成</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
@@ -485,14 +485,14 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>A-17</strong></td><td><strong>サービス HUB 案 B（共通ごとにサービスに分け、入口を置く）</strong></td><td>アプリと外部 → API の入口 → 共通サービス 5〜6 → イベントの通り道 → サービスごとのスキーマ。A-16 と同じ骨格</td><td>アーキテクチャ 05</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-18</strong></td><td><strong>取引の時間の線引き</strong></td><td>取引 23 件のうち 22 件を許容する遅れ 4 段（即時・分・時間・日次以降）に並べ（TR-52 は他のアプリに出ないため注記）、方式（同期 API・イベント・定時）を対応づけ。線の位置は案</td><td>アーキテクチャ 04</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-19</strong></td><td><strong>システム構成のレイヤー</strong></td><td>7 層 + 入口バー + 横断 3 帯。同期は入口を通る・アプリは自分のスキーマだけ・仕訳はゲートウェイ 1 経路を線で示す。生産管理は Java と仮置き</td><td>アーキテクチャ 02</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>A-20</strong></td><td><strong>GrowthNow 全体イメージ詳細（素案）</strong></td><td>ブループリントの配置のまま、AX 化・本体（入口・業務アプリ・統合・データ・横断）・データモデル・AI 駆動開発・インフラ・請負と右列の数字を 1 枚に。製品・言語のアイコンとストレージ・データの図形つき</td><td>アーキテクチャ 00 §1.1・PJ 運営ガイド §1.1・事前整理の計画 §2.2</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-20</strong></td><td><strong>GrowthNow 全体イメージ詳細（素案）</strong></td><td>ブループリントの配置のまま、AX 化・本体（入口・業務アプリ・サービス HUB・データ HUB と分析・横断）・データモデル・AI 駆動開発（過去の受託・SES の業務知識を含む）・開発 / インフラ（Ubuntu・Docker を含む）・請負・受託・SES と右列の数字を 1 枚に。製品・言語のアイコンとストレージ・データの図形つき</td><td>アーキテクチャ 00 §1.1・PJ 運営ガイド §1.1・事前整理の計画 §2.2</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-21</strong></td><td><strong>同期 API の技術（候補）</strong></td><td>呼ぶ側 → 呼び方 → 認証 → 入口 → 中の通り道 → 受ける側 → DB の 7 段に、推し・仮置き・候補を並べる。どの技術でも決める API の約束 6 点</td><td>アーキテクチャ 05</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-22</strong></td><td><strong>取引テーブルの汎化（素案）</strong></td><td>上ほど汎化（取引ヘッダ・明細を 7W2H の列で）、中は 4 種（約定・移動・金銭・記録）、下は各アプリの個別テーブル 18 件。受注に 7W2H を当てた例つき</td><td>アーキテクチャ 04</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-23</strong></td><td><strong>サービス HUB とデータ HUB</strong></td><td>オーナーのイメージ。アプリ同士は直接つながずサービス HUB（SCM と取引の共通・中継）を通し、確定した取引とマスタは時間・日次でデータ HUB（唯一の正式データ）へ。P2P 15 本とハブ 6 本の比較つき</td><td>アーキテクチャ 05</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-07</strong></td><td><strong>開発のループ</strong></td><td>誰が・いつ・どこで・何を使って。外側＝案件の周回／内側＝やり直しの周回</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-08</strong></td><td><strong>標準化の 2 軸</strong></td><td>開発環境（直せる）とプロダクト（直せない）の対比</td><td>インプリメント 05</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-09</strong></td><td><strong>インプリメント設計の親とサブ</strong></td><td>親 1 本とサブ 7 本を 3 つのまとまりで。扱う仕組みの ID つき</td><td>インプリメント設計（親）</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td>O-06</td><td>仕組み 33 項目の充足状況</td><td>✅3 / 🔶13 / ❌12 の分布</td><td>インプリメント設計</td><td>SVG（ヒートマップ）</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
+<tr><td>O-06</td><td>仕組み 35 項目の充足状況</td><td>✅3 / 🔶12 / ❌20 の分布</td><td>インプリメント設計</td><td>SVG（ヒートマップ）</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 <tr><td><strong>R-03</strong></td><td><strong>フェーズ × 成果物</strong></td><td>横軸=フェーズ / 縦軸=成果物の系統 / 矢印=依存。束ね方と紐づきを統合</td><td>成果物一覧</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 </tbody></table></div>
 <h3>How much — いくら</h3>
@@ -517,7 +517,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>合計</strong></td><td><strong>73</strong></td><td><strong>64</strong></td></tr>
 </tbody></table></div>
 <p><strong>実装済みは 53 件</strong>（A-01〜A-23 / O-01 / O-04 / O-05 / O-07 / O-08 / O-09 / E-01 / E-04 / E-05 / R-03 / N-01 / Y-01 / Y-02 / Y-04 / Y-05 / B-01〜B-15）、<strong>残り 20 件</strong>。★★ 64 件のうち 53 件が済みです。</p>
-<blockquote><strong>2026-12-16（深夜）</strong>: アーキテクチャ文書を 7 本に再編しました（旧 07 → 04・05、旧 08 → 00）。A-18・A-22 はアーキ 04、A-16・A-17・A-21・A-23 はアーキ 05、A-20 の原本はアーキ 00 に移りました。以下の履歴の文書番号は当時のままです。  <strong>2026-12-16（夜）</strong>: 入門 60 に AWS ブログ（エージェントのためのデータ基盤）の解説と図 B-15 を追加しました。アーキ 07 にサービス HUB とデータ HUB の図 A-23（オーナーのイメージ）、同期 API の技術の候補 A-21、取引テーブルの汎化の素案 A-22 を追加しました。A-16・A-17 に同期 API の技術名を書き込み、スキーマ名を 03 §4.1 に揃えました。</blockquote>
+<blockquote><strong>2026-12-16（夜・2）</strong>: A-20 にサービス HUB・データ HUB、過去の受託・SES の業務知識（Claude Code へ）、SES、Ubuntu・Docker を描き足しました（オーナー指示）。E-01（AWS サービスレベル）と A-19（レイヤー）の呼び名を 2 つの HUB・D-11・D-12 に合わせ、Ubuntu・Docker を足しました。システムインプリメント設計に A-10（ブループリント）を載せ、E-04・O-09 を直しました。  <strong>2026-12-16（深夜）</strong>: アーキテクチャ文書を 7 本に再編しました（旧 07 → 04・05、旧 08 → 00）。A-18・A-22 はアーキ 04、A-16・A-17・A-21・A-23 はアーキ 05、A-20 の原本はアーキ 00 に移りました。以下の履歴の文書番号は当時のままです。  <strong>2026-12-16（夜）</strong>: 入門 60 に AWS ブログ（エージェントのためのデータ基盤）の解説と図 B-15 を追加しました。アーキ 07 にサービス HUB とデータ HUB の図 A-23（オーナーのイメージ）、同期 API の技術の候補 A-21、取引テーブルの汎化の素案 A-22 を追加しました。A-16・A-17 に同期 API の技術名を書き込み、スキーマ名を 03 §4.1 に揃えました。</blockquote>
 <blockquote><strong>2026-12-16（夕方）</strong>: アーキ 02 にレイヤーの図 A-19、アーキ 08（新規）に全体イメージ詳細 A-20 を追加し、N-01 を週の矢羽と依存の矢印で描き直しました。</blockquote>
 <blockquote><strong>2026-12-16（午後）</strong>: 事前整理の計画の週次スケジュール N-01（未着手だったもの）と、アーキ 07 の A-16〜A-18（サービス HUB の 2 案・時間の線引き）を追加しました。</blockquote>
 <blockquote><strong>2026-12-16</strong>: 入門 60（メタデータハブ）の図 B-13・B-14 を追加しました。A-10 に人・Claude Code・GitHub・Actions・AWS のアイコンと、各段階で扱うもの（DDL・プログラム等）の段を付けました（<code>tools/visual/drawio2svg.py</code> が draw.io の label 形状の image を描けるようにした）。</blockquote>
@@ -616,7 +616,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 17:48</p>
+  <p class="updated">生成: 2026-12-16 18:28</p>
 </div>
 
 <div id="figBar">
