@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-16T16:22:50",
-  "case_count": 393,
+  "updated_at": "2026-12-16T17:50:16",
+  "case_count": 396,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -12194,6 +12194,104 @@
           ".companies/domain-tech-collection/docs/erp/pre-project-plan.md"
         ],
         "started": "2026-12-16T20:30:00"
+      }
+    },
+    {
+      "id": "20261216-214000-erp-a20-ai-claude-code",
+      "state": {
+        "request_keywords": [
+          "ほか",
+          "件の追加依頼あり",
+          "本文の作業ログ参照",
+          "AI",
+          "エージェント",
+          "AI",
+          "フリー開発ここclaude",
+          "codeで実施だね"
+        ],
+        "request_head": "（ほか 5 件の追加依頼あり。本文の作業ログ参照）★ AI エージェント・AI フリー開発ここclaude codeで実",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 4
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/architecture/08-growthnow-overview.md",
+          ".companies/domain-tech-collection/docs/erp/pj-operation-guide.md",
+          ".companies/domain-tech-collection/docs/erp/pre-project-plan.md",
+          ".companies/domain-tech-collection/docs/erp/diagram-inventory.md"
+        ],
+        "started": "2026-12-16T21:40:00"
+      }
+    },
+    {
+      "id": "20261216-230000-erp-a01-scope-redraw",
+      "state": {
+        "request_keywords": [
+          "ほか",
+          "件の追加依頼あり",
+          "本文の作業ログ参照",
+          "GrowthNow",
+          "システムアーキテクチャ全体図",
+          "これは全体イメージからアプリケーションへスコープした感じが伝わってほしいかな",
+          "あとこれまでのやり取りで修正箇所あったら一緒に修正したい"
+        ],
+        "request_head": "（ほか 2 件の追加依頼あり。本文の作業ログ参照）GrowthNow システムアーキテクチャ全体図　これは全体イメージか",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 6
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/architecture/00-overview.md",
+          ".companies/domain-tech-collection/docs/erp/pj-operation-guide.md",
+          ".companies/domain-tech-collection/docs/erp/architecture/02-system.md",
+          ".companies/domain-tech-collection/docs/erp/implementation/05-product-standards.md",
+          ".companies/domain-tech-collection/docs/erp/diagram-inventory.md",
+          ".companies/domain-tech-collection/docs/erp/open-questions.md"
+        ],
+        "started": "2026-12-16T23:00:00"
+      }
+    },
+    {
+      "id": "20261217-003000-erp-architecture-reorg",
+      "state": {
+        "request_keywords": [
+          "追加でごめん事前整理",
+          "〜1/29",
+          "のドキュメントの連番も整理したい",
+          "例えば04",
+          "05",
+          "07なの関連度は大きく04と07はマージできなかなとか整理するべき箇所が多い"
+        ],
+        "request_head": "追加でごめん事前整理（〜1/29）のドキュメントの連番も整理したい。例えば04,05,07なの関連度は大きく04と07は",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 4
+      },
+      "reward": 1.0,
+      "judge": null,
+      "outcome": {
+        "files_written": [
+          ".companies/domain-tech-collection/docs/erp/architecture/00-overview.md",
+          ".companies/domain-tech-collection/docs/erp/architecture/04-data.md",
+          ".companies/domain-tech-collection/docs/erp/architecture/05-data-future.md",
+          ".companies/domain-tech-collection/docs/erp/architecture/07-common-transactions.md"
+        ],
+        "started": "2026-12-17T00:30:00"
       }
     }
   ],
