@@ -4,6 +4,10 @@
 |---|---|
 | 作成日 | 2026-12-15 |
 | ドキュメント種別 | 方式設計（サブ設計・v0.1 素案） |
+| 文書 ID | **AI-03** |
+| 領域 | AI 駆動開発 |
+| 段階 | 事前整理 |
+| 成果物 | E-6 |
 | 対象 | 作業とソース管理の置き場所としての GitHub（Issue・Projects・ブランチ・PR・Actions・CODEOWNERS・ルールセット・Pages） |
 | 親 | [システムインプリメント設計（親）](../system-implementation-design.md) |
 | 由来 | 親の旧 §5（GitHub 運用の標準）と、[06](../architecture/06-ai-driven-future.md) の旧 §5.5（GitHub の設定）を 2026-12-15 に移した |

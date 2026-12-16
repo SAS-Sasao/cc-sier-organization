@@ -55,7 +55,7 @@ GrowthNow（自社 ERP + AX 化）の要件定義・概要設計を 2027-01-31 �
 | `pj-operation-guide.md` | 運営の型 |
 | `system-implementation-design.md` | AI 駆動開発の標準化（**親**。必要な仕組み・現状・作る順・完了判定だけを持つ） |
 | `implementation/*.md` | **インプリメント設計のサブ**（01 Claude Code / 02 知識からの生成 / 03 GitHub / 04 クラウド / 05 プロダクトの標準 / 06 文書生成 / 07 改修受付）。**ツールや内容ごとの設計はここに書き、親には足さない** |
-| `requirements-deliverables.md` | 成果物一覧（33 件 / 1 月必須 18） |
+| `requirements-deliverables.md` | 成果物一覧（PM-03。§1 要件定義まで / §2 要件定義から。**ID とタグの凡例もここ**） |
 | `open-questions.md` | 未決事項台帳（**全モードで参照する**） |
 | `diagram-inventory.md` | 図の棚卸し（5W2H）|
 | `basics/*.md` | **ERP 入門シリーズ**。学習順にファイル名を `NN-` で始める |
@@ -109,6 +109,7 @@ dirty なら先に main へ直コミットして clean にする（`@.claude/rul
 - **外部 URL を根拠にするときは `curl` で原文を取る**（`@.claude/rules/web-content-fetch.md`）
 - **新しい文書には必ず「このドキュメントで確認していないこと」章を置く**（L0 の致命項目）
 - 冒頭に `| 項目 | 内容 |` のメタ表（作成日・種別・対象・関連）を置く
+- **メタ表に `文書 ID` / `領域` / `段階` / `成果物` の 4 行を置く**（2026-12-16〜）。ID は PM / AR / AI / LB の接頭辞＋番号、凡例は成果物一覧。ERP トップのカードは `段階` で区画分けされるため、**無いとトップに出ない**。`成果物` 行は手で書かず、成果物一覧の材料列を直してから `python3 tools/erp/sync-deliverables.py` で書き出す（L0 の I が突き合わせる）
 - 半角 `[...]` は全角 `【...】` に置換（HTML 変換でリンクが消えるため）
 
 ### 5.2 `論点` モード

@@ -226,6 +226,22 @@ details .table-wrap{box-shadow:none;}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
 .card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
 .card-meta{font-size:11.8px;color:var(--muted);}
+.cid{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--accent2);
+  border-radius:5px;padding:1px 7px;margin-right:8px;vertical-align:2px;letter-spacing:.04em;}
+.ctags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
+.ctag{font-size:11px;border:1px solid var(--border2);border-radius:999px;padding:1px 9px;color:var(--muted);background:var(--bg2);}
+.ctag.dom{color:var(--accent);border-color:var(--accent);}
+.ctag.del{color:var(--ok);border-color:var(--ok);}
+.ctag.st{font-weight:700;}
+.sec-h{margin:46px 0 4px;font-size:19px;color:var(--text);border-left:5px solid var(--accent2);padding-left:12px;}
+.sec-h.sub{margin-top:30px;font-size:15.5px;border-left-width:3px;}
+.sec-d{margin:0 0 4px;font-size:13px;color:var(--muted);}
+.sec-links{font-size:13px;color:var(--muted);margin-top:14px;}
+.card.dl{border-top-color:var(--border2);padding:14px 18px;}
+.card.dl .card-title{font-size:14px;margin-bottom:6px;}
+.legend{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
+.legend summary{cursor:pointer;font-weight:700;color:var(--text);}
+.legend table{margin:10px 0;font-size:12.5px;}
 .updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
 
 /* ---- 印刷 ---- */
@@ -244,55 +260,67 @@ details .table-wrap{box-shadow:none;}
   <p>初学者向け。GrowthNow を作る立場から必要な範囲に絞った ERP の学習資料。</p>
   <div class="grid">
     <a href="./00-curriculum.html" class="card">
-      <div class="card-title">ERP 入門 — 学習ロードマップ</div>
-      <div class="card-meta">2026-12-08 ・ 学習ロードマップ ・ 5,164 字</div>
+      <div class="card-title"><span class="cid">LB-00</span>ERP 入門 — 学習ロードマップ</div>
+      <div class="ctags"><span class="ctag dom">学習</span><span class="ctag">常設</span></div>
+      <div class="card-meta">2026-12-08 ・ 学習ロードマップ ・ 5,222 字</div>
     </a>
     <a href="./01-erp-toha.html" class="card">
-      <div class="card-title">01 — ERP とは何か</div>
-      <div class="card-meta">2026-12-08 ・ ERP 入門 ・ 19,939 字</div>
+      <div class="card-title"><span class="cid">LB-01</span>01 — ERP とは何か</div>
+      <div class="ctags"><span class="ctag dom">学習</span><span class="ctag">常設</span></div>
+      <div class="card-meta">2026-12-08 ・ ERP 入門 ・ 19,997 字</div>
     </a>
     <a href="./02-kaikei.html" class="card">
-      <div class="card-title">02 — 会計の基本</div>
-      <div class="card-meta">2026-12-08 ・ ERP 入門 ・ 4,115 字</div>
+      <div class="card-title"><span class="cid">LB-02</span>02 — 会計の基本</div>
+      <div class="ctags"><span class="ctag dom">学習</span><span class="ctag">常設</span></div>
+      <div class="card-meta">2026-12-08 ・ ERP 入門 ・ 4,173 字</div>
     </a>
     <a href="./03-master-rireki.html" class="card">
-      <div class="card-title">03 — マスタと履歴</div>
-      <div class="card-meta">2026-12-08 ・ ERP 入門 ・ 4,094 字</div>
+      <div class="card-title"><span class="cid">LB-03</span>03 — マスタと履歴</div>
+      <div class="ctags"><span class="ctag dom">学習</span><span class="ctag">常設</span></div>
+      <div class="card-meta">2026-12-08 ・ ERP 入門 ・ 4,152 字</div>
     </a>
     <a href="./04-invoice-denchoho.html" class="card">
-      <div class="card-title">04 — インボイス制度と電子帳簿保存法</div>
-      <div class="card-meta">2026-12-08 ・ ERP 入門 ・ 8,943 字</div>
+      <div class="card-title"><span class="cid">LB-04</span>04 — インボイス制度と電子帳簿保存法</div>
+      <div class="ctags"><span class="ctag dom">学習</span><span class="ctag">常設</span><span class="ctag del">成果物 B-4</span></div>
+      <div class="card-meta">2026-12-08 ・ ERP 入門 ・ 9,003 字</div>
     </a>
     <a href="./05-data-tenant.html" class="card">
-      <div class="card-title">05 — 全データ保有とマルチテナント</div>
-      <div class="card-meta">2026-12-08 ・ ERP 入門 ・ 4,515 字</div>
+      <div class="card-title"><span class="cid">LB-05</span>05 — 全データ保有とマルチテナント</div>
+      <div class="ctags"><span class="ctag dom">学習</span><span class="ctag">常設</span><span class="ctag del">成果物 D-2・G-4</span></div>
+      <div class="card-meta">2026-12-08 ・ ERP 入門 ・ 4,579 字</div>
     </a>
     <a href="./06-erp-landscape.html" class="card">
-      <div class="card-title">06 — 世の中の ERP と GrowthNow の差別化</div>
-      <div class="card-meta">2026-12-08 ・ ERP 入門 ・ 41,479 字</div>
+      <div class="card-title"><span class="cid">LB-06</span>06 — 世の中の ERP と GrowthNow の差別化</div>
+      <div class="ctags"><span class="ctag dom">学習</span><span class="ctag">常設</span><span class="ctag del">成果物 A-3</span></div>
+      <div class="card-meta">2026-12-08 ・ ERP 入門 ・ 41,539 字</div>
     </a>
     <a href="./30-seisan-gyomu.html" class="card">
-      <div class="card-title">30 — 生産管理の業務</div>
-      <div class="card-meta">2026-12-15 ・ ERP 入門（第 3 部 生産管理） ・ 31,965 字</div>
+      <div class="card-title"><span class="cid">LB-30</span>30 — 生産管理の業務</div>
+      <div class="ctags"><span class="ctag dom">学習</span><span class="ctag">常設</span></div>
+      <div class="card-meta">2026-12-15 ・ ERP 入門（第 3 部 生産管理） ・ 32,023 字</div>
     </a>
     <a href="./31-seisan-kinou.html" class="card">
-      <div class="card-title">31 — 生産管理システムに必要な機能</div>
-      <div class="card-meta">2026-12-15 ・ ERP 入門（第 3 部 生産管理） ・ 47,549 字</div>
+      <div class="card-title"><span class="cid">LB-31</span>31 — 生産管理システムに必要な機能</div>
+      <div class="ctags"><span class="ctag dom">学習</span><span class="ctag">常設</span><span class="ctag del">成果物 C-1</span></div>
+      <div class="card-meta">2026-12-15 ・ ERP 入門（第 3 部 生産管理） ・ 47,609 字</div>
     </a>
     <a href="./32-seisan-flow.html" class="card">
-      <div class="card-title">32 — 生産管理の業務フロー（だれが・いつ・何を）</div>
-      <div class="card-meta">2026-12-15 ・ ERP 入門（第 3 部 生産管理） ・ 51,117 字</div>
+      <div class="card-title"><span class="cid">LB-32</span>32 — 生産管理の業務フロー（だれが・いつ・何を）</div>
+      <div class="ctags"><span class="ctag dom">学習</span><span class="ctag">常設</span><span class="ctag del">成果物 B-3</span></div>
+      <div class="card-meta">2026-12-15 ・ ERP 入門（第 3 部 生産管理） ・ 51,177 字</div>
     </a>
     <a href="./33-seisan-yogo.html" class="card">
-      <div class="card-title">33 — 生産管理の用語集</div>
-      <div class="card-meta">2026-12-15 ・ ERP 入門（第 3 部 生産管理） ・ 19,293 字</div>
+      <div class="card-title"><span class="cid">LB-33</span>33 — 生産管理の用語集</div>
+      <div class="ctags"><span class="ctag dom">学習</span><span class="ctag">常設</span><span class="ctag del">成果物 B-6</span></div>
+      <div class="card-meta">2026-12-15 ・ ERP 入門（第 3 部 生産管理） ・ 19,353 字</div>
     </a>
     <a href="./60-metadata-hub.html" class="card">
-      <div class="card-title">60 — メタデータハブ入門（AWS Glue Data Catalog・re:Invent 2026 ANT313 を読む）</div>
-      <div class="card-meta">2026-12-16 ・ ERP 入門（第 6 部 横断テーマ） ・ 56,343 字</div>
+      <div class="card-title"><span class="cid">LB-60</span>60 — メタデータハブ入門（AWS Glue Data Catalog・re:Invent 2026 ANT313 を読む）</div>
+      <div class="ctags"><span class="ctag dom">学習</span><span class="ctag">常設</span></div>
+      <div class="card-meta">2026-12-16 ・ ERP 入門（第 6 部 横断テーマ） ・ 56,401 字</div>
     </a>
   </div>
-  <p class="updated">12 本 — 生成: 2026-12-16 13:21</p>
+  <p class="updated">12 本 — 生成: 2026-12-16 14:40</p>
 </div>
 </body>
 </html>

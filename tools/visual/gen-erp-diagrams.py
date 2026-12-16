@@ -294,7 +294,7 @@ def positioning(current: str) -> str:
 
     g.append(f'<rect x="12" y="76" width="68" height="576" rx="8" fill="{BG4}" stroke="{BD}"/>')
     g.append(f'<text x="46" y="{96}" text-anchor="middle" font-size="11.5" font-weight="700" '
-             f'fill="{AC2}" letter-spacing="2">段階</text>')
+             f'fill="{AC2}" letter-spacing="2">層</text>')
     for lab, y in ROWS:
         g.append(f'<text x="46" y="{y+34}" text-anchor="middle" font-size="13" '
                  f'font-weight="700" fill="{T}">{lab}</text>')
@@ -302,33 +302,39 @@ def positioning(current: str) -> str:
     # ── 入力 ──
     g.append(docbox(cx[1] - 150, 80, 300, 64, "GrowthNow ブループリント",
                     [("画像 PDF・テキスト層なし / 目視で書き起こし", 10.5, M, 400)], tone=BG3))
-    g.append(arrow(cx[1], 146, cx[1], 172))
+    g.append(arrow(cx[1] - 140, 146, cx[1] - 140, 172))
 
     # ── 計画 ──
-    g.append(docbox(cx[1] - 150, 176, 300, 64, "プログラム計画",
-                    [("読解・外部 IF・論点・スケジュール", 11, M, 400)]))
-    g.append(line(cx[1], 242, cx[1], 256))
+    # 2026-12-16（D-10）: 1/31 は「2 月に要件定義を始められる状態」にする期限になり、
+    # プログラム計画の下に事前整理の計画（PM-02）が入った。
+    g.append(docbox(cx[1] - 310, 176, 290, 64, "プログラム計画",
+                    [("読解・外部 IF・論点（12/07）", 11, M, 400)]))
+    g.append(arrow(cx[1] - 18, 208, cx[1] + 16, 208))
+    g.append(docbox(cx[1] + 20, 176, 290, 64, "PM-02 事前整理の計画",
+                    [("〜1/29・企画 / アーキ / インプリの 3 本", 11, M, 400)],
+                    current=(current == "pre-project-plan")))
+    g.append(line(cx[1] + 165, 242, cx[1] + 165, 256))
     g.append(line(cx[0], 256, cx[2], 256))
     for i in range(3):
         g.append(arrow(cx[i], 256, cx[i], 274))
 
     # ── 基準 ──
-    g.append(docbox(COLS[0][0], 278, COLS[0][1], 114, "PJ 運営ガイド",
+    g.append(docbox(COLS[0][0], 278, COLS[0][1], 114, "PM-01 PJ 運営ガイド",
                     [("どう進めるか", 15, AC, 700), ("体制・ゲート・完了判定", 10.5, M, 400)],
                     current=(current == "pj-operation-guide")))
     # 「どう作るか」は 2 冊。製品の構造（アーキテクチャ）と開発の仕組み（インプリメント設計）。
     # 2026-12-09 までアーキテクチャを PJ 運営ガイドに積んでいたため、列が 1 冊だった。
-    g.append(docbox(COLS[1][0], 278, COLS[1][1], 54, "アーキテクチャ",
-                    [("製品の構造 — 正本・連携・配置", 10.5, M, 400)],
+    g.append(docbox(COLS[1][0], 278, COLS[1][1], 54, "AR アーキテクチャ",
+                    [("AR-00〜07 製品の構造", 10.5, M, 400)],
                     current=(current == "architecture")))
-    g.append(docbox(COLS[1][0], 338, COLS[1][1], 54, "インプリメント設計",
-                    [("親 + サブ 7 本・仕組み 33 項目", 10.5, M, 400)],
+    g.append(docbox(COLS[1][0], 338, COLS[1][1], 54, "AI インプリメント設計",
+                    [("AI-00 親 + AI-01〜07 開発の仕組み", 10.5, M, 400)],
                     current=(current == "system-implementation-design")))
-    g.append(docbox(COLS[2][0], 278, COLS[2][1], 54, "成果物一覧",
-                    [("文書 34 件 / 1 月必須 20", 10.5, M, 400)],
+    g.append(docbox(COLS[2][0], 278, COLS[2][1], 54, "PM-03 成果物一覧",
+                    [("要件定義まで 21 / から 24", 10.5, M, 400)],
                     current=(current == "requirements-deliverables")))
-    g.append(docbox(COLS[2][0], 338, COLS[2][1], 54, "図の棚卸し",
-                    [("図 31 件 / 1 月必須 22", 10.5, M, 400)],
+    g.append(docbox(COLS[2][0], 338, COLS[2][1], 54, "PM-05 図の棚卸し",
+                    [("図 67 件 / 実装済み 47", 10.5, M, 400)],
                     current=(current == "diagram-inventory")))
 
     for i in range(3):
@@ -337,8 +343,8 @@ def positioning(current: str) -> str:
     g.append(arrow(cx[1], 408, cx[1], 430))
 
     # ── 状態 ──
-    g.append(docbox(cx[1] - 180, 434, 360, 72, "未決事項台帳",
-                    [("何が決まっていないか — 未決 40 / 決定 9", 11, M, 400)],
+    g.append(docbox(cx[1] - 180, 434, 360, 72, "PM-04 未決事項台帳",
+                    [("何が決まっていないか — 未決 40・確認中 1 / 決定 10", 11, M, 400)],
                     current=(current == "open-questions"), accent=WARN, tone=BG3))
     g.append(f'<text x="{cx[1]}" y="{524}" text-anchor="middle" font-size="10.5" fill="{M}">'
              f'台帳に載っていない未決は「決まった」ものとして扱われる</text>')
@@ -353,25 +359,26 @@ def positioning(current: str) -> str:
     # 横矢印で「順序」を表す。
     g.append(stackbox(118, 568, 290, 84, "要件定義書（文書群）",
                       [("業務要件 / 機能要件 / 非機能要件 / 外部 IF", 10.5, M, 400),
-                       ("合意・投資判断・開発指示", 10, M, 400)], accent=AC2))
+                       ("2 月〜・合意・投資判断・開発指示", 10, M, 400)], accent=AC2))
     g.append(f'<line x1="416" y1="608" x2="476" y2="608" stroke="{AC2}" stroke-width="2.4" '
              f'marker-end="url(#ah)"/>')
     g.append(f'<text x="446" y="598" text-anchor="middle" font-size="10.5" font-weight="700" '
              f'fill="{AC2}">の内容を受けて</text>')
     g.append(stackbox(484, 568, 290, 84, "概要設計書（文書群）",
-                      [("アーキ方針 / データモデル / テナント / 移行", 10.5, M, 400),
-                       ("方式を決める", 10, M, 400)], accent=AC2))
+                      [("アーキ方針 / データモデル / 外部 IF / テナント / 移行", 9.5, M, 400),
+                       ("G 群（案）・方式を決める", 10, M, 400)], accent=AC2))
     g.append(f'<rect x="800" y="568" width="126" height="60" rx="10" fill="none" '
              f'stroke="#ef4444" stroke-dasharray="4 3" stroke-width="1.6"/>')
     g.append(f'<text x="863" y="594" text-anchor="middle" font-size="12.5" font-weight="700" '
              f'fill="#ef4444">2027-01-31</text>')
-    g.append(f'<text x="863" y="613" text-anchor="middle" font-size="10.5" fill="{M}">両方の締切</text>')
+    g.append(f'<text x="863" y="610" text-anchor="middle" font-size="10.5" fill="{M}">事前整理の期限</text>')
+    g.append(f'<text x="863" y="623" text-anchor="middle" font-size="9.5" fill="{M}">（D-10）</text>')
     g.append(f'<text x="446" y="672" text-anchor="middle" font-size="10.5" fill="{M}">'
-             f'どちらも 1 冊ではない。章ごとに版を切り、要件が固まった章から設計へ送る</text>')
+             f'どちらも 1 冊ではなく、2 月の PJ 開始後に書く。章ごとに版を切り、要件が固まった章から設計へ送る</text>')
 
     body = "\n  ".join(g)
     return (f'<svg viewBox="0 0 944 696" role="img" aria-label="ERP ドキュメント体系図。'
-            f'縦軸は段階（入力・計画・基準・状態・成果）、横軸は問い（どう進めるか・どう作るか・何を出すか）。'
+            f'縦軸は層（入力・計画・基準・状態・成果）、横軸は問い（どう進めるか・どう作るか・何を出すか）。'
             f'現在開いているページを現在地として強調している。" '
             f'style="width:100%;height:auto;min-width:774px;max-width:944px;display:block;margin:4px auto;'
             f'font-family:system-ui,sans-serif">\n'
@@ -4020,7 +4027,8 @@ if __name__ == "__main__":
         "basics/06-erp-landscape": [("y-02", positioning_price()),
                                     ("y-04", feature_matrix())],
         "basics/30-seisan-gyomu": [("b-04", seisan_flow()), ("b-05", seisan_types())],
-        "pre-project-plan": [("n-01", drawio_svg(N01_DRAWIO, "N01", N01_LABEL))],
+        "pre-project-plan": [("o-01", positioning("pre-project-plan")),
+                         ("n-01", drawio_svg(N01_DRAWIO, "N01", N01_LABEL))],
         "architecture/07-common-transactions": [("a-18", drawio_svg(A18_DRAWIO, "A18", A18_LABEL)),
                                                 ("a-16", drawio_svg(A16_DRAWIO, "A16", A16_LABEL)),
                                                 ("a-17", drawio_svg(A17_DRAWIO, "A17", A17_LABEL))],

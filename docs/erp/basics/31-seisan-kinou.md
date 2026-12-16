@@ -4,6 +4,10 @@
 |---|---|
 | 作成日 | 2026-12-15 |
 | ドキュメント種別 | ERP 入門（第 3 部 生産管理） |
+| 文書 ID | **LB-31** |
+| 領域 | 学習 |
+| 段階 | 常設 |
+| 成果物 | C-1 |
 | 対象 | 初学者（業務・エンジニア両方）。[30 生産管理の業務](30-seisan-gyomu.md) を読んだ人 |
 | 関連 | [ロードマップ](00-curriculum.md) / [30 生産管理の業務](30-seisan-gyomu.md) / [32 業務フロー](32-seisan-flow.md) / [33 用語集](33-seisan-yogo.md) / [03 マスタと履歴](03-master-rireki.md) / [06 世の中の ERP](06-erp-landscape.md) / [未決事項台帳](../open-questions.md) |
 

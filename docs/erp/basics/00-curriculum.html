@@ -226,6 +226,22 @@ details .table-wrap{box-shadow:none;}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
 .card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
 .card-meta{font-size:11.8px;color:var(--muted);}
+.cid{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--accent2);
+  border-radius:5px;padding:1px 7px;margin-right:8px;vertical-align:2px;letter-spacing:.04em;}
+.ctags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
+.ctag{font-size:11px;border:1px solid var(--border2);border-radius:999px;padding:1px 9px;color:var(--muted);background:var(--bg2);}
+.ctag.dom{color:var(--accent);border-color:var(--accent);}
+.ctag.del{color:var(--ok);border-color:var(--ok);}
+.ctag.st{font-weight:700;}
+.sec-h{margin:46px 0 4px;font-size:19px;color:var(--text);border-left:5px solid var(--accent2);padding-left:12px;}
+.sec-h.sub{margin-top:30px;font-size:15.5px;border-left-width:3px;}
+.sec-d{margin:0 0 4px;font-size:13px;color:var(--muted);}
+.sec-links{font-size:13px;color:var(--muted);margin-top:14px;}
+.card.dl{border-top-color:var(--border2);padding:14px 18px;}
+.card.dl .card-title{font-size:14px;margin-bottom:6px;}
+.legend{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
+.legend summary{cursor:pointer;font-weight:700;color:var(--text);}
+.legend table{margin:10px 0;font-size:12.5px;}
 .updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
 
 /* ---- 印刷 ---- */
@@ -241,13 +257,17 @@ details .table-wrap{box-shadow:none;}
 <div class="wrap">
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">ERP 入門</a></div>
   <h1>ERP 入門 — 学習ロードマップ</h1>
-  <div class="metabar"><span class="tag">作成日: 2026-12-08</span><span class="tag">ドキュメント種別: 学習ロードマップ</span></div>
+  <div class="metabar"><span class="tag">作成日: 2026-12-08</span><span class="tag">ドキュメント種別: 学習ロードマップ</span><span class="tag">文書 ID: LB-00</span><span class="tag">領域: 学習</span><span class="tag">段階: 常設</span><span class="tag">成果物: —</span></div>
   <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. この資料の方針</a></li><li><a href="#h1">1. なぜこの順序なのか</a></li><li><a href="#h2">2. 全体の構成</a></li><li><a href="#h3">3. 各トピックの構成</a></li><li><a href="#h4">4. 読み方</a></li><li><a href="#h5">5. このロードマップで確認していないこと</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-08</td></tr>
 <tr><td>更新日</td><td>2026-12-15（第 3 部に 4 本を追加）</td></tr>
 <tr><td>ドキュメント種別</td><td>学習ロードマップ</td></tr>
+<tr><td>文書 ID</td><td><strong>LB-00</strong></td></tr>
+<tr><td>領域</td><td>学習</td></tr>
+<tr><td>段階</td><td>常設</td></tr>
+<tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>対象</td><td>ERP を初めて扱う人（業務・エンジニア両方）</td></tr>
 <tr><td>立場</td><td><strong>GrowthNow を作る側</strong>から見て必要な範囲に絞る</td></tr>
 <tr><td>担当の中心</td><td><strong>販売管理・生産管理</strong>（既存アプリのブラッシュアップ含む）</td></tr>
@@ -373,7 +393,7 @@ details .table-wrap{box-shadow:none;}
 <ol>
 <li>番号を部ごとに 10 番台で区切る付け方は<strong>今回決めたもの</strong>で、第 2 部（20 番台）はまだ 1 本も無い</li>
 </ol>
-  <p class="updated">生成: 2026-12-16 13:21</p>
+  <p class="updated">生成: 2026-12-16 14:40</p>
 </div>
 
 <div id="figBar">

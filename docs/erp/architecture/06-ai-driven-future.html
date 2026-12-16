@@ -226,6 +226,22 @@ details .table-wrap{box-shadow:none;}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
 .card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
 .card-meta{font-size:11.8px;color:var(--muted);}
+.cid{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--accent2);
+  border-radius:5px;padding:1px 7px;margin-right:8px;vertical-align:2px;letter-spacing:.04em;}
+.ctags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
+.ctag{font-size:11px;border:1px solid var(--border2);border-radius:999px;padding:1px 9px;color:var(--muted);background:var(--bg2);}
+.ctag.dom{color:var(--accent);border-color:var(--accent);}
+.ctag.del{color:var(--ok);border-color:var(--ok);}
+.ctag.st{font-weight:700;}
+.sec-h{margin:46px 0 4px;font-size:19px;color:var(--text);border-left:5px solid var(--accent2);padding-left:12px;}
+.sec-h.sub{margin-top:30px;font-size:15.5px;border-left-width:3px;}
+.sec-d{margin:0 0 4px;font-size:13px;color:var(--muted);}
+.sec-links{font-size:13px;color:var(--muted);margin-top:14px;}
+.card.dl{border-top-color:var(--border2);padding:14px 18px;}
+.card.dl .card-title{font-size:14px;margin-bottom:6px;}
+.legend{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
+.legend summary{cursor:pointer;font-weight:700;color:var(--text);}
+.legend table{margin:10px 0;font-size:12.5px;}
 .updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
 
 /* ---- 印刷 ---- */
@@ -241,12 +257,16 @@ details .table-wrap{box-shadow:none;}
 <div class="wrap">
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">アーキテクチャ</a></div>
   <h1>06 AI 駆動開発の将来像 — 業務とデータの知識から、データモデルとアプリ構成を作る</h1>
-  <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: 将来像（素案。決まったものではありません）。実装は [インプリメント設計 02](../implementation/02-knowledge-generation.md)</span></div>
+  <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: 将来像（素案。決まったものではありません）。実装は インプリメント設計 02</span><span class="tag">文書 ID: AR-06</span><span class="tag">領域: AI 駆動開発</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: E-3</span></div>
   <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. 先に結論</a></li><li><a href="#h1">1. 何をしたいか</a></li><li><a href="#h2">2. ブループリント（全体図）</a></li><li><a href="#h3">3. Claude Code に渡す知識</a></li><li><a href="#h4">4. 生成の流れ</a></li><li><a href="#h5">5. インプリメント設計（サブ設計へ移しました）</a></li><li><a href="#h6">6. 段階（G1〜G3）</a></li><li><a href="#h7">7. 選択肢と、採らなかった案</a></li><li><a href="#h8">8. 注意点</a></li><li><a href="#h9">9. 未決と、この文書が出す論点</a></li><li><a href="#h10">10. 用語</a></li><li><a href="#h11">11. このドキュメントで確認していないこと</a></li><li><a href="#h12">関連</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-15</td></tr>
 <tr><td>ドキュメント種別</td><td>将来像（素案。<strong>決まったものではありません</strong>）。実装は <a href="../implementation/02-knowledge-generation.html">インプリメント設計 02</a></td></tr>
+<tr><td>文書 ID</td><td><strong>AR-06</strong></td></tr>
+<tr><td>領域</td><td>AI 駆動開発</td></tr>
+<tr><td>段階</td><td>事前整理</td></tr>
+<tr><td>成果物</td><td>E-3</td></tr>
 <tr><td>対象</td><td>Claude Code に業務・メタデータ・データモデルの知識を渡し、案件に合ったデータモデルとアプリ構成を作らせる仕組み。GitHub での作業とソース管理を含むブループリント</td></tr>
 <tr><td>前提</td><td><a href="05-data-future.html">05 データ管理の将来像</a>（意味の正本を GitHub に置く）、<a href="04-data.html">04 データアーキテクチャ</a>（63 エンティティの仕分け）</td></tr>
 <tr><td>関連</td><td><a href="../system-implementation-design.html">システムインプリメント設計</a>（サブ <a href="../implementation/02-knowledge-generation.html">02</a> / <a href="../implementation/03-github.html">03 GitHub</a> / <a href="../implementation/04-cloud.html">04 クラウド</a>） / <a href="../open-questions.html">未決事項台帳</a></td></tr>
@@ -737,7 +757,7 @@ details .table-wrap{box-shadow:none;}
 <li><a href="../system-implementation-design.html">システムインプリメント設計</a> — AI 駆動開発の標準化（L-05・L-07・X-03・X-11）</li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 13:21</p>
+  <p class="updated">生成: 2026-12-16 14:40</p>
 </div>
 
 <div id="figBar">

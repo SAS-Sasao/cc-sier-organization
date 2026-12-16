@@ -4,6 +4,10 @@
 |---|---|
 | 作成日 | 2026-12-15 |
 | ドキュメント種別 | 将来像（素案。**決まったものではありません**）。実装は [インプリメント設計 02](../implementation/02-knowledge-generation.md) |
+| 文書 ID | **AR-06** |
+| 領域 | AI 駆動開発 |
+| 段階 | 事前整理 |
+| 成果物 | E-3 |
 | 対象 | Claude Code に業務・メタデータ・データモデルの知識を渡し、案件に合ったデータモデルとアプリ構成を作らせる仕組み。GitHub での作業とソース管理を含むブループリント |
 | 前提 | [05 データ管理の将来像](05-data-future.md)（意味の正本を GitHub に置く）、[04 データアーキテクチャ](04-data.md)（63 エンティティの仕分け） |
 | 関連 | [システムインプリメント設計](../system-implementation-design.md)（サブ [02](../implementation/02-knowledge-generation.md) / [03 GitHub](../implementation/03-github.md) / [04 クラウド](../implementation/04-cloud.md)） / [未決事項台帳](../open-questions.md) |
