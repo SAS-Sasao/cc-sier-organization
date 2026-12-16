@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-16T23:59:39",
-  "case_count": 399,
+  "updated_at": "2026-12-17T00:23:53",
+  "case_count": 400,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -12340,7 +12340,7 @@
         "mode": "subagent",
         "artifact_count": 0
       },
-      "reward": 0.2,
+      "reward": 0.8,
       "judge": null,
       "outcome": {
         "files_written": [],
@@ -12375,6 +12375,34 @@
           ".companies/domain-tech-collection/docs/erp/architecture/05-data-future.md",
           ".companies/domain-tech-collection/docs/erp/architecture/07-common-transactions.md"
         ],
+        "started": "2026-12-17T00:30:00"
+      }
+    },
+    {
+      "id": "20261217-003000-erp-factory-loop",
+      "state": {
+        "request_keywords": [
+          "打鍵はプレイライトのアイコン使用してほしい",
+          "自己改善ループはソフトウェアファクトリーの流れから矢印向けて自己改善案を出す仕組み",
+          "Actions×claude",
+          "codeなどで集計→PR→人間チェック取り込み",
+          "も表現",
+          "AI",
+          "の自動ラインは円",
+          "楕円"
+        ],
+        "request_head": "打鍵はプレイライトのアイコン使用してほしい。自己改善ループはソフトウェアファクトリーの流れから矢印向けて自己改善案を出す",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "subagent",
+        "artifact_count": 0
+      },
+      "reward": 0.2,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
         "started": "2026-12-17T00:30:00"
       }
     }
