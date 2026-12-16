@@ -238,8 +238,11 @@ details .table-wrap{box-shadow:none;}
 .sec-d{margin:0 0 4px;font-size:13px;color:var(--muted);}
 .sec-links{font-size:13px;color:var(--muted);margin-top:14px;}
 .card.dl{border-top-color:var(--border2);padding:14px 18px;}
+.card.nolink{cursor:default;border-style:dashed;}
+.card.nolink:hover{transform:none;box-shadow:var(--lift);border-color:var(--border2);}
+a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 .card.dl .card-title{font-size:14px;margin-bottom:6px;}
-.legend{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
+.legend{background:color-mix(in srgb,var(--accent2) 9%,var(--bg2));border:1px solid color-mix(in srgb,var(--accent2) 45%,var(--border));border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
 .legend summary{cursor:pointer;font-weight:700;color:var(--text);}
 .legend table{margin:10px 0;font-size:12.5px;}
 .updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
@@ -319,7 +322,7 @@ details .table-wrap{box-shadow:none;}
   <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,304 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AR アーキテクチャ</text>
-  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜07 製品の構造</text>
+  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜08 製品の構造</text>
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AI インプリメント設計</text>
@@ -408,8 +411,8 @@ details .table-wrap{box-shadow:none;}
 <tr><td>Q-35</td><td>既存 DB の <strong>6 項目</strong>（tenant_id / 金額列の型 / 有効期間列 / 伝票の UPDATE・DELETE / 制約 / テーブル数とデータ量）</td><td><strong>接続できれば数時間で埋まる</strong>。これなしに移行工数は 1 桁の精度でも出ない</td><td>笹尾</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-36</td><td><strong>「顧客 A だけ昨日の状態に戻す」に応えるか</strong>。応えるなら分離方式が変わる</td><td>プール方式では<strong>インフラのバックアップ機能だけでは応えられない</strong>。契約・SLA に関わる</td><td>企画 + アーキ</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-37</td><td>既存アプリの組み込みは <strong>A 作り直し / B2 包む / C そのまま連携</strong> のどれか</td><td>Q-30 の具体形。B2 推奨だが<strong>所有権をハブへ移す合意</strong>が要る</td><td>企画 + アーキ</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
-<tr><td>Q-38</td><td>言語を <strong>Python 統一</strong>にするか、Java 併存を認めるか</td><td>採用・育成と担当の分断に関わる。<strong>社内スキル分布が未確認</strong></td><td>笹尾</td><td>12/26</td><td><span class="badge b-ng">🔴</span></td></tr>
-<tr><td>Q-39</td><td><strong>会計 / 経費 / 明細発行は ERP 群か HCM 群か、それとも対象外か</strong></td><td>対象範囲が確定しない。仕訳の正本がどこかも決まらない</td><td>笹尾</td><td>12/12</td><td><span class="badge b-ng">🔴</span></td></tr>
+<tr><td>Q-38</td><td>言語を <strong>Python 統一</strong>にするか、Java 併存を認めるか</td><td>採用・育成と担当の分断に関わる。<strong>社内スキル分布が未確認</strong>。生産管理は <strong>Java と仮置き</strong>（12/16 オーナー。可能性が高いが未確認）なので、統一には生産管理の作り直しが要る</td><td>笹尾</td><td>12/26</td><td><span class="badge b-ng">🔴</span></td></tr>
+<tr><td>Q-39</td><td><strong>会計 / 経費 / 明細発行は ERP 群か HCM 群か、それとも対象外か</strong></td><td>対象範囲が確定しない。仕訳の正本がどこかも決まらない。<strong>手がかり（12/16）</strong>: ブループリント原本では「勤怠・経費・明細発行」から「現状クラウドサービス 6 億・830 社」へ矢印があり、会計は ERP と HCM の間の独立した箱（<a href="architecture/08-growthnow-overview.html">AR-08</a> §2。意味は未確認）</td><td>笹尾</td><td>12/12</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-40</td><td><strong>MDM にどこまで上げるか</strong>（マスタ ＋ どのトランザクション）</td><td><strong>この製品の設計そのもの</strong>。上げすぎると各アプリが動けず、足りないと統合が成立しない</td><td>企画 + アーキ</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-41</td><td><strong>@8,000 円の課金単位は何か</strong>（全従業員 / 業務を行う利用者 / モジュール別）</td><td><strong>120 億の計算と、価格が見合うかの判断の両方が変わる</strong>。1 社平均 217 Lic は全従業員を数えているように見えるが、D365 BC の @20,000 円は利用者単価で、比較の前提が揃っていない（<a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §3.3）</td><td>企画</td><td>12/26</td><td><span class="badge b-ng">🔴</span></td></tr>
 </tbody></table></div>
@@ -498,7 +501,7 @@ details .table-wrap{box-shadow:none;}
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 14:40</p>
+  <p class="updated">生成: 2026-12-16 15:29</p>
 </div>
 
 <div id="figBar">

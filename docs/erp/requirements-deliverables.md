@@ -64,7 +64,7 @@
   <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,304 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AR アーキテクチャ</text>
-  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜07 製品の構造</text>
+  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜08 製品の構造</text>
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AI インプリメント設計</text>
@@ -127,6 +127,9 @@
 
 ## 凡例（ID・タグ・記号）
 
+<details class="legend" open>
+<summary>凡例 — 文書 ID・成果物 ID・タグ・記号</summary>
+
 ERP の文書と成果物には、次の ID とタグを付けています。**同じ凡例を [ERP トップ](index.html) にも載せています。**
 
 **文書 ID**（ファイル名は変えず、各文書の冒頭の表とカードに出します）
@@ -134,7 +137,7 @@ ERP の文書と成果物には、次の ID とタグを付けています。**�
 | 接頭辞 | 意味 | 範囲 | 置き場所 |
 |---|---|---|---|
 | **PM** | PJ 運営（Project Management）。計画・台帳・一覧 | PM-01 運営ガイド / PM-02 事前整理の計画 / PM-03 成果物一覧 / PM-04 未決事項台帳 / PM-05 図の棚卸し | `docs/erp/` 直下 |
-| **AR** | アーキテクチャ（ARchitecture）。ERP 製品をどう作るか | AR-00〜AR-07 | `architecture/` |
+| **AR** | アーキテクチャ（ARchitecture）。ERP 製品をどう作るか | AR-00〜AR-08 | `architecture/` |
 | **AI** | AI 駆動開発。開発の仕組み（インプリメント設計） | AI-00 親 / AI-01〜AI-07 サブ | `system-implementation-design.md` と `implementation/` |
 | **LB** | 学習（ERP 入門。Learning Basics）。番号はファイル名の番号と同じ | LB-00〜LB-60 | `basics/` |
 
@@ -164,6 +167,8 @@ AR-06（AI 駆動開発の将来像）は、置き場所はアーキテクチャ
 **状態**: ✅ 済 / 🟡 叩き台・材料となる文書あり / ⚪ 未着手
 **読み手**: 合 = 社内合意 / 投 = 投資判断 / 開 = 開発指示
 **旧必須度**: 1/31 を要件定義の締切としていた頃（D-10 以前）の印。◎ 1 月必須 / ○ 1 月に素案 / △ 2 月以降
+
+</details>
 
 ---
 
@@ -201,12 +206,12 @@ AR-06（AI 駆動開発の将来像）は、置き場所はアーキテクチャ
 | C-4 | **概念データモデル** | 「全データを保有」の実体 | 開 | 叩き台 | AR-04・AR-07 | 🟡 | ◎ |
 | C-5 | **外部 IF 一覧** | 内部 8 / 外部 11 / 商流 3 | 合 開 | 済 | [プログラム計画](../../.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md)§2（ID なし・組織の決定記録） | ✅ | ◎ |
 | D-2 | **マルチテナント要件** | 分離水準。後から変えられない | 開 | 方式の候補だけ | LB-05・AR-03・AR-04・AI-05 | 🟡 | ◎ |
-| E-1 | アーキテクチャ方針 | 概要設計への橋渡し | 開 | ブループリント | AR-00・AR-02・AR-07 | 🟡 | ◎ |
+| E-1 | アーキテクチャ方針 | 概要設計への橋渡し | 開 | ブループリント | AR-00・AR-02・AR-07・AR-08 | 🟡 | ◎ |
 | E-2 | 技術スタック前提 | AWS or Vercel / Next.js / Claude Code × GitHub（Q-20） | 開 | 前提の素案 | AR-02・AR-03 | 🟡 | ◎ |
 | E-3 | **AI 駆動開発の方式**（インプリメント設計） | 開発の仕組みの全体。どこで何を AI に任せるか | 開 | 素案 | AI-00・AI-02・AI-05・AR-06 | 🟡 | ◎ |
 | E-4 | ドキュメント運用ルール | HTML と MS365 の使い分け | 合 開 | 素案 | PM-01 §5・PM-03 §5・AI-06 | 🟡 | ◎ |
 | E-5 | **AI 駆動開発標準** | 使うツールと機能の標準化。Skill / Subagent / Memory / Plugin の作り方と置き場所 | 開 | 素案（章 3・4・6・7） | AI-00・AI-01 | 🟡 | ◎ |
-| E-8 | **アーキテクチャ全体図（ブループリント）** | 正本の所在・連携方式・ゾーン構成 | 合 開 | ブループリント | AR-00 | 🟡 | ◎ |
+| E-8 | **アーキテクチャ全体図（ブループリント）** | 正本の所在・連携方式・ゾーン構成 | 合 開 | ブループリント | AR-00・AR-08 | 🟡 | ◎ |
 | F-1 | **未決事項台帳** | 何が決まっていないか | 合 開 投 | 期限の引き直し（N24） | PM-04 | 🟡 | ◎ |
 | F-2 | 前提・制約一覧 | 要件が成立する条件 | 合 開 | 素案 | — | ⚪ | ○ |
 <!-- /deliverables:pre -->

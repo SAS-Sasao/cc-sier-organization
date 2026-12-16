@@ -238,8 +238,11 @@ details .table-wrap{box-shadow:none;}
 .sec-d{margin:0 0 4px;font-size:13px;color:var(--muted);}
 .sec-links{font-size:13px;color:var(--muted);margin-top:14px;}
 .card.dl{border-top-color:var(--border2);padding:14px 18px;}
+.card.nolink{cursor:default;border-style:dashed;}
+.card.nolink:hover{transform:none;box-shadow:var(--lift);border-color:var(--border2);}
+a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 .card.dl .card-title{font-size:14px;margin-bottom:6px;}
-.legend{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
+.legend{background:color-mix(in srgb,var(--accent2) 9%,var(--bg2));border:1px solid color-mix(in srgb,var(--accent2) 45%,var(--border));border-radius:12px;padding:14px 20px;margin:22px 0 6px;font-size:13px;}
 .legend summary{cursor:pointer;font-weight:700;color:var(--text);}
 .legend table{margin:10px 0;font-size:12.5px;}
 .updated{margin-top:52px;font-size:12px;color:var(--muted);text-align:center;}
@@ -321,7 +324,7 @@ details .table-wrap{box-shadow:none;}
   <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,304 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AR アーキテクチャ</text>
-  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜07 製品の構造</text>
+  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜08 製品の構造</text>
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AI インプリメント設計</text>
@@ -378,12 +381,14 @@ details .table-wrap{box-shadow:none;}
 <hr>
 <blockquote><strong>【2026-12-16 変更】1/31 の意味が変わりました（D-10）。</strong> 1/31 は「要件定義・概要設計を出し終える締切」ではなく、<strong>「2 月の PJ 開始時に要件定義を始められる状態にする期限」</strong>です。 そこで本書は、<strong>§1 要件定義までに作るもの（事前整理）</strong>と <strong>§2 要件定義から作るもの</strong>の 2 つの表に組み替えました。各成果物には、受け持つ文書の ID（凡例を参照）と状態を付けています。</blockquote>
 <h2 id="h0">凡例（ID・タグ・記号）</h2>
+<details class="legend" open>
+<summary>凡例 — 文書 ID・成果物 ID・タグ・記号</summary>
 <p>ERP の文書と成果物には、次の ID とタグを付けています。<strong>同じ凡例を <a href="index.html">ERP トップ</a> にも載せています。</strong></p>
 <p><strong>文書 ID</strong>（ファイル名は変えず、各文書の冒頭の表とカードに出します）</p>
 <div class="table-wrap"><table>
 <thead><tr><th>接頭辞</th><th>意味</th><th>範囲</th><th>置き場所</th></tr></thead><tbody>
 <tr><td><strong>PM</strong></td><td>PJ 運営（Project Management）。計画・台帳・一覧</td><td>PM-01 運営ガイド / PM-02 事前整理の計画 / PM-03 成果物一覧 / PM-04 未決事項台帳 / PM-05 図の棚卸し</td><td><code>docs/erp/</code> 直下</td></tr>
-<tr><td><strong>AR</strong></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-07</td><td><code>architecture/</code></td></tr>
+<tr><td><strong>AR</strong></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-08</td><td><code>architecture/</code></td></tr>
 <tr><td><strong>AI</strong></td><td>AI 駆動開発。開発の仕組み（インプリメント設計）</td><td>AI-00 親 / AI-01〜AI-07 サブ</td><td><code>system-implementation-design.md</code> と <code>implementation/</code></td></tr>
 <tr><td><strong>LB</strong></td><td>学習（ERP 入門。Learning Basics）。番号はファイル名の番号と同じ</td><td>LB-00〜LB-60</td><td><code>basics/</code></td></tr>
 </tbody></table></div>
@@ -406,6 +411,7 @@ details .table-wrap{box-shadow:none;}
 </tbody></table></div>
 <blockquote><strong>図の A-01 と成果物の A-1 は別物です。</strong> 図はアーキテクチャ図（A-01〜）、成果物は企画（A-1〜）です。図 ID は 2 桁、成果物 ID は 1 桁で区別します。</blockquote>
 <p><strong>状態</strong>: ✅ 済 / 🟡 叩き台・材料となる文書あり / ⚪ 未着手 <strong>読み手</strong>: 合 = 社内合意 / 投 = 投資判断 / 開 = 開発指示 <strong>旧必須度</strong>: 1/31 を要件定義の締切としていた頃（D-10 以前）の印。◎ 1 月必須 / ○ 1 月に素案 / △ 2 月以降</p>
+</details>
 <hr>
 <h2 id="h1">0. なぜ先に一覧を作るか</h2>
 <p>要件定義書は 1 冊ではありません。<strong>読み手が 3 種類いて、必要な粒度が違う</strong>ためです。</p>
@@ -435,12 +441,12 @@ details .table-wrap{box-shadow:none;}
 <tr><td>C-4</td><td><strong>概念データモデル</strong></td><td>「全データを保有」の実体</td><td>開</td><td>叩き台</td><td>AR-04・AR-07</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>C-5</td><td><strong>外部 IF 一覧</strong></td><td>内部 8 / 外部 11 / 商流 3</td><td>合 開</td><td>済</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画</a>§2（ID なし・組織の決定記録）</td><td><span class="badge b-ok">✅</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>D-2</td><td><strong>マルチテナント要件</strong></td><td>分離水準。後から変えられない</td><td>開</td><td>方式の候補だけ</td><td>LB-05・AR-03・AR-04・AI-05</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>E-1</td><td>アーキテクチャ方針</td><td>概要設計への橋渡し</td><td>開</td><td>ブループリント</td><td>AR-00・AR-02・AR-07</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>E-1</td><td>アーキテクチャ方針</td><td>概要設計への橋渡し</td><td>開</td><td>ブループリント</td><td>AR-00・AR-02・AR-07・AR-08</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>E-2</td><td>技術スタック前提</td><td>AWS or Vercel / Next.js / Claude Code × GitHub（Q-20）</td><td>開</td><td>前提の素案</td><td>AR-02・AR-03</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>E-3</td><td><strong>AI 駆動開発の方式</strong>（インプリメント設計）</td><td>開発の仕組みの全体。どこで何を AI に任せるか</td><td>開</td><td>素案</td><td>AI-00・AI-02・AI-05・AR-06</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>E-4</td><td>ドキュメント運用ルール</td><td>HTML と MS365 の使い分け</td><td>合 開</td><td>素案</td><td>PM-01 §5・PM-03 §5・AI-06</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>E-5</td><td><strong>AI 駆動開発標準</strong></td><td>使うツールと機能の標準化。Skill / Subagent / Memory / Plugin の作り方と置き場所</td><td>開</td><td>素案（章 3・4・6・7）</td><td>AI-00・AI-01</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>E-8</td><td><strong>アーキテクチャ全体図（ブループリント）</strong></td><td>正本の所在・連携方式・ゾーン構成</td><td>合 開</td><td>ブループリント</td><td>AR-00</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>E-8</td><td><strong>アーキテクチャ全体図（ブループリント）</strong></td><td>正本の所在・連携方式・ゾーン構成</td><td>合 開</td><td>ブループリント</td><td>AR-00・AR-08</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>F-1</td><td><strong>未決事項台帳</strong></td><td>何が決まっていないか</td><td>合 開 投</td><td>期限の引き直し（N24）</td><td>PM-04</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>F-2</td><td>前提・制約一覧</td><td>要件が成立する条件</td><td>合 開</td><td>素案</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-info">○</span></td></tr>
 </tbody></table></div>
@@ -734,7 +740,7 @@ details .table-wrap{box-shadow:none;}
 <li><a href="system-implementation-design.html">システムインプリメント設計</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 14:40</p>
+  <p class="updated">生成: 2026-12-16 15:29</p>
 </div>
 
 <div id="figBar">

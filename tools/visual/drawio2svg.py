@@ -35,6 +35,14 @@ COLOR = {
     "#ffffff": "var(--bg)",
     # アイコンの色（ブランド色はそのまま、黒の GitHub は文字色に合わせる）
     "#d97757": "#d97757", "#ff9900": "#ff9900",
+    # 2026-12-16 追加（A-20）: ブループリントの黄色・標語の帯・本体の紺・ハブ・目標の赤・請負の緑
+    "#fff7c2": "color-mix(in srgb,#e0b800 24%,var(--bg2))", "#b59a00": "#c9a800",
+    "#eef2e6": "color-mix(in srgb,#7d8a5a 16%,var(--bg2))", "#7d8a5a": "#8c9a66",
+    "#d6ecd9": "color-mix(in srgb,var(--ok) 24%,var(--bg2))",
+    "#e3e7f3": "color-mix(in srgb,#5b6ea8 18%,var(--bg2))", "#3b4a7a": "#5b6ea8",
+    "#dbe7f8": "color-mix(in srgb,var(--info) 22%,var(--bg2))",
+    "#fdecea": "color-mix(in srgb,#d9534f 14%,var(--bg2))", "#c0392b": "#d9534f",
+    "#e4efe6": "color-mix(in srgb,var(--ok) 15%,var(--bg2))", "#8a8f98": "var(--muted)",
 }
 
 
@@ -98,7 +106,7 @@ def drawio_svg(path, uid, label):
     W, H = int(float(model.get("pageWidth"))), int(float(model.get("pageHeight")))
     cells = model.find("root")
 
-    colors_used = set()
+    colors_used, start_used = set(), set()
     shapes, edges = [], []
     for cell in cells:
         st = _style(cell.get("style"))
@@ -114,9 +122,27 @@ def drawio_svg(path, uid, label):
                 dash = ' stroke-dasharray="5 4"' if st.get("dashed") == "1" else ""
                 sw = st.get("strokeWidth", "1.3")
                 sh = f' filter="url(#sh{uid})"' if st.get("shadow") == "1" else ""
-                g.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{arc:g}" '
-                         f'fill="{_c(st.get("fillColor"), "var(--bg2)")}" stroke="{_c(st.get("strokeColor"))}" '
-                         f'stroke-width="{sw}"{dash}{sh}/>')
+                fill_, stroke_ = _c(st.get("fillColor"), "var(--bg2)"), _c(st.get("strokeColor"))
+                paint = f'fill="{fill_}" stroke="{stroke_}" stroke-width="{sw}"{dash}{sh}'
+                shp = st.get("shape", "")
+                if shp == "step":
+                    # 矢羽（draw.io の step）。size は fixedSize=1 なら px、無ければ幅に対する比
+                    sz = float(st.get("size", 0.2))
+                    k = sz if st.get("fixedSize") == "1" else w * sz
+                    notch = "" if st.get("first") == "1" else f" {x + k:g},{y + h / 2:g}"
+                    g.append(f'<polygon points="{x:g},{y:g} {x + w - k:g},{y:g} {x + w:g},{y + h / 2:g} '
+                             f'{x + w - k:g},{y + h:g} {x:g},{y + h:g}{notch}" {paint}/>')
+                elif shp == "cylinder3":
+                    # DB の円柱。上面の楕円の高さは size（px）
+                    e = float(st.get("size", 10))
+                    g.append(f'<path d="M{x:g},{y + e:g} A{w / 2:g},{e:g} 0 0 1 {x + w:g},{y + e:g} '
+                             f'V{y + h - e:g} A{w / 2:g},{e:g} 0 0 1 {x:g},{y + h - e:g} Z" {paint}/>')
+                    g.append(f'<path d="M{x:g},{y + e:g} A{w / 2:g},{e:g} 0 0 0 {x + w:g},{y + e:g}" '
+                             f'fill="none" stroke="{stroke_}" stroke-width="{sw}"/>')
+                elif shp == "ellipse" or "ellipse" in st:
+                    g.append(f'<ellipse cx="{x + w / 2:g}" cy="{y + h / 2:g}" rx="{w / 2:g}" ry="{h / 2:g}" {paint}/>')
+                else:
+                    g.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{arc:g}" {paint}/>')
                 g.append(_icon(st, x, y, w, h))
             lines = _lines(html.unescape(cell.get("value", "")), fc) if cell.get("value") else []
             if lines:
@@ -146,17 +172,25 @@ def drawio_svg(path, uid, label):
             colors_used.add(col)
             dash = ' stroke-dasharray="6 4"' if st.get("dashed") == "1" else ""
             d = "M" + " L".join(f"{x:g},{y:g}" for x, y in pts)
+            me = "" if st.get("endArrow") == "none" else f' marker-end="url(#{{{col}}})"'
+            ms = ""
+            if st.get("startArrow") not in (None, "", "none"):
+                ms = f' marker-start="url(#{{{col}}}s)"'
+                start_used.add(col)
             edges.append((col, f'<path d="{d}" fill="none" stroke="{col}" '
-                               f'stroke-width="{st.get("strokeWidth", "1.5")}"{dash} marker-end="url(#{{{col}}})"/>'))
+                               f'stroke-width="{st.get("strokeWidth", "1.5")}"{dash}{me}{ms}/>'))
     order = sorted(colors_used)
     marks = {c: f"ar{uid}{i}" for i, c in enumerate(order)}
     defs = ["<defs>"] + [
         f'<marker id="{m}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
         f'orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{c}"/></marker>' for c, m in marks.items()] + [
+        f'<marker id="{m}s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" '
+        f'orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="{c}"/></marker>' for c, m in marks.items() if c in start_used] + [
         f'<filter id="sh{uid}" x="-25%" y="-25%" width="150%" height="160%">'
         f'<feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter>', "</defs>"]
     # 線は箱の上に描く（箱の影で線が切れて見えないように）
-    body = defs + shapes + [p.replace("{" + c + "}", marks[c]) for c, p in edges]
+    body = defs + shapes + [p.replace("{" + c + "}s", marks[c] + "s").replace("{" + c + "}", marks[c])
+                            for c, p in edges]
     return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{label}" '
             f'style="width:100%;height:auto;min-width:min(100%,{int(W * 0.82)}px);max-width:{W}px;'
             f'display:block;margin:4px auto;font-family:system-ui,sans-serif">\n  '
