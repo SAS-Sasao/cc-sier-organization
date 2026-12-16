@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-16T23:17:44",
-  "case_count": 398,
+  "updated_at": "2026-12-16T23:59:39",
+  "case_count": 399,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -12317,6 +12317,34 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-16T23:30:00"
+      }
+    },
+    {
+      "id": "20261216-234500-erp-factory-line",
+      "state": {
+        "request_keywords": [
+          "人間のメイン業務は過去案件の整理と次に作成するアプリケーションの仕様を考える",
+          "事業を考える",
+          "AIとソリューションで設計→開発→テスト→リリースまでを自動化する事メインで描きたい",
+          "AIはループし人間は例外的な部分でのみ確認/判断",
+          "絵もAIが自立で回っている感じ",
+          "工場のライン作業のように",
+          "知識ベース",
+          "メタデータ"
+        ],
+        "request_head": "人間のメイン業務は過去案件の整理と次に作成するアプリケーションの仕様を考える・事業を考える。AIとソリューションで設計→",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "subagent",
+        "artifact_count": 0
+      },
+      "reward": 0.2,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-16T23:45:00"
       }
     },
     {
