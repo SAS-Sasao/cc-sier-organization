@@ -617,7 +617,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>N28</strong></td><td>「両方」で持つデータ（在庫・引当・与信の残りなど）で、データ HUB とサービス HUB の値が食い違ったとき、どちらを正としどう突き合わせるか</td><td>同期が済んだ時点のデータ HUB を正 / サービス HUB を正にして同期で上書き / 差を出して人が直す</td><td>「唯一の正式データ」の意味と、02 §2 の整合性の約束が決まらない</td></tr>
 <tr><td><strong>N29</strong></td><td>個別の取引（受注・仕訳など）で、<strong>発生元のアプリの正本</strong>とデータ HUB の「唯一の正式データ」はどちらが正か。訂正・取消はどちらで行うか</td><td>業務の途中はアプリ、同期が済んだらデータ HUB（訂正はアプリで行い同期で反映） / データ HUB を常に正 / アプリを常に正（データ HUB は写し）</td><td>02 §1 の「業務トランザクションの正本は各モジュール」と、<a href="04-data.html">04</a> §5.1 の個別トランザクションの定義を書き直すかが決まらない</td></tr>
 </tbody></table></div>
-<p><strong>02 §3 で捨てた「全部を同期 API」との違い</strong>: 本書は同期 API を即時の 7 件に絞っています。ただし在庫の照会を明細の行ごとに呼ぶと、捨てた理由と同じ N+1 になります。<strong>照会 API は複数の品目をまとめて引ける形にする</strong>想定です（未確認）。</p>
+<p><strong>02 §3 で捨てた「全部を同期 API」との違い</strong>: <a href="04-data.html">04</a> §5.3 は同期 API を即時の 7 件に絞っています。ただし在庫の照会を明細の行ごとに呼ぶと、捨てた理由と同じ N+1 になります。<strong>照会 API は複数の品目をまとめて引ける形にする</strong>想定です（未確認）。</p>
 <h3>1.6 同期 API の技術（候補）</h3>
 <p><strong>図 A-21</strong> 同期 API の技術（候補）</p>
 <!-- diagram:a-21 -->
@@ -1265,7 +1265,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="../pre-project-plan.html">事前整理の計画</a> — §1〜§3 は柱 2 の 2-1</li>
 <li><a href="02-system.html">02 システム構成</a> — 連携の規則・DB の方針</li>
 </ul>
-  <p class="updated">生成: 2026-12-16 17:30</p>
+  <p class="updated">生成: 2026-12-16 17:31</p>
 </div>
 
 <div id="figBar">

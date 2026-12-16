@@ -610,7 +610,7 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形で�
 
 <!-- diagram:a-18 -->
 
-<svg viewBox="0 0 1320 574" role="img" aria-label="取引を許容する遅れで 4 段に並べた図。即時（操作の応答の中、目安 1 秒）は在庫の照会・引当・移動・ロット、与信（候補）、採番、承認の受付（候補）で、同期 API。分は受注の確定・出荷の確定・伝票の連結・操作の記録（候補）でイベント。時間は請求・発注・受入・POS の売上・仕訳・入金・経費でイベント（会計へは仕訳ゲートウェイの 1 経路）。日次以降は製造原価・所要量計算・勤怠の締め・給与で、定時の処理・ファイルまたは締めのイベント。与信と承認は 04 では個別（P12）・要判断（N3）、操作の記録は 04 に無い候補。線 1〜3 の位置は案。" style="width:100%;height:auto;min-width:min(100%,1082px);max-width:1320px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1320 574" role="img" aria-label="取引を許容する遅れで 4 段に並べた図。即時（操作の応答の中、目安 1 秒）は在庫の照会・引当・移動・ロット、与信（候補）、採番、承認の受付（候補）で、同期 API。分は受注の確定・出荷の確定・伝票の連結・操作の記録（候補）でイベント。時間は請求・発注・受入・POS の売上・仕訳・入金・経費でイベント（会計へは仕訳ゲートウェイの 1 経路）。日次以降は製造原価・所要量計算・勤怠の締め・給与で、定時の処理・ファイルまたは締めのイベント。与信と承認は §3.3 では個別（P12）・要判断（N3）、操作の記録は §3.3 の 63 件に無い候補。線 1〜3 の位置は案。" style="width:100%;height:auto;min-width:min(100%,1082px);max-width:1320px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arA180" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--info)"/></marker>
   <marker id="arA181" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
@@ -634,7 +634,7 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形で�
   <rect x="370" y="110" width="280" height="40" rx="4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA18)"/><text x="510" y="126.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-10 受注の確定</text><text x="510" y="140.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">販売 → 生産・連結</text>
   <rect x="370" y="156" width="280" height="40" rx="4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA18)"/><text x="510" y="172.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-11 出荷の確定</text><text x="510" y="186.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">販売 → 会計・連結</text>
   <rect x="370" y="202" width="280" height="40" rx="4" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA18)"/><text x="510" y="218.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-70 伝票の連結</text><text x="510" y="232.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">確定イベントから作る</text>
-  <rect x="370" y="248" width="280" height="40" rx="4" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" stroke-dasharray="5 4" filter="url(#shA18)"/><text x="510" y="264.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-73 操作の記録</text><text x="510" y="278.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">共通の候補（04 に無い）</text>
+  <rect x="370" y="248" width="280" height="40" rx="4" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" stroke-dasharray="5 4" filter="url(#shA18)"/><text x="510" y="264.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-73 操作の記録</text><text x="510" y="278.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">共通の候補（§3.3 に無い）</text>
   <rect x="680" y="110" width="280" height="40" rx="4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA18)"/><text x="820" y="126.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-12 請求</text><text x="820" y="140.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">販売 → 会計</text>
   <rect x="680" y="156" width="280" height="40" rx="4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA18)"/><text x="820" y="172.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-20 発注</text><text x="820" y="186.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">購買 → 連結・会計</text>
   <rect x="680" y="202" width="280" height="40" rx="4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA18)"/><text x="820" y="218.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-21 受入</text><text x="820" y="232.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">購買 → 会計</text>
@@ -734,7 +734,7 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形で�
 | TR-70 | 全アプリ | ハブ（連結） | 確定イベントから作る（追記のみ） | 多い | 分 | 共通（X8） | イベント |
 | TR-71 | 全アプリ | ハブ | 更新 | 多い | **即時** | 共通（[02](02-system.md) §2） | **同期 API** |
 | TR-72 | 全アプリ | ハブ（承認） | 更新 | 中 | **即時**（受付） | **共通の候補**（§3.3 では O15 承認経路が要判断。N3） | **同期 API** |
-| TR-73 | 全アプリ | ハブ（記録） | 追記 | 多い | 分 | **共通の候補（04 に無い）** | イベント |
+| TR-73 | 全アプリ | ハブ（記録） | 追記 | 多い | 分 | **共通の候補（§3.3 の 63 件に無い）** | イベント |
 
 > **「頻度」の多い／中／少は、業務の性質からの想定です。** テナントあたりの件数・ピーク時の同時実行数は確かめていません。同期 API の性能の要求は、この数で決まります。
 

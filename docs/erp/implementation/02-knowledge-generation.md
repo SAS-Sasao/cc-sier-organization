@@ -11,7 +11,7 @@
 | 対象 | Claude Code に業務・データ・アーキの知識を渡し、案件ごとのデータモデル案とアプリ構成案を PR で出させる仕組み |
 | 親 | [システムインプリメント設計（親）](../system-implementation-design.md) |
 | 由来 | [06](../architecture/06-ai-driven-future.md) の旧 §5（インプリメント設計）を 2026-12-15 に移した |
-| 関連 | [06 AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) / [04 データアーキテクチャ](../architecture/04-data.md) / [03 GitHub](03-github.md) |
+| 関連 | [06 AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) / [04 データモデル](../architecture/04-data.md) / [03 GitHub](03-github.md) |
 
 ---
 
@@ -165,5 +165,5 @@ Issue テンプレート・CODEOWNERS・ルールセット・Actions（validate 
 
 - [システムインプリメント設計（親）](../system-implementation-design.md)
 - [06 AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) — 何を作りたいか（ブループリント A-10・知識 A-11・流れ A-12）
-- [04 データアーキテクチャ](../architecture/04-data.md) — 台帳の中身（63 エンティティ）と判定基準
+- [04 データモデル](../architecture/04-data.md) — 台帳の中身（63 エンティティ）と判定基準
 - [03 GitHub](03-github.md) — 承認と検査の設定

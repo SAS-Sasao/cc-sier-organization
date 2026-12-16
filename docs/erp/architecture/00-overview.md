@@ -162,7 +162,7 @@ A-20 は **GrowthNow のブループリント（オーナー提供の PDF）の�
 
 <!-- diagram:a-20 -->
 
-<svg viewBox="0 0 1740 1548" role="img" aria-label="GrowthNow 全体イメージ詳細（素案）。ブループリントの並びで、上からユーザー企業（A〜E 社と AI、市場は法人 233 万社・企業 163 万社・労働者 7,000 万人）、標語の帯「すべてのユーザー企業における様々な成長を GrowthNow と AX 化にてフルサポート」、AX 化の段（AX コンサルティング、黄色の AI エージェント・AI フリー開発は Claude Code で実施し知識は AWS 側に持つ（06 では原本は GitHub、製品内の AI エージェントとの関係は未確認）、BI ツール不要・コンサル不要、キントーン化（顧客がアプリを改修できる仕組み）、ユーザー固有アドオン環境、公開 API、D365 と SAS の比較）、GrowthNow 本体（全業務アプリと全データを保有。入口は画面・企業 SSO・テナント方式・ツールと API ゲートウェイ。業務アプリは ERP の販売管理 Python・生産管理 Java（OpenJDK のアイコン）と仮置き・店舗・購買、会計、HCM・GW の人事労務・評価・給与・タレントマネジメント、勤怠・経費・明細。統合・ハブは共通トランザクション・ハブサービス・イベント・仕訳ゲートウェイ。データは Aurora PostgreSQL のスキーマ 7 つ、S3 データレイク、Redshift、組み込み BI、Glue Data Catalog、S3 Object Lock。横断 3 帯）、データモデル（縦 5 段 × 横 4 列。ゴールデンマスタと共通トランザクションに印）、AI 駆動開発（人 → Claude Code → GitHub → GitHub Actions → AWS（G3 で定義の同期先）と、行き来する札 8 種、還流）、開発 / インフラ環境（AWS 一本化を推奨、GitHub、Claude Code、Vercel は PoC 段階で使う、PostgreSQL、Python、Java（OpenJDK のアイコン）を別の箱に）、請負・受託（ERP カスタマイズ、AX マイグレーション、他新規開発、AI 受託開発。将来の移行として GrowthNow 本体と AX コンサルティングへ緑の点線）。右の列は現状クラウドサービス 6 億（@400 円/月。年額かは未確認）・830 社・18 万 Lic（勤怠・経費・明細から矢印）、目標 120 億 / 5 年以内、収益源 4 つ。" style="width:100%;height:auto;min-width:min(100%,1426px);max-width:1740px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1740 1548" role="img" aria-label="GrowthNow 全体イメージ詳細（素案）。ブループリントの並びで、上からユーザー企業（A〜E 社と AI、市場は法人 233 万社・企業 163 万社・労働者 7,000 万人）、標語の帯「すべてのユーザー企業における様々な成長を GrowthNow と AX 化にてフルサポート」、AX 化の段（AX コンサルティング、黄色の AI エージェント・AI フリー開発は Claude Code で実施し知識は AWS 側に持つ（06 では原本は GitHub）、製品内の AI エージェントも Claude Code・Claude に寄せる（D-11。経路は未決）、BI ツール不要・コンサル不要、キントーン化（顧客がアプリを改修できる仕組み）、ユーザー固有アドオン環境、公開 API、D365 と SAS の比較）、GrowthNow 本体（全業務アプリと全データを保有。入口は画面・企業 SSO・テナント方式・ツールと API ゲートウェイ。業務アプリは ERP の販売管理 Python・生産管理 Java（OpenJDK のアイコン）と仮置き・店舗・購買、会計、HCM・GW の人事労務・評価・給与・タレントマネジメント、勤怠・経費・明細。統合・ハブは共通トランザクション・ハブサービス・イベント・仕訳ゲートウェイ。データは Aurora PostgreSQL のスキーマ 7 つ、S3 データレイク、Redshift、組み込み BI、Glue Data Catalog、S3 Object Lock。横断 3 帯）、データモデル（縦 5 段 × 横 4 列。ゴールデンマスタと共通トランザクションに印）、AI 駆動開発（人 → Claude Code → GitHub → GitHub Actions → AWS（G3 で定義の同期先）と、行き来する札 8 種、還流）、開発 / インフラ環境（AWS 一本化を推奨、GitHub、Claude Code、Vercel は PoC 段階で使う、PostgreSQL、Python、Java（OpenJDK のアイコン）を別の箱に）、請負・受託（ERP カスタマイズ、AX マイグレーション、他新規開発、AI 受託開発。将来の移行として GrowthNow 本体と AX コンサルティングへ緑の点線）。右の列は現状クラウドサービス 6 億（@400 円/月。年額かは未確認）・830 社・18 万 Lic（勤怠・経費・明細から矢印）、目標 120 億 / 5 年以内、収益源 4 つ。" style="width:100%;height:auto;min-width:min(100%,1426px);max-width:1740px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arA200" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c9a800"/></marker>
   <marker id="arA201" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d9534f"/></marker>
@@ -635,10 +635,10 @@ A-20 は **GrowthNow のブループリント（オーナー提供の PDF）の�
 | 段 | ブループリントの言葉 | 書き込んだ中身 | 出典 | 決まっていないこと |
 |---|---|---|---|---|
 | ユーザー企業 | A〜E 社、AI、市場の数字 | 企業ごとにテナント。企業の中の AI も利用者に数える | ブループリント | 「AI」の雲が何を指すか（未確認） |
-| AX 化 | AX 化、AX コンサルティング、★AI エージェント・AI フリー開発、★BI ツール不要・コンサル不要、★キントーン化 | **AI エージェント・AI フリー開発は Claude Code で実施し、過去のアーキテクチャや業務知識は AWS 側に持つ**（オーナー 2026-12-16。下の注）。BI ツール不要の実体は組み込み BI。キントーン化は D-02「顧客がアプリを改修できる仕組み」 | オーナー、台帳 D-01・D-02、[06](06-ai-driven-future.md)、[03](03-infrastructure.md) §4・§5 | 製品の中の AI エージェントも Claude Code と Claude（チャット形式をカスタマイズ）に寄せる（D-11。Bedrock 経由かは未決）、Q-32、キントーン化の実現方式 |
+| AX 化 | AX 化、AX コンサルティング、★AI エージェント・AI フリー開発、★BI ツール不要・コンサル不要、★キントーン化 | **AI エージェント・AI フリー開発は Claude Code で実施し、過去のアーキテクチャや業務知識は AWS 側に持つ**（オーナー 2026-12-16。下の注）。BI ツール不要の実体は組み込み BI。キントーン化は D-02「顧客がアプリを改修できる仕組み」 | オーナー、台帳 D-01・D-02、[06](06-ai-driven-future.md)、[03](03-infrastructure.md) §4・§5 | D-11 で、製品の中の AI エージェントも Claude Code と Claude（チャット形式をカスタマイズ）に寄せると決定。未決は Claude を呼ぶ経路（Bedrock か API か）とカスタマイズの形、Q-32、キントーン化の実現方式 |
 | アドオン | ユーザー固有アドオン環境（サードパーティ化） | 顧客改修機構（Lambda）・ext スキーマ・ノーコード設定。公開 API・Webhook | [02](02-system.md) §4 L2・§6 | Q-01、外部向けの入口 |
 | 本体: 入口 | テナント方式、ツール | 画面（TypeScript）・企業 SSO（Cognito）・API ゲートウェイ | [02](02-system.md) §4、[03](03-infrastructure.md) §4 | Q-03、画面の枠組み、「ツール」の中身 |
-| 本体: 業務アプリ | ERP、会計、HCM・GW、勤怠・経費・明細 | 販売（Python・ベータ）、生産（**Java と仮置き**・PoC）、店舗・購買（Q-31）、HCM 4 つ | [00](00-overview.md) §2・§3 | Q-31、Q-39、Q-38 |
+| 本体: 業務アプリ | ERP、会計、HCM・GW、勤怠・経費・明細 | 販売（Python・ベータ）、生産（**Java と仮置き**・PoC）、店舗・購買（Q-31）、HCM 4 つ | §2・§3 | Q-31、Q-39、Q-38 |
 | 本体: 統合・ハブ | （無し） | 共通トランザクション、ハブサービス、イベント、仕訳ゲートウェイ | [04](04-data.md) §3.4、[05](05-data-future.md) §1 | N21（方式）、Q-40（範囲） |
 | 本体: データ | ★全データを保有 | Aurora PostgreSQL 1 クラスタ・スキーマ 7 つ、S3・Redshift・Glue、S3 Object Lock | [03](03-infrastructure.md) §4.1・§5 | Q-02、Q-32 |
 | 本体: 横断 | （無し） | A 認証・テナント、B 監査・法令、C 運用 | [02](02-system.md) §4 | — |
@@ -957,11 +957,11 @@ A-20 は **GrowthNow のブループリント（オーナー提供の PDF）の�
 7. データモデル欄は 63 件からの**抜粋**で、各セルの代表を選んだのは筆者の判断
 8. 公開 API・Webhook の箱は「サードパーティ化」から筆者が補ったもので、どの文書でも設計していない
 9. 費用（ブループリントの比較・目標）は転記で、**検算は [01](01-business.md) に譲り本書ではしていない**
-10. **N30 は 2026-12-16 にオーナーが決めた（D-11: Claude Code と Claude〈チャット形式のものをカスタマイズ〉に寄せる）。** Claude を呼ぶ経路（[03](03-infrastructure.md) §4・§5 の Amazon Bedrock か、Anthropic の API か）と、「チャット形式のカスタマイズ」が何を指すか（Claude のプロジェクト・Skill のような設定か、API で作る自前の画面か）は確かめていない。過去のアーキテクチャ・業務知識を AWS 側に持つときの原本の置き場所も未決（05 の N7 はデータ定義の原本の問いで、知識全体に広げるかは別に決める）
+10. **N30 は 2026-12-16 にオーナーが決めた（D-11: Claude Code と Claude〈チャット形式のものをカスタマイズ〉に寄せる）。** Claude を呼ぶ経路（[03](03-infrastructure.md) §4・§5 の Amazon Bedrock か、Anthropic の API か）と、「チャット形式のカスタマイズ」が何を指すか（Claude のプロジェクト・Skill のような設定か、API で作る自前の画面か）は確かめていない。製品の中で Claude Code を動かす形（Agent SDK・ヘッドレス実行など）と、マルチテナントの SaaS に組み込むときの利用条件も確かめていない。過去のアーキテクチャ・業務知識を AWS 側に持つときの原本の置き場所も未決（05 の N7 はデータ定義の原本の問いで、知識全体に広げるかは別に決める）
 11. Vercel を「PoC 段階で使う」としたのはオーナーのイメージ（2026-12-16）で、**[03](03-infrastructure.md) の「PoC を含めて AWS 一本化」の推奨（§0・§5・§7）と一部ずれる**。03 §0 には注記を足した。**台帳では Q-20 を D-12（本番は AWS、PoC 段階は Vercel）として決定済みにした（2026-12-16、オーナー）**。03 の段階 1（PoC）の構成は AWS のまま書いてあり、Vercel で PoC をするときの構成と、PoC から本番へ移すときの扱いは決まっていない
 12. 請負・受託から本体・AX 化への線は**イメージだけで、移す対象・時期・方法は設計していない**。受託で作ったものがアドオン環境（Q-01）に載るのか、顧客を GrowthNow のテナントに移すのかも未確認
 13. 図 A-20 の製品のアイコン（AWS・GitHub・Claude・Python・PostgreSQL・Vercel・TypeScript・OpenJDK）は [Simple Icons](https://simpleicons.org/)（v16.41.0、CC0-1.0）のパスを使った。**Java のロゴは Simple Icons に無い**（2026-12-16 に java.svg の取得が失敗することで確認。収録されていない理由は確かめていない）ので、Java の箱には OpenJDK のアイコンを使った。生産管理の実装が OpenJDK 系かどうかは確かめていない（Q-29）。ロゴの商標は各社に帰属する
-14. **A-20 は統合・ハブとデータを 1 段ずつで描いており、[00](00-overview.md) §1.2 の A-01（2026-12-16 描き直し）の 2 つの HUB（サービス HUB / データ HUB）の分け方をまだ反映していない**。反映は事前整理の計画 2-2 で行う
+14. **A-20 は統合・ハブとデータを 1 段ずつで描いており、§1.2 の A-01（2026-12-16 描き直し）の 2 つの HUB（サービス HUB / データ HUB）の分け方をまだ反映していない**。反映は事前整理の計画 2-2 で行う
 
 ---
 ## 関連
@@ -969,8 +969,8 @@ A-20 は **GrowthNow のブループリント（オーナー提供の PDF）の�
 - [ビジネスアーキテクチャ](01-business.md)
 - [システム構成](02-system.md)
 - [インフラ構成](03-infrastructure.md)
-- [データアーキテクチャ](04-data.md)
-- [データ管理の将来像](05-data-future.md)
+- [04 データモデル](04-data.md)
+- [05 データの置き場所と管理](05-data-future.md)
 - [AI 駆動開発の将来像](06-ai-driven-future.md)
 - [PJ 運営ガイド](../pj-operation-guide.md)
 - [未決事項台帳](../open-questions.md)

@@ -673,7 +673,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>HCM / 会計 / 店舗管理</td><td>ECS on Fargate</td><td>同上</td><td><strong>Python か Java（既存の言語が未確認）</strong></td><td>既存または新規</td></tr>
 <tr><td>ハブサービス / 仕訳ゲートウェイ / 各ワーカー</td><td>ECS on Fargate</td><td>同上</td><td>Python 3 系</td><td>新規</td></tr>
 <tr><td>拡張の実行</td><td>AWS Lambda</td><td>持たない</td><td>Lambda の実行環境（Python）</td><td>顧客が定義した処理。<strong>時間制限とテナント別の上限をかける</strong></td></tr>
-<tr><td>AI エージェント</td><td>Amazon Bedrock を呼ぶ</td><td>持たない</td><td><span class="badge b-mute">—</span></td><td>エージェントの定義。<strong>モデルは Claude に寄せる</strong>（台帳 D-11、2026-12-16）。Bedrock 経由か Anthropic の API かは未決</td></tr>
+<tr><td>AI エージェント</td><td>Amazon Bedrock を呼ぶ（仮置き。経路は D-11 で未決）</td><td>持たない</td><td><span class="badge b-mute">—</span></td><td>エージェントの定義。<strong>Claude Code と Claude に寄せる</strong>（台帳 D-11、2026-12-16）。Bedrock 経由か Anthropic の API か、製品の中で Claude Code をどう動かすかは未決で、本書の構成には反映していない</td></tr>
 <tr><td>データベース</td><td>Aurora PostgreSQL</td><td>持たない</td><td>PostgreSQL 互換（<strong>版は未決</strong>）</td><td>スキーマ 7 つ、行レベルセキュリティの定義</td></tr>
 <tr><td>イベント</td><td>EventBridge / SQS</td><td>持たない</td><td><span class="badge b-mute">—</span></td><td>イベントの定義（JSON）</td></tr>
 <tr><td>分析</td><td>S3 / Glue / Redshift Serverless</td><td>持たない</td><td>Apache Iceberg / SQL</td><td>変換の定義（<strong>道具は未決</strong>）</td></tr>
@@ -1083,13 +1083,13 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="00-overview.html">全体像</a></li>
 <li><a href="01-business.html">ビジネスアーキテクチャ</a></li>
 <li><a href="02-system.html">システム構成</a></li>
-<li><a href="04-data.html">データアーキテクチャ</a></li>
-<li><a href="05-data-future.html">データ管理の将来像</a></li>
+<li><a href="04-data.html">04 データモデル</a></li>
+<li><a href="05-data-future.html">05 データの置き場所と管理</a></li>
 <li><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a></li>
 <li><a href="../implementation/04-cloud.html">インプリメント設計 04 クラウド</a></li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 17:30</p>
+  <p class="updated">生成: 2026-12-16 17:31</p>
 </div>
 
 <div id="figBar">

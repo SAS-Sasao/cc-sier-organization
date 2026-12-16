@@ -82,5 +82,5 @@
 
 - [システムインプリメント設計（親）](../system-implementation-design.md)
 - [アーキテクチャ 03 インフラ構成](../architecture/03-infrastructure.md)
-- [05 データ管理の将来像](../architecture/05-data-future.md) — Glue Data Catalog の調査
+- [05 データの置き場所と管理](../architecture/05-data-future.md) — Glue Data Catalog の調査
 - [06 AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) — G3

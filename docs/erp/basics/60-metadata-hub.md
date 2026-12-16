@@ -11,7 +11,7 @@
 | 対象 | 初学者（業務・エンジニア両方）。データカタログを初めて聞く人 |
 | 根拠 | クラスメソッド DevelopersIO のセッションレポート 1 本を **curl で取得**（本文 13,451 字）。**12/16 夜に AWS ブログ「AWS でエージェントのデータ活用能力を最大化」（2026-12-15）を追加で curl で取得**（本文 7,481 字・§3.8）。AWS の公式ドキュメントと動画は今回は読んでいない（§7） |
 | 更新 | 2026-12-16 夜: §3.8 に AWS ブログの解説と図 B-15 を追加。§1・§4〜§7 に関連の行を追加 |
-| 関連 | [ロードマップ](00-curriculum.md) / [アーキ 05 データ管理の将来像](../architecture/05-data-future.md) / [アーキ 03 インフラ構成 §8](../architecture/03-infrastructure.md) / [アーキ 04 データアーキテクチャ](../architecture/04-data.md) / [アーキ 06 AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) |
+| 関連 | [ロードマップ](00-curriculum.md) / [アーキ 05 データの置き場所と管理](../architecture/05-data-future.md) / [アーキ 03 インフラ構成 §8](../architecture/03-infrastructure.md) / [アーキ 04 データモデル](../architecture/04-data.md) / [アーキ 06 AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) |
 
 > **この資料は、記事 2 本を初学者向けに読み解いたものです。** 1 本目（§1〜§3.7）は AWS re:Invent 2026 のセッション「ANT313: Architect your metadata hub with AWS Glue Data Catalog」のレポート、2 本目（§3.8）は re:Invent と同じ週の AWS ブログ「AWS でエージェントのデータ活用能力を最大化」です。
 > 書いてあることは**記事の記述**で、AWS の公式ドキュメントで確かめたものではありません。ただし §3.8 の AWS Context の提供リージョン・料金・Glue との関係は、[アーキ 05](../architecture/05-data-future.md) が公式で確かめた結果を引いています。確かめていないことは §7 にまとめました。

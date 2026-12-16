@@ -9,7 +9,7 @@
 | 段階 | 事前整理 |
 | 成果物 | E-3 |
 | 対象 | Claude Code に業務・メタデータ・データモデルの知識を渡し、案件に合ったデータモデルとアプリ構成を作らせる仕組み。GitHub での作業とソース管理を含むブループリント |
-| 前提 | [05 データ管理の将来像](05-data-future.md)（意味の正本を GitHub に置く）、[04 データアーキテクチャ](04-data.md)（63 エンティティの仕分け） |
+| 前提 | [05 データの置き場所と管理](05-data-future.md)（意味の正本を GitHub に置く）、[04 データモデル](04-data.md)（63 エンティティの仕分け） |
 | 関連 | [システムインプリメント設計](../system-implementation-design.md)（サブ [02](../implementation/02-knowledge-generation.md) / [03 GitHub](../implementation/03-github.md) / [04 クラウド](../implementation/04-cloud.md)） / [未決事項台帳](../open-questions.md) |
 
 > **05 との違い**: 05 は「用語・定義・判定理由を、誰がどこで管理するか」の話です。本書は、**その同じ知識を AI 駆動開発の入力として使う**話です。管理の仕組み（05）と使う仕組み（本書）は同じ GitHub のリポジトリに載ります。
@@ -547,8 +547,8 @@
 
 - [インプリメント設計 02 知識からの生成](../implementation/02-knowledge-generation.md) — 本書の実装（台帳・検査・再現テスト）
 - [インプリメント設計 03 GitHub](../implementation/03-github.md) / [04 クラウド](../implementation/04-cloud.md) — ブループリントのソリューション
-- [05 データ管理の将来像](05-data-future.md) — 意味の正本を誰がどこで管理するか
-- [04 データアーキテクチャ](04-data.md) — 台帳の中身（63 エンティティ）と判定基準
+- [05 データの置き場所と管理](05-data-future.md) — 意味の正本を誰がどこで管理するか
+- [04 データモデル](04-data.md) — 台帳の中身（63 エンティティ）と判定基準
 - [02 システム構成](02-system.md) — アプリとスキーマ
 - [システムインプリメント設計](../system-implementation-design.md) — AI 駆動開発の標準化（L-05・L-07・X-03・X-11）
 - [未決事項台帳](../open-questions.md)

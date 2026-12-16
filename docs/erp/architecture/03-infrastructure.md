@@ -447,7 +447,7 @@
 | HCM / 会計 / 店舗管理 | ECS on Fargate | 同上 | **Python か Java（既存の言語が未確認）** | 既存または新規 |
 | ハブサービス / 仕訳ゲートウェイ / 各ワーカー | ECS on Fargate | 同上 | Python 3 系 | 新規 |
 | 拡張の実行 | AWS Lambda | 持たない | Lambda の実行環境（Python） | 顧客が定義した処理。**時間制限とテナント別の上限をかける** |
-| AI エージェント | Amazon Bedrock を呼ぶ | 持たない | — | エージェントの定義。**モデルは Claude に寄せる**（台帳 D-11、2026-12-16）。Bedrock 経由か Anthropic の API かは未決 |
+| AI エージェント | Amazon Bedrock を呼ぶ（仮置き。経路は D-11 で未決） | 持たない | — | エージェントの定義。**Claude Code と Claude に寄せる**（台帳 D-11、2026-12-16）。Bedrock 経由か Anthropic の API か、製品の中で Claude Code をどう動かすかは未決で、本書の構成には反映していない |
 | データベース | Aurora PostgreSQL | 持たない | PostgreSQL 互換（**版は未決**） | スキーマ 7 つ、行レベルセキュリティの定義 |
 | イベント | EventBridge / SQS | 持たない | — | イベントの定義（JSON） |
 | 分析 | S3 / Glue / Redshift Serverless | 持たない | Apache Iceberg / SQL | 変換の定義（**道具は未決**） |
@@ -919,8 +919,8 @@ Glue Data Catalog に入るものは 2 種類あり、**入れ方が違います
 - [全体像](00-overview.md)
 - [ビジネスアーキテクチャ](01-business.md)
 - [システム構成](02-system.md)
-- [データアーキテクチャ](04-data.md)
-- [データ管理の将来像](05-data-future.md)
+- [04 データモデル](04-data.md)
+- [05 データの置き場所と管理](05-data-future.md)
 - [AI 駆動開発の将来像](06-ai-driven-future.md)
 - [インプリメント設計 04 クラウド](../implementation/04-cloud.md)
 - [未決事項台帳](../open-questions.md)
