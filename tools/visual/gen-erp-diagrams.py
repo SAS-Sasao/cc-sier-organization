@@ -4030,7 +4030,7 @@ def inject(path: Path, did: str, svg: str) -> bool:
 
 if __name__ == "__main__":
     targets = {
-        # A-01 は 2 箇所に載せる（運営ガイド §1 とアーキテクチャ 全体像）。
+        # A-01 は 2 箇所に載せる（運営ガイド §1 とアーキテクチャ 全体像）。A-20 は 3 箇所（アーキ 08・運営ガイド §1.2・事前整理の計画 §2.2）。
         # 詳細（A-02 / A-03）はアーキテクチャ側だけ。
         "pj-operation-guide": [("o-01", positioning("pj-operation-guide")),
                                ("o-07", dev_overview()),

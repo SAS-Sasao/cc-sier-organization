@@ -575,7 +575,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>3</td><td>モジュールごとに成熟度が違う（HCM ほぼ完成 / 販売管理ベータ / 生産管理 PoC）</td><td><strong>同じ扱いで工数を見積もらない</strong></td></tr>
 </tbody></table></div>
 <h3>1.2 GrowthNow 全体イメージ詳細（素案・図 A-20）</h3>
-<p>上の A-01 が「何をどこに置くか」の構成図なのに対し、A-20 は <strong>GrowthNow のブループリント（社内資料）の配置のまま</strong>、AX 化・本体（入口・業務アプリ・統合・データ・横断）・データモデル・AI 駆動開発・インフラ・請負と、右列の数字（現状・目標・収益源）を 1 枚にした<strong>素案</strong>です。 原本と読み方（記号・ブループリントとの違い・未確認の点）は <a href="architecture/08-growthnow-overview.html">アーキテクチャ 08</a> にあります。本ガイドには図だけを載せます（オーナー指示 2026-12-16）。</p>
+<p>上の A-01 が「何をどこに置くか」の構成図なのに対し、A-20 は <strong>GrowthNow のブループリント（オーナー提供の PDF）の配置のまま</strong>、AX 化・本体（入口・業務アプリ・統合・データ・横断）・データモデル・AI 駆動開発・インフラ・請負と、右列の数字（現状・目標・収益源）を 1 枚にした<strong>素案</strong>です。 原本と読み方（記号・ブループリントとの違い・未確認の点）は <a href="architecture/08-growthnow-overview.html">アーキテクチャ 08</a> にあります。本ガイドには図だけを載せます（オーナー指示 2026-12-16）。</p>
 <p><strong>図 A-20</strong> GrowthNow 全体イメージ詳細（素案）</p>
 <!-- diagram:a-20 -->
 <div class="fig">
@@ -774,7 +774,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </svg>
 </div>
 <!-- /diagram:a-20 -->
-<blockquote><strong>素案です。</strong> ブループリントの読み取りには、オーナーに確かめていない解釈が含まれます（<a href="architecture/08-growthnow-overview.html">アーキテクチャ 08</a> §5）。製品構成や方式の決定は、この図ではなく台帳（Q-NN）と各アーキテクチャ文書に従います。</blockquote>
+<blockquote><strong>素案です。</strong> ブループリントの読み取りには、オーナーに確かめていない解釈が含まれます（<a href="architecture/08-growthnow-overview.html">アーキテクチャ 08</a> §5）。製品構成や方式の決定は、この図ではなく台帳（Q-NN）と各アーキテクチャ文書に従います。A-01 と同じく、台帳で未決の Q-02（全データの持ち方）・Q-03（テナントの分離水準）を、図では 1 つの形（Aurora 1 クラスタ・RLS）で描いています。業務アプリ欄の Java は生産管理の仮置きで、§1 冒頭の「Python」と違うのは言語の論点 Q-38 が未決のためです。</blockquote>
 <h3>1.3 詳細はアーキテクチャ文書で管理する</h3>
 <p><strong>本ガイドに置くのは全体図 A-01 と全体イメージ詳細 A-20 だけです。</strong> 製品構成・データベース・連携・クラウド配置は書き足しません。</p>
 <div class="table-wrap"><table>
@@ -1052,6 +1052,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li>工数・コストの実績値を<strong>持っていない</strong>。§9 は方針のみ</li>
 <li>本ガイドは<strong>運用して検証していない</strong>。v0.1 素案</li>
 <li>§1 の全体図は、<strong>台帳で未決の 2 点（Q-02 / Q-29）を確定として描いている</strong>。詳細と他の未確認事項は<a href="architecture/00-overview.html">アーキテクチャ 全体像</a> §5</li>
+<li>§1.2 の A-20 は素案で、ブループリントの読み取りにオーナー未確認の解釈を含む。Aurora 1 クラスタ・RLS の箱は Q-02・Q-03 が未決のまま描いている（詳細は <a href="architecture/08-growthnow-overview.html">アーキテクチャ 08</a> §5）</li>
 </ol>
 <hr>
 <h2 id="h12">関連</h2>
@@ -1062,7 +1063,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 16:15</p>
+  <p class="updated">生成: 2026-12-16 16:19</p>
 </div>
 
 <div id="figBar">
