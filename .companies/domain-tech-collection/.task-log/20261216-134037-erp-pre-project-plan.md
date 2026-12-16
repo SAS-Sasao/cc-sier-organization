@@ -2,13 +2,13 @@
 task_id: "20261216-134037-erp-pre-project-plan"
 org: "domain-tech-collection"
 operator: "SAS-Sasao"
-status: in-progress
+status: completed
 mode: "direct"
 started: "2026-12-16T13:40:37"
-completed: ""
+completed: "2026-12-16T14:09:07"
 request: "PJ 計画は 2 月にならないと具体的なスケジュールが分からない。1 月までに要件定義をできる程度に整理するスケジュールで、PJ 開始前の事前整理事項の計画を立ててほしい（企画: 費用・ターゲット・ブランディング・マーケティング素案、アーキテクチャブループリント、インプリメント設計の素案）。また共通トランザクションを 7W2H で項目整理し、共通化するもの・個別アプリのみで実装するものを整理する。共通化するもののうちリアルタイム性を求める項目はサービス HUB 構成（API による参照/更新）で考えたい。全体アーキのブループリントにも関わるので確認しながら進めたい"
-issue_number: null
-pr_number: null
+issue_number: 1080
+pr_number: 1079
 subagents: [general-purpose]
 l0_gate: pass
 l0_retries: 0
@@ -73,3 +73,14 @@ l2_scores:
 - オーナーが P1 で N20・比較の重みを決められる見込みは確かめていない
 - 台帳 SVG の「2027-01-31 両方の締切」の表記は D-10 に合わせて直していない
 
+
+## reward
+```yaml
+score: 1.0
+signals:
+    completed: true
+    artifacts_exist: true
+    excessive_edits: false
+    retry_detected: false
+evaluated_at: "2026-12-16T14:09:09"
+```
