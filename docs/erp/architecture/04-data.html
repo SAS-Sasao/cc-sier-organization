@@ -789,7 +789,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <div class="table-wrap"><table>
 <thead><tr><th>言葉</th><th>本書での意味</th></tr></thead><tbody>
 <tr><td><strong>共通トランザクション</strong></td><td>2 つ以上のアプリが<strong>書く</strong>、または処理の途中で<strong>最新の値を読む</strong>取引。正本をどれか 1 つのアプリに置けない。<strong>§3.1 の定義（2 つ以上のアプリが書く）を広げています。</strong> §3.2 は照会だけのものを数えていませんが、取引の整理（§5）では在庫の照会（TR-01）のように、処理の途中で最新の値が無いと進めないものも入れました</td></tr>
-<tr><td>個別トランザクション</td><td>正本が発生元のアプリにある取引。他のアプリには、確定したあとで知らせる（<a href="05-data-future.html">05</a> §1.0 のデータ HUB との関係は N29 で決める）</td></tr>
+<tr><td>個別トランザクション</td><td>正本が発生元のアプリにある取引。他のアプリには、確定したあとで知らせる（<a href="05-data-future.html">05</a> §1.0 のデータ HUB へは、確定した取引を同期する。正本はアプリのまま。台帳 D-14、2026-12-16）</td></tr>
 <tr><td><strong>サービス HUB</strong></td><td>アプリ同士を直接つながずに済ませるための<strong>中継点</strong>（ハブ＆スポーク）。<strong>複数のアプリが使い、アプリごとに持つと項目が増えて絡まる共通</strong>を整理して持ち、同期 API とアプリ間のイベントの通り道を受ける。ここまでが<strong>オーナーのイメージ（12/16 夕）</strong>。中身を在庫・引当・ロット・与信・採番・承認としたのは<strong>筆者の当てはめ</strong>（<a href="05-data-future.html">05</a> §1.0）</td></tr>
 <tr><td><strong>データ HUB</strong></td><td><strong>唯一の正式データ</strong>（SoR）。マスタも取引も、各アプリとサービス HUB から<strong>時間または日次で同期</strong>して持つ。<strong>オーナーのイメージ 12/16 夕</strong>。<a href="02-system.html">02</a> §4 の L5「共通データ基盤（データハブ）」に当たると読む（未確認）</td></tr>
 <tr><td>SoE / SoR</td><td>System of Engagement（利用者とのやりとりの系）/ System of Record（正式な記録の系）。オーナーの「SOE 系」をこう解釈した（未確認）</td></tr>
@@ -1159,7 +1159,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="../requirements-deliverables.html">成果物一覧</a> — C-4 概念データモデル</li>
 <li><a href="05-data-future.html">05 データの置き場所と管理</a> — 2 つの HUB・スキーマ・読み書きの経路と、本書の仕分けをカタログ（意味の台帳）にどう載せるか</li>
 </ul>
-  <p class="updated">生成: 2026-12-16 17:31</p>
+  <p class="updated">生成: 2026-12-16 17:45</p>
 </div>
 
 <div id="figBar">

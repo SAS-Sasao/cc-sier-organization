@@ -347,7 +347,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-04 未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 39・確認中 1 / 決定 12</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 39・確認中 1 / 決定 14</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -619,11 +619,11 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>● / ◆</td><td>データモデル欄の ゴールデンマスタ / 共通トランザクション（<a href="04-data.html">04</a> §3.3 の番号）</td></tr>
 </tbody></table></div>
 <h3>1.2 アーキテクチャ全体図（図 A-01）— 何をどこに置くか</h3>
-<p><strong>A-20 の「GrowthNow 本体」の段だけを拡大し、アプリケーションの範囲で「何をどこに置き、どこが何の正本になるか」</strong>を 1 枚にしたものです。図の上に A-20 の段を並べ、本体の段から本図へ絞っています。本体の外の段（ユーザー企業・AX 化（アドオンを含む）・データモデル・AI 駆動開発・開発 / インフラ・請負）は、図の下に「本図の外」としてまとめました（オーナー指示 2026-12-16）。 連携は <strong>2 つの HUB</strong> で描きます。<strong>サービス HUB</strong>（SoE・リアルタイムの中継点）と、<strong>データ HUB</strong>（SoR・時間・日次で同期した唯一の正式データ）です（<a href="05-data-future.html">05</a> §1.0）。<strong>サービス HUB の方式（案 A / B / 折衷）は N21 で未決</strong>です。枠は破線にし、中には両案に共通する機能（同期 API・共通トランザクション・イベント・仕訳ゲートウェイ）を並べただけで、<strong>サービスの切り方・入口の位置・MDM と同じサービスか別かは描いていません</strong>。マスタの登録の場所（N26）・データ HUB の置き場所（N27）・食い違いの正（N28・N29）も未決です（いずれも <a href="05-data-future.html">05</a> §10.4 の未起票の候補）。 技術前提（Python / PostgreSQL）はオーナー確認済みで、生産管理は Java と仮置き（Q-38）です。<strong>DWH とインフラとテナント分離は未決</strong>です。</p>
+<p><strong>A-20 の「GrowthNow 本体」の段だけを拡大し、アプリケーションの範囲で「何をどこに置き、どこが何の正本になるか」</strong>を 1 枚にしたものです。図の上に A-20 の段を並べ、本体の段から本図へ絞っています。本体の外の段（ユーザー企業・AX 化（アドオンを含む）・データモデル・AI 駆動開発・開発 / インフラ・請負）は、図の下に「本図の外」としてまとめました（オーナー指示 2026-12-16）。 連携は <strong>2 つの HUB</strong> で描きます。<strong>サービス HUB</strong>（SoE・リアルタイムの中継点）と、<strong>データ HUB</strong>（SoR・時間・日次で同期した唯一の正式データ）です（<a href="05-data-future.html">05</a> §1.0）。<strong>サービス HUB の方式（案 A / B / 折衷）は N21 で未決</strong>です。枠は破線にし、中には両案に共通する機能（同期 API・共通トランザクション・イベント・仕訳ゲートウェイ）を並べただけで、<strong>サービスの切り方・入口の位置・MDM と同じサービスか別かは描いていません</strong>。マスタの登録の場所（N26）とデータ HUB の置き場所（N27）も未決です（<a href="05-data-future.html">05</a> §10.4 の未起票の候補）。<strong>食い違いの正は 2026-12-16 に決まりました</strong>（D-13: マスタと「両方」で持つデータはデータ HUB が完全な正本。D-14: 個別の取引はアプリが正本で、データ HUB へ同期する）。 技術前提（Python / PostgreSQL）はオーナー確認済みで、生産管理は Java と仮置き（Q-38）です。<strong>DWH とインフラとテナント分離は未決</strong>です。</p>
 <blockquote><strong>【前提のズレ 2 件】</strong> <code>system-architect</code> の指摘により判明しました。  | # | 本図が確定として扱っているもの | 台帳の状態 | |---|---|---| | 1 | マスタはデータハブ方式 | <strong>Q-02 は未決</strong>（12/19） | | 2 | 販売管理は Python / PostgreSQL | <strong>Q-29 は未決</strong>（規模・スキーマ・CDC 可否は未確認） |  オーナー発言を根拠に確定として描いていますが、<strong>台帳側は未決のままです</strong>。 どちらかに揃える必要があります。</blockquote>
 <!-- diagram:a-01 -->
 <div class="fig">
-<svg viewBox="0 0 1180 1020" role="img" aria-label="GrowthNow のシステムアーキテクチャ全体図。上に全体イメージ A-20 の段（ユーザー企業・AX 化・GrowthNow 本体・データモデル・AI 駆動開発・開発 / インフラ・請負）を並べ、GrowthNow 本体の段だけを拡大してアプリケーションの範囲を描く。本体の中は、入口（画面・企業 SSO・API ゲートウェイ）、左に業務アプリ（販売 Python ベータ、生産 Java と仮置き PoC、店舗・購買は Q-31、会計・経費・明細は Q-39、HCM ほぼ完成）、中央に 2 つの HUB（サービス HUB は SoE のリアルタイムの中継点で同期 API・共通トランザクション・イベント・仕訳ゲートウェイ、方式は N21 で未決。データ HUB は SoR の唯一の正式データで Aurora PostgreSQL の hub（ゴールデンマスタ・伝票の連結）と確定取引、S3 の原本、時間・日次で同期）、右に将来の分析（S3 データレイク、DWH は Q-32、Glue Data Catalog、組み込み BI）、下に横断 3 帯と要点。本図の外としてユーザー企業、AX 化（アドオン環境を含む）、データモデル、AI 駆動開発、開発 / インフラ環境（AWS 一本化を推奨・Vercel は PoC）、請負・受託。" style="width:100%;height:auto;min-width:min(100%,991px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 1020" role="img" aria-label="GrowthNow のシステムアーキテクチャ全体図。上に全体イメージ A-20 の段（ユーザー企業・AX 化・GrowthNow 本体・データモデル・AI 駆動開発・開発 / インフラ・請負）を並べ、GrowthNow 本体の段だけを拡大してアプリケーションの範囲を描く。本体の中は、入口（画面・企業 SSO・API ゲートウェイ）、左に業務アプリ（販売 Python ベータ、生産 Java と仮置き PoC、店舗・購買は Q-31、会計・経費・明細は Q-39、HCM ほぼ完成）、中央に 2 つの HUB（サービス HUB は SoE のリアルタイムの中継点で同期 API・共通トランザクション・イベント・仕訳ゲートウェイ、方式は N21 で未決。データ HUB は SoR の唯一の正式データ（マスタと両方で持つデータは完全な正本 D-13、取引はアプリの正本から同期 D-14）で Aurora PostgreSQL の hub（ゴールデンマスタ・伝票の連結）と確定取引の写し、S3 の原本、時間・日次で同期）、右に将来の分析（S3 データレイク、DWH は Q-32、Glue Data Catalog、組み込み BI）、下に横断 3 帯と要点。本図の外としてユーザー企業、AX 化（アドオン環境を含む）、データモデル、AI 駆動開発、開発 / インフラ環境（本番 AWS・PoC は Vercel。D-12）、請負・受託。" style="width:100%;height:auto;min-width:min(100%,991px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="arEA1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="arSA1" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <defs>
   <marker id="arA1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
@@ -672,7 +672,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <rect x="36" y="256" width="240" height="34" rx="14" fill="var(--accent2)" opacity="1"/>
   <rect x="36" y="276" width="240" height="14" fill="var(--accent2)" opacity="1"/>
   <text x="50" y="279" font-size="13.5" font-weight="700" fill="#fff">業務アプリ</text>
-  <text x="262" y="278" text-anchor="end" font-size="10" fill="#fff" opacity=".9">正本の扱いは N29</text>
+  <text x="262" y="278" text-anchor="end" font-size="10" fill="#fff" opacity=".9">取引の正本（D-14）</text>
   <rect x="292" y="256" width="578" height="420" rx="14" fill="color-mix(in srgb,var(--accent) 6%,var(--bg3))" stroke="var(--accent)" stroke-width="1.6" opacity=".95"/>
   <rect x="292" y="256" width="578" height="34" rx="14" fill="var(--accent)" opacity="1"/>
   <rect x="292" y="276" width="578" height="14" fill="var(--accent)" opacity="1"/>
@@ -735,10 +735,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <line x1="775" y1="378" x2="775" y2="392" stroke="var(--info)" stroke-width="1.8" marker-end="url(#arEA1)"/>
   <rect x="304" y="476" width="554" height="188" rx="10" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
   <text x="316" y="493" font-size="11" font-weight="700" fill="var(--text)">データ HUB — SoR・唯一の正式データ</text>
-  <text x="316" y="514" font-size="9" fill="var(--muted)">マスタも確定した取引も、</text>
-  <text x="316" y="527" font-size="9" fill="var(--muted)">ここが正式。時間・日次で同期</text>
-  <text x="316" y="540" font-size="9" fill="var(--muted)">（置き場所・間隔は N27）</text>
-  <text x="316" y="553" font-size="9" fill="var(--muted)">食い違ったときの正は N28・N29</text>
+  <text x="316" y="514" font-size="9" fill="var(--muted)">マスタと「両方」のデータは</text>
+  <text x="316" y="527" font-size="9" fill="var(--muted)">ここが完全な正本（D-13）</text>
+  <text x="316" y="540" font-size="9" fill="var(--muted)">取引はアプリの正本から同期（D-14）</text>
+  <text x="316" y="553" font-size="9" fill="var(--muted)">置き場所・間隔は N27</text>
   <text x="316" y="566" font-size="9" fill="var(--muted)">マスタの登録の場所は N26</text>
   <path d="M329,588 H475 L488,612.0 L475,636 H329 L316,612.0 Z" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/>
   <text x="402.0" y="609" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">ハブサービス（MDM）</text>
@@ -748,7 +748,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <text x="600.0" y="569" text-anchor="middle" font-size="9" fill="var(--muted)">1 クラスタ（Q-02・Q-03）</text>
   <text x="600.0" y="583" text-anchor="middle" font-size="9" fill="var(--muted)">hub ゴールデンマスタ・</text>
   <text x="600.0" y="597" text-anchor="middle" font-size="9" fill="var(--muted)">伝票の連結（在庫は両方。N27）</text>
-  <text x="600.0" y="611" text-anchor="middle" font-size="9" fill="var(--muted)">確定取引の正式データ（N29）</text>
+  <text x="600.0" y="611" text-anchor="middle" font-size="9" fill="var(--muted)">確定取引の写し（正本はアプリ）</text>
   <path d="M716,515 a65.0,9 0 0 1 130,0 l-11.7,46 a53.3,7.6 0 0 1 -106.6,0 Z" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/><ellipse cx="781.0" cy="515" rx="65.0" ry="9" fill="var(--bg3)" stroke="var(--accent)" stroke-width="1.8"/>
   <text x="781.0" y="541" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">S3（原本）</text>
   <text x="781.0" y="555" text-anchor="middle" font-size="9" fill="var(--muted)">画像・動画・帳票</text>
@@ -792,8 +792,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <text x="960" y="707" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">C 運用</text>
   <text x="960" y="722" text-anchor="middle" font-size="9" fill="var(--muted)">ジョブ（締め・夜間）・監視・リリース</text>
   <text x="36" y="756" font-size="10.5" font-weight="700" fill="var(--text)">この構成の要点</text>
-  <text x="36" y="774" font-size="9.5" fill="var(--muted)">・各アプリは自分の取引を持つ（アプリとデータ HUB のどちらを正本とするかは N29）。アプリどうしは直接つながず、リアルタイムが要る共通の取引はサービス HUB の同期 API を通す</text>
-  <text x="36" y="790" font-size="9.5" fill="var(--muted)">・データ HUB は、マスタ（ゴールデン）と確定した取引を時間・日次で集めた唯一の正式データ。データは HUB の片方だけ / 両方で持つものに分かれる（05 §1.0）</text>
+  <text x="36" y="774" font-size="9.5" fill="var(--muted)">・各アプリは自分の取引の正本を持ち、データ HUB へ同期する（D-14）。アプリどうしは直接つながず、リアルタイムが要る共通の取引はサービス HUB の同期 API を通す</text>
+  <text x="36" y="790" font-size="9.5" fill="var(--muted)">・データ HUB は、マスタと確定した取引を時間・日次で集めた唯一の正式データ。マスタと両方で持つデータは完全な正本（D-13）、取引はアプリから同期した写し（D-14。区分は 05 §1.0）</text>
   <text x="36" y="806" font-size="9.5" fill="var(--muted)">・仕訳は「イベント → 仕訳ゲートウェイ → 会計」の 1 経路だけ。マスタの参照は基準日を必須にする（履歴が崩れるため）</text>
   <text x="20" y="862" font-size="10.5" font-weight="700" fill="var(--text)">本図の外</text>
   <text x="20" y="876" font-size="9" fill="var(--muted)">（A-20 のほかの段）</text>
@@ -1118,7 +1118,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>Q-01 顧客改修の線引き</td><td>「本図の外」の AX 化（アドオン環境を含む）（破線）</td><td>データモデルを固定できない</td></tr>
 <tr><td>Q-29 / Q-30 既存アプリ</td><td>左の成熟度バッジ（ベータ版 / PoC）</td><td>統合か連携かで、連携（サービス HUB・データ HUB への同期）の重さが変わる</td></tr>
 <tr><td>N21 サービス HUB の方式（05 §10.4 の未起票の候補）</td><td>サービス HUB の枠（破線）</td><td>案 A / B / 折衷のどれかで、入口と共通サービスの描き方が変わる（05 §3）</td></tr>
-<tr><td>N26〜N29 データ HUB（05 §10.4 の未起票の候補）</td><td>データ HUB の枠と説明文</td><td>マスタの登録場所（N26）、置き場所と同期の間隔（N27）、食い違いの正（N28・N29）が決まらない</td></tr>
+<tr><td>N26・N27 データ HUB（05 §10.4 の未起票の候補）</td><td>データ HUB の枠と説明文</td><td>マスタの登録場所（N26）、置き場所と同期の間隔（N27）。<strong>食い違いの正は 2026-12-16 に決定</strong>（D-13: マスタと両方のデータはデータ HUB が正本、D-14: 取引はアプリが正本）</td></tr>
 <tr><td>Q-31 店舗・購買 / Q-38 言語 / Q-39 会計</td><td>業務アプリの破線とバッジ</td><td>アプリの数と言語、仕訳を受ける側が決まらない</td></tr>
 </tbody></table></div>
 <hr>
@@ -1165,7 +1165,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 <li><a href="../diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 17:31</p>
+  <p class="updated">生成: 2026-12-16 17:45</p>
 </div>
 
 <div id="figBar">
