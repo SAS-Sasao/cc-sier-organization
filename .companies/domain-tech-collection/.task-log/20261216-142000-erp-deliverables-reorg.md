@@ -2,12 +2,12 @@
 task_id: "20261216-142000-erp-deliverables-reorg"
 org: "domain-tech-collection"
 operator: "SAS-Sasao"
-status: in-progress
+status: completed
 mode: "direct"
 started: "2026-12-16T14:20:00"
-completed: ""
+completed: "2026-12-16T14:44:08"
 request: "成果物一覧などの内容も今のうちに整理し直したい。要件定義までに必要な成果物一覧と要件定義から必要な成果物一覧を整理し直して既存のカードで整理し直してほしい。成果物の位置づけも修正が必要な気がする。また、AI 駆動開発関連のドキュメントや ERP に関するドキュメントなども整理する必要がある。ID やタグ付けなどで整理してほしい。ID の AI などは凡例を作っておいてほしい"
-issue_number: null
+issue_number: 1081
 pr_number: 1079
 subagents: [general-purpose]
 l0_gate: pass
@@ -73,3 +73,14 @@ l2_scores:
 - ERP トップのモバイル表示はスクリプトの機械検査のみで、目視していない
 - 生成器の「段階が要件定義・概要設計の文書」を拾う経路は、該当する文書がまだ無いため実データで通していない
 
+
+## reward
+```yaml
+score: 1.0
+signals:
+    completed: true
+    artifacts_exist: true
+    excessive_edits: false
+    retry_detected: false
+evaluated_at: "2026-12-16T14:44:10"
+```
