@@ -2,13 +2,13 @@
 task_id: "20261216-131253-erp-metadata-hub-icons"
 org: "domain-tech-collection"
 operator: "SAS-Sasao"
-status: in-progress
+status: completed
 mode: "direct"
 started: "2026-12-16T13:05:00"
-completed: ""
+completed: "2026-12-16T13:22:56"
 request: "classmethod の ANT313 レポート記事を要約し、初学者向けに学習用のドキュメントを作成してほしい。また 06 の 2. ブループリント（全体図）は人のアイコンや AWS・GitHub・Claude Code のアイコンも使って見やすい絵にしてほしい"
-issue_number: null
-pr_number: null
+issue_number: 1077
+pr_number: 1076
 subagents: [general-purpose]
 l0_gate: pass
 l0_retries: 0
@@ -36,31 +36,14 @@ l2_retries: 0
 - 製品のプログラム（API・画面・テスト）は 06 の流れの範囲外のため点線の札にし、06 §2 に表と説明、§11 に未確認 17（DDL 案 → db/migrations/ の移し方・プログラム生成の流れが未設計）と 18（アイコンの出典・商標）を追加
 - L0 PASS（致命 0・警告 0）、カード 1、視覚確認 PASS（ライト・ダークの図を目視）
 
+
 ## reward
 ```yaml
-score: 0.2
+score: 0.8
 signals:
-    completed: false
+    completed: true
     artifacts_exist: false
     excessive_edits: false
     retry_detected: false
-evaluated_at: "2026-12-16T13:18:48"
+evaluated_at: "2026-12-16T13:23:00"
 ```
-
-### [L2] general-purpose（opus、fresh）
-- composite 0.89 pass（s1 1.00 / s2 0.85 / s3 0.92 / s4 0.85 / s5 0.85 / s6 0.85）。致命軸すべて 0.5 以上
-- 指摘 8 件をすべて反映: §4 の注意書きの行を N6（未決）条件付きに / N19 の参照を §8.5 に / B-13 の出典の半角 [レポート] を全角に / §3.7 の「1 段先」に登壇者の説明と明記 / B-13 の「毎日同期」を「定期同期（デモは毎日）」に / §5 に ARN・Athena・Iceberg・Kafka・OpenLineage・スキルを追加 / §3.4 に GetLineageNode の例 / drawio2svg の docstring
-- 反映後: L0 PASS、カード 1、視覚確認 PASS。再採点はしていない（指摘はすべて記述の修正で、pass 判定後の改善のため）
-
-## 成果物
-- `docs/erp/basics/60-metadata-hub.md`
-- `docs/erp/basics/drawio/b-13-metadata-hub.drawio`
-- `docs/erp/basics/drawio/b-14-claude-demo.drawio`
-- `docs/erp/architecture/drawio/a-10-blueprint.drawio`
-- `docs/erp/architecture/06-ai-driven-future.md`
-- `tools/visual/drawio2svg.py`
-
-## 未検証事項
-- 記事の原文のみ。AWS 公式ドキュメント・セッション動画は読んでいない（60 §7 に 9 件）
-- A-10 の draw.io で開いたときの見た目（アイコン位置を含む）は draw.io 側で確かめていない
-- DDL 案 → db/migrations/ の移し方、プログラム生成の流れは未設計（06 §11 の 17）
