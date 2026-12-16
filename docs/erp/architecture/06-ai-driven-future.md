@@ -202,7 +202,7 @@
 
 図の原本は draw.io です（[a-10-blueprint.drawio](drawio/a-10-blueprint.drawio)）。draw.io で開いて直し、`tools/visual/gen-erp-diagrams.py` で SVG にして本文に差し込みます。
 
-**ソリューションの下段（点線）の AWS は G3 です**（§6。05 の段階 2〜3 に当たる）。Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を想定しています（05 §0 の 3）。MCP でつなぐ AWS Context は東京に提供されていません。Glue Data Catalog の業務文脈の機能が東京で使えるかは未確認で、Aurora のテーブルの中身の取り込みはプレビューです（[05](05-data-future.md) §9.1）。
+**ソリューションの下段（点線）の AWS は G3 です**（§6。05 の段階 2〜3 に当たる）。Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を想定しています（05 §0 の 7）。MCP でつなぐ AWS Context は東京に提供されていません。Glue Data Catalog の業務文脈の機能が東京で使えるかは未確認で、Aurora のテーブルの中身の取り込みはプレビューです（[05](05-data-future.md) §9.1）。
 
 ---
 

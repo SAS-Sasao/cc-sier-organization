@@ -449,7 +449,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p><strong>製品のプログラム（API・画面・テスト）は点線にしました。</strong> 本書の流れ（§4）が作るのはデータモデルと構成の案までで、プログラムを生成する流れはまだ設計していません。③ の DDL 案を ⑥ の <code>db/migrations/</code> にどう移すか（承認後に同じ PR で移すか、別の PR にするか）も決めていません（§11 の 17）。</p>
 <p><strong>表と図は、すべての部品が揃ったとき（G2 以降）の姿です。</strong> いまはどれも作っていません（§11）。それぞれの設定は、AI 側が <a href="../implementation/01-claude-code.html">インプリメント設計 01</a>・<a href="../implementation/02-knowledge-generation.html">インプリメント設計 02</a>、GitHub が <a href="../implementation/03-github.html">03</a>、AWS が <a href="../implementation/04-cloud.html">04</a> です。</p>
 <p>図の原本は draw.io です（<a href="drawio/a-10-blueprint.drawio">a-10-blueprint.drawio</a>）。draw.io で開いて直し、<code>tools/visual/gen-erp-diagrams.py</code> で SVG にして本文に差し込みます。</p>
-<p><strong>ソリューションの下段（点線）の AWS は G3 です</strong>（§6。05 の段階 2〜3 に当たる）。Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を想定しています（05 §0 の 3）。MCP でつなぐ AWS Context は東京に提供されていません。Glue Data Catalog の業務文脈の機能が東京で使えるかは未確認で、Aurora のテーブルの中身の取り込みはプレビューです（<a href="05-data-future.html">05</a> §9.1）。</p>
+<p><strong>ソリューションの下段（点線）の AWS は G3 です</strong>（§6。05 の段階 2〜3 に当たる）。Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を想定しています（05 §0 の 7）。MCP でつなぐ AWS Context は東京に提供されていません。Glue Data Catalog の業務文脈の機能が東京で使えるかは未確認で、Aurora のテーブルの中身の取り込みはプレビューです（<a href="05-data-future.html">05</a> §9.1）。</p>
 <hr>
 <h2 id="h3">3. Claude Code に渡す知識</h2>
 <h3>3.1 知識の一覧</h3>
@@ -761,7 +761,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="../system-implementation-design.html">システムインプリメント設計</a> — AI 駆動開発の標準化（L-05・L-07・X-03・X-11）</li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 17:16</p>
+  <p class="updated">生成: 2026-12-16 17:25</p>
 </div>
 
 <div id="figBar">

@@ -673,7 +673,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>HCM / 会計 / 店舗管理</td><td>ECS on Fargate</td><td>同上</td><td><strong>Python か Java（既存の言語が未確認）</strong></td><td>既存または新規</td></tr>
 <tr><td>ハブサービス / 仕訳ゲートウェイ / 各ワーカー</td><td>ECS on Fargate</td><td>同上</td><td>Python 3 系</td><td>新規</td></tr>
 <tr><td>拡張の実行</td><td>AWS Lambda</td><td>持たない</td><td>Lambda の実行環境（Python）</td><td>顧客が定義した処理。<strong>時間制限とテナント別の上限をかける</strong></td></tr>
-<tr><td>AI エージェント</td><td>Amazon Bedrock を呼ぶ</td><td>持たない</td><td><span class="badge b-mute">—</span></td><td>エージェントの定義。<strong>使うモデルは未決</strong></td></tr>
+<tr><td>AI エージェント</td><td>Amazon Bedrock を呼ぶ</td><td>持たない</td><td><span class="badge b-mute">—</span></td><td>エージェントの定義。<strong>モデルは Claude に寄せる</strong>（台帳 D-11、2026-12-16）。Bedrock 経由か Anthropic の API かは未決</td></tr>
 <tr><td>データベース</td><td>Aurora PostgreSQL</td><td>持たない</td><td>PostgreSQL 互換（<strong>版は未決</strong>）</td><td>スキーマ 7 つ、行レベルセキュリティの定義</td></tr>
 <tr><td>イベント</td><td>EventBridge / SQS</td><td>持たない</td><td><span class="badge b-mute">—</span></td><td>イベントの定義（JSON）</td></tr>
 <tr><td>分析</td><td>S3 / Glue / Redshift Serverless</td><td>持たない</td><td>Apache Iceberg / SQL</td><td>変換の定義（<strong>道具は未決</strong>）</td></tr>
@@ -922,7 +922,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><strong>技術メタを migrations から自前で書く案は採りません。</strong> DB の実体とずれたときに、どちらが正しいか分からなくなるためです</li>
 </ul>
 <p><strong>順番の問題があります。</strong> <code>sync-catalog</code> は <code>deploy-db</code> の成功後に動きますが、自動検出が新しい表を取り込む前に走ると、フォームを付ける相手の資産がまだありません。 そこで、<strong>資産が見つからない表は失敗にせず保留にし、次の実行で付けます。</strong> 付け漏れは ⑤ の点検（システムテーブルで「フォームの無い表」を抜き出す、<a href="05-data-future.html">05</a> §8）で拾います。自動検出がどのくらいの間隔で取り込むかは確認していません。</p>
-<p><strong>Glue の既定のカタログはアカウント × リージョンに 1 つ</strong>（<a href="05-data-future.html">05</a> §0 の 6 の記述による。本書では原文を確かめていない）なので、環境ごとに 3 つできます。原本は GitHub なので 3 つに同じ内容を書けますが、検証・開発のカタログまで要るかは決めていません（N18）。</p>
+<p><strong>Glue の既定のカタログはアカウント × リージョンに 1 つ</strong>（<a href="05-data-future.html">05</a> §0 の 10 の記述による。本書では原文を確かめていない）なので、環境ごとに 3 つできます。原本は GitHub なので 3 つに同じ内容を書けますが、検証・開発のカタログまで要るかは決めていません（N18）。</p>
 <h3>8.4 反映の順番と承認</h3>
 <!-- diagram:a-14 -->
 <div class="fig">
@@ -1089,7 +1089,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="../implementation/04-cloud.html">インプリメント設計 04 クラウド</a></li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 17:16</p>
+  <p class="updated">生成: 2026-12-16 17:25</p>
 </div>
 
 <div id="figBar">
