@@ -92,7 +92,18 @@ def _icon(st, x, y, w, h):
     ia, iva = st.get("imageAlign", "left"), st.get("imageVerticalAlign", "top")
     ix = {"left": x + sp, "center": x + w / 2 - iw / 2}.get(ia, x + w - iw - sp)
     iy = {"top": y + sp, "middle": y + h / 2 - ih / 2}.get(iva, y + h - ih - sp)
-    paths = "".join(f'<path d="{d}"/>' for d in re.findall(r'<path[^>]* d="([^"]+)"', svg))
+    # 2026-12-16: AWS のアーキテクチャアイコンのように、path ごとに色を持つ SVG も描く（背景の四角 + 白い図柄）
+    paths = ""
+    for attrs in re.findall(r'<path([^>]*)/?>', svg):
+        d = re.search(r'\sd="([^"]+)"', attrs)
+        if not d:
+            continue
+        pf = re.search(r'fill="([^"]+)"', attrs)
+        paths += f'<path d="{d.group(1)}"' + (f' fill="{pf.group(1)}"' if pf else "") + "/>"
+    if col == "none" and "fill=" in paths:
+        col = "var(--text)"
+    if "evenodd" in svg:
+        col += '" fill-rule="evenodd'
     # 入れ子の <svg> にしない（ERP の HTML 生成器は最初の </svg> で図の終わりと判定するため）
     vx, vy, vw, vh = (float(v) for v in vb.split())
     sx, sy = iw / vw, ih / vh
