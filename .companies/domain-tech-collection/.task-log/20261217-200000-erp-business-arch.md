@@ -7,8 +7,8 @@ mode: "direct"
 started: "2026-12-17T20:00:00"
 completed: "2026-12-17T23:30:00"
 request: "ビジネスアーキテクチャの修正対応まで今日やろうかな。Growth Now ビジネス全体の収益ポイント、アプリケーションの訴求点、既存顧客獲得（勤怠管理・経費管理・明細発行システム利用ユーザー + 既存案件で取引のあるユーザー企業）、新規顧客獲得などの整理。中小企業かつ DX 化が進んでいない企業をターゲットにし、AX マイグレーション→GrowthNow、AX コンサルティング→GrowthNow の道筋。生産管理業・販売業の中小企業がメイン。当分は国内。年間売上高 20 億以上くらいの企業"
-issue_number: null
-pr_number: null
+issue_number: 1111
+pr_number: 1112
 subagents: [general-purpose]
 l0_gate: pass
 l0_retries: 1
