@@ -273,9 +273,9 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形だ�
 
 | 区分 | 何か | 正本の置き場所 | 更新のしかた |
 |---|---|---|---|
-| **ゴールデンマスタ** | 2 つ以上のアプリが同じ値を使い、**同じものだと識別する必要がある**リソースと関係。および、その 1 件ごとに付く値で、アプリ間でずれると結果が食い違うもの（**付帯ルール**。§3.2） | ハブ（`hub` スキーマ） | ハブの API 経由。取引先・品目は申請と承認を通す |
+| **ゴールデンマスタ** | 2 つ以上のアプリが同じ値を使い、**同じものだと識別する必要がある**リソースと関係。および、その 1 件ごとに付く値で、アプリ間でずれると結果が食い違うもの（**付帯ルール**。§3.2） | ハブ（`hub` スキーマ） | ハブの API 経由（現行の案。登録の場所は N26: マスタを登録・変更する場所 で未決）。取引先・品目は申請と承認を通す |
 | **共通コード** | 2 つ以上のアプリが使う区分・コードの一覧と、テナントに 1 つずつの設定値（端数処理・採番など）。名寄せは要らない | 製品共通はハブの外（[データの置き場所と管理](05-data-future.md) §2.4 の食い違い 1）、テナント設定はハブ | 製品共通は提供元のリリース、テナント設定は管理画面 |
-| **共通トランザクション** | **2 つ以上のアプリが書く**取引・残高 | ハブ（**仮置き。Q-40: MDM にどこまで上げるか**） | 各アプリがハブの API で記録する |
+| **共通トランザクション** | **2 つ以上のアプリが書く**取引・残高 | 在庫・引当・ロットなど「両方」で持つものは、即時はサービス HUB が受け、正本はデータ HUB（D-13: 両方で持つデータはデータ HUB が完全な正本）。伝票の連結（X8）はデータ HUB だけ（サービス HUB で受けるかは N27）。範囲は**仮置き（Q-40: MDM にどこまで上げるか）** | 各アプリが API で記録する（在庫・ロットはサービス HUB の API） |
 | **個別アプリ** | 1 つのアプリの業務処理と一体のもの | そのアプリのスキーマ | そのアプリだけが更新する。**移行後は全社 ID を必ず持つ**（移行期の既存アプリはコード対応表 X7 で結ぶ。§6.2） |
 
 ### 3.2 判定のしかた
@@ -356,13 +356,13 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形だ�
 
 - **ハブは置き場所。** `hub` スキーマと、それを持つハブサービス（MDM）のことで、全アプリが共有する 1 か所（[インフラ構成](03-infrastructure.md) §4.1）
 - **ゴールデンマスタは、ハブに入れるものの 1 種類。** 取引先・品目・従業員のように、アプリごとにコードが違っても「同じもの」と分かる必要があるデータを、名寄せして 1 件にしたもの
-- **ハブにはほかに 2 種類が入る。** 共通コード（テナント設定）と、共通トランザクション（在庫のように 2 つ以上のアプリが書く記録）
+- **ハブにはほかに 2 種類が入る。** 共通コード（テナント設定）と、共通トランザクション（在庫のように 2 つ以上のアプリが書く記録。「両方」で持つ在庫・引当・ロットは、即時はサービス HUB が受け、正本はデータ HUB。D-13: 両方で持つデータはデータ HUB が完全な正本。伝票の連結はデータ HUB だけ）
 
 下の表の列で言うと、**「置き場所」が「どこで」、「区分」が「何として」**だ。
 
 <!-- diagram:a-15 -->
 
-<svg viewBox="0 0 1360 600" role="img" aria-label="どこで何を管理するか。置き場所は 4 つ。製品共通には法令・標準で決まるコード（通貨・国・税率・祝日）と、標準を配って顧客が足すコードの標準部分。ハブ（hub スキーマ・ハブサービス）にはゴールデンマスタ 23 件（自社組織・取引先・品目・コード対応表）、共通コード（テナント設定）、共通トランザクション（在庫の移動と残高・伝票の連結など）が入る。各アプリのスキーマには個別の 21 件（販売・購買・生産・店舗・HCM・会計）。ハブの外は認証基盤の利用者・権限。各アプリはハブの API で書き、ハブの値は読み取り専用で読む。" style="width:100%;height:auto;min-width:min(100%,1115px);max-width:1360px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1360 630" role="img" aria-label="どこで何を管理するか。置き場所は 4 つ。製品共通には法令・標準で決まるコード（通貨・国・税率・祝日）と、標準を配って顧客が足すコードの標準部分。ハブ（hub スキーマ・ハブサービス）にはゴールデンマスタ 23 件（自社組織・取引先・品目・コード対応表）、共通コード（テナント設定）、共通トランザクション（在庫の移動と残高・伝票の連結など）が入る。各アプリのスキーマには個別の 21 件（販売・購買・生産・店舗・HCM・会計）。ハブの外は認証基盤の利用者・権限。各アプリはハブの API で書き、ハブの値は読み取り専用で読む。" style="width:100%;height:auto;min-width:min(100%,1115px);max-width:1360px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arA150" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
   <marker id="arA151" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
@@ -404,6 +404,16 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形だ�
   <text x="726" y="188.9" text-anchor="start" font-size="9.5" fill="var(--warn)">申請 → 承認</text>
   <text x="722" y="43.4" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--muted)">読む: 読み取り専用</text>
   <text x="20" y="578.6" text-anchor="start" font-size="10" fill="var(--muted)">青 = ゴールデンマスタ（アプリごとにコードが違っても同じものと分かる必要がある）　白 = 共通コード（区分の一覧と設定値。名寄せは要らない）　橙 = 共通トランザクション　灰 = 個別（1 つのアプリだけ）</text>
+  <text x="299" y="616.4" text-anchor="middle" font-size="9.5" fill="var(--muted)">システム構成のレイヤー（図 A-19）での位置:</text>
+  <rect x="586" y="604" width="84" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="628" y="616.2" text-anchor="middle" font-size="9" fill="var(--muted)">L1 利用者接点</text>
+  <rect x="674" y="604" width="62" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="705" y="616.2" text-anchor="middle" font-size="9" fill="var(--muted)">入口バー</text>
+  <rect x="740" y="604" width="94" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="787" y="616.2" text-anchor="middle" font-size="9" fill="var(--muted)">L2 拡張・自動化</text>
+  <rect x="838" y="604" width="84" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="880" y="616.2" text-anchor="middle" font-size="9" fill="var(--muted)">L3 業務アプリ</text>
+  <rect x="926" y="604" width="96" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="974" y="616.2" text-anchor="middle" font-size="9" fill="var(--muted)">L4 サービス HUB</text>
+  <rect x="1026" y="604" width="84" height="18" rx="9" fill="var(--info)" stroke="var(--info)" stroke-width="1.3"/><text x="1068" y="616.2" text-anchor="middle" font-size="9" font-weight="700" fill="#fefefe">L5 データ基盤</text>
+  <rect x="1114" y="604" width="82" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="1155" y="616.2" text-anchor="middle" font-size="9" fill="var(--muted)">L6 分析・活用</text>
+  <rect x="1200" y="604" width="74" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="1237" y="616.2" text-anchor="middle" font-size="9" fill="var(--muted)">L7 実行基盤</text>
+  <rect x="1278" y="604" width="62" height="18" rx="9" fill="var(--info)" stroke="var(--info)" stroke-width="1.3"/><text x="1309" y="616.2" text-anchor="middle" font-size="9" font-weight="700" fill="#fefefe">横断 3 帯</text>
   <path d="M852,140 L780,140 L780,97 L694,97" fill="none" stroke="var(--warn)" stroke-width="2" marker-end="url(#arA151)"/>
   <path d="M682,51 L852,51" fill="none" stroke="var(--muted)" stroke-width="2" marker-end="url(#arA150)"/>
   <path d="M218,376 L240,376 L240,412 L262,412" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arA150)"/>
@@ -415,9 +425,9 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形だ�
 |---|---|---|---|---|
 | 製品共通 | 共通コード（法令・標準で決まる） | 3 件（X1・X2・X4）と X5 の祝日 | 当社がリリースで配る | 全アプリ |
 | 製品共通 + ハブ | 共通コード（標準を配り、顧客が足す） | 6 件（O2・P1・P2・I1・X3・X6） | 標準は当社。足した分は顧客が管理画面で | 全アプリ |
-| **ハブ** | **ゴールデンマスタ** | **23 件** | マスタ管理・人事・経理などが**ハブの API で**。取引先・品目は申請 → 承認 | 全アプリ（読み取り専用） |
+| **ハブ** | **ゴールデンマスタ** | **23 件** | マスタ管理・人事・経理などが**ハブの API で**（現行の案。登録の場所は N26: マスタを登録・変更する場所 で未決）。取引先・品目は申請 → 承認 | 全アプリ（読み取り専用） |
 | **ハブ** | 共通コード（テナント設定） | 4 件（O1・I2・X9・X10）と X5 の稼働日 | 顧客が管理画面で | 全アプリ |
-| **ハブ** | 共通トランザクション | 3 件（I13・X8・I4 は仮）。I14 は置き場所が未定 | 各アプリがハブの API で記録する | 販売・生産・店舗 |
+| **データ HUB**（在庫・ロットは即時はサービス HUB が受ける。D-13） | 共通トランザクション | 3 件（I13・X8・I4 は仮）。I14 は置き場所が未定 | 各アプリが API で記録する（在庫・ロットはサービス HUB） | 販売・生産・店舗 |
 | 各アプリ | 個別 | 21 件 | そのアプリだけ | そのアプリ。他のアプリは API・イベントで受け取る |
 | ハブの外 | MDM の外 | 1 件（X13） | 管理者が認証基盤で | 全アプリ |
 
@@ -477,7 +487,7 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形だ�
 |  I1 | 品目区分（製品・部品・原材料・商品・サービス） | 製品共通 + ハブ | 共通コード | リファレンス | マスタ管理 | 全アプリ | — | 製品標準 + テナント  |
 |  I2 | 品目分類（カテゴリの階層） | ハブ | 共通コード | リファレンス | マスタ管理 | 販売・店舗・生産 | 有効期間 | テナント  |
 |  I3 | 品目（全社品目 ID・名称・基準単位・税区分・JAN） | ハブ | ゴールデン | リソース | マスタ管理が採番 | 全アプリ | 有効期間 | テナント  |
-|  I4 | ロット・シリアル | ハブ（**仮**） | 共通トランザクション（受入・製造のたびに増え、在庫の移動と同じ記録に付くため） | リソース | 受入・製造 | 販売・生産・店舗 | — | テナント  |
+|  I4 | ロット・シリアル | データ HUB（即時はサービス HUB。D-13。**仮**） | 共通トランザクション（受入・製造のたびに増え、在庫の移動と同じ記録に付くため） | リソース | 受入・製造 | 販売・生産・店舗 | — | テナント  |
 |  I5 | 品目 × 拠点（扱うか・在庫を管理するか） | ハブ | ゴールデン（**仮**） | 関係 | 各拠点 | 販売・生産・店舗 | 有効期間 | テナント  |
 |  I6 | 代替品・後継品 | ハブ | ゴールデン | 関係 | 営業・生産 | 販売・生産 | 有効期間 | テナント  |
 |  I7 | 取引先の品番（得意先品番・仕入先品番） | 販売・購買 | 個別 | 関係 | 営業・購買 | 販売・購買 | 有効期間 | テナント  |
@@ -486,7 +496,7 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形だ�
 |  I10 | 販売価格・価格表 | 販売（店舗の売価は店舗管理） | 個別 | ルール | 営業 | 販売・店舗 | 有効期間 | テナント  |
 |  I11 | 部品表・工順 | 生産 | 個別 | ルール | 設計・生産技術 | 生産 | 版 + 有効期間 | テナント  |
 |  I12 | 生産・補充の条件（リードタイム・ロット・安全在庫・内外製） | 生産・店舗 | 個別 | ルール | 生産管理・店舗 | 生産・店舗 | 有効期間 | テナント  |
-|  I13 | 在庫の移動と残高 | ハブ | 共通トランザクション（**仮。Q-40: MDM にどこまで上げるか**） | トランザクション | — | 販売・生産・店舗 | 追記のみ | テナント  |
+|  I13 | 在庫の移動と残高 | データ HUB（即時はサービス HUB。D-13） | 共通トランザクション（**仮。Q-40: MDM にどこまで上げるか**） | トランザクション | — | 販売・生産・店舗 | 追記のみ | テナント  |
 |  I14 | 引当 | 未定 | 共通トランザクション（**要判断**） | トランザクション | — | 販売・生産・店舗 | — | テナント  |
 |  I15 | 製造指図・実績 | 生産 | 個別 | トランザクション | — | 生産（原価は会計へ） | — | テナント  |
 |  I16 | POS の売上 | 店舗 | 個別 | トランザクション | — | 店舗 | — | テナント  |
@@ -502,7 +512,7 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形だ�
 |  X5 | カレンダー（祝日・稼働日） | 祝日は製品共通、稼働日はハブ | 共通コード | リファレンス | 祝日は製品、稼働日は各拠点 | 全アプリ | 年ごと | 製品 + テナント  |
 |  X6 | 勘定科目 | 製品共通 + ハブ | 共通コード | リファレンス | 経理 | 会計・仕訳ゲートウェイ・経費 | 有効期間 | 製品標準 + テナント  |
 |  X7 | コード対応表（各アプリのコード ↔ 全社 ID） | ハブ | ゴールデン | 関係 | マスタ管理 | 全アプリ（**移行期は必須**） | 有効期間 | テナント  |
-|  X8 | 伝票の連結（元の伝票 ↔ 先の伝票） | ハブ | 共通トランザクション | トランザクション | — | 全アプリ | 追記のみ | テナント  |
+|  X8 | 伝票の連結（元の伝票 ↔ 先の伝票） | データ HUB | 共通トランザクション | トランザクション | — | 全アプリ | 追記のみ | テナント  |
 |  X9 | 採番の規則 | ハブ | 共通コード（テナント設定） | ルール | マスタ管理 | 全アプリ | — | テナント  |
 |  X10 | 税の端数処理 | ハブ | 共通コード | ルール | 経理 | 販売・購買・店舗・会計 | 有効期間 | テナント  |
 |  X11 | 仕訳の決め方（どの取引をどの科目へ） | 会計・仕訳ゲートウェイ | 個別 | ルール | 経理 | 会計 | 有効期間 | テナント  |
@@ -606,7 +616,7 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形だ�
 
 <!-- diagram:a-18 -->
 
-<svg viewBox="0 0 1320 574" role="img" aria-label="取引を許容する遅れで 4 段に並べた図。即時（操作の応答の中、目安 1 秒）は在庫の照会・引当・移動・ロット、与信（候補）、採番、承認の受付（候補）で、同期 API。分は受注の確定・出荷の確定・伝票の連結・操作の記録（候補）でイベント。時間は請求・発注・受入・POS の売上・仕訳・入金・経費でイベント（会計へは仕訳ゲートウェイの 1 経路）。日次以降は製造原価・所要量計算・勤怠の締め・給与で、定時の処理・ファイルまたは締めのイベント。与信と承認は §3.3 では個別（P12）・要判断（N3）、操作の記録は §3.3 の 63 件に無い候補。線 1〜3 の位置は案。" style="width:100%;height:auto;min-width:min(100%,1082px);max-width:1320px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1320 604" role="img" aria-label="取引を許容する遅れで 4 段に並べた図。即時（操作の応答の中、目安 1 秒）は在庫の照会・引当・移動・ロット、与信（候補）、採番、承認の受付（候補）で、同期 API。分は受注の確定・出荷の確定・伝票の連結・操作の記録（候補）でイベント。時間は請求・発注・受入・POS の売上・仕訳・入金・経費でイベント（会計へは仕訳ゲートウェイの 1 経路）。日次以降は製造原価・所要量計算・勤怠の締め・給与で、定時の処理・ファイルまたは締めのイベント。与信と承認は §3.3 では個別（P12）・要判断（N3）、操作の記録は §3.3 の 63 件に無い候補。線 1〜3 の位置は案。" style="width:100%;height:auto;min-width:min(100%,1082px);max-width:1320px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arA180" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--info)"/></marker>
   <marker id="arA181" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
@@ -647,10 +657,20 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形だ�
   <rect x="670" y="472" width="300" height="52" rx="5.2" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.4"/><text x="820" y="494.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">イベント</text><text x="820" y="508.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">会計へは仕訳ゲートウェイの 1 経路（システム構成の規則 1）</text>
   <rect x="980" y="472" width="320" height="52" rx="5.2" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.4"/><text x="1140" y="494.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">定時の処理・ファイル／締めのイベント</text><text x="1140" y="508.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">件数と合計を照合する</text>
   <text x="20" y="461.8" text-anchor="start" font-size="10.5" font-weight="700" fill="var(--text)">方式</text>
-  <rect x="20" y="538" width="274" height="24" rx="2.4" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3"/><text x="157" y="553.6" text-anchor="middle" font-size="10" fill="var(--text)">共通（ハブ／サービス HUB が正本）</text>
+  <rect x="20" y="538" width="274" height="24" rx="2.4" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3"/><text x="157" y="553.6" text-anchor="middle" font-size="10" fill="var(--text)">共通（正本はデータ HUB。D-13）</text>
   <rect x="310" y="538" width="274" height="24" rx="2.4" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" stroke-dasharray="5 4"/><text x="447" y="553.6" text-anchor="middle" font-size="10" fill="var(--text)">共通の候補（§3.3 では個別・要判断、または無い）</text>
   <rect x="600" y="538" width="274" height="24" rx="2.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><text x="737" y="553.6" text-anchor="middle" font-size="10" fill="var(--text)">個別（正本は発生元のアプリ）</text>
   <text x="900" y="553.4" text-anchor="start" font-size="9.5" fill="var(--muted)">個別のみ（他アプリに出ない）: TR-52 評価。線の位置と各取引の置き場所は案（N20）</text>
+  <text x="279" y="590.4" text-anchor="middle" font-size="9.5" fill="var(--muted)">システム構成のレイヤー（図 A-19）での位置:</text>
+  <rect x="546" y="578" width="84" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="588" y="590.2" text-anchor="middle" font-size="9" fill="var(--muted)">L1 利用者接点</text>
+  <rect x="634" y="578" width="62" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="665" y="590.2" text-anchor="middle" font-size="9" fill="var(--muted)">入口バー</text>
+  <rect x="700" y="578" width="94" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="747" y="590.2" text-anchor="middle" font-size="9" fill="var(--muted)">L2 拡張・自動化</text>
+  <rect x="798" y="578" width="84" height="18" rx="9" fill="var(--info)" stroke="var(--info)" stroke-width="1.3"/><text x="840" y="590.2" text-anchor="middle" font-size="9" font-weight="700" fill="#fefefe">L3 業務アプリ</text>
+  <rect x="886" y="578" width="96" height="18" rx="9" fill="var(--info)" stroke="var(--info)" stroke-width="1.3"/><text x="934" y="590.2" text-anchor="middle" font-size="9" font-weight="700" fill="#fefefe">L4 サービス HUB</text>
+  <rect x="986" y="578" width="84" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="1028" y="590.2" text-anchor="middle" font-size="9" fill="var(--muted)">L5 データ基盤</text>
+  <rect x="1074" y="578" width="82" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="1115" y="590.2" text-anchor="middle" font-size="9" fill="var(--muted)">L6 分析・活用</text>
+  <rect x="1160" y="578" width="74" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="1197" y="590.2" text-anchor="middle" font-size="9" fill="var(--muted)">L7 実行基盤</text>
+  <rect x="1238" y="578" width="62" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="1269" y="590.2" text-anchor="middle" font-size="9" fill="var(--muted)">横断 3 帯</text>
   <path d="M185,426 L185,472" fill="none" stroke="var(--info)" stroke-width="2.2" marker-end="url(#arA180)"/>
   <path d="M510,288 L510,472" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arA181)"/>
   <path d="M820,426 L820,472" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arA181)"/>
@@ -767,7 +787,7 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形だ�
 
 <!-- diagram:a-22 -->
 
-<svg viewBox="0 0 1486 804" role="img" aria-label="取引テーブルの汎化の素案。上の段は汎化した取引で、取引ヘッダ（取引 ID・テナント・種類・Who・When・Where・Why・状態、追記のみ）と取引明細（What・FromWhere・ToWhere・How は数量などお金以外・How much はお金）。残高は明細の集計、伝票の連結は元と先の取引を結ぶ。中の段は 4 つの種類で、約定・移動・金銭・記録がそれぞれ上の列を引き継ぎ固有の列を足す。下の段は各アプリの個別テーブルで、約定は受注・発注・引当・与信の消費、移動は在庫の移動・出荷・受入・製造の実績、金銭は請求・入金と消込・経費精算・給与・仕訳・POS の売上、記録は勤怠・承認・操作の記録・評価。右に受注のテーブルへ 7W2H を当てた例。汎化は列の名前と意味を揃える論理の汎化で、物理の表は各アプリに置く。" style="width:100%;height:auto;min-width:min(100%,1218px);max-width:1486px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1486 834" role="img" aria-label="取引テーブルの汎化の素案。上の段は汎化した取引で、取引ヘッダ（取引 ID・テナント・種類・Who・When・Where・Why・状態、追記のみ）と取引明細（What・FromWhere・ToWhere・How は数量などお金以外・How much はお金）。残高は明細の集計、伝票の連結は元と先の取引を結ぶ。中の段は 4 つの種類で、約定・移動・金銭・記録がそれぞれ上の列を引き継ぎ固有の列を足す。下の段は各アプリの個別テーブルで、約定は受注・発注・引当・与信の消費、移動は在庫の移動・出荷・受入・製造の実績、金銭は請求・入金と消込・経費精算・給与・仕訳・POS の売上、記録は勤怠・承認・操作の記録・評価。右に受注のテーブルへ 7W2H を当てた例。汎化は列の名前と意味を揃える論理の汎化で、物理の表は各アプリに置く。" style="width:100%;height:auto;min-width:min(100%,1218px);max-width:1486px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arA220" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
   <marker id="arA221" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--info)"/></marker>
@@ -830,6 +850,16 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う形だ�
   <rect x="1176" y="632" width="280" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><text x="1186" y="646.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">固有の列</text><text x="1186" y="658.9" text-anchor="start" font-size="8.7" fill="var(--muted)">納期・与信の確認結果</text>
   <text x="20" y="770.6" text-anchor="start" font-size="10" fill="var(--muted)">上向きの矢印 = 汎化（下の段は上の段の列をすべて持つ）　円柱 = 物理のテーブル（青い円柱はハブ）　点線 = スキーマ未割当・候補　｜　スキーマ名はインフラ構成 §4.1（hub は今のマスタ管理ハブ。サービス HUB・データ HUB への分け方は N27）。番号はデータモデル §3.3・§5.4</text>
   <text x="20" y="790.6" text-anchor="start" font-size="10" fill="var(--muted)">汎化は「列の名前と意味を揃える」論理の汎化で、物理の表は各アプリに置く（§5.6.3 の案 2）。1 つの汎用の表にまとめる案は採らない</text>
+  <text x="404" y="820.4" text-anchor="middle" font-size="9.5" fill="var(--muted)">システム構成のレイヤー（図 A-19）での位置:</text>
+  <rect x="712" y="808" width="84" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="754" y="820.2" text-anchor="middle" font-size="9" fill="var(--muted)">L1 利用者接点</text>
+  <rect x="800" y="808" width="62" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="831" y="820.2" text-anchor="middle" font-size="9" fill="var(--muted)">入口バー</text>
+  <rect x="866" y="808" width="94" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="913" y="820.2" text-anchor="middle" font-size="9" fill="var(--muted)">L2 拡張・自動化</text>
+  <rect x="964" y="808" width="84" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="1006" y="820.2" text-anchor="middle" font-size="9" fill="var(--muted)">L3 業務アプリ</text>
+  <rect x="1052" y="808" width="96" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="1100" y="820.2" text-anchor="middle" font-size="9" fill="var(--muted)">L4 サービス HUB</text>
+  <rect x="1152" y="808" width="84" height="18" rx="9" fill="var(--info)" stroke="var(--info)" stroke-width="1.3"/><text x="1194" y="820.2" text-anchor="middle" font-size="9" font-weight="700" fill="#fefefe">L5 データ基盤</text>
+  <rect x="1240" y="808" width="82" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="1281" y="820.2" text-anchor="middle" font-size="9" fill="var(--muted)">L6 分析・活用</text>
+  <rect x="1326" y="808" width="74" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="1363" y="820.2" text-anchor="middle" font-size="9" fill="var(--muted)">L7 実行基盤</text>
+  <rect x="1404" y="808" width="62" height="18" rx="9" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.3"/><text x="1435" y="820.2" text-anchor="middle" font-size="9" fill="var(--muted)">横断 3 帯</text>
   <path d="M650,135 L666,135" fill="none" stroke="var(--accent2)" stroke-width="1.6" marker-end="url(#arA220)"/>
   <path d="M1136,99 L1166,99" fill="none" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arA223)"/>
   <path d="M286.5,282 L286.5,234" fill="none" stroke="var(--info)" stroke-width="2" marker-end="url(#arA221)"/>
