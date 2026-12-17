@@ -261,7 +261,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">インプリメント設計（サブ）</a></div>
   <h1>インプリメント設計 03 GitHub</h1>
   <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: 方式設計（サブ設計・v0.1 素案）</span><span class="tag">文書 ID: AI-03</span><span class="tag">領域: AI 駆動開発</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: E-6</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. 扱う仕組み</a></li><li><a href="#h1">2. 運用の標準</a></li><li><a href="#h2">3. 知識と生成物を守る設定（02 の仕組みで使う）</a></li><li><a href="#h3">関連</a></li></ol></nav>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. 扱う仕組み</a></li><li><a href="#h1">2. 運用の標準</a></li><li><a href="#h2">3. 知識と生成物を守る設定（インプリメント設計「知識からデータモデル・アプリ構成を作る」の仕組みで使う）</a></li><li><a href="#h3">関連</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-15</td></tr>
@@ -273,10 +273,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>対象</td><td>作業とソース管理の置き場所としての GitHub（Issue・Projects・ブランチ・PR・Actions・CODEOWNERS・ルールセット・Pages）</td></tr>
 <tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="02-knowledge-generation.html">02 知識からの生成</a> / <a href="04-cloud.html">04 クラウド</a></td></tr>
+<tr><td>関連</td><td><a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a></td></tr>
 </tbody></table></div>
 <hr>
-<p><strong>GitHub は、AI と人が同じ経路で触る場所です。</strong> 画面操作に頼らず <code>gh</code> コマンドで扱えるため、Claude Code も人も同じ Issue・PR・Actions を使います。06 のブループリント（A-10）では「ソリューション」の上段に当たります。</p>
+<p><strong>GitHub は、AI と人が同じ経路で触る場所である。</strong> 画面操作に頼らず <code>gh</code> コマンドで扱えるため、Claude Code も人も同じ Issue・PR・Actions を使う。<a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> の AI 駆動開発のブループリント（直近）（図 A-10）では「ソリューション」の上段に当たる。</p>
 <hr>
 <h2 id="h0">1. 扱う仕組み</h2>
 <div class="table-wrap"><table>
@@ -295,10 +295,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>自動化</td><td>Actions。<strong>失敗を握り潰さない</strong>（<code>set -euo pipefail</code> を入れる）</td></tr>
 <tr><td>権限</td><td>使う権限だけを明示列挙する</td></tr>
 </tbody></table></div>
-<blockquote><strong>CI で失敗が成功に偽装された実例があります。</strong> パイプで繋ぐと直前のコマンドの失敗が消えるためで、ログ上は緑でした。</blockquote>
+<blockquote><strong>CI で失敗が成功に偽装された実例がある。</strong> パイプで繋ぐと直前のコマンドの失敗が消えるためで、ログ上は緑だった。</blockquote>
 <hr>
-<h2 id="h2">3. 知識と生成物を守る設定（02 の仕組みで使う）</h2>
-<p>06 の手順 1〜9 のうち、GitHub が受け持つところの設定です。</p>
+<h2 id="h2">3. 知識と生成物を守る設定（インプリメント設計「知識からデータモデル・アプリ構成を作る」の仕組みで使う）</h2>
+<p><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> の手順 1〜9 のうち、GitHub が受け持つところの設定である。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>設定</th><th>中身</th><th>本リポジトリでの実績</th></tr></thead><tbody>
 <tr><td>Issue テンプレート</td><td><code>case-intake</code>: 対象業務・規模・既存システム・期限・依存する未決</td><td>無し（テンプレートは未使用）</td></tr>
@@ -312,15 +312,15 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>Actions <code>sync</code>（G3）</td><td>Glue Data Catalog へ同期</td><td>無し</td></tr>
 <tr><td>タグ（知識の版）</td><td>生成時にどの版の知識を読んだかを PR に記録し、再現できるようにする</td><td>無し</td></tr>
 </tbody></table></div>
-<p><strong>CODEOWNERS とルールセットは本リポジトリで使っていません</strong>（オーナー 1 人の運用で、承認者を分ける必要がない）。人が承認する仕組みの中心なので、G1 で最初に試します。</p>
+<p><strong>CODEOWNERS とルールセットは本リポジトリで使っていない</strong>（オーナー 1 人の運用で、承認者を分ける必要がない）。人が承認する仕組みの中心なので、G1 で最初に試す。</p>
 <hr>
 <h2 id="h3">関連</h2>
 <ul>
 <li><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></li>
-<li><a href="02-knowledge-generation.html">02 知識からデータモデル・アプリ構成を作る</a></li>
-<li><a href="../architecture/06-ai-driven-future.html">06 AI 駆動開発の将来像</a> — A-10 / A-12</li>
+<li><a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a></li>
+<li><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — AI 駆動開発のブループリント（直近）（図 A-10）/ 生成の流れ（図 A-12）</li>
 </ul>
-  <p class="updated">生成: 2026-12-17 15:18</p>
+  <p class="updated">生成: 2026-12-17 16:17</p>
 </div>
 
 <div id="figBar">

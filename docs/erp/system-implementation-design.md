@@ -18,9 +18,9 @@
 
 ## 0. このドキュメントの方針
 
-**既存の仕組みを正解と置かずに書きます。** 手元の Skill 群は組織運営（日次配信・ダッシュボード・レポート）に寄っており、**案件を実装する工程はほとんど埋まっていません**。そこで、**目指す姿**（§2）→ **必要な仕組み**（§3）→ **実測での突き合わせ**（§4）→ **作る順**（§7）の順に書きます。
+**既存の仕組みを正解と置かずに書く。** 手元の Skill 群は組織運営（日次配信・ダッシュボード・レポート）に寄っており、**案件を実装する工程はほとんど埋まっていない**。そこで、**目指す姿**（§2）→ **必要な仕組み**（§3）→ **実測での突き合わせ**（§4）→ **作る順**（§7）の順に書く。
 
-**本書は親です。** 目指す姿・必要な仕組み・現状・作る順・完了判定だけを持ち、ツール（Claude Code・GitHub・AWS）や内容（製品の標準・文書の書き出し・改修受付）ごとの設計は [サブ設計](implementation/index.html)（§5）に置きます。
+**本書は親だ。** 目指す姿・必要な仕組み・現状・作る順・完了判定だけを持ち、ツール（Claude Code・GitHub・AWS）や内容（製品の標準・文書の書き出し・改修受付）ごとの設計は [サブ設計](implementation/index.html)（§5）に置く。
 
 ---
 
@@ -72,12 +72,12 @@
   <text x="236.0" y="345" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">体制・ゲート・完了判定</text>
   <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,304 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
-  <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AR アーキテクチャ</text>
-  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜06 製品の構造</text>
+  <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">アーキテクチャシリーズ</text>
+  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">全体像ほか 7 本。製品の構造</text>
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="color-mix(in srgb,var(--accent) 12%,var(--bg2))" stroke="var(--accent)" stroke-width="3" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--accent)" stroke-width="2" opacity="1"/>
-  <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AI インプリメント設計</text>
-  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AI-00 親 + AI-01〜07 開発の仕組み</text>
+  <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">システムインプリメント設計</text>
+  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 7 本。開発の仕組み</text>
   <rect x="572" y="327" width="60" height="21" rx="10.5" fill="var(--accent)"/>
   <text x="602" y="342" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">現在地</text>
   <path d="M682,278 H902 A8,8 0 0 1 910,286 V324 C843.9,333 740.1,315 674,324 V286 A8,8 0 0 1 682,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
@@ -87,7 +87,7 @@
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 73 件 / 実装済み 53</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 74 件 / 実装済み 54</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -128,8 +128,8 @@
 <!-- /diagram:o-01 -->
 
 
-**基準文書は「どう進めるか / どう作るか / 何を出すか」の 3 つの問いで割れています。**
-本書は中央の「どう作るか」にあたります。必要な図の一覧は[図の棚卸し](diagram-inventory.md)を参照してください。
+**基準文書は「どう進めるか / どう作るか / 何を出すか」の 3 つの問いで割れている。**
+本書は中央の「どう作るか」にあたる。必要な図の一覧は[図の棚卸し](diagram-inventory.md)を参照すること。
 
 ---
 
@@ -214,25 +214,25 @@
 
 ## 2. 目指す姿 — 業務とデータの知識から、データモデルとアプリ構成を作る
 
-**何を作りたいかは [AI 駆動開発の将来像（AR-06）](architecture/06-ai-driven-future.md) にあります。** 本節はその要約と、AR-06 の部品を本書の仕組み（§3 の L-NN / X-NN）とサブ設計に割り当てた表です。**過去の受託開発・SES の業務知識**も Claude Code で使います（§2.3 の K9）。
+**何を作りたいかは [AI 駆動開発の将来像](architecture/06-ai-driven-future.md) にある。** 本節はその要約と、同書の部品を本書の仕組み（§3 の L-NN / X-NN）とサブ設計に割り当てた表だ。**過去の受託開発・SES の業務知識**も Claude Code で使う（§2.3 の K9）。
 
-近い将来の姿は、**AI の自動ループで回すソフトウェアファクトリー**です（AR-06 §2.2、図 A-24）。工程ごとのレビュー・差し戻し・承認も基本は AI が行い、AI が設計 → 開発 → テスト → リリース → 打鍵 → 運用を回します。人は知識ベースの整理（過去案件・AI の改善案のチェック）・次のアプリの仕様と事業・打鍵の結果の確認・例外の判断を受け持ちます。開発の仕方の知識は K10（案）とし、X-09（記録と学習）を、AI が PR・Issue・Actions の結果を定期に集計して改善案を出す仕組みの入力に使う案です。**人へ回す例外の範囲（N33）など、どれも未決です。**
+近い将来の姿は、**AI の自動ループで回すソフトウェアファクトリー**だ（AI 駆動開発の将来像 §2.2、GrowthNow のソフトウェアファクトリー（図 A-24））。工程ごとのレビュー・差し戻し・承認も基本は AI が行い、AI が設計 → 開発 → テスト → リリース → 打鍵 → 運用を回す。人は知識ベースの整理（過去案件・AI の改善案のチェック）・次のアプリの仕様と事業・打鍵の結果の確認・例外の判断を受け持つ。開発の仕方の知識は K10（案）とし、X-09（記録と学習）を、AI が PR・Issue・Actions の結果を定期に集計して改善案を出す仕組みの入力に使う案だ。**人へ回す例外の範囲（N33）など、どれも未決だ。**
 
 ### 2.1 いまと目指す形
 
 | | いま（2026-12-16） | 目指す形 |
 |---|---|---|
-| 入力 | 人の頭の中と、既存の文書（アーキ 00〜06） | `knowledge/` の**項目に分かれた知識**（K1〜K9）+ 案件の入力（Issue） |
-| データモデル | 人と Claude Code が対話で書く（アーキ 04 の 63 行） | Claude Code が台帳の差分として**提案**し、人が決める |
+| 入力 | 人の頭の中と、既存のアーキテクチャ文書（アーキテクチャ全体像〜AI 駆動開発の将来像） | `knowledge/` の**項目に分かれた知識**（K1〜K9）+ 案件の入力（Issue） |
+| データモデル | 人と Claude Code が対話で書く（[データモデル](architecture/04-data.md)の 63 行） | Claude Code が台帳の差分として**提案**し、人が決める |
 | 確かめ方 | L2 の独立レビュー | 機械検査 V1〜V8 + L2 + 人の承認（CODEOWNERS） |
 | 次の案件 | 文書を読み直す | **承認済みの知識をそのまま読む**（還流） |
 | 過去の案件 | 人の記憶に残るだけ | 顧客を特定できない形にして K9 として読ませる（**使ってよい範囲は未決。N31**） |
 
-**AI に任せるのは提案まで**です。区分の確定、未決の決定、main へのマージ、知識の削除は人が持ちます（AR-06 §1.2）。
+**AI に任せるのは提案まで**だ。区分の確定、未決の決定、main へのマージ、知識の削除は人が持つ（AI 駆動開発の将来像 §1.2）。
 
 ### 2.2 ブループリント — 6 段階と、本書の仕組み
 
-**図 A-10** AI 駆動開発のブループリント（AR-06 §2 と同じ図）
+**図 A-10** AI 駆動開発のブループリント（AI 駆動開発の将来像 §2 と同じ図）
 
 <!-- diagram:a-10 -->
 
@@ -313,8 +313,8 @@
   <rect x="904" y="710" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(911,719) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--warn)"><path d="M5 2h9l5 5v15H5z"/></g><text x="930" y="724.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">CODEOWNERS</text><text x="930" y="736.9" text-anchor="start" font-size="8.7" fill="var(--muted)">承認する人の割り当て</text>
   <rect x="904" y="750" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(911,759) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--muted)"><path d="M9 16.2l-4.2-4.2-1.4 1.4L9 19 21 7l-1.4-1.4z"/></g><text x="930" y="764.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">承認の記録</text><text x="930" y="776.9" text-anchor="start" font-size="8.7" fill="var(--muted)">PR のレビュー</text>
   <rect x="1090" y="710" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,719) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--ok)"><path d="M5 2h9l5 5v15H5z"/><path d="M8 11h8v1.6H8z"/><path d="M8 14.5h8v1.6H8z"/><path d="M8 18h5v1.6H8z"/></g><text x="1116" y="724.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">knowledge/ + タグ</text><text x="1116" y="736.9" text-anchor="start" font-size="8.7" fill="var(--muted)">承認された知識の版</text>
-  <rect x="1090" y="750" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,759) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--info)"><path d="M12 2c-4.4 0-8 1.3-8 3v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5c0-1.7-3.6-3-8-3z"/></g><text x="1116" y="764.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">db/migrations/</text><text x="1116" y="776.9" text-anchor="start" font-size="8.7" fill="var(--muted)">版番号つき SQL（03 §8）</text>
-  <rect x="1090" y="790" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,799) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--ok)"><path d="M5 2h9l5 5v15H5z"/><path d="M8 11h8v1.6H8z"/><path d="M8 14.5h8v1.6H8z"/><path d="M8 18h5v1.6H8z"/></g><text x="1116" y="804.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">db/reference/</text><text x="1116" y="816.9" text-anchor="start" font-size="8.7" fill="var(--muted)">リファレンス値（03 §8）</text>
+  <rect x="1090" y="750" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,759) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--info)"><path d="M12 2c-4.4 0-8 1.3-8 3v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5c0-1.7-3.6-3-8-3z"/></g><text x="1116" y="764.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">db/migrations/</text><text x="1116" y="776.9" text-anchor="start" font-size="8.7" fill="var(--muted)">版番号つき SQL（インフラ構成 §8）</text>
+  <rect x="1090" y="790" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,799) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--ok)"><path d="M5 2h9l5 5v15H5z"/><path d="M8 11h8v1.6H8z"/><path d="M8 14.5h8v1.6H8z"/><path d="M8 18h5v1.6H8z"/></g><text x="1116" y="804.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">db/reference/</text><text x="1116" y="816.9" text-anchor="start" font-size="8.7" fill="var(--muted)">リファレンス値（インフラ構成 §8）</text>
   <rect x="1090" y="830" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,839) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--info)"><path d="M2 3h8v6H2z"/><path d="M14 3h8v6h-8z"/><path d="M14 15h8v6h-8z"/><path d="M5.2 9h1.6v6.2H14v1.6H5.2z"/><path d="M10 5.2h4v1.6h-4z"/></g><text x="1116" y="844.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">台帳・ER の HTML</text><text x="1116" y="856.9" text-anchor="start" font-size="8.7" fill="var(--muted)">Pages で公開</text>
   <rect x="1090" y="870" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,879) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--muted)"><path d="M9 16.2l-4.2-4.2-1.4 1.4L9 19 21 7l-1.4-1.4z"/></g><text x="1116" y="884.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">task-log・Memory</text><text x="1116" y="896.9" text-anchor="start" font-size="8.7" fill="var(--muted)">読んだ版・未検証事項</text>
   <rect x="20" y="928" width="124" height="24" rx="2.4" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3"/><g transform="translate(27,932) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--warn)"><path d="M12 2.2a4.6 4.6 0 1 1 0 9.2a4.6 4.6 0 1 1 0-9.2z"/><path d="M2.8 22.4c0-5.3 4.1-8.9 9.2-8.9s9.2 3.6 9.2 8.9z"/></g><text x="50" y="943.6" text-anchor="start" font-size="10" fill="var(--text)">人</text>
@@ -329,7 +329,7 @@
   <rect x="620" y="960" width="140" height="22" rx="2.2" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(627,964) scale(0.583333,0.583333) translate(-0,-0)" fill="var(--warn)"><path d="M5 2h9l5 5v15H5z"/></g><text x="644" y="974.4" text-anchor="start" font-size="9.5" fill="var(--text)">文書・設定</text>
   <rect x="770" y="960" width="140" height="22" rx="2.2" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(777,964) scale(0.583333,0.583333) translate(-0,-0)" fill="var(--muted)"><path d="M9 16.2l-4.2-4.2-1.4 1.4L9 19 21 7l-1.4-1.4z"/></g><text x="794" y="974.4" text-anchor="start" font-size="9.5" fill="var(--text)">記録・結果</text>
   <rect x="920" y="960" width="140" height="22" rx="2.2" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(927,964) scale(0.583333,0.583333) translate(-0,-0)" fill="var(--ok)"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z M12 4a8 8 0 1 1 0 16a8 8 0 1 1 0-16z"/><path d="M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z"/></g><text x="944" y="974.4" text-anchor="start" font-size="9.5" fill="var(--text)">Issue</text>
-  <text x="1074" y="974.6" text-anchor="start" font-size="10" fill="var(--muted)">点線の札 = 06 の流れでは未設計</text>
+  <text x="1074" y="974.6" text-anchor="start" font-size="10" fill="var(--muted)">点線の札 = AI 駆動開発の将来像の流れでは未設計</text>
   <path d="M178,192 L178,412" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arA101)"/>
   <path d="M253,412 L253,362" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arA101)"/>
   <path d="M310,302 L346,302" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arA101)"/>
@@ -355,13 +355,13 @@
 | 段階 | 誰が | 本書の仕組み | サブ設計 | いま |
 |---|---|---|---|---|
 | ① 依頼する | PM | L-02 要求ヒアリング | （無し。§5.2） | 🔶 |
-| ② 知識を読む | Claude Code（Skill） | **X-13 知識の正本** / **X-14 過去の知識の取り込み** / X-02 Skill | [02](implementation/02-knowledge-generation.md) §2〜§4 | ❌ |
-| ③ 作る | Claude Code（data-architect・system-architect） | L-05 基本設計 / X-01 Subagent / X-11 共通データ構造 | [02](implementation/02-knowledge-generation.md) §4、[05](implementation/05-product-standards.md) | ❌ |
-| ④ 確かめる | GitHub Actions | L-07 設計レビュー / L-11 コードレビュー（検査 V1〜V8） | [02](implementation/02-knowledge-generation.md) §5、[03](implementation/03-github.md) | ❌ |
-| ⑤ 決める | 人 | X-07 権限設計 / X-08 完了判定 | [03](implementation/03-github.md) §3、§6 | ❌ |
-| ⑥ 反映・還流 | GitHub・Actions | X-13 / L-13 IaC（DDL の適用は G3） / X-09 記録と学習 | [02](implementation/02-knowledge-generation.md)、[04](implementation/04-cloud.md) §3 | ❌ |
+| ② 知識を読む | Claude Code（Skill） | **X-13 知識の正本** / **X-14 過去の知識の取り込み** / X-02 Skill | [「知識からデータモデル・アプリ構成を作る」](implementation/02-knowledge-generation.md) §2〜§4 | ❌ |
+| ③ 作る | Claude Code（data-architect・system-architect） | L-05 基本設計 / X-01 Subagent / X-11 共通データ構造 | 「知識からデータモデル・アプリ構成を作る」 §4、[「プロダクトの標準」](implementation/05-product-standards.md) | ❌ |
+| ④ 確かめる | GitHub Actions | L-07 設計レビュー / L-11 コードレビュー（検査 V1〜V8） | 「知識からデータモデル・アプリ構成を作る」 §5、[「GitHub」](implementation/03-github.md) | ❌ |
+| ⑤ 決める | 人 | X-07 権限設計 / X-08 完了判定 | 「GitHub」 §3、本書 §6 | ❌ |
+| ⑥ 反映・還流 | GitHub・Actions | X-13 / L-13 IaC（DDL の適用は G3） / X-09 記録と学習 | 「知識からデータモデル・アプリ構成を作る」、[「クラウド」](implementation/04-cloud.md) §3 | ❌ |
 
-「いま」は、その段階の仕組みがすべて揃っているかで付けています（§4.2 の判定。① は L-02 が 🔶、他は ❌ を含む）。**図 A-10 には K9（過去の知識）を描いていません。**
+「いま」は、その段階の仕組みがすべて揃っているかで付けている（§4.2 の判定。① は L-02 が 🔶、他は ❌ を含む）。**AI 駆動開発のブループリント（図 A-10）には K9（過去の知識）を描いていない。**
 
 ### 2.3 Claude Code に渡す知識（K1〜K9）
 
@@ -377,29 +377,29 @@
 | K8 | 実物の形（DB のスキーマ） | マイグレーションのファイル、G3 で Glue Data Catalog | L-13 | 開発 |
 | **K9** | **過去の受託開発・SES の業務知識**（オーナー方針） | `knowledge/past/*.yaml`（案）。業務の流れ・用語・判定の決まり・つまずいた点を、**顧客を特定できない形**で | **X-14** | 未決（未起票。N31 とは別） |
 
-K1〜K8 は AR-06 §3.1 のままです。**K9 で取り込むもの・取り込まないもの（案）**は次のとおりです。
+K1〜K8 は [AI 駆動開発の将来像](architecture/06-ai-driven-future.md) §3.1 のままだ。**K9 で取り込むもの・取り込まないもの（案）**は次のとおり。
 
 | 区分 | 中身 |
 |---|---|
 | 取り込む（案） | 業種ごとの業務の流れ（例: 小売の発注〜検品） ／ 業務用語と、顧客ごとの言い換え ／ 判定の決まり・例外処理の型（例: 締め後の訂正の扱い） ／ つまずいた点と、その直し方 |
-| 取り込まない | 顧客名・案件名・担当者名 ／ 顧客から受け取った設計書・ソースコードそのもの ／ 顧客の業務データの値（取引・個人情報。AR-06 §3.3 と同じ） ／ 契約で持ち出しが禁じられているもの |
+| 取り込まない | 顧客名・案件名・担当者名 ／ 顧客から受け取った設計書・ソースコードそのもの ／ 顧客の業務データの値（取引・個人情報。AI 駆動開発の将来像 §3.3 と同じ） ／ 契約で持ち出しが禁じられているもの |
 
-**使ってよい範囲は未決です（N31: 過去の受託・SES の業務知識を、どの範囲まで Claude Code に読ませてよいか。台帳に未起票の候補）。** 受託・SES の契約（秘密保持）ごとに、社内の知識にしてよい範囲が違うはずです（確認事項一覧の AI-00-8）。
+**使ってよい範囲は未決だ（N31: 過去の受託・SES の業務知識を、どの範囲まで Claude Code に読ませてよいか。台帳に未起票の候補）。** 受託・SES の契約（秘密保持）ごとに、社内の知識にしてよい範囲が違うはずだ（確認事項一覧の AI-00-8）。
 
 ### 2.4 段階（G1〜G3）と、本書の作る順
 
-| AR-06 の段階 | やること（AR-06 §6） | 本書の作る順（§7） |
+| 生成の段階 | やること（AI 駆動開発の将来像 §6） | 本書の作る順（§7） |
 |---|---|---|
-| **G1**（要件定義中〜1 月） | 04 の表を YAML 台帳に。V1〜V3 を Actions で。CODEOWNERS を仮の承認者で | 第 3（L-05・L-07・**X-13**） |
+| **G1**（要件定義中〜1 月） | データモデルの表を YAML 台帳に。V1〜V3 を Actions で。CODEOWNERS を仮の承認者で | 第 3（L-05・L-07・**X-13**） |
 | **G2**（要件定義後半〜概要設計） | `model-gen` と再現テスト。L2 を Actions で。V4〜V8 | 第 3〜第 4（L-10・X-08）。**この対応は筆者の当てはめ**（確認事項一覧の AI-00-11） |
 | **G3**（概要設計以降） | Plugin で他案件へ。DDL の適用、Glue Data Catalog への同期 | 第 5（X-05）・第 6（L-13・L-14） |
-| （段階なし） | 過去の受託・SES の知識の取り込み | 第 3 の後（**X-14**。N31 が決まってから） |
+| （生成の段階なし） | 過去の受託・SES の知識の取り込み | 第 3 の後（**X-14**。N31 が決まってから） |
 
 ---
 
 ## 3. AI 駆動開発に必要な仕組み（網羅）
 
-工程順に、**何が必要か**を先に列挙します。
+工程順に、**何が必要か**を先に列挙する。
 
 ### 3.1 工程の仕組み
 
@@ -423,7 +423,7 @@ K1〜K8 は AR-06 §3.1 のままです。**K9 で取り込むもの・取り込
 | L-16 | ドキュメント生成 | HTML / Word / Excel / PowerPoint |
 | L-17 | 図の生成 | 構成図、業務フロー、ER 図 |
 | L-18 | **顧客からの改修受付** | 顧客操作を起点に安全に変更を起こす |
-| **L-19** | **マスタ統合（データハブ）** | 共通マスタの採番・承認・配信 |
+| **L-19** | **マスタ統合（データ HUB）** | 共通マスタの採番・承認・配信 |
 | **L-20** | **イベント連携基盤** | 確定した業務イベントを配り、取りこぼさない |
 | **L-21** | **既存アプリの統合／連携** | 動いている販売・生産をどう組み込むか |
 
@@ -438,7 +438,7 @@ K1〜K8 は AR-06 §3.1 のままです。**K9 で取り込むもの・取り込
 | X-05 | Plugin 配布 | 他メンバー・他案件への展開 |
 | X-06 | 秘密情報管理 | トークン・鍵の扱い |
 | X-07 | 権限設計 | AI に何を許すか／許さないか |
-| X-08 | 完了判定の規律 | 主張ではなく証拠（[運営ガイド §7](pj-operation-guide.md)） |
+| X-08 | 完了判定の規律 | 主張ではなく証拠（[PJ 運営ガイド](pj-operation-guide.md) §7） |
 | X-09 | 記録と学習 | 実行記録の蓄積と再利用 |
 | X-10 | コスト管理 | AI 実行コストの制御 |
 | **X-11** | **共通データ構造の標準** | 共通マスタ・共通トランザクションのスキーマと採番 |
@@ -460,9 +460,9 @@ K1〜K8 は AR-06 §3.1 のままです。**K9 で取り込むもの・取り込
 | 性格 | **組織運営**（配信・レポート・ダッシュボード） | **開発工程**（基本設計→詳細設計→レビュー→受入検証） |
 | **共通 Subagent** | **0 件** | |
 
-**同じ人が同じツールで回している 2 リポジトリで、31 エージェント中の共通はゼロです。** 命名も `-developer` と `-engineer` で割れています。
+**同じ人が同じツールで回している 2 リポジトリで、31 エージェント中の共通はゼロだ。** 命名も `-developer` と `-engineer` で割れている。
 
-> **decision-cockpit 側の Skill 構成（`basic-design` / `detailed-design` / `design-review` / `verify-acceptance` / `add-migration`）は、本書が必要とする工程の形に近い**ため、標準の出発点はこちらに置く案です。
+> **decision-cockpit 側の Skill 構成（`basic-design` / `detailed-design` / `design-review` / `verify-acceptance` / `add-migration`）は、本書が必要とする工程の形に近い**ため、標準の出発点はこちらに置く案だ。
 
 ### 4.2 必要な仕組みの充足状況
 
@@ -485,7 +485,7 @@ K1〜K8 は AR-06 §3.1 のままです。**K9 で取り込むもの・取り込
 | L-15 | 監視・障害 | ❌ 無し | 役割エージェントのみ |
 | L-16 | ドキュメント生成 | 🔶 **Excel のみ** | `/company-sheet`（xlsx）。**Word / PowerPoint 無し**、実績も xlsx 1 本 |
 | L-17 | 図の生成 | ✅ あり | `/company-diagram` 他 3 種 |
-| L-18 | 顧客改修受付 | 🔶 参照実装あり | decision-cockpit の card-review（[07](implementation/07-change-intake.md)） |
+| L-18 | 顧客改修受付 | 🔶 参照実装あり | decision-cockpit の card-review（[インプリメント設計「顧客からの改修受付」](implementation/07-change-intake.md)） |
 | X-01 | Subagent カタログ | ❌ 不整合 | **共通 0 件**、命名規則なし |
 | X-02 | Skill カタログ | 🔶 一部 | 台帳はあるが **3 件が真ソース未同期** |
 | X-03 | ルール体系 | ✅ あり | 9 本。ただし変更に人のレビューが無い |
@@ -496,15 +496,15 @@ K1〜K8 は AR-06 §3.1 のままです。**K9 で取り込むもの・取り込
 | X-08 | 完了判定 | ❌ **機能していない** | `completed` 237 件中 **92.4%** が未検証事項を書いていない |
 | X-09 | 記録と学習 | ✅ あり | タスク記録 + 学習蓄積の仕組みあり |
 | X-10 | コスト管理 | 🔶 一部 | 方針設定のみ |
-| L-19 | マスタ統合 | ❌ **無し** | 方式案は [アーキテクチャ システム構成](architecture/02-system.md)。標準は未着手 |
-| L-20 | イベント連携 | ❌ **無し** | 基盤の選定も未（Q-34） |
-| L-21 | 既存アプリ統合 | ❌ **無し** | 既存の中身が未確認（Q-29 / Q-30） |
-| X-11 | 共通データ構造 | ❌ **無し** | [05](implementation/05-product-standards.md) で扱う |
-| X-12 | イベント定義 | ❌ **無し** | [05](implementation/05-product-standards.md) で扱う |
-| X-13 | 知識の正本 | ❌ **無し** | `knowledge/` は未作成。K1〜K6 はいま Markdown の文章（AR-06 §3.1）。[02](implementation/02-knowledge-generation.md) §2 に構成案のみ |
+| L-19 | マスタ統合 | ❌ **無し** | 方式案は [システム構成](architecture/02-system.md)。標準は未着手 |
+| L-20 | イベント連携 | ❌ **無し** | 基盤の選定も未（Q-34: イベント配信基盤に何を使うか） |
+| L-21 | 既存アプリ統合 | ❌ **無し** | 既存の中身が未確認（Q-29: 既存アプリの中身 / Q-30: 統合か連携か） |
+| X-11 | 共通データ構造 | ❌ **無し** | [インプリメント設計「プロダクトの標準」](implementation/05-product-standards.md) で扱う |
+| X-12 | イベント定義 | ❌ **無し** | インプリメント設計「プロダクトの標準」 で扱う |
+| X-13 | 知識の正本 | ❌ **無し** | `knowledge/` は未作成。K1〜K6 はいま Markdown の文章（AI 駆動開発の将来像 §3.1）。[インプリメント設計「知識からデータモデル・アプリ構成を作る」](implementation/02-knowledge-generation.md) §2 に構成案のみ |
 | X-14 | 過去の知識の取り込み | ❌ **無し** | 過去の受託・SES の知識は棚卸ししておらず、使ってよい範囲（N31）も未決 |
 
-**集計: ✅ 3 / 🔶 12 / ❌ 20（計 35 項目）。** 案件実装の中核（要件定義・設計・受入・リリース）に加え、**プロダクト側の 5 項目（L-19〜L-21 / X-11・X-12）と知識の 2 項目（X-13・X-14）も全て未着手**です。
+**集計: ✅ 3 / 🔶 12 / ❌ 20（計 35 項目）。** 案件実装の中核（要件定義・設計・受入・リリース）に加え、**プロダクト側の 5 項目（L-19〜L-21 / X-11・X-12）と知識の 2 項目（X-13・X-14）も全て未着手**だ。
 
 ---
 
@@ -530,7 +530,7 @@ K1〜K8 は AR-06 §3.1 のままです。**K9 で取り込むもの・取り込
   <text x="694" y="177.5" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--text)">プロダクトと周辺</text>
   <text x="694" y="193.6" text-anchor="start" font-size="10" fill="var(--muted)">製品の決まりと、成果物・顧客との接点</text>
   <rect x="36" y="206" width="268" height="82" rx="8.2" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shO09)"/><text x="170" y="236.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">01 環境（Claude Code）</text><text x="170" y="251.0" text-anchor="middle" font-size="10.2" fill="var(--muted)">CLAUDE.md・Skill・Subagent・ルール・Memory・Plugin</text><text x="170" y="265.9" text-anchor="middle" font-size="10.2" fill="var(--muted)">L-01 / X-01〜X-07 / X-10</text>
-  <rect x="36" y="298" width="268" height="82" rx="8.2" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shO09)"/><text x="170" y="328.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">02 知識からの生成</text><text x="170" y="343.0" text-anchor="middle" font-size="10.2" fill="var(--muted)">台帳・検査 V1〜V8・再現テスト（06 の実装）</text><text x="170" y="357.9" text-anchor="middle" font-size="10.2" fill="var(--muted)">L-05 / L-07 / X-13 / X-14</text>
+  <rect x="36" y="298" width="268" height="82" rx="8.2" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shO09)"/><text x="170" y="328.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">02 知識からの生成</text><text x="170" y="343.0" text-anchor="middle" font-size="10.2" fill="var(--muted)">台帳・検査 V1〜V8・再現テスト（AI 駆動開発の将来像の実装）</text><text x="170" y="357.9" text-anchor="middle" font-size="10.2" fill="var(--muted)">L-05 / L-07 / X-13 / X-14</text>
   <rect x="366" y="206" width="268" height="82" rx="8.2" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3" filter="url(#shO09)"/><text x="500" y="236.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">03 GitHub</text><text x="500" y="251.0" text-anchor="middle" font-size="10.2" fill="var(--muted)">Issue・PR・Actions・CODEOWNERS・ルールセット</text><text x="500" y="265.9" text-anchor="middle" font-size="10.2" fill="var(--muted)">L-11 / L-12</text>
   <rect x="366" y="298" width="268" height="82" rx="8.2" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shO09)"/><text x="500" y="328.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">04 クラウド（AWS / Vercel）</text><text x="500" y="343.0" text-anchor="middle" font-size="10.2" fill="var(--muted)">選び方・G3 で AWS を使うところ</text><text x="500" y="357.9" text-anchor="middle" font-size="10.2" fill="var(--muted)">L-13 / L-14</text>
   <rect x="696" y="206" width="268" height="54" rx="5.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shO09)"/><text x="830" y="221.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">05 プロダクトの標準</text><text x="830" y="237.1" text-anchor="middle" font-size="10.7" fill="var(--muted)">共通マスタ・API・イベント・テナント・監査</text><text x="830" y="252.8" text-anchor="middle" font-size="10.7" fill="var(--muted)">X-11 / X-12 / L-19〜L-21</text>
@@ -546,7 +546,7 @@ K1〜K8 は AR-06 §3.1 のままです。**K9 で取り込むもの・取り込
 
 <!-- /diagram:o-09 -->
 
-**AI 駆動開発の仕組みを、ツールと内容で 7 本に分けます。** 親（本書）は「何が要るか・いまどうか・どの順で作るか・どう完了を判定するか」だけを持ちます。
+**AI 駆動開発の仕組みを、ツールと内容で 7 本に分ける。** 親（本書）は「何が要るか・いまどうか・どの順で作るか・どう完了を判定するか」だけを持つ。
 
 | # | サブ設計 | 扱う仕組み |
 |---|---|---|
@@ -562,29 +562,29 @@ K1〜K8 は AR-06 §3.1 のままです。**K9 で取り込むもの・取り込
 
 | まとまり | サブ設計 | 分けた理由 |
 |---|---|---|
-| **AI 駆動開発** | 01 環境 / 02 知識からの生成 | Claude Code に何を置き、何を読ませて何を作らせるか。[06 AI 駆動開発の将来像](architecture/06-ai-driven-future.md)の実装に当たる |
-| **ソリューション** | 03 GitHub / 04 クラウド | 置く・つなぐ・守る場所。06 のブループリント（A-10）の「ソリューション」の行と同じ切り方 |
-| **プロダクトと周辺** | 05 プロダクトの標準 / 06 ドキュメント生成 / 07 顧客改修受付 | 製品そのものの決まりと、成果物・顧客との接点 |
+| **AI 駆動開発** | AI 駆動開発の環境 / 知識からデータモデル・アプリ構成を作る | Claude Code に何を置き、何を読ませて何を作らせるか。[AI 駆動開発の将来像](architecture/06-ai-driven-future.md)の実装に当たる |
+| **ソリューション** | GitHub / クラウド | 置く・つなぐ・守る場所。AI 駆動開発のブループリント（図 A-10）の「ソリューション」の行と同じ切り方 |
+| **プロダクトと周辺** | プロダクトの標準 / ドキュメント生成 / 顧客からの改修受付 | 製品そのものの決まりと、成果物・顧客との接点 |
 
 採らなかった分け方:
 
 | 案 | 採らなかった理由 |
 |---|---|
-| 1 本のまま | 900 行を超え、GitHub だけ・AWS だけを読みたい人が探せない。06 の実装を足すとさらに伸びる |
+| 1 本のまま | 900 行を超え、GitHub だけ・AWS だけを読みたい人が探せない。AI 駆動開発の将来像の実装を足すとさらに伸びる |
 | 仕組みごとに 1 本 | 工程と横断の仕組み（L-NN / X-NN）ごとだと 35 本になり、多くは中身が無い（§4.2 で ❌ が 20 件）。同じツールの設定が工程ごとに散らばる |
 
-**サブ設計どうしの参照は番号で書きます**（例: 02 の承認の設定は 03 §3）。アーキテクチャ文書の 02・04・05 と紛れる箇所では「アーキ 05」「インプリメント 02」と書き分けます。親の §3 の ID（L-NN / X-NN）は全サブで共通です。
+**サブ設計どうしの参照も文書名で書く**（例: 「知識からデータモデル・アプリ構成を作る」の承認の設定は インプリメント設計「GitHub」 §3）。親の §3 の ID（L-NN / X-NN）は全サブで共通だ。
 
 ### 5.2 まだサブ設計が無い仕組み
 
-L-02 要求ヒアリング・L-03 要件定義・L-04 見積もり・L-06 詳細設計・L-08 実装・L-09 テスト・L-15 監視・障害対応・L-17 図の生成・X-09 記録と学習には、まだサブ設計がありません。
-L-10 受入判定と X-08 完了判定は §6 に置きます。**§7 の第 1 段階にある L-03 要件定義は、作るときにサブ設計を足します。** X-14 は 02 に置きますが、使ってよい範囲（N31）が決まるまで中身を書きません。
+L-02 要求ヒアリング・L-03 要件定義・L-04 見積もり・L-06 詳細設計・L-08 実装・L-09 テスト・L-15 監視・障害対応・L-17 図の生成・X-09 記録と学習には、まだサブ設計がない。
+L-10 受入判定と X-08 完了判定は §6 に置く。**§7 の作る順の第 1 にある L-03 要件定義は、作るときにサブ設計を足す。** X-14 はインプリメント設計「知識からデータモデル・アプリ構成を作る」に置くが、使ってよい範囲（N31）が決まるまで中身を書かない。
 
 ---
 
 ## 6. 検証と完了判定（X-08）
 
-[運営ガイド §7](pj-operation-guide.md) の規律を、仕組みとして埋め込みます。
+[PJ 運営ガイド](pj-operation-guide.md) §7 の規律を、仕組みとして埋め込む。
 
 | 仕組み | 内容 |
 |---|---|
@@ -597,29 +597,29 @@ L-10 受入判定と X-08 完了判定は §6 に置きます。**§7 の第 1 �
 
 ## 7. 作る順
 
-§4.2 の ❌ 20 件と 🔶 12 件は一度に作れないため、**GrowthNow の 1 月締切に効く順**に作ります（載せていない ❌ は L-04・L-06・L-08・L-09・L-15・X-07・L-19〜L-21・X-11・X-12）。
+§4.2 の ❌ 20 件と 🔶 12 件は一度に作れないため、**GrowthNow の 1 月締切に効く順**に作る（載せていない ❌ は L-04・L-06・L-08・L-09・L-15・X-07・L-19〜L-21・X-11・X-12）。
 
-| 段階 | 作るもの | 理由 |
+| 作る順 | 作るもの | 理由 |
 |---|---|---|
 | **第 1** | L-03 要件定義 / L-16 Word・PowerPoint 書き出し | **1 月の成果物に直結** |
 | **第 2** | X-01 Subagent カタログ / X-02 Skill カタログ整理 | 以降すべての土台 |
-| **第 3** | L-05 基本設計 / L-07 設計レビュー / **X-13 知識の正本** | 概要設計に直結。X-13 は 06 の G1（04 の表の YAML 化）と同じ作業 |
+| **第 3** | L-05 基本設計 / L-07 設計レビュー / **X-13 知識の正本** | 概要設計に直結。X-13 は AI 駆動開発の将来像の G1（データモデルの表の YAML 化）と同じ作業 |
 | **第 3 の後** | **X-14 過去の知識の取り込み** | N31（使ってよい範囲）が決まってから。決まる前に取り込まない |
 | **第 4** | L-10 受入判定 / X-08 完了判定 | **緑なのに使えない**を止める |
 | **第 5** | L-01 リポジトリ立ち上げ / X-05 Plugin 配布 | 横展開 |
 | **第 6** | L-12 CI/CD / L-13 IaC / L-14 リリース | 実装フェーズまでに |
 | **第 7** | L-18 顧客改修受付 | 製品機能。要件が固まってから |
 
-> **第 1 と第 2 を 12 月中に終えないと 1 月が回りません。** 第 3 以降は 1 月以降でも間に合います。
+> **第 1 と第 2 を 12 月中に終えないと 1 月が回らない。** 第 3 以降は 1 月以降でも間に合う。
 
 ---
 
 ## 関連
 
-- [サブ設計（7 本）](implementation/index.html) — 01 環境 / 02 知識からの生成 / 03 GitHub / 04 クラウド / 05 プロダクトの標準 / 06 ドキュメント生成 / 07 顧客改修受付
+- [サブ設計（7 本）](implementation/index.html) — AI 駆動開発の環境 / 知識からデータモデル・アプリ構成を作る / GitHub / クラウド / プロダクトの標準 / ドキュメント生成 / 顧客からの改修受付
 - [PJ 運営ガイド](pj-operation-guide.md)
 - [未決事項台帳](open-questions.md)
 - [成果物一覧](requirements-deliverables.md)
 - [図の棚卸し（5W2H）](diagram-inventory.md)
-- [AI 駆動開発の将来像](architecture/06-ai-driven-future.md) — 何を作りたいか（本書 §2 に要約）。実装は[サブ設計 02](implementation/02-knowledge-generation.md)
-- [アーキテクチャ 00 全体像](architecture/00-overview.md) — 図 A-20（過去の受託・SES の知識から Claude Code への線）
+- [AI 駆動開発の将来像](architecture/06-ai-driven-future.md) — 何を作りたいか（本書 §2 に要約）。実装は[インプリメント設計「知識からデータモデル・アプリ構成を作る」](implementation/02-knowledge-generation.md)
+- [アーキテクチャ全体像](architecture/00-overview.md) — GrowthNow 全体イメージ詳細（図 A-20。過去の受託・SES の知識から Claude Code への線）

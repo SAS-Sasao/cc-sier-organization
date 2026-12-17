@@ -11,16 +11,16 @@
 | 対象 | 初学者（業務・エンジニア両方）。データカタログを初めて聞く人 |
 | 根拠 | クラスメソッド DevelopersIO のセッションレポート（本文 13,451 字）と AWS ブログ「AWS でエージェントのデータ活用能力を最大化」（2026-12-15、本文 7,481 字・§3.8）を **curl で取得**。AWS の公式ドキュメントと動画は読んでいない |
 | 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
-| 関連 | [ロードマップ](00-curriculum.md) / [アーキ 05 データの置き場所と管理](../architecture/05-data-future.md) / [アーキ 03 インフラ構成 §8](../architecture/03-infrastructure.md) / [アーキ 04 データモデル](../architecture/04-data.md) / [アーキ 06 AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) |
+| 関連 | [学習ロードマップ](00-curriculum.md) / [データの置き場所と管理](../architecture/05-data-future.md) / [インフラ構成](../architecture/03-infrastructure.md) §8 / [データモデル](../architecture/04-data.md) / [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) |
 
-> **この資料は、記事 2 本を初学者向けに読み解いたものです。** 1 本目（§1〜§3.7）は AWS re:Invent 2026 のセッション「ANT313: Architect your metadata hub with AWS Glue Data Catalog」のレポート、2 本目（§3.8）は re:Invent と同じ週の AWS ブログ「AWS でエージェントのデータ活用能力を最大化」です。
-> 書いてあることは**記事の記述**で、AWS の公式ドキュメントで確かめたものではありません。ただし §3.8 の AWS Context の提供リージョン・料金・Glue との関係は、[アーキ 05](../architecture/05-data-future.md) が公式で確かめた結果を引いています。確かめていないことは[確認事項一覧](../verification-items.md)の LB-60 にあります。
+> **この資料は、記事 2 本を初学者向けに読み解いたもの。** 1 本目（§1〜§3.7）は AWS re:Invent 2026 のセッション「ANT313: Architect your metadata hub with AWS Glue Data Catalog」のレポート、2 本目（§3.8）は re:Invent と同じ週の AWS ブログ「AWS でエージェントのデータ活用能力を最大化」。
+> 書いてあることは**記事の記述**で、AWS の公式ドキュメントで確かめたものではない。ただし §3.8 の AWS Context の提供リージョン・料金・Glue との関係は、[データの置き場所と管理](../architecture/05-data-future.md) が公式で確かめた結果を引いている。確かめていないことは[確認事項一覧](../verification-items.md)の LB-60-1〜LB-60-15 にある。
 
 ---
 
 ## 1. ひとことで
 
-**データの「ありか」「意味」「使い方」を 1 か所に集め、人も AI エージェントも同じ場所から探せるようにする仕組みがメタデータハブです。** AWS では Glue Data Catalog がその役を担います。
+**データの「ありか」「意味」「使い方」を 1 か所に集め、人も AI エージェントも同じ場所から探せるようにする仕組みがメタデータハブだ。** AWS では Glue Data Catalog がその役を担う。
 
 記事の要約（5 行）:
 
@@ -30,7 +30,7 @@
 4. デモでは Claude Code が、名前に revenue すら入っていない**財務部門の認定テーブル**を選び、**見本の SQL** で集計し、「マーケットプレイス経由の注文を除いた」という**根拠つき**で答えた
 5. 筆者の結び: まず「この数字、どのテーブルから出しましたか？」とよく聞かれる集計を 1 つ選び、**使うテーブル・SQL・除く条件**と、**間違えやすいテーブルの使い道**を書いておくところから小さく試せる
 
-**続報（§3.8）**: re:Invent と同じ週の AWS ブログは、同じ問題（AI エージェントがデータの**意味**を知らない）を **AWS Context**（一般提供）で扱うと発表しました。あわせて、Aurora をエージェント向けにする機能（ブランチング・データグループなど）と、DuckDB を使う Athena を出しています（多くはプレビュー）。
+**続報（§3.8）**: re:Invent と同じ週の AWS ブログは、同じ問題（AI エージェントがデータの**意味**を知らない）を **AWS Context**（一般提供）で扱うと発表した。あわせて、Aurora をエージェント向けにする機能（ブランチング・データグループなど）と、DuckDB を使う Athena を出している（多くはプレビュー）。
 
 ---
 
@@ -38,7 +38,7 @@
 
 ### 2.1 30 分の分析に 3 日かかった話
 
-セッションの冒頭に出てくる架空の話です。
+セッションの冒頭に出てくる架空の話。
 
 | 日 | 起きたこと | 本当に探していたもの |
 |---|---|---|
@@ -46,7 +46,7 @@
 | 火〜水 | それらしい表にクエリを投げるとアクセス拒否。Slack で 2 時間かけて担当者を探し、水曜に権限をもらう | **権限をくれる人** |
 | 木〜金 | 数字を報告。翌日、財務から「その表にはマーケットプレイス経由の注文が入っていない」と指摘される | **データの意味** |
 
-分析そのものは 30 分です。残りの時間は、**データを使う前の「確認」**に消えています。
+分析そのものは 30 分。残りの時間は、**データを使う前の「確認」**に消えている。
 
 ### 2.2 情報が 3 か所に散らばっている
 
@@ -56,9 +56,9 @@
 | 指標の定義・分類・持ち主 | ガバナンスのツール、BI のツール |
 | 財務報告で使う表と絞る列 | 社内 Wiki、または**担当者の頭の中** |
 
-同じ表を複数のツールに登録していると、定義を変えるたびに全部を直す必要があります。どこかで漏れると、BI とガバナンスのツールで「売上」の意味がずれていきます。これを**メタデータドリフト**と呼んでいました。
+同じ表を複数のツールに登録していると、定義を変えるたびに全部を直す必要がある。どこかで漏れると、BI とガバナンスのツールで「売上」の意味がずれていく。これを**メタデータドリフト**と呼んでいた。
 
-**人なら迷ったら担当者に聞きに行きます。AI エージェントは聞きに行かず、推測で答えてしまうかもしれません。** これが、人と AI に同じ情報を見せる必要がある理由です。
+**人なら迷ったら担当者に聞きに行く。AI エージェントは聞きに行かず、推測で答えてしまうかもしれない。** これが、人と AI に同じ情報を見せる必要がある理由だ。
 
 ### 2.3 3 つの役割
 
@@ -120,7 +120,7 @@
 
 ### 3.1 カタログに入る 4 種類の情報
 
-注文データを例にした整理です。
+注文データを例にした整理。
 
 | 情報 | 注文データでの例 | 誰が入れるか |
 |---|---|---|
@@ -131,15 +131,15 @@
 
 ### 3.2 Connect — データのある場所をつなぐ
 
-- **自動検出**（Auto-discovery）をアカウント × リージョンごとに有効にすると、対象の AWS サービスからリソースの情報がカタログに届きます。登壇者によると、多くのリソースは作成・変更が**数分以内**に反映され、リソースを消すとカタログの情報も消えます。**クローラを定期的に動かす必要はありません**
-- **リソースとアセットは別物です。** たとえば Amazon MSK のトピック `orders-events` がリソースで、それをカタログ上で説明するレコードがアセットです。アセットの ID はトピックの ARN で、パーティション数 12・レプリケーション係数 3・保持 7 日といった値は MSK が知っている情報で、人が入力したものではありません
-- **カタログで見つけられても、データを読めるとは限りません。** イベントを読む権限は MSK 側で管理します
-- **外部のカタログも取り込めます。** Snowflake と Databricks のカタログを Glue の接続でマウントし、同期の間隔（デモでは 1 日）を決めます。接続先の読み取り用の認証情報は Secrets Manager に置き、**同期できる範囲はその認証情報で見える範囲**で決まります。同期するのはメタデータで、データを読むときは AWS Lake Formation が出す一時的な認証情報を使います
-- 外部カタログを作ると、アセット用とリネージ用の**システム管理のクローラ**が 2 つ増えます。実行履歴は見られますが、利用者が編集・削除することはできません
+- **自動検出**（Auto-discovery）をアカウント × リージョンごとに有効にすると、対象の AWS サービスからリソースの情報がカタログに届く。登壇者によると、多くのリソースは作成・変更が**数分以内**に反映され、リソースを消すとカタログの情報も消える。**クローラを定期的に動かす必要はない**
+- **リソースとアセットは別物だ。** たとえば Amazon MSK のトピック `orders-events` がリソースで、それをカタログ上で説明するレコードがアセットだ。アセットの ID はトピックの ARN で、パーティション数 12・レプリケーション係数 3・保持 7 日といった値は MSK が知っている情報で、人が入力したものではない
+- **カタログで見つけられても、データを読めるとは限らない。** イベントを読む権限は MSK 側で管理する
+- **外部のカタログも取り込める。** Snowflake と Databricks のカタログを Glue の接続でマウントし、同期の間隔（デモでは 1 日）を決める。接続先の読み取り用の認証情報は Secrets Manager に置き、**同期できる範囲はその認証情報で見える範囲**で決まる。同期するのはメタデータで、データを読むときは AWS Lake Formation が出す一時的な認証情報を使う
+- 外部カタログを作ると、アセット用とリネージ用の**システム管理のクローラ**が 2 つ増える。実行履歴は見られるが、利用者が編集・削除することはできない
 
 ### 3.3 Enrich — 業務の意味を足す
 
-スチュワードがアセットに意味を足す方法は 3 つあります。
+スチュワードがアセットに意味を足す方法は 3 つある。
 
 | 方法 | 何を登録するか | スライドに出た API |
 |---|---|---|
@@ -147,9 +147,9 @@
 | **用語集**（Glossary） | 複数のアセットで共有する用語（「個人識別情報（PII）」「アクティブユーザー」など） | `AssociateGlossaryTerms` |
 | **メタデータフォーム** | 持ち主・利用上の注意など、アセットごとに値が変わる項目 | `PutFormType`、`PutAttachment` |
 
-フォームは「ひな形を定義する操作」と「個々のアセットに値を入れる操作」に分かれます。項目の型は文字列・数値・日付・真偽値・用語集の用語などです。**これらの API をパイプラインから呼べば、データの変更に合わせて説明も更新できる**と紹介されていました。
+フォームは「ひな形を定義する操作」と「個々のアセットに値を入れる操作」に分かれる。項目の型は文字列・数値・日付・真偽値・用語集の用語など。**これらの API をパイプラインから呼べば、データの変更に合わせて説明も更新できる**と紹介されていた。
 
-**間違えて使いそうなデータにも説明を書きます。** 注文イベントのトピックには、次のように書いていました。
+**間違えて使いそうなデータにも説明を書く。** 注文イベントのトピックには、次のように書いていた。
 
 | 項目 | 書いた内容 |
 |---|---|
@@ -158,17 +158,17 @@
 | 対象範囲 | マーケットプレイス経由の注文を除く |
 | 売上集計に使う場合 | 認定済みの純売上高テーブルを参照する |
 
-売上を調べている人が先にこのトピックを見つけても、注意書きを読めば別の表を探すべきだと分かります。
+売上を調べている人が先にこのトピックを見つけても、注意書きを読めば別の表を探すべきだと分かる。
 
 ### 3.4 Discover — 業務の言葉で探す
 
-- **セマンティック検索**: 物理名を知らなくても、業務の言葉で候補を探せます。`customer orders with net revenue` で検索すると、MSK のトピック・Glue のテーブル・Snowflake のテーブルが同じ結果に並びました。絞り込んだら `GetAsset` で持ち主・用語・フォームを確かめます
-- **リネージ**: EMR や Glue のジョブ、SageMaker AI のモデル、外部カタログの表が 1 つのグラフにつながります。OpenLineage 形式で Spark・dbt・Airflow からも取り込めます。たとえば表 `customer_features` に `GetLineageNode` を呼ぶと、上流に書き込んだ EMR のジョブ `build-features`、下流に読み込んだ SageMaker AI のジョブ `train-churn` が返ります。列の単位では、**Direct**（金額・返品・値引きのように値が計算に使われる）と **Indirect**（WHERE 句の絞り込みのように、値は出力に入らないが結果に影響する）を分けて見せます。「どの注文を除いたか」は計算式だけ見ても分からないので、Indirect が効きます
-- **SQL で点検する**: カタログの中身を S3 Tables に出すと、読み取り専用の Iceberg テーブルとして Athena などから引けます。例は 2 つで、「**持ち主のフォームが付いていない表**」（そのままスチュワードの作業リストになる）と、「過去 30 日に PII を含む表へ書き込んだジョブ」でした
+- **セマンティック検索**: 物理名を知らなくても、業務の言葉で候補を探せる。`customer orders with net revenue` で検索すると、MSK のトピック・Glue のテーブル・Snowflake のテーブルが同じ結果に並んだ。絞り込んだら `GetAsset` で持ち主・用語・フォームを確かめる
+- **リネージ**: EMR や Glue のジョブ、SageMaker AI のモデル、外部カタログの表が 1 つのグラフにつながる。OpenLineage 形式で Spark・dbt・Airflow からも取り込める。たとえば表 `customer_features` に `GetLineageNode` を呼ぶと、上流に書き込んだ EMR のジョブ `build-features`、下流に読み込んだ SageMaker AI のジョブ `train-churn` が返る。列の単位では、**Direct**（金額・返品・値引きのように値が計算に使われる）と **Indirect**（WHERE 句の絞り込みのように、値は出力に入らないが結果に影響する）を分けて見せる。「どの注文を除いたか」は計算式だけ見ても分からないので、Indirect が効く
+- **SQL で点検する**: カタログの中身を S3 Tables に出すと、読み取り専用の Iceberg テーブルとして Athena などから引ける。例は 2 つで、「**持ち主のフォームが付いていない表**」（そのままスチュワードの作業リストになる）と、「過去 30 日に PII を含む表へ書き込んだジョブ」だった
 
 ### 3.5 Power Agents — 集計の手順を AI に渡す
 
-正しい表が見つかっても、**どのキーで結合し、どの行を除くか**までは分かりません。そこで**参照リンク**を使います。手順書（Markdown など）の場所を指すアセットを作り（`PutAsset`）、対象の表に結び付けます（`PutAttachment`）。**カタログが持つのはリンクだけ**で、手順書の本体は Git リポジトリや社内 Wiki に置けます。
+正しい表が見つかっても、**どのキーで結合し、どの行を除くか**までは分からない。そこで**参照リンク**を使う。手順書（Markdown など）の場所を指すアセットを作り（`PutAsset`）、対象の表に結び付ける（`PutAttachment`）。**カタログが持つのはリンクだけ**で、手順書の本体は Git リポジトリや社内 Wiki に置ける。
 
 ### 3.6 デモ — Claude Code が純売上高に答えるまで
 
@@ -216,12 +216,12 @@
 
 <!-- /diagram:b-14 -->
 
-- Claude Code はまず**カタログの使い方を書いたスキル**（Claude Code に作業の手順を教える指示書）を読み、AWS CLI で `SearchAssets` を実行しました
-- 候補 4 つのうち 3 つを理由つきで見送り、**財務部門が認定した `prod_txn_fact_v2`** を採りました
-- `GetAsset` で詳細を取り、ひも付いた**参照リンク**（リンク先は S3）から**見本の SQL**（Golden query）を読み、Athena で実行しました
-- 回答には、地域別の数字（デモ用）に加えて、**マーケットプレイス経由の注文を除いたこと・参照した表・認定した部門・持ち主**が並びました。手元の数字と違ったら、まず集計の条件を比べ、それでも違えば誰に聞けばよいかまで分かります
+- Claude Code はまず**カタログの使い方を書いたスキル**（Claude Code に作業の手順を教える指示書）を読み、AWS CLI で `SearchAssets` を実行した
+- 候補 4 つのうち 3 つを理由つきで見送り、**財務部門が認定した `prod_txn_fact_v2`** を採った
+- `GetAsset` で詳細を取り、ひも付いた**参照リンク**（リンク先は S3）から**見本の SQL**（Golden query）を読み、Athena で実行した
+- 回答には、地域別の数字（デモ用）に加えて、**マーケットプレイス経由の注文を除いたこと・参照した表・認定した部門・持ち主**が並んだ。手元の数字と違ったら、まず集計の条件を比べ、それでも違えば誰に聞けばよいかまで分かる
 
-**スキルと参照リンクの役割は別です。** スキルが教えるのは「カタログの操作のしかた」、参照リンクが教えるのは「この会社での純売上高の計算のしかた」です。集計方法を変えたら直すのは参照リンクの先です。
+**スキルと参照リンクの役割は別だ。** スキルが教えるのは「カタログの操作のしかた」、参照リンクが教えるのは「この会社での純売上高の計算のしかた」。集計方法を変えたら直すのは参照リンクの先だ。
 
 ### 3.7 デモ — 登録する側の手順
 
@@ -234,11 +234,11 @@
 | 5 | 用語集「Finance」に Net revenue を登録し（計算式と、自社チャネル = Web・モバイルアプリ・店舗）、表にひも付ける |
 | 6 | `revenue` で検索すると 9 件（廃止済みの表も出る）。`net revenue` で検索すると、**認定済みの表と参照リンクの 2 件**になる。検索は関連を 1 段先までたどる（登壇者の説明） |
 
-**表が持つ注文の範囲と、純売上高に含める注文の範囲は違います。** 表の説明には「マーケットプレイスを含む各チャネルの注文」とあり、だから認定済みの表を選んだあとも集計の条件（見本の SQL）が要ります。
+**表が持つ注文の範囲と、純売上高に含める注文の範囲は違う。** 表の説明には「マーケットプレイスを含む各チャネルの注文」とあり、だから認定済みの表を選んだあとも集計の条件（見本の SQL）が要る。
 
 ### 3.8 続報 — エージェントのためのデータ基盤（AWS ブログ 2026-12-15）
 
-re:Invent 2026 の週に、AWS のブログに「[AWS でエージェントのデータ活用能力を最大化](https://aws.amazon.com/jp/blogs/news/aws-helps-agents-do-more-with-your-data/)」（Matt Wood、2026-12-15）が出ました。**メタデータハブ（§1〜§3.7）より広く、データベース・分析・ビジネスの文脈の 3 分野で、AI エージェントが使いやすいデータ基盤にする**という発表です。
+re:Invent 2026 の週に、AWS のブログに「[AWS でエージェントのデータ活用能力を最大化](https://aws.amazon.com/jp/blogs/news/aws-helps-agents-do-more-with-your-data/)」（Matt Wood、2026-12-15）が出た。**メタデータハブ（§1〜§3.7）より広く、データベース・分析・ビジネスの文脈の 3 分野で、AI エージェントが使いやすいデータ基盤にする**という発表だ。
 
 **図 B-15** エージェントのためのデータ基盤（3 つの分野と、GrowthNow で当たる場所）
 
@@ -269,10 +269,10 @@ re:Invent 2026 の週に、AWS のブログに「[AWS でエージェントの�
   <rect x="998" y="366" width="400" height="58" rx="5.8" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3" stroke-dasharray="5 4" filter="url(#shB15)"/><text x="1010" y="385.5" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">オントロジー・他社カタログ・自動検出（プレビュー）</text><text x="1010" y="398.4" text-anchor="start" font-size="8.7" fill="var(--muted)">Snowflake・Databricks のカタログ</text><text x="1010" y="411.3" text-anchor="start" font-size="8.7" fill="var(--muted)">メタデータ・リネージの自動検出</text>
   <rect x="998" y="432" width="400" height="58" rx="5.8" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" stroke-dasharray="5 4" filter="url(#shB15)"/><text x="1010" y="451.5" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">Context for Code（予定）</text><text x="1010" y="464.4" text-anchor="start" font-size="8.7" fill="var(--muted)">来年初め。開発エージェントが</text><text x="1010" y="477.3" text-anchor="start" font-size="8.7" fill="var(--muted)">アプリの作りと動き方を理解する</text>
   <rect x="20" y="512" width="116" height="120" rx="11.6" fill="var(--bg3)" stroke="var(--accent2)" stroke-width="1.8"/><text x="78" y="562.0" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">GrowthNow</text><text x="78" y="575.6" text-anchor="middle" font-size="9.2" fill="var(--muted)">で当たる場所</text><text x="78" y="589.2" text-anchor="middle" font-size="9.2" fill="var(--muted)">（筆者の考え）</text>
-  <rect x="150" y="512" width="400" height="120" rx="12" fill="var(--bg)" stroke="var(--info)" stroke-width="1.3" filter="url(#shB15)"/><text x="160" y="527.0" text-anchor="start" font-size="9" font-weight="700" fill="var(--text)">データベース</text><text x="160" y="539.2" text-anchor="start" font-size="8.2" fill="var(--muted)">・テナント分離（Q-36）: 今は 1 DB + 行レベルセキュリティ</text><text x="160" y="551.5" text-anchor="start" font-size="8.2" fill="var(--muted)">　→ データグループが「グループ = テナント」の候補か</text><text x="160" y="563.7" text-anchor="start" font-size="8.2" fill="var(--muted)">・AI 駆動開発（アーキ 06）: Claude Code に本番の</text><text x="160" y="576.0" text-anchor="start" font-size="8.2" fill="var(--muted)">　分離コピーを渡す手段（ブランチング）</text><text x="160" y="588.2" text-anchor="start" font-size="8.2" fill="var(--muted)">・データ HUB と分析（アーキ 05 §1.0 の N27・03 の線 13）:</text><text x="160" y="600.4" text-anchor="start" font-size="8.2" fill="var(--muted)">　Aurora → Iceberg の抽出方式の候補（S3 Tables 統合）</text>
-  <rect x="574" y="512" width="400" height="120" rx="12" fill="var(--bg)" stroke="var(--ok)" stroke-width="1.3" filter="url(#shB15)"/><text x="584" y="527.0" text-anchor="start" font-size="9" font-weight="700" fill="var(--text)">分析</text><text x="584" y="539.2" text-anchor="start" font-size="8.2" fill="var(--muted)">・分析基盤（Q-32）: 今の仮置きは</text><text x="584" y="551.5" text-anchor="start" font-size="8.2" fill="var(--muted)">　S3（Iceberg）+ Redshift Serverless（アーキ 03）</text><text x="584" y="563.7" text-anchor="start" font-size="8.2" fill="var(--muted)">・DuckDB の Athena は、その比較に足す候補</text><text x="584" y="576.0" text-anchor="start" font-size="8.2" fill="var(--muted)">・製品の中の AI が多数のクエリを投げる場合の</text><text x="584" y="588.2" text-anchor="start" font-size="8.2" fill="var(--muted)">　費用の比較の候補（記事の最大 50% 減のみ・試算なし）</text>
-  <rect x="998" y="512" width="400" height="120" rx="12" fill="var(--bg)" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shB15)"/><text x="1008" y="527.0" text-anchor="start" font-size="9" font-weight="700" fill="var(--text)">ビジネスの文脈</text><text x="1008" y="539.2" text-anchor="start" font-size="8.2" fill="var(--muted)">・東京に無い。国外で扱ってよいか（05 の N9）が先</text><text x="1008" y="551.5" text-anchor="start" font-size="8.2" fill="var(--muted)">・Glue のテーブルは情報源の 1 つ（05 で確認）</text><text x="1008" y="563.7" text-anchor="start" font-size="8.2" fill="var(--muted)">・知識 K1〜K8 を Markdown とスキルで持つ今の形</text><text x="1008" y="576.0" text-anchor="start" font-size="8.2" fill="var(--muted)">　（アーキ 06）は、記事が「手で書く」と呼ぶもの</text><text x="1008" y="588.2" text-anchor="start" font-size="8.2" fill="var(--muted)">・顧客ごとの用語は製品の中に持つ（マルチテナント）</text>
-  <text x="20" y="656.6" text-anchor="start" font-size="10" fill="var(--muted)">緑の実線 = 一般提供　橙の点線 = プレビュー　白の点線 = 予定（記事の記述。2026-12-15 時点）　｜　AWS Context は東京に無い（アーキ 05 で確認）。ほかの機能の東京での提供・料金は未確認。数値は記事の値</text>
+  <rect x="150" y="512" width="400" height="120" rx="12" fill="var(--bg)" stroke="var(--info)" stroke-width="1.3" filter="url(#shB15)"/><text x="160" y="527.0" text-anchor="start" font-size="9" font-weight="700" fill="var(--text)">データベース</text><text x="160" y="539.2" text-anchor="start" font-size="8.2" fill="var(--muted)">・テナント分離（Q-36）: 今は 1 DB + 行レベルセキュリティ</text><text x="160" y="551.5" text-anchor="start" font-size="8.2" fill="var(--muted)">　→ データグループが「グループ = テナント」の候補か</text><text x="160" y="563.7" text-anchor="start" font-size="8.2" fill="var(--muted)">・AI 駆動開発の将来像: Claude Code に本番の</text><text x="160" y="576.0" text-anchor="start" font-size="8.2" fill="var(--muted)">　分離コピーを渡す手段（ブランチング）</text><text x="160" y="588.2" text-anchor="start" font-size="8.2" fill="var(--muted)">・データ HUB と分析（データの置き場所と管理 §1.0 の N27・インフラ構成の線 13）:</text><text x="160" y="600.4" text-anchor="start" font-size="8.2" fill="var(--muted)">　Aurora → Iceberg の抽出方式の候補（S3 Tables 統合）</text>
+  <rect x="574" y="512" width="400" height="120" rx="12" fill="var(--bg)" stroke="var(--ok)" stroke-width="1.3" filter="url(#shB15)"/><text x="584" y="527.0" text-anchor="start" font-size="9" font-weight="700" fill="var(--text)">分析</text><text x="584" y="539.2" text-anchor="start" font-size="8.2" fill="var(--muted)">・分析基盤（Q-32）: 今の仮置きは</text><text x="584" y="551.5" text-anchor="start" font-size="8.2" fill="var(--muted)">　S3（Iceberg）+ Redshift Serverless（インフラ構成）</text><text x="584" y="563.7" text-anchor="start" font-size="8.2" fill="var(--muted)">・DuckDB の Athena は、その比較に足す候補</text><text x="584" y="576.0" text-anchor="start" font-size="8.2" fill="var(--muted)">・製品の中の AI が多数のクエリを投げる場合の</text><text x="584" y="588.2" text-anchor="start" font-size="8.2" fill="var(--muted)">　費用の比較の候補（記事の最大 50% 減のみ・試算なし）</text>
+  <rect x="998" y="512" width="400" height="120" rx="12" fill="var(--bg)" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shB15)"/><text x="1008" y="527.0" text-anchor="start" font-size="9" font-weight="700" fill="var(--text)">ビジネスの文脈</text><text x="1008" y="539.2" text-anchor="start" font-size="8.2" fill="var(--muted)">・東京に無い。国外で扱ってよいか（データの置き場所と管理の N9）が先</text><text x="1008" y="551.5" text-anchor="start" font-size="8.2" fill="var(--muted)">・Glue のテーブルは情報源の 1 つ（データの置き場所と管理で確認）</text><text x="1008" y="563.7" text-anchor="start" font-size="8.2" fill="var(--muted)">・知識 K1〜K8 を Markdown とスキルで持つ今の形</text><text x="1008" y="576.0" text-anchor="start" font-size="8.2" fill="var(--muted)">　（AI 駆動開発の将来像）は、記事が「手で書く」と呼ぶもの</text><text x="1008" y="588.2" text-anchor="start" font-size="8.2" fill="var(--muted)">・顧客ごとの用語は製品の中に持つ（マルチテナント）</text>
+  <text x="20" y="656.6" text-anchor="start" font-size="10" fill="var(--muted)">緑の実線 = 一般提供　橙の点線 = プレビュー　白の点線 = 予定（記事の記述。2026-12-15 時点）　｜　AWS Context は東京に無い（データの置き場所と管理で確認）。ほかの機能の東京での提供・料金は未確認。数値は記事の値</text>
   <path d="M350,84 L350,104" fill="none" stroke="var(--info)" stroke-width="1.6" marker-end="url(#arB151)"/>
   <path d="M774,84 L774,104" fill="none" stroke="var(--ok)" stroke-width="1.6" marker-end="url(#arB152)"/>
   <path d="M1198,84 L1198,104" fill="none" stroke="var(--accent2)" stroke-width="1.6" marker-end="url(#arB150)"/>
@@ -288,7 +288,7 @@ re:Invent 2026 の週に、AWS のブログに「[AWS でエージェントの�
 | DB の変更 | DB を作る・スキーマを変えるのは時々 | **コードをプッシュする（git push する）のと同じ速さで DB を作り、スキーマを変える** |
 | データの意味 | 同僚に聞ける | 一般的な意味は知っていても、その会社での意味は知らないかもしれない。例: 「アクティブな顧客」が、ある銀行では「過去 90 日に入金があった顧客」を指すことは知らないかもしれない |
 
-「人」の列は 1 行目だけが記事の記述で、2・3 行目は筆者の対比です。記事は、今のシステムの多くは**人のために設計されている**ので、エージェントを使うほどデータ基盤がボトルネックになる、と書いています。
+「人」の列は 1 行目だけが記事の記述で、2・3 行目は筆者の対比。記事は、今のシステムの多くは**人のために設計されている**ので、エージェントを使うほどデータ基盤がボトルネックになる、と書いている。
 
 #### 3 つの分野
 
@@ -311,35 +311,35 @@ re:Invent 2026 の週に、AWS のブログに「[AWS でエージェントの�
 - **使うほど賢くなる**: どの情報源・ルール・関係が正しい答えにつながったかを追跡し、組織全体で共有する。専門家が間違いを直すと、他のエージェントは最初から正しい答えを得る
 - **権限と監査**: エージェントは利用者の IAM の権限を引き継ぎ、利用者が見られないデータは見えない。結果は情報源まで辿れる
 - **費用**: Aurora・RDS・DynamoDB・Athena・Redshift・S3 Tables で、**コンテキストグラフの作成と保存を無償**にした（記事の記述）。問い合わせなど他の費用は記事に書かれていない
-- **提供リージョンと料金（[アーキ 05](../architecture/05-data-future.md) §9.1・§9.3 で公式から確認済み）**: 一般提供は 2026-12-01、提供は **us-east-1 / us-west-2 / eu-west-1 だけで東京は無い**（2026-12-01 の発表時点）。料金は **1 agent-unit あたり 0.04 USD**（AWS のデータから作るグラフの作成・保存は無料、最初の 30 日に無料枠あり）
+- **提供リージョンと料金（[データの置き場所と管理](../architecture/05-data-future.md) §9.1・§9.3 で公式から確認済み）**: 一般提供は 2026-12-01、提供は **us-east-1 / us-west-2 / eu-west-1 だけで東京は無い**（2026-12-01 の発表時点）。料金は **1 agent-unit あたり 0.04 USD**（AWS のデータから作るグラフの作成・保存は無料、最初の 30 日に無料枠あり）
 - **実績として挙げた数字**（どれも記事の値）: Amazon の社内版は 1 年以上運用し、900 万超のノード・100 万超のダッシュボードとデータセット、1 日数百万件の問い合わせ。社内テストで適切なダッシュボードを見つける頻度が 40% 向上。BBVA のローン審査の試験では、生データだけのとき正答率 54% が、導入初期で 89%、修正後に最大 97%
 
-**§1〜§3.7 の Glue Data Catalog との関係は、この記事には書かれていません。** ただし [アーキ 05](../architecture/05-data-future.md) が出典に挙げた公式文書（AWS Glue tables and S3 tables - AWS Context）では、**Glue のテーブルが AWS Context の情報源の 1 つ**になっています。また、AWS Context のプレビュー機能（Snowflake・Databricks のカタログ、メタデータとリネージの自動検出）は、§3.2 の Glue Data Catalog の機能（一般提供）と名前が重なります。AWS Context が Glue の上に乗る形なのか、機能が重なる別のものなのか、全体像は確かめていません（[確認事項一覧](../verification-items.md) の LB-60-10）。文書（Markdown など）は Bedrock ナレッジベース（S3）を経由して取り込む形です（アーキ 05 §6.1）。
+**§1〜§3.7 の Glue Data Catalog との関係は、この記事には書かれていない。** ただし [データの置き場所と管理](../architecture/05-data-future.md) が出典に挙げた公式文書（AWS Glue tables and S3 tables - AWS Context）では、**Glue のテーブルが AWS Context の情報源の 1 つ**になっている。また、AWS Context のプレビュー機能（Snowflake・Databricks のカタログ、メタデータとリネージの自動検出）は、§3.2 の Glue Data Catalog の機能（一般提供）と名前が重なる。AWS Context が Glue の上に乗る形なのか、機能が重なる別のものなのか、全体像は確かめていない（[確認事項一覧](../verification-items.md) の LB-60-10）。文書（Markdown など）は Bedrock ナレッジベース（S3）を経由して取り込む形だ（データの置き場所と管理 §6.1）。
 
 ---
 
 ## 4. データドリブンな ERP を作る立場からの論点
 
-GrowthNow の文書（アーキ 03〜06）と照らし合わせます。**ここに書く当てはめは筆者の考えで、試していません。**
+GrowthNow のアーキテクチャ文書（インフラ構成・データモデル・データの置き場所と管理・AI 駆動開発の将来像）と照らし合わせる。**ここに書く当てはめは筆者の考えで、試していない。**
 
 | # | 記事のポイント | GrowthNow ではどこに当たるか | 論点 |
 |---|---|---|---|
-| 1 | フォームで項目を揃える（Finance Certification） | [アーキ 04](../architecture/04-data.md) §3.3 の列（置き場所・区分・決める人・履歴・範囲）を、そのままフォームの項目にする案（[アーキ 05](../architecture/05-data-future.md) §7・図 A-08） | フォームの項目名と値の一覧を決めるのは誰か（[アーキ 06](../architecture/06-ai-driven-future.md) の N14「スチュワードを誰にするか」と同じ論点） |
-| 2 | 参照リンクで手順書を指す。本体は Git に置ける | 定義の原本を GitHub に置く案（[アーキ 05](../architecture/05-data-future.md) §8.1 の N7）。Glue へは Actions で同期（[アーキ 03](../architecture/03-infrastructure.md) §8.3） | 記事の形と同じ。N7 が決まれば揃う |
-| 3 | 見本の SQL（Golden query） | [アーキ 04](../architecture/04-data.md) の「照会の規則」（基準日を付けて読む等）を、見本の SQL にして参照リンクで渡す | 基準日を強制する方法がまだ無い（アーキ 05 §2.2） |
-| 4 | **間違えやすいデータにも注意書き** | 各アプリにマスタのローカルコピーを持たせる場合（[アーキ 04](../architecture/04-data.md) の N6、**未決**）や、段階 2 で別の DB に写す場合は、ハブと各アプリに似た名前の表ができる。その場合は**写しの側に「正式な値はハブ」と書く**想定 | どの写しに注意書きを付けるかの一覧が無い |
-| 5 | 自動検出（数分で反映、クローラ不要） | Aurora の取り込みは**プレビュー**（東京は対象）。[アーキ 03](../architecture/03-infrastructure.md) §8.3 にクローラ案があり、一般提供を待つかクローラで始めるかは §8.5 の N19 として保留 | 記事の「数分」は登壇者の説明で、Aurora で同じかは不明 |
-| 6 | システムテーブルで「フォームの無い表」を抜く | [アーキ 03](../architecture/03-infrastructure.md) §8.4 の ⑤ 点検（図 A-14）と同じ使い方 | 記事の SQL の例で、そのまま始められそう |
-| 7 | AI の回答に根拠を添える | [アーキ 06](../architecture/06-ai-driven-future.md) の「読んだ知識の版と未検証事項を残す」と同じ考え | GrowthNow の製品の中の AI にも同じ形を求めるか |
-| 8 | 3 つの役割 | 管理者 = アーキ担当・運用、スチュワード = **未決（[アーキ 06](../architecture/06-ai-driven-future.md) の N14）**、利用者 = 開発者と Claude Code | スチュワードが決まらないと Enrich が回らない |
-| 9 | カタログはアカウント × リージョン単位 | GrowthNow は 1 つの DB を多数のテナントで共有する。**顧客ごとの用語・指標は製品の中に別に持つ**想定（[アーキ 05](../architecture/05-data-future.md) §0 の 10） | 記事は「社内の分析」の話で、マルチテナントの製品の話ではない |
-| 10 | **AWS Context**（§3.8）: マークダウン・スキルを手で書く代わりに、文脈をグラフにして全エージェントで共有 | GrowthNow の AI 駆動開発は、知識 K1〜K8 を Git の Markdown・YAML とスキルで持つ形（[アーキ 06](../architecture/06-ai-driven-future.md)）。記事が「1 つのエージェント向けに手で書く」と呼ぶやり方に近い。ただし K1〜K8 は Git で全エージェントが共有し、Actions で検査する点で、記事の言う 1 エージェント向けの手書きとは違う | **東京リージョンでは提供されていない**（2026-12-01 の発表時点。アーキ 05 §9.1）。メタデータや照会を東京の外で扱ってよいか（アーキ 05 の **N9**）が決まるまで、GrowthNow では使えない。文書はアーキ 05 §6.1 では S3 → Bedrock ナレッジベース経由で取り込む形で、**Git から直接つなげるかは未確認**。原本を Git に置く N7（[アーキ 05](../architecture/05-data-future.md)）と両立するか |
-| 11 | Aurora のデータグループ（§3.8・プレビュー） | GrowthNow は 1 つの DB を多数のテナントで共有し、**行レベルセキュリティで分ける**仮置き（[アーキ 03](../architecture/03-infrastructure.md)、Q-36） | 「データグループ = テナント」にすれば、テナントごとの暗号鍵・復元・移動ができる候補になる。**個別に復元できるなら、Q-36（顧客 A だけ昨日の状態に戻す）に応える手段の候補**（ただしプレビュー）。記事は 1 クラスタに千個を超えて置けるとだけ書いており、上限は書いていない。想定のテナント数との比較、スキーマを分ける今の設計（ハブ・販売など）との組み合わせは確かめていない |
-| 12 | Aurora のデータベースブランチング（§3.8・プレビュー） | AI 駆動開発で、Claude Code に動いている DB の形（知識 K8「実物の形」）を見せる場面（[アーキ 06](../architecture/06-ai-driven-future.md)） | マスキングを引き継いだ分離コピーなら、顧客のデータを見せずに試せる候補。顧客のデータを開発に使ってよいかは契約の論点 |
-| 13 | Aurora と S3 Tables の統合（§3.8・プレビュー） | Aurora から分析基盤への抽出（[アーキ 03](../architecture/03-infrastructure.md) の線 13、**方式は未決**）。データ HUB の同期（[アーキ 05](../architecture/05-data-future.md) §1.0 の N27）とは別物で、関わるのは分析用の写しだけ | 分析用の写しを作る方式の候補になる。分析のための複製なので、**データ HUB（唯一の正式データ）そのものを置き換えるものではないと筆者は見ている** |
-| 14 | DuckDB を搭載した Athena（§3.8・プレビュー） | 分析基盤の仮置きは S3（Iceberg）+ Redshift Serverless（[アーキ 03](../architecture/03-infrastructure.md)、Q-32） | 製品の中の AI が 1 つの質問で多数のクエリを投げる前提なら、比較の候補に足す。費用は記事の「最大 50% 減」しか無い |
+| 1 | フォームで項目を揃える（Finance Certification） | [データモデル](../architecture/04-data.md) §3.3 の列（置き場所・区分・決める人・履歴・範囲）を、そのままフォームの項目にする案（[データの置き場所と管理](../architecture/05-data-future.md) §7・「データモデルの 1 行がカタログでどう見えるか」（図 A-08）） | フォームの項目名と値の一覧を決めるのは誰か（[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) の N14「スチュワードを誰にするか」と同じ論点） |
+| 2 | 参照リンクで手順書を指す。本体は Git に置ける | 定義の原本を GitHub に置く案（データの置き場所と管理 §8.1 の未決 N7: 定義の原本を GitHub に置くか）。Glue へは Actions で同期（[インフラ構成](../architecture/03-infrastructure.md) §8.3） | 記事の形と同じ。N7 が決まれば揃う |
+| 3 | 見本の SQL（Golden query） | データモデルの「照会の規則」（基準日を付けて読む等）を、見本の SQL にして参照リンクで渡す | 基準日を強制する方法がまだ無い（データの置き場所と管理 §2.2） |
+| 4 | **間違えやすいデータにも注意書き** | 各アプリにマスタのローカルコピーを持たせる場合（データの置き場所と管理 §2.4 の N6、**未決**）や、配信方式の段階 2（[システム構成](../architecture/02-system.md) §3）で別の DB に写す場合は、データ HUB と各アプリに似た名前の表ができる。その場合は**写しの側に「正式な値はデータ HUB」と書く**想定 | どの写しに注意書きを付けるかの一覧が無い |
+| 5 | 自動検出（数分で反映、クローラ不要） | Aurora の取り込みは**プレビュー**（東京は対象）。インフラ構成 §8.3 にクローラ案があり、一般提供を待つかクローラで始めるか（N19）はインフラ構成 §8 の未決として保留 | 記事の「数分」は登壇者の説明で、Aurora で同じかは不明 |
+| 6 | システムテーブルで「フォームの無い表」を抜く | インフラ構成 §8.4 の ⑤ 点検（スキーマ変更を反映する順番。図 A-14）と同じ使い方 | 記事の SQL の例で、そのまま始められそう |
+| 7 | AI の回答に根拠を添える | AI 駆動開発の将来像の「読んだ知識の版と未検証事項を残す」と同じ考え | GrowthNow の製品の中の AI にも同じ形を求めるか |
+| 8 | 3 つの役割 | 管理者 = アーキテクチャ担当・運用、スチュワード = **未決（AI 駆動開発の将来像の N14: スチュワードを誰にするか）**、利用者 = 開発者と Claude Code | スチュワードが決まらないと Enrich が回らない |
+| 9 | カタログはアカウント × リージョン単位 | GrowthNow は 1 つの DB を多数のテナントで共有する。**顧客ごとの用語・指標は製品の中に別に持つ**想定（データの置き場所と管理 §0 の 10） | 記事は「社内の分析」の話で、マルチテナントの製品の話ではない |
+| 10 | **AWS Context**（§3.8）: マークダウン・スキルを手で書く代わりに、文脈をグラフにして全エージェントで共有 | GrowthNow の AI 駆動開発は、知識 K1〜K8 を Git の Markdown・YAML とスキルで持つ形（AI 駆動開発の将来像）。記事が「1 つのエージェント向けに手で書く」と呼ぶやり方に近い。ただし K1〜K8 は Git で全エージェントが共有し、Actions で検査する点で、記事の言う 1 エージェント向けの手書きとは違う | **東京リージョンでは提供されていない**（2026-12-01 の発表時点。データの置き場所と管理 §9.1）。メタデータや照会を東京の外で扱ってよいか（同書の **N9**）が決まるまで、GrowthNow では使えない。文書は同書 §6.1 では S3 → Bedrock ナレッジベース経由で取り込む形で、**Git から直接つなげるかは未確認**。原本を Git に置く N7（同書）と両立するか |
+| 11 | Aurora のデータグループ（§3.8・プレビュー） | GrowthNow は 1 つの DB を多数のテナントで共有し、**行レベルセキュリティで分ける**仮置き（インフラ構成、Q-36: 顧客 A だけ昨日の状態に戻すか） | 「データグループ = テナント」にすれば、テナントごとの暗号鍵・復元・移動ができる候補になる。**個別に復元できるなら、Q-36（顧客 A だけ昨日の状態に戻す）に応える手段の候補**（ただしプレビュー）。記事は 1 クラスタに千個を超えて置けるとだけ書いており、上限は書いていない。想定のテナント数との比較、スキーマを分ける今の設計（データ HUB・販売など）との組み合わせは確かめていない |
+| 12 | Aurora のデータベースブランチング（§3.8・プレビュー） | AI 駆動開発で、Claude Code に動いている DB の形（知識 K8「実物の形」）を見せる場面（AI 駆動開発の将来像） | マスキングを引き継いだ分離コピーなら、顧客のデータを見せずに試せる候補。顧客のデータを開発に使ってよいかは契約の論点 |
+| 13 | Aurora と S3 Tables の統合（§3.8・プレビュー） | Aurora から分析基盤への抽出（インフラ構成の線 13、**方式は未決**）。データ HUB の同期（データの置き場所と管理 §1.0 の N27: データ HUB の置き場所と同期の間隔）とは別物で、関わるのは分析用の写しだけ | 分析用の写しを作る方式の候補になる。分析のための複製なので、**データ HUB（唯一の正式データ）そのものを置き換えるものではないと筆者は見ている** |
+| 14 | DuckDB を搭載した Athena（§3.8・プレビュー） | 分析基盤の仮置きは S3（Iceberg）+ Redshift Serverless（インフラ構成、Q-32: DWH / クエリ基盤を何にするか） | 製品の中の AI が 1 つの質問で多数のクエリを投げる前提なら、比較の候補に足す。費用は記事の「最大 50% 減」しか無い |
 
-**一番効きそうなのは、記事の結びの「小さく試す」です。** GrowthNow なら、「品目の正式名称はどの表から引くか」のように**いつも聞かれる問い**を 1 つ選び、答え（使う表・SQL・除く条件）と、間違えやすい表の注意書きを書くところから始められます。
+**一番効きそうなのは、記事の結びの「小さく試す」だ。** GrowthNow なら、「品目の正式名称はどの表から引くか」のように**いつも聞かれる問い**を 1 つ選び、答え（使う表・SQL・除く条件）と、間違えやすい表の注意書きを書くところから始められる。
 
 ---
 
@@ -387,7 +387,7 @@ GrowthNow の文書（アーキ 03〜06）と照らし合わせます。**ここ
 | 記事が挙げた公式ドキュメント | [自動検出](https://docs.aws.amazon.com/glue/latest/dg/catalog-auto-discovery.html) / [業務文脈](https://docs.aws.amazon.com/glue/latest/dg/catalog-business-context.html) / [セマンティック検索](https://docs.aws.amazon.com/glue/latest/dg/catalog-semantic-search.html) / [システムテーブル](https://docs.aws.amazon.com/glue/latest/dg/catalog-system-tables.html) / [参照リンク](https://docs.aws.amazon.com/glue/latest/dg/catalog-reference-links.html) | **今回は取得していない**（リンクの記載のみ） |
 | 一般提供の発表 | [自動取り込み・注釈・セマンティック検索](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-semantic-search/) / [Snowflake・Databricks との連携](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-third-party-catalog-integrations/) | **今回は取得していない** |
 | §3.8（記事） | 提供リージョン・料金・Glue との関係を除く記述: [AWS でエージェントのデータ活用能力を最大化](https://aws.amazon.com/jp/blogs/news/aws-helps-agents-do-more-with-your-data/)（AWS ブログ、Matt Wood、2026-12-15） | 2026-12-16 / **curl** / 本文 7,481 字を抽出して全文を読んだ |
-| §3.8（公式） | 提供リージョン・料金・Glue が情報源であること・Bedrock 経由: [アーキ 05](../architecture/05-data-future.md) の出典（[AWS Context is now generally available](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/)（2026-12-01）・[AWS Context pricing](https://aws.amazon.com/data/context/pricing/)・[AWS Glue tables and S3 tables - AWS Context](https://docs.aws.amazon.com/context/latest/userguide/glue-data-catalog-source.html)） | 本資料では読み直していない（アーキ 05 の確認結果を引用） |
+| §3.8（公式） | 提供リージョン・料金・Glue が情報源であること・Bedrock 経由: [データの置き場所と管理](../architecture/05-data-future.md) の出典（[AWS Context is now generally available](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/)（2026-12-01）・[AWS Context pricing](https://aws.amazon.com/data/context/pricing/)・[AWS Glue tables and S3 tables - AWS Context](https://docs.aws.amazon.com/context/latest/userguide/glue-data-catalog-source.html)） | 本資料では読み直していない（データの置き場所と管理の確認結果を引用） |
 | §3.8 の英語の原文 | 記事末尾の「原文」リンク（[aws.amazon.com/jp/blogs/aws/…](https://aws.amazon.com/jp/blogs/aws/aws-helps-agents-do-more-with-your-data/)） | **取得していない**。訳の確認はしていない |
 | §3.8 が挙げた製品ページ | [AWS Context](https://aws.amazon.com/data/context) / [Amazon Athena](https://aws.amazon.com/athena/) / [Agent Toolkit for AWS](https://aws.amazon.com/products/developer-tools/agent-toolkit-for-aws/) / [re:Invent News Brief](https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates) | **取得していない**（リンクの記載のみ）。Aurora の新機能には記事内のリンクが無い |
 | 図のアイコン | AWS・GitHub・Claude のロゴは [Simple Icons](https://simpleicons.org/)（v16.41.0、CC0-1.0）のパスを使用。人のアイコンは自作 | 2026-12-16 |

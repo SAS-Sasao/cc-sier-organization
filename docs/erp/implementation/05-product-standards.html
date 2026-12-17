@@ -273,7 +273,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>対象</td><td>製品のデータ構造・API・イベント・テナント分離・監査証跡など、後から直せない標準</td></tr>
 <tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="../architecture/04-data.html">アーキテクチャ 04 データ</a> / <a href="02-knowledge-generation.html">02 知識からの生成</a></td></tr>
+<tr><td>関連</td><td><a href="../architecture/04-data.html">データモデル</a> / <a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a></td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h0">1. 扱う仕組み</h2>
@@ -281,13 +281,13 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <thead><tr><th>#</th><th>仕組み</th><th>状況（2026-12-07 実測）</th><th>根拠（実測）</th></tr></thead><tbody>
 <tr><td>X-11</td><td>共通データ構造</td><td>❌ <strong>無し</strong></td><td>本書 §2 で扱う</td></tr>
 <tr><td>X-12</td><td>イベント定義</td><td>❌ <strong>無し</strong></td><td>本書 §2 で扱う</td></tr>
-<tr><td>L-19</td><td>マスタ統合</td><td>❌ <strong>無し</strong></td><td>方式案は <a href="../architecture/02-system.html">アーキテクチャ システム構成</a>。標準は未着手</td></tr>
-<tr><td>L-20</td><td>イベント連携</td><td>❌ <strong>無し</strong></td><td>基盤の選定も未（Q-34）</td></tr>
-<tr><td>L-21</td><td>既存アプリ統合</td><td>❌ <strong>無し</strong></td><td>既存の中身が未確認（Q-29 / Q-30）</td></tr>
+<tr><td>L-19</td><td>マスタ統合</td><td>❌ <strong>無し</strong></td><td>方式案は <a href="../architecture/02-system.html">システム構成</a>。標準は未着手</td></tr>
+<tr><td>L-20</td><td>イベント連携</td><td>❌ <strong>無し</strong></td><td>基盤の選定も未（Q-34: イベント配信基盤）</td></tr>
+<tr><td>L-21</td><td>既存アプリ統合</td><td>❌ <strong>無し</strong></td><td>既存の中身が未確認（Q-29: 既存アプリの中身 / Q-30: 統合か連携か）</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h1">2. 標準化の単位</h2>
-<p><a href="01-claude-code.html">01</a> が扱う<strong>開発環境</strong>（<code>.claude/</code> 配下）の標準化とは別に、本書は<strong>プロダクトそのものの標準化</strong>を扱います。</p>
+<p><a href="01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a> が扱う<strong>開発環境</strong>（<code>.claude/</code> 配下）の標準化とは別に、本書は<strong>プロダクトそのものの標準化</strong>を扱う。</p>
 <!-- diagram:o-08 -->
 <div class="fig">
 <svg viewBox="0 0 1000 486" role="img" aria-label="標準化の 2 軸。左が開発環境の標準化（いつでも直せる）、右がプロダクトの標準化（後から直せない）。右の 8 単位はすべて未着手で、概要設計までに決める必要がある。" style="width:100%;height:auto;min-width:min(100%,820px);max-width:1000px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
@@ -334,7 +334,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <text x="36" y="262" font-size="10" fill="var(--muted)">変えると開発のやり方が変わる。走りながら直してよい</text>
   <rect x="36" y="276" width="386" height="52" rx="9" fill="var(--bg2)" stroke="var(--accent)" stroke-dasharray="5 4"/>
   <text x="50" y="296" font-size="10.5" font-weight="700" fill="var(--text)">現状: 標準あり 5 / 一部 4 / 無し 3</text>
-  <text x="50" y="314" font-size="9.5" fill="var(--muted)">詳細はサブ設計 01 と O-05 の図</text>
+  <text x="50" y="314" font-size="9.5" fill="var(--muted)">詳細はインプリメント設計「AI 駆動開発の環境」と図 O-05（標準化の単位）</text>
   <rect x="462" y="44" width="518" height="368" rx="14" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg3))" stroke="var(--accent2)" stroke-width="1.8"/>
   <rect x="462" y="44" width="518" height="36" rx="14" fill="var(--accent2)"/>
   <rect x="462" y="66" width="518" height="14" fill="var(--accent2)"/>
@@ -396,37 +396,37 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <details>
 <summary>詳細: なぜ「共通マスタ DB」が標準化の単位なのか</summary>
-<p>GrowthNow は<strong>複数のモジュールが 1 つの製品として売られます</strong>。 販売管理が持つ得意先と、会計が持つ取引先が別物なら「全データを保有」は名乗れません。</p>
-<p>共通マスタをハブに置く方式を採るなら、<strong>次を製品の標準として固定</strong>する必要があります。</p>
+<p>GrowthNow は<strong>複数のモジュールが 1 つの製品として売られる</strong>。 販売管理が持つ得意先と、会計が持つ取引先が別物なら「全データを保有」は名乗れない。</p>
+<p>共通マスタをハブに置く方式を採るなら、<strong>次を製品の標準として固定</strong>する必要がある。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>決めること</th><th>例</th></tr></thead><tbody>
-<tr><td>スキーマの分け方</td><td><code>hub</code>（ゴールデンマスタ・伝票の連結・在庫の移動と残高）/ <code>integration</code>（送信待ちイベント・ジョブ・取込の履歴）と、各アプリのスキーマ（<a href="../architecture/03-infrastructure.html">03</a> §4.1）</td></tr>
+<tr><td>スキーマの分け方</td><td><code>hub</code>（ゴールデンマスタ・伝票の連結・在庫の移動と残高）/ <code>integration</code>（送信待ちイベント・ジョブ・取込の履歴）と、各アプリのスキーマ（<a href="../architecture/03-infrastructure.html">インフラ構成</a> §4.1）</td></tr>
 <tr><td>全社 ID の形</td><td>取引先 <code>BP-00042</code> のような、モジュール非依存の識別子</td></tr>
 <tr><td>コード対応表</td><td>販売の <code>C-015</code> と会計の <code>V-098</code> を同じ全社 ID に結ぶ表</td></tr>
 <tr><td>請求先・納入先・支払先</td><td><strong>同一法人でも別に識別する</strong>（1 つにまとめると請求と配送が破綻する）</td></tr>
-<tr><td>配信方式</td><td>同期 API / イベント / CDC のどれで配るか（Q-33）</td></tr>
+<tr><td>配信方式</td><td>同期 API / イベント / CDC のどれで配るか（Q-33: マスタの配信方式）</td></tr>
 </tbody></table></div>
-<p><strong>ここを個別モジュールの都合で決めさせると、後から統一できません。</strong></p>
+<p><strong>ここを個別モジュールの都合で決めさせると、後から統一できない。</strong></p>
 </details>
 <details>
 <summary>詳細: 開発環境の標準化との違い</summary>
 <div class="table-wrap"><table>
-<thead><tr><th></th><th>開発環境の標準化（<a href="01-claude-code.html">01</a>）</th><th>プロダクトの標準化（本書）</th></tr></thead><tbody>
+<thead><tr><th></th><th>開発環境の標準化（<a href="01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a>）</th><th>プロダクトの標準化（本書）</th></tr></thead><tbody>
 <tr><td>対象</td><td><code>.claude/</code> 配下・GitHub・クラウド</td><td>製品のデータ構造・API・イベント</td></tr>
 <tr><td>変えたときの影響</td><td>開発のやり方が変わる</td><td><strong>顧客のデータが影響を受ける</strong></td></tr>
 <tr><td>変更の自由度</td><td>高い。いつでも直せる</td><td><strong>低い。移行が必要になる</strong></td></tr>
 <tr><td>決める時期</td><td>走りながらでよい</td><td><strong>概要設計までに決める</strong></td></tr>
 </tbody></table></div>
-<p><strong>右側のほうが取り返しがつきません。</strong> だから 1 月の対象に入れています。</p>
+<p><strong>右側のほうが取り返しがつかない。</strong> だから 1 月の対象に入れている。</p>
 </details>
 <hr>
 <h2 id="h2">関連</h2>
 <ul>
 <li><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></li>
-<li><a href="../architecture/04-data.html">アーキテクチャ 04 データ</a> — 共通マスタの仕分け</li>
-<li><a href="01-claude-code.html">01 AI 駆動開発の環境</a> — 直せる側の標準</li>
+<li><a href="../architecture/04-data.html">データモデル</a> — 共通マスタの仕分け</li>
+<li><a href="01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a> — 直せる側の標準</li>
 </ul>
-  <p class="updated">生成: 2026-12-17 15:18</p>
+  <p class="updated">生成: 2026-12-17 16:17</p>
 </div>
 
 <div id="figBar">

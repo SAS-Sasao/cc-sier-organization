@@ -61,6 +61,19 @@ def doc_index(text, ids):
     return found
 
 
+def doc_name(doc_id, h1):
+    """H1 から本文で使う正式名称を作る（例: 「04 — データモデル（…）」→「データモデル」）。"""
+    t = re.sub(r"^\d\d(?: —)? ", "", h1)
+    t = re.sub(r"^インプリメント設計 \d\d ", "", t)
+    t = re.sub(r"（[^（）]*）$", "", t).strip()
+    t = t.split(" — ")[-1] if t.startswith("ERP 入門 — ") else t.split(" — ")[0]
+    if doc_id.startswith("LB"):
+        return f"ERP 入門「{t}」"
+    if doc_id.startswith("AI") and doc_id != "AI-00":
+        return f"インプリメント設計「{t}」"
+    return t
+
+
 def build():
     ledger = LEDGER.read_text(encoding="utf-8")
     ids = open_ids(ledger)
@@ -75,10 +88,10 @@ def build():
         if not f:
             continue
         cell = "、".join(f"{i}（{'・'.join(f[i])}）" for i in sorted(f, key=sort_key))
-        rows.append((m.group(1), f"| {m.group(1)} | [{h1}]({p.relative_to(ERP)}) | {cell} |"))
+        rows.append((m.group(1), f"| [{doc_name(m.group(1), h1)}]({p.relative_to(ERP)}) | {cell} |"))
     order = {"PM": 0, "AR": 1, "AI": 2, "LB": 3}
     rows.sort(key=lambda r: (order[r[0][:2]], int(r[0][3:])))
-    body = "| 文書 ID | 文書 | 出てくる未決（節） |\n|---|---|---|\n" + "\n".join(r[1] for r in rows)
+    body = "| 文書 | 出てくる未決（節） |\n|---|---|\n" + "\n".join(r[1] for r in rows)
     new = re.sub(r"(<!-- ledger:index -->\n).*?(<!-- /ledger:index -->)",
                  lambda m: m.group(1) + body + "\n" + m.group(2), ledger, flags=re.S)
     return ledger, new

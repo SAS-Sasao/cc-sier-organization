@@ -276,8 +276,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <hr>
 <h2 id="h0">1. ひとことで</h2>
-<p><strong>「全顧客のデータを 1 つの仕組みで持つ」と「顧客ごとに完全に分ける」は、同時には満たせません。</strong></p>
-<p>GrowthNow の中核主張である「全業務アプリ＋全データを保有」は、 どこかで必ずこのトレードオフにぶつかります。ここが概要設計の最初の山です。</p>
+<p><strong>「全顧客のデータを 1 つの仕組みで持つ」と「顧客ごとに完全に分ける」は、同時には満たせない。</strong></p>
+<p>GrowthNow の中核主張である「全業務アプリ＋全データを保有」は、 どこかで必ずこのトレードオフにぶつかる。ここが概要設計の最初の山である。</p>
 <hr>
 <h2 id="h1">2. 業務の視点</h2>
 <h3>2.1 顧客が求めること</h3>
@@ -298,7 +298,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <h3>2.3 ここが衝突する</h3>
 <blockquote>顧客は<strong>分けてほしい</strong>。提供側は<strong>まとめたい</strong>。</blockquote>
-<p>@8,000 円/月という価格（ブループリント）は、<strong>まとめる前提</strong>でなければ成立しない可能性があります。 顧客ごとに環境を立てると、運用コストが価格を超えかねません。</p>
+<p>@8,000 円/月という価格（ブループリント）は、<strong>まとめる前提</strong>でなければ成立しない可能性がある。 顧客ごとに環境を立てると、運用コストが価格を超えかねない。</p>
 <hr>
 <h2 id="h2">3. エンジニアの視点</h2>
 <h3>3.1 マルチテナントの 3 方式</h3>
@@ -309,7 +309,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>プール</strong></td><td>1 つのテーブルに全顧客、<code>tenant_id</code> で分ける</td><td><strong>仕組みに依存</strong></td><td>低い</td><td>容易</td></tr>
 </tbody></table></div>
 <h3>3.2 プール方式の肝は「漏れないこと」の保証</h3>
-<p><code>tenant_id</code> で分ける場合、<strong>1 箇所でも WHERE 句を書き忘れたら他社のデータが見えます。</strong> アプリ層の規律だけで守るのは現実的ではありません。</p>
+<p><code>tenant_id</code> で分ける場合、<strong>1 箇所でも WHERE 句を書き忘れたら他社のデータが見える。</strong> アプリ層の規律だけで守るのは現実的ではない。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>手段</th><th>内容</th></tr></thead><tbody>
 <tr><td>行レベルセキュリティ（RLS）</td><td>DB 側でテナント条件を強制する</td></tr>
@@ -317,14 +317,14 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>共通データアクセス層</td><td>生 SQL を書かせず、必ず層を通す</td></tr>
 <tr><td>テストで検査</td><td>他テナントのデータが取れないことを自動検査する</td></tr>
 </tbody></table></div>
-<blockquote><strong>「気をつける」では守れません。</strong> 仕組みで強制する設計が要ります。</blockquote>
+<blockquote><strong>「気をつける」では守れない。</strong> 仕組みで強制する設計が要る。</blockquote>
 <h3>3.3 方式選択が後から変えられない理由</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>変更</th><th>何が起きるか</th></tr></thead><tbody>
 <tr><td>プール → サイロ</td><td>全顧客のデータを切り出して移設。長時間停止</td></tr>
 <tr><td>サイロ → プール</td><td>全顧客のキーを振り直す。ID 衝突の解決が要る</td></tr>
 </tbody></table></div>
-<p><strong>どちらも全データの移行を伴います。</strong> だから Q-03 は 12/19 の期限なのです。</p>
+<p><strong>どちらも全データの移行を伴う。</strong> だから Q-03（分離水準）は 12/19 の期限なのだ。</p>
 <h3>3.4 分離は DB だけの話ではない</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>層</th><th>分離の論点</th></tr></thead><tbody>
@@ -335,30 +335,30 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>バックアップ / 復元</td><td><strong>1 社だけ復元できるか</strong>（プール方式だと難しい）</td></tr>
 <tr><td>暗号鍵</td><td>顧客ごとに鍵を分けるか</td></tr>
 </tbody></table></div>
-<blockquote><strong>バックアップ / 復元の単位は見落とされがちです。</strong> 「顧客 A だけ昨日の状態に戻したい」に 答えられるかは、方式選択の段階で決まります。</blockquote>
+<blockquote><strong>バックアップ / 復元の単位は見落とされがちだ。</strong> 「顧客 A だけ昨日の状態に戻したい」に 答えられるかは、方式を選ぶ時点で決まる。</blockquote>
 <hr>
 <h2 id="h3">4. データドリブンな ERP を作る立場からの論点</h2>
 <h3>4.1 Q-02 と Q-03 は対で決める</h3>
 <blockquote><strong>Q-02 「全データを保有」はどう持つか</strong> / <strong>Q-03 マルチテナントの分離水準</strong> — ともに 12/19</blockquote>
-<p>この 2 つは独立に決められません。</p>
+<p>この 2 つは独立に決められない。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Q-03 の選択</th><th>Q-02 への影響</th></tr></thead><tbody>
 <tr><td>サイロ</td><td><strong>横断分析ができない</strong>。「全データ保有」の価値が出ない</td></tr>
 <tr><td>プール</td><td>横断分析はできるが、<strong>分離の保証コストが上がる</strong></td></tr>
 <tr><td>ブリッジ</td><td>中間。横断分析には集約の仕組みが別途要る</td></tr>
 </tbody></table></div>
-<p><strong>「全データを保有して分析に使う」という主張を取るなら、サイロは選べません。</strong> 逆に、顧客が完全分離を求めるなら、横断分析の主張を下げる必要があります。</p>
+<p><strong>「全データを保有して分析に使う」という主張を取るなら、サイロは選べない。</strong> 逆に、顧客が完全分離を求めるなら、横断分析の主張を下げる必要がある。</p>
 <h3>4.2 「全データ保有」の 2 つの意味を分ける</h3>
-<p>ブループリントの文言は、2 通りに読めます。</p>
+<p>ブループリントの文言は、2 通りに読める。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>読み方</th><th>意味</th><th>必要なもの</th></tr></thead><tbody>
 <tr><td><strong>(a) 顧客ごとの全業務データ</strong></td><td>1 社の業務が GrowthNow 内で完結する</td><td>モジュール間の統合</td></tr>
 <tr><td><strong>(b) 全顧客を横断したデータ</strong></td><td>顧客をまたいだ比較・ベンチマーク</td><td>テナント横断の集計基盤＋<strong>顧客の同意</strong></td></tr>
 </tbody></table></div>
-<p>(a) だけなら分離方式は自由に選べます。 <strong>(b) を含むなら、契約・プライバシーの論点が入ります</strong>（顧客データを他社との比較に使ってよいか）。</p>
-<p>→ <strong>どちらの意味かが確認できていません</strong>（確認事項一覧の LB-05-1）。意味によって設計も契約も変わります。</p>
+<p>(a) だけなら分離方式は自由に選べる。 <strong>(b) を含むなら、契約・プライバシーの論点が入る</strong>（顧客データを他社との比較に使ってよいか）。</p>
+<p>→ <strong>どちらの意味かが確認できていない</strong>（<a href="../verification-items.html">確認事項一覧</a> の LB-05-1）。意味によって設計も契約も変わる。</p>
 <h3>4.3 アドオンとの衝突（Q-01）</h3>
-<p><a href="01-erp-toha.html">01 ERP とは何か</a> §4.2 で触れた衝突が、ここで具体化します。</p>
+<p><a href="01-erp-toha.html">ERP 入門「ERP とは何か」</a> §4.2 で触れた衝突が、ここで具体化する。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>アドオンで許す範囲</th><th>データ構造への影響</th><th>横断分析への影響</th></tr></thead><tbody>
 <tr><td>画面の変更のみ</td><td>なし</td><td>なし</td></tr>
@@ -366,10 +366,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>任意の項目を追加</td><td>顧客ごとにスキーマが違う</td><td><strong>横断分析が困難</strong></td></tr>
 <tr><td>任意のテーブルを追加</td><td>構造が分裂</td><td><strong>横断分析は不可能に近い</strong></td></tr>
 </tbody></table></div>
-<p><strong>「顧客がある程度自由に改修できる」（D-02）の "ある程度" は、この表のどこで線を引くかです。</strong> 下に行くほど顧客の自由度は上がり、「全データ保有」の価値は下がります。</p>
+<p><strong>「顧客がある程度自由に改修できる」（D-02: キントーン化の意味）の "ある程度" は、この表のどこで線を引くかである。</strong> 下に行くほど顧客の自由度は上がり、「全データ保有」の価値は下がる。</p>
 <h3>4.4 締め処理と分離（Q-03 の条件）</h3>
-<p><a href="02-kaikei.html">02 会計の基本</a> §4.3 で触れたとおり、月次締めは顧客ごとに走ります。 Q-03 を決めるときは、<strong>「ある顧客の締め処理が他の顧客を待たせないこと」</strong>を条件に含めてください。</p>
-<p>プール方式では、これは<strong>処理層の分離</strong>（キュー・同時実行制御）で担保する話になります。 データの分離だけ考えていると見落とします。</p>
+<p><a href="02-kaikei.html">ERP 入門「会計の基本」</a> §4.3 で触れたとおり、月次締めは顧客ごとに走る。 Q-03（分離水準）を決めるときは、<strong>「ある顧客の締め処理が他の顧客を待たせないこと」</strong>を条件に含めること。</p>
+<p>プール方式では、これは<strong>処理層の分離</strong>（キュー・同時実行制御）で担保する話になる。 データの分離だけ考えていると見落とす。</p>
 <hr>
 <h2 id="h4">5. 用語（業務用語 ↔ 技術用語）</h2>
 <div class="table-wrap"><table>
@@ -386,11 +386,11 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <div class="table-wrap"><table>
 <thead><tr><th>内容</th><th>出典</th></tr></thead><tbody>
 <tr><td>3 方式</td><td>サイロ / プール / ブリッジ。<strong>外部の一次情報を取得していない</strong>。モデルの知識に基づく記述</td></tr>
-<tr><td>GrowthNow の主張</td><td>全業務アプリ＋全データ保有、アドオン環境、@8,000 円: ブループリント（<strong>画像 PDF の目視読み取り</strong>。数値は Q-15 / D-03 で要確認）</td></tr>
-<tr><td>Q-01 / Q-02 / Q-03</td><td><a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>GrowthNow の主張</td><td>全業務アプリ＋全データ保有、アドオン環境、@8,000 円: ブループリント（<strong>画像 PDF の目視読み取り</strong>。数値は Q-15（現状サービスの数字）/ D-03（ブループリントの数値の扱い）で要確認）</td></tr>
+<tr><td>Q-01（改修の線引き）/ Q-02（データの持ち方）/ Q-03（分離水準）</td><td><a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>衝突の指摘</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画 §3.1</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2026-12-17 15:18</p>
+  <p class="updated">生成: 2026-12-17 16:17</p>
 </div>
 
 <div id="figBar">
