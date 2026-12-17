@@ -88,7 +88,7 @@
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-04 未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 39・確認中 1 / 決定 15</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 16</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -194,7 +194,7 @@ AI 駆動開発の将来像（`AR-06`）は、置き場所はアーキテクチ�
 | ID | 成果物 | 目的 | 読み手 | 事前整理での到達 | 材料・受け持つ文書 | 状態 | 旧必須度 |
 |---|---|---|---|---|---|---|---|
 | A-1 | 事業背景・目的 | なぜ作るのか。ブループリントの文章化 | 合 投 | 素案 | [プログラム計画](../../.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md)（ID なし・組織の決定記録） | 🟡 | ◎ |
-| A-2 | ターゲット市場・顧客像 | 233 万社のどこを狙うのか（Q-13: 既存顧客の移行か新規開拓か） | 合 投 | 素案 | [ビジネスアーキテクチャ](architecture/01-business.md)（`AR-01`） | 🟡 | ◎ |
+| A-2 | ターゲット市場・顧客像 | 233 万社のどこを狙うのか（D-16 で決定: 既存顧客はアップセル、新規は AX 系から。社数は未調査） | 合 投 | 素案 | [ビジネスアーキテクチャ](architecture/01-business.md)（`AR-01`） | 🟡 | ◎ |
 | A-3 | 競合比較表 | D365(BC) / 現状クラウド / kintone / 国産会計クラウド | 合 投 | 素案 | [ERP 入門「世の中の ERP と GrowthNow の差別化」](basics/06-erp-landscape.md)（`LB-06`） | 🟡 | ◎ |
 | A-4 | **価格・収益モデルと根拠** | @8,000 円を正当化する価値の定義（Q-14: その価値は何か・Q-41: 課金単位は何か） | 投 | 素案（価格の試算） | [ビジネスアーキテクチャ](architecture/01-business.md)（`AR-01`） | 🟡 | ◎ |
 | A-5 | 目標と達成シナリオ | 120 億/5 年を分解（新規 / 単価向上 / 移行） | 投 | 素案 | [ビジネスアーキテクチャ](architecture/01-business.md)（`AR-01`） | 🟡 | ◎ |

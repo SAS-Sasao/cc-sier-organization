@@ -275,8 +275,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>段階</td><td>事前整理</td></tr>
 <tr><td>成果物</td><td>A-2・A-4・A-5・A-9・B-2・B-3</td></tr>
 <tr><td>対象</td><td>GrowthNow の事業の全体（入口の事業と GrowthNow）でどこから収益を取るか、誰に何を訴えるか、業務のどこが減るか</td></tr>
-<tr><td>答える問い</td><td><strong>Q-13</strong>「既存の 830 社・18 万 Lic は移行対象か、新規開拓か」・<strong>Q-14</strong>「@8,000 円（現状比 20 倍）を正当化する価値は何か」</td></tr>
-<tr><td>数字の出どころ</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画</a> §1.1（ブループリントの目視書き起こし）。ターゲットと道筋はオーナー方針（2026-12-17、口頭）</td></tr>
+<tr><td>答える問い</td><td>旧 Q-13「既存の 830 社・18 万 Lic は移行対象か、新規開拓か」（D-16 で決定）・<strong>Q-14</strong>「@8,000 円（現状比 20 倍）を正当化する価値は何か」</td></tr>
+<tr><td>数字の出どころ</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画</a> §1.1（ブループリントの目視書き起こし）。ターゲットと道筋は D-16（2026-12-17 オーナー決定）</td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="00-overview.html">アーキテクチャ全体像</a> / <a href="02-system.html">システム構成</a> / <a href="../basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
@@ -353,7 +353,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-04 未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 39・確認中 1 / 決定 15</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 16</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -386,8 +386,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h2 id="h0">0. 先に結論</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>問い</th><th>いま言えること</th><th>言えないこと</th></tr></thead><tbody>
-<tr><td><strong>どこで収益を取るか</strong></td><td>入口の事業（AX コンサルティング・AX マイグレーション・受託開発・SES）は一回・人月の収益、GrowthNow は月額で積み上がる収益。<strong>既存顧客はアップセルで GrowthNow へ広げ、新しい顧客は AX マイグレーション・AX コンサルティングから GrowthNow へつなげる</strong>のがオーナー方針（2026-12-17）</td><td>入口の事業の単価・件数と、GrowthNow へ移る割合。<strong>数字は 1 つも無い</strong></td></tr>
-<tr><td><strong>誰に売るか</strong></td><td>国内の、DX が進んでいない中小企業。製造（生産管理）・販売が主で、年商 20 億円以上が目安（オーナー方針 2026-12-17）。既存の勤怠・経費・明細の利用企業と、案件で取引のある企業から当たる</td><td>条件に合う企業が何社あるか。既存 830 社のうち何社が条件に合うか</td></tr>
+<tr><td><strong>どこで収益を取るか</strong></td><td>入口の事業（AX コンサルティング・AX マイグレーション・受託開発・SES）は一回・人月の収益、GrowthNow は月額で積み上がる収益。<strong>既存顧客はアップセルで GrowthNow へ広げ、新しい顧客は AX マイグレーション・AX コンサルティングから GrowthNow へつなげる</strong>のがオーナー決定（D-16）</td><td>入口の事業の単価・件数と、GrowthNow へ移る割合。<strong>数字は 1 つも無い</strong></td></tr>
+<tr><td><strong>誰に売るか</strong></td><td>国内の、DX が進んでいない中小企業。製造（生産管理）・販売が主で、年商 20 億円以上が目安（D-16）。既存の勤怠・経費・明細の利用企業と、案件で取引のある企業から当たる</td><td>条件に合う企業が何社あるか。既存 830 社のうち何社が条件に合うか</td></tr>
 <tr><td><strong>何を訴えるか</strong></td><td>販売・生産から勤怠・給与・会計までを 1 つにし、二重入力と突合を減らすこと。大手 ERP より安いこと。自社で改修できること</td><td>どれも連携層・課金単位・改修の線引きの未決に依存する（§3）</td></tr>
 <tr><td><strong>どこが減るか</strong></td><td>工程の間の受け渡しを <strong>10 箇所</strong>洗い出した。9 箇所は人手を<strong>想定</strong>、1 箇所は現状が未確認。業務側の未決に依存せず消せるのは 2 箇所</td><td><strong>顧客の実業務は 1 社も見ていない。何時間減るかは 1 件も測っていない</strong></td></tr>
 <tr><td><strong>120 億に届くか</strong></td><td>全ライセンス一律 @8,000 円なら、既存 18 万ライセンスの <strong>69%（12.5 万）が移れば年 120 億</strong>（ライセンスフィーだけ）</td><td>何割が移るか。120 億が年額か累計か。入口の事業の売上を含むか</td></tr>
@@ -400,7 +400,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p><strong>図 Y-06</strong> 事業の全体と、GrowthNow への道筋</p>
 <!-- diagram:y-06 -->
 <div class="fig">
-<svg viewBox="0 0 1160 510" role="img" aria-label="事業の全体と、GrowthNow への道筋。左に顧客 3 種（既存の勤怠・経費・明細の利用企業、既存の案件で取引のある企業、新規の DX が進んでいない中小企業: 製造・販売、年商 20 億円以上の目安、国内）。中央に入口の事業 4 つ（AX コンサルティング、AX マイグレーション、受託開発・ERP カスタマイズ、SES）で、一回・人月の収益。右に GrowthNow で、ライセンスフィー（月額）・初期移行費用・受託追加開発・導入と活用の AX コンサルの 4 つの収益。顧客はどれも、国内・中小・DX が進んでいない・製造と販売・年商 20 億円以上の目安の条件で絞る。緑の実線はオーナー方針の道筋で、AX コンサルティングと AX マイグレーションから GrowthNow へ、既存顧客（勤怠・経費・明細の利用企業と、案件で取引のある企業）から GrowthNow へ段階的に広げるアップセル。受託開発からは将来の素案として点線。下に、原価の側の土台として AI 駆動開発。" style="width:100%;height:auto;min-width:900px;max-width:1160px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1160 510" role="img" aria-label="事業の全体と、GrowthNow への道筋。左に顧客 3 種（既存の勤怠・経費・明細の利用企業、既存の案件で取引のある企業、新規の DX が進んでいない中小企業: 製造・販売、年商 20 億円以上の目安、国内）。中央に入口の事業 4 つ（AX コンサルティング、AX マイグレーション、受託開発・ERP カスタマイズ、SES）で、一回・人月の収益。右に GrowthNow で、ライセンスフィー（月額）・初期移行費用・受託追加開発・導入と活用の AX コンサルの 4 つの収益。顧客はどれも、国内・中小・DX が進んでいない・製造と販売・年商 20 億円以上の目安の条件で絞る。緑の実線は D-16（オーナー決定）の道筋で、AX コンサルティングと AX マイグレーションから GrowthNow へ、既存顧客（勤怠・経費・明細の利用企業と、案件で取引のある企業）から GrowthNow へ段階的に広げるアップセル。受託開発からは将来の素案として点線。下に、原価の側の土台として AI 駆動開発。" style="width:100%;height:auto;min-width:900px;max-width:1160px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="y6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="y6g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker></defs>
   <text x="20" y="30" font-size="13.5" font-weight="700" fill="var(--accent2)">顧客（どれも §2.1 の条件で絞る）</text>
   <text x="340" y="30" font-size="13.5" font-weight="700" fill="var(--accent2)">入口の事業（一回・人月の収益）</text>
@@ -419,7 +419,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <text x="32" y="332" font-size="10.5" fill="var(--muted)">業種: 製造（生産管理）・販売</text>
   <text x="32" y="348" font-size="10.5" fill="var(--muted)">規模: 年商 20 億円以上（目安）</text>
   <text x="32" y="364" font-size="10.5" fill="var(--muted)">地域: 国内（当面）</text>
-  <text x="32" y="380" font-size="10.5" fill="var(--muted)">オーナー方針 2026-12-17</text>
+  <text x="32" y="380" font-size="10.5" fill="var(--muted)">オーナー決定 D-16</text>
   <rect x="340" y="84" width="300" height="64" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
   <text x="352" y="105" font-size="13" font-weight="700" fill="var(--text)">AX コンサルティング</text>
   <text x="352" y="124" font-size="10.5" fill="var(--muted)">業務と AI 活用の支援 / コンサルフィー</text>
@@ -466,7 +466,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <text x="500" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ok)">既存顧客は段階的に広げる（アップセル）</text>
   <rect x="20" y="420" width="1120" height="48" rx="10" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.2"/>
   <text x="580" y="449" text-anchor="middle" font-size="12" fill="var(--text)"><tspan font-weight="700">AI 駆動開発（Claude Code）</tspan> — 自社の開発力。受託・移行・GrowthNow の開発の原価を下げる（原価の側に置いたのは執筆者の整理）</text>
-  <text x="580" y="494" text-anchor="middle" font-size="10.5" fill="var(--muted)">緑の実線はオーナー方針の道筋（2026-12-17）。入口の事業の売上と、GrowthNow へ移る割合は、まだ 1 つも数字が無い</text>
+  <text x="580" y="494" text-anchor="middle" font-size="10.5" fill="var(--muted)">緑の実線は D-16（オーナー決定 2026-12-17）の道筋。入口の事業の売上と、GrowthNow へ移る割合は、まだ 1 つも数字が無い</text>
 </svg>
 </div>
 <!-- /diagram:y-06 -->
@@ -476,8 +476,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>GrowthNow ライセンス</strong></td><td>全業務アプリ + 全データの保有</td><td><strong>月額・継続</strong>（@8,000 円 / 月の想定。課金単位は Q-41）</td><td>本体</td><td>ブループリント</td></tr>
 <tr><td>GrowthNow 初期移行費用</td><td>現行システムからの取り込み・名寄せ</td><td>一回</td><td>導入のたびに発生</td><td>ブループリント</td></tr>
 <tr><td>GrowthNow 受託追加開発</td><td>個社向けのアドオン（ユーザー固有アドオン環境）</td><td>一回</td><td>導入後の拡張</td><td>ブループリント</td></tr>
-<tr><td><strong>AX コンサルティング</strong></td><td>業務と AI 活用の支援</td><td>一回（コンサルフィー）</td><td><strong>入口。GrowthNow の導入につなげる</strong></td><td>ブループリント・オーナー方針</td></tr>
-<tr><td><strong>AX マイグレーション</strong></td><td>現行レガシーの移行</td><td>一回（請負）</td><td><strong>入口。移行先として GrowthNow を提案する</strong></td><td>ブループリント・オーナー方針</td></tr>
+<tr><td><strong>AX コンサルティング</strong></td><td>業務と AI 活用の支援</td><td>一回（コンサルフィー）</td><td><strong>入口。GrowthNow の導入につなげる</strong></td><td>ブループリント・D-16</td></tr>
+<tr><td><strong>AX マイグレーション</strong></td><td>現行レガシーの移行</td><td>一回（請負）</td><td><strong>入口。移行先として GrowthNow を提案する</strong></td><td>ブループリント・D-16</td></tr>
 <tr><td>受託開発・ERP カスタマイズ</td><td>他新規開発・AI 受託開発・ERP のカスタマイズ</td><td>一回（請負）</td><td>将来の移行先として GrowthNow（素案）</td><td>ブループリント・全体イメージ詳細</td></tr>
 <tr><td>GrowthNow 導入・活用の AX コンサル</td><td>導入と活用の支援</td><td>一回（コンサルフィー）</td><td>導入後。入口の AX コンサルティングとの分け方は §1.3（オーナー未確認）</td><td>ブループリント（AX コンサルフィー）を執筆者が入口と導入後に分けた</td></tr>
 <tr><td>SES</td><td>要員の提供</td><td>人月</td><td>業務知識の蓄積（過去案件の知識を AI 駆動開発で使う。範囲は N31）</td><td>全体イメージ詳細</td></tr>
@@ -485,7 +485,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <blockquote><strong>単価・件数・粗利は、どの事業についても手元に無い。</strong> ブループリントの数字（6 億・830 社・18 万 Lic）は現状クラウドサービスのもので、入口の事業の売上は載っていない。</blockquote>
 <h3>1.2 GrowthNow へつなげる道筋</h3>
-<p>オーナー方針（2026-12-17）の道筋は 3 本。道筋 1・2 はオーナーが挙げたもの。道筋 3 は、ブループリントの単価の引き上げ（@400 → @8,000 円）から執筆者が読んだ案を、オーナーが同日に採用し、「既存顧客はアップセルに持っていく想定」とした。</p>
+<p>D-16（2026-12-17 オーナー決定）の道筋は 3 本。道筋 1・2 はオーナーが挙げたもの。道筋 3 は、ブループリントの単価の引き上げ（@400 → @8,000 円）から執筆者が読んだ案を、オーナーが同日に採用し、「既存顧客はアップセルに持っていく想定」とした。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>道筋</th><th>対象</th><th>入口で取る収益</th><th>GrowthNow で取る収益</th></tr></thead><tbody>
 <tr><td>1</td><td><strong>AX マイグレーション → GrowthNow</strong></td><td>DX が進んでいない企業、案件で取引のある企業</td><td>移行の請負</td><td>移行先として導入 → ライセンス + 初期移行費用</td></tr>
@@ -515,7 +515,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <hr>
 <h2 id="h2">2. 誰に売るか — ターゲットと顧客の獲得</h2>
-<h3>2.1 狙う顧客層（オーナー方針 2026-12-17）</h3>
+<h3>2.1 狙う顧客層（D-16）</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>軸</th><th>条件</th><th>確かめること</th></tr></thead><tbody>
 <tr><td>地域</td><td><strong>国内</strong>（当面）</td><td><span class="badge b-mute">—</span></td></tr>
@@ -549,7 +549,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>訴求点</th><th>誰に効くか</th><th>裏付け（いまの状態）</th></tr></thead><tbody>
 <tr><td>1</td><td><strong>販売・生産から勤怠・給与・会計までを 1 つにする</strong>。二重入力と突合が減る</td><td>業務ごとに別のシステムや表計算を使っている企業</td><td>§4 の 10 箇所のうち 7 箇所が連携層を前提にしており、連携層は未実装。会計を中に持つかは Q-39</td></tr>
-<tr><td>2</td><td><strong>いまの勤怠・経費・明細のデータをそのまま引き継げる</strong></td><td>既存の利用企業</td><td>移行機能の設計が無い（Q-13）</td></tr>
+<tr><td>2</td><td><strong>いまの勤怠・経費・明細のデータをそのまま引き継げる</strong></td><td>既存の利用企業</td><td>移行機能の設計が無い（既存顧客をアップセルで移すことは D-16 で決定。移行機能の範囲は未決）</td></tr>
 <tr><td>3</td><td><strong>大手の ERP より安い</strong>（@8,000 円 / 月。ブループリントは D365 BC を @20,000 円と記載）</td><td>ERP の費用で導入をあきらめていた企業</td><td>課金単位が未決（Q-41）で、比べる単位が揃っていない（§6.3）。価格の比較は <a href="../basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a>（図 Y-02）</td></tr>
 <tr><td>4</td><td><strong>自社で画面や項目を直せる</strong>（キントーン化。D-02）</td><td>業務の変化が速い企業、カスタマイズ費用を抑えたい企業</td><td>直せる範囲の線引きが未決（Q-01）</td></tr>
 <tr><td>5</td><td><strong>BI ツールやコンサルなしで経営の数字が見える</strong></td><td>月次の集計を手でまとめている企業</td><td>指標定義を誰が持つか（Q-06）、分析基盤（Q-32）が未決</td></tr>
@@ -894,7 +894,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>ブループリントの記載どおり</td><td>6 億</td><td><strong>全数が移行</strong>（6 億 × 20）</td></tr>
 <tr><td>ライセンス数 × 単価で計算</td><td>8.64 億</td><td><strong>69% が移行</strong>（12.5 万 Lic）。全数なら 172.8 億</td></tr>
 </tbody></table></div>
-<p><strong>どちらの読み方でも、要るのは 12.5 万ライセンスだ</strong>（120 億 ÷ @8,000 円 ÷ 12 か月）。違うのは、それが全数か 18 万の 69% かだけ。 どちらの目標かは Q-15（現状サービスの正体）が決まるまで分からない。必要な移行率が 3 割違うと、移行機能への投資の重みが変わる（Q-13: 既存 830 社は移行対象か）。</p>
+<p><strong>どちらの読み方でも、要るのは 12.5 万ライセンスだ</strong>（120 億 ÷ @8,000 円 ÷ 12 か月）。違うのは、それが全数か 18 万の 69% かだけ。 どちらの目標かは Q-15（現状サービスの正体）が決まるまで分からない。必要な移行率が 3 割違うと、移行機能への投資の重みが変わる（既存顧客を移すことは D-16 で決定。移る割合は未確認）。</p>
 <p><strong>この計算はライセンスフィーだけだ。</strong> 入口の事業（§1.1 の AX コンサルティング・AX マイグレーション・受託・SES）の売上と、GrowthNow の初期移行費用・受託追加開発は入っていない。ブループリントの 120 億がこれらを含むかは未確認。</p>
 <hr>
 <h2 id="h6">6. @8,000 円は見合うか — 1 社あたりで見る</h2>
@@ -942,10 +942,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <div class="table-wrap"><table>
 <thead><tr><th>成果物</th><th>本書から渡すもの</th><th>まだ要る入力</th><th>関わる未決</th></tr></thead><tbody>
 <tr><td>A-1 事業背景・目的</td><td>（参考）§1 事業の全体像</td><td>ブループリントの意図（オーナーへの確認）</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>A-2 ターゲット市場・顧客像</td><td>§2 狙う顧客層・既存顧客・新規顧客</td><td>§2.4 の社数（条件に合う国内の企業数、既存 830 社と取引先の内訳）</td><td>Q-13（既存 830 社は移行対象か）・N36（既存 830 社のうち製造業は何社か）</td></tr>
+<tr><td>A-2 ターゲット市場・顧客像</td><td>§2 狙う顧客層・既存顧客・新規顧客</td><td>§2.4 の社数（条件に合う国内の企業数、既存 830 社と取引先の内訳）</td><td>N36（既存 830 社のうち製造業は何社か）。前提は D-16（ターゲットと道筋）</td></tr>
 <tr><td>A-3 競合比較表</td><td>（参考）§3 訴求点と競合に対して言える条件</td><td>中小企業向けの国産クラウド ERP の価格と機能</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>A-4 価格・収益モデルと根拠</td><td>§1.1 事業ごとの収益の取り方・§6 @8,000 円の見合い</td><td>課金単位、入口の事業の単価</td><td>Q-14（@8,000 円を正当化する価値）・Q-41（課金単位）</td></tr>
-<tr><td>A-5 目標と達成シナリオ</td><td>§1.2 道筋・§5 売上の計算</td><td>入口の事業の件数と GrowthNow へ移る割合、120 億が年額か累計か</td><td>Q-13（既存 830 社は移行対象か）・Q-15（現状クラウドサービスの正体）</td></tr>
+<tr><td>A-5 目標と達成シナリオ</td><td>§1.2 道筋・§5 売上の計算</td><td>入口の事業の件数と GrowthNow へ移る割合、120 億が年額か累計か</td><td>Q-15（現状クラウドサービスの正体）。前提は D-16（ターゲットと道筋）</td></tr>
 <tr><td>A-7 プロダクトロードマップ</td><td>（参考）§2.2 勤怠・経費・明細から広げる順</td><td>最初に出す範囲（MVP）</td><td>Q-39（会計・勤怠・経費・明細をどの群に置くか）</td></tr>
 <tr><td>A-8 ブランディング素案</td><td>（参考）§3 訴求点</td><td>名前・トーン。訴求点の顧客への確認（訴求点はどれも未確認）</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>A-9 マーケティング素案</td><td>§2 誰に・§3 何を</td><td>届け方（チャネル）、道筋の各段の数字</td><td><span class="badge b-mute">—</span></td></tr>
@@ -960,7 +960,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>マスタを 1 つにする</td><td>ハブが正本を持つ</td><td><a href="02-system.html">システム構成</a> §1・§5</td><td>Q-37（既存アプリの組み込み方）未決</td></tr>
 <tr><td>月次を待たずに見える</td><td>分析基盤</td><td><a href="02-system.html">システム構成</a> §3</td><td><strong>Q-32（DWH を何にするか）未決</strong></td></tr>
 <tr><td>説明の手間をなくす</td><td>指標定義を製品に載せる</td><td><span class="badge b-mute">—</span></td><td><strong>Q-06（指標定義を誰が持つか）未決。文書なし</strong></td></tr>
-<tr><td>既存 830 社を移す / AX マイグレーションから GrowthNow へ移す</td><td>移行機能・取込 IF・名寄せ</td><td><span class="badge b-mute">—</span></td><td><strong>Q-13（既存 830 社は移行対象か）未決。文書なし</strong>。AX マイグレーションを入口にする方針（§1.2）で重みが増す</td></tr>
+<tr><td>既存 830 社を移す / AX マイグレーションから GrowthNow へ移す</td><td>移行機能・取込 IF・名寄せ</td><td><span class="badge b-mute">—</span></td><td><strong>既存顧客を移すことは D-16 で決定。移行機能の範囲は未決で、文書なし</strong>。AX マイグレーションを入口にする方針（§1.2）で重みが増す</td></tr>
 <tr><td>@8,000 円で利益を出す</td><td>運用対象を増やさない構成</td><td><a href="02-system.html">システム構成</a> §3 / <a href="03-infrastructure.html">インフラ構成</a></td><td><strong>未試算</strong></td></tr>
 <tr><td>個社対応を本体に入れない</td><td>拡張機構を本体の外に置く</td><td><a href="02-system.html">システム構成</a> §6</td><td>Q-01（顧客が改修できる範囲）未決</td></tr>
 </tbody></table></div>
@@ -975,7 +975,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 <li><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-17 23:25</p>
+  <p class="updated">生成: 2026-12-17 23:30</p>
 </div>
 
 <div id="figBar">
