@@ -436,13 +436,15 @@ def org_chart() -> str:
              f'stroke="{AC2}" stroke-width="1.6" stroke-dasharray="6 4"/>')
     g.append(f'<text x="460" y="442" text-anchor="middle" font-size="13" font-weight="700" fill="{AC2}">'
              f'AI（開発は Claude Code。製品の中の AI は Claude Code と Claude、D-11）</text>')
-    g.append(f'<text x="460" y="466" text-anchor="middle" font-size="10.5" fill="{M}">'
-             f'各チームの「作る」を受け持つ。直近は案まで作り人が承認する（図 A-10）。近い将来は人へ回す例外以外を自動で流す案（図 A-24・N33）</text>')
+    g.append(f'<text x="460" y="460" text-anchor="middle" font-size="10.5" fill="{M}">'
+             f'各チームの「作る」を受け持つ。直近は案まで作り人が承認する（AI 駆動開発のブループリント。図 A-10）</text>')
+    g.append(f'<text x="460" y="476" text-anchor="middle" font-size="10.5" fill="{M}">'
+             f'近い将来は人へ回す例外以外を自動で流す素案（GrowthNow のソフトウェアファクトリー。図 A-24・N33: 人へ回す例外の範囲）</text>')
     g.append(f'<rect x="30" y="494" width="860" height="40" rx="10" fill="{BG3}" stroke="{BD}" stroke-width="1.2"/>')
     g.append(f'<text x="460" y="519" text-anchor="middle" font-size="12" fill="{T}">'
              f'<tspan font-weight="700">仕組み</tspan> — CI・機械 / 構造 / 独立レビュー（L0〜L2）・記録（未決事項台帳・task-log）</text>')
     g.append(f'<text x="460" y="558" text-anchor="middle" font-size="10.5" fill="{M}">'
-             f'箱は役割で、人数ではない。1 人が複数の箱を兼ねてよい。具体的な割り当ては 2/1 以降に決める</text>')
+             f'箱は役割で、人数ではない。1 人が複数の箱を兼ねてよい。人の割り当ては Q-25（実際の体制）で決める</text>')
     body = "\n  ".join(g)
     return (f'<svg viewBox="0 0 920 572" role="img" aria-label="体制図（仮置き）。上から決裁者、PJ 責任者、PM の順に並び、'
             f'PM の下に業務・要件、アーキテクチャ、開発、品質・レビュー、インフラ・運用の 5 つの役割が並ぶ。'

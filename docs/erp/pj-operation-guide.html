@@ -288,7 +288,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><strong>「完了」の扱いが変わる</strong> — AI の「できました」は主張であって事実ではない（§12）</li>
 <li><strong>ドキュメントが実行対象になる</strong> — ルールを書けば AI の挙動が変わる。読まれない規約は存在しないのと同じ</li>
 </ol>
-<p>§2 以降は管理の領域ごとの章だ（2026-12-17 にオーナー案で組み替えた）。<strong>枠だけの章（§5.2・§7〜§10・§13・§15・§17）は、2/1 以降に中身を書く。</strong> 体制図（§2.1）も役割の箱だけの仮置きだ。</p>
+<p>§2 以降は管理の領域ごとの章だ。<strong>枠だけの章（§5.2・§7〜§10・§13・§15・§17）は、2/1 以降に中身を書く。</strong> 体制図（§2.1）も役割の箱だけの仮置きだ。</p>
 <hr>
 <h3>文書の立ち位置</h3>
 <!-- diagram:o-01 -->
@@ -869,7 +869,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>読み取り</th><th>運営への効き方</th></tr></thead><tbody>
 <tr><td>1</td><td><strong>残っている仕事の本体は連携層</strong>（中央の 2 つの HUB）。モジュールの作り込みではない</td><td>要件定義・概要設計は、連携層に重心を置く</td></tr>
-<tr><td>2</td><td><strong>橙の破線と「未決」表記の箇所はまだ決まっていない</strong>（サービス HUB の方式 N21 / インフラ / DWH / 顧客改修の線引き / 店舗・購買 / 会計・経費・明細発行の位置づけ / テナント分離の方式）。<strong>図の中に N 番号で示した箇所</strong>（データ HUB の置き場所・同期間隔 N27、マスタの登録の場所 N26）も未決。食い違いの正は D-13・D-14 で決定</td><td>未決のまま進める前提で、§4 の台帳運用に乗せる</td></tr>
+<tr><td>2</td><td><strong>橙の破線と「未決」表記の箇所はまだ決まっていない</strong>（サービス HUB の方式 N21 / インフラ / DWH / 顧客改修の線引き / 店舗・購買 / 会計・経費・明細発行の位置づけ / テナント分離の方式）。<strong>図の中に N 番号で示した箇所</strong>（データ HUB の置き場所・同期間隔 N27、マスタの登録の場所 N26）も未決。食い違いの正は D-13・D-14 で決定</td><td>未決のまま進める前提で、§11 の台帳運用に乗せる</td></tr>
 <tr><td>3</td><td>モジュールごとに成熟度が違う（HCM ほぼ完成 / 販売管理ベータ / 生産管理 PoC）</td><td><strong>同じ扱いで工数を見積もらない</strong></td></tr>
 </tbody></table></div>
 <h3>1.4 詳細はアーキテクチャ文書で管理する</h3>
@@ -883,7 +883,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <hr>
 <h2 id="h2">2. 体制と役割</h2>
-<p><strong>体制はまだ決まっていない</strong>（Q-25: 実際の体制。2026-12-17 時点で未決）。§2.1 の体制図は役割の箱だけを置いた仮置きで、人の割り当ては 2/1 以降に決める。AI の役割は §2.3 に補足として書く。</p>
+<p><strong>体制はまだ決まっていない</strong>（Q-25: 実際の体制。2026-12-17 時点で未決）。§2.1 の体制図は役割の箱だけを置いた仮置きで、人の割り当ては Q-25 で決める。AI の役割は §2.3 に補足として書く。</p>
 <h3>2.1 体制図（仮置き）</h3>
 <p><strong>図 H-02</strong> 体制図（仮置き）</p>
 <!-- diagram:h-02 -->
@@ -943,16 +943,17 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <line x1="810" y1="392" x2="810" y2="420" stroke="var(--accent2)" stroke-width="1.5" stroke-dasharray="2 4"/>
   <rect x="30" y="420" width="860" height="62" rx="10" fill="color-mix(in srgb,var(--accent2) 8%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.6" stroke-dasharray="6 4"/>
   <text x="460" y="442" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent2)">AI（開発は Claude Code。製品の中の AI は Claude Code と Claude、D-11）</text>
-  <text x="460" y="466" text-anchor="middle" font-size="10.5" fill="var(--muted)">各チームの「作る」を受け持つ。直近は案まで作り人が承認する（図 A-10）。近い将来は人へ回す例外以外を自動で流す案（図 A-24・N33）</text>
+  <text x="460" y="460" text-anchor="middle" font-size="10.5" fill="var(--muted)">各チームの「作る」を受け持つ。直近は案まで作り人が承認する（AI 駆動開発のブループリント。図 A-10）</text>
+  <text x="460" y="476" text-anchor="middle" font-size="10.5" fill="var(--muted)">近い将来は人へ回す例外以外を自動で流す素案（GrowthNow のソフトウェアファクトリー。図 A-24・N33: 人へ回す例外の範囲）</text>
   <rect x="30" y="494" width="860" height="40" rx="10" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.2"/>
   <text x="460" y="519" text-anchor="middle" font-size="12" fill="var(--text)"><tspan font-weight="700">仕組み</tspan> — CI・機械 / 構造 / 独立レビュー（L0〜L2）・記録（未決事項台帳・task-log）</text>
-  <text x="460" y="558" text-anchor="middle" font-size="10.5" fill="var(--muted)">箱は役割で、人数ではない。1 人が複数の箱を兼ねてよい。具体的な割り当ては 2/1 以降に決める</text>
+  <text x="460" y="558" text-anchor="middle" font-size="10.5" fill="var(--muted)">箱は役割で、人数ではない。1 人が複数の箱を兼ねてよい。人の割り当ては Q-25（実際の体制）で決める</text>
 </svg>
 </div>
 <!-- /diagram:h-02 -->
 <ul>
 <li>箱は役割であり、人数ではない。1 人が複数の箱を兼ねてよい</li>
-<li>決裁者・PJ 責任者は、未決事項台帳の「決める人」と対応させる（Q-25 が決まるまで、多くの「決める人」が笹尾のままになっている）</li>
+<li>未決事項台帳の「決める人」（企画・業務・アーキ・営業・オーナー・笹尾）と体制図の箱をどう対応させるかは、Q-25 で決める。いまの箱の切り方は仮置きで、オーナー未確認</li>
 <li>顧客・ユーザー企業との接点は、案件が決まってから描く</li>
 </ul>
 <h3>2.2 人と AI の分担</h3>
@@ -964,7 +965,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>回す</strong></td><td>仕組み</td><td>CI、レビュー、公開、記録</td></tr>
 </tbody></table></div>
 <blockquote><strong>人の仕事は減るが、難しくなる。</strong> 「どこまでを AI に任せ、どこで引き取るか」の設計が主業務になるため、<strong>判断の質がそのまま成果物の質</strong>になる。</blockquote>
-<p>表は直近（生成の段階 G1〜G2）の分担だ。近い将来の分担は §2.3 にある。</p>
+<p>表は人と AI の分担の型だ。知識からデータモデルを作る流れで AI がどこまでやるかは、直近と近い将来で変わる（§2.3）。</p>
 <h3>2.3 補足 — AI の役割（2026-12-17 時点）</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>いまの状態</th><th>出典</th></tr></thead><tbody>
@@ -974,11 +975,11 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <p>AI に任せる範囲は、直近と近い将来で変わる（<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §2.3）。</p>
 <div class="table-wrap"><table>
-<thead><tr><th></th><th>直近（AI 駆動開発のブループリント。図 A-10・G1〜G2）</th><th>近い将来（GrowthNow のソフトウェアファクトリー。図 A-24・G3 以降）</th></tr></thead><tbody>
-<tr><td>AI がやる範囲</td><td>データモデルと構成の<strong>案</strong>まで</td><td>設計 → 開発 → テスト → リリース → 打鍵 → 運用を AI のループで回す</td></tr>
+<thead><tr><th></th><th>直近（AI 駆動開発のブループリント。図 A-10・G1〜G2）</th><th>近い将来（GrowthNow のソフトウェアファクトリー。図 A-24・G3 以降。<strong>素案</strong>で、まだ作っていない）</th></tr></thead><tbody>
+<tr><td>AI がやる範囲</td><td>データモデルと構成の<strong>案</strong>まで</td><td>設計 → 開発 → テスト → リリース → 打鍵 → 運用を AI のループで回す案</td></tr>
 <tr><td>人の主な仕事</td><td>依頼を書く・案を読む・承認する（毎回）</td><td>知識ベースの整理、次のアプリの仕様と事業、打鍵の結果の確認、例外の判断</td></tr>
 <tr><td>人が見るところ</td><td>すべての PR</td><td>ループが止めて呼んだ例外、打鍵の結果、仕様、ラインを直す改善案の PR</td></tr>
-<tr><td>前提・未決</td><td><span class="badge b-mute">—</span></td><td>N33（人へ回す例外の範囲）・N31（過去案件の知識を読ませる範囲）・N34（知識と記録の共有）</td></tr>
+<tr><td>前提・未決</td><td>N7（定義の原本）・N10（知識の形式）・N11（知識のリポジトリ）・N13（再現テストの合格基準）・N14（データスチュワード）</td><td>直近に加えて N31（過去案件の知識を読ませる範囲）・N32（ラインの置き場所）・N33（人へ回す例外の範囲）・N34（知識と記録の共有）</td></tr>
 </tbody></table></div>
 <ul>
 <li><strong>任せないこと（直近）</strong>: 区分（ゴールデン／個別）の確定、未決事項の決定、main へのマージ、知識の削除（AI 駆動開発の将来像 §1.2）</li>
@@ -1169,12 +1170,12 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <hr>
 <h2 id="h8">8. 課題管理</h2>
 <blockquote><strong>枠のみ。中身は 2/1 以降に書く</strong>（2026-12-17 時点）。</blockquote>
-<p><strong>課題はすでに起きている問題</strong>を指す。まだ起きていないものはリスク（§10）、決めるべき問いは未決（§11）として別に扱う。</p>
+<p><strong>課題はすでに起きている問題</strong>を指す（言葉の定義。運用の規則ではない）。</p>
 <p>決めること（案）:</p>
 <ul>
 <li>課題の記録先（GitHub の Issue にするか、台帳にするか）</li>
 <li>担当・期限・状態の持ち方</li>
-<li>未決事項台帳・リスクとの行き来（課題が判断を要するときは未決に起票する 等）</li>
+<li>リスク（§10）・未決（§11）と分けて扱うか、どう行き来させるか（課題が判断を要するときに未決へ起票する 等）</li>
 </ul>
 <hr>
 <h2 id="h9">9. 障害管理</h2>
@@ -1185,17 +1186,18 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li>障害の区分（重大度）と、連絡・初動の流れ</li>
 <li>原因の調査と再発防止の記録（ポストモーテム）</li>
 <li>AI が自動で回す部分（近い将来のライン。§2.3）で起きた障害を、誰がどう止めるか</li>
+<li>運用に入った後の障害対応を、引き渡し（§17）で運用・保守の側へ移すか</li>
 </ul>
-<p>運用に入った後の障害対応は、引き渡し（§17）で運用・保守の側に移す。</p>
 <hr>
 <h2 id="h10">10. リスク管理</h2>
 <blockquote><strong>枠のみ。中身は 2/1 以降に書く</strong>（2026-12-17 時点）。</blockquote>
-<p><strong>リスクはまだ起きていない問題</strong>を指す。起きたら課題（§8）に移す。</p>
+<p><strong>リスクはまだ起きていない問題</strong>を指す（言葉の定義。運用の規則ではない）。</p>
 <p>決めること（案）:</p>
 <ul>
 <li>リスクの洗い出しの頻度と記録先</li>
 <li>影響・発生しやすさの評価と、対応（避ける・減らす・移す・受け入れる）</li>
 <li>AI 駆動開発に固有のリスク（AI の誤り・ルールの書き換え・知識の混入）の扱い</li>
+<li>起きたリスクを課題（§8）へ移す手順</li>
 </ul>
 <hr>
 <h2 id="h11">11. 意思決定と未決管理</h2>
@@ -1337,7 +1339,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-17 17:48</p>
+  <p class="updated">生成: 2026-12-17 17:56</p>
 </div>
 
 <div id="figBar">
