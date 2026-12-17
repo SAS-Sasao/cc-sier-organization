@@ -125,7 +125,7 @@
 | 問い | いま言えること | 言えないこと |
 |---|---|---|
 | **どこで収益を取るか** | 入口の事業（AX コンサルティング・AX マイグレーション・受託開発・SES）は一回・人月の収益、GrowthNow は月額で積み上がる収益。**既存顧客はアップセルで GrowthNow へ広げ、新しい顧客は AX マイグレーション・AX コンサルティングから GrowthNow へつなげる**のがオーナー決定（D-16） | 入口の事業の単価・件数と、GrowthNow へ移る割合。**数字は 1 つも無い** |
-| **誰に売るか** | 国内の、DX が進んでいない中小企業。製造（生産管理）・販売が主で、年商 20 億円以上が目安（D-16）。「DX が進んでいない」は DX 推進指標の成熟度レベルをヒアリングで聞いて判定する（§2.5）。既存の勤怠・経費・明細の利用企業と、案件で取引のある企業から当たる | 条件に合う企業が何社あるか。既存 830 社のうち何社が条件に合うか。レベルのしきい値（N40） |
+| **誰に売るか** | 国内の、DX が進んでいない中小企業。製造（生産管理）・販売が主で、年商 20 億円以上が目安（D-16）。DX の進み具合は DX 推進指標の成熟度レベルをヒアリングで聞いて判定し、レベル 3 以下を狙う（レベル 2〜3 は既存システムの移行。§2.5）。既存の勤怠・経費・明細の利用企業と、案件で取引のある企業から当たる | 条件に合う企業が何社あるか。既存 830 社のうち何社が条件に合うか。レベルのしきい値（N40） |
 | **何を訴えるか** | 販売・生産から勤怠・給与・会計までを 1 つにし、二重入力と突合を減らすこと。大手 ERP より安いこと。自社で改修できること | どれも連携層・課金単位・改修の線引きの未決に依存する（§3） |
 | **どこが減るか** | 工程の間の受け渡しを **10 箇所**洗い出した。9 箇所は人手を**想定**、1 箇所は現状が未確認。業務側の未決に依存せず消せるのは 2 箇所 | **顧客の実業務は 1 社も見ていない。何時間減るかは 1 件も測っていない** |
 | **120 億に届くか** | 全ライセンス一律 @8,000 円なら、既存 18 万ライセンスの **69%（12.5 万）が移れば年 120 億**（ライセンスフィーだけ） | 何割が移るか。120 億が年額か累計か。入口の事業の売上を含むか |
@@ -270,7 +270,7 @@ D-16（2026-12-17 オーナー決定）の道筋は 3 本。道筋 1・2 はオ�
 |---|---|---|
 | 地域 | **国内**（当面） | — |
 | 規模 | **中小企業**。**年商 20 億円以上**が目安 | 中小企業基本法（第 2 条）の定義は資本金と従業員数で、年商では決まっていない。どちらの物差しで絞るかは未確認 |
-| DX の進み具合 | **DX が進んでいない企業** | 物差しは DX 推進指標の成熟度レベル。ヒアリングで聞き取って判定する（§2.5。オーナー指示 2026-12-17）。しきい値は未決（N40） |
+| DX の進み具合 | **DX 推進指標のレベル 3 以下**。レベル 0〜1 は DX が進んでいない企業、レベル 2〜3 は既存システムの移行の対象 | 物差しは DX 推進指標の成熟度レベル。ヒアリングで聞き取って判定する（§2.5。オーナー指示 2026-12-17）。レベル 2〜3 を入れるのはオーナー指示 2026-12-18。レベル 4 以上としきい値は未決（N40） |
 | 業種 | **製造（生産管理）・販売**が主 | GrowthNow の ERP 群（販売管理・生産管理・店舗管理。D-09）と合う。生産の形態は N36（既存 830 社のうち製造業は何社で、どの生産形態か） |
 
 ### 2.2 既存顧客への当て方
@@ -296,7 +296,7 @@ D-16（2026-12-17 オーナー決定）の道筋は 3 本。道筋 1・2 はオ�
 | 入口の事業の単価・件数と、GrowthNow へ移る割合 | 120 億の道筋を入口の側から組む（企画の成果物「目標と達成シナリオ」） | 過去の案件の実績、または仮置き |
 | 顧客ごとの DX 推進指標のレベル | 「DX が進んでいない」の判定と入口の振り分け（§2.5） | ヒアリング。既存顧客は案件の担当から聞く案 |
 
-### 2.5 「DX が進んでいない」の判定 — DX 推進指標で測る
+### 2.5 DX レベルの判定と狙う範囲 — DX 推進指標で測る
 
 物差しは、経済産業省と情報処理推進機構（IPA）の「DX 推進指標」（2026 年 2 月改訂）を使う。**顧客の成熟度レベルをヒアリングで聞き取り、そのレベルで判定する**（オーナー指示 2026-12-17）。出典は [「DX推進指標」のガイダンス](https://www.meti.go.jp/policy/it_policy/investment/dx-suishin-guidance.pdf)（2026 年 8 月、84 ページ。以下「ガイダンス」）。**本節のページ番号は PDF のページ番号**（下端に印刷されたページ番号より 1 大きい）。
 
@@ -304,41 +304,44 @@ D-16（2026-12-17 オーナー決定）の道筋は 3 本。道筋 1・2 はオ�
 
 <!-- diagram:y-07 -->
 
-<svg viewBox="0 0 1160 440" role="img" aria-label="DX レベルの判定と入口への振り分け（案）。上に DX 推進指標の成熟度レベル 0〜5（未着手、一部の部門で散発的、全社戦略に基づく一部の部門、各部門、不断の見直しと部門横断、社会価値の創出）。レベル 0〜1（全社戦略が無いか明確でない）を「DX が進んでいない」とみなし、2 つの群の片方でも該当すれば狙う顧客層に入れる案。下に 2 行 2 列の振り分け: 横は戦略・体制の設問 4・10・17、縦は IT システムの設問 23・24・25 のレベル。両方 0〜1 は AX コンサルティングから AX マイグレーション（狙う顧客層の中心）、戦略 2 以上で IT 0〜1 は AX マイグレーション、戦略 0〜1 で IT 2 以上（IT の方針はあるが DX 戦略が明確でない）は AX コンサルティング、両方 2 以上は狙う顧客層の外（案）。データの設問 5・6 は訴求点の選び方、人材の設問 22 は伴走の重み、定量指標のデータ鮮度・決算の日数・業務のデジタル化率は削減の根拠に使う。しきい値は未決。" style="width:100%;height:auto;min-width:900px;max-width:1160px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
-  <text x="20" y="22" font-size="13.5" font-weight="700" fill="var(--accent2)">DX 推進指標の成熟度レベル（全設問共通の考え方）</text>
+<svg viewBox="0 0 1160 440" role="img" aria-label="DX レベルの判定と入口への振り分け。上に DX 推進指標の成熟度レベル 0〜5（未着手、一部の部門で散発的、全社戦略に基づく一部の部門、各部門、不断の見直しと部門横断、社会価値の創出）。レベル 0〜1 は DX が進んでいない企業、レベル 2〜3 は既存システムの移行の対象（オーナー指示 2026-12-18）、レベル 4〜5 は狙う範囲に入れるかが未決。下に 2 行 2 列の振り分け案: 横は戦略・体制の設問 4・10・17、縦は IT システムの設問 23・24・25 のレベル（0〜1 / 2〜3）。両方 0〜1 は AX コンサルティングから AX マイグレーション、戦略 2〜3 で IT 0〜1 は AX マイグレーション、戦略 0〜1 で IT 2〜3（IT の方針はあるが DX 戦略が明確でない）は AX コンサルティング、両方 2〜3 は既存システムの移行で GrowthNow へ。データの設問 5・6 は訴求点の選び方、人材の設問 22 は伴走の重み、定量指標のデータ鮮度・決算の日数・業務のデジタル化率は削減の根拠に使う。どちらかがレベル 4 以上の企業としきい値は未決。" style="width:100%;height:auto;min-width:900px;max-width:1160px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <text x="20" y="22" font-size="13.5" font-weight="700" fill="var(--accent2)">DX 推進指標の成熟度レベル（全設問共通の考え方）と、狙う範囲</text>
   <rect x="20" y="66" width="180" height="52" rx="8" fill="color-mix(in srgb,var(--warn) 10%,var(--bg2))" stroke="var(--warn)" stroke-width="1.8"/>
   <text x="110" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">レベル 0</text>
   <text x="110" y="107" text-anchor="middle" font-size="10.5" fill="var(--muted)">未着手</text>
   <rect x="208" y="66" width="180" height="52" rx="8" fill="color-mix(in srgb,var(--warn) 10%,var(--bg2))" stroke="var(--warn)" stroke-width="1.8"/>
   <text x="298" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">レベル 1</text>
   <text x="298" y="107" text-anchor="middle" font-size="10.5" fill="var(--muted)">一部の部門で散発的</text>
-  <rect x="396" y="66" width="180" height="52" rx="8" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.2"/>
+  <rect x="396" y="66" width="180" height="52" rx="8" fill="color-mix(in srgb,var(--ok) 10%,var(--bg2))" stroke="var(--ok)" stroke-width="1.8"/>
   <text x="486" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">レベル 2</text>
   <text x="486" y="107" text-anchor="middle" font-size="10.5" fill="var(--muted)">全社戦略・一部の部門</text>
-  <rect x="584" y="66" width="180" height="52" rx="8" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.2"/>
+  <rect x="584" y="66" width="180" height="52" rx="8" fill="color-mix(in srgb,var(--ok) 10%,var(--bg2))" stroke="var(--ok)" stroke-width="1.8"/>
   <text x="674" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">レベル 3</text>
   <text x="674" y="107" text-anchor="middle" font-size="10.5" fill="var(--muted)">全社戦略・各部門</text>
-  <rect x="772" y="66" width="180" height="52" rx="8" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.2"/>
+  <rect x="772" y="66" width="180" height="52" rx="8" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.2" stroke-dasharray="5 4"/>
   <text x="862" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">レベル 4</text>
   <text x="862" y="107" text-anchor="middle" font-size="10.5" fill="var(--muted)">不断の見直し・部門横断</text>
-  <rect x="960" y="66" width="180" height="52" rx="8" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.2"/>
+  <rect x="960" y="66" width="180" height="52" rx="8" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.2" stroke-dasharray="5 4"/>
   <text x="1050" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">レベル 5</text>
   <text x="1050" y="107" text-anchor="middle" font-size="10.5" fill="var(--muted)">社会価値を創出</text>
   <path d="M20,60 V54 H388 V60" fill="none" stroke="var(--warn)" stroke-width="1.6"/>
-  <text x="204" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warn)">「DX が進んでいない」とみなす範囲（案）— 片方の群でも該当なら</text>
-  <text x="1138" y="49" text-anchor="end" font-size="10.5" fill="var(--muted)">全社戦略が無いか明確でない = レベル 0〜1 / 全社戦略がある = レベル 2 以上</text>
-  <text x="20" y="146" font-size="13.5" font-weight="700" fill="var(--accent2)">ヒアリングの結果から、入口の事業へ振り分ける（執筆者の案）</text>
+  <text x="204.0" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warn)">DX が進んでいない</text>
+  <path d="M396,60 V54 H764 V60" fill="none" stroke="var(--ok)" stroke-width="1.6"/>
+  <text x="580.0" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ok)">既存システムの移行の対象（オーナー指示 12/18）</text>
+  <path d="M772,60 V54 H1140 V60" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+  <text x="956.0" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">狙う範囲に入れるかは未決（N40）</text>
+  <text x="20" y="146" font-size="13.5" font-weight="700" fill="var(--accent2)">2 つの群がどちらもレベル 3 以下なら狙う範囲。群のレベルで入口へ振り分ける（振り分けは執筆者の案）</text>
   <text x="550" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">戦略・体制の設問（4・10・17）のレベル</text>
   <text x="400.0" y="200" text-anchor="middle" font-size="11" fill="var(--muted)">レベル 0〜1</text>
-  <text x="700.0" y="200" text-anchor="middle" font-size="11" fill="var(--muted)">レベル 2 以上</text>
+  <text x="700.0" y="200" text-anchor="middle" font-size="11" fill="var(--muted)">レベル 2〜3</text>
   <text x="20" y="268.0" font-size="12" font-weight="700" fill="var(--text)">IT システムの設問</text>
   <text x="20" y="286.0" font-size="12" font-weight="700" fill="var(--text)">（23・24・25）のレベル</text>
   <text x="238" y="258.0" text-anchor="end" font-size="11" fill="var(--muted)">レベル 0〜1</text>
-  <text x="238" y="354.0" text-anchor="end" font-size="11" fill="var(--muted)">レベル 2 以上</text>
+  <text x="238" y="354.0" text-anchor="end" font-size="11" fill="var(--muted)">レベル 2〜3</text>
   <rect x="256" y="210" width="288" height="84" rx="9" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2"/>
   <text x="270" y="236" font-size="13" font-weight="700" fill="var(--text)">AX コンサル → AX マイグレーション</text>
   <text x="270" y="258" font-size="10.5" fill="var(--muted)">経営の DX が未着手で、システムも足かせ</text>
-  <text x="270" y="276" font-size="10.5" fill="var(--muted)">狙う顧客層の中心</text>
+  <text x="270" y="276" font-size="10.5" fill="var(--muted)">業務の見直しから入る</text>
   <rect x="556" y="210" width="288" height="84" rx="9" fill="var(--bg2)" stroke="var(--ok)" stroke-width="2"/>
   <text x="570" y="236" font-size="13" font-weight="700" fill="var(--text)">AX マイグレーション</text>
   <text x="570" y="258" font-size="10.5" fill="var(--muted)">全社戦略はあるが、システムが足かせ</text>
@@ -347,18 +350,19 @@ D-16（2026-12-17 オーナー決定）の道筋は 3 本。道筋 1・2 はオ�
   <text x="270" y="332" font-size="13" font-weight="700" fill="var(--text)">AX コンサルティング</text>
   <text x="270" y="354" font-size="10.5" fill="var(--muted)">IT の方針はあるが、DX 戦略が不明確</text>
   <text x="270" y="372" font-size="10.5" fill="var(--muted)">業務の見直しから GrowthNow へ</text>
-  <rect x="556" y="306" width="288" height="84" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <text x="570" y="332" font-size="13" font-weight="700" fill="var(--text)">狙う顧客層の外（案）</text>
-  <text x="570" y="354" font-size="10.5" fill="var(--muted)">戦略もシステムも進んでいる</text>
-  <text x="570" y="372" font-size="10.5" fill="var(--muted)">直接提案するかは未確認</text>
+  <rect x="556" y="306" width="288" height="84" rx="9" fill="var(--bg2)" stroke="var(--ok)" stroke-width="2"/>
+  <text x="570" y="332" font-size="13" font-weight="700" fill="var(--text)">既存システムの移行</text>
+  <text x="570" y="354" font-size="10.5" fill="var(--muted)">戦略もシステムもあるが部門ごとの寄せ集め</text>
+  <text x="570" y="372" font-size="10.5" fill="var(--muted)">GrowthNow へ移す（オーナー指示 12/18）</text>
   <rect x="864" y="210" width="276" height="180" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
   <text x="876" y="231" font-size="12" font-weight="700" fill="var(--text)">ほかの設問の使い方</text>
   <text x="876" y="250" font-size="10.5" fill="var(--muted)">データ（5・6）: 訴求点の選び方</text>
   <text x="876" y="266" font-size="10.5" fill="var(--muted)">人材（22）: 伴走の重み</text>
   <text x="876" y="282" font-size="10.5" fill="var(--muted)">定量: データ鮮度・決算の日数・</text>
   <text x="876" y="298" font-size="10.5" fill="var(--muted)">  業務のデジタル化率 → 削減の根拠</text>
-  <text x="876" y="314" font-size="10.5" fill="var(--muted)">しきい値は未決（台帳の候補 N40）</text>
-  <text x="580" y="424" text-anchor="middle" font-size="10.5" fill="var(--muted)">レベルの定義は「DX推進指標」のガイダンス（経済産業省・IPA、2026 年 8 月）PDF の p.18。設問の絞り込み・2 区分の線・振り分けは執筆者の案で、オーナー未確認</text>
+  <text x="876" y="314" font-size="10.5" fill="var(--muted)">どちらかがレベル 4 以上 → 未決（N40）</text>
+  <text x="876" y="330" font-size="10.5" fill="var(--muted)">しきい値も未決（N40）</text>
+  <text x="580" y="424" text-anchor="middle" font-size="10.5" fill="var(--muted)">レベルの定義は「DX推進指標」のガイダンス（経済産業省・IPA、2026 年 8 月）PDF の p.18。設問の絞り込み・群の分け方・振り分けは執筆者の案で、オーナー未確認</text>
 </svg>
 
 <!-- /diagram:y-07 -->
@@ -421,21 +425,32 @@ D-16（2026-12-17 オーナー決定）の道筋は 3 本。道筋 1・2 はオ�
 
 定量指標（任意）のうち、**データ鮮度・決算処理スピード（年次の決算日数など）・業務プロセスのデジタル化率**は、§4 の削減と §3 の訴求点の根拠に使える（ガイダンス p.19）。聞けるかは顧客次第。
 
-#### 2.5.4 判定と、入口への振り分け（案）
+#### 2.5.4 判定と、入口への振り分け
 
-レベル 0〜1 は「全社戦略が無いか明確でない」段階、レベル 2 以上は「全社戦略がある」段階になる（§2.5.2）。この線で、**戦略・体制の群と IT システムの群の片方でもレベル 0〜1 なら「DX が進んでいない」とみなして狙う顧客層に入れ**、2 つの群のレベルで入口を振り分ける（DX レベルの判定と入口への振り分け（図 Y-07）。**線の引き方と振り分けは執筆者の案で、オーナー未確認**）。
+ガイダンスの成熟度レベル（§2.5.2・p.18）は、全社戦略の有無と広がりで 3 つの段に分かれる。
+
+| レベル | 段 | GrowthNow から見た読み（執筆者の読み） |
+|---|---|---|
+| 0〜1 | 全社戦略が無いか明確でない | **DX が進んでいない**。業務の見直しとシステムの入れ替えの両方が要る |
+| 2〜3 | 全社戦略はあるが、各部門の取組をまとめたものになっている | 部門ごとのシステムの寄せ集めが残りやすい。**既存システムを GrowthNow へ移す**余地がある（訴求点 1 の「1 つにまとめる」が効く） |
+| 4〜5 | 全社戦略が浸透し、不断の見直し・部門横断で実施 | 全社最適がすでに進んでいる |
+
+**狙う範囲は、2 つの群（戦略・体制 / IT システム）がどちらもレベル 3 以下の企業**とする。レベル 0〜1 だけでなく、**レベル 2〜3 も既存システムの移行としてターゲットにする**（オーナー指示 2026-12-18、口頭。「少なくとも LV3 くらいまではターゲットにできそう」）。レベル 4 以上を含む企業を入れるかは未決（台帳 §4 の候補 N40）。
+
+入口の振り分けは次のとおり（DX レベルの判定と入口への振り分け（図 Y-07）。**群の分け方と振り分けは執筆者の案で、オーナー未確認**）。
 
 | 戦略・体制（4・10・17） | IT システム（23・24・25） | 読み | 入口 |
 |---|---|---|---|
-| レベル 0〜1 | レベル 0〜1 | 経営の DX が始まっておらず、システムも足かせ | AX コンサルティング → AX マイグレーション（**狙う顧客層の中心**） |
-| レベル 2 以上 | レベル 0〜1 | 全社戦略はあるが、システムが足かせ | AX マイグレーション（道筋 1） |
-| レベル 0〜1 | レベル 2 以上 | IT の全社方針はあるが、経営の DX 戦略・推進体制が無いか明確でない | AX コンサルティング（道筋 2） |
-| レベル 2 以上 | レベル 2 以上 | 戦略もシステムも進んでいる | 狙う顧客層の外。GrowthNow を直接提案するかは未確認 |
+| レベル 0〜1 | レベル 0〜1 | 経営の DX が始まっておらず、システムも足かせ | AX コンサルティング → AX マイグレーション |
+| レベル 2〜3 | レベル 0〜1 | 全社戦略はあるが、システムが足かせ | AX マイグレーション（道筋 1） |
+| レベル 0〜1 | レベル 2〜3 | IT の全社方針はあるが、経営の DX 戦略・推進体制が無いか明確でない | AX コンサルティング（道筋 2） |
+| レベル 2〜3 | レベル 2〜3 | 全社戦略もシステムもあるが、部門ごとの取組の寄せ集め | **既存システムの移行**で GrowthNow へ（オーナー指示 2026-12-18）。AX マイグレーションとして請けるか、GrowthNow の初期移行費用として受けるかは未確認 |
+| どちらかがレベル 4 以上 | — | 全社最適が進んでいる | 狙う範囲に入れるかは未決（N40） |
 
 - 既存顧客（§2.2）にも同じヒアリングを当て、アップセルの順と、入口の事業を挟むかの判断に使う案
 - ヒアリングで聞くのは**顧客の自己申告**で、IPA への提出（自己診断）とは別。顧客がすでに提出していれば、その結果とベンチマークレポートを見せてもらう案
 - AX コンサルティングの中で DX 推進指標の自己診断と提出を支援すると、顧客はベンチマークを受け取れ、融資の金利の優遇を受けられる可能性がある。訴求に使える案（融資の条件は公庫の側で確かめていない）
-- **群の中で何問がレベル 0〜1 なら「その群がレベル 0〜1」とするか（しきい値）、群の分け方、ヒアリングを誰がいつ行うかは未決**（台帳 §4 の候補 N40）
+- **群の中で何問がそのレベルなら「その群のレベル」とするか（しきい値）、群の分け方、レベル 4 以上を含む企業の扱い、ヒアリングを誰がいつ行うかは未決**（台帳 §4 の候補 N40）
 
 ---
 
