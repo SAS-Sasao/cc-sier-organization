@@ -110,7 +110,7 @@ tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px 
 tbody tr:last-child td{border-bottom:0;}
 tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
 tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
-tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:first-child{font-weight:600;min-width:6em;}
 tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
 
 /* ---- バッジ（状態・優先度）---- */
@@ -261,7 +261,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">インプリメント設計（サブ）</a></div>
   <h1>インプリメント設計 03 GitHub</h1>
   <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: 方式設計（サブ設計・v0.1 素案）</span><span class="tag">文書 ID: AI-03</span><span class="tag">領域: AI 駆動開発</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: E-6</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. 扱う仕組み</a></li><li><a href="#h1">2. 運用の標準</a></li><li><a href="#h2">3. 知識と生成物を守る設定（02 の仕組みで使う）</a></li><li><a href="#h3">このドキュメントで確認していないこと</a></li><li><a href="#h4">関連</a></li></ol></nav>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. 扱う仕組み</a></li><li><a href="#h1">2. 運用の標準</a></li><li><a href="#h2">3. 知識と生成物を守る設定（02 の仕組みで使う）</a></li><li><a href="#h3">関連</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-15</td></tr>
@@ -272,7 +272,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>成果物</td><td>E-6</td></tr>
 <tr><td>対象</td><td>作業とソース管理の置き場所としての GitHub（Issue・Projects・ブランチ・PR・Actions・CODEOWNERS・ルールセット・Pages）</td></tr>
 <tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
-<tr><td>由来</td><td>親の旧 §5（GitHub 運用の標準）と、<a href="../architecture/06-ai-driven-future.html">06</a> の旧 §5.5（GitHub の設定）を 2026-12-15 に移した</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="02-knowledge-generation.html">02 知識からの生成</a> / <a href="04-cloud.html">04 クラウド</a></td></tr>
 </tbody></table></div>
 <hr>
@@ -301,10 +301,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p>06 の手順 1〜9 のうち、GitHub が受け持つところの設定です。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>設定</th><th>中身</th><th>本リポジトリでの実績</th></tr></thead><tbody>
-<tr><td>Issue テンプレート <code>case-intake</code></td><td>対象業務・規模・既存システム・期限・依存する未決</td><td>無し（テンプレートは未使用）</td></tr>
+<tr><td>Issue テンプレート</td><td><code>case-intake</code>: 対象業務・規模・既存システム・期限・依存する未決</td><td>無し（テンプレートは未使用）</td></tr>
 <tr><td>Projects</td><td>案件ボード。手順の状態（生成中・検査中・承認待ち）</td><td><strong>あり</strong>（TODO の同期で Projects v2 を使用）</td></tr>
 <tr><td>ブランチの命名</td><td><code>{案件}/model/{日付}</code>、<code>{案件}/arch/{日付}</code></td><td>あり（<code>{組織}/{種別}/{日付}-{概要}</code>）</td></tr>
-<tr><td><strong>CODEOWNERS</strong></td><td><code>knowledge/model/</code> → データスチュワード、<code>knowledge/arch/</code> → アーキ担当、<code>knowledge/decisions/</code> → PM</td><td><strong>無し</strong>（本リポジトリに CODEOWNERS は無い。2026-12-15 確認）</td></tr>
+<tr><td><strong>CODEOWNERS</strong></td><td><code>knowledge/model/</code> → データスチュワード、<code>knowledge/arch/</code> → アーキ担当、<code>knowledge/decisions/</code> → PM</td><td><strong>無し</strong>（2026-12-15 確認）</td></tr>
 <tr><td><strong>ルールセット（main の保護）</strong></td><td>PR 必須、検査 V1〜V8 の合格が必須、CODEOWNERS の承認が必須</td><td><strong>無し</strong>（ルールセット 0 件。2026-12-15 に API で確認）</td></tr>
 <tr><td>Actions <code>validate</code></td><td>V1〜V8 を PR ごとに</td><td><strong>無し</strong>（L0 に当たる検査はスクリプトで手元実行。Actions では動かしていない）</td></tr>
 <tr><td>Actions <code>review</code></td><td>Claude による PR レビュー（L2）</td><td><strong>あり</strong>（<code>claude-code-review.yml</code>）</td></tr>
@@ -312,23 +312,15 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>Actions <code>sync</code>（G3）</td><td>Glue Data Catalog へ同期</td><td>無し</td></tr>
 <tr><td>タグ（知識の版）</td><td>生成時にどの版の知識を読んだかを PR に記録し、再現できるようにする</td><td>無し</td></tr>
 </tbody></table></div>
-<p><strong>CODEOWNERS とルールセットは、本リポジトリで使ったことがありません。</strong> 本リポジトリはオーナー 1 人の運用で、承認者を分ける必要がなかったためです。人が承認する仕組みの中心なので、G1 で最初に試す対象です。</p>
+<p><strong>CODEOWNERS とルールセットは本リポジトリで使っていません</strong>（オーナー 1 人の運用で、承認者を分ける必要がない）。人が承認する仕組みの中心なので、G1 で最初に試します。</p>
 <hr>
-<h2 id="h3">このドキュメントで確認していないこと</h2>
-<ol>
-<li>CODEOWNERS とルールセットを本リポジトリで使ったことがありません（§3）。承認の流れが実際に回るかは未確認です</li>
-<li>GitHub の機能（CODEOWNERS・ルールセット・Projects・Issue テンプレート）の最新の仕様を、公式の文書で確かめていません</li>
-<li>§2 の「CI で失敗が成功に偽装された」実例は本リポジトリの workflow のもので、案件リポジトリで同じことが起きるかは確かめていません</li>
-<li>顧客や他部署のメンバーが GitHub のアカウントを持てるか（承認者を GitHub 上に置けるか）を確認していません</li>
-</ol>
-<hr>
-<h2 id="h4">関連</h2>
+<h2 id="h3">関連</h2>
 <ul>
 <li><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></li>
 <li><a href="02-knowledge-generation.html">02 知識からデータモデル・アプリ構成を作る</a></li>
 <li><a href="../architecture/06-ai-driven-future.html">06 AI 駆動開発の将来像</a> — A-10 / A-12</li>
 </ul>
-  <p class="updated">生成: 2026-12-16 15:29</p>
+  <p class="updated">生成: 2026-12-17 15:18</p>
 </div>
 
 <div id="figBar">

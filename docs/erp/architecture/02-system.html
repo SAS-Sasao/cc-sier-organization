@@ -110,7 +110,7 @@ tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px 
 tbody tr:last-child td{border-bottom:0;}
 tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
 tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
-tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:first-child{font-weight:600;min-width:6em;}
 tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
 
 /* ---- バッジ（状態・優先度）---- */
@@ -261,7 +261,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">アーキテクチャ</a></div>
   <h1>02 — システム構成（正本・連携・データベース・レイヤー）</h1>
   <div class="metabar"><span class="tag">作成日: 2026-12-10</span><span class="tag">ドキュメント種別: アーキテクチャ（v0.1 素案）</span><span class="tag">文書 ID: AR-02</span><span class="tag">領域: ERP 製品</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: E-1・E-2・G-3</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. この構成の核 — 「正本をどこに置くか」</a></li><li><a href="#h1">2. 連携のしかた</a></li><li><a href="#h2">3. データベース構成（提案）</a></li><li><a href="#h3">4. レイヤー定義（7 層 + 入口バー + 横断 3 帯）</a></li><li><a href="#h4">5. 既存アプリをどう組み込むか — 推奨は B2</a></li><li><a href="#h5">6. 顧客改修機構はどこに置くか</a></li><li><a href="#h6">7. 先に動かすべきこと</a></li><li><a href="#h7">8. このドキュメントで確認していないこと</a></li><li><a href="#h8">関連</a></li></ol></nav>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. この構成の核 — 「正本をどこに置くか」</a></li><li><a href="#h1">2. 連携のしかた</a></li><li><a href="#h2">3. データベース構成（提案）</a></li><li><a href="#h3">4. レイヤー定義（7 層 + 入口バー + 横断 3 帯）</a></li><li><a href="#h4">5. 既存アプリをどう組み込むか — 推奨は B2</a></li><li><a href="#h5">6. 顧客改修機構はどこに置くか</a></li><li><a href="#h6">7. 先に動かすべきこと</a></li><li><a href="#h7">関連</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-10</td></tr>
@@ -271,11 +271,11 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>段階</td><td>事前整理</td></tr>
 <tr><td>成果物</td><td>E-1・E-2・G-3</td></tr>
 <tr><td>対象</td><td>正本の所在、モジュール間の連携、データベース構成、レイヤー定義、既存アプリの組み込み方</td></tr>
-<tr><td>経緯</td><td>2026-12-09 まで <a href="../pj-operation-guide.html">PJ 運営ガイド</a> §1.5.1〜1.5.2・§1.5.4〜1.5.9 に置いていた内容を移設</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="00-overview.html">全体像</a> / <a href="03-infrastructure.html">インフラ構成</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
 <hr>
-<blockquote><strong>本書は「マスタはデータハブ方式」という前提で書いています。</strong> オーナー発言が根拠ですが、 台帳では <strong>Q-02 が未決</strong>（12/19）のままです。経緯は<a href="00-overview.html">全体像</a> §1.2。</blockquote>
+<blockquote><strong>本書は「マスタはデータハブ方式」を前提にしています</strong>（オーナー発言。台帳では <strong>Q-02 が未決</strong>、12/19）。</blockquote>
 <h2 id="h0">1. この構成の核 — 「正本をどこに置くか」</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>問い</th><th>答えるのは</th><th>理由</th></tr></thead><tbody>
@@ -283,7 +283,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>この受注を変更できるか</td><td><strong>販売管理</strong></td><td>業務ルールを持つのは各モジュール</td></tr>
 <tr><td>この売上は仕訳計上済みか</td><td><strong>会計</strong></td><td>計上の確定は会計の責務</td></tr>
 </tbody></table></div>
-<p><strong>共通マスタの正本はハブ、業務トランザクションの正本は各モジュール</strong>です。 ハブは「確定した結果」のうち部門をまたいで要るものだけを集め、共通 ID で結びます。</p>
+<p><strong>共通マスタの正本はハブ、業務トランザクションの正本は各モジュール</strong>です。ハブは確定した結果のうち部門をまたいで要るものだけを集め、共通 ID で結びます。</p>
 <details>
 <summary>詳細: ゴールデンマスタを「項目単位」で割り当てる</summary>
 <p>「得意先マスタはどのシステムが持つか」では粗すぎます。<strong>項目ごとに決定権を割り当てる</strong>と設計できます。</p>
@@ -296,11 +296,11 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>製造・在庫</td><td>生産管理が実績、在庫は入出庫側</td><td>製造指図 ID、完了数量、入出庫伝票 ID</td></tr>
 <tr><td>仕訳・会計期間</td><td>会計</td><td>仕訳 ID、計上日、金額、元伝票対応、計上ステータス</td></tr>
 </tbody></table></div>
-<p><strong>同一法人でも請求先・納入先・支払先は別に識別します。</strong> 法人 ID ひとつにまとめると、 名寄せはできても請求や配送が正しく処理できなくなります。</p>
+<p><strong>同一法人でも請求先・納入先・支払先は別に識別します。</strong> 法人 ID ひとつにまとめると、請求や配送が正しく処理できなくなります。</p>
 </details>
 <hr>
 <h2 id="h1">2. 連携のしかた</h2>
-<p><strong>各モジュールはハブのテーブルを直接更新しません。</strong> 公開 API とイベントだけを経由します。 これを崩すと、モジュールを差し替えたときに連携が全部壊れます。</p>
+<p><strong>各モジュールはハブのテーブルを直接更新しません。</strong> 公開 API とイベントだけを経由します（崩すと、モジュールの差し替えで連携が全部壊れる）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>経路</th><th>使う場面</th></tr></thead><tbody>
 <tr><td>同期 API</td><td>採番、マスタ照会、権限確認</td></tr>
@@ -351,7 +351,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>キュー</td><td><strong>PostgreSQL のジョブテーブル</strong> + <code>FOR UPDATE SKIP LOCKED</code></td><td>テナント別の公平性制御は SQS の標準機能では表現しにくい</td></tr>
 <tr><td>キャッシュ</td><td><strong>まず入れない</strong></td><td>入れると「キャッシュとマスタ履歴の時点がずれる」事故を抱える</td></tr>
 </tbody></table></div>
-<blockquote><strong>製品を足す前に、設計で殴る。</strong> @8,000 円/月では<strong>運用対象の数がそのまま粗利を削る</strong>ためです。 ただし<strong>分析だけは最初から外します</strong>。会計は追記専用かつ法令で消せないので単調増加し、 <strong>後から剥がすのが最も高くつく</strong>からです。</blockquote>
+<blockquote><strong>製品を足す前に、設計で殴る。</strong> @8,000 円/月では運用対象の数がそのまま粗利を削るためです。 ただし<strong>分析だけは最初から外します</strong>。会計は追記専用で法令上消せず単調増加するので、後から剥がすのが最も高くつきます。</blockquote>
 <details>
 <summary>詳細: ハブからの配信方式は段階的に外す</summary>
 <p><strong>「読みは共有スキーマ、書きは API」から始めます。</strong></p>
@@ -366,15 +366,14 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <thead><tr><th>案</th><th>捨てた理由</th></tr></thead><tbody>
 <tr><td>各アプリが hub に直接書く</td><td>所有権が消えて、ハブでなくなる</td></tr>
 <tr><td>全部を同期 API</td><td>明細入力で N+1、かつ単一障害点になる</td></tr>
-<tr><td>Debezium + マネージド Kafka</td><td><strong>運用コストが @8,000 円/月に乗らない</strong>（Q-34）</td></tr>
+<tr><td>Debezium + Kafka</td><td><strong>マネージド Kafka の運用コストが @8,000 円/月に乗らない</strong>（Q-34）</td></tr>
 </tbody></table></div>
-<p><strong>配信遅延が会計を壊さないための押さえ</strong>: 伝票の税率・科目・宛名は確定時にスナップショットで焼き込む。 加えて、hub の版ラグ = 0 を<strong>月次締めのゲート条件</strong>にする。</p>
+<p><strong>配信遅延が会計を壊さないための押さえ</strong>: 伝票の税率・科目・宛名は確定時にスナップショットで焼き込み、hub の版ラグ = 0 を<strong>月次締めのゲート条件</strong>にする。</p>
 </details>
 <details>
 <summary>詳細: Vercel にはデータウェアハウスが無い</summary>
-<p>Vercel を選ぶと DWH は必ず外部になり、<strong>データの所在が 2 箇所に割れます</strong>。</p>
-<p>問題は性能ではなく、<strong>監査証跡が 2 系統になること</strong>です。会計を扱う以上、 分離の単位（データ / 処理 / ファイル / ログ / バックアップ / 鍵）を 2 クラウドに割ると、 「誰が何をしたか」を 1 本で説明できなくなります。</p>
-<p>→ <strong>データ層は AWS 一本を推奨</strong>（Q-20 の判断材料だった。2026-12-16 に D-12 で本番 AWS・PoC は Vercel と決定）。</p>
+<p>Vercel を選ぶと DWH は必ず外部になり、データの所在が 2 箇所に割れます。問題は性能ではなく<strong>監査証跡が 2 系統になること</strong>です。分離の単位（データ / 処理 / ファイル / ログ / バックアップ / 鍵）を 2 クラウドに割ると、「誰が何をしたか」を 1 本で説明できなくなります。</p>
+<p>→ <strong>データ層は AWS 一本</strong>（D-12: 本番は AWS、PoC 段階は Vercel）。</p>
 </details>
 <hr>
 <h2 id="h3">4. レイヤー定義（7 層 + 入口バー + 横断 3 帯）</h2>
@@ -388,10 +387,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>L4</td><td><strong>サービス HUB</strong>（SoE。イベント / 仕訳 / マスタ配信 / 取込）。アプリどうしは直接つながずここを通す</td><td>契約は<strong>言語非依存</strong>（HTTP/JSON + イベントスキーマ）。方式は N21</td></tr>
 <tr><td>L5</td><td>データ基盤。<strong><code>hub</code> がデータ HUB</strong>（SoR。「両方」で持つデータの正本〈D-13〉とアプリの業務ロジックの結果〈D-14・D-15〉。マスタもここに置くのは <a href="05-data-future.html">05</a> §1.0 の解釈で、登録の場所は N26）、取引の正本は各アプリのスキーマ</td><td>PostgreSQL（1 クラスタは 03 の仮置き。置き場所は N27）</td></tr>
 <tr><td>L6</td><td>分析・活用</td><td>DWH（未決 Q-32）</td></tr>
-<tr><td>L7</td><td>実行基盤</td><td>本番は AWS、PoC 段階は Vercel（D-12）。コンテナの土台は Ubuntu と仮置き（オーナー 2026-12-16）</td></tr>
+<tr><td>L7</td><td>実行基盤</td><td>本番は AWS、PoC 段階は Vercel（D-12）。コンテナの土台は Ubuntu と仮置き（オーナー方針）</td></tr>
 </tbody></table></div>
 <p>横断帯: <strong>A 認証・認可・テナント</strong> / <strong>B 監査・記録・法令対応</strong> / <strong>C 運用（ジョブ・監視・課金・リリース）</strong></p>
-<p><strong>図 A-19 レイヤーの関係</strong>。上から下へ、利用者 → 入口バー → 業務アプリ → サービス HUB → データ基盤と流れます（2026-12-16 に L4・L5 の呼び名を <a href="05-data-future.html">05</a> §1.0 の 2 つの HUB に合わせ、L2 の AI を Claude〈D-11〉にした）。 スキーマ名と実行基盤の部品は <a href="03-infrastructure.html">03 インフラ</a> §4.1・§5 から取りました。</p>
+<p><strong>図 A-19 レイヤーの関係</strong>。上から下へ、利用者 → 入口バー → 業務アプリ → サービス HUB → データ基盤と流れます。L4・L5 の呼び名は <a href="05-data-future.html">05</a> §1.0 の 2 つの HUB、L2 の AI は Claude（D-11）、スキーマ名と実行基盤の部品は <a href="03-infrastructure.html">03 インフラ</a> §4.1・§5 に合わせています。</p>
 <!-- diagram:a-19 -->
 <div class="fig">
 <svg viewBox="0 0 1468 802" role="img" aria-label="システム構成のレイヤー。上から L1 利用者接点（社員・店舗スタッフの画面、顧客企業の利用者の企業 SSO、外部システム・取引先）、L2 拡張・自動化（顧客改修機構、ノーコード設定、AI エージェントは Claude（D-11、経路は未決）。本体の外側）、入口バーの API ゲートウェイ（同期の単一入口。認証・監査・課金計測）、L3 業務アプリ（販売管理は既存ベータで Python、生産管理は既存 PoC で Java と仮置き、店舗管理は未確認、HCM は既存、会計・経費は Q-39）、L4 サービス HUB（SoE、方式は N21。マスタ配信、イベントの Outbox、仕訳ゲートウェイ、取込。アプリどうしは直接つながずここを通す）、L5 データ基盤（Aurora PostgreSQL 1 クラスタに sales・production・hcm・accounting のスキーマと hub・integration・ext。hub がデータ HUB〈SoR〉で「両方」で持つデータの正本〈D-13〉とアプリの業務ロジックの結果〈D-14・D-15〉を持ち（マスタもここに置くのは 05 §1.0 の解釈、登録の場所は N26）、取引の正本は各アプリのスキーマ）、L6 分析・活用（S3 データレイク、Glue Data Catalog、Redshift Serverless）、L7 実行基盤（本番 AWS〈D-12〉。ECS on Fargate〈コンテナの土台は Ubuntu と仮置き〉、Lambda、EventBridge と SQS、S3・Secrets・KMS）。右に横断 3 帯（A 認証・認可・テナントは L1 で識別・入口で確定・L5 で RLS、B 監査・記録・法令、C 運用）。線は L1 と L2 から入口へ、入口から各アプリへ、アプリと自分のスキーマの読み書き、hub からマスタ配信、イベントから仕訳ゲートウェイを経て accounting へ、integration から S3 へのコピー。" style="width:100%;height:auto;min-width:min(100%,1203px);max-width:1468px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
@@ -464,7 +463,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <rect x="1314" y="592" width="128" height="46" rx="4.6" fill="var(--bg)" stroke="var(--info)" stroke-width="1.3"/><text x="1378" y="612.1" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text)">課金計測</text><text x="1378" y="624.4" text-anchor="middle" font-size="8.2" fill="var(--muted)">入口で数える</text>
   <rect x="1314" y="676" width="128" height="46" rx="4.6" fill="var(--bg)" stroke="var(--info)" stroke-width="1.3"/><text x="1378" y="696.1" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text)">監視・リリース</text><text x="1378" y="708.4" text-anchor="middle" font-size="8.2" fill="var(--muted)">CloudWatch・Actions</text>
   <text x="20" y="764.6" text-anchor="start" font-size="10" fill="var(--muted)">青 = 同期 API（点線は拡張から）　両向き = 自分のスキーマを読み書き　橙 = イベントと仕訳（02 規則 1）　緑の点線 = 分析へのコピー　点線の箱 = 未確認・未決　｜　サービス HUB の作り方（案 A / B / 折衷）は AR-05 の N21</text>
-  <text x="20" y="788.6" text-anchor="start" font-size="10" fill="var(--muted)">取引の正本は各アプリのスキーマ、結果を hub に同期（D-14）。アプリどうしは直接つながず L4 を通す。L1〜L6 はすべて L7 の上で動く。本番は AWS、Vercel は PoC 段階で使う（D-12、オーナー 12/16）</text>
+  <text x="20" y="788.6" text-anchor="start" font-size="10" fill="var(--muted)">取引の正本は各アプリのスキーマ、結果を hub に同期（D-14）。アプリどうしは直接つながず L4 を通す。L1〜L6 はすべて L7 の上で動く。本番は AWS、Vercel は PoC 段階で使う（D-12）</text>
   <path d="M285,100 L285,212" fill="none" stroke="var(--info)" stroke-width="1.6" marker-end="url(#arA190)"/>
   <path d="M515,100 L515,212" fill="none" stroke="var(--info)" stroke-width="1.6" marker-end="url(#arA190)"/>
   <path d="M745,100 L745,212" fill="none" stroke="var(--info)" stroke-width="1.6" marker-end="url(#arA190)"/>
@@ -493,17 +492,17 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><strong>各アプリが読み書きするのは自分のスキーマだけ</strong>。共通マスタは <code>hub</code> を読むだけで、会計 <code>accounting</code> に書けるのは仕訳ゲートウェイだけ（§2.1 規則 1・2）</li>
 <li><strong>横断 3 帯は層ではなく、複数の層に実装点を持つ</strong>。たとえばテナントは L1・入口・L5 の 3 か所で効く</li>
 </ol>
-<p>入口バーの後ろに「サービス HUB 層」を新しく置くかどうか（在庫・引当などを共通のサービスにするか）は、 <a href="05-data-future.html">05 データの置き場所と管理</a> §1 の <strong>A-16 案 A（今のハブを広げる）</strong> と <strong>A-17 案 B（サービス HUB 層を新設）</strong> で比べています（N21・N25、1/8 までに判断）。</p>
+<p>サービス HUB 層を新しく置くか（在庫・引当などを共通のサービスにするか）は、<a href="05-data-future.html">05 データの置き場所と管理</a> §1 の <strong>A-16 案 A（今のハブを広げる）</strong> と <strong>A-17 案 B（サービス HUB 層を新設）</strong> で比べています（N21・N25、1/8 までに判断）。</p>
 <details>
 <summary>詳細: なぜこの切り方なのか（捨てた案つき）</summary>
 <div class="table-wrap"><table>
 <thead><tr><th>判断</th><th>理由</th></tr></thead><tbody>
-<tr><td><strong>拡張・自動化を L3 の内側に置かない</strong></td><td>内側だと「全データ保有 ⇔ 個社アドオン」の衝突が<strong>コードの中で起きる</strong></td></tr>
-<tr><td><strong>分析をデータ層から分離する</strong></td><td>データ層の一部にすると、<strong>指標定義を誰が持つか（Q-06）が図から消える</strong></td></tr>
-<tr><td><strong>API ゲートウェイを層にしない</strong></td><td>L1 からも L2 からも通る単一入口にしないと、<strong>認証・監査・課金計測を取りこぼす</strong></td></tr>
+<tr><td><strong>拡張を L3 の外に置く</strong></td><td>内側だと「全データ保有 ⇔ 個社アドオン」の衝突が<strong>コードの中で起きる</strong></td></tr>
+<tr><td><strong>分析をデータ層と分ける</strong></td><td>データ層の一部にすると、<strong>指標定義を誰が持つか（Q-06）が図から消える</strong></td></tr>
+<tr><td><strong>入口を層にしない</strong></td><td>L1 からも L2 からも通る単一入口にしないと、<strong>認証・監査・課金計測を取りこぼす</strong></td></tr>
 <tr><td><strong>横断を層にしない</strong></td><td>テナント分離は「L1 で識別 → 入口バーで確定 → <strong>L5 で RLS 強制</strong>」の 3 点が揃って成立する。1 層に押し込むと実装点の抜けに気づけない</td></tr>
 </tbody></table></div>
-<p><strong>言語は「販売管理・新規は Python、生産管理は Java」と仮置き</strong>します（2026-12-16 オーナー。生産管理が Java である可能性が高いため。<strong>実物はまだ確認していない</strong>）。 Python 統一は生産管理を作り直さない限り成り立たないので、<strong>混在を前提にして境界を 1 本に限ります</strong>（仮置きに基づく案。Python 統一か併存かは Q-38 で未決）。 その境界が L3 と L4 の間で、L4 の契約（HTTP/JSON とイベントスキーマ）を言語に依存させないのはこのためです。 Java 統一は既存の販売管理と別言語になり担当が分断されるため捨てます。<strong>社内のスキル分布は未確認</strong>です（Q-38）。</p>
+<p><strong>言語は「販売管理・新規は Python、生産管理は Java」と仮置き</strong>します（オーナー方針。生産管理が Java である可能性が高いため。実物は未確認）。 Python 統一は生産管理を作り直さない限り成り立たないため、<strong>混在を前提に境界を L3 と L4 の間の 1 本に限り</strong>、L4 の契約（HTTP/JSON とイベントスキーマ）を言語に依存させません（Python 統一か併存かは Q-38 で未決）。 Java 統一は既存の販売管理と別言語になり担当が分断されるため捨てます。</p>
 </details>
 <hr>
 <h2 id="h4">5. 既存アプリをどう組み込むか — 推奨は B2</h2>
@@ -511,7 +510,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <thead><tr><th>観点</th><th>A 作り直し</th><th><strong>B2 統合層で包む</strong></th><th>C そのまま連携</th></tr></thead><tbody>
 <tr><td>マスタの一意性</td><td>保証</td><td><strong>ハブが真。アプリは読む側へ</strong></td><td><strong>二重のまま</strong></td></tr>
 <tr><td>「全データ保有」</td><td>成立</td><td>成立</td><td><strong>実質不成立</strong></td></tr>
-<tr><td>D-07「ブラッシュアップ」との整合</td><td><strong>食い違う</strong></td><td>整合</td><td>整合</td></tr>
+<tr><td>D-07 との整合</td><td><strong>食い違う</strong></td><td>整合</td><td>整合</td></tr>
 <tr><td>Q-29 未決下で進めるか</td><td><strong>As-Is 分析が先に立ち締切と衝突</strong></td><td>方針だけで概要設計へ進める</td><td>進める</td></tr>
 <tr><td>本体更新の自由度</td><td>高</td><td>中</td><td><strong>低</strong></td></tr>
 </tbody></table></div>
@@ -520,11 +519,11 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <summary>詳細: 所有権の割り当てと、捨てた案の理由</summary>
 <p><strong>データの真の持ち主</strong></p>
 <div class="table-wrap"><table>
-<thead><tr><th>データ</th><th>真の持ち主</th><th>他のモジュール</th></tr></thead><tbody>
-<tr><td>取引先・商品・組織・従業員・勘定科目・税区分</td><td><strong>ハブ</strong></td><td>読むだけ。更新はハブ API 経由</td></tr>
-<tr><td>受注・出荷・請求／製造指示・原価</td><td>発生元モジュール</td><td>正規化コピーをハブへ。仕訳はハブ経由で会計へ</td></tr>
-<tr><td>仕訳・総勘定元帳</td><td><strong>会計</strong></td><td>ハブは参照のみ</td></tr>
-<tr><td>拡張データ（顧客が足した項目）</td><td><strong>ハブの拡張格納域</strong></td><td><strong>アプリ本体のテーブルに入れない</strong></td></tr>
+<thead><tr><th>真の持ち主</th><th>データ</th><th>他のモジュール</th></tr></thead><tbody>
+<tr><td><strong>ハブ</strong></td><td>取引先・商品・組織・従業員・勘定科目・税区分</td><td>読むだけ。更新はハブ API 経由</td></tr>
+<tr><td>発生元モジュール</td><td>受注・出荷・請求／製造指示・原価</td><td>正規化コピーをハブへ。仕訳はハブ経由で会計へ</td></tr>
+<tr><td><strong>会計</strong></td><td>仕訳・総勘定元帳</td><td>ハブは参照のみ</td></tr>
+<tr><td><strong>ハブの拡張格納域</strong></td><td>拡張データ（顧客が足した項目）</td><td><strong>アプリ本体のテーブルに入れない</strong></td></tr>
 </tbody></table></div>
 <p><strong>捨てた案</strong></p>
 <div class="table-wrap"><table>
@@ -544,7 +543,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>3</td><td><strong>本体 → 拡張は一方向依存</strong></td><td>本体のリファクタが拡張に引っかかる</td></tr>
 <tr><td>4</td><td><strong>実行は分離</strong>（サンドボックス・タイムアウト・テナント別クォータ）</td><td>1 社の重い拡張が他テナントの締めを待たせる</td></tr>
 </tbody></table></div>
-<blockquote>Q-01 の線引きで推奨されたのは <strong>「既定の拡張枠まで」</strong>（分析可能な範囲）。 任意項目・任意テーブルの追加は「申請・審査つき例外」とする案ですが、 <strong>これは売り文句のどちらを優先するかという経営判断</strong>で、アーキだけでは決められません。</blockquote>
+<blockquote>Q-01 の線引きの推奨は <strong>「既定の拡張枠まで」</strong>（分析可能な範囲）で、任意項目・任意テーブルの追加は「申請・審査つき例外」とする案です。売り文句のどちらを優先するかという経営判断です。</blockquote>
 <hr>
 <h2 id="h6">7. 先に動かすべきこと</h2>
 <div class="table-wrap"><table>
@@ -553,26 +552,13 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>2</td><td><strong>Q-15 の数字を確定させる</strong></td><td>テナント数とライセンス数は、パーティション設計とコスト試算の<strong>入力</strong>でもある</td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h7">8. このドキュメントで確認していないこと</h2>
-<ol>
-<li><strong>既存 DB の中身を見ていない</strong>（§7 の 6 項目。Q-29 / Q-30）。§5 の B2 推奨は As-Is を確認せずに出している</li>
-<li>§3 のデータベース構成は <code>data-architect</code> の<strong>机上の提案</strong>で、性能・費用とも実測していない</li>
-<li><strong>@8,000 円/月に運用費が乗るかは未試算</strong>（Q-34）。「Kafka は乗らない」も試算に基づかない</li>
-<li>§4 の言語方針（Python 統一が第一候補）は、<strong>社内のスキル分布を確認していない</strong></li>
-<li>§2 の Transactional Outbox、§3 の在庫の追記台帳方式は、<strong>本件で動かして確かめていない</strong></li>
-<li>DWH（Q-32）は未決。インフラは D-12（2026-12-16）で本番 AWS と決まったが、§3・§4 の該当行は仮置きのまま見直していない</li>
-<li><strong>ハブ方式そのもの（Q-02）、顧客改修の線引き（Q-01）、MDM に上げる範囲（Q-40）も未決</strong>で、§1・§5・§6 は仮置き</li>
-<li>本書は 2026-12-10 に PJ 運営ガイドから<strong>移設しただけ</strong>で、内容の再検証はしていない</li>
-<li>2026-12-16 に L4・L5 を <a href="05-data-future.html">05</a> §1.0 の 2 つの HUB の呼び名に合わせ、L7 に Ubuntu（仮置き）、L2 の AI に Claude（D-11、経路は未決）を書いた。<strong>呼び名を合わせただけで、層の中身（何をどの層に置くか）は見直していない</strong></li>
-</ol>
-<hr>
-<h2 id="h8">関連</h2>
+<h2 id="h7">関連</h2>
 <ul>
 <li><a href="00-overview.html">全体像</a></li>
 <li><a href="03-infrastructure.html">インフラ構成</a></li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 18:28</p>
+  <p class="updated">生成: 2026-12-17 15:18</p>
 </div>
 
 <div id="figBar">

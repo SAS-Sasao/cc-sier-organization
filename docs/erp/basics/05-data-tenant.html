@@ -110,7 +110,7 @@ tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px 
 tbody tr:last-child td{border-bottom:0;}
 tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
 tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
-tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:first-child{font-weight:600;min-width:6em;}
 tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
 
 /* ---- バッジ（状態・優先度）---- */
@@ -261,7 +261,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">ERP 入門</a></div>
   <h1>05 — 全データ保有とマルチテナント</h1>
   <div class="metabar"><span class="tag">作成日: 2026-12-08</span><span class="tag">ドキュメント種別: ERP 入門</span><span class="tag">文書 ID: LB-05</span><span class="tag">領域: 学習</span><span class="tag">段階: 常設</span><span class="tag">成果物: D-2・G-4</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li><li><a href="#h6">7. 未確認事項</a></li></ol></nav>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-08</td></tr>
@@ -271,6 +271,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>段階</td><td>常設</td></tr>
 <tr><td>成果物</td><td>D-2・G-4</td></tr>
 <tr><td>対象</td><td>初学者（業務・エンジニア両方）</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="03-master-rireki.html">マスタと履歴</a></td></tr>
 </tbody></table></div>
 <hr>
@@ -290,7 +291,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h3>2.2 提供側が求めること</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>提供側の要求</th><th>背景</th></tr></thead><tbody>
-<tr><td>1 つのコードで全顧客に提供したい</td><td>顧客ごとに分岐すると保守が破綻する</td></tr>
+<tr><td>1 つのコードで提供</td><td>顧客ごとに分岐すると保守が破綻する</td></tr>
 <tr><td>一斉にアップデートしたい</td><td>法改正対応を全顧客に同時に届ける</td></tr>
 <tr><td>運用コストを抑えたい</td><td>顧客ごとにサーバを立てると利益が出ない</td></tr>
 <tr><td>データを横断して分析したい</td><td><strong>「BI ツール不要」の主張を支えるため</strong></td></tr>
@@ -355,7 +356,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>(b) 全顧客を横断したデータ</strong></td><td>顧客をまたいだ比較・ベンチマーク</td><td>テナント横断の集計基盤＋<strong>顧客の同意</strong></td></tr>
 </tbody></table></div>
 <p>(a) だけなら分離方式は自由に選べます。 <strong>(b) を含むなら、契約・プライバシーの論点が入ります</strong>（顧客データを他社との比較に使ってよいか）。</p>
-<p>→ <strong>どちらの意味かが確認できていません</strong>（§7-1）。意味によって設計も契約も変わります。</p>
+<p>→ <strong>どちらの意味かが確認できていません</strong>（確認事項一覧の LB-05-1）。意味によって設計も契約も変わります。</p>
 <h3>4.3 アドオンとの衝突（Q-01）</h3>
 <p><a href="01-erp-toha.html">01 ERP とは何か</a> §4.2 で触れた衝突が、ここで具体化します。</p>
 <div class="table-wrap"><table>
@@ -384,37 +385,12 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h2 id="h5">6. 出典</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>内容</th><th>出典</th></tr></thead><tbody>
-<tr><td>マルチテナントの 3 方式（サイロ / プール / ブリッジ）</td><td><strong>外部の一次情報を取得していない</strong>。モデルの知識に基づく記述</td></tr>
-<tr><td>GrowthNow の主張（全業務アプリ＋全データ保有、アドオン環境、@8,000 円）</td><td>ブループリント（<strong>画像 PDF の目視読み取り</strong>。数値は Q-15 / D-03 で要確認）</td></tr>
+<tr><td>3 方式</td><td>サイロ / プール / ブリッジ。<strong>外部の一次情報を取得していない</strong>。モデルの知識に基づく記述</td></tr>
+<tr><td>GrowthNow の主張</td><td>全業務アプリ＋全データ保有、アドオン環境、@8,000 円: ブループリント（<strong>画像 PDF の目視読み取り</strong>。数値は Q-15 / D-03 で要確認）</td></tr>
 <tr><td>Q-01 / Q-02 / Q-03</td><td><a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>衝突の指摘</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画 §3.1</a></td></tr>
 </tbody></table></div>
-<hr>
-<h2 id="h6">7. 未確認事項</h2>
-<ol>
-<li><strong>「全データを保有」が §4.2 の (a) か (b) かを確認していない。</strong> 契約・設計の両方に関わる</li>
-</ol>
-<p>重要な分岐だが、ブループリントの文言からは判別できなかった</p>
-<ol>
-<li><strong>マルチテナントの 3 方式の記述を一次情報と突き合わせていない。</strong> 呼称・分類は</li>
-</ol>
-<p>文献によって異なり、本資料は代表的な整理を挙げたにすぎない</p>
-<ol>
-<li><strong>@8,000 円で運用コストが賄えるかを試算していない。</strong> §2.3 は「成立しない可能性がある」と</li>
-</ol>
-<p>述べたにすぎず、<strong>計算していない</strong></p>
-<ol>
-<li><strong>GrowthNow の現行実装がどの方式かを確認していない</strong>。既にコードがある場合、</li>
-</ol>
-<p>選択の自由度はすでに狭まっている可能性がある</p>
-<ol>
-<li>§3.2 の RLS は <strong>PostgreSQL 等を念頭にした一般論</strong>。採用する DB が決まっていないため、</li>
-</ol>
-<p>実際に使えるかは未確認（本番は AWS と決まった。台帳 D-12）</p>
-<ol>
-<li><strong>顧客データの横断利用について、契約・個人情報保護の観点を検討していない</strong></li>
-</ol>
-  <p class="updated">生成: 2026-12-16 17:30</p>
+  <p class="updated">生成: 2026-12-17 15:18</p>
 </div>
 
 <div id="figBar">

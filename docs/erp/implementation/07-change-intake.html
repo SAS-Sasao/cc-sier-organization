@@ -110,7 +110,7 @@ tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px 
 tbody tr:last-child td{border-bottom:0;}
 tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
 tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
-tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:first-child{font-weight:600;min-width:6em;}
 tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
 
 /* ---- バッジ（状態・優先度）---- */
@@ -261,7 +261,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">インプリメント設計（サブ）</a></div>
   <h1>インプリメント設計 07 顧客からの改修受付</h1>
   <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: 方式設計（サブ設計・v0.1 素案）</span><span class="tag">文書 ID: AI-07</span><span class="tag">領域: AI 駆動開発</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: C-6</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. 扱う仕組み</a></li><li><a href="#h1">2. 方式</a></li><li><a href="#h2">このドキュメントで確認していないこと</a></li><li><a href="#h3">関連</a></li></ol></nav>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. 扱う仕組み</a></li><li><a href="#h1">2. 方式</a></li><li><a href="#h2">関連</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-15</td></tr>
@@ -272,7 +272,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>成果物</td><td>C-6</td></tr>
 <tr><td>対象</td><td>顧客の画面操作を起点に、安全に変更を起こす仕組み（キントーン化）</td></tr>
 <tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
-<tr><td>由来</td><td>親の旧 §8（顧客からの改修受付）を 2026-12-15 に移した。中身は 2026-12-07 版のまま</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="03-github.html">03 GitHub</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
 <hr>
@@ -404,18 +404,12 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <blockquote><strong>論点 1 が最重要です。</strong> データ構造の変更まで許すと、<a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画 §3.1</a> の「全データを保有」と正面から衝突します。</blockquote>
 <hr>
-<h2 id="h2">このドキュメントで確認していないこと</h2>
-<ol>
-<li>decision-cockpit の card-review は<strong>コードを読んだだけ</strong>で、動作確認していない</li>
-<li>マルチテナントで同時に複数の顧客が依頼したときの制御は設計していない</li>
-</ol>
-<hr>
-<h2 id="h3">関連</h2>
+<h2 id="h2">関連</h2>
 <ul>
 <li><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></li>
 <li><a href="03-github.html">03 GitHub</a> — 変更は CI（Actions）の中で起きる</li>
 </ul>
-  <p class="updated">生成: 2026-12-16 15:29</p>
+  <p class="updated">生成: 2026-12-17 15:18</p>
 </div>
 
 <div id="figBar">

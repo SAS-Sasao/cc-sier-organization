@@ -110,7 +110,7 @@ tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px 
 tbody tr:last-child td{border-bottom:0;}
 tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
 tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
-tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:first-child{font-weight:600;min-width:6em;}
 tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
 
 /* ---- バッジ（状態・優先度）---- */
@@ -261,7 +261,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <div class="crumb"><a href="../index.html">トップ</a> › <a href="./index.html">ERP / GrowthNow</a></div>
   <h1>システムインプリメント設計（AI 駆動開発の標準化）</h1>
   <div class="metabar"><span class="tag">作成日: 2026-12-07</span><span class="tag">ドキュメント種別: 方式設計（親・v0.2 素案）。詳細は サブ設計 7 本</span><span class="tag">文書 ID: AI-00</span><span class="tag">領域: AI 駆動開発</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: E-3・E-5</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. このドキュメントの方針</a></li><li><a href="#h1">1. 前提とする構成</a></li><li><a href="#h2">2. 目指す姿 — 業務とデータの知識から、データモデルとアプリ構成を作る</a></li><li><a href="#h3">3. AI 駆動開発に必要な仕組み（網羅）</a></li><li><a href="#h4">4. 現状との突き合わせ（実測 2026-12-07。X-13・X-14 は 2026-12-16）</a></li><li><a href="#h5">5. サブ設計の構成</a></li><li><a href="#h6">6. 検証と完了判定（X-08）</a></li><li><a href="#h7">7. 作る順</a></li><li><a href="#h8">8. このドキュメントで確認していないこと</a></li><li><a href="#h9">関連</a></li></ol></nav>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. このドキュメントの方針</a></li><li><a href="#h1">1. 前提とする構成</a></li><li><a href="#h2">2. 目指す姿 — 業務とデータの知識から、データモデルとアプリ構成を作る</a></li><li><a href="#h3">3. AI 駆動開発に必要な仕組み（網羅）</a></li><li><a href="#h4">4. 現状との突き合わせ（実測 2026-12-07。X-13・X-14 は 2026-12-16）</a></li><li><a href="#h5">5. サブ設計の構成</a></li><li><a href="#h6">6. 検証と完了判定（X-08）</a></li><li><a href="#h7">7. 作る順</a></li><li><a href="#h8">関連</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-07</td></tr>
@@ -270,23 +270,16 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>領域</td><td>AI 駆動開発</td></tr>
 <tr><td>段階</td><td>事前整理</td></tr>
 <tr><td>成果物</td><td>E-3・E-5</td></tr>
-<tr><td>更新日</td><td>2026-12-16（§2 に目指す姿〈AR-06〉と過去の受託・SES の知識を追加。前提を D-12 に合わせた）</td></tr>
+<tr><td>更新日</td><td>2026-12-16</td></tr>
 <tr><td>対象</td><td>AI 駆動開発で案件を実装するための仕組み一式</td></tr>
 <tr><td>前提</td><td>Claude Code × GitHub（<code>gh</code> 操作） / 本番は AWS、PoC 段階は Vercel（D-12） / 開発環境は Docker（土台は Ubuntu と仮置き）</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a> ・ <a href="open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="pj-operation-guide.html">PJ 運営ガイド</a> / <a href="open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h0">0. このドキュメントの方針</h2>
-<p><strong>既存の仕組みを正解と置かずに書きます。</strong> 現在手元にある Skill 群は組織運営（日次配信・ダッシュボード・レポート）に寄っており、<strong>案件を実装する工程はほとんど埋まっていません</strong>。</p>
-<p>そこで、</p>
-<ol>
-<li><strong>目指す姿</strong>（<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>）を先に置き（§2）</li>
-<li>AI 駆動開発に<strong>必要な仕組みを並べ</strong>（§3）</li>
-<li>現状を<strong>実測で突き合わせ</strong>（§4）</li>
-<li>足りないものを<strong>作る順に並べる</strong>（§7）</li>
-</ol>
-<p>という順で進めます。既存資産の整理は結果であって目的ではありません。</p>
-<p><strong>本書は親です。</strong> 目指す姿・必要な仕組みの一覧・現状・作る順・完了判定だけを持ち、ツール（Claude Code・GitHub・AWS）や内容（製品の標準・文書の書き出し・改修受付）ごとの設計は <a href="implementation/index.html">サブ設計</a>に分けました（§5）。</p>
+<p><strong>既存の仕組みを正解と置かずに書きます。</strong> 手元の Skill 群は組織運営（日次配信・ダッシュボード・レポート）に寄っており、<strong>案件を実装する工程はほとんど埋まっていません</strong>。そこで、<strong>目指す姿</strong>（§2）→ <strong>必要な仕組み</strong>（§3）→ <strong>実測での突き合わせ</strong>（§4）→ <strong>作る順</strong>（§7）の順に書きます。</p>
+<p><strong>本書は親です。</strong> 目指す姿・必要な仕組み・現状・作る順・完了判定だけを持ち、ツール（Claude Code・GitHub・AWS）や内容（製品の標準・文書の書き出し・改修受付）ごとの設計は <a href="implementation/index.html">サブ設計</a>（§5）に置きます。</p>
 <hr>
 <h3>文書の立ち位置</h3>
 <!-- diagram:o-01 -->
@@ -466,9 +459,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <!-- /diagram:e-04 -->
 <hr>
 <h2 id="h2">2. 目指す姿 — 業務とデータの知識から、データモデルとアプリ構成を作る</h2>
-<p><strong>何を作りたいかは <a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像（AR-06）</a> に書いてあります。</strong> 本節はその要約と、AR-06 の部品を本書の仕組み（§3 の L-NN / X-NN）とサブ設計に割り当てた表です。§3 以降の「何が要るか・いまどうか・作る順」は、ここに向かうための一覧として読んでください。</p>
-<p>2026-12-16 に、オーナーの指示で<strong>過去の受託開発・SES の業務知識を Claude Code で使う</strong>ことを加えました（§2.3 の K9）。</p>
-<p>同じ日に、<strong>近い将来のブループリント（AI の自動ループで回すソフトウェアファクトリー。工程ごとのレビュー・差し戻し・承認も基本は AI）</strong>を AR-06 §2.2（図 A-24）に足しました（背景は AR-06 §10）。AI が設計 → 開発 → テスト → リリース → 打鍵 → 運用を回し、人は知識ベースの整理（過去案件・AI の改善案のチェック）・次のアプリの仕様と事業・打鍵の結果の確認・例外の判断を受け持ちます。AR-06 §2 では直近の姿（A-10）と並べています。開発の仕方の知識を K10（案）として足し、X-09（記録と学習）を、AI が PR・Issue・Actions の結果を定期に集計して改善案を出す仕組みの入力に使う案にしています。<strong>人へ回す例外の範囲（N33）など、どれも決まっていません。</strong></p>
+<p><strong>何を作りたいかは <a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像（AR-06）</a> にあります。</strong> 本節はその要約と、AR-06 の部品を本書の仕組み（§3 の L-NN / X-NN）とサブ設計に割り当てた表です。<strong>過去の受託開発・SES の業務知識</strong>も Claude Code で使います（§2.3 の K9）。</p>
+<p>近い将来の姿は、<strong>AI の自動ループで回すソフトウェアファクトリー</strong>です（AR-06 §2.2、図 A-24）。工程ごとのレビュー・差し戻し・承認も基本は AI が行い、AI が設計 → 開発 → テスト → リリース → 打鍵 → 運用を回します。人は知識ベースの整理（過去案件・AI の改善案のチェック）・次のアプリの仕様と事業・打鍵の結果の確認・例外の判断を受け持ちます。開発の仕方の知識は K10（案）とし、X-09（記録と学習）を、AI が PR・Issue・Actions の結果を定期に集計して改善案を出す仕組みの入力に使う案です。<strong>人へ回す例外の範囲（N33）など、どれも未決です。</strong></p>
 <h3>2.1 いまと目指す形</h3>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>いま（2026-12-16）</th><th>目指す形</th></tr></thead><tbody>
@@ -607,7 +599,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>⑤ 決める</td><td>人</td><td>X-07 権限設計 / X-08 完了判定</td><td><a href="implementation/03-github.html">03</a> §3、§6</td><td><span class="badge b-ng">❌</span></td></tr>
 <tr><td>⑥ 反映・還流</td><td>GitHub・Actions</td><td>X-13 / L-13 IaC（DDL の適用は G3） / X-09 記録と学習</td><td><a href="implementation/02-knowledge-generation.html">02</a>、<a href="implementation/04-cloud.html">04</a> §3</td><td><span class="badge b-ng">❌</span></td></tr>
 </tbody></table></div>
-<p>「いま」は、その段階の仕組みがすべて揃っているかで付けました（§4.2 の判定から。① は L-02 が 🔶、それ以外は ❌ を含む）。<strong>図 A-10 にはまだ K9（過去の知識）を描いていません。</strong></p>
+<p>「いま」は、その段階の仕組みがすべて揃っているかで付けています（§4.2 の判定。① は L-02 が 🔶、他は ❌ を含む）。<strong>図 A-10 には K9（過去の知識）を描いていません。</strong></p>
 <h3>2.3 Claude Code に渡す知識（K1〜K9）</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>知識</th><th>目標の形（案）</th><th>本書の仕組み</th><th>持ち主</th></tr></thead><tbody>
@@ -619,35 +611,22 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>K6</td><td>決定と未決</td><td><code>knowledge/decisions/</code></td><td>X-13</td><td>PM</td></tr>
 <tr><td>K7</td><td>案件の入力</td><td>Issue テンプレート</td><td>L-02</td><td>PM</td></tr>
 <tr><td>K8</td><td>実物の形（DB のスキーマ）</td><td>マイグレーションのファイル、G3 で Glue Data Catalog</td><td>L-13</td><td>開発</td></tr>
-<tr><td><strong>K9</strong></td><td><strong>過去の受託開発・SES の業務知識</strong>（オーナー 2026-12-16）</td><td><code>knowledge/past/*.yaml</code>（案）。業務の流れ・用語・判定の決まり・つまずいた点を、<strong>顧客を特定できない形</strong>で</td><td><strong>X-14</strong></td><td>未決（起票していない。N31 とは別）</td></tr>
+<tr><td><strong>K9</strong></td><td><strong>過去の受託開発・SES の業務知識</strong>（オーナー方針）</td><td><code>knowledge/past/*.yaml</code>（案）。業務の流れ・用語・判定の決まり・つまずいた点を、<strong>顧客を特定できない形</strong>で</td><td><strong>X-14</strong></td><td>未決（未起票。N31 とは別）</td></tr>
 </tbody></table></div>
 <p>K1〜K8 は AR-06 §3.1 のままです。<strong>K9 で取り込むもの・取り込まないもの（案）</strong>は次のとおりです。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>取り込む（案）</th><th>取り込まない</th></tr></thead><tbody>
-<tr><td>業種ごとの業務の流れ（例: 小売の発注〜検品）</td><td>顧客名・案件名・担当者名</td></tr>
-<tr><td>業務用語と、顧客ごとの言い換え</td><td>顧客から受け取った設計書・ソースコードそのもの</td></tr>
-<tr><td>判定の決まり・例外処理の型（例: 締め後の訂正の扱い）</td><td>顧客の業務データの値（取引・個人情報。AR-06 §3.3 と同じ）</td></tr>
-<tr><td>つまずいた点と、その直し方</td><td>契約で持ち出しが禁じられているもの</td></tr>
+<thead><tr><th>区分</th><th>中身</th></tr></thead><tbody>
+<tr><td>取り込む（案）</td><td>業種ごとの業務の流れ（例: 小売の発注〜検品） ／ 業務用語と、顧客ごとの言い換え ／ 判定の決まり・例外処理の型（例: 締め後の訂正の扱い） ／ つまずいた点と、その直し方</td></tr>
+<tr><td>取り込まない</td><td>顧客名・案件名・担当者名 ／ 顧客から受け取った設計書・ソースコードそのもの ／ 顧客の業務データの値（取引・個人情報。AR-06 §3.3 と同じ） ／ 契約で持ち出しが禁じられているもの</td></tr>
 </tbody></table></div>
-<p><strong>使ってよい範囲は確かめていません。</strong> 受託・SES の契約（秘密保持）ごとに、何を社内の知識にしてよいかが違うはずです。台帳には <strong>N31（過去の受託・SES の業務知識を、どの範囲まで Claude Code に読ませてよいか）</strong>として起票する候補にしました（まだ起票していません。§8）。</p>
+<p><strong>使ってよい範囲は未決です（N31: 過去の受託・SES の業務知識を、どの範囲まで Claude Code に読ませてよいか。台帳に未起票の候補）。</strong> 受託・SES の契約（秘密保持）ごとに、社内の知識にしてよい範囲が違うはずです（確認事項一覧の AI-00-8）。</p>
 <h3>2.4 段階（G1〜G3）と、本書の作る順</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>AR-06 の段階</th><th>やること（AR-06 §6）</th><th>本書の作る順（§7）</th></tr></thead><tbody>
 <tr><td><strong>G1</strong>（要件定義中〜1 月）</td><td>04 の表を YAML 台帳に。V1〜V3 を Actions で。CODEOWNERS を仮の承認者で</td><td>第 3（L-05・L-07・<strong>X-13</strong>）</td></tr>
-<tr><td><strong>G2</strong>（要件定義後半〜概要設計）</td><td><code>model-gen</code> と再現テスト。L2 を Actions で。V4〜V8</td><td>第 3〜第 4（L-10・X-08）。<strong>この対応は筆者の当てはめ</strong></td></tr>
+<tr><td><strong>G2</strong>（要件定義後半〜概要設計）</td><td><code>model-gen</code> と再現テスト。L2 を Actions で。V4〜V8</td><td>第 3〜第 4（L-10・X-08）。<strong>この対応は筆者の当てはめ</strong>（確認事項一覧の AI-00-11）</td></tr>
 <tr><td><strong>G3</strong>（概要設計以降）</td><td>Plugin で他案件へ。DDL の適用、Glue Data Catalog への同期</td><td>第 5（X-05）・第 6（L-13・L-14）</td></tr>
 <tr><td>（段階なし）</td><td>過去の受託・SES の知識の取り込み</td><td>第 3 の後（<strong>X-14</strong>。N31 が決まってから）</td></tr>
-</tbody></table></div>
-<h3>2.5 既存の図と記載で直したところ（2026-12-16）</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>図・記載</th><th>直したこと</th></tr></thead><tbody>
-<tr><td>メタ表の前提・図 E-04（§1）</td><td>「AWS または Vercel」を <strong>本番 AWS・PoC 段階 Vercel（D-12）</strong> に。開発環境の Docker（土台は Ubuntu と仮置き）を足した</td></tr>
-<tr><td>§3 の仕組み</td><td><strong>X-13 知識の正本と版管理</strong>、<strong>X-14 過去の受託・SES の知識の取り込み</strong>を追加（33 → 35 項目）</td></tr>
-<tr><td>§4.2・図 O-09</td><td>2 項目を ❌ で追加（✅ 3 / 🔶 12 / ❌ 20）。表を数え直したら、追加前から集計（🔶 13 / ❌ 17）が表の実数（🔶 12 / ❌ 18）とずれていたので直した。O-09 の項目数と 02 の担当を更新</td></tr>
-<tr><td><a href="implementation/04-cloud.html">インプリメント 04</a> §2</td><td>GrowthNow は D-12 で決めたと注記（表は一般論として残した）</td></tr>
-<tr><td>図 A-20（<a href="architecture/00-overview.html">アーキ 00</a> §1.1）</td><td>請負・受託・SES の段から「過去の受託・SES の業務知識」を経て Claude Code へ紫の点線。SES の箱を追加</td></tr>
-<tr><td>AR-06 §3.1</td><td>K9 を追加</td></tr>
-<tr><td>AR-06 §2.2・§10・図 A-24</td><td>近い将来のブループリント（AI の自動ライン）を追加し、AR-06 §2 で A-10（直近）と並べた。K10（開発の仕方の知識・案）と N32〜N34 の候補</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h3">3. AI 駆動開発に必要な仕組み（網羅）</h2>
@@ -692,8 +671,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>X-10</td><td>コスト管理</td><td>AI 実行コストの制御</td></tr>
 <tr><td><strong>X-11</strong></td><td><strong>共通データ構造の標準</strong></td><td>共通マスタ・共通トランザクションのスキーマと採番</td></tr>
 <tr><td><strong>X-12</strong></td><td><strong>イベント定義の版管理</strong></td><td>イベント名・項目・互換性の決まり</td></tr>
-<tr><td><strong>X-13</strong></td><td><strong>知識の正本と版管理</strong></td><td>Claude Code に渡す知識のうち K1〜K6・K9 を <code>knowledge/</code> に項目の形で置き、承認と版（タグ）で管理する（K7 は Issue テンプレート、K8 はマイグレーションのファイル）（§2.3。2026-12-16 追加）</td></tr>
-<tr><td><strong>X-14</strong></td><td><strong>過去の受託・SES の知識の取り込み</strong></td><td>過去の受託開発・SES で得た業務知識を、顧客を特定できない形にして K9 として取り込む（§2.3。2026-12-16 追加）</td></tr>
+<tr><td><strong>X-13</strong></td><td><strong>知識の正本と版管理</strong></td><td>Claude Code に渡す知識のうち K1〜K6・K9 を <code>knowledge/</code> に項目の形で置き、承認と版（タグ）で管理する（K7 は Issue テンプレート、K8 はマイグレーションのファイル。§2.3）</td></tr>
+<tr><td><strong>X-14</strong></td><td><strong>過去の受託・SES の知識の取り込み</strong></td><td>過去の受託開発・SES で得た業務知識を、顧客を特定できない形にして K9 として取り込む（§2.3）</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h4">4. 現状との突き合わせ（実測 2026-12-07。X-13・X-14 は 2026-12-16）</h2>
@@ -707,7 +686,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>共通 Subagent</strong></td><td><strong>0 件</strong></td><td></td></tr>
 </tbody></table></div>
 <p><strong>同じ人が同じツールで回している 2 リポジトリで、31 エージェント中の共通はゼロです。</strong> 命名も <code>-developer</code> と <code>-engineer</code> で割れています。</p>
-<blockquote>ただし <strong>decision-cockpit 側の Skill 構成（<code>basic-design</code> / <code>detailed-design</code> / <code>design-review</code> / <code>verify-acceptance</code> / <code>add-migration</code>）は、本書が必要とする工程の形に近い</strong>です。標準の出発点はこちらに置くほうが近道と考えます。</blockquote>
+<blockquote><strong>decision-cockpit 側の Skill 構成（<code>basic-design</code> / <code>detailed-design</code> / <code>design-review</code> / <code>verify-acceptance</code> / <code>add-migration</code>）は、本書が必要とする工程の形に近い</strong>ため、標準の出発点はこちらに置く案です。</blockquote>
 <h3>4.2 必要な仕組みの充足状況</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>仕組み</th><th>状況</th><th>根拠（実測）</th></tr></thead><tbody>
@@ -744,10 +723,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>L-21</td><td>既存アプリ統合</td><td>❌ <strong>無し</strong></td><td>既存の中身が未確認（Q-29 / Q-30）</td></tr>
 <tr><td>X-11</td><td>共通データ構造</td><td>❌ <strong>無し</strong></td><td><a href="implementation/05-product-standards.html">05</a> で扱う</td></tr>
 <tr><td>X-12</td><td>イベント定義</td><td>❌ <strong>無し</strong></td><td><a href="implementation/05-product-standards.html">05</a> で扱う</td></tr>
-<tr><td>X-13</td><td>知識の正本</td><td>❌ <strong>無し</strong></td><td>（2026-12-16 確認）<code>knowledge/</code> は未作成。K1〜K6 はいま Markdown の文章（06 §3.1）。<a href="implementation/02-knowledge-generation.html">02</a> §2 に構成案のみ</td></tr>
-<tr><td>X-14</td><td>過去の知識の取り込み</td><td>❌ <strong>無し</strong></td><td>（2026-12-16 確認）過去の受託・SES の知識は棚卸ししておらず、使ってよい範囲（N31）も未確認</td></tr>
+<tr><td>X-13</td><td>知識の正本</td><td>❌ <strong>無し</strong></td><td><code>knowledge/</code> は未作成。K1〜K6 はいま Markdown の文章（AR-06 §3.1）。<a href="implementation/02-knowledge-generation.html">02</a> §2 に構成案のみ</td></tr>
+<tr><td>X-14</td><td>過去の知識の取り込み</td><td>❌ <strong>無し</strong></td><td>過去の受託・SES の知識は棚卸ししておらず、使ってよい範囲（N31）も未決</td></tr>
 </tbody></table></div>
-<p><strong>集計: ✅ 3 / 🔶 12 / ❌ 20（計 35 項目）。</strong> 案件実装の中核（要件定義・設計・受入・リリース）に加え、 <strong>2026-12-09 に追加したプロダクト側の 5 項目（L-19〜L-21 / X-11・X-12）と、2026-12-16 に追加した知識の 2 項目（X-13・X-14）も全て未着手</strong>です。</p>
+<p><strong>集計: ✅ 3 / 🔶 12 / ❌ 20（計 35 項目）。</strong> 案件実装の中核（要件定義・設計・受入・リリース）に加え、<strong>プロダクト側の 5 項目（L-19〜L-21 / X-11・X-12）と知識の 2 項目（X-13・X-14）も全て未着手</strong>です。</p>
 <hr>
 <h2 id="h5">5. サブ設計の構成</h2>
 <!-- diagram:o-09 -->
@@ -785,7 +764,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </svg>
 </div>
 <!-- /diagram:o-09 -->
-<p><strong>AI 駆動開発の仕組みを、ツールと内容で 7 本に分けました。</strong> 親（本書）は「何が要るか・いまどうか・どの順で作るか・どう完了を判定するか」だけを持ちます。</p>
+<p><strong>AI 駆動開発の仕組みを、ツールと内容で 7 本に分けます。</strong> 親（本書）は「何が要るか・いまどうか・どの順で作るか・どう完了を判定するか」だけを持ちます。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>サブ設計</th><th>扱う仕組み</th></tr></thead><tbody>
 <tr><td>01</td><td><a href="implementation/01-claude-code.html">AI 駆動開発の環境（Claude Code）</a></td><td>L-01 / X-01〜X-07 / X-10</td></tr>
@@ -807,11 +786,11 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <div class="table-wrap"><table>
 <thead><tr><th>案</th><th>採らなかった理由</th></tr></thead><tbody>
 <tr><td>1 本のまま</td><td>900 行を超え、GitHub だけ・AWS だけを読みたい人が探せない。06 の実装を足すとさらに伸びる</td></tr>
-<tr><td>工程と横断の仕組み（L-NN / X-NN）ごとに 1 本</td><td>35 本になり、多くは中身が無い（§4.2 で ❌ が 20 件）。同じツールの設定が工程ごとに散らばる</td></tr>
+<tr><td>仕組みごとに 1 本</td><td>工程と横断の仕組み（L-NN / X-NN）ごとだと 35 本になり、多くは中身が無い（§4.2 で ❌ が 20 件）。同じツールの設定が工程ごとに散らばる</td></tr>
 </tbody></table></div>
 <p><strong>サブ設計どうしの参照は番号で書きます</strong>（例: 02 の承認の設定は 03 §3）。アーキテクチャ文書の 02・04・05 と紛れる箇所では「アーキ 05」「インプリメント 02」と書き分けます。親の §3 の ID（L-NN / X-NN）は全サブで共通です。</p>
 <h3>5.2 まだサブ設計が無い仕組み</h3>
-<p>L-02 要求ヒアリング・L-03 要件定義・L-04 見積もり・L-06 詳細設計・L-08 実装・L-09 テスト・L-15 監視・障害対応・L-17 図の生成・X-09 記録と学習には、まだサブ設計がありません。 L-10 受入判定と X-08 完了判定は §6 に置いています。<strong>§7 の第 1 段階にある L-03 要件定義は、作るときにサブ設計を足す</strong>想定です。X-14（過去の受託・SES の知識の取り込み）は 02 に置きましたが、使ってよい範囲（N31）が決まるまで中身を書きません。</p>
+<p>L-02 要求ヒアリング・L-03 要件定義・L-04 見積もり・L-06 詳細設計・L-08 実装・L-09 テスト・L-15 監視・障害対応・L-17 図の生成・X-09 記録と学習には、まだサブ設計がありません。 L-10 受入判定と X-08 完了判定は §6 に置きます。<strong>§7 の第 1 段階にある L-03 要件定義は、作るときにサブ設計を足します。</strong> X-14 は 02 に置きますが、使ってよい範囲（N31）が決まるまで中身を書きません。</p>
 <hr>
 <h2 id="h6">6. 検証と完了判定（X-08）</h2>
 <p><a href="pj-operation-guide.html">運営ガイド §7</a> の規律を、仕組みとして埋め込みます。</p>
@@ -824,7 +803,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <hr>
 <h2 id="h7">7. 作る順</h2>
-<p>§4.2 の ❌ 20 件と 🔶 12 件は一度に作れません。そのうち <strong>1 月に効くもの</strong>を次の順で作ります（載せていない ❌ は L-04・L-06・L-08・L-09・L-15・X-07・L-19〜L-21・X-11・X-12）。<strong>GrowthNow の 1 月締切に効く順</strong>に並べます。</p>
+<p>§4.2 の ❌ 20 件と 🔶 12 件は一度に作れないため、<strong>GrowthNow の 1 月締切に効く順</strong>に作ります（載せていない ❌ は L-04・L-06・L-08・L-09・L-15・X-07・L-19〜L-21・X-11・X-12）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>段階</th><th>作るもの</th><th>理由</th></tr></thead><tbody>
 <tr><td><strong>第 1</strong></td><td>L-03 要件定義 / L-16 Word・PowerPoint 書き出し</td><td><strong>1 月の成果物に直結</strong></td></tr>
@@ -838,22 +817,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <blockquote><strong>第 1 と第 2 を 12 月中に終えないと 1 月が回りません。</strong> 第 3 以降は 1 月以降でも間に合います。</blockquote>
 <hr>
-<h2 id="h8">8. このドキュメントで確認していないこと</h2>
-<ol>
-<li><strong>実際に動かして検証していない</strong>。§7 の順序は見積もりであって実績ではない</li>
-<li><strong>社内に既存の開発標準があるかを確認していない</strong>（Q-24）。あれば本書と衝突する</li>
-<li>§4.2 の充足判定は<strong>キーワード検索と目視</strong>によるもので、取りこぼしの可能性がある</li>
-<li>必要な仕組み（L-01〜L-21 / X-01〜X-14）の<strong>粒度が適切かは未検証</strong>。実際に使うと割り直しが要るはず</li>
-<li>工数を<strong>見積もっていない</strong>。§7 の各段階が何日かは不明</li>
-<li>サブ設計への分割（2026-12-15）は章の移動で、中身は書き換えていない。旧 §11 の「Word / PowerPoint の変換」「card-review の動作」「AWS / Vercel の選択基準」は、それぞれ 06・07・04 の末尾に移した</li>
-<li>ツール 3 本・内容 3 本・生成 1 本という分け方が、案件が進んで仕組みが増えたときにも保てるかは確かめていない</li>
-<li><strong>K9（過去の受託・SES の業務知識）を、どの範囲まで Claude Code に読ませてよいかは確かめていない</strong>（N31。台帳には未起票で、AR-06 §9.2 に候補として置いた）。どんな知識がどれだけあるかの棚卸しもしていない。§2.3 の「取り込む・取り込まない」は案</li>
-<li>コンテナの土台の Ubuntu はオーナーの言葉（2026-12-16「使うと思う」）からの仮置き。開発環境の Docker はオーナーの指示（同日「使用する」）だが台帳には記録していない（D / Q として起票するかは未判断）。Dev Container か Compose か、Ubuntu のどの版かは決めていない</li>
-<li>§4.2 の集計は 2026-12-16 に表の行を数え直して直した（🔶 13 / ❌ 17 → 実数 🔶 12 / ❌ 18、そこへ X-13・X-14 を足して ❌ 20）。ずれた原因（どの行の判定を変えたときに集計を直し忘れたか）は追っていない</li>
-<li>§2.4 の G1〜G3 と作る順（§7）の対応は筆者の当てはめで、AR-06 の段階と作る順を突き合わせて決めたものではない</li>
-</ol>
-<hr>
-<h2 id="h9">関連</h2>
+<h2 id="h8">関連</h2>
 <ul>
 <li><a href="implementation/index.html">サブ設計（7 本）</a> — 01 環境 / 02 知識からの生成 / 03 GitHub / 04 クラウド / 05 プロダクトの標準 / 06 ドキュメント生成 / 07 顧客改修受付</li>
 <li><a href="pj-operation-guide.html">PJ 運営ガイド</a></li>
@@ -863,7 +827,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — 何を作りたいか（本書 §2 に要約）。実装は<a href="implementation/02-knowledge-generation.html">サブ設計 02</a></li>
 <li><a href="architecture/00-overview.html">アーキテクチャ 00 全体像</a> — 図 A-20（過去の受託・SES の知識から Claude Code への線）</li>
 </ul>
-  <p class="updated">生成: 2026-12-17 00:32</p>
+  <p class="updated">生成: 2026-12-17 15:18</p>
 </div>
 
 <div id="figBar">

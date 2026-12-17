@@ -110,7 +110,7 @@ tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px 
 tbody tr:last-child td{border-bottom:0;}
 tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
 tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
-tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:first-child{font-weight:600;min-width:6em;}
 tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
 
 /* ---- バッジ（状態・優先度）---- */
@@ -261,7 +261,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">インプリメント設計（サブ）</a></div>
   <h1>インプリメント設計 06 ドキュメント生成</h1>
   <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: 方式設計（サブ設計・v0.1 素案）</span><span class="tag">文書 ID: AI-06</span><span class="tag">領域: AI 駆動開発</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: E-4</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. 扱う仕組み</a></li><li><a href="#h1">2. 形式ごとの現状と方式</a></li><li><a href="#h2">このドキュメントで確認していないこと</a></li><li><a href="#h3">関連</a></li></ol></nav>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. 扱う仕組み</a></li><li><a href="#h1">2. 形式ごとの現状と方式</a></li><li><a href="#h2">関連</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-15</td></tr>
@@ -272,7 +272,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>成果物</td><td>E-4</td></tr>
 <tr><td>対象</td><td>Markdown を原本にした HTML / Word / Excel / PowerPoint の書き出し</td></tr>
 <tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
-<tr><td>由来</td><td>親の旧 §7（ドキュメント生成）を 2026-12-15 に移した。中身は 2026-12-07 版のまま</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="../requirements-deliverables.html">成果物一覧</a></td></tr>
 </tbody></table></div>
 <hr>
@@ -343,18 +343,12 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <blockquote><strong>社内フォーマットが決まっている場合、Markdown からの変換では再現できない可能性があります。</strong> その場合は「中身は MD、体裁はテンプレート」の分離が要ります。<strong>未検証です。</strong></blockquote>
 <hr>
-<h2 id="h2">このドキュメントで確認していないこと</h2>
-<ol>
-<li>Markdown → Word / PowerPoint の変換<strong>可否を検証していない</strong></li>
-<li>社内フォーマット（表紙・改訂履歴・承認欄）があるかを確認していない</li>
-</ol>
-<hr>
-<h2 id="h3">関連</h2>
+<h2 id="h2">関連</h2>
 <ul>
 <li><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></li>
 <li><a href="../requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 15:29</p>
+  <p class="updated">生成: 2026-12-17 15:18</p>
 </div>
 
 <div id="figBar">

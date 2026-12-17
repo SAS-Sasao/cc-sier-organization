@@ -110,7 +110,7 @@ tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px 
 tbody tr:last-child td{border-bottom:0;}
 tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
 tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
-tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:first-child{font-weight:600;min-width:6em;}
 tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
 
 /* ---- バッジ（状態・優先度）---- */
@@ -261,7 +261,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">ERP 入門</a></div>
   <h1>30 — 生産管理の業務</h1>
   <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: ERP 入門（第 3 部 生産管理）</span><span class="tag">文書 ID: LB-30</span><span class="tag">領域: 学習</span><span class="tag">段階: 常設</span><span class="tag">成果物: —</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li><li><a href="#h6">7. 未確認事項</a></li></ol></nav>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-15</td></tr>
@@ -271,9 +271,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>段階</td><td>常設</td></tr>
 <tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>対象</td><td>初学者（業務・エンジニア両方）。製造業の現場を知らない人を想定</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="31-seisan-kinou.html">31 生産管理システムに必要な機能</a> / <a href="32-seisan-flow.html">32 業務フロー</a> / <a href="33-seisan-yogo.html">33 用語集</a> / <a href="02-kaikei.html">02 会計の基本</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
-<blockquote><strong>この資料は一般論です。</strong> GrowthNow の既存の生産管理アプリ（PoC レベル）の中身も、 顧客の工場の実際も見ていません（§7）。「生産管理とはこういう仕事だ」という共通の語彙を揃えるための資料です。</blockquote>
+<blockquote><strong>この資料は一般論です。</strong> GrowthNow の既存の生産管理アプリ（PoC レベル）の中身も、顧客の工場の実際も見ていません（<a href="../verification-items.html">確認事項一覧</a> の LB-30-2・3）。 「生産管理とはこういう仕事だ」という共通の語彙を揃えるための資料です。</blockquote>
 <hr>
 <h2 id="h0">1. ひとことで</h2>
 <p><strong>生産管理は、作る作業そのものではなく、「何を・いつ・いくつ作るか」を決めて、そのとおりに進むよう調整する仕事です。</strong></p>
@@ -284,8 +285,9 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h3>2.1 何が難しいのか</h3>
 <p>製品を 1 つ作るのに部品が 50 点要るとします。<strong>49 点が揃っていても、1 点が届かなければ組み立てられません。</strong></p>
 <div class="table-wrap"><table>
-<thead><tr><th>早く・多く手配すると</th><th>遅く・少なく手配すると</th></tr></thead><tbody>
-<tr><td>在庫が積み上がる。置き場所とお金が寝る</td><td>欠品で製造が止まる。納期に遅れる</td></tr>
+<thead><tr><th>手配</th><th>起きること</th></tr></thead><tbody>
+<tr><td>早く・多く</td><td>在庫が積み上がる。置き場所とお金が寝る</td></tr>
+<tr><td>遅く・少なく</td><td>欠品で製造が止まる。納期に遅れる</td></tr>
 </tbody></table></div>
 <p>生産管理は、この板挟みの中で次の 3 つを決め続けます。</p>
 <div class="table-wrap"><table>
@@ -574,14 +576,14 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p>一般に、生産管理の現場では次のような声が出ます。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>困りごと</th><th>背景</th></tr></thead><tbody>
-<tr><td>「いまどこまで進んでいるか分からない」</td><td>進捗が紙や口頭でしか伝わっていない</td></tr>
-<tr><td>「いつ納められるか即答できない」</td><td>負荷と材料の状況を 1 か所で見られない</td></tr>
-<tr><td>「材料が 1 つ足りなくて止まった」</td><td>所要量の計算と在庫の数字が合っていない</td></tr>
-<tr><td>「帳簿と現物の数が合わない」</td><td>実績の入力が遅れる・漏れる。仕掛品が数えられていない</td></tr>
-<tr><td>「いくらで作れたか、月末まで分からない」</td><td>原価が締め処理のあとでしか出ない</td></tr>
-<tr><td>「担当者の表計算ファイルが無いと回らない」</td><td>計画や進捗が個人の手元にある</td></tr>
+<tr><td>「進捗が分からない」</td><td>進捗が紙や口頭でしか伝わっていない</td></tr>
+<tr><td>「納期を即答できない」</td><td>負荷と材料の状況を 1 か所で見られない</td></tr>
+<tr><td>「材料 1 つで止まった」</td><td>所要量の計算と在庫の数字が合っていない</td></tr>
+<tr><td>「帳簿と現物が合わない」</td><td>実績の入力が遅れる・漏れる。仕掛品が数えられていない</td></tr>
+<tr><td>「原価が月末まで不明」</td><td>原価が締め処理のあとでしか出ない</td></tr>
+<tr><td>「表計算が無いと回らない」</td><td>計画や進捗が担当者個人の表計算ファイルにある</td></tr>
 </tbody></table></div>
-<blockquote><strong>これは一般論で、GrowthNow の顧客に聞いた結果ではありません</strong>（§7）。</blockquote>
+<blockquote><strong>これは一般論で、GrowthNow の顧客に聞いた結果ではありません</strong>（<a href="../verification-items.html">確認事項一覧</a> の LB-30-2）。</blockquote>
 <hr>
 <h2 id="h2">3. エンジニアの視点</h2>
 <h3>3.1 業務を 4 種類のデータで言い直す</h3>
@@ -625,8 +627,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>単位を 1 つしか持たない</td><td>買うときは「箱」、使うときは「個」、在庫は「kg」。換算を持たないと数が合わない</td></tr>
 <tr><td>部品表を上書きで直す</td><td>過去の指図が「当時どの部品で作ったか」を再現できない</td></tr>
 <tr><td>在庫数を直接書き換えられる</td><td>なぜその数になったかを追えない。棚卸しの差の原因が分からない</td></tr>
-<tr><td>実績をあとからまとめて入力する前提</td><td>在庫と進捗が常に古い。計算した手配が現実とずれる</td></tr>
-<tr><td>計画と実績を同じテーブルの上書きで持つ</td><td>§3.3 の差が出せない</td></tr>
+<tr><td>実績を後でまとめて入力</td><td>在庫と進捗が常に古い。計算した手配が現実とずれる</td></tr>
+<tr><td>計画と実績を上書きで持つ</td><td>§3.3 の差が出せない</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h3">4. データドリブンな ERP を作る立場からの論点</h2>
@@ -639,14 +641,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <p><strong>本トピックと <a href="31-seisan-kinou.html">31</a> は、その To-Be を書くための語彙を揃える資料です。</strong></p>
 <h3>4.2 最初に決めるべきは「どの生産形態を相手にするか」</h3>
-<p>§2.3 のとおり、形態で必要な機能が変わります。<strong>しかしこの問いは、未決事項台帳にまだありません。</strong></p>
-<div class="table-wrap"><table>
-<thead><tr><th>台帳に無い問い（起票の候補）</th><th>決まらないと何が止まるか</th><th>決める人（案）</th><th>期限（案）</th></tr></thead><tbody>
-<tr><td><strong>対象にする生産形態はどれか</strong>（見込 / 受注 / 個別、組立型 / プロセス型）</td><td>機能一覧（C-1）が書けない。MRP を作るのか、製番管理を作るのかが決まらない</td><td>企画 + 笹尾</td><td>12/26</td></tr>
-<tr><td><strong>既存 830 社のうち、製造業は何社で、どの形態か</strong></td><td>上の問いに根拠を持って答えられない</td><td>笹尾（確認）</td><td>12/19</td></tr>
-</tbody></table></div>
-<p>決める人と期限は<strong>こちらの案</strong>で、関係者と合意したものではありません。起票はしていません（§7）。</p>
-<p>2 つ目は Q-15（現状サービスの正体）と同じ根を持ちます。Q-15 は期限（12/12）を過ぎて台帳上は未決のままです（2026-12-15 時点）。</p>
+<p>§2.3 のとおり、形態で必要な機能が変わります。決まらないと機能一覧（C-1）が書けず、MRP を作るのか製番管理を作るのかも決まりません。</p>
+<p>この問いは <strong>N35</strong>、根拠になる「既存 830 社のうち製造業は何社で、どの形態か」（Q-15 と同じ根）は <strong>N36</strong> として、<a href="../open-questions.html">未決事項台帳</a> §4（起票前の候補）に置いています。</p>
 <h3>4.3 在庫は生産管理の中に置けない</h3>
 <p>製品の括り方（D-09）で、MDM（ERP と HCM が共有する層）には、マスタだけでなく在庫情報のようなトランザクションも含めると決まっています。 在庫は販売・生産・店舗の 3 つが見るためです。ただし<strong>どこまで上げるかは未決</strong>（Q-40）で、物理的な置き場所も仮置きです。 §2.5 の 3 種類の在庫を当てはめると、次の問いが出ます。</p>
 <div class="table-wrap"><table>
@@ -657,7 +653,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <p>Q-40（MDM にどこまで上げるか）の具体例です。原材料と仕掛品を生産管理の中に残すと、 「全データを保有」の分析（在庫の総額、滞留）で 2 か所を見ることになります。</p>
 <h3>4.4 購買が対象外だと、生産管理は半分しか動かない</h3>
-<p>§2.2 の 3〜4 のとおり、所要量計算の出力の片方は「買う物の一覧」です。 <strong>購買・在庫が対象かどうかは Q-31 で未決</strong>（期限 12/12 を過ぎて台帳上は未決のまま）です。</p>
+<p>§2.2 の 3〜4 のとおり、所要量計算の出力の片方は「買う物の一覧」です。 <strong>購買・在庫が対象かどうかは Q-31 で未決</strong>です。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>購買が…</th><th>生産管理から見ると</th></tr></thead><tbody>
 <tr><td>対象に入る</td><td>手配の案をそのまま注文にできる</td></tr>
@@ -668,10 +664,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h3>4.6 「データドリブン」は実績を取ることから始まる</h3>
 <p>§3.3 のとおり、分析できるのは<strong>記録された実績だけ</strong>です。そして実績の記録は現場の手間です。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>取る粒度</th><th>分かること</th><th>現場の負担</th></tr></thead><tbody>
-<tr><td>指図ごとの完成数だけ</td><td>何がいくつできたか</td><td>小</td></tr>
-<tr><td>＋ 工程ごとの着手・完了</td><td>どの工程で止まっているか、工程ごとの所要時間</td><td>中</td></tr>
-<tr><td>＋ 作業者・設備ごとの時間、材料の実消費、不良の理由</td><td>原価の内訳、稼働率、不良の原因</td><td>大</td></tr>
+<thead><tr><th>粒度</th><th>取るもの</th><th>分かること</th><th>現場の負担</th></tr></thead><tbody>
+<tr><td>1</td><td>指図ごとの完成数だけ</td><td>何がいくつできたか</td><td>小</td></tr>
+<tr><td>2</td><td>1 ＋ 工程ごとの着手・完了</td><td>どの工程で止まっているか、工程ごとの所要時間</td><td>中</td></tr>
+<tr><td>3</td><td>2 ＋ 作業者・設備ごとの時間、材料の実消費、不良の理由</td><td>原価の内訳、稼働率、不良の原因</td><td>大</td></tr>
 </tbody></table></div>
 <p><strong>「BI ツール不要」（Q-06）で何を見せるかを決めると、現場に何を入力させるかが決まります。</strong> 逆順では決まりません。</p>
 <h3>4.7 外注の法令対応は後から足しにくい</h3>
@@ -698,30 +694,17 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <hr>
 <h2 id="h5">6. 出典</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>内容</th><th>出典</th><th>取得方法</th></tr></thead><tbody>
-<tr><td>生産管理・生産計画・見込生産・受注生産・個別／ロット／連続生産・製番管理方式・進捗管理・余力管理・現品管理・在庫・歩留りの定義</td><td>JIS Z 8141:2001 生産管理用語。<a href="https://kikakurui.com/z8/Z8141-2001-01.html">kikakurui.com の転載</a></td><td>curl で原文取得（46,227 字）。<strong>旧版</strong>。現行の 2022 年版は未確認</td></tr>
-<tr><td>生産形態の 4 分類（Make to stock / Make to order / Configure to order / Engineer to order）</td><td><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/production-process-overview">Microsoft Learn: Production process overview</a></td><td>curl で原文取得（13,718 字、英語版）</td></tr>
-<tr><td>プロセス型の連産品・副産物</td><td><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/bill-of-material-bom">Microsoft Learn: Bills of materials and formulas</a></td><td>curl で原文取得（11,163 字、英語版）</td></tr>
-<tr><td>取適法の題名・施行日・第 2〜5 条・第 7 条</td><td><a href="https://laws.e-gov.go.jp/law/331AC0000000120">e-Gov 法令検索: 昭和三十一年法律第百二十号</a></td><td>法令 API で条文を取得（11,715 字）。施行日 2026-01-01 は API の改正情報による</td></tr>
-<tr><td>GEN の「MRP と製番のハイブリッド」</td><td><a href="https://www.gen-square.com/seisan/">クラウド生産管理システム GEN</a></td><td>curl で原文取得（5,665 字）</td></tr>
-<tr><td>D-08 / D-09 / Q-04 / Q-06 / Q-15 / Q-31 / Q-39 / Q-40</td><td><a href="../open-questions.html">未決事項台帳</a></td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>§2.1 の部門間の板挟み、§2.2 の 8 工程の並べ方と「必ずずれる」「仕事の大半はずれを直すこと」、§2.3 の表の「注文が来る前に済ませておくこと」「管理の中心」「困りごと」と図の注文の位置、組立型／プロセス型の表（連産品・副産物を除く）、§2.4 の長所・短所、§2.5 の表、§2.7、§3 全体、§5</td><td><strong>外部の一次情報を取得していない</strong>。モデルの知識と、こちらの整理に基づく記述</td><td><span class="badge b-mute">—</span></td></tr>
+<thead><tr><th>出典</th><th>使った内容</th><th>取得方法</th></tr></thead><tbody>
+<tr><td><a href="https://kikakurui.com/z8/Z8141-2001-01.html">JIS Z 8141:2001</a></td><td>生産管理・生産計画・見込生産・受注生産・個別／ロット／連続生産・製番管理方式・進捗管理・余力管理・現品管理・在庫・歩留りの定義</td><td>生産管理用語。kikakurui.com の転載を curl で取得（46,227 字）。<strong>旧版</strong>。現行の 2022 年版は未確認</td></tr>
+<tr><td><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/production-process-overview">MS Learn 製造の概要</a></td><td>生産形態の 4 分類（Make to stock / Make to order / Configure to order / Engineer to order）</td><td>Production process overview。curl で原文取得（13,718 字、英語版）</td></tr>
+<tr><td><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/bill-of-material-bom">MS Learn 部品表</a></td><td>プロセス型の連産品・副産物</td><td>Bills of materials and formulas。curl で原文取得（11,163 字、英語版）</td></tr>
+<tr><td><a href="https://laws.e-gov.go.jp/law/331AC0000000120">e-Gov 取適法</a></td><td>取適法の題名・施行日・第 2〜5 条・第 7 条</td><td>昭和三十一年法律第百二十号。法令 API で条文を取得（11,715 字）。施行日 2026-01-01 は API の改正情報による</td></tr>
+<tr><td><a href="https://www.gen-square.com/seisan/">GEN 生産管理</a></td><td>GEN の「MRP と製番のハイブリッド」</td><td>curl で原文取得（5,665 字）</td></tr>
+<tr><td><a href="../open-questions.html">未決事項台帳</a></td><td>D-08 / D-09 / Q-04 / Q-06 / Q-15 / Q-31 / Q-39 / Q-40</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>一次情報なし</td><td>§2.1 の部門間の板挟み、§2.2 の 8 工程の並べ方と「必ずずれる」「仕事の大半はずれを直すこと」、§2.3 の表の「注文が来る前に済ませておくこと」「管理の中心」「困りごと」と図の注文の位置、組立型／プロセス型の表（連産品・副産物を除く）、§2.4 の長所・短所、§2.5 の表、§2.7、§3 全体、§5</td><td>モデルの知識と、こちらの整理に基づく記述</td></tr>
 </tbody></table></div>
 <p>Microsoft Learn の日本語版は機械翻訳で用語が崩れていたため（かんばんが別の語になる等）、英語版を根拠にしました。</p>
-<hr>
-<h2 id="h6">7. 未確認事項</h2>
-<ol>
-<li><strong>JIS Z 8141 は 2001 年版を読んだ。</strong> 現行は 2022 年版で、定義が変わっている可能性がある。転載サイト経由であり、原本（日本規格協会）とは照合していない</li>
-<li><strong>顧客の工場を見ていない。</strong> §2.7 の困りごとは一般論で、GrowthNow の顧客が実際に何に困っているかは未確認</li>
-<li><strong>既存の生産管理アプリ（PoC）の中身を見ていない</strong>（Q-29）。どの生産形態を想定して作られているかも分からない</li>
-<li><strong>既存 830 社の業種・生産形態の内訳を確認していない</strong>。製造業がどれだけいるかも不明（§4.2）</li>
-<li>§2.3 の表の「管理の中心」「困りごと」、§2.4 の方式比較の長所・短所は<strong>一次情報で裏を取っていない</strong></li>
-<li><strong>取適法は条文だけを読んだ。</strong> 公正取引委員会規則（明示事項の細目、記録の保存期間）と運用基準は読んでいない。公正取引委員会の解説ページは取得できなかった（403）</li>
-<li>取適法が<strong>GrowthNow の顧客にどの程度かかるか</strong>（発注側か受注側か、規模の基準に当たるか）は未確認</li>
-<li>§4.2 の「台帳に無い問い」は<strong>起票していない</strong>。決める人と期限は案を書いただけで、合意していない。台帳には「起票の候補がある」ことだけを書き添えた</li>
-<li>プロセス型（化学・食品など）は<strong>概要だけ</strong>で、ロットごとの品質・有効期限・配合の管理には踏み込んでいない</li>
-</ol>
-  <p class="updated">生成: 2026-12-16 15:29</p>
+  <p class="updated">生成: 2026-12-17 15:18</p>
 </div>
 
 <div id="figBar">

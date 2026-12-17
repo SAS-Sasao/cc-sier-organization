@@ -4,9 +4,10 @@
 #   対象: docs/erp/*.md
 #   呼び出し元: /company-erp Phase 3
 #
-# 検査項目のうち A / B / E / I は致命（1 つでも落ちれば exit 1）。
+# 検査項目のうち A / B / E / I / J は致命（1 つでも落ちれば exit 1）。
 #
-# A が致命なのは、本組織の最大の弱点が「確認していないことを書かない」ことだから。
+# A（確認事項一覧に文書ごとの節があるか）が致命なのは、本組織の最大の弱点が
+# 「確認していないことを書かない」ことだから。
 # 実測（2026-08-16）: status: completed のタスク記録 237 件中、未検証事項を
 # 書いていたのは 18 件（7.6%）。92.4% が無検証のまま完了扱いになっていた。
 # 章の有無は機械で見られるので、ここで止める。
@@ -27,11 +28,37 @@ fatal, warn = [], []
 if not mds:
     print("L0 FAIL: .md が 1 件もない"); sys.exit(1)
 
-# --- A) 未検証事項の章（致命）---
-UNVERIFIED = re.compile(r'^#{1,3} .*(確認していないこと|未検証事項|未確認事項)', re.M)
+# --- A) 確認事項一覧（致命）---
+# 2026-12-17 オーナー指示: 確認していないことは文書の本体に置かず、確認事項一覧（PM-07）に
+# 文書ごとの節を立てて書く。本体には成果物として書くべき内容だけを置く。
+#   A1 文書 ID を持つ全文書に、確認事項一覧の「## {文書 ID} 」節があり、番号つきの項目が 1 件以上ある
+#   A2 本体に「確認していないこと / 未検証事項 / 未確認事項」の章を作っていない（逆戻りを止める）
+#   A3 冒頭メタ表に確認事項一覧へリンクする「履歴・確認事項」行がある（PM-06・PM-07 を除く）
+#   文書 ID の無い .md も致命（突き合わせから漏れるため）
+VLIST = d / "verification-items.md"
+UNVERIFIED = re.compile(r'^#{1,4} .*(確認していないこと|未検証事項|未確認事項)', re.M)
+DOCID = re.compile(r'^\| 文書 ID \| \*\*([A-Z]{2}-\d{2})\*\* \|$', re.M)
+vtext = VLIST.read_text(encoding="utf-8") if VLIST.exists() else ""
+if not vtext:
+    fatal.append("A 確認事項一覧がない: verification-items.md")
+vsec = {}
+for m in re.finditer(r'^## ([A-Z]{2}-\d{2}) [^\n]*\n(.*?)(?=^## |\Z)', vtext, re.M | re.S):
+    vsec[m.group(1)] = len(re.findall(r'^\d+\. ', m.group(2), re.M))
 for p in mds:
-    if not UNVERIFIED.search(p.read_text(encoding="utf-8")):
-        fatal.append(f"A 未検証事項の章がない: {p.relative_to(d)}")
+    t = p.read_text(encoding="utf-8")
+    m = DOCID.search(t)
+    if not m:
+        fatal.append(f"A 文書 ID がない（確認事項一覧と突き合わせられない）: {p.relative_to(d)}")
+        continue
+    did = m.group(1)
+    if vsec.get(did, 0) == 0:
+        fatal.append(f"A 確認事項一覧に {did} の節（番号つきの項目）がない: {p.relative_to(d)}")
+    if p != VLIST and UNVERIFIED.search(t):
+        fatal.append(f"A 本体に確認していないことの章がある（確認事項一覧へ移す）: {p.relative_to(d)}")
+    if did not in ("PM-06", "PM-07"):
+        row = re.search(r'^\| 履歴・確認事項 \|([^\n]*)$', t, re.M)
+        if not row or "verification-items.md" not in row.group(1):
+            fatal.append(f"A メタ表に確認事項一覧へリンクする「履歴・確認事項」行がない: {p.relative_to(d)}")
 
 def strip_code(t):
     """コードブロックとインラインコードを除く。**例示として書いたリンクや SVG を
@@ -134,6 +161,15 @@ if sync.exists() and (d / "requirements-deliverables.md").exists():
     if r.returncode != 0:
         for ln in (r.stdout.strip().splitlines() or [r.stderr.strip()]):
             fatal.append(f"I 成果物タグの食い違い: {ln}（python3 {sync} で書き出す）")
+
+# --- J) 未決の索引（致命）---
+# 未決事項台帳 §5.2 は tools/erp/build-ledger-index.py が本文から書き出す。
+# 文書に未決の ID を足したり消したりしたら、書き出し直していないと止める。
+idx = Path("tools/erp/build-ledger-index.py")
+if idx.exists() and (d / "open-questions.md").exists():
+    r = subprocess.run([sys.executable, str(idx), "--check"], capture_output=True, text=True)
+    if r.returncode != 0:
+        fatal.append(f"J {(r.stdout.strip() or r.stderr.strip())}")
 
 # --- 出力 ---
 print(f"L0 ERP ドキュメントレビュー — 対象 {len(mds)} 件")

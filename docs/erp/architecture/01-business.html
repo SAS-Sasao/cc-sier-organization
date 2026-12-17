@@ -110,7 +110,7 @@ tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px 
 tbody tr:last-child td{border-bottom:0;}
 tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
 tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
-tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:first-child{font-weight:600;min-width:6em;}
 tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
 
 /* ---- バッジ（状態・優先度）---- */
@@ -261,7 +261,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">アーキテクチャ</a></div>
   <h1>01 — ビジネスアーキテクチャ（業務の流れと、減るもの・増えるもの）</h1>
   <div class="metabar"><span class="tag">作成日: 2026-12-10</span><span class="tag">ドキュメント種別: アーキテクチャ（v0.1 素案）</span><span class="tag">文書 ID: AR-01</span><span class="tag">領域: ERP 製品</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: B-2・B-3</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. 先に結論</a></li><li><a href="#h1">1. 業務の流れと、人手が挟まっていると想定した箇所</a></li><li><a href="#h2">2. 売上につながる内容</a></li><li><a href="#h3">3. @8,000 円は見合うか — 1 社あたりで見る</a></li><li><a href="#h4">4. ビジネスからアーキテクチャへの要求</a></li><li><a href="#h5">5. このドキュメントで確認していないこと</a></li><li><a href="#h6">関連</a></li></ol></nav>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. 先に結論</a></li><li><a href="#h1">1. 業務の流れと、人手が挟まっていると想定した箇所</a></li><li><a href="#h2">2. 売上につながる内容</a></li><li><a href="#h3">3. @8,000 円は見合うか — 1 社あたりで見る</a></li><li><a href="#h4">4. ビジネスからアーキテクチャへの要求</a></li><li><a href="#h5">関連</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-10</td></tr>
@@ -273,6 +273,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>対象</td><td>GrowthNow にすることで、業務のどこが減り、何が売上になるか</td></tr>
 <tr><td>答える問い</td><td><strong>Q-14</strong>「@8,000 円（現状比 20 倍）を正当化する価値は何か」</td></tr>
 <tr><td>数字の出どころ</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画</a> §1.1（ブループリントの目視書き起こし）</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="00-overview.html">全体像</a> / <a href="02-system.html">システム構成</a> / <a href="../basics/06-erp-landscape.html">世の中の ERP と差別化</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
 <hr>
@@ -523,7 +524,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </svg>
 </div>
 <!-- /diagram:y-05 -->
-<blockquote><strong>「いま」の欄は想定です。</strong> <a href="00-overview.html">モジュール間の連携はどれも未実装</a>（D-08）なので、 モジュールをまたぐ受け渡しは人が行っているはず、という推論で書いています。 <strong>顧客が実際にどう運用しているかは確認していません。</strong> 顧客がいま販売・生産・会計を<strong>何で</strong>運用しているかも 分かっていません（Q-15）。他社の統合 ERP を使っている顧客なら、この二重入力は元から無い可能性があります。</blockquote>
+<blockquote><strong>「いま」の欄は想定です。</strong> <a href="00-overview.html">モジュール間の連携は未実装</a>（D-08）なので、受け渡しは人が行っていると推論しました。 顧客が販売・生産・会計を何で運用しているかは未確認です（Q-15）。他社の統合 ERP を使っていれば、この二重入力は元から無い可能性があります。</blockquote>
 <h3>1.1 10 箇所の内訳</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>どこからどこへ</th><th>型</th><th>GrowthNow での扱い</th><th>支える構造</th></tr></thead><tbody>
@@ -548,13 +549,13 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <p><strong>10 箇所すべてが同じ確度で消えるわけではありません。</strong> 9 と 10 は未決 2 件が決まらないと「標準帳票が出る」止まりになり、7 は現状が分かりません。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>区分</th><th>箇所</th><th>数</th></tr></thead><tbody>
-<tr><td>連携層ができれば消せる（残る未決は方式だけ。Q-33 / Q-34）</td><td>1 / 3</td><td><strong>2</strong></td></tr>
-<tr><td>連携層に加えて、業務側の未決が決まれば消せる（Q-37 / Q-39 / Q-40）</td><td>2 / 4 / 5 / 6 / 8</td><td><strong>5</strong></td></tr>
-<tr><td>分析側の未決が決まれば消せる（Q-32 / Q-06）</td><td>9 / 10</td><td>2</td></tr>
-<tr><td>現状を確認できていない</td><td>7</td><td>1</td></tr>
+<thead><tr><th>区分</th><th>箇所</th><th>数</th><th>消すのに要る決定</th></tr></thead><tbody>
+<tr><td>連携層だけで消せる</td><td>1 / 3</td><td><strong>2</strong></td><td>連携の方式（Q-33 / Q-34）</td></tr>
+<tr><td>業務側の未決も要る</td><td>2 / 4 / 5 / 6 / 8</td><td><strong>5</strong></td><td>連携層 + Q-37 / Q-39 / Q-40</td></tr>
+<tr><td>分析側の未決が要る</td><td>9 / 10</td><td>2</td><td>Q-32 / Q-06</td></tr>
+<tr><td>現状が未確認</td><td>7</td><td>1</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
-<blockquote><strong>残っている仕事の本体が連携層である</strong>（<a href="00-overview.html">全体像</a> §2.1）ことと、<strong>10 箇所のうち 7 箇所が連携層を 前提にしている</strong>ことは、同じ事実を裏表から見たものです（7 は箇所の数で、削減量の割合ではありません）。連携層を後回しにすると、売り文句の中身が出ません。</blockquote>
+<blockquote>10 箇所のうち 7 箇所が連携層を前提にしています（箇所の数で、削減量の割合ではありません）。残る仕事の本体が連携層である（<a href="00-overview.html">全体像</a> §2.1）のはこのためで、連携層を後回しにすると売り文句の中身が出ません。</blockquote>
 <h3>1.3 減らないもの、増えるもの</h3>
 <p><strong>減る話だけを並べると見積もりを誤ります。</strong></p>
 <div class="table-wrap"><table>
@@ -616,8 +617,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>ブループリントの記載どおり</td><td>6 億</td><td><strong>全数が移行</strong>（6 億 × 20）</td></tr>
 <tr><td>ライセンス数 × 単価で計算</td><td>8.64 億</td><td><strong>69% が移行</strong>（12.5 万 Lic）。全数なら 172.8 億</td></tr>
 </tbody></table></div>
-<p><strong>どちらの読み方でも、要るのは 12.5 万ライセンスです</strong>（120 億 ÷ @8,000 円 ÷ 12 か月）。 違うのは、それが全数なのか、18 万のうちの 69% なのかだけです。</p>
-<p><strong>「全員が移る」前提の目標なのか、「7 割が移れば届く」目標なのかが、Q-15 が決まるまで分かりません。</strong> 必要な移行率が 3 割違うと、移行機能にかける投資の重みが変わります（Q-13）。</p>
+<p><strong>どちらの読み方でも、要るのは 12.5 万ライセンスです</strong>（120 億 ÷ @8,000 円 ÷ 12 か月）。違うのは、それが全数か 18 万の 69% かだけです。 どちらの目標かは Q-15 が決まるまで分かりません。必要な移行率が 3 割違うと、移行機能への投資の重みが変わります（Q-13）。</p>
 <h3>2.2 収益源と、アーキテクチャへの要求</h3>
 <p>ブループリントが挙げる収益源は 4 つです。</p>
 <div class="table-wrap"><table>
@@ -627,9 +627,9 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>受託追加開発</td><td>個社向けの拡張</td><td>拡張を本体の外に置く（<a href="02-system.html">システム構成</a> §6）</td><td><strong>顧客が自分で改修できるほど減る</strong></td></tr>
 <tr><td>AX コンサルフィー</td><td>導入・活用の支援</td><td><span class="badge b-mute">—</span></td><td><strong>「コンサル不要」を進めるほど減る</strong></td></tr>
 </tbody></table></div>
-<blockquote><strong>下の 2 つは、製品の売り文句と逆向きの収益源です。</strong> 「顧客が自分で改修できる」「コンサル不要」を 実現するほど、受託とコンサルの売上は減ります。<strong>どちらを主にするかは経営判断</strong>で、 アーキテクチャだけでは決められません（Q-01 / Q-06）。</blockquote>
+<blockquote><strong>下の 2 つは、製品の売り文句と逆向きの収益源です。</strong> 「顧客が自分で改修できる」「コンサル不要」を実現するほど減ります。どちらを主にするかは経営判断です（Q-01 / Q-06）。</blockquote>
 <h3>2.3 競合に対して言えること</h3>
-<p><a href="../basics/06-erp-landscape.html">世の中の ERP と差別化</a> §4.6 が<strong>差別化の軸として提案している</strong> 3 つです。06 側の判断で、決定ではありません。</p>
+<p><a href="../basics/06-erp-landscape.html">世の中の ERP と差別化</a> §4.6 が差別化の軸として提案している 3 つです（06 の判断で、決定ではない）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>条件</th><th>売上のどこに効くか</th></tr></thead><tbody>
 <tr><td>1</td><td>既存 830 社への到達可能性</td><td>§2.1 の移行率そのもの</td></tr>
@@ -648,7 +648,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>GrowthNow</td><td>217 × @8,000 円 × 12 か月</td><td>約 2,083 万円</td></tr>
 <tr><td><strong>差額</strong></td><td></td><td><strong>約 1,979 万円</strong></td></tr>
 </tbody></table></div>
-<p><strong>これは自社のライセンス料だけの差です。</strong> GrowthNow に替えることで要らなくなる他製品の費用は引いていません。 顧客がいま何を使っているかが分からないためです。ブループリントは比較対象として D365 BC（@20,000 円/月）と SAS 導入（初期 7,000 万円 / ランニング 1,000 万円）を挙げています。</p>
+<p><strong>これは自社のライセンス料だけの差です。</strong> 置き換わる他製品の費用は、顧客がいま何を使っているかが分からないため引いていません。 ブループリントは比較対象として D365 BC（@20,000 円/月）と SAS 導入（初期 7,000 万円 / ランニング 1,000 万円）を挙げています。</p>
 <h3>3.2 何が見合えばよいか</h3>
 <p><strong>差額はライセンスあたり月 7,600 円です。</strong> これを業務の削減だけで埋めるとすると、次の水準になります。</p>
 <div class="table-wrap"><table>
@@ -657,20 +657,20 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>1 社あたり（217 Lic）</td><td>人件費 年 600 万円 / 人</td><td><strong>3.3 人分</strong></td></tr>
 <tr><td>割合</td><td>同上</td><td><strong>全員の人件費の約 1.5%</strong></td></tr>
 </tbody></table></div>
-<blockquote><strong>時給と年収は仮定です。</strong> 時給 2,500 円なら月 3.0 時間、4,000 円なら月 1.9 時間になります。 重要なのは水準ではなく、<strong>「全従業員の 1〜2% の工数」という桁</strong>です。</blockquote>
+<blockquote>時給と年収は仮定です（時給 2,500 円なら月 3.0 時間、4,000 円なら月 1.9 時間）。見るべきは <strong>「全従業員の 1〜2% の工数」という桁</strong>です。</blockquote>
 <h3>3.3 ここで前提が割れる</h3>
-<p><strong>上の計算は「ライセンス＝全従業員」と置いています。</strong> 1 社 217 ライセンスという数字が、 勤怠の打刻や給与明細の閲覧のように<strong>全員に配るもの</strong>を数えているように見えるためです。</p>
+<p><strong>上の計算は「ライセンス＝全従業員」と置いています。</strong> 1 社 217 ライセンスが、打刻や給与明細の閲覧のように全員に配るものを数えているように見えるためです。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>課金の単位</th><th>何が起きるか</th></tr></thead><tbody>
 <tr><td><strong>全従業員</strong></td><td>打刻しかしない人にも @8,000 円がかかる。§1 の削減は経理・営業事務など<strong>一部の人の作業</strong>なので、3.3 人分を少人数で出す必要がある</td></tr>
 <tr><td><strong>業務を行う利用者だけ</strong></td><td>ライセンス数が大きく減り、<strong>§2.1 の 120 億の計算が成り立たなくなる</strong></td></tr>
 <tr><td>モジュール別</td><td>HCM は全員・低単価、ERP は利用者・高単価、という組み合わせ。計算は作り直し</td></tr>
 </tbody></table></div>
-<p><strong>D365 BC の公式価格は、業務を行う利用者ごとのプラン別です</strong>（06 §4.2）。ブループリントの @20,000 円が 何を指すかは確認していません（06 §7）。数え方が揃っていないと、「@20,000 円に対して @8,000 円は安い」という比較自体が成立しません。</p>
-<p><strong>こちらの素案は「モジュール別」です。</strong> 全従業員に一律だと打刻だけの人の分を削減で埋められず、 利用者だけにすると §2.1 の計算が崩れるためです。<strong>根拠は上の表の消去法だけ</strong>で、顧客の受け止めも競合の課金も確かめていません。 モジュール別にすると、§2.1 の掛け算（18 万 × @8,000 円）も作り直しになります。</p>
-<p>→ <strong>Q-41 として台帳に追加しました。</strong> Q-15（現状サービスの正体）と組で決まる問いです。</p>
+<p><strong>D365 BC の公式価格は、業務を行う利用者ごとのプラン別です</strong>（06 §4.2）。ブループリントの @20,000 円が何を指すかは未確認です（確認事項一覧の LB-06-2）。数え方が揃わないと「@20,000 円に対して @8,000 円は安い」という比較自体が成立しません。</p>
+<p><strong>素案は「モジュール別」です。</strong> 全従業員一律では打刻だけの人の分を削減で埋められず、利用者だけでは §2.1 の計算が崩れるためです（根拠は上の表の消去法だけ）。モジュール別にすると §2.1 の掛け算（18 万 × @8,000 円）も作り直しになります。</p>
+<p>→ <strong>Q-41</strong>（課金の単位）。Q-15（現状サービスの正体）と組で決まります。</p>
 <h3>3.4 削減を金額に直すために要るもの</h3>
-<p>§1 の 10 箇所を金額にするには、次の 3 つが要ります。<strong>いずれも手元にありません。</strong></p>
+<p>§1 の 10 箇所を金額にするには次の 3 つが要ります。<strong>いずれも手元にありません。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>要るもの</th><th>取り方</th></tr></thead><tbody>
 <tr><td>1</td><td>箇所ごとの<strong>月あたり件数</strong>（受注件数・出荷件数・仕訳件数など）</td><td>既存アプリのデータから数える（Q-35 と同じ接続で取れる）</td></tr>
@@ -692,27 +692,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <p><strong>「文書なし」の 2 行（指標定義・移行）は、売上と削減の両方に直結するのに、設計がまだ無い箇所です。</strong></p>
 <hr>
-<h2 id="h5">5. このドキュメントで確認していないこと</h2>
-<ol>
-<li><strong>§1 の「いま」の作業内容は想定</strong>で、顧客の実業務を 1 社も確認していない。連携が未実装であることからの推論</li>
-<li><strong>削減時間・削減額は 1 件も算出していない</strong>。§3.4 の 3 つの入力がどれも無い</li>
-<li>§1 の箇所 7（勤怠 → 給与）は、<strong>HCM の中の連携が実装済みかどうかを確認していない</strong></li>
-<li><strong>会計モジュールの有無が未確認</strong>（Q-39）。箇所 4・5・8 は会計が GrowthNow の中にある前提で描いている</li>
-<li>§2・§3 の数字（6 億 / 830 社 / 18 万 Lic / @400 円 / @8,000 円）は<strong>ブループリントを目視で書き起こしたもの</strong>（<a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画</a> §1.1）で、桁の誤読がありうる。互いに噛み合ってもいない（Q-15）</li>
-<li><strong>120 億が年額か 5 年累計かを確認していない</strong>。§2.1 は年額として計算した</li>
-<li>§3.1 の 217 Lic / 社は<strong>平均</strong>で、分布は分からない。少数の大口が平均を引き上げている可能性がある</li>
-<li>§3.2 の時給 3,000 円・年 600 万円は<strong>こちらで置いた仮定</strong></li>
-<li>§3.3 の「ライセンス＝全従業員」は 217 という数字からの<strong>推測</strong></li>
-<li>新規顧客の獲得見込み、解約率、移行にかかる期間は扱っていない</li>
-<li>D365 BC・GEN の価格と機能は<a href="../basics/06-erp-landscape.html">世の中の ERP と差別化</a>の調査に依存しており、本書では再確認していない</li>
-<li><strong>顧客がいま販売・生産・会計を何で運用しているかを確認していない</strong>（Q-15）。§1 の推論はこれに依存する。既存アプリに実取引のデータがあるかも未確認で、§3.4 の 1 はそれが前提</li>
-<li>§3.1 の差額は<strong>自社のライセンス料だけ</strong>で、置き換わる他製品の費用を見ていない</li>
-<li>ブループリントの D365 BC @20,000 円が<strong>何の単価か</strong>は未確認。06 でも公式価格（¥11,994 / ¥16,491）との差を確認できていない</li>
-<li>§1.3 の提供側の保守量と、§3.3 の課金単位の素案には裏付けがない</li>
-<li>§1.2 の区分（2 / 5 / 2 / 1）は、台帳の未決との対応を机上で付けたもので、各箇所の実装の難しさは見ていない。ハブ方式そのもの（Q-02）は全箇所の前提</li>
-</ol>
-<hr>
-<h2 id="h6">関連</h2>
+<h2 id="h5">関連</h2>
 <ul>
 <li><a href="00-overview.html">全体像</a></li>
 <li><a href="02-system.html">システム構成</a></li>
@@ -721,7 +701,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 <li><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-16 15:29</p>
+  <p class="updated">生成: 2026-12-17 15:18</p>
 </div>
 
 <div id="figBar">
