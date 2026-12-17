@@ -545,10 +545,11 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>顧客ごとの DX 推進指標のレベル</td><td>「DX が進んでいない」の判定と入口の振り分け（§2.5）</td><td>ヒアリング。既存顧客は案件の担当から聞く案</td></tr>
 </tbody></table></div>
 <h3>2.5 「DX が進んでいない」の判定 — DX 推進指標で測る</h3>
-<p>物差しは、経済産業省と情報処理推進機構（IPA）の「DX 推進指標」（2026 年 2 月改訂）を使う。<strong>顧客の成熟度レベルをヒアリングで聞き取り、そのレベルで判定する</strong>（オーナー指示 2026-12-17）。出典は <a href="https://www.meti.go.jp/policy/it_policy/investment/dx-suishin-guidance.pdf">「DX推進指標」のガイダンス</a>（2026 年 8 月、84 ページ。以下「ガイダンス」）。</p>
+<p>物差しは、経済産業省と情報処理推進機構（IPA）の「DX 推進指標」（2026 年 2 月改訂）を使う。<strong>顧客の成熟度レベルをヒアリングで聞き取り、そのレベルで判定する</strong>（オーナー指示 2026-12-17）。出典は <a href="https://www.meti.go.jp/policy/it_policy/investment/dx-suishin-guidance.pdf">「DX推進指標」のガイダンス</a>（2026 年 8 月、84 ページ。以下「ガイダンス」）。<strong>本節のページ番号は PDF のページ番号</strong>（下端に印刷されたページ番号より 1 大きい）。</p>
+<p><strong>図 Y-07</strong> DX レベルの判定と入口への振り分け（案）</p>
 <!-- diagram:y-07 -->
 <div class="fig">
-<svg viewBox="0 0 1160 440" role="img" aria-label="DX レベルの判定と入口への振り分け（案）。上に DX 推進指標の成熟度レベル 0〜5（未着手、一部の部門で散発的、全社戦略に基づく一部の部門、各部門、不断の見直しと部門横断、社会価値の創出）。レベル 0〜1（全社戦略が無い）を「DX が進んでいない」とみなす案。下に 2 行 2 列の振り分け: 横は戦略・体制の設問 4・10・17、縦は IT システムの設問 23・24・25 のレベル。両方 0〜1 は AX コンサルティングから AX マイグレーション（狙う顧客層の中心）、戦略 2 以上で IT 0〜1 は AX マイグレーション、戦略 0〜1 で IT 2 以上は AX コンサルティング、両方 2 以上は狙う顧客層の外（案）。データの設問 5・6 は訴求点の選び方、人材の設問 22 は伴走の重み、定量指標のデータ鮮度・決算の日数・業務のデジタル化率は削減の根拠に使う。しきい値は未決。" style="width:100%;height:auto;min-width:900px;max-width:1160px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1160 440" role="img" aria-label="DX レベルの判定と入口への振り分け（案）。上に DX 推進指標の成熟度レベル 0〜5（未着手、一部の部門で散発的、全社戦略に基づく一部の部門、各部門、不断の見直しと部門横断、社会価値の創出）。レベル 0〜1（全社戦略が無いか明確でない）を「DX が進んでいない」とみなし、2 つの群の片方でも該当すれば狙う顧客層に入れる案。下に 2 行 2 列の振り分け: 横は戦略・体制の設問 4・10・17、縦は IT システムの設問 23・24・25 のレベル。両方 0〜1 は AX コンサルティングから AX マイグレーション（狙う顧客層の中心）、戦略 2 以上で IT 0〜1 は AX マイグレーション、戦略 0〜1 で IT 2 以上（IT の方針はあるが DX 戦略が明確でない）は AX コンサルティング、両方 2 以上は狙う顧客層の外（案）。データの設問 5・6 は訴求点の選び方、人材の設問 22 は伴走の重み、定量指標のデータ鮮度・決算の日数・業務のデジタル化率は削減の根拠に使う。しきい値は未決。" style="width:100%;height:auto;min-width:900px;max-width:1160px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <text x="20" y="22" font-size="13.5" font-weight="700" fill="var(--accent2)">DX 推進指標の成熟度レベル（全設問共通の考え方）</text>
   <rect x="20" y="66" width="180" height="52" rx="8" fill="color-mix(in srgb,var(--warn) 10%,var(--bg2))" stroke="var(--warn)" stroke-width="1.8"/>
   <text x="110" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">レベル 0</text>
@@ -569,8 +570,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <text x="1050" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">レベル 5</text>
   <text x="1050" y="107" text-anchor="middle" font-size="10.5" fill="var(--muted)">社会価値を創出</text>
   <path d="M20,60 V54 H388 V60" fill="none" stroke="var(--warn)" stroke-width="1.6"/>
-  <text x="204" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warn)">「DX が進んでいない」とみなす範囲（案）</text>
-  <text x="1138" y="49" text-anchor="end" font-size="10.5" fill="var(--muted)">全社戦略が無い = レベル 0〜1 / 全社戦略がある = レベル 2 以上</text>
+  <text x="204" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warn)">「DX が進んでいない」とみなす範囲（案）— 片方の群でも該当なら</text>
+  <text x="1138" y="49" text-anchor="end" font-size="10.5" fill="var(--muted)">全社戦略が無いか明確でない = レベル 0〜1 / 全社戦略がある = レベル 2 以上</text>
   <text x="20" y="146" font-size="13.5" font-weight="700" fill="var(--accent2)">ヒアリングの結果から、入口の事業へ振り分ける（執筆者の案）</text>
   <text x="550" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">戦略・体制の設問（4・10・17）のレベル</text>
   <text x="400.0" y="200" text-anchor="middle" font-size="11" fill="var(--muted)">レベル 0〜1</text>
@@ -589,7 +590,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <text x="570" y="276" font-size="10.5" fill="var(--muted)">移行先として GrowthNow</text>
   <rect x="256" y="306" width="288" height="84" rx="9" fill="var(--bg2)" stroke="var(--ok)" stroke-width="2"/>
   <text x="270" y="332" font-size="13" font-weight="700" fill="var(--text)">AX コンサルティング</text>
-  <text x="270" y="354" font-size="10.5" fill="var(--muted)">システムはあるが、全社戦略が無い</text>
+  <text x="270" y="354" font-size="10.5" fill="var(--muted)">IT の方針はあるが、DX 戦略が不明確</text>
   <text x="270" y="372" font-size="10.5" fill="var(--muted)">業務の見直しから GrowthNow へ</text>
   <rect x="556" y="306" width="288" height="84" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" stroke-dasharray="5 4"/>
   <text x="570" y="332" font-size="13" font-weight="700" fill="var(--text)">狙う顧客層の外（案）</text>
@@ -602,7 +603,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <text x="876" y="282" font-size="10.5" fill="var(--muted)">定量: データ鮮度・決算の日数・</text>
   <text x="876" y="298" font-size="10.5" fill="var(--muted)">  業務のデジタル化率 → 削減の根拠</text>
   <text x="876" y="314" font-size="10.5" fill="var(--muted)">しきい値は未決（台帳の候補 N40）</text>
-  <text x="580" y="424" text-anchor="middle" font-size="10.5" fill="var(--muted)">レベルの定義は「DX推進指標」のガイダンス（経済産業省・IPA、2026 年 8 月）p.17。設問の絞り込み・2 区分の線・振り分けは執筆者の案で、オーナー未確認</text>
+  <text x="580" y="424" text-anchor="middle" font-size="10.5" fill="var(--muted)">レベルの定義は「DX推進指標」のガイダンス（経済産業省・IPA、2026 年 8 月）PDF の p.18。設問の絞り込み・2 区分の線・振り分けは執筆者の案で、オーナー未確認</text>
 </svg>
 </div>
 <!-- /diagram:y-07 -->
@@ -611,11 +612,11 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <thead><tr><th>項目</th><th>中身（ガイダンスの記載）</th></tr></thead><tbody>
 <tr><td>位置づけ</td><td>経営者と社内の関係者が DX の現状と課題の認識を共有し、アクションにつなげるための<strong>自己診断の指標</strong>。対象は規模・業種を問わず全事業者（p.4・p.6・p.9）</td></tr>
 <tr><td>構成</td><td>デジタルガバナンス・コード 3.0 の 5 つの柱（1 経営ビジョン・ビジネスモデル / 2 DX 戦略 / 3 DX 戦略の推進（3-1 組織づくり・3-2 デジタル人材・3-3 IT システム・サイバーセキュリティ）/ 4 成果指標と見直し / 5 ステークホルダーとの対話）ごとに設問がある（p.13）</td></tr>
-<tr><td>設問の種類</td><td>定性指標が 2 種類。「認定基準」に基づく設問（している／していない。DX 認定を取っていない事業者は回答必須）と、「望ましい方向性」に基づく設問（<strong>35 問、成熟度レベル 0〜5 で答える</strong>）。ほかに定量指標（任意）（p.13・p.16・p.17・p.19）</td></tr>
-<tr><td>提出すると</td><td>IPA に提出すると、全国や業界内での位置づけが分かるベンチマークレポートを受け取れる。提出した中小企業者は、日本政策金融公庫の融資で基準利率より 0.2% 低い利率を受けられる（p.8・p.9）</td></tr>
+<tr><td>設問の種類</td><td>定性指標が 2 種類。「認定基準」に基づく設問（している／していない。DX 認定を取っていない事業者は回答必須）と、「望ましい方向性」に基づく設問（<strong>35 問</strong>（設問番号 1〜35。p.24〜p.79 で数えた）、<strong>成熟度レベル 0〜5 で答える</strong>）。ほかに定量指標（任意）（p.13・p.16・p.17・p.19）</td></tr>
+<tr><td>提出すると</td><td>IPA に提出すると、全国や業界内での位置づけが分かるベンチマークレポートを受け取れる。提出した中小企業者は、設備投資等に必要な資金について、日本政策金融公庫から基準利率より 0.2% 低い利率で融資を受けることができる（p.8・p.9）</td></tr>
 </tbody></table></div>
 <h4>2.5.2 成熟度レベル</h4>
-<p>全設問に共通の考え方（ガイダンス p.17）。各設問ではこの考え方をもとに、設問ごとのレベルの中身が書かれている。</p>
+<p>全設問に共通の考え方（ガイダンス p.18）。各設問ではこの考え方をもとに、設問ごとのレベルの中身が書かれている。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>レベル</th><th>名前</th><th>考え方</th></tr></thead><tbody>
 <tr><td>0</td><td>未着手</td><td>経営者が無関心か、関心があっても具体的な取組に至っていない</td></tr>
@@ -623,9 +624,9 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>2</td><td>全社戦略に基づく一部の部門での戦略的実施</td><td>全社戦略はあるが各部門の取組をまとめたもので、取組は一部の部門にとどまっている</td></tr>
 <tr><td>3</td><td>全社戦略に基づく各部門での実施</td><td>全社戦略はあるが各部門の取組をまとめたもの。取組は各部門で実施されている</td></tr>
 <tr><td>4</td><td>全社戦略に基づく不断の見直し・部門横断的な実施</td><td>全社戦略が明確で各部門に浸透し、不断の見直しを図りながら取組が実施され、企業文化として根付いている（「望ましい方向性」のレベル）</td></tr>
-<tr><td>5</td><td>個社の取組を超え、社会価値を創出している</td><td>レベル 4 を満たしたうえで、取組が自社を超えて業界・地域・社会へ波及している</td></tr>
+<tr><td>5</td><td>個社の取組を超え、社会価値を創出している</td><td>レベル 4 を満たしたうえで、個社を超えた取組をしている。例として、高度なリーダーシップを発揮し多様なステークホルダーを巻き込んだ DX の推進や、先進的なモデルの創出（FAQ では「業界・地域・社会へ広く波及している場合」と説明。p.20）</td></tr>
 </tbody></table></div>
-<p>回答の決まり（ガイダンスの FAQ、p.19・p.20）:</p>
+<p>回答の決まり（ガイダンスの FAQ、p.20・p.21）:</p>
 <ul>
 <li>レベルに書かれた要件を<strong>全て</strong>満たすレベルを選ぶ。一部しか満たしていなければ、そのレベルは選ばない</li>
 <li>部門が無い中堅・中小企業は「部門」を役割・チーム・グループなどに読み替えてよい</li>
@@ -637,29 +638,39 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <thead><tr><th>群</th><th>設問</th><th>要旨</th><th>何に使うか</th></tr></thead><tbody>
 <tr><td>戦略・体制</td><td>4</td><td>経営者自らが主体的に検討し、具体的な DX 戦略を構築しているか</td><td>道筋 2（AX コンサルティング）の要否</td></tr>
 <tr><td>戦略・体制</td><td>10</td><td>DX を推進する体制があり、全社を巻き込んでいるか</td><td>同上</td></tr>
-<tr><td>戦略・体制</td><td>17</td><td>DX の推進を役目とする責任者が任命されているか</td><td>同上。商談で誰と話すか</td></tr>
+<tr><td>戦略・体制</td><td>17</td><td>DX の推進を役目とする責任者が、組織上に位置づけられ、ミッション・役割を明確に定義して任命されているか</td><td>同上。商談で誰と話すか</td></tr>
 <tr><td>IT システム</td><td>23</td><td>IT システムやデータなどの情報資産の現状を分析・評価し、課題を把握しているか</td><td>道筋 1（AX マイグレーション）の要否</td></tr>
-<tr><td>IT システム</td><td>24</td><td>レガシーシステムなどの技術的負債が発生しないための全社戦略と対策があるか</td><td>同上</td></tr>
+<tr><td>IT システム</td><td>24</td><td>レガシーシステムなどの技術的負債が発生しないための全社戦略があり、関係先に説明しているか。その戦略に基づき、各部門で体制を整えて対策しているか</td><td>同上</td></tr>
 <tr><td>IT システム</td><td>25</td><td>既存の IT システムとデータが、新しいデジタル技術と短期間に連携できているか</td><td>同上。GrowthNow の連携・AI の訴求</td></tr>
-<tr><td>データ</td><td>5</td><td>自社の保有データを発掘・整理・管理する能力を高めているか（データマネジメントの全社戦略）</td><td>§3 の訴求点の選び方（データを 1 か所に持つこと）</td></tr>
+<tr><td>データ</td><td>5</td><td>自社の保有データを発掘・整理・管理する能力を高め、社会の状況変化や課題を迅速に把握し、柔軟に対応できているか（設問のポイントはデータマネジメントの全社戦略の有無）</td><td>§3 の訴求点の選び方（データを 1 か所に持つこと）</td></tr>
 <tr><td>データ</td><td>6</td><td>経営陣がデータを重要な資産と認識し、活用しているか</td><td>同上</td></tr>
 <tr><td>人材</td><td>22</td><td>DX を推進する人材のスキルと量が明確で、確保の取組をしているか</td><td>伴走（§3 の訴求点 7）の重み</td></tr>
 </tbody></table></div>
+<p>採らなかった主な設問と理由（執筆者の判断）:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>設問</th><th>中身</th><th>採らなかった理由</th></tr></thead><tbody>
+<tr><td>1〜3・8・9</td><td>企業間連携、社会課題、ビジネスモデルの変革</td><td>経営ビジョン・事業の変革の設問で、入口の事業の振り分けに直接は効かない</td></tr>
+<tr><td>7</td><td>サプライチェーン内の取引先とのデータ連携（データガバナンスの全社方針）</td><td>取引先との連携は ERP に効くが、法令・ガイドラインに基づく方針の有無を問う設問。9 問に入れるかは N40 で決める</td></tr>
+<tr><td>11〜16・18・19</td><td>外部リソース、ケイパビリティ、役割と権限、投資・予算、マインドセット、責任者の権限、経営者の情報交換</td><td>体制は 10・17 で代表させた。15（DX の予算を IT の保守予算と別に管理しているか）は投資の余力の判断に効く可能性があり、入れるかは N40 で決める</td></tr>
+<tr><td>20・21</td><td>スキルの明確化、リテラシー教育</td><td>人材は 22 で代表させた</td></tr>
+<tr><td>26〜29</td><td>サイバーセキュリティ</td><td>製品のセキュリティの訴求には効くが、入口の振り分けには使わない</td></tr>
+<tr><td>30〜35</td><td>成果指標、取締役会のモニタリング、ステークホルダーへの発信</td><td>取締役会や対外発信を前提とする設問で、中小企業の商談では聞きにくいと考える（未確認）</td></tr>
+</tbody></table></div>
 <p>定量指標（任意）のうち、<strong>データ鮮度・決算処理スピード（年次の決算日数など）・業務プロセスのデジタル化率</strong>は、§4 の削減と §3 の訴求点の根拠に使える（ガイダンス p.19）。聞けるかは顧客次第。</p>
 <h4>2.5.4 判定と、入口への振り分け（案）</h4>
-<p>レベル 0〜1 は「全社戦略が無い」段階、レベル 2 以上は「全社戦略がある」段階になる（§2.5.2）。この線で <strong>「DX が進んでいない」= 絞った設問の多くがレベル 0〜1</strong> とみなし、戦略・体制の群と IT システムの群のレベルで入口を振り分ける（図 Y-07。<strong>線の引き方と振り分けは執筆者の案で、オーナー未確認</strong>）。</p>
+<p>レベル 0〜1 は「全社戦略が無いか明確でない」段階、レベル 2 以上は「全社戦略がある」段階になる（§2.5.2）。この線で、<strong>戦略・体制の群と IT システムの群の片方でもレベル 0〜1 なら「DX が進んでいない」とみなして狙う顧客層に入れ</strong>、2 つの群のレベルで入口を振り分ける（DX レベルの判定と入口への振り分け（図 Y-07）。<strong>線の引き方と振り分けは執筆者の案で、オーナー未確認</strong>）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>戦略・体制（4・10・17）</th><th>IT システム（23・24・25）</th><th>読み</th><th>入口</th></tr></thead><tbody>
 <tr><td>レベル 0〜1</td><td>レベル 0〜1</td><td>経営の DX が始まっておらず、システムも足かせ</td><td>AX コンサルティング → AX マイグレーション（<strong>狙う顧客層の中心</strong>）</td></tr>
 <tr><td>レベル 2 以上</td><td>レベル 0〜1</td><td>全社戦略はあるが、システムが足かせ</td><td>AX マイグレーション（道筋 1）</td></tr>
-<tr><td>レベル 0〜1</td><td>レベル 2 以上</td><td>システムはあるが、全社戦略が無い</td><td>AX コンサルティング（道筋 2）</td></tr>
+<tr><td>レベル 0〜1</td><td>レベル 2 以上</td><td>IT の全社方針はあるが、経営の DX 戦略・推進体制が無いか明確でない</td><td>AX コンサルティング（道筋 2）</td></tr>
 <tr><td>レベル 2 以上</td><td>レベル 2 以上</td><td>戦略もシステムも進んでいる</td><td>狙う顧客層の外。GrowthNow を直接提案するかは未確認</td></tr>
 </tbody></table></div>
 <ul>
 <li>既存顧客（§2.2）にも同じヒアリングを当て、アップセルの順と、入口の事業を挟むかの判断に使う案</li>
 <li>ヒアリングで聞くのは<strong>顧客の自己申告</strong>で、IPA への提出（自己診断）とは別。顧客がすでに提出していれば、その結果とベンチマークレポートを見せてもらう案</li>
-<li>AX コンサルティングの中で DX 推進指標の自己診断と提出を支援すると、顧客はベンチマークと融資の金利の優遇を受けられる。訴求に使える案（融資の条件の細部は確かめていない）</li>
-<li><strong>「多く」を何問とするか（しきい値）、群の分け方、ヒアリングを誰がいつ行うかは未決</strong>（台帳 §4 の候補 N40）</li>
+<li>AX コンサルティングの中で DX 推進指標の自己診断と提出を支援すると、顧客はベンチマークを受け取れ、融資の金利の優遇を受けられる可能性がある。訴求に使える案（融資の条件は公庫の側で確かめていない）</li>
+<li><strong>群の中で何問がレベル 0〜1 なら「その群がレベル 0〜1」とするか（しきい値）、群の分け方、ヒアリングを誰がいつ行うかは未決</strong>（台帳 §4 の候補 N40）</li>
 </ul>
 <hr>
 <h2 id="h3">3. 何を訴えるか — アプリケーションの訴求点</h2>
@@ -1093,7 +1104,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 <li><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-17 23:44</p>
+  <p class="updated">生成: 2026-12-17 23:51</p>
 </div>
 
 <div id="figBar">
