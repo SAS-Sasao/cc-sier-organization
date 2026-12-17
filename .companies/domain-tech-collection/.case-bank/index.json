@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-17T00:34:50",
-  "case_count": 400,
+  "updated_at": "2026-12-17T15:22:46",
+  "case_count": 402,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -12404,6 +12404,66 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-17T00:30:00"
+      }
+    },
+    {
+      "id": "20261217-090000-erp-docs-cleanup",
+      "state": {
+        "request_keywords": [
+          "今日は各ドキュメントの記載内容を整理したい",
+          "AR-00:",
+          "シリーズ構成の列を",
+          "文書→成果物名",
+          "答える問い→記載概要",
+          "状態は未着手",
+          "作成中にそろえる",
+          "07"
+        ],
+        "request_head": "今日は各ドキュメントの記載内容を整理したい。AR-00: シリーズ構成の列を 文書→成果物名・答える問い→記載概要、状態",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "subagent",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-17T09:00:00"
+      }
+    },
+    {
+      "id": "20261217-113626-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "daily-digest-automation.yml",
+          "cron",
+          "07:30",
+          "JST"
+        ],
+        "request_head": "daily-digest-automation.yml cron 07:30 JST",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": {
+        "completeness": 0.93,
+        "accuracy": 0.98,
+        "clarity": 0.98,
+        "total": 0.96,
+        "failure_reason": "",
+        "judge_comment": "daily-digest-automation.yml による自動生成。L2 l2_scores から 6→3 軸マッピング: completeness=avg(s1_structure,s5_dedup)=avg(0.90,0.95), accuracy=avg(s2_links,s3_summary)=avg(1.00,0.95), clarity=avg(s4_cross_domain,s6_violations)=avg(0.95,1.00)",
+        "judged_at": "2026-12-17T12:05:00+09:00"
+      },
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-17T11:36:26+09:00"
       }
     }
   ],
