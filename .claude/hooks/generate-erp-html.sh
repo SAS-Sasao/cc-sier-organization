@@ -524,8 +524,12 @@ details .table-wrap{box-shadow:none;}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
 .card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
 .card-meta{font-size:11.8px;color:var(--muted);}
-.cid{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--accent2);
-  border-radius:5px;padding:1px 7px;margin-right:8px;vertical-align:2px;letter-spacing:.04em;}
+.cid{display:inline-block;font-size:11.5px;font-weight:700;--c:var(--accent2);color:var(--c);
+  background:color-mix(in srgb,var(--c) 14%,var(--bg2));border:1px solid var(--c);
+  border-radius:5px;padding:0 7px;margin-right:8px;vertical-align:2px;letter-spacing:.04em;}
+/* 2026-12-17 オーナー指示: ID の種類で色を分ける（PM 橙 / AR 青 / AI 紫 / LB 緑 / 成果物 灰） */
+.card.k-pm{border-top-color:var(--warn);} .card.k-ar{border-top-color:var(--info);} .card.k-ai{border-top-color:var(--accent2);}
+.cid.pm{--c:var(--warn);} .cid.ar{--c:var(--info);} .cid.ai{--c:var(--accent2);} .cid.lb{--c:var(--ok);} .cid.dl{--c:var(--muted);}
 .ctags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
 .ctag{font-size:11px;border:1px solid var(--border2);border-radius:999px;padding:1px 9px;color:var(--muted);background:var(--bg2);}
 .ctag.dom{color:var(--accent);border-color:var(--accent);}
@@ -610,13 +614,19 @@ def card_tags(m):
     return f'<div class="ctags">{"".join(o)}</div>' if o else ''
 
 
+def cid_kind(doc_id):
+    """文書 ID の頭 2 文字から色の種類（.cid.pm など）を返す。"""
+    return {'PM': 'pm', 'AR': 'ar', 'AI': 'ai', 'LB': 'lb'}.get(doc_id[:2], '')
+
+
 def build_cards(reports, href_prefix=""):
     out = []
     for r in reports:
         m = r['meta']
         bits = [b for b in (m.get('作成日'), m.get('ドキュメント種別'), f"{r['chars']:,} 字") if b]
-        did = f'<span class="cid">{esc(m["文書 ID"])}</span>' if m.get('文書 ID') else ''
-        out.append(f"""    <a href="{href_prefix}./{r['slug']}.html" class="card">
+        did = f'<span class="cid {cid_kind(m["文書 ID"])}">{esc(m["文書 ID"])}</span>' if m.get('文書 ID') else ''
+        kind = f" k-{cid_kind(m['文書 ID'])}" if cid_kind(m.get('文書 ID', '')) else ''
+        out.append(f"""    <a href="{href_prefix}./{r['slug']}.html" class="card{kind}">
       <div class="card-title">{did}{esc(r['title'])}</div>
       {card_tags(m)}
       <div class="card-meta">{esc(' ・ '.join(bits))}</div>
@@ -767,7 +777,8 @@ for r, _ in all_docs:
 
 def stage_cards(stage):
     sel = sorted([(r, pre) for r, pre in all_docs
-                  if r['meta'].get('段階') == stage and not r['meta'].get('文書 ID', '').startswith('LB')],
+                  if r['meta'].get('段階') == stage
+                  and not r['meta'].get('文書 ID', '').startswith(('LB', 'PM', 'AR', 'AI'))],   # PM・AR・AI は種類の区画に出す
                  key=lambda x: did_key(x[0]))
     return build_cards_any(sel)
 
@@ -806,29 +817,25 @@ def deliv_cards(rows):
     out = []
     for d in rows:
         out.append(f"""    <div class="card dl nolink">
-      <div class="card-title"><span class="cid" style="background:var(--muted)">{esc(d['id'])}</span>{esc(d['name'])}</div>
+      <div class="card-title"><span class="cid dl">{esc(d['id'])}</span>{esc(d['name'])}</div>
       <div class="ctags"><span class="ctag st">{esc(d['state'])} {STATE_LABEL.get(d['state'], '')}</span><span class="ctag">{esc(d['stage'])}</span>{doc_chips(d['docs'])}</div>
     </div>""")
     return out
 
-PM03_CARD = build_cards_any([(r, pre) for r, pre in all_docs if r['meta'].get('文書 ID') == 'PM-03'])
 
 rd_rows, bd_rows = deliv_rows('rd'), deliv_rows('bd')
 pre_missing = [d for d in deliv_rows('pre') if d['state'] == '⚪']
 lb_card = [c for sd, c in zip(SERIES.keys(), series_cards) if sd == 'basics']
-series_links = ' ／ '.join(f'<a href="./{sd}/index.html">{esc(SERIES[sd][0])}（{len(series_docs[sd])} 本）</a>'
-                          for sd in ('architecture', 'implementation') if sd in series_docs)
-
 LEGEND = """  <details class="legend" open>
   <summary>凡例 — 文書 ID とタグ</summary>
   <div class="table-wrap"><table>
   <thead><tr><th>ID</th><th>意味</th><th>範囲</th></tr></thead>
   <tbody>
-  <tr><td><span class="cid">PM</span></td><td>PJ 運営（Project Management）。計画・台帳・一覧</td><td>PM-01 運営ガイド / PM-02 事前整理の計画 / PM-03 成果物一覧 / PM-04 未決事項台帳 / PM-05 図の棚卸し / PM-06 改版履歴 / PM-07 確認事項一覧</td></tr>
-  <tr><td><span class="cid">AR</span></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-06（07・08 は欠番）。AR-06 は置き場所はアーキだが領域は AI 駆動開発</td></tr>
-  <tr><td><span class="cid">AI</span></td><td>AI 駆動開発。開発の仕組み（インプリメント設計）</td><td>AI-00 親 / AI-01〜AI-07 サブ</td></tr>
-  <tr><td><span class="cid">LB</span></td><td>学習（ERP 入門。Learning Basics）。番号はファイル名と同じ</td><td>LB-00〜LB-60</td></tr>
-  <tr><td><span class="cid" style="background:var(--muted)">A-1</span></td><td>成果物（成果物一覧の ID）。A 企画 / B 業務 / C 機能 / D 非機能 / E 方式 / F 管理 / G 概要設計（案）</td><td>A-1〜G-5。<strong>図の ID（A-01 など 2 桁）とは別物</strong></td></tr>
+  <tr><td><span class="cid pm">PM</span></td><td>PJ 運営（Project Management）。計画・台帳・一覧</td><td>PM-01 運営ガイド / PM-02 事前整理の計画 / PM-03 成果物一覧 / PM-04 未決事項台帳 / PM-05 図の棚卸し / PM-06 改版履歴 / PM-07 確認事項一覧</td></tr>
+  <tr><td><span class="cid ar">AR</span></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-06（07・08 は欠番）。AR-06 は置き場所はアーキだが領域は AI 駆動開発</td></tr>
+  <tr><td><span class="cid ai">AI</span></td><td>AI 駆動開発。開発の仕組み（インプリメント設計）</td><td>AI-00 親 / AI-01〜AI-07 サブ</td></tr>
+  <tr><td><span class="cid lb">LB</span></td><td>学習（ERP 入門。Learning Basics）。番号はファイル名と同じ</td><td>LB-00〜LB-60</td></tr>
+  <tr><td><span class="cid dl">A-1</span></td><td>成果物（成果物一覧の ID）。A 企画 / B 業務 / C 機能 / D 非機能 / E 方式 / F 管理 / G 概要設計（案）</td><td>A-1〜G-5。<strong>図の ID（A-01 など 2 桁）とは別物</strong></td></tr>
   </tbody>
   </table></div>
   <div class="ctags"><span class="ctag dom">領域</span>ERP 製品 / AI 駆動開発 / PJ 運営 / 学習
@@ -846,18 +853,30 @@ def section(title, desc, cards, extra='', sub=False):
 {chr(10).join(cards)}
   </div>"""
 
+def kind_cards(prefix):
+    """文書 ID の頭（PM / AR / AI）で集める。段階はカードのタグで示す。"""
+    sel = sorted([(r, pre) for r, pre in all_docs if r['meta'].get('文書 ID', '').startswith(prefix)],
+                 key=lambda x: did_key(x[0]))
+    return build_cards_any(sel)
+
+def series_link(sd):
+    return (f'\n  <p class="sec-links">シリーズの一覧: <a href="./{sd}/index.html">{esc(SERIES[sd][0])}（{len(series_docs[sd])} 本）</a></p>'
+            if sd in series_docs else '')
+
+# 2026-12-17 オーナー指示: PM 関連を上に、アーキテクチャとインプリメント設計の区画を作る
 sections = "\n".join([
-    section("事前整理（〜1/29）", "2 月に要件定義を始められる状態にするために、いま作っている文書（D-10）。",
-            stage_cards("事前整理"),
-            (f'\n  <p class="sec-links">シリーズで読む: {series_links}</p>' if series_links else '')
-            + '\n  <p class="sec-links">ID なしの材料: <a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画（12/07、組織の決定記録）</a> — A-1・B-1・C-5 の材料</p>'),
-    section("└ まだ文書が無い成果物",
+    section("PJ 運営", "運営ガイド・計画・台帳・一覧。段階を問わず更新し続ける。", kind_cards("PM-"),
+            '\n  <p class="sec-links">ID なしの材料: <a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画（12/07、組織の決定記録）</a> — A-1・B-1・C-5 の材料</p>'),
+    section("アーキテクチャ", "ERP 製品をどう作るか。全体像・ビジネス・システム構成・インフラ・データモデル・データの置き場所と管理・AI 駆動開発の将来像。",
+            kind_cards("AR-"), series_link('architecture')),
+    section("インプリメント設計", "開発の仕組み（AI 駆動開発の標準化）。親 1 本とツール・内容ごとのサブ 7 本。",
+            kind_cards("AI-"), series_link('implementation')),
+    section("成果物 — まだ文書が無いもの（〜1/29）",
             f"成果物一覧 §1 の {len(deliv_rows('pre'))} 件のうち {len(pre_missing)} 件。企画の柱はここから書き起こす。",
-            PM03_CARD + deliv_cards(pre_missing), sub=True),
-    section("要件定義から作るもの（2 月〜）",
+            deliv_cards(pre_missing)),
+    section("成果物 — 要件定義から作るもの（2 月〜）",
             f"成果物一覧 §2 の {len(rd_rows) + len(bd_rows)} 件。まだ文書が無いものも並べている。🟡 は材料となる文書がある。",
-            PM03_CARD + stage_cards("要件定義") + stage_cards("概要設計") + deliv_cards(rd_rows + bd_rows)),
-    section("常に使う", "台帳・運営・一覧。段階を問わず更新し続ける。", stage_cards("常設")),
+            stage_cards("要件定義") + stage_cards("概要設計") + deliv_cards(rd_rows + bd_rows)),
     section("学習", "ERP 入門。GrowthNow を作る立場から必要な範囲に絞った学習資料。", lb_card),
 ])
 

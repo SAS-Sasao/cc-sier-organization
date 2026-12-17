@@ -226,8 +226,12 @@ details .table-wrap{box-shadow:none;}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
 .card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
 .card-meta{font-size:11.8px;color:var(--muted);}
-.cid{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--accent2);
-  border-radius:5px;padding:1px 7px;margin-right:8px;vertical-align:2px;letter-spacing:.04em;}
+.cid{display:inline-block;font-size:11.5px;font-weight:700;--c:var(--accent2);color:var(--c);
+  background:color-mix(in srgb,var(--c) 14%,var(--bg2));border:1px solid var(--c);
+  border-radius:5px;padding:0 7px;margin-right:8px;vertical-align:2px;letter-spacing:.04em;}
+/* 2026-12-17 オーナー指示: ID の種類で色を分ける（PM 橙 / AR 青 / AI 紫 / LB 緑 / 成果物 灰） */
+.card.k-pm{border-top-color:var(--warn);} .card.k-ar{border-top-color:var(--info);} .card.k-ai{border-top-color:var(--accent2);}
+.cid.pm{--c:var(--warn);} .cid.ar{--c:var(--info);} .cid.ai{--c:var(--accent2);} .cid.lb{--c:var(--ok);} .cid.dl{--c:var(--muted);}
 .ctags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
 .ctag{font-size:11px;border:1px solid var(--border2);border-radius:999px;padding:1px 9px;color:var(--muted);background:var(--bg2);}
 .ctag.dom{color:var(--accent);border-color:var(--accent);}
@@ -325,7 +329,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <path d="M119,304 H353" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="236.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-01 PJ 運営ガイド</text>
   <text x="236.0" y="324" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent)">どう進めるか</text>
-  <text x="236.0" y="345" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">体制・ゲート・完了判定</text>
+  <text x="236.0" y="345" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">体制・進め方・管理の各章</text>
   <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,304 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">アーキテクチャシリーズ</text>
@@ -343,7 +347,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 74 件 / 実装済み 54</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 74 件 / 実装済み 55</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -666,7 +670,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>X-05</td><td>Plugin 配布</td><td>他メンバー・他案件への展開</td></tr>
 <tr><td>X-06</td><td>秘密情報管理</td><td>トークン・鍵の扱い</td></tr>
 <tr><td>X-07</td><td>権限設計</td><td>AI に何を許すか／許さないか</td></tr>
-<tr><td>X-08</td><td>完了判定の規律</td><td>主張ではなく証拠（<a href="pj-operation-guide.html">PJ 運営ガイド</a> §7）</td></tr>
+<tr><td>X-08</td><td>完了判定の規律</td><td>主張ではなく証拠（<a href="pj-operation-guide.html">PJ 運営ガイド</a> §12）</td></tr>
 <tr><td>X-09</td><td>記録と学習</td><td>実行記録の蓄積と再利用</td></tr>
 <tr><td>X-10</td><td>コスト管理</td><td>AI 実行コストの制御</td></tr>
 <tr><td><strong>X-11</strong></td><td><strong>共通データ構造の標準</strong></td><td>共通マスタ・共通トランザクションのスキーマと採番</td></tr>
@@ -793,7 +797,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p>L-02 要求ヒアリング・L-03 要件定義・L-04 見積もり・L-06 詳細設計・L-08 実装・L-09 テスト・L-15 監視・障害対応・L-17 図の生成・X-09 記録と学習には、まだサブ設計がない。 L-10 受入判定と X-08 完了判定は §6 に置く。<strong>§7 の作る順の第 1 にある L-03 要件定義は、作るときにサブ設計を足す。</strong> X-14 はインプリメント設計「知識からデータモデル・アプリ構成を作る」に置くが、使ってよい範囲（N31）が決まるまで中身を書かない。</p>
 <hr>
 <h2 id="h6">6. 検証と完了判定（X-08）</h2>
-<p><a href="pj-operation-guide.html">PJ 運営ガイド</a> §7 の規律を、仕組みとして埋め込む。</p>
+<p><a href="pj-operation-guide.html">PJ 運営ガイド</a> §12 の規律を、仕組みとして埋め込む。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>仕組み</th><th>内容</th></tr></thead><tbody>
 <tr><td>受入条件</td><td>設計時に書く。実装後に書かない</td></tr>
@@ -827,7 +831,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — 何を作りたいか（本書 §2 に要約）。実装は<a href="implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a></li>
 <li><a href="architecture/00-overview.html">アーキテクチャ全体像</a> — GrowthNow 全体イメージ詳細（図 A-20。過去の受託・SES の知識から Claude Code への線）</li>
 </ul>
-  <p class="updated">生成: 2026-12-17 17:07</p>
+  <p class="updated">生成: 2026-12-17 17:48</p>
 </div>
 
 <div id="figBar">

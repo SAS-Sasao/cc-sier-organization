@@ -226,8 +226,12 @@ details .table-wrap{box-shadow:none;}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
 .card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
 .card-meta{font-size:11.8px;color:var(--muted);}
-.cid{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--accent2);
-  border-radius:5px;padding:1px 7px;margin-right:8px;vertical-align:2px;letter-spacing:.04em;}
+.cid{display:inline-block;font-size:11.5px;font-weight:700;--c:var(--accent2);color:var(--c);
+  background:color-mix(in srgb,var(--c) 14%,var(--bg2));border:1px solid var(--c);
+  border-radius:5px;padding:0 7px;margin-right:8px;vertical-align:2px;letter-spacing:.04em;}
+/* 2026-12-17 オーナー指示: ID の種類で色を分ける（PM 橙 / AR 青 / AI 紫 / LB 緑 / 成果物 灰） */
+.card.k-pm{border-top-color:var(--warn);} .card.k-ar{border-top-color:var(--info);} .card.k-ai{border-top-color:var(--accent2);}
+.cid.pm{--c:var(--warn);} .cid.ar{--c:var(--info);} .cid.ai{--c:var(--accent2);} .cid.lb{--c:var(--ok);} .cid.dl{--c:var(--muted);}
 .ctags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
 .ctag{font-size:11px;border:1px solid var(--border2);border-radius:999px;padding:1px 9px;color:var(--muted);background:var(--bg2);}
 .ctag.dom{color:var(--accent);border-color:var(--accent);}
@@ -771,7 +775,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>GEN の機能・価格・エディション</td><td><a href="https://www.gen-square.com/seisan/">クラウド生産管理システム GEN</a> / <a href="https://www.gen-square.com/">GEN 公式トップ</a> — <strong>curl で取得</strong>（5,382 字 / 3,788 字抽出）</td><td>2026-12-08</td></tr>
 <tr><td>その他の製品の分類・特徴</td><td><strong>一次情報を取得していない</strong>。モデルの知識に基づく記述</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2026-12-17 16:17</p>
+  <p class="updated">生成: 2026-12-17 17:36</p>
 </div>
 
 <div id="figBar">

@@ -226,8 +226,12 @@ details .table-wrap{box-shadow:none;}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
 .card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
 .card-meta{font-size:11.8px;color:var(--muted);}
-.cid{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--accent2);
-  border-radius:5px;padding:1px 7px;margin-right:8px;vertical-align:2px;letter-spacing:.04em;}
+.cid{display:inline-block;font-size:11.5px;font-weight:700;--c:var(--accent2);color:var(--c);
+  background:color-mix(in srgb,var(--c) 14%,var(--bg2));border:1px solid var(--c);
+  border-radius:5px;padding:0 7px;margin-right:8px;vertical-align:2px;letter-spacing:.04em;}
+/* 2026-12-17 オーナー指示: ID の種類で色を分ける（PM 橙 / AR 青 / AI 紫 / LB 緑 / 成果物 灰） */
+.card.k-pm{border-top-color:var(--warn);} .card.k-ar{border-top-color:var(--info);} .card.k-ai{border-top-color:var(--accent2);}
+.cid.pm{--c:var(--warn);} .cid.ar{--c:var(--info);} .cid.ai{--c:var(--accent2);} .cid.lb{--c:var(--ok);} .cid.dl{--c:var(--muted);}
 .ctags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
 .ctag{font-size:11px;border:1px solid var(--border2);border-radius:999px;padding:1px 9px;color:var(--muted);background:var(--bg2);}
 .ctag.dom{color:var(--accent);border-color:var(--accent);}
@@ -285,13 +289,18 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p>文書: <a href="pj-operation-guide.html">PJ 運営ガイド（AI 駆動開発前提）</a></p>
 <ol>
 <li>社内の既存 PJ 運営ルール・標準を確認していない。本ガイドと衝突する可能性がある</li>
-<li>実際の体制（人員・役割・決裁者）を聞いていない。§2 は一般論に留まる</li>
+<li>実際の体制（人員・役割・決裁者）を聞いていない。§2 は一般論に留まり、§2.1 の体制図は役割の箱だけの仮置き（Q-25）</li>
 <li>MS365 の運用環境（SharePoint / Teams / 承認フロー）を確認していない</li>
-<li>§7.1・§7.3 の実測値は本リポジトリのもので、GrowthNow 開発には別途計測が要る</li>
-<li>工数・コストの実績値を持っていない。§9 は方針のみ</li>
+<li>§12.1・§12.3 の実測値は本リポジトリのもので、GrowthNow 開発には別途計測が要る</li>
+<li>工数・コストの実績値を持っていない。§16 は方針のみ</li>
 <li>本ガイドは運用して検証していない（v0.1 素案）</li>
 <li>§1.2 のシステムアーキテクチャ全体図（図 A-01）は、未決事項台帳で未決の 2 点（Q-02: 全データの持ち方 / Q-29: 既存アプリの中身）を確定として描いている。詳細は確認事項一覧の AR-00-1</li>
 <li>§1.1 の全体イメージ詳細（図 A-20）は素案で、ブループリントの読み取りにオーナー未確認の解釈を含む。製品構成や方式の決定は図ではなく未決事項台帳（Q-NN）と各アーキテクチャ文書に従う。Q-02（全データの持ち方）を確定の形で描き、Q-03（テナントの分離水準）も 1 つの形（Aurora 1 クラスタ・RLS。RLS は行レベルセキュリティ、<a href="architecture/03-infrastructure.html">インフラ構成</a> §10）で描いている。業務アプリ欄の Java は生産管理の仮置き（Q-38: 言語を Python に統一するか は未決）。詳細は確認事項一覧の AR-00-5〜AR-00-11</li>
+<li>2026-12-17 の組み替えで置いた枠だけの章（§5.2 変更の受け付け・§7 コミュニケーション管理・§8 課題管理・§9 障害管理・§10 リスク管理・§13 品質管理・§15 セキュリティ・情報管理・§17 運用・保守への引渡し管理）は、「決めること（案）」を並べただけで、社内の既存の運営ルールと照らしていない。項目の過不足は未確認</li>
+<li>§2.3 の AI の役割と §14.1 のツールの表は、2026-12-17 時点の他文書（D-11・D-12・AI 駆動開発の将来像 §2.3）からの要約で、実際の運用で確かめていない</li>
+<li>§13 品質管理と §12 レビュー管理の境界（テストの確認をどちらで扱うか）は仮の線引きで、オーナー未確認</li>
+<li>§2.1 の体制図（図 H-02）の役割の切り方（決裁者 / PJ 責任者 / PM / 5 つの役割）と、決裁者に「投資判断・顧客合意」を当てたことは執筆者の仮置きで、オーナー未確認。未決事項台帳の「決める人」（企画・業務・アーキ・営業）との対応も決めていない</li>
+<li>メタ表の「前提」行と §14.1 の開発環境（Docker・土台は Ubuntu）は仮置きで、未決事項台帳に記録していない（台帳に載せるかはオーナー判断待ち）</li>
 </ol>
 <h2 id="h2">PM-02 事前整理の計画 — 2 月の要件定義を始められる状態にする（〜2027-01-29）</h2>
 <p>文書: <a href="pre-project-plan.html">事前整理の計画 — 2 月の要件定義を始められる状態にする（〜2027-01-29）</a></p>
@@ -789,7 +798,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="revision-history.html">改版履歴</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-17 17:07</p>
+  <p class="updated">生成: 2026-12-17 17:59</p>
 </div>
 
 <div id="figBar">

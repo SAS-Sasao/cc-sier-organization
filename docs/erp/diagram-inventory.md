@@ -69,7 +69,7 @@
   <path d="M119,304 H353" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="236.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-01 PJ 運営ガイド</text>
   <text x="236.0" y="324" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent)">どう進めるか</text>
-  <text x="236.0" y="345" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">体制・ゲート・完了判定</text>
+  <text x="236.0" y="345" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">体制・進め方・管理の各章</text>
   <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,304 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">アーキテクチャシリーズ</text>
@@ -85,7 +85,7 @@
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="color-mix(in srgb,var(--accent) 12%,var(--bg2))" stroke="var(--accent)" stroke-width="3" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--accent)" stroke-width="2" opacity="1"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 74 件 / 実装済み 54</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 74 件 / 実装済み 55</text>
   <rect x="850" y="327" width="60" height="21" rx="10.5" fill="var(--accent)"/>
   <text x="880" y="342" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">現在地</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -194,10 +194,10 @@
 | ID | 図 | 伝えること | 載せる文書 | 手段 | 優先 | 状態 |
 |---|---|---|---|---|---|---|
 | H-01 | **人と AI の分担** | 決める / 確かめる / 作る / 回す | PJ 運営ガイド | SVG | ★★ | ⬜ |
-| H-02 | 意思決定の体制 | 誰が何を決めるか。未決台帳の「決める人」と対応 | PJ 運営ガイド | SVG | ★★ | ⬜ |
+| **H-02** | **体制図（仮置き）** | 誰が何を決めるか。未決台帳の「決める人」との対応は Q-25 で決める。2026-12-17 は役割の箱だけを置き、担当はすべて未定（Q-25）。AI と仕組みの帯つき | PJ 運営ガイド §2.1 | SVG | ★★ | **✅** |
 | H-03 | 顧客像 | ターゲット企業の規模・業種 | 企画書 | SVG | ★ | ⬜ |
 
-> **意思決定の体制（図 H-02）は Q-25（実際の体制）が埋まるまで描けない。** 現在、未決 28 件の「決める人」の多くが笹尾さんになっている。
+> **体制図（図 H-02）は Q-25（実際の体制）が埋まるまで箱だけの仮置きにする。** 現在、未決の「決める人」の多くが笹尾になっている。
 
 ### When — いつ
 
@@ -220,7 +220,7 @@
 
 | ID | 図 | 伝えること | 載せる文書 | 手段 | 優先 | 状態 |
 |---|---|---|---|---|---|---|
-| **O-01** | **ドキュメント立ち位置** | 本書 §1。文書 ID、事前整理の計画、1/31 の意味（D-10: 2 月に要件定義を始められる状態にする期限）を含む | 7 文書 | SVG | ★★ | **✅** |
+| **O-01** | **ドキュメント立ち位置** | 本書 §1。文書 ID、事前整理の計画、1/31 の意味（D-10: 2 月に要件定義を始められる状態にする期限）を含む。サブ文書（アーキテクチャ 01〜06・インプリメント設計 01〜07）では左上に「この文書」を示し、シリーズの箱を現在地にする | 20 文書 | SVG | ★★ | **✅** |
 | O-02 | 開発プロセスとゲート | 7 フェーズと抜ける条件 | PJ 運営ガイド | SVG | ★★ | ⬜ |
 | **E-04** | **前提とする構成** | 人 → Claude Code → GitHub → 本番 AWS・PoC Vercel（D-12）。手元の開発環境は Docker | [システムインプリメント設計](system-implementation-design.md) | SVG | ★★ | **✅** |
 | O-03 | 3 層レビュー | L0 / L1 / L2 と致命軸 | PJ 運営ガイド | SVG | ★ | ⬜ |
@@ -280,7 +280,7 @@
 | ERP 入門シリーズ | 15 | 15 |
 | **合計** | **74** | **65** |
 
-**実装済みは 54 件**（A-01〜A-24 / O-01 / O-04 / O-05 / O-07 / O-08 / O-09 / E-01 / E-04 / E-05 / R-03 / N-01 / Y-01 / Y-02 / Y-04 / Y-05 / B-01〜B-15）、**残り 20 件**。★★ 65 件のうち 54 件が実装済み。
+**実装済みは 55 件**（A-01〜A-24 / H-02 / O-01 / O-04 / O-05 / O-07 / O-08 / O-09 / E-01 / E-04 / E-05 / R-03 / N-01 / Y-01 / Y-02 / Y-04 / Y-05 / B-01〜B-15）、**残り 19 件**。★★ 65 件のうち 55 件が実装済み。
 
 ---
 

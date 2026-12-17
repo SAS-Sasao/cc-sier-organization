@@ -226,8 +226,12 @@ details .table-wrap{box-shadow:none;}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.26);border-color:var(--accent);}
 .card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:10px;}
 .card-meta{font-size:11.8px;color:var(--muted);}
-.cid{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--accent2);
-  border-radius:5px;padding:1px 7px;margin-right:8px;vertical-align:2px;letter-spacing:.04em;}
+.cid{display:inline-block;font-size:11.5px;font-weight:700;--c:var(--accent2);color:var(--c);
+  background:color-mix(in srgb,var(--c) 14%,var(--bg2));border:1px solid var(--c);
+  border-radius:5px;padding:0 7px;margin-right:8px;vertical-align:2px;letter-spacing:.04em;}
+/* 2026-12-17 オーナー指示: ID の種類で色を分ける（PM 橙 / AR 青 / AI 紫 / LB 緑 / 成果物 灰） */
+.card.k-pm{border-top-color:var(--warn);} .card.k-ar{border-top-color:var(--info);} .card.k-ai{border-top-color:var(--accent2);}
+.cid.pm{--c:var(--warn);} .cid.ar{--c:var(--info);} .cid.ai{--c:var(--accent2);} .cid.lb{--c:var(--ok);} .cid.dl{--c:var(--muted);}
 .ctags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
 .ctag{font-size:11px;border:1px solid var(--border2);border-radius:999px;padding:1px 9px;color:var(--muted);background:var(--bg2);}
 .ctag.dom{color:var(--accent);border-color:var(--accent);}
@@ -321,7 +325,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <path d="M119,304 H353" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="236.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-01 PJ 運営ガイド</text>
   <text x="236.0" y="324" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent)">どう進めるか</text>
-  <text x="236.0" y="345" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">体制・ゲート・完了判定</text>
+  <text x="236.0" y="345" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">体制・進め方・管理の各章</text>
   <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,304 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">アーキテクチャシリーズ</text>
@@ -339,7 +343,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 74 件 / 実装済み 54</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 74 件 / 実装済み 55</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -445,7 +449,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>E-1</td><td>アーキテクチャ方針</td><td>概要設計への橋渡し</td><td>開</td><td>ブループリント</td><td>アーキテクチャ全体像（<code>AR-00</code>）・<a href="architecture/02-system.html">システム構成</a>（<code>AR-02</code>）・データモデル（<code>AR-04</code>）・データの置き場所と管理（<code>AR-05</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>E-2</td><td>技術スタック前提</td><td>本番 AWS・PoC は Vercel（D-12 で決定）/ Next.js / Claude Code × GitHub</td><td>開</td><td>前提の素案</td><td>システム構成（<code>AR-02</code>）・インフラ構成（<code>AR-03</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>E-3</td><td><strong>AI 駆動開発の方式</strong>（インプリメント設計）</td><td>開発の仕組みの全体。どこで何を AI に任せるか</td><td>開</td><td>素案</td><td><a href="system-implementation-design.html">システムインプリメント設計</a>（<code>AI-00</code>）・<a href="implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a>（<code>AI-02</code>）・インプリメント設計「プロダクトの標準」（<code>AI-05</code>）・<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>（<code>AR-06</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>E-4</td><td>ドキュメント運用ルール</td><td>HTML と MS365 の使い分け</td><td>合 開</td><td>素案</td><td><a href="pj-operation-guide.html">PJ 運営ガイド</a>（<code>PM-01</code>）§5・本書（<code>PM-03</code>）§5・<a href="implementation/06-docs-generation.html">インプリメント設計「ドキュメント生成」</a>（<code>AI-06</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>E-4</td><td>ドキュメント運用ルール</td><td>HTML と MS365 の使い分け</td><td>合 開</td><td>素案</td><td><a href="pj-operation-guide.html">PJ 運営ガイド</a>（<code>PM-01</code>）§6・本書（<code>PM-03</code>）§5・<a href="implementation/06-docs-generation.html">インプリメント設計「ドキュメント生成」</a>（<code>AI-06</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>E-5</td><td><strong>AI 駆動開発標準</strong></td><td>使うツールと機能の標準化。Skill / Subagent / Memory / Plugin の作り方と置き場所</td><td>開</td><td>素案（章 3・4・6・7）</td><td>システムインプリメント設計（<code>AI-00</code>）・<a href="implementation/01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a>（<code>AI-01</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>E-8</td><td><strong>アーキテクチャ全体図（ブループリント）</strong></td><td>正本の所在・連携方式・ゾーン構成</td><td>合 開</td><td>ブループリント</td><td>アーキテクチャ全体像（<code>AR-00</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>F-1</td><td><strong>未決事項台帳</strong></td><td>何が決まっていないか</td><td>合 開 投</td><td>期限の引き直し（N24: 期限切れ・期限間近の 29 件の期限を引き直すか）</td><td><a href="open-questions.html">未決事項台帳</a>（<code>PM-04</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
@@ -725,7 +729,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <li><a href="system-implementation-design.html">システムインプリメント設計</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-17 16:17</p>
+  <p class="updated">生成: 2026-12-17 17:56</p>
 </div>
 
 <div id="figBar">
