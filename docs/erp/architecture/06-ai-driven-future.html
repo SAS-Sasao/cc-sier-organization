@@ -260,59 +260,59 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <div class="wrap">
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">アーキテクチャ</a></div>
   <h1>06 AI 駆動開発の将来像 — 業務とデータの知識から、データモデルとアプリ構成を作る</h1>
-  <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: 将来像（素案。決まったものではありません）。実装は インプリメント設計 02</span><span class="tag">文書 ID: AR-06</span><span class="tag">領域: AI 駆動開発</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: E-3</span></div>
+  <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: 将来像（素案。決まったものではない）。実装は インプリメント設計「知識からデータモデル・アプリ構成を作る」</span><span class="tag">文書 ID: AR-06</span><span class="tag">領域: AI 駆動開発</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: E-3</span></div>
   <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">0. 先に結論</a></li><li><a href="#h1">1. 何をしたいか</a></li><li><a href="#h2">2. ブループリント（全体図）— 直近と近い将来</a></li><li><a href="#h3">3. Claude Code に渡す知識</a></li><li><a href="#h4">4. 生成の流れ</a></li><li><a href="#h5">5. インプリメント設計</a></li><li><a href="#h6">6. 段階（G1〜G3）</a></li><li><a href="#h7">7. 選択肢と、採らなかった案</a></li><li><a href="#h8">8. 注意点</a></li><li><a href="#h9">9. ソフトウェアファクトリーとしての将来像（素案）</a></li><li><a href="#h10">10. 用語</a></li><li><a href="#h11">関連</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-15</td></tr>
-<tr><td>ドキュメント種別</td><td>将来像（素案。<strong>決まったものではありません</strong>）。実装は <a href="../implementation/02-knowledge-generation.html">インプリメント設計 02</a></td></tr>
+<tr><td>ドキュメント種別</td><td>将来像（素案。<strong>決まったものではない</strong>）。実装は <a href="../implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a></td></tr>
 <tr><td>文書 ID</td><td><strong>AR-06</strong></td></tr>
 <tr><td>領域</td><td>AI 駆動開発</td></tr>
 <tr><td>段階</td><td>事前整理</td></tr>
 <tr><td>成果物</td><td>E-3</td></tr>
-<tr><td>対象</td><td>Claude Code に業務・メタデータ・データモデルの知識を渡し、案件に合ったデータモデルとアプリ構成を作らせる仕組み。GitHub での作業とソース管理を含むブループリント。直近（A-10）と、AI の自動ラインで回す近い将来（A-24。ソフトウェアファクトリー）の 2 枚を §2 に並べる。背景は §9</td></tr>
-<tr><td>前提</td><td><a href="05-data-future.html">05 データの置き場所と管理</a>（意味の正本を GitHub に置く）、<a href="04-data.html">04 データモデル</a>（63 エンティティの仕分け）</td></tr>
+<tr><td>対象</td><td>Claude Code に業務・メタデータ・データモデルの知識を渡し、案件に合ったデータモデルとアプリ構成を作らせる仕組み。GitHub での作業とソース管理を含むブループリント。直近（AI 駆動開発のブループリント。図 A-10）と、AI の自動ラインで回す近い将来（GrowthNow のソフトウェアファクトリー。図 A-24）の 2 枚を §2 に並べる。背景は §9</td></tr>
+<tr><td>前提</td><td><a href="05-data-future.html">データの置き場所と管理</a>（意味の正本を GitHub に置く）、<a href="04-data.html">データモデル</a>（63 エンティティの仕分け）</td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="../system-implementation-design.html">システムインプリメント設計</a>（サブ <a href="../implementation/02-knowledge-generation.html">02</a> / <a href="../implementation/03-github.html">03 GitHub</a> / <a href="../implementation/04-cloud.html">04 クラウド</a>） / <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="../system-implementation-design.html">システムインプリメント設計</a>（<a href="../implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> / <a href="../implementation/03-github.html">インプリメント設計「GitHub」</a> / <a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a>） / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
-<blockquote><strong>05 との違い</strong>: 05 は「用語・定義・判定理由を、誰がどこで管理するか」の話です。本書は、<strong>その同じ知識を AI 駆動開発の入力として使う</strong>話です。管理の仕組み（05）と使う仕組み（本書）は同じ GitHub のリポジトリに載ります。</blockquote>
+<blockquote><strong>データの置き場所と管理との違い</strong>: <a href="05-data-future.html">データの置き場所と管理</a>は「用語・定義・判定理由を、誰がどこで管理するか」の話だ。本書は、<strong>その同じ知識を AI 駆動開発の入力として使う</strong>話だ。管理の仕組み（データの置き場所と管理）と使う仕組み（本書）は同じ GitHub のリポジトリに載る。</blockquote>
 <hr>
 <h2 id="h0">0. 先に結論</h2>
 <ol>
-<li><strong>05 で整理した「意味の正本」は、そのまま Claude Code の入力になります。</strong> 業務用語・エンティティ台帳・判定ルール・決定と未決を Claude Code が読み、案件ごとにデータモデル案とアプリ構成案を作ります（§2）</li>
-<li><strong>直近は、知識を GitHub に置き、生成物は Pull Request の差分として出します。</strong> 決めるのは人です。承認された差分だけが main に入り、次の案件の入力になります（還流。§4）</li>
-<li><strong>品質は知識の形と機械検査で守ります。</strong> 04 の判定基準（2 つ以上のアプリが、業務の処理中に同じ値を使うか）などを検査 V1〜V8 にして、PR ごとに Actions で走らせます。LLM の判断だけには頼りません（<a href="../implementation/02-knowledge-generation.html">インプリメント設計 02</a> §5）</li>
-<li><strong>最初の検証は GrowthNow 自身で行います。</strong> 知識から 04 の仕分けを作り直させ、手で書いた 04 と突き合わせます（再現テスト。<a href="../implementation/02-knowledge-generation.html">インプリメント設計 02</a> §8）。差が出たところが、知識に書けていないことです</li>
-<li><strong>本書の段階は G1〜G3 と呼び、05 の段階 1〜3 と区別します</strong>（§6 に対応表）。<strong>G1・G2 は GitHub と Claude Code だけで始められます。</strong> AWS（Glue Data Catalog）を使うのは G3（= 05 の段階 2 以降）で、05 の段階 2 の前提である AWS の検証環境を待ちます（クラウドは D-12 で本番 AWS と決定）</li>
-<li><strong>決めることは N10〜N14 と、N31（過去の受託・SES の知識をどこまで読ませてよいか）・N32〜N34 の候補です</strong>（<a href="../open-questions.html">未決事項台帳</a>）。前提として 05 の N7（定義の原本を GitHub に置くか）が要ります</li>
-<li><strong>近い将来は、この流れを AI の自動ループ（ソフトウェアファクトリー）で回します</strong>（§2.2・図 A-24、背景は §9。素案）。AI が設計 → 開発 → テスト → リリース → 打鍵 → 運用を回し（工程ごとのレビュー・差し戻し・承認も基本は AI）、人は<strong>知識ベースの整理</strong>・<strong>次のアプリの仕様と事業</strong>・<strong>打鍵の結果の確認</strong>・<strong>例外の判断</strong>を受け持ちます。区分の確定・会計・税・電子帳簿保存法・権限などは例外として人に回す案です（範囲は N33）。知識ベースは AWS（S3・Glue Data Catalog・Aurora）に置く案で、版と承認は GitHub、正本をどちらに置くかは未決です</li>
+<li><strong>データの置き場所と管理で整理した「意味の正本」は、そのまま Claude Code の入力になる。</strong> 業務用語・エンティティ台帳・判定ルール・決定と未決を Claude Code が読み、案件ごとにデータモデル案とアプリ構成案を作る（§2）</li>
+<li><strong>直近は、知識を GitHub に置き、生成物は Pull Request の差分として出す。</strong> 決めるのは人だ。承認された差分だけが main に入り、次の案件の入力になる（還流。§4）</li>
+<li><strong>品質は知識の形と機械検査で守る。</strong> <a href="04-data.html">データモデル</a>の判定基準（2 つ以上のアプリが、業務の処理中に同じ値を使うか）などを検査 V1〜V8 にして、PR ごとに Actions で走らせる。LLM の判断だけには頼らない（<a href="../implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> §5）</li>
+<li><strong>最初の検証は GrowthNow 自身で行う。</strong> 知識から<a href="04-data.html">データモデル</a>の仕分けを作り直させ、手で書いた仕分けと突き合わせる（再現テスト。インプリメント設計「知識からデータモデル・アプリ構成を作る」 §8）。差が出たところが、知識に書けていないことだ</li>
+<li><strong>本書の段階は生成の段階 G1〜G3 と呼び、データ管理の段階 1〜3（<a href="05-data-future.html">データの置き場所と管理</a> §8）と区別する</strong>（§6 に対応表）。<strong>G1・G2 は GitHub と Claude Code だけで始められる。</strong> AWS（Glue Data Catalog）を使うのは G3（= データ管理の段階 2 以降）で、データ管理の段階 2 の前提である AWS の検証環境を待つ（D-12: クラウドは本番 AWS と決定）</li>
+<li><strong>決めることは N10〜N14（知識の形式・置くリポジトリ・顧客ごとの知識の分け方・再現テストの合格基準・データスチュワード）と、N31（過去の受託・SES の知識をどこまで読ませてよいか）・N32〜N34（ラインの置き場所・人へ回す範囲・知識と記録の共有）の候補だ</strong>（<a href="../open-questions.html">未決事項台帳</a>）。前提としてデータの置き場所と管理の N7（定義の原本を GitHub に置くか）が要る</li>
+<li><strong>近い将来は、この流れを AI の自動ループ（ソフトウェアファクトリー）で回す</strong>（§2.2・GrowthNow のソフトウェアファクトリー（図 A-24）、背景は §9。素案）。AI が設計 → 開発 → テスト → リリース → 打鍵 → 運用を回し（工程ごとのレビュー・差し戻し・承認も基本は AI）、人は<strong>知識ベースの整理</strong>・<strong>次のアプリの仕様と事業</strong>・<strong>打鍵の結果の確認</strong>・<strong>例外の判断</strong>を受け持つ。区分の確定・会計・税・電子帳簿保存法・権限などは例外として人に回す案だ（範囲は N33）。知識ベースは AWS（S3・Glue Data Catalog・Aurora）に置く案で、版と承認は GitHub、正本をどちらに置くかは未決だ</li>
 </ol>
 <hr>
 <h2 id="h1">1. 何をしたいか</h2>
 <h3>1.1 いまの作り方と、目指す作り方</h3>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>いま</th><th>目指す形</th></tr></thead><tbody>
-<tr><td>入力</td><td>人の頭の中と、既存の文書（00〜05）</td><td><strong>knowledge/ の構造化された知識</strong> + 案件の入力（Issue）</td></tr>
-<tr><td>データモデル</td><td>人と Claude Code が対話で書く（04 の 63 行）</td><td>Claude Code が台帳の差分として<strong>提案</strong>する</td></tr>
+<tr><td>入力</td><td>人の頭の中と、既存のアーキテクチャ文書（アーキテクチャ全体像〜データの置き場所と管理）</td><td><strong>knowledge/ の構造化された知識</strong> + 案件の入力（Issue）</td></tr>
+<tr><td>データモデル</td><td>人と Claude Code が対話で書く（<a href="04-data.html">データモデル</a>の 63 行）</td><td>Claude Code が台帳の差分として<strong>提案</strong>する</td></tr>
 <tr><td>判定の根拠</td><td>文書の本文に書く</td><td>台帳の項目（使うアプリ・処理中か）に書き、<strong>検査が読む</strong></td></tr>
 <tr><td>確かめ方</td><td>L2 の独立レビュー</td><td>機械検査 V1〜V8 + L2 + 人の承認</td></tr>
 <tr><td>次の案件</td><td>文書を読み直す</td><td><strong>承認済みの知識をそのまま読む</strong></td></tr>
 </tbody></table></div>
-<p>全行を判定基準に当てる確認は、人が書くと漏れます（例: 2 つ以上のアプリが関わるのに理由なく個別にした行。<a href="04-data.html">04</a> §3.2 に理由の表）。目指す形では、これを検査 V3 の (b)（個別なのに複数のアプリが処理中に使う行には理由を必須にする）にします。</p>
+<p>全行を判定基準に当てる確認は、人が書くと漏れる（例: 2 つ以上のアプリが関わるのに理由なく個別にした行。<a href="04-data.html">データモデル</a> §3.2 に理由の表）。目指す形では、これを検査 V3 の (b)（個別なのに複数のアプリが処理中に使う行には理由を必須にする）にする。</p>
 <h3>1.2 AI に任せること・任せないこと</h3>
-<p><strong>直近（A-10）の線引きです。</strong> 近い将来（A-24）は、人へ回す例外以外を人を通さずに流してマージする案です（§9.5。範囲は N33）。</p>
+<p><strong>直近（AI 駆動開発のブループリント。図 A-10）の線引きだ。</strong> 近い将来（GrowthNow のソフトウェアファクトリー。図 A-24）は、人へ回す例外以外を人を通さずに流してマージする案だ（§9.5。範囲は N33: 人へ回す例外の範囲）。</p>
 <ul>
 <li><strong>任せる（提案まで）</strong>: 業務とエンティティの対応づけの候補、区分の判定案と根拠（使うアプリ・処理中か）、ER 図・DDL の案、アプリ構成案（どのスキーマに置くか・イベント・API）、ADR の下書き（採った案・捨てた案）、検査結果の要約と未検証事項の列挙</li>
 <li><strong>任せない（人が決める）</strong>: 区分（ゴールデン／個別）の<strong>確定</strong>（データスチュワード）、未決事項（Q-NN）の決定（台帳の「決める人」）、main へのマージ、知識の削除。顧客の業務データ（値）は<strong>読ませない</strong>（§3.3）</li>
 </ul>
 <hr>
 <h2 id="h2">2. ブループリント（全体図）— 直近と近い将来</h2>
-<p>直近（G1〜G2）が A-10、近い将来（G3 以降）が A-24 です。違いは §2.3、読み方は §2.4・§2.5、A-24 の背景（出典・部品・技術）は §9 です。</p>
+<p>直近（G1〜G2）が AI 駆動開発のブループリント（図 A-10）、近い将来（G3 以降）が GrowthNow のソフトウェアファクトリー（図 A-24）だ。違いは §2.3、読み方は §2.4・§2.5、近い将来の背景（出典・部品・技術）は §9 だ。</p>
 <ul>
-<li><strong>直近（A-10）</strong>: 人が Issue で依頼し、Claude Code が知識を読んでデータモデルと構成の<strong>案</strong>を PR で出し、人が承認する。1 本の流れを、人が毎回動かして毎回見る</li>
-<li><strong>近い将来（A-24）</strong>: AI のループが設計 → 開発 → テスト → リリース → 打鍵 → 運用を回し続ける。工程ごとのレビュー・差し戻し・承認も基本は AI が行う。人の主な仕事は<strong>知識ベースの整理</strong>・<strong>次のアプリの仕様と事業</strong>・<strong>打鍵の結果の確認</strong>・<strong>ループ中の例外の判断</strong>になる（オーナー方針）</li>
+<li><strong>直近（図 A-10）</strong>: 人が Issue で依頼し、Claude Code が知識を読んでデータモデルと構成の<strong>案</strong>を PR で出し、人が承認する。1 本の流れを、人が毎回動かして毎回見る</li>
+<li><strong>近い将来（図 A-24）</strong>: AI のループが設計 → 開発 → テスト → リリース → 打鍵 → 運用を回し続ける。工程ごとのレビュー・差し戻し・承認も基本は AI が行う。人の主な仕事は<strong>知識ベースの整理</strong>・<strong>次のアプリの仕様と事業</strong>・<strong>打鍵の結果の確認</strong>・<strong>ループ中の例外の判断</strong>になる（オーナー方針）</li>
 </ul>
-<p><strong>どちらも作っていません。</strong> A-24 は素案です。</p>
+<p><strong>どちらも作っていない。</strong> 近い将来の図は素案だ。</p>
 <h3>2.1 直近（G1〜G2）— 人が依頼し、AI が案を出し、人が決める（A-10）</h3>
 <!-- diagram:a-10 -->
 <div class="fig">
@@ -393,8 +393,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <rect x="904" y="710" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(911,719) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--warn)"><path d="M5 2h9l5 5v15H5z"/></g><text x="930" y="724.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">CODEOWNERS</text><text x="930" y="736.9" text-anchor="start" font-size="8.7" fill="var(--muted)">承認する人の割り当て</text>
   <rect x="904" y="750" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(911,759) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--muted)"><path d="M9 16.2l-4.2-4.2-1.4 1.4L9 19 21 7l-1.4-1.4z"/></g><text x="930" y="764.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">承認の記録</text><text x="930" y="776.9" text-anchor="start" font-size="8.7" fill="var(--muted)">PR のレビュー</text>
   <rect x="1090" y="710" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,719) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--ok)"><path d="M5 2h9l5 5v15H5z"/><path d="M8 11h8v1.6H8z"/><path d="M8 14.5h8v1.6H8z"/><path d="M8 18h5v1.6H8z"/></g><text x="1116" y="724.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">knowledge/ + タグ</text><text x="1116" y="736.9" text-anchor="start" font-size="8.7" fill="var(--muted)">承認された知識の版</text>
-  <rect x="1090" y="750" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,759) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--info)"><path d="M12 2c-4.4 0-8 1.3-8 3v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5c0-1.7-3.6-3-8-3z"/></g><text x="1116" y="764.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">db/migrations/</text><text x="1116" y="776.9" text-anchor="start" font-size="8.7" fill="var(--muted)">版番号つき SQL（03 §8）</text>
-  <rect x="1090" y="790" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,799) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--ok)"><path d="M5 2h9l5 5v15H5z"/><path d="M8 11h8v1.6H8z"/><path d="M8 14.5h8v1.6H8z"/><path d="M8 18h5v1.6H8z"/></g><text x="1116" y="804.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">db/reference/</text><text x="1116" y="816.9" text-anchor="start" font-size="8.7" fill="var(--muted)">リファレンス値（03 §8）</text>
+  <rect x="1090" y="750" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,759) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--info)"><path d="M12 2c-4.4 0-8 1.3-8 3v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5c0-1.7-3.6-3-8-3z"/></g><text x="1116" y="764.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">db/migrations/</text><text x="1116" y="776.9" text-anchor="start" font-size="8.7" fill="var(--muted)">版番号つき SQL（インフラ構成 §8）</text>
+  <rect x="1090" y="790" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,799) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--ok)"><path d="M5 2h9l5 5v15H5z"/><path d="M8 11h8v1.6H8z"/><path d="M8 14.5h8v1.6H8z"/><path d="M8 18h5v1.6H8z"/></g><text x="1116" y="804.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">db/reference/</text><text x="1116" y="816.9" text-anchor="start" font-size="8.7" fill="var(--muted)">リファレンス値（インフラ構成 §8）</text>
   <rect x="1090" y="830" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,839) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--info)"><path d="M2 3h8v6H2z"/><path d="M14 3h8v6h-8z"/><path d="M14 15h8v6h-8z"/><path d="M5.2 9h1.6v6.2H14v1.6H5.2z"/><path d="M10 5.2h4v1.6h-4z"/></g><text x="1116" y="844.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">台帳・ER の HTML</text><text x="1116" y="856.9" text-anchor="start" font-size="8.7" fill="var(--muted)">Pages で公開</text>
   <rect x="1090" y="870" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,879) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--muted)"><path d="M9 16.2l-4.2-4.2-1.4 1.4L9 19 21 7l-1.4-1.4z"/></g><text x="1116" y="884.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">task-log・Memory</text><text x="1116" y="896.9" text-anchor="start" font-size="8.7" fill="var(--muted)">読んだ版・未検証事項</text>
   <rect x="20" y="928" width="124" height="24" rx="2.4" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3"/><g transform="translate(27,932) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--warn)"><path d="M12 2.2a4.6 4.6 0 1 1 0 9.2a4.6 4.6 0 1 1 0-9.2z"/><path d="M2.8 22.4c0-5.3 4.1-8.9 9.2-8.9s9.2 3.6 9.2 8.9z"/></g><text x="50" y="943.6" text-anchor="start" font-size="10" fill="var(--text)">人</text>
@@ -409,7 +409,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <rect x="620" y="960" width="140" height="22" rx="2.2" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(627,964) scale(0.583333,0.583333) translate(-0,-0)" fill="var(--warn)"><path d="M5 2h9l5 5v15H5z"/></g><text x="644" y="974.4" text-anchor="start" font-size="9.5" fill="var(--text)">文書・設定</text>
   <rect x="770" y="960" width="140" height="22" rx="2.2" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(777,964) scale(0.583333,0.583333) translate(-0,-0)" fill="var(--muted)"><path d="M9 16.2l-4.2-4.2-1.4 1.4L9 19 21 7l-1.4-1.4z"/></g><text x="794" y="974.4" text-anchor="start" font-size="9.5" fill="var(--text)">記録・結果</text>
   <rect x="920" y="960" width="140" height="22" rx="2.2" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(927,964) scale(0.583333,0.583333) translate(-0,-0)" fill="var(--ok)"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z M12 4a8 8 0 1 1 0 16a8 8 0 1 1 0-16z"/><path d="M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z"/></g><text x="944" y="974.4" text-anchor="start" font-size="9.5" fill="var(--text)">Issue</text>
-  <text x="1074" y="974.6" text-anchor="start" font-size="10" fill="var(--muted)">点線の札 = 06 の流れでは未設計</text>
+  <text x="1074" y="974.6" text-anchor="start" font-size="10" fill="var(--muted)">点線の札 = AI 駆動開発の将来像の流れでは未設計</text>
   <path d="M178,192 L178,412" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arA101)"/>
   <path d="M253,412 L253,362" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arA101)"/>
   <path d="M310,302 L346,302" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arA101)"/>
@@ -431,7 +431,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </svg>
 </div>
 <!-- /diagram:a-10 -->
-<p>知識は GitHub の <code>knowledge/</code>、AI が作るのは案まで、main に入れるのは人の承認です。読み方は §2.4。</p>
+<p>知識は GitHub の <code>knowledge/</code>、AI が作るのは案まで、main に入れるのは人の承認だ。読み方は §2.4。</p>
 <h3>2.2 近い将来（G3 以降）— AI のループが回り、人は整理・確認・例外の判断（A-24）</h3>
 <!-- diagram:a-24 -->
 <div class="fig">
@@ -487,7 +487,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <rect x="52" y="452" width="106.667" height="40" rx="4" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3"/><text x="105.333" y="475.1" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--text)">製品の知識 K1〜K8</text>
   <rect x="166.667" y="452" width="106.667" height="40" rx="4" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3"/><text x="220" y="475.1" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--text)">過去案件 K9</text>
   <rect x="281.333" y="452" width="106.667" height="40" rx="4" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3"/><text x="334.667" y="475.1" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--text)">開発の仕方 K10（案）</text>
-  <text x="52" y="513.2" text-anchor="start" font-size="9" fill="var(--muted)">版と承認は GitHub。Actions で AWS へ同期（AR-05 の形）</text>
+  <text x="52" y="513.2" text-anchor="start" font-size="9" fill="var(--muted)">版と承認は GitHub。Actions で AWS へ同期（データの置き場所と管理の形）</text>
   <text x="52" y="531.2" text-anchor="start" font-size="9" fill="var(--muted)">正本の置き場所は未決（N7 を広げる案）</text>
   <rect x="52" y="642" width="336" height="32" rx="3.2" fill="var(--bg)" stroke="var(--accent2)" stroke-width="1.3" stroke-dasharray="5 4"/><text x="220" y="661.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text)">人が取り込んだ改善が戻る</text>
   <rect x="416" y="728" width="1504" height="74" rx="2.22" fill="var(--bg2)" stroke="var(--info)" stroke-width="1.6"/>
@@ -499,7 +499,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <rect x="1359.25" y="740" width="176.25" height="50" rx="5" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(1366.25,753) scale(0.06,0.06) translate(-0,-0)" fill="var(--text)"><path d="M136.444 221.556C123.558 225.213 115.104 231.625 109.535 238.032C114.869 233.364 122.014 229.08 131.652 226.348C141.51 223.554 149.92 223.574 156.869 224.915V219.481C150.941 218.939 144.145 219.371 136.444 221.556ZM108.946 175.876L61.0895 188.484C61.0895 188.484 61.9617 189.716 63.5767 191.36L104.153 180.668C104.153 180.668 103.578 188.077 98.5847 194.705C108.03 187.559 108.946 175.876 108.946 175.876ZM149.005 288.347C81.6582 306.486 46.0272 228.438 35.2396 187.928C30.2556 169.229 28.0799 155.067 27.5 145.928C27.4377 144.979 27.4665 144.179 27.5336 143.446C24.04 143.657 22.3674 145.473 22.7077 150.721C23.2876 159.855 25.4633 174.016 30.4473 192.721C41.2301 233.225 76.8659 311.273 144.213 293.134C158.872 289.185 169.885 281.992 178.152 272.81C170.532 279.692 160.995 285.112 149.005 288.347ZM161.661 128.11V132.903H188.077C187.535 131.206 186.989 129.677 186.447 128.11H161.661Z" fill="#2D4552"/><path d="M193.981 167.584C205.861 170.958 212.144 179.287 215.465 186.658L228.711 190.42C228.711 190.42 226.904 164.623 203.57 157.995C181.741 151.793 168.308 170.124 166.674 172.496C173.024 167.972 182.297 164.268 193.981 167.584ZM299.422 186.777C277.573 180.547 264.145 198.916 262.535 201.255C268.89 196.736 278.158 193.031 289.837 196.362C301.698 199.741 307.976 208.06 311.307 215.436L324.572 219.212C324.572 219.212 322.736 193.41 299.422 186.777ZM286.262 254.795L176.072 223.99C176.072 223.99 177.265 230.038 181.842 237.869L274.617 263.805C282.255 259.386 286.262 254.795 286.262 254.795ZM209.867 321.102C122.618 297.71 133.166 186.543 147.284 133.865C153.097 112.156 159.073 96.0203 164.029 85.204C161.072 84.5953 158.623 86.1529 156.203 91.0746C150.941 101.747 144.212 119.124 137.7 143.45C123.586 196.127 113.038 307.29 200.283 330.682C241.406 341.699 273.442 324.955 297.323 298.659C274.655 319.19 245.714 330.701 209.867 321.102Z" fill="#2D4552"/><path d="M161.661 262.296V239.863L99.3324 257.537C99.3324 257.537 103.938 230.777 136.444 221.556C146.302 218.762 154.713 218.781 161.661 220.123V128.11H192.869C189.471 117.61 186.184 109.526 183.423 103.909C178.856 94.612 174.174 100.775 163.545 109.665C156.059 115.919 137.139 129.261 108.668 136.933C80.1966 144.61 57.179 142.574 47.5752 140.911C33.9601 138.562 26.8387 135.572 27.5049 145.928C28.0847 155.062 30.2605 169.224 35.2445 187.928C46.0272 228.433 81.663 306.481 149.01 288.342C166.602 283.602 179.019 274.233 187.626 262.291H161.661V262.296ZM61.0848 188.484L108.946 175.876C108.946 175.876 107.551 194.288 89.6087 199.018C71.6614 203.743 61.0848 188.484 61.0848 188.484Z" fill="#E2574C"/><path d="M341.786 129.174C329.345 131.355 299.498 134.072 262.612 124.185C225.716 114.304 201.236 97.0224 191.537 88.8994C177.788 77.3834 171.74 69.3802 165.788 81.4857C160.526 92.163 153.797 109.54 147.284 133.866C133.171 186.543 122.623 297.706 209.867 321.098C297.093 344.47 343.53 242.92 357.644 190.238C364.157 165.917 367.013 147.5 367.799 135.625C368.695 122.173 359.455 126.078 341.786 129.174ZM166.497 172.756C166.497 172.756 180.246 151.372 203.565 158C226.899 164.628 228.706 190.425 228.706 190.425L166.497 172.756ZM223.42 268.713C182.403 256.698 176.077 223.99 176.077 223.99L286.262 254.796C286.262 254.791 264.021 280.578 223.42 268.713ZM262.377 201.495C262.377 201.495 276.107 180.126 299.422 186.773C322.736 193.411 324.572 219.208 324.572 219.208L262.377 201.495Z" fill="#2EAD33"/><path d="M139.88 246.04L99.3324 257.532C99.3324 257.532 103.737 232.44 133.607 222.496L110.647 136.33L108.663 136.933C80.1918 144.611 57.1742 142.574 47.5704 140.911C33.9554 138.563 26.834 135.572 27.5001 145.929C28.08 155.063 30.2557 169.224 35.2397 187.929C46.0225 228.433 81.6583 306.481 149.005 288.342L150.989 287.719L139.88 246.04ZM61.0848 188.485L108.946 175.876C108.946 175.876 107.551 194.288 89.6087 199.018C71.6615 203.743 61.0848 188.485 61.0848 188.485Z" fill="#D65348"/><path d="M225.27 269.163L223.415 268.712C182.398 256.698 176.072 223.99 176.072 223.99L232.89 239.872L262.971 124.281L262.607 124.185C225.711 114.304 201.232 97.0224 191.532 88.8994C177.783 77.3834 171.735 69.3802 165.783 81.4857C160.526 92.163 153.797 109.54 147.284 133.866C133.171 186.543 122.623 297.706 209.867 321.097L211.655 321.5L225.27 269.163ZM166.497 172.756C166.497 172.756 180.246 151.372 203.565 158C226.899 164.628 228.706 190.425 228.706 190.425L166.497 172.756Z" fill="#1D8D22"/><path d="M141.946 245.451L131.072 248.537C133.641 263.019 138.169 276.917 145.276 289.195C146.513 288.922 147.74 288.687 149 288.342C152.302 287.451 155.364 286.348 158.312 285.145C150.371 273.361 145.118 259.789 141.946 245.451ZM137.7 143.451C132.112 164.307 127.113 194.326 128.489 224.436C130.952 223.367 133.554 222.371 136.444 221.551L138.457 221.101C136.003 188.939 141.308 156.165 147.284 133.866C148.799 128.225 150.318 122.978 151.832 118.085C149.393 119.637 146.767 121.228 143.776 122.867C141.759 129.093 139.722 135.898 137.7 143.451Z" fill="#C04B41"/></g><text x="1397.25" y="762.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">Playwright</text><text x="1397.25" y="774.9" text-anchor="start" font-size="8.7" fill="var(--muted)">打鍵・E2E の操作と録画</text>
   <rect x="1545.5" y="740" width="176.25" height="50" rx="5" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(1552.5,755) scale(0.833333,0.833333) translate(-0,-0)" fill="#e95420"><path d="M17.61.455a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zM12.92.8C8.923.777 5.137 2.941 3.148 6.451a4.5 4.5 0 0 1 .26-.007 4.92 4.92 0 0 1 2.585.737A8.316 8.316 0 0 1 12.688 3.6 4.944 4.944 0 0 1 13.723.834 11.008 11.008 0 0 0 12.92.8zm9.226 4.994a4.915 4.915 0 0 1-1.918 2.246 8.36 8.36 0 0 1-.273 8.303 4.89 4.89 0 0 1 1.632 2.54 11.156 11.156 0 0 0 .559-13.089zM3.41 7.932A3.41 3.41 0 0 0 0 11.342a3.41 3.41 0 0 0 3.41 3.409 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zm2.027 7.866a4.908 4.908 0 0 1-2.915.358 11.1 11.1 0 0 0 7.991 6.698 11.234 11.234 0 0 0 2.422.249 4.879 4.879 0 0 1-.999-2.85 8.484 8.484 0 0 1-.836-.136 8.304 8.304 0 0 1-5.663-4.32zm11.405.928a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41z"/></g><text x="1579.5" y="762.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">ランナー: Ubuntu</text><text x="1579.5" y="774.9" text-anchor="start" font-size="8.7" fill="var(--muted)">使い捨て（実行ごとに消える）</text>
   <rect x="1731.75" y="740" width="176.25" height="50" rx="5" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shA24)"/><g transform="translate(1738.75,755) scale(0.833333,0.833333) translate(-0,-0)" fill="#2496ed"><path d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"/></g><text x="1765.75" y="762.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">Docker</text><text x="1765.75" y="774.9" text-anchor="start" font-size="8.7" fill="var(--muted)">手元と CI で同じ土台</text>
-  <text x="20" y="830.6" text-anchor="start" font-size="10" fill="var(--muted)">紫 = AI（ループ・知識・改善案）　緑 = 入口と AI の承認　橙 = 人の仕事（整理・確認・例外の判断）　青 = 実行の土台・運用　｜　AWS のアイコンは AWS Architecture Icons、Playwright のロゴは playwright.dev。工程・ループ・例外の考え方は AR-06 §9 の出典による</text>
+  <text x="20" y="830.6" text-anchor="start" font-size="10" fill="var(--muted)">紫 = AI（ループ・知識・改善案）　緑 = 入口と AI の承認　橙 = 人の仕事（整理・確認・例外の判断）　青 = 実行の土台・運用　｜　AWS のアイコンは AWS Architecture Icons、Playwright のロゴは playwright.dev。工程・ループ・例外の考え方は AI 駆動開発の将来像 §9 の出典による</text>
   <path d="M508.7,386 L514.4,400.9 L521.7,415 L530.4,428 L540.6,439.6 L551.9,449.8 L564.2,458.3 L577.4,465.1 L591.2,470 L605.5,473 L620,474" fill="none" stroke="var(--accent2)" stroke-width="3.4" marker-end="url(#arA240)"/>
   <path d="M788,474 L839.2,474" fill="none" stroke="var(--accent2)" stroke-width="3.4" marker-end="url(#arA240)"/>
   <path d="M939.2,474 L990.4,474" fill="none" stroke="var(--accent2)" stroke-width="3.4" marker-end="url(#arA240)"/>
@@ -534,22 +534,22 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </svg>
 </div>
 <!-- /diagram:a-24 -->
-<p>上段が人の仕事、中段が AI の自動ループ、左が知識ベース（AWS）、下段がラインを直すループと土台です。読み方は §2.5、背景は §9。原本は <a href="drawio/a-24-software-factory.drawio">a-24-software-factory.drawio</a> です。</p>
+<p>上段が人の仕事、中段が AI の自動ループ、左が知識ベース（AWS）、下段がラインを直すループと土台だ。読み方は §2.5、背景は §9。原本は <a href="drawio/a-24-software-factory.drawio">a-24-software-factory.drawio</a> だ。</p>
 <h3>2.3 直近と近い将来の違い</h3>
 <div class="table-wrap"><table>
-<thead><tr><th></th><th>直近（A-10・G1〜G2）</th><th>近い将来（A-24・G3 以降）</th></tr></thead><tbody>
+<thead><tr><th></th><th>直近（図 A-10・G1〜G2）</th><th>近い将来（図 A-24・G3 以降）</th></tr></thead><tbody>
 <tr><td>人の主な仕事</td><td>依頼を書く・案を読む・承認する（毎回）</td><td>知識ベースの整理（過去案件・AI の改善案のチェック）、次のアプリの仕様と事業、打鍵の結果の確認、例外の判断</td></tr>
 <tr><td>AI がやる範囲</td><td>データモデルと構成の<strong>案</strong>まで（プログラムは未設計）</td><td>設計 → 開発 → テスト → リリース → 打鍵 → 運用（各工程の中もループ）</td></tr>
 <tr><td>動き出すきっかけ</td><td>人が Issue を書く</td><td>仕様のチケットに加えて、定期・監視・顧客の依頼・前の工程の合格（トリガー）</td></tr>
 <tr><td>人が見るところ</td><td>すべての PR（CODEOWNERS の承認）</td><td>ループが止めて呼んだ例外（§2.5）、打鍵の結果（後から）、仕様（人が書く）、ラインを直す改善案の PR、移行の突き合わせの結果</td></tr>
 <tr><td>確かめ方</td><td>検査 V1〜V8 + L2 + 人の承認</td><td>工程の間で AI がレビューし、差し戻すか承認する（設計の検査・CI・受け入れ・段階反映）。打鍵も AI（Playwright）</td></tr>
-<tr><td>知識の置き場所</td><td>GitHub の <code>knowledge/</code>（G3 から Glue Data Catalog へ同期）</td><td><strong>AWS の知識ベース</strong>（S3・Glue Data Catalog・Aurora）。版と承認は GitHub。正本をどちらに置くかは未決（N7 の範囲を広げるかも未決）</td></tr>
+<tr><td>知識の置き場所</td><td>GitHub の <code>knowledge/</code>（G3 から Glue Data Catalog へ同期）</td><td><strong>AWS の知識ベース</strong>（S3・Glue Data Catalog・Aurora）。版と承認は GitHub。正本をどちらに置くかは未決（定義の原本を GitHub に置くか（N7）の範囲を広げるかも未決）</td></tr>
 <tr><td>ラインを直すのは</td><td>人（Skill・検査を手で直す）</td><td>AI が PR・Issue・Actions の結果を定期に集計して改善案を出し、<strong>人がチェックして取り込む</strong></td></tr>
-<tr><td>前提・未決</td><td>N7・N10・N11・N13・N14</td><td>左に加えて N31（過去案件）・N32（ラインの置き場所）・N33（人へ回す範囲）・N34（知識と記録の共有）</td></tr>
+<tr><td>前提・未決</td><td>N7（定義の原本）・N10（知識の形式）・N11（知識のリポジトリ）・N13（再現テストの合格基準）・N14（データスチュワード）</td><td>左に加えて N31（過去案件）・N32（ラインの置き場所）・N33（人へ回す範囲）・N34（知識と記録の共有）</td></tr>
 </tbody></table></div>
-<p><strong>近い将来へは一度に移りません。</strong> 信頼が先、並列は後です（§9.6）。G3 の入り口では A-24 のラインでも全部の変更を人が見るところから始め、自動の検査で足りると分かった種類から人の確認を外していきます。</p>
+<p><strong>近い将来へは一度に移らない。</strong> 信頼が先、並列は後だ（§9.6）。G3 の入り口では近い将来のラインでも全部の変更を人が見るところから始め、自動の検査で足りると分かった種類から人の確認を外していく。</p>
 <h3>2.4 直近（A-10）の読み方</h3>
-<p><strong>縦が観点（人・AI・ソリューション）、横が段階（①〜⑥）です。</strong> 1 つの段階で、誰が何をし、どのソリューションの上で起きるかを同じ列に並べました。</p>
+<p><strong>縦が観点（人・AI・ソリューション）、横がブループリントの段階（①〜⑥）だ。</strong> 1 つの段階で、誰が何をし、どのソリューションの上で起きるかを同じ列に並べた。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>段階</th><th>人（決める・承認する）</th><th>AI＝Claude Code（読む・作る・確かめる）</th><th>ソリューション（置く・つなぐ・守る）</th></tr></thead><tbody>
 <tr><td>① 依頼する</td><td>PM が案件・要求を Issue に書く</td><td>Skill <code>model-gen</code> が Issue を読み、<code>gh</code> でブランチを切る</td><td><strong>GitHub Issues・Projects</strong>（Issue テンプレート・案件ボード）</td></tr>
@@ -559,7 +559,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>⑤ 決める</td><td>承認（データはスチュワード、構成はアーキ担当）か差し戻し</td><td>差し戻しを直して同じ PR に push（自動の直しは 1 回まで）</td><td><strong>ルールセット・CODEOWNERS</strong>（承認と検査合格が無いと main に入らない）</td></tr>
 <tr><td>⑥ 反映・還流</td><td>次の案件は還流した知識から始める</td><td>task-log・Memory に、読んだ知識の版と未検証事項を残す</td><td><strong>main・GitHub Pages</strong>（知識の更新・台帳と ER の公開）。G3 で <strong>Amazon Aurora</strong>（DDL 適用）と <strong>Glue Data Catalog</strong>（同期）</td></tr>
 </tbody></table></div>
-<p><strong>図の最下段「もの」は、各段階で読み書きするオブジェクトです。</strong> アイコンで種類を分けました（知識・定義の YAML、DDL などの DB の定義、プログラム・検査、図・公開物、文書・設定、記録・結果、Issue）。</p>
+<p><strong>図の最下段「もの」は、各段階で読み書きするオブジェクトだ。</strong> アイコンで種類を分けた（知識・定義の YAML、DDL などの DB の定義、プログラム・検査、図・公開物、文書・設定、記録・結果、Issue）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>段階</th><th>扱うもの</th></tr></thead><tbody>
 <tr><td>① 依頼する</td><td>Issue（ラベル <code>ai:model-gen</code>）、Issue テンプレート <code>case-intake</code></td></tr>
@@ -567,14 +567,14 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>③ 作る</td><td><code>proposals/{案件}/</code> の <code>entities-diff.yaml</code>（台帳の差分と判定の根拠）・ER 図・<strong>DDL 案</strong>（表・列・制約・RLS）、<code>arch.md</code>・<code>adr.md</code>（別の PR）</td></tr>
 <tr><td>④ 確かめる</td><td>検査のプログラム <code>tools/validate/</code>（V1〜V8）、<code>schemas/</code>（JSON Schema）、チェック結果、L2 の講評</td></tr>
 <tr><td>⑤ 決める</td><td><code>CODEOWNERS</code>、PR のレビュー（承認の記録）</td></tr>
-<tr><td>⑥ 反映・還流</td><td><code>knowledge/</code> とタグ、<strong><code>db/migrations/</code></strong>（版番号つきの SQL）・<code>db/reference/</code>（リファレンス値。どちらも <a href="03-infrastructure.html">03</a> §8）、台帳と ER の HTML、task-log・Memory</td></tr>
+<tr><td>⑥ 反映・還流</td><td><code>knowledge/</code> とタグ、<strong><code>db/migrations/</code></strong>（版番号つきの SQL）・<code>db/reference/</code>（リファレンス値。どちらも <a href="03-infrastructure.html">インフラ構成</a> §8）、台帳と ER の HTML、task-log・Memory</td></tr>
 </tbody></table></div>
-<p><strong>製品のプログラム（API・画面・テスト）は点線です。</strong> 本書の流れ（§4）が作るのはデータモデルと構成の案までで、プログラムを生成する流れは設計していません。③ の DDL 案を ⑥ の <code>db/migrations/</code> へ移す手順も未定です（確認事項一覧の AR-06-17）。</p>
-<p><strong>表と図は、すべての部品が揃ったとき（G2 以降）の姿です。</strong> いまはどれも作っていません（確認事項一覧の AR-06-1）。それぞれの設定は、AI 側が <a href="../implementation/01-claude-code.html">インプリメント設計 01</a>・<a href="../implementation/02-knowledge-generation.html">インプリメント設計 02</a>、GitHub が <a href="../implementation/03-github.html">03</a>、AWS が <a href="../implementation/04-cloud.html">04</a> です。</p>
-<p>図の原本は <a href="drawio/a-10-blueprint.drawio">a-10-blueprint.drawio</a> です（<code>tools/visual/gen-erp-diagrams.py</code> で SVG にして差し込む）。</p>
-<p><strong>ソリューションの下段（点線）の AWS は G3 です</strong>（§6。05 の段階 2〜3 に当たる）。Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を想定しています（05 §0 の 7）。MCP でつなぐ AWS Context は東京に提供されていません。Glue Data Catalog の業務文脈の機能が東京で使えるかは未確認で、Aurora のテーブルの中身の取り込みはプレビューです（<a href="05-data-future.html">05</a> §9.1）。</p>
+<p><strong>製品のプログラム（API・画面・テスト）は点線だ。</strong> 本書の流れ（§4）が作るのはデータモデルと構成の案までで、プログラムを生成する流れは設計していない。③ の DDL 案を ⑥ の <code>db/migrations/</code> へ移す手順も未定だ（確認事項一覧の AR-06-17）。</p>
+<p><strong>表と図は、すべての部品が揃ったとき（G2 以降）の姿だ。</strong> いまはどれも作っていない（確認事項一覧の AR-06-1）。それぞれの設定は、AI 側が <a href="../implementation/01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a>・<a href="../implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a>、GitHub が <a href="../implementation/03-github.html">インプリメント設計「GitHub」</a>、AWS が <a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> だ。</p>
+<p>図の原本は <a href="drawio/a-10-blueprint.drawio">a-10-blueprint.drawio</a> だ（<code>tools/visual/gen-erp-diagrams.py</code> で SVG にして差し込む）。</p>
+<p><strong>ソリューションの下段（点線）の AWS は G3 だ</strong>（§6。データ管理の段階 2〜3 に当たる）。Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を想定している（<a href="05-data-future.html">データの置き場所と管理</a> §0 の 7）。MCP でつなぐ AWS Context は東京に提供されていない。Glue Data Catalog の業務文脈の機能が東京で使えるかは未確認で、Aurora のテーブルの中身の取り込みはプレビューだ（データの置き場所と管理 §9.1）。</p>
 <h3>2.5 近い将来（A-24）の読み方</h3>
-<p><strong>AI の自動ループ（中段）</strong>: 投入口から設計 → 開発 → テスト → リリース → 打鍵 → 運用・監視と回り、運用・監視で見つかった異常と改善の候補が次のチケットとして投入口へ戻ります。工程の間の関門は 4 つで、<strong>レビュー・差し戻し・承認も基本は AI が行います</strong>（ループの中の「作る → レビュー → 承認／差し戻し」）。作るのは Claude Code、レビューするのは作り手と別の AI（観点表で講評する。Anthropic の記事の「作る役と評価する役を分ける」）、基準を満たせば AI が承認して次へ流します。直らないときと、例外に当たるときだけループを止めて人を呼びます。</p>
+<p><strong>AI の自動ループ（中段）</strong>: 投入口から設計 → 開発 → テスト → リリース → 打鍵 → 運用・監視と回り、運用・監視で見つかった異常と改善の候補が次のチケットとして投入口へ戻る。工程の間の関門は 4 つで、<strong>レビュー・差し戻し・承認も基本は AI が行う</strong>（ループの中の「作る → レビュー → 承認／差し戻し」）。作るのは Claude Code、レビューするのは作り手と別の AI（観点表で講評する。Anthropic の記事の「作る役と評価する役を分ける」）、基準を満たせば AI が承認して次へ流す。直らないときと、例外に当たるときだけループを止めて人を呼ぶ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>工程</th><th>AI がやること</th><th>次へ流す条件（AI のレビューと承認）</th><th>人に回るとき</th></tr></thead><tbody>
 <tr><td>投入口</td><td>仕様のチケット（Issue）を受け、足りない点を問い返す</td><td><span class="badge b-mute">—</span></td><td>仕様が曖昧で決められない</td></tr>
@@ -585,8 +585,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>打鍵</td><td><strong>Playwright で画面を操作し、録画・画面・ログを残す</strong>。段階反映で一部に出したあと、全体に広げる前に行う案（本番か検証環境かは未決。確認事項一覧の AR-06-37）</td><td><span class="badge b-mute">—</span></td><td><strong>人が後から結果を確認する</strong>。人の確認は全体への反映を止めない案（おかしければ人が差し戻して反映を戻す。確認事項一覧の AR-06-39）</td></tr>
 <tr><td>運用・監視</td><td>CloudWatch で見張り、異常・改善の候補をチケットにする</td><td><span class="badge b-mute">—</span></td><td>障害の原因の判断</td></tr>
 </tbody></table></div>
-<p><strong>開発（実装）を回す流れは、まだ設計していません</strong>（§2.4 の点線と同じ）。工程の切り方と検査の置き方は案です。</p>
-<p><strong>人の仕事（上段）</strong>: 担うのは PM・開発担当者・業務の担当です（誰が何を受け持つかは決めていない）。</p>
+<p><strong>開発（実装）を回す流れは、まだ設計していない</strong>（§2.4 の点線と同じ）。工程の切り方と検査の置き方は案だ。</p>
+<p><strong>人の仕事（上段）</strong>: 担うのは PM・開発担当者・業務の担当だ（誰が何を受け持つかは決めていない）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>人の仕事</th><th>中身</th><th>図の線</th></tr></thead><tbody>
 <tr><td>知識ベースを整理する</td><td>過去の受託・SES・自社の案件を、顧客を特定しない形で知識にする（K9。N31）。AI が出した改善案をチェックして取り込む</td><td>知識ベースへ</td></tr>
@@ -595,35 +595,35 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>打鍵の結果を確認する</td><td>AI が残した録画・画面・ログを見る。おかしければ差し戻す</td><td>打鍵の工程と行き来</td></tr>
 </tbody></table></div>
 <p><strong>例外（ラインを止めて人を呼ぶ）</strong>: 判定基準を満たせない・AI の差し戻しで直らない、区分の確定・会計・税・電子帳簿保存法・権限・テナント・公開 API の契約に触れる、検査を弱める、予算を超える、のどれか（案。範囲は N33。§9.5）。</p>
-<p><strong>知識ベース（左）</strong>: AWS に置く案です（オーナー方針）。ループの各工程は、ハーネス（Skill・ルール）を通して要るものだけを読みます（図の知識ベースから投入口への線は、ループが知識を読むことを表す）。</p>
+<p><strong>知識ベース（左）</strong>: AWS に置く案だ（オーナー方針）。ループの各工程は、ハーネス（Skill・ルール）を通して要るものだけを読む（図の知識ベースから投入口への線は、ループが知識を読むことを表す）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>AWS のサービス</th><th>置くもの（案）</th><th>根拠・未確認</th></tr></thead><tbody>
 <tr><td>Amazon S3</td><td>過去案件の資料・知識のファイル（YAML・文書）</td><td>置き方は設計していない</td></tr>
-<tr><td>AWS Glue</td><td>Data Catalog にメタデータ（用語・台帳・業務文脈）</td><td>05 の段階 2〜3。業務文脈の機能が東京で使えるかは未確認（<a href="05-data-future.html">05</a> §9.1）</td></tr>
-<tr><td>Amazon Aurora</td><td>実物のスキーマ・リファレンス値</td><td><a href="03-infrastructure.html">03</a> §8</td></tr>
+<tr><td>AWS Glue</td><td>Data Catalog にメタデータ（用語・台帳・業務文脈）</td><td>データ管理の段階 2〜3。業務文脈の機能が東京で使えるかは未確認（<a href="05-data-future.html">データの置き場所と管理</a> §9.1）</td></tr>
+<tr><td>Amazon Aurora</td><td>実物のスキーマ・リファレンス値</td><td><a href="03-infrastructure.html">インフラ構成</a> §8</td></tr>
 </tbody></table></div>
-<p>版と承認は GitHub で持ち、Actions で AWS へ同期する形は 05 と同じです。<strong>知識の正本を AWS 側に移すかは決めていません</strong>（N7 の範囲を知識ベース全体に広げるかも未決。確認事項一覧の AR-06-36）。</p>
-<p><strong>ラインを直すループ（下段）</strong>: ループの全工程の結果は、実行の記録として GitHub に残ります（PR・Issue・Actions の結果。AI のレビュー・承認・差し戻し、やり直しの回数、止まった工程、費用、人の介入）。一定の期間ごと（週次・PR n 件ごとなどの案）に <strong>GitHub Actions が起動し、Claude Code が記録を集計</strong>して、Skill・検査・ルール・知識を直す改善案を PR で出します。<strong>取り込むかを決めるのは人（PM・開発担当者）</strong>で、検査や権限を緩める変更は人だけができます（§9.3）。</p>
-<p><strong>土台</strong>: ハーネス（ルール・Skill・検査・権限）、GitHub、GitHub Actions、Claude Code、モデル（Claude。D-11 を開発側にも当てはめる案で、経路は未決）、Playwright、使い捨ての Ubuntu のランナー、Docker（§9.7）。</p>
-<p>AWS のアイコンは AWS Architecture Icons（npm の <code>aws-icons</code> 3.3.0、MIT に収録の SVG）を使っています。</p>
+<p>版と承認は GitHub で持ち、Actions で AWS へ同期する形はデータの置き場所と管理と同じだ。<strong>知識の正本を AWS 側に移すかは決めていない</strong>（定義の原本を GitHub に置くか（N7）の範囲を知識ベース全体に広げるかも未決。確認事項一覧の AR-06-36）。</p>
+<p><strong>ラインを直すループ（下段）</strong>: ループの全工程の結果は、実行の記録として GitHub に残る（PR・Issue・Actions の結果。AI のレビュー・承認・差し戻し、やり直しの回数、止まった工程、費用、人の介入）。一定の期間ごと（週次・PR n 件ごとなどの案）に <strong>GitHub Actions が起動し、Claude Code が記録を集計</strong>して、Skill・検査・ルール・知識を直す改善案を PR で出す。<strong>取り込むかを決めるのは人（PM・開発担当者）</strong>で、検査や権限を緩める変更は人だけができる（§9.3）。</p>
+<p><strong>土台</strong>: ハーネス（ルール・Skill・検査・権限）、GitHub、GitHub Actions、Claude Code、モデル（Claude。製品の中の AI エージェントを Claude Code に寄せる決定（D-11）を開発側にも当てはめる案で、経路は未決）、Playwright、使い捨ての Ubuntu のランナー、Docker（§9.7）。</p>
+<p>AWS のアイコンは AWS Architecture Icons（npm の <code>aws-icons</code> 3.3.0、MIT に収録の SVG）を使っている。</p>
 <hr>
 <h2 id="h3">3. Claude Code に渡す知識</h2>
 <h3>3.1 知識の一覧</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>知識</th><th>中身</th><th>いまある場所</th><th>目標の形（案）</th><th>持ち主</th></tr></thead><tbody>
-<tr><td>K1</td><td>業務</td><td>業務プロセス・業務用語</td><td><a href="01-business.html">01 ビジネス</a>、<a href="../basics/00-curriculum.html">入門シリーズ</a>の用語集</td><td><code>knowledge/business/*.yaml</code></td><td>業務の担当</td></tr>
-<tr><td>K2</td><td>データの型</td><td>5 層 × 4 主題、ゴールデンの共通の型</td><td><a href="04-data.html">04</a> §1・§2.2</td><td><code>knowledge/model/metamodel.yaml</code></td><td>アーキ担当</td></tr>
-<tr><td>K3</td><td>エンティティ台帳</td><td>63 行（区分・決める人・正本・履歴・範囲）</td><td>04 §3.3</td><td><code>knowledge/model/entities/*.yaml</code>（1 件 1 ファイル）</td><td>データスチュワード</td></tr>
-<tr><td>K4</td><td>判定ルール</td><td>ゴールデンの条件、命名、テナント</td><td>04 §3.2・§1.3</td><td><code>knowledge/rules/*.yaml</code> + 検査（<a href="../implementation/02-knowledge-generation.html">インプリメント設計 02</a> §5）</td><td>アーキ担当</td></tr>
-<tr><td>K5</td><td>アーキ標準</td><td>アプリ・スキーマ・イベント・API の決まり</td><td><a href="02-system.html">02 システム構成</a>、<a href="03-infrastructure.html">03 インフラ</a></td><td><code>knowledge/arch/</code></td><td>アーキ担当</td></tr>
+<tr><td>K1</td><td>業務</td><td>業務プロセス・業務用語</td><td><a href="01-business.html">ビジネスアーキテクチャ</a>、<a href="../basics/00-curriculum.html">ERP 入門</a>の用語集</td><td><code>knowledge/business/*.yaml</code></td><td>業務の担当</td></tr>
+<tr><td>K2</td><td>データの型</td><td>5 層 × 4 主題、ゴールデンの共通の型</td><td><a href="04-data.html">データモデル</a> §1・§2.2</td><td><code>knowledge/model/metamodel.yaml</code></td><td>アーキ担当</td></tr>
+<tr><td>K3</td><td>エンティティ台帳</td><td>63 行（区分・決める人・正本・履歴・範囲）</td><td>データモデル §3.3</td><td><code>knowledge/model/entities/*.yaml</code>（1 件 1 ファイル）</td><td>データスチュワード</td></tr>
+<tr><td>K4</td><td>判定ルール</td><td>ゴールデンの条件、命名、テナント</td><td>データモデル §3.2・§1.3</td><td><code>knowledge/rules/*.yaml</code> + 検査（<a href="../implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> §5）</td><td>アーキ担当</td></tr>
+<tr><td>K5</td><td>アーキ標準</td><td>アプリ・スキーマ・イベント・API の決まり</td><td><a href="02-system.html">システム構成</a>、<a href="03-infrastructure.html">インフラ構成</a></td><td><code>knowledge/arch/</code></td><td>アーキ担当</td></tr>
 <tr><td>K6</td><td>決定と未決</td><td>D-NN・Q-NN・ADR</td><td><a href="../open-questions.html">未決事項台帳</a></td><td><code>knowledge/decisions/</code></td><td>PM</td></tr>
 <tr><td>K7</td><td>案件の入力</td><td>対象業務・規模・既存システム・期限</td><td>（無し）</td><td>Issue テンプレート</td><td>PM</td></tr>
 <tr><td>K8</td><td>実物の形</td><td>動いている DB のスキーマ</td><td>（まだ無い）</td><td>マイグレーションのファイル。G3 で Glue Data Catalog</td><td>開発</td></tr>
 <tr><td><strong>K9</strong></td><td><strong>過去の受託・SES の業務知識</strong></td><td>過去の受託開発・SES で得た業務の流れ・用語・判定の決まり・つまずいた点</td><td>人の記憶と、各案件の手元の資料（棚卸ししていない）</td><td><code>knowledge/past/*.yaml</code>（案）。顧客を特定できない形で</td><td>未決（起票していない）</td></tr>
 <tr><td><strong>K10（案）</strong></td><td><strong>開発の仕方の知識</strong>（§9.3）</td><td>工程の Skill・観点表・品質ゲート・繰り返す失敗の型</td><td>cc-sier の Skill・rules・quality-gates・Case Bank（本リポジトリ）</td><td>Skill は Plugin、観点表とゲートは <code>knowledge/method/</code>（案）</td><td>未決（起票していない）。案件をまたいだ共有は N34 の候補</td></tr>
 </tbody></table></div>
-<p><strong>K9</strong> は過去の受託開発や SES の業務知識を Claude Code で使うものです（オーナー方針）。取り込むもの・取り込まないもの（案）は <a href="../system-implementation-design.html">システムインプリメント設計</a> §2.3 にあります。<strong>どこまで使ってよいかは契約ごとに違うはずで、確かめていません（N31 の候補）。</strong> 図 A-10 には描いていません。</p>
-<p><strong>K1〜K6 は、いまは Markdown の文章です。</strong> Claude Code は文章も読めますが、検査（V1〜V8）が読めるのは項目に分かれた形だけです。そのため K3・K4 から YAML にします（G1）。</p>
+<p><strong>K9</strong> は過去の受託開発や SES の業務知識を Claude Code で使うものだ（オーナー方針）。取り込むもの・取り込まないもの（案）は <a href="../system-implementation-design.html">システムインプリメント設計</a> §2.3 にある。<strong>どこまで使ってよいかは契約ごとに違うはずで、確かめていない（N31 の候補）。</strong> AI 駆動開発のブループリント（図 A-10）には描いていない。</p>
+<p><strong>K1〜K6 は、いまは Markdown の文章だ。</strong> Claude Code は文章も読めるが、検査（V1〜V8）が読めるのは項目に分かれた形だけだ。そのため K3・K4 から YAML にする（G1）。</p>
 <h3>3.2 知識のつながり（メタモデル）</h3>
 <!-- diagram:a-11 -->
 <div class="fig">
@@ -661,7 +661,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <rect x="250" y="50" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6"/><path d="M250,58 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="var(--bg3)"/><line x1="250" y1="76" x2="420" y2="76" stroke="var(--border2)"/><text x="260" y="68" font-size="11.5" font-weight="700" fill="var(--text)">要求</text><text x="412" y="68" text-anchor="end" font-size="9" fill="var(--muted)">業務</text><text x="260" y="94" font-size="9.8" fill="var(--text)">要求 ID・内容</text><text x="260" y="111" font-size="9.8" fill="var(--text)">優先度</text><text x="260" y="128" font-size="9.8" fill="var(--text)">案件 ID</text>
   <rect x="470" y="50" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6"/><path d="M470,58 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="var(--bg3)"/><line x1="470" y1="76" x2="640" y2="76" stroke="var(--border2)"/><text x="480" y="68" font-size="11.5" font-weight="700" fill="var(--text)">業務プロセス</text><text x="632" y="68" text-anchor="end" font-size="9" fill="var(--muted)">業務</text><text x="480" y="94" font-size="9.8" fill="var(--text)">プロセス ID・名前</text><text x="480" y="111" font-size="9.8" fill="var(--text)">部門・頻度</text><text x="480" y="128" font-size="9.8" fill="var(--text)">入力と出力</text>
   <rect x="690" y="50" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.6"/><path d="M690,58 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="var(--bg3)"/><line x1="690" y1="76" x2="860" y2="76" stroke="var(--border2)"/><text x="700" y="68" font-size="11.5" font-weight="700" fill="var(--text)">業務用語</text><text x="852" y="68" text-anchor="end" font-size="9" fill="var(--muted)">業務</text><text x="700" y="94" font-size="9.8" fill="var(--text)">用語・定義</text><text x="700" y="111" font-size="9.8" fill="var(--text)">同義語・使う部門</text><text x="700" y="128" font-size="9.8" fill="var(--text)">出典</text>
-  <rect x="910" y="50" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.6"/><path d="M910,58 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="color-mix(in srgb,var(--accent) 20%,var(--bg2))"/><line x1="910" y1="76" x2="1080" y2="76" stroke="var(--accent)"/><text x="920" y="68" font-size="11.5" font-weight="700" fill="var(--text)">分類</text><text x="1072" y="68" text-anchor="end" font-size="9" fill="var(--muted)">データ</text><text x="920" y="94" font-size="9.8" fill="var(--text)">層（5）・主題（4）</text><text x="920" y="111" font-size="9.8" fill="var(--text)">区分（ゴールデン等）</text><text x="920" y="128" font-size="9.8" fill="var(--text)">04 §1・§3.1</text>
+  <rect x="910" y="50" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.6"/><path d="M910,58 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="color-mix(in srgb,var(--accent) 20%,var(--bg2))"/><line x1="910" y1="76" x2="1080" y2="76" stroke="var(--accent)"/><text x="920" y="68" font-size="11.5" font-weight="700" fill="var(--text)">分類</text><text x="1072" y="68" text-anchor="end" font-size="9" fill="var(--muted)">データ</text><text x="920" y="94" font-size="9.8" fill="var(--text)">層（5）・主題（4）</text><text x="920" y="111" font-size="9.8" fill="var(--text)">区分（ゴールデン等）</text><text x="920" y="128" font-size="9.8" fill="var(--text)">データモデル §1・§3.1</text>
   <rect x="30" y="216" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.6"/><path d="M30,224 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="color-mix(in srgb,var(--accent2) 18%,var(--bg2))"/><line x1="30" y1="242" x2="200" y2="242" stroke="var(--accent2)"/><text x="40" y="234" font-size="11.5" font-weight="700" fill="var(--text)">アプリ</text><text x="192" y="234" text-anchor="end" font-size="9" fill="var(--muted)">アーキ</text><text x="40" y="260" font-size="9.8" fill="var(--text)">アプリ ID・スキーマ</text><text x="40" y="277" font-size="9.8" fill="var(--text)">持ち主の部門</text><text x="40" y="294" font-size="9.8" fill="var(--text)">販売・生産・HCM…</text>
   <rect x="250" y="216" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.6"/><path d="M250,224 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="color-mix(in srgb,var(--accent) 20%,var(--bg2))"/><line x1="250" y1="242" x2="420" y2="242" stroke="var(--accent)"/><text x="260" y="234" font-size="11.5" font-weight="700" fill="var(--text)">利用</text><text x="412" y="234" text-anchor="end" font-size="9" fill="var(--muted)">データ</text><text x="260" y="260" font-size="9.8" fill="var(--text)">アプリ × エンティティ</text><text x="260" y="277" font-size="9.8" fill="var(--text)">読む・書く・正本</text><text x="260" y="294" font-size="9.8" fill="var(--text)">処理中か・同じ値か</text>
   <rect x="470" y="216" width="170" height="96" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.6"/><path d="M470,224 a8,8 0 0 1 8,-8 h154 a8,8 0 0 1 8,8 v18 h-170 z" fill="color-mix(in srgb,var(--accent) 20%,var(--bg2))"/><line x1="470" y1="242" x2="640" y2="242" stroke="var(--accent)"/><text x="480" y="234" font-size="11.5" font-weight="700" fill="var(--text)">エンティティ</text><text x="632" y="234" text-anchor="end" font-size="9" fill="var(--muted)">データ</text><text x="480" y="260" font-size="9.8" fill="var(--text)">エンティティ ID・名前</text><text x="480" y="277" font-size="9.8" fill="var(--text)">分類・決める人</text><text x="480" y="294" font-size="9.8" fill="var(--text)">正本・履歴・範囲</text>
@@ -689,28 +689,28 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <rect x="290" y="524" width="18" height="13" rx="3" fill="color-mix(in srgb,var(--warn) 18%,var(--bg2))" stroke="var(--warn)"/><text x="314" y="534" font-size="10.5" fill="var(--text)">判断</text>
   <line x1="380" y1="530" x2="420" y2="530" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#arA11)"/><line x1="389.0" y1="530.0" x2="380.0" y2="535.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="389.0" y1="530.0" x2="380.0" y2="530.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="389.0" y1="530.0" x2="380.0" y2="525.0" stroke="var(--muted)" stroke-width="1.3"/><text x="428" y="534" font-size="10.5" fill="var(--text)">多対 1（矢印の先が 1）</text>
   <path d="M580,530 L620,530" fill="none" stroke="var(--muted)" stroke-width="1.4"/><line x1="589.0" y1="530.0" x2="580.0" y2="535.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="589.0" y1="530.0" x2="580.0" y2="530.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="589.0" y1="530.0" x2="580.0" y2="525.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="611.0" y1="530.0" x2="620.0" y2="525.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="611.0" y1="530.0" x2="620.0" y2="530.0" stroke="var(--muted)" stroke-width="1.3"/><line x1="611.0" y1="530.0" x2="620.0" y2="535.0" stroke="var(--muted)" stroke-width="1.3"/><text x="628" y="534" font-size="10.5" fill="var(--text)">多対多</text>
-  <text x="690" y="534" font-size="10" fill="var(--muted)">項目は例。形式はインプリメント設計 02 §3（N10 で決める）</text>
+  <text x="690" y="534" font-size="10" fill="var(--muted)">項目は例。形式はインプリメント設計「知識からデータモデル・アプリ構成を作る」§3（N10 で決める）</text>
 </svg>
 </div>
 <!-- /diagram:a-11 -->
 <div class="table-wrap"><table>
 <thead><tr><th>知識</th><th>中身</th><th>生成で何を決めるか</th></tr></thead><tbody>
-<tr><td><strong>利用</strong></td><td>アプリ × エンティティ。読む・書く・正本・処理中か・同じ値か</td><td>ゴールデンマスタか個別アプリか（04 §3.2 の判定基準）</td></tr>
+<tr><td><strong>利用</strong></td><td>アプリ × エンティティ。読む・書く・正本・処理中か・同じ値か</td><td>ゴールデンマスタか個別アプリか（<a href="04-data.html">データモデル</a> §3.2 の判定基準）</td></tr>
 <tr><td><strong>関連</strong></td><td>元・先・多重度・有効期間</td><td>外部キーと、関係テーブルの形</td></tr>
-<tr><td><strong>ビジネスルール</strong></td><td><span class="badge b-mute">—</span></td><td>アプリに残す処理と、表の形（04 §6.3 で汎用の表にしないと推奨）</td></tr>
+<tr><td><strong>ビジネスルール</strong></td><td><span class="badge b-mute">—</span></td><td>アプリに残す処理と、表の形（データモデル §6.3 で汎用の表にしないと推奨）</td></tr>
 <tr><td><strong>決定・未決</strong></td><td><span class="badge b-mute">—</span></td><td>仮置きにする箇所。未決に依存する列や表に印を付ける</td></tr>
 <tr><td><strong>業務用語</strong></td><td><span class="badge b-mute">—</span></td><td>テーブル名・列名。用語集に無い名前は使わない（V7）</td></tr>
-<tr><td><strong>分類</strong></td><td>層・主題・区分</td><td>履歴の型、置くスキーマ（履歴は 05 §2.3、スキーマは 05 §2.1）</td></tr>
+<tr><td><strong>分類</strong></td><td>層・主題・区分</td><td>履歴の型、置くスキーマ（履歴は <a href="05-data-future.html">データの置き場所と管理</a> §2.3、スキーマは同 §2.1）</td></tr>
 </tbody></table></div>
-<p><strong>「利用」が一番効きます。</strong> 04 の判定は「2 つ以上のアプリが、業務の処理中に<strong>同じ値を</strong>使うか」が中心で、「書くか」「同じものだと識別する必要があるか」も問います（04 §3.2）。この項目が無いと、生成は名前の印象で区分を決めます。</p>
+<p><strong>「利用」が一番効く。</strong> データモデルの判定は「2 つ以上のアプリが、業務の処理中に<strong>同じ値を</strong>使うか」が中心で、「書くか」「同じものだと識別する必要があるか」も問う（データモデル §3.2）。この項目が無いと、生成は名前の印象で区分を決める。</p>
 <h3>3.3 渡さないもの</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>渡さない</th><th>理由</th></tr></thead><tbody>
-<tr><td>業務データの値</td><td>顧客の取引・個人情報。生成に要るのは形（メタデータ）だけ。マルチテナントの製品で、顧客のデータを他の顧客の設計に使わないため（04 §1.3）</td></tr>
+<tr><td>業務データの値</td><td>顧客の取引・個人情報。生成に要るのは形（メタデータ）だけ。マルチテナントの製品で、顧客のデータを他の顧客の設計に使わないため（<a href="04-data.html">データモデル</a> §1.3）</td></tr>
 <tr><td>秘密情報</td><td>接続文字列・鍵（<a href="../system-implementation-design.html">システムインプリメント設計</a> X-06）</td></tr>
 <tr><td>未決を決定と書いた文書</td><td>生成が確定扱いで広げる。未決は K6 で印を付けて渡す</td></tr>
 </tbody></table></div>
-<p>例が要るときは、作ったサンプルデータを使います（想定。<strong>作り方は決めていません</strong>）。</p>
+<p>例が要るときは、作ったサンプルデータを使う（想定。<strong>作り方は決めていない</strong>）。</p>
 <hr>
 <h2 id="h4">4. 生成の流れ</h2>
 <!-- diagram:a-12 -->
@@ -777,46 +777,46 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>8</td><td>GitHub</td><td>main へマージする</td><td>knowledge/ の更新</td></tr>
 <tr><td>9</td><td>Actions（G3）</td><td>DDL の適用、カタログへの同期</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
-<p><strong>3 と 4 を分けて、それぞれ別の PR にする案を推します</strong>（§7.2）。データモデルが決まらないうちにアプリ構成を作ると、差し戻しのたびに両方を作り直すことになるためです。</p>
+<p><strong>3 と 4 を分けて、それぞれ別の PR にする案を推す</strong>（§7.2）。データモデルが決まらないうちにアプリ構成を作ると、差し戻しのたびに両方を作り直すことになるためだ。</p>
 <hr>
 <h2 id="h5">5. インプリメント設計</h2>
-<p>どう作るかは <a href="../system-implementation-design.html">システムインプリメント設計</a> のサブ設計に書きます。本書は「何を作りたいか」を持ちます。</p>
+<p>どう作るかは <a href="../system-implementation-design.html">システムインプリメント設計</a> のサブ設計に書く。本書は「何を作りたいか」を持つ。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>中身</th><th>置き場所</th></tr></thead><tbody>
-<tr><td>リポジトリの構成</td><td><a href="../implementation/02-knowledge-generation.html">インプリメント設計 02</a> §2</td></tr>
-<tr><td>エンティティ台帳の項目</td><td>インプリメント 02 §3</td></tr>
-<tr><td>Skill・Subagent</td><td>インプリメント 02 §4</td></tr>
-<tr><td>機械検査 V1〜V8</td><td>インプリメント 02 §5</td></tr>
-<tr><td>GitHub の設定</td><td><a href="../implementation/03-github.html">インプリメント設計 03 GitHub</a> §3</td></tr>
-<tr><td>人の役割</td><td>インプリメント 02 §7</td></tr>
-<tr><td>再現テスト</td><td>インプリメント 02 §8</td></tr>
-<tr><td>AWS を使うところ（G3）</td><td><a href="../implementation/04-cloud.html">インプリメント設計 04 クラウド</a> §3</td></tr>
+<thead><tr><th>中身</th><th>置き場所（インプリメント設計）</th></tr></thead><tbody>
+<tr><td>リポジトリの構成</td><td><a href="../implementation/02-knowledge-generation.html">「知識からデータモデル・アプリ構成を作る」</a> §2</td></tr>
+<tr><td>エンティティ台帳の項目</td><td>「知識からデータモデル・アプリ構成を作る」 §3</td></tr>
+<tr><td>Skill・Subagent</td><td>「知識からデータモデル・アプリ構成を作る」 §4</td></tr>
+<tr><td>機械検査 V1〜V8</td><td>「知識からデータモデル・アプリ構成を作る」 §5</td></tr>
+<tr><td>GitHub の設定</td><td><a href="../implementation/03-github.html">「GitHub」</a> §3</td></tr>
+<tr><td>人の役割</td><td>「知識からデータモデル・アプリ構成を作る」 §7</td></tr>
+<tr><td>再現テスト</td><td>「知識からデータモデル・アプリ構成を作る」 §8</td></tr>
+<tr><td>AWS を使うところ（G3）</td><td><a href="../implementation/04-cloud.html">「クラウド」</a> §3</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h6">6. 段階（G1〜G3）</h2>
-<p>05 の段階 1〜3 と区別するため、本書の段階は G（生成の段階）を付けて呼びます。</p>
+<p>データ管理の段階 1〜3（<a href="05-data-future.html">データの置き場所と管理</a> §8）と区別するため、本書の段階は生成の段階 G1〜G3 と呼ぶ。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>本書</th><th>05 の段階との対応</th></tr></thead><tbody>
-<tr><td>G1</td><td>05 の段階 1 と同じ作業（台帳の YAML 化・CODEOWNERS・Actions の検査）</td></tr>
-<tr><td>G2</td><td>05 の段階 1 の範囲の中（AWS を使わない）</td></tr>
-<tr><td>G3</td><td>05 の段階 2〜3（Glue Data Catalog。AWS Context は東京に無く、使うかは 05 の N9 次第）</td></tr>
+<thead><tr><th>生成の段階</th><th>データ管理の段階との対応</th></tr></thead><tbody>
+<tr><td>G1</td><td>データ管理の段階 1 と同じ作業（台帳の YAML 化・CODEOWNERS・Actions の検査）</td></tr>
+<tr><td>G2</td><td>データ管理の段階 1 の範囲の中（AWS を使わない）</td></tr>
+<tr><td>G3</td><td>データ管理の段階 2〜3（Glue Data Catalog。AWS Context は東京に無く、使うかは N9（メタデータや照会を東京の外で扱ってよいか）次第）</td></tr>
 </tbody></table></div>
 <div class="table-wrap"><table>
-<thead><tr><th>段階</th><th>時期（案）</th><th>やること</th><th>前提</th></tr></thead><tbody>
-<tr><td><strong>G1</strong></td><td>要件定義中（〜1 月）</td><td>04 の表を YAML 台帳にする（<code>knowledge-import</code>）。V1〜V3 を Actions で動かす。CODEOWNERS とルールセットを仮の承認者で試す（正式な承認者は N14）</td><td><strong>N7</strong>（定義の原本を GitHub に置くか）、N10、N11</td></tr>
-<tr><td><strong>G2</strong></td><td>要件定義の後半〜概要設計</td><td><code>model-gen</code> を作り、再現テスト（<a href="../implementation/02-knowledge-generation.html">インプリメント 02</a> §8）。L2 を Actions で。V4〜V8</td><td>G1、N13、N14</td></tr>
-<tr><td><strong>G3</strong></td><td>概要設計以降</td><td>他の案件・顧客の導入へ（Plugin で配る）。DDL の適用、Glue Data Catalog への同期（05 の段階 2〜3）</td><td>AWS の検証環境（D-12 で本番 AWS と決定。05 の段階 2 の前提）、Glue の業務文脈・検索が東京で使えること（未確認）、N12</td></tr>
+<thead><tr><th>生成の段階</th><th>時期（案）</th><th>やること</th><th>前提</th></tr></thead><tbody>
+<tr><td><strong>G1</strong></td><td>要件定義中（〜1 月）</td><td>データモデルの表を YAML 台帳にする（<code>knowledge-import</code>）。V1〜V3 を Actions で動かす。CODEOWNERS とルールセットを仮の承認者で試す（正式な承認者は N14）</td><td><strong>N7</strong>（定義の原本を GitHub に置くか）、N10（知識の形式）、N11（知識のリポジトリ）</td></tr>
+<tr><td><strong>G2</strong></td><td>要件定義の後半〜概要設計</td><td><code>model-gen</code> を作り、再現テスト（<a href="../implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> §8）。L2 を Actions で。V4〜V8</td><td>G1、N13（再現テストの合格基準）、N14（データスチュワード）</td></tr>
+<tr><td><strong>G3</strong></td><td>概要設計以降</td><td>他の案件・顧客の導入へ（Plugin で配る）。DDL の適用、Glue Data Catalog への同期（データ管理の段階 2〜3）</td><td>AWS の検証環境（D-12 で本番 AWS と決定。データ管理の段階 2 の前提）、Glue の業務文脈・検索が東京で使えること（未確認）、N12（顧客ごとの知識の置き方）</td></tr>
 </tbody></table></div>
-<p><strong>G1 は 05 の段階 1 と同じ作業です。</strong> 台帳の YAML は、管理（05）にも生成（本書）にも使います。</p>
+<p><strong>G1 はデータ管理の段階 1 と同じ作業だ。</strong> 台帳の YAML は、管理（データの置き場所と管理）にも生成（本書）にも使う。</p>
 <hr>
 <h2 id="h7">7. 選択肢と、採らなかった案</h2>
-<p><strong>判断の列は案です。</strong></p>
+<p><strong>判断の列は案だ。</strong></p>
 <h3>7.1 知識をどう渡すか</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>案</th><th>中身</th><th>判断（案）</th></tr></thead><tbody>
 <tr><td><strong>A</strong></td><td><strong>ファイル + Skill で選ぶ</strong>。Skill が案件から辿って、読むファイルを決める</td><td><strong>推す</strong>。読んだものを PR に記録でき、レビューと再現ができる</td></tr>
 <tr><td>B</td><td>ベクトル検索（RAG）。知識を細切れにして、似た文を検索する</td><td>採らない。台帳の行や判定ルールは、似た文でなく<strong>決まった項目</strong>で引くほうが確実。何を読んだかも追いにくい</td></tr>
-<tr><td>C</td><td>Glue Data Catalog の業務文脈を検索する</td><td>G3。東京で使えるかは未確認（<a href="05-data-future.html">05</a> §9.1）</td></tr>
+<tr><td>C</td><td>Glue Data Catalog の業務文脈を検索する</td><td>G3。東京で使えるかは未確認（<a href="05-data-future.html">データの置き場所と管理</a> §9.1）</td></tr>
 </tbody></table></div>
 <h3>7.2 1 度に作るか、分けるか</h3>
 <div class="table-wrap"><table>
@@ -836,7 +836,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>A</td><td>製品リポジトリの <code>knowledge/</code></td><td>コードと知識が同じ PR で変わる</td><td>業務の担当が触るには、製品のコードが多すぎる</td></tr>
 <tr><td>B</td><td>知識専用のリポジトリ</td><td>業務の担当・スチュワードが触りやすい。他案件でも使い回せる</td><td>製品のコードとの整合を、リポジトリをまたいで確かめる必要がある</td></tr>
 </tbody></table></div>
-<p><strong>こちらからは推しません。</strong> 業務の担当がどれだけ GitHub を触るか（05 §8.1 の弱点）で変わるため、オーナーに決めていただきます。</p>
+<p><strong>こちらからは推さない。</strong> 業務の担当がどれだけ GitHub を触るか（データの置き場所と管理 §8.1 の弱点）で変わるため、オーナーに決めてもらう。</p>
 <hr>
 <h2 id="h8">8. 注意点</h2>
 <div class="table-wrap"><table>
@@ -846,14 +846,14 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>未決を決定として広げる</td><td>V8。未決に依存する箇所に印</td></tr>
 <tr><td>知識が古くなる</td><td>知識を変える経路を、マージだけにする（§4 の 8）</td></tr>
 <tr><td>顧客間の混入</td><td>顧客 A の用語や決まりが顧客 B の生成に混ざらないよう、製品の標準と顧客の追加を分けて置く（N12）</td></tr>
-<tr><td>AI の実行費用</td><td><strong>試算していません</strong></td></tr>
+<tr><td>AI の実行費用</td><td><strong>試算していない</strong></td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h9">9. ソフトウェアファクトリーとしての将来像（素案）</h2>
-<p>近い将来のブループリント（§2.2・図 A-24）の背景です。§2〜§8 の「知識からデータモデルとアプリ構成を作る」流れを、<strong>AI のループを並べて回すライン（ソフトウェアファクトリー）</strong>に広げます。過去の案件と開発の仕方をメタデータにして Skill で回す仕組み（§9.3）は、ラインが読む知識と、ラインを直すループの部品になります。</p>
-<p><strong>どれも作っていません。記事の読み取りと、筆者の当てはめです</strong>（確認事項一覧の AR-06-20〜40）。</p>
+<p>近い将来のブループリント（§2.2・GrowthNow のソフトウェアファクトリー（図 A-24））の背景だ。§2〜§8 の「知識からデータモデルとアプリ構成を作る」流れを、<strong>AI のループを並べて回すライン（ソフトウェアファクトリー）</strong>に広げる。過去の案件と開発の仕方をメタデータにして Skill で回す仕組み（§9.3）は、ラインが読む知識と、ラインを直すループの部品になる。</p>
+<p><strong>どれも作っていない。記事の読み取りと、筆者の当てはめだ</strong>（確認事項一覧の AR-06-20〜40）。</p>
 <h3>9.1 ソフトウェアファクトリーとは</h3>
-<p>出典は次の 14 本です（2026-12-16 に curl で取得）。ベンダー・論者の 11 本は、調査の Subagent が返した引用つきの要点で読んでいます（確認事項一覧の AR-06-30）。</p>
+<p>出典は次の 14 本だ（2026-12-16 に curl で取得）。ベンダー・論者の 11 本は、調査の Subagent が返した引用つきの要点で読んでいる（確認事項一覧の AR-06-30）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>出典</th><th>記事</th><th>言っていること（要点）</th><th>本書で使うところ</th></tr></thead><tbody>
 <tr><td>Matt Pocock</td><td>「<a href="https://www.aihero.dev/ai-coding-dictionary/software-factory">Software factory</a>」（AI Coding Dictionary）</td><td>セッションを始めるのが<strong>人ではなくトリガー</strong>。人を外すのは「始める」ところだけで、他は外さなくてよい。「cron 1 本で 1 種類のセッションを回し、レビューできる PR を 1 本出す」だけでも工場。人をどこに置くかが主な設計の問い</td><td>トリガーの考え方。小さく始める。部品の呼び名（タスク・ランナー・チケットトラッカー・Git ホスト・オーケストレーター）は、Qiita・Zenn（qqpann）の記事が紹介する Matt Pocock の用語集（skills）から取った（原典は読んでいない）</td></tr>
@@ -870,32 +870,32 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <p><strong>共通して言われていること</strong>（ベンダーの記事を読んだ調査の整理）:</p>
 <ol>
-<li>詰まるのは生成ではなく<strong>確かめるところ</strong>（人の注意）です（OpenAI・Osmani・Cursor・Anthropic）</li>
-<li>合否は<strong>機械の検査</strong>で決めさせます。lint・構造テスト・実際に操作する E2E・合格線です（OpenAI・Anthropic・Osmani）</li>
-<li><strong>状態はコンテキストの外</strong>に残します。進捗ファイル・git・追記だけのログです（Anthropic・Cursor・OpenAI）</li>
-<li>ハーネスは「モデルにできないこと」の仮説なので、<strong>モデルが進めば剥がします</strong>（Anthropic・Cursor）</li>
-<li><strong>小さく短いループから始めます</strong>（Pocock・Osmani・Anthropic・Cursor）</li>
+<li>詰まるのは生成ではなく<strong>確かめるところ</strong>（人の注意）だ（OpenAI・Osmani・Cursor・Anthropic）</li>
+<li>合否は<strong>機械の検査</strong>で決めさせる。lint・構造テスト・実際に操作する E2E・合格線だ（OpenAI・Anthropic・Osmani）</li>
+<li><strong>状態はコンテキストの外</strong>に残す。進捗ファイル・git・追記だけのログだ（Anthropic・Cursor・OpenAI）</li>
+<li>ハーネスは「モデルにできないこと」の仮説なので、<strong>モデルが進めば剥がす</strong>（Anthropic・Cursor）</li>
+<li><strong>小さく短いループから始める</strong>（Pocock・Osmani・Anthropic・Cursor）</li>
 </ol>
-<p><strong>食い違うところ</strong>: OpenAI は人のレビューを必須にせず、エージェント同士でレビューさせています（マージを止める関門は最小）。Osmani は判断の要る所は人が見る側に残すべきとし、GitHub はレビューを利用者の責任と書いています。<strong>GrowthNow は、会計・監査など判断の要る所を人に残す点で Osmani の側に立つ案です。ただし近い将来は既定を自動で流すため、どの段階でも利用者がレビューするという GitHub の書き方とは異なります</strong>（§9.5。範囲は N33 で未決）。</p>
+<p><strong>食い違うところ</strong>: OpenAI は人のレビューを必須にせず、エージェント同士でレビューさせている（マージを止める関門は最小）。Osmani は判断の要る所は人が見る側に残すべきとし、GitHub はレビューを利用者の責任と書いている。<strong>GrowthNow は、会計・監査など判断の要る所を人に残す点で Osmani の側に立つ案だ。ただし近い将来は既定を自動で流すため、どの段階でも利用者がレビューするという GitHub の書き方とは異なる</strong>（§9.5。人へ回す範囲は N33 で未決）。</p>
 <p><strong>本書での呼び方</strong>: ソフトウェアファクトリー（工場）＝ <strong>人やトリガーが出したチケットを、ハーネスの中の AI のループが判定基準まで回し、検査とゲートを通った差分だけを取り込む仕組み。工場そのものも、実行の記録から直す。</strong></p>
 <h3>9.2 GrowthNow のラインの部品</h3>
-<p>§4 の生成の流れ（<code>model-gen</code>・<code>arch-gen</code>）は、<strong>ラインの中の工程の 1 つ</strong>になります。ラインはそれを入口・ゲート・外側のループで囲み、タスクの種類を増やします。</p>
+<p>§4 の生成の流れ（<code>model-gen</code>・<code>arch-gen</code>）は、<strong>ラインの中の工程の 1 つ</strong>になる。ラインはそれを入口・ゲート・外側のループで囲み、タスクの種類を増やす。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>部品</th><th>中身</th><th>GrowthNow で使うもの（案）</th><th>段階</th></tr></thead><tbody>
-<tr><td>チケットソース（入口）</td><td>仕事が生まれる所</td><td>顧客の改修依頼（<a href="../implementation/07-change-intake.html">インプリ 07</a>）、PM の Issue（K7）、人が始める（グリル）、監視のアラート、定期、PR が出たこと</td><td>G1〜G3</td></tr>
+<tr><td>チケットソース（入口）</td><td>仕事が生まれる所</td><td>顧客の改修依頼（<a href="../implementation/07-change-intake.html">インプリメント設計「顧客からの改修受付」</a>）、PM の Issue（K7）、人が始める（グリル）、監視のアラート、定期、PR が出たこと</td><td>G1〜G3</td></tr>
 <tr><td>チケットトラッカー</td><td>仕事の置き場</td><td>GitHub Issues・Projects。<strong>ラベルでタスクの種類を選ぶ</strong></td><td>G1</td></tr>
-<tr><td>Git ホスト</td><td>正本と差分</td><td>GitHub（<a href="../implementation/03-github.html">インプリ 03</a>）</td><td>G1</td></tr>
+<tr><td>Git ホスト</td><td>正本と差分</td><td>GitHub（<a href="../implementation/03-github.html">インプリメント設計「GitHub」</a>）</td><td>G1</td></tr>
 <tr><td>オーケストレーター</td><td>起動・状態・ログ</td><td>GitHub Actions。長く・たくさん回す段では置き場を見直す（N32 の候補）</td><td>G1〜G2</td></tr>
 <tr><td>ランナー</td><td>1 回ごとの実行環境</td><td>使い捨ての Ubuntu（Actions の実行環境）。手元は Docker で同じ土台</td><td>G1</td></tr>
 <tr><td>エージェント・モデル</td><td>ループを回す AI</td><td>Claude Code（claude-code-action・Agent SDK）。モデルは Claude（D-11 は製品の中の AI エージェントの決定。開発の工場にも当てはめるのは筆者の案）。経路（Bedrock 東京か API か）は未決</td><td>G1</td></tr>
-<tr><td>ハーネス</td><td>ループを囲む決まりと仕掛け</td><td>ルール（X-03）・Skill（X-02）・検査 V1〜V8・ツールと権限（X-07）・共通の型（<a href="../implementation/05-product-standards.html">インプリ 05</a>）・隔離（X-06）</td><td>G1〜G2</td></tr>
+<tr><td>ハーネス</td><td>ループを囲む決まりと仕掛け</td><td>ルール（X-03）・Skill（X-02）・検査 V1〜V8・ツールと権限（X-07）・共通の型（<a href="../implementation/05-product-standards.html">インプリメント設計「プロダクトの標準」</a>）・隔離（X-06）</td><td>G1〜G2</td></tr>
 <tr><td>検査と例外</td><td>工程の間のブレーキ</td><td>工程ごとの検査（設計の検査・CI・受け入れ・段階反映）と AI のレビュー・承認・差し戻し。例外だけ人へ（§9.5）。打鍵は AI が Playwright で行い、人が結果を確認する</td><td>G1〜G2 は検査と人の承認。AI の承認は G3（§9.4 の #6）</td></tr>
 <tr><td>記憶・状態</td><td>ランナーの外に残すもの</td><td>Issue・PR・Git・Actions のログ・task-log。<strong>ランナーは記憶を持たない</strong></td><td>G1</td></tr>
-<tr><td>知識ベース</td><td>ループが読むもの</td><td>K1〜K10（§3.1、§9.3）。直近は GitHub の <code>knowledge/</code>、近い将来は AWS（S3・Glue Data Catalog・Aurora。§2.5）。正本をどちらに置くかは未決（N7 の範囲を広げるかも未決）</td><td>G1〜G3</td></tr>
+<tr><td>知識ベース</td><td>ループが読むもの</td><td>K1〜K10（§3.1、§9.3）。直近は GitHub の <code>knowledge/</code>、近い将来は AWS（S3・Glue Data Catalog・Aurora。§2.5）。正本をどちらに置くかは未決（定義の原本を GitHub に置くか（N7）の範囲を広げるかも未決）</td><td>G1〜G3</td></tr>
 <tr><td>外側のループ</td><td>ラインそのものを直す</td><td>AI が PR・Issue・Actions の結果を定期に集計 → 改善案の PR → 人がチェックして取り込む（§9.3）</td><td>G2</td></tr>
 </tbody></table></div>
 <h3>9.3 過去の案件と開発手法をメタデータにして、Skill で回す</h3>
-<p><strong>ラインの差は、ループが読む知識と、ラインを直す仕組みで付きます。</strong> モデルとツールは他社も同じものを買えます。GrowthNow が持てるのは、ERP の知識（K1〜K8）・過去の受託と SES の知識（K9）・<strong>開発の仕方の知識（K10。新しく足す案）</strong>です。</p>
+<p><strong>ラインの差は、ループが読む知識と、ラインを直す仕組みで付く。</strong> モデルとツールは他社も同じものを買える。GrowthNow が持てるのは、ERP の知識（K1〜K8）・過去の受託と SES の知識（K9）・<strong>開発の仕方の知識（K10。新しく足す案）</strong>だ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>メタデータにするもの</th><th>中身</th><th>置き場所（案）</th><th>どう回すか</th></tr></thead><tbody>
 <tr><td>製品の知識（K1〜K8）</td><td>業務・データの型・台帳・判定・アーキ・決定</td><td><code>knowledge/</code></td><td>§3〜§4 のとおり</td></tr>
@@ -904,15 +904,15 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>開発の仕方の知識（K10・案）</strong></td><td>工程の Skill・観点表・品質ゲート・繰り返す失敗の型</td><td>Skill は Plugin（X-05）、観点表とゲートは <code>knowledge/method/</code>（案）</td><td>タスクが起動時に読む。振り返りで直す</td></tr>
 <tr><td>実行の記録</td><td>どのタスクが・何を読み・何回やり直し・いくら掛かり・人が何を直したか</td><td>task-log・PR・Actions のログ（G1）。集計は Case Bank 型（X-09）</td><td>振り返りタスクの入力</td></tr>
 </tbody></table></div>
-<p><strong>外側のループ</strong>（ラインを直す流れ。A-24 の下段）:</p>
+<p><strong>外側のループ</strong>（ラインを直す流れ。GrowthNow のソフトウェアファクトリー（図 A-24）の下段）:</p>
 <ol>
 <li>タスクが終わるたびに、記録が残る（ランナーではなく GitHub に）</li>
 <li>AI の振り返りタスク（GitHub Actions が定期に起動し、Claude Code が実行する案）が、一定の期間ごと（PR n 件ごと・週次などの案）に <strong>PR・Issue・Actions の結果を集計</strong>し、繰り返す失敗・止まりやすい工程・費用のかかる工程を拾う（自己改善のループ）</li>
 <li>AI が改善案を <strong>PR で</strong>出す。Skill を直す・検査を足す・ルールを lint に昇格させる（OpenAI の「ルールをコードに昇格させる」、Sae 氏の「強い層に閉じ込める」）</li>
-<li><strong>PM・開発担当者がチェックして取り込む。ラインを直すと決めるのは人です。検査や権限を弱める変更は人だけができます</strong>（qqpann の「外側のループには承認の境界が要る」）</li>
+<li><strong>PM・開発担当者がチェックして取り込む。ラインを直すと決めるのは人だ。検査や権限を弱める変更は人だけができる</strong>（qqpann の「外側のループには承認の境界が要る」）</li>
 <li>承認された差分が知識と Skill に戻り、次の実行で読まれる</li>
 </ol>
-<p><strong>cc-sier に前例があります</strong>（実測 2026-12-16）。本リポジトリには Skill 16 本（ランタイム 19 本）・Subagent 19 種・Actions の workflow 8 本（うち claude-code-action を使うもの 5 本）・task-log 397 件（2026-12-16 時点の Git 管理分）があり、Case Bank（domain-tech-collection）は 397 件・失敗の型 4 件を持っています。図は 3 層、ダイジェストは 2 層のレビューの後に自動マージし、日次の処理は cron で起動しています。<strong>一方で、評価が作業の途中で走ると低い点が固定される不具合を経験しています</strong>（task-log の記録規則）。記録をそのまま工場の評価に使えるかは、確かめていません。</p>
+<p><strong>cc-sier に前例がある</strong>（実測 2026-12-16）。本リポジトリには Skill 16 本（ランタイム 19 本）・Subagent 19 種・Actions の workflow 8 本（うち claude-code-action を使うもの 5 本）・task-log 397 件（2026-12-16 時点の Git 管理分）があり、Case Bank（domain-tech-collection）は 397 件・失敗の型 4 件を持っている。図は 3 層、ダイジェストは 2 層のレビューの後に自動マージし、日次の処理は cron で起動している。<strong>一方で、評価が作業の途中で走ると低い点が固定される不具合を経験している</strong>（task-log の記録規則）。記録をそのまま工場の評価に使えるかは、確かめていない。</p>
 <h3>9.4 タスクの一覧（GrowthNow 用・案）</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>タスク</th><th>入口</th><th>出すもの</th><th>人が見るところ（近い将来・案）</th><th>段階</th><th>関係</th></tr></thead><tbody>
@@ -924,28 +924,28 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>6</td><td>レビュー・承認</td><td>工程の成果が出た・PR が出た</td><td>観点表での講評、差し戻しか承認か</td><td>自動（基本は AI が承認。例外だけ人）</td><td>G2（講評）・G3（承認）</td><td>L-07・L-11</td></tr>
 <tr><td>7</td><td>ラチェット・定期点検</td><td>定期（cron）</td><td>小さな改善の PR（いまのルールでの lint の違反を 1 件直すなど。ルールは変えない）</td><td>自動（ルールを足す・変えるのは #11 で人がチェック）</td><td>G3</td><td>X-03</td></tr>
 <tr><td>8</td><td>障害の調査</td><td>監視のアラート</td><td>原因の報告の Issue</td><td>例外（原因の判断）</td><td>G3 以降</td><td>L-15</td></tr>
-<tr><td>9</td><td>顧客改修</td><td>顧客の依頼</td><td>変更の PR</td><td>例外だけ（契約に触れるものは人）</td><td>G3 以降</td><td>L-18（<a href="../implementation/07-change-intake.html">インプリ 07</a>）</td></tr>
+<tr><td>9</td><td>顧客改修</td><td>顧客の依頼</td><td>変更の PR</td><td>例外だけ（契約に触れるものは人）</td><td>G3 以降</td><td>L-18（<a href="../implementation/07-change-intake.html">インプリメント設計「顧客からの改修受付」</a>）</td></tr>
 <tr><td>10</td><td>移行</td><td>請負・受託の案件</td><td>変換と突き合わせ</td><td>突き合わせの結果を人が確認</td><td>G3 以降</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>11</td><td>振り返り（自己改善）</td><td>一定の期間ごと</td><td>PR・Issue・Actions の集計と改善案の PR</td><td><strong>改善案を人がチェック</strong></td><td>G2</td><td>X-09</td></tr>
 <tr><td>12</td><td>文書・図</td><td>変更に合わせて</td><td>HTML・図</td><td>自動</td><td>G1</td><td>L-16・L-17</td></tr>
 </tbody></table></div>
-<p><strong>実装（4）は設計していません</strong>（§2 の点線と同じ）。タスクの切り方は、記事の例（レビュー・調査・実装・ラチェット・修正・夜間のアーキ点検・振り返り）を GrowthNow に当てはめた案です。</p>
+<p><strong>実装（4）は設計していない</strong>（§2 の点線と同じ）。タスクの切り方は、記事の例（レビュー・調査・実装・ラチェット・修正・夜間のアーキ点検・振り返り）を GrowthNow に当てはめた案だ。</p>
 <h3>9.5 ブレーキ — 人へ回す例外と、自動で流すもの</h3>
-<p>近い将来の既定は<strong>自動で流す</strong>（作り手と別の AI がレビューし、差し戻すか承認して、人を通さずに次の工程へ進め、自動でマージする）です。人へ回すのは例外だけです（A-24 の「例外だけ人へ」）。Osmani の呼び方では、既定がダーク、例外がライトに当たります。</p>
+<p>近い将来の既定は<strong>自動で流す</strong>（作り手と別の AI がレビューし、差し戻すか承認して、人を通さずに次の工程へ進め、自動でマージする）こと。人へ回すのは例外だけだ（GrowthNow のソフトウェアファクトリー（図 A-24）の「例外だけ人へ」）。Osmani の呼び方では、既定がダーク、例外がライトに当たる。</p>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>人へ回す（例外・案）</th><th>自動で流す（既定・案）</th></tr></thead><tbody>
 <tr><td>変更</td><td>区分の確定・会計・税・電子帳簿保存法・権限・テナント分離・公開 API の契約・<strong>検査とルールを弱める変更</strong>。判定基準を満たせない・AI の差し戻しで直らない・予算を超える</td><td>上のどれにも当たらない変更（文言・画面・公開 API の契約を変えない API の追加・テスト・文書と図・lint の修正など）</td></tr>
 <tr><td>理由</td><td>誤りが監査や顧客のデータに及ぶ。Osmani も認証・課金・公開 API の契約は人が見る側に残すとしている</td><td>検査が安い・回数が多い・ごまかしにくいものから任せる（Osmani の 3 条件）</td></tr>
 </tbody></table></div>
 <ul>
-<li><strong>打鍵は AI が行い、人は結果を見ます。</strong> Playwright で画面を操作し、録画・画面・ログを残させます（Anthropic の記事でも、評価役が Playwright で実際のアプリを操作している）。人はその結果を確認し、おかしければ差し戻します</li>
-<li><strong>任せる量は、確かめられる量までにします</strong>（バックプレッシャー）。例外の呼び出しがたまったら、入口（トリガー）を絞ります</li>
-<li><strong>理解負債をためない</strong>: 人はコードの差分ではなく、仕様・計画・打鍵の結果・例外を読みます（Osmani の「2,000 行の差分より 200 行の計画」）</li>
-<li><strong>一度に既定を自動にはしません。</strong> G3 の入り口は全部を人が見るところから始め、自動の検査で足りると分かった種類から外します（§9.6）</li>
-<li><strong>いまの ERP 文書は 1 段目です</strong>（すべてオーナーがマージ）。cc-sier の図・ダイジェストは 5 段目（条件付き自動マージ）まで来ています</li>
+<li><strong>打鍵は AI が行い、人は結果を見る。</strong> Playwright で画面を操作し、録画・画面・ログを残させる（Anthropic の記事でも、評価役が Playwright で実際のアプリを操作している）。人はその結果を確認し、おかしければ差し戻す</li>
+<li><strong>任せる量は、確かめられる量までにする</strong>（バックプレッシャー）。例外の呼び出しがたまったら、入口（トリガー）を絞る</li>
+<li><strong>理解負債をためない</strong>: 人はコードの差分ではなく、仕様・計画・打鍵の結果・例外を読む（Osmani の「2,000 行の差分より 200 行の計画」）</li>
+<li><strong>一度に既定を自動にはしない。</strong> G3 の入り口は全部を人が見るところから始め、自動の検査で足りると分かった種類から外す（§9.6）</li>
+<li><strong>いまの ERP 文書は 1 段目だ</strong>（すべてオーナーがマージ）。cc-sier の図・ダイジェストは 5 段目（条件付き自動マージ）まで来ている</li>
 </ul>
-<h3>9.6 段階（0〜7）と G1〜G3</h3>
-<p>段 0〜7 は Sae 氏の記事の分け方です。<strong>G との対応は筆者の当てはめです。</strong></p>
+<h3>9.6 自動化の段（0〜7）と生成の段階 G1〜G3</h3>
+<p>段 0〜7 は Sae 氏の記事の分け方だ。<strong>生成の段階 G との対応は筆者の当てはめだ。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>段</th><th>中身</th><th>GrowthNow でやること（案）</th><th>G</th></tr></thead><tbody>
 <tr><td>0</td><td>意図と判定基準を先に決める</td><td>Issue テンプレート（K7）に判定基準の欄</td><td>G1</td></tr>
@@ -957,22 +957,22 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>6</td><td>並列で回す</td><td>複数のランナー・worktree</td><td>G3</td></tr>
 <tr><td>7</td><td>トリガーで回る</td><td>Issue のラベル・cron・監視</td><td>G3</td></tr>
 </tbody></table></div>
-<p><strong>信頼が先で、並列は後です。</strong> 段 5〜7 を先に入れると、レビュー待ちと理解負債が人のところにたまります。</p>
+<p><strong>信頼が先で、並列は後だ。</strong> 段 5〜7 を先に入れると、レビュー待ちと理解負債が人のところにたまる。</p>
 <h3>9.7 使う技術（案）</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>部品</th><th>G1〜G2（いまある物で）</th><th>G3 以降の候補</th><th>未決・未確認</th></tr></thead><tbody>
-<tr><td>チケット</td><td>GitHub Issues・Projects・Issue テンプレート</td><td>顧客改修の画面から起票（インプリ 07）</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>チケット</td><td>GitHub Issues・Projects・Issue テンプレート</td><td>顧客改修の画面から起票（インプリメント設計「顧客からの改修受付」）</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>オーケストレーター</td><td>GitHub Actions（ラベル・PR・cron で起動）</td><td>AWS 上のワークフロー、ベンダーのクラウド実行</td><td>N32 の候補</td></tr>
 <tr><td>ランナー</td><td>GitHub が用意する Ubuntu（使い捨て）</td><td>AWS 上の自前ランナー（ECS など）。Docker のイメージを共通に</td><td>実行時間の上限・費用は確かめていない</td></tr>
 <tr><td>エージェント</td><td>Claude Code（claude-code-action、Agent SDK でヘッドレス）</td><td>Managed Agents（Anthropic のホスト型）</td><td>東京で使えるか・データの置き場所は未確認</td></tr>
-<tr><td>モデル</td><td>Claude（D-11 を開発側にも当てはめる案）</td><td>同じ</td><td>経路（Bedrock 東京か API か）は未決</td></tr>
-<tr><td>AWS への認証</td><td>GitHub OIDC（長期の鍵を置かない。A-13 と同じ）</td><td>同じ</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>モデル</td><td>Claude（製品の中の AI エージェントを Claude Code に寄せる決定（D-11）を開発側にも当てはめる案）</td><td>同じ</td><td>経路（Bedrock 東京か API か）は未決</td></tr>
+<tr><td>AWS への認証</td><td>GitHub OIDC（長期の鍵を置かない。Aurora・Glue への入口と経路（図 A-13）と同じ）</td><td>同じ</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>秘密情報</td><td>ランナーに本番の鍵を渡さない（X-06）</td><td>鍵を外に置き、代理で呼ぶ（Managed Agents の考え方）</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>検査</td><td>V1〜V8・型・lint・単体テスト・Playwright の E2E</td><td>本番に近いデータでの突き合わせ（移行）</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>打鍵</td><td><span class="badge b-mute">—</span></td><td>AI が Playwright で画面を操作し、録画・画面・ログを残す。人は結果を確認</td><td>本リポジトリでの Playwright は文書の図の撮影（capture-visual）だけで、製品の打鍵には使っていない</td></tr>
-<tr><td>知識ベース</td><td>GitHub の <code>knowledge/</code></td><td>AWS（S3・Glue Data Catalog・Aurora）。版と承認は GitHub</td><td>正本をどちらに置くかは未決（N7 の範囲を広げるかも未決）。Glue の業務文脈が東京で使えるかは未確認</td></tr>
+<tr><td>知識ベース</td><td>GitHub の <code>knowledge/</code></td><td>AWS（S3・Glue Data Catalog・Aurora）。版と承認は GitHub</td><td>正本をどちらに置くかは未決（定義の原本を GitHub に置くか（N7）の範囲を広げるかも未決）。Glue の業務文脈が東京で使えるかは未確認</td></tr>
 <tr><td>レビュー</td><td>L2（新しい AI に採点させる）・CODEOWNERS・ルールセット</td><td>観点ごとの複数の AI</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>記録・観測</td><td>task-log・PR・Actions のログ</td><td>CloudWatch（03）</td><td>集計の仕方は決めていない</td></tr>
+<tr><td>記録・観測</td><td>task-log・PR・Actions のログ</td><td>CloudWatch（インフラ構成）</td><td>集計の仕方は決めていない</td></tr>
 <tr><td>開発環境</td><td>Docker（Ubuntu の土台）</td><td>同じイメージをランナーにも</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
 <h3>9.8 ラインの出来を測る</h3>
@@ -996,16 +996,16 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h2 id="h10">10. 用語</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>用語</th><th>意味</th></tr></thead><tbody>
-<tr><td><strong>RLS</strong></td><td>Row Level Security（行レベルセキュリティ）。PostgreSQL の機能。表ごとに「この利用者が読める・書ける行」の条件（ポリシー）を DB に置き、SQL に条件（WHERE）を書き忘れても、条件に合わない行は返さず、書き込ませない。本製品では全テーブルに <code>tenant_id</code> を持たせ、ほかのテナント（顧客企業）の行を見せない使い方を想定している（方式は Q-03）。表の所有者は既定で RLS を素通りするので、<code>FORCE ROW LEVEL SECURITY</code> を付ける（<a href="03-infrastructure.html">03</a> §8.2・§10）</td></tr>
-<tr><td>ブループリント</td><td>本書では、人・AI（Claude Code）・ソリューション（GitHub・AWS）の役割を段階ごとに並べた全体の型（A-10）</td></tr>
+<tr><td><strong>RLS</strong></td><td>Row Level Security（行レベルセキュリティ）。PostgreSQL の機能。表ごとに「この利用者が読める・書ける行」の条件（ポリシー）を DB に置き、SQL に条件（WHERE）を書き忘れても、条件に合わない行は返さず、書き込ませない。本製品では全テーブルに <code>tenant_id</code> を持たせ、ほかのテナント（顧客企業）の行を見せない使い方を想定している（方式は Q-03: マルチテナントの分離水準）。表の所有者は既定で RLS を素通りするので、<code>FORCE ROW LEVEL SECURITY</code> を付ける（<a href="03-infrastructure.html">インフラ構成</a> §8.2・§10）</td></tr>
+<tr><td>ブループリント</td><td>本書では、人・AI（Claude Code）・ソリューション（GitHub・AWS）の役割を段階ごとに並べた全体の型（AI 駆動開発のブループリント。図 A-10）</td></tr>
 <tr><td>知識（knowledge/）</td><td>Claude Code に渡す、業務・データ・アーキ・判断の構造化された情報。本書の §3</td></tr>
-<tr><td>メタモデル</td><td>知識どうしのつながり（何が何を指すか）の型。A-11</td></tr>
+<tr><td>メタモデル</td><td>知識どうしのつながり（何が何を指すか）の型。知識のメタモデル（図 A-11）</td></tr>
 <tr><td>提案</td><td>Claude Code が作り、PR で出す差分。承認されるまでは正本ではない</td></tr>
 <tr><td>還流</td><td>承認された差分が知識に戻り、次の案件の入力になること</td></tr>
 <tr><td>再現テスト</td><td>仕分け結果を伏せて知識から作り直させ、手で書いたものと比べる確かめ方</td></tr>
 <tr><td>ソフトウェアファクトリー</td><td>工場とも。人やトリガーが出したチケットを、ハーネスの中の AI のループが判定基準まで回し、検査とゲートを通った差分だけを取り込む仕組み（§9.1）</td></tr>
 <tr><td>ループ</td><td>AI が「調べる → 変える → 確かめる」を判定基準まで繰り返すこと。1 回の実行は人を待たずに終わる</td></tr>
-<tr><td>AI の自動ループ</td><td>A-24 の中段。投入口 → 設計 → 開発 → テスト → リリース → 打鍵 → 運用と工程を回り、運用の結果が次のチケットとして投入口へ戻る周回。工程の中の「作る → レビュー → 承認／差し戻し」（上の「ループ」）とも、ラインを直すループ（外側のループ）とも別</td></tr>
+<tr><td>AI の自動ループ</td><td>GrowthNow のソフトウェアファクトリー（図 A-24）の中段。投入口 → 設計 → 開発 → テスト → リリース → 打鍵 → 運用と工程を回り、運用の結果が次のチケットとして投入口へ戻る周回。工程の中の「作る → レビュー → 承認／差し戻し」（上の「ループ」）とも、ラインを直すループ（外側のループ）とも別</td></tr>
 <tr><td>ハーネス</td><td>ループを囲む決まりと仕掛け（ルール・Skill・検査・ツールと権限・隔離）</td></tr>
 <tr><td>トリガー</td><td>人の代わりに実行を始めるきっかけ（Issue のラベル・cron・アラート・PR）</td></tr>
 <tr><td>ランナー</td><td>1 回の実行に使う使い捨ての環境。記憶を持たない</td></tr>
@@ -1022,16 +1022,16 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <hr>
 <h2 id="h11">関連</h2>
 <ul>
-<li><a href="../implementation/02-knowledge-generation.html">インプリメント設計 02 知識からの生成</a> — 本書の実装（台帳・検査・再現テスト）</li>
-<li><a href="../implementation/03-github.html">インプリメント設計 03 GitHub</a> / <a href="../implementation/04-cloud.html">04 クラウド</a> — ブループリントのソリューション</li>
-<li><a href="05-data-future.html">05 データの置き場所と管理</a> — 意味の正本を誰がどこで管理するか</li>
-<li><a href="04-data.html">04 データモデル</a> — 台帳の中身（63 エンティティ）と判定基準</li>
-<li><a href="02-system.html">02 システム構成</a> — アプリとスキーマ</li>
+<li><a href="../implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> — 本書の実装（台帳・検査・再現テスト）</li>
+<li><a href="../implementation/03-github.html">インプリメント設計「GitHub」</a> / <a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> — ブループリントのソリューション</li>
+<li><a href="05-data-future.html">データの置き場所と管理</a> — 意味の正本を誰がどこで管理するか</li>
+<li><a href="04-data.html">データモデル</a> — 台帳の中身（63 エンティティ）と判定基準</li>
+<li><a href="02-system.html">システム構成</a> — アプリとスキーマ</li>
 <li><a href="../system-implementation-design.html">システムインプリメント設計</a> — AI 駆動開発の標準化（L-05・L-07・X-03・X-11）</li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
-<li>図 A-24 の原本: <a href="drawio/a-24-software-factory.drawio">a-24-software-factory.drawio</a></li>
+<li>GrowthNow のソフトウェアファクトリー（図 A-24）の原本: <a href="drawio/a-24-software-factory.drawio">a-24-software-factory.drawio</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-17 15:18</p>
+  <p class="updated">生成: 2026-12-17 16:17</p>
 </div>
 
 <div id="figBar">

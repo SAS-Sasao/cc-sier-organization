@@ -273,11 +273,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>対象</td><td>Claude Code に業務・データ・アーキの知識を渡し、案件ごとのデータモデル案とアプリ構成案を PR で出させる仕組み</td></tr>
 <tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="../architecture/06-ai-driven-future.html">06 AI 駆動開発の将来像</a> / <a href="../architecture/04-data.html">04 データモデル</a> / <a href="03-github.html">03 GitHub</a></td></tr>
+<tr><td>関連</td><td><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> / <a href="../architecture/04-data.html">データモデル</a> / <a href="03-github.html">インプリメント設計「GitHub」</a></td></tr>
 </tbody></table></div>
 <hr>
-<p><strong>何を作りたいか（将来像・ブループリント・知識の一覧・生成の流れ）は <a href="../architecture/06-ai-driven-future.html">06</a> にあります。</strong> 本書はそれを動かすための部品の設計です。知識 K1〜K9、手順 1〜9、段階 G1〜G3 は 06 の番号をそのまま使います。</p>
-<p><strong>本書で「02」「04」「05」とだけ書いたものは、アーキテクチャ文書（architecture/02・04・05）を指します。</strong> サブ設計を指すときはリンクを付けます。</p>
+<p><strong>何を作りたいか（将来像・ブループリント・知識の一覧・生成の流れ）は <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> にある。</strong> 本書はそれを動かすための部品の設計である。知識 K1〜K9、手順 1〜9、生成の段階 G1〜G3 は同書の番号をそのまま使う。</p>
 <hr>
 <h2 id="h0">1. 扱う仕組み</h2>
 <div class="table-wrap"><table>
@@ -287,7 +286,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>X-13</td><td>知識の正本と版管理</td><td><span class="badge b-ng">❌ 無し</span></td><td><code>knowledge/</code> は未作成。構成案は §2</td></tr>
 <tr><td>X-14</td><td>過去の受託・SES の知識の取り込み</td><td><span class="badge b-ng">❌ 無し</span></td><td>棚卸し未着手。使ってよい範囲（N31）が未決</td></tr>
 </tbody></table></div>
-<p>親 §3 の L-05 基本設計・L-07 設計レビュー・X-13・X-14 を受け持ちます。X-14 は<strong>親 §2.3 の K9（過去の受託開発・SES の業務知識）を <code>knowledge/past/</code> に取り込む仕組み</strong>です。取り込む前に N31（使ってよい範囲）を決める必要があるため、中身はまだ書きません。L-17 図の生成（ER 図。サブ設計は無い、親 §5.2）と X-03 ルール体系（<a href="01-claude-code.html">01</a>）は<strong>使う側</strong>です。X-11 の中身（共通マスタの形）は <a href="05-product-standards.html">05 プロダクトの標準</a> で決め、本書は検査で守らせる側です。</p>
+<p><a href="../system-implementation-design.html">システムインプリメント設計</a> §3 の L-05 基本設計・L-07 設計レビュー・X-13・X-14 を受け持つ。X-14 は<strong>システムインプリメント設計 §2.3 の K9（過去の受託開発・SES の業務知識）を <code>knowledge/past/</code> に取り込む仕組み</strong>である。取り込む前に N31（使ってよい範囲）を決める必要があるため、中身はまだ書かない。L-17 図の生成（ER 図。サブ設計は無い。システムインプリメント設計 §5.2）と X-03 ルール体系（<a href="01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a>）は<strong>使う側</strong>だ。X-11 の中身（共通マスタの形）は <a href="05-product-standards.html">インプリメント設計「プロダクトの標準」</a> で決め、本書は検査で守らせる側だ。</p>
 <hr>
 <h2 id="h1">2. リポジトリの構成（案）</h2>
 <pre><code>knowledge-repo/            ← 製品リポジトリの中か、知識専用か（N11）
@@ -312,12 +311,12 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 │   ├── ISSUE_TEMPLATE/    … case-intake
 │   └── workflows/         … validate・review・publish・sync
 └── CLAUDE.md</code></pre>
-<p><strong>エンティティを 1 件 1 ファイルにする理由</strong>: 63 行の表 1 つだと、2 つの案件が同時に別の行を直しても同じファイルの衝突になります。1 件 1 ファイルなら、PR の差分がそのままレビューの単位になります。</p>
+<p><strong>エンティティを 1 件 1 ファイルにする理由</strong>: 63 行の表 1 つだと、2 つの案件が同時に別の行を直しても同じファイルの衝突になる。1 件 1 ファイルなら、PR の差分がそのままレビューの単位になる。</p>
 <hr>
 <h2 id="h2">3. エンティティ台帳の項目（案）</h2>
-<p>04 §3.3 の列を、そのまま項目にします。</p>
+<p><a href="../architecture/04-data.html">データモデル</a> §3.3 の列を、そのまま項目にする。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>項目</th><th>例（I3 品目）</th><th>04 での列</th></tr></thead><tbody>
+<thead><tr><th>項目</th><th>例（I3 品目）</th><th>データモデルでの列</th></tr></thead><tbody>
 <tr><td><code>id</code> / <code>name</code></td><td><code>I3</code> / 品目</td><td># / エンティティ</td></tr>
 <tr><td><code>layer</code> / <code>theme</code> / <code>kind</code></td><td>リソース / 品目 / ゴールデン</td><td>層 / （見出し） / 区分</td></tr>
 <tr><td><code>owner_business</code></td><td>マスタ管理が採番</td><td>決める（業務）</td></tr>
@@ -325,16 +324,16 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><code>uses[]</code></td><td><code>{app: 販売, use: 読む, in_process: true, same_value: true}</code> を 2 件以上</td><td>使うアプリ</td></tr>
 <tr><td><code>history</code> / <code>scope</code></td><td>有効期間 / テナント</td><td>履歴 / 範囲</td></tr>
 <tr><td><code>terms[]</code></td><td>品目、商品</td><td>（新規。業務用語への参照）</td></tr>
-<tr><td><code>depends_on[]</code></td><td>Q-40</td><td>（本文の Q-NN）</td></tr>
-<tr><td><code>identity_needed</code></td><td>true（同じ品目だと識別する必要がある）</td><td>（新規。04 §3.2 の問い）</td></tr>
-<tr><td><code>exception_reason</code></td><td>空（V3 の (a)・(b) に当たる行だけ必須）</td><td>（新規。(a) を満たさない理由、または複数のアプリが処理中に使うのに個別にした理由。04 §3.2 の 7 件の「値が別」「照会だけ」など）</td></tr>
+<tr><td><code>depends_on[]</code></td><td>Q-40（MDM にどこまで上げるか）</td><td>（本文の Q-NN）</td></tr>
+<tr><td><code>identity_needed</code></td><td>true（同じ品目だと識別する必要がある）</td><td>（新規。データモデル §3.2 の問い）</td></tr>
+<tr><td><code>exception_reason</code></td><td>空（V3 の (a)・(b) に当たる行だけ必須）</td><td>（新規。(a) を満たさない理由、または複数のアプリが処理中に使うのに個別にした理由。データモデル §3.2 の 7 件の「値が別」「照会だけ」など）</td></tr>
 </tbody></table></div>
-<p><strong><code>in_process</code>・<code>same_value</code>・<code>identity_needed</code> が 04 に無かった列です。</strong> 04 では本文で判断していました。04 で個別にした理由「値が別」（I7・I10・I12・P6 など）は <code>same_value: false</code> で表します。<strong><code>same_value: false</code> の行も、V3 の (b) に当たれば理由の記入が要ります</strong>（見落としを拾うため、あえて人に一言書かせる）。<strong>この 3 項目で 04 §3.2 の判定をすべて表せるかは確かめていません</strong>（確認事項一覧の AI-02-6）。</p>
+<p><strong><code>in_process</code>・<code>same_value</code>・<code>identity_needed</code> がデータモデルに無かった列だ。</strong> データモデルでは本文で判断していた。データモデルで個別にした理由「値が別」（I7・I10・I12・P6 など）は <code>same_value: false</code> で表す。<strong><code>same_value: false</code> の行も、V3 の (b) に当たれば理由の記入が要る</strong>（見落としを拾うため、あえて人に一言書かせる）。<strong>この 3 項目でデータモデル §3.2 の判定をすべて表せるかは確かめていない</strong>（<a href="../verification-items.html">確認事項一覧</a> の AI-02-6）。</p>
 <hr>
 <h2 id="h3">4. Skill と Subagent（案）</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>部品</th><th>役割</th><th>手元の資産</th></tr></thead><tbody>
-<tr><td>Skill <code>knowledge-import</code></td><td>04 の Markdown の表を YAML 台帳に変換する（G1 で 1 度）</td><td>無し</td></tr>
+<tr><td>Skill <code>knowledge-import</code></td><td>データモデルの Markdown の表を YAML 台帳に変換する（G1 で 1 度）</td><td>無し</td></tr>
 <tr><td>Skill <code>model-gen</code></td><td>手順 1〜5 を通す。読む範囲を決め、data-architect に渡し、検査して PR を出す</td><td>本リポジトリの <code>/company-erp</code> が近い形（L0〜L2・PR）</td></tr>
 <tr><td>Skill <code>arch-gen</code></td><td>データモデルの承認後に、アプリ構成と ADR を作る</td><td>無し</td></tr>
 <tr><td>Subagent <code>data-architect</code></td><td>台帳の差分・ER・DDL 案</td><td>本リポジトリにある（<code>.claude/agents/</code>）</td></tr>
@@ -347,18 +346,18 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>検査</th><th>何を見るか</th><th>元になる決まり</th></tr></thead><tbody>
 <tr><td>V1</td><td>形式</td><td>YAML が JSON Schema に合うか</td><td>§3</td></tr>
-<tr><td>V2</td><td>分類</td><td>全エンティティに層・主題・区分があるか</td><td>04 §1</td></tr>
-<tr><td>V3</td><td><strong>区分と根拠の両向き</strong></td><td>(a) 区分がゴールデンなら、<code>in_process</code> かつ <code>same_value</code> のアプリが 2 つ以上あるか。(b) 区分が個別なのに <code>in_process</code> のアプリが 2 つ以上あるか。(a) を満たさない行と (b) に当たる行は <code>exception_reason</code> が必須</td><td>04 §3.2</td></tr>
-<tr><td>V4</td><td>参照の向き</td><td>個別アプリのテーブルが、他のアプリのテーブルを直接参照していないか（ハブの ID 台帳を指す）</td><td>05 §2.1</td></tr>
-<tr><td>V5</td><td>テナント</td><td>テナント範囲の表にテナントの列と行レベルセキュリティがあるか</td><td>04 §1.3、Q-03</td></tr>
-<tr><td>V6</td><td>履歴</td><td>台帳の履歴の型と DDL の列（有効期間など）が合っているか</td><td>05 §2.3、Q-05</td></tr>
+<tr><td>V2</td><td>分類</td><td>全エンティティに層・主題・区分があるか</td><td><a href="../architecture/04-data.html">データモデル</a> §1</td></tr>
+<tr><td>V3</td><td><strong>区分と根拠の両向き</strong></td><td>(a) 区分がゴールデンなら、<code>in_process</code> かつ <code>same_value</code> のアプリが 2 つ以上あるか。(b) 区分が個別なのに <code>in_process</code> のアプリが 2 つ以上あるか。(a) を満たさない行と (b) に当たる行は <code>exception_reason</code> が必須</td><td>データモデル §3.2</td></tr>
+<tr><td>V4</td><td>参照の向き</td><td>個別アプリのテーブルが、他のアプリのテーブルを直接参照していないか（ハブの ID 台帳を指す）</td><td><a href="../architecture/05-data-future.html">データの置き場所と管理</a> §2.1</td></tr>
+<tr><td>V5</td><td>テナント</td><td>テナント範囲の表にテナントの列と行レベルセキュリティがあるか</td><td>データモデル §1.3、Q-03（分離水準）</td></tr>
+<tr><td>V6</td><td>履歴</td><td>台帳の履歴の型と DDL の列（有効期間など）が合っているか</td><td>データの置き場所と管理 §2.3、Q-05（人事マスタの履歴）</td></tr>
 <tr><td>V7</td><td>用語</td><td>表・列の名前が業務用語集にあるか（無ければ同じ PR に用語の追加があるか）</td><td>K1</td></tr>
 <tr><td>V8</td><td>未決と決定</td><td>未決（Q-NN）に依存する箇所に印があるか。決定済み（D-NN）と矛盾しないか</td><td>K6</td></tr>
 </tbody></table></div>
-<p><strong>V1〜V3 は G1 で作れます</strong>（YAML と台帳だけで判定できるため）。V4〜V6 は DDL が要るので G2、V7・V8 は用語集と決定の YAML ができてからです。</p>
+<p><strong>V1〜V3 は G1 で作れる</strong>（YAML と台帳だけで判定できるため）。V4〜V6 は DDL が要るので G2、V7・V8 は用語集と決定の YAML ができてからだ。</p>
 <hr>
 <h2 id="h5">6. GitHub の設定</h2>
-<p>Issue テンプレート・CODEOWNERS・ルールセット・Actions（validate / review / publish / sync）は <a href="03-github.html">03 GitHub</a> §3 にまとめました。本リポジトリでの実績も同じ表にあります。</p>
+<p>Issue テンプレート・CODEOWNERS・ルールセット・Actions（validate / review / publish / sync）は <a href="03-github.html">インプリメント設計「GitHub」</a> §3 にまとめた。本リポジトリでの実績も同じ表にある。</p>
 <hr>
 <h2 id="h6">7. 人の役割</h2>
 <div class="table-wrap"><table>
@@ -368,27 +367,27 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>アーキ担当</td><td>アプリ構成・ADR・判定ルールの変更</td><td><code>knowledge/arch/</code>・<code>knowledge/rules/</code></td></tr>
 <tr><td>業務の担当</td><td>業務用語・業務プロセス</td><td><code>knowledge/business/</code></td></tr>
 </tbody></table></div>
-<p><strong>誰がスチュワードになるかは未決です</strong>（<a href="../open-questions.html">未決事項台帳</a> §4 の N14）。</p>
+<p><strong>誰がスチュワードになるかは未決</strong>（<a href="../open-questions.html">未決事項台帳</a> §4 の N14）。</p>
 <hr>
 <h2 id="h7">8. 再現テスト（GrowthNow 自身で確かめる）</h2>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>中身</th></tr></thead><tbody>
-<tr><td>入力</td><td>K2（04 §1・§2.2）、K4（04 §3.2 の判定基準）、K5（02 のアプリ一覧）、K1 の用語。<strong>04 §3.3 の仕分け結果は渡さない</strong></td></tr>
+<tr><td>入力</td><td>K2（<a href="../architecture/04-data.html">データモデル</a> §1・§2.2）、K4（データモデル §3.2 の判定基準）、K5（<a href="../architecture/02-system.html">システム構成</a> のアプリ一覧）、K1 の用語。<strong>データモデル §3.3 の仕分け結果は渡さない</strong></td></tr>
 <tr><td>させること</td><td>63 エンティティの区分・正本・履歴を判定させる</td></tr>
-<tr><td>比べるもの</td><td>手で書いた 04 §3.3。<strong>ただし 04 §3.3 自体が To-Be の想定</strong>（購買・在庫が対象か Q-31、会計が中にあるか Q-39 が未決）で、正解ではなく比較の基準</td></tr>
-<tr><td>見るところ</td><td>区分の一致の割合。食い違った行ごとに、知識が足りないのか、04 が間違っているのか</td></tr>
-<tr><td>合格の基準</td><td><strong>決めていません</strong>（N13）</td></tr>
+<tr><td>比べるもの</td><td>手で書いたデータモデル §3.3。<strong>ただしこの節自体が To-Be の想定</strong>（購買・在庫が対象か（Q-31）、会計が中にあるか（Q-39）が未決）で、正解ではなく比較の基準</td></tr>
+<tr><td>見るところ</td><td>区分の一致の割合。食い違った行ごとに、知識が足りないのか、データモデルが間違っているのか</td></tr>
+<tr><td>合格の基準</td><td><strong>決めていない</strong>（N13: 再現テストの合格の基準）</td></tr>
 </tbody></table></div>
-<p>食い違いの中身が、<strong>知識に書けていないこと</strong>の一覧になります。04 を書いたときに本文で判断した「処理中か」などが、ここで表に出ると想定しています。</p>
+<p>食い違いの中身が、<strong>知識に書けていないこと</strong>の一覧になる。データモデルを書いたときに本文で判断した「処理中か」などが、ここで表に出ると想定している。</p>
 <hr>
 <h2 id="h8">関連</h2>
 <ul>
 <li><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></li>
-<li><a href="../architecture/06-ai-driven-future.html">06 AI 駆動開発の将来像</a> — 何を作りたいか（ブループリント A-10・知識 A-11・流れ A-12）</li>
-<li><a href="../architecture/04-data.html">04 データモデル</a> — 台帳の中身（63 エンティティ）と判定基準</li>
-<li><a href="03-github.html">03 GitHub</a> — 承認と検査の設定</li>
+<li><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — 何を作りたいか（AI 駆動開発のブループリント（図 A-10）・知識のメタモデル（図 A-11）・生成の流れ（図 A-12））</li>
+<li><a href="../architecture/04-data.html">データモデル</a> — 台帳の中身（63 エンティティ）と判定基準</li>
+<li><a href="03-github.html">インプリメント設計「GitHub」</a> — 承認と検査の設定</li>
 </ul>
-  <p class="updated">生成: 2026-12-17 15:18</p>
+  <p class="updated">生成: 2026-12-17 16:17</p>
 </div>
 
 <div id="figBar">

@@ -4,7 +4,7 @@
 #   対象: docs/erp/*.md
 #   呼び出し元: /company-erp Phase 3
 #
-# 検査項目のうち A / B / E / I / J は致命（1 つでも落ちれば exit 1）。
+# 検査項目のうち A / B / E / I / J / K は致命（1 つでも落ちれば exit 1）。
 #
 # A（確認事項一覧に文書ごとの節があるか）が致命なのは、本組織の最大の弱点が
 # 「確認していないことを書かない」ことだから。
@@ -170,6 +170,18 @@ if idx.exists() and (d / "open-questions.md").exists():
     r = subprocess.run([sys.executable, str(idx), "--check"], capture_output=True, text=True)
     if r.returncode != 0:
         fatal.append(f"J {(r.stdout.strip() or r.stderr.strip())}")
+
+# --- K) 文体と参照の書き方（致命）---
+# 2026-12-17 オーナー指示: 成果物はである調・体言止めで書く。文書や図は番号・ID・略称で
+# 指さず、名称を省略せずに書く（「05 §1.0」「アーキ 05」「AR-05 の」は何を指すか分からない）。
+# 検査の中身は tools/erp/check-style.py（ですます / 番号・ID・略称だけの参照）。
+sty = Path("tools/erp/check-style.py")
+if sty.exists():
+    r = subprocess.run([sys.executable, str(sty)] + [str(p) for p in mds], capture_output=True, text=True)
+    if r.returncode != 0:
+        for ln in r.stdout.strip().splitlines()[:-1][:20]:
+            fatal.append(f"K 文体・参照: {ln}")
+        fatal.append(f"K {r.stdout.strip().splitlines()[-1]}（python3 {sty} で確認する）")
 
 # --- 出力 ---
 print(f"L0 ERP ドキュメントレビュー — 対象 {len(mds)} 件")

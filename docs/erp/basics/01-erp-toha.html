@@ -276,12 +276,12 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <hr>
 <h2 id="h0">1. ひとことで</h2>
-<p><strong>会社の業務とお金の記録を 1 つの仕組みに載せ、「同じことを二度入力する」「部門ごとに数字が違う」をなくすための仕組み</strong>です。</p>
-<p>ERP は Enterprise Resource Planning の略ですが、<strong>名前から意味を読み取ろうとしないほうがよい</strong>です。 もともとは生産計画の用語で、今の使われ方（基幹業務システム一式）とはずれています。</p>
+<p><strong>会社の業務とお金の記録を 1 つの仕組みに載せ、「同じことを二度入力する」「部門ごとに数字が違う」をなくすための仕組み</strong>。</p>
+<p>ERP は Enterprise Resource Planning の略だが、<strong>名前から意味を読み取ろうとしないほうがよい</strong>。 もともとは生産計画の用語で、今の使われ方（基幹業務システム一式）とはずれている。</p>
 <hr>
 <h2 id="h1">2. 業務の視点</h2>
 <h3>2.1 ERP がない会社で起きること</h3>
-<p>販売は販売管理ソフト、在庫は Excel、会計は会計ソフト、給与は給与ソフト。 それぞれが別々にデータを持つと、次が起きます。</p>
+<p>販売は販売管理ソフト、在庫は Excel、会計は会計ソフト、給与は給与ソフト。 それぞれが別々にデータを持つと、次が起きる。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>症状</th><th>具体例</th></tr></thead><tbody>
 <tr><td><strong>二重入力</strong></td><td>受注を販売システムに入れ、同じ内容を会計にも手で入れる</td></tr>
@@ -345,32 +345,32 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>生産</td><td>部品表・所要量計算</td></tr>
 <tr><td>人事（HCM）</td><td>人事・給与・勤怠・評価</td></tr>
 </tbody></table></div>
-<p><strong>GrowthNow が対象にするのは次です。</strong></p>
+<p><strong>GrowthNow が対象にするのは次の通り。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>モジュール</th><th>単体機能の状態</th><th>連携機能</th><th>笹尾さんの関わり</th></tr></thead><tbody>
 <tr><td><strong>HCM・GW</strong></td><td><strong>ほぼ完成</strong></td><td><strong>未実装</strong></td><td>連携先として理解が要る</td></tr>
 <tr><td><strong>販売管理</strong></td><td><strong>ベータ版あり</strong>（Python / PostgreSQL）</td><td><strong>未実装</strong></td><td><strong>メインで担当</strong></td></tr>
 <tr><td><strong>生産管理</strong></td><td><strong>PoC レベル</strong></td><td><strong>未実装</strong></td><td><strong>メインで担当</strong></td></tr>
-<tr><td>店舗管理</td><td>未確認（Q-31）</td><td>未実装</td><td>対象に含む</td></tr>
-<tr><td>会計</td><td>未着手</td><td>未実装</td><td>連携先として理解が要る</td></tr>
-<tr><td>勤怠・経費・明細発行</td><td>未着手</td><td>未実装</td><td>連携先として理解が要る</td></tr>
-<tr><td>購買 ／ 在庫</td><td>未確認（Q-31）</td><td><span class="badge b-mute">—</span></td><td>不明</td></tr>
+<tr><td>店舗管理</td><td>未確認（Q-31: 既存アプリの有無）</td><td>未実装</td><td>対象に含む</td></tr>
+<tr><td>会計</td><td>未確認（Q-39: 会計・勤怠・経費・明細をどの群に置くか）</td><td>未実装</td><td>連携先として理解が要る</td></tr>
+<tr><td>勤怠・経費・明細発行</td><td>未確認（同上）</td><td>未実装</td><td>連携先として理解が要る</td></tr>
+<tr><td>購買 ／ 在庫</td><td>未確認（Q-31: 対象かどうか）</td><td><span class="badge b-mute">—</span></td><td>不明</td></tr>
 </tbody></table></div>
-<p>HCM・GW は人事・労務・評価・給与を指します。出どころ: ブループリント（モジュールの一覧）＋ オーナー確認（成熟度）</p>
-<blockquote><strong>ブループリントの ERP 箱に書かれているのは表の下半分だけです。</strong> 担当の中心である 販売管理・生産管理は図に明記されていないため、<strong>図だけを読むと範囲を取り違えます。</strong></blockquote>
-<blockquote><strong>「既存アプリのブラッシュアップ」の意味が、モジュールごとに違います。</strong> HCM は仕上げ、販売管理は改良、<strong>生産管理は実質これから作る</strong>（PoC レベル）。 同じ扱いで工数を見積もると外します。</blockquote>
-<blockquote><strong>連携機能はどのモジュールでも未実装です。</strong> 残っている仕事の本体はモジュールではなく <strong>連携層</strong>です（<a href="../architecture/00-overview.html">アーキテクチャ 全体像 §2</a>）。</blockquote>
+<p>HCM・GW は人事・労務・評価・給与を指す。出どころ: ブループリント（モジュールの一覧）＋ オーナー確認（成熟度）</p>
+<blockquote><strong>ブループリントの ERP 箱に書かれているのは表の下半分だけ。</strong> 担当の中心である 販売管理・生産管理は図に明記されていないため、<strong>図だけを読むと範囲を取り違える。</strong></blockquote>
+<blockquote><strong>「既存アプリのブラッシュアップ」の意味が、モジュールごとに違う。</strong> HCM は仕上げ、販売管理は改良、<strong>生産管理は実質これから作る</strong>（PoC レベル）。 同じ扱いで工数を見積もると外す。</blockquote>
+<blockquote><strong>連携機能はどのモジュールでも未実装。</strong> 残っている仕事の本体はモジュールではなく <strong>連携層</strong>である（<a href="../architecture/00-overview.html">アーキテクチャ全体像</a> §2）。</blockquote>
 <hr>
 <h2 id="h2">3. エンジニアの視点</h2>
 <h3>3.1 「統合」の実体は 3 つ</h3>
-<p>「統合されている」は曖昧な言葉です。実装としては次の 3 つを指します。</p>
+<p>「統合されている」は曖昧な言葉だ。実装としては次の 3 つを指す。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>何を共有するか</th><th>共有しないとどうなるか</th></tr></thead><tbody>
 <tr><td>1</td><td><strong>マスタ</strong>（取引先・商品・組織・従業員）</td><td>同じ取引先が別 ID で二重登録される</td></tr>
 <tr><td>2</td><td><strong>取引の記録</strong>（最終的に仕訳へ落ちる）</td><td>業務上の売上と会計上の売上がずれる</td></tr>
 <tr><td>3</td><td><strong>参照整合</strong>（削除・変更の伝播ルール）</td><td>使われている取引先が消せてしまう</td></tr>
 </tbody></table></div>
-<p><strong>1 つの DB に入れることが統合ではありません。</strong> 同じ DB でもマスタが二重なら統合されていません。</p>
+<p><strong>1 つの DB に入れることが統合ではない。</strong> 同じ DB でもマスタが二重なら統合されていない。</p>
 <h3>3.2 なぜ ERP は作るのが難しいのか</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>理由</th><th>具体的に何が制約になるか</th></tr></thead><tbody>
@@ -380,29 +380,29 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>業務が会社ごとに違う</strong></td><td>「標準で入る」業務が実は入らない。アドオンが増える</td></tr>
 <tr><td><strong>間違いが金銭に直結する</strong></td><td>テストで落とすと決算が狂う</td></tr>
 </tbody></table></div>
-<blockquote><strong>「AI で速く作る」が最も効きにくいのがこの領域です。</strong> 速く書けても、 正しさの担保（監査証跡・職務分離・締め処理）は速度では解決しません。</blockquote>
+<blockquote><strong>「AI で速く作る」が最も効きにくいのがこの領域だ。</strong> 速く書けても、 正しさの担保（監査証跡・職務分離・締め処理）は速度では解決しない。</blockquote>
 <h3>3.3 モノリスかモジュールか</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>方式</th><th>長所</th><th>短所</th></tr></thead><tbody>
 <tr><td>単一アプリ（モノリス）</td><td>整合が取りやすい。結合が簡単</td><td>一部の変更が全体に波及。スケールしにくい</td></tr>
 <tr><td>モジュール分割</td><td>独立して開発・配備できる</td><td><strong>モジュール間の整合が自前の責任になる</strong></td></tr>
 </tbody></table></div>
-<p>ERP で分割を選ぶ場合、<strong>「仕訳が二重に立たない」「マスタが分裂しない」をどう保証するか</strong>が 設計の本体になります。これは <a href="05-data-tenant.html">05 全データ保有とマルチテナント</a> で扱います。</p>
+<p>ERP で分割を選ぶ場合、<strong>「仕訳が二重に立たない」「マスタが分裂しない」をどう保証するか</strong>が 設計の本体になる。これは <a href="05-data-tenant.html">ERP 入門「全データ保有とマルチテナント」</a> で扱う。</p>
 <hr>
 <h2 id="h3">4. データドリブンな ERP を作る立場からの論点</h2>
 <h3>4.1 「全業務アプリ＋全データを保有」は統合の極端版</h3>
-<p>ブループリントの中核主張は、業務アプリを GrowthNow に寄せ、<strong>データが 1 箇所に揃う</strong>ことです。 揃っているから BI もコンサルも要らない、という論理構成になっています。</p>
-<p>これは §3.1 の「統合」を、<strong>モジュール間だけでなく顧客の全業務に広げる</strong>という主張です。</p>
+<p>ブループリントの中核主張は、業務アプリを GrowthNow に寄せ、<strong>データが 1 箇所に揃う</strong>ことだ。 揃っているから BI もコンサルも要らない、という論理構成になっている。</p>
+<p>これは §3.1 の「統合」を、<strong>モジュール間だけでなく顧客の全業務に広げる</strong>という主張である。</p>
 <h3>4.2 対立する要求が同居している</h3>
-<p>ブループリントには「ユーザー固有アドオン環境」も並んでいます。 <strong>この 2 つは設計上まっすぐ衝突します。</strong></p>
+<p>ブループリントには「ユーザー固有アドオン環境」も並んでいる。 <strong>この 2 つは設計上まっすぐ衝突する。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>求めること</th><th>相手に与える影響</th></tr></thead><tbody>
 <tr><td>全データを保有</td><td>統一されたデータ構造</td><td>アドオンの自由度を縛る</td></tr>
 <tr><td>個社アドオン</td><td>自由にデータ構造を足せる</td><td>統一構造を壊す</td></tr>
 </tbody></table></div>
-<p>→ <strong>Q-01</strong>（改修の線引き）と <strong>Q-02</strong>（データの持ち方）は<strong>対で決める</strong>必要があります。 片方だけ決めると、もう片方で破綻します。</p>
+<p>→ <strong>Q-01</strong>（改修の線引き）と <strong>Q-02</strong>（データの持ち方）は<strong>対で決める</strong>必要がある。 片方だけ決めると、もう片方で破綻する。</p>
 <h3>4.3 対象モジュールは「持つ」。ただし既存アプリがある</h3>
-<p><strong>販売管理・生産管理・店舗管理も対象</strong>です。うち<strong>販売管理と生産管理は既存アプリが存在</strong>し、 <strong>ブラッシュアップ</strong>が担当範囲です。既存アプリがあることで、次の論点が立ちます。</p>
+<p><strong>販売管理・生産管理・店舗管理も対象</strong>である。うち<strong>販売管理と生産管理は既存アプリが存在</strong>し、 <strong>ブラッシュアップ</strong>が担当範囲だ。既存アプリがあることで、次の論点が立つ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>論点</th><th>新規開発なら</th><th>既存アプリのブラッシュアップなら</th></tr></thead><tbody>
 <tr><td>要件定義のやり方</td><td>To-Be だけ書く</td><td><strong>As-Is の把握が先に要る</strong></td></tr>
@@ -411,10 +411,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>移行</td><td>不要</td><td><strong>既存顧客のデータ移行が要る</strong></td></tr>
 <tr><td>工数</td><td>作る量で決まる</td><td><strong>現状を読む時間が加わる</strong></td></tr>
 </tbody></table></div>
-<p><strong>とくに 3 行目が重いです。</strong> 既存の販売管理・生産管理が別のデータ構造を持っているなら、 「全業務アプリ＋全データを保有」という主張は、<strong>既存アプリを作り直すか、統合層を挟むか</strong>の どちらかを選ばないと成立しません。</p>
-<p>→ <a href="05-data-tenant.html">05 全データ保有とマルチテナント</a> §4.1（Q-02 / Q-03）に <strong>既存アプリという条件が加わります</strong>。関連する未決は <strong>Q-29 / Q-30 / Q-31</strong>（<a href="../open-questions.html">未決事項台帳</a>）です。</p>
+<p><strong>とくに 3 行目が重い。</strong> 既存の販売管理・生産管理が別のデータ構造を持っているなら、 「全業務アプリ＋全データを保有」という主張は、<strong>既存アプリを作り直すか、統合層を挟むか</strong>の どちらかを選ばないと成立しない。</p>
+<p>→ <a href="05-data-tenant.html">ERP 入門「全データ保有とマルチテナント」</a> §4.1（Q-02: データの持ち方 / Q-03: 分離水準）に <strong>既存アプリという条件が加わる</strong>。関連する未決は <strong>Q-29</strong>（既存アプリの中身）/ <strong>Q-30</strong>（統合か連携か）/ <strong>Q-31</strong>（店舗管理・購買・在庫の扱い）（<a href="../open-questions.html">未決事項台帳</a>）。</p>
 <h3>4.4 会計への仕訳はどこから来るか</h3>
-<p>販売管理・生産管理を持つなら、<strong>売上と原価の仕訳はそこから流れてきます</strong>。</p>
+<p>販売管理・生産管理を持つなら、<strong>売上と原価の仕訳はそこから流れてくる</strong>。</p>
 <!-- diagram:b-02 -->
 <div class="fig">
 <svg viewBox="0 0 880 352" role="img" aria-label="会計への仕訳の出どころ。販売管理の売上、生産管理の原価、経費管理の費用、勤怠と給与の人件費が会計の総勘定元帳へ集まり、試算表と決算書になる。販売と生産は既存アプリのため既存システム連携になる。" style="width:100%;height:auto;min-width:min(100%,721px);max-width:880px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
@@ -473,7 +473,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </svg>
 </div>
 <!-- /diagram:b-02 -->
-<p>既存アプリから仕訳を受け取る場合、<strong>モジュール間 IF（外部 IF 一覧の A 系）が内部ではなく 既存システム連携</strong>になります。外部 IF 一覧の見直しが必要です。</p>
+<p>既存アプリから仕訳を受け取る場合、<strong>モジュール間 IF（外部 IF 一覧の A 系）が内部ではなく 既存システム連携</strong>になる。外部 IF 一覧の見直しが必要だ。</p>
 <hr>
 <h2 id="h4">5. 用語（業務用語 ↔ 技術用語）</h2>
 <div class="table-wrap"><table>
@@ -486,7 +486,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>モジュール</td><td>業務領域ごとの機能のまとまり</td><td>デプロイ単位とは限らない</td></tr>
 <tr><td>基幹システム</td><td>止まると業務が止まるシステム</td><td>ERP とほぼ同義で使われる</td></tr>
 </tbody></table></div>
-<blockquote><strong>「トランザクション」は業務用語と技術用語で意味が違います。</strong> 会話が噛み合わない 典型なので、どちらの意味かを明示してください。</blockquote>
+<blockquote><strong>「トランザクション」は業務用語と技術用語で意味が違う。</strong> 会話が噛み合わない 典型なので、どちらの意味かを明示すること。</blockquote>
 <hr>
 <h2 id="h5">6. 出典</h2>
 <div class="table-wrap"><table>
@@ -494,8 +494,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>GrowthNow の対象モジュール</td><td>ブループリント「Growth Now 全体イメージ図」（2026.8.21）。<strong>画像 PDF を目視で読み取ったもの</strong></td></tr>
 <tr><td>対立する要求の指摘</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画 §3.1</a></td></tr>
 </tbody></table></div>
-<p><strong>本トピックの ERP 一般論は、外部の一次情報を取得して書いたものではありません。</strong> モデルの知識に基づく説明であり、<strong>教科書や規格と突き合わせていません</strong>（確認事項一覧の LB-01-2）。</p>
-  <p class="updated">生成: 2026-12-17 15:18</p>
+<p><strong>本トピックの ERP 一般論は、外部の一次情報を取得して書いたものではない。</strong> モデルの知識に基づく説明であり、<strong>教科書や規格と突き合わせていない</strong>（<a href="../verification-items.html">確認事項一覧</a> の LB-01-2）。</p>
+  <p class="updated">生成: 2026-12-17 16:17</p>
 </div>
 
 <div id="figBar">

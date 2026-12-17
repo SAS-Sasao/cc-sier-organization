@@ -272,13 +272,13 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>成果物</td><td>B-6</td></tr>
 <tr><td>対象</td><td>初学者（業務・エンジニア両方）。製造業の現場を知らない人</td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="30-seisan-gyomu.html">30 生産管理の業務</a> / <a href="31-seisan-kinou.html">31 必要な機能</a> / <a href="32-seisan-flow.html">32 業務フロー</a> / <a href="../requirements-deliverables.html">成果物一覧</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="00-curriculum.html">ERP 入門「学習ロードマップ」</a> / <a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> / <a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> / <a href="32-seisan-flow.html">ERP 入門「生産管理の業務フロー」</a> / <a href="../requirements-deliverables.html">成果物一覧</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
-<blockquote><strong>これは一般的な用語の解説です。</strong> GrowthNow の画面やデータの項目名を決めた用語集（成果物 B-6）ではありません（§4.4）。 説明は初学者向けに言い換えています。規格や法律の文言そのものではありません。</blockquote>
+<blockquote><strong>これは一般的な用語の解説だ。</strong> GrowthNow の画面やデータの項目名を決めた用語集（成果物 B-6）ではない（§4.4）。 説明は初学者向けに言い換えている。規格や法律の文言そのものではない。</blockquote>
 <hr>
 <h2 id="h0">1. ひとことで</h2>
-<p><strong>生産管理の言葉を 159 語、場面ごとに並べました。分からない言葉に出会ったら §5.2 の索引から引いてください。</strong></p>
-<p>説明には、次の机を例として使います。</p>
+<p><strong>生産管理の言葉を 159 語、場面ごとに並べた。分からない言葉に出会ったら §5.2 の索引から引く。</strong></p>
+<p>説明には、次の机を例として使う。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>例に使う製品</th><th>中身</th></tr></thead><tbody>
 <tr><td><strong>机 1 台</strong></td><td>天板 1 枚・脚 4 本・ねじ 16 本を組み立てて作る</td></tr>
@@ -535,7 +535,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <hr>
 <h2 id="h3">4. データドリブンな ERP を作る立場からの論点</h2>
 <h3>4.1 同じ物に、呼び名がいくつもある</h3>
-<p>生産管理の言葉は、会社・業界・製品によって呼び名が違います。</p>
+<p>生産管理の言葉は、会社・業界・製品によって呼び名が違う。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>本シリーズでの呼び名</th><th>ほかの呼び名</th></tr></thead><tbody>
 <tr><td>製造指図</td><td>製造指示、製造オーダ、作業指示</td></tr>
@@ -547,7 +547,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>完了報告</td><td>完成報告、実績報告</td></tr>
 <tr><td>所要量計算</td><td>MRP、資材所要量計画</td></tr>
 </tbody></table></div>
-<p><strong>GrowthNow の画面でどの言葉を使うかは、決まっていません。</strong> 既存の生産管理アプリ（PoC）の画面がどの言葉を使っているかも、こちらは見ていません（Q-29）。 競合の GEN は、公式ページで「構成表」「製造指示」という言葉を使っています（<a href="31-seisan-kinou.html">31 §4.1</a>）。</p>
+<p><strong>GrowthNow の画面でどの言葉を使うかは、決まっていない。</strong> 既存の生産管理アプリ（PoC）の画面がどの言葉を使っているかも、こちらは見ていない（Q-29: 既存アプリの中身）。 競合の GEN は、公式ページで「構成表」「製造指示」という言葉を使っている（<a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> §4.1）。</p>
 <h3>4.2 規格と製品で、意味がずれる言葉がある</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>言葉</th><th>ずれ</th></tr></thead><tbody>
@@ -556,9 +556,9 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>半製品 と 仕掛品</td><td>会社によって線の引き方が違う。本書の区別（倉庫にあるか、現場にあるか）は 1 つの整理</td></tr>
 <tr><td>納期</td><td>顧客の希望日・回答した日・社内の完成予定日のどれも「納期」と呼ばれる</td></tr>
 </tbody></table></div>
-<p><strong>同じ言葉を別の意味で使ったまま話すと、要件がずれます。</strong> 打ち合わせでは「その納期は、どの日のことですか」と確かめる必要があります。</p>
+<p><strong>同じ言葉を別の意味で使ったまま話すと、要件がずれる。</strong> 打ち合わせでは「その納期は、どの日のことですか」と確かめる必要がある。</p>
 <h3>4.3 言葉が決まらないと、データの定義が決まらない</h3>
-<p>GrowthNow は「データを横断して見られること」を特徴にしようとしています。そのためには、<strong>同じ言葉が、どのモジュールでも同じ意味</strong>でなければなりません。</p>
+<p>GrowthNow は「データを横断して見られること」を特徴にしようとしている。そのためには、<strong>同じ言葉が、どのモジュールでも同じ意味</strong>でなければならない。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>言葉</th><th>モジュールによって意味が割れうる点（想定）</th></tr></thead><tbody>
 <tr><td>納期</td><td>販売管理では顧客に納める日、生産管理では完成させる日</td></tr>
@@ -566,16 +566,16 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>原価</td><td>生産管理では製品 1 つを作る費用、会計では売上原価や期間の費用</td></tr>
 <tr><td>工数</td><td>生産管理では作業時間、勤怠では労働時間</td></tr>
 </tbody></table></div>
-<p>これは指標の定義が決まっていない問題（Q-06）と同じ根です。上の表は<strong>想定</strong>で、既存モジュールの項目定義を見て確かめたものではありません。</p>
+<p>これは指標の定義が決まっていない問題（Q-06）と同じ根だ。上の表は<strong>想定</strong>で、既存モジュールの項目定義を見て確かめたものではない。</p>
 <h3>4.4 これは成果物の用語集（B-6）ではない</h3>
-<p>要件定義の成果物に「用語集（ユビキタス言語）」（B-6）があります。業務の言葉と、画面・データ項目の名前を 1 対 1 で決める文書です。</p>
+<p>要件定義の成果物に「用語集（ユビキタス言語）」（B-6）がある。業務の言葉と、画面・データ項目の名前を 1 対 1 で決める文書だ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>本トピック</th><th>成果物 B-6</th></tr></thead><tbody>
 <tr><td>目的</td><td>初学者が言葉の意味を知る</td><td>製品の中で使う言葉を 1 つに決める</td></tr>
 <tr><td>対象</td><td>一般的な生産管理の言葉</td><td>GrowthNow の全モジュールの言葉</td></tr>
 <tr><td>呼び名が複数あるとき</td><td>並べて紹介する</td><td>1 つを選び、ほかは使わないと決める</td></tr>
 </tbody></table></div>
-<p>本トピックは B-6 を書くときの下敷きにはなりますが、<strong>どの言葉を選ぶかは決めていません</strong>。</p>
+<p>本トピックは B-6 を書くときの下敷きにはなるが、<strong>どの言葉を選ぶかは決めていない</strong>。</p>
 <hr>
 <h2 id="h4">5. 用語</h2>
 <h3>5.1 まぎらわしい言葉の見分け</h3>
@@ -620,12 +620,12 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>印「D」の語</td><td>Microsoft Learn（英語版）。<a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/production-process-overview">Production process overview</a> / <a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/bill-of-material-bom">Bills of materials and formulas</a> / <a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/routes-operations">Routes and operations</a> / <a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/cost-management-home-page">Cost management</a> / <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing">Business Central: Manufacturing</a></td><td>curl で原文取得</td></tr>
 <tr><td>印「I」の語</td><td><a href="https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard">ISA: ISA-95 Standard</a></td><td>curl で原文取得（14,765 字）</td></tr>
 <tr><td>印「法」の語</td><td><a href="https://laws.e-gov.go.jp/law/331AC0000000120">e-Gov 法令検索: 昭和三十一年法律第百二十号</a></td><td>法令 API で条文を取得（11,715 字）</td></tr>
-<tr><td>GEN の用語（§4.1）</td><td><a href="31-seisan-kinou.html">31 §4.1</a> で確認した内容</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>GEN の用語（§4.1）</td><td><a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> §4.1 で確認した内容</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>B-6・Q-06・Q-29</td><td><a href="../requirements-deliverables.html">成果物一覧</a> / <a href="../open-questions.html">未決事項台帳</a></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>印「—」の語ほか</td><td><strong>外部の一次情報を取得していない</strong>。モデルの知識と、こちらの整理に基づく記述。対象: 印「—」の語（60 語）、すべての語の言い換えと机の例、§3.5 の日本語訳、§4.2、§4.3、§5.1</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
-<p>出典の原文は <a href="30-seisan-gyomu.html">30</a>・<a href="31-seisan-kinou.html">31</a> と同じです。</p>
-  <p class="updated">生成: 2026-12-17 15:18</p>
+<p>出典の原文は <a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a>・<a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> と同じだ。</p>
+  <p class="updated">生成: 2026-12-17 16:17</p>
 </div>
 
 <div id="figBar">

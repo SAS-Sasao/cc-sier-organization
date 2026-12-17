@@ -273,10 +273,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>対象</td><td>案件リポジトリに置く Claude Code 一式（CLAUDE.md・settings.json・Skill・Subagent・ルール・Memory・Plugin）</td></tr>
 <tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="02-knowledge-generation.html">02 知識からの生成</a> / <a href="03-github.html">03 GitHub</a></td></tr>
+<tr><td>関連</td><td><a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> / <a href="03-github.html">インプリメント設計「GitHub」</a></td></tr>
 </tbody></table></div>
 <hr>
-<p><strong>AI（Claude Code）が動く環境を、案件ごとに同じ形で用意するための設計です。</strong> ここが揃っていないと、02 の生成も 03 の検査も案件ごとにばらつきます。</p>
+<p><strong>AI（Claude Code）が動く環境を、案件ごとに同じ形で用意するための設計。</strong> ここが揃っていないと、知識からの生成も GitHub での検査も案件ごとにばらつく。</p>
 <hr>
 <h2 id="h0">1. 扱う仕組み</h2>
 <div class="table-wrap"><table>
@@ -291,7 +291,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>X-07</td><td>権限設計</td><td><span class="badge b-ng">❌ 無し</span></td><td>AI に許す操作の定義が無い</td></tr>
 <tr><td>X-10</td><td>コスト管理</td><td><span class="badge b-warn">🔶 一部</span></td><td>方針設定のみ</td></tr>
 </tbody></table></div>
-<p><strong>X-03・X-06・X-07・X-10 は、本書では「決めること」をまだ書いていません</strong>（確認事項一覧の AI-01-2）。</p>
+<p><strong>X-03・X-06・X-07・X-10 は、本書では「決めること」をまだ書いていない</strong>（<a href="../verification-items.html">確認事項一覧</a> の AI-01-2）。</p>
 <hr>
 <h2 id="h1">2. 標準化の単位</h2>
 <!-- diagram:o-05 -->
@@ -408,9 +408,9 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>権限</td><td>役割ごとに使える操作を制限する</td></tr>
 <tr><td>レビュー系</td><td><strong>観点ごとに分ける</strong>（decision-cockpit の 3 観点レビュアーが参考）</td></tr>
 </tbody></table></div>
-<blockquote><strong>レビューは観点を分けたほうが効きます。</strong> 同じ指示の複数実行は同じ見落としをしますが、観点が違えば別の穴を見つけます。</blockquote>
+<blockquote><strong>レビューは観点を分けたほうが効く。</strong> 同じ指示の複数実行は同じ見落としをするが、観点が違えば別の穴を見つける。</blockquote>
 <h3>2.3 Skill カタログ（X-02）</h3>
-<p>工程（L-01〜L-21）に対応させます。足りないものは親の §7（作る順）で作ります。</p>
+<p>工程（L-01〜L-21）に対応させる。足りないものは<a href="../system-implementation-design.html">システムインプリメント設計</a> §7（作る順）で作る。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>決めること</th><th>論点</th></tr></thead><tbody>
 <tr><td>真ソースとランタイムの同期</td><td><strong>手動コピーは守られていない</strong>（3 件ずれ）。自動化するか、二重配置をやめる</td></tr>
@@ -436,10 +436,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h2 id="h2">関連</h2>
 <ul>
 <li><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></li>
-<li><a href="02-knowledge-generation.html">02 知識からデータモデル・アプリ構成を作る</a> — この環境の上で動く生成の仕組み</li>
-<li><a href="03-github.html">03 GitHub</a> — PR・Actions・承認の設定</li>
+<li><a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> — この環境の上で動く生成の仕組み</li>
+<li><a href="03-github.html">インプリメント設計「GitHub」</a> — PR・Actions・承認の設定</li>
 </ul>
-  <p class="updated">生成: 2026-12-17 15:18</p>
+  <p class="updated">生成: 2026-12-17 16:17</p>
 </div>
 
 <div id="figBar">

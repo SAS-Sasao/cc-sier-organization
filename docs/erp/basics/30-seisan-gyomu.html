@@ -272,31 +272,31 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>対象</td><td>初学者（業務・エンジニア両方）。製造業の現場を知らない人を想定</td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="31-seisan-kinou.html">31 生産管理システムに必要な機能</a> / <a href="32-seisan-flow.html">32 業務フロー</a> / <a href="33-seisan-yogo.html">33 用語集</a> / <a href="02-kaikei.html">02 会計の基本</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="00-curriculum.html">ERP 入門「学習ロードマップ」</a> / <a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> / <a href="32-seisan-flow.html">ERP 入門「生産管理の業務フロー」</a> / <a href="33-seisan-yogo.html">ERP 入門「生産管理の用語集」</a> / <a href="02-kaikei.html">ERP 入門「会計の基本」</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
-<blockquote><strong>この資料は一般論です。</strong> GrowthNow の既存の生産管理アプリ（PoC レベル）の中身も、顧客の工場の実際も見ていません（<a href="../verification-items.html">確認事項一覧</a> の LB-30-2・3）。 「生産管理とはこういう仕事だ」という共通の語彙を揃えるための資料です。</blockquote>
+<blockquote><strong>この資料は一般論だ。</strong> GrowthNow の既存の生産管理アプリ（PoC レベル）の中身も、顧客の工場の実際も見ていない（<a href="../verification-items.html">確認事項一覧</a> の LB-30-2・3）。 「生産管理とはこういう仕事だ」という共通の語彙を揃えるための資料だ。</blockquote>
 <hr>
 <h2 id="h0">1. ひとことで</h2>
-<p><strong>生産管理は、作る作業そのものではなく、「何を・いつ・いくつ作るか」を決めて、そのとおりに進むよう調整する仕事です。</strong></p>
-<p>JIS（日本産業規格）の定義では、決められた<strong>品質（Q）・原価（C）・数量と納期（D）</strong>で生産するために、 <strong>需要予測・生産計画・生産実施・生産統制</strong>を行う活動とされています（JIS Z 8141）。</p>
-<p>作るのは製造現場ですが、現場が動けるのは「材料が揃っている」「何をどの順で作るかが指示されている」からです。 その段取りを付け、ずれたら直すのが生産管理です。</p>
+<p><strong>生産管理は、作る作業そのものではなく、「何を・いつ・いくつ作るか」を決めて、そのとおりに進むよう調整する仕事だ。</strong></p>
+<p>JIS（日本産業規格）の定義では、決められた<strong>品質（Q）・原価（C）・数量と納期（D）</strong>で生産するために、 <strong>需要予測・生産計画・生産実施・生産統制</strong>を行う活動とされている（JIS Z 8141）。</p>
+<p>作るのは製造現場だが、現場が動けるのは「材料が揃っている」「何をどの順で作るかが指示されている」からだ。 その段取りを付け、ずれたら直すのが生産管理だ。</p>
 <hr>
 <h2 id="h1">2. 業務の視点</h2>
 <h3>2.1 何が難しいのか</h3>
-<p>製品を 1 つ作るのに部品が 50 点要るとします。<strong>49 点が揃っていても、1 点が届かなければ組み立てられません。</strong></p>
+<p>製品を 1 つ作るのに部品が 50 点要るとする。<strong>49 点が揃っていても、1 点が届かなければ組み立てられない。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>手配</th><th>起きること</th></tr></thead><tbody>
 <tr><td>早く・多く</td><td>在庫が積み上がる。置き場所とお金が寝る</td></tr>
 <tr><td>遅く・少なく</td><td>欠品で製造が止まる。納期に遅れる</td></tr>
 </tbody></table></div>
-<p>生産管理は、この板挟みの中で次の 3 つを決め続けます。</p>
+<p>生産管理は、この板挟みの中で次の 3 つを決め続ける。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>問い</th><th>決める中身</th></tr></thead><tbody>
 <tr><td><strong>何を</strong></td><td>どの製品・部品を作るか、買うか</td></tr>
 <tr><td><strong>いつ</strong></td><td>いつ着手し、いつ完成させるか。材料はいつまでに要るか</td></tr>
 <tr><td><strong>いくつ</strong></td><td>注文の数か、まとめた数か。不良を見込んで多めにするか</td></tr>
 </tbody></table></div>
-<p>さらに、部門ごとに望むことが違います。</p>
+<p>さらに、部門ごとに望むことが違う。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>部門</th><th>望むこと</th><th>生産管理への要求</th></tr></thead><tbody>
 <tr><td>営業</td><td>顧客の希望納期で出したい</td><td>「割り込みで先に作ってほしい」</td></tr>
@@ -304,7 +304,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>経理</td><td>在庫を減らしたい</td><td>「売れる分だけ作ってほしい」</td></tr>
 <tr><td>購買</td><td>まとめて安く買いたい</td><td>「早めに確定数量がほしい」</td></tr>
 </tbody></table></div>
-<p><strong>全員の言い分が同時には通りません。</strong> 生産管理は調整役であり、その判断材料として数字（在庫・負荷・進捗）が要ります。</p>
+<p><strong>全員の言い分が同時には通らない。</strong> 生産管理は調整役であり、その判断材料として数字（在庫・負荷・進捗）が要る。</p>
 <h3>2.2 業務の流れ</h3>
 <!-- diagram:b-04 -->
 <div class="fig">
@@ -398,7 +398,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </svg>
 </div>
 <!-- /diagram:b-04 -->
-<p>この 8 つを 26 工程に開き、「だれが・いつ・何を見て・何を残すか」まで並べたものが <a href="32-seisan-flow.html">32 生産管理の業務フロー</a> です。</p>
+<p>この 8 つを 26 工程に開き、「だれが・いつ・何を見て・何を残すか」まで並べたものが <a href="32-seisan-flow.html">ERP 入門「生産管理の業務フロー」</a> だ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>工程</th><th>誰が</th><th>何を決める・何をする</th><th>出てくるもの</th></tr></thead><tbody>
 <tr><td>1</td><td>需要を掴む</td><td>営業</td><td>確定した注文（受注）、まだ確定していない予告（内示）、売れる見込み（需要予測）</td><td>受注・内示・予測</td></tr>
@@ -410,7 +410,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>7</td><td>出荷</td><td>倉庫・営業</td><td>顧客へ出す。ここから先は販売管理の範囲</td><td>出荷、売上</td></tr>
 <tr><td>8</td><td>原価計算</td><td>経理</td><td>その製品を作るのにいくらかかったかを計算する</td><td>製造原価 → 会計の仕訳</td></tr>
 </tbody></table></div>
-<p>2 の生産計画は、JIS では期間の長さで 3 段に分けています。</p>
+<p>2 の生産計画は、JIS では期間の長さで 3 段に分けている。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>計画</th><th>決めること</th></tr></thead><tbody>
 <tr><td>大日程計画</td><td>月別の生産量。日程の親になる長期の計画</td></tr>
@@ -418,16 +418,16 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>小日程計画</td><td>日々の作業予定</td></tr>
 </tbody></table></div>
 <h4>計画どおりには進まない — 生産統制</h4>
-<p>上の 1〜8 は一直線に見えますが、実際は <strong>5 の途中で必ずずれます</strong>（機械が止まる、材料が遅れる、不良が出る、急ぎの注文が入る）。 ずれを見つけて直す仕事を<strong>生産統制</strong>と呼び、JIS は次の活動を定義しています。</p>
+<p>上の 1〜8 は一直線に見えるが、実際は <strong>5 の途中で必ずずれる</strong>（機械が止まる、材料が遅れる、不良が出る、急ぎの注文が入る）。 ずれを見つけて直す仕事を<strong>生産統制</strong>と呼び、JIS は次の活動を定義している。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>活動</th><th>見るもの</th><th>JIS の定義（要約）</th></tr></thead><tbody>
 <tr><td><strong>進捗管理</strong>（進度管理・納期管理）</td><td>時間</td><td>仕事の進行状況を把握し、日々の進み具合を調整する</td></tr>
 <tr><td><strong>余力管理</strong>（工数管理）</td><td>能力</td><td>工程や作業者ごとに、いまの負荷と能力を把握し、作業を再配分して均衡させる</td></tr>
 <tr><td><strong>現品管理</strong>（現物管理）</td><td>物</td><td>資材・仕掛品・製品が、どこに・いくつあるかを確実に把握する</td></tr>
 </tbody></table></div>
-<blockquote><strong>生産管理の仕事の大半は、計画を立てることより、ずれた計画を直すことです。</strong> システムの要件を考えるときも「計画を作れるか」より「ずれに気づけるか・直せるか」のほうが効きます。</blockquote>
+<blockquote><strong>生産管理の仕事の大半は、計画を立てることより、ずれた計画を直すことだ。</strong> システムの要件を考えるときも「計画を作れるか」より「ずれに気づけるか・直せるか」のほうが効く。</blockquote>
 <h3>2.3 生産形態で仕事が変わる</h3>
-<p>「生産管理」とひとくくりにされますが、<strong>何を作っている会社かで、仕事の中身がまったく違います。</strong> 最初に見るべき軸は「<strong>注文を受けてから、どこから作り始めるか</strong>」です。</p>
+<p>「生産管理」とひとくくりにされるが、<strong>何を作っている会社かで、仕事の中身がまったく違う。</strong> 最初に見るべき軸は「<strong>注文を受けてから、どこから作り始めるか</strong>」だ。</p>
 <!-- diagram:b-05 -->
 <div class="fig">
 <svg viewBox="0 0 940 372" role="img" aria-label="生産形態の比較。設計、材料の調達、部品の加工、組立、出荷の 5 段階のうち、見込生産は組立までを注文の前に済ませて製品を在庫する。受注生産は材料の調達までを先に済ませる。受注仕様組立は部品の加工までを先に済ませる。個別受注設計は注文を受けてから設計を始める。" style="width:100%;height:auto;min-width:min(100%,770px);max-width:940px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
@@ -523,8 +523,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>受注仕様組立</strong>（CTO）</td><td>共通の部品・ユニットを作っておく</td><td>仕様の組み合わせと部品在庫</td><td>仕様違いの部品が足りない</td></tr>
 <tr><td><strong>個別受注設計</strong>（ETO）</td><td>何もない。注文ごとに設計から始める</td><td>案件ごとの原価と納期</td><td>設計変更で手配がやり直しになる</td></tr>
 </tbody></table></div>
-<p>4 分類の名前と英語の呼び名は Microsoft Dynamics 365 のドキュメントに拠っています（§6）。 <strong>表と図で「注文の前にどこまで済ませるか」を 1 か所に置いたのは、こちらの整理です。</strong> 実際の境目は会社と製品によって違います。 JIS は大きく<strong>見込生産</strong>（市場の需要を見越して作り、不特定の顧客に出す）と <strong>受注生産</strong>（顧客が定めた仕様の製品を作る）の 2 つに分けています。</p>
-<p>ほかにも軸があります。</p>
+<p>4 分類の名前と英語の呼び名は Microsoft Dynamics 365 のドキュメントに拠っている（§6）。 <strong>表と図で「注文の前にどこまで済ませるか」を 1 か所に置いたのは、こちらの整理だ。</strong> 実際の境目は会社と製品によって違う。 JIS は大きく<strong>見込生産</strong>（市場の需要を見越して作り、不特定の顧客に出す）と <strong>受注生産</strong>（顧客が定めた仕様の製品を作る）の 2 つに分けている。</p>
+<p>ほかにも軸がある。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>軸</th><th>分類</th><th>説明（JIS）</th></tr></thead><tbody>
 <tr><td>作り方</td><td>個別生産</td><td>個々の注文に応じて、その都度 1 回限りの生産を行う</td></tr>
@@ -532,7 +532,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td></td><td>連続生産</td><td>同一の製品を一定期間続けて生産する</td></tr>
 <tr><td>品種と量</td><td>多種少量 / 中種中量 / 少種多量</td><td>多くの種類を少しずつ作るか、少ない種類を大量に作るか</td></tr>
 </tbody></table></div>
-<p>もう 1 つ、<strong>組立型かプロセス型か</strong>という違いがあります。</p>
+<p>もう 1 つ、<strong>組立型かプロセス型か</strong>という違いがある。</p>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>組立型（ディスクリート）</th><th>プロセス型</th></tr></thead><tbody>
 <tr><td>作り方</td><td>部品を組み合わせる</td><td>原料を混ぜる・反応させる</td></tr>
@@ -540,9 +540,9 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>元に戻せるか</td><td>分解できる</td><td>戻せない</td></tr>
 <tr><td>特有の事情</td><td>部品点数が多い</td><td><strong>1 回の製造で複数の製品が同時にできる</strong>（連産品・副産物）。ロットごとに品質が違う</td></tr>
 </tbody></table></div>
-<blockquote><strong>「どの生産形態を相手にするか」を決めずに生産管理システムは設計できません。</strong> 必要な機能が形態ごとに違うためです（<a href="31-seisan-kinou.html">31 §2.3</a>）。</blockquote>
+<blockquote><strong>「どの生産形態を相手にするか」を決めずに生産管理システムは設計できない。</strong> 必要な機能が形態ごとに違うためだ（<a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> §2.3）。</blockquote>
 <h3>2.4 手配の考え方は 2 通りある</h3>
-<p>部品や材料を「どの単位でまとめて手配するか」には、大きく 2 つの流儀があります。</p>
+<p>部品や材料を「どの単位でまとめて手配するか」には、大きく 2 つの流儀がある。</p>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>MRP 方式</th><th>製番管理方式</th></tr></thead><tbody>
 <tr><td>考え方</td><td><strong>品目ごと</strong>に必要数をまとめ、在庫を引いて不足分を手配する</td><td><strong>注文（製造番号）ごと</strong>に、必要な物すべてに同じ番号を付けて手配する</td></tr>
@@ -550,19 +550,19 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>長所</td><td>在庫を共用できるので無駄が少ない</td><td>「この注文の物がどこまで進んだか」「いくらかかったか」が追いやすい</td></tr>
 <tr><td>短所</td><td>ある部品が<strong>どの注文のためのものか</strong>が見えにくい</td><td>注文ごとに手配するので、共通部品でも在庫を融通しにくい</td></tr>
 </tbody></table></div>
-<p>製番管理方式は JIS に定義があり、個別生産のほか、品種ごとの月間生産量が少ない（ロットサイズの小さい）ロット生産で用いられることが多いとされています。 両方を混ぜる運用を掲げる製品もあり、競合の GEN は「MRP と製番のハイブリッド運用」を公開しています（<a href="06-erp-landscape.html">06 §2.3</a>）。</p>
+<p>製番管理方式は JIS に定義があり、個別生産のほか、品種ごとの月間生産量が少ない（ロットサイズの小さい）ロット生産で用いられることが多いとされている。 両方を混ぜる運用を掲げる製品もあり、競合の GEN は「MRP と製番のハイブリッド運用」を公開している（<a href="06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a> §2.3）。</p>
 <h3>2.5 在庫は 3 種類ある</h3>
-<p>販売管理で「在庫」と言えば売り物（製品）のことですが、製造業の在庫は 3 段階あります。</p>
+<p>販売管理で「在庫」と言えば売り物（製品）のことだが、製造業の在庫は 3 段階ある。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>在庫</th><th>中身</th><th>誰が見るか</th></tr></thead><tbody>
 <tr><td><strong>原材料</strong></td><td>買ってきたまま、まだ手を付けていない物</td><td>購買・生産管理</td></tr>
 <tr><td><strong>仕掛品</strong>（しかかりひん）</td><td>作り始めたが、まだ完成していない物</td><td>製造・生産管理</td></tr>
 <tr><td><strong>製品</strong></td><td>完成して、売れる状態の物</td><td>営業・倉庫・生産管理</td></tr>
 </tbody></table></div>
-<p>（JIS は在庫を「原材料、仕掛品、半製品及び製品」と定義しています。<strong>半製品</strong>は、途中段階だがそのまま売ることもできる物を指すのが一般的な用法です。この説明は JIS の定義ではありません。）</p>
-<blockquote><strong>仕掛品は数えにくい在庫です。</strong> 倉庫ではなく工場の中にあり、工程が進むたびに姿も価値も変わります。 「在庫が合わない」という問題の多くはここで起きます。</blockquote>
+<p>（JIS は在庫を「原材料、仕掛品、半製品及び製品」と定義している。<strong>半製品</strong>は、途中段階だがそのまま売ることもできる物を指すのが一般的な用法だ。この説明は JIS の定義ではない。）</p>
+<blockquote><strong>仕掛品は数えにくい在庫だ。</strong> 倉庫ではなく工場の中にあり、工程が進むたびに姿も価値も変わる。 「在庫が合わない」という問題の多くはここで起きる。</blockquote>
 <h3>2.6 外に作ってもらう（外注）には法律がかかる</h3>
-<p>製造の一部を他社に委託することを外注と呼びます。発注側と受注側の規模に差がある場合、 <strong>中小受託取引適正化法（取適法）</strong>の対象になります。旧称は下請代金支払遅延等防止法（下請法）で、 改正法が <strong>2026 年 1 月 1 日に施行</strong>されています。</p>
+<p>製造の一部を他社に委託することを外注と呼ぶ。発注側と受注側の規模に差がある場合、 <strong>中小受託取引適正化法（取適法）</strong>の対象になる。旧称は下請代金支払遅延等防止法（下請法）で、 改正法が <strong>2026 年 1 月 1 日に施行</strong>されている。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>発注側の義務</th><th>条文</th><th>内容</th></tr></thead><tbody>
 <tr><td>発注内容の明示</td><td>第 4 条</td><td>委託したら<strong>直ちに</strong>、給付の内容・代金の額・支払期日・支払方法などを、書面または電磁的方法で示す</td></tr>
@@ -570,10 +570,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>支払遅延の禁止</td><td>第 5 条</td><td>支払期日を過ぎて払わないことを禁じる。<strong>手形の交付も、これに含まれる</strong></td></tr>
 <tr><td>記録の作成と保存</td><td>第 7 条</td><td>給付・受領・支払などを記録した書類または電磁的記録を作成し、保存する</td></tr>
 </tbody></table></div>
-<p>対象になるかは、資本金または従業員数で決まります（第 2 条。たとえば従業員 300 人を超える法人が、300 人以下の事業者に製造を委託する場合）。</p>
-<blockquote>外注の発注データに「いつ示したか」「いつ受け取ったか」「いつ払うか」を持たないシステムは、この法律への対応を人手に頼ることになります。 インボイスや電帳法（<a href="04-invoice-denchoho.html">04</a>）と同じく、<strong>法令がデータ項目を決める</strong>例です。</blockquote>
+<p>対象になるかは、資本金または従業員数で決まる（第 2 条。たとえば従業員 300 人を超える法人が、300 人以下の事業者に製造を委託する場合）。</p>
+<blockquote>外注の発注データに「いつ示したか」「いつ受け取ったか」「いつ払うか」を持たないシステムは、この法律への対応を人手に頼ることになる。 インボイスや電帳法（<a href="04-invoice-denchoho.html">ERP 入門「インボイス制度と電子帳簿保存法」</a>）と同じく、<strong>法令がデータ項目を決める</strong>例だ。</blockquote>
 <h3>2.7 現場でよく聞く困りごと</h3>
-<p>一般に、生産管理の現場では次のような声が出ます。</p>
+<p>一般に、生産管理の現場では次のような声が出る。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>困りごと</th><th>背景</th></tr></thead><tbody>
 <tr><td>「進捗が分からない」</td><td>進捗が紙や口頭でしか伝わっていない</td></tr>
@@ -583,19 +583,19 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>「原価が月末まで不明」</td><td>原価が締め処理のあとでしか出ない</td></tr>
 <tr><td>「表計算が無いと回らない」</td><td>計画や進捗が担当者個人の表計算ファイルにある</td></tr>
 </tbody></table></div>
-<blockquote><strong>これは一般論で、GrowthNow の顧客に聞いた結果ではありません</strong>（<a href="../verification-items.html">確認事項一覧</a> の LB-30-2）。</blockquote>
+<blockquote><strong>これは一般論で、GrowthNow の顧客に聞いた結果ではない</strong>（<a href="../verification-items.html">確認事項一覧</a> の LB-30-2）。</blockquote>
 <hr>
 <h2 id="h2">3. エンジニアの視点</h2>
 <h3>3.1 業務を 4 種類のデータで言い直す</h3>
-<p>§2 の業務は、データとしては次の 4 種類に分けられます。<strong>性質が違うので、同じ扱いをしてはいけません。</strong></p>
+<p>§2 の業務は、データとしては次の 4 種類に分けられる。<strong>性質が違うので、同じ扱いをしてはいけない。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>種類</th><th>中身</th><th>例</th><th>更新のされ方</th></tr></thead><tbody>
-<tr><td><strong>定義</strong>（マスタ）</td><td>何を、どう作るか</td><td>品目、部品表、工程の順序、設備</td><td>たまに変わる。<strong>いつから有効かを持つ</strong>（<a href="03-master-rireki.html">03</a>）</td></tr>
+<tr><td><strong>定義</strong>（マスタ）</td><td>何を、どう作るか</td><td>品目、部品表、工程の順序、設備</td><td>たまに変わる。<strong>いつから有効かを持つ</strong>（<a href="03-master-rireki.html">ERP 入門「マスタと履歴」</a>）</td></tr>
 <tr><td><strong>計画</strong></td><td>これから作る・買う予定</td><td>生産計画、手配の案</td><td><strong>計算で作られ、何度も作り直される</strong></td></tr>
 <tr><td><strong>実績</strong></td><td>実際に起きたこと</td><td>着手・完了、使った材料、作業時間、不良</td><td><strong>追記のみ</strong>。あとから書き換えない</td></tr>
 <tr><td><strong>残高</strong></td><td>その結果としての今の状態</td><td>在庫数、仕掛りの金額</td><td>実績から導かれる。直接は書き換えない</td></tr>
 </tbody></table></div>
-<blockquote><strong>販売管理との一番の違いは「計画」です。</strong> 販売管理の伝票は人が入力した事実ですが、 生産管理の計画は<strong>システムが計算して作り、条件が変わるたびに作り直します</strong>。 「昨日の計画」と「今日の計画」が違うのは不具合ではなく仕様です。</blockquote>
+<blockquote><strong>販売管理との一番の違いは「計画」だ。</strong> 販売管理の伝票は人が入力した事実だが、 生産管理の計画は<strong>システムが計算して作り、条件が変わるたびに作り直す</strong>。 「昨日の計画」と「今日の計画」が違うのは不具合ではなく仕様だ。</blockquote>
 <h3>3.2 主な登場データ</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>データ</th><th>業務での呼び名</th><th>何を表すか</th></tr></thead><tbody>
@@ -609,9 +609,9 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>実績</td><td>日報、作業報告</td><td>指図に対して実際に起きたこと</td></tr>
 <tr><td>在庫移動</td><td>入出庫</td><td>物が、どこから・どこへ・いくつ動いたか</td></tr>
 </tbody></table></div>
-<p>これらが機能としてどう組み合わさるかは <a href="31-seisan-kinou.html">31</a> で扱います。</p>
+<p>これらが機能としてどう組み合わさるかは <a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> で扱う。</p>
 <h3>3.3 業務の「ずれ」はデータの「差」として現れる</h3>
-<p>§2.2 で、生産管理の仕事の大半はずれを直すことだと書きました。システムから見ると、ずれは 2 つのデータの差です。</p>
+<p>§2.2 で、生産管理の仕事の大半はずれを直すことだと書いた。システムから見ると、ずれは 2 つのデータの差だ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>ずれ</th><th>比べるもの</th></tr></thead><tbody>
 <tr><td>納期遅れ</td><td>指図の完成予定日 ⇔ 実績の完了日</td></tr>
@@ -620,7 +620,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>時間のかかりすぎ</td><td>工順の標準時間 × 完成数 ⇔ 実績の作業時間</td></tr>
 <tr><td>在庫の不一致</td><td>帳簿の在庫数 ⇔ 棚卸しで数えた数</td></tr>
 </tbody></table></div>
-<p><strong>左右の両方がデータとして残っていなければ、差は出せません。</strong> 計画を上書きして消してしまう設計では、 「当初の予定に対してどうだったか」に答えられなくなります。</p>
+<p><strong>左右の両方がデータとして残っていなければ、差は出せない。</strong> 計画を上書きして消してしまう設計では、 「当初の予定に対してどうだったか」に答えられなくなる。</p>
 <h3>3.4 よくある失敗</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>失敗</th><th>結果</th></tr></thead><tbody>
@@ -633,48 +633,48 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <hr>
 <h2 id="h3">4. データドリブンな ERP を作る立場からの論点</h2>
 <h3>4.1 生産管理だけ「これから作る」に近い</h3>
-<p>GrowthNow の生産管理は <strong>PoC レベル</strong>です（D-08）。HCM がほぼ完成、販売管理がベータ版であるのに対し、 生産管理は実質これから作ることになります（<a href="../architecture/00-overview.html">アーキテクチャ 全体像</a>）。</p>
+<p>GrowthNow の生産管理は <strong>PoC レベル</strong>だ（D-08: 各モジュールはどこまでできているか）。HCM がほぼ完成、販売管理がベータ版であるのに対し、 生産管理は実質これから作ることになる（<a href="../architecture/00-overview.html">アーキテクチャ全体像</a>）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>要件定義のやり方</th></tr></thead><tbody>
 <tr><td>HCM・販売管理</td><td>いま動いている物（As-Is）を読み、足りないところを足す</td></tr>
 <tr><td><strong>生産管理</strong></td><td><strong>As-Is が薄い。あるべき姿（To-Be）を自分たちで書く比重が高い</strong></td></tr>
 </tbody></table></div>
-<p><strong>本トピックと <a href="31-seisan-kinou.html">31</a> は、その To-Be を書くための語彙を揃える資料です。</strong></p>
+<p><strong>本トピックと <a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> は、その To-Be を書くための語彙を揃える資料だ。</strong></p>
 <h3>4.2 最初に決めるべきは「どの生産形態を相手にするか」</h3>
-<p>§2.3 のとおり、形態で必要な機能が変わります。決まらないと機能一覧（C-1）が書けず、MRP を作るのか製番管理を作るのかも決まりません。</p>
-<p>この問いは <strong>N35</strong>、根拠になる「既存 830 社のうち製造業は何社で、どの形態か」（Q-15 と同じ根）は <strong>N36</strong> として、<a href="../open-questions.html">未決事項台帳</a> §4（起票前の候補）に置いています。</p>
+<p>§2.3 のとおり、形態で必要な機能が変わる。決まらないと機能一覧（C-1）が書けず、MRP を作るのか製番管理を作るのかも決まらない。</p>
+<p>この問いは <strong>N35</strong>（対象にする生産形態はどれか）、根拠になる「既存 830 社のうち製造業は何社で、どの形態か」は <strong>N36</strong>（Q-15: 現状クラウドサービスは何のサービスか、と同じ根）として、<a href="../open-questions.html">未決事項台帳</a> §4（起票前の候補）に置いている。</p>
 <h3>4.3 在庫は生産管理の中に置けない</h3>
-<p>製品の括り方（D-09）で、MDM（ERP と HCM が共有する層）には、マスタだけでなく在庫情報のようなトランザクションも含めると決まっています。 在庫は販売・生産・店舗の 3 つが見るためです。ただし<strong>どこまで上げるかは未決</strong>（Q-40）で、物理的な置き場所も仮置きです。 §2.5 の 3 種類の在庫を当てはめると、次の問いが出ます。</p>
+<p>製品の括り方（D-09）で、MDM（ERP と HCM が共有する層）には、マスタだけでなく在庫情報のようなトランザクションも含めると決まっている。 在庫は販売・生産・店舗の 3 つが見るためだ。ただし<strong>どこまで上げるかは未決</strong>（Q-40: MDM にどこまで上げるか）で、物理的な置き場所も仮置きだ。 §2.5 の 3 種類の在庫を当てはめると、次の問いが出る。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>在庫</th><th>見るモジュール</th><th>MDM に上げるか</th></tr></thead><tbody>
-<tr><td>製品</td><td>販売・生産・店舗</td><td>上げる（D-09 の例がこれ）</td></tr>
+<tr><td>製品</td><td>販売・生産・店舗</td><td>上げる（製品の括り方（D-09）の例がこれ）</td></tr>
 <tr><td>原材料</td><td>生産（と購買）</td><td><strong>決まっていない</strong></td></tr>
 <tr><td>仕掛品</td><td>生産だけ</td><td><strong>決まっていない</strong></td></tr>
 </tbody></table></div>
-<p>Q-40（MDM にどこまで上げるか）の具体例です。原材料と仕掛品を生産管理の中に残すと、 「全データを保有」の分析（在庫の総額、滞留）で 2 か所を見ることになります。</p>
+<p>Q-40（MDM にどこまで上げるか）の具体例だ。原材料と仕掛品を生産管理の中に残すと、 「全データを保有」の分析（在庫の総額、滞留）で 2 か所を見ることになる。</p>
 <h3>4.4 購買が対象外だと、生産管理は半分しか動かない</h3>
-<p>§2.2 の 3〜4 のとおり、所要量計算の出力の片方は「買う物の一覧」です。 <strong>購買・在庫が対象かどうかは Q-31 で未決</strong>です。</p>
+<p>§2.2 の 3〜4 のとおり、所要量計算の出力の片方は「買う物の一覧」だ。 <strong>購買・在庫が対象かどうかは Q-31 で未決</strong>だ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>購買が…</th><th>生産管理から見ると</th></tr></thead><tbody>
 <tr><td>対象に入る</td><td>手配の案をそのまま注文にできる</td></tr>
 <tr><td>対象外</td><td>手配の案を<strong>外の仕組みへ渡す連携</strong>が要る。納入予定を<strong>受け取る連携</strong>も要る</td></tr>
 </tbody></table></div>
 <h3>4.5 原価は会計の仕訳になる</h3>
-<p>§2.2 の 8 で出た製造原価は、会計の仕訳になります（<a href="02-kaikei.html">02</a>、<a href="01-erp-toha.html">01 の図「仕訳の出どころ」</a>）。 会計が ERP 群か HCM 群か対象外かは Q-39 で未決です。<strong>渡す相手が決まらないので、原価の仕訳の形も決められません。</strong></p>
+<p>§2.2 の 8 で出た製造原価は、会計の仕訳になる（<a href="02-kaikei.html">ERP 入門「会計の基本」</a>、<a href="01-erp-toha.html">ERP 入門「ERP とは何か」</a> の図「仕訳の出どころ」）。 会計をどの群に置くかは Q-39（会計・勤怠・経費・明細をどの群に置くか）で未決だ。今はブループリント原本の 4 群で、会計を独立の群に仮置きしている。<strong>渡す相手が決まらないので、原価の仕訳の形も決められない。</strong></p>
 <h3>4.6 「データドリブン」は実績を取ることから始まる</h3>
-<p>§3.3 のとおり、分析できるのは<strong>記録された実績だけ</strong>です。そして実績の記録は現場の手間です。</p>
+<p>§3.3 のとおり、分析できるのは<strong>記録された実績だけ</strong>だ。そして実績の記録は現場の手間だ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>粒度</th><th>取るもの</th><th>分かること</th><th>現場の負担</th></tr></thead><tbody>
 <tr><td>1</td><td>指図ごとの完成数だけ</td><td>何がいくつできたか</td><td>小</td></tr>
 <tr><td>2</td><td>1 ＋ 工程ごとの着手・完了</td><td>どの工程で止まっているか、工程ごとの所要時間</td><td>中</td></tr>
 <tr><td>3</td><td>2 ＋ 作業者・設備ごとの時間、材料の実消費、不良の理由</td><td>原価の内訳、稼働率、不良の原因</td><td>大</td></tr>
 </tbody></table></div>
-<p><strong>「BI ツール不要」（Q-06）で何を見せるかを決めると、現場に何を入力させるかが決まります。</strong> 逆順では決まりません。</p>
+<p><strong>「BI ツール不要」（Q-06）で何を見せるかを決めると、現場に何を入力させるかが決まる。</strong> 逆順では決まらない。</p>
 <h3>4.7 外注の法令対応は後から足しにくい</h3>
-<p>§2.6 の取適法は、発注データに日付と条件の項目を要求します。Q-04（電帳法・インボイスの対応水準）と同じ種類の論点ですが、 <strong>Q-04 の範囲に取適法は入っていません</strong>。外注を機能として持つなら、同じ場で扱う必要があります。</p>
+<p>§2.6 の取適法は、発注データに日付と条件の項目を要求する。Q-04（電帳法・インボイスの対応水準）と同じ種類の論点だが、 <strong>Q-04 の範囲に取適法は入っていない</strong>。外注を機能として持つなら、同じ場で扱う必要がある。</p>
 <hr>
 <h2 id="h4">5. 用語（業務用語 ↔ 技術用語）</h2>
-<p>このトピックで出てきた主な言葉です。生産管理の言葉をまとめて調べるときは <a href="33-seisan-yogo.html">33 生産管理の用語集</a> を使ってください。</p>
+<p>このトピックで出てきた主な言葉だ。生産管理の言葉をまとめて調べるときは <a href="33-seisan-yogo.html">ERP 入門「生産管理の用語集」</a> を使う。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>業務用語</th><th>読み・英語</th><th>技術的には</th><th>注意</th></tr></thead><tbody>
 <tr><td>QCD</td><td>品質・原価・納期</td><td>評価指標の 3 分類</td><td>生産管理の目的そのもの</td></tr>
@@ -690,7 +690,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>見込生産 / 受注生産</td><td>MTS / MTO</td><td>需要の起点（予測か受注か）</td><td>1 社の中に両方あることが多い</td></tr>
 <tr><td>生産統制</td><td><span class="badge b-mute">—</span></td><td>計画と実績の差の検知と是正</td><td>本トピックでは進捗・余力・現品の 3 つを取り上げた</td></tr>
 </tbody></table></div>
-<blockquote><strong>「在庫」と「現品」は同じではありません。</strong> 在庫は帳簿上の数、現品は実際にそこにある物です。 両者が一致していることを確かめる作業が棚卸しです。</blockquote>
+<blockquote><strong>「在庫」と「現品」は同じではない。</strong> 在庫は帳簿上の数、現品は実際にそこにある物だ。 両者が一致していることを確かめる作業が棚卸しだ。</blockquote>
 <hr>
 <h2 id="h5">6. 出典</h2>
 <div class="table-wrap"><table>
@@ -703,8 +703,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><a href="../open-questions.html">未決事項台帳</a></td><td>D-08 / D-09 / Q-04 / Q-06 / Q-15 / Q-31 / Q-39 / Q-40</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>一次情報なし</td><td>§2.1 の部門間の板挟み、§2.2 の 8 工程の並べ方と「必ずずれる」「仕事の大半はずれを直すこと」、§2.3 の表の「注文が来る前に済ませておくこと」「管理の中心」「困りごと」と図の注文の位置、組立型／プロセス型の表（連産品・副産物を除く）、§2.4 の長所・短所、§2.5 の表、§2.7、§3 全体、§5</td><td>モデルの知識と、こちらの整理に基づく記述</td></tr>
 </tbody></table></div>
-<p>Microsoft Learn の日本語版は機械翻訳で用語が崩れていたため（かんばんが別の語になる等）、英語版を根拠にしました。</p>
-  <p class="updated">生成: 2026-12-17 15:18</p>
+<p>Microsoft Learn の日本語版は機械翻訳で用語が崩れていたため（かんばんが別の語になる等）、英語版を根拠にした。</p>
+  <p class="updated">生成: 2026-12-17 16:17</p>
 </div>
 
 <div id="figBar">

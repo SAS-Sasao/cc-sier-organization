@@ -270,15 +270,15 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>領域</td><td>学習</td></tr>
 <tr><td>段階</td><td>常設</td></tr>
 <tr><td>成果物</td><td>C-1</td></tr>
-<tr><td>対象</td><td>初学者（業務・エンジニア両方）。<a href="30-seisan-gyomu.html">30 生産管理の業務</a> を読んだ人</td></tr>
+<tr><td>対象</td><td>初学者（業務・エンジニア両方）。<a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> を読んだ人</td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="30-seisan-gyomu.html">30 生産管理の業務</a> / <a href="32-seisan-flow.html">32 業務フロー</a> / <a href="33-seisan-yogo.html">33 用語集</a> / <a href="03-master-rireki.html">03 マスタと履歴</a> / <a href="06-erp-landscape.html">06 世の中の ERP</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="00-curriculum.html">ERP 入門「学習ロードマップ」</a> / <a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> / <a href="32-seisan-flow.html">ERP 入門「生産管理の業務フロー」</a> / <a href="33-seisan-yogo.html">ERP 入門「生産管理の用語集」</a> / <a href="03-master-rireki.html">ERP 入門「マスタと履歴」</a> / <a href="06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
-<blockquote><strong>この資料は一般論です。</strong> 機能の構成は、公開されている他社製品のドキュメントと JIS の用語定義から組み立てました。 GrowthNow の既存の生産管理アプリ（PoC レベル）がどの機能を持っているかは見ていません（<a href="../verification-items.html">確認事項一覧</a> の LB-31-1）。</blockquote>
+<blockquote><strong>この資料は一般論だ。</strong> 機能の構成は、公開されている他社製品のドキュメントと JIS の用語定義から組み立てた。 GrowthNow の既存の生産管理アプリ（PoC レベル）がどの機能を持っているかは見ていない（<a href="../verification-items.html">確認事項一覧</a> の LB-31-1）。</blockquote>
 <hr>
 <h2 id="h0">1. ひとことで</h2>
-<p><strong>生産管理システムの機能は、「定義する → 計画する → 指示して記録する → 評価する」の 4 段に並びます。</strong></p>
-<p>中核は次の 5 つです。ほかの機能はこの 5 つの入力を作るか、出力を使うかのどちらかです。</p>
+<p><strong>生産管理システムの機能は、「定義する → 計画する → 指示して記録する → 評価する」の 4 段に並ぶ。</strong></p>
+<p>中核は次の 5 つだ。ほかの機能はこの 5 つの入力を作るか、出力を使うかのどちらかだ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>中核</th><th>ひとことで</th></tr></thead><tbody>
 <tr><td>部品表（BOM）</td><td>何を作るのに、何がいくつ要るか</td></tr>
@@ -287,7 +287,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>実績</td><td>実際に何が起きたか</td></tr>
 <tr><td>原価</td><td>いくらかかったか</td></tr>
 </tbody></table></div>
-<p><strong>全部が最初から要るわけではありません。</strong> 生産形態（<a href="30-seisan-gyomu.html">30 §2.3</a>）で必須の機能が変わります。</p>
+<p><strong>全部が最初から要るわけではない。</strong> 生産形態（<a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> §2.3）で必須の機能が変わる。</p>
 <hr>
 <h2 id="h1">2. 業務の視点 — 機能は「誰の、どの困りごとを解くか」で読む</h2>
 <h3>2.1 機能の全体図</h3>
@@ -391,7 +391,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </svg>
 </div>
 <!-- /diagram:b-06 -->
-<p>図の右側の「共有する層」は GrowthNow の構成（D-09）を先取りして描いたものです。<strong>在庫をそこに置くのは仮置き</strong>で、どこまで上げるかは未決です（Q-40。§4.4）。</p>
+<p>図の右側の「共有する層」は GrowthNow の構成（D-09: 製品の括り方）を先取りして描いたものだ。<strong>在庫をそこに置くのは仮置き</strong>で、どこまで上げるかは未決だ（Q-40: MDM にどこまで上げるか。§4.4）。</p>
 <h3>2.2 機能の一覧</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>段</th><th>#</th><th>機能</th><th>何をするか</th><th>主に使う人</th><th>無いと何が起きるか</th></tr></thead><tbody>
@@ -410,7 +410,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>評価する</strong></td><td>13</td><td>原価</td><td>材料費・労務費・間接費を製品ごとに集計する。予定との差を出す</td><td>経理・生産管理</td><td>儲かっている製品と損をしている製品が分からない</td></tr>
 <tr><td></td><td>14</td><td>進捗・予実の表示</td><td>計画と実績の差を、指図・工程・設備・期間の単位で見せる</td><td>全員</td><td>問題に気づくのが納期の当日になる</td></tr>
 </tbody></table></div>
-<p>機能の区切り方は、Microsoft Dynamics 365 の構成（部品表・工順・製造オーダー・原価管理・マスター プラン）と Business Central の製造機能の説明（計画・日程・実行・分析、外注、品質、原価）を参考にしています（§6）。<strong>14 という数に根拠はなく、区切り方しだいで増減します。</strong></p>
+<p>機能の区切り方は、Microsoft Dynamics 365 の構成（部品表・工順・製造オーダー・原価管理・マスター プラン）と Business Central の製造機能の説明（計画・日程・実行・分析、外注、品質、原価）を参考にしている（§6）。<strong>14 という数に根拠はなく、区切り方しだいで増減する。</strong></p>
 <h3>2.3 生産形態で要る機能が変わる</h3>
 <p>◎ 無いと業務が回らない ／ ○ あると効く ／ △ 場合による ／ — 該当しない</p>
 <div class="table-wrap"><table>
@@ -425,10 +425,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>ロット追跡・有効期限</td><td><span class="badge b-info">○</span></td><td><span class="badge b-info">○</span></td><td><span class="badge b-info">○</span></td><td><span class="badge b-mute">△</span></td><td><strong>◎</strong></td></tr>
 <tr><td>連産品・副産物</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td><td><strong>◎</strong></td></tr>
 </tbody></table></div>
-<p>列は <a href="30-seisan-gyomu.html">30 §2.3</a> の 4 分類に、プロセス型を足したものです。</p>
-<blockquote><strong>この表はこちらの整理です。</strong> 製品ベンダーの資料で確かめられたのは 2 点だけです。 個別受注向けの TECHS-S NOA が「部品マスタなどの事前登録なしで運用できる」「仕掛中の原価と完成時予測原価が把握できる」ことを掲げていること、 GEN が「MRP と製番のハイブリッド運用」を掲げていることです（§6）。</blockquote>
+<p>列は <a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> §2.3 の 4 分類に、プロセス型を足したものだ。</p>
+<blockquote><strong>この表はこちらの整理だ。</strong> 製品ベンダーの資料で確かめられたのは 2 点だけだ。 個別受注向けの TECHS-S NOA が「部品マスタなどの事前登録なしで運用できる」「仕掛中の原価と完成時予測原価が把握できる」ことを掲げていること、 GEN が「MRP と製番のハイブリッド運用」を掲げていることだ（§6）。</blockquote>
 <h3>2.4 どこから作るか</h3>
-<p>機能には依存の順があります。後ろの機能は、前の機能のデータが正しいことを前提にします。</p>
+<p>機能には依存の順がある。後ろの機能は、前の機能のデータが正しいことを前提にする。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>順</th><th>機能</th><th>前提になるもの</th><th>これで初めて言えること</th></tr></thead><tbody>
 <tr><td>1</td><td>品目、在庫・現品</td><td><span class="badge b-mute">—</span></td><td>「何が、どこに、いくつある」</td></tr>
@@ -437,12 +437,12 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>4</td><td>工順、原価</td><td>2・3（実績の時間と材料が取れていること）</td><td>「いくらかかった。予定と比べてどうか」</td></tr>
 <tr><td>5</td><td>負荷・日程計画</td><td>3・4（工順と設備能力が正しいこと）</td><td>「能力的に実行できる計画か」</td></tr>
 </tbody></table></div>
-<p>14 機能のうち主な 9 つだけを並べました。残りは、設備・カレンダーが 5 の前提、需要と生産計画が 3 の入力、購買・外注の手配が 3 の出力の受け皿、品質検査が 2 の実績の一部、進捗・予実の表示が 2 以降のどこにでも載る、という位置づけです。</p>
-<blockquote><strong>在庫の数字が合っていない状態で所要量計算を入れても、間違った手配が速く出るだけです。</strong> 計算の機能は、記録の機能が回ってから載せるものです。</blockquote>
+<p>14 機能のうち主な 9 つだけを並べた。残りは、設備・カレンダーが 5 の前提、需要と生産計画が 3 の入力、購買・外注の手配が 3 の出力の受け皿、品質検査が 2 の実績の一部、進捗・予実の表示が 2 以降のどこにでも載る、という位置づけだ。</p>
+<blockquote><strong>在庫の数字が合っていない状態で所要量計算を入れても、間違った手配が速く出るだけだ。</strong> 計算の機能は、記録の機能が回ってから載せるものだ。</blockquote>
 <hr>
 <h2 id="h2">3. エンジニアの視点 — 主な機能の中身</h2>
 <h3>3.1 部品表（BOM）</h3>
-<p>親の品目 1 つを作るのに必要な子の品目と数量（<strong>員数</strong>）の一覧です。子がさらに子を持つので、全体は木の形になります。</p>
+<p>親の品目 1 つを作るのに必要な子の品目と数量（<strong>員数</strong>）の一覧だ。子がさらに子を持つので、全体は木の形になる。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>論点</th><th>中身</th></tr></thead><tbody>
 <tr><td>階層の持ち方</td><td><strong>1 つの部品表は 1 階層だけ</strong>を持ち、子の品目が自分の部品表を持つことで多段になる（Dynamics 365 の方式）</td></tr>
@@ -451,7 +451,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>種類</td><td>設計用（E-BOM）、製造用、計画用、原価計算用。<strong>単純な導入では計画用・製造用・原価計算用を 1 つで兼ねられる</strong>。設計変更が頻繁だと分かれる</td></tr>
 <tr><td>見せ方</td><td>親子の連鎖を木で見せる<strong>ストラクチャ型</strong>と、表で見せる<strong>サマリー型</strong>（JIS）</td></tr>
 </tbody></table></div>
-<p><strong>製造指図を作るとき、部品表をその指図にコピーします。</strong> 指図ができたあとに部品表が改版されても、 その指図は当時の構成のまま残ります。<a href="03-master-rireki.html">03 マスタと履歴</a> のスナップショットと同じ考え方です。</p>
+<p><strong>製造指図を作るとき、部品表をその指図にコピーする。</strong> 指図ができたあとに部品表が改版されても、 その指図は当時の構成のまま残る。<a href="03-master-rireki.html">ERP 入門「マスタと履歴」</a> のスナップショットと同じ考え方だ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>よくある失敗</th><th>結果</th></tr></thead><tbody>
 <tr><td>版を持たず上書きする</td><td>過去の指図・原価が再現できない</td></tr>
@@ -459,7 +459,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>歩留りを持たない</td><td>不良の分だけ必ず足りなくなる</td></tr>
 </tbody></table></div>
 <h3>3.2 工順</h3>
-<p>製品を作る工程の順序です。Dynamics 365 では、工程ごとに次を定義します。</p>
+<p>製品を作る工程の順序だ。Dynamics 365 では、工程ごとに次を定義する。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>意味</th><th>使われる先</th></tr></thead><tbody>
 <tr><td>工程の順序</td><td>次にどの工程へ進むか。直列が基本で、並行して進む形も定義できる</td><td>日程計画</td></tr>
@@ -467,16 +467,16 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>段取り時間・加工時間</td><td>準備にかかる時間と、1 個あたりにかかる時間</td><td>日程計画・原価</td></tr>
 <tr><td>原価の計算方法</td><td>時間にどの単価を掛けるか</td><td>原価</td></tr>
 </tbody></table></div>
-<p><strong>部品表が「物」の定義なら、工順は「時間と能力」の定義です。</strong> 両方が揃って初めて、製品の見積原価が計算できます。</p>
+<p><strong>部品表が「物」の定義なら、工順は「時間と能力」の定義だ。</strong> 両方が揃って初めて、製品の見積原価が計算できる。</p>
 <h3>3.3 所要量計算（MRP）</h3>
-<p>JIS の定義では、<strong>生産計画・部品構成表・在庫の 3 つの情報</strong>に基づいて、資材の必要量と時期を求める仕組みです。</p>
-<p>品目は 2 種類に分けて扱います。</p>
+<p>JIS の定義では、<strong>生産計画・部品構成表・在庫の 3 つの情報</strong>に基づいて、資材の必要量と時期を求める仕組みだ。</p>
+<p>品目は 2 種類に分けて扱う。</p>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>意味</th><th>数量の決まり方</th></tr></thead><tbody>
 <tr><td>独立需要品目</td><td>外から需要が来る品目（製品など）</td><td>受注や予測で決まる</td></tr>
 <tr><td>従属需要品目</td><td>上位の品目の需要から決まる品目（部品・材料）</td><td><strong>計算で決まる</strong></td></tr>
 </tbody></table></div>
-<p>計算の手順は 4 つです。</p>
+<p>計算の手順は 4 つだ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>手順</th><th>すること</th></tr></thead><tbody>
 <tr><td>1. 総所要量</td><td>親の計画数量 × 員数</td></tr>
@@ -485,7 +485,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>4. 先行</td><td>必要な日からリードタイムの分だけさかのぼって、着手日・発注日を決める</td></tr>
 </tbody></table></div>
 <h4>計算例</h4>
-<p>製品 A を第 5 週に 100 個出荷します。A は部品 B を 2 個と部品 C を 1 個使います。 話を簡単にするため、<strong>引当量（ほかの使い道が決まっている数）は 0</strong> とし、C の発注残 30 個は第 4 週までに納入される前提にします。</p>
+<p>製品 A を第 5 週に 100 個出荷する。A は部品 B を 2 個と部品 C を 1 個使う。 話を簡単にするため、<strong>引当量（ほかの使い道が決まっている数）は 0</strong> とし、C の発注残 30 個は第 4 週までに納入される前提にする。</p>
 <!-- diagram:b-07 -->
 <div class="fig">
 <svg viewBox="0 0 940 318" role="img" aria-label="所要量計算の例。製品 A を第 5 週に 100 個出荷するには、組立に 1 週かかるので第 4 週に着手する。部品 B と部品 C は第 4 週に揃っている必要があり、納入に 2 週かかる B は第 2 週に 150 個、1 週かかる C は第 3 週に 100 個を発注する。" style="width:100%;height:auto;min-width:min(100%,770px);max-width:940px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
@@ -543,7 +543,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>B（部品）</td><td>第 4 週</td><td>100 × 2 = 200</td><td>50</td><td>0</td><td><strong>150</strong></td><td>150</td><td>2 週</td><td><strong>第 2 週に発注</strong></td></tr>
 <tr><td>C（部品）</td><td>第 4 週</td><td>100 × 1 = 100</td><td>20</td><td>30</td><td><strong>50</strong></td><td>100（発注は 100 個単位）</td><td>1 週</td><td><strong>第 3 週に発注</strong></td></tr>
 </tbody></table></div>
-<p>B と C が必要な週は第 5 週ではなく<strong>第 4 週</strong>です。A の着手日に揃っていなければならないためです。 C は 50 個足りないだけですが、100 個単位でしか買えないので 100 個を発注し、50 個が在庫に残ります。</p>
+<p>B と C が必要な週は第 5 週ではなく<strong>第 4 週</strong>だ。A の着手日に揃っていなければならないためだ。 C は 50 個足りないだけだが、100 個単位でしか買えないので 100 個を発注し、50 個が在庫に残る。</p>
 <h4>MRP の弱点</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>弱点</th><th>中身</th><th>対処する機能</th></tr></thead><tbody>
@@ -552,9 +552,9 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>入力が正しい前提</td><td>部品表・在庫・リードタイムのどれかが違えば、答えも違う</td><td>記録の機能の精度（§2.4）</td></tr>
 <tr><td>出どころが見えにくい</td><td>「この部品はどの注文のためか」が、まとめた時点で分からなくなる</td><td>親の所要をたどる機能（JIS の用語でペギング）</td></tr>
 </tbody></table></div>
-<p>資材だけでなく要員・設備も計画の対象にした考え方を、JIS は従来の MRP と区別して <strong>MRP II</strong> と呼ぶことがあるとしています。</p>
+<p>資材だけでなく要員・設備も計画の対象にした考え方を、JIS は従来の MRP と区別して <strong>MRP II</strong> と呼ぶことがあるとしている。</p>
 <h3>3.4 製造指図と状態</h3>
-<p>製造指図は「作って終わり」のデータではなく、<strong>状態を持って進みます</strong>。Dynamics 365 の例です。</p>
+<p>製造指図は「作って終わり」のデータではなく、<strong>状態を持って進む</strong>。Dynamics 365 の例だ。</p>
 <!-- diagram:b-08 -->
 <div class="fig">
 <svg viewBox="0 0 1020 232" role="img" aria-label="製造指図の状態遷移。作成、見積、日程確定までは現場に出す前の段階で、人が見直せる。リリース、着手、完了報告は現場で進行中の段階で、実績を積み、原則見直さない。終了で実際原価が確定し、以後は原価を計上できない。" style="width:100%;height:auto;min-width:min(100%,836px);max-width:1020px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
@@ -620,17 +620,17 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>完了報告</td><td><strong>完成品の在庫が増える</strong>。仕掛品の会計を使う場合、仕掛品を減らして製品を増やす仕訳が起きる</td></tr>
 <tr><td>終了</td><td>実際原価を計算し、見積原価と置き換える。<strong>これ以降、その指図に原価を計上できない</strong></td></tr>
 </tbody></table></div>
-<p>状態の名前と各状態で起きることは Dynamics 365 のドキュメントに拠ります。<strong>図の下の 3 つの区間分けは、こちらの整理です。</strong></p>
-<p>計算や人が計画を動かしてよい範囲は、次の 3 段で考えます。</p>
+<p>状態の名前と各状態で起きることは Dynamics 365 のドキュメントに拠る。<strong>図の下の 3 つの区間分けは、こちらの整理だ。</strong></p>
+<p>計算や人が計画を動かしてよい範囲は、次の 3 段で考える。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>段階</th><th>動かしてよいか</th></tr></thead><tbody>
 <tr><td>計画オーダ（計算が出した案）</td><td>再計算のたびに作り直してよい</td></tr>
 <tr><td>確定後・リリース前</td><td><strong>再計算では動かさない</strong>。人が日程や数量を見直すことはできる</td></tr>
 <tr><td>リリース後</td><td>現場が動いているので、人による見直しも原則しない。実績を積むだけ</td></tr>
 </tbody></table></div>
-<blockquote><strong>これは 1 製品の例で、状態の名前と数は製品ごとに違います。</strong> ただし 「現場に出す前と後を分ける」「完成の報告と、原価の確定を分ける」という 2 つの区切りは外せない、とこちらは考えます。 前者は人が見直してよい範囲を、後者は会計の締め（<a href="02-kaikei.html">02</a>）との関係を決めるためです。</blockquote>
+<blockquote><strong>これは 1 製品の例で、状態の名前と数は製品ごとに違う。</strong> ただし 「現場に出す前と後を分ける」「完成の報告と、原価の確定を分ける」という 2 つの区切りは外せない、とこちらは考える。 前者は人が見直してよい範囲を、後者は会計の締め（<a href="02-kaikei.html">ERP 入門「会計の基本」</a>）との関係を決めるためだ。</blockquote>
 <h3>3.5 実績の収集と、現場システムとの境界</h3>
-<p>記録する実績は 4 種類です（Business Central の説明による）。</p>
+<p>記録する実績は 4 種類だ（Business Central の説明による）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>実績</th><th>何に使うか</th></tr></thead><tbody>
 <tr><td>材料の消費</td><td>在庫を減らす。材料費</td></tr>
@@ -638,34 +638,34 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>完成数</td><td>在庫を増やす。進捗</td></tr>
 <tr><td>不良（仕損）</td><td>歩留り。品質</td></tr>
 </tbody></table></div>
-<p>材料の消費は、1 件ずつ入力する方法のほかに、<strong>自動で引き落とす</strong>方法があります。</p>
+<p>材料の消費は、1 件ずつ入力する方法のほかに、<strong>自動で引き落とす</strong>方法がある。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>方法</th><th>いつ引き落とすか</th><th>向く場面</th></tr></thead><tbody>
 <tr><td>個別に計上</td><td>使うたび</td><td>高価な材料、使用量がばらつく材料</td></tr>
 <tr><td>先引き（フォワードフラッシュ）</td><td>指図の着手時に、予定量をまとめて</td><td>予定どおり使う前提の材料</td></tr>
 <tr><td>後引き（バックフラッシュ）</td><td>完成の報告時に、完成数 × 員数で</td><td>安価で数えるのが割に合わない材料（ねじ等）</td></tr>
 </tbody></table></div>
-<p><strong>自動引き落としは入力の手間を減らしますが、「実際に何個使ったか」というデータは残りません</strong>（残るのは理論値です）。</p>
+<p><strong>自動引き落としは入力の手間を減らすが、「実際に何個使ったか」というデータは残らない</strong>（残るのは理論値だ）。</p>
 <h4>ERP と現場システム（MES）の境界</h4>
-<p>国際規格 ISA-95 は、工場のシステムを 5 つの階層（レベル 0〜4）に分けています。</p>
+<p>国際規格 ISA-95 は、工場のシステムを 5 つの階層（レベル 0〜4）に分けている。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>階層</th><th>中身</th><th>システムの例</th></tr></thead><tbody>
 <tr><td>レベル 4</td><td>事業の計画と物流</td><td><strong>ERP</strong></td></tr>
 <tr><td>レベル 3</td><td>製造の運用管理</td><td><strong>MES</strong>（製造実行システム）など</td></tr>
 <tr><td>レベル 0〜2</td><td>物理的な工程そのもの、検知と操作、監視と制御</td><td>機械、センサー、PLC などの制御機器</td></tr>
 </tbody></table></div>
-<p>ISA-95 は主に<strong>レベル 3 と 4 の間の受け渡し</strong>を扱う規格です。</p>
-<blockquote><strong>生産管理システム（ERP 側）は「何をいくつ作れ」を出し、「いくつできた」を受け取ります。</strong> 設備が秒単位で何をしたかはレベル 3 以下の仕事です。どこまでを自分で持つかを決めないと、範囲が際限なく広がります。</blockquote>
+<p>ISA-95 は主に<strong>レベル 3 と 4 の間の受け渡し</strong>を扱う規格だ。</p>
+<blockquote><strong>生産管理システム（ERP 側）は「何をいくつ作れ」を出し、「いくつできた」を受け取る。</strong> 設備が秒単位で何をしたかはレベル 3 以下の仕事だ。どこまでを自分で持つかを決めないと、範囲が際限なく広がる。</blockquote>
 <h3>3.6 購買・外注の手配</h3>
-<p>所要量計算の出力のうち「買う物」「外に出す物」は、注文になります。</p>
+<p>所要量計算の出力のうち「買う物」「外に出す物」は、注文になる。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>論点</th><th>中身</th></tr></thead><tbody>
 <tr><td>案から注文へ</td><td>計算の案をそのまま注文にせず、人が確かめて確定する段階を挟む</td></tr>
 <tr><td>納入の管理</td><td>注文した数に対して、いつ・いくつ納入されたか。<strong>発注残</strong>は所要量計算の入力になる（§3.3）</td></tr>
 <tr><td>外注</td><td>指図の全部または一部の工程を、外の会社に出す</td></tr>
-<tr><td>法令</td><td>外注は取適法の対象になりうる（<a href="30-seisan-gyomu.html">30 §2.6</a>）</td></tr>
+<tr><td>法令</td><td>外注は取適法の対象になりうる（<a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> §2.6）</td></tr>
 </tbody></table></div>
-<p>取適法の条文から、外注の発注データに要る項目を引くと次のとおりです。</p>
+<p>取適法の条文から、外注の発注データに要る項目を引くと次のとおりだ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>条文</th><th>発注データに要る項目</th></tr></thead><tbody>
 <tr><td>第 4 条（明示）</td><td>給付の内容、代金の額、支払期日、支払方法。<strong>示した日時と方法</strong>（書面か電磁的方法か）</td></tr>
@@ -673,7 +673,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>第 5 条（遵守事項）</td><td>支払手段（手形でないこと）、代金を減額した場合の理由</td></tr>
 <tr><td>第 7 条（記録の保存）</td><td>上記と、受領・支払の記録を保存する仕組み</td></tr>
 </tbody></table></div>
-<p>項目の細目は公正取引委員会規則で定められており、<strong>そちらは読んでいません</strong>（<a href="../verification-items.html">確認事項一覧</a> の LB-31-8）。</p>
+<p>項目の細目は公正取引委員会規則で定められており、<strong>そちらは読んでいない</strong>（<a href="../verification-items.html">確認事項一覧</a> の LB-31-8）。</p>
 <h3>3.7 在庫・現品</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>論点</th><th>中身</th></tr></thead><tbody>
@@ -728,25 +728,25 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </svg>
 </div>
 <!-- /diagram:b-09 -->
-<p>製品の原価は、材料費・労務費・間接費の 3 つで組み立てます（Dynamics 365 は material / labor / overhead と呼んでいます）。</p>
+<p>製品の原価は、材料費・労務費・間接費の 3 つで組み立てる（Dynamics 365 は material / labor / overhead と呼んでいる）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>要素</th><th>元になるデータ</th><th>計算</th></tr></thead><tbody>
 <tr><td>材料費</td><td>材料の消費実績（§3.5）</td><td>消費数 × 材料の単価</td></tr>
 <tr><td>労務費</td><td>作業時間の実績、工順（§3.2）</td><td>時間 × 時間あたりの単価</td></tr>
 <tr><td>間接費</td><td>工場の家賃・設備の償却・電気代など、製品に直接ひも付かない費用</td><td>決めた基準で製品に割り振る（<strong>配賦</strong>）</td></tr>
 </tbody></table></div>
-<p>評価の方式は大きく 2 つです。</p>
+<p>評価の方式は大きく 2 つだ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>標準原価</th><th>実際原価</th></tr></thead><tbody>
 <tr><td>考え方</td><td>あらかじめ決めた単価で計算し、実際との<strong>差</strong>を別に出す</td><td>実際にかかった額で計算する</td></tr>
 <tr><td>長所</td><td>月の途中でも原価が分かる。差が管理の材料になる</td><td>実態に近い</td></tr>
 <tr><td>短所</td><td>標準の決め方と見直しに手間がかかる</td><td>締めるまで確定しない。単価の決め方（先入先出・移動平均など）で結果が変わる</td></tr>
 </tbody></table></div>
-<p>Dynamics 365 は両方に対応しており、実際原価の側で先入先出・後入先出・移動平均・期間の加重平均を挙げています。</p>
-<blockquote><strong>原価は、生産管理が作って会計が使うデータです。</strong> 指図の終了（§3.4）で実際原価が確定し、仕訳になります。 月をまたぐ指図は、月末時点の仕掛品の金額を出す必要があります。<strong>締めの日程に合わせて実績が入力されていること</strong>が前提です。</blockquote>
+<p>Dynamics 365 は両方に対応しており、実際原価の側で先入先出・後入先出・移動平均・期間の加重平均を挙げている。</p>
+<blockquote><strong>原価は、生産管理が作って会計が使うデータだ。</strong> 指図の終了（§3.4）で実際原価が確定し、仕訳になる。 月をまたぐ指図は、月末時点の仕掛品の金額を出す必要がある。<strong>締めの日程に合わせて実績が入力されていること</strong>が前提だ。</blockquote>
 <h3>3.9 データの骨格</h3>
 <div class="table-wrap"><table>
-<thead><tr><th>データ</th><th>種類（<a href="30-seisan-gyomu.html">30 §3.1</a> を細分）</th><th>履歴の持ち方</th><th>注意</th></tr></thead><tbody>
+<thead><tr><th>データ</th><th>種類（<a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> §3.1 を細分）</th><th>履歴の持ち方</th><th>注意</th></tr></thead><tbody>
 <tr><td>品目</td><td>定義</td><td>有効期間</td><td>単位の換算を持つ</td></tr>
 <tr><td>部品表・工順</td><td>定義</td><td><strong>版 ＋ 有効期間 ＋ 承認</strong></td><td>指図にコピーする</td></tr>
 <tr><td>需要（受注・内示・予測）</td><td>計画の入力</td><td>変更の履歴</td><td>内示と受注を区別する</td></tr>
@@ -756,11 +756,11 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>在庫移動</td><td>実績</td><td>追記のみ</td><td>残高（在庫数）はここから導く</td></tr>
 <tr><td>原価</td><td>実績から導く</td><td>締めで確定</td><td>確定後は動かさない</td></tr>
 </tbody></table></div>
-<p>30 §3.1 の 4 種類（定義・計画・実績・残高）のうち、計画を「入力」「案」「確定」に分けて書いています。残高にあたる在庫数と仕掛りの金額は、在庫移動と原価の行に含めました。</p>
+<p>ERP 入門「生産管理の業務」§3.1 の 4 種類（定義・計画・実績・残高）のうち、計画を「入力」「案」「確定」に分けて書いている。残高にあたる在庫数と仕掛りの金額は、在庫移動と原価の行に含めた。</p>
 <hr>
 <h2 id="h3">4. データドリブンな ERP を作る立場からの論点</h2>
 <h3>4.1 機能の数では競いにくい</h3>
-<p>GrowthNow の生産管理は PoC レベルです（D-08）。一方、<a href="06-erp-landscape.html">06</a> で最も近い競合とした GEN は、生産管理の公式ページで次の機能を公開しています。</p>
+<p>GrowthNow の生産管理は PoC レベルだ（D-08: 各モジュールはどこまでできているか）。一方、<a href="06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a> で最も近い競合とした GEN は、生産管理の公式ページで次の機能を公開している。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>§2.2 の番号</th><th>GEN が公開している機能</th></tr></thead><tbody>
 <tr><td>6</td><td>MRP エンジン（製番管理と併用できる）</td></tr>
@@ -774,19 +774,19 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><span class="badge b-mute">—</span></td><td>AI（レポートデータの分析、数式の助言）</td></tr>
 <tr><td>2・5・9・11・12・14</td><td>「その他の主な機能」の一覧: 計画生産、製番管理、購買管理、外注管理、在庫管理、品質管理、<strong>構成表</strong>、BI 分析 など</td></tr>
 </tbody></table></div>
-<p>§1 の中核 5 つは、<strong>どれも公式ページに記載があります</strong>（部品表は「構成表」として機能一覧に、製造指図は負荷管理の説明の中に「製造指示」として出てきます）。ただし記載があることを確かめただけで、中身の深さは見ていません。</p>
-<p><strong>PoC から同じ機能を積み上げても、追いつくだけで差にはなりません。</strong></p>
+<p>§1 の中核 5 つは、<strong>どれも公式ページに記載がある</strong>（部品表は「構成表」として機能一覧に、製造指図は負荷管理の説明の中に「製造指示」として出てくる）。ただし記載があることを確かめただけで、中身の深さは見ていない。</p>
+<p><strong>PoC から同じ機能を積み上げても、追いつくだけで差にはならない。</strong></p>
 <h3>4.2 差になりうるのは「作業時間」と「勤怠・給与」が同じ製品にあること</h3>
-<p><a href="06-erp-landscape.html">06 §4.6</a> は、機能面の差を「販売・生産から日本の勤怠・給与まで 1 つで持つこと」としました。 これを生産管理の言葉に直すと、次のようになります。</p>
+<p><a href="06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a> §4.6 は、機能面の差を「販売・生産から日本の勤怠・給与まで 1 つで持つこと」とした。 これを生産管理の言葉に直すと、次のようになる。</p>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>一般の生産管理システム</th><th>勤怠・給与を同じ製品に持つ場合</th></tr></thead><tbody>
 <tr><td>労務費の単価</td><td>あらかじめ決めた時間単価（賃率）を掛ける</td><td><strong>給与の実績から出せる可能性がある</strong></td></tr>
 <tr><td>作業時間</td><td>現場が生産管理に入力する</td><td>勤怠の打刻と突き合わせられる。<strong>二重入力を無くせる可能性がある</strong></td></tr>
 <tr><td>直接作業と間接作業の割合</td><td>別に集計する</td><td>勤怠の総時間 − 指図に計上した時間、で出せる</td></tr>
 </tbody></table></div>
-<blockquote><strong>これは仮説で、成り立つかは確かめていません。</strong> 少なくとも次の 3 つが条件になります。 勤怠が指図・工程の単位で時間を持てること。給与の情報を原価計算に使ってよい権限の設計ができること（個人の給与が原価の明細から逆算できてはいけない）。 HCM と生産管理の連携が実装されること（D-08 のとおり、連携機能はどのモジュールでも未実装）。</blockquote>
+<blockquote><strong>これは仮説で、成り立つかは確かめていない。</strong> 少なくとも次の 3 つが条件になる。 勤怠が指図・工程の単位で時間を持てること。給与の情報を原価計算に使ってよい権限の設計ができること（個人の給与が原価の明細から逆算できてはいけない）。 HCM と生産管理の連携が実装されること（D-08: 各モジュールはどこまでできているか。連携機能はどのモジュールでも未実装）。</blockquote>
 <h3>4.3 「BI ツール不要」は、計画の写しを残す設計を要求する</h3>
-<p>所要量計算の案は再計算で作り直されます（§3.3）。そのまま作ると、<strong>「当初の計画に対して実績はどうだったか」に答えられません。</strong></p>
+<p>所要量計算の案は再計算で作り直される（§3.3）。そのまま作ると、<strong>「当初の計画に対して実績はどうだったか」に答えられない。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>見せたい指標</th><th>要るデータ</th><th>落とし穴</th></tr></thead><tbody>
 <tr><td>納期遵守率</td><td>指図の<strong>当初の</strong>完成予定日、実績の完了日</td><td>予定日を上書きで直すと、常に 100% になる</td></tr>
@@ -795,26 +795,26 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>原価差異</td><td>標準原価、実際原価</td><td>標準を持たない方式では出せない</td></tr>
 <tr><td>設備の稼働率</td><td>設備ごとの作業時間、カレンダー上の稼働可能時間</td><td>設備単位で実績を取っていなければ出ない</td></tr>
 </tbody></table></div>
-<p><strong>どの指標を製品として見せるか（Q-06）を先に決めないと、実績の粒度も、計画の写しを残す要否も決まりません。</strong></p>
+<p><strong>どの指標を製品として見せるか（Q-06: 「BI ツール不要」の水準）を先に決めないと、実績の粒度も、計画の写しを残す要否も決まらない。</strong></p>
 <h3>4.4 共有する層との境界</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>データ</th><th>置き場所の案</th><th>根拠</th></tr></thead><tbody>
 <tr><td>品目の番号・名称・基準単位</td><td>共有する層（MDM）</td><td><a href="../architecture/02-system.html">システム構成</a> は「採番はマスタ管理、製造仕様は生産管理」としている</td></tr>
 <tr><td>部品表・工順</td><td>生産管理</td><td>同上</td></tr>
-<tr><td>在庫</td><td>共有する層（仮置き）</td><td>D-09。<a href="../architecture/03-infrastructure.html">インフラ構成</a> は <code>hub</code> に仮置き</td></tr>
+<tr><td>在庫</td><td>共有する層（仮置き）</td><td>D-09（製品の括り方）。<a href="../architecture/03-infrastructure.html">インフラ構成</a> は <code>hub</code> に仮置き</td></tr>
 <tr><td>製造指図・実績</td><td>生産管理</td><td>同上（<code>production</code>）</td></tr>
 </tbody></table></div>
-<p><strong>完了報告（§3.4）は、生産管理の実績と、共有する層の在庫を同時に動かします。</strong> 2 つの置き場所にまたがる更新になるため、 「実績は入ったが在庫は増えていない」状態をどう防ぐかが設計の論点になります。Q-40（MDM にどこまで上げるか）と Q-33（配信方式）に依存します。</p>
+<p><strong>完了報告（§3.4）は、生産管理の実績と、共有する層の在庫を同時に動かす。</strong> 2 つの置き場所にまたがる更新になるため、 「実績は入ったが在庫は増えていない」状態をどう防ぐかが設計の論点になる。Q-40（MDM にどこまで上げるか）と Q-33（配信方式）に依存する。</p>
 <h3>4.5 所要量計算は重い処理になりうる（未試算）</h3>
-<p>所要量計算は、全品目・全階層・全期間を対象にする計算です。複数の顧客が同じ基盤を共有する構成（Q-03）では、 <strong>ある顧客の計算が他の顧客の画面を遅くしない</strong>仕組みが要ります。</p>
-<p><a href="../architecture/03-infrastructure.html">インフラ構成</a> の仮案は、時間のかかる処理をジョブとして切り出す方式です。 <strong>所要量計算がこの方式に収まるかは試算していません</strong>（品目数・階層の深さ・顧客数のどれも分かっていないため）。</p>
+<p>所要量計算は、全品目・全階層・全期間を対象にする計算だ。複数の顧客が同じ基盤を共有する構成（Q-03: マルチテナントの分離水準）では、 <strong>ある顧客の計算が他の顧客の画面を遅くしない</strong>仕組みが要る。</p>
+<p><a href="../architecture/03-infrastructure.html">インフラ構成</a> の仮案は、時間のかかる処理をジョブとして切り出す方式だ。 <strong>所要量計算がこの方式に収まるかは試算していない</strong>（品目数・階層の深さ・顧客数のどれも分かっていないため）。</p>
 <h3>4.6 部品表の版は、履歴の設計と同じ場で決める</h3>
-<p>Q-05（マスタの履歴をどう持つか）は人事マスタを題材にしていますが、部品表と工順も同じ問題を持ちます（§3.1）。 Dynamics 365 は「版 ＋ 有効期間 ＋ 承認」で持っており、<strong>有効期間だけの設計では承認前の版を表せません</strong>。 人事マスタと別の仕組みにするか、共通の仕組みにするかは決まっていません。</p>
+<p>Q-05（マスタの履歴をどう持つか）は人事マスタを題材にしているが、部品表と工順も同じ問題を持つ（§3.1）。 Dynamics 365 は「版 ＋ 有効期間 ＋ 承認」で持っており、<strong>有効期間だけの設計では承認前の版を表せない</strong>。 人事マスタと別の仕組みにするか、共通の仕組みにするかは決まっていない。</p>
 <h3>4.7 AI の使いどころは、実績が溜まってから</h3>
-<p>AI の活用の候補として、需要予測、日程の調整案、不良や遅れの兆候の検知が考えられます。 GEN は生産管理のページで、すでに AI 機能を 2 つ掲げています（レポートデータの分析と、数式の助言）。 ただし<strong>どれも過去の実績データを前提にします</strong>。PoC レベルの生産管理には、まだその実績がありません。</p>
-<p><strong>先に要るのは §4.3 の実績の粒度です。</strong> AI の機能を要件に書くのは、その後になります。この節は検証していない見通しです。</p>
+<p>AI の活用の候補として、需要予測、日程の調整案、不良や遅れの兆候の検知が考えられる。 GEN は生産管理のページで、すでに AI 機能を 2 つ掲げている（レポートデータの分析と、数式の助言）。 ただし<strong>どれも過去の実績データを前提にする</strong>。PoC レベルの生産管理には、まだその実績がない。</p>
+<p><strong>先に要るのは §4.3 の実績の粒度だ。</strong> AI の機能を要件に書くのは、その後になる。この節は検証していない見通しだ。</p>
 <h3>4.8 台帳にまだ無い問い</h3>
-<p><a href="30-seisan-gyomu.html">30 §4.2</a> の対象形態（N35）に加えて、本トピックから次の 3 つの問いが出ます（<a href="../open-questions.html">未決事項台帳</a> §4 の起票前の候補）。</p>
+<p><a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> §4.2 の対象形態（N35）に加えて、本トピックから次の 3 つの問いが出る（<a href="../open-questions.html">未決事項台帳</a> §4 の起票前の候補）。</p>
 <ul>
 <li><strong>N37</strong> 現場の実績を<strong>どの粒度まで</strong>製品で取るか。現場システム（MES）との境界はどこか（§4.3・§3.5）</li>
 <li><strong>N38</strong> 外注を機能として持つか。持つなら取適法の項目を持つか（§3.6）</li>
@@ -822,7 +822,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </ul>
 <hr>
 <h2 id="h4">5. 用語（業務用語 ↔ 技術用語）</h2>
-<p>このトピックで出てきた主な言葉です。生産管理の言葉をまとめて調べるときは <a href="33-seisan-yogo.html">33 生産管理の用語集</a> を使ってください。</p>
+<p>このトピックで出てきた主な言葉だ。生産管理の言葉をまとめて調べるときは <a href="33-seisan-yogo.html">ERP 入門「生産管理の用語集」</a> を使う。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>業務用語</th><th>読み・英語</th><th>技術的には</th><th>注意</th></tr></thead><tbody>
 <tr><td>部品表</td><td>BOM（Bill of Materials）、部品構成表</td><td>親子と員数を持つ自己参照の構造</td><td>プロセス型では配合表（フォーミュラ）</td></tr>
@@ -845,7 +845,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>山積み / 山崩し</td><td><span class="badge b-mute">—</span></td><td>期間ごとに負荷を積み上げる / 能力を超えた分を前後へずらす</td><td>負荷計画の作業</td></tr>
 <tr><td>MES</td><td>製造実行システム</td><td>ISA-95 のレベル 3</td><td>ERP の外に置くことが多い</td></tr>
 </tbody></table></div>
-<blockquote><strong>「オーダ」は 3 つの意味で使われます。</strong> ①顧客からの注文（受注）、②仕入先への注文（発注）、③社内への製造の指示（製造オーダ＝製造指図）。 会話では必ずどれかを言い添えてください。</blockquote>
+<blockquote><strong>「オーダ」は 3 つの意味で使われる。</strong> ①顧客からの注文（受注）、②仕入先への注文（発注）、③社内への製造の指示（製造オーダ＝製造指図）。 会話では必ずどれかを言い添える。</blockquote>
 <hr>
 <h2 id="h5">6. 出典</h2>
 <div class="table-wrap"><table>
@@ -863,7 +863,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><a href="../open-questions.html">未決事項台帳</a></td><td>D-08 / D-09 / Q-03 / Q-05 / Q-06 / Q-33 / Q-40</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>一次情報なし</td><td>§2.2 の「無いと何が起きるか」、§2.3 の表、§2.4 の順序、§3.1 の「よくある失敗」、§3.3 の計算例と弱点、§3.4 の区間分け・3 段の表・引用枠、§3.5 の「向く場面」と境界の引用枠、§3.6 の論点の表、§3.7、§3.8 の長所・短所、§3.9、§4.2〜§4.7、§5（加工費の用法を含む）</td><td>モデルの知識と、こちらの整理に基づく記述</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2026-12-17 15:18</p>
+  <p class="updated">生成: 2026-12-17 16:17</p>
 </div>
 
 <div id="figBar">

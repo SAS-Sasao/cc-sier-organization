@@ -276,19 +276,19 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <hr>
 <h2 id="h0">1. ひとことで</h2>
-<p><strong>会社のお金の動きを、誰が後から見ても同じ結論になる形で記録する決まりごと</strong>です。</p>
-<p>ERP の中で会計が特別なのは、<strong>他のモジュールの出来事が最終的にすべて会計に落ちる</strong>ためです。 販売しても、給与を払っても、経費を精算しても、最後は仕訳になります。会計は ERP の背骨です。</p>
+<p><strong>会社のお金の動きを、誰が後から見ても同じ結論になる形で記録する決まりごと</strong>。</p>
+<p>ERP の中で会計が特別なのは、<strong>他のモジュールの出来事が最終的にすべて会計に落ちる</strong>ためだ。 販売しても、給与を払っても、経費を精算しても、最後は仕訳になる。会計は ERP の背骨である。</p>
 <hr>
 <h2 id="h1">2. 業務の視点</h2>
 <h3>2.1 仕訳と複式簿記</h3>
-<p>お金が動いたら、<strong>必ず 2 面から記録します</strong>。これが複式簿記です。</p>
+<p>お金が動いたら、<strong>必ず 2 面から記録する</strong>。これが複式簿記だ。</p>
 <blockquote>例: 100 万円の商品を掛け（後払い）で売った</blockquote>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>勘定科目</th><th>金額</th></tr></thead><tbody>
 <tr><td>借方</td><td>売掛金</td><td>1,000,000</td></tr>
 <tr><td>貸方</td><td>売上高</td><td>1,000,000</td></tr>
 </tbody></table></div>
-<p><strong>借方の合計と貸方の合計は必ず一致します。</strong> これが崩れたら、どこかが間違っています。 「合計が合う」という性質そのものが検算の仕組みになっています。</p>
+<p><strong>借方の合計と貸方の合計は必ず一致する。</strong> これが崩れたら、どこかが間違っている。 「合計が合う」という性質そのものが検算の仕組みになっている。</p>
 <h3>2.2 主要な登場人物</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>用語</th><th>意味</th><th>GrowthNow で</th></tr></thead><tbody>
@@ -306,25 +306,25 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>試算表</td><td>締めた結果を一覧で確認する</td></tr>
 <tr><td>決算</td><td>年度の数字を確定させ、決算書を作る</td></tr>
 </tbody></table></div>
-<p><strong>締めたあとに間違いが見つかったら、過去を書き換えません。</strong> 当月に訂正の仕訳（赤伝）を立てます。 これは会計の最重要ルールの 1 つです。</p>
+<p><strong>締めたあとに間違いが見つかったら、過去を書き換えない。</strong> 当月に訂正の仕訳（赤伝）を立てる。 これは会計の最重要ルールの 1 つである。</p>
 <h3>2.4 業務の 2 大サイクル</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>名前</th><th>流れ</th><th>会計に落ちる場所</th></tr></thead><tbody>
 <tr><td><strong>O2C</strong>（Order to Cash）</td><td>受注 → 出荷 → 請求 → 入金</td><td>売上計上・AR・入金消込</td></tr>
 <tr><td><strong>P2P</strong>（Procure to Pay）</td><td>発注 → 入荷 → 請求書受領 → 支払</td><td>費用計上・AP・支払</td></tr>
 </tbody></table></div>
-<p>GrowthNow では O2C を販売管理（既存アプリ）が担います。購買を対象に含めるかは未確認のため（Q-31）、 <strong>P2P が外部システムから来るのか自社で持つのかが未確定</strong>です（確認事項一覧の LB-01-1）。</p>
+<p>GrowthNow では O2C を販売管理（既存アプリ）が担う。購買を対象に含めるかは未確認のため（Q-31: 店舗管理・購買・在庫の扱い）、 <strong>P2P が外部システムから来るのか自社で持つのかが未確定</strong>である（<a href="../verification-items.html">確認事項一覧</a> の LB-01-1）。</p>
 <hr>
 <h2 id="h2">3. エンジニアの視点</h2>
 <h3>3.1 仕訳は「追記のみ」</h3>
-<p><strong>仕訳レコードを UPDATE / DELETE しない</strong>のが原則です。</p>
+<p><strong>仕訳レコードを UPDATE / DELETE しない</strong>のが原則である。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>よくある実装</th><th>会計で起きる問題</th></tr></thead><tbody>
 <tr><td>金額を UPDATE で直す</td><td>元の金額が残らず、監査で説明できない</td></tr>
 <tr><td>間違いを DELETE する</td><td>何が起きたか追えない</td></tr>
 <tr><td>論理削除フラグだけ立てる</td><td>帳簿の数字と一致しなくなる</td></tr>
 </tbody></table></div>
-<p>正しくは <strong>訂正の仕訳を新しく立てる</strong>（元を打ち消す仕訳＋正しい仕訳）。 設計としては <strong>追記専用（append-only）のテーブル</strong>になります。</p>
+<p>正しくは <strong>訂正の仕訳を新しく立てる</strong>（元を打ち消す仕訳＋正しい仕訳）。 設計としては <strong>追記専用（append-only）のテーブル</strong>になる。</p>
 <h3>3.2 不変条件（守らないと会計として成立しない）</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>不変条件</th><th>実装上の意味</th></tr></thead><tbody>
@@ -339,7 +339,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>監査証跡</strong></td><td>誰が・いつ・何を・どう変えたかの記録</td><td>監査で聞かれたときに答えるため</td></tr>
 <tr><td><strong>職務分離</strong></td><td>申請する人と承認する人を分ける</td><td>1 人で完結させない（不正防止）</td></tr>
 </tbody></table></div>
-<p>職務分離は「権限管理」とは別物です。<strong>同じ人が両方の権限を持てないこと</strong>を仕組みで 保証する必要があり、ロール設計の段階で織り込まないと後から入れられません。</p>
+<p>職務分離は「権限管理」とは別物だ。<strong>同じ人が両方の権限を持てないこと</strong>を仕組みで 保証する必要があり、ロール設計の段階で織り込まないと後から入れられない。</p>
 <h3>3.4 数値の扱い</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>注意</th></tr></thead><tbody>
@@ -350,27 +350,27 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <hr>
 <h2 id="h3">4. データドリブンな ERP を作る立場からの論点</h2>
 <h3>4.1 「AI で速く作る」が最も効きにくい領域</h3>
-<p>会計は、<strong>速く書けても正しさが担保されない</strong>典型です。</p>
+<p>会計は、<strong>速く書けても正しさが担保されない</strong>典型だ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>速さが効くもの</th><th>速さが効かないもの</th></tr></thead><tbody>
 <tr><td>画面を作る</td><td>締め処理の整合を保証する</td></tr>
 <tr><td>CRUD を書く</td><td>監査証跡を設計する</td></tr>
 <tr><td>帳票レイアウトを変える</td><td>職務分離を成立させる</td></tr>
 </tbody></table></div>
-<p>→ <strong>Q-18</strong>（会計の正しさをどう担保するか、期限 1/9）の本体はここです。 「テストで担保する」と書くだけでは足りず、<strong>何を不変条件として機械的に検査するか</strong>を 決める必要があります。</p>
+<p>→ <strong>Q-18</strong>（会計の正しさをどう担保するか、期限 1/9）の本体はここだ。 「テストで担保する」と書くだけでは足りず、<strong>何を不変条件として機械的に検査するか</strong>を 決める必要がある。</p>
 <h3>4.2 追記専用は「全データを保有」と相性がよい</h3>
-<p>仕訳が追記専用であることは、<strong>データが消えない</strong>ことを意味します。 これはブループリントの「全データを保有」という主張と、技術的には整合します。</p>
-<p>ただし次が付いてきます。</p>
+<p>仕訳が追記専用であることは、<strong>データが消えない</strong>ことを意味する。 これはブループリントの「全データを保有」という主張と、技術的には整合する。</p>
+<p>ただし次が付いてくる。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>良いこと</th><th>代償</th></tr></thead><tbody>
 <tr><td>過去のどの時点も再現できる</td><td>データ量が単調増加する</td></tr>
 <tr><td>監査に答えられる</td><td>顧客が「消してほしい」と言ったとき応じられない</td></tr>
 <tr><td>分析の素材が揃う</td><td>保存コストと検索性能の設計が要る</td></tr>
 </tbody></table></div>
-<p><strong>「消せない」は法令上の要請でもあります</strong>（<a href="04-invoice-denchoho.html">04 インボイス制度と電子帳簿保存法</a>）。</p>
+<p><strong>「消せない」は法令上の要請でもある</strong>（<a href="04-invoice-denchoho.html">ERP 入門「インボイス制度と電子帳簿保存法」</a>）。</p>
 <h3>4.3 締めの単位がマルチテナントに効く</h3>
-<p>月次締めは<strong>顧客ごと</strong>に行われます。顧客 A が締めている最中に顧客 B の処理が走ります。</p>
-<p>→ <strong>Q-03</strong>（マルチテナントの分離水準）を決めるとき、 <strong>「締め処理が他テナントに影響しないこと」</strong>を条件に入れる必要があります （<a href="05-data-tenant.html">05 全データ保有とマルチテナント</a>）。</p>
+<p>月次締めは<strong>顧客ごと</strong>に行われる。顧客 A が締めている最中に顧客 B の処理が走る。</p>
+<p>→ <strong>Q-03</strong>（マルチテナントの分離水準）を決めるとき、 <strong>「締め処理が他テナントに影響しないこと」</strong>を条件に入れる必要がある （<a href="05-data-tenant.html">ERP 入門「全データ保有とマルチテナント」</a>）。</p>
 <hr>
 <h2 id="h4">5. 用語（業務用語 ↔ 技術用語）</h2>
 <div class="table-wrap"><table>
@@ -389,10 +389,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <div class="table-wrap"><table>
 <thead><tr><th>内容</th><th>出典</th></tr></thead><tbody>
 <tr><td>会計の一般論</td><td>複式簿記・締め・監査証跡。<strong>外部の一次情報を取得していない</strong>。モデルの知識に基づく記述</td></tr>
-<tr><td>GrowthNow での論点</td><td><a href="../open-questions.html">未決事項台帳</a> Q-03 / Q-18</td></tr>
-<tr><td>「消せない」の法令側の根拠</td><td><a href="04-invoice-denchoho.html">04 インボイス制度と電子帳簿保存法</a>（国税庁の原文を取得済み）</td></tr>
+<tr><td>GrowthNow での論点</td><td><a href="../open-questions.html">未決事項台帳</a> Q-03（分離水準）/ Q-18（会計の正しさの担保）</td></tr>
+<tr><td>「消せない」の法令側の根拠</td><td><a href="04-invoice-denchoho.html">ERP 入門「インボイス制度と電子帳簿保存法」</a>（国税庁の原文を取得済み）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2026-12-17 15:18</p>
+  <p class="updated">生成: 2026-12-17 16:17</p>
 </div>
 
 <div id="figBar">

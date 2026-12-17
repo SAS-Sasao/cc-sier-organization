@@ -278,8 +278,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <hr>
 <h2 id="h0">0. このドキュメントの方針</h2>
-<p><strong>既存の仕組みを正解と置かずに書きます。</strong> 手元の Skill 群は組織運営（日次配信・ダッシュボード・レポート）に寄っており、<strong>案件を実装する工程はほとんど埋まっていません</strong>。そこで、<strong>目指す姿</strong>（§2）→ <strong>必要な仕組み</strong>（§3）→ <strong>実測での突き合わせ</strong>（§4）→ <strong>作る順</strong>（§7）の順に書きます。</p>
-<p><strong>本書は親です。</strong> 目指す姿・必要な仕組み・現状・作る順・完了判定だけを持ち、ツール（Claude Code・GitHub・AWS）や内容（製品の標準・文書の書き出し・改修受付）ごとの設計は <a href="implementation/index.html">サブ設計</a>（§5）に置きます。</p>
+<p><strong>既存の仕組みを正解と置かずに書く。</strong> 手元の Skill 群は組織運営（日次配信・ダッシュボード・レポート）に寄っており、<strong>案件を実装する工程はほとんど埋まっていない</strong>。そこで、<strong>目指す姿</strong>（§2）→ <strong>必要な仕組み</strong>（§3）→ <strong>実測での突き合わせ</strong>（§4）→ <strong>作る順</strong>（§7）の順に書く。</p>
+<p><strong>本書は親だ。</strong> 目指す姿・必要な仕組み・現状・作る順・完了判定だけを持ち、ツール（Claude Code・GitHub・AWS）や内容（製品の標準・文書の書き出し・改修受付）ごとの設計は <a href="implementation/index.html">サブ設計</a>（§5）に置く。</p>
 <hr>
 <h3>文書の立ち位置</h3>
 <!-- diagram:o-01 -->
@@ -328,12 +328,12 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <text x="236.0" y="345" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">体制・ゲート・完了判定</text>
   <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,304 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
-  <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AR アーキテクチャ</text>
-  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AR-00〜06 製品の構造</text>
+  <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">アーキテクチャシリーズ</text>
+  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">全体像ほか 7 本。製品の構造</text>
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="color-mix(in srgb,var(--accent) 12%,var(--bg2))" stroke="var(--accent)" stroke-width="3" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--accent)" stroke-width="2" opacity="1"/>
-  <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">AI インプリメント設計</text>
-  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">AI-00 親 + AI-01〜07 開発の仕組み</text>
+  <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">システムインプリメント設計</text>
+  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 7 本。開発の仕組み</text>
   <rect x="572" y="327" width="60" height="21" rx="10.5" fill="var(--accent)"/>
   <text x="602" y="342" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">現在地</text>
   <path d="M682,278 H902 A8,8 0 0 1 910,286 V324 C843.9,333 740.1,315 674,324 V286 A8,8 0 0 1 682,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
@@ -343,7 +343,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 73 件 / 実装済み 53</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 74 件 / 実装済み 54</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -382,7 +382,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </svg>
 </div>
 <!-- /diagram:o-01 -->
-<p><strong>基準文書は「どう進めるか / どう作るか / 何を出すか」の 3 つの問いで割れています。</strong> 本書は中央の「どう作るか」にあたります。必要な図の一覧は<a href="diagram-inventory.html">図の棚卸し</a>を参照してください。</p>
+<p><strong>基準文書は「どう進めるか / どう作るか / 何を出すか」の 3 つの問いで割れている。</strong> 本書は中央の「どう作るか」にあたる。必要な図の一覧は<a href="diagram-inventory.html">図の棚卸し</a>を参照すること。</p>
 <hr>
 <h2 id="h1">1. 前提とする構成</h2>
 <!-- diagram:e-04 -->
@@ -459,20 +459,20 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <!-- /diagram:e-04 -->
 <hr>
 <h2 id="h2">2. 目指す姿 — 業務とデータの知識から、データモデルとアプリ構成を作る</h2>
-<p><strong>何を作りたいかは <a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像（AR-06）</a> にあります。</strong> 本節はその要約と、AR-06 の部品を本書の仕組み（§3 の L-NN / X-NN）とサブ設計に割り当てた表です。<strong>過去の受託開発・SES の業務知識</strong>も Claude Code で使います（§2.3 の K9）。</p>
-<p>近い将来の姿は、<strong>AI の自動ループで回すソフトウェアファクトリー</strong>です（AR-06 §2.2、図 A-24）。工程ごとのレビュー・差し戻し・承認も基本は AI が行い、AI が設計 → 開発 → テスト → リリース → 打鍵 → 運用を回します。人は知識ベースの整理（過去案件・AI の改善案のチェック）・次のアプリの仕様と事業・打鍵の結果の確認・例外の判断を受け持ちます。開発の仕方の知識は K10（案）とし、X-09（記録と学習）を、AI が PR・Issue・Actions の結果を定期に集計して改善案を出す仕組みの入力に使う案です。<strong>人へ回す例外の範囲（N33）など、どれも未決です。</strong></p>
+<p><strong>何を作りたいかは <a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> にある。</strong> 本節はその要約と、同書の部品を本書の仕組み（§3 の L-NN / X-NN）とサブ設計に割り当てた表だ。<strong>過去の受託開発・SES の業務知識</strong>も Claude Code で使う（§2.3 の K9）。</p>
+<p>近い将来の姿は、<strong>AI の自動ループで回すソフトウェアファクトリー</strong>だ（AI 駆動開発の将来像 §2.2、GrowthNow のソフトウェアファクトリー（図 A-24））。工程ごとのレビュー・差し戻し・承認も基本は AI が行い、AI が設計 → 開発 → テスト → リリース → 打鍵 → 運用を回す。人は知識ベースの整理（過去案件・AI の改善案のチェック）・次のアプリの仕様と事業・打鍵の結果の確認・例外の判断を受け持つ。開発の仕方の知識は K10（案）とし、X-09（記録と学習）を、AI が PR・Issue・Actions の結果を定期に集計して改善案を出す仕組みの入力に使う案だ。<strong>人へ回す例外の範囲（N33）など、どれも未決だ。</strong></p>
 <h3>2.1 いまと目指す形</h3>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>いま（2026-12-16）</th><th>目指す形</th></tr></thead><tbody>
-<tr><td>入力</td><td>人の頭の中と、既存の文書（アーキ 00〜06）</td><td><code>knowledge/</code> の<strong>項目に分かれた知識</strong>（K1〜K9）+ 案件の入力（Issue）</td></tr>
-<tr><td>データモデル</td><td>人と Claude Code が対話で書く（アーキ 04 の 63 行）</td><td>Claude Code が台帳の差分として<strong>提案</strong>し、人が決める</td></tr>
+<tr><td>入力</td><td>人の頭の中と、既存のアーキテクチャ文書（アーキテクチャ全体像〜AI 駆動開発の将来像）</td><td><code>knowledge/</code> の<strong>項目に分かれた知識</strong>（K1〜K9）+ 案件の入力（Issue）</td></tr>
+<tr><td>データモデル</td><td>人と Claude Code が対話で書く（<a href="architecture/04-data.html">データモデル</a>の 63 行）</td><td>Claude Code が台帳の差分として<strong>提案</strong>し、人が決める</td></tr>
 <tr><td>確かめ方</td><td>L2 の独立レビュー</td><td>機械検査 V1〜V8 + L2 + 人の承認（CODEOWNERS）</td></tr>
 <tr><td>次の案件</td><td>文書を読み直す</td><td><strong>承認済みの知識をそのまま読む</strong>（還流）</td></tr>
 <tr><td>過去の案件</td><td>人の記憶に残るだけ</td><td>顧客を特定できない形にして K9 として読ませる（<strong>使ってよい範囲は未決。N31</strong>）</td></tr>
 </tbody></table></div>
-<p><strong>AI に任せるのは提案まで</strong>です。区分の確定、未決の決定、main へのマージ、知識の削除は人が持ちます（AR-06 §1.2）。</p>
+<p><strong>AI に任せるのは提案まで</strong>だ。区分の確定、未決の決定、main へのマージ、知識の削除は人が持つ（AI 駆動開発の将来像 §1.2）。</p>
 <h3>2.2 ブループリント — 6 段階と、本書の仕組み</h3>
-<p><strong>図 A-10</strong> AI 駆動開発のブループリント（AR-06 §2 と同じ図）</p>
+<p><strong>図 A-10</strong> AI 駆動開発のブループリント（AI 駆動開発の将来像 §2 と同じ図）</p>
 <!-- diagram:a-10 -->
 <div class="fig">
 <svg viewBox="0 0 1260 992" role="img" aria-label="AI 駆動開発のブループリント。縦に観点（人・AI＝Claude Code・ソリューション＝GitHub と AWS）、横に段階（1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流）を取った表。PM が Issue に書き、Skill が Issue と knowledge/ を読み、Subagent がデータモデル案と構成案を作り PR を出す。Actions が検査 V1〜V8 と L2 を走らせ、人が結果を読んで承認するか差し戻す。差し戻しは AI が直して同じ PR に push する。承認はルールセットと CODEOWNERS で必須にし、main にマージされた差分が knowledge/ に還流して次の案件で読まれる。AWS（Glue Data Catalog の検索、Aurora への DDL 適用とカタログ同期）は G3 から点線で示す。最下段は各段階で扱うもの（オブジェクト）。1 は Issue とテンプレート、2 は knowledge/ の YAML（業務・台帳・判定・標準・決定）と CLAUDE.md、3 は台帳の差分 entities-diff.yaml・ER 図・DDL 案・arch.md と adr.md、プログラム（API・画面・テスト）は点線で未設計、4 は検査 tools/validate/・schemas/・チェック結果・L2 の講評、5 は CODEOWNERS と承認の記録、6 は knowledge/ とタグ・db/migrations/ の版番号つき SQL・db/reference/・台帳と ER の HTML・task-log と Memory。人・Claude Code・GitHub・GitHub Actions・AWS とオブジェクトの種類をアイコンで示す。" style="width:100%;height:auto;min-width:min(100%,1033px);max-width:1260px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
@@ -552,8 +552,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <rect x="904" y="710" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(911,719) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--warn)"><path d="M5 2h9l5 5v15H5z"/></g><text x="930" y="724.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">CODEOWNERS</text><text x="930" y="736.9" text-anchor="start" font-size="8.7" fill="var(--muted)">承認する人の割り当て</text>
   <rect x="904" y="750" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(911,759) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--muted)"><path d="M9 16.2l-4.2-4.2-1.4 1.4L9 19 21 7l-1.4-1.4z"/></g><text x="930" y="764.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">承認の記録</text><text x="930" y="776.9" text-anchor="start" font-size="8.7" fill="var(--muted)">PR のレビュー</text>
   <rect x="1090" y="710" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,719) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--ok)"><path d="M5 2h9l5 5v15H5z"/><path d="M8 11h8v1.6H8z"/><path d="M8 14.5h8v1.6H8z"/><path d="M8 18h5v1.6H8z"/></g><text x="1116" y="724.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">knowledge/ + タグ</text><text x="1116" y="736.9" text-anchor="start" font-size="8.7" fill="var(--muted)">承認された知識の版</text>
-  <rect x="1090" y="750" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,759) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--info)"><path d="M12 2c-4.4 0-8 1.3-8 3v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5c0-1.7-3.6-3-8-3z"/></g><text x="1116" y="764.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">db/migrations/</text><text x="1116" y="776.9" text-anchor="start" font-size="8.7" fill="var(--muted)">版番号つき SQL（03 §8）</text>
-  <rect x="1090" y="790" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,799) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--ok)"><path d="M5 2h9l5 5v15H5z"/><path d="M8 11h8v1.6H8z"/><path d="M8 14.5h8v1.6H8z"/><path d="M8 18h5v1.6H8z"/></g><text x="1116" y="804.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">db/reference/</text><text x="1116" y="816.9" text-anchor="start" font-size="8.7" fill="var(--muted)">リファレンス値（03 §8）</text>
+  <rect x="1090" y="750" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,759) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--info)"><path d="M12 2c-4.4 0-8 1.3-8 3v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5c0-1.7-3.6-3-8-3z"/></g><text x="1116" y="764.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">db/migrations/</text><text x="1116" y="776.9" text-anchor="start" font-size="8.7" fill="var(--muted)">版番号つき SQL（インフラ構成 §8）</text>
+  <rect x="1090" y="790" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,799) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--ok)"><path d="M5 2h9l5 5v15H5z"/><path d="M8 11h8v1.6H8z"/><path d="M8 14.5h8v1.6H8z"/><path d="M8 18h5v1.6H8z"/></g><text x="1116" y="804.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">db/reference/</text><text x="1116" y="816.9" text-anchor="start" font-size="8.7" fill="var(--muted)">リファレンス値（インフラ構成 §8）</text>
   <rect x="1090" y="830" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,839) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--info)"><path d="M2 3h8v6H2z"/><path d="M14 3h8v6h-8z"/><path d="M14 15h8v6h-8z"/><path d="M5.2 9h1.6v6.2H14v1.6H5.2z"/><path d="M10 5.2h4v1.6h-4z"/></g><text x="1116" y="844.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">台帳・ER の HTML</text><text x="1116" y="856.9" text-anchor="start" font-size="8.7" fill="var(--muted)">Pages で公開</text>
   <rect x="1090" y="870" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,879) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--muted)"><path d="M9 16.2l-4.2-4.2-1.4 1.4L9 19 21 7l-1.4-1.4z"/></g><text x="1116" y="884.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">task-log・Memory</text><text x="1116" y="896.9" text-anchor="start" font-size="8.7" fill="var(--muted)">読んだ版・未検証事項</text>
   <rect x="20" y="928" width="124" height="24" rx="2.4" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3"/><g transform="translate(27,932) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--warn)"><path d="M12 2.2a4.6 4.6 0 1 1 0 9.2a4.6 4.6 0 1 1 0-9.2z"/><path d="M2.8 22.4c0-5.3 4.1-8.9 9.2-8.9s9.2 3.6 9.2 8.9z"/></g><text x="50" y="943.6" text-anchor="start" font-size="10" fill="var(--text)">人</text>
@@ -568,7 +568,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <rect x="620" y="960" width="140" height="22" rx="2.2" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(627,964) scale(0.583333,0.583333) translate(-0,-0)" fill="var(--warn)"><path d="M5 2h9l5 5v15H5z"/></g><text x="644" y="974.4" text-anchor="start" font-size="9.5" fill="var(--text)">文書・設定</text>
   <rect x="770" y="960" width="140" height="22" rx="2.2" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(777,964) scale(0.583333,0.583333) translate(-0,-0)" fill="var(--muted)"><path d="M9 16.2l-4.2-4.2-1.4 1.4L9 19 21 7l-1.4-1.4z"/></g><text x="794" y="974.4" text-anchor="start" font-size="9.5" fill="var(--text)">記録・結果</text>
   <rect x="920" y="960" width="140" height="22" rx="2.2" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(927,964) scale(0.583333,0.583333) translate(-0,-0)" fill="var(--ok)"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z M12 4a8 8 0 1 1 0 16a8 8 0 1 1 0-16z"/><path d="M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z"/></g><text x="944" y="974.4" text-anchor="start" font-size="9.5" fill="var(--text)">Issue</text>
-  <text x="1074" y="974.6" text-anchor="start" font-size="10" fill="var(--muted)">点線の札 = 06 の流れでは未設計</text>
+  <text x="1074" y="974.6" text-anchor="start" font-size="10" fill="var(--muted)">点線の札 = AI 駆動開発の将来像の流れでは未設計</text>
   <path d="M178,192 L178,412" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arA101)"/>
   <path d="M253,412 L253,362" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arA101)"/>
   <path d="M310,302 L346,302" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arA101)"/>
@@ -593,13 +593,13 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <div class="table-wrap"><table>
 <thead><tr><th>段階</th><th>誰が</th><th>本書の仕組み</th><th>サブ設計</th><th>いま</th></tr></thead><tbody>
 <tr><td>① 依頼する</td><td>PM</td><td>L-02 要求ヒアリング</td><td>（無し。§5.2）</td><td><span class="badge b-warn">🔶</span></td></tr>
-<tr><td>② 知識を読む</td><td>Claude Code（Skill）</td><td><strong>X-13 知識の正本</strong> / <strong>X-14 過去の知識の取り込み</strong> / X-02 Skill</td><td><a href="implementation/02-knowledge-generation.html">02</a> §2〜§4</td><td><span class="badge b-ng">❌</span></td></tr>
-<tr><td>③ 作る</td><td>Claude Code（data-architect・system-architect）</td><td>L-05 基本設計 / X-01 Subagent / X-11 共通データ構造</td><td><a href="implementation/02-knowledge-generation.html">02</a> §4、<a href="implementation/05-product-standards.html">05</a></td><td><span class="badge b-ng">❌</span></td></tr>
-<tr><td>④ 確かめる</td><td>GitHub Actions</td><td>L-07 設計レビュー / L-11 コードレビュー（検査 V1〜V8）</td><td><a href="implementation/02-knowledge-generation.html">02</a> §5、<a href="implementation/03-github.html">03</a></td><td><span class="badge b-ng">❌</span></td></tr>
-<tr><td>⑤ 決める</td><td>人</td><td>X-07 権限設計 / X-08 完了判定</td><td><a href="implementation/03-github.html">03</a> §3、§6</td><td><span class="badge b-ng">❌</span></td></tr>
-<tr><td>⑥ 反映・還流</td><td>GitHub・Actions</td><td>X-13 / L-13 IaC（DDL の適用は G3） / X-09 記録と学習</td><td><a href="implementation/02-knowledge-generation.html">02</a>、<a href="implementation/04-cloud.html">04</a> §3</td><td><span class="badge b-ng">❌</span></td></tr>
+<tr><td>② 知識を読む</td><td>Claude Code（Skill）</td><td><strong>X-13 知識の正本</strong> / <strong>X-14 過去の知識の取り込み</strong> / X-02 Skill</td><td><a href="implementation/02-knowledge-generation.html">「知識からデータモデル・アプリ構成を作る」</a> §2〜§4</td><td><span class="badge b-ng">❌</span></td></tr>
+<tr><td>③ 作る</td><td>Claude Code（data-architect・system-architect）</td><td>L-05 基本設計 / X-01 Subagent / X-11 共通データ構造</td><td>「知識からデータモデル・アプリ構成を作る」 §4、<a href="implementation/05-product-standards.html">「プロダクトの標準」</a></td><td><span class="badge b-ng">❌</span></td></tr>
+<tr><td>④ 確かめる</td><td>GitHub Actions</td><td>L-07 設計レビュー / L-11 コードレビュー（検査 V1〜V8）</td><td>「知識からデータモデル・アプリ構成を作る」 §5、<a href="implementation/03-github.html">「GitHub」</a></td><td><span class="badge b-ng">❌</span></td></tr>
+<tr><td>⑤ 決める</td><td>人</td><td>X-07 権限設計 / X-08 完了判定</td><td>「GitHub」 §3、本書 §6</td><td><span class="badge b-ng">❌</span></td></tr>
+<tr><td>⑥ 反映・還流</td><td>GitHub・Actions</td><td>X-13 / L-13 IaC（DDL の適用は G3） / X-09 記録と学習</td><td>「知識からデータモデル・アプリ構成を作る」、<a href="implementation/04-cloud.html">「クラウド」</a> §3</td><td><span class="badge b-ng">❌</span></td></tr>
 </tbody></table></div>
-<p>「いま」は、その段階の仕組みがすべて揃っているかで付けています（§4.2 の判定。① は L-02 が 🔶、他は ❌ を含む）。<strong>図 A-10 には K9（過去の知識）を描いていません。</strong></p>
+<p>「いま」は、その段階の仕組みがすべて揃っているかで付けている（§4.2 の判定。① は L-02 が 🔶、他は ❌ を含む）。<strong>AI 駆動開発のブループリント（図 A-10）には K9（過去の知識）を描いていない。</strong></p>
 <h3>2.3 Claude Code に渡す知識（K1〜K9）</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>知識</th><th>目標の形（案）</th><th>本書の仕組み</th><th>持ち主</th></tr></thead><tbody>
@@ -613,24 +613,24 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>K8</td><td>実物の形（DB のスキーマ）</td><td>マイグレーションのファイル、G3 で Glue Data Catalog</td><td>L-13</td><td>開発</td></tr>
 <tr><td><strong>K9</strong></td><td><strong>過去の受託開発・SES の業務知識</strong>（オーナー方針）</td><td><code>knowledge/past/*.yaml</code>（案）。業務の流れ・用語・判定の決まり・つまずいた点を、<strong>顧客を特定できない形</strong>で</td><td><strong>X-14</strong></td><td>未決（未起票。N31 とは別）</td></tr>
 </tbody></table></div>
-<p>K1〜K8 は AR-06 §3.1 のままです。<strong>K9 で取り込むもの・取り込まないもの（案）</strong>は次のとおりです。</p>
+<p>K1〜K8 は <a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §3.1 のままだ。<strong>K9 で取り込むもの・取り込まないもの（案）</strong>は次のとおり。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>区分</th><th>中身</th></tr></thead><tbody>
 <tr><td>取り込む（案）</td><td>業種ごとの業務の流れ（例: 小売の発注〜検品） ／ 業務用語と、顧客ごとの言い換え ／ 判定の決まり・例外処理の型（例: 締め後の訂正の扱い） ／ つまずいた点と、その直し方</td></tr>
-<tr><td>取り込まない</td><td>顧客名・案件名・担当者名 ／ 顧客から受け取った設計書・ソースコードそのもの ／ 顧客の業務データの値（取引・個人情報。AR-06 §3.3 と同じ） ／ 契約で持ち出しが禁じられているもの</td></tr>
+<tr><td>取り込まない</td><td>顧客名・案件名・担当者名 ／ 顧客から受け取った設計書・ソースコードそのもの ／ 顧客の業務データの値（取引・個人情報。AI 駆動開発の将来像 §3.3 と同じ） ／ 契約で持ち出しが禁じられているもの</td></tr>
 </tbody></table></div>
-<p><strong>使ってよい範囲は未決です（N31: 過去の受託・SES の業務知識を、どの範囲まで Claude Code に読ませてよいか。台帳に未起票の候補）。</strong> 受託・SES の契約（秘密保持）ごとに、社内の知識にしてよい範囲が違うはずです（確認事項一覧の AI-00-8）。</p>
+<p><strong>使ってよい範囲は未決だ（N31: 過去の受託・SES の業務知識を、どの範囲まで Claude Code に読ませてよいか。台帳に未起票の候補）。</strong> 受託・SES の契約（秘密保持）ごとに、社内の知識にしてよい範囲が違うはずだ（確認事項一覧の AI-00-8）。</p>
 <h3>2.4 段階（G1〜G3）と、本書の作る順</h3>
 <div class="table-wrap"><table>
-<thead><tr><th>AR-06 の段階</th><th>やること（AR-06 §6）</th><th>本書の作る順（§7）</th></tr></thead><tbody>
-<tr><td><strong>G1</strong>（要件定義中〜1 月）</td><td>04 の表を YAML 台帳に。V1〜V3 を Actions で。CODEOWNERS を仮の承認者で</td><td>第 3（L-05・L-07・<strong>X-13</strong>）</td></tr>
+<thead><tr><th>生成の段階</th><th>やること（AI 駆動開発の将来像 §6）</th><th>本書の作る順（§7）</th></tr></thead><tbody>
+<tr><td><strong>G1</strong>（要件定義中〜1 月）</td><td>データモデルの表を YAML 台帳に。V1〜V3 を Actions で。CODEOWNERS を仮の承認者で</td><td>第 3（L-05・L-07・<strong>X-13</strong>）</td></tr>
 <tr><td><strong>G2</strong>（要件定義後半〜概要設計）</td><td><code>model-gen</code> と再現テスト。L2 を Actions で。V4〜V8</td><td>第 3〜第 4（L-10・X-08）。<strong>この対応は筆者の当てはめ</strong>（確認事項一覧の AI-00-11）</td></tr>
 <tr><td><strong>G3</strong>（概要設計以降）</td><td>Plugin で他案件へ。DDL の適用、Glue Data Catalog への同期</td><td>第 5（X-05）・第 6（L-13・L-14）</td></tr>
-<tr><td>（段階なし）</td><td>過去の受託・SES の知識の取り込み</td><td>第 3 の後（<strong>X-14</strong>。N31 が決まってから）</td></tr>
+<tr><td>（生成の段階なし）</td><td>過去の受託・SES の知識の取り込み</td><td>第 3 の後（<strong>X-14</strong>。N31 が決まってから）</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h3">3. AI 駆動開発に必要な仕組み（網羅）</h2>
-<p>工程順に、<strong>何が必要か</strong>を先に列挙します。</p>
+<p>工程順に、<strong>何が必要か</strong>を先に列挙する。</p>
 <h3>3.1 工程の仕組み</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>仕組み</th><th>何をするもの</th></tr></thead><tbody>
@@ -652,7 +652,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>L-16</td><td>ドキュメント生成</td><td>HTML / Word / Excel / PowerPoint</td></tr>
 <tr><td>L-17</td><td>図の生成</td><td>構成図、業務フロー、ER 図</td></tr>
 <tr><td>L-18</td><td><strong>顧客からの改修受付</strong></td><td>顧客操作を起点に安全に変更を起こす</td></tr>
-<tr><td><strong>L-19</strong></td><td><strong>マスタ統合（データハブ）</strong></td><td>共通マスタの採番・承認・配信</td></tr>
+<tr><td><strong>L-19</strong></td><td><strong>マスタ統合（データ HUB）</strong></td><td>共通マスタの採番・承認・配信</td></tr>
 <tr><td><strong>L-20</strong></td><td><strong>イベント連携基盤</strong></td><td>確定した業務イベントを配り、取りこぼさない</td></tr>
 <tr><td><strong>L-21</strong></td><td><strong>既存アプリの統合／連携</strong></td><td>動いている販売・生産をどう組み込むか</td></tr>
 </tbody></table></div>
@@ -666,7 +666,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>X-05</td><td>Plugin 配布</td><td>他メンバー・他案件への展開</td></tr>
 <tr><td>X-06</td><td>秘密情報管理</td><td>トークン・鍵の扱い</td></tr>
 <tr><td>X-07</td><td>権限設計</td><td>AI に何を許すか／許さないか</td></tr>
-<tr><td>X-08</td><td>完了判定の規律</td><td>主張ではなく証拠（<a href="pj-operation-guide.html">運営ガイド §7</a>）</td></tr>
+<tr><td>X-08</td><td>完了判定の規律</td><td>主張ではなく証拠（<a href="pj-operation-guide.html">PJ 運営ガイド</a> §7）</td></tr>
 <tr><td>X-09</td><td>記録と学習</td><td>実行記録の蓄積と再利用</td></tr>
 <tr><td>X-10</td><td>コスト管理</td><td>AI 実行コストの制御</td></tr>
 <tr><td><strong>X-11</strong></td><td><strong>共通データ構造の標準</strong></td><td>共通マスタ・共通トランザクションのスキーマと採番</td></tr>
@@ -685,8 +685,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>性格</td><td><strong>組織運営</strong>（配信・レポート・ダッシュボード）</td><td><strong>開発工程</strong>（基本設計→詳細設計→レビュー→受入検証）</td></tr>
 <tr><td><strong>共通 Subagent</strong></td><td><strong>0 件</strong></td><td></td></tr>
 </tbody></table></div>
-<p><strong>同じ人が同じツールで回している 2 リポジトリで、31 エージェント中の共通はゼロです。</strong> 命名も <code>-developer</code> と <code>-engineer</code> で割れています。</p>
-<blockquote><strong>decision-cockpit 側の Skill 構成（<code>basic-design</code> / <code>detailed-design</code> / <code>design-review</code> / <code>verify-acceptance</code> / <code>add-migration</code>）は、本書が必要とする工程の形に近い</strong>ため、標準の出発点はこちらに置く案です。</blockquote>
+<p><strong>同じ人が同じツールで回している 2 リポジトリで、31 エージェント中の共通はゼロだ。</strong> 命名も <code>-developer</code> と <code>-engineer</code> で割れている。</p>
+<blockquote><strong>decision-cockpit 側の Skill 構成（<code>basic-design</code> / <code>detailed-design</code> / <code>design-review</code> / <code>verify-acceptance</code> / <code>add-migration</code>）は、本書が必要とする工程の形に近い</strong>ため、標準の出発点はこちらに置く案だ。</blockquote>
 <h3>4.2 必要な仕組みの充足状況</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>仕組み</th><th>状況</th><th>根拠（実測）</th></tr></thead><tbody>
@@ -707,7 +707,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>L-15</td><td>監視・障害</td><td><span class="badge b-ng">❌ 無し</span></td><td>役割エージェントのみ</td></tr>
 <tr><td>L-16</td><td>ドキュメント生成</td><td>🔶 <strong>Excel のみ</strong></td><td><code>/company-sheet</code>（xlsx）。<strong>Word / PowerPoint 無し</strong>、実績も xlsx 1 本</td></tr>
 <tr><td>L-17</td><td>図の生成</td><td><span class="badge b-ok">✅ あり</span></td><td><code>/company-diagram</code> 他 3 種</td></tr>
-<tr><td>L-18</td><td>顧客改修受付</td><td>🔶 参照実装あり</td><td>decision-cockpit の card-review（<a href="implementation/07-change-intake.html">07</a>）</td></tr>
+<tr><td>L-18</td><td>顧客改修受付</td><td>🔶 参照実装あり</td><td>decision-cockpit の card-review（<a href="implementation/07-change-intake.html">インプリメント設計「顧客からの改修受付」</a>）</td></tr>
 <tr><td>X-01</td><td>Subagent カタログ</td><td><span class="badge b-ng">❌ 不整合</span></td><td><strong>共通 0 件</strong>、命名規則なし</td></tr>
 <tr><td>X-02</td><td>Skill カタログ</td><td><span class="badge b-warn">🔶 一部</span></td><td>台帳はあるが <strong>3 件が真ソース未同期</strong></td></tr>
 <tr><td>X-03</td><td>ルール体系</td><td><span class="badge b-ok">✅ あり</span></td><td>9 本。ただし変更に人のレビューが無い</td></tr>
@@ -718,15 +718,15 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>X-08</td><td>完了判定</td><td>❌ <strong>機能していない</strong></td><td><code>completed</code> 237 件中 <strong>92.4%</strong> が未検証事項を書いていない</td></tr>
 <tr><td>X-09</td><td>記録と学習</td><td><span class="badge b-ok">✅ あり</span></td><td>タスク記録 + 学習蓄積の仕組みあり</td></tr>
 <tr><td>X-10</td><td>コスト管理</td><td><span class="badge b-warn">🔶 一部</span></td><td>方針設定のみ</td></tr>
-<tr><td>L-19</td><td>マスタ統合</td><td>❌ <strong>無し</strong></td><td>方式案は <a href="architecture/02-system.html">アーキテクチャ システム構成</a>。標準は未着手</td></tr>
-<tr><td>L-20</td><td>イベント連携</td><td>❌ <strong>無し</strong></td><td>基盤の選定も未（Q-34）</td></tr>
-<tr><td>L-21</td><td>既存アプリ統合</td><td>❌ <strong>無し</strong></td><td>既存の中身が未確認（Q-29 / Q-30）</td></tr>
-<tr><td>X-11</td><td>共通データ構造</td><td>❌ <strong>無し</strong></td><td><a href="implementation/05-product-standards.html">05</a> で扱う</td></tr>
-<tr><td>X-12</td><td>イベント定義</td><td>❌ <strong>無し</strong></td><td><a href="implementation/05-product-standards.html">05</a> で扱う</td></tr>
-<tr><td>X-13</td><td>知識の正本</td><td>❌ <strong>無し</strong></td><td><code>knowledge/</code> は未作成。K1〜K6 はいま Markdown の文章（AR-06 §3.1）。<a href="implementation/02-knowledge-generation.html">02</a> §2 に構成案のみ</td></tr>
+<tr><td>L-19</td><td>マスタ統合</td><td>❌ <strong>無し</strong></td><td>方式案は <a href="architecture/02-system.html">システム構成</a>。標準は未着手</td></tr>
+<tr><td>L-20</td><td>イベント連携</td><td>❌ <strong>無し</strong></td><td>基盤の選定も未（Q-34: イベント配信基盤に何を使うか）</td></tr>
+<tr><td>L-21</td><td>既存アプリ統合</td><td>❌ <strong>無し</strong></td><td>既存の中身が未確認（Q-29: 既存アプリの中身 / Q-30: 統合か連携か）</td></tr>
+<tr><td>X-11</td><td>共通データ構造</td><td>❌ <strong>無し</strong></td><td><a href="implementation/05-product-standards.html">インプリメント設計「プロダクトの標準」</a> で扱う</td></tr>
+<tr><td>X-12</td><td>イベント定義</td><td>❌ <strong>無し</strong></td><td>インプリメント設計「プロダクトの標準」 で扱う</td></tr>
+<tr><td>X-13</td><td>知識の正本</td><td>❌ <strong>無し</strong></td><td><code>knowledge/</code> は未作成。K1〜K6 はいま Markdown の文章（AI 駆動開発の将来像 §3.1）。<a href="implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> §2 に構成案のみ</td></tr>
 <tr><td>X-14</td><td>過去の知識の取り込み</td><td>❌ <strong>無し</strong></td><td>過去の受託・SES の知識は棚卸ししておらず、使ってよい範囲（N31）も未決</td></tr>
 </tbody></table></div>
-<p><strong>集計: ✅ 3 / 🔶 12 / ❌ 20（計 35 項目）。</strong> 案件実装の中核（要件定義・設計・受入・リリース）に加え、<strong>プロダクト側の 5 項目（L-19〜L-21 / X-11・X-12）と知識の 2 項目（X-13・X-14）も全て未着手</strong>です。</p>
+<p><strong>集計: ✅ 3 / 🔶 12 / ❌ 20（計 35 項目）。</strong> 案件実装の中核（要件定義・設計・受入・リリース）に加え、<strong>プロダクト側の 5 項目（L-19〜L-21 / X-11・X-12）と知識の 2 項目（X-13・X-14）も全て未着手</strong>だ。</p>
 <hr>
 <h2 id="h5">5. サブ設計の構成</h2>
 <!-- diagram:o-09 -->
@@ -749,7 +749,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <text x="694" y="177.5" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--text)">プロダクトと周辺</text>
   <text x="694" y="193.6" text-anchor="start" font-size="10" fill="var(--muted)">製品の決まりと、成果物・顧客との接点</text>
   <rect x="36" y="206" width="268" height="82" rx="8.2" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shO09)"/><text x="170" y="236.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">01 環境（Claude Code）</text><text x="170" y="251.0" text-anchor="middle" font-size="10.2" fill="var(--muted)">CLAUDE.md・Skill・Subagent・ルール・Memory・Plugin</text><text x="170" y="265.9" text-anchor="middle" font-size="10.2" fill="var(--muted)">L-01 / X-01〜X-07 / X-10</text>
-  <rect x="36" y="298" width="268" height="82" rx="8.2" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shO09)"/><text x="170" y="328.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">02 知識からの生成</text><text x="170" y="343.0" text-anchor="middle" font-size="10.2" fill="var(--muted)">台帳・検査 V1〜V8・再現テスト（06 の実装）</text><text x="170" y="357.9" text-anchor="middle" font-size="10.2" fill="var(--muted)">L-05 / L-07 / X-13 / X-14</text>
+  <rect x="36" y="298" width="268" height="82" rx="8.2" fill="color-mix(in srgb,var(--accent2) 11%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.3" filter="url(#shO09)"/><text x="170" y="328.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">02 知識からの生成</text><text x="170" y="343.0" text-anchor="middle" font-size="10.2" fill="var(--muted)">台帳・検査 V1〜V8・再現テスト（AI 駆動開発の将来像の実装）</text><text x="170" y="357.9" text-anchor="middle" font-size="10.2" fill="var(--muted)">L-05 / L-07 / X-13 / X-14</text>
   <rect x="366" y="206" width="268" height="82" rx="8.2" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3" filter="url(#shO09)"/><text x="500" y="236.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">03 GitHub</text><text x="500" y="251.0" text-anchor="middle" font-size="10.2" fill="var(--muted)">Issue・PR・Actions・CODEOWNERS・ルールセット</text><text x="500" y="265.9" text-anchor="middle" font-size="10.2" fill="var(--muted)">L-11 / L-12</text>
   <rect x="366" y="298" width="268" height="82" rx="8.2" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3" filter="url(#shO09)"/><text x="500" y="328.0" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">04 クラウド（AWS / Vercel）</text><text x="500" y="343.0" text-anchor="middle" font-size="10.2" fill="var(--muted)">選び方・G3 で AWS を使うところ</text><text x="500" y="357.9" text-anchor="middle" font-size="10.2" fill="var(--muted)">L-13 / L-14</text>
   <rect x="696" y="206" width="268" height="54" rx="5.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shO09)"/><text x="830" y="221.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">05 プロダクトの標準</text><text x="830" y="237.1" text-anchor="middle" font-size="10.7" fill="var(--muted)">共通マスタ・API・イベント・テナント・監査</text><text x="830" y="252.8" text-anchor="middle" font-size="10.7" fill="var(--muted)">X-11 / X-12 / L-19〜L-21</text>
@@ -764,7 +764,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </svg>
 </div>
 <!-- /diagram:o-09 -->
-<p><strong>AI 駆動開発の仕組みを、ツールと内容で 7 本に分けます。</strong> 親（本書）は「何が要るか・いまどうか・どの順で作るか・どう完了を判定するか」だけを持ちます。</p>
+<p><strong>AI 駆動開発の仕組みを、ツールと内容で 7 本に分ける。</strong> 親（本書）は「何が要るか・いまどうか・どの順で作るか・どう完了を判定するか」だけを持つ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>サブ設計</th><th>扱う仕組み</th></tr></thead><tbody>
 <tr><td>01</td><td><a href="implementation/01-claude-code.html">AI 駆動開発の環境（Claude Code）</a></td><td>L-01 / X-01〜X-07 / X-10</td></tr>
@@ -778,22 +778,22 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h3>5.1 分け方</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>まとまり</th><th>サブ設計</th><th>分けた理由</th></tr></thead><tbody>
-<tr><td><strong>AI 駆動開発</strong></td><td>01 環境 / 02 知識からの生成</td><td>Claude Code に何を置き、何を読ませて何を作らせるか。<a href="architecture/06-ai-driven-future.html">06 AI 駆動開発の将来像</a>の実装に当たる</td></tr>
-<tr><td><strong>ソリューション</strong></td><td>03 GitHub / 04 クラウド</td><td>置く・つなぐ・守る場所。06 のブループリント（A-10）の「ソリューション」の行と同じ切り方</td></tr>
-<tr><td><strong>プロダクトと周辺</strong></td><td>05 プロダクトの標準 / 06 ドキュメント生成 / 07 顧客改修受付</td><td>製品そのものの決まりと、成果物・顧客との接点</td></tr>
+<tr><td><strong>AI 駆動開発</strong></td><td>AI 駆動開発の環境 / 知識からデータモデル・アプリ構成を作る</td><td>Claude Code に何を置き、何を読ませて何を作らせるか。<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>の実装に当たる</td></tr>
+<tr><td><strong>ソリューション</strong></td><td>GitHub / クラウド</td><td>置く・つなぐ・守る場所。AI 駆動開発のブループリント（図 A-10）の「ソリューション」の行と同じ切り方</td></tr>
+<tr><td><strong>プロダクトと周辺</strong></td><td>プロダクトの標準 / ドキュメント生成 / 顧客からの改修受付</td><td>製品そのものの決まりと、成果物・顧客との接点</td></tr>
 </tbody></table></div>
 <p>採らなかった分け方:</p>
 <div class="table-wrap"><table>
 <thead><tr><th>案</th><th>採らなかった理由</th></tr></thead><tbody>
-<tr><td>1 本のまま</td><td>900 行を超え、GitHub だけ・AWS だけを読みたい人が探せない。06 の実装を足すとさらに伸びる</td></tr>
+<tr><td>1 本のまま</td><td>900 行を超え、GitHub だけ・AWS だけを読みたい人が探せない。AI 駆動開発の将来像の実装を足すとさらに伸びる</td></tr>
 <tr><td>仕組みごとに 1 本</td><td>工程と横断の仕組み（L-NN / X-NN）ごとだと 35 本になり、多くは中身が無い（§4.2 で ❌ が 20 件）。同じツールの設定が工程ごとに散らばる</td></tr>
 </tbody></table></div>
-<p><strong>サブ設計どうしの参照は番号で書きます</strong>（例: 02 の承認の設定は 03 §3）。アーキテクチャ文書の 02・04・05 と紛れる箇所では「アーキ 05」「インプリメント 02」と書き分けます。親の §3 の ID（L-NN / X-NN）は全サブで共通です。</p>
+<p><strong>サブ設計どうしの参照も文書名で書く</strong>（例: 「知識からデータモデル・アプリ構成を作る」の承認の設定は インプリメント設計「GitHub」 §3）。親の §3 の ID（L-NN / X-NN）は全サブで共通だ。</p>
 <h3>5.2 まだサブ設計が無い仕組み</h3>
-<p>L-02 要求ヒアリング・L-03 要件定義・L-04 見積もり・L-06 詳細設計・L-08 実装・L-09 テスト・L-15 監視・障害対応・L-17 図の生成・X-09 記録と学習には、まだサブ設計がありません。 L-10 受入判定と X-08 完了判定は §6 に置きます。<strong>§7 の第 1 段階にある L-03 要件定義は、作るときにサブ設計を足します。</strong> X-14 は 02 に置きますが、使ってよい範囲（N31）が決まるまで中身を書きません。</p>
+<p>L-02 要求ヒアリング・L-03 要件定義・L-04 見積もり・L-06 詳細設計・L-08 実装・L-09 テスト・L-15 監視・障害対応・L-17 図の生成・X-09 記録と学習には、まだサブ設計がない。 L-10 受入判定と X-08 完了判定は §6 に置く。<strong>§7 の作る順の第 1 にある L-03 要件定義は、作るときにサブ設計を足す。</strong> X-14 はインプリメント設計「知識からデータモデル・アプリ構成を作る」に置くが、使ってよい範囲（N31）が決まるまで中身を書かない。</p>
 <hr>
 <h2 id="h6">6. 検証と完了判定（X-08）</h2>
-<p><a href="pj-operation-guide.html">運営ガイド §7</a> の規律を、仕組みとして埋め込みます。</p>
+<p><a href="pj-operation-guide.html">PJ 運営ガイド</a> §7 の規律を、仕組みとして埋め込む。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>仕組み</th><th>内容</th></tr></thead><tbody>
 <tr><td>受入条件</td><td>設計時に書く。実装後に書かない</td></tr>
@@ -803,31 +803,31 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <hr>
 <h2 id="h7">7. 作る順</h2>
-<p>§4.2 の ❌ 20 件と 🔶 12 件は一度に作れないため、<strong>GrowthNow の 1 月締切に効く順</strong>に作ります（載せていない ❌ は L-04・L-06・L-08・L-09・L-15・X-07・L-19〜L-21・X-11・X-12）。</p>
+<p>§4.2 の ❌ 20 件と 🔶 12 件は一度に作れないため、<strong>GrowthNow の 1 月締切に効く順</strong>に作る（載せていない ❌ は L-04・L-06・L-08・L-09・L-15・X-07・L-19〜L-21・X-11・X-12）。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>段階</th><th>作るもの</th><th>理由</th></tr></thead><tbody>
+<thead><tr><th>作る順</th><th>作るもの</th><th>理由</th></tr></thead><tbody>
 <tr><td><strong>第 1</strong></td><td>L-03 要件定義 / L-16 Word・PowerPoint 書き出し</td><td><strong>1 月の成果物に直結</strong></td></tr>
 <tr><td><strong>第 2</strong></td><td>X-01 Subagent カタログ / X-02 Skill カタログ整理</td><td>以降すべての土台</td></tr>
-<tr><td><strong>第 3</strong></td><td>L-05 基本設計 / L-07 設計レビュー / <strong>X-13 知識の正本</strong></td><td>概要設計に直結。X-13 は 06 の G1（04 の表の YAML 化）と同じ作業</td></tr>
+<tr><td><strong>第 3</strong></td><td>L-05 基本設計 / L-07 設計レビュー / <strong>X-13 知識の正本</strong></td><td>概要設計に直結。X-13 は AI 駆動開発の将来像の G1（データモデルの表の YAML 化）と同じ作業</td></tr>
 <tr><td><strong>第 3 の後</strong></td><td><strong>X-14 過去の知識の取り込み</strong></td><td>N31（使ってよい範囲）が決まってから。決まる前に取り込まない</td></tr>
 <tr><td><strong>第 4</strong></td><td>L-10 受入判定 / X-08 完了判定</td><td><strong>緑なのに使えない</strong>を止める</td></tr>
 <tr><td><strong>第 5</strong></td><td>L-01 リポジトリ立ち上げ / X-05 Plugin 配布</td><td>横展開</td></tr>
 <tr><td><strong>第 6</strong></td><td>L-12 CI/CD / L-13 IaC / L-14 リリース</td><td>実装フェーズまでに</td></tr>
 <tr><td><strong>第 7</strong></td><td>L-18 顧客改修受付</td><td>製品機能。要件が固まってから</td></tr>
 </tbody></table></div>
-<blockquote><strong>第 1 と第 2 を 12 月中に終えないと 1 月が回りません。</strong> 第 3 以降は 1 月以降でも間に合います。</blockquote>
+<blockquote><strong>第 1 と第 2 を 12 月中に終えないと 1 月が回らない。</strong> 第 3 以降は 1 月以降でも間に合う。</blockquote>
 <hr>
 <h2 id="h8">関連</h2>
 <ul>
-<li><a href="implementation/index.html">サブ設計（7 本）</a> — 01 環境 / 02 知識からの生成 / 03 GitHub / 04 クラウド / 05 プロダクトの標準 / 06 ドキュメント生成 / 07 顧客改修受付</li>
+<li><a href="implementation/index.html">サブ設計（7 本）</a> — AI 駆動開発の環境 / 知識からデータモデル・アプリ構成を作る / GitHub / クラウド / プロダクトの標準 / ドキュメント生成 / 顧客からの改修受付</li>
 <li><a href="pj-operation-guide.html">PJ 運営ガイド</a></li>
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
-<li><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — 何を作りたいか（本書 §2 に要約）。実装は<a href="implementation/02-knowledge-generation.html">サブ設計 02</a></li>
-<li><a href="architecture/00-overview.html">アーキテクチャ 00 全体像</a> — 図 A-20（過去の受託・SES の知識から Claude Code への線）</li>
+<li><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — 何を作りたいか（本書 §2 に要約）。実装は<a href="implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a></li>
+<li><a href="architecture/00-overview.html">アーキテクチャ全体像</a> — GrowthNow 全体イメージ詳細（図 A-20。過去の受託・SES の知識から Claude Code への線）</li>
 </ul>
-  <p class="updated">生成: 2026-12-17 15:18</p>
+  <p class="updated">生成: 2026-12-17 16:17</p>
 </div>
 
 <div id="figBar">

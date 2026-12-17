@@ -271,29 +271,29 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>領域</td><td>ERP 製品</td></tr>
 <tr><td>段階</td><td>事前整理</td></tr>
 <tr><td>成果物</td><td>C-4・D-2・E-1・G-1・G-4</td></tr>
-<tr><td>対象</td><td><strong>何を持つか</strong>。汎化したデータモデルの枠組みと、MDM でゴールデンマスタとして扱うエンティティ／個別アプリだけで持つエンティティの仕分け（マスタ）。複数のアプリにまたがる取引の洗い出し・仕分け・取引テーブルの汎化（取引）。<strong>どこに置き・どう流すか</strong>（2 つの HUB・スキーマ・読み書きの経路）は <a href="05-data-future.html">05</a></td></tr>
+<tr><td>対象</td><td><strong>何を持つか</strong>。汎化したデータモデルの枠組みと、MDM でゴールデンマスタとして扱うエンティティ／個別アプリだけで持つエンティティの仕分け（マスタ）。複数のアプリにまたがる取引の洗い出し・仕分け・取引テーブルの汎化（取引）。<strong>どこに置き・どう流すか</strong>（2 つの HUB・スキーマ・読み書きの経路）は <a href="05-data-future.html">データの置き場所と管理</a></td></tr>
 <tr><td>決めたいこと</td><td><strong>Q-40「MDM にどこまで上げるか」（期限 12/19）</strong>の判断材料。成果物 C-4（概念データモデル）の手前の整理</td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="00-overview.html">全体像</a> / <a href="02-system.html">システム構成</a> / <a href="05-data-future.html">05 データの置き場所と管理</a> / <a href="03-infrastructure.html">インフラ構成</a> / <a href="../open-questions.html">未決事項台帳</a> / <a href="../basics/03-master-rireki.html">入門 03 マスタと履歴</a></td></tr>
+<tr><td>関連</td><td><a href="00-overview.html">アーキテクチャ全体像</a> / <a href="02-system.html">システム構成</a> / <a href="05-data-future.html">データの置き場所と管理</a> / <a href="03-infrastructure.html">インフラ構成</a> / <a href="../open-questions.html">未決事項台帳</a> / <a href="../basics/03-master-rireki.html">ERP 入門「マスタと履歴」</a></td></tr>
 </tbody></table></div>
-<blockquote><strong>To-Be の案です。</strong> <a href="02-system.html">システム構成</a>と同じく「<strong>マスタはデータハブ方式</strong>」（Q-02 未決）を前提にしています。</blockquote>
+<blockquote><strong>To-Be の案。</strong> <a href="02-system.html">システム構成</a>と同じく「<strong>マスタはデータ HUB 方式</strong>」（Q-02: 「全データ保有」の持ち方、未決）を前提とする。</blockquote>
 <hr>
 <h2 id="h0">0. 先に結論</h2>
 <p><strong>マスタ（§1〜§4）</strong></p>
 <ol>
-<li><strong>63 のエンティティを、5 段 × 4 列の枠に並べました</strong>（§2）。横は自社組織・取引先・品目に「横断」を足した 4 列、縦はリファレンス・リソース・関係・ビジネスルール・トランザクションの 5 段です</li>
-<li><strong>仕分けは 4 区分にしました</strong>（§3）。ゴールデンマスタ <strong>23</strong>、共通コード <strong>14</strong>、共通トランザクション <strong>4</strong>、個別アプリ <strong>21</strong>（ほか MDM の外 1）</li>
-<li><strong>ゴールデンマスタはリソースと関係の段に集まり、ビジネスルールの段はほとんど個別アプリに残ります。</strong> 価格・部品表・給与規程のように 1 つのアプリの業務処理と一体のものは、MDM に上げると各アプリが身動きできなくなるためです</li>
-<li><strong>判定の基準は「2 つ以上のアプリが、業務の処理中に同じ値を使うか」です。照会・表示や分析だけで使うものは数えません。</strong> 分析は分析基盤（Q-32）で全社 ID を使って結べばよく、そのために MDM へ上げると上げすぎになります</li>
-<li><strong>1 つのエンティティを縦に割ります</strong>（§4）。品目なら、全社 ID と共通属性はハブ、販売属性は販売管理、部品表は生産管理に置き、全社 ID で結びます</li>
-<li>アーキテクチャに当てはめると、<strong>既存の 3 文書と食い違う点が 6 つ</strong>見つかりました（<a href="05-data-future.html">05</a> §2.4）。とくに、全テナントで共通の税率・通貨を置く場所がまだありません</li>
+<li><strong>63 のエンティティを、5 段 × 4 列の枠に並べた</strong>（§2）。横は自社組織・取引先・品目に「横断」を足した 4 列、縦はリファレンス・リソース・関係・ビジネスルール・トランザクションの 5 段</li>
+<li><strong>仕分けは 4 区分にした</strong>（§3）。ゴールデンマスタ <strong>23</strong>、共通コード <strong>14</strong>、共通トランザクション <strong>4</strong>、個別アプリ <strong>21</strong>（ほか MDM の外 1）</li>
+<li><strong>ゴールデンマスタはリソースと関係の段に集まり、ビジネスルールの段はほとんど個別アプリに残る。</strong> 価格・部品表・給与規程のように 1 つのアプリの業務処理と一体のものは、MDM に上げると各アプリが身動きできなくなるため</li>
+<li><strong>判定の基準は「2 つ以上のアプリが、業務の処理中に同じ値を使うか」。照会・表示や分析だけで使うものは数えない。</strong> 分析は分析基盤（Q-32: DWH を何にするか）で全社 ID を使って結べばよく、そのために MDM へ上げると上げすぎになる</li>
+<li><strong>1 つのエンティティを縦に割る</strong>（§4）。品目なら、全社 ID と共通属性はハブ、販売属性は販売管理、部品表は生産管理に置き、全社 ID で結ぶ</li>
+<li>アーキテクチャに当てはめると、<strong>既存の 3 文書と食い違う点が 6 つ</strong>見つかった（<a href="05-data-future.html">データの置き場所と管理</a> §2.4）。とくに、全テナントで共通の税率・通貨を置く場所がまだない</li>
 </ol>
 <p><strong>取引（§5）</strong></p>
 <ol>
-<li><strong>取引を 23 件洗い出しました</strong>（§5.4）。<strong>7W2H は取引の一覧表の列ではなく、取引テーブルの項目（カラム）を整理する枠に使います</strong>（§5.2・§5.6。オーナー方針）。How much はお金、How はそれ以外の「どのくらい」（数量・時間）です</li>
-<li><strong>仕分けの結果は、共通 6・共通の候補 3・個別 14 です</strong>（個別のうち 1 件は他のアプリに出ない）。共通の 6 件は、§3.4 の共通トランザクション 4 件（在庫の移動・引当・ロット・伝票の連結）に、在庫の照会（読む側）と採番（<a href="02-system.html">02</a> の同期 API）を足したものです。共通の候補は与信・承認・操作の記録で、与信と承認は §3 では個別（P12・O15）ですが、複数のアプリが処理の途中で使うため候補にしました（§5.5）</li>
-<li><strong>リアルタイムかどうかは、許容する遅れの時間で線を引きます</strong>（オーナー方針）。「即時（操作の応答の中・目安 1 秒）／分／時間／日次以降」の 4 段に分け、<strong>即時の 7 件だけを同期 API</strong> にします（§5.3。線の位置は案、N20）</li>
-<li><strong>取引テーブルは「上ほど汎化、下ほど個別」の 3 段で揃えます</strong>（§5.6・図 A-22）。汎化は列の名前と意味を揃える論理の汎化で、物理の表は各アプリに置く案を推します</li>
+<li><strong>取引を 23 件洗い出した</strong>（§5.4）。<strong>7W2H は取引の一覧表の列ではなく、取引テーブルの項目（カラム）を整理する枠に使う</strong>（§5.2・§5.6。オーナー方針）。How much はお金、How はそれ以外の「どのくらい」（数量・時間）</li>
+<li><strong>仕分けの結果は、共通 6・共通の候補 3・個別 14</strong>（個別のうち 1 件は他のアプリに出ない）。共通の 6 件は、§3.4 の共通トランザクション 4 件（在庫の移動・引当・ロット・伝票の連結）に、在庫の照会（読む側）と採番（<a href="02-system.html">システム構成</a> の同期 API）を足したもの。共通の候補は与信・承認・操作の記録で、与信と承認は §3 では個別（P12・O15）だが、複数のアプリが処理の途中で使うため候補にした（§5.5）</li>
+<li><strong>リアルタイムかどうかは、許容する遅れの時間で線を引く</strong>（オーナー方針）。「即時（操作の応答の中・目安 1 秒）／分／時間／日次以降」の 4 段に分け、<strong>即時の 7 件だけを同期 API</strong> にする（§5.3。線の位置は案、N20: リアルタイムの線をどこに引くか）</li>
+<li><strong>取引テーブルは「上ほど汎化、下ほど個別」の 3 段で揃える</strong>（§5.6・取引テーブルの汎化〈図 A-22〉）。汎化は列の名前と意味を揃える論理の汎化で、物理の表は各アプリに置く案を推す</li>
 </ol>
 <hr>
 <h2 id="h1">1. 整理の枠組み</h2>
@@ -307,9 +307,9 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>トランザクション・残高</strong></td><td>日々増える記録と、その結果としての状態</td><td>受注、在庫の移動、仕訳</td><td>毎日増える</td></tr>
 </tbody></table></div>
 <ul>
-<li><strong>関係を独立させた理由</strong>: 「従業員がどの組織にいるか」は従業員の属性でも組織の属性でもなく、有効期間を持つ別のデータです。リソースの中に入れると、異動の履歴が持てません（<a href="../basics/03-master-rireki.html">入門 03</a> §3.2）</li>
-<li><strong>トランザクションを入れた理由</strong>: D-09 で「MDM にはトランザクションも含む（例: 在庫）」と決まっています。マスタだけの表にすると、在庫の置き場所（Q-40）が表から消えます</li>
-<li><strong>D-09 の読み方</strong>: D-09 は「ERP と HCM が共有するものが MDM」と定めています。その例の在庫は ERP の中の 3 アプリ（販売・生産・店舗）が共有するものなので、本書は <strong>ERP の中のアプリどうしで共有するもの（品目など）も MDM に含める</strong>と解釈しています（未確認）</li>
+<li><strong>関係を独立させた理由</strong>: 「従業員がどの組織にいるか」は従業員の属性でも組織の属性でもなく、有効期間を持つ別のデータだ。リソースの中に入れると、異動の履歴が持てない（<a href="../basics/03-master-rireki.html">ERP 入門「マスタと履歴」</a> §3.2）</li>
+<li><strong>トランザクションを入れた理由</strong>: D-09（製品の括り方）で「MDM にはトランザクションも含む（例: 在庫）」と決まっている。マスタだけの表にすると、在庫の置き場所（Q-40: MDM にどこまで上げるか）が表から消える</li>
+<li><strong>D-09 の読み方</strong>: D-09 は「ERP と HCM が共有するものが MDM」と定めている。その例の在庫は ERP の中の 3 アプリ（販売・生産・店舗）が共有するものなので、本書は <strong>ERP の中のアプリどうしで共有するもの（品目など）も MDM に含める</strong>と解釈している（未確認）</li>
 </ul>
 <h3>1.2 横軸 — データの「主題」</h3>
 <div class="table-wrap"><table>
@@ -319,17 +319,17 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>品目</strong></td><td>売り買いし、作る物のこと</td><td>品目、ロット</td></tr>
 <tr><td><strong>横断</strong></td><td>上の 3 つのどれにも属さないこと</td><td>通貨、税率、カレンダー、勘定科目、コード対応表</td></tr>
 </tbody></table></div>
-<p><strong>横断</strong>の列を置くのは、税率や通貨が 3 つの主題すべてから使われ、どれか 1 つに入れると持ち主が分からなくなるためです。</p>
+<p><strong>横断</strong>の列を置くのは、税率や通貨が 3 つの主題すべてから使われ、どれか 1 つに入れると持ち主が分からなくなるためだ。</p>
 <h3>1.3 もう 1 つの軸 — 誰の持ち物か（テナント）</h3>
-<p>GrowthNow は 1 つの製品を多くの会社（テナント）で使う形です。そのため、マスタには「製品が配るもの」と「顧客が持つもの」があります。</p>
+<p>GrowthNow は 1 つの製品を多くの会社（テナント）で使う形だ。そのため、マスタには「製品が配るもの」と「顧客が持つもの」がある。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>範囲</th><th>例</th><th>誰が更新するか</th></tr></thead><tbody>
 <tr><td><strong>製品（全テナント共通）</strong></td><td>通貨、国、消費税率、祝日</td><td>製品の提供元。法令の改定などで、全テナントへ一度に配る</td></tr>
 <tr><td><strong>製品標準 + テナント追加</strong></td><td>単位、品目区分、勘定科目の体系（製品が標準を配り、テナントが足す）</td><td>標準は提供元、追加は顧客</td></tr>
 <tr><td><strong>テナント</strong></td><td>取引先、品目、従業員、組織</td><td>顧客</td></tr>
 </tbody></table></div>
-<p><strong>ゴールデンマスタはテナントごとに作ります。</strong> 名寄せはテナントの中だけで行い、テナントをまたいで「同じ取引先だ」と結ぶことはしません（顧客のデータを他社の処理に使わないため。<strong>推奨で、Q-03 / Q-36 に依存</strong>）。</p>
-<p><strong>製品標準 + テナント追加のコードは 2 か所に分けて置きます</strong>（推奨）。標準は製品共通の置き場所（<a href="05-data-future.html">05</a> §2.4 の食い違い 1。案 a なら <code>ref</code>）に置き、テナントが足した分だけをハブに置きます。テナントを作るときに標準をハブへ写すことはしません（写すと、標準の改定を全テナントへ配り直すことになるため）。§3.3 の「置き場所（正本）」の列で「製品共通 + ハブ」と書いたものがこれに当たります。</p>
+<p><strong>ゴールデンマスタはテナントごとに作る。</strong> 名寄せはテナントの中だけで行い、テナントをまたいで「同じ取引先だ」と結ぶことはしない（顧客のデータを他社の処理に使わないため。<strong>推奨で、Q-03（マルチテナントの分離水準）/ Q-36（顧客 A だけ昨日に戻すか）に依存</strong>）。</p>
+<p><strong>製品標準 + テナント追加のコードは 2 か所に分けて置く</strong>（推奨）。標準は製品共通の置き場所（<a href="05-data-future.html">データの置き場所と管理</a> §2.4 の食い違い 1。案 a なら <code>ref</code>）に置き、テナントが足した分だけをハブに置く。テナントを作るときに標準をハブへ写すことはしない（写すと、標準の改定を全テナントへ配り直すことになるため）。§3.3 の「置き場所（正本）」の列で「製品共通 + ハブ」と書いたものがこれに当たる。</p>
 <hr>
 <h2 id="h2">2. 汎化したデータモデル</h2>
 <h3>2.1 全体の配置</h3>
@@ -442,9 +442,9 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </svg>
 </div>
 <!-- /diagram:a-04 -->
-<p><strong>図の読み方</strong>: 63 件のうち 57 件を 35 個の箱にまとめ、推奨案の「法人」を 1 箱足しています（ID は §3.3）。O12（組織の階層）と P8（取引先どうし）は自己参照の線、O11・P10・I7（個別）は省略、X13 は MDM の外です。矢印の先が参照される側（1）、鳥の足の側が参照する側（多）です。個別アプリからハブへの線は主なものだけです。<strong>法人</strong>の箱は §2.3 の推奨案 B（未決。N2）です。</p>
+<p><strong>図の読み方</strong>: 63 件のうち 57 件を 35 個の箱にまとめ、推奨案の「法人」を 1 箱足している（ID は §3.3）。O12（組織の階層）と P8（取引先どうし）は自己参照の線、O11・P10・I7（個別）は省略、X13 は MDM の外。矢印の先が参照される側（1）、鳥の足の側が参照する側（多）。個別アプリからハブへの線は主なものだけ。<strong>法人</strong>の箱は §2.3 の推奨案 B（未決。N2: 自社の会社と取引先を法人の共通台帳で揃えるか）。</p>
 <h3>2.2 4 列に共通する型</h3>
-<p>主題が違っても、ゴールデンマスタは同じ型で作れます。</p>
+<p>主題が違っても、ゴールデンマスタは同じ型で作れる。</p>
 <!-- diagram:a-05 -->
 <div class="fig">
 <svg viewBox="0 0 1100 488" role="img" aria-label="ゴールデンマスタの共通の型。品目を例に、hub スキーマの中心に全社 ID だけを持つ ID 台帳を置く。名称や税区分などの属性は有効期間つきの版として足していき、版は ID 台帳を指す。版は区分を共通コードのコード値で持つ。関係は 2 つの ID と種類と有効期間を持ち、別の ID 台帳と結ぶ。コード対応表は各アプリのコードと全社 ID を結ぶ。販売・生産・拡張の各スキーマは、アプリだけが使う属性を持ち、版ではなく ID 台帳を外部キーで指す。ハブには品目 1 件に付く付帯ルール（単位換算・在庫の管理ルール）だけを置き、価格表や部品表は各アプリの専用の表にする。" style="width:100%;height:auto;min-width:min(100%,902px);max-width:1100px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
@@ -497,24 +497,24 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>区分への参照</strong></td><td>共通コード（リファレンス）のコード値</td><td>区分の名前が変わっても、データ側を直さずに済む</td></tr>
 <tr><td><strong>アプリの属性</strong></td><td>各アプリのスキーマに置き、全社 ID で ID 台帳を指す</td><td>アプリ固有の項目を増やしても、ハブを変えずに済む</td></tr>
 </tbody></table></div>
-<p><strong>ビジネスルールは汎化しません。</strong> 価格表・部品表・取引条件を「対象・条件・値」のような汎用の表 1 つにまとめる設計もありますが、採りません（§6.3）。</p>
+<p><strong>ビジネスルールは汎化しない。</strong> 価格表・部品表・取引条件を「対象・条件・値」のような汎用の表 1 つにまとめる設計もあるが、採らない（§6.3）。</p>
 <h3>2.3 自社組織と取引先を「法人」で揃える</h3>
-<p>自社の会社も取引先も、どちらも<strong>法人</strong>です。グループ会社どうしの取引では、同じ会社が「自社の会社」でも「取引先」でもあります。</p>
+<p>自社の会社も取引先も、どちらも<strong>法人</strong>だ。グループ会社どうしの取引では、同じ会社が「自社の会社」でも「取引先」でもある。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>案</th><th>中身</th><th>判断</th></tr></thead><tbody>
 <tr><td>A 主題ごとに別の台帳</td><td>自社の会社と取引先を別々に持つ</td><td>グループ会社間の取引で、同じ法人を 2 回登録することになる</td></tr>
 <tr><td><strong>B 法人だけ共通の台帳にする</strong></td><td>法人（法人番号・正式名称・所在地）を 1 つの台帳に持ち、自社の会社・取引先はそれを指す</td><td><strong>推奨</strong>。インボイス登録番号の確認も 1 か所で済む</td></tr>
 <tr><td>C 当事者を 1 つに</td><td>人と組織（従業員・取引先の担当者も含む）を「当事者」に統合する</td><td>採らない。従業員の個人情報と取引先のデータが同じ台帳に混ざり、権限の切り分けが難しくなる</td></tr>
 </tbody></table></div>
-<p><strong>B は推奨案で、未決です</strong>（N2）。</p>
+<p><strong>B は推奨案で、未決</strong>（N2: 法人の共通台帳で揃えるか）。</p>
 <hr>
 <h2 id="h3">3. 仕分け — ゴールデンマスタか、個別アプリか</h2>
 <h3>3.1 4 つの区分</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>区分</th><th>何か</th><th>正本の置き場所</th><th>更新のしかた</th></tr></thead><tbody>
 <tr><td><strong>ゴールデンマスタ</strong></td><td>2 つ以上のアプリが同じ値を使い、<strong>同じものだと識別する必要がある</strong>リソースと関係。および、その 1 件ごとに付く値で、アプリ間でずれると結果が食い違うもの（<strong>付帯ルール</strong>。§3.2）</td><td>ハブ（<code>hub</code> スキーマ）</td><td>ハブの API 経由。取引先・品目は申請と承認を通す</td></tr>
-<tr><td><strong>共通コード</strong></td><td>2 つ以上のアプリが使う区分・コードの一覧と、テナントに 1 つずつの設定値（端数処理・採番など）。名寄せは要らない</td><td>製品共通はハブの外（<a href="05-data-future.html">05</a> §2.4 の食い違い 1）、テナント設定はハブ</td><td>製品共通は提供元のリリース、テナント設定は管理画面</td></tr>
-<tr><td><strong>共通トランザクション</strong></td><td><strong>2 つ以上のアプリが書く</strong>取引・残高</td><td>ハブ（<strong>仮置き。Q-40</strong>）</td><td>各アプリがハブの API で記録する</td></tr>
+<tr><td><strong>共通コード</strong></td><td>2 つ以上のアプリが使う区分・コードの一覧と、テナントに 1 つずつの設定値（端数処理・採番など）。名寄せは要らない</td><td>製品共通はハブの外（<a href="05-data-future.html">データの置き場所と管理</a> §2.4 の食い違い 1）、テナント設定はハブ</td><td>製品共通は提供元のリリース、テナント設定は管理画面</td></tr>
+<tr><td><strong>共通トランザクション</strong></td><td><strong>2 つ以上のアプリが書く</strong>取引・残高</td><td>ハブ（<strong>仮置き。Q-40: MDM にどこまで上げるか</strong>）</td><td>各アプリがハブの API で記録する</td></tr>
 <tr><td><strong>個別アプリ</strong></td><td>1 つのアプリの業務処理と一体のもの</td><td>そのアプリのスキーマ</td><td>そのアプリだけが更新する。<strong>移行後は全社 ID を必ず持つ</strong>（移行期の既存アプリはコード対応表 X7 で結ぶ。§6.2）</td></tr>
 </tbody></table></div>
 <h3>3.2 判定のしかた</h3>
@@ -579,19 +579,19 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p><strong>ルールの段で、ゴールデンにしたもの（3 件）</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>エンティティ</th><th>付く先</th><th>ゴールデンにした理由</th></tr></thead><tbody>
-<tr><td>P11</td><td>取引条件</td><td>取引口座（P9）</td><td>販売の請求と会計の債権で締め日・支払日がずれると、入金の予定が合わなくなる（<strong>推奨。N4</strong>）</td></tr>
+<tr><td>P11</td><td>取引条件</td><td>取引口座（P9）</td><td>販売の請求と会計の債権で締め日・支払日がずれると、入金の予定が合わなくなる（<strong>推奨。N4: 取引条件をハブに置くか</strong>）</td></tr>
 <tr><td>I8</td><td>単位換算</td><td>品目（I3）</td><td>販売で 1 箱と数えたものを在庫で何個と数えるかがずれると、在庫が合わなくなる</td></tr>
 <tr><td>I9</td><td>在庫の管理ルール</td><td>品目（I3）</td><td>在庫を共通に置く場合（仮）、ロット・期限の扱いは在庫と一体</td></tr>
 </tbody></table></div>
-<p><strong>同じルールの段でも、X9 採番の規則と X10 税の端数処理は共通コード（テナント設定）にしました。</strong> 1 件ごとに付く値ではなく、テナントに 1 つの設定だからです。</p>
+<p><strong>同じルールの段でも、X9 採番の規則と X10 税の端数処理は共通コード（テナント設定）にした。</strong> 1 件ごとに付く値ではなく、テナントに 1 つの設定だからだ。</p>
 <h3>3.3 どこで何を管理するか — エンティティ一覧（63 件）</h3>
-<p><strong>「ハブ」と「ゴールデンマスタ」は別の軸です。</strong></p>
+<p><strong>「ハブ」と「ゴールデンマスタ」は別の軸。</strong></p>
 <ul>
-<li><strong>ハブは置き場所です。</strong> <code>hub</code> スキーマと、それを持つハブサービスのことで、全アプリが共有する 1 か所です（<a href="03-infrastructure.html">インフラ構成</a> §4.1）</li>
-<li><strong>ゴールデンマスタは、ハブに入れるものの 1 種類です。</strong> 取引先・品目・従業員のように、アプリごとにコードが違っても「同じもの」と分かる必要があるデータを、名寄せして 1 件にしたものです</li>
-<li><strong>ハブにはほかに 2 種類が入ります。</strong> 共通コード（テナント設定）と、共通トランザクション（在庫のように 2 つ以上のアプリが書く記録）です</li>
+<li><strong>ハブは置き場所。</strong> <code>hub</code> スキーマと、それを持つハブサービス（MDM）のことで、全アプリが共有する 1 か所（<a href="03-infrastructure.html">インフラ構成</a> §4.1）</li>
+<li><strong>ゴールデンマスタは、ハブに入れるものの 1 種類。</strong> 取引先・品目・従業員のように、アプリごとにコードが違っても「同じもの」と分かる必要があるデータを、名寄せして 1 件にしたもの</li>
+<li><strong>ハブにはほかに 2 種類が入る。</strong> 共通コード（テナント設定）と、共通トランザクション（在庫のように 2 つ以上のアプリが書く記録）</li>
 </ul>
-<p>下の表の列で言うと、<strong>「置き場所」が「どこで」、「区分」が「何として」</strong>です。</p>
+<p>下の表の列で言うと、<strong>「置き場所」が「どこで」、「区分」が「何として」</strong>だ。</p>
 <!-- diagram:a-15 -->
 <div class="fig">
 <svg viewBox="0 0 1360 600" role="img" aria-label="どこで何を管理するか。置き場所は 4 つ。製品共通には法令・標準で決まるコード（通貨・国・税率・祝日）と、標準を配って顧客が足すコードの標準部分。ハブ（hub スキーマ・ハブサービス）にはゴールデンマスタ 23 件（自社組織・取引先・品目・コード対応表）、共通コード（テナント設定）、共通トランザクション（在庫の移動と残高・伝票の連結など）が入る。各アプリのスキーマには個別の 21 件（販売・購買・生産・店舗・HCM・会計）。ハブの外は認証基盤の利用者・権限。各アプリはハブの API で書き、ハブの値は読み取り専用で読む。" style="width:100%;height:auto;min-width:min(100%,1115px);max-width:1360px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
@@ -652,8 +652,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>各アプリ</td><td>個別</td><td>21 件</td><td>そのアプリだけ</td><td>そのアプリ。他のアプリは API・イベントで受け取る</td></tr>
 <tr><td>ハブの外</td><td>MDM の外</td><td>1 件（X13）</td><td>管理者が認証基盤で</td><td>全アプリ</td></tr>
 </tbody></table></div>
-<p><strong>見分け方の目安:</strong> 「2 つ以上のアプリが同じ値を使う」だけならハブに置く候補です。そのうち「同じものだと突き合わせる必要がある」のがゴールデンマスタ、「区分の一覧や設定値で、分かれば足りる」のが共通コードです（判定の手順は §3.2）。</p>
-<p>「使うアプリ」は To-Be の想定です。購買・在庫が対象か（Q-31）、会計が GrowthNow の中にあるか（Q-39）は未決です。</p>
+<p><strong>見分け方の目安:</strong> 「2 つ以上のアプリが同じ値を使う」だけならハブに置く候補。そのうち「同じものだと突き合わせる必要がある」のがゴールデンマスタ、「区分の一覧や設定値で、分かれば足りる」のが共通コードだ（判定の手順は §3.2）。</p>
+<p>「使うアプリ」は To-Be の想定。購買・在庫が対象か（Q-31）、会計が GrowthNow の中にあるか（Q-39）は未決。</p>
 <h4>自社組織（18 件）</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>エンティティ</th><th>置き場所（正本）</th><th>区分</th><th>層</th><th>決める（業務）</th><th>使うアプリ</th><th>履歴</th><th>範囲</th></tr></thead><tbody>
@@ -689,12 +689,12 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>P8</td><td>取引先どうしの関係（請求先・親会社）</td><td>ハブ</td><td>ゴールデン</td><td>関係</td><td>P3 と同じ</td><td>販売・購買・会計</td><td>有効期間</td><td>テナント</td></tr>
 <tr><td>P9</td><td>自社の会社 × 取引先（取引口座）</td><td>ハブ</td><td>ゴールデン</td><td>関係</td><td>営業・購買 + 経理</td><td>販売・購買・会計</td><td>有効期間</td><td>テナント</td></tr>
 <tr><td>P10</td><td>得意先 × 担当営業</td><td>販売</td><td>個別</td><td>関係</td><td>営業</td><td>販売</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>P11</td><td>取引条件（締め・支払・支払方法）</td><td>ハブ</td><td>ゴールデン（付帯。取引口座に付く。<strong>推奨。N4</strong>）</td><td>ルール</td><td>営業・購買が決め、経理が承認</td><td>販売・購買・会計</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>P11</td><td>取引条件（締め・支払・支払方法）</td><td>ハブ</td><td>ゴールデン（付帯。取引口座に付く。<strong>推奨。N4: 取引条件をハブに置くか</strong>）</td><td>ルール</td><td>営業・購買が決め、経理が承認</td><td>販売・購買・会計</td><td>有効期間</td><td>テナント</td></tr>
 <tr><td>P12</td><td>与信限度</td><td>販売</td><td>個別</td><td>ルール</td><td>営業・経理</td><td>販売（会計は読むだけ）</td><td>有効期間</td><td>テナント</td></tr>
 <tr><td>P13</td><td>得意先別の価格・値引</td><td>販売</td><td>個別</td><td>ルール</td><td>営業</td><td>販売</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>P14</td><td>仕入・外注の単価と条件</td><td>購買（Q-31）・生産</td><td>個別</td><td>ルール</td><td>購買</td><td>購買・生産</td><td>有効期間</td><td>テナント</td></tr>
+<tr><td>P14</td><td>仕入・外注の単価と条件</td><td>購買（対象かは Q-31）・生産</td><td>個別</td><td>ルール</td><td>購買</td><td>購買・生産</td><td>有効期間</td><td>テナント</td></tr>
 <tr><td>P15</td><td>受注・出荷・請求</td><td>販売</td><td>個別</td><td>トランザクション</td><td><span class="badge b-mute">—</span></td><td>販売（ハブには伝票の連結だけ）</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
-<tr><td>P16</td><td>発注・受入</td><td>購買（Q-31）</td><td>個別</td><td>トランザクション</td><td><span class="badge b-mute">—</span></td><td>購買</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
+<tr><td>P16</td><td>発注・受入</td><td>購買（対象かは Q-31）</td><td>個別</td><td>トランザクション</td><td><span class="badge b-mute">—</span></td><td>購買</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
 </tbody></table></div>
 <h4>品目（16 件）</h4>
 <div class="table-wrap"><table>
@@ -711,7 +711,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>I10</td><td>販売価格・価格表</td><td>販売（店舗の売価は店舗管理）</td><td>個別</td><td>ルール</td><td>営業</td><td>販売・店舗</td><td>有効期間</td><td>テナント</td></tr>
 <tr><td>I11</td><td>部品表・工順</td><td>生産</td><td>個別</td><td>ルール</td><td>設計・生産技術</td><td>生産</td><td>版 + 有効期間</td><td>テナント</td></tr>
 <tr><td>I12</td><td>生産・補充の条件（リードタイム・ロット・安全在庫・内外製）</td><td>生産・店舗</td><td>個別</td><td>ルール</td><td>生産管理・店舗</td><td>生産・店舗</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>I13</td><td>在庫の移動と残高</td><td>ハブ</td><td>共通トランザクション（<strong>仮。Q-40</strong>）</td><td>トランザクション</td><td><span class="badge b-mute">—</span></td><td>販売・生産・店舗</td><td>追記のみ</td><td>テナント</td></tr>
+<tr><td>I13</td><td>在庫の移動と残高</td><td>ハブ</td><td>共通トランザクション（<strong>仮。Q-40: MDM にどこまで上げるか</strong>）</td><td>トランザクション</td><td><span class="badge b-mute">—</span></td><td>販売・生産・店舗</td><td>追記のみ</td><td>テナント</td></tr>
 <tr><td>I14</td><td>引当</td><td>未定</td><td>共通トランザクション（<strong>要判断</strong>）</td><td>トランザクション</td><td><span class="badge b-mute">—</span></td><td>販売・生産・店舗</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
 <tr><td>I15</td><td>製造指図・実績</td><td>生産</td><td>個別</td><td>トランザクション</td><td><span class="badge b-mute">—</span></td><td>生産（原価は会計へ）</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
 <tr><td>I16</td><td>POS の売上</td><td>店舗</td><td>個別</td><td>トランザクション</td><td><span class="badge b-mute">—</span></td><td>店舗</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
@@ -719,7 +719,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h4>横断（13 件）</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>エンティティ</th><th>置き場所（正本）</th><th>区分</th><th>層</th><th>決める（業務）</th><th>使うアプリ</th><th>履歴</th><th>範囲</th></tr></thead><tbody>
-<tr><td>X1</td><td>通貨</td><td>製品共通の置き場所（<a href="05-data-future.html">05</a> §2.4）</td><td>共通コード</td><td>リファレンス</td><td>製品</td><td>全アプリ</td><td><span class="badge b-mute">—</span></td><td>製品</td></tr>
+<tr><td>X1</td><td>通貨</td><td>製品共通の置き場所（<a href="05-data-future.html">データの置き場所と管理</a> §2.4）</td><td>共通コード</td><td>リファレンス</td><td>製品</td><td>全アプリ</td><td><span class="badge b-mute">—</span></td><td>製品</td></tr>
 <tr><td>X2</td><td>国・地域</td><td>製品共通の置き場所</td><td>共通コード</td><td>リファレンス</td><td>製品</td><td>全アプリ</td><td><span class="badge b-mute">—</span></td><td>製品</td></tr>
 <tr><td>X3</td><td>単位（個・kg・箱）</td><td>製品共通 + ハブ</td><td>共通コード</td><td>リファレンス</td><td>製品が標準、顧客が追加</td><td>全アプリ</td><td><span class="badge b-mute">—</span></td><td>製品標準 + テナント</td></tr>
 <tr><td>X4</td><td>税区分・税率</td><td>製品共通の置き場所</td><td>共通コード</td><td>リファレンス</td><td>製品（法令）</td><td>販売・購買・店舗・会計</td><td><strong>有効期間が必須</strong></td><td>製品</td></tr>
@@ -730,7 +730,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>X9</td><td>採番の規則</td><td>ハブ</td><td>共通コード（テナント設定）</td><td>ルール</td><td>マスタ管理</td><td>全アプリ</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
 <tr><td>X10</td><td>税の端数処理</td><td>ハブ</td><td>共通コード</td><td>ルール</td><td>経理</td><td>販売・購買・店舗・会計</td><td>有効期間</td><td>テナント</td></tr>
 <tr><td>X11</td><td>仕訳の決め方（どの取引をどの科目へ）</td><td>会計・仕訳ゲートウェイ</td><td>個別</td><td>ルール</td><td>経理</td><td>会計</td><td>有効期間</td><td>テナント</td></tr>
-<tr><td>X12</td><td>仕訳・元帳</td><td>会計（Q-39）</td><td>個別</td><td>トランザクション</td><td><span class="badge b-mute">—</span></td><td>会計</td><td>追記のみ</td><td>テナント</td></tr>
+<tr><td>X12</td><td>仕訳・元帳</td><td>会計（対象かは Q-39）</td><td>個別</td><td>トランザクション</td><td><span class="badge b-mute">—</span></td><td>会計</td><td>追記のみ</td><td>テナント</td></tr>
 <tr><td>X13</td><td>利用者・権限</td><td>認証基盤</td><td><strong>MDM の外</strong>（横断帯 A 認証・認可）</td><td><span class="badge b-mute">—</span></td><td>管理者</td><td>全アプリ</td><td><span class="badge b-mute">—</span></td><td>テナント</td></tr>
 </tbody></table></div>
 <h3>3.4 集計</h3>
@@ -752,10 +752,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>トランザクション・残高</td><td>0</td><td>0</td><td>3</td><td>6</td><td>0</td></tr>
 <tr><td>（層なし）</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
 </tbody></table></div>
-<p><strong>ゴールデンマスタはリソースと関係に集まり、ルールは 15 件中 10 件が個別です。</strong> ルールのうちゴールデンにしたのは、取引条件（P11）・単位換算（I8）・在庫の管理ルール（I9）の 3 件です。いずれもゴールデンマスタの 1 件（取引口座・品目）に付く値で、2 つ以上のアプリが同じ値で計算しないと結果が食い違います（§3.2）。</p>
+<p><strong>ゴールデンマスタはリソースと関係に集まり、ルールは 15 件中 10 件が個別。</strong> ルールのうちゴールデンにしたのは、取引条件（P11）・単位換算（I8）・在庫の管理ルール（I9）の 3 件。いずれもゴールデンマスタの 1 件（取引口座・品目）に付く値で、2 つ以上のアプリが同じ値で計算しないと結果が食い違う（§3.2）。</p>
 <hr>
 <h2 id="h4">4. 1 つのエンティティを縦に割る</h2>
-<p><strong>「品目マスタはどこに置くか」では粗すぎます。</strong> 1 つのエンティティの属性を、決める人と使うアプリで割り振ります（<a href="02-system.html">システム構成</a> §1 の「項目単位で割り当てる」を具体化したもの）。</p>
+<p><strong>「品目マスタはどこに置くか」では粗すぎる。</strong> 1 つのエンティティの属性を、決める人と使うアプリで割り振る（<a href="02-system.html">システム構成</a> §1 の「項目単位で割り当てる」を具体化したもの）。</p>
 <h3>4.1 品目</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>置き場所</th><th>属性</th><th>決める</th><th>理由</th></tr></thead><tbody>
@@ -772,7 +772,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>ハブ</strong></td><td>全社取引先 ID、法人番号、正式名称、所在地、インボイスの登録番号</td><td>営業・購買が申請 → マスタ管理が承認</td></tr>
 <tr><td><strong>ハブ</strong></td><td>役割（得意先・仕入先・外注先）、請求先・納入先・支払先、取引口座、取引条件、銀行口座</td><td>営業・購買・経理</td></tr>
 <tr><td>販売</td><td>与信限度、得意先別の価格、担当営業、担当者</td><td>営業</td></tr>
-<tr><td>購買（Q-31）・生産</td><td>仕入単価、外注の条件（取適法の明示事項）</td><td>購買</td></tr>
+<tr><td>購買（対象かは Q-31）・生産</td><td>仕入単価、外注の条件（取適法の明示事項）</td><td>購買</td></tr>
 </tbody></table></div>
 <h3>4.3 従業員</h3>
 <div class="table-wrap"><table>
@@ -781,23 +781,23 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>ハブ</strong></td><td>原価センタとの対応</td><td>経理</td></tr>
 <tr><td>HCM</td><td>給与・評価・勤怠・家族・口座など</td><td>人事</td></tr>
 </tbody></table></div>
-<p><strong>給与や評価をハブに上げない理由</strong>: 使うのは HCM だけで、しかも個人情報として最も厳しく扱うデータです。ハブに上げると、ハブを読む全アプリの権限設計に影響します。</p>
+<p><strong>給与や評価をハブに上げない理由</strong>: 使うのは HCM だけで、しかも個人情報として最も厳しく扱うデータだ。ハブに上げると、ハブを読む全アプリの権限設計に影響する。</p>
 <hr>
 <h2 id="h5">5. 取引 — 共通トランザクションの洗い出しと汎化</h2>
-<p>取引を共通にしたあと、どこで受け・どこに置くか（サービス HUB・データ HUB・同期 API）は <a href="05-data-future.html">05</a> §1 にあります。</p>
+<p>取引を共通にしたあと、どこで受け・どこに置くか（サービス HUB・データ HUB・同期 API）は <a href="05-data-future.html">データの置き場所と管理</a> §1 にある。</p>
 <h3>5.1 言葉の定義</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>言葉</th><th>本書での意味</th></tr></thead><tbody>
 <tr><td><strong>共通トランザクション</strong></td><td>2 つ以上のアプリが<strong>書く</strong>、または処理の途中で<strong>最新の値を読む</strong>取引。正本をどれか 1 つのアプリに置けない。<strong>§3.1 の定義（2 つ以上のアプリが書く）より広く</strong>、在庫の照会（TR-01）のように処理の途中で最新の値が無いと進めないものも含む</td></tr>
-<tr><td>個別トランザクション</td><td>正本が発生元のアプリにある取引。他のアプリには、確定したあとで知らせる。<a href="05-data-future.html">05</a> §1.0 のデータ HUB へは確定した取引を同期する（正本はアプリのまま。D-14）。送るのは業務ロジックの結果だけで、計算ロジックはアプリに置く（D-15）</td></tr>
-<tr><td><strong>サービス HUB</strong></td><td>アプリ同士を直接つながずに済ませるための<strong>中継点</strong>（ハブ＆スポーク）。<strong>複数のアプリが使い、アプリごとに持つと項目が増えて絡まる共通</strong>を整理して持ち、同期 API とアプリ間のイベントの通り道を受ける（オーナー方針）。中身（在庫・引当・ロット・与信・採番・承認）は筆者の当てはめ（<a href="05-data-future.html">05</a> §1.0）</td></tr>
-<tr><td><strong>データ HUB</strong></td><td><strong>唯一の正式データ</strong>（SoR）。マスタも取引も、各アプリとサービス HUB から<strong>時間または日次で同期</strong>して持つ（オーナー方針）。<a href="02-system.html">02</a> §4 の L5「共通データ基盤（データハブ）」に当たると読む（未確認）</td></tr>
+<tr><td>個別トランザクション</td><td>正本が発生元のアプリにある取引。他のアプリには、確定したあとで知らせる。<a href="05-data-future.html">データの置き場所と管理</a> §1.0 のデータ HUB へは確定した取引を同期する（正本はアプリのまま。D-14）。送るのは業務ロジックの結果だけで、計算ロジックはアプリに置く（D-15）</td></tr>
+<tr><td><strong>サービス HUB</strong></td><td>アプリ同士を直接つながずに済ませるための<strong>中継点</strong>（ハブ＆スポーク）。<strong>複数のアプリが使い、アプリごとに持つと項目が増えて絡まる共通</strong>を整理して持ち、同期 API とアプリ間のイベントの通り道を受ける（オーナー方針）。中身（在庫・引当・ロット・与信・採番・承認）は筆者の当てはめ（<a href="05-data-future.html">データの置き場所と管理</a> §1.0）</td></tr>
+<tr><td><strong>データ HUB</strong></td><td><strong>唯一の正式データ</strong>（SoR）。マスタも取引も、各アプリとサービス HUB から<strong>時間または日次で同期</strong>して持つ（オーナー方針）。<a href="02-system.html">システム構成</a> §4 の L5「データ基盤」の <code>hub</code>（データ HUB）に当たると読む（未確認）</td></tr>
 <tr><td>SoE / SoR</td><td>System of Engagement（利用者とのやりとりの系）/ System of Record（正式な記録の系）。オーナーの「SOE 系」をこう解釈した（未確認）</td></tr>
 <tr><td>同期 API</td><td>呼んだ側が結果を待つ呼び出し。在庫の引当のように、答えが無いと操作が先に進めないもの</td></tr>
-<tr><td>イベント</td><td>確定した事実を後から知らせる仕組み。送る側は待たない（<a href="02-system.html">02</a> §2）</td></tr>
+<tr><td>イベント</td><td>確定した事実を後から知らせる仕組み。送る側は待たない（<a href="02-system.html">システム構成</a> §2）</td></tr>
 </tbody></table></div>
 <h3>5.2 7W2H — 取引テーブルの項目（カラム）を整理する枠</h3>
-<p>7W2H は取引の一覧表の列ではなく、<strong>取引テーブルが持つ項目（カラム）の整理</strong>に使います（オーナー方針）。<strong>How much はお金（金額）、How はそれ以外の「どのくらい」（数量・時間・件数）</strong>です。</p>
+<p>7W2H は取引の一覧表の列ではなく、<strong>取引テーブルが持つ項目（カラム）の整理</strong>に使う（オーナー方針）。<strong>How much はお金（金額）、How はそれ以外の「どのくらい」（数量・時間・件数）</strong>。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>何の列か</th><th>列の例</th><th>汎化した列（§5.6 の取引ヘッダ・明細）</th></tr></thead><tbody>
 <tr><td>Who</td><td>誰が・誰と</td><td>起票者・承認者・取引先・担当</td><td>当事者と役割（ヘッダ）</td></tr>
@@ -810,7 +810,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td><strong>How</strong></td><td><strong>どのくらい（お金以外）</strong></td><td>数量・単位・時間（勤怠）・件数</td><td>量と単位（明細）</td></tr>
 <tr><td><strong>How much</strong></td><td><strong>いくら（お金）</strong></td><td>単価・金額・税・通貨</td><td>金額の組（明細）</td></tr>
 </tbody></table></div>
-<p>§5.4 の取引の一覧は、この枠を使わず「起こす人・対象・きっかけ・場所・目的・発生元・連携先・頻度」の言葉で書きます。</p>
+<p>§5.4 の取引の一覧は、この枠を使わず「起こす人・対象・きっかけ・場所・目的・発生元・連携先・頻度」の言葉で書く。</p>
 <hr>
 <h3>5.3 時間で線を引く（案）</h3>
 <!-- diagram:a-18 -->
@@ -853,7 +853,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <rect x="990" y="248" width="300" height="40" rx="4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3" filter="url(#shA18)"/><text x="1140" y="264.8" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">TR-51 給与の確定</text><text x="1140" y="278.4" text-anchor="middle" font-size="9.2" fill="var(--muted)">HCM → 会計</text>
   <rect x="20" y="472" width="330" height="52" rx="5.2" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="2.2"/><text x="185" y="494.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">同期 API（参照・更新）</text><text x="185" y="508.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">サービス HUB／ハブが受ける</text>
   <rect x="360" y="472" width="300" height="52" rx="5.2" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.4"/><text x="510" y="494.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">イベント（確定のあと）</text><text x="510" y="508.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">Outbox で送り、受け側で重複を除く</text>
-  <rect x="670" y="472" width="300" height="52" rx="5.2" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.4"/><text x="820" y="494.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">イベント</text><text x="820" y="508.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">会計へは仕訳ゲートウェイの 1 経路（02 規則 1）</text>
+  <rect x="670" y="472" width="300" height="52" rx="5.2" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.4"/><text x="820" y="494.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">イベント</text><text x="820" y="508.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">会計へは仕訳ゲートウェイの 1 経路（システム構成の規則 1）</text>
   <rect x="980" y="472" width="320" height="52" rx="5.2" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.4"/><text x="1140" y="494.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">定時の処理・ファイル／締めのイベント</text><text x="1140" y="508.9" text-anchor="middle" font-size="9.7" fill="var(--muted)">件数と合計を照合する</text>
   <text x="20" y="461.8" text-anchor="start" font-size="10.5" font-weight="700" fill="var(--text)">方式</text>
   <rect x="20" y="538" width="274" height="24" rx="2.4" fill="color-mix(in srgb,var(--info) 11%,var(--bg2))" stroke="var(--info)" stroke-width="1.3"/><text x="157" y="553.6" text-anchor="middle" font-size="10" fill="var(--text)">共通（ハブ／サービス HUB が正本）</text>
@@ -871,14 +871,14 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <thead><tr><th>段</th><th>許容する遅れ</th><th>例</th><th>方式</th></tr></thead><tbody>
 <tr><td><strong>即時</strong></td><td><strong>操作の応答の中</strong>（目安 1 秒）。他のアプリの最新の値が無いと、操作が先に進めないか、二重に約束してしまう</td><td>在庫の引当、与信の確認、採番</td><td><strong>同期 API</strong>（サービス HUB が受ける）</td></tr>
 <tr><td>分</td><td>数分のうちに他で見えればよい</td><td>受注の確定を生産が見る、伝票の連結</td><td>イベント（確定のあと。Outbox で送る）</td></tr>
-<tr><td>時間</td><td>当日のうちに</td><td>請求・仕訳・入金</td><td>イベント（会計へは仕訳ゲートウェイの 1 経路。<a href="02-system.html">02</a> §2.1 規則 1）</td></tr>
+<tr><td>時間</td><td>当日のうちに</td><td>請求・仕訳・入金</td><td>イベント（会計へは仕訳ゲートウェイの 1 経路。<a href="02-system.html">システム構成</a> §2.1 規則 1）</td></tr>
 <tr><td>日次以降</td><td>締め・計画の単位</td><td>勤怠の締め、給与、製造原価、所要量計算</td><td>定時の処理・ファイル（件数と合計を照合）、または締めのイベント（会計へは仕訳ゲートウェイ経由）</td></tr>
 </tbody></table></div>
-<p><strong>線は 3 本です。</strong> 線 1（即時と分の間）が「同期 API にするかどうか」を分け、線 2・線 3 は使うイベントの種類と監視のしかたを分けます。</p>
-<blockquote><strong>「1 秒」「数分」は案です</strong>（画面の応答として待てる長さが目安。N20）。線 1 を緩める（「数分」も同期 API にする）と、同期 API の数と、ハブが止まったときに止まる操作が増えます。</blockquote>
+<p><strong>線は 3 本。</strong> 線 1（即時と分の間）が「同期 API にするかどうか」を分け、線 2・線 3 は使うイベントの種類と監視のしかたを分ける。</p>
+<blockquote><strong>「1 秒」「数分」は案</strong>（画面の応答として待てる長さが目安。N20: リアルタイムの線をどこに引くか）。線 1 を緩める（「数分」も同期 API にする）と、同期 API の数と、ハブが止まったときに止まる操作が増える。</blockquote>
 <hr>
 <h3>5.4 取引の一覧</h3>
-<p>アプリの範囲は <a href="00-overview.html">00</a> §3 の製品構成（ERP = 販売・生産・店舗・購買、会計、HCM と 2 つの HUB）のうち、<strong>購買（Q-31）と会計・経費（Q-39）は仮に入れた</strong>ものです。</p>
+<p>アプリの範囲は <a href="00-overview.html">アーキテクチャ全体像</a> §3 の製品構成（ERP〈販売・生産・店舗・購買〉/ 会計 / HCM / 勤怠・経費・明細の 4 群と 2 つの HUB）のうち、<strong>購買（Q-31: 購買・在庫は対象か）と、会計の群・勤怠・経費・明細の群（Q-39: 会計・勤怠・経費・明細をどの群に置くか）は仮に入れた</strong>もの。</p>
 <h4>5.4.1 起こす人・対象・きっかけ・場所・目的</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>取引</th><th>起こす人</th><th>対象</th><th>きっかけ</th><th>場所</th><th>目的</th></tr></thead><tbody>
@@ -909,9 +909,9 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h4>5.4.2 発生元・連携先・頻度と判定</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>発生元</th><th>連携先</th><th>記録と連携のしかた</th><th>頻度</th><th>許容する遅れ</th><th>区分</th><th>方式</th></tr></thead><tbody>
-<tr><td>TR-01</td><td>販売・店舗・生産</td><td>ハブ（在庫）</td><td>参照</td><td>多い（書き込みより多い）</td><td><strong>即時</strong></td><td>共通（§3.3 の I13 を読む）</td><td><strong>同期 API（参照）</strong>。02 §3 の段階 1 では <code>hub</code> スキーマの直接読みでもよい（どちらにするかは Q-33）</td></tr>
-<tr><td>TR-02</td><td>販売・店舗・生産</td><td>ハブ（在庫）</td><td>更新</td><td>多い。人気の品目に同時に集中</td><td><strong>即時</strong></td><td>共通（I14。置き場所は N5 で未決。ここではハブに置く前提）</td><td><strong>同期 API（更新）</strong></td></tr>
-<tr><td>TR-03</td><td>販売・購買・生産・店舗</td><td>ハブ（在庫）</td><td>追記のみ（<a href="05-data-future.html">05</a> §2.3）</td><td>多い</td><td><strong>即時</strong></td><td>共通（I13）</td><td><strong>同期 API（記録）</strong></td></tr>
+<tr><td>TR-01</td><td>販売・店舗・生産</td><td>ハブ（在庫）</td><td>参照</td><td>多い（書き込みより多い）</td><td><strong>即時</strong></td><td>共通（§3.3 の I13 を読む）</td><td><strong>同期 API（参照）</strong>。<a href="02-system.html">システム構成</a> §3 の配信方式の段階 1 では <code>hub</code> スキーマの直接読みでもよい（どちらにするかは Q-33: 配信方式）</td></tr>
+<tr><td>TR-02</td><td>販売・店舗・生産</td><td>ハブ（在庫）</td><td>更新</td><td>多い。人気の品目に同時に集中</td><td><strong>即時</strong></td><td>共通（I14。置き場所は未決〈N5: 引当をどのサービスが行うか〉。ここではハブに置く前提）</td><td><strong>同期 API（更新）</strong></td></tr>
+<tr><td>TR-03</td><td>販売・購買・生産・店舗</td><td>ハブ（在庫）</td><td>追記のみ（データの置き場所と管理 §2.3）</td><td>多い</td><td><strong>即時</strong></td><td>共通（I13）</td><td><strong>同期 API（記録）</strong></td></tr>
 <tr><td>TR-04</td><td>購買・生産</td><td>ハブ（在庫）</td><td>追記（TR-03 と同じ記録に付ける）</td><td>中</td><td><strong>即時</strong></td><td>共通（I4・仮）</td><td><strong>同期 API（記録）</strong></td></tr>
 <tr><td>TR-10</td><td>販売</td><td>生産（計画）・ハブ（連結）</td><td>販売に記録し、確定をイベントで出す</td><td>多い</td><td>分</td><td>個別（P15）</td><td>イベント</td></tr>
 <tr><td>TR-11</td><td>販売</td><td>会計・ハブ（連結）。在庫は TR-03</td><td>同上</td><td>多い</td><td>分</td><td>個別（P15）</td><td>イベント</td></tr>
@@ -922,18 +922,18 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>TR-30</td><td>生産</td><td>会計。引当・在庫は TR-02・TR-03</td><td>原価は締めでイベント</td><td>中</td><td>日次以降</td><td>個別（I15）</td><td>イベント（締め）</td></tr>
 <tr><td>TR-31</td><td>生産</td><td>購買</td><td>定時の処理で渡す</td><td>少（まとめて）</td><td>日次以降</td><td>個別</td><td>定時の処理</td></tr>
 <tr><td>TR-40</td><td>店舗</td><td>会計（集計）。在庫は TR-03</td><td>店舗に記録し、集計をイベントで出す</td><td>多い</td><td>時間</td><td>個別（I16）</td><td>イベント</td></tr>
-<tr><td>TR-50</td><td>HCM（勤怠）</td><td>HCM（給与）</td><td>締めで渡す</td><td>中</td><td>日次以降</td><td>個別（O18。HCM の中）</td><td>定時の処理</td></tr>
+<tr><td>TR-50</td><td>HCM（勤怠。群の扱いは Q-39 で未決）</td><td>HCM（給与）</td><td>締めで渡す</td><td>中</td><td>日次以降</td><td>個別（O18。HCM の中）</td><td>定時の処理</td></tr>
 <tr><td>TR-51</td><td>HCM</td><td>会計</td><td>仕訳ゲートウェイ経由</td><td>少</td><td>日次以降</td><td>個別（O18）</td><td>イベント</td></tr>
 <tr><td>TR-52</td><td>HCM</td><td>出ない</td><td>HCM の中</td><td>少</td><td><span class="badge b-mute">—</span></td><td>個別のみ</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>TR-60</td><td>仕訳ゲートウェイ</td><td>会計</td><td>イベントを受けて記録（<a href="02-system.html">02</a> §2.1 規則 1）</td><td>多い</td><td>時間</td><td>個別（X12）</td><td>イベント</td></tr>
+<tr><td>TR-60</td><td>仕訳ゲートウェイ</td><td>会計</td><td>イベントを受けて記録（システム構成 §2.1 規則 1）</td><td>多い</td><td>時間</td><td>個別（X12）</td><td>イベント</td></tr>
 <tr><td>TR-61</td><td>会計</td><td>販売（請求の状態）・ハブ（与信を戻す）</td><td>確定をイベントで出す</td><td>中</td><td>時間</td><td>個別</td><td>イベント</td></tr>
-<tr><td>TR-62</td><td>経費（Q-39）</td><td>会計</td><td>仕訳ゲートウェイ経由</td><td>中</td><td>時間</td><td>個別</td><td>イベント</td></tr>
+<tr><td>TR-62</td><td>経費（群の分け方は Q-39）</td><td>会計</td><td>仕訳ゲートウェイ経由</td><td>中</td><td>時間</td><td>個別</td><td>イベント</td></tr>
 <tr><td>TR-70</td><td>全アプリ</td><td>ハブ（連結）</td><td>確定イベントから作る（追記のみ）</td><td>多い</td><td>分</td><td>共通（X8）</td><td>イベント</td></tr>
-<tr><td>TR-71</td><td>全アプリ</td><td>ハブ</td><td>更新</td><td>多い</td><td><strong>即時</strong></td><td>共通（<a href="02-system.html">02</a> §2）</td><td><strong>同期 API</strong></td></tr>
-<tr><td>TR-72</td><td>全アプリ</td><td>ハブ（承認）</td><td>更新</td><td>中</td><td><strong>即時</strong>（受付）</td><td><strong>共通の候補</strong>（§3.3 では O15 承認経路が要判断。N3）</td><td><strong>同期 API</strong></td></tr>
+<tr><td>TR-71</td><td>全アプリ</td><td>ハブ</td><td>更新</td><td>多い</td><td><strong>即時</strong></td><td>共通（システム構成 §2）</td><td><strong>同期 API</strong></td></tr>
+<tr><td>TR-72</td><td>全アプリ</td><td>ハブ（承認）</td><td>更新</td><td>中</td><td><strong>即時</strong>（受付）</td><td><strong>共通の候補</strong>（§3.3 では O15 承認経路が要判断。N3: 承認を共通の仕組みにするか）</td><td><strong>同期 API</strong></td></tr>
 <tr><td>TR-73</td><td>全アプリ</td><td>ハブ（記録）</td><td>追記</td><td>多い</td><td>分</td><td><strong>共通の候補（§3.3 の 63 件に無い）</strong></td><td>イベント</td></tr>
 </tbody></table></div>
-<blockquote><strong>「頻度」は業務の性質からの想定です</strong>（確認事項一覧の AR-05-16）。同期 API の性能の要求は、テナントあたりの件数とピーク時の同時実行数で決まります。</blockquote>
+<blockquote><strong>「頻度」は業務の性質からの想定</strong>（<a href="../verification-items.html">確認事項一覧</a> の AR-05-16）。同期 API の性能の要求は、テナントあたりの件数とピーク時の同時実行数で決まる。</blockquote>
 <hr>
 <h3>5.5 仕分けの結果</h3>
 <div class="table-wrap"><table>
@@ -948,16 +948,16 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <div class="table-wrap"><table>
 <thead><tr><th>取引</th><th>§3 での扱い</th><th>§5 での扱い</th><th>理由</th></tr></thead><tbody>
 <tr><td>TR-01〜04・70</td><td>共通トランザクション 4 件（I4・I13・I14・X8）</td><td>そのまま共通（TR-02〜04、TR-70）。I13 を「読む」側を TR-01 として分けた</td><td>参照と更新で、API の性質（性能・止まったときの影響）が違うため</td></tr>
-<tr><td>TR-71</td><td>採番は 02 §2 の同期 API</td><td>共通（TR-71）</td><td>§3.3 の表はエンティティの一覧で、採番は取引の側で拾った</td></tr>
-<tr><td>TR-13</td><td>P12 与信限度は個別（販売。会計は読むだけ）</td><td><strong>与信の消費（使った額）を共通の候補に</strong>（TR-13）</td><td>限度額（ルール）は販売が決めるが、使った額は受注（販売）で増え、入金（会計）で減る。<strong>会計が「読むだけ」という §3.3 の判定と食い違う</strong>ため、限度と消費を分けて持つかを N22 で決める</td></tr>
+<tr><td>TR-71</td><td>採番は <a href="02-system.html">システム構成</a> §2 の同期 API</td><td>共通（TR-71）</td><td>§3.3 の表はエンティティの一覧で、採番は取引の側で拾った</td></tr>
+<tr><td>TR-13</td><td>P12 与信限度は個別（販売。会計は読むだけ）</td><td><strong>与信の消費（使った額）を共通の候補に</strong>（TR-13）</td><td>限度額（ルール）は販売が決めるが、使った額は受注（販売）で増え、入金（会計）で減る。<strong>会計が「読むだけ」という §3.3 の判定と食い違う</strong>ため、限度と消費を分けて持つかを N22（与信の消費と操作の記録を共通にするか）で決める</td></tr>
 <tr><td>TR-72</td><td>O15 承認経路は個別（要判断。N3）</td><td>承認の受付を共通の候補に（TR-72）</td><td>N3（共通の承認の仕組みを作るか）と同じ問い。<strong>N3 で決める</strong></td></tr>
-<tr><td>TR-73</td><td><span class="badge b-mute">—</span></td><td>操作の記録を共通の候補に（TR-73）</td><td>§3.3 の 63 件に無い。監査と電子帳簿保存法の訂正削除履歴で、全アプリが書く（N22）</td></tr>
+<tr><td>TR-73</td><td><span class="badge b-mute">—</span></td><td>操作の記録を共通の候補に（TR-73）</td><td>§3.3 の 63 件に無い。監査と電子帳簿保存法の訂正削除履歴で、全アプリが書く（共通にするかは N22）</td></tr>
 </tbody></table></div>
-<p><strong>会計へ渡す取引はすべてイベントです。</strong> 仕訳は「イベント → 仕訳ゲートウェイ → 会計」の 1 経路という <a href="02-system.html">02</a> §2.1 規則 1 を変えていません。</p>
+<p><strong>会計へ渡す取引はすべてイベント。</strong> 仕訳は「イベント → 仕訳ゲートウェイ → 会計」の 1 経路という <a href="02-system.html">システム構成</a> §2.1 規則 1 を変えていない。</p>
 <hr>
 <h3>5.6 取引テーブルの項目と汎化（素案）</h3>
 <h4>5.6.1 なぜ汎化するか</h4>
-<p>取引は 23 件（§5.4）あり、アプリごとにテーブルを作ると、<strong>同じ意味の列が別の名前・別の型で増えていきます</strong>（例: 受注日・発注日・出荷日・計上日）。データ HUB（<a href="05-data-future.html">05</a> §1.0）で全社の取引を 1 か所に集めるとき、列の意味が揃っていないと、集めたあとで読み替えの表が要ります。そこで、<strong>7W2H（§5.2）で列の組を決め、上ほど汎化、下ほど個別</strong>の 3 段で揃えます。</p>
+<p>取引は 23 件（§5.4）あり、アプリごとにテーブルを作ると、<strong>同じ意味の列が別の名前・別の型で増えていく</strong>（例: 受注日・発注日・出荷日・計上日）。データ HUB（<a href="05-data-future.html">データの置き場所と管理</a> §1.0）で全社の取引を 1 か所に集めるとき、列の意味が揃っていないと、集めたあとで読み替えの表が要る。そこで、<strong>7W2H（§5.2）で列の組を決め、上ほど汎化、下ほど個別</strong>の 3 段で揃える。</p>
 <p><strong>図 A-22</strong> 取引テーブルの汎化（素案）</p>
 <!-- diagram:a-22 -->
 <div class="fig">
@@ -1022,7 +1022,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <rect x="1176" y="552" width="280" height="34" rx="3.4" fill="color-mix(in srgb,var(--ok) 11%,var(--bg2))" stroke="var(--ok)" stroke-width="1.3"/><text x="1186" y="566.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">How</text><text x="1186" y="578.9" text-anchor="start" font-size="8.7" fill="var(--muted)">数量・単位（I8 で換算）</text>
   <rect x="1176" y="592" width="280" height="34" rx="3.4" fill="color-mix(in srgb,var(--warn) 11%,var(--bg2))" stroke="var(--warn)" stroke-width="1.3"/><text x="1186" y="606.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">How much</text><text x="1186" y="618.9" text-anchor="start" font-size="8.7" fill="var(--muted)">単価・金額・消費税・通貨</text>
   <rect x="1176" y="632" width="280" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><text x="1186" y="646.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">固有の列</text><text x="1186" y="658.9" text-anchor="start" font-size="8.7" fill="var(--muted)">納期・与信の確認結果</text>
-  <text x="20" y="770.6" text-anchor="start" font-size="10" fill="var(--muted)">上向きの矢印 = 汎化（下の段は上の段の列をすべて持つ）　円柱 = 物理のテーブル（青い円柱はハブ）　点線 = スキーマ未割当・候補　｜　スキーマ名は 03 §4.1（hub は今のマスタ管理ハブ。サービス HUB・データ HUB への分け方は N27）。番号は 04 §3.3・本書 §5.4</text>
+  <text x="20" y="770.6" text-anchor="start" font-size="10" fill="var(--muted)">上向きの矢印 = 汎化（下の段は上の段の列をすべて持つ）　円柱 = 物理のテーブル（青い円柱はハブ）　点線 = スキーマ未割当・候補　｜　スキーマ名はインフラ構成 §4.1（hub は今のマスタ管理ハブ。サービス HUB・データ HUB への分け方は N27）。番号はデータモデル §3.3・§5.4</text>
   <text x="20" y="790.6" text-anchor="start" font-size="10" fill="var(--muted)">汎化は「列の名前と意味を揃える」論理の汎化で、物理の表は各アプリに置く（§5.6.3 の案 2）。1 つの汎用の表にまとめる案は採らない</text>
   <path d="M650,135 L666,135" fill="none" stroke="var(--accent2)" stroke-width="1.6" marker-end="url(#arA220)"/>
   <path d="M1136,99 L1166,99" fill="none" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arA223)"/>
@@ -1042,7 +1042,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <thead><tr><th>段</th><th>中身</th><th>持つ列</th></tr></thead><tbody>
 <tr><td><strong>汎化（取引）</strong></td><td>すべての取引が持つ列の組。<strong>取引ヘッダ</strong>（1 件に 1 行）と<strong>取引明細</strong>（1 件に複数行）</td><td>ヘッダ: 取引 ID（全社 ID）・テナント・種類・Who・When・Where・Why・状態。明細: What・FromWhere・ToWhere・How・How much</td></tr>
 <tr><td><strong>種類（4 つ）</strong></td><td>振る舞いで分ける。<strong>約定</strong>（相手との約束。状態が進む）・<strong>移動</strong>（物の動き）・<strong>金銭</strong>（お金の動き）・<strong>記録</strong>（物もお金も動かない事実）</td><td>上の列をすべて引き継ぎ、種類に固有の列だけを足す（約定: 納期・有効期限、移動: ロット、金銭: 支払期日・税区分、記録: 承認の段階）</td></tr>
-<tr><td><strong>個別（各アプリのテーブル）</strong></td><td>物理のテーブル。スキーマは <a href="03-infrastructure.html">03</a> §4.1</td><td>種類の列をすべて持ち、業務に固有の列を足す</td></tr>
+<tr><td><strong>個別（各アプリのテーブル）</strong></td><td>物理のテーブル。スキーマは <a href="03-infrastructure.html">インフラ構成</a> §4.1</td><td>種類の列をすべて持ち、業務に固有の列を足す</td></tr>
 </tbody></table></div>
 <div class="table-wrap"><table>
 <thead><tr><th>種類</th><th>取引（§5.4 の ID）</th></tr></thead><tbody>
@@ -1051,16 +1051,16 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>金銭</td><td>請求 TR-12・入金と消込 TR-61・経費精算 TR-62・給与 TR-51・仕訳 TR-60・POS の売上 TR-40</td></tr>
 <tr><td>記録</td><td>勤怠 TR-50・承認 TR-72・操作の記録 TR-73・評価 TR-52</td></tr>
 </tbody></table></div>
-<p><strong>残高</strong>（在庫・売掛・与信の残り・休暇の残）は<strong>取引の集計</strong>として計算し、直接は書きません。<strong>伝票の連結</strong>（X8・TR-70）は取引どうしを結ぶ表で、取引そのものではないため 4 種に入れていません。<strong>図に入れた取引は 18 件で、§5.4 の 23 件のうち次の 5 件は入れていません</strong>: 伝票の連結 TR-70（上のとおり）、在庫の照会 TR-01 と採番 TR-71（取引の行を作らない）、ロット・シリアルの記録 TR-04（移動の明細の列「ロット」として持つ）、所要量計算の結果 TR-31（計画の計算結果で、約束も移動も起きていない）。</p>
-<p><strong>迷うところが 2 つあります。</strong> 引当（TR-02）と与信の消費（TR-13）は、物は動かない「押さえ」なので約定としましたが、在庫の側から見れば移動の一種とも読めます。POS の売上（TR-40）はお金と物の両方が動きますが、お金の受け取りを主として金銭に入れ、物の動きは在庫の移動（TR-03。§5.4.2）として別に記録する前提です（確認事項一覧の AR-05-29）。</p>
+<p><strong>残高</strong>（在庫・売掛・与信の残り・休暇の残）は<strong>取引の集計</strong>として計算し、直接は書かない。<strong>伝票の連結</strong>（X8・TR-70）は取引どうしを結ぶ表で、取引そのものではないため 4 種に入れていない。<strong>図に入れた取引は 18 件で、§5.4 の 23 件のうち次の 5 件は入れていない</strong>: 伝票の連結 TR-70（上のとおり）、在庫の照会 TR-01 と採番 TR-71（取引の行を作らない）、ロット・シリアルの記録 TR-04（移動の明細の列「ロット」として持つ）、所要量計算の結果 TR-31（計画の計算結果で、約束も移動も起きていない）。</p>
+<p><strong>迷うところが 2 つある。</strong> 引当（TR-02）と与信の消費（TR-13）は、物は動かない「押さえ」なので約定としたが、在庫の側から見れば移動の一種とも読める。POS の売上（TR-40）はお金と物の両方が動くが、お金の受け取りを主として金銭に入れ、物の動きは在庫の移動（TR-03。§5.4.2）として別に記録する前提だ（<a href="../verification-items.html">確認事項一覧</a> の AR-05-29）。</p>
 <h4>5.6.3 汎化をどこまで物理に反映するか</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>案</th><th>中身</th><th>長所</th><th>短所</th><th>判定</th></tr></thead><tbody>
-<tr><td>1. 汎用の表を 1 つ</td><td>すべての取引を 1 つの表に入れ、固有の列は JSON などで持つ</td><td>表が少ない。データ HUB に集めやすい</td><td>固有の列の型と制約が DB で守れない。各アプリの所有がなくなる（§3.1 の個別アプリ「そのアプリだけが更新する」と、<a href="02-system.html">02</a> §4 の「各アプリが読み書きするのは自分のスキーマだけ」に合わない）</td><td>採らない</td></tr>
+<tr><td>1. 汎用の表を 1 つ</td><td>すべての取引を 1 つの表に入れ、固有の列は JSON などで持つ</td><td>表が少ない。データ HUB に集めやすい</td><td>固有の列の型と制約が DB で守れない。各アプリの所有がなくなる（§3.1 の個別アプリ「そのアプリだけが更新する」と、<a href="02-system.html">システム構成</a> §4 の「各アプリが読み書きするのは自分のスキーマだけ」に合わない）</td><td>採らない</td></tr>
 <tr><td><strong>2. 論理で汎化・物理は個別</strong></td><td>列の<strong>名前と意味</strong>を上の段に揃えるが、表は各アプリが持つ</td><td>アプリの所有を保てる。データ HUB には列の意味が揃った形で集まる</td><td>揃っているかを機械で確かめる仕組みが要る（AI 駆動開発の知識 K に載せる想定）</td><td><strong>推す</strong></td></tr>
 <tr><td>3. 共通ヘッダ + 個別明細</td><td>ヘッダだけを共通の表にし、明細は各アプリ</td><td>取引の一覧と連結を 1 か所で引ける</td><td>ヘッダの表に全アプリが書くため、共通トランザクションが増える</td><td>データ HUB の側で使う候補</td></tr>
 </tbody></table></div>
-<p><strong>推す理由</strong>: 各アプリは自分のデータを持つ（<a href="05-data-future.html">05</a> §1.0。オーナー方針）ので、物理の表は各アプリに置くのが筋です。<strong>データ HUB は案 3 の形（共通ヘッダ + 種類ごとの明細）で集めると、全社の取引の一覧と連結が引きやすい</strong>と見ています（確認事項一覧の AR-05-30）。</p>
+<p><strong>推す理由</strong>: 各アプリは自分のデータを持つ（<a href="05-data-future.html">データの置き場所と管理</a> §1.0。オーナー方針）ので、物理の表は各アプリに置くのが筋だ。<strong>データ HUB は案 3 の形（共通ヘッダ + 種類ごとの明細）で集めると、全社の取引の一覧と連結が引きやすい</strong>と見ている（<a href="../verification-items.html">確認事項一覧</a> の AR-05-30）。</p>
 <hr>
 <h2 id="h6">6. 選択肢と、採らなかった案</h2>
 <h3>6.1 MDM にどこまで上げるか（Q-40 の本体）</h3>
@@ -1071,10 +1071,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>最大（アプリの属性まで）</td><td>品目の販売属性・生産属性、価格、部品表まで</td><td>1 か所を見ればすべて分かる</td><td>ハブの変更がすべてのアプリに波及し、<strong>各アプリが身動きできなくなる</strong>（Q-40 の「上げすぎ」）</td><td>採らない</td></tr>
 </tbody></table></div>
 <h3>6.2 MDM の方式</h3>
-<p>一般に、MDM には「ID の対応だけを持つ」型から「すべての登録を MDM で行う」型まで、いくつかの方式があるとされます（<strong>出典は未取得</strong>。確認事項一覧の AR-04-5）。本書の案はそのうちの 2 つに当たります。</p>
+<p>一般に、MDM には「ID の対応だけを持つ」型から「すべての登録を MDM で行う」型まで、いくつかの方式があるとされる（<strong>出典は未取得</strong>。<a href="../verification-items.html">確認事項一覧</a> の AR-04-5）。本書の案はそのうちの 2 つに当たる。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>時期</th><th>方式</th><th>中身</th></tr></thead><tbody>
-<tr><td>移行期（B2）</td><td><strong>共存に近い形</strong>: マスタの所有権は先にハブへ移す（<a href="02-system.html">システム構成</a> §5）。既存アプリは自分のコードを持ち続け、コード対応表（X7）で全社 ID に結ぶ</td><td>登録・変更はハブ経由に切り替える。既存アプリの画面からの登録をどう回すかは Q-37</td></tr>
+<tr><td>移行期（B2）</td><td><strong>共存に近い形</strong>: マスタの所有権は先にハブへ移す（<a href="02-system.html">システム構成</a> §5）。既存アプリは自分のコードを持ち続け、コード対応表（X7）で全社 ID に結ぶ</td><td>登録・変更はハブ経由に切り替える。既存アプリの画面からの登録をどう回すかは Q-37（既存アプリの組み込み方）</td></tr>
 <tr><td>移行後</td><td><strong>集中</strong>: 登録・変更はハブだけ。アプリは読む</td><td><a href="02-system.html">システム構成</a> §2.1 規則 2「マスタはハブが真」</td></tr>
 </tbody></table></div>
 <h3>6.3 ビジネスルールを汎用の表にするか</h3>
@@ -1089,7 +1089,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <thead><tr><th>用語</th><th>本書での意味</th></tr></thead><tbody>
 <tr><td>ゴールデンマスタ</td><td>テナントの中で「これが正しい」とする 1 件。全社 ID を持ち、ハブが正本。その 1 件に付く付帯ルール（取引条件・単位換算など。§3.1）も含める</td></tr>
 <tr><td>MDM</td><td>マスタデータ管理。GrowthNow では、ERP と HCM が共有するデータ基盤の名前でもある（D-09）</td></tr>
-<tr><td>ハブ</td><td>MDM の実体。<code>hub</code> スキーマとハブのサービス</td></tr>
+<tr><td>ハブ</td><td>MDM の実体。<code>hub</code> スキーマとハブサービス</td></tr>
 <tr><td>全社 ID</td><td>ゴールデンマスタの識別子。アプリごとのコードとは別に持つ</td></tr>
 <tr><td>名寄せ</td><td>別々に登録された同じ相手を、1 つの全社 ID にまとめること</td></tr>
 <tr><td>ID 台帳 / 版</td><td>変わらない識別子の表 / 有効期間つきの属性の表（§2.2）</td></tr>
@@ -1104,15 +1104,15 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <hr>
 <h2 id="h8">関連</h2>
 <ul>
-<li><a href="00-overview.html">全体像</a> — 製品構成（業務アプリと 2 つの HUB）</li>
+<li><a href="00-overview.html">アーキテクチャ全体像</a> — 製品構成（業務アプリと 2 つの HUB）</li>
 <li><a href="02-system.html">システム構成</a> — 正本・連携の規則・既存アプリの組み込み方</li>
 <li><a href="03-infrastructure.html">インフラ構成</a> — スキーマの割り当て</li>
 <li><a href="../open-questions.html">未決事項台帳</a> — Q-40 ほか</li>
-<li><a href="../basics/03-master-rireki.html">入門 03 マスタと履歴</a></li>
+<li><a href="../basics/03-master-rireki.html">ERP 入門「マスタと履歴」</a></li>
 <li><a href="../requirements-deliverables.html">成果物一覧</a> — C-4 概念データモデル</li>
-<li><a href="05-data-future.html">05 データの置き場所と管理</a> — 2 つの HUB・スキーマ・読み書きの経路と、本書の仕分けをカタログ（意味の台帳）にどう載せるか</li>
+<li><a href="05-data-future.html">データの置き場所と管理</a> — 2 つの HUB・スキーマ・読み書きの経路と、本書の仕分けをカタログ（意味の台帳）にどう載せるか</li>
 </ul>
-  <p class="updated">生成: 2026-12-17 15:18</p>
+  <p class="updated">生成: 2026-12-17 16:17</p>
 </div>
 
 <div id="figBar">
