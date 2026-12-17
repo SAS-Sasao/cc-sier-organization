@@ -276,9 +276,13 @@ COL_LABEL = ["どう進めるか", "どう作るか", "何を出すか"]
 ROWS = [("入力", 92), ("計画", 176), ("基準", 272), ("状態", 426), ("成果", 540)]
 
 
-def positioning(current: str) -> str:
+def positioning(current: str, sub: str = "") -> str:
+    """sub を渡すと、シリーズのサブ文書として右上に「この文書」を出す（2026-12-17 オーナー指示）。"""
     cx = [x + w / 2 for x, w in COLS]
     g = []
+    if sub:
+        g.append(f'<text x="96" y="19" text-anchor="start" font-size="11.5" font-weight="700" fill="{AC}">'
+                 f'この文書: {sub}<tspan font-weight="400" fill="{M}">（下の太枠のシリーズの 1 本）</tspan></text>')
 
     # ── 軸 ──
     g.append(f'<rect x="96" y="30" width="836" height="38" rx="8" fill="{BG4}" stroke="{BD}"/>')
@@ -4052,6 +4056,14 @@ if __name__ == "__main__":
         "basics/32-seisan-flow": [("b-10", seisan_swim_a()), ("b-11", seisan_swim_b()),
                                   ("b-12", seisan_cycles())],
     }
+    # 2026-12-17 オーナー指示: サブ系の文書（アーキテクチャ 01〜06・インプリメント設計 01〜07）の冒頭にも立ち位置の図
+    for sub_md in sorted(list((ERP / "architecture").glob("0[1-9]-*.md")) + list((ERP / "implementation").glob("0[1-9]-*.md"))):
+        slug = f"{sub_md.parent.name}/{sub_md.stem}"
+        h1 = sub_md.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()
+        label = re.sub(r"^\d\d\s*(—\s*)?", "", h1)            # 「01 — 」を外す
+        label = re.sub(r"（.*$", "", label).split(" — ")[0].strip()  # 末尾の（…）と副題を外す
+        series = "architecture" if sub_md.parent.name == "architecture" else "system-implementation-design"
+        targets.setdefault(slug, []).insert(0, ("o-01", positioning(series, sub=label)))
     n = 0
     for slug, items in targets.items():
         p = ERP / f"{slug}.md"
