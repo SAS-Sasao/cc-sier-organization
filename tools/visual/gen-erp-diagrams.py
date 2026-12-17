@@ -340,7 +340,7 @@ def positioning(current: str, sub: str = "") -> str:
                     [("要件定義まで 21 / から 24", 10.5, M, 400)],
                     current=(current == "requirements-deliverables")))
     g.append(docbox(COLS[2][0], 338, COLS[2][1], 54, "PM-05 図の棚卸し",
-                    [("図 75 件 / 実装済み 56", 10.5, M, 400)],
+                    [("図 76 件 / 実装済み 57", 10.5, M, 400)],
                     current=(current == "diagram-inventory")))
 
     for i in range(3):
@@ -476,6 +476,63 @@ def business_map() -> str:
             f'<path d="M0 0 L10 5 L0 10 z" fill="{M}"/></marker>'
             f'<marker id="y6g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
             f'<path d="M0 0 L10 5 L0 10 z" fill="{G}"/></marker></defs>\n  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
+# Y-07 DX レベルの判定と入口への振り分け（案）— 2026-12-17 オーナー指示: DX 推進指標で測る
+# ════════════════════════════════════════════════════════════
+def dx_level_map() -> str:
+    g = []
+    # 成熟度レベルの帯
+    g.append(f'<text x="20" y="22" font-size="13.5" font-weight="700" fill="{AC2}">DX 推進指標の成熟度レベル（全設問共通の考え方）</text>')
+    lv = [("0", "未着手"), ("1", "一部の部門で散発的"), ("2", "全社戦略・一部の部門"),
+          ("3", "全社戦略・各部門"), ("4", "不断の見直し・部門横断"), ("5", "社会価値を創出")]
+    for i, (n, t) in enumerate(lv):
+        x = 20 + i * 188
+        low = i <= 1
+        g.append(f'<rect x="{x}" y="66" width="180" height="52" rx="8" fill="{"color-mix(in srgb," + WARN + " 10%," + BG2 + ")" if low else BG2}" '
+                 f'stroke="{WARN if low else BD}" stroke-width="{1.8 if low else 1.2}"/>')
+        g.append(f'<text x="{x+90}" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="{T}">レベル {n}</text>')
+        g.append(f'<text x="{x+90}" y="107" text-anchor="middle" font-size="10.5" fill="{M}">{t}</text>')
+    g.append(f'<path d="M20,60 V54 H388 V60" fill="none" stroke="{WARN}" stroke-width="1.6"/>')
+    g.append(f'<text x="204" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="{WARN}">「DX が進んでいない」とみなす範囲（案）</text>')
+    g.append(f'<text x="1138" y="49" text-anchor="end" font-size="10.5" fill="{M}">全社戦略が無い = レベル 0〜1 / 全社戦略がある = レベル 2 以上</text>')
+    # 2×2 の振り分け
+    g.append(f'<text x="20" y="146" font-size="13.5" font-weight="700" fill="{AC2}">ヒアリングの結果から、入口の事業へ振り分ける（執筆者の案）</text>')
+    X0, Y0, CW, CH = 250, 196, 300, 96
+    g.append(f'<text x="{X0+CW}" y="{Y0-14}" text-anchor="middle" font-size="12" font-weight="700" fill="{T}">戦略・体制の設問（4・10・17）のレベル</text>')
+    for j, t in enumerate(["レベル 0〜1", "レベル 2 以上"]):
+        g.append(f'<text x="{X0+CW*j+CW/2}" y="{Y0+4}" text-anchor="middle" font-size="11" fill="{M}">{t}</text>')
+    g.append(f'<text x="20" y="{Y0+CH/2+24}" font-size="12" font-weight="700" fill="{T}">IT システムの設問</text>')
+    g.append(f'<text x="20" y="{Y0+CH/2+42}" font-size="12" font-weight="700" fill="{T}">（23・24・25）のレベル</text>')
+    for i, t in enumerate(["レベル 0〜1", "レベル 2 以上"]):
+        g.append(f'<text x="{X0-12}" y="{Y0+14+CH*i+CH/2}" text-anchor="end" font-size="11" fill="{M}">{t}</text>')
+    cells = [(0, 0, "AX コンサル → AX マイグレーション", "経営の DX が未着手で、システムも足かせ", "狙う顧客層の中心", AC, False),
+             (1, 0, "AX マイグレーション", "全社戦略はあるが、システムが足かせ", "移行先として GrowthNow", OK, False),
+             (0, 1, "AX コンサルティング", "システムはあるが、全社戦略が無い", "業務の見直しから GrowthNow へ", OK, False),
+             (1, 1, "狙う顧客層の外（案）", "戦略もシステムも進んでいる", "直接提案するかは未確認", BD, True)]
+    for c, r, t, s1, s2, col, dash in cells:
+        x = X0 + c * CW + 6; y = Y0 + 14 + r * CH
+        d = ' stroke-dasharray="5 4"' if dash else ''
+        g.append(f'<rect x="{x}" y="{y}" width="{CW-12}" height="{CH-12}" rx="9" fill="{BG2}" stroke="{col}" stroke-width="{1.4 if dash else 2}"{d}/>')
+        g.append(f'<text x="{x+14}" y="{y+26}" font-size="13" font-weight="700" fill="{T}">{t}</text>')
+        g.append(f'<text x="{x+14}" y="{y+48}" font-size="10.5" fill="{M}">{s1}</text>')
+        g.append(f'<text x="{x+14}" y="{y+66}" font-size="10.5" fill="{M}">{s2}</text>')
+    # 右の注記
+    nx = X0 + 2 * CW + 14
+    g.append(_bbox(nx, Y0 + 14, 1140 - nx, 180, "ほかの設問の使い方",
+                   ["データ（5・6）: 訴求点の選び方", "人材（22）: 伴走の重み", "定量: データ鮮度・決算の日数・", "  業務のデジタル化率 → 削減の根拠", "しきい値は未決（台帳の候補 N40）"], tsize=12))
+    g.append(f'<text x="580" y="424" text-anchor="middle" font-size="10.5" fill="{M}">'
+             f'レベルの定義は「DX推進指標」のガイダンス（経済産業省・IPA、2026 年 8 月）p.17。設問の絞り込み・2 区分の線・振り分けは執筆者の案で、オーナー未確認</text>')
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 1160 440" role="img" aria-label="DX レベルの判定と入口への振り分け（案）。上に DX 推進指標の成熟度レベル 0〜5'
+            f'（未着手、一部の部門で散発的、全社戦略に基づく一部の部門、各部門、不断の見直しと部門横断、社会価値の創出）。'
+            f'レベル 0〜1（全社戦略が無い）を「DX が進んでいない」とみなす案。下に 2 行 2 列の振り分け: 横は戦略・体制の設問 4・10・17、縦は IT システムの設問 23・24・25 のレベル。'
+            f'両方 0〜1 は AX コンサルティングから AX マイグレーション（狙う顧客層の中心）、戦略 2 以上で IT 0〜1 は AX マイグレーション、'
+            f'戦略 0〜1 で IT 2 以上は AX コンサルティング、両方 2 以上は狙う顧客層の外（案）。データの設問 5・6 は訴求点の選び方、人材の設問 22 は伴走の重み、'
+            f'定量指標のデータ鮮度・決算の日数・業務のデジタル化率は削減の根拠に使う。しきい値は未決。" '
+            f'style="width:100%;height:auto;min-width:900px;max-width:1160px;display:block;margin:4px auto;'
+            f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
 
 
 # ════════════════════════════════════════════════════════════
@@ -4148,7 +4205,7 @@ if __name__ == "__main__":
                                      ("a-01", with_strip(architecture(), {"L1", "GW", "L3", "L4", "L5", "L6", "X"})),
                                      ("a-02", module_maturity()),
                                      ("a-03", drawio_svg(A03_DRAWIO, "A03", A03_LABEL))],
-        "architecture/01-business": [("y-06", business_map()), ("y-05", biz_flow()), ("y-01", revenue_path())],
+        "architecture/01-business": [("y-06", business_map()), ("y-07", dx_level_map()), ("y-05", biz_flow()), ("y-01", revenue_path())],
         "architecture/03-infrastructure": [("e-01", with_strip(system_landscape(), {"L1", "L2", "GW", "L3", "L4", "L5", "L6", "L7", "X"})),
                                           ("a-13", drawio_svg(A13_DRAWIO, "A13", A13_LABEL)),
                                           ("a-14", drawio_svg(A14_DRAWIO, "A14", A14_LABEL))],
