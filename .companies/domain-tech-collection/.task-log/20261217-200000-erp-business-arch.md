@@ -55,3 +55,14 @@ L2 1 回目 fail（0.82。致命軸なし）。オーナーが挙げていない
 L2 2 回目 pass（0.89）。残り 3 件（§1.2 の道筋 3 の対象範囲、Q-13 の書き添え、§1.1 の AX コンサルの行の出どころ）を反映。L0 PASS・check-style 0 件・視覚確認 PASS
 
 未実施: 残り 3 件の反映後の L2 再採点。オーナー方針を決定記録（D-NN）にするかの確認
+
+## reward
+```yaml
+score: 0.8
+signals:
+    completed: true
+    artifacts_exist: false
+    excessive_edits: false
+    retry_detected: false
+evaluated_at: "2026-12-17T23:25:55"
+```
