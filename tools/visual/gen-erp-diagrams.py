@@ -444,7 +444,7 @@ def org_chart() -> str:
     g.append(f'<text x="460" y="519" text-anchor="middle" font-size="12" fill="{T}">'
              f'<tspan font-weight="700">仕組み</tspan> — CI・機械 / 構造 / 独立レビュー（L0〜L2）・記録（未決事項台帳・task-log）</text>')
     g.append(f'<text x="460" y="558" text-anchor="middle" font-size="10.5" fill="{M}">'
-             f'箱は役割で、人数ではない。1 人が複数の箱を兼ねてよい。人の割り当ては Q-25（実際の体制）で決める</text>')
+             f'箱は役割で、人数ではない。1 人が複数の箱を兼ねてよいが、誰が兼ねるかを含め人の割り当ては Q-25（実際の体制）で決める</text>')
     body = "\n  ".join(g)
     return (f'<svg viewBox="0 0 920 572" role="img" aria-label="体制図（仮置き）。上から決裁者、PJ 責任者、PM の順に並び、'
             f'PM の下に業務・要件、アーキテクチャ、開発、品質・レビュー、インフラ・運用の 5 つの役割が並ぶ。'

@@ -707,12 +707,12 @@ GrowthNow の全体像を 2 枚の図で示す。**§1.1 の全体イメージ�
   <text x="460" y="476" text-anchor="middle" font-size="10.5" fill="var(--muted)">近い将来は人へ回す例外以外を自動で流す素案（GrowthNow のソフトウェアファクトリー。図 A-24・N33: 人へ回す例外の範囲）</text>
   <rect x="30" y="494" width="860" height="40" rx="10" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.2"/>
   <text x="460" y="519" text-anchor="middle" font-size="12" fill="var(--text)"><tspan font-weight="700">仕組み</tspan> — CI・機械 / 構造 / 独立レビュー（L0〜L2）・記録（未決事項台帳・task-log）</text>
-  <text x="460" y="558" text-anchor="middle" font-size="10.5" fill="var(--muted)">箱は役割で、人数ではない。1 人が複数の箱を兼ねてよい。人の割り当ては Q-25（実際の体制）で決める</text>
+  <text x="460" y="558" text-anchor="middle" font-size="10.5" fill="var(--muted)">箱は役割で、人数ではない。1 人が複数の箱を兼ねてよいが、誰が兼ねるかを含め人の割り当ては Q-25（実際の体制）で決める</text>
 </svg>
 
 <!-- /diagram:h-02 -->
 
-- 箱は役割であり、人数ではない。1 人が複数の箱を兼ねてよい
+- 箱は役割であり、人数ではない。1 人が複数の箱を兼ねてよいが、誰が兼ねるかは Q-25 で決める
 - 未決事項台帳の「決める人」（企画・業務・アーキ・営業・オーナー・笹尾）と体制図の箱をどう対応させるかは、Q-25 で決める。いまの箱の切り方は仮置きで、オーナー未確認
 - 顧客・ユーザー企業との接点は、案件が決まってから描く
 
@@ -734,7 +734,7 @@ GrowthNow の全体像を 2 枚の図で示す。**§1.1 の全体イメージ�
 | 項目 | いまの状態 | 出典 |
 |---|---|---|
 | 開発で使う AI | Claude Code | [インプリメント設計「AI 駆動開発の環境」](implementation/01-claude-code.md) |
-| 製品の中の AI | Claude Code と Claude（チャット形式のものをカスタマイズして使う）に寄せる | D-11 |
+| 製品の中の AI | Claude Code と Claude（チャット形式のものをカスタマイズして使う）に寄せる。呼ぶ経路とカスタマイズの形は未決 | D-11 |
 | AI の役割の実体 | Subagent 定義・Skill・ルール（§2.5） | [システムインプリメント設計](system-implementation-design.md) |
 
 AI に任せる範囲は、直近と近い将来で変わる（[AI 駆動開発の将来像](architecture/06-ai-driven-future.md) §2.3）。
