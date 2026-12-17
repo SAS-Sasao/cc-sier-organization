@@ -495,7 +495,7 @@ def dx_level_map() -> str:
         g.append(f'<text x="{x+90}" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="{T}">レベル {n}</text>')
         g.append(f'<text x="{x+90}" y="107" text-anchor="middle" font-size="10.5" fill="{M}">{t}</text>')
     for x0, x1, col, lab in ((20, 388, WARN, "DX が進んでいない"),
-                             (396, 764, OK, "既存システムの移行の対象（オーナーの意向 12/18）"),
+                             (396, 764, OK, "既存システムの移行の対象（オーナー決定 12/18）"),
                              (772, 1140, M, "狙う範囲に入れるかは未決（N40）")):
         g.append(f'<path d="M{x0},60 V54 H{x1} V60" fill="none" stroke="{col}" stroke-width="1.6"/>')
         g.append(f'<text x="{(x0+x1)/2}" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="{col}">{lab}</text>')
@@ -511,7 +511,7 @@ def dx_level_map() -> str:
     cells = [(0, 0, "AX コンサル → AX マイグレーション", "経営の DX が未着手で、システムも足かせ", "業務の見直しから入る", AC),
              (1, 0, "AX マイグレーション", "全社戦略はあるが、システムが足かせ", "移行先として GrowthNow", OK),
              (0, 1, "AX コンサルティング", "IT の方針はあるが、DX 戦略が不明確", "業務の見直しから GrowthNow へ", OK),
-             (1, 1, "既存システムの移行", "戦略もシステムもあるが部門ごとの寄せ集め", "GrowthNow へ移す（オーナーの意向 12/18）", OK)]
+             (1, 1, "既存システムの移行", "戦略もシステムもあるが部門ごとの寄せ集め", "GrowthNow へ移す（オーナー決定 12/18）", OK)]
     for c, r, t, s1, s2, col in cells:
         x = X0 + c * CW + 6; y = Y0 + 14 + r * CH
         g.append(f'<rect x="{x}" y="{y}" width="{CW-12}" height="{CH-12}" rx="9" fill="{BG2}" stroke="{col}" stroke-width="2"/>')
@@ -527,7 +527,7 @@ def dx_level_map() -> str:
     body = "\n  ".join(g)
     return (f'<svg viewBox="0 0 1160 440" role="img" aria-label="DX レベルの判定と入口への振り分け。上に DX 推進指標の成熟度レベル 0〜5'
             f'（未着手、一部の部門で散発的、全社戦略に基づく一部の部門、各部門、不断の見直しと部門横断、社会価値の創出）。'
-            f'レベル 0〜1 は DX が進んでいない企業、レベル 2〜3 は既存システムの移行の対象（オーナーの意向 2026-12-18）、レベル 4〜5 は狙う範囲に入れるかが未決。'
+            f'レベル 0〜1 は DX が進んでいない企業、レベル 2〜3 は既存システムの移行の対象（オーナー決定 2026-12-18）、レベル 4〜5 は狙う範囲に入れるかが未決。'
             f'下に 2 行 2 列の振り分け案: 横は戦略・体制の設問 4・10・17、縦は IT システムの設問 23・24・25 のレベル（0〜1 / 2〜3）。'
             f'両方 0〜1 は AX コンサルティングから AX マイグレーション、戦略 2〜3 で IT 0〜1 は AX マイグレーション、'
             f'戦略 0〜1 で IT 2〜3（IT の方針はあるが DX 戦略が明確でない）は AX コンサルティング、両方 2〜3 は既存システムの移行で GrowthNow へ。'
