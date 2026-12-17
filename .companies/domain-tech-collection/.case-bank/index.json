@@ -1,6 +1,6 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-17T23:24:58",
+  "updated_at": "2026-12-17T23:27:33",
   "case_count": 407,
   "failure_patterns": [
     {
@@ -12599,7 +12599,7 @@
         "mode": "direct",
         "artifact_count": 0
       },
-      "reward": 0.2,
+      "reward": 0.8,
       "judge": null,
       "outcome": {
         "files_written": [],
