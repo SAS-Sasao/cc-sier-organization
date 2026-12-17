@@ -326,7 +326,7 @@ def positioning(current: str, sub: str = "") -> str:
 
     # ── 基準 ──
     g.append(docbox(COLS[0][0], 278, COLS[0][1], 114, "PM-01 PJ 運営ガイド",
-                    [("どう進めるか", 15, AC, 700), ("体制・ゲート・完了判定", 10.5, M, 400)],
+                    [("どう進めるか", 15, AC, 700), ("体制・進め方・管理の各章", 10.5, M, 400)],
                     current=(current == "pj-operation-guide")))
     # 「どう作るか」は 2 冊。製品の構造（アーキテクチャ）と開発の仕組み（インプリメント設計）。
     # 2026-12-09 までアーキテクチャを PJ 運営ガイドに積んでいたため、列が 1 冊だった。
@@ -340,7 +340,7 @@ def positioning(current: str, sub: str = "") -> str:
                     [("要件定義まで 21 / から 24", 10.5, M, 400)],
                     current=(current == "requirements-deliverables")))
     g.append(docbox(COLS[2][0], 338, COLS[2][1], 54, "PM-05 図の棚卸し",
-                    [("図 74 件 / 実装済み 54", 10.5, M, 400)],
+                    [("図 74 件 / 実装済み 55", 10.5, M, 400)],
                     current=(current == "diagram-inventory")))
 
     for i in range(3):
@@ -393,6 +393,63 @@ def positioning(current: str, sub: str = "") -> str:
             f'<filter id="shD" x="-25%" y="-25%" width="150%" height="160%">'
             f'<feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter></defs>\n'
             f'  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
+# H-02 体制図（仮置き）— 2026-12-17 オーナー指示: 具体案は未定なので箱と線だけ置く
+# ════════════════════════════════════════════════════════════
+def _orgbox(x, y, w, h, title, sub, *, dash=False, who=True, accent=None):
+    d = ' stroke-dasharray="5 4"' if dash else ''
+    o = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="9" fill="{BG2}" '
+         f'stroke="{accent or BD}" stroke-width="{1.8 if accent else 1.4}"{d}/>',
+         f'<text x="{x+w/2}" y="{y+21}" text-anchor="middle" font-size="13" font-weight="700" fill="{T}">{title}</text>',
+         f'<text x="{x+w/2}" y="{y+40}" text-anchor="middle" font-size="10.5" fill="{M}">{sub}</text>']
+    if who:
+        o.append(f'<text x="{x+w/2}" y="{y+h-11}" text-anchor="middle" font-size="10.5" '
+                 f'font-weight="700" fill="{WARN}">担当: 未定</text>')
+    return "\n  ".join(o)
+
+
+def org_chart() -> str:
+    g = []
+    g.append(f'<text x="30" y="22" font-size="12" font-weight="700" fill="{WARN}">'
+             f'仮置き — 役割の箱だけ。人の割り当て・兼務・決裁の経路は未定（Q-25: 実際の体制 / Q-26: 投資判断の決裁）</text>')
+    g.append(_orgbox(340, 38, 240, 70, "決裁者", "投資判断・顧客合意"))
+    g.append(_orgbox(340, 128, 240, 70, "PJ 責任者", "範囲・優先順位・トレードオフ"))
+    g.append(_orgbox(30, 128, 220, 70, "顧客・ユーザー企業", "要件の確認・受け入れ", dash=True, who=False))
+    g.append(f'<text x="140" y="186" text-anchor="middle" font-size="10.5" fill="{M}">（案件が決まってから）</text>')
+    g.append(_orgbox(340, 218, 240, 70, "PM", "進捗・課題・リスク・未決の台帳"))
+    g.append(line(460, 108, 460, 128))
+    g.append(line(460, 198, 460, 218))
+    g.append(f'<line x1="250" y1="163" x2="340" y2="163" stroke="{M}" stroke-width="1.5" stroke-dasharray="5 4"/>')
+    teams = [("業務・要件", "業務とデータの知識"), ("アーキテクチャ", "方式・データモデル"),
+             ("開発", "AI への指示と確認"), ("品質・レビュー", "受け入れ・人が見る変更"),
+             ("インフラ・運用", "AWS・引渡し")]
+    g.append(line(460, 288, 460, 304))
+    xs = [30 + i * 175 for i in range(5)]
+    g.append(line(xs[0] + 80, 304, xs[-1] + 80, 304))
+    for x, (t, sub) in zip(xs, teams):
+        g.append(line(x + 80, 304, x + 80, 318))
+        g.append(_orgbox(x, 318, 160, 74, t, sub))
+        g.append(f'<line x1="{x+80}" y1="392" x2="{x+80}" y2="420" stroke="{AC2}" stroke-width="1.5" stroke-dasharray="2 4"/>')
+    g.append(f'<rect x="30" y="420" width="860" height="62" rx="10" fill="color-mix(in srgb,{AC2} 8%,{BG2})" '
+             f'stroke="{AC2}" stroke-width="1.6" stroke-dasharray="6 4"/>')
+    g.append(f'<text x="460" y="442" text-anchor="middle" font-size="13" font-weight="700" fill="{AC2}">'
+             f'AI（開発は Claude Code。製品の中の AI は Claude Code と Claude、D-11）</text>')
+    g.append(f'<text x="460" y="466" text-anchor="middle" font-size="10.5" fill="{M}">'
+             f'各チームの「作る」を受け持つ。直近は案まで作り人が承認する（図 A-10）。近い将来は人へ回す例外以外を自動で流す案（図 A-24・N33）</text>')
+    g.append(f'<rect x="30" y="494" width="860" height="40" rx="10" fill="{BG3}" stroke="{BD}" stroke-width="1.2"/>')
+    g.append(f'<text x="460" y="519" text-anchor="middle" font-size="12" fill="{T}">'
+             f'<tspan font-weight="700">仕組み</tspan> — CI・機械 / 構造 / 独立レビュー（L0〜L2）・記録（未決事項台帳・task-log）</text>')
+    g.append(f'<text x="460" y="558" text-anchor="middle" font-size="10.5" fill="{M}">'
+             f'箱は役割で、人数ではない。1 人が複数の箱を兼ねてよい。具体的な割り当ては 2/1 以降に決める</text>')
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 920 572" role="img" aria-label="体制図（仮置き）。上から決裁者、PJ 責任者、PM の順に並び、'
+            f'PM の下に業務・要件、アーキテクチャ、開発、品質・レビュー、インフラ・運用の 5 つの役割が並ぶ。'
+            f'PJ 責任者の左に顧客・ユーザー企業を破線で置く。すべての箱の担当は未定。5 つの役割の下に、'
+            f'「作る」を受け持つ AI（Claude Code / Claude）の帯と、CI・レビュー・記録の仕組みの帯がある。" '
+            f'style="width:100%;height:auto;min-width:720px;max-width:920px;display:block;margin:4px auto;'
+            f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
 
 
 # ════════════════════════════════════════════════════════════
@@ -3997,6 +4054,7 @@ if __name__ == "__main__":
         # A-01 は 2 箇所に載せる（運営ガイド §1.2 とアーキ 00 §1.2）。A-20 は 3 箇所（アーキ 00 §1.1・運営ガイド §1.1・事前整理の計画 §2.2）。
         # 詳細（A-02 / A-03）はアーキテクチャ側だけ。
         "pj-operation-guide": [("o-01", positioning("pj-operation-guide")),
+                               ("h-02", org_chart()),
                                ("o-07", dev_overview()),
                                ("a-01", with_strip(architecture(), {"L1", "GW", "L3", "L4", "L5", "L6", "X"})),
                                ("a-20", drawio_svg(A20_DRAWIO, "A20", A20_LABEL))],
