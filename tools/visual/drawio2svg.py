@@ -43,6 +43,8 @@ COLOR = {
     "#dbe7f8": "color-mix(in srgb,var(--info) 22%,var(--bg2))",
     "#fdecea": "color-mix(in srgb,#d9534f 14%,var(--bg2))", "#c0392b": "#d9534f",
     "#e4efe6": "color-mix(in srgb,var(--ok) 15%,var(--bg2))", "#8a8f98": "var(--muted)",
+    # 黒に近いブランド色（GitHub・Vercel・Anthropic）はダーク表示で消えるため文字色にする
+    "#181717": "var(--text)", "#000000": "var(--text)", "#191919": "var(--text)",
 }
 
 
@@ -99,7 +101,7 @@ def _icon(st, x, y, w, h):
         if not d:
             continue
         pf = re.search(r'fill="([^"]+)"', attrs)
-        paths += f'<path d="{d.group(1)}"' + (f' fill="{pf.group(1)}"' if pf else "") + "/>"
+        paths += f'<path d="{d.group(1)}"' + (f' fill="{_c(pf.group(1))}"' if pf else "") + "/>"
     if col == "none" and "fill=" in paths:
         col = "var(--text)"
     if "evenodd" in svg:

@@ -14,7 +14,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from drawio2svg import drawio_svg  # noqa: E402
-from erp_icons import icon  # noqa: E402
+from erp_icons import icon, guess  # noqa: E402
+from erp_layers import with_strip  # noqa: E402
 
 ERP = Path("docs/erp")
 
@@ -2121,10 +2122,15 @@ def system_landscape() -> str:
         y = cy - h / 2
         g.append(SHAPES[kind](x, y, w, h, col, BG2, f' stroke-dasharray="{dash}"' if dash else ""))
         o = TOFF.get(kind, 0)
-        g.append(f'<text x="{x+w/2}" y="{cy-2+o if sub else cy+4+o}" text-anchor="middle" font-size="{fs}" '
+        # 2026-12-17 オーナー指示: AWS・製品のアイコンを付ける（題名から判定。当たらない箱は付けない）
+        ic = guess(re.sub(r"<[^>]+>", "", title), sub) if w >= 120 else None
+        tx = x + w / 2 + (10 if ic else 0)
+        if ic:
+            g.append(icon(ic, x + 9, cy - 9 + o * 0.5, 18))
+        g.append(f'<text x="{tx}" y="{cy-2+o if sub else cy+4+o}" text-anchor="middle" font-size="{fs}" '
                  f'font-weight="700" fill="{T}">{title}</text>')
         if sub:
-            g.append(f'<text x="{x+w/2}" y="{cy+11+o}" text-anchor="middle" font-size="9.5" fill="{M}">{sub}</text>')
+            g.append(f'<text x="{tx}" y="{cy+11+o}" text-anchor="middle" font-size="9.5" fill="{M}">{sub}</text>')
         if place:
             pc = PLACE[place]
             g.append(f'<circle cx="{x+w-5}" cy="{y+3}" r="5" fill="{pc if place != "out" else BG2}" '
@@ -2188,8 +2194,8 @@ def system_landscape() -> str:
     node("proc", 450, R[4], 106, "NAT Gateway", "外向きの通信", AC, "pub", fs=11)
     node("api", 572, R[1], 246, "API ゲートウェイ（自作の薄い層）", "認証の検証・テナント確定・監査・計測", AC, "pri", fs=11)
     APPS = [(572, R[2], "販売管理", "Python・ベータ版", AC2, ""), (700, R[2], "生産管理", "PoC・Java と仮置き", AC2, ""),
-            (572, R[3], "HCM", "ほぼ完成・言語未確認", AC2, ""), (700, R[3], "会計", "有無が未確認 Q-39", M, "5 4"),
-            (572, R[4], "店舗管理", "有無が未確認 Q-31", M, "5 4"), (700, R[4], "拡張・AI", "顧客改修・Claude", AC, "")]
+            (572, R[3], "HCM", "ほぼ完成・言語未確認", AC2, ""), (700, R[3], "会計・勤怠ほか", "経費・明細も。群は Q-39", M, "5 4"),
+            (572, R[4], "店舗管理・購買", "有無が未確認 Q-31", M, "5 4"), (700, R[4], "拡張・AI", "顧客改修・Claude", AC, "")]
     for x, cy, t_, s_, col, dash in APPS:
         node("app", x, cy, 118, t_, s_, col, "pri", dash)
     y5 = R[5] - 23
@@ -3399,14 +3405,19 @@ def _vbox(U, x, y, w, h, vendor, title, sub="", sub2="", dashed=False, shadow=Tr
     fill, stroke = VENDOR[vendor]
     dash = ' stroke-dasharray="6 4"' if dashed else ""
     sh = f' filter="url(#sh{U})"' if shadow and not dashed else ""
+    # 2026-12-17 オーナー指示: 製品の箱には製品のアイコンを付ける（題名から判定）
+    ic = guess(re.sub(r"<[^>]+>", "", title)) if w >= 140 else None
+    cx = x + w / 2 + (11 if ic else 0)
     s = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{fill if not dashed else "none"}" '
          f'stroke="{stroke}" stroke-width="1.5"{dash}{sh}/>'
-         f'<text x="{x + w/2}" y="{y + (22 if sub else h/2 + 4)}" text-anchor="middle" font-size="12" '
+         f'<text x="{cx}" y="{y + (22 if sub else h/2 + 4)}" text-anchor="middle" font-size="12" '
          f'font-weight="700" fill="{T}">{title}</text>')
+    if ic:
+        s += icon(ic, x + 10, y + (8 if sub else h / 2 - 9), 18)
     if sub:
-        s += (f'<text x="{x + w/2}" y="{y + 40}" text-anchor="middle" font-size="9.8" fill="{T}">{sub}</text>')
+        s += (f'<text x="{cx}" y="{y + 40}" text-anchor="middle" font-size="9.8" fill="{T}">{sub}</text>')
     if sub2:
-        s += (f'<text x="{x + w/2}" y="{y + 55}" text-anchor="middle" font-size="9.2" fill="{M}">{sub2}</text>')
+        s += (f'<text x="{cx}" y="{y + 55}" text-anchor="middle" font-size="9.2" fill="{M}">{sub2}</text>')
     return s
 
 
@@ -3708,12 +3719,16 @@ A20_LABEL = ("GrowthNow 全体イメージ詳細。ブループリントの並�
              "開発 / インフラ環境（AWS は本番（D-12）、OS・ミドルは Ubuntu（Linux）と仮置き、開発環境で Docker、GitHub、Claude Code、Vercel は PoC 段階、PostgreSQL、Python、Java（OpenJDK のアイコン））、請負・受託・SES（ERP カスタマイズ、AX マイグレーション、他新規開発、SES、AI 受託開発。将来の移行として GrowthNow 本体と AX コンサルティングへ緑の点線）。"
              "右の列は現状クラウドサービス 6 億（@400 円/月。年額かは未確認）・830 社・18 万 Lic（勤怠・経費・明細から矢印）、目標 120 億 / 5 年以内、収益源 4 つ。")
 A19_LABEL = ("システム構成のレイヤー。上から L1 利用者接点（社員・店舗スタッフの画面、顧客企業の利用者の企業 SSO、外部システム・取引先）、"
-             "L2 拡張・自動化（顧客改修機構、ノーコード設定、AI エージェントは Claude（D-11、経路は未決）。本体の外側）、入口バーの API ゲートウェイ（同期の単一入口。認証・監査・課金計測）、"
-             "L3 業務アプリ（販売管理は既存ベータで Python、生産管理は既存 PoC で Java と仮置き、店舗管理は未確認、会計、HCM は既存、勤怠・経費・明細。群の分け方は仮で Q-39）、"
-             "L4 サービス HUB（SoE、方式は N21。マスタ配信、イベントの Outbox、仕訳ゲートウェイ、取込。アプリどうしは直接つながずここを通す）、L5 データ基盤（Aurora PostgreSQL 1 クラスタに sales・production・hcm・accounting のスキーマと hub・integration・ext。hub がデータ HUB〈SoR〉で「両方」で持つデータの正本〈D-13〉とアプリの業務ロジックの結果〈D-14・D-15〉を持ち（マスタもここに置くのは データの置き場所と管理 §1.0 からの解釈、登録の場所は N26）、取引の正本は各アプリのスキーマ）、"
-             "L6 分析・活用（S3 データレイク、Glue Data Catalog、Redshift Serverless）、L7 実行基盤（本番 AWS〈D-12〉。ECS on Fargate〈コンテナの土台は Ubuntu と仮置き〉、Lambda、EventBridge と SQS、S3・Secrets・KMS）。"
+             "L2 拡張・自動化（顧客改修機構、ノーコード設定、AI エージェントは Claude（D-11、経路は未決）。本体の外側）、入口バーの API ゲートウェイ（同期の単一入口。認証・監査・課金計測。自作の薄い層と仮置きで、前段は CloudFront・ALB、認証は Cognito）、"
+             "L3 業務アプリ（販売管理は既存ベータで Python、生産管理は既存 PoC で Java と仮置き、店舗管理・購買は未確認で Q-31、HCM は既存、勤怠・経費・明細と会計は群の分け方が仮で Q-39）、"
+             "L4 サービス HUB（SoE、方式は N21。同期 API の受け口、共通トランザクション〈在庫の照会・引当・移動・ロット、採番。与信・承認は候補〉、イベントの中継〈Outbox から EventBridge・SQS、仮置きで Q-34〉、仕訳ゲートウェイ、取込。アプリどうしは直接つながずここを通す）、"
+             "L5 データ基盤（Aurora PostgreSQL 1 クラスタは仮置きで N27。3 区画で、各アプリのスキーマ sales・production・hcm・accounting は取引の正本〈D-14〉、店舗・購買・勤怠・経費・明細のスキーマは未割り当て、"
+             "サービス HUB のデータは integration と在庫のいまの値・採番の連番・冪等キー〈置き場所は N27〉、hub がデータ HUB〈SoR〉でゴールデンマスタ〈登録の場所は N26〉と「両方」で持つデータの正本〈D-13〉と業務ロジックの結果〈D-15〉、ほかに顧客が足した項目の ext）、"
+             "L6 分析・活用（S3 データレイク、Glue Data Catalog は意味の台帳で原本は GitHub〈N7〉、Redshift Serverless）、L7 実行基盤（本番 AWS〈D-12〉。ECS on Fargate〈コンテナの土台は Ubuntu と仮置き〉、Lambda、EventBridge と SQS、S3・Secrets・KMS、PoC 段階の Vercel）。"
              "右に横断 3 帯（A 認証・認可・テナントは L1 で識別・入口で確定・L5 で RLS、B 監査・記録・法令、C 運用）。"
-             "線は L1 と L2 から入口へ、入口から各アプリへ、アプリと自分のスキーマの読み書き、hub からマスタ配信、イベントから仕訳ゲートウェイを経て accounting へ、integration から S3 へのコピー。")
+             "線は L1 と L2 から入口へ、入口から各アプリへ、アプリと自分のスキーマの読み書き、生産管理から同期 API の受け口を経て共通トランザクションへ、共通トランザクションからサービス HUB のデータへ、"
+             "hub から業務アプリへのマスタの配信〈L4 を通らない。配信方式の段階 1 は各アプリが hub を直接読む〉、各アプリのスキーマとサービス HUB のデータから hub への同期〈D-14・D-13〉、"
+             "イベントの中継から仕訳ゲートウェイを経て accounting へ、hub から S3 データレイクへのコピー。下の注記に、L4・L5 の詳細はサービス HUB とデータ HUB（図 A-23）である旨。")
 B13_DRAWIO = ERP / "basics/drawio/b-13-metadata-hub.drawio"
 B13_LABEL = ("メタデータハブの全体像（re:Invent 2026 ANT313 の記事から）。上に 3 つの役割（管理者・データスチュワード・利用者）。"
              "左のデータのある場所（AWS のサービスと、Snowflake・Databricks の外部カタログ）から、自動検出と接続による定期同期（デモでは毎日）で AWS Glue Data Catalog に情報が集まる。"
@@ -3979,15 +3994,15 @@ if __name__ == "__main__":
         # 詳細（A-02 / A-03）はアーキテクチャ側だけ。
         "pj-operation-guide": [("o-01", positioning("pj-operation-guide")),
                                ("o-07", dev_overview()),
-                               ("a-01", architecture()),
+                               ("a-01", with_strip(architecture(), {"L1", "GW", "L3", "L4", "L5", "L6", "X"})),
                                ("a-20", drawio_svg(A20_DRAWIO, "A20", A20_LABEL))],
         "architecture/00-overview": [("o-01", positioning("architecture")),
                                      ("a-20", drawio_svg(A20_DRAWIO, "A20", A20_LABEL)),
-                                     ("a-01", architecture()),
+                                     ("a-01", with_strip(architecture(), {"L1", "GW", "L3", "L4", "L5", "L6", "X"})),
                                      ("a-02", module_maturity()),
                                      ("a-03", drawio_svg(A03_DRAWIO, "A03", A03_LABEL))],
         "architecture/01-business": [("y-05", biz_flow()), ("y-01", revenue_path())],
-        "architecture/03-infrastructure": [("e-01", system_landscape()),
+        "architecture/03-infrastructure": [("e-01", with_strip(system_landscape(), {"L1", "L2", "GW", "L3", "L4", "L5", "L6", "L7", "X"})),
                                           ("a-13", drawio_svg(A13_DRAWIO, "A13", A13_LABEL)),
                                           ("a-14", drawio_svg(A14_DRAWIO, "A14", A14_LABEL))],
         # 2026-12-16 再編: 旧 07 の取引（A-18・A-22）は 04、2 つの HUB（A-16・A-17・A-21・A-23）は 05、旧 08 の A-20 は 00
@@ -4000,7 +4015,7 @@ if __name__ == "__main__":
                                         ("a-16", drawio_svg(A16_DRAWIO, "A16", A16_LABEL)),
                                         ("a-17", drawio_svg(A17_DRAWIO, "A17", A17_LABEL)),
                                         ("a-21", drawio_svg(A21_DRAWIO, "A21", A21_LABEL)),
-                                        ("a-07", data_future()), ("a-08", catalog_asset()),
+                                        ("a-07", with_strip(data_future(), {"L5", "L6"})), ("a-08", catalog_asset()),
                                         ("a-09", future_stages())],
         "architecture/06-ai-driven-future": [("a-10", drawio_svg(A10_DRAWIO, "A10", A10_LABEL)), ("a-11", knowledge_model()),
                                              ("a-12", ai_flow()),
