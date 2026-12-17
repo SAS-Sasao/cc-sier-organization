@@ -417,8 +417,8 @@ def business_map() -> str:
     # 顧客
     g.append(_bbox(20, 84, 260, 92, "既存: 勤怠・経費・明細の利用企業",
                    ["現状クラウドサービスの 830 社・18 万 Lic", "と読める（Q-15: 数字の突き合わせ）", "業種・規模の内訳は未確認"]))
-    g.append(_bbox(20, 196, 260, 76, "既存: 案件で取引のある企業",
-                   ["AX・受託・SES・ERP カスタマイズの取引先", "社数・業種は未確認"]))
+    g.append(_bbox(20, 192, 260, 88, "既存: 案件で取引のある企業",
+                   ["AX・受託・SES・ERP カスタマイズの取引先", "ERP 関連 → アップセル", "SES・ERP と無関係の受託 → クロスセル"]))
     g.append(_bbox(20, 292, 260, 108, "新規: DX が進んでいない中小企業",
                    ["業種: 製造（生産管理）・販売", "規模: 年商 20 億円以上（目安）", "地域: 国内（当面）", "オーナー決定 D-16"], col=AC))
     # 入口の事業
@@ -454,9 +454,9 @@ def business_map() -> str:
     # 既存の利用企業 → GrowthNow（アップセル。入口の事業の上を通す）
     g.append(f'<path d="M20,234 H10 V62 H940 V80" fill="none" stroke="{G}" stroke-width="2.4" marker-end="url(#y6g)"/>')
     g.append(f'<path d="M150,84 V62" fill="none" stroke="{G}" stroke-width="2.4"/>')
-    g.append(f'<rect x="380" y="52" width="240" height="20" rx="4" fill="{BG2}"/>')
+    g.append(f'<rect x="370" y="52" width="260" height="20" rx="4" fill="{BG2}"/>')
     g.append(f'<text x="500" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="{G}">'
-             f'既存顧客は段階的に広げる（アップセル）</text>')
+             f'既存顧客はアップセル・クロスセルで広げる</text>')
     # 土台: AI 駆動開発
     g.append(f'<rect x="20" y="420" width="1120" height="48" rx="10" fill="{BG3}" stroke="{BD}" stroke-width="1.2"/>')
     g.append(f'<text x="580" y="449" text-anchor="middle" font-size="12" fill="{T}">'
@@ -468,7 +468,7 @@ def business_map() -> str:
             f'既存の案件で取引のある企業、新規の DX が進んでいない中小企業: 製造・販売、年商 20 億円以上の目安、国内）。'
             f'中央に入口の事業 4 つ（AX コンサルティング、AX マイグレーション、受託開発・ERP カスタマイズ、SES）で、一回・人月の収益。'
             f'右に GrowthNow で、ライセンスフィー（月額）・初期移行費用・受託追加開発・導入と活用の AX コンサルの 4 つの収益。顧客はどれも、国内・中小・DX が進んでいない・製造と販売・年商 20 億円以上の目安の条件で絞る。'
-            f'緑の実線は D-16（オーナー決定）の道筋で、AX コンサルティングと AX マイグレーションから GrowthNow へ、既存顧客（勤怠・経費・明細の利用企業と、案件で取引のある企業）から GrowthNow へ段階的に広げるアップセル。'
+            f'緑の実線は D-16（オーナー決定）の道筋で、AX コンサルティングと AX マイグレーションから GrowthNow へ、既存顧客（勤怠・経費・明細の利用企業と、案件で取引のある企業）から GrowthNow へ広げるアップセル・クロスセル（ERP 関連の取引先はアップセル、SES と ERP と無関係の受託の取引先はクロスセル。後者はオーナー発言 2026-12-18）。'
             f'受託開発からは将来の素案として点線。下に、原価の側の土台として AI 駆動開発。" '
             f'style="width:100%;height:auto;min-width:900px;max-width:1160px;display:block;margin:4px auto;'
             f'font-family:system-ui,sans-serif">\n'
