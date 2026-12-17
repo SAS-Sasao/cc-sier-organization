@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-17T17:11:26",
-  "case_count": 403,
+  "updated_at": "2026-12-17T17:12:46",
+  "case_count": 404,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -12492,6 +12492,34 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-17T15:42:37"
+      }
+    },
+    {
+      "id": "20261217-163500-erp-layer-align",
+      "state": {
+        "request_keywords": [
+          "05",
+          "データの置き場所と管理の",
+          "1.",
+          "サービス",
+          "HUB",
+          "とデータ",
+          "HUB",
+          "の記載粒度と"
+        ],
+        "request_head": "05 — データの置き場所と管理の「1. サービス HUB とデータ HUB」の記載粒度と、02 — システム構成のレイ",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "subagent",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-17T16:35:00"
       }
     }
   ],
