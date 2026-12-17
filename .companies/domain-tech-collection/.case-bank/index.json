@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-17T18:18:02",
-  "case_count": 406,
+  "updated_at": "2026-12-17T23:24:58",
+  "case_count": 407,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -12576,6 +12576,34 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-17T18:30:00"
+      }
+    },
+    {
+      "id": "20261217-200000-erp-business-arch",
+      "state": {
+        "request_keywords": [
+          "ビジネスアーキテクチャの修正対応まで今日やろうかな",
+          "Growth",
+          "Now",
+          "ビジネス全体の収益ポイント",
+          "アプリケーションの訴求点",
+          "既存顧客獲得",
+          "勤怠管理",
+          "経費管理"
+        ],
+        "request_head": "ビジネスアーキテクチャの修正対応まで今日やろうかな。Growth Now ビジネス全体の収益ポイント、アプリケーションの",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 0
+      },
+      "reward": 0.2,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-17T20:00:00"
       }
     }
   ],
