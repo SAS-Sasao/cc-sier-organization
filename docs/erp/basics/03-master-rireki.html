@@ -110,7 +110,7 @@ tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px 
 tbody tr:last-child td{border-bottom:0;}
 tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
 tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
-tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:first-child{font-weight:600;min-width:6em;}
 tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
 
 /* ---- バッジ（状態・優先度）---- */
@@ -261,7 +261,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">ERP 入門</a></div>
   <h1>03 — マスタと履歴</h1>
   <div class="metabar"><span class="tag">作成日: 2026-12-08</span><span class="tag">ドキュメント種別: ERP 入門</span><span class="tag">文書 ID: LB-03</span><span class="tag">領域: 学習</span><span class="tag">段階: 常設</span><span class="tag">成果物: —</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li><li><a href="#h6">7. 未確認事項</a></li></ol></nav>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-08</td></tr>
@@ -271,6 +271,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>段階</td><td>常設</td></tr>
 <tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>対象</td><td>初学者（業務・エンジニア両方）</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="02-kaikei.html">会計の基本</a></td></tr>
 </tbody></table></div>
 <hr>
@@ -336,7 +337,7 @@ WHERE valid_from &lt;= '2026-04-15' AND '2026-04-15' &lt; valid_to</code></pre>
 <div class="table-wrap"><table>
 <thead><tr><th>失敗</th><th>結果</th></tr></thead><tbody>
 <tr><td>有効期間を後から足す</td><td>既存データに期間が無く、移行で全件を推定することになる</td></tr>
-<tr><td>期間の端の扱いを決めない（閉区間/半開区間）</td><td>1 日だけ重複する／抜ける</td></tr>
+<tr><td>期間の端を決めない</td><td>閉区間か半開区間かが揃わず、1 日だけ重複する／抜ける</td></tr>
 <tr><td>タイムゾーンを決めない</td><td>日付の境目で所属が変わる</td></tr>
 <tr><td>マスタごとに方式がバラバラ</td><td>結合すると時点がずれる</td></tr>
 </tbody></table></div>
@@ -386,29 +387,11 @@ WHERE valid_from &lt;= '2026-04-15' AND '2026-04-15' &lt; valid_to</code></pre>
 <h2 id="h5">6. 出典</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>内容</th><th>出典</th></tr></thead><tbody>
-<tr><td>バイテンポラルの概念（有効時間 / 記録時間）</td><td><strong>外部の一次情報を取得していない</strong>。モデルの知識に基づく記述</td></tr>
+<tr><td>バイテンポラル</td><td><strong>外部の一次情報を取得していない</strong>。モデルの知識に基づく記述</td></tr>
 <tr><td>Q-05 / Q-01</td><td><a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>「全データ保有」の主張</td><td>ブループリント（画像 PDF の目視読み取り）</td></tr>
 </tbody></table></div>
-<hr>
-<h2 id="h6">7. 未確認事項</h2>
-<ol>
-<li><strong>バイテンポラルの記述を一次情報と突き合わせていない。</strong> SQL:2011 の時制テーブル仕様や</li>
-</ol>
-<p>文献には当たっておらず、用語の使い方が標準と一致しているかは未確認</p>
-<ol>
-<li><strong>GrowthNow で実際にどの粒度の履歴が要るかは未確認。</strong> §4.1 は「有効期間つきでは</li>
-</ol>
-<p>足りない場面がある」と述べたにすぎず、<strong>遡及訂正が実務でどの程度起きるかを測っていない</strong></p>
-<ol>
-<li>バイテンポラルの<strong>実装コスト・性能影響を見積もっていない</strong></li>
-<li>既存の現行システム（AX マイグレーション対象）が履歴をどう持っているかを<strong>確認していない</strong>。</li>
-</ol>
-<p>移行時の変換可否に直結する</p>
-<ol>
-<li>§3.2 の SQL は<strong>半開区間を前提にした例示</strong>で、実際の方式は決まっていない</li>
-</ol>
-  <p class="updated">生成: 2026-12-16 15:29</p>
+  <p class="updated">生成: 2026-12-17 15:18</p>
 </div>
 
 <div id="figBar">

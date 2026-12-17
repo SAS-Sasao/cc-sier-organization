@@ -10,7 +10,7 @@
 | 成果物 | E-6 |
 | 対象 | 作業とソース管理の置き場所としての GitHub（Issue・Projects・ブランチ・PR・Actions・CODEOWNERS・ルールセット・Pages） |
 | 親 | [システムインプリメント設計（親）](../system-implementation-design.md) |
-| 由来 | 親の旧 §5（GitHub 運用の標準）と、[06](../architecture/06-ai-driven-future.md) の旧 §5.5（GitHub の設定）を 2026-12-15 に移した |
+| 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
 | 関連 | [02 知識からの生成](02-knowledge-generation.md) / [04 クラウド](04-cloud.md) |
 
 ---
@@ -49,10 +49,10 @@
 
 | 設定 | 中身 | 本リポジトリでの実績 |
 |---|---|---|
-| Issue テンプレート `case-intake` | 対象業務・規模・既存システム・期限・依存する未決 | 無し（テンプレートは未使用） |
+| Issue テンプレート | `case-intake`: 対象業務・規模・既存システム・期限・依存する未決 | 無し（テンプレートは未使用） |
 | Projects | 案件ボード。手順の状態（生成中・検査中・承認待ち） | **あり**（TODO の同期で Projects v2 を使用） |
 | ブランチの命名 | `{案件}/model/{日付}`、`{案件}/arch/{日付}` | あり（`{組織}/{種別}/{日付}-{概要}`） |
-| **CODEOWNERS** | `knowledge/model/` → データスチュワード、`knowledge/arch/` → アーキ担当、`knowledge/decisions/` → PM | **無し**（本リポジトリに CODEOWNERS は無い。2026-12-15 確認） |
+| **CODEOWNERS** | `knowledge/model/` → データスチュワード、`knowledge/arch/` → アーキ担当、`knowledge/decisions/` → PM | **無し**（2026-12-15 確認） |
 | **ルールセット（main の保護）** | PR 必須、検査 V1〜V8 の合格が必須、CODEOWNERS の承認が必須 | **無し**（ルールセット 0 件。2026-12-15 に API で確認） |
 | Actions `validate` | V1〜V8 を PR ごとに | **無し**（L0 に当たる検査はスクリプトで手元実行。Actions では動かしていない） |
 | Actions `review` | Claude による PR レビュー（L2） | **あり**（`claude-code-review.yml`） |
@@ -60,16 +60,7 @@
 | Actions `sync`（G3） | Glue Data Catalog へ同期 | 無し |
 | タグ（知識の版） | 生成時にどの版の知識を読んだかを PR に記録し、再現できるようにする | 無し |
 
-**CODEOWNERS とルールセットは、本リポジトリで使ったことがありません。** 本リポジトリはオーナー 1 人の運用で、承認者を分ける必要がなかったためです。人が承認する仕組みの中心なので、G1 で最初に試す対象です。
-
----
-
-## このドキュメントで確認していないこと
-
-1. CODEOWNERS とルールセットを本リポジトリで使ったことがありません（§3）。承認の流れが実際に回るかは未確認です
-2. GitHub の機能（CODEOWNERS・ルールセット・Projects・Issue テンプレート）の最新の仕様を、公式の文書で確かめていません
-3. §2 の「CI で失敗が成功に偽装された」実例は本リポジトリの workflow のもので、案件リポジトリで同じことが起きるかは確かめていません
-4. 顧客や他部署のメンバーが GitHub のアカウントを持てるか（承認者を GitHub 上に置けるか）を確認していません
+**CODEOWNERS とルールセットは本リポジトリで使っていません**（オーナー 1 人の運用で、承認者を分ける必要がない）。人が承認する仕組みの中心なので、G1 で最初に試します。
 
 ---
 

@@ -110,7 +110,7 @@ tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px 
 tbody tr:last-child td{border-bottom:0;}
 tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
 tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
-tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:first-child{font-weight:600;min-width:6em;}
 tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
 
 /* ---- バッジ（状態・優先度）---- */
@@ -261,7 +261,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">ERP 入門</a></div>
   <h1>01 — ERP とは何か</h1>
   <div class="metabar"><span class="tag">作成日: 2026-12-08</span><span class="tag">ドキュメント種別: ERP 入門</span><span class="tag">文書 ID: LB-01</span><span class="tag">領域: 学習</span><span class="tag">段階: 常設</span><span class="tag">成果物: —</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li><li><a href="#h6">7. 未確認事項</a></li></ol></nav>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-08</td></tr>
@@ -271,6 +271,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>段階</td><td>常設</td></tr>
 <tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>対象</td><td>初学者（業務・エンジニア両方）</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="02-kaikei.html">会計の基本</a></td></tr>
 </tbody></table></div>
 <hr>
@@ -347,18 +348,18 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p><strong>GrowthNow が対象にするのは次です。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>モジュール</th><th>単体機能の状態</th><th>連携機能</th><th>笹尾さんの関わり</th></tr></thead><tbody>
-<tr><td><strong>HCM・GW</strong>（人事・労務・評価・給与）</td><td><strong>ほぼ完成</strong></td><td><strong>未実装</strong></td><td>連携先として理解が要る</td></tr>
+<tr><td><strong>HCM・GW</strong></td><td><strong>ほぼ完成</strong></td><td><strong>未実装</strong></td><td>連携先として理解が要る</td></tr>
 <tr><td><strong>販売管理</strong></td><td><strong>ベータ版あり</strong>（Python / PostgreSQL）</td><td><strong>未実装</strong></td><td><strong>メインで担当</strong></td></tr>
 <tr><td><strong>生産管理</strong></td><td><strong>PoC レベル</strong></td><td><strong>未実装</strong></td><td><strong>メインで担当</strong></td></tr>
 <tr><td>店舗管理</td><td>未確認（Q-31）</td><td>未実装</td><td>対象に含む</td></tr>
 <tr><td>会計</td><td>未着手</td><td>未実装</td><td>連携先として理解が要る</td></tr>
-<tr><td>勤怠管理 ／ 経費管理 ／ 明細発行</td><td>未着手</td><td>未実装</td><td>連携先として理解が要る</td></tr>
+<tr><td>勤怠・経費・明細発行</td><td>未着手</td><td>未実装</td><td>連携先として理解が要る</td></tr>
 <tr><td>購買 ／ 在庫</td><td>未確認（Q-31）</td><td><span class="badge b-mute">—</span></td><td>不明</td></tr>
 </tbody></table></div>
-<p>出どころ: ブループリント（モジュールの一覧）＋ <strong>オーナー確認 2026-12-09</strong>（成熟度）</p>
-<blockquote><strong>ブループリントの ERP 箱に書かれているのは下半分だけです。</strong> 担当の中心である 販売管理・生産管理は図に明記されておらず、オーナー確認で判明しました。 <strong>図だけを読むと範囲を取り違えます。</strong></blockquote>
+<p>HCM・GW は人事・労務・評価・給与を指します。出どころ: ブループリント（モジュールの一覧）＋ オーナー確認（成熟度）</p>
+<blockquote><strong>ブループリントの ERP 箱に書かれているのは表の下半分だけです。</strong> 担当の中心である 販売管理・生産管理は図に明記されていないため、<strong>図だけを読むと範囲を取り違えます。</strong></blockquote>
 <blockquote><strong>「既存アプリのブラッシュアップ」の意味が、モジュールごとに違います。</strong> HCM は仕上げ、販売管理は改良、<strong>生産管理は実質これから作る</strong>（PoC レベル）。 同じ扱いで工数を見積もると外します。</blockquote>
-<blockquote><strong>連携機能はどのモジュールでも未実装です。</strong> HCM がほぼ完成していながら連携だけ残っている、 という状態が、この案件の構図を端的に示しています。 <strong>残っている仕事の本体はモジュールではなく連携層</strong>です （<a href="../architecture/00-overview.html">アーキテクチャ 全体像 §2</a>）。</blockquote>
+<blockquote><strong>連携機能はどのモジュールでも未実装です。</strong> 残っている仕事の本体はモジュールではなく <strong>連携層</strong>です（<a href="../architecture/00-overview.html">アーキテクチャ 全体像 §2</a>）。</blockquote>
 <hr>
 <h2 id="h2">3. エンジニアの視点</h2>
 <h3>3.1 「統合」の実体は 3 つ</h3>
@@ -401,8 +402,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </tbody></table></div>
 <p>→ <strong>Q-01</strong>（改修の線引き）と <strong>Q-02</strong>（データの持ち方）は<strong>対で決める</strong>必要があります。 片方だけ決めると、もう片方で破綻します。</p>
 <h3>4.3 対象モジュールは「持つ」。ただし既存アプリがある</h3>
-<p><strong>【更新 2026-12-08】</strong> オーナー確認により、<strong>販売管理・生産管理・店舗管理も対象</strong>と判明しました。 うち<strong>販売管理と生産管理は既存アプリが存在</strong>し、<strong>ブラッシュアップ</strong>が担当範囲です。</p>
-<p>これで §2.3 の疑問（持つのか持たないのか）は解けましたが、<strong>別の論点が立ちます</strong>。</p>
+<p><strong>販売管理・生産管理・店舗管理も対象</strong>です。うち<strong>販売管理と生産管理は既存アプリが存在</strong>し、 <strong>ブラッシュアップ</strong>が担当範囲です。既存アプリがあることで、次の論点が立ちます。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>論点</th><th>新規開発なら</th><th>既存アプリのブラッシュアップなら</th></tr></thead><tbody>
 <tr><td>要件定義のやり方</td><td>To-Be だけ書く</td><td><strong>As-Is の把握が先に要る</strong></td></tr>
@@ -412,7 +412,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>工数</td><td>作る量で決まる</td><td><strong>現状を読む時間が加わる</strong></td></tr>
 </tbody></table></div>
 <p><strong>とくに 3 行目が重いです。</strong> 既存の販売管理・生産管理が別のデータ構造を持っているなら、 「全業務アプリ＋全データを保有」という主張は、<strong>既存アプリを作り直すか、統合層を挟むか</strong>の どちらかを選ばないと成立しません。</p>
-<p>→ これは <a href="05-data-tenant.html">05 全データ保有とマルチテナント</a> §4.1（Q-02 / Q-03）に <strong>既存アプリという条件が加わった</strong>ということです。新しい未決として <strong>Q-29 / Q-30 / Q-31</strong> を <a href="../open-questions.html">未決事項台帳</a> に立てました。</p>
+<p>→ <a href="05-data-tenant.html">05 全データ保有とマルチテナント</a> §4.1（Q-02 / Q-03）に <strong>既存アプリという条件が加わります</strong>。関連する未決は <strong>Q-29 / Q-30 / Q-31</strong>（<a href="../open-questions.html">未決事項台帳</a>）です。</p>
 <h3>4.4 会計への仕訳はどこから来るか</h3>
 <p>販売管理・生産管理を持つなら、<strong>売上と原価の仕訳はそこから流れてきます</strong>。</p>
 <!-- diagram:b-02 -->
@@ -494,23 +494,8 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>GrowthNow の対象モジュール</td><td>ブループリント「Growth Now 全体イメージ図」（2026.8.21）。<strong>画像 PDF を目視で読み取ったもの</strong></td></tr>
 <tr><td>対立する要求の指摘</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画 §3.1</a></td></tr>
 </tbody></table></div>
-<p><strong>本トピックの ERP 一般論は、外部の一次情報を取得して書いたものではありません。</strong> モデルの知識に基づく説明であり、<strong>教科書や規格と突き合わせていません</strong>（§7-2）。</p>
-<hr>
-<h2 id="h6">7. 未確認事項</h2>
-<ol>
-<li><strong>【さらに一部解消 2026-12-09】</strong> 各モジュールの<strong>成熟度</strong>が判明した</li>
-</ol>
-<p>（HCM ほぼ完成 / 販売管理ベータ / 生産管理 PoC / 連携は全て未実装）。 ただし <strong>①既存コードの中身（スキーマ・規模・データ構造）、②統合するのか連携するのか（Q-37）、 ③店舗管理に既存があるのか</strong>は依然として未確認（Q-29 / Q-30 / Q-31 / Q-35）。 <strong>購買・在庫</strong>についても言及がなく、対象かどうか分かっていない</p>
-<ol>
-<li><strong>ERP 一般論の記述を一次情報と突き合わせていない。</strong> モジュール分類や略称（FI/SD/MM）は</li>
-</ol>
-<p>製品（SAP 等）によって異なり、本資料は代表的な呼び方を挙げたにすぎない</p>
-<ol>
-<li>§3.2「AI で速く作るが効きにくい」は<strong>実測ではなく判断</strong>。本案件での計測はしていない</li>
-<li>§4.3 の「要件定義の量が倍近く変わる」は<strong>見積もりであって試算していない</strong></li>
-<li>GrowthNow が既存のどの製品と比較されるか（D365 以外）を<strong>確認していない</strong></li>
-</ol>
-  <p class="updated">生成: 2026-12-16 15:29</p>
+<p><strong>本トピックの ERP 一般論は、外部の一次情報を取得して書いたものではありません。</strong> モデルの知識に基づく説明であり、<strong>教科書や規格と突き合わせていません</strong>（確認事項一覧の LB-01-2）。</p>
+  <p class="updated">生成: 2026-12-17 15:18</p>
 </div>
 
 <div id="figBar">

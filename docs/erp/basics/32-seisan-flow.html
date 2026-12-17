@@ -110,7 +110,7 @@ tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px 
 tbody tr:last-child td{border-bottom:0;}
 tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
 tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
-tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:first-child{font-weight:600;min-width:6em;}
 tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
 
 /* ---- バッジ（状態・優先度）---- */
@@ -261,7 +261,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">ERP 入門</a></div>
   <h1>32 — 生産管理の業務フロー（だれが・いつ・何を）</h1>
   <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: ERP 入門（第 3 部 生産管理）</span><span class="tag">文書 ID: LB-32</span><span class="tag">領域: 学習</span><span class="tag">段階: 常設</span><span class="tag">成果物: B-3</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語</a></li><li><a href="#h5">6. 出典</a></li><li><a href="#h6">7. 未確認事項</a></li></ol></nav>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語</a></li><li><a href="#h5">6. 出典</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-15</td></tr>
@@ -271,9 +271,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>段階</td><td>常設</td></tr>
 <tr><td>成果物</td><td>B-3</td></tr>
 <tr><td>対象</td><td>初学者（業務・エンジニア両方）。<a href="30-seisan-gyomu.html">30 生産管理の業務</a> を読んだ人</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="30-seisan-gyomu.html">30 生産管理の業務</a> / <a href="31-seisan-kinou.html">31 必要な機能</a> / <a href="33-seisan-yogo.html">33 用語集</a> / <a href="../architecture/01-business.html">ビジネスアーキテクチャ</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
-<blockquote><strong>この資料はモデルケースです。</strong> 特定の会社の実際の流れではなく、「注文を受けてから作る組立型の中小メーカー」を想定して組み立てました（§2.1）。 GrowthNow の顧客の業務も、既存の生産管理アプリ（PoC レベル）の画面の流れも見ていません（§7）。</blockquote>
+<blockquote><strong>この資料はモデルケースです。</strong> 特定の会社の実際の流れではなく、「注文を受けてから作る組立型の中小メーカー」を想定して組み立てました（§2.1）。 GrowthNow の顧客の業務も、既存の生産管理アプリ（PoC レベル）の画面の流れも見ていません（<a href="../verification-items.html">確認事項一覧</a> の LB-32-2・3）。</blockquote>
 <hr>
 <h2 id="h0">1. ひとことで</h2>
 <p><strong>生産管理の業務は 9 つの立場の間を、26 の工程が行き来します。大事なのは工程そのものより、立場をまたぐ「受け渡し」です。</strong></p>
@@ -791,13 +792,13 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h3>3.4 帯をまたぐ矢印が、通知と連携になる</h3>
 <p>2 枚の図で、矢印が横の帯をまたぐ箇所は、<strong>ある人の作業が終わったことを、別の人が知る必要がある箇所</strong>です。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>またぎ</th><th>伝わらないと何が起きるか</th><th>システムでの形</th></tr></thead><tbody>
-<tr><td>4 → 5（営業 → 生産管理）</td><td>納期の回答が遅れる</td><td>受注の登録を生産管理の一覧に出す</td></tr>
-<tr><td>7 → 9（生産管理 → 購買）</td><td>手配が漏れる</td><td>手配の案を購買の一覧に出す</td></tr>
-<tr><td>12 → 13（品質 → 生産管理）</td><td>材料が揃ったことに気づかず、着手が遅れる</td><td>指図ごとに「材料が揃ったか」を見せる</td></tr>
-<tr><td>15 → 16（製造 → 生産管理）</td><td>遅れに気づくのが翌日以降になる</td><td>実績を入れた時点で進み具合に反映する</td></tr>
-<tr><td>18 → 19（倉庫 → 営業）</td><td>完成しているのに出荷されない</td><td>製品が入庫したことを受注の側に見せる</td></tr>
-<tr><td>15・23 → 25（製造・倉庫 → 経理）</td><td>原価が出ない。月が締まらない</td><td>締めの前に、未入力の実績を一覧にする</td></tr>
+<thead><tr><th>工程</th><th>立場</th><th>伝わらないと何が起きるか</th><th>システムでの形</th></tr></thead><tbody>
+<tr><td>4 → 5</td><td>営業 → 生産管理</td><td>納期の回答が遅れる</td><td>受注の登録を生産管理の一覧に出す</td></tr>
+<tr><td>7 → 9</td><td>生産管理 → 購買</td><td>手配が漏れる</td><td>手配の案を購買の一覧に出す</td></tr>
+<tr><td>12 → 13</td><td>品質 → 生産管理</td><td>材料が揃ったことに気づかず、着手が遅れる</td><td>指図ごとに「材料が揃ったか」を見せる</td></tr>
+<tr><td>15 → 16</td><td>製造 → 生産管理</td><td>遅れに気づくのが翌日以降になる</td><td>実績を入れた時点で進み具合に反映する</td></tr>
+<tr><td>18 → 19</td><td>倉庫 → 営業</td><td>完成しているのに出荷されない</td><td>製品が入庫したことを受注の側に見せる</td></tr>
+<tr><td>15・23 → 25</td><td>製造・倉庫 → 経理</td><td>原価が出ない。月が締まらない</td><td>締めの前に、未入力の実績を一覧にする</td></tr>
 </tbody></table></div>
 <p><strong>画面を 1 つずつ作るだけでは、この受け渡しは良くなりません。</strong> 「相手の一覧に自動で出る」ところまで作って初めて、連絡の手間が減ります。</p>
 <hr>
@@ -810,7 +811,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>立場</td><td>一般的な 9 つ</td><td>顧客の実際の体制</td></tr>
 <tr><td>根拠</td><td>一般的な知識</td><td>既存アプリと顧客の確認（Q-29 / Q-15）</td></tr>
 </tbody></table></div>
-<p>なお、<a href="../requirements-deliverables.html">成果物一覧</a> の B-3 の説明は「O2C / P2P / 月次決算 / 給与サイクル」で、<strong>生産の流れが入っていません</strong>。 販売管理・生産管理が対象に入ると決まった（D-07）のは、その一覧を書いたあとです。B-3 に生産のシナリオを足すかどうかは、まだ決めていません。</p>
+<p>なお、<a href="../requirements-deliverables.html">成果物一覧</a> の B-3 の説明は「O2C / P2P / 月次決算 / 給与サイクル」で、<strong>生産の流れが入っていません</strong>（販売管理・生産管理は D-07 で対象に入った）。B-3 に生産のシナリオを足すかは未決です。</p>
 <h3>4.2 モジュールの境目は、図の中にある</h3>
 <p>26 工程をモジュールに割り振ると、境目が見えます。</p>
 <div class="table-wrap"><table>
@@ -844,10 +845,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h3>4.3 周期が、連携の方式を決める材料になる</h3>
 <p>モジュールの間でデータをどう渡すか（Q-33）は未決です。§2.5 の周期は、その判断材料になります。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>受け渡し</th><th>周期</th><th>要る速さ</th></tr></thead><tbody>
-<tr><td>受注 → 生産管理（4 → 5）</td><td>随時</td><td>すぐ。納期の回答を待たせている</td></tr>
-<tr><td>完成 → 在庫 → 販売管理（18 → 19）</td><td>随時</td><td>すぐ。出荷できるかの判断に使う</td></tr>
-<tr><td>実績 → 原価 → 会計（15 → 25）</td><td>月次</td><td>締めに間に合えばよい</td></tr>
+<thead><tr><th>工程</th><th>受け渡し</th><th>周期</th><th>要る速さ</th></tr></thead><tbody>
+<tr><td>4 → 5</td><td>受注 → 生産管理</td><td>随時</td><td>すぐ。納期の回答を待たせている</td></tr>
+<tr><td>18 → 19</td><td>完成 → 在庫 → 販売管理</td><td>随時</td><td>すぐ。出荷できるかの判断に使う</td></tr>
+<tr><td>15 → 25</td><td>実績 → 原価 → 会計</td><td>月次</td><td>締めに間に合えばよい</td></tr>
 </tbody></table></div>
 <p><strong>すべてを即時にする必要はありません。</strong> ただし「どれが随時で、どれが月次でよいか」は、対象の生産形態と顧客の運用で変わります。上の表はモデルケースでの整理です。</p>
 <h3>4.4 役割を人に固定しない</h3>
@@ -874,30 +875,16 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <hr>
 <h2 id="h5">6. 出典</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>内容</th><th>出典</th><th>取得方法</th></tr></thead><tbody>
-<tr><td>日程計画（月別・部門別・日々）、進捗管理、作業伝票の種類（作業票・出庫票・移動票・検査票）、内示、棚卸し</td><td>JIS Z 8141:2001 生産管理用語。<a href="https://kikakurui.com/z8/Z8141-2001-01.html">kikakurui.com の転載</a></td><td>curl で原文取得（46,227 字）。<strong>旧版</strong></td></tr>
-<tr><td>指図のリリース・着手・完了報告・終了という状態と、品質検査・入庫がそのあとに続くこと</td><td><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/production-process-overview">Microsoft Learn: Production process overview</a></td><td>curl で原文取得（13,718 字、英語版）</td></tr>
-<tr><td>外注先への明示と、受け取りから 60 日以内の支払期日</td><td><a href="https://laws.e-gov.go.jp/law/331AC0000000120">e-Gov 法令検索: 昭和三十一年法律第百二十号</a>（取適法 第 3・4 条）</td><td>法令 API で条文を取得（11,715 字）</td></tr>
-<tr><td>D-07 / D-08 / Q-15 / Q-29 / Q-31 / Q-33 / Q-39 / Q-40、成果物 B-3・C-3</td><td><a href="../open-questions.html">未決事項台帳</a> / <a href="../requirements-deliverables.html">成果物一覧</a></td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td><strong>§2.1 の想定、26 工程の区切り方と順序、だれが担当するか、いつ行うか（周期）、§2.4 の「機能」列の対応付け、§2.6、§2.7、§3、§4.2 のモジュールへの割り振り、§4.3、§4.5、§5 の説明</strong></td><td><strong>外部の一次情報を取得していない</strong>。モデルの知識と、こちらの整理に基づく記述</td><td><span class="badge b-mute">—</span></td></tr>
+<thead><tr><th>出典</th><th>使った内容</th><th>取得方法</th></tr></thead><tbody>
+<tr><td><a href="https://kikakurui.com/z8/Z8141-2001-01.html">JIS Z 8141:2001</a></td><td>日程計画（月別・部門別・日々）、進捗管理、作業伝票の種類（作業票・出庫票・移動票・検査票）、内示、棚卸し</td><td>JIS Z 8141:2001 生産管理用語。kikakurui.com の転載。curl で原文取得（46,227 字）。<strong>旧版</strong></td></tr>
+<tr><td><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/production-process-overview">MS Learn 製造の概要</a></td><td>指図のリリース・着手・完了報告・終了という状態と、品質検査・入庫がそのあとに続くこと</td><td>Production process overview。curl で原文取得（13,718 字、英語版）</td></tr>
+<tr><td><a href="https://laws.e-gov.go.jp/law/331AC0000000120">e-Gov 取適法</a></td><td>外注先への明示と、受け取りから 60 日以内の支払期日（取適法 第 3・4 条）</td><td>昭和三十一年法律第百二十号。法令 API で条文を取得（11,715 字）</td></tr>
+<tr><td><a href="../open-questions.html">未決事項台帳</a></td><td>D-07 / D-08 / Q-15 / Q-29 / Q-31 / Q-33 / Q-39 / Q-40</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td><a href="../requirements-deliverables.html">成果物一覧</a></td><td>成果物 B-3・C-3</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>一次情報なし</td><td><strong>§2.1 の想定、26 工程の区切り方と順序、だれが担当するか、いつ行うか（周期）、§2.4 の「機能」列の対応付け、§2.6、§2.7、§3、§4.2 のモジュールへの割り振り、§4.3、§4.5、§5 の説明</strong></td><td>モデルの知識と、こちらの整理に基づく記述</td></tr>
 </tbody></table></div>
-<p>出典は <a href="30-seisan-gyomu.html">30</a>・<a href="31-seisan-kinou.html">31</a> を書いたときに取得した原文を使っています。このトピックのために新しく取得したものはありません。</p>
-<hr>
-<h2 id="h6">7. 未確認事項</h2>
-<ol>
-<li><strong>業務の流れそのものに、一次情報の裏付けがない。</strong> 26 工程の区切り方、担当、周期は一般的な知識から組み立てたモデルケースで、特定の会社や文献で確かめていない</li>
-<li><strong>顧客の実際の業務を見ていない。</strong> 部門の分かれ方、兼務の実態、周期（所要量計算を週次で回しているか等）は未確認</li>
-<li><strong>既存の生産管理アプリ（PoC）の画面の流れを見ていない</strong>（Q-29）。26 工程のうち、どれが既に画面になっているか分からない</li>
-<li><strong>立場が 9 つで足りるかは分からない。</strong> 設計・生産技術・物流・外注管理を別の立場にしている会社もある。図には設計が入っていない（§2.6 に 1 行あるだけ）</li>
-<li><strong>工程 22（売上の計上と請求）を経理の仕事にした</strong>のは仮の置き方で、営業の事務が担う会社も多い。販売管理の入門（第 2 部）を書くときに見直す</li>
-<li><strong>§3.2 の「兼ねてはいけない組み合わせ」は例を 1 つ挙げただけ</strong>で、内部統制の基準と突き合わせていない</li>
-<li><strong>§4.2 の「人の手で繋がれている」は想定</strong>で、確認していない（<a href="../architecture/01-business.html">ビジネスアーキテクチャ</a> §5 と同じ）</li>
-<li>成果物 B-3 に生産のシナリオを足すかどうかは<strong>決めていない</strong>。提案として書いただけで、成果物一覧は変更していない</li>
-<li>見込生産・個別受注設計・プロセス型の流れは<strong>図にしていない</strong>（§4.5 の表だけ）</li>
-<li><strong>§4.2 のモジュールへの割り振りと、§2.4 の「機能」列の対応付けは本書の整理</strong>で、GrowthNow の既存モジュールの範囲とは照らし合わせていない</li>
-<li>検査と入庫の順序（17 検査 → 18 入庫）は本書の想定。Dynamics 365 では完了報告で在庫が増え、品質検査はそのあとに行う流れも取れる。どちらにするかは製品の設計で決まる</li>
-</ol>
-  <p class="updated">生成: 2026-12-16 15:29</p>
+<p>出典の原文は <a href="30-seisan-gyomu.html">30</a>・<a href="31-seisan-kinou.html">31</a> と同じです。</p>
+  <p class="updated">生成: 2026-12-17 15:18</p>
 </div>
 
 <div id="figBar">

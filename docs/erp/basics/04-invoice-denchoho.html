@@ -110,7 +110,7 @@ tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px 
 tbody tr:last-child td{border-bottom:0;}
 tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
 tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
-tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:first-child{font-weight:600;min-width:6em;}
 tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
 
 /* ---- バッジ（状態・優先度）---- */
@@ -261,7 +261,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">ERP 入門</a></div>
   <h1>04 — インボイス制度と電子帳簿保存法</h1>
   <div class="metabar"><span class="tag">作成日: 2026-12-08</span><span class="tag">ドキュメント種別: ERP 入門</span><span class="tag">文書 ID: LB-04</span><span class="tag">領域: 学習</span><span class="tag">段階: 常設</span><span class="tag">成果物: B-4</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li><li><a href="#h6">7. 未確認事項</a></li></ol></nav>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-08</td></tr>
@@ -272,6 +272,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>成果物</td><td>B-4</td></tr>
 <tr><td>対象</td><td>初学者（業務・エンジニア両方）</td></tr>
 <tr><td>根拠</td><td><strong>国税庁のページを curl で取得して記述</strong>（§6）</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="02-kaikei.html">会計の基本</a></td></tr>
 </tbody></table></div>
 <hr>
@@ -375,10 +376,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h3>3.2 保存に関わる設計</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>要素</th><th>何が要るか</th></tr></thead><tbody>
-<tr><td>交付した写しの保存（売手）</td><td>発行した PDF / データそのものを保存する。<strong>再生成では不可の可能性</strong>（§7）</td></tr>
-<tr><td>受領したインボイスの保存（買手）</td><td>受け取ったデータを原本として保存する</td></tr>
+<tr><td>交付した写しの保存（売手）</td><td>発行した PDF / データそのものを保存する。<strong>再生成では不可の可能性</strong>（確認事項一覧の LB-04-4）</td></tr>
+<tr><td>受領分の保存（買手）</td><td>受け取ったデータを原本として保存する</td></tr>
 <tr><td>電子取引データの保存</td><td>やり取りしたデータの保存義務。<strong>メール添付も対象になりうる</strong></td></tr>
-<tr><td>検索</td><td>保存したものを後から探せる必要がある（§7）</td></tr>
+<tr><td>検索</td><td>保存したものを後から探せる必要がある（確認事項一覧の LB-04-1）</td></tr>
 </tbody></table></div>
 <h3>3.3 「消せない」が法令側からも来る</h3>
 <p><a href="02-kaikei.html">02 会計の基本</a> で「仕訳は追記専用」と述べましたが、 <strong>保存義務は法令からも課されます</strong>。設計への含意は次のとおりです。</p>
@@ -398,7 +399,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>標準</td><td>＋ 受領側の保存・検索に対応</td><td>買手側の業務が回る</td></tr>
 <tr><td>優良</td><td>＋「優良な電子帳簿」の要件を満たす</td><td>顧客側に税制上の利点</td></tr>
 </tbody></table></div>
-<p><strong>どの水準を謳うかは営業上の主張にもなります。</strong> ただし §7 のとおり、 各水準の具体要件は本資料では確認できていません。</p>
+<p><strong>どの水準を謳うかは営業上の主張にもなります。</strong> ただし各水準の具体要件は確認していません （確認事項一覧の LB-04-1・LB-04-2）。</p>
 <h3>4.2 テナントごとに登録番号が違う</h3>
 <p>②の登録番号は<strong>事業者ごと</strong>です。マルチテナントでは、 <strong>テナント属性として登録番号を持ち、帳票生成時に正しく差し込む</strong>必要があります。</p>
 <p>→ <a href="05-data-tenant.html">05 全データ保有とマルチテナント</a> の分離設計に、 「テナント固有の法的識別子」という要素が加わります。</p>
@@ -407,7 +408,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <div class="table-wrap"><table>
 <thead><tr><th>作り方</th><th>改正時に起きること</th></tr></thead><tbody>
 <tr><td>税率・期限をコードに埋める</td><td>改正のたびに全テナント再リリース</td></tr>
-<tr><td><strong>マスタとして持ち、有効期間をつける</strong></td><td>データ更新で対応できる</td></tr>
+<tr><td><strong>有効期間つきマスタ</strong></td><td>データ更新で対応できる</td></tr>
 </tbody></table></div>
 <p><a href="03-master-rireki.html">03 マスタと履歴</a> の有効期間つきマスタが、<strong>ここでも効きます</strong>。 税率は「いつからいつまで何パーセントか」を持つべきマスタの典型です。</p>
 <h3>4.4 「全データを保有」と保存義務は噛み合う</h3>
@@ -440,27 +441,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 </ul>
 <p>§2 の引用（開始日・仕入税額控除・6 記載事項・簡易インボイス・売手買手の義務・経過措置・ 電帳法の 3 区分・電子取引の注意喚起）は、<strong>上記ページの本文に基づきます</strong>。</p>
 <p>§3 以降の設計上の含意は、<strong>本資料の解釈</strong>であり国税庁の記述ではありません。</p>
-<hr>
-<h2 id="h6">7. 未確認事項</h2>
-<ol>
-<li><strong>保存要件の具体（検索要件・訂正削除履歴・タイムスタンプ等）を確認していない。</strong></li>
-</ol>
-<p>取得したのは概要ページで、詳細は法令・取扱通達・一問一答（Q&amp;A）に当たる必要がある</p>
-<ol>
-<li><strong>「優良な電子帳簿」の具体要件を確認していない</strong>（§4.1 の水準表は枠組みのみ）</li>
-<li><strong>保存期間を確認していない。</strong> 何年保存する必要があるかを本資料は述べていない</li>
-<li>§3.2 の「交付した写しは再生成では不可の可能性」は<strong>推測</strong>。原本保存が必要か、</li>
-</ol>
-<p>同一内容を再生成できれば足りるかは<strong>確認していない</strong></p>
-<ol>
-<li><strong>税率の現行値（10% / 8%）以外の区分があるかを確認していない</strong></li>
-<li><strong>Peppol / JP PINT（電子インボイスの標準フォーマット）には触れていない。</strong></li>
-</ol>
-<p>外部 IF の B2 に挙げたが、本資料では扱っていない</p>
-<ol>
-<li>本資料は<strong>税務の専門家のレビューを受けていない</strong>。要件定義に使う前に確認が要る</li>
-</ol>
-  <p class="updated">生成: 2026-12-16 15:29</p>
+  <p class="updated">生成: 2026-12-17 15:18</p>
 </div>
 
 <div id="figBar">

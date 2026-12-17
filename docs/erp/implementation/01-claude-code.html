@@ -110,7 +110,7 @@ tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px 
 tbody tr:last-child td{border-bottom:0;}
 tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
 tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
-tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:first-child{font-weight:600;min-width:6em;}
 tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
 
 /* ---- バッジ（状態・優先度）---- */
@@ -261,7 +261,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">インプリメント設計（サブ）</a></div>
   <h1>インプリメント設計 01 AI 駆動開発の環境（Claude Code）</h1>
   <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: 方式設計（サブ設計・v0.1 素案）</span><span class="tag">文書 ID: AI-01</span><span class="tag">領域: AI 駆動開発</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: E-5</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. 扱う仕組み</a></li><li><a href="#h1">2. 標準化の単位</a></li><li><a href="#h2">このドキュメントで確認していないこと</a></li><li><a href="#h3">関連</a></li></ol></nav>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. 扱う仕組み</a></li><li><a href="#h1">2. 標準化の単位</a></li><li><a href="#h2">関連</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-15</td></tr>
@@ -272,7 +272,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>成果物</td><td>E-5</td></tr>
 <tr><td>対象</td><td>案件リポジトリに置く Claude Code 一式（CLAUDE.md・settings.json・Skill・Subagent・ルール・Memory・Plugin）</td></tr>
 <tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
-<tr><td>由来</td><td>親の旧 §4（標準化の単位）・§4.1〜4.5 を 2026-12-15 に移した。中身は 2026-12-07 版のまま</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="02-knowledge-generation.html">02 知識からの生成</a> / <a href="03-github.html">03 GitHub</a></td></tr>
 </tbody></table></div>
 <hr>
@@ -291,7 +291,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>X-07</td><td>権限設計</td><td><span class="badge b-ng">❌ 無し</span></td><td>AI に許す操作の定義が無い</td></tr>
 <tr><td>X-10</td><td>コスト管理</td><td><span class="badge b-warn">🔶 一部</span></td><td>方針設定のみ</td></tr>
 </tbody></table></div>
-<p><strong>X-03・X-06・X-07・X-10 は、本書では「決めること」をまだ書いていません</strong>（末尾の「確認していないこと」の 2）。</p>
+<p><strong>X-03・X-06・X-07・X-10 は、本書では「決めること」をまだ書いていません</strong>（確認事項一覧の AI-01-2）。</p>
 <hr>
 <h2 id="h1">2. 標準化の単位</h2>
 <!-- diagram:o-05 -->
@@ -433,21 +433,13 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>更新</td><td>案件側で改変されたものを本体へ戻す道筋</td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h2">このドキュメントで確認していないこと</h2>
-<ol>
-<li>分割のときに中身は変えていない。図 O-05 の数（Skill 19 種・hooks 26 本など）と §1 の状況は 2026-12-07 前後の実測のままで、数え直していない</li>
-<li>X-03 ルール体系・X-06 秘密情報管理・X-07 権限設計・X-10 コスト管理は、親 §3 で必要とした仕組みだが、本書では決めることを書いていない</li>
-<li>社内に既存の開発標準があるかを確認していない（Q-24）。あれば本書と衝突する</li>
-<li>decision-cockpit 側の Skill 構成を標準の出発点にする案（親 §4.1）は、中身を比べて決めたものではない</li>
-</ol>
-<hr>
-<h2 id="h3">関連</h2>
+<h2 id="h2">関連</h2>
 <ul>
 <li><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></li>
 <li><a href="02-knowledge-generation.html">02 知識からデータモデル・アプリ構成を作る</a> — この環境の上で動く生成の仕組み</li>
 <li><a href="03-github.html">03 GitHub</a> — PR・Actions・承認の設定</li>
 </ul>
-  <p class="updated">生成: 2026-12-16 18:28</p>
+  <p class="updated">生成: 2026-12-17 15:18</p>
 </div>
 
 <div id="figBar">

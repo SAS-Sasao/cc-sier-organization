@@ -1467,7 +1467,7 @@ def architecture() -> str:
     g.append(f'<text x="316" y="{SY0+100}" font-size="9" fill="{WARN}">中は両案に共通する機能の並び。サービスの</text>')
     g.append(f'<text x="316" y="{SY0+112}" font-size="9" fill="{WARN}">切り方・入口の位置・MDM との関係は描かない</text>')
     g.append(f'<text x="316" y="{SY0+140}" font-size="9" fill="{M}">アプリどうしは直接つながず、ここを通す</text>')
-    g.append(f'<text x="316" y="{SY0+153}" font-size="9" fill="{M}">（P2P のスパゲッティを避ける。オーナー 12/16）</text>')
+    g.append(f'<text x="316" y="{SY0+153}" font-size="9" fill="{M}">（P2P のスパゲッティを避ける）</text>')
     g.append(arr(488, SY0 + 54, 498, SY0 + 54, INFO))
     g.append(arr(692, SY0 + 54, 702, SY0 + 54, INFO))
     g.append(arr(775, SY0 + 80, 775, SY0 + 94, INFO))
@@ -1476,7 +1476,7 @@ def architecture() -> str:
     DY0, DY1 = SY1 + 14, ZY1 - 12
     g.append(f'<rect x="304" y="{DY0}" width="554" height="{DY1-DY0}" rx="10" fill="none" stroke="{AC}" stroke-width="1.4"/>')
     g.append(f'<text x="316" y="{DY0+17}" font-size="11" font-weight="700" fill="{T}">データ HUB — SoR・唯一の正式データ</text>')
-    for i, t in enumerate(["業務ロジックの結果だけを残す", "（計算ロジックはアプリ。D-15）", "マスタ・両方は完全な正本（D-13）",
+    for i, t in enumerate(["業務ロジックの結果だけを残す", "（計算ロジックはアプリ。D-15）", "両方は完全な正本（D-13）",
                            "取引はアプリの正本から同期（D-14）", "置き場所 N27・登録の場所 N26"]):
         g.append(f'<text x="316" y="{DY0+38+i*13}" font-size="9" fill="{M}">{t}</text>')
     g.append(item("api", 316, DY0 + 112, 172, 48, "ハブサービス（MDM）", "ゴールデンの配信", col=AC))
@@ -1525,7 +1525,7 @@ def architecture() -> str:
     g.append(f'<text x="36" y="{PY+12}" font-size="10.5" font-weight="700" fill="{T}">この構成の要点</text>')
     for i, t in enumerate([
         "各アプリは自分の取引の正本を持ち、データ HUB へ同期する（D-14）。アプリどうしは直接つながず、リアルタイムが要る共通の取引はサービス HUB の同期 API を通す",
-        "データ HUB は、アプリの業務ロジックの結果だけを時間・日次で集めた唯一の正式データ（計算ロジックはアプリ。D-15）。マスタと両方で持つデータは完全な正本（D-13）、取引の正本はアプリ（D-14）",
+        "データ HUB は、アプリの業務ロジックの結果だけを時間・日次で集めた唯一の正式データ（計算ロジックはアプリ。D-15）。両方で持つデータは完全な正本（D-13。マスタも置くのは解釈で N26）、取引の正本はアプリ（D-14）",
         "仕訳は「イベント → 仕訳ゲートウェイ → 会計」の 1 経路だけ。マスタの参照は基準日を必須にする（履歴が崩れるため）"]):
         g.append(f'<text x="36" y="{PY+30+i*16}" font-size="9.5" fill="{M}">・{t}</text>')
 
@@ -1569,7 +1569,7 @@ def architecture() -> str:
             f'GrowthNow 本体の段だけを拡大してアプリケーションの範囲を描く。本体の中は、入口（画面・企業 SSO・API ゲートウェイ）、'
             f'左に業務アプリ（販売 Python ベータ、生産 Java と仮置き PoC、店舗・購買は Q-31、会計・経費・明細は Q-39、HCM ほぼ完成）、'
             f'中央に 2 つの HUB（サービス HUB は SoE のリアルタイムの中継点で同期 API・共通トランザクション・イベント・仕訳ゲートウェイ、方式は N21 で未決。'
-            f'データ HUB は SoR の唯一の正式データ（マスタと両方で持つデータは完全な正本 D-13、取引はアプリの正本から同期 D-14、残すのは業務ロジックの結果だけで計算ロジックはアプリ D-15）で Aurora PostgreSQL の hub（ゴールデンマスタ・伝票の連結）と確定取引の写し、S3 の原本、時間・日次で同期）、'
+            f'データ HUB は SoR の唯一の正式データ（両方で持つデータは完全な正本 D-13、マスタも置くのは解釈で N26、取引はアプリの正本から同期 D-14、残すのは業務ロジックの結果だけで計算ロジックはアプリ D-15）で Aurora PostgreSQL の hub（ゴールデンマスタ・伝票の連結）と確定取引の写し、S3 の原本、時間・日次で同期）、'
             f'右に将来の分析（S3 データレイク、DWH は Q-32、Glue Data Catalog、組み込み BI）、下に横断 3 帯と要点。'
             f'本図の外としてユーザー企業、AX 化（アドオン環境を含む）、データモデル、AI 駆動開発、開発 / インフラ環境（本番 AWS・PoC は Vercel。D-12）、請負・受託。" '
             f'style="width:100%;height:auto;min-width:min(100%,{int(W*0.84)}px);max-width:{W}px;'
@@ -1896,147 +1896,6 @@ def module_maturity() -> str:
             f'残っている仕事の本体は連携層である。" '
             f'style="width:100%;height:auto;min-width:min(100%,{int(W*0.82)}px);max-width:{W}px;'
             f'display:block;margin:4px auto;font-family:system-ui,sans-serif">\n  {body}\n</svg>')
-
-
-# ════════════════════════════════════════════════════════════
-# A-03 製品構成と MDM が共有するもの
-#   オーナー確認（2026-12-09）: GrowthNow が「ERP」と呼ぶのは
-#   販売管理・生産管理・店舗管理。「HCM」と呼ぶのは人の管理一式。
-#   そこから共通化すべきものが MDM になり、両方のアプリが共有する。
-#   **MDM にはマスタだけでなくトランザクションも入る**（在庫情報など）。
-# ════════════════════════════════════════════════════════════
-ERP_APPS = [("販売管理", "受注・出荷・請求", "beta"),
-            ("生産管理", "製造指図・実績・原価", "poc"),
-            ("店舗管理", "店舗の売上・在庫", "na")]
-HCM_APPS = [("人事", "組織・社員"), ("労務管理", "勤怠・社会保険"),
-            ("評価制度", "目標・考課"), ("給与管理", "計算・明細"),
-            ("タレントマネジメント", "スキル・配置")]
-MDM_MASTER = ["会社", "所属部署", "社員番号", "取引先", "品目", "勘定科目", "税区分"]
-MDM_TRAN = ["在庫情報", "受注・出荷の対応", "仕訳との対応"]
-
-
-def product_structure() -> str:
-    U = "A3"
-    W, H = 1080, 614
-    BADGE = {"beta": ("ベータ", AC), "poc": ("PoC", WARN), "na": (None, None)}
-    g = [defs(U)]
-
-    g.append(f'<text x="36" y="26" font-size="14" font-weight="700" fill="{T}">'
-             f'製品構成と、MDM が共有するもの</text>')
-    g.append(f'<text x="36" y="46" font-size="10.5" fill="{M}">'
-             f'オーナー確認 2026-12-09。<tspan font-weight="700" fill="{WARN}">'
-             f'MDM にはマスタだけでなくトランザクションも入る</tspan></text>')
-
-    def group(x, y, w, h, title, sub, col):
-        return "\n  ".join([
-            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" '
-            f'fill="color-mix(in srgb,{col} 7%,{BG3})" stroke="{col}" stroke-width="1.8"/>',
-            f'<rect x="{x}" y="{y}" width="{w}" height="32" rx="14" fill="{col}"/>',
-            f'<rect x="{x}" y="{y+18}" width="{w}" height="14" fill="{col}"/>',
-            f'<text x="{x+16}" y="{y+22}" font-size="13.5" font-weight="700" fill="#fff">{title}</text>',
-            f'<text x="{x+w-16}" y="{y+21}" text-anchor="end" font-size="10" fill="#fff" opacity=".9">{sub}</text>'])
-
-    # ── ERP 群 ──
-    g.append(group(36, 64, 492, 182, "ERP", "GrowthNow が ERP と呼ぶ範囲", AC2))
-    for i, (nm, sb, st) in enumerate(ERP_APPS):
-        x = 52 + i * 158
-        g.append(sh_app(x, 108, 146, 66, AC2))
-        g.append(f'<text x="{x+73}" y="142" text-anchor="middle" font-size="12" '
-                 f'font-weight="700" fill="{T}">{nm}</text>')
-        g.append(f'<text x="{x+73}" y="158" text-anchor="middle" font-size="8.5" fill="{M}">{sb}</text>')
-        lab, bc = BADGE[st]
-        if lab:
-            bw = sum(10 if ord(c) > 0x2E80 else 6 for c in lab) + 12
-            g.append(f'<rect x="{x+146-bw-5}" y="111" width="{bw}" height="13" rx="6.5" '
-                     f'fill="color-mix(in srgb,{bc} 20%,{BG2})" stroke="{bc}" stroke-width="1"/>')
-            g.append(f'<text x="{x+146-bw/2-5}" y="121" text-anchor="middle" font-size="8" '
-                     f'font-weight="700" fill="{bc}">{lab}</text>')
-    g.append(f'<text x="52" y="200" font-size="9.5" fill="{M}">'
-             f'笹尾さんがメインで担当する範囲</text>')
-    g.append(f'<rect x="52" y="210" width="460" height="24" rx="8" fill="{BG2}" '
-             f'stroke="{WARN}" stroke-dasharray="5 4"/>')
-    g.append(f'<text x="64" y="226" font-size="9.5" fill="{WARN}">'
-             f'会計 / 経費 / 明細発行 がこの群に入るかは未確認（Q-39）</text>')
-
-    # ── HCM 群 ──
-    g.append(group(560, 64, 484, 182, "HCM", "人の管理", OK))
-    for i, (nm, sb) in enumerate(HCM_APPS):
-        c, r = i % 3, i // 3
-        x, y = 576 + c * 154, 106 + r * 62
-        g.append(sh_app(x, y, 142, 54, OK))
-        g.append(f'<text x="{x+71}" y="{y+32}" text-anchor="middle" font-size="11" '
-                 f'font-weight="700" fill="{T}">{nm}</text>')
-        g.append(f'<text x="{x+71}" y="{y+46}" text-anchor="middle" font-size="8.5" fill="{M}">{sb}</text>')
-    g.append(f'<rect x="884" y="168" width="142" height="54" rx="9" fill="{BG2}" '
-             f'stroke="{OK}" stroke-dasharray="5 4"/>')
-    g.append(f'<text x="955" y="190" text-anchor="middle" font-size="10" fill="{OK}">ほぼ完成</text>')
-    g.append(f'<text x="955" y="205" text-anchor="middle" font-size="8.5" fill="{M}">連携機能はまだ</text>')
-
-    # ── 矢印 ──
-    for x in (284, 800):
-        g.append(f'<line x1="{x}" y1="248" x2="{x}" y2="286" stroke="{M}" stroke-width="2" '
-                 f'marker-start="url(#arS{U})" marker-end="url(#arE{U})"/>')
-    g.append(f'<text x="300" y="272" font-size="9.5" fill="{M}">共有</text>')
-    g.append(f'<text x="816" y="272" font-size="9.5" fill="{M}">共有</text>')
-
-    # ── MDM ──
-    g.append(group(36, 290, 1008, 196, "MDM（共通データ基盤）", "ERP と HCM の両方が参照する", AC))
-    g.append(f'<rect x="56" y="332" width="486" height="136" rx="11" fill="{BG2}" '
-             f'stroke="{AC}" stroke-width="1.6"/>')
-    g.append(iconbadge(86, 358, 14, AC, ic_db))
-    g.append(f'<text x="110" y="363" font-size="12.5" font-weight="700" fill="{T}">共通マスタ</text>')
-    g.append(f'<text x="110" y="379" font-size="9" fill="{M}">正本はここ。各アプリは参照のみ</text>')
-    for i, t in enumerate(MDM_MASTER):
-        c, r = i % 4, i // 4
-        x, y = 72 + c * 116, 394 + r * 32
-        g.append(f'<rect x="{x}" y="{y}" width="106" height="24" rx="12" '
-                 f'fill="color-mix(in srgb,{AC} 12%,transparent)" stroke="{AC}" stroke-width="1"/>')
-        g.append(f'<text x="{x+53}" y="{y+16}" text-anchor="middle" font-size="9.5" '
-                 f'font-weight="700" fill="{AC}">{t}</text>')
-
-    g.append(f'<rect x="562" y="332" width="462" height="136" rx="11" fill="{BG2}" '
-             f'stroke="{WARN}" stroke-width="1.8"/>')
-    g.append(iconbadge(592, 358, 14, WARN, ic_doc))
-    g.append(f'<text x="616" y="363" font-size="12.5" font-weight="700" fill="{T}">共通トランザクション</text>')
-    g.append(f'<text x="616" y="379" font-size="9" fill="{WARN}">'
-             f'マスタだけではない。ここが見落とされやすい</text>')
-    for i, t in enumerate(MDM_TRAN):
-        x, y = 578, 394 + i * 24
-        g.append(f'<rect x="{x}" y="{y}" width="150" height="20" rx="10" '
-                 f'fill="color-mix(in srgb,{WARN} 12%,transparent)" stroke="{WARN}" stroke-width="1"/>')
-        g.append(f'<text x="{x+75}" y="{y+14}" text-anchor="middle" font-size="9" '
-                 f'font-weight="700" fill="{WARN}">{t}</text>')
-    g.append(f'<text x="744" y="408" font-size="9.5" fill="{M}">'
-             f'例: 在庫は販売・生産・店舗の 3 つが</text>')
-    g.append(f'<text x="744" y="424" font-size="9.5" fill="{M}">'
-             f'見るため、どれか 1 つの中に置けない</text>')
-    g.append(f'<text x="744" y="446" font-size="9.5" fill="{WARN}">'
-             f'どこを MDM に上げるかが Q-40</text>')
-
-    # ── 注記 ──
-    byy = 502
-    g.append(f'<rect x="36" y="{byy}" width="1008" height="88" rx="11" fill="{BG3}" '
-             f'stroke="{AC}" stroke-dasharray="6 5"/>')
-    g.append(f'<text x="54" y="{byy+24}" font-size="11.5" font-weight="700" fill="{T}">'
-             f'MDM の線引きが、この製品の設計そのもの</text>')
-    for i, t in enumerate([
-        "ERP 側と HCM 側で同じものを別々に持つと、「全データを保有」は名乗れない",
-        "マスタは分かりやすいが、**トランザクションのどこを共通化するか**が難しい（在庫・受注と仕訳の対応など）",
-        "上げすぎると各アプリが身動きできず、上げ足りないと統合が成立しない"]):
-        g.append(f'<text x="54" y="{byy+44+i*17}" font-size="10" fill="{M}">・{t}</text>'.replace("**", ""))
-
-    body = "\n  ".join(g)
-    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="GrowthNow の製品構成。'
-            f'ERP は販売管理・生産管理・店舗管理、HCM は人事・労務・評価・給与・タレントマネジメント。'
-            f'両方が MDM を共有し、MDM には共通マスタだけでなく在庫情報などの'
-            f'共通トランザクションも含まれる。" '
-            f'style="width:100%;height:auto;min-width:min(100%,{int(W*0.84)}px);max-width:{W}px;'
-            f'display:block;margin:4px auto;font-family:system-ui,sans-serif">\n'
-            f'  <defs><marker id="arE{U}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" '
-            f'markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{M}"/></marker>'
-            f'<marker id="arS{U}" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" '
-            f'markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="{M}"/></marker></defs>\n'
-            f'  {body}\n</svg>')
 
 
 # ════════════════════════════════════════════════════════════
@@ -3648,7 +3507,7 @@ def catalog_asset() -> str:
     g.append(f'<text x="36" y="68" font-size="12" font-weight="700" fill="{T}">04 §3.3 の 1 行（I3 品目）</text>')
     ROWS = [("区分", "ゴールデン"), ("決める（業務）", "マスタ管理が採番"), ("正本", "ハブ"),
             ("使うアプリ", "全アプリ"), ("履歴", "有効期間"), ("範囲", "テナント"),
-            ("用語（04 §8）", "ゴールデンマスタ・全社 ID"), ("判定の理由（§3.2・§4）", "本文"),
+            ("用語（04 §7）", "ゴールデンマスタ・全社 ID"), ("判定の理由（§3.2・§4）", "本文"),
             ("照会の規則（§2.2）", "基準日を付ける")]
     ys = []
     for i, (k, v) in enumerate(ROWS):
@@ -3825,17 +3684,17 @@ A22_LABEL = ("取引テーブルの汎化の素案。上の段は汎化した取
 A23_DRAWIO = ERP / "architecture/drawio/a-23-service-data-hub.drawio"
 A23_LABEL = ("サービス HUB とデータ HUB のオーナーのイメージ。利用者と外部は業務アプリ（販売・生産・店舗・購買・HCM・会計と経費）を使い、各アプリは自分のデータを持ち取引の正本はアプリ（D-14）だが、アプリ同士は直接つながない。"
              "サービス HUB は複数のアプリが使い、アプリごとに持つと絡まる共通を整理する中継点で、筆者の当てはめでは SCM の共通（在庫の照会・引当・在庫の移動・ロット）と取引の共通（与信・採番・承認の受付）、アプリ間の中継を持ち、同期 API で呼ばれる。"
-             "会計・経費は同期 API を呼ばず、仕訳ゲートウェイからイベントで仕訳を受ける。確定した取引とサービス HUB の結果は、イベントと定時の同期で時間または日次にデータ HUB へ送られる。データ HUB はマスタ（MDM）・トランザクション・伝票の連結・履歴を持つ唯一の正式データ（マスタと両方で持つデータは完全な正本 D-13、取引はアプリから同期した写し D-14、残すのは業務ロジックの結果だけ D-15）で、マスタを各アプリへ配信し、分析・AI・BI が読む。"
+             "会計・経費は同期 API を呼ばず、仕訳ゲートウェイからイベントで仕訳を受ける。確定した取引とサービス HUB の結果は、イベントと定時の同期で時間または日次にデータ HUB へ送られる。データ HUB はマスタ（MDM）・トランザクション・伝票の連結・履歴を持つ唯一の正式データ（両方で持つデータは完全な正本 D-13、マスタも置くのは解釈で N26、取引はアプリから同期した写し D-14、残すのは業務ロジックの結果だけ D-15）で、マスタを各アプリへ配信し、分析・AI・BI が読む。"
              "下段は持つ場所の 3 区分の案で、サービス HUB だけ（採番の連番・冪等キー・流量と認可の状態・中継の送り状態）、両方（在庫の数・引当・ロット・与信の残り・承認の途中。いまの値はサービス HUB、正式はデータ HUB）、データ HUB だけ（マスタのゴールデン・個別アプリの確定取引・伝票の連結・操作の記録・履歴・残高の集計）。"
              "右上は 6 アプリを直接つなぐと 15 本、サービス HUB を通すと 6 本という比較。SoE と SoR はオーナーの言葉からの解釈。")
 A19_DRAWIO = ERP / "architecture/drawio/a-19-system-layers.drawio"
 A20_DRAWIO = ERP / "architecture/drawio/a-20-growthnow-overview.drawio"
-A20_LABEL = ("GrowthNow 全体イメージ詳細（素案）。ブループリントの並びで、上からユーザー企業（A〜E 社と AI、市場は法人 233 万社・企業 163 万社・労働者 7,000 万人）、"
+A20_LABEL = ("GrowthNow 全体イメージ詳細。ブループリントの並びで、上からユーザー企業（A〜E 社と AI、市場は法人 233 万社・企業 163 万社・労働者 7,000 万人）、"
              "標語の帯「すべてのユーザー企業における様々な成長を GrowthNow と AX 化にてフルサポート」、"
              "AX 化の段（AX コンサルティング、黄色の AI エージェント・AI フリー開発は Claude Code で実施し知識は AWS 側に持つ（06 では原本は GitHub）、製品内の AI エージェントも Claude Code・Claude に寄せる（D-11。経路は未決）、BI ツール不要・コンサル不要、キントーン化（顧客がアプリを改修できる仕組み）、ユーザー固有アドオン環境、公開 API、D365 と SAS の比較）、"
              "GrowthNow 本体（全業務アプリと全データを保有。本番は AWS（D-12）。入口は画面・企業 SSO・テナント方式・ツールと API ゲートウェイ。業務アプリは ERP の販売管理 Python・生産管理 Java（OpenJDK のアイコン）と仮置き・店舗・購買、会計、HCM・GW の人事労務・評価・給与・タレントマネジメント、勤怠・経費・明細。"
              "サービス HUB（SoE・リアルタイムの中継点。方式は N21）は同期 API・共通トランザクション・イベント・仕訳ゲートウェイで、アプリどうしは直接つながずここを通す。データ HUB（SoR・唯一の正式データ）は業務ロジックの結果だけを残し（D-15）、両方で持つデータは完全な正本（D-13）、取引の正本はアプリで結果を同期する（D-14。間隔は N27）。マスタも置くのは 05 §1.0 の解釈（登録の場所は N26）。ハブサービス（MDM）と Aurora PostgreSQL（置き場所は N27）。分析・活用（将来）は S3 データレイク、Redshift、組み込み BI、Glue Data Catalog、S3 Object Lock。横断 3 帯）、"
-             "データモデル（縦 5 段 × 横 4 列。ゴールデンマスタと共通トランザクションに印）、AI 駆動開発（人 → Claude Code → GitHub → GitHub Actions → AWS（G3 で定義の同期先）と、行き来する札 8 種、還流。過去の受託・SES の業務知識を Claude Code が読む（オーナー 12/16。請負・受託・SES の段から紫の点線））、"
+             "データモデル（縦 5 段 × 横 4 列。ゴールデンマスタと共通トランザクションに印）、AI 駆動開発（人 → Claude Code → GitHub → GitHub Actions → AWS（G3 で定義の同期先）と、行き来する札 8 種、還流。過去の受託・SES の業務知識を Claude Code が読む（。請負・受託・SES の段から紫の点線））、"
              "開発 / インフラ環境（AWS は本番（D-12）、OS・ミドルは Ubuntu（Linux）と仮置き、開発環境で Docker、GitHub、Claude Code、Vercel は PoC 段階、PostgreSQL、Python、Java（OpenJDK のアイコン））、請負・受託・SES（ERP カスタマイズ、AX マイグレーション、他新規開発、SES、AI 受託開発。将来の移行として GrowthNow 本体と AX コンサルティングへ緑の点線）。"
              "右の列は現状クラウドサービス 6 億（@400 円/月。年額かは未確認）・830 社・18 万 Lic（勤怠・経費・明細から矢印）、目標 120 億 / 5 年以内、収益源 4 つ。")
 A19_LABEL = ("システム構成のレイヤー。上から L1 利用者接点（社員・店舗スタッフの画面、顧客企業の利用者の企業 SSO、外部システム・取引先）、"
@@ -3890,6 +3749,13 @@ A10_LABEL = ("AI 駆動開発のブループリント。縦に観点（人・AI�
              "6 は knowledge/ とタグ・db/migrations/ の版番号つき SQL・db/reference/・台帳と ER の HTML・task-log と Memory。"
              "人・Claude Code・GitHub・GitHub Actions・AWS とオブジェクトの種類をアイコンで示す。")
 
+A03_DRAWIO = ERP / "architecture/drawio/a-03-product-structure.drawio"
+A03_LABEL = ("GrowthNow の製品構成。上段は業務アプリで、ERP（販売管理・生産管理・店舗管理と購買）、会計（会計・経費・明細発行。どの群に入るかは Q-39）、"
+             "HCM（人事・労務管理・評価制度・給与管理・タレントマネジメント）。各アプリは自分のデータを持ち、アプリどうしは直接つながない。"
+             "中段はサービス HUB（リアルタイムの中継点。方式は N21）で、同期 API・共通トランザクション（在庫の照会・引当。与信・承認は候補で N22・N3）・仕訳ゲートウェイ・イベントを持つ。"
+             "下段はデータ HUB（唯一の正式データ）で、ハブサービス（MDM）が共通マスタのゴールデンを持ち各アプリへ配信する（ここに置くのは AR-05 §1.0 の解釈、登録の場所は N26）。"
+             "「両方」で持つデータ（在庫の数・引当・与信の残りなど。案）はサービス HUB から確定分を同期し、食い違えばデータ HUB が正本（D-13）。"
+             "アプリの確定した取引も同期する（正本はアプリ、D-14）。業務ロジックの結果だけを残す（D-15）。置き場所と同期の間隔は N27、どこまで HUB に上げるかは Q-40")
 A24_DRAWIO = ERP / "architecture/drawio/a-24-software-factory.drawio"
 A24_LABEL = ("GrowthNow のソフトウェアファクトリー（近い将来・素案）。上段は人の仕事（PM・開発担当者・業務の担当）で、知識ベースを整理する（過去案件を知識にし、AI の改善案をチェックして取り込む）、"
              "次のアプリの仕様と事業を考える、ループ中の例外を確認・判断する、打鍵の結果を確認する、の 4 つ。"
@@ -4109,7 +3975,7 @@ if __name__ == "__main__":
                                      ("a-20", drawio_svg(A20_DRAWIO, "A20", A20_LABEL)),
                                      ("a-01", architecture()),
                                      ("a-02", module_maturity()),
-                                     ("a-03", product_structure())],
+                                     ("a-03", drawio_svg(A03_DRAWIO, "A03", A03_LABEL))],
         "architecture/01-business": [("y-05", biz_flow()), ("y-01", revenue_path())],
         "architecture/03-infrastructure": [("e-01", system_landscape()),
                                           ("a-13", drawio_svg(A13_DRAWIO, "A13", A13_LABEL)),

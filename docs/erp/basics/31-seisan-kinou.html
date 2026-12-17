@@ -110,7 +110,7 @@ tbody td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px 
 tbody tr:last-child td{border-bottom:0;}
 tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg3) 55%,transparent);}
 tbody tr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);}
-tbody td:first-child{font-weight:600;white-space:nowrap;}
+tbody td:first-child{font-weight:600;min-width:6em;}
 tbody td:not(:first-child){border-left:1px solid color-mix(in srgb,var(--border) 60%,transparent);}
 
 /* ---- バッジ（状態・優先度）---- */
@@ -261,7 +261,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
   <div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">ERP 入門</a></div>
   <h1>31 — 生産管理システムに必要な機能</h1>
   <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: ERP 入門（第 3 部 生産管理）</span><span class="tag">文書 ID: LB-31</span><span class="tag">領域: 学習</span><span class="tag">段階: 常設</span><span class="tag">成果物: C-1</span></div>
-  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点 — 機能は「誰の、どの困りごとを解くか」で読む</a></li><li><a href="#h2">3. エンジニアの視点 — 主な機能の中身</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li><li><a href="#h6">7. 未確認事項</a></li></ol></nav>
+  <nav class="toc"><div class="toc-title">目次</div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点 — 機能は「誰の、どの困りごとを解くか」で読む</a></li><li><a href="#h2">3. エンジニアの視点 — 主な機能の中身</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li></ol></nav>
   <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-15</td></tr>
@@ -271,9 +271,10 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>段階</td><td>常設</td></tr>
 <tr><td>成果物</td><td>C-1</td></tr>
 <tr><td>対象</td><td>初学者（業務・エンジニア両方）。<a href="30-seisan-gyomu.html">30 生産管理の業務</a> を読んだ人</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="30-seisan-gyomu.html">30 生産管理の業務</a> / <a href="32-seisan-flow.html">32 業務フロー</a> / <a href="33-seisan-yogo.html">33 用語集</a> / <a href="03-master-rireki.html">03 マスタと履歴</a> / <a href="06-erp-landscape.html">06 世の中の ERP</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
-<blockquote><strong>この資料は一般論です。</strong> 機能の構成は、公開されている他社製品のドキュメントと JIS の用語定義から組み立てました。 GrowthNow の既存の生産管理アプリ（PoC レベル）がどの機能を持っているかは見ていません（§7）。</blockquote>
+<blockquote><strong>この資料は一般論です。</strong> 機能の構成は、公開されている他社製品のドキュメントと JIS の用語定義から組み立てました。 GrowthNow の既存の生産管理アプリ（PoC レベル）がどの機能を持っているかは見ていません（<a href="../verification-items.html">確認事項一覧</a> の LB-31-1）。</blockquote>
 <hr>
 <h2 id="h0">1. ひとことで</h2>
 <p><strong>生産管理システムの機能は、「定義する → 計画する → 指示して記録する → 評価する」の 4 段に並びます。</strong></p>
@@ -418,7 +419,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>需要予測</td><td><span class="badge b-key">◎</span></td><td><span class="badge b-info">○</span></td><td><span class="badge b-info">○</span></td><td><span class="badge b-mute">△</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>所要量計算（MRP）</td><td><span class="badge b-key">◎</span></td><td><span class="badge b-key">◎</span></td><td><span class="badge b-key">◎</span></td><td><span class="badge b-info">○</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>製番（注文ごとの紐付け）</td><td><span class="badge b-mute">△</span></td><td><span class="badge b-info">○</span></td><td><span class="badge b-info">○</span></td><td><strong>◎</strong></td><td><span class="badge b-mute">△</span></td></tr>
-<tr><td>仕様の選択（コンフィグレーション）</td><td><span class="badge b-mute">△</span></td><td><span class="badge b-mute">△</span></td><td><strong>◎</strong></td><td><span class="badge b-mute">△</span></td><td><span class="badge b-mute">△</span></td></tr>
+<tr><td>仕様の選択</td><td><span class="badge b-mute">△</span></td><td><span class="badge b-mute">△</span></td><td><strong>◎</strong></td><td><span class="badge b-mute">△</span></td><td><span class="badge b-mute">△</span></td></tr>
 <tr><td>負荷・日程計画</td><td><span class="badge b-info">○</span></td><td><span class="badge b-key">◎</span></td><td><span class="badge b-info">○</span></td><td><span class="badge b-key">◎</span></td><td><span class="badge b-info">○</span></td></tr>
 <tr><td>案件ごとの原価</td><td><span class="badge b-mute">△</span></td><td><span class="badge b-info">○</span></td><td><span class="badge b-info">○</span></td><td><strong>◎</strong></td><td><span class="badge b-mute">△</span></td></tr>
 <tr><td>ロット追跡・有効期限</td><td><span class="badge b-info">○</span></td><td><span class="badge b-info">○</span></td><td><span class="badge b-info">○</span></td><td><span class="badge b-mute">△</span></td><td><strong>◎</strong></td></tr>
@@ -454,7 +455,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <div class="table-wrap"><table>
 <thead><tr><th>よくある失敗</th><th>結果</th></tr></thead><tbody>
 <tr><td>版を持たず上書きする</td><td>過去の指図・原価が再現できない</td></tr>
-<tr><td>親子が循環する（A の子に A がある）</td><td>展開が終わらない。登録時に検査が要る</td></tr>
+<tr><td>親子が循環する</td><td>A の子に A があると展開が終わらない。登録時に検査が要る</td></tr>
 <tr><td>歩留りを持たない</td><td>不良の分だけ必ず足りなくなる</td></tr>
 </tbody></table></div>
 <h3>3.2 工順</h3>
@@ -624,7 +625,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <div class="table-wrap"><table>
 <thead><tr><th>段階</th><th>動かしてよいか</th></tr></thead><tbody>
 <tr><td>計画オーダ（計算が出した案）</td><td>再計算のたびに作り直してよい</td></tr>
-<tr><td>確定した指図・発注（リリース前）</td><td><strong>再計算では動かさない</strong>。人が日程や数量を見直すことはできる</td></tr>
+<tr><td>確定後・リリース前</td><td><strong>再計算では動かさない</strong>。人が日程や数量を見直すことはできる</td></tr>
 <tr><td>リリース後</td><td>現場が動いているので、人による見直しも原則しない。実績を積むだけ</td></tr>
 </tbody></table></div>
 <blockquote><strong>これは 1 製品の例で、状態の名前と数は製品ごとに違います。</strong> ただし 「現場に出す前と後を分ける」「完成の報告と、原価の確定を分ける」という 2 つの区切りは外せない、とこちらは考えます。 前者は人が見直してよい範囲を、後者は会計の締め（<a href="02-kaikei.html">02</a>）との関係を決めるためです。</blockquote>
@@ -672,7 +673,7 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <tr><td>第 5 条（遵守事項）</td><td>支払手段（手形でないこと）、代金を減額した場合の理由</td></tr>
 <tr><td>第 7 条（記録の保存）</td><td>上記と、受領・支払の記録を保存する仕組み</td></tr>
 </tbody></table></div>
-<p>項目の細目は公正取引委員会規則で定められており、<strong>そちらは読んでいません</strong>（§7）。</p>
+<p>項目の細目は公正取引委員会規則で定められており、<strong>そちらは読んでいません</strong>（<a href="../verification-items.html">確認事項一覧</a> の LB-31-8）。</p>
 <h3>3.7 在庫・現品</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>論点</th><th>中身</th></tr></thead><tbody>
@@ -761,17 +762,17 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <h3>4.1 機能の数では競いにくい</h3>
 <p>GrowthNow の生産管理は PoC レベルです（D-08）。一方、<a href="06-erp-landscape.html">06</a> で最も近い競合とした GEN は、生産管理の公式ページで次の機能を公開しています。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>GEN が公開している機能</th><th>§2.2 との対応</th></tr></thead><tbody>
-<tr><td>MRP エンジン（製番管理と併用できる）</td><td>6</td></tr>
-<tr><td>進捗管理・工程管理の見える化</td><td>8・14</td></tr>
-<tr><td>原価管理（間接費の配賦を含む）</td><td>13</td></tr>
-<tr><td>QR コード・バーコードでの処理</td><td>10・11</td></tr>
-<tr><td>スマートフォンからの実績登録（製造残数・作業者・設備・不適合理由）</td><td>10</td></tr>
-<tr><td>工程・設備・人員の負荷管理（山崩し）</td><td>7</td></tr>
-<tr><td>会計・EDI・EC とのデータ連携、API</td><td>連携</td></tr>
-<tr><td>ノーコードでの帳票・画面・項目・計算式の追加</td><td>拡張</td></tr>
-<tr><td>AI（レポートデータの分析、数式の助言）</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>「その他の主な機能」の一覧に載っているもの: 計画生産、製番管理、購買管理、外注管理、在庫管理、品質管理、<strong>構成表</strong>、BI 分析 など</td><td>2・5・9・11・12・14</td></tr>
+<thead><tr><th>§2.2 の番号</th><th>GEN が公開している機能</th></tr></thead><tbody>
+<tr><td>6</td><td>MRP エンジン（製番管理と併用できる）</td></tr>
+<tr><td>8・14</td><td>進捗管理・工程管理の見える化</td></tr>
+<tr><td>13</td><td>原価管理（間接費の配賦を含む）</td></tr>
+<tr><td>10・11</td><td>QR コード・バーコードでの処理</td></tr>
+<tr><td>10</td><td>スマートフォンからの実績登録（製造残数・作業者・設備・不適合理由）</td></tr>
+<tr><td>7</td><td>工程・設備・人員の負荷管理（山崩し）</td></tr>
+<tr><td>連携</td><td>会計・EDI・EC とのデータ連携、API</td></tr>
+<tr><td>拡張</td><td>ノーコードでの帳票・画面・項目・計算式の追加</td></tr>
+<tr><td><span class="badge b-mute">—</span></td><td>AI（レポートデータの分析、数式の助言）</td></tr>
+<tr><td>2・5・9・11・12・14</td><td>「その他の主な機能」の一覧: 計画生産、製番管理、購買管理、外注管理、在庫管理、品質管理、<strong>構成表</strong>、BI 分析 など</td></tr>
 </tbody></table></div>
 <p>§1 の中核 5 つは、<strong>どれも公式ページに記載があります</strong>（部品表は「構成表」として機能一覧に、製造指図は負荷管理の説明の中に「製造指示」として出てきます）。ただし記載があることを確かめただけで、中身の深さは見ていません。</p>
 <p><strong>PoC から同じ機能を積み上げても、追いつくだけで差にはなりません。</strong></p>
@@ -813,14 +814,12 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <p>AI の活用の候補として、需要予測、日程の調整案、不良や遅れの兆候の検知が考えられます。 GEN は生産管理のページで、すでに AI 機能を 2 つ掲げています（レポートデータの分析と、数式の助言）。 ただし<strong>どれも過去の実績データを前提にします</strong>。PoC レベルの生産管理には、まだその実績がありません。</p>
 <p><strong>先に要るのは §4.3 の実績の粒度です。</strong> AI の機能を要件に書くのは、その後になります。この節は検証していない見通しです。</p>
 <h3>4.8 台帳にまだ無い問い</h3>
-<p><a href="30-seisan-gyomu.html">30 §4.2</a> の 2 件に加えて、本トピックから次の問いが出ます。<strong>いずれも起票していません。</strong></p>
-<div class="table-wrap"><table>
-<thead><tr><th>起票の候補</th><th>決まらないと何が止まるか</th><th>決める人（案）</th><th>期限（案）</th></tr></thead><tbody>
-<tr><td>現場の実績を<strong>どの粒度まで</strong>製品で取るか（§4.3）。現場システム（MES）との境界はどこか（§3.5）</td><td>機能一覧と、現場の入力画面の範囲が決まらない</td><td>企画 + 笹尾</td><td>1/9</td></tr>
-<tr><td>外注を機能として持つか。持つなら取適法の項目を持つか（§3.6）</td><td>購買・外注のデータ項目が決まらない</td><td>業務 + 笹尾</td><td>1/9</td></tr>
-<tr><td>労務費を給与の実績から出すか、時間単価で出すか（§4.2）</td><td>HCM との連携の中身と、権限の設計が決まらない</td><td>企画 + アーキ</td><td>1/9</td></tr>
-</tbody></table></div>
-<p>決める人と期限は<strong>こちらの案</strong>で、関係者と合意したものではありません。</p>
+<p><a href="30-seisan-gyomu.html">30 §4.2</a> の対象形態（N35）に加えて、本トピックから次の 3 つの問いが出ます（<a href="../open-questions.html">未決事項台帳</a> §4 の起票前の候補）。</p>
+<ul>
+<li><strong>N37</strong> 現場の実績を<strong>どの粒度まで</strong>製品で取るか。現場システム（MES）との境界はどこか（§4.3・§3.5）</li>
+<li><strong>N38</strong> 外注を機能として持つか。持つなら取適法の項目を持つか（§3.6）</li>
+<li><strong>N39</strong> 労務費を給与の実績から出すか、時間単価で出すか（§4.2）</li>
+</ul>
 <hr>
 <h2 id="h4">5. 用語（業務用語 ↔ 技術用語）</h2>
 <p>このトピックで出てきた主な言葉です。生産管理の言葉をまとめて調べるときは <a href="33-seisan-yogo.html">33 生産管理の用語集</a> を使ってください。</p>
@@ -850,38 +849,21 @@ a.ctag:hover{border-color:var(--accent);color:var(--accent);}
 <hr>
 <h2 id="h5">6. 出典</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>内容</th><th>出典</th><th>取得方法</th></tr></thead><tbody>
-<tr><td>MRP・独立需要品目・従属需要品目・総所要量・正味所要量・有効在庫（式）・ペギング・MRP II・部品表のストラクチャ型とサマリー型の定義</td><td>JIS Z 8141:2001 生産管理用語。<a href="https://kikakurui.com/z8/Z8141-2001-01.html">kikakurui.com の転載</a></td><td>curl で原文取得（46,227 字）。<strong>旧版</strong>。現行の 2022 年版は未確認</td></tr>
-<tr><td>製造指図の段階と各段階で起きること、先引き・後引き、原価の 3 要素、評価方式</td><td><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/production-process-overview">Microsoft Learn: Production process overview</a></td><td>curl で原文取得（13,718 字、英語版）</td></tr>
-<tr><td>部品表の階層・版・承認・種類、指図作成時の展開</td><td><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/bill-of-material-bom">Microsoft Learn: Bills of materials and formulas</a></td><td>curl で原文取得（11,163 字、英語版）</td></tr>
-<tr><td>工順の構成要素（順序・資源・段取り時間と加工時間・原価の計算方法）</td><td><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/routes-operations">Microsoft Learn: Routes and operations</a></td><td>curl で原文取得（26,477 字、英語版）。冒頭の概要部分だけを読んだ</td></tr>
-<tr><td>原価管理の方針（在庫評価の方式）</td><td><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/cost-management-home-page">Microsoft Learn: Cost management home page</a></td><td>curl で原文取得（3,971 字、英語版）</td></tr>
-<tr><td>実績の 4 種類、製造機能の範囲（計画・日程・実行・分析、外注、品質、原価）</td><td><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing">Microsoft Learn: Manufacturing overview（Business Central）</a></td><td>curl で原文取得（4,707 字、英語版）</td></tr>
-<tr><td>ISA-95 の階層と、レベル 3・4 の間を扱うこと</td><td><a href="https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard">ISA-95 Standard（ISA 公式）</a></td><td>curl で原文取得（14,765 字）。<strong>規格本文ではなく紹介ページ</strong></td></tr>
-<tr><td>取適法 第 3・4・5・7 条</td><td><a href="https://laws.e-gov.go.jp/law/331AC0000000120">e-Gov 法令検索: 昭和三十一年法律第百二十号</a></td><td>法令 API で条文を取得（11,715 字）</td></tr>
-<tr><td>GEN の生産管理の機能</td><td><a href="https://www.gen-square.com/seisan/">クラウド生産管理システム GEN</a></td><td>curl で原文取得（5,665 字）</td></tr>
-<tr><td>TECHS-S NOA の特徴</td><td><a href="https://www.techs-s.com/product/techs-s-noa">TECHS-S NOA（テクノア）</a></td><td>curl で原文取得（3,887 字）</td></tr>
-<tr><td>D-08 / D-09 / Q-03 / Q-05 / Q-06 / Q-33 / Q-40</td><td><a href="../open-questions.html">未決事項台帳</a></td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>§2.2 の「無いと何が起きるか」、§2.3 の表、§2.4 の順序、§3.1 の「よくある失敗」、§3.3 の計算例と弱点、§3.4 の区間分け・3 段の表・引用枠、§3.5 の「向く場面」と境界の引用枠、§3.6 の論点の表、§3.7、§3.8 の長所・短所、§3.9、§4.2〜§4.7、§5（加工費の用法を含む）</td><td><strong>外部の一次情報を取得していない</strong>。モデルの知識と、こちらの判断に基づく記述</td><td><span class="badge b-mute">—</span></td></tr>
+<thead><tr><th>出典</th><th>使った内容</th><th>取得方法</th></tr></thead><tbody>
+<tr><td><a href="https://kikakurui.com/z8/Z8141-2001-01.html">JIS Z 8141:2001</a></td><td>MRP・独立需要品目・従属需要品目・総所要量・正味所要量・有効在庫（式）・ペギング・MRP II・部品表のストラクチャ型とサマリー型の定義</td><td>JIS Z 8141:2001 生産管理用語。kikakurui.com の転載。curl で原文取得（46,227 字）。<strong>旧版</strong>。現行の 2022 年版は未確認</td></tr>
+<tr><td><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/production-process-overview">MS Learn 製造の概要</a></td><td>製造指図の段階と各段階で起きること、先引き・後引き、原価の 3 要素、評価方式</td><td>Production process overview。curl で原文取得（13,718 字、英語版）</td></tr>
+<tr><td><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/bill-of-material-bom">MS Learn 部品表</a></td><td>部品表の階層・版・承認・種類、指図作成時の展開</td><td>Bills of materials and formulas。curl で原文取得（11,163 字、英語版）</td></tr>
+<tr><td><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/routes-operations">MS Learn 工順</a></td><td>工順の構成要素（順序・資源・段取り時間と加工時間・原価の計算方法）</td><td>Routes and operations。curl で原文取得（26,477 字、英語版）。冒頭の概要部分だけを読んだ</td></tr>
+<tr><td><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/cost-management-home-page">MS Learn 原価管理</a></td><td>原価管理の方針（在庫評価の方式）</td><td>Cost management home page。curl で原文取得（3,971 字、英語版）</td></tr>
+<tr><td><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing">MS Learn BC 製造</a></td><td>実績の 4 種類、製造機能の範囲（計画・日程・実行・分析、外注、品質、原価）</td><td>Manufacturing overview（Business Central）。curl で原文取得（4,707 字、英語版）</td></tr>
+<tr><td><a href="https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard">ISA-95 紹介</a></td><td>ISA-95 の階層と、レベル 3・4 の間を扱うこと</td><td>ISA-95 Standard（ISA 公式）。curl で原文取得（14,765 字）。<strong>規格本文ではなく紹介ページ</strong></td></tr>
+<tr><td><a href="https://laws.e-gov.go.jp/law/331AC0000000120">e-Gov 取適法</a></td><td>取適法 第 3・4・5・7 条</td><td>e-Gov 法令検索: 昭和三十一年法律第百二十号。法令 API で条文を取得（11,715 字）</td></tr>
+<tr><td><a href="https://www.gen-square.com/seisan/">GEN 生産管理</a></td><td>GEN の生産管理の機能</td><td>クラウド生産管理システム GEN。curl で原文取得（5,665 字）</td></tr>
+<tr><td><a href="https://www.techs-s.com/product/techs-s-noa">TECHS-S NOA</a></td><td>TECHS-S NOA の特徴</td><td>TECHS-S NOA（テクノア）。curl で原文取得（3,887 字）</td></tr>
+<tr><td><a href="../open-questions.html">未決事項台帳</a></td><td>D-08 / D-09 / Q-03 / Q-05 / Q-06 / Q-33 / Q-40</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>一次情報なし</td><td>§2.2 の「無いと何が起きるか」、§2.3 の表、§2.4 の順序、§3.1 の「よくある失敗」、§3.3 の計算例と弱点、§3.4 の区間分け・3 段の表・引用枠、§3.5 の「向く場面」と境界の引用枠、§3.6 の論点の表、§3.7、§3.8 の長所・短所、§3.9、§4.2〜§4.7、§5（加工費の用法を含む）</td><td>モデルの知識と、こちらの整理に基づく記述</td></tr>
 </tbody></table></div>
-<hr>
-<h2 id="h6">7. 未確認事項</h2>
-<ol>
-<li><strong>既存の生産管理アプリ（PoC）がどの機能を持っているかを見ていない</strong>（Q-29）。§2.2 の 14 機能のうち何があるのか分からない</li>
-<li><strong>JIS Z 8141 は 2001 年版を読んだ。</strong> 現行の 2022 年版との差は未確認。転載サイト経由で、原本とは照合していない</li>
-<li><strong>製品の例が Microsoft の 2 製品に偏っている。</strong> SAP・国産の統合型（mcframe 等）の機能構成は取得していない。§3.4 の状態は 1 製品の例にすぎない</li>
-<li><strong>§2.3 の「生産形態で要る機能」は、こちらの整理</strong>で、ベンダー資料で確かめたのは 2 点だけ。実際の顧客に当てて検証していない</li>
-<li><strong>§2.4 の「作る順」は一般的な考え方</strong>で、GrowthNow の開発順として合意したものではない</li>
-<li><strong>§4.2（労務費を給与の実績から出す）は仮説。</strong> 勤怠が指図単位の時間を持てるか、権限の設計ができるか、他社が同じことをしていないかのいずれも確認していない</li>
-<li><strong>§4.5 の計算負荷は試算していない。</strong> 品目数・階層の深さ・顧客数が分からない</li>
-<li><strong>取適法は条文だけを読んだ。</strong> 明示事項の細目と保存期間を定める公正取引委員会規則は読んでいない。§3.6 の項目は条文から引いた範囲に限られる</li>
-<li><strong>ISA-95 は規格本文を読んでいない</strong>（有償）。紹介ページの記述による</li>
-<li><strong>原価計算の制度上の基準（原価計算基準）と突き合わせていない。</strong> §3.8 は製品ドキュメントと一般的な知識による。費目の呼び名（労務費・加工費・間接費）も照合していない</li>
-<li><strong>GEN の機能は公式ページの記載</strong>で、実際に動かして確かめたものではない。§4.1 の表は記載の抜き書きで、ページの全機能ではない</li>
-<li>かんばん方式（後工程引取り）・需要予測の手法・スケジューラの計算方式には<strong>踏み込んでいない</strong></li>
-<li>§4.8 の問いは<strong>起票していない</strong>。決める人と期限は案を書いただけで、合意していない</li>
-</ol>
-  <p class="updated">生成: 2026-12-16 15:29</p>
+  <p class="updated">生成: 2026-12-17 15:18</p>
 </div>
 
 <div id="figBar">
