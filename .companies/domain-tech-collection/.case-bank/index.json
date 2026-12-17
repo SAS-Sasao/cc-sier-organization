@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-17T23:33:28",
-  "case_count": 407,
+  "updated_at": "2026-12-17T23:55:04",
+  "case_count": 408,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -12604,6 +12604,29 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-17T20:00:00"
+      }
+    },
+    {
+      "id": "20261218-001500-erp-dx-level",
+      "state": {
+        "request_keywords": [
+          "DXが進んでいない→日本国内にあるDXレベル診断の内容から整理",
+          "https://www.meti.go.jp/policy/it_policy/investment/dx-suishin-guidance.pdf",
+          "上記のレベルをヒアリングで取得してDXレベルで判定することを想定"
+        ],
+        "request_head": "DXが進んでいない→日本国内にあるDXレベル診断の内容から整理 https://www.meti.go.jp/polic",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 0
+      },
+      "reward": 0.2,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-17T23:40:00"
       }
     }
   ],
