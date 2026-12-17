@@ -1,6 +1,6 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-17T00:23:53",
+  "updated_at": "2026-12-17T00:34:50",
   "case_count": 400,
   "failure_patterns": [
     {
@@ -12399,7 +12399,7 @@
         "mode": "subagent",
         "artifact_count": 0
       },
-      "reward": 0.2,
+      "reward": 0.8,
       "judge": null,
       "outcome": {
         "files_written": [],
