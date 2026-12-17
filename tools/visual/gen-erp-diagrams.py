@@ -340,7 +340,7 @@ def positioning(current: str, sub: str = "") -> str:
                     [("要件定義まで 21 / から 24", 10.5, M, 400)],
                     current=(current == "requirements-deliverables")))
     g.append(docbox(COLS[2][0], 338, COLS[2][1], 54, "PM-05 図の棚卸し",
-                    [("図 75 件 / 実装済み 56", 10.5, M, 400)],
+                    [("図 76 件 / 実装済み 57", 10.5, M, 400)],
                     current=(current == "diagram-inventory")))
 
     for i in range(3):
@@ -417,9 +417,9 @@ def business_map() -> str:
     # 顧客
     g.append(_bbox(20, 84, 260, 92, "既存: 勤怠・経費・明細の利用企業",
                    ["現状クラウドサービスの 830 社・18 万 Lic", "と読める（Q-15: 数字の突き合わせ）", "業種・規模の内訳は未確認"]))
-    g.append(_bbox(20, 196, 260, 76, "既存: 案件で取引のある企業",
-                   ["AX・受託・SES・ERP カスタマイズの取引先", "社数・業種は未確認"]))
-    g.append(_bbox(20, 292, 260, 108, "新規: DX が進んでいない中小企業",
+    g.append(_bbox(20, 192, 260, 88, "既存: 案件で取引のある企業",
+                   ["AX・受託・SES・ERP カスタマイズの取引先", "ERP カスタマイズ・AX → 置き換え（読み）", "SES・無関係の受託 → クロスセルにも（見立て）"]))
+    g.append(_bbox(20, 292, 260, 108, "新規: DX レベル 3 以下の中小企業",
                    ["業種: 製造（生産管理）・販売", "規模: 年商 20 億円以上（目安）", "地域: 国内（当面）", "オーナー決定 D-16"], col=AC))
     # 入口の事業
     entries = [(84, "AX コンサルティング", "業務と AI 活用の支援 / コンサルフィー"),
@@ -454,21 +454,21 @@ def business_map() -> str:
     # 既存の利用企業 → GrowthNow（アップセル。入口の事業の上を通す）
     g.append(f'<path d="M20,234 H10 V62 H940 V80" fill="none" stroke="{G}" stroke-width="2.4" marker-end="url(#y6g)"/>')
     g.append(f'<path d="M150,84 V62" fill="none" stroke="{G}" stroke-width="2.4"/>')
-    g.append(f'<rect x="380" y="52" width="240" height="20" rx="4" fill="{BG2}"/>')
+    g.append(f'<rect x="370" y="52" width="260" height="20" rx="4" fill="{BG2}"/>')
     g.append(f'<text x="500" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="{G}">'
-             f'既存顧客は段階的に広げる（アップセル）</text>')
+             f'既存顧客は GrowthNow へ広げる（アップセル。D-16）</text>')
     # 土台: AI 駆動開発
     g.append(f'<rect x="20" y="420" width="1120" height="48" rx="10" fill="{BG3}" stroke="{BD}" stroke-width="1.2"/>')
     g.append(f'<text x="580" y="449" text-anchor="middle" font-size="12" fill="{T}">'
              f'<tspan font-weight="700">AI 駆動開発（Claude Code）</tspan> — 自社の開発力。受託・移行・GrowthNow の開発の原価を下げる（原価の側に置いたのは執筆者の整理）</text>')
     g.append(f'<text x="580" y="494" text-anchor="middle" font-size="10.5" fill="{M}">'
-             f'緑の実線は D-16（オーナー決定 2026-12-17）の道筋。入口の事業の売上と、GrowthNow へ移る割合は、まだ 1 つも数字が無い</text>')
+             f'緑の実線は D-16（オーナー決定 2026-12-17）の道筋。取引先の箱の置き換え・クロスセルは読みと見立てで未決。入口の事業の売上と、GrowthNow へ移る割合は、まだ 1 つも数字が無い</text>')
     body = "\n  ".join(g)
     return (f'<svg viewBox="0 0 1160 510" role="img" aria-label="事業の全体と、GrowthNow への道筋。左に顧客 3 種（既存の勤怠・経費・明細の利用企業、'
-            f'既存の案件で取引のある企業、新規の DX が進んでいない中小企業: 製造・販売、年商 20 億円以上の目安、国内）。'
+            f'既存の案件で取引のある企業、新規の DX レベル 3 以下の中小企業: 製造・販売、年商 20 億円以上の目安、国内）。'
             f'中央に入口の事業 4 つ（AX コンサルティング、AX マイグレーション、受託開発・ERP カスタマイズ、SES）で、一回・人月の収益。'
-            f'右に GrowthNow で、ライセンスフィー（月額）・初期移行費用・受託追加開発・導入と活用の AX コンサルの 4 つの収益。顧客はどれも、国内・中小・DX が進んでいない・製造と販売・年商 20 億円以上の目安の条件で絞る。'
-            f'緑の実線は D-16（オーナー決定）の道筋で、AX コンサルティングと AX マイグレーションから GrowthNow へ、既存顧客（勤怠・経費・明細の利用企業と、案件で取引のある企業）から GrowthNow へ段階的に広げるアップセル。'
+            f'右に GrowthNow で、ライセンスフィー（月額）・初期移行費用・受託追加開発・導入と活用の AX コンサルの 4 つの収益。顧客はどれも、国内・中小・DX レベル 3 以下・製造と販売・年商 20 億円以上の目安の条件で絞る。'
+            f'緑の実線は D-16（オーナー決定）の道筋で、AX コンサルティングと AX マイグレーションから GrowthNow へ、既存顧客（勤怠・経費・明細の利用企業と、案件で取引のある企業）から GrowthNow へ広げるアップセル。案件の取引先の売り方の目安として、ERP カスタマイズと AX の取引先は置き換え（執筆者の読み）、SES と ERP と無関係の受託の取引先はクロスセルにもなる（オーナーの見立て 2026-12-18）。'
             f'受託開発からは将来の素案として点線。下に、原価の側の土台として AI 駆動開発。" '
             f'style="width:100%;height:auto;min-width:900px;max-width:1160px;display:block;margin:4px auto;'
             f'font-family:system-ui,sans-serif">\n'
@@ -476,6 +476,64 @@ def business_map() -> str:
             f'<path d="M0 0 L10 5 L0 10 z" fill="{M}"/></marker>'
             f'<marker id="y6g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
             f'<path d="M0 0 L10 5 L0 10 z" fill="{G}"/></marker></defs>\n  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
+# Y-07 DX レベルの判定と入口への振り分け（案）— 2026-12-17 オーナー指示: DX 推進指標で測る
+# ════════════════════════════════════════════════════════════
+def dx_level_map() -> str:
+    g = []
+    g.append(f'<text x="20" y="22" font-size="13.5" font-weight="700" fill="{AC2}">DX 推進指標の成熟度レベル（全設問共通の考え方）と、狙う範囲</text>')
+    lv = [("0", "未着手"), ("1", "一部の部門で散発的"), ("2", "全社戦略・一部の部門"),
+          ("3", "全社戦略・各部門"), ("4", "不断の見直し・部門横断"), ("5", "社会価値を創出")]
+    for i, (n, t) in enumerate(lv):
+        x = 20 + i * 188
+        col = WARN if i <= 1 else (OK if i <= 3 else BD)
+        fill = f"color-mix(in srgb,{col} 10%,{BG2})" if i <= 3 else BG2
+        d = '' if i <= 3 else ' stroke-dasharray="5 4"'
+        g.append(f'<rect x="{x}" y="66" width="180" height="52" rx="8" fill="{fill}" stroke="{col}" stroke-width="{1.8 if i <= 3 else 1.2}"{d}/>')
+        g.append(f'<text x="{x+90}" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="{T}">レベル {n}</text>')
+        g.append(f'<text x="{x+90}" y="107" text-anchor="middle" font-size="10.5" fill="{M}">{t}</text>')
+    for x0, x1, col, lab in ((20, 388, WARN, "DX が進んでいない"),
+                             (396, 764, OK, "既存システムの移行の対象（オーナー決定 12/18）"),
+                             (772, 1140, M, "狙う範囲に入れるかは未決（N40）")):
+        g.append(f'<path d="M{x0},60 V54 H{x1} V60" fill="none" stroke="{col}" stroke-width="1.6"/>')
+        g.append(f'<text x="{(x0+x1)/2}" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="{col}">{lab}</text>')
+    g.append(f'<text x="20" y="146" font-size="13.5" font-weight="700" fill="{AC2}">2 つの群がどちらもレベル 3 以下なら狙う範囲。群のレベルで入口へ振り分ける（群への当て方と振り分けは執筆者の案）</text>')
+    X0, Y0, CW, CH = 250, 196, 300, 96
+    g.append(f'<text x="{X0+CW}" y="{Y0-14}" text-anchor="middle" font-size="12" font-weight="700" fill="{T}">戦略・体制の設問（4・10・17）のレベル</text>')
+    for j, t in enumerate(["レベル 0〜1", "レベル 2〜3"]):
+        g.append(f'<text x="{X0+CW*j+CW/2}" y="{Y0+4}" text-anchor="middle" font-size="11" fill="{M}">{t}</text>')
+    g.append(f'<text x="20" y="{Y0+CH/2+24}" font-size="12" font-weight="700" fill="{T}">IT システムの設問</text>')
+    g.append(f'<text x="20" y="{Y0+CH/2+42}" font-size="12" font-weight="700" fill="{T}">（23・24・25）のレベル</text>')
+    for i, t in enumerate(["レベル 0〜1", "レベル 2〜3"]):
+        g.append(f'<text x="{X0-12}" y="{Y0+14+CH*i+CH/2}" text-anchor="end" font-size="11" fill="{M}">{t}</text>')
+    cells = [(0, 0, "AX コンサル → AX マイグレーション", "経営の DX が未着手で、システムも足かせ", "業務の見直しから入る", AC),
+             (1, 0, "AX マイグレーション", "全社戦略はあるが、システムが足かせ", "移行先として GrowthNow", OK),
+             (0, 1, "AX コンサルティング", "IT の方針はあるが、DX 戦略が不明確", "業務の見直しから GrowthNow へ", OK),
+             (1, 1, "既存システムの移行", "戦略もシステムもあるが部門ごとの寄せ集め", "GrowthNow へ移す（オーナー決定 12/18）", OK)]
+    for c, r, t, s1, s2, col in cells:
+        x = X0 + c * CW + 6; y = Y0 + 14 + r * CH
+        g.append(f'<rect x="{x}" y="{y}" width="{CW-12}" height="{CH-12}" rx="9" fill="{BG2}" stroke="{col}" stroke-width="2"/>')
+        g.append(f'<text x="{x+14}" y="{y+26}" font-size="13" font-weight="700" fill="{T}">{t}</text>')
+        g.append(f'<text x="{x+14}" y="{y+48}" font-size="10.5" fill="{M}">{s1}</text>')
+        g.append(f'<text x="{x+14}" y="{y+66}" font-size="10.5" fill="{M}">{s2}</text>')
+    nx = X0 + 2 * CW + 14
+    g.append(_bbox(nx, Y0 + 14, 1140 - nx, 180, "ほかの設問の使い方",
+                   ["データ（5・6）: 訴求点の選び方", "人材（22）: 伴走の重み", "定量: データ鮮度・決算の日数・", "  業務のデジタル化率 → 削減の根拠",
+                    "どちらかがレベル 4 以上 → 未決（N40）", "しきい値も未決（N40）"], tsize=12))
+    g.append(f'<text x="580" y="424" text-anchor="middle" font-size="10.5" fill="{M}">'
+             f'レベルの定義は「DX推進指標」のガイダンス（経済産業省・IPA、2026 年 8 月）PDF の p.18。設問の絞り込み・群の分け方・振り分けは執筆者の案で、オーナー未確認</text>')
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 1160 440" role="img" aria-label="DX レベルの判定と入口への振り分け。上に DX 推進指標の成熟度レベル 0〜5'
+            f'（未着手、一部の部門で散発的、全社戦略に基づく一部の部門、各部門、不断の見直しと部門横断、社会価値の創出）。'
+            f'レベル 0〜1 は DX が進んでいない企業、レベル 2〜3 は既存システムの移行の対象（オーナー決定 2026-12-18）、レベル 4〜5 は狙う範囲に入れるかが未決。'
+            f'下に 2 行 2 列の振り分け案: 横は戦略・体制の設問 4・10・17、縦は IT システムの設問 23・24・25 のレベル（0〜1 / 2〜3）。'
+            f'両方 0〜1 は AX コンサルティングから AX マイグレーション、戦略 2〜3 で IT 0〜1 は AX マイグレーション、'
+            f'戦略 0〜1 で IT 2〜3（IT の方針はあるが DX 戦略が明確でない）は AX コンサルティング、両方 2〜3 は既存システムの移行で GrowthNow へ。'
+            f'データの設問 5・6 は訴求点の選び方、人材の設問 22 は伴走の重み、定量指標のデータ鮮度・決算の日数・業務のデジタル化率は削減の根拠に使う。どちらかがレベル 4 以上の企業としきい値は未決。" '
+            f'style="width:100%;height:auto;min-width:900px;max-width:1160px;display:block;margin:4px auto;'
+            f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
 
 
 # ════════════════════════════════════════════════════════════
@@ -4148,7 +4206,7 @@ if __name__ == "__main__":
                                      ("a-01", with_strip(architecture(), {"L1", "GW", "L3", "L4", "L5", "L6", "X"})),
                                      ("a-02", module_maturity()),
                                      ("a-03", drawio_svg(A03_DRAWIO, "A03", A03_LABEL))],
-        "architecture/01-business": [("y-06", business_map()), ("y-05", biz_flow()), ("y-01", revenue_path())],
+        "architecture/01-business": [("y-06", business_map()), ("y-07", dx_level_map()), ("y-05", biz_flow()), ("y-01", revenue_path())],
         "architecture/03-infrastructure": [("e-01", with_strip(system_landscape(), {"L1", "L2", "GW", "L3", "L4", "L5", "L6", "L7", "X"})),
                                           ("a-13", drawio_svg(A13_DRAWIO, "A13", A13_LABEL)),
                                           ("a-14", drawio_svg(A14_DRAWIO, "A14", A14_LABEL))],
