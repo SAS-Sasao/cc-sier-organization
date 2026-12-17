@@ -340,7 +340,7 @@ def positioning(current: str, sub: str = "") -> str:
                     [("要件定義まで 21 / から 24", 10.5, M, 400)],
                     current=(current == "requirements-deliverables")))
     g.append(docbox(COLS[2][0], 338, COLS[2][1], 54, "PM-05 図の棚卸し",
-                    [("図 74 件 / 実装済み 55", 10.5, M, 400)],
+                    [("図 75 件 / 実装済み 56", 10.5, M, 400)],
                     current=(current == "diagram-inventory")))
 
     for i in range(3):
@@ -350,7 +350,7 @@ def positioning(current: str, sub: str = "") -> str:
 
     # ── 状態 ──
     g.append(docbox(cx[1] - 180, 434, 360, 72, "PM-04 未決事項台帳",
-                    [("何が決まっていないか — 未決 39・確認中 1 / 決定 15", 11, M, 400)],
+                    [("何が決まっていないか — 未決 38・確認中 1 / 決定 16", 11, M, 400)],
                     current=(current == "open-questions"), accent=WARN, tone=BG3))
     g.append(f'<text x="{cx[1]}" y="{524}" text-anchor="middle" font-size="10.5" fill="{M}">'
              f'台帳に載っていない未決は「決まった」ものとして扱われる</text>')
@@ -393,6 +393,89 @@ def positioning(current: str, sub: str = "") -> str:
             f'<filter id="shD" x="-25%" y="-25%" width="150%" height="160%">'
             f'<feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter></defs>\n'
             f'  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
+# Y-06 事業の全体と、GrowthNow への道筋 — 2026-12-17 オーナー指示（顧客・入口の事業・GrowthNow）
+# ════════════════════════════════════════════════════════════
+def _bbox(x, y, w, h, title, subs, *, col=None, dash=False, fill=None, tsize=13):
+    d = ' stroke-dasharray="5 4"' if dash else ''
+    o = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="9" fill="{fill or BG2}" '
+         f'stroke="{col or BD}" stroke-width="{1.8 if col else 1.4}"{d}/>',
+         f'<text x="{x+12}" y="{y+21}" font-size="{tsize}" font-weight="700" fill="{T}">{title}</text>']
+    for i, t in enumerate(subs):
+        o.append(f'<text x="{x+12}" y="{y+40+i*16}" font-size="10.5" fill="{M}">{t}</text>')
+    return "\n  ".join(o)
+
+
+def business_map() -> str:
+    G = OK
+    g = []
+    # 列の見出し
+    for x, w, t in [(20, 260, "顧客（どれも §2.1 の条件で絞る）"), (340, 300, "入口の事業（一回・人月の収益）"), (740, 400, "GrowthNow（月額で積み上がる収益）")]:
+        g.append(f'<text x="{x}" y="30" font-size="13.5" font-weight="700" fill="{AC2}">{t}</text>')
+    # 顧客
+    g.append(_bbox(20, 84, 260, 92, "既存: 勤怠・経費・明細の利用企業",
+                   ["現状クラウドサービスの 830 社・18 万 Lic", "と読める（Q-15: 数字の突き合わせ）", "業種・規模の内訳は未確認"]))
+    g.append(_bbox(20, 196, 260, 76, "既存: 案件で取引のある企業",
+                   ["AX・受託・SES・ERP カスタマイズの取引先", "社数・業種は未確認"]))
+    g.append(_bbox(20, 292, 260, 108, "新規: DX が進んでいない中小企業",
+                   ["業種: 製造（生産管理）・販売", "規模: 年商 20 億円以上（目安）", "地域: 国内（当面）", "オーナー決定 D-16"], col=AC))
+    # 入口の事業
+    entries = [(84, "AX コンサルティング", "業務と AI 活用の支援 / コンサルフィー"),
+               (164, "AX マイグレーション", "現行レガシーの移行 / 請負"),
+               (244, "受託開発・ERP カスタマイズ", "他新規開発・AI 受託開発 / 請負"),
+               (324, "SES", "要員の提供 / 人月")]
+    for y, t, sub in entries:
+        g.append(_bbox(340, y, 300, 64, t, [sub]))
+    # 顧客 → 入口（縦の母線）
+    g.append(line(280, 234, 306, 234))
+    g.append(line(280, 346, 306, 346))
+    g.append(line(306, 116, 306, 356))
+    for y in (116, 196, 276, 356):
+        g.append(f'<line x1="306" y1="{y}" x2="336" y2="{y}" stroke="{M}" stroke-width="1.5" marker-end="url(#y6a)"/>')
+    # GrowthNow
+    g.append(f'<rect x="740" y="84" width="400" height="304" rx="12" fill="color-mix(in srgb,{G} 7%,{BG2})" stroke="{G}" stroke-width="2"/>')
+    g.append(f'<text x="756" y="108" font-size="14" font-weight="700" fill="{T}">GrowthNow</text>')
+    g.append(f'<text x="1124" y="108" text-anchor="end" font-size="10.5" fill="{M}">全業務アプリ + 全データを保有</text>')
+    rows = [("ライセンスフィー（月額・継続）", "@8,000 円 / 月の想定。課金単位は Q-41"),
+            ("初期移行費用（一回）", "既存データの取り込み・名寄せ"),
+            ("受託追加開発・アドオン（一回）", "ユーザー固有アドオン環境"),
+            ("導入・活用の AX コンサル（一回）", "製品の「コンサル不要」と逆向き（§1.3）")]
+    for i, (t, sub) in enumerate(rows):
+        y = 122 + i * 64
+        g.append(_bbox(756, y, 368, 54, t, [sub], tsize=12))
+    # 入口 → GrowthNow
+    for y, lab in ((116, "導入へつなぐ"), (196, "移行先に提案")):
+        g.append(f'<line x1="640" y1="{y}" x2="736" y2="{y}" stroke="{G}" stroke-width="2.4" marker-end="url(#y6g)"/>')
+        g.append(f'<text x="688" y="{y-8}" text-anchor="middle" font-size="10" font-weight="700" fill="{G}">{lab}</text>')
+    g.append(f'<line x1="640" y1="276" x2="736" y2="276" stroke="{G}" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#y6g)"/>')
+    g.append(f'<text x="688" y="268" text-anchor="middle" font-size="10" fill="{M}">将来（素案）</text>')
+    # 既存の利用企業 → GrowthNow（アップセル。入口の事業の上を通す）
+    g.append(f'<path d="M20,234 H10 V62 H940 V80" fill="none" stroke="{G}" stroke-width="2.4" marker-end="url(#y6g)"/>')
+    g.append(f'<path d="M150,84 V62" fill="none" stroke="{G}" stroke-width="2.4"/>')
+    g.append(f'<rect x="380" y="52" width="240" height="20" rx="4" fill="{BG2}"/>')
+    g.append(f'<text x="500" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="{G}">'
+             f'既存顧客は段階的に広げる（アップセル）</text>')
+    # 土台: AI 駆動開発
+    g.append(f'<rect x="20" y="420" width="1120" height="48" rx="10" fill="{BG3}" stroke="{BD}" stroke-width="1.2"/>')
+    g.append(f'<text x="580" y="449" text-anchor="middle" font-size="12" fill="{T}">'
+             f'<tspan font-weight="700">AI 駆動開発（Claude Code）</tspan> — 自社の開発力。受託・移行・GrowthNow の開発の原価を下げる（原価の側に置いたのは執筆者の整理）</text>')
+    g.append(f'<text x="580" y="494" text-anchor="middle" font-size="10.5" fill="{M}">'
+             f'緑の実線は D-16（オーナー決定 2026-12-17）の道筋。入口の事業の売上と、GrowthNow へ移る割合は、まだ 1 つも数字が無い</text>')
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 1160 510" role="img" aria-label="事業の全体と、GrowthNow への道筋。左に顧客 3 種（既存の勤怠・経費・明細の利用企業、'
+            f'既存の案件で取引のある企業、新規の DX が進んでいない中小企業: 製造・販売、年商 20 億円以上の目安、国内）。'
+            f'中央に入口の事業 4 つ（AX コンサルティング、AX マイグレーション、受託開発・ERP カスタマイズ、SES）で、一回・人月の収益。'
+            f'右に GrowthNow で、ライセンスフィー（月額）・初期移行費用・受託追加開発・導入と活用の AX コンサルの 4 つの収益。顧客はどれも、国内・中小・DX が進んでいない・製造と販売・年商 20 億円以上の目安の条件で絞る。'
+            f'緑の実線は D-16（オーナー決定）の道筋で、AX コンサルティングと AX マイグレーションから GrowthNow へ、既存顧客（勤怠・経費・明細の利用企業と、案件で取引のある企業）から GrowthNow へ段階的に広げるアップセル。'
+            f'受託開発からは将来の素案として点線。下に、原価の側の土台として AI 駆動開発。" '
+            f'style="width:100%;height:auto;min-width:900px;max-width:1160px;display:block;margin:4px auto;'
+            f'font-family:system-ui,sans-serif">\n'
+            f'  <defs><marker id="y6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
+            f'<path d="M0 0 L10 5 L0 10 z" fill="{M}"/></marker>'
+            f'<marker id="y6g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
+            f'<path d="M0 0 L10 5 L0 10 z" fill="{G}"/></marker></defs>\n  {body}\n</svg>')
 
 
 # ════════════════════════════════════════════════════════════
@@ -3740,7 +3823,7 @@ N01_DRAWIO = ERP / "drawio/n-01-pre-project-plan.drawio"
 N01_LABEL = ("事前整理の週次計画（12/16〜1/29）。週は矢羽で、P1 12/16〜18、P2 12/21〜25、年末年始 12/28〜1/4（休みと仮定）、P3 1/5〜8、P4 1/12〜15、P5 1/18〜22、P6 1/25〜29、右端が 2 月の PJ 開始。"
              "行は柱 1 企画（期限を過ぎた未決 7 件の確認、背景・競合・ターゲット、価格と開発・運用費の試算、目標シナリオとブランディング、マーケティングとロードマップ、通し読み）、"
              "柱 2 アーキ（共通トランザクションとサービス HUB 2 案、全体図の更新と MDM の入口、スタックの前提と論点の起票、食い違いの反映、整合の確認、通し読み）、"
-             "柱 3 インプリ（位置づけの案、穴の明示、小さな試行は任意、素案の確定、通し読み）、オーナーの判断（比較の観点と重みとリアルタイムの線 N20、ターゲット Q-13 と削除の扱い N22、課金単位とクラウドと HUB の方式 N21・N25、価格 Q-14、MVP の範囲、2 月の入口）。"
+             "柱 3 インプリ（位置づけの案、穴の明示、小さな試行は任意、素案の確定、通し読み）、オーナーの判断（比較の観点と重みとリアルタイムの線 N20、ターゲット（D-16 で決定）と削除の扱い N22、課金単位とクラウドと HUB の方式 N21・N25、価格 Q-14、MVP の範囲、2 月の入口）。"
              "灰の矢印は柱の中の流れ。青は柱をまたぐ依存で、HUB 2 案の比較から観点と重みの判断へ、スタックの前提から穴の明示へ。"
              "橙はオーナーの判断が効く先で、費用の試算から HUB の方式の判断へ、その判断から食い違いの反映へ、ターゲットから目標シナリオ・ブランディングへ、価格からマーケティングへ、MVP の範囲から素案の確定へ。緑は各行の通し読みから 2 月へ。")
 A16_DRAWIO = ERP / "architecture/drawio/a-16-hub-extend.drawio"
@@ -4065,7 +4148,7 @@ if __name__ == "__main__":
                                      ("a-01", with_strip(architecture(), {"L1", "GW", "L3", "L4", "L5", "L6", "X"})),
                                      ("a-02", module_maturity()),
                                      ("a-03", drawio_svg(A03_DRAWIO, "A03", A03_LABEL))],
-        "architecture/01-business": [("y-05", biz_flow()), ("y-01", revenue_path())],
+        "architecture/01-business": [("y-06", business_map()), ("y-05", biz_flow()), ("y-01", revenue_path())],
         "architecture/03-infrastructure": [("e-01", with_strip(system_landscape(), {"L1", "L2", "GW", "L3", "L4", "L5", "L6", "L7", "X"})),
                                           ("a-13", drawio_svg(A13_DRAWIO, "A13", A13_LABEL)),
                                           ("a-14", drawio_svg(A14_DRAWIO, "A14", A14_LABEL))],
