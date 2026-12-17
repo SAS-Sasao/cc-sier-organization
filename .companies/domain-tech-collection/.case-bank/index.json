@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-17T17:12:46",
-  "case_count": 404,
+  "updated_at": "2026-12-17T17:59:08",
+  "case_count": 406,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -12520,6 +12520,62 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-17T16:35:00"
+      }
+    },
+    {
+      "id": "20261217-173000-erp-top-sections",
+      "state": {
+        "request_keywords": [
+          "ERP/GrowthNow",
+          "のトップページのカード整理",
+          "アーキテクチャとインプリメント設計のセクションを作る",
+          "PJ",
+          "運営ガイドなど",
+          "PM",
+          "関連はページ上部に",
+          "ID"
+        ],
+        "request_head": "ERP/GrowthNow のトップページのカード整理。アーキテクチャとインプリメント設計のセクションを作る。PJ 運営",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-17T17:30:00"
+      }
+    },
+    {
+      "id": "20261217-183000-pm01-restructure",
+      "state": {
+        "request_keywords": [
+          "PJ",
+          "運営ガイドの章立てを",
+          "アーキテクチャ全体図",
+          "体制と役割",
+          "体制図は箱だけ仮置き",
+          "AI",
+          "の役割は補足で最新に",
+          "PJ"
+        ],
+        "request_head": "PJ 運営ガイドの章立てを、アーキテクチャ全体図 / 体制と役割（体制図は箱だけ仮置き・AI の役割は補足で最新に）/ ",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 0
+      },
+      "reward": 0.2,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-17T18:30:00"
       }
     }
   ],
