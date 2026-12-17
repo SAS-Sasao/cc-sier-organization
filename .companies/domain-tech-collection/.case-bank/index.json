@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-17T16:16:55",
-  "case_count": 403,
+  "updated_at": "2026-12-17T16:19:17",
+  "case_count": 402,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -12464,34 +12464,6 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-17T11:36:26+09:00"
-      }
-    },
-    {
-      "id": "20261217-154237-erp-tone-names",
-      "state": {
-        "request_keywords": [
-          "成果物全体でですます口調やめて",
-          "体言止めに",
-          "○○だ○○であるなど",
-          "にしてほしい",
-          "§1.1",
-          "A-20は",
-          "みたいな記載ではなく",
-          "成果物名で説明してほしい"
-        ],
-        "request_head": "成果物全体でですます口調やめて、体言止めに（○○だ○○であるなど）にしてほしい。§1.1 の A-20は　みたいな記載で",
-        "org_slug": "domain-tech-collection"
-      },
-      "action": {
-        "subagent": "secretary",
-        "mode": "subagent",
-        "artifact_count": 0
-      },
-      "reward": 0.2,
-      "judge": null,
-      "outcome": {
-        "files_written": [],
-        "started": "2026-12-17T15:42:37"
       }
     }
   ],
