@@ -79,7 +79,7 @@
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 85 件 / 実装済み 66</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 88 件 / 実装済み 69</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -195,7 +195,7 @@ knowledge-repo/            ← 製品リポジトリの中か、知識専用か�
 | Skill `knowledge-import` | データモデルの Markdown の表を YAML 台帳に変換する（G1 で 1 度） | 無し |
 | Skill `model-gen` | 手順 1〜5 を通す。読む範囲を決め、data-architect に渡し、検査して PR を出す | 本リポジトリの `/company-erp` が近い形（L0〜L2・PR） |
 | Skill `arch-gen` | データモデルの承認後に、アプリ構成と ADR を作る | 無し |
-| Subagent `data-architect` | 台帳の差分・ER・DDL 案 | 本リポジトリにある（`.claude/agents/`） |
+| Subagent `data-architect` | 台帳の差分・ER・DDL 案（[インプリメント設計「エージェントチームとハーネス」](08-agent-teams.md) §5.6 の案を採る場合、DDL は台帳の YAML から生成器が作る） | 本リポジトリにある（`.claude/agents/`） |
 | Subagent `system-architect` | アプリ構成・イベント・API | 本リポジトリにある |
 | Hooks（手元の検査） | PR を出す前に、手元で V1〜V8 を走らせる（Actions の `validate` と同じスクリプト） | 本リポジトリの L0（`review-erp-docs.sh` を手で実行）が近い形。Hooks にはしていない |
 | L2 レビュー | 独立した文脈で採点する | `/company-erp` の L2 と同じ形 |
@@ -215,7 +215,7 @@ knowledge-repo/            ← 製品リポジトリの中か、知識専用か�
 | V7 | 用語 | 表・列の名前が業務用語集にあるか（無ければ同じ PR に用語の追加があるか） | K1 |
 | V8 | 未決と決定 | 未決（Q-NN）に依存する箇所に印があるか。決定済み（D-NN）と矛盾しないか | K6 |
 
-**V1〜V3 は G1 で作れる**（YAML と台帳だけで判定できるため）。V4〜V6 は DDL が要るので G2、V7・V8 は用語集と決定の YAML ができてからだ。
+**V1〜V3 は G1 で作れる**（YAML と台帳だけで判定できるため）。V4〜V6 は DDL が要るので G2、V7・V8 は用語集と決定の YAML ができてからだ。DDL を台帳の YAML から生成する案（[インプリメント設計「エージェントチームとハーネス」](08-agent-teams.md) §5.6）を採れば、V4〜V6 は生成した DDL を読む。
 
 ---
 

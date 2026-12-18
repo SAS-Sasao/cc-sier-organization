@@ -303,7 +303,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 85 件 / 実装済み 66</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 88 件 / 実装済み 69</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -447,7 +447,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <!-- /diagram:o-05 -->
 <h3>2.1 リポジトリ初期構成（L-01）</h3>
-<p>案件リポジトリに最初から入れるもの。</p>
+<p>案件リポジトリに最初から入れるもの。<strong>AI 駆動開発の案件（要件定義・設計・実装のエージェントチームで回す形）のリポジトリの構成は、<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §9.2 が正本</strong>（アプリとインフラの 2 つ。設計書は YAML が原本。共通の Skill・Subagent は Plugin に置く）。下の構成はその前に置いた素案だ。</p>
 <pre><code>{repo}/
 ├── CLAUDE.md              規約（AI が常時読む）
 ├── .claude/
@@ -475,7 +475,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>レビュー系</td><td><strong>観点ごとに分ける</strong>（decision-cockpit の 3 観点レビュアーが参考）</td></tr>
 </tbody></table></div>
 <blockquote><strong>レビューは観点を分けたほうが効く。</strong> 同じ指示の複数実行は同じ見落としをするが、観点が違えば別の穴を見つける。</blockquote>
-<p>要件定義・設計・実装の 3 チームで要る Subagent と Skill の一覧（約 25 と 15）は <a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §7 に置く。本節は作り方の決まりだけを持つ。</p>
+<p>要件定義・設計・実装の 3 チームで要る Subagent と Skill の一覧（約 30 と 17。マイグレーションの型で足す分を含む）は <a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §8 に置く。本節は作り方の決まりだけを持つ。</p>
 <h3>2.3 Skill カタログ（X-02）</h3>
 <p>工程（L-01〜L-21）に対応させる。足りないものは<a href="../system-implementation-design.html">システムインプリメント設計</a> §7（作る順）で作る。</p>
 <div class="table-wrap"><table>
@@ -506,7 +506,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> — この環境の上で動く生成の仕組み</li>
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> — PR・Actions・承認の設定</li>
 </ul>
-  <p class="updated">生成: 2026-12-18 15:36</p>
+  <p class="updated">生成: 2026-12-19 00:33</p>
 </div>
 
 <div id="figBar">

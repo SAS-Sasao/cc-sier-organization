@@ -641,14 +641,36 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>特許庁の設計書関連図は様式案 1 の 1 ページだけを読んだ。ガイドライン本体の設計書の一覧は読んでいない。クラス設計・モジュール構成の設計書の標準は、日本語の公的な資料では見つからなかった</li>
 <li>Agent Teams・Subagent・hooks の仕様は 2026-12-18 の公式ドキュメントで確かめたが、実際にチームを作って動かしてはいない。とくに「Subagent の定義に書いた hooks がヘッドレスで動かない」ことと、<code>agent_type</code> で実装の Subagent を見分けて止める H3 は試していない</li>
 <li>Agent Teams のトークンの使用量と費用は測っていない。段階ごとに 3〜5 人ずつ立てる分け方（公式の推奨に合わせた案）で、要件定義・設計が 1 セッションに収まるかも試していない</li>
-<li>Skill 15・Subagent 約 25 という数は、書いた一覧を数えたもので、1 機能を通して要るかどうかを試していない</li>
-<li>Backlog の MCP サーバーがあるか、チャット（Slack・Teams）の MCP サーバーで読める範囲は確かめていない</li>
+<li>Skill 17・Subagent 約 30（マイグレーションの型で足す分を含む）という数は、書いた一覧を数えたもので、1 機能を通して要るかどうかを試していない</li>
+<li>チケット（Backlog・Jira）・チャット（Slack）の公式の MCP サーバーがあることは確かめた（インプリメント設計「エージェントチームとハーネス」 §4.5）。読み取りの権限だけに絞ったトークンで、要る道具が動くかは試していない</li>
 <li>見積もりで過去案件の型（K9）を引くのは、使ってよい範囲（N31）が決まっていないため、いまはできない</li>
 <li>仕様のカタログに Glue Data Catalog の業務文脈を使う案は、Glue Data Catalog が仕様の項目の対応を載せるのに向くかを試していない。東京で業務文脈が使えるかも確かめていない（データの置き場所と管理の確認事項と同じ）</li>
 <li>GitHub が用意するランナーでループを回すときの実行の時間の上限と費用は確かめていない</li>
 <li>Actions の成果物（artifact）の保存の期間の既定は確かめていない</li>
-<li>Subagent の定義のどの項目が効くか（§7.5。Plugin の Subagent で無視される項目、チームメイトで効く項目）は公式ドキュメントの記述で、Plugin で配った Subagent・in-process のチームメイトで試していない。パスで書き込みを止める hooks H12 も作っていない</li>
+<li>Subagent の定義のどの項目が効くか（§8.5。Plugin の Subagent で無視される項目、チームメイトで効く項目）は公式ドキュメントの記述で、Plugin で配った Subagent・in-process のチームメイトで試していない。パスで書き込みを止める hooks H12 も作っていない</li>
 <li>特許庁の様式案の PDF は User-Agent を付けないと 403 を返す（2026-12-18）。C4 モデルはトップページの概要だけを読んだ</li>
+<li>案件ごとに 2 つのリポジトリ（アプリ・インフラ）にする形は、どの案件でも作っていない。GitHub OIDC の信頼の条件でロールをリポジトリごとに絞れることと、アプリとスキーマの反映だけを許すロールの権限の範囲（移行用のタスクの <code>ecs:RunTask</code> と、移行用のタスクロールへの <code>iam:PassRole</code> に絞れるか）は、AWS と GitHub の公式ドキュメントで確かめていない</li>
+<li>Projects の自動で載せる workflow の数（Free 1・Pro と Team 5・Enterprise Cloud 20）は 2026-12-19 の GitHub の公式ドキュメントで確かめた。本組織の GitHub のプランは確かめていない</li>
+<li>マイグレーションの型（§7）は IPA のセミナー資料（ガイドの解説、39 ページ）を読んで組んだ。ガイドの本体（再構築手法の選択・計画策定・事例）は読んでいない。資料に「現新比較」の語は無く、§7.4 の観点と差の分類は筆者の整理</li>
+<li>characterization test の出典は Wikipedia と J. B. Rainsberger の記事で、Michael Feathers の原著は読んでいない</li>
+<li>マイグレーションで足す 4 担当・Skill 2 つ・<code>tests/golden/</code> の守りは作っていない。現行のシステムが顧客の環境にしか無い場合に、現行の出力をどう受け取るかも試していない</li>
+<li>案件の型を CLAUDE.md の <code>project_type</code> で示し、型の定義を Plugin にまとめる形は、Plugin でそうした切り替えができるかを確かめていない</li>
+<li>YAML から HTML と M365（Word・Excel・PowerPoint）を生成する変換は無い（インプリメント設計「ドキュメント生成」はいま Markdown を原本にしている）</li>
+<li>Atlas の Migration Linting のページ（2026-12-19 取得）は、版の検査（lint）に有償版が要ると書く。機能表の検査の規則の表は、破壊的な変更・後方互換の崩れ・データ次第の変更を無償（Open）としており、無償版で何が動くかは試していない。PostgreSQL のロックの検査は機能表で有償版</li>
+<li>生成器（エンティティ定義の YAML → DDL）と <code>db-migrate</code> の workflow は作っていない。共通の知識の台帳（K3）の版を固定して差分と合わせる方法、<code>renamed_from</code> を道具の注釈に変える方法、RLS のポリシーのひな形、版と <code>db/data/</code> の作り直し（main を取り込んだとき）は試していない。Atlas が名前の変更をどう扱うかは確かめていない（sqldef は README に <code>-- @renamed from=</code> の注釈がある）</li>
+<li>差分を取るのに要る空の PostgreSQL を Actions の中でどう立てるか（Atlas は dev-url と呼ぶ）は試していない。sqldef のオフラインモード（2 つの SQL ファイルを DB なしで比べる）を使えば要らない可能性があるが、試していない。有償版の費用は見積もっていない</li>
+<li>単体テスト仕様（§5.7）の YAML の形と、詳細の YAML から要るパターンを数える検査は作っていない。設計チームが書く件数と手間は見積もっていない</li>
+<li>テストの名前に <code>UT-NNN</code> を入れて 1 パターン 1 テストを検査する方法は、言語とテストの道具（Q-38）が決まるまで試せない</li>
+<li>claude.ai の Microsoft 365 のコネクタが Teams の会議の文字起こし・チャットと SharePoint・OneDrive のファイルを読めることは公式ドキュメントで確かめたが、つないで試していない。自社の Claude の契約（Team・Enterprise か）と Microsoft 365 のテナントで、Entra の承認と Teams の文字起こしの設定ができるかは確かめていない。顧客のテナントにある議事録・ファイルを、こちらのアカウントで読めるか（ゲストの権限）も確かめていない</li>
+<li>Backlog・Atlassian・Slack の MCP は公式のページを読んだだけで、つないでいない。読み取りだけのトークンで動くか、settings.json の deny で書き込みの道具を全部止められるか（道具の名前の一覧）は確かめていない</li>
+<li>hooks H13 の伏せ字（<code>updatedToolOutput</code> で MCP の出力を置き換える）は作っていない。名前を正しく見つけられる割合も測っていない。<code>updatedToolOutput</code> で置き換わるのは Claude が見る出力だけで、OpenTelemetry のスパンなどの計測は元の出力を記録する（公式ドキュメント）。置き換えた値を MCP の道具の出力の形に合わせられるか、計測と実行の記録（H11）に元の顧客情報が残らない設定にできるか、同じ人を同じ記号にする対応表をどこに置くかは試していない</li>
+<li><code>GITHUB_TOKEN</code> で PR のブランチに push したコミットで、ルールセットの必須の検査がどう扱われるか（公式ドキュメントは、別の workflow は起動せず、PR の更新は承認待ちで起動すると書く）は試していない。必須の検査を通す方法（同じ workflow の中で検査を終える・GitHub App のトークンで push する）は決めていない</li>
+<li>プレビューの環境をインフラのリポジトリで前もって作り、アプリのリポジトリからはサービスの更新だけを行う形（§9.4 の <code>e2e</code>）は、PR を並べて流せるかを含め試していない</li>
+<li>Anthropic の公式の Plugin の一覧（marketplace.json）に Microsoft 365 の Plugin が無いことは 2026-12-19 に確かめた。今後足される可能性は追っていない。Microsoft の Work IQ MCP の費用と、claude.ai のコネクタとの違いは比べていない</li>
+<li>hooks H13（<code>PostToolUse</code>）が claude.ai のコネクタの道具の出力にも効き、伏せ字にできるかは試していない。コネクタは API キーや長期のトークンでのログインでは読み込まれないため、Actions の中では使えない（公式ドキュメント）。コネクタが Agent Teams のチームメイトのセッションでも使えるかも確かめていない。手元のファイルの経路（Read・<code>document-skills</code>・MarkItDown）は H13 を通らないため、先にテキストにして伏せる案を書いたが、試していない</li>
+<li>RFP の読み取りの精度（PDF の表・Excel の結合したセル・画像の中の文字・スキャンした PDF）と、1 項目ずつ <code>RFP-NNN</code> に分ける作業を AI がどこまで落とさずにできるかは試していない。<code>document-skills</code> と MarkItDown も試していない</li>
+<li>問合せの候補を出すプログラム（設計に要る項目の欠け・曖昧な言葉の辞書）と、<code>spec-check</code> の要件の検査（RFP の全項目の行き先・未回答の問合せ）は作っていない。要件の種類ごとの設計に要る項目は案で、設計チームと合わせていない</li>
+<li>タグのルールセットで、要件のタグを <code>req-release</code> の workflow だけが打てるようにできるか（タグの作成を限る規則と、例外に GitHub App を指定すること）は、ルールセットがタグに効き例外に GitHub App を指定できることまで公式ドキュメントで確かめ、作成を限る規則の名前と動きは確かめていない。<code>req-release</code> は作っていない</li>
 </ol>
 <h2 id="h24">AI-09 インプリメント設計 09 BDD のループ（AI 用の設計書から E2E とエビデンスまで）</h2>
 <p>文書: <a href="implementation/09-bdd-loop.html">インプリメント設計 09 BDD のループ</a></p>
@@ -663,6 +685,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>単体テスト・API のテストの道具は、製品の言語が決まっていないため決めていない</li>
 <li>ヘッドレスの JSON の出力に費用が入ることは公式ドキュメントで確かめたが、Actions（claude-code-action）から周回ごとに取り出す方法は試していない</li>
 <li>ループ（§4.1 の 8 段）は作っていない・回していない。hooks H3・H6、<code>spec-check</code>、エビデンスのまとめ方もすべて案で、動かしていない</li>
+<li>§4.6 のマイグレーションの型の段の違いは案で、現新比較をループの中で回したことは無い。golden master を取る入力の選び方（業務の期間と境界）で足りるかも確かめていない</li>
 </ol>
 <h2 id="h25">LB-00 ERP 入門 — 学習ロードマップ</h2>
 <p>文書: <a href="basics/00-curriculum.html">ERP 入門 — 学習ロードマップ</a></p>
@@ -827,7 +850,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="revision-history.html">改版履歴</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-18 15:36</p>
+  <p class="updated">生成: 2026-12-19 00:44</p>
 </div>
 
 <div id="figBar">

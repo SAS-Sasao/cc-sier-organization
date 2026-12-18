@@ -81,7 +81,7 @@
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 85 件 / 実装済み 66</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 88 件 / 実装済み 69</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -170,7 +170,7 @@
 
 <!-- diagram:a-10 -->
 
-<svg viewBox="0 0 1460 1032" role="img" aria-label="AI 駆動開発のブループリント。縦に観点（人・AI＝Claude Code・ソリューション＝GitHub と AWS）、横に段階（1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流、7 運用する）を取った表。PM が Issue に書き、Skill が Issue と knowledge/ を読み、Subagent がデータモデル案と構成案を作り PR を出す。Actions が検査 V1〜V8 と L2 を走らせ、人が結果を読んで承認するか差し戻す。差し戻しは AI が直して同じ PR に push する。承認はルールセットと CODEOWNERS で必須にし、main にマージされた差分が knowledge/ に還流して次の案件で読まれる。Subagent は構成と一緒に IaC も書き、Actions が IaC の差分を出し、承認されたものを AWS の環境へ反映する（検証環境から）。7 運用するでは、AWS Ops Agent と Claude Code が CloudWatch・CloudTrail などの環境のデータを読み取りで読み、障害の原因と予防策を出して人へ結果を返し、Issue と IaC・コードの改善の PR にする（次の 1 の依頼になる）。人は原因を判断し、環境の操作を 1 件ずつ承認する。AWS（Glue Data Catalog の検索、AWS の環境、Aurora への DDL 適用とカタログ同期、運用の AWS）は G3 から点線で示す。最下段は各段階で扱うもの（オブジェクト）。1 は Issue とテンプレート、2 は knowledge/ の YAML（業務・台帳・判定・標準・決定）と CLAUDE.md、3 は台帳の差分 entities-diff.yaml・ER 図・DDL 案・arch.md と adr.md・infra/（IaC のコード）、プログラム（API・画面・テスト）は点線で未設計、4 は検査 tools/validate/・schemas/・チェック結果・L2 の講評・IaC の差分、5 は CODEOWNERS と承認の記録、6 は knowledge/ とタグ・db/migrations/ の版番号つき SQL・db/reference/・台帳と ER の HTML・task-log と Memory・環境（IaC で反映した状態）、7 は環境のデータ（状態・ログ・CloudTrail・費用）・調査の記録・Issue。人・Claude Code・GitHub・GitHub Actions・AWS とオブジェクトの種類をアイコンで示す。" style="width:100%;height:auto;min-width:min(100%,1197px);max-width:1460px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1460 1032" role="img" aria-label="AI 駆動開発のブループリント。縦に観点（人・AI＝Claude Code・ソリューション＝GitHub と AWS）、横に段階（1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流、7 運用する）を取った表。PM が Issue に書き、Skill が Issue と knowledge/ を読み、Subagent がデータモデル案と構成案を作り PR を出す。Actions が検査 V1〜V8 と L2 を走らせ、人が結果を読んで承認するか差し戻す。差し戻しは AI が直して同じ PR に push する。承認はルールセットと CODEOWNERS で必須にし、main にマージされた差分が knowledge/ に還流して次の案件で読まれる。Subagent は構成と一緒に IaC も書き、Actions が IaC の差分を出し、承認されたものを AWS の環境へ反映する（検証環境から）。7 運用するでは、AWS Ops Agent と Claude Code が CloudWatch・CloudTrail などの環境のデータを読み取りで読み、障害の原因と予防策を出して人へ結果を返し、Issue と IaC・コードの改善の PR にする（次の 1 の依頼になる）。人は原因を判断し、環境の操作を 1 件ずつ承認する。AWS（Glue Data Catalog の検索、AWS の環境、Aurora への DDL 適用とカタログ同期、運用の AWS）は G3 から点線で示す。最下段は各段階で扱うもの（オブジェクト）。1 は Issue とテンプレート、2 は knowledge/ の YAML（業務・台帳・判定・標準・決定）と CLAUDE.md、3 は台帳の差分 entities-diff.yaml・ER 図・DDL 案・arch.md と adr.md・IaC のコード（インフラのリポジトリ）、プログラム（API・画面・テスト）は点線で未設計、4 は検査 tools/validate/・schemas/・チェック結果・L2 の講評・IaC の差分、5 は CODEOWNERS と承認の記録、6 は knowledge/ とタグ・db/migrations/ の版番号つき SQL・db/reference/・台帳と ER の HTML・task-log と Memory・環境（IaC で反映した状態）、7 は環境のデータ（状態・ログ・CloudTrail・費用）・調査の記録・Issue。人・Claude Code・GitHub・GitHub Actions・AWS とオブジェクトの種類をアイコンで示す。" style="width:100%;height:auto;min-width:min(100%,1197px);max-width:1460px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arA100" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
   <marker id="arA101" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
@@ -274,7 +274,7 @@
   <text x="1384" y="383.6" text-anchor="start" font-size="10" fill="var(--muted)">読み取り</text>
   <text x="1320" y="220.6" text-anchor="start" font-size="10" fill="var(--muted)">結果</text>
   <text x="1328" y="394.6" text-anchor="start" font-size="10" fill="var(--muted)">Issue・PR</text>
-  <rect x="532" y="910" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(539,919) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--accent2)"><path d="M8 6l-6 6 6 6 1.4-1.4L4.8 12l4.6-4.6z"/><path d="M16 6l6 6-6 6-1.4-1.4 4.6-4.6-4.6-4.6z"/><path d="M13.4 4h2.1l-4.9 16H8.5z"/></g><text x="558" y="924.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">infra/（IaC のコード）</text><text x="558" y="936.9" text-anchor="start" font-size="8.7" fill="var(--muted)">環境の定義（書き方は N41）</text>
+  <rect x="532" y="910" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(539,919) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--accent2)"><path d="M8 6l-6 6 6 6 1.4-1.4L4.8 12l4.6-4.6z"/><path d="M16 6l6 6-6 6-1.4-1.4 4.6-4.6-4.6-4.6z"/><path d="M13.4 4h2.1l-4.9 16H8.5z"/></g><text x="558" y="924.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">IaC のコード</text><text x="558" y="936.9" text-anchor="start" font-size="8.7" fill="var(--muted)">インフラのリポジトリ（N41）</text>
   <rect x="718" y="870" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(725,879) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--muted)"><path d="M9 16.2l-4.2-4.2-1.4 1.4L9 19 21 7l-1.4-1.4z"/></g><text x="744" y="884.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">IaC の差分</text><text x="744" y="896.9" text-anchor="start" font-size="8.7" fill="var(--muted)">反映の前に何が変わるか</text>
   <rect x="1090" y="910" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1097,919) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--ok)"><path d="M5 2h9l5 5v15H5z"/><path d="M8 11h8v1.6H8z"/><path d="M8 14.5h8v1.6H8z"/><path d="M8 18h5v1.6H8z"/></g><text x="1116" y="924.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">環境（AWS）</text><text x="1116" y="936.9" text-anchor="start" font-size="8.7" fill="var(--muted)">IaC で反映した状態</text>
   <rect x="1276" y="710" width="150" height="34" rx="3.4" fill="var(--bg)" stroke="var(--border2)" stroke-width="1.3"/><g transform="translate(1283,719) scale(0.666667,0.666667) translate(-0,-0)" fill="var(--muted)"><path d="M9 16.2l-4.2-4.2-1.4 1.4L9 19 21 7l-1.4-1.4z"/></g><text x="1302" y="724.0" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--text)">環境のデータ</text><text x="1302" y="736.9" text-anchor="start" font-size="8.7" fill="var(--muted)">状態・ログ・CloudTrail・費用</text>
@@ -454,7 +454,7 @@
 |---|---|
 | ① 依頼する | Issue（ラベル `ai:model-gen`）、Issue テンプレート `case-intake` |
 | ② 知識を読む | `knowledge/` の `business/*.yaml`（K1）・`model/entities/*.yaml`（K3）・`rules/` `arch/` `decisions/`（K4〜K6）、`CLAUDE.md`・`.claude/`。読んだファイルの一覧を PR 本文に載せる |
-| ③ 作る | `proposals/{案件}/` の `entities-diff.yaml`（台帳の差分と判定の根拠）・ER 図・**DDL 案**（表・列・制約・RLS）、`arch.md`・`adr.md`（別の PR）、**`infra/`**（IaC のコード。書き方は N41） |
+| ③ 作る | `proposals/{案件}/` の `entities-diff.yaml`（台帳の差分と判定の根拠）・ER 図・**DDL 案**（表・列・制約・RLS。[インプリメント設計「エージェントチームとハーネス」](../implementation/08-agent-teams.md) §5.6 の案を採る場合は、台帳の YAML から生成器が作る）、`arch.md`・`adr.md`（別の PR）、**IaC のコード**（インフラのリポジトリ。書き方は N41） |
 | ④ 確かめる | 検査のプログラム `tools/validate/`（V1〜V8）、`schemas/`（JSON Schema）、チェック結果、L2 の講評、IaC の差分（反映の前に何が変わるか） |
 | ⑤ 決める | `CODEOWNERS`、PR のレビュー（承認の記録） |
 | ⑥ 反映・還流 | `knowledge/` とタグ、**`db/migrations/`**（版番号つきの SQL）・`db/reference/`（リファレンス値。どちらも [インフラ構成](03-infrastructure.md) §8）、台帳と ER の HTML、task-log・Memory、環境（IaC で反映した状態） |
@@ -930,7 +930,7 @@ AWS のアイコンは AWS Architecture Icons（npm の `aws-icons` 3.3.0、MIT 
 | 知識ベース | GitHub の `knowledge/` | AWS（S3・Glue Data Catalog・Aurora）。版と承認は GitHub | 正本をどちらに置くかは未決（定義の原本を GitHub に置くか（N7）の範囲を広げるかも未決）。Glue の業務文脈が東京で使えるかは未確認 |
 | レビュー | L2（新しい AI に採点させる）・CODEOWNERS・ルールセット | 観点ごとの複数の AI | — |
 | 記録・観測 | task-log・PR・Actions のログ。CloudWatch・CloudTrail（検証環境ができてから） | CloudWatch（インフラ構成） | 集計の仕方は決めていない |
-| IaC | 環境の定義を `infra/` に書き、Actions が反映する（検証環境から。§9.10） | 同じ（リリースの工程でアプリと一緒に） | 何で書くかは未決（N41） |
+| IaC | 環境の定義をインフラのリポジトリ（[インプリメント設計「エージェントチームとハーネス」](../implementation/08-agent-teams.md) §9.1）に書き、Actions が反映する（検証環境から。§9.10） | 同じ（リリースの工程でアプリと一緒に） | 何で書くかは未決（N41） |
 | 運用の AI | AWS Ops Agent（読み取りだけ）と Claude Code（AWS の MCP サーバー）。§9.11 | 同じ（結果を投入口へ） | 使うか・任せる範囲は未決（N42）。触っていない（確認事項一覧の AR-06-41） |
 | 開発環境 | Docker（Ubuntu の土台） | 同じイメージをランナーにも | — |
 
