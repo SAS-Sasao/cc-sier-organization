@@ -133,7 +133,8 @@
 6. **案件の型（標準 / マイグレーション）ではチームを増やさない。** チームは工程（要件定義・設計・実装）で切り、マイグレーションは各チームに担当と検査を足す。期待値は現行の動きから取り、現新比較の結果を受入の証拠に加える（§7）
 7. **AI が読む本体は Gherkin（振る舞い）で、細部は詳細の YAML で補う。** Gherkin は受け入れの条件なので、顧客・PM・業務の担当も直接読んで承認する。**人が読む文書は YAML から HTML と M365（Word・Excel・PowerPoint）を生成する**（§5.3。YAML は人と AI の間の中間点）。DB は YAML から DDL とスキーマのマイグレーションをプログラムで作り、スキーマのマイグレーションは Actions が PR に足す（§5.6）
 8. **単体テストのパターン（網羅の仕様と期待値）は、設計チームが詳細設計と同時に書き、仕様書と一緒に凍結する。** 実装チームはそれをテストコードに起こす（TDD）だけにし、書く AI によってテストがぶれないようにする。網羅の判定はプログラムで行う（§5.7）
-9. **要件定義の入力（チャット・議事録・チケット）は MCP で読み（定期の取り込みは API）、整理まで要件定義チームが行う。** 書き込みの道具は止め、取ってきた中身は hooks で伏せ字にしてから AI に渡す（§4.5）
+9. **要件定義の入力（顧客の RFP・チャット・議事録・チケット）は MCP で読み（定期の取り込みは API）、整理まで要件定義チームが行う。** RFP（PDF・Word・PowerPoint・Excel）と Microsoft 365 の議事録・チャットは、Anthropic が提供する claude.ai の **Microsoft 365 のコネクタ**で読む案だ（Anthropic の公式の Plugin の一覧に Microsoft 365 の Plugin は無い）。書き込みの道具は止め、取ってきた中身は hooks で伏せ字にしてから AI に渡す（§4.5）
+10. **要件が明確でないもの・設計できない粒度の記載は、問合せ一覧（`INQ-NNN`）にして顧客に聞く。** 欠けや曖昧な言葉はプログラムで候補を出し、問いの形にするのは AI、送るのは PM だ。設計できない粒度の問合せが残ったままでは要件を承認しない（§4.6）
 
 ---
 
@@ -298,25 +299,25 @@ Agent Teams を使わなくても、**同じ Subagent の定義を Subagent と�
 
 <!-- diagram:a-30 -->
 
-<svg viewBox="0 0 1180 530" role="img" aria-label="要件定義チームの構成（案）。入力は議事録・チャット・チケット（MCP で読むだけにし、hooks H13 で伏せ字にしてから渡す）・既存資料・過去案件の型。リードは PM のセッションと Skill req-team。メンバーは PMBOK 第 8 版の領域から引いた 6 つ: req-elicitor（要望を出典つきで抜き出す、スコープ）、stakeholder-analyst（ステークホルダー）、scope-analyst（スコープと WBS・未決）、pm-planner（PJ 計画書・日程、ガバナンス・スケジュール・資源）、risk-manager（課題とリスク）、estimator（工数・金額の見積もりの案、ファイナンス）。SIer の要件定義に固有の 3 つ: fr-analyst（機能要件）、nfr-analyst（非機能要件、非機能要求グレード）、system-architect（構成と利用技術）。req-reviewer が 3 観点で採点する。出すものは要件定義書一式 11 種と入力の整理表で、人（PM と顧客）が承認してタグ req/vN を打ち、設計チームへ渡す。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 530" role="img" aria-label="要件定義チームの構成（案）。入力は顧客の RFP（PDF・Word・PowerPoint・Excel）・議事録・チャット・チケット（MCP で読むだけにし、hooks H13 で伏せ字にしてから渡す）・既存資料・過去案件の型。リードは PM のセッションと Skill req-team。メンバーは PMBOK 第 8 版の領域から引いた 6 つ: req-elicitor（要望を出典つきで抜き出す、スコープ）、stakeholder-analyst（ステークホルダー）、scope-analyst（スコープと WBS・未決）、pm-planner（PJ 計画書・日程、ガバナンス・スケジュール・資源）、risk-manager（課題とリスク）、estimator（工数・金額の見積もりの案、ファイナンス）。SIer の要件定義に固有の 3 つ: fr-analyst（機能要件）、nfr-analyst（非機能要件、非機能要求グレード）、system-architect（構成と利用技術）。req-reviewer が 4 観点（網羅・整合・顧客の言葉との対応・設計できる粒度か）で採点する。リードが問合せ一覧（INQ）をまとめ、PM が顧客に送る。出すものは要件定義書一式 11 種と RFP 項目一覧・入力の整理表・問合せ一覧で、人（PM と顧客）が承認してタグ req/vN を打ち、設計チームへ渡す。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a30m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a30a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a30w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a30g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a30c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
   <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">要件定義チーム — PMBOK 第 8 版の 7 つのパフォーマンス領域と、SIer の要件定義に固有の担当</text>
   <rect x="20" y="112" width="180" height="198" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
   <text x="32" y="133" font-size="13" font-weight="700" fill="var(--text)">入力（MCP で読む）</text>
-  <text x="32" y="152" font-size="10.5" fill="var(--muted)">議事録・チャット</text>
-  <text x="32" y="168" font-size="10.5" fill="var(--muted)">チケット（Backlog・Jira）</text>
-  <text x="32" y="184" font-size="10.5" fill="var(--muted)">hooks H13 で伏せ字に</text>
-  <text x="32" y="200" font-size="10.5" fill="var(--muted)">してから AI に渡す</text>
-  <text x="32" y="216" font-size="10.5" fill="var(--muted)">既存資料</text>
+  <text x="32" y="152" font-size="10.5" fill="var(--muted)">RFP（PDF・Word・PPT・Excel）</text>
+  <text x="32" y="168" font-size="10.5" fill="var(--muted)">議事録・チャット（M365）</text>
+  <text x="32" y="184" font-size="10.5" fill="var(--muted)">チケット（Backlog・Jira）</text>
+  <text x="32" y="200" font-size="10.5" fill="var(--muted)">hooks H13 で伏せ字に</text>
+  <text x="32" y="216" font-size="10.5" fill="var(--muted)">してから AI に渡す</text>
   <text x="32" y="232" font-size="10.5" fill="var(--muted)">過去案件の型（K9）</text>
   <rect x="240" y="44" width="600" height="54" rx="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.8"/>
   <text x="252" y="65" font-size="13" font-weight="700" fill="var(--text)">リード: PM のセッション + Skill req-team</text>
-  <text x="252" y="84" font-size="10.5" fill="var(--muted)">計画・割り振り・突き合わせ。顧客に聞くことをまとめる</text>
+  <text x="252" y="84" font-size="10.5" fill="var(--muted)">計画・割り振り・突き合わせ。問合せ一覧（INQ）をまとめ、PM が顧客に送る</text>
   <rect x="240" y="112" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.4"/>
   <rect x="240" y="120" width="3.5" height="68" rx="1.5" fill="var(--accent2)"/>
   <text x="252" y="131" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">req-elicitor</text>
-  <text x="252" y="149" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">取り込みと整理</text>
-  <text x="252" y="166" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">整理表・出典つきの要望一覧（RQ）</text>
+  <text x="252" y="149" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">RFP・入力の取り込み</text>
+  <text x="252" y="166" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">RFP 項目（RFP）・要望一覧（RQ）</text>
   <text x="252" y="184" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent2)">PMBOK: スコープ（引き出し）</text>
   <rect x="445" y="112" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.4"/>
   <rect x="445" y="120" width="3.5" height="68" rx="1.5" fill="var(--accent2)"/>
@@ -369,14 +370,14 @@ Agent Teams を使わなくても、**同じ Subagent の定義を Subagent と�
   <path d="M200,196 L236,196" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a30m)"/>
   <path d="M540,98 L540,108" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a30m)"/>
   <rect x="240" y="410" width="600" height="54" rx="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.8" stroke-dasharray="5 4"/>
-  <text x="252" y="431" font-size="13" font-weight="700" fill="var(--text)">req-reviewer ×3（新しい文脈で採点）</text>
-  <text x="252" y="450" font-size="10.5" fill="var(--muted)">網羅・整合・顧客の言葉との対応。0.85 未満なら 1 回だけ直す</text>
+  <text x="252" y="431" font-size="13" font-weight="700" fill="var(--text)">req-reviewer ×4（新しい文脈で採点）</text>
+  <text x="252" y="450" font-size="10.5" fill="var(--muted)">網羅・整合・顧客の言葉との対応・設計できる粒度か。0.85 未満なら 1 回だけ直す</text>
   <path d="M540,394 L540,406" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a30m)"/>
   <rect x="880" y="44" width="280" height="250" rx="9" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/>
   <text x="892" y="65" font-size="13" font-weight="700" fill="var(--text)">出すもの（docs/01-requirements/）</text>
-  <text x="892" y="84" font-size="10.5" fill="var(--muted)">入力の整理表・要望一覧（RQ）</text>
-  <text x="892" y="100" font-size="10.5" fill="var(--muted)">スコープ定義</text>
-  <text x="892" y="116" font-size="10.5" fill="var(--muted)">未決の一覧（Q）</text>
+  <text x="892" y="84" font-size="10.5" fill="var(--muted)">RFP 項目一覧・入力の整理表</text>
+  <text x="892" y="100" font-size="10.5" fill="var(--muted)">要望一覧（RQ）・スコープ定義</text>
+  <text x="892" y="116" font-size="10.5" fill="var(--muted)">未決の一覧（Q）・問合せ一覧（INQ）</text>
   <text x="892" y="132" font-size="10.5" fill="var(--muted)">ステークホルダー一覧・会議体</text>
   <text x="892" y="148" font-size="10.5" fill="var(--muted)">WBS・スケジュール</text>
   <text x="892" y="164" font-size="10.5" fill="var(--muted)">課題・リスク管理表（IS・RK）</text>
@@ -389,7 +390,7 @@ Agent Teams を使わなくても、**同じ Subagent の定義を Subagent と�
   <path d="M1020,294 L1020,308" fill="none" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#a30w)"/>
   <rect x="880" y="312" width="280" height="70" rx="10" fill="color-mix(in srgb,var(--warn) 14%,var(--bg2))" stroke="var(--warn)" stroke-width="1.8"/>
   <text x="1020.0" y="336.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warn)">要件の承認（人）</text>
-  <text x="1020.0" y="351.0" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">PM が顧客と読み合わせて合意</text>
+  <text x="1020.0" y="351.0" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">顧客と読み合わせ・設計を止める問合せは回答済み</text>
   <text x="1020.0" y="366.0" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">金額は人が決める → タグ req/vN</text>
   <path d="M1020,382 L1020,420" fill="none" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#a30w)"/>
   <text x="1020" y="438" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">設計チームへ（req/vN を読む）</text>
@@ -419,8 +420,8 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 
 | メンバー（Subagent） | やること | 手元の資産 |
 |---|---|---|
-| リード（PM のセッション + Skill `req-team`） | 計画を立て、チームメイトに割り振り、出したものを突き合わせる。顧客に聞くことをまとめる | `/company` の秘書が近い |
-| `req-elicitor` | 議事録・チケット・チャットを MCP で取り込み（§4.5）、整理して要望を抜き出し、**出典（どの議事録の何行目・どのチケット）**を付けて要望一覧にする。言い方の割れと、決まっていないことを分ける | 無し |
+| リード（PM のセッション + Skill `req-team`） | 計画を立て、チームメイトに割り振り、出したものを突き合わせる。**問合せ一覧を持ち、メンバーと設計チームから上がった候補をまとめて問いの形にする**（§4.6） | `/company` の秘書が近い |
+| `req-elicitor` | **顧客の RFP（PDF・Word・PowerPoint・Excel）を読み、1 項目ずつ出典（ファイル・ページ・スライド・シート とセル）を付けた RFP 項目一覧にする。** 議事録・チケット・チャットも MCP で取り込み（§4.5）、整理して要望を抜き出し、**出典**を付けて要望一覧にする。言い方の割れと、決まっていないことを分ける。問合せの回答を要件に反映する | 無し |
 | `stakeholder-analyst` | ステークホルダー一覧（誰が何を決め、何に関心があるか）・会議体・コミュニケーション計画 | 無し |
 | `scope-analyst` | 要望を対象・対象外・**プレースホルダ（決まっていないこと）**に分ける。WBS（スコープの構造） | `project-manager` の一部 |
 | `fr-analyst` | 機能要件: 業務フロー（現状と将来）・機能一覧・業務ルール・帳票・外部 IF の候補 | 無し |
@@ -429,7 +430,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 | `pm-planner` | PJ 計画書（目的・体制・日程・会議体・成果物・変更管理）・スケジュール | `project-manager` を直して使う |
 | `risk-manager` | 課題・リスク管理表（影響・確からしさ・対応・期限・持ち主） | 無し |
 | `estimator` | 工数・金額の見積もり。**過去案件の型（K9）を項目で引いて根拠にする**（使ってよい範囲は N31 で未決。似た文の検索はしない。[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §9.3）。金額は案で、決めるのは人 | 無し |
-| `req-reviewer`（観点ごとに 3 つ） | 新しい文脈で採点する。観点は「網羅（要望が要件のどこに入ったか）」「整合（文書どうしの食い違い）」「顧客の言葉との対応（言い換えで意味が変わっていないか）」 | `/company-erp` の L2 と同じ形 |
+| `req-reviewer`（観点ごとに 4 つ） | 新しい文脈で採点する。観点は「網羅（RFP の項目と要望が要件のどこに入ったか）」「整合（文書どうしの食い違い）」「顧客の言葉との対応（言い換えで意味が変わっていないか）」「**設計できる粒度か**（設計チームが聞き返さずに設計できるか。足りなければ問合せの候補にする）」 | `/company-erp` の L2 と同じ形 |
 
 ### 4.3 出すもの（要件定義書一式）
 
@@ -437,10 +438,12 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 
 | 出すもの | 中身 | ID の付け方（案） | 書くメンバー |
 |---|---|---|---|
+| RFP 項目一覧 | RFP を 1 項目ずつに分けたもの: 本文・出典（ファイル・ページなど）・種類（要求・制約・前提・提出物・評価の基準）・行き先（要望 `RQ` / 対象外と理由 / 問合せ `INQ`）（§4.5） | `RFP-NNN` | `req-elicitor` |
 | 入力の整理表 | 取り込んだ発言・チケットを要望・課題・決定・質問・前提に分けた一覧と出典（§4.5） | — | `req-elicitor` |
 | 要望一覧 | 要望・出典・要望を出した人・扱い（要件にした／対象外／未決） | `RQ-001` | `req-elicitor` |
 | スコープ定義 | 対象・対象外・前提・制約 | — | `scope-analyst` |
 | 未決の一覧（プレースホルダ） | 決まっていないこと・決める人・期限・止まるもの | `Q-NN`（本案件の未決事項台帳と同じ形） | `scope-analyst` |
+| 問合せ一覧 | 顧客に聞くこと: 出典・種類・問い・推す案・止まるもの・回答期限・状態・回答と反映先（§4.6）。人が読む形は YAML から Excel を生成する | `INQ-NNN` | リード（候補はメンバー・設計チーム） |
 | ステークホルダー一覧・会議体 | 決める人・関心・連絡の頻度 | — | `stakeholder-analyst` |
 | WBS・スケジュール | 作業の分解と日程 | WBS 番号（本リポジトリの WBS の拡張スキーマと同じ形） | `scope-analyst`・`pm-planner` |
 | 課題・リスク管理表 | 課題とリスク・影響・対応・期限 | `IS-NN`・`RK-NN` | `risk-manager` |
@@ -455,45 +458,83 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 ### 4.4 流れ
 
 1. PM が Issue（案件の入力。K7）を立て、Skill `req-team` を起動する
-2. `req-elicitor` が入力を MCP で読み、整理して要望一覧を作る（§4.5）。**顧客名・個人の名前は hooks H13 で伏せてから読む**（範囲は §11 の N45）
+2. `req-elicitor` が RFP と入力を MCP で読み、RFP 項目一覧と整理表を作り、要望一覧にする（§4.5）。**顧客名・個人の名前は hooks H13 で伏せてから読む**（範囲は §11 の N45）
 3. リードが段階ごとにチームメイトを 3〜5 人立てる（案）: 段 1 は `req-elicitor`・`stakeholder-analyst`・`scope-analyst`（何を作るか）、段 2 は `fr-analyst`・`nfr-analyst`・`system-architect`（要件と構成）、段 3 は `pm-planner`・`risk-manager`・`estimator`（計画・リスク・見積もり）。メンバーは互いの出したものを読み、食い違いをメッセージで指摘する
-4. `req-reviewer` が 3 観点で採点する。0.85 未満なら 1 回だけ直す（本リポジトリの L2 と同じ決まり）
-5. PM が顧客と読み合わせ、承認したら要件のタグ（`req/v1` など）を打つ。**承認していない版を設計チームは読まない**
+4. `req-reviewer` が 4 観点で採点する。0.85 未満なら 1 回だけ直す（本リポジトリの L2 と同じ決まり）。**要件の段ごとに、リードが問合せ一覧をまとめ、PM が顧客に送る**（§4.6）
+5. PM が顧客と読み合わせ、承認したら要件のタグ（`req/v1` など）を打つ。**設計できない粒度の問合せ（止まるものが設計）が未回答のままなら打たない**（PM が仮置きにした分を除く。§4.6）。**承認していない版を設計チームは読まない**
 
-### 4.5 入力の取り込み — MCP と API
+### 4.5 入力の取り込み — RFP・議事録・チャット・チケット
 
-**チャット・議事録・チケットは、人が貼り付けるのではなく MCP（または API）で取ってくる。** 取ってきた中身を整理するところまで要件定義チームが受け持つ（`req-elicitor` と Skill `req-extract`）。
+**顧客の RFP・チャット・議事録・チケットは、人が貼り付けるのではなく MCP（または API）で取ってくる。** 取ってきた中身を整理するところまで要件定義チームが受け持つ（`req-elicitor` と Skill `req-extract`）。
 
 | 入力 | 取り方の候補 | 2026-12-19 に公式で確かめたこと |
 |---|---|---|
 | チケット（Backlog） | Backlog MCP Server（ヌーラボ） | Backlog の API を使う MCP サーバー。API キーで動く。課題の作成・更新・削除の道具も持つ（README） |
 | チケット（Jira・Confluence） | Atlassian MCP Server | Atlassian の公式。v2 が出ており、2027-03-01 に v1 の利用は v2 の道具に切り替わる |
 | チャット（Slack） | Slack MCP Server | Slack の公式。メッセージの検索・取得ができ、送信の道具も持つ。MCP のクライアントはワークスペースの管理者が承認する |
-| 議事録・チャット（Microsoft 365・Teams） | MCP か Microsoft Graph の API | 確かめていない（確認事項一覧の AI-08-26） |
+| RFP・資料（SharePoint・OneDrive にある PDF・Word・PowerPoint・Excel） | claude.ai の Microsoft 365 のコネクタ（Anthropic が提供） | Word・Excel・PowerPoint（古い `.doc`・`.xls`・`.ppt` を含む）と PDF を読める。OneNote は読めない。仕事用のアカウントでは、組織の管理者が接続を用意し、Microsoft Entra の全体管理者が承認する。書き込み（ファイルの作成・削除、メールの送信）は管理者が許したときだけ（Claude の公式ドキュメント） |
+| RFP（メールの添付などで手元にあるファイル） | Claude Code の Read（PDF）と、Anthropic の公式の Plugin `document-skills`（docx・pdf・pptx・xlsx の Skill） | Read は PDF を読み、10 ページを超えると 1 回 20 ページまでに分けて読む（ページを画像にする poppler が要る）。`document-skills` は Anthropic の skills のリポジトリから Plugin として入れる（README）。Word・PowerPoint・Excel を Markdown に変える道具には Microsoft の MarkItDown もある（README） |
+| 議事録・チャット（Microsoft 365・Teams） | claude.ai の Microsoft 365 のコネクタ。代わりに Microsoft の Work IQ MCP | コネクタは Teams のチャット・チャンネルと**会議の文字起こし**を読める。ただし Microsoft は既定で文字起こしをアプリに読ませないため、Teams の管理者の設定が要る（Claude の公式ドキュメント）。Work IQ MCP は 2026-06-16 に一般提供で、使った分の課金（Microsoft のブログ） |
 | チケット（GitHub Issues） | GitHub の MCP か `gh` | 本リポジトリで使っている |
 
 | 経路 | いつ使う | 中身の置き場所 |
 |---|---|---|
-| **MCP（推す）** | 要件定義チームのセッションで、要る期間・チャンネル・チケットを都度読む。チームメイトも案件のリポジトリの MCP の設定を読む（公式ドキュメント） | リポジトリに原文を置かない。要望一覧には出典（システム・ID・URL・取得日時）だけを残す |
+| **MCP（推す）** | 要件定義チームのセッションで、要る期間・チャンネル・チケット・RFP を都度読む。チームメイトも案件のリポジトリの MCP の設定を読む（公式ドキュメント）。claude.ai のコネクタは、Claude Code に claude.ai のアカウントでログインしていれば自動で使える。**API キーや長期のトークンでのログインでは読み込まれない**（Claude Code の公式ドキュメント）ため、Actions の中では使えず、手元の要件定義のセッション専用になる | リポジトリに原文を置かない。要望一覧・RFP 項目一覧には出典（システム・ID・URL・ページ・取得日時）だけを残す |
 | API（定期の取り込み） | 会議が多く、毎回 MCP で読むと遅い・費用がかさむとき。Actions が前回からの差分を取る | 伏せ字にして `docs/00-sources/` に置く（置いてよいかは N45） |
 
 **取ってくるときの守り（案。どれも作っていない。確認事項一覧の AI-08-27・AI-08-28）:**
 
 | 守り | 中身 |
 |---|---|
-| 読むだけ | 投稿・課題の作成・更新・削除の道具は、案件のリポジトリの `settings.json` の deny で止める。トークンも読み取りの権限に絞る |
+| 読むだけ | 投稿・課題の作成・更新・削除・メールの送信・ファイルの変更の道具は、案件のリポジトリの `settings.json` の deny で止める。claude.ai のコネクタは、組織の設定で道具ごとに止められる（`blocked` にすると Claude Code は道具を見せない。公式ドキュメント）。トークンも読み取りの権限に絞る |
 | 伏せ字 | MCP の道具の出力を hooks H13（`PostToolUse`）が受け、顧客名・個人の名前・メールアドレス・電話番号を置き換えてから AI に渡す。`PostToolUse` の hooks は道具の出力を差し替えられる（公式ドキュメント、`updatedToolOutput`） |
 | 読む範囲 | 読むチャンネル・プロジェクト・期間を案件の設定に書き、それ以外は読まない |
 | 認証情報 | `.mcp.json` には書かず、環境変数で渡す（`.mcp.json` は環境変数の展開に対応する。公式ドキュメント） |
 | 記録 | どの道具で何を何件読んだかを実行の記録に残す（hooks H11） |
+
+**RFP は 1 項目ずつに分ける。** `req-elicitor` が RFP を読み、要求・制約・前提・提出物・評価の基準を 1 項目ずつ `RFP-NNN` にし、出典（ファイル・ページ・スライド・シート とセル）を付ける。表・結合したセル・画像の中の文字は読み落としやすいので、項目の数をページごとに人が見る（確認事項一覧の AI-08-33）。**RFP の全項目が、要望・対象外（理由つき）・問合せのどれかに入っていることをプログラムで確かめる**（`spec-check`。§9.4）。原本はリポジトリに置かず、案件の SharePoint などに置く（置き場所は N45）。
 
 **整理は `req-elicitor` が行う。** 取ってきた発言・チケットを次の順で整理し、入力の整理表と要望一覧にする。
 
 1. 同じ話をまとめる（チャットと議事録とチケットで重なるもの）
 2. 種類に分ける: 要望・課題・決定・質問・前提
 3. 出典（システム・ID・URL・取得日時）を付ける
-4. 言い方の割れと、決まっていないことを分ける。決まっていないことは `scope-analyst` のプレースホルダへ、顧客に聞くことはリードへ回す
+4. 言い方の割れと、決まっていないことを分ける。決まっていないことは `scope-analyst` のプレースホルダへ、顧客に聞くことは問合せの候補としてリードへ回す（§4.6）
 5. 決定は決定の記録へ回す（誰がいつ決めたかを出典から引く）
+
+### 4.6 問合せ一覧 — 明確でない要件・設計できない粒度を顧客に聞く
+
+**要件が明確でないものと、設計できない粒度の記載は、推測で埋めずに問合せ一覧にして顧客に聞く。** 候補はプログラムと AI が出し、問いの形に直すのはリード、送るのは PM だ。
+
+| 項目 | 中身 |
+|---|---|
+| ID | `INQ-NNN` |
+| 出典 | どこから出た問いか（`RFP-NNN`・`RQ`・`FN`・`NF`、設計チームからなら設計書の ID） |
+| 種類 | 不明確（言葉の意味が割れる）・粒度の不足（設計に要る項目が無い）・矛盾（RFP の中、RFP と議事録）・抜け（RFP に無いが要る） |
+| 問い | 顧客が「はい・いいえ」か選択肢で答えられる形にし、こちらの推す案を添える |
+| 止まるもの | 答えが無いと止まる要件の ID と段（要件 / 設計 / 見積もり） |
+| 回答期限 | 止まるものの予定から逆算する |
+| 状態 | 下書き → 送付済み → 回答済み → 反映済み。答えが来ないまま進めるときは「仮置き」（PM が前提として書き、リスク `RK` を立てる） |
+| 回答と反映先 | 回答の出典（回答の Excel・議事録・メール）と、反映した要件の ID |
+
+**候補の見つけ方。** 機械で見つけられるものはプログラムで拾い、意味の判断だけを AI に任せる。
+
+| 見つけ方 | 誰が | 中身（案） |
+|---|---|---|
+| 設計に要る項目の欠け | プログラム（`spec-check` の要件の検査） | 要件の種類ごとに設計に要る項目を決め、空なら候補にする。機能: 入力・出力・業務ルール・件数と頻度・権限・例外。帳票: 項目・出す契機・様式。外部 IF: 相手・方式・頻度・項目。非機能: 目標値と測り方 |
+| 曖昧な言葉 | プログラム | 「適切に」「柔軟に」「迅速に」「など」「等」「必要に応じて」「随時」「容易に」のような言葉の辞書で拾う。辞書は案件ごとに育てる。拾うのは候補までで、問いにするかは AI と人が決める |
+| 意味の割れ・矛盾・抜け | 各メンバーと `req-reviewer`（設計できる粒度の観点） | RFP と議事録の食い違い、RFP に無いが業務上要るものを候補にする |
+| 設計できない | 設計チーム | 設計チームは顧客に直接聞かない。設計のリード（設計の担当）が候補を要件定義のリードに回し、回答を反映した要件の版（`req/vN+1`）を読む |
+
+**回し方。**
+
+1. メンバー・設計チームが候補を出し、リードが重なりをまとめて問いの形に直す
+2. PM が確かめて顧客に送る。人が読む形は、問合せ一覧の YAML から Excel を生成する（送るのは人。コネクタのメールの送信は止めておく）
+3. 回答を取り込む。顧客が Excel に書いて返したものは RFP と同じく読み、会議で答えたものは議事録から取る（§4.5）
+4. `req-elicitor` が回答を要件に反映し、状態を反映済みにする。決まったことは決定の記録にも残す
+5. 要件のタグを打つ前に、止まるものが設計の問合せが未回答で残っていないことを `spec-check` が確かめる。残っていればタグを打たない（仮置きにした分を除く）
+
+**問合せ一覧を顧客とどの形でやり取りするか**（Excel を送る / 顧客のチケット管理に起票する / 共有の SharePoint のリスト）と、回答期限の既定は N49 で決める。
 
 ---
 
@@ -768,6 +809,8 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 3. 残りのメンバーが並行して書く。一度に立てるのは 3〜5 人（案）: 段 1 は `data-architect`・`module-designer`・`interface-designer`（データと構造）、段 2 は `function-designer`・`ux-designer`（機能と画面）。食い違いはメッセージで指摘し合う（Agent Teams を使う理由）
 4. リードが §5.4 の検査を回し、`spec-writer` が AI 用の設計書を書き、`test-designer` が単体テスト仕様を書き（§5.7）、`spec-challenger` が攻める
 5. `design-reviewer` が採点する。人（設計の担当・PM・業務の担当）が承認し、**設計のタグ（`spec/v1` など）を打って仕様書を凍結する**
+
+**設計できない粒度の要件に当たったら、設計チームは推測で埋めずに問合せの候補を要件定義のリードに回す**（§4.6）。
 
 ### 5.6 DB の設計から DDL とスキーマのマイグレーションを作る
 
@@ -1402,8 +1445,8 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 
 | Skill（案） | チーム | 起動 | やること |
 |---|---|---|---|
-| `req-team` | 要件定義 | 人（PM） | 要件定義チームを編成し、§4.4 の流れを回す |
-| `req-extract` | 要件定義 | `req-elicitor` が使う | 議事録・チケット・チャットの MCP での取り込み（読む範囲・読むだけの道具）と整理の型（§4.5） |
+| `req-team` | 要件定義 | 人（PM） | 要件定義チームを編成し、§4.4 の流れと問合せ一覧（§4.6）を回す |
+| `req-extract` | 要件定義 | `req-elicitor` が使う | RFP の読み方（項目への分け方・出典の付け方）と、議事録・チケット・チャットの MCP での取り込み（読む範囲・読むだけの道具）と整理の型（§4.5） |
 | `req-docs` | 要件定義 | メンバーが使う | §4.3 の各文書のひな形と書き方 |
 | `estimate` | 要件定義 | `estimator` が使う | 過去案件の型を項目で引き、工数と金額の案を出す |
 | `design-team` | 設計 | 人（設計の担当） | 設計チームを編成し、§5.5 の流れを回す |
@@ -1461,7 +1504,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 | H12 | `PreToolUse` | `Edit`・`Write` | **書いてよい場所を絞る**: `agent_type` ごとに書いてよいパス（§8.5 の表）以外への書き込みを止める | 止める |
 | H4 | `PreToolUse` | `Bash` | force push・本番の AWS への書き込み・秘密情報の読み出しを止める。H3・H12 で守るパス（`specs/`・確定したテスト）へ Bash で書き込むコマンド（`sed -i`・リダイレクトなど）も止める。コマンドの文字列で見分けるため漏れは残り、最後は CODEOWNERS と `spec-check` がマージの段で止める | 止める |
 | H5 | `PostToolUse` | `Edit`・`Write` | 整形・lint・Gherkin の構文の検査（非同期） | 警告 |
-| H13 | `PostToolUse` | MCP の道具（`mcp__…`） | チケット・チャット・議事録の出力から顧客名・個人の名前・メールアドレス・電話番号を伏せ字に置き換えてから AI に渡す（`updatedToolOutput`。§4.5。伏せる範囲は N45） | 置き換える |
+| H13 | `PostToolUse` | MCP の道具（`mcp__…`） | RFP・チケット・チャット・議事録の出力から顧客名・個人の名前・メールアドレス・電話番号を伏せ字に置き換えてから AI に渡す（`updatedToolOutput`。§4.5。伏せる範囲は N45） | 置き換える |
 | H6 | `Stop` | — | 速い検査（型・lint・単体テスト）を走らせ、落ちていれば終わらせずに続けさせる。**公式の決まりで、連続 8 回続けさせると打ち切られる**（環境変数で上限を変えられる） | 続けさせる |
 | H7 | `SubagentStop` | レビュアー | 出力が決めた JSON の形か、エビデンスのファイルがあるか | 続けさせる |
 | H8 | `TaskCompleted` | Agent Teams | 担当の成果物のファイルがあり、ID のつながりの検査（§5.4）が通ったときだけ完了にする | 止める |
@@ -1483,8 +1526,8 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 | 外部接続（MCP） | 使うチーム | 権限（案） | 確かめたこと |
 |---|---|---|---|
 | GitHub | 全チーム | `gh` コマンドで足りるなら MCP を使わない | — |
-| Backlog | 要件定義 | 読み取り | 公式の MCP サーバーがあるかは未確認（確認事項一覧の AI-08-7） |
-| チャット（Slack・Teams） | 要件定義 | 読み取り。チャンネルを限る | 未確認（確認事項一覧の AI-08-7） |
+| チケット（Backlog・Jira）・チャット（Slack） | 要件定義 | 読み取り。プロジェクト・チャンネルを限る | 公式の MCP サーバーがある（§4.5） |
+| Microsoft 365（SharePoint・OneDrive・Outlook・Teams） | 要件定義 | 読み取り。書き込みの道具は組織の設定で止める | claude.ai の Microsoft 365 のコネクタ（§4.5）。手元のファイルは Plugin `document-skills` |
 | Playwright | 実装（E2E の調査） | 検証環境だけ | — |
 | AWS（IaC の MCP・AWS MCP Server） | 設計・実装 | 読み取り（AWS MCP Server は read-only mode がある） | [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §9.10 |
 
@@ -1647,7 +1690,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 ├── .mcp.json               版を固定。チケット・チャット・議事録の MCP（認証情報は環境変数）
 ├── docs/
 │   ├── 00-sources/         API で取り込んだ議事録・チケット・チャット（伏せ字済み。置くかは N45）
-│   ├── 01-requirements/    要件定義書一式（YAML が原本。人が読む形は生成する）
+│   ├── 01-requirements/    要件定義書一式・RFP 項目一覧・問合せ一覧（YAML が原本。人が読む形は生成する。RFP の原本は置かない）
 │   └── 02-design/          基本設計書一式（同上）
 ├── specs/
 │   ├── features/{業務}/    Gherkin（*.feature）。AI が読む本体
@@ -1699,7 +1742,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 |---|---|
 | CODEOWNERS | `docs/01-requirements/` → PM、`docs/02-design/` → 設計の担当、**`specs/features/`・`specs/design/` → PM と業務の担当（受け入れの条件と、その期待値の細部だから）**、`specs/unit/` → 設計の担当と業務の担当（期待値）、`specs/design/{業務}/entities/`・`db/` → データスチュワード（§5.6）、`tests/golden/` → 業務の担当（マイグレーションの型）、`tests/steps/` → 開発の担当。インフラのリポジトリは全体をインフラの担当 |
 | ルールセット（main の保護） | PR 必須・検査の合格が必須・CODEOWNERS の承認が必須・force push の禁止・**マージ前にブランチを最新にすることを必須**（スキーマのマイグレーションの版がぶつからないように。§5.6） |
-| `spec-check` | PR ごと。Gherkin の構文・タグ（要件 ID が実在するか）・§5.4 の ID のつながり。単体テスト仕様の網羅（§5.7）。凍結した版から `specs/` が変わっていたら人の承認を要求する。変わった YAML から生成した HTML のプレビューを PR に付け、承認する人はそれを見る |
+| `spec-check` | PR ごと。Gherkin の構文・タグ（要件 ID が実在するか）・§5.4 の ID のつながり。単体テスト仕様の網羅（§5.7）。凍結した版から `specs/` が変わっていたら人の承認を要求する。変わった YAML から生成した HTML のプレビューを PR に付け、承認する人はそれを見る。要件の PR では、RFP の全項目の行き先と、設計に要る項目・曖昧な言葉・未回答の問合せ（§4.6）を見る |
 | `build-loop` | ラベル `loop:run` で起動。claude-code-action でループを回す（インプリメント設計「BDD のループ」 §4） |
 | `db-migrate` | エンティティ定義の YAML が変わった PR ごと。DDL を生成し、スキーマの次の版を PR に足し、同じ workflow の中で検査する（§5.6） |
 | `ci` | 型・lint・単体テスト・API のテスト。単体テストと単体テスト仕様の対応（`UT-NNN`）を検査する（§5.7） |
@@ -1749,7 +1792,7 @@ GitHub が用意する使い捨ての Ubuntu から始め、回数が増えた�
 |---|---|---|---|
 | N43 | BDD の実行の道具（Gherkin をどう動かすか） | playwright-bdd（Playwright のランナーで動かす） / Cucumber.js と Playwright | playwright-bdd（インプリメント設計「BDD のループ」 §6.1） |
 | N44 | 仕様書（Gherkin・AI 用の設計書）の正本をいつ AWS のカタログへ移すか | GitHub のまま同期だけ / 正本ごと移す | GitHub を正本にし、同期だけ（§10.2） |
-| N45 | 要件定義チームに顧客の議事録・チャット・チケットを読ませてよい範囲（伏せ字・置き場所・契約） | MCP で都度読み、原文を置かない / API で取り込み、伏せ字で置く / 読ませない | 契約を確かめてから。MCP で都度読む形（§4.5） |
+| N45 | 要件定義チームに顧客の RFP・議事録・チャット・チケットを読ませてよい範囲（伏せ字・置き場所・契約） | MCP で都度読み、原文を置かない / API で取り込み、伏せ字で置く / 読ませない | 契約を確かめてから。MCP で都度読む形（§4.5） |
 | N31（既存） | 過去の受託・SES の知識をどこまで Claude Code に読ませてよいか | 決まるまで `estimator` は過去案件の型（K9）を引けない | 未決のまま |
 | N11（既存） | 知識をどのリポジトリに置くか | 製品のリポジトリの中 / 知識専用 | 未決のまま |
 | N32 の候補（既存） | オーケストレーターの置き場所 | GitHub Actions / AWS 上のワークフロー | G1〜G2 は Actions |
@@ -1757,6 +1800,7 @@ GitHub が用意する使い捨ての Ubuntu から始め、回数が増えた�
 | N46 | 案件のリポジトリをアプリとインフラの 2 つにするか | 2 つ / 1 つ（パスと環境の承認で分ける） | 2 つ（§9.1） |
 | N47 | マイグレーションの現新比較で、許容する差の範囲と合格の条件を誰が決めるか | 顧客の業務の担当 / PM / 両方の合意 | 顧客の業務の担当が決め、PM が記録する |
 | N48 | 現行のソースと本番のデータの写しを、どこで・どう伏せて AI に扱わせるか | 顧客の環境で動かす / 伏せて検証環境へ持ち出す / 出力だけを受け取る | 契約を確かめてから。決まるまで現新比較は出力を受け取る形 |
+| N49 | 問合せ一覧を顧客とどの形でやり取りするか。回答期限の既定をどうするか | Excel を送る / 顧客のチケット管理に起票する / 共有の SharePoint のリスト | 顧客ごとに選べるようにし、既定は Excel（§4.6） |
 
 N43〜N48 は[未決事項台帳](../open-questions.md)の起票前の候補に足した。**作る順（G1 で 1 機能を通す）はインプリメント設計「BDD のループ」 §8 に置く。**
 
@@ -1798,6 +1842,13 @@ N43〜N48 は[未決事項台帳](../open-questions.md)の起票前の候補に�
 | [Backlog MCP Server（ヌーラボ、GitHub の README）](https://github.com/nulab/backlog-mcp-server) | curl（31,065 字。ナビゲーションを含む） | §4.5 |
 | [Atlassian MCP server（Atlassian Support）](https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/) | curl（6,950 字） | §4.5 |
 | [Slack MCP Server（Slack の開発者向けドキュメント）](https://docs.slack.dev/ai/slack-mcp-server/) | curl（14,828 字） | §4.5 |
+| [Microsoft 365 connector（Claude の公式ドキュメント）](https://claude.com/docs/connectors/microsoft/365) | curl（15,724 字） | §0・§4.5・§8.7 |
+| [Connect Claude Code to tools via MCP（Claude Code の公式ドキュメント）](https://code.claude.com/docs/en/mcp) | curl（197,878 字。claude.ai のコネクタの節と組織の道具の設定の節を読んだ） | §4.5 |
+| [Tools reference（Claude Code の公式ドキュメント）](https://code.claude.com/docs/en/tools-reference) | curl（91,655 字。Read の PDF の節を読んだ） | §4.5 |
+| [anthropics/skills（GitHub の README）](https://github.com/anthropics/skills) | curl（5,547 字） | §4.5 |
+| [anthropics/claude-plugins-official（marketplace.json）](https://github.com/anthropics/claude-plugins-official) | curl（190,849 バイト。Microsoft・Office・Teams・SharePoint などで検索し、Microsoft 365 の Plugin が無いことを確かめた） | §0 |
+| [microsoft/markitdown（GitHub の README）](https://github.com/microsoft/markitdown) | curl（21,555 字） | §4.5 |
+| [Work IQ MCP overview（Microsoft Learn）](https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/work-iq/mcp/overview)・[Work IQ のブログ（2026-06-02）](https://devblogs.microsoft.com/microsoft365dev/work-iq-production-ready-intelligence-for-every-agent/) | curl（4,623 字・15,573 字） | §4.5 |
 | [Automatic Schema Migration Planning（Atlas）](https://atlasgo.io/versioned/diff) と [Feature Compatibility](https://atlasgo.io/features)・[Migration Linting](https://atlasgo.io/versioned/lint)・[HCL の Row Level Security](https://atlasgo.io/atlas-schema/hcl) | curl（38,477 字・15,806 字・26,985 字・91,984 字。字数はナビゲーションを含む） | §5.6（差分からマイグレーションを作る・無償版と有償版の範囲） |
 | [Auto Generating Migrations（Alembic）](https://alembic.sqlalchemy.org/en/latest/autogenerate.html) | curl（39,185 字） | §5.6（生成物は候補・名前の変更は検出できない） |
 | [sqldef（GitHub の README）](https://github.com/sqldef/sqldef) | curl（12,644 字） | §5.6 |
