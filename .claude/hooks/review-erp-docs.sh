@@ -186,7 +186,9 @@ if sty.exists():
 # --- M) 文書をまたいだ整合（致命）---
 # 2026-12-18 オーナー指示: 1 つの文書を更新したら、横断的に記載の矛盾が出ていないかを確かめる仕組みが欲しい。
 # 機械で決められるずれ（節の番号の参照・確認事項の番号・ID の実在・L-NN の状態記号・件数と決まった事実）は
-# tools/erp/check-consistency.py が止める。引用の照合（Q）と台帳の節の主張（T）は警告。
+# tools/erp/check-consistency.py が止める。引用の照合（Q）と台帳の節の主張（T）は警告だが、origin/main との
+# 分岐点の時点に無く、今回の変更が関わるもの（警告の行を変えた、参照先の節を変えた）は致命に上がる。
+# 誤検知は tools/erp/facts.yaml の ignore に理由つきで書くと、致命に上がらなくなる。
 # 「どこを見直すか」の一覧は tools/erp/impact.py が出し、L2 に渡す（Skill の §6.3）。
 con = Path("tools/erp/check-consistency.py")
 if con.exists():
@@ -201,8 +203,11 @@ if con.exists():
             mwarn.append(s[2:])
     if mwarn:
         warn.append(f"M 横断の整合の警告 {len(mwarn)} 件（引用の照合・台帳の節の主張。python3 {con} で一覧。L2 の手がかりにする）")
+    for ln in r.stderr.strip().splitlines():
+        if ln.strip().startswith("（"):
+            warn.append(f"M {ln.strip()}")
     if r.returncode != 0 and not any(x.startswith("M ") for x in fatal):
-        fatal.append(f"M {(r.stderr.strip() or lines[-1] if lines else '実行に失敗')}")
+        fatal.append(f"M {r.stderr.strip() or (lines[-1] if lines else '実行に失敗')}")
 
 # --- 出力 ---
 print(f"L0 ERP ドキュメントレビュー — 対象 {len(mds)} 件")

@@ -46,7 +46,7 @@ def related(a, b):
 
 def main():
     args = sys.argv[1:]
-    cap = 12
+    cap = None
     if "--max" in args:
         i = args.index("--max"); cap = int(args[i + 1]); del args[i:i + 2]
     docs = cc.load_docs()
@@ -54,8 +54,9 @@ def main():
         ch = {}
         for f in args[1:]:
             p = (ROOT / f).resolve()
-            if p in docs:
-                ch[p] = ([t for _, t in docs[p].lines], None)
+            if p not in docs:
+                sys.exit(f"impact: {f} は ERP 文書として読み込めない（パスを確認。docs/erp の .md、改版履歴は対象外）")
+            ch[p] = ([t for _, t in docs[p].lines], None)
     else:
         base = args[0] if args else git("merge-base", "origin/main", "HEAD").strip()
         ch = changed(base)
@@ -96,15 +97,23 @@ def main():
         if not hits:
             continue
         print(f"### {cc.rel(p)}\n")
-        for d, ln, sec in sorted(set(hits), key=lambda x: (cc.rel(x[0].path), x[1])):
-            text = d.raw[ln - 1].strip()
-            print(f"- `{cc.rel(d.path)}:{ln}` §{sec} — {text[:110]}")
+        # 同じ行が複数の節を指すときは 1 行にまとめる
+        by_line = {}
+        for d, ln, sec in hits:
+            by_line.setdefault((cc.rel(d.path), ln, d), set()).add(sec)
+        for (path, ln, d), ss in sorted(by_line.items(), key=lambda x: (x[0][0], x[0][1])):
+            text = re.sub(r"<[^>]+>", " ", d.raw[ln - 1]).strip()
+            print(f"- `{path}:{ln}` {'・'.join('§' + x for x in sorted(ss))} — {text[:90]}")
             n1 += 1
         print()
     if n1 == 0:
         print("（無し）\n")
 
+    # 変えた ID が多いとき（大きな書き換え）は、ID ごとの表示を先頭の数件に絞る（L2 が読み切れる量にする）
+    if cap is None:
+        cap = 12 if len(ids) <= 10 else 3
     print("## 2. 変えた行に出てくる ID が、ほかに出てくる箇所\n")
+    print(f"ID {len(ids)} 個。ID ごとに先頭 {cap} 件まで出す（--max で変えられる）。変えた中身に関わる ID を選んで確かめる。\n")
     n2 = 0
     for i in sorted(ids):
         pat = re.compile(rf"(?<![A-Za-z0-9-]){re.escape(i)}(?![\d.A-Za-z-])")

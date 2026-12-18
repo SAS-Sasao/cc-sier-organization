@@ -242,7 +242,7 @@ bash .claude/hooks/review-erp-docs.sh docs/erp
 | I | 成果物タグと成果物一覧の突き合わせ | ★ |
 | J | 未決事項台帳 §5.2 の索引が最新か（`tools/erp/build-ledger-index.py`） | ★ |
 | K | である調か・文書と図を番号や ID だけで指していないか（`tools/erp/check-style.py`） | ★ |
-| M | 文書をまたいだ整合: 節の番号の参照・確認事項の番号・ID の実在・L-NN の状態・件数と決まった事実（`tools/erp/check-consistency.py`、正本は `tools/erp/facts.yaml`）。引用の照合と台帳の節の主張は警告 | ★ |
+| M | 文書をまたいだ整合: 節の番号の参照・確認事項の番号・ID の実在・L-NN の状態・件数と決まった事実（`tools/erp/check-consistency.py`、正本は `tools/erp/facts.yaml`）。引用の照合と台帳の節の主張は警告だが、main の時点に無く今回の変更が関わるものは致命に上がる（誤検知は `facts.yaml` の `ignore` に理由つきで書く） | ★ |
 
 致命 1 件でも fail。**警告は潰してから進むのが望ましいが、理由を書けば通してよい。**
 
@@ -267,7 +267,7 @@ python3 tools/erp/impact.py            # origin/main との分岐点からの変
 python3 tools/erp/impact.py <BASE>     # 採点の範囲を固定するとき
 ```
 
-変えた節を指している箇所・変えた行の ID がほかに出てくる箇所を一覧にする。L2 はこの一覧の箇所を読み、
+変えた節を指している箇所・変えた行の ID がほかに出てくる箇所を一覧にする。量が多いとき、ID の箇所は件数と先頭の数件だけになる。L2 はこの一覧の箇所を読み、
 変更と食い違っていないかを s4 で採点する。**機械が止めるのは番号・件数・状態のずれまでで、
 書いてある中身が食い違っているか（「G2 は AWS を使わない」と「直近から AWS で運用する」など）は L2 が読んで判断する。**
 L2 の指摘で直したら、もう一度 `impact.py` を回して、直した箇所の影響範囲も見る。

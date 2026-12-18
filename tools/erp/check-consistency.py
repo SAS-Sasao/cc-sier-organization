@@ -215,7 +215,7 @@ def check_sections(docs, aliases, fd, refs=None):
                     if any(a <= m.start() < b for a, b in taken):
                         continue
                     # 文書名は一般の言葉と重なる（「データモデル」）ので、直後に § が来るときだけ文書の名前とみなす
-                    if not re.match(r"\s*(?:（\s*)?§", plain[m.end():]):
+                    if not re.match(r"\s*(?:の\s*)?(?:（\s*)?§", plain[m.end():]):
                         continue
                     tokens.append((m.start(), m.end(), "doc", docs[aliases[m.group(0)]]))
             for m in re.finditer(r"本書|同ガイド|このガイド|この文書", plain):
@@ -443,6 +443,7 @@ def check_facts(docs, fd):
         fd.add("F", True, FACTS, 0, "PyYAML が無い")
         return
     if not FACTS.exists():
+        print(f"  （{rel(FACTS)} が無いため、決まった事実の検査はしない）", file=sys.stderr)
         return
     spec = yaml.safe_load(FACTS.read_text(encoding="utf-8")) or {}
     comp = computed_facts(docs)
@@ -514,23 +515,60 @@ def section_of(doc, lineno):
 def default_base():
     try:
         return git("merge-base", "origin/main", "HEAD").strip()
-    except Exception:
+    except Exception as e:
+        print(f"  （origin/main との分岐点が取れないため、今回の変更による警告の格上げはしない。--base で指定できる: {e}）",
+              file=sys.stderr)
         return None
 
 
-def promote(fd, docs, base):
-    """警告（Q・T）のうち、今回の変更が関わるもの（警告の行そのもの、または参照先の節を変えた）を致命に上げる。
-    既存の警告で止めず、直した節を指す参照が古くなったときだけ止める。"""
+def base_warning_keys(base):
+    """BASE の時点の文書で同じ検査を走らせ、そのときからあった警告の (種類, 文書, 中身) を返す。
+    文書だけを一時ディレクトリに取り出し、いまの検査器と facts.yaml をそこで動かす。"""
+    import io, json, shutil, subprocess, tarfile, tempfile
+    tmp = Path(tempfile.mkdtemp(prefix="erp-base-"))
+    try:
+        tar = subprocess.run(["git", "archive", base, "docs/erp"], cwd=ROOT, capture_output=True, check=True).stdout
+        with tarfile.open(fileobj=io.BytesIO(tar)) as tf:
+            tf.extractall(tmp, filter="data")
+        (tmp / "tools" / "erp").mkdir(parents=True)
+        for f in ("check-consistency.py", "facts.yaml"):
+            shutil.copy(Path(__file__).resolve().parent / f, tmp / "tools" / "erp" / f)
+        r = subprocess.run([sys.executable, str(tmp / "tools" / "erp" / "check-consistency.py"), "--no-base", "--dump-keys"],
+                           capture_output=True, text=True, env={**__import__("os").environ, "PYTHONDONTWRITEBYTECODE": "1"})
+        return {tuple(k) for k in json.loads(r.stdout)}
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def ignored(kind, path, msg):
+    """facts.yaml の ignore に書いた既知の誤検知（理由つき）。警告としては出し続け、致命には上げない。"""
+    try:
+        import yaml
+        spec = yaml.safe_load(FACTS.read_text(encoding="utf-8")) or {}
+    except Exception:
+        return False
+    return any(i.get("kind") == kind and i.get("file") == path and i.get("contains", "") in msg
+               for i in spec.get("ignore", []) or [])
+
+
+def promote(fd, docs, base, explicit=False):
+    """警告（Q・T）のうち、今回の変更で新しく出たもの（BASE の時点には無かった）で、かつ今回の変更が関わるもの
+    （警告の行そのもの、または参照先の節を変えた）を致命に上げる。
+    前からあった警告では止めない（触った節に古いずれがあるだけで、無関係な PR を止めないため）。"""
     try:
         ch = changed(base)
-    except Exception:
+        old = base_warning_keys(base)
+    except Exception as e:
+        if explicit:
+            sys.exit(f"check-consistency: --base {base} と比べられない: {e}")
+        print(f"  （BASE {base} との比較ができなかったため、警告は致命に上げない: {e}）", file=sys.stderr)
         return 0
     secs = {p: {section_of(docs[p], n) for n in v[1]} - {None} for p, v in ch.items() if p in docs}
     lines = {rel(p): v[1] for p, v in ch.items()}
     n = 0
     for it in fd.items:
         kind, fatal, path, lineno, msg, target = it
-        if fatal or kind not in ("Q", "T"):
+        if fatal or kind not in ("Q", "T") or (kind, path, msg) in old or ignored(kind, path, msg):
             continue
         hit = lineno in lines.get(path, set())
         if target and target[0] in secs:
@@ -545,12 +583,21 @@ def promote(fd, docs, base):
 
 def main():
     args = sys.argv[1:]
-    base = None
+    base, explicit = None, "--base" in args
     if "--base" in args:
         i = args.index("--base"); base = args[i + 1]; del args[i:i + 2]
     elif "--no-base" not in args:
         base = default_base()
     args = set(args)
+    if "--dump-keys" in args:
+        import json
+        docs = load_docs()
+        fd = Findings()
+        aliases = build_aliases(docs)
+        check_sections(docs, aliases, fd)
+        check_ledger_claims(docs, aliases, fd)
+        print(json.dumps([[k, p, m] for k, f, p, _, m, _ in fd.items if not f], ensure_ascii=False))
+        return 0
     docs = load_docs()
     aliases = build_aliases(docs)
     fd = Findings()
@@ -561,7 +608,7 @@ def main():
     check_status(docs, fd)
     check_facts(docs, fd)
     if base:
-        promote(fd, docs, base)
+        promote(fd, docs, base, explicit)
     fatal = [x for x in fd.items if x[1]]
     warn = [x for x in fd.items if not x[1]]
     if "--quiet" not in args:

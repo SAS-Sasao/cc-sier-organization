@@ -31,3 +31,8 @@ forbidden:
   - name: AWS の運用エージェントの名前
     pattern: '(?<!旧 )AWS DevOps Agent'
     why: 2026-12-02 に AWS Ops Agent へ改称。旧名を書くときは「旧 AWS DevOps Agent」とする
+
+# 既知の誤検知（引用の照合 Q・台帳の節の主張 T だけ）。警告には出るが、今回の変更に関わっても致命に上げない。
+# 理由を必ず書く。例:
+#   - {kind: T, file: docs/erp/open-questions.md, contains: "Q-31 は docs/erp/architecture/06-ai-driven-future.md §0", reason: "§0 の 4 は ID を書かずに同じ話をしている"}
+ignore: []
