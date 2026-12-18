@@ -79,7 +79,7 @@
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 76 件 / 実装済み 57</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 78 件 / 実装済み 59</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -157,17 +157,21 @@
 
 **現状、Vercel を扱う標準は 1 件もない。**
 
+論点 3（IaC を何で書くか）は、環境のデータを Claude Code に読ませる考え方（[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §9.10）と組で決める。台帳の候補 N41（IaC の書き方と、環境のデータを AI に読ませる範囲）。
+
 ---
 
-## 3. AI 駆動開発で AWS を使うところ（G3）
+## 3. AI 駆動開発で AWS を使うところ
 
-[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) の AI 駆動開発のブループリント（直近）（図 A-10）では「ソリューション」の下段、点線の箱にあたる。**G1・G2 は GitHub と Claude Code だけで動き、AWS は使わない。**
+[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) の AI 駆動開発のブループリント（直近）（図 A-10）では「ソリューション」の下段、点線の箱にあたる。**G1・G2 のデータモデル・構成の流れは GitHub と Claude Code だけで動く。** 知識の置き場所（Glue Data Catalog）と Aurora への DDL の適用は G3 から、環境（IaC）と運用は AWS の検証環境ができたときから使う案だ（検証環境はまだ無い。D-12）。
 
-| ブループリントの段階（図 A-10） | AWS のサービス | 何をするか | 前提・確認していること |
-|---|---|---|---|
-| ② 知識を読む | AWS Glue Data Catalog | Skill から検索 API を呼び、業務文脈つきのカタログを引く | 業務文脈の機能が東京で使えるかは**未確認**（[データの置き場所と管理](../architecture/05-data-future.md) §9.1） |
-| ⑥ 反映 | Amazon Aurora | 承認された DDL を適用する（Actions から ECS の 1 回実行タスク経由。[インフラ構成](../architecture/03-infrastructure.md) §8） | クラウドは本番 AWS（D-12: AWS と Vercel の使い分け）。検証環境の用意が前提 |
-| ⑥ 反映 | AWS Glue Data Catalog | 承認された台帳をカタログへ同期する（Actions `sync`） | Aurora のテーブルの中身の取り込みはプレビュー（データの置き場所と管理 §9.1） |
+| ブループリントの段階（図 A-10） | 時期 | AWS のサービス | 何をするか | 前提・確認していること |
+|---|---|---|---|---|
+| ② 知識を読む | G3 | AWS Glue Data Catalog | Skill から検索 API を呼び、業務文脈つきのカタログを引く | 業務文脈の機能が東京で使えるかは**未確認**（[データの置き場所と管理](../architecture/05-data-future.md) §9.1） |
+| ⑥ 反映 | G3 | Amazon Aurora | 承認された DDL を適用する（Actions から ECS の 1 回実行タスク経由。[インフラ構成](../architecture/03-infrastructure.md) §8） | クラウドは本番 AWS（D-12: AWS と Vercel の使い分け）。検証環境の用意が前提 |
+| ⑥ 反映 | G3 | AWS Glue Data Catalog | 承認された台帳をカタログへ同期する（Actions `sync`） | Aurora のテーブルの中身の取り込みはプレビュー（データの置き場所と管理 §9.1） |
+| ⑥ 反映 | 検証環境ができてから | AWS の環境（ネットワーク・ECS・Aurora・権限・監視） | 承認された IaC を Actions が反映する。最初の AWS の検証環境から IaC で作る案（[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §9.10） | 書き方は未決（N41）。検証環境はまだ無い（D-12） |
+| ⑦ 運用する | 検証環境ができてから | CloudWatch・CloudTrail・AWS Ops Agent | Ops Agent と Claude Code が読み取りで障害を調べ、原因・予防策を出す。環境の操作は人が 1 件ずつ承認する（同 §9.11） | 機能は公式情報で確認（2026-12-18）、触っていない（確認事項一覧の AI-04-5）。任せる範囲は未決（N42） |
 
 **MCP でつなぐ AWS Context は東京に提供されていない**（[データの置き場所と管理](../architecture/05-data-future.md) §9.1）。使うかどうかは同書の N9（メタデータを東京の外で扱ってよいか）次第だ。
 

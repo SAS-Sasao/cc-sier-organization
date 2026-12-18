@@ -80,7 +80,7 @@
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 76 件 / 実装済み 57</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 78 件 / 実装済み 59</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -538,7 +538,7 @@
 | 障害時の切り分け | 相手との間で難しい | 手元のファイルを見れば分かる |
 | 利用者の手間 | 無い | 1 回の上げ下ろしが残る |
 
-[ビジネスアーキテクチャ](01-business.md) §4 の「二重入力をなくす」には反しない。打ち直しは無くなり、**残るのはファイルを 1 つ運ぶ操作だけ**だ。
+[ビジネスアーキテクチャ](01-business.md) §8 の「二重入力をなくす」には反しない。打ち直しは無くなり、**残るのはファイルを 1 つ運ぶ操作だけ**だ。
 
 ### 3.2 ファイル取込で守ること
 
@@ -716,7 +716,7 @@ ALB は公開サブネットに置くため、**CloudFront を通らない直接
 ## 8. Aurora・Glue への導入と反映（素案）
 
 **素案（1 つも動かしていない）。** 何を・どこから・どの経路で Aurora と Glue Data Catalog に入れるかを、承認の順番まで書く。
-[AI 駆動開発の将来像](06-ai-driven-future.md) の ⑥ 反映（AI 駆動開発のブループリント（図 A-10）の下段）と、[インプリメント設計「クラウド」](../implementation/04-cloud.md) §3 の「G3 で AWS を使うところ」の中身だ。AI 駆動開発の将来像の生成の段階 G3 は「AI が作った DDL をこの経路に乗せる」段階で、**経路そのものは製品の開発で PoC 段階から使う**（AI が作ったかどうかで経路を変えない）。
+[AI 駆動開発の将来像](06-ai-driven-future.md) の ⑥ 反映（AI 駆動開発のブループリント（図 A-10）の下段）と、[インプリメント設計「クラウド」](../implementation/04-cloud.md) §3「AI 駆動開発で AWS を使うところ」の中身だ。AI 駆動開発の将来像の生成の段階 G3 は「AI が作った DDL をこの経路に乗せる」段階で、**経路そのものは製品の開発で PoC 段階から使う**（AI が作ったかどうかで経路を変えない）。
 この章の未決は N15〜N19（移行ツール、② と ④ の境目、本番適用の承認者、Glue のカタログを持つ環境、自動検出を待つか。[未決事項台帳](../open-questions.md)）。前提として [データの置き場所と管理](05-data-future.md) の N7（定義の原本を GitHub に置くか）が要る。
 
 <!-- diagram:a-13 -->

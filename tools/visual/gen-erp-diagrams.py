@@ -340,7 +340,7 @@ def positioning(current: str, sub: str = "") -> str:
                     [("要件定義まで 21 / から 24", 10.5, M, 400)],
                     current=(current == "requirements-deliverables")))
     g.append(docbox(COLS[2][0], 338, COLS[2][1], 54, "PM-05 図の棚卸し",
-                    [("図 76 件 / 実装済み 57", 10.5, M, 400)],
+                    [("図 78 件 / 実装済み 59", 10.5, M, 400)],
                     current=(current == "diagram-inventory")))
 
     for i in range(3):
@@ -534,6 +534,111 @@ def dx_level_map() -> str:
             f'データの設問 5・6 は訴求点の選び方、人材の設問 22 は伴走の重み、定量指標のデータ鮮度・決算の日数・業務のデジタル化率は削減の根拠に使う。どちらかがレベル 4 以上の企業としきい値は未決。" '
             f'style="width:100%;height:auto;min-width:900px;max-width:1160px;display:block;margin:4px auto;'
             f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
+# Y-08 最終的なターゲット — 2026-12-18 オーナー指示: 最終的なターゲットは絵で分かりやすく
+#   条件を入れ子の枠で絞り、一番内側（DX レベル 3 以下）を 0〜1 / 2〜3 に分ける。右にどこから当たるか。
+# ════════════════════════════════════════════════════════════
+def target_map() -> str:
+    G = OK
+    g = []
+    layers = [(20, 40, 700, 470, "法人 233 万社・企業 163 万社", "ブループリントの数字（関係と国内かは未確認）", BD, BG3, 1.2),
+              (40, 84, 660, 414, "中小企業・年商 20 億円以上（目安）", "社数は未確認", BD, BG2, 1.2),
+              (60, 128, 620, 358, "製造（生産管理）・販売が主", "社数は未確認", BD, BG3, 1.2),
+              (80, 172, 580, 302, "DX レベル 3 以下 — 狙う顧客（D-16）", "レベル 4〜5 は未決（N40）", G,
+               f"color-mix(in srgb,{G} 6%,{BG2})", 2.4)]
+    for x, y, w, h, t, r, col, fill, sw in layers:
+        g.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fill}" stroke="{col}" stroke-width="{sw}"/>')
+        g.append(f'<text x="{x+16}" y="{y+27}" font-size="13.5" font-weight="700" fill="{T}">{t}</text>')
+        g.append(f'<text x="{x+w-16}" y="{y+27}" text-anchor="end" font-size="10.5" fill="{M}">{r}</text>')
+    cards = [(100, WARN, "レベル 0〜1", "DX が進んでいない",
+              ["入口: AX コンサルティング・", "　AX マイグレーション（道筋 1・2）", "訴求: 守り — 二重入力と突合を", "　減らす（案）", "業務の見直しとシステムの入れ替えの", "両方が要る（案）"]),
+             (375, G, "レベル 2〜3", "既存システムの移行の対象",
+              ["入口: AX マイグレーション、または", "　直接の導入（どちらかは未確認）", "訴求: 攻め — 1 つに持ったデータで", "　経営を決める（案）", "部門ごとのシステムの寄せ集めを", "1 つにまとめる（案）"])]
+    for x, col, t, sub, lines in cards:
+        g.append(f'<rect x="{x}" y="214" width="265" height="240" rx="10" fill="{BG2}" stroke="{col}" stroke-width="2"/>')
+        g.append(f'<text x="{x+16}" y="244" font-size="15" font-weight="700" fill="{col}">{t}</text>')
+        g.append(f'<text x="{x+16}" y="266" font-size="12.5" font-weight="700" fill="{T}">{sub}</text>')
+        g.append(f'<line x1="{x+16}" y1="280" x2="{x+249}" y2="280" stroke="{B}"/>')
+        for i, ln in enumerate(lines):
+            g.append(f'<text x="{x+16}" y="{302+i*22}" font-size="11" fill="{M if i >= 4 else T}">{ln}</text>')
+    g.append(f'<text x="770" y="30" font-size="13.5" font-weight="700" fill="{AC2}">どこから当たるか</text>')
+    srcs = [(70, "既存: 勤怠・経費・明細の利用企業",
+             ["830 社・18 万 Lic と読める（Q-15）", "→ アップセル（道筋 3。D-16）", "勤怠・経費・明細 → HCM・会計 → ERP（案）", "条件に合わない企業は HCM・会計まで（案）"], True),
+            (200, "既存: 案件で取引のある企業",
+             ["ERP カスタマイズ・AX → 置き換え（案）", "SES・ERP と無関係の受託", "　→ クロスセルにもなる（見立て）", "数と内訳は未確認"], False),
+            (330, "新規",
+             ["入口の事業から（道筋 1・2。D-16）", "AX マイグレーション・AX コンサルティング", "届け方はマーケティング素案（A-9）で決める"], True)]
+    for y, t, subs, solid in srcs:
+        g.append(_bbox(770, y, 370, 110, t, subs, col=G if solid else None))
+        d = '' if solid else ' stroke-dasharray="5 4"'
+        g.append(f'<line x1="770" y1="{y+55}" x2="664" y2="{y+55}" stroke="{G}" stroke-width="2.2"{d} marker-end="url(#y8g)"/>')
+    g.append(f'<text x="580" y="540" text-anchor="middle" font-size="10.5" fill="{M}">'
+             f'緑の実線は D-16（オーナー決定）。点線は売り方が案・見立てで未決。外側の 233 万社・163 万社（ブループリント）を除き、どの層も社数は未確認。実際の振り分けは戦略・体制と IT システムの 2 群の組み合わせで決める（§2.5.4）</text>')
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 1160 556" role="img" aria-label="最終的なターゲット。左は条件を入れ子の枠で絞った図で、外から法人 233 万社・企業 163 万社（ブループリントの数字。2 つの関係と国内かは未確認）、'
+            f'中小企業・年商 20 億円以上（目安）、製造（生産管理）・販売が主、DX レベル 3 以下（狙う顧客、D-16）。社数は外側以外は未確認。レベル 4〜5 は未決。'
+            f'一番内側を 2 つに分け、レベル 0〜1 は DX が進んでいない企業で、入口は AX コンサルティングと AX マイグレーション、訴求は守り（案）。'
+            f'レベル 2〜3 は既存システムの移行の対象で、入口は AX マイグレーションか直接の導入（未確認）、訴求は攻め（案）。'
+            f'右はどこから当たるか: 既存の勤怠・経費・明細の利用企業（830 社）はアップセル（D-16）で、勤怠・経費・明細から HCM・会計・ERP へ段階的に広げる案。'
+            f'既存の案件で取引のある企業は、ERP カスタマイズと AX の取引先は置き換え（案）、SES と ERP と無関係の受託の取引先はクロスセル（見立て）。新規は入口の事業から（D-16）。" '
+            f'style="width:100%;height:auto;min-width:900px;max-width:1160px;display:block;margin:4px auto;'
+            f'font-family:system-ui,sans-serif">\n'
+            f'  <defs><marker id="y8g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
+            f'<path d="M0 0 L10 5 L0 10 z" fill="{G}"/></marker></defs>\n  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
+# A-25 環境のデータが回る流れ — 2026-12-18 オーナー指示: IaC で環境を作り、環境のデータを Claude Code に使わせる。
+#   運用保守まで AI と協業する（AWS Ops Agent。旧 DevOps Agent）。
+# ════════════════════════════════════════════════════════════
+def env_loop() -> str:
+    G = OK
+    g = []
+    def box(x, y, w, h, title, subs, col=None, fill=None, tag=None):
+        g.append(_bbox(x, y, w, h, title, subs, col=col, fill=fill))
+        if tag:
+            g.append(f'<text x="{x+w-12}" y="{y+21}" text-anchor="end" font-size="10" font-weight="700" fill="{tag[1]}">{tag[0]}</text>')
+    def arr(x1, y1, x2, y2, col=M, dash=False, lab=None, lx=None, ly=None, mk="a25m"):
+        d = ' stroke-dasharray="5 4"' if dash else ''
+        g.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{col}" stroke-width="1.8"{d} marker-end="url(#{mk})"/>')
+        if lab:
+            g.append(f'<text x="{lx if lx is not None else (x1+x2)/2}" y="{ly if ly is not None else (y1+y2)/2-7}" text-anchor="middle" font-size="10" fill="{M}">{lab}</text>')
+    g.append(f'<text x="20" y="26" font-size="13.5" font-weight="700" fill="{AC2}">作る — 環境もコードで書き、PR で変え、Actions で反映する</text>')
+    box(20, 44, 250, 92, "IaC のコード", ["スタックの定義（GitHub）", "何で書くかは未決（N41）", "CDK / CloudFormation / Terraform"])
+    box(320, 44, 250, 92, "PR と検査", ["差分・検査・AI のレビュー", "人が承認する", "（近い将来は §9.5 の範囲で自動）"], tag=("人が承認", WARN))
+    box(620, 44, 250, 92, "反映", ["GitHub Actions が OIDC で反映", "長期の鍵を置かない", "AI に書き込みの鍵は渡さない"])
+    box(920, 44, 220, 92, "AWS の環境", ["ネットワーク・ECS・Aurora など", "検証環境ができてから", "（いまは無い。D-12）"], col=AC2)
+    arr(270, 90, 316, 90); arr(570, 90, 616, 90); arr(870, 90, 916, 90)
+    arr(1030, 136, 1030, 196, lab="状態・ログ・費用", lx=1092, ly=170)
+    g.append(f'<text x="410" y="186" font-size="13.5" font-weight="700" fill="{AC2}">読む — 環境のデータを AI が読む（読み取りだけ）</text>')
+    box(780, 200, 360, 120, "環境のデータ", ["意図: IaC のコード", "変更の記録: PR・反映の結果・変更セット", "実際の状態: スタック・リソース・ドリフト", "運用の記録: メトリクス・ログ・CloudTrail・費用"], col=AC2)
+    box(410, 200, 320, 120, "AI が読んで、調べて、案を出す", ["Claude Code（AWS の MCP サーバー）", "AWS Ops Agent（旧 DevOps Agent）:", "  障害の調査・原因・対処手順・予防策", "  PR のリスク判定（SAFE / CAUTION / BLOCK）"], col=G, fill=f"color-mix(in srgb,{G} 7%,{BG2})")
+    arr(776, 260, 734, 260, col=G, mk="a25g")
+    box(20, 200, 300, 120, "人が判断する", ["原因の判断・顧客への連絡", "復旧の操作を 1 件ごとに承認", "改善の PR をチェックして取り込む", "検査とルールを弱める変更は人だけ"], col=WARN)
+    arr(406, 260, 324, 260, col=G, mk="a25g")
+    g.append(f'<text x="365" y="248" text-anchor="middle" font-size="10" fill="{M}">調査の結果</text>')
+    g.append(f'<text x="365" y="278" text-anchor="middle" font-size="10" fill="{M}">改善の PR</text>')
+    # 人 → IaC（再発防止は IaC の PR で戻す）
+    g.append(f'<path d="M140,200 V140" fill="none" stroke="{G}" stroke-width="2" marker-end="url(#a25g)"/>')
+    g.append(f'<text x="150" y="176" font-size="10" fill="{G}" font-weight="700">直すのは IaC の PR で</text>')
+    # 承認された操作だけ環境へ（点線）
+    g.append(f'<path d="M570,320 V350 H1170 V90 H1144" fill="none" stroke="{WARN}" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a25w)"/>')
+    g.append(f'<text x="860" y="366" text-anchor="middle" font-size="10" fill="{WARN}">復旧の操作は、人が承認したものだけ（Ops Agent の承認付きの操作。既定は無効）</text>')
+    g.append(f'<text x="580" y="396" text-anchor="middle" font-size="10.5" fill="{M}">'
+             f'全体が案。IaC を何で書くか（N41）と、運用で AI に任せる範囲・承認する人・費用の上限（N42）は未決。Ops Agent の機能は 2026-12-18 に公式情報で確認</text>')
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 1180 410" role="img" aria-label="環境のデータが回る流れ（案）。上段は作る流れで、IaC のコード（何で書くかは未決）から PR と検査（人が承認）、'
+            f'GitHub Actions による反映（OIDC、AI に書き込みの鍵は渡さない）を経て AWS の環境（ネットワーク・ECS・Aurora・権限・監視。検証環境ができてから、いまは無い）ができる。'
+            f'環境を使うと環境のデータが出る: 意図（IaC のコード）、変更の記録、実際の状態（スタック・リソース・ドリフト）、運用の記録（メトリクス・ログ・CloudTrail・費用）。'
+            f'下段は読む流れで、Claude Code（AWS の MCP サーバー）と AWS Ops Agent（旧 DevOps Agent）が読み取りだけで環境のデータを読み、障害の調査・原因・対処手順・予防策・PR のリスク判定を出す。'
+            f'人が原因を判断し、復旧の操作を 1 件ごとに承認し、改善の PR を取り込む。直すのは IaC の PR で、復旧の操作は人が承認したものだけが環境に届く。" '
+            f'style="width:100%;height:auto;min-width:900px;max-width:1180px;display:block;margin:4px auto;'
+            f'font-family:system-ui,sans-serif">\n'
+            f'  <defs><marker id="a25m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{M}"/></marker>'
+            f'<marker id="a25g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{G}"/></marker>'
+            f'<marker id="a25w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{WARN}"/></marker></defs>\n  {body}\n</svg>')
 
 
 # ════════════════════════════════════════════════════════════
@@ -3967,15 +4072,18 @@ A15_LABEL = ("どこで何を管理するか。置き場所は 4 つ。製品共
              "ハブの外は認証基盤の利用者・権限。各アプリはハブの API で書き、ハブの値は読み取り専用で読む。")
 A10_DRAWIO = ERP / "architecture/drawio/a-10-blueprint.drawio"
 A10_LABEL = ("AI 駆動開発のブループリント。縦に観点（人・AI＝Claude Code・ソリューション＝GitHub と AWS）、"
-             "横に段階（1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流）を取った表。"
+             "横に段階（1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流、7 運用する）を取った表。"
              "PM が Issue に書き、Skill が Issue と knowledge/ を読み、Subagent がデータモデル案と構成案を作り PR を出す。"
              "Actions が検査 V1〜V8 と L2 を走らせ、人が結果を読んで承認するか差し戻す。差し戻しは AI が直して同じ PR に push する。"
              "承認はルールセットと CODEOWNERS で必須にし、main にマージされた差分が knowledge/ に還流して次の案件で読まれる。"
-             "AWS（Glue Data Catalog の検索、Aurora への DDL 適用とカタログ同期）は G3 から点線で示す。"
+             "Subagent は構成と一緒に IaC も書き、Actions が IaC の差分を出し、承認されたものを AWS の環境へ反映する（検証環境から）。"
+             "7 運用するでは、AWS Ops Agent と Claude Code が CloudWatch・CloudTrail などの環境のデータを読み取りで読み、障害の原因と予防策を出して人へ結果を返し、Issue と IaC・コードの改善の PR にする（次の 1 の依頼になる）。人は原因を判断し、環境の操作を 1 件ずつ承認する。"
+             "AWS（Glue Data Catalog の検索、AWS の環境、Aurora への DDL 適用とカタログ同期、運用の AWS）は G3 から点線で示す。"
              "最下段は各段階で扱うもの（オブジェクト）。1 は Issue とテンプレート、2 は knowledge/ の YAML（業務・台帳・判定・標準・決定）と CLAUDE.md、"
-             "3 は台帳の差分 entities-diff.yaml・ER 図・DDL 案・arch.md と adr.md、プログラム（API・画面・テスト）は点線で未設計、"
-             "4 は検査 tools/validate/・schemas/・チェック結果・L2 の講評、5 は CODEOWNERS と承認の記録、"
-             "6 は knowledge/ とタグ・db/migrations/ の版番号つき SQL・db/reference/・台帳と ER の HTML・task-log と Memory。"
+             "3 は台帳の差分 entities-diff.yaml・ER 図・DDL 案・arch.md と adr.md・infra/（IaC のコード）、プログラム（API・画面・テスト）は点線で未設計、"
+             "4 は検査 tools/validate/・schemas/・チェック結果・L2 の講評・IaC の差分、5 は CODEOWNERS と承認の記録、"
+             "6 は knowledge/ とタグ・db/migrations/ の版番号つき SQL・db/reference/・台帳と ER の HTML・task-log と Memory・環境（IaC で反映した状態）、"
+             "7 は環境のデータ（状態・ログ・CloudTrail・費用）・調査の記録・Issue。"
              "人・Claude Code・GitHub・GitHub Actions・AWS とオブジェクトの種類をアイコンで示す。")
 
 A03_DRAWIO = ERP / "architecture/drawio/a-03-product-structure.drawio"
@@ -3988,13 +4096,14 @@ A03_LABEL = ("GrowthNow の製品構成。上段は業務アプリで、ERP（�
 A24_DRAWIO = ERP / "architecture/drawio/a-24-software-factory.drawio"
 A24_LABEL = ("GrowthNow のソフトウェアファクトリー（近い将来・素案）。上段は人の仕事（PM・開発担当者・業務の担当）で、知識ベースを整理する（過去案件を知識にし、AI の改善案をチェックして取り込む）、"
              "次のアプリの仕様と事業を考える、ループ中の例外を確認・判断する、打鍵の結果を確認する、の 4 つ。"
-             "中段は AI の自動ループで、両端を楕円の弧でつないだトラック型に、投入口（仕様のチケット）→ 設計 → AI が承認 → 開発 → AI が承認 → テスト → AI が承認 → リリース（本番 AWS）→ "
-             "段階反映（AI が判定）→ 打鍵（AI が Playwright で操作し録画・画面・ログを残す。人は後から結果を確認）→ 運用・監視（CloudWatch）→ 投入口へ戻る。"
+             "中段は AI の自動ループで、両端を楕円の弧でつないだトラック型に、投入口（仕様のチケット）→ 設計（データモデル・構成・IaC）→ AI が承認 → 開発 → AI が承認 → テスト → AI が承認 → リリース（Actions が IaC とアプリを本番 AWS へ）→ "
+             "段階反映（AI が判定）→ 打鍵（AI が Playwright で操作し録画・画面・ログを残す。人は後から結果を確認）→ 運用・監視（CloudWatch と AWS Ops Agent が障害を調べ、原因・予防策をチケットにする）→ 投入口へ戻る。"
              "ループの内側に、各工程の中も AI が回す小さなループ（作る＝Claude Code → レビュー＝別の AI → 承認＝AI、だめなら AI が差し戻す）と、"
-             "例外だけ人へ呼ぶ枠（判定基準を満たせない・AI の差し戻しで直らない、区分の確定・会計・税・電子帳簿保存法・権限・テナント・公開 API の契約、検査を弱める変更、予算を超える）。"
-             "左は知識ベース（AWS）で、Amazon S3・AWS Glue Data Catalog・Amazon Aurora のアイコンと、製品の知識 K1〜K8・過去案件 K9・開発の仕方 K10（案）。"
+             "例外だけ人へ呼ぶ枠（判定基準を満たせない・AI の差し戻しで直らない、区分の確定・会計・税・電子帳簿保存法・権限・テナント・公開 API の契約、検査を弱める変更、本番環境の操作（N42）、予算を超える）。"
+             "左は知識ベース（AWS）で、Amazon S3・AWS Glue Data Catalog・Amazon Aurora のアイコンと、製品の知識 K1〜K8・過去案件 K9・開発の仕方 K10（案）・環境の知識 K11（案）。"
              "左の知識ベースから投入口へ、ループが知識を読む線がある。下段はラインを直すループで、設計・開発・テスト・リリースから実行の記録（PR・Issue・Actions の結果。打鍵・運用を含む全工程）へ矢印が向き、GitHub Actions × Claude Code が定期に集計し、"
-             "Claude Code が改善案の PR を出し、人がチェックして取り込み、知識ベースに戻る。最下段は土台（ハーネス・GitHub・GitHub Actions・Claude Code・モデル Claude・Playwright・Ubuntu のランナー・Docker）。")
+             "Claude Code が改善案の PR を出し、人がチェックして取り込み、知識ベースに戻る。最下段は土台（ハーネス・GitHub・GitHub Actions・Claude Code・モデル Claude・Playwright・Ubuntu のランナー・Docker）。"
+             "土台に AWS Ops Agent（障害の調査・リスク判定）と IaC（書き方は N41）を含む。")
 
 
 # ── A-11 知識のメタモデル（ER 風） ──
@@ -4206,7 +4315,7 @@ if __name__ == "__main__":
                                      ("a-01", with_strip(architecture(), {"L1", "GW", "L3", "L4", "L5", "L6", "X"})),
                                      ("a-02", module_maturity()),
                                      ("a-03", drawio_svg(A03_DRAWIO, "A03", A03_LABEL))],
-        "architecture/01-business": [("y-06", business_map()), ("y-07", dx_level_map()), ("y-05", biz_flow()), ("y-01", revenue_path())],
+        "architecture/01-business": [("y-06", business_map()), ("y-08", target_map()), ("y-07", dx_level_map()), ("y-05", biz_flow()), ("y-01", revenue_path())],
         "architecture/03-infrastructure": [("e-01", with_strip(system_landscape(), {"L1", "L2", "GW", "L3", "L4", "L5", "L6", "L7", "X"})),
                                           ("a-13", drawio_svg(A13_DRAWIO, "A13", A13_LABEL)),
                                           ("a-14", drawio_svg(A14_DRAWIO, "A14", A14_LABEL))],
@@ -4224,7 +4333,8 @@ if __name__ == "__main__":
                                         ("a-09", future_stages())],
         "architecture/06-ai-driven-future": [("a-10", drawio_svg(A10_DRAWIO, "A10", A10_LABEL)), ("a-11", knowledge_model()),
                                              ("a-12", ai_flow()),
-                                             ("a-24", drawio_svg(A24_DRAWIO, "A24", A24_LABEL))],
+                                             ("a-24", drawio_svg(A24_DRAWIO, "A24", A24_LABEL)),
+                                             ("a-25", env_loop())],
         "system-implementation-design": [
             ("o-01", positioning("system-implementation-design")),
             ("a-10", drawio_svg(A10_DRAWIO, "A10", A10_LABEL)),
