@@ -501,7 +501,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>N46</td><td>案件のリポジトリを、アプリとインフラ（IaC）の 2 つにするか（1 つにまとめてパスと環境の承認で分ける案もある）</td><td>案件のリポジトリの構成・CODEOWNERS・Actions の権限（OIDC のロール）が決まらない</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §9.1</td><td>🔴 未起票の候補（オーナーの意向は 2 つ。決める人の案: アーキ + 笹尾、期限の案: 最初の案件のリポジトリを作る前。いずれも未合意）</td></tr>
 <tr><td>N47</td><td>マイグレーションの現新比較で、許容する差の範囲と合格の条件を誰が決めるか</td><td>現新比較の合否が決まらず、マイグレーションの受入ができない</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §7.4</td><td>🔴 未起票の候補（決める人の案: 顧客の業務の担当 + PM、期限の案: マイグレーションの案件の設計の承認まで。いずれも未合意）</td></tr>
 <tr><td>N48</td><td>マイグレーションで、現行のソースと本番のデータの写しを、どこで・どう伏せて AI に扱わせるか（顧客の環境で動かす / 伏せて検証環境へ持ち出す / 出力だけを受け取る）</td><td>現行の調査と現新比較の入力が決まらない。顧客の情報が実行の記録に残る</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §7.5</td><td>🔴 未起票の候補（決める人の案: 企画 + 笹尾、期限の案: 最初のマイグレーションの案件の契約まで。いずれも未合意。D-17（旧 N45）と同じく進行中の案件の入力の話）</td></tr>
-<tr><td>N50</td><td>要件定義の入力（D-17）で、何をどう伏せるか（伏せる範囲、人の仮の名前を同じ人を同じ記号にするか役割で書くか、手元のファイルとページを画像として読む PDF の伏せ方）。定期の取り込みを API で残すか、残すなら取り込み先をどこにするか</td><td>hooks H2・H13 の中身と、要望一覧の「要望を出した人」・決定の記録の「決めた人」の書き方が決まらない。手元の RFP を読ませてよいかが決まらない</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §4.5</td><td>🔴 未起票の候補（D-17 の残りから起こした。決める人の案: 企画 + 笹尾、期限の案: 要件定義チームを試す前。いずれも未合意）</td></tr>
+<tr><td>N50</td><td>要件定義の入力（D-17）で、何をどう伏せるか（伏せる範囲、人の仮の名前を同じ人を同じ記号にするか役割で書くか、手元のファイルとページを画像として読む PDF の伏せ方）。定期の取り込みを API で残すか、残すなら取り込み先をどこにするか</td><td>hooks H2・H13 の中身と、要望一覧の「要望を出した人」・決定の記録の「決めた人」の書き方が決まらない。手元の RFP を読ませてよいかが決まらない</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §0・§4.3・§4.5・§8.6・§11</td><td>🔴 未起票の候補（D-17 の残りから起こした。決める人の案: 企画 + 笹尾、期限の案: 要件定義チームを試す前。いずれも未合意）</td></tr>
 </tbody></table></div>
 <blockquote>候補は <strong>45 件</strong>（N1〜N27・N31〜N50 のうち未決のもの）。</blockquote>
 <hr>
@@ -628,8 +628,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>N46</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §9.1・§11</td><td>案件のリポジトリの構成と Actions の権限が決まらない</td></tr>
 <tr><td>N47</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §7.4・§11</td><td>現新比較の合否が決まらない</td></tr>
 <tr><td>N48</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §7.5・§11</td><td>現行の調査と現新比較の入力が決まらない</td></tr>
-<tr><td>N50</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §0・§4.5・§8.6・§11</td><td>hooks H2・H13 の中身と、要望を出した人・決めた人の書き方が決まらない</td></tr>
 <tr><td>D-18（旧 N49）</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §4.6・§11</td><td>（決定済み）残り: 回答期限の既定</td></tr>
+<tr><td>N50</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §0・§4.3・§4.5・§8.6・§11</td><td>hooks H2・H13 の中身と、要望を出した人・決めた人の書き方が決まらない</td></tr>
 </tbody></table></div>
 <h3>5.2 文書ごとに出てくる未決（索引）</h3>
 <p>本文に ID が出てくる未決（§1 と §4 の未決のみ）。<code>tools/erp/build-ledger-index.py</code> が書き出す。</p>
@@ -675,7 +675,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-19 01:02</p>
+  <p class="updated">生成: 2026-12-19 01:03</p>
 </div>
 
 <div id="figBar">
