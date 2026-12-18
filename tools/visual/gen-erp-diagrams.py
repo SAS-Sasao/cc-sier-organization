@@ -350,7 +350,7 @@ def positioning(current: str, sub: str = "") -> str:
 
     # ── 状態 ──
     g.append(docbox(cx[1] - 180, 434, 360, 72, "PM-04 未決事項台帳",
-                    [("何が決まっていないか — 未決 38・確認中 1 / 決定 16", 11, M, 400)],
+                    [("何が決まっていないか — 未決 38・確認中 1 / 決定 19", 11, M, 400)],
                     current=(current == "open-questions"), accent=WARN, tone=BG3))
     g.append(f'<text x="{cx[1]}" y="{524}" text-anchor="middle" font-size="10.5" fill="{M}">'
              f'台帳に載っていない未決は「決まった」ものとして扱われる</text>')
@@ -4417,7 +4417,7 @@ def req_team() -> str:
     u = "a30"
     g = [_mk(u)]
     _tx(g, 20, 24, "要件定義チーム — PMBOK 第 8 版の 7 つのパフォーマンス領域と、SIer の要件定義に固有の担当", 13.5, AC2, 700)
-    g.append(_bbox(20, 112, 180, 198, "入力（MCP で読む）", ["RFP（PDF・Word・PPT・Excel）", "議事録・チャット（M365）", "チケット（Backlog・Jira）", "hooks H13 で伏せ字に", "してから AI に渡す", "過去案件の型（K9）"]))
+    g.append(_bbox(20, 112, 180, 198, "入力（MCP で読む）", ["RFP（PDF・Word・PPT・Excel）", "議事録・チャット（M365）", "チケット（Backlog・Jira）", "議事録などは H13 で", "伏せ字にして渡す", "過去案件の型（K9）"]))
     g.append(_bbox(240, 44, 600, 54, "リード: PM のセッション + Skill req-team", ["計画・割り振り・突き合わせ。問合せ一覧（INQ）をまとめ、PM が顧客に送る"], col=T))
     P, S = AC2, AC
     rows = [
@@ -4441,7 +4441,7 @@ def req_team() -> str:
     g.append(_bbox(880, 44, 280, 250, "出すもの（docs/01-requirements/）",
                    ["RFP 項目一覧・入力の整理表", "要望一覧（RQ）・スコープ定義", "未決の一覧（Q）・問合せ一覧（INQ）", "ステークホルダー一覧・会議体", "WBS・スケジュール",
                     "課題・リスク管理表（IS・RK）", "PJ 計画書", "機能要件（BP・FN）", "非機能要件（NF）",
-                    "構成の全体イメージ・利用技術", "見積もり（工数・金額）"], col=AC))
+                    "構成の全体イメージ・利用技術", "見積もり（工数・金額）", "用語集（TM。確定は人）"], col=AC))
     _ar(g, u, [(840, 250), (876, 250)])
     _ar(g, u, [(1020, 294), (1020, 308)], WARN, "w")
     _gatebox(g, 880, 312, 280, 70, [("要件の承認（人）", 700), ("顧客と読み合わせ・設計を止める問合せは回答済み", 400), ("金額は人が決める → タグ req/vN", 400)])
@@ -4451,11 +4451,11 @@ def req_team() -> str:
         "緑 = PMBOK に無く、SIer の要件定義に固有の担当", 10.5, M)
     _tx(g, 20, 514, "メンバーどうしは直接メッセージで食い違いを指摘し合う（Agent Teams）。領域とプロセスの名前は二次情報で確認し、PMI の原文では確かめていない。全体が案", 10.5, M)
     return _svg(1180, 530,
-                "要件定義チームの構成（案）。入力は顧客の RFP（PDF・Word・PowerPoint・Excel）・議事録・チャット・チケット（MCP で読むだけにし、hooks H13 で伏せ字にしてから渡す）・既存資料・過去案件の型。リードは PM のセッションと Skill req-team。"
+                "要件定義チームの構成（案）。入力は顧客の RFP（PDF・Word・PowerPoint・Excel）・議事録・チャット・チケット（MCP で読むだけにし、議事録・チャット・チケットは hooks H13 で伏せ字にしてから渡す。RFP は伏せない）・既存資料・過去案件の型。リードは PM のセッションと Skill req-team。"
                 "メンバーは PMBOK 第 8 版の領域から引いた 6 つ: req-elicitor（要望を出典つきで抜き出す、スコープ）、stakeholder-analyst（ステークホルダー）、"
                 "scope-analyst（スコープと WBS・未決）、pm-planner（PJ 計画書・日程、ガバナンス・スケジュール・資源）、risk-manager（課題とリスク）、"
                 "estimator（工数・金額の見積もりの案、ファイナンス）。SIer の要件定義に固有の 3 つ: fr-analyst（機能要件）、nfr-analyst（非機能要件、非機能要求グレード）、"
-                "system-architect（構成と利用技術）。req-reviewer が 4 観点（網羅・整合・顧客の言葉との対応・設計できる粒度か）で採点する。リードが問合せ一覧（INQ）をまとめ、PM が顧客に送る。出すものは要件定義書一式 11 種と RFP 項目一覧・入力の整理表・問合せ一覧で、人（PM と顧客）が承認してタグ req/vN を打ち、設計チームへ渡す。",
+                "system-architect（構成と利用技術）。req-reviewer が 4 観点（網羅・整合・顧客の言葉との対応・設計できる粒度か）で採点する。リードが問合せ一覧（INQ）をまとめ、PM が顧客に送る。出すものは要件定義書一式 11 種と RFP 項目一覧・入力の整理表・問合せ一覧・用語集（確定は PM と業務の担当。顧客の承認は N51）で、要件定義書一式を人（PM と顧客）が承認してタグ req/vN を打ち、設計チームへ渡す。",
                 "\n  ".join(g))
 
 
@@ -4840,7 +4840,7 @@ def harness_hooks() -> str:
                                                   "合格の条件（仕様書と期待値）を、ループの中の AI が変えられない場所に置く（agent_type で判定）"], col=WARN))
     g.append(_bbox(600, 380, 560, 76, "公式の決まり（2026-12-18 に確認）", ["Stop で続けさせるのは連続 8 回で打ち切り（環境変数で変更可）",
                                                                    "TaskCompleted・TeammateIdle は終了コード 2 で完了を止めて差し戻す（Agent Teams）"], col=AC))
-    _tx(g, 590, 482, "全体が案。H2・H13 の伏せ字の範囲は N45、Skill と Subagent の数は試しに 1 機能を通してから見直す", 10.5, M, 400, "middle")
+    _tx(g, 590, 482, "全体が案。取り方は D-17・D-19（MCP で都度読み、原文を置かない。RFP は伏せない）、議事録などの伏せ字の範囲は N50、Skill と Subagent の数は試しに 1 機能を通してから見直す", 10.5, M, 400, "middle")
     return _svg(1180, 498,
                 "ハーネスの部品と hooks（案）。置き場所は 3 つ: ハーネスの Plugin（Skill: req-team・design-team・build-loop など 17、Subagent 約 30、hooks のスクリプト、検査とテンプレート、案件の型の定義）、"
                 "アプリのリポジトリ（CLAUDE.md 200 行未満、対象パスつきのルール、settings.json と .mcp.json）、各人の手元（Agent Teams を有効にする設定）。"
