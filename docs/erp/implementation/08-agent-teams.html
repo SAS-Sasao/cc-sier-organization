@@ -312,7 +312,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-04 未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 16</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 18</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -354,7 +354,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><strong>案件の型（標準 / マイグレーション）ではチームを増やさない。</strong> チームは工程（要件定義・設計・実装）で切り、マイグレーションは各チームに担当と検査を足す。期待値は現行の動きから取り、現新比較の結果を受入の証拠に加える（§7）</li>
 <li><strong>AI が読む本体は Gherkin（振る舞い）で、細部は詳細の YAML で補う。</strong> Gherkin は受け入れの条件なので、顧客・PM・業務の担当も直接読んで承認する。<strong>人が読む文書は YAML から HTML と M365（Word・Excel・PowerPoint）を生成する</strong>（§5.3。YAML は人と AI の間の中間点）。DB は YAML から DDL とスキーマのマイグレーションをプログラムで作り、スキーマのマイグレーションは Actions が PR に足す（§5.6）</li>
 <li><strong>単体テストのパターン（網羅の仕様と期待値）は、設計チームが詳細設計と同時に書き、仕様書と一緒に凍結する。</strong> 実装チームはそれをテストコードに起こす（TDD）だけにし、書く AI によってテストがぶれないようにする。網羅の判定はプログラムで行う（§5.7）</li>
-<li><strong>要件定義の入力（顧客の RFP・チャット・議事録・チケット）は MCP で読み（定期の取り込みは API）、整理まで要件定義チームが行う。</strong> RFP（PDF・Word・PowerPoint・Excel）と Microsoft 365 の議事録・チャットは、Anthropic が提供する claude.ai の <strong>Microsoft 365 のコネクタ</strong>で読む案だ（Anthropic の公式の Plugin の一覧に Microsoft 365 の Plugin は無い）。書き込みの道具は止め、取ってきた中身は hooks で伏せ字にしてから AI に渡す（§4.5）</li>
+<li><strong>要件定義の入力（顧客の RFP・チャット・議事録・チケット）は MCP で読み（定期の取り込みを API にするかは N50）、整理まで要件定義チームが行う。</strong> RFP（PDF・Word・PowerPoint・Excel）と Microsoft 365 の議事録・チャットは、Anthropic が提供する claude.ai の <strong>Microsoft 365 のコネクタ</strong>で読む案だ（Anthropic の公式の Plugin の一覧に Microsoft 365 の Plugin は無い）。書き込みの道具は止め、取ってきた中身は hooks で伏せ字にしてから AI に渡す（§4.5）</li>
 <li><strong>要件が明確でないもの・設計できない粒度の記載は、問合せ一覧（<code>INQ-NNN</code>）にして顧客に聞く。</strong> 欠けや曖昧な言葉はプログラムで候補を出し、問いの形にするのは AI、送るのは PM だ。設計できない粒度の問合せが残ったままでは要件を承認しない（§4.6）</li>
 </ol>
 <hr>
@@ -640,7 +640,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>出すもの</th><th>中身</th><th>ID の付け方（案）</th><th>書くメンバー</th></tr></thead><tbody>
 <tr><td>RFP 項目一覧</td><td>RFP を 1 項目ずつに分けたもの: 本文・出典（ファイル・ページなど）・種類（要求・制約・前提・提出物・評価の基準）・行き先（要望 <code>RQ</code> / 対象外と理由 / 問合せ <code>INQ</code>）（§4.5）</td><td><code>RFP-NNN</code></td><td><code>req-elicitor</code></td></tr>
 <tr><td>入力の整理表</td><td>取り込んだ発言・チケットを要望・課題・決定・質問・前提に分けた一覧と出典（§4.5）</td><td><span class="badge b-mute">—</span></td><td><code>req-elicitor</code></td></tr>
-<tr><td>要望一覧</td><td>要望・出典・要望を出した人（記号か役割。§4.5 の伏せ字）・扱い（要件にした／対象外／未決）</td><td><code>RQ-001</code></td><td><code>req-elicitor</code></td></tr>
+<tr><td>要望一覧</td><td>要望・出典・要望を出した人（記号か役割。N50）・扱い（要件にした／対象外／未決）</td><td><code>RQ-001</code></td><td><code>req-elicitor</code></td></tr>
 <tr><td>スコープ定義</td><td>対象・対象外・前提・制約</td><td><span class="badge b-mute">—</span></td><td><code>scope-analyst</code></td></tr>
 <tr><td>未決の一覧（プレースホルダ）</td><td>決まっていないこと・決める人・期限・止まるもの</td><td><code>Q-NN</code>（本案件の未決事項台帳と同じ形）</td><td><code>scope-analyst</code></td></tr>
 <tr><td>問合せ一覧</td><td>顧客に聞くこと: 出典・種類・問い・推す案・止まるもの・回答期限・状態・回答と反映先（§4.6）。人が読む形は YAML から Excel を生成する</td><td><code>INQ-NNN</code></td><td>リード（候補はメンバー・設計チーム）</td></tr>
@@ -670,20 +670,20 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>チケット（Jira・Confluence）</td><td>Atlassian MCP Server</td><td>Atlassian の公式。v2 が出ており、2027-03-01 に v1 の利用は v2 の道具に切り替わる</td></tr>
 <tr><td>チャット（Slack）</td><td>Slack MCP Server</td><td>Slack の公式。メッセージの検索・取得ができ、送信の道具も持つ。MCP のクライアントはワークスペースの管理者が承認する</td></tr>
 <tr><td>RFP・資料（SharePoint・OneDrive にある PDF・Word・PowerPoint・Excel）</td><td>claude.ai の Microsoft 365 のコネクタ（Anthropic が提供）</td><td>Word・Excel・PowerPoint（古い <code>.doc</code>・<code>.xls</code>・<code>.ppt</code> を含む）と PDF を読める。OneNote は読めない。仕事用のアカウントでは、組織の管理者が接続を用意し、Microsoft Entra の全体管理者が承認する。書き込み（ファイルの作成・削除、メールの送信）は管理者が許したときだけ（Claude の公式ドキュメント）</td></tr>
-<tr><td>RFP（メールの添付などで手元にあるファイル）</td><td>Claude Code の Read（PDF）と、Anthropic の公式の Plugin <code>document-skills</code>（docx・pdf・pptx・xlsx の Skill）</td><td>Read は PDF を読み、10 ページを超えると 1 回 20 ページまでに分けて読む（ページを画像にする poppler が要る）。<code>document-skills</code> は Anthropic の skills のリポジトリから Plugin として入れる（README）。Word・PowerPoint・Excel を Markdown に変える道具には Microsoft の MarkItDown もある（README）。<strong>この経路は hooks H13（MCP の道具だけが対象）を通らない。</strong> 手元のファイルは、先にプログラム（MarkItDown など）でテキストにして伏せ字にしてから読ませる案とし、ページを画像として読む PDF（スキャンなど）は文字の置き換えで伏せられないため、読ませるかは D-17 の残りとして決める</td></tr>
+<tr><td>RFP（メールの添付などで手元にあるファイル）</td><td>Claude Code の Read（PDF）と、Anthropic の公式の Plugin <code>document-skills</code>（docx・pdf・pptx・xlsx の Skill）</td><td>Read は PDF を読み、10 ページを超えると 1 回 20 ページまでに分けて読む（ページを画像にする poppler が要る）。<code>document-skills</code> は Anthropic の skills のリポジトリから Plugin として入れる（README）。Word・PowerPoint・Excel を Markdown に変える道具には Microsoft の MarkItDown もある（README）。<strong>この経路は hooks H13（MCP の道具だけが対象）を通らない。</strong> 手元のファイルは、先にプログラム（MarkItDown など）でテキストにして伏せ字にしてから読ませる案とし、ページを画像として読む PDF（スキャンなど）は文字の置き換えで伏せられないため、読ませるかは N50 で決める</td></tr>
 <tr><td>議事録・チャット（Microsoft 365・Teams）</td><td>claude.ai の Microsoft 365 のコネクタ。代わりに Microsoft の Work IQ MCP</td><td>コネクタは Teams のチャット・チャンネルと<strong>会議の文字起こし</strong>を読める。ただし Microsoft は既定で文字起こしをアプリに読ませないため、Teams の管理者の設定が要る（Claude の公式ドキュメント）。Work IQ MCP は 2026-06-16 に一般提供で、使った分の課金（Microsoft のブログ）</td></tr>
 <tr><td>チケット（GitHub Issues）</td><td>GitHub の MCP か <code>gh</code></td><td>本リポジトリで使っている</td></tr>
 </tbody></table></div>
 <div class="table-wrap"><table>
 <thead><tr><th>経路</th><th>いつ使う</th><th>中身の置き場所</th></tr></thead><tbody>
 <tr><td><strong>MCP（推す）</strong></td><td>要件定義チームのセッションで、要る期間・チャンネル・チケット・RFP を都度読む。チームメイトも案件のリポジトリの MCP の設定を読む（公式ドキュメント）。claude.ai のコネクタは、Claude Code に claude.ai のアカウントでログインしていれば自動で使える。<strong>API キーや長期のトークンでのログインでは読み込まれない</strong>（Claude Code の公式ドキュメント）ため、Actions の中では使えず、手元の要件定義のセッション専用になる</td><td>リポジトリに原文を置かない。要望一覧・RFP 項目一覧には出典（システム・ID・URL・ページ・取得日時）だけを残す</td></tr>
-<tr><td>API（定期の取り込み）</td><td>会議が多く、毎回 MCP で読むと遅い・費用がかさむとき。Actions が前回からの差分を取る</td><td>リポジトリには置かない（D-17）。取り込み先はリポジトリの外にする</td></tr>
+<tr><td>API（定期の取り込み）</td><td>会議が多く、毎回 MCP で読むと遅い・費用がかさむとき。Actions が前回からの差分を取る</td><td>リポジトリには置かない（D-17）。この経路を残すかと取り込み先は N50（案: リポジトリの外）</td></tr>
 </tbody></table></div>
 <p><strong>取ってくるときの守り（案。どれも作っていない。確認事項一覧の AI-08-27・AI-08-28）:</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>守り</th><th>中身</th></tr></thead><tbody>
 <tr><td>読むだけ</td><td>投稿・課題の作成・更新・削除・メールの送信・ファイルの変更の道具は、案件のリポジトリの <code>settings.json</code> の deny で止める。claude.ai のコネクタは、組織の設定で道具ごとに止められる（<code>blocked</code> にすると Claude Code は道具を見せない。公式ドキュメント）。トークンも読み取りの権限に絞る</td></tr>
-<tr><td>伏せ字</td><td>MCP の道具の出力を hooks H13（<code>PostToolUse</code>）が受け、顧客名・個人の名前・メールアドレス・電話番号を置き換えてから AI に渡す（<code>updatedToolOutput</code>。公式ドキュメント）。<strong>個人の名前は、案件の中で同じ人を同じ記号（例: <code>P-07</code>）に置き換え、記号と実名の対応表は AI が読めない場所に置く</strong>（要望を出した人・決めた人を記号で追えるようにするため。D-17 で決めた。役割で書く案もある）。置き換えた値は道具の出力の形に合わせる（合わないと元の出力が渡ることがある）。<strong>置き換わるのは Claude が見る出力だけで、OpenTelemetry のスパンなどの計測は置き換える前の元の出力を記録する</strong>（公式ドキュメント）ため、計測と実行の記録（H11）に元の顧客情報が残らないかを確かめる</td></tr>
+<tr><td>伏せ字</td><td>MCP の道具の出力を hooks H13（<code>PostToolUse</code>）が受け、顧客名・個人の名前・メールアドレス・電話番号を置き換えてから AI に渡す（<code>updatedToolOutput</code>。公式ドキュメント）。<strong>個人の名前は、案件の中で同じ人を同じ記号（例: <code>P-07</code>）に置き換え、記号と実名の対応表は AI が読めない場所に置く案</strong>（要望を出した人・決めた人を記号で追えるようにするため。役割で書く案もある。どちらにするかと伏せる範囲は N50）。置き換えた値は道具の出力の形に合わせる（合わないと元の出力が渡ることがある）。<strong>置き換わるのは Claude が見る出力だけで、OpenTelemetry のスパンなどの計測は置き換える前の元の出力を記録する</strong>（公式ドキュメント）ため、計測と実行の記録（H11）に元の顧客情報が残らないかを確かめる</td></tr>
 <tr><td>読む範囲</td><td>読むチャンネル・プロジェクト・期間を案件の設定に書き、それ以外は読まない</td></tr>
 <tr><td>認証情報</td><td><code>.mcp.json</code> には書かず、環境変数で渡す（<code>.mcp.json</code> は環境変数の展開に対応する。公式ドキュメント）</td></tr>
 <tr><td>記録</td><td>どの道具で何を何件読んだかを実行の記録に残す（hooks H11）</td></tr>
@@ -726,7 +726,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><code>req-elicitor</code> が回答を要件に反映し、状態を反映済みにする。決まったことは決定の記録にも残す</li>
 <li>要件のタグを打つ前に、止まるものが設計の問合せが未回答で残っていないことを確かめる。<strong>タグは人が手で打たず、PM が起動する workflow（<code>req-release</code>）が <code>spec-check</code> の要件の検査を通したときだけ打つ。</strong> 人の手の push でタグを作れないよう、タグのルールセットで workflow の GitHub App だけを例外にする（GitHub のルールセットはタグにも効き、例外に GitHub App を指定できる。公式ドキュメント）。未回答が残っていれば打たない（仮置きにした分を除く）</li>
 </ol>
-<p><strong>問合せ一覧は既定で Excel にし、顧客の指定があればその形式で対応する。やり取りは AI からも見られるようにする</strong>（未決事項台帳の D-18。2026-12-19 にオーナーが決めた）。置き場所の具体（GitHub で管理する / SharePoint を OneDrive で同期する など）は案件ごとに決める。回答期限の既定は決めていない。</p>
+<p><strong>問合せ一覧は既定で Excel にし、顧客の指定があればその形式で対応する。やり取りは AI からも見られるようにする</strong>（未決事項台帳の D-18）。置き場所の具体（GitHub で管理する / SharePoint を OneDrive で同期する など）は案件ごとに決める。回答期限の既定は決めていない。</p>
 <hr>
 <h2 id="h5">5. 設計チーム</h2>
 <!-- diagram:a-31 -->
@@ -1541,7 +1541,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="612" y="401" font-size="13" font-weight="700" fill="var(--text)">公式の決まり（2026-12-18 に確認）</text>
   <text x="612" y="420" font-size="10.5" fill="var(--muted)">Stop で続けさせるのは連続 8 回で打ち切り（環境変数で変更可）</text>
   <text x="612" y="436" font-size="10.5" fill="var(--muted)">TaskCompleted・TeammateIdle は終了コード 2 で完了を止めて差し戻す（Agent Teams）</text>
-  <text x="590" y="482" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">全体が案。H2・H13 の伏せ字の範囲は D-17（MCP で都度読み、原文を置かない）、Skill と Subagent の数は試しに 1 機能を通してから見直す</text>
+  <text x="590" y="482" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">全体が案。取り方は D-17（MCP で都度読み、原文を置かない）、H2・H13 の伏せ字の範囲は N50、Skill と Subagent の数は試しに 1 機能を通してから見直す</text>
 </svg>
 </div>
 <!-- /diagram:a-32 -->
@@ -1627,12 +1627,12 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>契機（イベント）</th><th>対象</th><th>やること</th><th>止めるか</th></tr></thead><tbody>
 <tr><td>H1</td><td><code>SessionStart</code></td><td><span class="badge b-mute">—</span></td><td>状態を読む: ブランチ・Issue・関門の状態・ループの回数・未決の一覧を要約して渡す</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>H2</td><td><code>UserPromptSubmit</code></td><td><span class="badge b-mute">—</span></td><td>顧客名・個人の名前・メールアドレスらしき文字列を見つけたら警告する（要件定義の入力。D-17）</td><td>警告</td></tr>
+<tr><td>H2</td><td><code>UserPromptSubmit</code></td><td><span class="badge b-mute">—</span></td><td>顧客名・個人の名前・メールアドレスらしき文字列を見つけたら警告する（要件定義の入力。伏せる範囲は N50）</td><td>警告</td></tr>
 <tr><td>H3</td><td><code>PreToolUse</code></td><td><code>Edit</code>・<code>Write</code></td><td><strong>合格の条件を守る</strong>: <code>specs/features/**</code>・<code>specs/design/**</code>（マイグレーションの対応表を含む）・<code>specs/unit/**</code>・<code>tests/golden/**</code> と、確定したテストの期待値（<code>tests/steps/</code>・<code>tests/unit/</code> のうち、PR の本文の状態の表で「確定」とした版）を、<code>agent_type</code> が <code>implementer</code>・<code>review-*</code>・<code>release-engineer</code>・<code>data-migrator</code>・<code>compare-runner</code> のときに書き換えたら止める。生成物の <code>db/schema.sql</code>・<code>db/migrations/**</code> は全員について止める（§5.6）。<code>test-writer</code> はループの段 3 では書けるが、確定のあとは止める（インプリメント設計「BDD のループ」 §4.4）</td><td>止める</td></tr>
 <tr><td>H12</td><td><code>PreToolUse</code></td><td><code>Edit</code>・<code>Write</code></td><td><strong>書いてよい場所を絞る</strong>: <code>agent_type</code> ごとに書いてよいパス（§8.5 の表）以外への書き込みを止める</td><td>止める</td></tr>
 <tr><td>H4</td><td><code>PreToolUse</code></td><td><code>Bash</code></td><td>force push・本番の AWS への書き込み・秘密情報の読み出しを止める。H3・H12 で守るパス（<code>specs/</code>・確定したテスト）へ Bash で書き込むコマンド（<code>sed -i</code>・リダイレクトなど）も止める。コマンドの文字列で見分けるため漏れは残り、最後は CODEOWNERS と <code>spec-check</code> がマージの段で止める</td><td>止める</td></tr>
 <tr><td>H5</td><td><code>PostToolUse</code></td><td><code>Edit</code>・<code>Write</code></td><td>整形・lint・Gherkin の構文の検査（非同期）</td><td>警告</td></tr>
-<tr><td>H13</td><td><code>PostToolUse</code></td><td>MCP の道具（<code>mcp__…</code>）</td><td>RFP・チケット・チャット・議事録の出力から顧客名・個人の名前・メールアドレス・電話番号を伏せ字に置き換えてから AI に渡す（<code>updatedToolOutput</code>。§4.5。D-17）</td><td>置き換える</td></tr>
+<tr><td>H13</td><td><code>PostToolUse</code></td><td>MCP の道具（<code>mcp__…</code>）</td><td>RFP・チケット・チャット・議事録の出力から顧客名・個人の名前・メールアドレス・電話番号を伏せ字に置き換えてから AI に渡す（<code>updatedToolOutput</code>。§4.5。伏せる範囲は N50）</td><td>置き換える</td></tr>
 <tr><td>H6</td><td><code>Stop</code></td><td><span class="badge b-mute">—</span></td><td>速い検査（型・lint・単体テスト）を走らせ、落ちていれば終わらせずに続けさせる。<strong>公式の決まりで、連続 8 回続けさせると打ち切られる</strong>（環境変数で上限を変えられる）</td><td>続けさせる</td></tr>
 <tr><td>H7</td><td><code>SubagentStop</code></td><td>レビュアー</td><td>出力が決めた JSON の形か、エビデンスのファイルがあるか</td><td>続けさせる</td></tr>
 <tr><td>H8</td><td><code>TaskCompleted</code></td><td>Agent Teams</td><td>担当の成果物のファイルがあり、ID のつながりの検査（§5.4）が通ったときだけ完了にする</td><td>止める</td></tr>
@@ -1900,8 +1900,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>N47</td><td>マイグレーションの現新比較で、許容する差の範囲と合格の条件を誰が決めるか</td><td>顧客の業務の担当 / PM / 両方の合意</td><td>顧客の業務の担当が決め、PM が記録する</td></tr>
 <tr><td>N48</td><td>現行のソースと本番のデータの写しを、どこで・どう伏せて AI に扱わせるか</td><td>顧客の環境で動かす / 伏せて検証環境へ持ち出す / 出力だけを受け取る</td><td>契約を確かめてから。決まるまで現新比較は出力を受け取る形</td></tr>
 <tr><td>N49</td><td>問合せ一覧を顧客とどの形でやり取りするか。回答期限の既定をどうするか</td><td>Excel を送る / 顧客のチケット管理に起票する / 共有の SharePoint のリスト</td><td><strong>決定（D-18）</strong>: 既定は Excel、顧客の指定があればその形式。やり取りは AI からも見られるようにし、置き場所は案件ごとに決める。回答期限の既定は未決</td></tr>
+<tr><td>N50</td><td>要件定義の入力の伏せ方（伏せる範囲・人の仮の名前・手元のファイルと画像として読む PDF）と、定期の取り込みを API で残すか</td><td>同じ人を同じ記号にする / 役割で書く。API を残す（取り込み先はリポジトリの外）/ MCP だけにする</td><td>記号にする案。手元のファイルは先にテキストにして伏せる（§4.5）</td></tr>
 </tbody></table></div>
-<p>N43〜N49 は<a href="../open-questions.html">未決事項台帳</a>の起票前の候補に足した。<strong>N45 と N49 は 2026-12-19 にオーナーが決め、台帳の D-17・D-18 に移した</strong>（下の表の行は経緯として残す）。<strong>作る順（G1 で 1 機能を通す）はインプリメント設計「BDD のループ」 §8 に置く。</strong></p>
+<p>N43〜N50 は<a href="../open-questions.html">未決事項台帳</a>の起票前の候補に足した。<strong>N45 と N49 は決定し、台帳の D-17・D-18 に移した</strong>（上の表の行は経緯として残す）。N50 は D-17 の残りから起こした。<strong>作る順（G1 で 1 機能を通す）はインプリメント設計「BDD のループ」 §8 に置く。</strong></p>
 <hr>
 <h2 id="h12">12. 採らなかった案</h2>
 <div class="table-wrap"><table>
@@ -1960,7 +1961,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a></li>
 <li><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — ソフトウェアファクトリー（§9）</li>
 </ul>
-  <p class="updated">生成: 2026-12-19 00:58</p>
+  <p class="updated">生成: 2026-12-19 01:02</p>
 </div>
 
 <div id="figBar">

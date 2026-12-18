@@ -350,7 +350,7 @@ def positioning(current: str, sub: str = "") -> str:
 
     # ── 状態 ──
     g.append(docbox(cx[1] - 180, 434, 360, 72, "PM-04 未決事項台帳",
-                    [("何が決まっていないか — 未決 38・確認中 1 / 決定 16", 11, M, 400)],
+                    [("何が決まっていないか — 未決 38・確認中 1 / 決定 18", 11, M, 400)],
                     current=(current == "open-questions"), accent=WARN, tone=BG3))
     g.append(f'<text x="{cx[1]}" y="{524}" text-anchor="middle" font-size="10.5" fill="{M}">'
              f'台帳に載っていない未決は「決まった」ものとして扱われる</text>')
@@ -4840,7 +4840,7 @@ def harness_hooks() -> str:
                                                   "合格の条件（仕様書と期待値）を、ループの中の AI が変えられない場所に置く（agent_type で判定）"], col=WARN))
     g.append(_bbox(600, 380, 560, 76, "公式の決まり（2026-12-18 に確認）", ["Stop で続けさせるのは連続 8 回で打ち切り（環境変数で変更可）",
                                                                    "TaskCompleted・TeammateIdle は終了コード 2 で完了を止めて差し戻す（Agent Teams）"], col=AC))
-    _tx(g, 590, 482, "全体が案。H2・H13 の伏せ字の範囲は D-17（MCP で都度読み、原文を置かない）、Skill と Subagent の数は試しに 1 機能を通してから見直す", 10.5, M, 400, "middle")
+    _tx(g, 590, 482, "全体が案。取り方は D-17（MCP で都度読み、原文を置かない）、H2・H13 の伏せ字の範囲は N50、Skill と Subagent の数は試しに 1 機能を通してから見直す", 10.5, M, 400, "middle")
     return _svg(1180, 498,
                 "ハーネスの部品と hooks（案）。置き場所は 3 つ: ハーネスの Plugin（Skill: req-team・design-team・build-loop など 17、Subagent 約 30、hooks のスクリプト、検査とテンプレート、案件の型の定義）、"
                 "アプリのリポジトリ（CLAUDE.md 200 行未満、対象パスつきのルール、settings.json と .mcp.json）、各人の手元（Agent Teams を有効にする設定）。"
