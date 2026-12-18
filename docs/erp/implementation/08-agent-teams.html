@@ -593,6 +593,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="892" y="212" font-size="10.5" fill="var(--muted)">非機能要件（NF）</text>
   <text x="892" y="228" font-size="10.5" fill="var(--muted)">構成の全体イメージ・利用技術</text>
   <text x="892" y="244" font-size="10.5" fill="var(--muted)">見積もり（工数・金額）</text>
+  <text x="892" y="260" font-size="10.5" fill="var(--muted)">用語集（TM。確定は人）</text>
   <path d="M840,250 L876,250" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a30m)"/>
   <path d="M1020,294 L1020,308" fill="none" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#a30w)"/>
   <rect x="880" y="312" width="280" height="70" rx="10" fill="color-mix(in srgb,var(--warn) 14%,var(--bg2))" stroke="var(--warn)" stroke-width="1.8"/>
@@ -644,6 +645,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>スコープ定義</td><td>対象・対象外・前提・制約</td><td><span class="badge b-mute">—</span></td><td><code>scope-analyst</code></td></tr>
 <tr><td>未決の一覧（プレースホルダ）</td><td>決まっていないこと・決める人・期限・止まるもの</td><td><code>Q-NN</code>（本案件の未決事項台帳と同じ形）</td><td><code>scope-analyst</code></td></tr>
 <tr><td>問合せ一覧</td><td>顧客に聞くこと: 出典・種類・問い・推す案・止まるもの・回答期限・状態・回答と反映先（§4.6）。人が読む形は YAML から Excel を生成する</td><td><code>INQ-NNN</code></td><td>リード（候補はメンバー・設計チーム）</td></tr>
+<tr><td>用語集（ユビキタス言語）</td><td>用語・定義・文脈・顧客の言い方・使わない言い方・対応するエンティティ（§4.7）</td><td><code>TM-NNN</code></td><td>人が確定する（候補は <code>req-elicitor</code>）</td></tr>
 <tr><td>ステークホルダー一覧・会議体</td><td>決める人・関心・連絡の頻度</td><td><span class="badge b-mute">—</span></td><td><code>stakeholder-analyst</code></td></tr>
 <tr><td>WBS・スケジュール</td><td>作業の分解と日程</td><td>WBS 番号（本リポジトリの WBS の拡張スキーマと同じ形）</td><td><code>scope-analyst</code>・<code>pm-planner</code></td></tr>
 <tr><td>課題・リスク管理表</td><td>課題とリスク・影響・対応・期限</td><td><code>IS-NN</code>・<code>RK-NN</code></td><td><code>risk-manager</code></td></tr>
@@ -727,6 +729,33 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>要件のタグを打つ前に、止まるものが設計の問合せが未回答で残っていないことを確かめる。<strong>タグは人が手で打たず、PM が起動する workflow（<code>req-release</code>）が <code>spec-check</code> の要件の検査を通したときだけ打つ。</strong> 人の手の push でタグを作れないよう、タグのルールセットで workflow の GitHub App だけを例外にする（GitHub のルールセットはタグにも効き、例外に GitHub App を指定できる。公式ドキュメント）。未回答が残っていれば打たない（仮置きにした分を除く）</li>
 </ol>
 <p><strong>問合せ一覧は既定で Excel にし、顧客の指定があればその形式で対応する。やり取りは AI からも見られるようにする</strong>（未決事項台帳の D-18）。置き場所の具体（GitHub で管理する / SharePoint を OneDrive で同期する など）は案件ごとに決める。回答期限の既定は決めていない。</p>
+<h3>4.7 用語集（ユビキタス言語） — 言葉の意味は人が決め、AI はそれに従う</h3>
+<p><strong>用語の意味は人（PM と顧客の業務の担当）が取りまとめて決め、AI は決まった用語だけで要件・Gherkin・設計の YAML を書く。</strong> AI は、顧客の言い方と用語のずれを見つけて候補に上げるところまでを受け持ち、意味を決めない。</p>
+<p>ユビキタス言語は、Eric Evans がドメイン駆動設計で使った言葉で、開発者と利用者のあいだで共通の厳密な言葉を作ることを指す。ソフトウェアのモデルに基づかせ、理解が深まるにつれて育てる。業務の専門家は伝わりにくい言葉に異を唱え、開発者は設計を誤らせる曖昧さや食い違いに目を光らせる（<a href="https://martinfowler.com/bliki/UbiquitousLanguage.html">Martin Fowler「UbiquitousLanguage」</a>。Evans の原著は確かめていない）。本書では、この「曖昧さを見つける」側を AI とプログラムに受け持たせる。</p>
+<p><strong>置き場所と形（案）。</strong> アプリのリポジトリの <code>docs/01-requirements/glossary.yaml</code> を原本にし、人が読む形（HTML・Excel）は生成する（§9.2）。成果物一覧の B-6「用語集（ユビキタス言語）」にあたる。初めは共通の知識の K1（業務用語）から引き、案件で決めた用語は案件のリポジトリに置く。共通へ戻すかは N51。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>中身</th></tr></thead><tbody>
+<tr><td>ID</td><td><code>TM-NNN</code></td></tr>
+<tr><td>用語</td><td>要件・Gherkin・設計で使う言い方（1 つに決める）</td></tr>
+<tr><td>定義</td><td>何を指し、何を指さないか。数えられるもの（いつ発生し、いつ終わるか）まで書く</td></tr>
+<tr><td>文脈</td><td>どの業務（<code>BP-NN</code>）での意味か。同じ言葉が業務によって意味を変えるなら、文脈ごとに別の行にする</td></tr>
+<tr><td>顧客の言い方</td><td>顧客が使う別の言い方。見つけたら用語に寄せる</td></tr>
+<tr><td>使わない言い方</td><td>紛らわしいので仕様書に書かない言い方</td></tr>
+<tr><td>対応するもの</td><td>エンティティ・項目・状態の名前（設計の YAML の <code>entities/</code>、共通の知識の K3）</td></tr>
+<tr><td>例</td><td>当てはまる例と、当てはまらない例</td></tr>
+<tr><td>出典</td><td>決めた根拠（<code>RFP-NNN</code>・議事録・<code>INQ-NNN</code> の回答）</td></tr>
+<tr><td>状態</td><td>候補 → 確定（確定にするのは人）</td></tr>
+</tbody></table></div>
+<p><strong>人と AI とプログラムの受け持ち。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>誰が</th><th>やること</th></tr></thead><tbody>
+<tr><td>人（PM・顧客の業務の担当）</td><td>用語を確定する。定義・文脈・使わない言い方を決める。<strong><code>glossary.yaml</code> の確定の行を変える PR は人のレビューを必須にする</strong>（CODEOWNERS で PM と業務の担当。§9.4）</td></tr>
+<tr><td><code>req-elicitor</code></td><td>RFP・議事録を読むとき、顧客の言葉を用語に当てる。用語集に無い言葉・顧客の言い方が割れる言葉は、出典を付けて<strong>候補</strong>として足す。意味が分からないものは問合せ一覧へ（種類「不明確」。§4.6）</td></tr>
+<tr><td>要件定義・設計の各メンバー</td><td>確定した用語だけで書く（Gherkin の決まりは <a href="09-bdd-loop.html">インプリメント設計「BDD のループ」</a> §3.2 の 4）。新しい言葉が要るときは自分で定義せず、候補として要件定義のリードに回す</td></tr>
+<tr><td><code>req-reviewer</code></td><td>観点「顧客の言葉との対応」で、言い換えによって意味が変わっていないかを用語集に当てて見る</td></tr>
+<tr><td>プログラム（<code>spec-check</code> の用語の検査）</td><td>要件・Gherkin・設計の YAML に「使わない言い方」「顧客の言い方」が出たら指摘する。用語の「対応するもの」と設計の YAML のエンティティ名がずれたら指摘する。候補のままの用語を使った要件が残っていたら、要件のタグ（<code>req/vN</code>）を打たない（案）</td></tr>
+</tbody></table></div>
+<p>実装チームは、アプリのリポジトリの CLAUDE.md から用語集へのリンクをたどり（§8.2）、テーブル・クラスの名前を「対応するもの」に合わせる。</p>
 <hr>
 <h2 id="h5">5. 設計チーム</h2>
 <!-- diagram:a-31 -->
@@ -1804,7 +1833,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 │   └── skills/ agents/     案件固有のものだけ（共通はハーネスの Plugin）
 ├── .mcp.json               版を固定。チケット・チャットの MCP（認証情報は環境変数）。M365 は claude.ai のコネクタで、ここには書かない
 ├── docs/
-│   ├── 01-requirements/    要件定義書一式・RFP 項目一覧・問合せ一覧（YAML が原本。人が読む形は生成する。RFP の原本は置かない）
+│   ├── 01-requirements/    要件定義書一式・RFP 項目一覧・問合せ一覧・用語集（YAML が原本。人が読む形は生成する。RFP の原本は置かない）
 │   └── 02-design/          基本設計書一式（同上）
 ├── specs/
 │   ├── features/{業務}/    Gherkin（*.feature）。AI が読む本体
@@ -1849,10 +1878,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h3>9.4 守る設定と Actions</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>設定</th><th>中身（案）</th></tr></thead><tbody>
-<tr><td>CODEOWNERS</td><td><code>docs/01-requirements/</code> → PM、<code>docs/02-design/</code> → 設計の担当、<strong><code>specs/features/</code>・<code>specs/design/</code> → PM と業務の担当（受け入れの条件と、その期待値の細部だから）</strong>、<code>specs/unit/</code> → 設計の担当と業務の担当（期待値）、<code>specs/design/{業務}/entities/</code>・<code>db/</code> → データスチュワード（§5.6）、<code>tests/golden/</code> → 業務の担当（マイグレーションの型）、<code>tests/steps/</code> → 開発の担当。インフラのリポジトリは全体をインフラの担当</td></tr>
+<tr><td>CODEOWNERS</td><td><code>docs/01-requirements/</code> → PM（用語集 <code>glossary.yaml</code> は PM と業務の担当。§4.7）、<code>docs/02-design/</code> → 設計の担当、<strong><code>specs/features/</code>・<code>specs/design/</code> → PM と業務の担当（受け入れの条件と、その期待値の細部だから）</strong>、<code>specs/unit/</code> → 設計の担当と業務の担当（期待値）、<code>specs/design/{業務}/entities/</code>・<code>db/</code> → データスチュワード（§5.6）、<code>tests/golden/</code> → 業務の担当（マイグレーションの型）、<code>tests/steps/</code> → 開発の担当。インフラのリポジトリは全体をインフラの担当</td></tr>
 <tr><td>ルールセット（main の保護）</td><td>PR 必須・検査の合格が必須・CODEOWNERS の承認が必須・force push の禁止・<strong>マージ前にブランチを最新にすることを必須</strong>（スキーマのマイグレーションの版がぶつからないように。§5.6）</td></tr>
-<tr><td><code>spec-check</code></td><td>PR ごと。Gherkin の構文・タグ（要件 ID が実在するか）・§5.4 の ID のつながり。単体テスト仕様の網羅（§5.7）。凍結した版から <code>specs/</code> が変わっていたら人の承認を要求する。変わった YAML から生成した HTML のプレビューを PR に付け、承認する人はそれを見る。要件の PR では、RFP の全項目の行き先と、設計に要る項目・曖昧な言葉・未回答の問合せ（§4.6）を見る</td></tr>
-<tr><td><code>req-release</code></td><td>PM が起動する。要件の検査（RFP の行き先・未回答の問合せ）を通したら、要件のタグ（<code>req/vN</code>）を打つ。タグはこの workflow だけが打てる（タグのルールセット。§4.6）</td></tr>
+<tr><td><code>spec-check</code></td><td>PR ごと。Gherkin の構文・タグ（要件 ID が実在するか）・§5.4 の ID のつながり。用語の検査（§4.7）。単体テスト仕様の網羅（§5.7）。凍結した版から <code>specs/</code> が変わっていたら人の承認を要求する。変わった YAML から生成した HTML のプレビューを PR に付け、承認する人はそれを見る。要件の PR では、RFP の全項目の行き先と、設計に要る項目・曖昧な言葉・未回答の問合せ（§4.6）を見る</td></tr>
+<tr><td><code>req-release</code></td><td>PM が起動する。要件の検査（RFP の行き先・未回答の問合せ・候補のままの用語）を通したら、要件のタグ（<code>req/vN</code>）を打つ。タグはこの workflow だけが打てる（タグのルールセット。§4.6）</td></tr>
 <tr><td><code>build-loop</code></td><td>ラベル <code>loop:run</code> で起動。claude-code-action でループを回す（インプリメント設計「BDD のループ」 §4）</td></tr>
 <tr><td><code>db-migrate</code></td><td>エンティティ定義の YAML が変わった PR ごと。DDL を生成し、スキーマの次の版を PR に足し、同じ workflow の中で検査する（§5.6）</td></tr>
 <tr><td><code>ci</code></td><td>型・lint・単体テスト・API のテスト。単体テストと単体テスト仕様の対応（<code>UT-NNN</code>）を検査する（§5.7）</td></tr>
@@ -1901,8 +1930,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>N48</td><td>現行のソースと本番のデータの写しを、どこで・どう伏せて AI に扱わせるか</td><td>顧客の環境で動かす / 伏せて検証環境へ持ち出す / 出力だけを受け取る</td><td>契約を確かめてから。決まるまで現新比較は出力を受け取る形</td></tr>
 <tr><td>N49</td><td>問合せ一覧を顧客とどの形でやり取りするか。回答期限の既定をどうするか</td><td>Excel を送る / 顧客のチケット管理に起票する / 共有の SharePoint のリスト</td><td><strong>決定（D-18）</strong>: 既定は Excel、顧客の指定があればその形式。やり取りは AI からも見られるようにし、置き場所は案件ごとに決める。回答期限の既定は未決</td></tr>
 <tr><td>N50</td><td>議事録・チャット・チケットの伏せ方（伏せる範囲・人の仮の名前）。RFP の時点の AI 利用の合意がその後の会議にも及ぶか</td><td>同じ人を同じ記号にする / 役割で書く</td><td>記号にする案（§4.5）。RFP と取り込みの経路は D-19 で決めた（RFP は伏せない。API は置かず MCP か公式の Plugin・Skill）</td></tr>
+<tr><td>N51</td><td>用語集で案件ごとに決めた用語を、共通の知識の K1 へ戻すか。用語の検査で止めるか警告にとどめるか。用語集を顧客にも承認してもらうか</td><td>案件だけ / K1 へ戻す（伏せて）。止める / 警告</td><td>案件だけで始める。使わない言い方は止め、候補のままの用語は要件のタグの前に止める。顧客の承認は要件の読み合わせ（§4.4 の 5）で一緒に取る</td></tr>
 </tbody></table></div>
-<p>N43〜N50 は<a href="../open-questions.html">未決事項台帳</a>の起票前の候補に足した。<strong>N45 と N49 は決定し、台帳の D-17・D-18 に移した。N50 のうち RFP と取り込みの経路も決定し、D-19 に移した</strong>（上の表の行は経緯として残す）。<strong>作る順（G1 で 1 機能を通す）はインプリメント設計「BDD のループ」 §8 に置く。</strong></p>
+<p>N43〜N51 は<a href="../open-questions.html">未決事項台帳</a>の起票前の候補に足した。<strong>N45 と N49 は決定し、台帳の D-17・D-18 に移した。N50 のうち RFP と取り込みの経路も決定し、D-19 に移した</strong>（上の表の行は経緯として残す）。<strong>作る順（G1 で 1 機能を通す）はインプリメント設計「BDD のループ」 §8 に置く。</strong></p>
 <hr>
 <h2 id="h12">12. 採らなかった案</h2>
 <div class="table-wrap"><table>
@@ -1961,7 +1991,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a></li>
 <li><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — ソフトウェアファクトリー（§9）</li>
 </ul>
-  <p class="updated">生成: 2026-12-19 01:10</p>
+  <p class="updated">生成: 2026-12-19 01:17</p>
 </div>
 
 <div id="figBar">
