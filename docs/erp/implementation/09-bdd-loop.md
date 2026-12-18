@@ -8,7 +8,7 @@
 | 領域 | AI 駆動開発 |
 | 段階 | 事前整理 |
 | 成果物 | E-3 |
-| 対象 | 振る舞い駆動開発（BDD）を採り、Gherkin で書いた仕様書を AI が読んで、テストの観点の選定・テストコードの生成・実装・実行のループを回し、E2E まで通してから人がエビデンスを確かめる仕組み |
+| 対象 | 振る舞い駆動開発（BDD）を採り、Gherkin で書いた仕様書と設計で決めた単体テスト仕様を AI が読んで、テストコードの生成・実装・実行のループを回し、E2E まで通してから人がエビデンスを確かめる仕組み |
 | 親 | [システムインプリメント設計（親）](../system-implementation-design.md) |
 | 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
 | 関連 | [インプリメント設計「エージェントチームとハーネス」](08-agent-teams.md) / [インプリメント設計「GitHub」](03-github.md) / [インプリメント設計「クラウド」](04-cloud.md) / [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) |
@@ -128,7 +128,8 @@
 3. **合格の条件（仕様書とテストの期待値）は、ループの中の AI が変えられない場所に置く。** hooks・CODEOWNERS・ルールセットの 3 重で守る。AI のエージェントは、通らないテストを消したり期待値を書き換えたりする近道を取ることが報告されているからだ（§4.4）
 4. **人が確かめるのは、E2E の結果・スクリーンショット・動画・操作の記録と、要件とシナリオの対応表。** 主張ではなく証拠で受け入れる（§6）
 5. **E2E の道具は playwright-bdd を推す**（N43。Gherkin を Playwright のランナーで動かす。§6.1）。**仕様書の正本は GitHub に置き、近い将来 AWS のカタログへ同期する案**（正本を移すかは N44 で未決。§7）
-6. **マイグレーションの案件でも同じループを使う。** 期待値を現行の出力（golden master）から取り、テストの観点に現新比較を足す（§4.6）
+6. **単体テストのパターンと期待値は設計チームが単体テスト仕様に書き、仕様書と一緒に凍結する。** ループはそれをテストに起こす（インプリメント設計「エージェントチームとハーネス」 §5.7）
+7. **マイグレーションの案件でも同じループを使う。** 期待値を現行の出力（golden master）から取り、テストの観点に現新比較を足す（§4.6）
 
 ---
 
@@ -140,7 +141,7 @@
 |---|---|---|---|
 | L-06 | 詳細設計 | AI 用の設計書（Gherkin と詳細の YAML）の形（§3） | 設計書一式と書くチームはインプリメント設計「エージェントチームとハーネス」 §5 |
 | L-08 | 実装 | ループの中の実装（§4） | — |
-| L-09 | テスト設計・実装 | テストの観点の選び方・層・テストを先に書く（§4・§5） | — |
+| L-09 | テスト設計・実装 | テストの観点と層（§5。単体のパターンは設計で決める）・テストを先に書く（§4） | 単体テスト仕様はインプリメント設計「エージェントチームとハーネス」 §5.7 |
 | L-10 | 受入判定 | E2E のエビデンスと人の確認（§6） | 規律（受入条件は設計時に書く）は [システムインプリメント設計（親）](../system-implementation-design.md) §6 |
 | L-11・L-12 | コードレビュー・CI/CD | ループの中で使う（§4） | 設定は [インプリメント設計「GitHub」](03-github.md) |
 
@@ -279,7 +280,7 @@ AI はこの場の前に、要件定義書から黄・青・緑の下書きを�
 
 <!-- diagram:a-27 -->
 
-<svg viewBox="0 0 1180 516" role="img" aria-label="BDD のループ（案）。実装チームが GitHub Actions で回す。1 読む: Issue のラベル loop:run で起動し、凍結した仕様書（spec/vN）・設計の YAML・知識を読む。2 test-designer がテストの観点（同値・境界値・状態遷移・デシジョンテーブル・組み合わせ）と層を選ぶ。3 test-writer がステップ定義と単体テストを先に書き、落ちることを確かめる。4 implementer が実装する（仕様書と期待値は直せない）。5 単体・API・E2E の順に回し、落ちたら記録して 3・4 へ戻る（上限 5 周の案）。6 観点を分けた AI のレビュー。7 E2E とエビデンス（結果・スクリーンショット・動画・trace・ログ・版・費用・対応表）。8 人の受入（エビデンスを確かめて PR を承認）。上限・仕様の誤りの疑い・検査を弱めたい・費用の上限のときは人を呼んで止める。hooks・CODEOWNERS・ルールセットがループの外から合格の条件を守る。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 516" role="img" aria-label="BDD のループ（案）。実装チームが GitHub Actions で回す。1 読む: Issue のラベル loop:run で起動し、凍結した仕様書（spec/vN）・設計の YAML・知識を読む。2 test-writer が凍結した単体テスト仕様（設計チームの test-designer が書いたパターンと期待値）とシナリオの層のタグを読む。3 test-writer がステップ定義と単体テスト（1 パターン 1 テスト）を先に書き、落ちることを確かめる。4 implementer が実装する（仕様書と期待値は直せない）。5 単体・API・E2E の順に回し、落ちたら記録して 3・4 へ戻る（上限 5 周の案）。6 観点を分けた AI のレビュー。7 E2E とエビデンス（結果・スクリーンショット・動画・trace・ログ・版・費用・対応表）。8 人の受入（エビデンスを確かめて PR を承認）。上限・仕様の誤りの疑い・検査を弱めたい・費用の上限のときは人を呼んで止める。hooks・CODEOWNERS・ルールセットがループの外から合格の条件を守る。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a27m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a27a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a27w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a27g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a27c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
   <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">BDD のループ（実装チーム） — 凍結した仕様書を読み、E2E まで通してから人を呼ぶ</text>
   <rect x="20" y="70" width="270" height="104" rx="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.8"/>
@@ -289,16 +290,16 @@ AI はこの場の前に、要件定義書から黄・青・緑の下書きを�
   <text x="32" y="142" font-size="10.5" fill="var(--muted)">知識（版を指定）を読む</text>
   <text x="278" y="91" text-anchor="end" font-size="10" font-weight="700" fill="var(--muted)">Skill build-loop</text>
   <rect x="310" y="70" width="270" height="104" rx="9" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.8"/>
-  <text x="322" y="91" font-size="13" font-weight="700" fill="var(--text)">2 テストの観点を選ぶ</text>
-  <text x="322" y="110" font-size="10.5" fill="var(--muted)">同値・境界値・状態遷移</text>
-  <text x="322" y="126" font-size="10.5" fill="var(--muted)">デシジョンテーブル・組み合わせ</text>
-  <text x="322" y="142" font-size="10.5" fill="var(--muted)">層（単体・API・E2E）→ tests/plan/</text>
-  <text x="568" y="91" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">test-designer</text>
+  <text x="322" y="91" font-size="13" font-weight="700" fill="var(--text)">2 テストの仕様を読む</text>
+  <text x="322" y="110" font-size="10.5" fill="var(--muted)">単体テスト仕様（UT）と</text>
+  <text x="322" y="126" font-size="10.5" fill="var(--muted)">シナリオの層のタグを読む</text>
+  <text x="322" y="142" font-size="10.5" fill="var(--muted)">穴があれば止めて設計へ</text>
+  <text x="568" y="91" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">test-writer</text>
   <rect x="600" y="70" width="270" height="104" rx="9" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.8"/>
   <text x="612" y="91" font-size="13" font-weight="700" fill="var(--text)">3 テストを先に書く</text>
   <text x="612" y="110" font-size="10.5" fill="var(--muted)">ステップ定義と単体テスト</text>
-  <text x="612" y="126" font-size="10.5" fill="var(--muted)">落ちることを確かめる（赤）</text>
-  <text x="612" y="142" font-size="10.5" fill="var(--muted)">期待値はここで確定</text>
+  <text x="612" y="126" font-size="10.5" fill="var(--muted)">1 パターン 1 テスト（UT の ID）</text>
+  <text x="612" y="142" font-size="10.5" fill="var(--muted)">落ちることを確かめる（赤）</text>
   <text x="858" y="91" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">test-writer</text>
   <rect x="890" y="70" width="270" height="104" rx="9" fill="color-mix(in srgb,var(--ok) 6%,var(--bg2))" stroke="var(--ok)" stroke-width="1.8"/>
   <text x="902" y="91" font-size="13" font-weight="700" fill="var(--text)">4 実装する</text>
@@ -347,7 +348,7 @@ AI はこの場の前に、要件定義書から黄・青・緑の下書きを�
   <text x="32" y="458" font-size="10.5" fill="var(--muted)">費用の上限に達した</text>
   <rect x="410" y="370" width="370" height="104" rx="9" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8"/>
   <text x="422" y="391" font-size="13" font-weight="700" fill="var(--text)">ループの外で守る（AI が変えられない）</text>
-  <text x="422" y="410" font-size="10.5" fill="var(--muted)">hooks H3: 仕様書（features・design）と期待値の書き換えを止める</text>
+  <text x="422" y="410" font-size="10.5" fill="var(--muted)">hooks H3: 仕様書（features・design・unit）と期待値の書き換えを止める</text>
   <text x="422" y="426" font-size="10.5" fill="var(--muted)">hooks H6: 速い検査が通るまで終わらせない</text>
   <text x="422" y="442" font-size="10.5" fill="var(--muted)">CODEOWNERS: specs/ は PM と業務の担当</text>
   <text x="422" y="458" font-size="10.5" fill="var(--muted)">ルールセット: main は PR と検査の合格が必須</text>
@@ -367,8 +368,8 @@ AI はこの場の前に、要件定義書から黄・青・緑の下書きを�
 | # | 段 | 誰が | 中身 | 出すもの |
 |---|---|---|---|---|
 | 1 | 読む | Skill `build-loop` | Issue のラベル `loop:run` で Actions が起動。凍結した仕様書（`spec/vN`）・詳細の YAML・知識（版を指定）を読む | 作業の計画（PR の本文） |
-| 2 | テストの観点を選ぶ | `test-designer` | シナリオごとに観点と層を選ぶ（§5） | `tests/plan/{機能}.yaml` |
-| 3 | テストを先に書く | `test-writer` | ステップ定義・単体テストを書き、**落ちることを確かめる**（赤）。書き終えたら PR の本文の状態の表に、期待値を「確定」とした版（コミット）を記録する。以降の変更は hooks H3 が止め、要るときは `loop:blocked` で人が承認する | `tests/steps/`・`tests/unit/` |
+| 2 | テストの仕様を読む | `test-writer` | 凍結した単体テスト仕様（`specs/unit/`）とシナリオの層のタグを読み、作るテストの一覧を出す。仕様に穴があれば止める（§4.3） | 作るテストの一覧（PR の本文） |
+| 3 | テストを先に書く | `test-writer` | ステップ定義・単体テスト（単体テスト仕様の 1 パターンを 1 テスト。名前に `UT-NNN`）を書き、**落ちることを確かめる**（赤）。書き終えたら PR の本文の状態の表に、期待値を「確定」とした版（コミット）を記録する。以降の変更は hooks H3 が止め、要るときは `loop:blocked` で人が承認する | `tests/steps/`・`tests/unit/` |
 | 4 | 実装する | `implementer` | API・画面・移行のコード。モジュールの依存の向きは設計のモジュール構成に従う | `src/` |
 | 5 | 回す | Actions（`ci`・`e2e`） | 単体 → API → E2E の順。E2E はプレビューの環境（いまは Vercel、AWS の検証環境ができたらそちら） | テストの結果 |
 | 6 | AI がレビューする | `review-spec`・`review-security`・`review-quality` | 観点を分けたコードレビュー。指摘があれば 4 へ戻る | レビューのコメント |
@@ -397,6 +398,7 @@ Actions のランナーは使い捨てなので、ループの状態は GitHub �
 | 検査やテストを弱めたくなった（期待値の変更・テストの削除・スキップ） | **人だけが決める。** AI には許さない |
 | 費用の上限に達した（上限の額は決めていない） | 続けるか |
 | 凍結した版にない振る舞いが要る | 仕様の追加（設計チームへ） |
+| 単体テスト仕様に無いパターンが要る・仕様の期待値が誤っていそう | 単体テスト仕様の版を上げるか（設計チームへ。テストを黙って足さない） |
 
 ### 4.4 合格の条件を守る
 
@@ -427,7 +429,7 @@ E2E は環境やタイミングで落ちることがある。**落ちたテス�
 
 | 段 | 標準からの違い |
 |---|---|
-| 2 テストの観点を選ぶ | 現新比較の観点（件数・合計・キー・値・処理の結果・期間の処理・時間）を足す |
+| 2 テストの仕様を読む | 現新比較の観点（件数・合計・キー・値・処理の結果・期間の処理・時間）が仕様に入っている（設計で足す） |
 | 3 テストを先に書く | 期待値を現行の出力（golden master）から取り、`tests/golden/` に置く。現行と同じ振る舞いには `@asis`、意図して変える振る舞いには `@changed` を付ける |
 | 5 回す | 同じ入力を新に流し、揺れる値を伏せて golden master と比べる（`compare-runner`） |
 | 7 E2E とエビデンス | 現新比較の結果（観点ごとの差の件数と分類・不一致 0）をエビデンスに足す |
@@ -441,7 +443,7 @@ E2E は環境やタイミングで落ちることがある。**落ちたテス�
 
 ### 5.1 観点
 
-`test-designer` は、シナリオと詳細の YAML を見て、次の観点のどれを使うかを選ぶ。
+`test-designer`（**設計チーム**。インプリメント設計「エージェントチームとハーネス」 §5.7）は、シナリオと詳細の YAML を見て、次の観点のどれを使うかを選ぶ。単体の層のパターンは単体テスト仕様に書き、設計の承認で凍結する。
 
 | 観点 | 使うとき | 例（§3.3 の与信） |
 |---|---|---|
@@ -463,7 +465,7 @@ E2E は環境やタイミングで落ちることがある。**落ちたテス�
 | API | 入出力・権限・エラー | API のテスト | `@api` のシナリオ |
 | E2E | 利用者から見た通しの振る舞い | Playwright（§6.1） | `@e2e` のシナリオ（主要な流れだけ） |
 
-`test-designer` は `tests/plan/{機能}.yaml` に、シナリオごとの観点・層・テストの名前を書く。**人はこのファイルで、何を確かめるつもりかを先に見られる。**
+層はシナリオのタグ（`@api`・`@e2e`）で示し、単体のパターンは単体テスト仕様（`specs/unit/`）に書く。**どちらも設計の承認の前にあるので、人は何を確かめるつもりかを実装の前に見られる。**
 
 ### 5.3 要件とシナリオとテストの対応表
 
@@ -474,7 +476,7 @@ E2E は環境やタイミングで落ちることがある。**落ちたテス�
 | RQ-012 | FN-031 | 与信の残りの範囲なら受注は確定する | E2E | （テストの名前） | 合格 | スクリーンショット・trace |
 | RQ-012 | FN-031 | 与信の残りを超えると受注は保留になる（2 行） | 単体・API | （テストの名前） | 合格 | ログ |
 
-**シナリオの無い要件、テストの無いシナリオ、結果の無いテストは表の上で空欄になる。** 空欄があるあいだは受入に進まない。
+単体の行のテストの名前には単体テスト仕様の ID（`UT-NNN`）が入る。**シナリオの無い要件、テストの無いシナリオ、結果の無いテストは表の上で空欄になる。** 空欄があるあいだは受入に進まない。
 
 ---
 

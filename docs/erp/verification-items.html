@@ -659,6 +659,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>Atlas の公式の機能表（Feature Compatibility、2026-12-19 取得）は、CLI の機能の表で「Migration Linting」を有償版とし、検査の規則の表で破壊的な変更・後方互換の崩れ・データ次第の変更を無償としている。どちらが正しいか（無償版で PR の検査に使えるか）は確かめていない</li>
 <li>生成器（エンティティ定義の YAML → DDL）と <code>db-migrate</code> の workflow は作っていない。<code>renamed_from</code> から名前の変更を出す方法、RLS のポリシーのひな形、版の作り直し（main を取り込んだとき）は試していない。Atlas・sqldef が名前の変更をどう扱うかも確かめていない</li>
 <li>差分を取るのに要る空の PostgreSQL を Actions の中でどう立てるか（Atlas は dev-url と呼ぶ）は試していない。有償版の費用は見積もっていない</li>
+<li>単体テスト仕様（§5.7）の YAML の形と、詳細の YAML から要るパターンを数える検査は作っていない。設計チームが書く件数と手間は見積もっていない</li>
+<li>テストの名前に <code>UT-NNN</code> を入れて 1 パターン 1 テストを検査する方法は、言語とテストの道具（Q-38）が決まるまで試せない</li>
+<li>Microsoft 365（Teams・会議の文字起こし・OneNote）の議事録とチャットを MCP か Microsoft Graph の API で読めるか、その権限の範囲は確かめていない</li>
+<li>Backlog・Atlassian・Slack の MCP は公式のページを読んだだけで、つないでいない。読み取りだけのトークンで動くか、settings.json の deny で書き込みの道具を全部止められるか（道具の名前の一覧）は確かめていない</li>
+<li>hooks H13 の伏せ字（<code>updatedToolOutput</code> で MCP の出力を置き換える）は作っていない。名前を正しく見つけられる割合も測っていない</li>
 </ol>
 <h2 id="h24">AI-09 インプリメント設計 09 BDD のループ（AI 用の設計書から E2E とエビデンスまで）</h2>
 <p>文書: <a href="implementation/09-bdd-loop.html">インプリメント設計 09 BDD のループ</a></p>
@@ -838,7 +843,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="revision-history.html">改版履歴</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-19 00:20</p>
+  <p class="updated">生成: 2026-12-19 00:28</p>
 </div>
 
 <div id="figBar">

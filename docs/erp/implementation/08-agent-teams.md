@@ -132,6 +132,8 @@
 5. **案件ごとのリポジトリは、アプリとインフラ（IaC）の 2 つ。** 案件のメンバーが毎日触るのはアプリのリポジトリだけにする。ハーネス（Plugin）と知識は案件をまたぐ共通のもので、案件のメンバーは入れる・読むだけ。**仕様書（Gherkin と詳細の YAML）はアプリのリポジトリに置き、コードと同じ PR で変える**。AWS のカタログ（S3・Glue Data Catalog・AWS Context）へは、近い将来に GitHub から同期する案（正本を移すかは N44 で未決。§9・§10）
 6. **案件の型（標準 / マイグレーション）ではチームを増やさない。** チームは工程（要件定義・設計・実装）で切り、マイグレーションは各チームに担当と検査を足す。期待値は現行の動きから取り、現新比較の結果を受入の証拠に加える（§7）
 7. **AI が読む本体は Gherkin（振る舞い）で、細部は詳細の YAML で補う。人が読む文書は YAML から HTML と M365（Word・Excel・PowerPoint）を生成する**（§5.3。YAML は人と AI の間の中間点）。DB は YAML から DDL とマイグレーションをプログラムで作り、マイグレーションは Actions が PR に足す（§5.6）
+8. **単体テストのパターン（網羅の仕様と期待値）は、設計チームが詳細設計と同時に書き、仕様書と一緒に凍結する。** 実装チームはそれをテストコードに起こす（TDD）だけにし、書く AI によってテストがぶれないようにする。網羅の判定はプログラムで行う（§5.7）
+9. **要件定義の入力（チャット・議事録・チケット）は MCP で読み（定期の取り込みは API）、整理まで要件定義チームが行う。** 書き込みの道具は止め、取ってきた中身は hooks で伏せ字にしてから AI に渡す（§4.5）
 
 ---
 
@@ -164,10 +166,10 @@
   <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">3 つのチームと人の関門 — チーム間はファイルとタグで渡す（会話では渡さない）</text>
   <rect x="20" y="44" width="190" height="196" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
   <text x="32" y="65" font-size="13" font-weight="700" fill="var(--text)">顧客との接点</text>
-  <text x="32" y="84" font-size="10.5" fill="var(--muted)">議事録</text>
-  <text x="32" y="100" font-size="10.5" fill="var(--muted)">チケット</text>
-  <text x="32" y="116" font-size="10.5" fill="var(--muted)">（Backlog・GitHub Issues）</text>
-  <text x="32" y="132" font-size="10.5" fill="var(--muted)">チャット</text>
+  <text x="32" y="84" font-size="10.5" fill="var(--muted)">議事録・チャット</text>
+  <text x="32" y="100" font-size="10.5" fill="var(--muted)">チケット（Backlog・Jira・</text>
+  <text x="32" y="116" font-size="10.5" fill="var(--muted)">GitHub Issues）</text>
+  <text x="32" y="132" font-size="10.5" fill="var(--muted)">→ MCP で読む（読むだけ）</text>
   <text x="32" y="148" font-size="10.5" fill="var(--muted)">既存資料</text>
   <text x="32" y="164" font-size="10.5" fill="var(--muted)">過去案件の知識（K9）</text>
   <rect x="250" y="44" width="240" height="196" rx="9" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.8"/>
@@ -184,14 +186,14 @@
   <text x="592" y="84" font-size="10.5" fill="var(--muted)">リード: 設計の担当（design-team）</text>
   <text x="592" y="100" font-size="10.5" fill="var(--muted)">機能・画面・IF・API・データ</text>
   <text x="592" y="116" font-size="10.5" fill="var(--muted)">アーキテクチャ・諸元・モジュール</text>
-  <text x="592" y="132" font-size="10.5" fill="var(--muted)">AI 用の設計書（Gherkin・YAML）</text>
+  <text x="592" y="132" font-size="10.5" fill="var(--muted)">AI 用の設計書・単体テスト仕様</text>
   <text x="592" y="148" font-size="10.5" fill="var(--muted)">攻めるレビュー・3 観点</text>
   <text x="592" y="164" font-size="10.5" fill="var(--muted)">出す: docs/02-design/・specs/</text>
   <text x="808" y="65" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent2)">手元・Agent Teams</text>
   <rect x="910" y="44" width="250" height="196" rx="9" fill="color-mix(in srgb,var(--ok) 6%,var(--bg2))" stroke="var(--ok)" stroke-width="1.8"/>
   <text x="922" y="65" font-size="13" font-weight="700" fill="var(--text)">実装チーム</text>
   <text x="922" y="84" font-size="10.5" fill="var(--muted)">オーケストレーター（build-loop）</text>
-  <text x="922" y="100" font-size="10.5" fill="var(--muted)">テストの観点・テストを先に書く</text>
+  <text x="922" y="100" font-size="10.5" fill="var(--muted)">テストを先に書く（仕様から起こす）</text>
   <text x="922" y="116" font-size="10.5" fill="var(--muted)">実装（仕様書と期待値は直せない）</text>
   <text x="922" y="132" font-size="10.5" fill="var(--muted)">観点別のレビュー・リリース</text>
   <text x="922" y="148" font-size="10.5" fill="var(--muted)">エビデンス・運用の調査</text>
@@ -296,15 +298,15 @@ Agent Teams を使わなくても、**同じ Subagent の定義を Subagent と�
 
 <!-- diagram:a-30 -->
 
-<svg viewBox="0 0 1180 530" role="img" aria-label="要件定義チームの構成（案）。入力は議事録（伏せ字で）・チケット・チャット・既存資料・過去案件の型。リードは PM のセッションと Skill req-team。メンバーは PMBOK 第 8 版の領域から引いた 6 つ: req-elicitor（要望を出典つきで抜き出す、スコープ）、stakeholder-analyst（ステークホルダー）、scope-analyst（スコープと WBS・未決）、pm-planner（PJ 計画書・日程、ガバナンス・スケジュール・資源）、risk-manager（課題とリスク）、estimator（工数・金額の見積もりの案、ファイナンス）。SIer の要件定義に固有の 3 つ: fr-analyst（機能要件）、nfr-analyst（非機能要件、非機能要求グレード）、system-architect（構成と利用技術）。req-reviewer が 3 観点で採点する。出すものは要件定義書一式 11 種で、人（PM と顧客）が承認してタグ req/vN を打ち、設計チームへ渡す。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 530" role="img" aria-label="要件定義チームの構成（案）。入力は議事録・チャット・チケット（MCP で読むだけにし、hooks H13 で伏せ字にしてから渡す）・既存資料・過去案件の型。リードは PM のセッションと Skill req-team。メンバーは PMBOK 第 8 版の領域から引いた 6 つ: req-elicitor（要望を出典つきで抜き出す、スコープ）、stakeholder-analyst（ステークホルダー）、scope-analyst（スコープと WBS・未決）、pm-planner（PJ 計画書・日程、ガバナンス・スケジュール・資源）、risk-manager（課題とリスク）、estimator（工数・金額の見積もりの案、ファイナンス）。SIer の要件定義に固有の 3 つ: fr-analyst（機能要件）、nfr-analyst（非機能要件、非機能要求グレード）、system-architect（構成と利用技術）。req-reviewer が 3 観点で採点する。出すものは要件定義書一式 11 種と入力の整理表で、人（PM と顧客）が承認してタグ req/vN を打ち、設計チームへ渡す。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a30m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a30a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a30w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a30g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a30c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
   <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">要件定義チーム — PMBOK 第 8 版の 7 つのパフォーマンス領域と、SIer の要件定義に固有の担当</text>
   <rect x="20" y="112" width="180" height="198" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
-  <text x="32" y="133" font-size="13" font-weight="700" fill="var(--text)">入力</text>
-  <text x="32" y="152" font-size="10.5" fill="var(--muted)">議事録（伏せ字で）</text>
-  <text x="32" y="168" font-size="10.5" fill="var(--muted)">チケット</text>
-  <text x="32" y="184" font-size="10.5" fill="var(--muted)">（Backlog・GitHub）</text>
-  <text x="32" y="200" font-size="10.5" fill="var(--muted)">チャット</text>
+  <text x="32" y="133" font-size="13" font-weight="700" fill="var(--text)">入力（MCP で読む）</text>
+  <text x="32" y="152" font-size="10.5" fill="var(--muted)">議事録・チャット</text>
+  <text x="32" y="168" font-size="10.5" fill="var(--muted)">チケット（Backlog・Jira）</text>
+  <text x="32" y="184" font-size="10.5" fill="var(--muted)">hooks H13 で伏せ字に</text>
+  <text x="32" y="200" font-size="10.5" fill="var(--muted)">してから AI に渡す</text>
   <text x="32" y="216" font-size="10.5" fill="var(--muted)">既存資料</text>
   <text x="32" y="232" font-size="10.5" fill="var(--muted)">過去案件の型（K9）</text>
   <rect x="240" y="44" width="600" height="54" rx="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.8"/>
@@ -313,8 +315,8 @@ Agent Teams を使わなくても、**同じ Subagent の定義を Subagent と�
   <rect x="240" y="112" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.4"/>
   <rect x="240" y="120" width="3.5" height="68" rx="1.5" fill="var(--accent2)"/>
   <text x="252" y="131" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">req-elicitor</text>
-  <text x="252" y="149" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">要望を抜き出す</text>
-  <text x="252" y="166" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">出典つきの要望一覧（RQ）</text>
+  <text x="252" y="149" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">取り込みと整理</text>
+  <text x="252" y="166" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">整理表・出典つきの要望一覧（RQ）</text>
   <text x="252" y="184" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent2)">PMBOK: スコープ（引き出し）</text>
   <rect x="445" y="112" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.4"/>
   <rect x="445" y="120" width="3.5" height="68" rx="1.5" fill="var(--accent2)"/>
@@ -372,7 +374,7 @@ Agent Teams を使わなくても、**同じ Subagent の定義を Subagent と�
   <path d="M540,394 L540,406" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a30m)"/>
   <rect x="880" y="44" width="280" height="250" rx="9" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/>
   <text x="892" y="65" font-size="13" font-weight="700" fill="var(--text)">出すもの（docs/01-requirements/）</text>
-  <text x="892" y="84" font-size="10.5" fill="var(--muted)">要望一覧（RQ）</text>
+  <text x="892" y="84" font-size="10.5" fill="var(--muted)">入力の整理表・要望一覧（RQ）</text>
   <text x="892" y="100" font-size="10.5" fill="var(--muted)">スコープ定義</text>
   <text x="892" y="116" font-size="10.5" fill="var(--muted)">未決の一覧（Q）</text>
   <text x="892" y="132" font-size="10.5" fill="var(--muted)">ステークホルダー一覧・会議体</text>
@@ -418,7 +420,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 | メンバー（Subagent） | やること | 手元の資産 |
 |---|---|---|
 | リード（PM のセッション + Skill `req-team`） | 計画を立て、チームメイトに割り振り、出したものを突き合わせる。顧客に聞くことをまとめる | `/company` の秘書が近い |
-| `req-elicitor` | 議事録・チケット・チャットから要望を抜き出し、**出典（どの議事録の何行目・どのチケット）**を付けて要望一覧にする。言い方の割れと、決まっていないことを分ける | 無し |
+| `req-elicitor` | 議事録・チケット・チャットを MCP で取り込み（§4.5）、整理して要望を抜き出し、**出典（どの議事録の何行目・どのチケット）**を付けて要望一覧にする。言い方の割れと、決まっていないことを分ける | 無し |
 | `stakeholder-analyst` | ステークホルダー一覧（誰が何を決め、何に関心があるか）・会議体・コミュニケーション計画 | 無し |
 | `scope-analyst` | 要望を対象・対象外・**プレースホルダ（決まっていないこと）**に分ける。WBS（スコープの構造） | `project-manager` の一部 |
 | `fr-analyst` | 機能要件: 業務フロー（現状と将来）・機能一覧・業務ルール・帳票・外部 IF の候補 | 無し |
@@ -435,6 +437,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 
 | 出すもの | 中身 | ID の付け方（案） | 書くメンバー |
 |---|---|---|---|
+| 入力の整理表 | 取り込んだ発言・チケットを要望・課題・決定・質問・前提に分けた一覧と出典（§4.5） | — | `req-elicitor` |
 | 要望一覧 | 要望・出典・要望を出した人・扱い（要件にした／対象外／未決） | `RQ-001` | `req-elicitor` |
 | スコープ定義 | 対象・対象外・前提・制約 | — | `scope-analyst` |
 | 未決の一覧（プレースホルダ） | 決まっていないこと・決める人・期限・止まるもの | `Q-NN`（本案件の未決事項台帳と同じ形） | `scope-analyst` |
@@ -452,10 +455,45 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 ### 4.4 流れ
 
 1. PM が Issue（案件の入力。K7）を立て、Skill `req-team` を起動する
-2. `req-elicitor` が入力を読み、要望一覧を作る。**顧客名・個人の名前は伏せて取り込む**（§11 の N45）
+2. `req-elicitor` が入力を MCP で読み、整理して要望一覧を作る（§4.5）。**顧客名・個人の名前は hooks H13 で伏せてから読む**（範囲は §11 の N45）
 3. リードが段階ごとにチームメイトを 3〜5 人立てる（案）: 段 1 は `req-elicitor`・`stakeholder-analyst`・`scope-analyst`（何を作るか）、段 2 は `fr-analyst`・`nfr-analyst`・`system-architect`（要件と構成）、段 3 は `pm-planner`・`risk-manager`・`estimator`（計画・リスク・見積もり）。メンバーは互いの出したものを読み、食い違いをメッセージで指摘する
 4. `req-reviewer` が 3 観点で採点する。0.85 未満なら 1 回だけ直す（本リポジトリの L2 と同じ決まり）
 5. PM が顧客と読み合わせ、承認したら要件のタグ（`req/v1` など）を打つ。**承認していない版を設計チームは読まない**
+
+### 4.5 入力の取り込み — MCP と API
+
+**チャット・議事録・チケットは、人が貼り付けるのではなく MCP（または API）で取ってくる。** 取ってきた中身を整理するところまで要件定義チームが受け持つ（`req-elicitor` と Skill `req-extract`）。
+
+| 入力 | 取り方の候補 | 2026-12-19 に公式で確かめたこと |
+|---|---|---|
+| チケット（Backlog） | Backlog MCP Server（ヌーラボ） | Backlog の API を使う MCP サーバー。API キーで動く。課題の作成・更新・削除の道具も持つ（README） |
+| チケット（Jira・Confluence） | Atlassian MCP Server | Atlassian の公式。v2 が出ており、2027-03-01 に v1 の利用は v2 の道具に切り替わる |
+| チャット（Slack） | Slack MCP Server | Slack の公式。メッセージの検索・取得ができ、送信の道具も持つ。MCP のクライアントはワークスペースの管理者が承認する |
+| 議事録・チャット（Microsoft 365・Teams） | MCP か Microsoft Graph の API | 確かめていない（確認事項一覧の AI-08-26） |
+| チケット（GitHub Issues） | GitHub の MCP か `gh` | 本リポジトリで使っている |
+
+| 経路 | いつ使う | 中身の置き場所 |
+|---|---|---|
+| **MCP（推す）** | 要件定義チームのセッションで、要る期間・チャンネル・チケットを都度読む。チームメイトも案件のリポジトリの MCP の設定を読む（公式ドキュメント） | リポジトリに原文を置かない。要望一覧には出典（システム・ID・URL・取得日時）だけを残す |
+| API（定期の取り込み） | 会議が多く、毎回 MCP で読むと遅い・費用がかさむとき。Actions が前回からの差分を取る | 伏せ字にして `docs/00-sources/` に置く（置いてよいかは N45） |
+
+**取ってくるときの守り（案。どれも作っていない。確認事項一覧の AI-08-27・AI-08-28）:**
+
+| 守り | 中身 |
+|---|---|
+| 読むだけ | 投稿・課題の作成・更新・削除の道具は、案件のリポジトリの `settings.json` の deny で止める。トークンも読み取りの権限に絞る |
+| 伏せ字 | MCP の道具の出力を hooks H13（`PostToolUse`）が受け、顧客名・個人の名前・メールアドレス・電話番号を置き換えてから AI に渡す。`PostToolUse` の hooks は道具の出力を差し替えられる（公式ドキュメント、`updatedToolOutput`） |
+| 読む範囲 | 読むチャンネル・プロジェクト・期間を案件の設定に書き、それ以外は読まない |
+| 認証情報 | `.mcp.json` には書かず、環境変数で渡す（`.mcp.json` は環境変数の展開に対応する。公式ドキュメント） |
+| 記録 | どの道具で何を何件読んだかを実行の記録に残す（hooks H11） |
+
+**整理は `req-elicitor` が行う。** 取ってきた発言・チケットを次の順で整理し、入力の整理表と要望一覧にする。
+
+1. 同じ話をまとめる（チャットと議事録とチケットで重なるもの）
+2. 種類に分ける: 要望・課題・決定・質問・前提
+3. 出典（システム・ID・URL・取得日時）を付ける
+4. 言い方の割れと、決まっていないことを分ける。決まっていないことは `scope-analyst` のプレースホルダへ、顧客に聞くことはリードへ回す
+5. 決定は決定の記録へ回す（誰がいつ決めたかを出典から引く）
 
 ---
 
@@ -463,7 +501,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 
 <!-- diagram:a-31 -->
 
-<svg viewBox="0 0 1180 530" role="img" aria-label="設計チームの構成（案）。入力は承認済みの要件（req/vN）・知識・過去案件の設計・プロダクトの標準。リードは設計の担当と Skill design-team。先に system-architect が C4 のコンテナ図・配置・ADR・諸元を出す。並行して data-architect（エンティティ・ER・CRUD・DDL 案）、module-designer（モジュール構成と主要なクラス）、function-designer（機能一覧・機能設計書・バッチ）、ux-designer（画面一覧・遷移図・画面設計書・帳票）、interface-designer（外部 IF・API・データフロー）が書く。そのあと spec-writer が Gherkin のシナリオと詳細の YAML を書き、spec-challenger が攻める。Skill trace-check が要件から機能・画面・API・データへの ID のつながりを検査する。担当は特許庁の設計書関連図、C4 モデル、arc42 と、BDD の記事（Cucumber・O'Reilly Radar）から引いた。design-reviewer が 3 観点で採点し、人が承認して仕様書を凍結（タグ spec/vN）し、実装チームへ渡す。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 530" role="img" aria-label="設計チームの構成（案）。入力は承認済みの要件（req/vN）・知識・過去案件の設計・プロダクトの標準。リードは設計の担当と Skill design-team。先に system-architect が C4 のコンテナ図・配置・ADR・諸元を出す。並行して data-architect（エンティティ・ER・CRUD・DDL 案）、module-designer（モジュール構成と主要なクラス）、function-designer（機能一覧・機能設計書・バッチ）、ux-designer（画面一覧・遷移図・画面設計書・帳票）、interface-designer（外部 IF・API・データフロー）が書く。そのあと spec-writer が Gherkin のシナリオと詳細の YAML を書き、test-designer が単体テスト仕様（パターン網羅と期待値）を書き、spec-challenger が攻める。リードは Skill trace-check で要件から機能・画面・API・データへの ID のつながりを検査する。担当は特許庁の設計書関連図、C4 モデル、arc42 と、BDD の記事（Cucumber・O'Reilly Radar）から引いた。design-reviewer が 3 観点で採点し、人が承認して仕様書を凍結（タグ spec/vN）し、実装チームへ渡す。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a31m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a31a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a31w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a31g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a31c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
   <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">設計チーム — 特許庁の設計書関連図・C4 モデル・arc42、BDD の記事から引いた担当</text>
   <rect x="20" y="112" width="180" height="198" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
@@ -475,7 +513,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
   <text x="32" y="216" font-size="10.5" fill="var(--muted)">プロダクトの標準</text>
   <rect x="240" y="44" width="600" height="54" rx="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.8"/>
   <text x="252" y="65" font-size="13" font-weight="700" fill="var(--text)">リード: 設計の担当 + Skill design-team</text>
-  <text x="252" y="84" font-size="10.5" fill="var(--muted)">要件の版を固定して読む。割り振り、ID のつながりを検査する</text>
+  <text x="252" y="84" font-size="10.5" fill="var(--muted)">要件の版を固定して読む。割り振り、ID のつながりを検査する（Skill trace-check）</text>
   <rect x="240" y="112" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.4"/>
   <rect x="240" y="120" width="3.5" height="68" rx="1.5" fill="var(--accent2)"/>
   <text x="252" y="131" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">system-architect</text>
@@ -527,24 +565,25 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
   <circle cx="416" cy="315" r="9" fill="var(--accent)"/><text x="416" y="318.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)">3</text>
   <rect x="445" y="300" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.4"/>
   <rect x="445" y="308" width="3.5" height="68" rx="1.5" fill="var(--accent)"/>
-  <text x="457" y="319" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">spec-challenger</text>
-  <text x="457" y="337" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">仕様を攻める</text>
-  <text x="457" y="354" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">抜け・矛盾・テストできない書き方</text>
-  <text x="457" y="372" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent)">O'Reilly: 下書き → 攻める → 人</text>
+  <text x="457" y="319" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">test-designer</text>
+  <text x="457" y="337" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">単体テスト仕様</text>
+  <text x="457" y="354" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">パターン網羅と期待値（UT）</text>
+  <text x="457" y="372" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent)">同値・境界値・決定表・状態遷移</text>
   <circle cx="621" cy="315" r="9" fill="var(--accent)"/><text x="621" y="318.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)">3</text>
-  <rect x="650" y="300" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--muted) 6%,var(--bg2))" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <rect x="650" y="308" width="3.5" height="68" rx="1.5" fill="var(--muted)"/>
-  <text x="662" y="319" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">trace-check（Skill）</text>
-  <text x="662" y="337" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">ID のつながりの検査</text>
-  <text x="662" y="354" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">要件 → 機能 → 画面・API → データ</text>
-  <text x="662" y="372" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--muted)">特許庁: ID と外部キー</text>
+  <rect x="650" y="300" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.4"/>
+  <rect x="650" y="308" width="3.5" height="68" rx="1.5" fill="var(--accent)"/>
+  <text x="662" y="319" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">spec-challenger</text>
+  <text x="662" y="337" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">仕様を攻める</text>
+  <text x="662" y="354" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">抜け・矛盾・テストできない書き方</text>
+  <text x="662" y="372" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent)">O'Reilly: 下書き → 攻める → 人</text>
+  <circle cx="826" cy="315" r="9" fill="var(--accent)"/><text x="826" y="318.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)">3</text>
   <path d="M200,196 L236,196" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a31m)"/>
   <path d="M540,98 L540,108" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a31m)"/>
   <rect x="240" y="410" width="600" height="54" rx="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.8" stroke-dasharray="5 4"/>
   <text x="252" y="431" font-size="13" font-weight="700" fill="var(--text)">design-reviewer ×3（新しい文脈で採点）</text>
   <text x="252" y="450" font-size="10.5" fill="var(--muted)">データ・セキュリティ・テストのしやすさの観点。0.85 未満なら 1 回だけ直す</text>
   <path d="M540,394 L540,406" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a31m)"/>
-  <rect x="880" y="44" width="280" height="250" rx="9" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/>
+  <rect x="880" y="44" width="280" height="264" rx="9" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8"/>
   <text x="892" y="65" font-size="13" font-weight="700" fill="var(--text)">出すもの</text>
   <text x="892" y="84" font-size="10.5" fill="var(--muted)">docs/02-design/（人が読む・YAML が原本）</text>
   <text x="892" y="100" font-size="10.5" fill="var(--muted)">  機能一覧・機能設計書（FN）・バッチ（BT）</text>
@@ -556,15 +595,16 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
   <text x="892" y="196" font-size="10.5" fill="var(--muted)">specs/（AI 用の設計書）</text>
   <text x="892" y="212" font-size="10.5" fill="var(--muted)">  features/ … Gherkin（要件 ID のタグ）</text>
   <text x="892" y="228" font-size="10.5" fill="var(--muted)">  design/ … 画面・API・データ・ルール</text>
+  <text x="892" y="244" font-size="10.5" fill="var(--muted)">  unit/ … 単体テスト仕様（UT）</text>
   <path d="M840,250 L876,250" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a31m)"/>
-  <path d="M1020,294 L1020,308" fill="none" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#a31w)"/>
-  <rect x="880" y="312" width="280" height="70" rx="10" fill="color-mix(in srgb,var(--warn) 14%,var(--bg2))" stroke="var(--warn)" stroke-width="1.8"/>
-  <text x="1020.0" y="336.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warn)">設計の承認（人）</text>
-  <text x="1020.0" y="351.0" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">設計の担当・PM・業務の担当</text>
-  <text x="1020.0" y="366.0" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">仕様書を凍結 → タグ spec/vN</text>
-  <path d="M1020,382 L1020,420" fill="none" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#a31w)"/>
+  <path d="M1020,308 L1020,318" fill="none" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#a31w)"/>
+  <rect x="880" y="322" width="280" height="70" rx="10" fill="color-mix(in srgb,var(--warn) 14%,var(--bg2))" stroke="var(--warn)" stroke-width="1.8"/>
+  <text x="1020.0" y="346.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warn)">設計の承認（人）</text>
+  <text x="1020.0" y="361.0" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">設計の担当・PM・業務の担当</text>
+  <text x="1020.0" y="376.0" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">仕様書を凍結 → タグ spec/vN</text>
+  <path d="M1020,392 L1020,420" fill="none" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#a31w)"/>
   <text x="1020" y="438" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">実装チームへ（spec/vN を読む）</text>
-  <text x="20" y="494" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--muted)">番号は書く順: 1 を先に出し（ほかの前提）、2 は並行、3 は 2 のあとで書く。青 = 構造とデータ、無彩色 = 機能・画面・IF、緑 = AI 用の設計書。点線 = Skill（メンバーではない）</text>
+  <text x="20" y="494" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--muted)">番号は書く順: 1 を先に出し（ほかの前提）、2 は並行、3 は 2 のあとで書く。青 = 構造とデータ、無彩色 = 機能・画面・IF、緑 = AI 用の設計書。点線 = 採点だけするレビュアー</text>
   <text x="20" y="514" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--muted)">クラス設計は、モジュールの境界・依存の向き・業務の言葉と対応する主要なクラスまでを設計で決め、細かいクラス図はコードから生成して検査に使う（案）</text>
 </svg>
 
@@ -592,7 +632,8 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 | `system-architect` | アーキテクチャ: C4 のコンテキスト・コンテナ図、配置、横断的な概念（認証・ログ・テナント）、ADR、**諸元**（件数・データ量・性能の目標とサイジング） | あり |
 | `module-designer` | **モジュール構成**（C4 のコンポーネント・arc42 のビルディングブロック。層・パッケージ・依存の向き）と**クラス設計**（集約・エンティティ・値オブジェクトなど主要なドメインのクラス） | 無し |
 | `spec-writer` | AI 用の設計書: Gherkin のシナリオと詳細の YAML（BDD の担当。出典は Cucumber と O'Reilly Radar。[インプリメント設計「BDD のループ」](09-bdd-loop.md) §3） | 無し |
-| `spec-challenger` | 仕様の案を別の役割で攻める: 抜け・矛盾・テストできない書き方・要件 ID との対応漏れ | 無し |
+| `test-designer` | **単体テスト仕様**: 詳細の YAML から単体テストのパターン（同値・境界値・決定表・状態遷移・エラー・権限・組み合わせ）と期待値を書く（§5.7） | `qa-lead` を直して使う |
+| `spec-challenger` | 仕様の案を別の役割で攻める: 抜け・矛盾・テストできない書き方・要件 ID との対応漏れ。単体テスト仕様の抜けも攻める | 無し |
 | `design-reviewer`（観点ごとに 3 つ） | データ・セキュリティ・テストのしやすさの観点で採点する | `/company-erp` の L2 と同じ形 |
 
 **クラス設計の扱い（案）**: 細かいクラス図を設計書として先に書くと、AI がコードを書いた時点で食い違う。**設計で決めるのはモジュールの境界・依存の向き・主要なドメインのクラス（業務の言葉と対応するもの）まで**とし、細かいクラス図はコードから生成して、決まりに合っているかの検査に使う。
@@ -617,6 +658,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 | 諸元 | 件数・データ量・同時接続・応答時間の目標とサイジング | — | `system-architect` |
 | モジュール構成・クラス設計 | 層・パッケージ・依存の向き・主要なドメインのクラス | `MD-NN` | `module-designer` |
 | **AI 用の設計書** | Gherkin のシナリオ（`specs/features/`）と詳細の YAML（`specs/design/`） | シナリオに要件 ID のタグ | `spec-writer` |
+| **単体テスト仕様** | 単体テストのパターン（網羅）と入力・期待値（`specs/unit/`。§5.7） | `UT-NNN` | `test-designer` |
 
 ### 5.4 設計書のつながりを ID で検査する
 
@@ -724,7 +766,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 1. 設計の担当が要件のタグを指定して Skill `design-team` を起動する
 2. `system-architect` が先に C4 のコンテナ図と横断的な概念を出す（ほかのメンバーの前提になる）
 3. 残りのメンバーが並行して書く。一度に立てるのは 3〜5 人（案）: 段 1 は `data-architect`・`module-designer`・`interface-designer`（データと構造）、段 2 は `function-designer`・`ux-designer`（機能と画面）。食い違いはメッセージで指摘し合う（Agent Teams を使う理由）
-4. リードが §5.4 の検査を回し、`spec-writer` が AI 用の設計書を書き、`spec-challenger` が攻める
+4. リードが §5.4 の検査を回し、`spec-writer` が AI 用の設計書を書き、`test-designer` が単体テスト仕様を書き（§5.7）、`spec-challenger` が攻める
 5. `design-reviewer` が採点する。人（設計の担当・PM・業務の担当）が承認し、**設計のタグ（`spec/v1` など）を打って仕様書を凍結する**
 
 ### 5.6 DB の設計から DDL とマイグレーションを作る
@@ -857,6 +899,40 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 
 RLS のポリシーを無償の道具で扱えない場合は、生成器がポリシーを別のファイルに出し、マイグレーションの後に毎回当て直す（何度当てても同じ結果になる書き方にする）案がある。
 
+### 5.7 単体テスト仕様 — パターンを設計で決め、実装は起こすだけ
+
+**単体テストのコードは実装の段で先に書く（TDD）が、どのパターンを確かめるかと期待値は設計で決める。** 実装の段で観点から選ばせると、書く AI と周回ごとにパターンが変わり、期待値もテストを書く側が決めることになる。そこで `test-designer` を設計チームに置き、詳細の YAML と同時に**単体テスト仕様**（`specs/unit/{業務}/`）を書かせ、設計の承認で一緒に凍結する（`spec/vN`）。
+
+| 項目 | 中身 |
+|---|---|
+| ID | `UT-NNN`。対象のモジュール（`MD-NN`）・業務ルール・機能（`FN-NNN`）と要件 ID に紐づける |
+| 対象 | 業務ルールの計算・入力チェック・状態の遷移・権限の判定（主要なドメインのクラスと関数。§5.2 のクラス設計の範囲） |
+| 技法 | 同値分割・境界値・デシジョンテーブル・状態遷移・エラー・権限・組み合わせ（インプリメント設計「BDD のループ」 §5.1） |
+| 出どころ | 詳細の YAML のどこから来たパターンか（決定表の規則の番号・項目 ID・状態・エラーのコード） |
+| 入力と期待値 | パターンごとの具体の値。期待値は業務の担当が承認する |
+
+**網羅したかどうかは、AI の判断ではなくプログラムで確かめる。** 詳細の YAML から「要るパターン」を数え、単体テスト仕様に抜けがないかを `spec-check` が検査する（案。作っていない。確認事項一覧の AI-08-24・AI-08-25）。
+
+| 出どころ（詳細の YAML） | 網羅とみなす条件（案） |
+|---|---|
+| 決定表（ルールの YAML） | 規則（列）ごとに 1 パターン以上 |
+| 入力チェック（画面・API の項目の型・桁・範囲） | 同値のまとまりごとに 1 つ、しきい値ごとに境界の両側 |
+| 状態遷移（エンティティの状態） | 許す遷移ごとに 1 つ、許さない遷移を状態ごとに 1 つ以上 |
+| エラー（OpenAPI のエラーのコード） | コードごとに 1 つ |
+| 権限（役割） | 操作 × 役割の許可と拒否を 1 つずつ |
+| 条件が多い組み合わせ | 2 つの条件のすべての組（ペアワイズ） |
+
+実装の段での決まり（案）:
+
+| 決まり | 理由 |
+|---|---|
+| `test-writer` は単体テスト仕様の 1 パターンを 1 テストに起こし、テストの名前に `UT-NNN` を入れる | 仕様とテストの対応を機械で追える |
+| `ci` が対応を検査する: テストの無い `UT-NNN`、`UT-NNN` の無い単体テストを落とす。実装の細部のテストは `tests/unit/internal/` に置き、数えない | 抜けと、仕様の外で足したテストを見つける |
+| 期待値は仕様から写し、テストを書く側では変えない。`specs/unit/**` は hooks H3 で守る | 期待値のぶれを止める |
+| 実装の途中で仕様に無いパターンが要ると分かったら、テストを黙って足さず止めて設計へ戻す。単体テスト仕様の版を上げて人が承認する（インプリメント設計「BDD のループ」 §4.3） | 仕様とテストを同じ版に保つ |
+
+**単体テスト仕様が受け持つのは単体の層だけだ。** API と E2E の層は Gherkin のシナリオとタグ（`@api`・`@e2e`）が受け持つ（インプリメント設計「BDD のループ」 §5.2）。
+
 ---
 
 ## 6. 実装チーム
@@ -865,7 +941,7 @@ RLS のポリシーを無償の道具で扱えない場合は、生成器がポ�
 
 <!-- diagram:a-27 -->
 
-<svg viewBox="0 0 1180 516" role="img" aria-label="BDD のループ（案）。実装チームが GitHub Actions で回す。1 読む: Issue のラベル loop:run で起動し、凍結した仕様書（spec/vN）・設計の YAML・知識を読む。2 test-designer がテストの観点（同値・境界値・状態遷移・デシジョンテーブル・組み合わせ）と層を選ぶ。3 test-writer がステップ定義と単体テストを先に書き、落ちることを確かめる。4 implementer が実装する（仕様書と期待値は直せない）。5 単体・API・E2E の順に回し、落ちたら記録して 3・4 へ戻る（上限 5 周の案）。6 観点を分けた AI のレビュー。7 E2E とエビデンス（結果・スクリーンショット・動画・trace・ログ・版・費用・対応表）。8 人の受入（エビデンスを確かめて PR を承認）。上限・仕様の誤りの疑い・検査を弱めたい・費用の上限のときは人を呼んで止める。hooks・CODEOWNERS・ルールセットがループの外から合格の条件を守る。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 516" role="img" aria-label="BDD のループ（案）。実装チームが GitHub Actions で回す。1 読む: Issue のラベル loop:run で起動し、凍結した仕様書（spec/vN）・設計の YAML・知識を読む。2 test-writer が凍結した単体テスト仕様（設計チームの test-designer が書いたパターンと期待値）とシナリオの層のタグを読む。3 test-writer がステップ定義と単体テスト（1 パターン 1 テスト）を先に書き、落ちることを確かめる。4 implementer が実装する（仕様書と期待値は直せない）。5 単体・API・E2E の順に回し、落ちたら記録して 3・4 へ戻る（上限 5 周の案）。6 観点を分けた AI のレビュー。7 E2E とエビデンス（結果・スクリーンショット・動画・trace・ログ・版・費用・対応表）。8 人の受入（エビデンスを確かめて PR を承認）。上限・仕様の誤りの疑い・検査を弱めたい・費用の上限のときは人を呼んで止める。hooks・CODEOWNERS・ルールセットがループの外から合格の条件を守る。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a27m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a27a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a27w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a27g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a27c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
   <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">BDD のループ（実装チーム） — 凍結した仕様書を読み、E2E まで通してから人を呼ぶ</text>
   <rect x="20" y="70" width="270" height="104" rx="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.8"/>
@@ -875,16 +951,16 @@ RLS のポリシーを無償の道具で扱えない場合は、生成器がポ�
   <text x="32" y="142" font-size="10.5" fill="var(--muted)">知識（版を指定）を読む</text>
   <text x="278" y="91" text-anchor="end" font-size="10" font-weight="700" fill="var(--muted)">Skill build-loop</text>
   <rect x="310" y="70" width="270" height="104" rx="9" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.8"/>
-  <text x="322" y="91" font-size="13" font-weight="700" fill="var(--text)">2 テストの観点を選ぶ</text>
-  <text x="322" y="110" font-size="10.5" fill="var(--muted)">同値・境界値・状態遷移</text>
-  <text x="322" y="126" font-size="10.5" fill="var(--muted)">デシジョンテーブル・組み合わせ</text>
-  <text x="322" y="142" font-size="10.5" fill="var(--muted)">層（単体・API・E2E）→ tests/plan/</text>
-  <text x="568" y="91" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">test-designer</text>
+  <text x="322" y="91" font-size="13" font-weight="700" fill="var(--text)">2 テストの仕様を読む</text>
+  <text x="322" y="110" font-size="10.5" fill="var(--muted)">単体テスト仕様（UT）と</text>
+  <text x="322" y="126" font-size="10.5" fill="var(--muted)">シナリオの層のタグを読む</text>
+  <text x="322" y="142" font-size="10.5" fill="var(--muted)">穴があれば止めて設計へ</text>
+  <text x="568" y="91" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">test-writer</text>
   <rect x="600" y="70" width="270" height="104" rx="9" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.8"/>
   <text x="612" y="91" font-size="13" font-weight="700" fill="var(--text)">3 テストを先に書く</text>
   <text x="612" y="110" font-size="10.5" fill="var(--muted)">ステップ定義と単体テスト</text>
-  <text x="612" y="126" font-size="10.5" fill="var(--muted)">落ちることを確かめる（赤）</text>
-  <text x="612" y="142" font-size="10.5" fill="var(--muted)">期待値はここで確定</text>
+  <text x="612" y="126" font-size="10.5" fill="var(--muted)">1 パターン 1 テスト（UT の ID）</text>
+  <text x="612" y="142" font-size="10.5" fill="var(--muted)">落ちることを確かめる（赤）</text>
   <text x="858" y="91" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">test-writer</text>
   <rect x="890" y="70" width="270" height="104" rx="9" fill="color-mix(in srgb,var(--ok) 6%,var(--bg2))" stroke="var(--ok)" stroke-width="1.8"/>
   <text x="902" y="91" font-size="13" font-weight="700" fill="var(--text)">4 実装する</text>
@@ -933,7 +1009,7 @@ RLS のポリシーを無償の道具で扱えない場合は、生成器がポ�
   <text x="32" y="458" font-size="10.5" fill="var(--muted)">費用の上限に達した</text>
   <rect x="410" y="370" width="370" height="104" rx="9" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8"/>
   <text x="422" y="391" font-size="13" font-weight="700" fill="var(--text)">ループの外で守る（AI が変えられない）</text>
-  <text x="422" y="410" font-size="10.5" fill="var(--muted)">hooks H3: 仕様書（features・design）と期待値の書き換えを止める</text>
+  <text x="422" y="410" font-size="10.5" fill="var(--muted)">hooks H3: 仕様書（features・design・unit）と期待値の書き換えを止める</text>
   <text x="422" y="426" font-size="10.5" fill="var(--muted)">hooks H6: 速い検査が通るまで終わらせない</text>
   <text x="422" y="442" font-size="10.5" fill="var(--muted)">CODEOWNERS: specs/ は PM と業務の担当</text>
   <text x="422" y="458" font-size="10.5" fill="var(--muted)">ルールセット: main は PR と検査の合格が必須</text>
@@ -951,8 +1027,7 @@ RLS のポリシーを無償の道具で扱えない場合は、生成器がポ�
 | メンバー（Subagent） | やること | 手元の資産 |
 |---|---|---|
 | オーケストレーター（Skill `build-loop`） | 1 周を回す。状態を読み、次の Subagent を呼び、止める条件を判定する | 無し |
-| `test-designer` | シナリオごとにテストの観点を選ぶ（同値分割・境界値・状態遷移・デシジョンテーブル・組み合わせ）。どの層（単体・API・E2E）で確かめるかを決める | `qa-lead` を直して使う |
-| `test-writer` | ステップ定義と単体テストを**先に**書き、失敗することを確かめる | `test-engineer` を直して使う |
+| `test-writer` | ステップ定義と単体テストを**先に**書き、失敗することを確かめる。単体テストは単体テスト仕様（§5.7）の 1 パターンを 1 テストに起こす | `test-engineer` を直して使う |
 | `implementer` | API・画面・移行のコードを書く。**仕様書とテストの期待値は直せない**（§8.6 の hooks） | `backend-developer`・`frontend-developer` |
 | `review-spec` / `review-security` / `review-quality` | 観点を分けたコードレビュー（仕様との一致・セキュリティ・保守性と規約） | `lead-developer` の一部 |
 | `release-engineer` | IaC・Actions・段階反映（[インプリメント設計「クラウド」](04-cloud.md)） | `ci-cd-engineer`・`cloud-engineer` |
@@ -1201,7 +1276,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 
 <!-- diagram:a-32 -->
 
-<svg viewBox="0 0 1180 498" role="img" aria-label="ハーネスの部品と hooks（案）。置き場所は 3 つ: ハーネスの Plugin（Skill: req-team・design-team・build-loop など 17、Subagent 約 30、hooks のスクリプト、検査とテンプレート、案件の型の定義）、アプリのリポジトリ（CLAUDE.md 200 行未満、対象パスつきのルール、settings.json と .mcp.json）、各人の手元（Agent Teams を有効にする設定）。hooks はセッションの流れの各時点で効く: SessionStart で状態を読む、UserPromptSubmit で顧客名を警告、PreToolUse で仕様書と期待値の書き換え・force push と本番の操作・書いてよい場所の外への書き込みを止める、PostToolUse で整形・lint、SubagentStop で出力の形、TaskCompleted と TeammateIdle で成果物と検査、Stop で速い検査が通るまで続けさせる、PreCompact で途中の状態、SessionEnd で実行の記録。Subagent の定義に書いた hooks は、プロジェクトの Subagent では -p で動かず、Plugin の Subagent では無視されるため、設定か Plugin に置く。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 498" role="img" aria-label="ハーネスの部品と hooks（案）。置き場所は 3 つ: ハーネスの Plugin（Skill: req-team・design-team・build-loop など 17、Subagent 約 30、hooks のスクリプト、検査とテンプレート、案件の型の定義）、アプリのリポジトリ（CLAUDE.md 200 行未満、対象パスつきのルール、settings.json と .mcp.json）、各人の手元（Agent Teams を有効にする設定）。hooks はセッションの流れの各時点で効く: SessionStart で状態を読む、UserPromptSubmit で顧客名を警告、PreToolUse で仕様書と期待値の書き換え・force push と本番の操作・書いてよい場所の外への書き込みを止める、PostToolUse で整形・lint と、MCP の出力（チケット・チャット・議事録）を伏せ字に置き換える、SubagentStop で出力の形、TaskCompleted と TeammateIdle で成果物と検査、Stop で速い検査が通るまで続けさせる、PreCompact で途中の状態、SessionEnd で実行の記録。Subagent の定義に書いた hooks は、プロジェクトの Subagent では -p で動かず、Plugin の Subagent では無視されるため、設定か Plugin に置く。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a32m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a32a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a32w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a32g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a32c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
   <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">ハーネスの部品 — どこに置き、hooks がセッションのどの時点で効くか</text>
   <rect x="20" y="44" width="360" height="150" rx="9" fill="color-mix(in srgb,var(--accent2) 5%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.8"/>
@@ -1211,7 +1286,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
   <text x="32" y="116" font-size="10.5" fill="var(--muted)">  trace-check・spec-gen・test-plan</text>
   <text x="32" y="132" font-size="10.5" fill="var(--muted)">  e2e-evidence・review・status ほか</text>
   <text x="32" y="148" font-size="10.5" fill="var(--muted)">Subagent 約 30・案件の型の定義</text>
-  <text x="32" y="164" font-size="10.5" fill="var(--muted)">hooks のスクリプト（H1〜H12）</text>
+  <text x="32" y="164" font-size="10.5" fill="var(--muted)">hooks のスクリプト（H1〜H13）</text>
   <text x="32" y="180" font-size="10.5" fill="var(--muted)">検査のスクリプト・テンプレート</text>
   <rect x="410" y="44" width="360" height="150" rx="9" fill="color-mix(in srgb,var(--text) 5%,var(--bg2))" stroke="var(--text)" stroke-width="1.8"/>
   <text x="422" y="65" font-size="13" font-weight="700" fill="var(--text)">アプリのリポジトリ（案件ごと）</text>
@@ -1250,6 +1325,8 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
   <circle cx="480" cy="262" r="6" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="2"/>
   <text x="480" y="250" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">PostToolUse</text>
   <text x="480" y="286" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">H5 整形・lint・構文</text>
+  <text x="480" y="330" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">H13 MCP の出力を伏せる</text>
+  <text x="480" y="345" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn)">置き換える</text>
   <circle cx="630" cy="262" r="6" fill="var(--accent2)" stroke="var(--accent2)" stroke-width="2"/>
   <text x="630" y="250" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">SubagentStop</text>
   <text x="630" y="286" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">H7 出力の形・証拠</text>
@@ -1278,7 +1355,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
   <text x="612" y="401" font-size="13" font-weight="700" fill="var(--text)">公式の決まり（2026-12-18 に確認）</text>
   <text x="612" y="420" font-size="10.5" fill="var(--muted)">Stop で続けさせるのは連続 8 回で打ち切り（環境変数で変更可）</text>
   <text x="612" y="436" font-size="10.5" fill="var(--muted)">TaskCompleted・TeammateIdle は終了コード 2 で完了を止めて差し戻す（Agent Teams）</text>
-  <text x="590" y="482" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">全体が案。H2 の伏せ字の範囲は N45、Skill と Subagent の数は試しに 1 機能を通してから見直す</text>
+  <text x="590" y="482" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">全体が案。H2・H13 の伏せ字の範囲は N45、Skill と Subagent の数は試しに 1 機能を通してから見直す</text>
 </svg>
 
 <!-- /diagram:a-32 -->
@@ -1325,7 +1402,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 | Skill（案） | チーム | 起動 | やること |
 |---|---|---|---|
 | `req-team` | 要件定義 | 人（PM） | 要件定義チームを編成し、§4.4 の流れを回す |
-| `req-extract` | 要件定義 | `req-elicitor` が使う | 議事録・チケット・チャットの取り込みと伏せ字 |
+| `req-extract` | 要件定義 | `req-elicitor` が使う | 議事録・チケット・チャットの MCP での取り込み（読む範囲・読むだけの道具）と整理の型（§4.5） |
 | `req-docs` | 要件定義 | メンバーが使う | §4.3 の各文書のひな形と書き方 |
 | `estimate` | 要件定義 | `estimator` が使う | 過去案件の型を項目で引き、工数と金額の案を出す |
 | `design-team` | 設計 | 人（設計の担当） | 設計チームを編成し、§5.5 の流れを回す |
@@ -1334,7 +1411,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 | `trace-check` | 設計 | リードが使う | §5.4 の ID のつながりの検査 |
 | `spec-gen` | 設計 | `spec-writer` が使う | Gherkin と詳細の YAML を書く（インプリメント設計「BDD のループ」 §3） |
 | `build-loop` | 実装 | Issue のラベル `loop:run`（Actions） | BDD のループの 1 周を回す（インプリメント設計「BDD のループ」 §4） |
-| `test-plan` | 実装 | `test-designer` が使う | テストの観点の選び方（インプリメント設計「BDD のループ」 §5） |
+| `test-plan` | 設計 | `test-designer` が使う | 単体テスト仕様の書き方と網羅の条件（§5.7・インプリメント設計「BDD のループ」 §5） |
 | `e2e-evidence` | 実装 | `evidence-reporter` が使う | E2E の実行とエビデンスのまとめ（インプリメント設計「BDD のループ」 §6） |
 | `asis-scan` | 要件定義（マイグレーションの型） | `asis-analyst` が使う | 現行のソース・DB・帳票・IF の読み取りと一覧の作り方（§7.2） |
 | `compare` | 実装（マイグレーションの型） | `compare-runner` が使う | 現新比較の回し方・伏せ方・差の分類（§7.4） |
@@ -1352,7 +1429,8 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 | `req-elicitor`・`stakeholder-analyst`・`scope-analyst`・`fr-analyst`・`nfr-analyst`・`risk-manager`・`pm-planner`・`estimator` | 要件定義 | 読む・書く（`docs/01-requirements/` だけ）・MCP（チケット・チャットは読み取り） | コードと仕様書を書く | 既定のモデル |
 | `function-designer`・`ux-designer`・`interface-designer`・`module-designer`・`spec-writer`・`spec-challenger` | 設計 | 読む・書く（`docs/02-design/`・`specs/`） | コードを書く | 既定のモデル |
 | `data-architect`・`system-architect` | 要件定義・設計 | 読む・書く・Bash（検査のスクリプト） | 本番の操作 | 上位のモデル |
-| `test-designer`・`test-writer` | 実装 | 読む・書く（`tests/`）・Bash（テストの実行） | 仕様書を書く | 既定のモデル |
+| `test-designer` | 設計 | 読む・書く（`specs/unit/`） | コードとテストを書く | 既定のモデル |
+| `test-writer` | 実装 | 読む・書く（`tests/`）・Bash（テストの実行） | 仕様書（単体テスト仕様を含む）を書く | 既定のモデル |
 | `implementer` | 実装 | 読む・書く（`src/`）・Bash | **仕様書とテストの期待値を書く**・force push・本番の操作 | 既定のモデル |
 | `review-*`・`req-reviewer`・`design-reviewer` | 共通 | 読むだけ | 書く | 上位のモデル |
 | `release-engineer` | 実装 | 読む・書く（インフラのリポジトリ・`.github/workflows/`） | 本番への反映（Actions だけが行う） | 既定のモデル |
@@ -1378,10 +1456,11 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 |---|---|---|---|---|
 | H1 | `SessionStart` | — | 状態を読む: ブランチ・Issue・関門の状態・ループの回数・未決の一覧を要約して渡す | — |
 | H2 | `UserPromptSubmit` | — | 顧客名・個人の名前・メールアドレスらしき文字列を見つけたら警告する（要件定義の入力。伏せる範囲は N45） | 警告 |
-| H3 | `PreToolUse` | `Edit`・`Write` | **合格の条件を守る**: `specs/features/**`・`specs/design/**`（マイグレーションの対応表を含む）・`tests/golden/**` と、確定したテストの期待値（`tests/steps/`・`tests/unit/` のうち、PR の本文の状態の表で「確定」とした版）を、`agent_type` が `implementer`・`review-*`・`release-engineer` のときに書き換えたら止める。生成物の `db/schema.sql`・`db/migrations/**` は全員について止める（§5.6）。`test-writer` はループの段 3 では書けるが、確定のあとは止める（インプリメント設計「BDD のループ」 §4.4） | 止める |
+| H3 | `PreToolUse` | `Edit`・`Write` | **合格の条件を守る**: `specs/features/**`・`specs/design/**`（マイグレーションの対応表を含む）・`specs/unit/**`・`tests/golden/**` と、確定したテストの期待値（`tests/steps/`・`tests/unit/` のうち、PR の本文の状態の表で「確定」とした版）を、`agent_type` が `implementer`・`review-*`・`release-engineer` のときに書き換えたら止める。生成物の `db/schema.sql`・`db/migrations/**` は全員について止める（§5.6）。`test-writer` はループの段 3 では書けるが、確定のあとは止める（インプリメント設計「BDD のループ」 §4.4） | 止める |
 | H12 | `PreToolUse` | `Edit`・`Write` | **書いてよい場所を絞る**: `agent_type` ごとに書いてよいパス（§8.5 の表）以外への書き込みを止める | 止める |
 | H4 | `PreToolUse` | `Bash` | force push・本番の AWS への書き込み・秘密情報の読み出しを止める。H3・H12 で守るパス（`specs/`・確定したテスト）へ Bash で書き込むコマンド（`sed -i`・リダイレクトなど）も止める。コマンドの文字列で見分けるため漏れは残り、最後は CODEOWNERS と `spec-check` がマージの段で止める | 止める |
 | H5 | `PostToolUse` | `Edit`・`Write` | 整形・lint・Gherkin の構文の検査（非同期） | 警告 |
+| H13 | `PostToolUse` | MCP の道具（`mcp__…`） | チケット・チャット・議事録の出力から顧客名・個人の名前・メールアドレス・電話番号を伏せ字に置き換えてから AI に渡す（`updatedToolOutput`。§4.5。伏せる範囲は N45） | 置き換える |
 | H6 | `Stop` | — | 速い検査（型・lint・単体テスト）を走らせ、落ちていれば終わらせずに続けさせる。**公式の決まりで、連続 8 回続けさせると打ち切られる**（環境変数で上限を変えられる） | 続けさせる |
 | H7 | `SubagentStop` | レビュアー | 出力が決めた JSON の形か、エビデンスのファイルがあるか | 続けさせる |
 | H8 | `TaskCompleted` | Agent Teams | 担当の成果物のファイルがあり、ID のつながりの検査（§5.4）が通ったときだけ完了にする | 止める |
@@ -1561,17 +1640,18 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 {案件}-app/
 ├── CLAUDE.md               案件の型（project_type）を含む
 ├── .claude/
-│   ├── settings.json       権限・hooks（H1〜H12）・Plugin の版
+│   ├── settings.json       権限・hooks（H1〜H13）・Plugin の版
 │   ├── rules/              §8.3
 │   └── skills/ agents/     案件固有のものだけ（共通はハーネスの Plugin）
-├── .mcp.json               版を固定
+├── .mcp.json               版を固定。チケット・チャット・議事録の MCP（認証情報は環境変数）
 ├── docs/
-│   ├── 00-sources/         取り込んだ議事録・チケット・チャット（伏せ字済み。置くかは N45）
+│   ├── 00-sources/         API で取り込んだ議事録・チケット・チャット（伏せ字済み。置くかは N45）
 │   ├── 01-requirements/    要件定義書一式（YAML が原本。人が読む形は生成する）
 │   └── 02-design/          基本設計書一式（同上）
 ├── specs/
 │   ├── features/{業務}/    Gherkin（*.feature）。AI が読む本体
-│   └── design/{業務}/      詳細の YAML（画面・API・データ・ルール。マイグレーションは対応表も）
+│   ├── design/{業務}/      詳細の YAML（画面・API・データ・ルール。マイグレーションは対応表も）
+│   └── unit/{業務}/        単体テスト仕様（UT-NNN。パターンと期待値）
 ├── db/
 │   ├── schema.sql          あるべき姿の DDL（YAML から生成。手で直さない）
 │   ├── migrations/         版つきの SQL（Actions が PR に足す）
@@ -1580,7 +1660,6 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 ├── src/
 ├── migration/              移行のスクリプト（マイグレーションの型だけ）
 ├── tests/
-│   ├── plan/               テストの観点（test-designer の出力）
 │   ├── steps/              ステップ定義
 │   ├── golden/             現行の出力（マイグレーションの型だけ）
 │   ├── unit/
@@ -1601,7 +1680,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
     └── workflows/          差分の確認（PR ごと）・反映（マージ後。本番は人の承認）
 ```
 
-`docs/00-sources/`（取り込んだ議事録・チケット・チャット）をリポジトリに置くかは N45 で決める。置かない場合、要望一覧の出典は元の場所へのリンクだけにする。
+`docs/00-sources/`（API で取り込んだ議事録・チケット・チャット）をリポジトリに置くかは N45 で決める。MCP で都度読む場合（§4.5 で推す形）は置かず、要望一覧の出典は元の場所へのリンクだけにする。
 
 ### 9.3 Issue・ラベル・ブランチ
 
@@ -1617,12 +1696,12 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 
 | 設定 | 中身（案） |
 |---|---|
-| CODEOWNERS | `docs/01-requirements/` → PM、`docs/02-design/` → 設計の担当、**`specs/features/`・`specs/design/` → PM と業務の担当（受け入れの条件と、その期待値の細部だから）**、`tests/golden/` → 業務の担当（マイグレーションの型）、`db/migrations/` → データスチュワード、`tests/steps/` → 開発の担当。インフラのリポジトリは全体をインフラの担当 |
+| CODEOWNERS | `docs/01-requirements/` → PM、`docs/02-design/` → 設計の担当、**`specs/features/`・`specs/design/` → PM と業務の担当（受け入れの条件と、その期待値の細部だから）**、`specs/unit/` → 設計の担当と業務の担当（期待値）、`tests/golden/` → 業務の担当（マイグレーションの型）、`db/migrations/` → データスチュワード、`tests/steps/` → 開発の担当。インフラのリポジトリは全体をインフラの担当 |
 | ルールセット（main の保護） | PR 必須・検査の合格が必須・CODEOWNERS の承認が必須・force push の禁止 |
-| `spec-check` | PR ごと。Gherkin の構文・タグ（要件 ID が実在するか）・§5.4 の ID のつながり。凍結した版から `specs/features/`・`specs/design/` が変わっていたら人の承認を要求する |
+| `spec-check` | PR ごと。Gherkin の構文・タグ（要件 ID が実在するか）・§5.4 の ID のつながり。単体テスト仕様の網羅（§5.7）。凍結した版から `specs/` が変わっていたら人の承認を要求する |
 | `build-loop` | ラベル `loop:run` で起動。claude-code-action でループを回す（インプリメント設計「BDD のループ」 §4） |
 | `db-migrate` | エンティティ定義の YAML が変わった PR ごと。DDL を生成し、次の版のマイグレーションを PR に足して検査する（§5.6） |
-| `ci` | 型・lint・単体テスト・API のテスト |
+| `ci` | 型・lint・単体テスト・API のテスト。単体テストと単体テスト仕様の対応（`UT-NNN`）を検査する（§5.7） |
 | `e2e` | プレビューの環境に出して E2E を回し、エビデンスを成果物として残す（インプリメント設計「BDD のループ」 §6） |
 | `review` | 観点を分けた AI のレビュー（本リポジトリの `claude-code-review.yml` と同じ形） |
 | `release` | アプリを反映する（GitHub OIDC。環境は変えない。[インプリメント設計「クラウド」](04-cloud.md)） |
@@ -1669,7 +1748,7 @@ GitHub が用意する使い捨ての Ubuntu から始め、回数が増えた�
 |---|---|---|---|
 | N43 | BDD の実行の道具（Gherkin をどう動かすか） | playwright-bdd（Playwright のランナーで動かす） / Cucumber.js と Playwright | playwright-bdd（インプリメント設計「BDD のループ」 §6.1） |
 | N44 | 仕様書（Gherkin・AI 用の設計書）の正本をいつ AWS のカタログへ移すか | GitHub のまま同期だけ / 正本ごと移す | GitHub を正本にし、同期だけ（§10.2） |
-| N45 | 要件定義チームに顧客の議事録・チャットを読ませてよい範囲（伏せ字・置き場所・契約） | リポジトリに伏せ字で置く / 置かずに都度読む / 読ませない | 契約を確かめてから。伏せ字で置く案 |
+| N45 | 要件定義チームに顧客の議事録・チャット・チケットを読ませてよい範囲（伏せ字・置き場所・契約） | MCP で都度読み、原文を置かない / API で取り込み、伏せ字で置く / 読ませない | 契約を確かめてから。MCP で都度読む形（§4.5） |
 | N31（既存） | 過去の受託・SES の知識をどこまで Claude Code に読ませてよいか | 決まるまで `estimator` は過去案件の型（K9）を引けない | 未決のまま |
 | N11（既存） | 知識をどのリポジトリに置くか | 製品のリポジトリの中 / 知識専用 | 未決のまま |
 | N32 の候補（既存） | オーケストレーターの置き場所 | GitHub Actions / AWS 上のワークフロー | G1〜G2 は Actions |
@@ -1689,6 +1768,7 @@ N43〜N48 は[未決事項台帳](../open-questions.md)の起票前の候補に�
 | 3 チームを 1 つのチームにまとめる | 1 セッションに 1 チームで入れ子にできず、チームメイトは 3〜5 人が勧められている。要件・設計・実装は承認の関門で区切られ、同時には動かない（§2・§3） |
 | Agent Teams を使わず、全部 Subagent で回す | 要件の抜けや設計の食い違いは、観点の違う担当が互いに指摘し合う場面で見つかる。Subagent は結果を親に返すだけで、担当どうしが話さない。ただし Agent Teams は実験的なので、同じ定義を Subagent として呼ぶ逃げ道は残す（§3） |
 | 実装も Agent Teams で回す | ヘッドレス（Actions）ではチームメイトを作れない。無人で何周も回すには向かない（§3） |
+| 単体テストの観点を実装のループの中で選ぶ（前の版の案） | 書く AI と周回ごとにパターンが変わり、期待値をテストを書く側が決めることになる（§5.7） |
 | 仕様書だけを別のリポジトリに置く | どの版の仕様でどのコードが通ったかが追えなくなる（§9.1） |
 | 案件を 1 つのリポジトリにまとめる（アプリと IaC を同じ所に） | 案件のメンバーが触る場所は 1 つで済むが、環境を変える権限とレビューをアプリと分けにくい。パスと環境の承認でも分けられるため、2 つにする利点は権限とレビューの分けやすさにある（N46） |
 | ハーネスと知識も案件のリポジトリに入れる | 案件ごとに複製され、直しが案件の数だけ要る。案件のメンバーが触るリポジトリも増える |
@@ -1714,6 +1794,9 @@ N43〜N48 は[未決事項台帳](../open-questions.md)の起票前の候補に�
 | [レガシー刷新の勘どころ（IPA のセミナー資料、2019 年。システム再構築を成功に導くユーザガイドの解説）](https://www.ipa.go.jp/archive/files/000073571.pdf) | curl で PDF を取得して読んだ（39 ページ・12,114 字）。ガイドの本体は読んでいない | §7.1（現行踏襲の「現行」のギャップ・業務継続性・現行システムの調査・分析） |
 | [Characterization test（Wikipedia）](https://en.wikipedia.org/wiki/Characterization_test) | curl（7,448 字） | §7.3（golden master は正しさを示さない・揺れる値を伏せる） |
 | [Surviving Legacy Code with Golden Master and Sampling（J. B. Rainsberger）](https://blog.thecodewhisperer.com/permalink/surviving-legacy-code-with-golden-master-and-sampling) | curl（14,743 字） | §7.3（golden master は出力のごく一部しか表さない） |
+| [Backlog MCP Server（ヌーラボ、GitHub の README）](https://github.com/nulab/backlog-mcp-server) | curl（31,065 字。ナビゲーションを含む） | §4.5 |
+| [Atlassian MCP server（Atlassian Support）](https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/) | curl（6,950 字） | §4.5 |
+| [Slack MCP Server（Slack の開発者向けドキュメント）](https://docs.slack.dev/ai/slack-mcp-server/) | curl（14,828 字） | §4.5 |
 | [Automatic Schema Migration Planning（Atlas）](https://atlasgo.io/versioned/diff) と [Feature Compatibility](https://atlasgo.io/features)・[Migration Linting](https://atlasgo.io/versioned/lint)・[HCL の Row Level Security](https://atlasgo.io/atlas-schema/hcl) | curl（38,477 字・15,806 字・26,985 字・91,984 字。字数はナビゲーションを含む） | §5.6（差分からマイグレーションを作る・無償版と有償版の範囲） |
 | [Auto Generating Migrations（Alembic）](https://alembic.sqlalchemy.org/en/latest/autogenerate.html) | curl（39,185 字） | §5.6（生成物は候補・名前の変更は検出できない） |
 | [sqldef（GitHub の README）](https://github.com/sqldef/sqldef) | curl（12,644 字） | §5.6 |

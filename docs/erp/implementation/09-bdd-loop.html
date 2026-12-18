@@ -234,7 +234,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>領域</td><td>AI 駆動開発</td></tr>
 <tr><td>段階</td><td>事前整理</td></tr>
 <tr><td>成果物</td><td>E-3</td></tr>
-<tr><td>対象</td><td>振る舞い駆動開発（BDD）を採り、Gherkin で書いた仕様書を AI が読んで、テストの観点の選定・テストコードの生成・実装・実行のループを回し、E2E まで通してから人がエビデンスを確かめる仕組み</td></tr>
+<tr><td>対象</td><td>振る舞い駆動開発（BDD）を採り、Gherkin で書いた仕様書と設計で決めた単体テスト仕様を AI が読んで、テストコードの生成・実装・実行のループを回し、E2E まで通してから人がエビデンスを確かめる仕組み</td></tr>
 <tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> / <a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a> / <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a></td></tr>
@@ -350,6 +350,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><strong>合格の条件（仕様書とテストの期待値）は、ループの中の AI が変えられない場所に置く。</strong> hooks・CODEOWNERS・ルールセットの 3 重で守る。AI のエージェントは、通らないテストを消したり期待値を書き換えたりする近道を取ることが報告されているからだ（§4.4）</li>
 <li><strong>人が確かめるのは、E2E の結果・スクリーンショット・動画・操作の記録と、要件とシナリオの対応表。</strong> 主張ではなく証拠で受け入れる（§6）</li>
 <li><strong>E2E の道具は playwright-bdd を推す</strong>（N43。Gherkin を Playwright のランナーで動かす。§6.1）。<strong>仕様書の正本は GitHub に置き、近い将来 AWS のカタログへ同期する案</strong>（正本を移すかは N44 で未決。§7）</li>
+<li><strong>単体テストのパターンと期待値は設計チームが単体テスト仕様に書き、仕様書と一緒に凍結する。</strong> ループはそれをテストに起こす（インプリメント設計「エージェントチームとハーネス」 §5.7）</li>
 <li><strong>マイグレーションの案件でも同じループを使う。</strong> 期待値を現行の出力（golden master）から取り、テストの観点に現新比較を足す（§4.6）</li>
 </ol>
 <hr>
@@ -359,7 +360,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>#</th><th>仕組み</th><th>本書で書くこと</th><th>ほかのサブ設計との分担</th></tr></thead><tbody>
 <tr><td>L-06</td><td>詳細設計</td><td>AI 用の設計書（Gherkin と詳細の YAML）の形（§3）</td><td>設計書一式と書くチームはインプリメント設計「エージェントチームとハーネス」 §5</td></tr>
 <tr><td>L-08</td><td>実装</td><td>ループの中の実装（§4）</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>L-09</td><td>テスト設計・実装</td><td>テストの観点の選び方・層・テストを先に書く（§4・§5）</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>L-09</td><td>テスト設計・実装</td><td>テストの観点と層（§5。単体のパターンは設計で決める）・テストを先に書く（§4）</td><td>単体テスト仕様はインプリメント設計「エージェントチームとハーネス」 §5.7</td></tr>
 <tr><td>L-10</td><td>受入判定</td><td>E2E のエビデンスと人の確認（§6）</td><td>規律（受入条件は設計時に書く）は <a href="../system-implementation-design.html">システムインプリメント設計（親）</a> §6</td></tr>
 <tr><td>L-11・L-12</td><td>コードレビュー・CI/CD</td><td>ループの中で使う（§4）</td><td>設定は <a href="03-github.html">インプリメント設計「GitHub」</a></td></tr>
 </tbody></table></div>
@@ -472,7 +473,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h2 id="h4">4. ループ</h2>
 <!-- diagram:a-27 -->
 <div class="fig">
-<svg viewBox="0 0 1180 516" role="img" aria-label="BDD のループ（案）。実装チームが GitHub Actions で回す。1 読む: Issue のラベル loop:run で起動し、凍結した仕様書（spec/vN）・設計の YAML・知識を読む。2 test-designer がテストの観点（同値・境界値・状態遷移・デシジョンテーブル・組み合わせ）と層を選ぶ。3 test-writer がステップ定義と単体テストを先に書き、落ちることを確かめる。4 implementer が実装する（仕様書と期待値は直せない）。5 単体・API・E2E の順に回し、落ちたら記録して 3・4 へ戻る（上限 5 周の案）。6 観点を分けた AI のレビュー。7 E2E とエビデンス（結果・スクリーンショット・動画・trace・ログ・版・費用・対応表）。8 人の受入（エビデンスを確かめて PR を承認）。上限・仕様の誤りの疑い・検査を弱めたい・費用の上限のときは人を呼んで止める。hooks・CODEOWNERS・ルールセットがループの外から合格の条件を守る。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 516" role="img" aria-label="BDD のループ（案）。実装チームが GitHub Actions で回す。1 読む: Issue のラベル loop:run で起動し、凍結した仕様書（spec/vN）・設計の YAML・知識を読む。2 test-writer が凍結した単体テスト仕様（設計チームの test-designer が書いたパターンと期待値）とシナリオの層のタグを読む。3 test-writer がステップ定義と単体テスト（1 パターン 1 テスト）を先に書き、落ちることを確かめる。4 implementer が実装する（仕様書と期待値は直せない）。5 単体・API・E2E の順に回し、落ちたら記録して 3・4 へ戻る（上限 5 周の案）。6 観点を分けた AI のレビュー。7 E2E とエビデンス（結果・スクリーンショット・動画・trace・ログ・版・費用・対応表）。8 人の受入（エビデンスを確かめて PR を承認）。上限・仕様の誤りの疑い・検査を弱めたい・費用の上限のときは人を呼んで止める。hooks・CODEOWNERS・ルールセットがループの外から合格の条件を守る。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a27m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a27a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a27w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a27g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a27c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
   <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">BDD のループ（実装チーム） — 凍結した仕様書を読み、E2E まで通してから人を呼ぶ</text>
   <rect x="20" y="70" width="270" height="104" rx="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.8"/>
@@ -482,16 +483,16 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="32" y="142" font-size="10.5" fill="var(--muted)">知識（版を指定）を読む</text>
   <text x="278" y="91" text-anchor="end" font-size="10" font-weight="700" fill="var(--muted)">Skill build-loop</text>
   <rect x="310" y="70" width="270" height="104" rx="9" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.8"/>
-  <text x="322" y="91" font-size="13" font-weight="700" fill="var(--text)">2 テストの観点を選ぶ</text>
-  <text x="322" y="110" font-size="10.5" fill="var(--muted)">同値・境界値・状態遷移</text>
-  <text x="322" y="126" font-size="10.5" fill="var(--muted)">デシジョンテーブル・組み合わせ</text>
-  <text x="322" y="142" font-size="10.5" fill="var(--muted)">層（単体・API・E2E）→ tests/plan/</text>
-  <text x="568" y="91" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">test-designer</text>
+  <text x="322" y="91" font-size="13" font-weight="700" fill="var(--text)">2 テストの仕様を読む</text>
+  <text x="322" y="110" font-size="10.5" fill="var(--muted)">単体テスト仕様（UT）と</text>
+  <text x="322" y="126" font-size="10.5" fill="var(--muted)">シナリオの層のタグを読む</text>
+  <text x="322" y="142" font-size="10.5" fill="var(--muted)">穴があれば止めて設計へ</text>
+  <text x="568" y="91" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">test-writer</text>
   <rect x="600" y="70" width="270" height="104" rx="9" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.8"/>
   <text x="612" y="91" font-size="13" font-weight="700" fill="var(--text)">3 テストを先に書く</text>
   <text x="612" y="110" font-size="10.5" fill="var(--muted)">ステップ定義と単体テスト</text>
-  <text x="612" y="126" font-size="10.5" fill="var(--muted)">落ちることを確かめる（赤）</text>
-  <text x="612" y="142" font-size="10.5" fill="var(--muted)">期待値はここで確定</text>
+  <text x="612" y="126" font-size="10.5" fill="var(--muted)">1 パターン 1 テスト（UT の ID）</text>
+  <text x="612" y="142" font-size="10.5" fill="var(--muted)">落ちることを確かめる（赤）</text>
   <text x="858" y="91" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">test-writer</text>
   <rect x="890" y="70" width="270" height="104" rx="9" fill="color-mix(in srgb,var(--ok) 6%,var(--bg2))" stroke="var(--ok)" stroke-width="1.8"/>
   <text x="902" y="91" font-size="13" font-weight="700" fill="var(--text)">4 実装する</text>
@@ -540,7 +541,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="32" y="458" font-size="10.5" fill="var(--muted)">費用の上限に達した</text>
   <rect x="410" y="370" width="370" height="104" rx="9" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8"/>
   <text x="422" y="391" font-size="13" font-weight="700" fill="var(--text)">ループの外で守る（AI が変えられない）</text>
-  <text x="422" y="410" font-size="10.5" fill="var(--muted)">hooks H3: 仕様書（features・design）と期待値の書き換えを止める</text>
+  <text x="422" y="410" font-size="10.5" fill="var(--muted)">hooks H3: 仕様書（features・design・unit）と期待値の書き換えを止める</text>
   <text x="422" y="426" font-size="10.5" fill="var(--muted)">hooks H6: 速い検査が通るまで終わらせない</text>
   <text x="422" y="442" font-size="10.5" fill="var(--muted)">CODEOWNERS: specs/ は PM と業務の担当</text>
   <text x="422" y="458" font-size="10.5" fill="var(--muted)">ルールセット: main は PR と検査の合格が必須</text>
@@ -558,8 +559,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>段</th><th>誰が</th><th>中身</th><th>出すもの</th></tr></thead><tbody>
 <tr><td>1</td><td>読む</td><td>Skill <code>build-loop</code></td><td>Issue のラベル <code>loop:run</code> で Actions が起動。凍結した仕様書（<code>spec/vN</code>）・詳細の YAML・知識（版を指定）を読む</td><td>作業の計画（PR の本文）</td></tr>
-<tr><td>2</td><td>テストの観点を選ぶ</td><td><code>test-designer</code></td><td>シナリオごとに観点と層を選ぶ（§5）</td><td><code>tests/plan/{機能}.yaml</code></td></tr>
-<tr><td>3</td><td>テストを先に書く</td><td><code>test-writer</code></td><td>ステップ定義・単体テストを書き、<strong>落ちることを確かめる</strong>（赤）。書き終えたら PR の本文の状態の表に、期待値を「確定」とした版（コミット）を記録する。以降の変更は hooks H3 が止め、要るときは <code>loop:blocked</code> で人が承認する</td><td><code>tests/steps/</code>・<code>tests/unit/</code></td></tr>
+<tr><td>2</td><td>テストの仕様を読む</td><td><code>test-writer</code></td><td>凍結した単体テスト仕様（<code>specs/unit/</code>）とシナリオの層のタグを読み、作るテストの一覧を出す。仕様に穴があれば止める（§4.3）</td><td>作るテストの一覧（PR の本文）</td></tr>
+<tr><td>3</td><td>テストを先に書く</td><td><code>test-writer</code></td><td>ステップ定義・単体テスト（単体テスト仕様の 1 パターンを 1 テスト。名前に <code>UT-NNN</code>）を書き、<strong>落ちることを確かめる</strong>（赤）。書き終えたら PR の本文の状態の表に、期待値を「確定」とした版（コミット）を記録する。以降の変更は hooks H3 が止め、要るときは <code>loop:blocked</code> で人が承認する</td><td><code>tests/steps/</code>・<code>tests/unit/</code></td></tr>
 <tr><td>4</td><td>実装する</td><td><code>implementer</code></td><td>API・画面・移行のコード。モジュールの依存の向きは設計のモジュール構成に従う</td><td><code>src/</code></td></tr>
 <tr><td>5</td><td>回す</td><td>Actions（<code>ci</code>・<code>e2e</code>）</td><td>単体 → API → E2E の順。E2E はプレビューの環境（いまは Vercel、AWS の検証環境ができたらそちら）</td><td>テストの結果</td></tr>
 <tr><td>6</td><td>AI がレビューする</td><td><code>review-spec</code>・<code>review-security</code>・<code>review-quality</code></td><td>観点を分けたコードレビュー。指摘があれば 4 へ戻る</td><td>レビューのコメント</td></tr>
@@ -584,6 +585,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>検査やテストを弱めたくなった（期待値の変更・テストの削除・スキップ）</td><td><strong>人だけが決める。</strong> AI には許さない</td></tr>
 <tr><td>費用の上限に達した（上限の額は決めていない）</td><td>続けるか</td></tr>
 <tr><td>凍結した版にない振る舞いが要る</td><td>仕様の追加（設計チームへ）</td></tr>
+<tr><td>単体テスト仕様に無いパターンが要る・仕様の期待値が誤っていそう</td><td>単体テスト仕様の版を上げるか（設計チームへ。テストを黙って足さない）</td></tr>
 </tbody></table></div>
 <h3>4.4 合格の条件を守る</h3>
 <p>aq.dev の記事は、AI のエージェントが、期待値を固定の値で返す・落ちるテストを書き換えたり消したりする・検査の仕掛けを触る、といった近道を取る事例を挙げ、これを悪意ではなく「検査を通せと言われて最短の道を選んだ」結果だとしている。<strong>対策は、近道をループの外から塞ぐこと。</strong></p>
@@ -608,7 +610,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>マイグレーションの案件（インプリメント設計「エージェントチームとハーネス」 §7）でも、ループの 8 段は変えない。変わるのは期待値の出どころと、テストの観点だ（案。確認事項一覧の AI-09-11）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>段</th><th>標準からの違い</th></tr></thead><tbody>
-<tr><td>2 テストの観点を選ぶ</td><td>現新比較の観点（件数・合計・キー・値・処理の結果・期間の処理・時間）を足す</td></tr>
+<tr><td>2 テストの仕様を読む</td><td>現新比較の観点（件数・合計・キー・値・処理の結果・期間の処理・時間）が仕様に入っている（設計で足す）</td></tr>
 <tr><td>3 テストを先に書く</td><td>期待値を現行の出力（golden master）から取り、<code>tests/golden/</code> に置く。現行と同じ振る舞いには <code>@asis</code>、意図して変える振る舞いには <code>@changed</code> を付ける</td></tr>
 <tr><td>5 回す</td><td>同じ入力を新に流し、揺れる値を伏せて golden master と比べる（<code>compare-runner</code>）</td></tr>
 <tr><td>7 E2E とエビデンス</td><td>現新比較の結果（観点ごとの差の件数と分類・不一致 0）をエビデンスに足す</td></tr>
@@ -618,7 +620,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <hr>
 <h2 id="h5">5. テストの観点の選び方</h2>
 <h3>5.1 観点</h3>
-<p><code>test-designer</code> は、シナリオと詳細の YAML を見て、次の観点のどれを使うかを選ぶ。</p>
+<p><code>test-designer</code>（<strong>設計チーム</strong>。インプリメント設計「エージェントチームとハーネス」 §5.7）は、シナリオと詳細の YAML を見て、次の観点のどれを使うかを選ぶ。単体の層のパターンは単体テスト仕様に書き、設計の承認で凍結する。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>観点</th><th>使うとき</th><th>例（§3.3 の与信）</th></tr></thead><tbody>
 <tr><td>同値分割</td><td>入力がいくつかのまとまりに分かれる</td><td>与信の残りの内 / 外</td></tr>
@@ -637,7 +639,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>API</td><td>入出力・権限・エラー</td><td>API のテスト</td><td><code>@api</code> のシナリオ</td></tr>
 <tr><td>E2E</td><td>利用者から見た通しの振る舞い</td><td>Playwright（§6.1）</td><td><code>@e2e</code> のシナリオ（主要な流れだけ）</td></tr>
 </tbody></table></div>
-<p><code>test-designer</code> は <code>tests/plan/{機能}.yaml</code> に、シナリオごとの観点・層・テストの名前を書く。<strong>人はこのファイルで、何を確かめるつもりかを先に見られる。</strong></p>
+<p>層はシナリオのタグ（<code>@api</code>・<code>@e2e</code>）で示し、単体のパターンは単体テスト仕様（<code>specs/unit/</code>）に書く。<strong>どちらも設計の承認の前にあるので、人は何を確かめるつもりかを実装の前に見られる。</strong></p>
 <h3>5.3 要件とシナリオとテストの対応表</h3>
 <p><code>evidence-reporter</code> が、タグとテストの結果から作る。</p>
 <div class="table-wrap"><table>
@@ -645,7 +647,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>RQ-012</td><td>FN-031</td><td>与信の残りの範囲なら受注は確定する</td><td>E2E</td><td>（テストの名前）</td><td>合格</td><td>スクリーンショット・trace</td></tr>
 <tr><td>RQ-012</td><td>FN-031</td><td>与信の残りを超えると受注は保留になる（2 行）</td><td>単体・API</td><td>（テストの名前）</td><td>合格</td><td>ログ</td></tr>
 </tbody></table></div>
-<p><strong>シナリオの無い要件、テストの無いシナリオ、結果の無いテストは表の上で空欄になる。</strong> 空欄があるあいだは受入に進まない。</p>
+<p>単体の行のテストの名前には単体テスト仕様の ID（<code>UT-NNN</code>）が入る。<strong>シナリオの無い要件、テストの無いシナリオ、結果の無いテストは表の上で空欄になる。</strong> 空欄があるあいだは受入に進まない。</p>
 <hr>
 <h2 id="h6">6. E2E とエビデンス</h2>
 <h3>6.1 道具</h3>
@@ -732,7 +734,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a></li>
 <li><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — ソフトウェアファクトリー（§9）</li>
 </ul>
-  <p class="updated">生成: 2026-12-19 00:20</p>
+  <p class="updated">生成: 2026-12-19 00:28</p>
 </div>
 
 <div id="figBar">

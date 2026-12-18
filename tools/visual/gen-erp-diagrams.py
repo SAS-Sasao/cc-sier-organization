@@ -4354,16 +4354,16 @@ def teams_overview() -> str:
     u = "a26"
     g = [_mk(u)]
     _tx(g, 20, 24, "3 つのチームと人の関門 — チーム間はファイルとタグで渡す（会話では渡さない）", 13.5, AC2, 700)
-    g.append(_bbox(20, 44, 190, 196, "顧客との接点", ["議事録", "チケット", "（Backlog・GitHub Issues）", "チャット", "既存資料", "過去案件の知識（K9）"]))
+    g.append(_bbox(20, 44, 190, 196, "顧客との接点", ["議事録・チャット", "チケット（Backlog・Jira・", "GitHub Issues）", "→ MCP で読む（読むだけ）", "既存資料", "過去案件の知識（K9）"]))
     teams = [
         (250, 240, "要件定義チーム", "手元・Agent Teams", AC2,
          ["リード: PM（Skill req-team）", "要望の抽出・スコープ・WBS", "機能・非機能・構成と利用技術",
           "PJ 計画・課題とリスク・見積もり", "レビュー 3 観点", "出す: docs/01-requirements/"]),
         (580, 240, "設計チーム", "手元・Agent Teams", AC2,
          ["リード: 設計の担当（design-team）", "機能・画面・IF・API・データ", "アーキテクチャ・諸元・モジュール",
-          "AI 用の設計書（Gherkin・YAML）", "攻めるレビュー・3 観点", "出す: docs/02-design/・specs/"]),
+          "AI 用の設計書・単体テスト仕様", "攻めるレビュー・3 観点", "出す: docs/02-design/・specs/"]),
         (910, 250, "実装チーム", "Actions・Subagent", OK,
-         ["オーケストレーター（build-loop）", "テストの観点・テストを先に書く", "実装（仕様書と期待値は直せない）",
+         ["オーケストレーター（build-loop）", "テストを先に書く（仕様から起こす）", "実装（仕様書と期待値は直せない）",
           "観点別のレビュー・リリース", "エビデンス・運用の調査", "出す: src/・tests/（IaC は別）"]),
     ]
     for x, w, t, tag, col, subs in teams:
@@ -4417,11 +4417,11 @@ def req_team() -> str:
     u = "a30"
     g = [_mk(u)]
     _tx(g, 20, 24, "要件定義チーム — PMBOK 第 8 版の 7 つのパフォーマンス領域と、SIer の要件定義に固有の担当", 13.5, AC2, 700)
-    g.append(_bbox(20, 112, 180, 198, "入力", ["議事録（伏せ字で）", "チケット", "（Backlog・GitHub）", "チャット", "既存資料", "過去案件の型（K9）"]))
+    g.append(_bbox(20, 112, 180, 198, "入力（MCP で読む）", ["議事録・チャット", "チケット（Backlog・Jira）", "hooks H13 で伏せ字に", "してから AI に渡す", "既存資料", "過去案件の型（K9）"]))
     g.append(_bbox(240, 44, 600, 54, "リード: PM のセッション + Skill req-team", ["計画・割り振り・突き合わせ。顧客に聞くことをまとめる"], col=T))
     P, S = AC2, AC
     rows = [
-        [("req-elicitor", "要望を抜き出す", "出典つきの要望一覧（RQ）", "PMBOK: スコープ（引き出し）", P),
+        [("req-elicitor", "取り込みと整理", "整理表・出典つきの要望一覧（RQ）", "PMBOK: スコープ（引き出し）", P),
          ("stakeholder-analyst", "ステークホルダー", "決める人・関心・会議体", "PMBOK: ステークホルダー", P),
          ("scope-analyst", "スコープと WBS", "対象・対象外・未決（Q）", "PMBOK: スコープ（定義・構造）", P)],
         [("pm-planner", "PJ 計画書・日程", "体制・会議体・変更管理", "PMBOK: ガバナンス・日程・資源", P),
@@ -4439,7 +4439,7 @@ def req_team() -> str:
     g.append(_bbox(240, 410, 600, 54, "req-reviewer ×3（新しい文脈で採点）", ["網羅・整合・顧客の言葉との対応。0.85 未満なら 1 回だけ直す"], col=T, dash=True))
     _ar(g, u, [(540, 394), (540, 406)])
     g.append(_bbox(880, 44, 280, 250, "出すもの（docs/01-requirements/）",
-                   ["要望一覧（RQ）", "スコープ定義", "未決の一覧（Q）", "ステークホルダー一覧・会議体", "WBS・スケジュール",
+                   ["入力の整理表・要望一覧（RQ）", "スコープ定義", "未決の一覧（Q）", "ステークホルダー一覧・会議体", "WBS・スケジュール",
                     "課題・リスク管理表（IS・RK）", "PJ 計画書", "機能要件（BP・FN）", "非機能要件（NF）",
                     "構成の全体イメージ・利用技術", "見積もり（工数・金額）"], col=AC))
     _ar(g, u, [(840, 250), (876, 250)])
@@ -4451,11 +4451,11 @@ def req_team() -> str:
         "緑 = PMBOK に無く、SIer の要件定義に固有の担当", 10.5, M)
     _tx(g, 20, 514, "メンバーどうしは直接メッセージで食い違いを指摘し合う（Agent Teams）。領域とプロセスの名前は二次情報で確認し、PMI の原文では確かめていない。全体が案", 10.5, M)
     return _svg(1180, 530,
-                "要件定義チームの構成（案）。入力は議事録（伏せ字で）・チケット・チャット・既存資料・過去案件の型。リードは PM のセッションと Skill req-team。"
+                "要件定義チームの構成（案）。入力は議事録・チャット・チケット（MCP で読むだけにし、hooks H13 で伏せ字にしてから渡す）・既存資料・過去案件の型。リードは PM のセッションと Skill req-team。"
                 "メンバーは PMBOK 第 8 版の領域から引いた 6 つ: req-elicitor（要望を出典つきで抜き出す、スコープ）、stakeholder-analyst（ステークホルダー）、"
                 "scope-analyst（スコープと WBS・未決）、pm-planner（PJ 計画書・日程、ガバナンス・スケジュール・資源）、risk-manager（課題とリスク）、"
                 "estimator（工数・金額の見積もりの案、ファイナンス）。SIer の要件定義に固有の 3 つ: fr-analyst（機能要件）、nfr-analyst（非機能要件、非機能要求グレード）、"
-                "system-architect（構成と利用技術）。req-reviewer が 3 観点で採点する。出すものは要件定義書一式 11 種で、人（PM と顧客）が承認してタグ req/vN を打ち、設計チームへ渡す。",
+                "system-architect（構成と利用技術）。req-reviewer が 3 観点で採点する。出すものは要件定義書一式 11 種と入力の整理表で、人（PM と顧客）が承認してタグ req/vN を打ち、設計チームへ渡す。",
                 "\n  ".join(g))
 
 
@@ -4464,7 +4464,7 @@ def design_team() -> str:
     g = [_mk(u)]
     _tx(g, 20, 24, "設計チーム — 特許庁の設計書関連図・C4 モデル・arc42、BDD の記事から引いた担当", 13.5, AC2, 700)
     g.append(_bbox(20, 112, 180, 198, "入力", ["承認済みの要件", "（タグ req/vN）", "知識（K1〜K9）", "過去案件の設計", "プロダクトの標準"]))
-    g.append(_bbox(240, 44, 600, 54, "リード: 設計の担当 + Skill design-team", ["要件の版を固定して読む。割り振り、ID のつながりを検査する"], col=T))
+    g.append(_bbox(240, 44, 600, 54, "リード: 設計の担当 + Skill design-team", ["要件の版を固定して読む。割り振り、ID のつながりを検査する（Skill trace-check）"], col=T))
     A, D, S = AC2, T, AC
     rows = [
         [("system-architect", "アーキテクチャと諸元", "C4 のコンテナ図・配置・ADR", "C4・arc42（横断の概念）", A, False, "1"),
@@ -4474,8 +4474,8 @@ def design_team() -> str:
          ("ux-designer", "画面と帳票（UI/UX）", "画面一覧・遷移図・画面設計書", "特許庁: 画面一覧・遷移図", D, False, "2"),
          ("interface-designer", "IF と API・入出力", "外部 IF・API・データフロー", "特許庁: 外部 IF・サービス IF", D, False, "2")],
         [("spec-writer", "AI 用の設計書", "Gherkin のシナリオと詳細 YAML", "BDD（発見・定式化・自動化）", S, False, "3"),
-         ("spec-challenger", "仕様を攻める", "抜け・矛盾・テストできない書き方", "O'Reilly: 下書き → 攻める → 人", S, False, "3"),
-         ("trace-check（Skill）", "ID のつながりの検査", "要件 → 機能 → 画面・API → データ", "特許庁: ID と外部キー", M, True, None)],
+         ("test-designer", "単体テスト仕様", "パターン網羅と期待値（UT）", "同値・境界値・決定表・状態遷移", S, False, "3"),
+         ("spec-challenger", "仕様を攻める", "抜け・矛盾・テストできない書き方", "O'Reilly: 下書き → 攻める → 人", S, False, "3")],
     ]
     for r, row in enumerate(rows):
         for c, (n, ro, de, sr, col, dash, num) in enumerate(row):
@@ -4484,24 +4484,24 @@ def design_team() -> str:
     _ar(g, u, [(540, 98), (540, 108)])
     g.append(_bbox(240, 410, 600, 54, "design-reviewer ×3（新しい文脈で採点）", ["データ・セキュリティ・テストのしやすさの観点。0.85 未満なら 1 回だけ直す"], col=T, dash=True))
     _ar(g, u, [(540, 394), (540, 406)])
-    g.append(_bbox(880, 44, 280, 250, "出すもの",
+    g.append(_bbox(880, 44, 280, 264, "出すもの",
                    ["docs/02-design/（人が読む・YAML が原本）", "  機能一覧・機能設計書（FN）・バッチ（BT）", "  画面一覧・遷移図・画面設計書（SC）・帳票",
                     "  外部 IF（IF）・API（API）・データフロー", "  エンティティ・ER・CRUD マトリックス", "  アーキテクチャ・ADR・諸元",
                     "  モジュール構成・クラス（MD）", "specs/（AI 用の設計書）", "  features/ … Gherkin（要件 ID のタグ）",
-                    "  design/ … 画面・API・データ・ルール"], col=AC))
+                    "  design/ … 画面・API・データ・ルール", "  unit/ … 単体テスト仕様（UT）"], col=AC))
     _ar(g, u, [(840, 250), (876, 250)])
-    _ar(g, u, [(1020, 294), (1020, 308)], WARN, "w")
-    _gatebox(g, 880, 312, 280, 70, [("設計の承認（人）", 700), ("設計の担当・PM・業務の担当", 400), ("仕様書を凍結 → タグ spec/vN", 400)])
-    _ar(g, u, [(1020, 382), (1020, 420)], WARN, "w")
+    _ar(g, u, [(1020, 308), (1020, 318)], WARN, "w")
+    _gatebox(g, 880, 322, 280, 70, [("設計の承認（人）", 700), ("設計の担当・PM・業務の担当", 400), ("仕様書を凍結 → タグ spec/vN", 400)])
+    _ar(g, u, [(1020, 392), (1020, 420)], WARN, "w")
     _tx(g, 1020, 438, "実装チームへ（spec/vN を読む）", 11, T, 700, "middle")
     _tx(g, 20, 494, "番号は書く順: 1 を先に出し（ほかの前提）、2 は並行、3 は 2 のあとで書く。青 = 構造とデータ、無彩色 = 機能・画面・IF、緑 = AI 用の設計書。"
-        "点線 = Skill（メンバーではない）", 10.5, M)
+        "点線 = 採点だけするレビュアー", 10.5, M)
     _tx(g, 20, 514, "クラス設計は、モジュールの境界・依存の向き・業務の言葉と対応する主要なクラスまでを設計で決め、細かいクラス図はコードから生成して検査に使う（案）", 10.5, M)
     return _svg(1180, 530,
                 "設計チームの構成（案）。入力は承認済みの要件（req/vN）・知識・過去案件の設計・プロダクトの標準。リードは設計の担当と Skill design-team。"
                 "先に system-architect が C4 のコンテナ図・配置・ADR・諸元を出す。並行して data-architect（エンティティ・ER・CRUD・DDL 案）、module-designer（モジュール構成と主要なクラス）、"
                 "function-designer（機能一覧・機能設計書・バッチ）、ux-designer（画面一覧・遷移図・画面設計書・帳票）、interface-designer（外部 IF・API・データフロー）が書く。"
-                "そのあと spec-writer が Gherkin のシナリオと詳細の YAML を書き、spec-challenger が攻める。Skill trace-check が要件から機能・画面・API・データへの ID のつながりを検査する。"
+                "そのあと spec-writer が Gherkin のシナリオと詳細の YAML を書き、test-designer が単体テスト仕様（パターン網羅と期待値）を書き、spec-challenger が攻める。リードは Skill trace-check で要件から機能・画面・API・データへの ID のつながりを検査する。"
                 "担当は特許庁の設計書関連図、C4 モデル、arc42 と、BDD の記事（Cucumber・O'Reilly Radar）から引いた。design-reviewer が 3 観点で採点し、人が承認して仕様書を凍結（タグ spec/vN）し、実装チームへ渡す。",
                 "\n  ".join(g))
 
@@ -4511,8 +4511,8 @@ def bdd_loop() -> str:
     g = [_mk(u)]
     _tx(g, 20, 24, "BDD のループ（実装チーム） — 凍結した仕様書を読み、E2E まで通してから人を呼ぶ", 13.5, AC2, 700)
     top = [("1 読む", "Skill build-loop", ["Issue に loop:run → Actions が起動", "仕様書（spec/vN）・設計の YAML", "知識（版を指定）を読む"], T),
-           ("2 テストの観点を選ぶ", "test-designer", ["同値・境界値・状態遷移", "デシジョンテーブル・組み合わせ", "層（単体・API・E2E）→ tests/plan/"], AC),
-           ("3 テストを先に書く", "test-writer", ["ステップ定義と単体テスト", "落ちることを確かめる（赤）", "期待値はここで確定"], AC),
+           ("2 テストの仕様を読む", "test-writer", ["単体テスト仕様（UT）と", "シナリオの層のタグを読む", "穴があれば止めて設計へ"], AC),
+           ("3 テストを先に書く", "test-writer", ["ステップ定義と単体テスト", "1 パターン 1 テスト（UT の ID）", "落ちることを確かめる（赤）"], AC),
            ("4 実装する", "implementer", ["API・画面・移行のコード", "仕様書と期待値は直せない", "（hooks H3 が止める）"], OK)]
     bot = [("5 回す", "Actions（ci・e2e）", ["単体 → API → E2E の順", "E2E はプレビューの環境", "落ちたら記録して戻る"], OK),
            ("6 AI がレビューする", "review ×3", ["仕様との一致・セキュリティ", "保守性と規約", "指摘があれば 4 へ戻る"], AC),
@@ -4537,7 +4537,7 @@ def bdd_loop() -> str:
     # 下段: 止める・守る・残す
     g.append(_bbox(20, 370, 370, 104, "人を呼んで止める（loop:blocked）", ["やり直しの上限に達した", "仕様の誤りの疑い（シナリオが矛盾する）",
                                                                      "検査やテストを弱めたい", "費用の上限に達した"], col=WARN, dash=True))
-    g.append(_bbox(410, 370, 370, 104, "ループの外で守る（AI が変えられない）", ["hooks H3: 仕様書（features・design）と期待値の書き換えを止める",
+    g.append(_bbox(410, 370, 370, 104, "ループの外で守る（AI が変えられない）", ["hooks H3: 仕様書（features・design・unit）と期待値の書き換えを止める",
                                                                          "hooks H6: 速い検査が通るまで終わらせない", "CODEOWNERS: specs/ は PM と業務の担当",
                                                                          "ルールセット: main は PR と検査の合格が必須"], col=AC2))
     g.append(_bbox(800, 370, 360, 104, "残すもの", ["エビデンス: Actions の成果物 → S3（AWS ができたら）", "実行の記録: 周回の数・費用・人の介入",
@@ -4545,7 +4545,7 @@ def bdd_loop() -> str:
     _tx(g, 590, 500, "全体が案。上限の周回の数・費用の上限・E2E の道具（N43）は未決。合格の条件（仕様書と期待値）は、ループの中の AI が変えられない場所に置く", 10.5, M, 400, "middle")
     return _svg(1180, 516,
                 "BDD のループ（案）。実装チームが GitHub Actions で回す。1 読む: Issue のラベル loop:run で起動し、凍結した仕様書（spec/vN）・設計の YAML・知識を読む。"
-                "2 test-designer がテストの観点（同値・境界値・状態遷移・デシジョンテーブル・組み合わせ）と層を選ぶ。3 test-writer がステップ定義と単体テストを先に書き、落ちることを確かめる。"
+                "2 test-writer が凍結した単体テスト仕様（設計チームの test-designer が書いたパターンと期待値）とシナリオの層のタグを読む。3 test-writer がステップ定義と単体テスト（1 パターン 1 テスト）を先に書き、落ちることを確かめる。"
                 "4 implementer が実装する（仕様書と期待値は直せない）。5 単体・API・E2E の順に回し、落ちたら記録して 3・4 へ戻る（上限 5 周の案）。6 観点を分けた AI のレビュー。"
                 "7 E2E とエビデンス（結果・スクリーンショット・動画・trace・ログ・版・費用・対応表）。8 人の受入（エビデンスを確かめて PR を承認）。"
                 "上限・仕様の誤りの疑い・検査を弱めたい・費用の上限のときは人を呼んで止める。hooks・CODEOWNERS・ルールセットがループの外から合格の条件を守る。",
@@ -4797,7 +4797,7 @@ def harness_hooks() -> str:
     _tx(g, 20, 24, "ハーネスの部品 — どこに置き、hooks がセッションのどの時点で効くか", 13.5, AC2, 700)
     cols = [(20, "ハーネスの Plugin（共通・版で配る）", AC2,
              ["Skill: req-team・design-team・build-loop", "  req-extract・estimate・design-docs", "  trace-check・spec-gen・test-plan",
-              "  e2e-evidence・review・status ほか", "Subagent 約 30・案件の型の定義", "hooks のスクリプト（H1〜H12）", "検査のスクリプト・テンプレート"]),
+              "  e2e-evidence・review・status ほか", "Subagent 約 30・案件の型の定義", "hooks のスクリプト（H1〜H13）", "検査のスクリプト・テンプレート"]),
             (410, "アプリのリポジトリ（案件ごと）", T,
              ["CLAUDE.md（200 行未満）", "  チームと触ってよい場所・人の関門", "  やってはいけないこと・完了の言い方",
               ".claude/rules/（対象パスつき）", "  requirements・design・spec-writing", "  testing・coding・infra・security",
@@ -4816,6 +4816,7 @@ def harness_hooks() -> str:
           (330, "", "H4 force push・本番", "止める"),
           (330, "", "H12 書いてよい場所", "止める"),
           (480, "PostToolUse", "H5 整形・lint・構文", None),
+          (480, "", "H13 MCP の出力を伏せる", "置き換える"),
           (630, "SubagentStop", "H7 出力の形・証拠", "続けさせる"),
           (770, "TaskCompleted", "H8 成果物と検査", "止める"),
           (770, "TeammateIdle", "H9 未提出なら続ける", None),
@@ -4839,12 +4840,12 @@ def harness_hooks() -> str:
                                                   "合格の条件（仕様書と期待値）を、ループの中の AI が変えられない場所に置く（agent_type で判定）"], col=WARN))
     g.append(_bbox(600, 380, 560, 76, "公式の決まり（2026-12-18 に確認）", ["Stop で続けさせるのは連続 8 回で打ち切り（環境変数で変更可）",
                                                                    "TaskCompleted・TeammateIdle は終了コード 2 で完了を止めて差し戻す（Agent Teams）"], col=AC))
-    _tx(g, 590, 482, "全体が案。H2 の伏せ字の範囲は N45、Skill と Subagent の数は試しに 1 機能を通してから見直す", 10.5, M, 400, "middle")
+    _tx(g, 590, 482, "全体が案。H2・H13 の伏せ字の範囲は N45、Skill と Subagent の数は試しに 1 機能を通してから見直す", 10.5, M, 400, "middle")
     return _svg(1180, 498,
                 "ハーネスの部品と hooks（案）。置き場所は 3 つ: ハーネスの Plugin（Skill: req-team・design-team・build-loop など 17、Subagent 約 30、hooks のスクリプト、検査とテンプレート、案件の型の定義）、"
                 "アプリのリポジトリ（CLAUDE.md 200 行未満、対象パスつきのルール、settings.json と .mcp.json）、各人の手元（Agent Teams を有効にする設定）。"
                 "hooks はセッションの流れの各時点で効く: SessionStart で状態を読む、UserPromptSubmit で顧客名を警告、PreToolUse で仕様書と期待値の書き換え・force push と本番の操作・書いてよい場所の外への書き込みを止める、"
-                "PostToolUse で整形・lint、SubagentStop で出力の形、TaskCompleted と TeammateIdle で成果物と検査、Stop で速い検査が通るまで続けさせる、PreCompact で途中の状態、SessionEnd で実行の記録。"
+                "PostToolUse で整形・lint と、MCP の出力（チケット・チャット・議事録）を伏せ字に置き換える、SubagentStop で出力の形、TaskCompleted と TeammateIdle で成果物と検査、Stop で速い検査が通るまで続けさせる、PreCompact で途中の状態、SessionEnd で実行の記録。"
                 "Subagent の定義に書いた hooks は、プロジェクトの Subagent では -p で動かず、Plugin の Subagent では無視されるため、設定か Plugin に置く。",
                 "\n  ".join(g))
 
