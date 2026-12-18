@@ -1,0 +1,38 @@
+# ERP 文書の「決まった事実」の正本。check-consistency.py（L0 の M）が全文書を走査し、
+# 正本と違う書き方があれば止める。改版履歴は過去の記録なので見ない。
+#
+# facts:     pattern の 1 つ目のグループが expect（または computed の値）と一致すること
+#   computed: diagram_total（図の棚卸しの合計）/ diagram_done（実装済みの件数）/ candidate_open（台帳 §4 の未決の候補の数）
+# forbidden: 書いてはいけない書き方（古い名前など）
+#
+# 足すとき: 2 つ以上の文書に同じ数字・同じ名前を書いていて、片方だけ直す事故が起き得るものを足す。
+# 1 文書の中にしか出ないものは足さない（その文書の L2 で見る）。
+
+facts:
+  - name: 図の件数
+    pattern: '図 (\d+) 件'
+    computed: diagram_total
+  - name: 図の実装済みの件数
+    pattern: '実装済み(?:は)? (\d+)(?: 件)?'
+    computed: diagram_done
+  - name: 未決の候補の件数（台帳 §4）
+    pattern: '候補は \*\*(\d+) 件\*\*'
+    computed: candidate_open
+  - name: ターゲットの年商（D-16）
+    pattern: '年商 (\d+) 億円以上'
+    expect: 20
+    source: 未決事項台帳 D-16
+  - name: ターゲットの DX レベル（D-16）
+    pattern: 'DX レベル (\d) 以下'
+    expect: 3
+    source: 未決事項台帳 D-16
+
+forbidden:
+  - name: AWS の運用エージェントの名前
+    pattern: '(?<!旧 )AWS DevOps Agent'
+    why: 2026-12-02 に AWS Ops Agent へ改称。旧名を書くときは「旧 AWS DevOps Agent」とする
+
+# 既知の誤検知（引用の照合 Q・台帳の節の主張 T だけ）。警告には出るが、今回の変更に関わっても致命に上げない。
+# 理由を必ず書く。例:
+#   - {kind: T, file: docs/erp/open-questions.md, contains: "Q-31 は docs/erp/architecture/06-ai-driven-future.md §0", reason: "§0 の 4 は ID を書かずに同じ話をしている"}
+ignore: []
