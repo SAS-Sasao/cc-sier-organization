@@ -1166,7 +1166,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>環境のデータ</th><th>中身</th><th>どこにある</th><th>Claude Code の読み方（案）</th><th>使い道</th></tr></thead><tbody>
 <tr><td>意図</td><td>IaC のコード（スタックの定義）</td><td>GitHub</td><td>リポジトリを読む</td><td>設計の前提、変更の影響範囲</td></tr>
 <tr><td>変更の記録</td><td>PR・Actions の反映の結果、CloudFormation の変更セット</td><td>GitHub・AWS</td><td><code>gh</code>・Actions のログ、AWS IaC MCP サーバー</td><td>障害と変更を結びつける</td></tr>
-<tr><td>実際の状態</td><td>スタックとリソース、設定、コードとのずれ（ドリフト）</td><td>AWS（CloudFormation・Resource Explorer）</td><td>AWS MCP Server（マネージド。提供は us-east-1・eu-central-1 で東京に無く、使うかは N9 次第）・AWS IaC MCP サーバー（読み取り。確認事項一覧の AR-06-43）</td><td>ずれを見つけて Issue にする</td></tr>
+<tr><td>実際の状態</td><td>スタックとリソース、設定、コードとのずれ（ドリフト）</td><td>AWS（CloudFormation・Resource Explorer）</td><td>AWS MCP Server（マネージド。東京（ap-northeast-1）を含む 8 リージョンで提供。SigV4 で接続すると書き込みのツールを隠す read-only mode を選べる。<a href="https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html">設定手順</a>）・AWS IaC MCP サーバー（読み取り。確認事項一覧の AR-06-43）</td><td>ずれを見つけて Issue にする</td></tr>
 <tr><td>運用の記録</td><td>メトリクス・ログ・CloudTrail・費用</td><td>CloudWatch・CloudTrail・請求</td><td>awslabs の CloudWatch・CloudTrail・Billing and Cost Management の各 MCP サーバー</td><td>障害の調査、費用の見直し</td></tr>
 </tbody></table></div>
 <ul>
@@ -1203,8 +1203,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>候補</th><th>できること</th><th>東京</th><th>権限</th><th>扱い（案）</th></tr></thead><tbody>
 <tr><td>AWS Ops Agent</td><td>アラートからの調査・原因・対処手順・予防策、PR のリスク判定、承認付きの操作。Claude Code から MCP で呼べる</td><td>使える（FinOps の機能は us-east-1 だけ）</td><td>既定は読み取りだけ</td><td><strong>中心に置く案</strong>。調べる仕組みを自前で作らずに済む</td></tr>
-<tr><td>Claude Code と awslabs の MCP サーバーだけ</td><td>Claude Code が CloudWatch・CloudTrail・費用を自分で読み、調べ方は Skill に書く</td><td>MCP サーバーは手元で動く（東京の API を呼べるかは確かめていない）</td><td>渡す IAM の権限しだい</td><td><strong>併用する案</strong>。Ops Agent の結果を読み、IaC・コードの PR にする側</td></tr>
-<tr><td>CloudWatch investigations</td><td>CloudWatch の中で調査する</td><td>確かめていない</td><td><span class="badge b-mute">—</span></td><td><strong>採らない案</strong>。公式の説明が Ops Agent へ案内している</td></tr>
+<tr><td>Claude Code と awslabs の MCP サーバーだけ</td><td>Claude Code が CloudWatch・CloudTrail・費用を自分で読み、調べ方は Skill に書く</td><td>MCP サーバーは手元で動く（東京の API を読めるかは試していない。確認事項一覧の AR-06-47）</td><td>渡す IAM の権限しだい</td><td><strong>併用する案</strong>。Ops Agent の結果を読み、IaC・コードの PR にする側</td></tr>
+<tr><td>CloudWatch investigations</td><td>CloudWatch の中で調査する</td><td>確かめていない</td><td><span class="badge b-mute">—</span></td><td><strong>採らない案</strong>。公式の説明が Ops Agent へ案内している（<a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Investigations.html">CloudWatch investigations のページ</a>）</td></tr>
 </tbody></table></div>
 <ul>
 <li>§9.4 のタスク 8（障害の調査）を、この分担で埋める案。システムインプリメント設計の L-15（監視・障害対応）は ❌ 無し</li>
@@ -1250,7 +1250,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 <li>GrowthNow のソフトウェアファクトリー（図 A-24）の原本: <a href="drawio/a-24-software-factory.drawio">a-24-software-factory.drawio</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-18 13:13</p>
+  <p class="updated">生成: 2026-12-18 13:18</p>
 </div>
 
 <div id="figBar">

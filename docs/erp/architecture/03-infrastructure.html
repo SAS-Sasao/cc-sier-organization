@@ -880,7 +880,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 </details>
 <h2 id="h8">8. Aurora・Glue への導入と反映（素案）</h2>
-<p><strong>素案（1 つも動かしていない）。</strong> 何を・どこから・どの経路で Aurora と Glue Data Catalog に入れるかを、承認の順番まで書く。 <a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> の ⑥ 反映（AI 駆動開発のブループリント（図 A-10）の下段）と、<a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> §3 の「G3 で AWS を使うところ」の中身だ。AI 駆動開発の将来像の生成の段階 G3 は「AI が作った DDL をこの経路に乗せる」段階で、<strong>経路そのものは製品の開発で PoC 段階から使う</strong>（AI が作ったかどうかで経路を変えない）。 この章の未決は N15〜N19（移行ツール、② と ④ の境目、本番適用の承認者、Glue のカタログを持つ環境、自動検出を待つか。<a href="../open-questions.html">未決事項台帳</a>）。前提として <a href="05-data-future.html">データの置き場所と管理</a> の N7（定義の原本を GitHub に置くか）が要る。</p>
+<p><strong>素案（1 つも動かしていない）。</strong> 何を・どこから・どの経路で Aurora と Glue Data Catalog に入れるかを、承認の順番まで書く。 <a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> の ⑥ 反映（AI 駆動開発のブループリント（図 A-10）の下段）と、<a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> §3「AI 駆動開発で AWS を使うところ」の中身だ。AI 駆動開発の将来像の生成の段階 G3 は「AI が作った DDL をこの経路に乗せる」段階で、<strong>経路そのものは製品の開発で PoC 段階から使う</strong>（AI が作ったかどうかで経路を変えない）。 この章の未決は N15〜N19（移行ツール、② と ④ の境目、本番適用の承認者、Glue のカタログを持つ環境、自動検出を待つか。<a href="../open-questions.html">未決事項台帳</a>）。前提として <a href="05-data-future.html">データの置き場所と管理</a> の N7（定義の原本を GitHub に置くか）が要る。</p>
 <!-- diagram:a-13 -->
 <div class="fig">
 <svg viewBox="0 0 1360 730" role="img" aria-label="Aurora と Glue Data Catalog への入口と経路（素案）。入口は 5 つ。① 構造（版番号つき SQL）・② リファレンス値・③ 意味（用語集・フォーム・参照リンク）はGitHub が原本で、同じ PR で審査し、マージ後に Actions の deploy-db と sync-catalog が OIDC で環境ごとの IAM ロールを引き受ける。Aurora は隔離サブネットにあり外と通信しないため、deploy-db は ECS の 1 回実行タスクを動かし、タスクが DDL を当ててからリファレンス値を upsert する。Glue は VPC の外の API なので sync-catalog が直接書く。技術メタは Glue が Aurora から自動検出する（プレビュー、破線）。④ 業務の値は画面・API から業務アプリとハブサービスを通って、⑤ 初期移行は S3 取込バケットと取込ワーカーを通って Aurora に入る。④⑤ は GitHub を通さない。" style="width:100%;height:auto;min-width:min(100%,1115px);max-width:1360px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
@@ -1142,7 +1142,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a></li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-18 13:13</p>
+  <p class="updated">生成: 2026-12-18 13:18</p>
 </div>
 
 <div id="figBar">

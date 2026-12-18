@@ -1035,7 +1035,7 @@ AWS のアイコンは AWS Architecture Icons（npm の `aws-icons` 3.3.0、MIT 
 |---|---|---|---|---|
 | 意図 | IaC のコード（スタックの定義） | GitHub | リポジトリを読む | 設計の前提、変更の影響範囲 |
 | 変更の記録 | PR・Actions の反映の結果、CloudFormation の変更セット | GitHub・AWS | `gh`・Actions のログ、AWS IaC MCP サーバー | 障害と変更を結びつける |
-| 実際の状態 | スタックとリソース、設定、コードとのずれ（ドリフト） | AWS（CloudFormation・Resource Explorer） | AWS MCP Server（マネージド。提供は us-east-1・eu-central-1 で東京に無く、使うかは N9 次第）・AWS IaC MCP サーバー（読み取り。確認事項一覧の AR-06-43） | ずれを見つけて Issue にする |
+| 実際の状態 | スタックとリソース、設定、コードとのずれ（ドリフト） | AWS（CloudFormation・Resource Explorer） | AWS MCP Server（マネージド。東京（ap-northeast-1）を含む 8 リージョンで提供。SigV4 で接続すると書き込みのツールを隠す read-only mode を選べる。[設定手順](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html)）・AWS IaC MCP サーバー（読み取り。確認事項一覧の AR-06-43） | ずれを見つけて Issue にする |
 | 運用の記録 | メトリクス・ログ・CloudTrail・費用 | CloudWatch・CloudTrail・請求 | awslabs の CloudWatch・CloudTrail・Billing and Cost Management の各 MCP サーバー | 障害の調査、費用の見直し |
 
 - §3.1 の知識に、**環境の知識（K11・案）** を足す。K5（アーキ標準）が「どう作るべきか」、K11 は「いま実際にどうなっているか」で、K8（実物の DB のスキーマ）を環境全体に広げたもの
@@ -1076,8 +1076,8 @@ AWS のアイコンは AWS Architecture Icons（npm の `aws-icons` 3.3.0、MIT 
 | 候補 | できること | 東京 | 権限 | 扱い（案） |
 |---|---|---|---|---|
 | AWS Ops Agent | アラートからの調査・原因・対処手順・予防策、PR のリスク判定、承認付きの操作。Claude Code から MCP で呼べる | 使える（FinOps の機能は us-east-1 だけ） | 既定は読み取りだけ | **中心に置く案**。調べる仕組みを自前で作らずに済む |
-| Claude Code と awslabs の MCP サーバーだけ | Claude Code が CloudWatch・CloudTrail・費用を自分で読み、調べ方は Skill に書く | MCP サーバーは手元で動く（東京の API を呼べるかは確かめていない） | 渡す IAM の権限しだい | **併用する案**。Ops Agent の結果を読み、IaC・コードの PR にする側 |
-| CloudWatch investigations | CloudWatch の中で調査する | 確かめていない | — | **採らない案**。公式の説明が Ops Agent へ案内している |
+| Claude Code と awslabs の MCP サーバーだけ | Claude Code が CloudWatch・CloudTrail・費用を自分で読み、調べ方は Skill に書く | MCP サーバーは手元で動く（東京の API を読めるかは試していない。確認事項一覧の AR-06-47） | 渡す IAM の権限しだい | **併用する案**。Ops Agent の結果を読み、IaC・コードの PR にする側 |
+| CloudWatch investigations | CloudWatch の中で調査する | 確かめていない | — | **採らない案**。公式の説明が Ops Agent へ案内している（[CloudWatch investigations のページ](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Investigations.html)） |
 
 - §9.4 のタスク 8（障害の調査）を、この分担で埋める案。システムインプリメント設計の L-15（監視・障害対応）は ❌ 無し
 - **運用の AI は既定で読み取りだけ。** 環境を変えるのは IaC の PR か、人が承認した操作だけにする（§9.10 の決まりと同じ）

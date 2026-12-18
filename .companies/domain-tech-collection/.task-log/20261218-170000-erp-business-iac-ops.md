@@ -14,8 +14,8 @@ l0_gate: pass
 l0_retries: 0
 l1_gate: pass
 l1_retries: 0
-l2_composite: null
-l2_retries: 0
+l2_composite: 0.82
+l2_retries: 1
 ---
 
 ## 実行計画
@@ -43,3 +43,9 @@ L2（IaC・運用保守）1 回目: composite 0.75 fail（s4 0.58）。主因は
 
 ### [2026-12-18 21:40] secretary
 指摘 17 件を反映。調べる手段の比較表（Ops Agent / Claude Code と MCP / CloudWatch investigations）を追加。新しい横断検査（別 PR で作成中の check-consistency.py）を当て、ビジネスアーキテクチャの簡潔化で古くなった引用 6 件（確認事項一覧 5・インフラ構成 1）も直した。L0 PASS
+
+### [2026-12-18 22:30] general-purpose → secretary
+L2（IaC・運用保守）2 回目: composite 0.82 fail（s2 0.76 / s3 0.76 / s4 0.80）。前回の 17 件は解消を確認。新たに、§9.10 の「AWS MCP Server は東京に無い」が誤り（公式の設定手順では東京を含む 8 リージョン）、確認事項 43・45 の書き方、システムインプリメント設計 §7 の作る順（L-13・L-15）、N9 の範囲、CloudWatch investigations の出典、東京の API を試していない点が確認事項に無い、の 7 件
+
+### [2026-12-18 23:10] secretary
+7 件を反映（設定手順と CloudWatch investigations のページは curl で原文を確認。16,046 字 / 7,317 字）。横断検査で見つかったインフラ構成 → クラウド §3 の古い見出しの引用も直した。L0 PASS。リトライは 1 回までのため 3 回目の採点はしていない。auto-merge はしない（マージはオーナー）
