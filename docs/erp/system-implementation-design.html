@@ -435,7 +435,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>過去の案件</td><td>人の記憶に残るだけ</td><td>顧客を特定できない形にして K9 として読ませる（<strong>使ってよい範囲は未決。N31</strong>）</td></tr>
 </tbody></table></div>
 <p><strong>AI に任せるのは提案まで</strong>だ。区分の確定、未決の決定、main へのマージ、知識の削除は人が持つ（AI 駆動開発の将来像 §1.2）。</p>
-<h3>2.2 ブループリント — 6 段階と、本書の仕組み</h3>
+<h3>2.2 ブループリント — 7 段階と、本書の仕組み</h3>
 <p><strong>図 A-10</strong> AI 駆動開発のブループリント（AI 駆動開発の将来像 §2 と同じ図）</p>
 <!-- diagram:a-10 -->
 <div class="fig">
@@ -610,7 +610,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>生成の段階</th><th>やること（AI 駆動開発の将来像 §6）</th><th>本書の作る順（§7）</th></tr></thead><tbody>
 <tr><td><strong>G1</strong>（要件定義中〜1 月）</td><td>データモデルの表を YAML 台帳に。V1〜V3 を Actions で。CODEOWNERS を仮の承認者で</td><td>第 3（L-05・L-07・<strong>X-13</strong>）</td></tr>
 <tr><td><strong>G2</strong>（要件定義後半〜概要設計）</td><td><code>model-gen</code> と再現テスト。L2 を Actions で。V4〜V8</td><td>第 3〜第 4（L-10・X-08）。<strong>この対応は筆者の当てはめ</strong>（確認事項一覧の AI-00-11）</td></tr>
-<tr><td><strong>G3</strong>（概要設計以降）</td><td>Plugin で他案件へ。DDL の適用、Glue Data Catalog への同期</td><td>第 5（X-05）・第 6（L-13・L-14）</td></tr>
+<tr><td><strong>G3</strong>（概要設計以降）</td><td>Plugin で他案件へ。DDL の適用、Glue Data Catalog への同期</td><td>第 5（X-05）・第 6（L-14。L-13 IaC と L-15 監視・障害対応は、IaC のコードを G1 から書き、環境への反映と運用は AWS の検証環境ができたときから。AI 駆動開発の将来像 §9.10・§9.11）</td></tr>
 <tr><td>（生成の段階なし）</td><td>過去の受託・SES の知識の取り込み</td><td>第 3 の後（<strong>X-14</strong>。N31 が決まってから）</td></tr>
 </tbody></table></div>
 <hr>
@@ -812,7 +812,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — 何を作りたいか（本書 §2 に要約）。実装は<a href="implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a></li>
 <li><a href="architecture/00-overview.html">アーキテクチャ全体像</a> — GrowthNow 全体イメージ詳細（図 A-20。過去の受託・SES の知識から Claude Code への線）</li>
 </ul>
-  <p class="updated">生成: 2026-12-18 12:59</p>
+  <p class="updated">生成: 2026-12-18 13:13</p>
 </div>
 
 <div id="figBar">

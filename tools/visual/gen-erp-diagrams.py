@@ -609,9 +609,9 @@ def env_loop() -> str:
     box(20, 44, 250, 92, "IaC のコード", ["スタックの定義（GitHub）", "何で書くかは未決（N41）", "CDK / CloudFormation / Terraform"])
     box(320, 44, 250, 92, "PR と検査", ["差分・検査・AI のレビュー", "人が承認する", "（近い将来は §9.5 の範囲で自動）"], tag=("人が承認", WARN))
     box(620, 44, 250, 92, "反映", ["GitHub Actions が OIDC で反映", "長期の鍵を置かない", "AI に書き込みの鍵は渡さない"])
-    box(920, 44, 220, 92, "AWS の環境", ["ネットワーク・ECS・Aurora", "権限・監視", "CloudFormation のスタック"], col=AC2)
+    box(920, 44, 220, 92, "AWS の環境", ["ネットワーク・ECS・Aurora など", "検証環境ができてから", "（いまは無い。D-12）"], col=AC2)
     arr(270, 90, 316, 90); arr(570, 90, 616, 90); arr(870, 90, 916, 90)
-    arr(1030, 136, 1030, 196, lab="使うと出る", lx=1080, ly=170)
+    arr(1030, 136, 1030, 196, lab="状態・ログ・費用", lx=1092, ly=170)
     g.append(f'<text x="410" y="186" font-size="13.5" font-weight="700" fill="{AC2}">読む — 環境のデータを AI が読む（読み取りだけ）</text>')
     box(780, 200, 360, 120, "環境のデータ", ["意図: IaC のコード", "変更の記録: PR・反映の結果・変更セット", "実際の状態: スタック・リソース・ドリフト", "運用の記録: メトリクス・ログ・CloudTrail・費用"], col=AC2)
     box(410, 200, 320, 120, "AI が読んで、調べて、案を出す", ["Claude Code（AWS の MCP サーバー）", "AWS Ops Agent（旧 DevOps Agent）:", "  障害の調査・原因・対処手順・予防策", "  PR のリスク判定（SAFE / CAUTION / BLOCK）"], col=G, fill=f"color-mix(in srgb,{G} 7%,{BG2})")
@@ -630,7 +630,7 @@ def env_loop() -> str:
              f'全体が案。IaC を何で書くか（N41）と、運用で AI に任せる範囲・承認する人・費用の上限（N42）は未決。Ops Agent の機能は 2026-12-18 に公式情報で確認</text>')
     body = "\n  ".join(g)
     return (f'<svg viewBox="0 0 1180 410" role="img" aria-label="環境のデータが回る流れ（案）。上段は作る流れで、IaC のコード（何で書くかは未決）から PR と検査（人が承認）、'
-            f'GitHub Actions による反映（OIDC、AI に書き込みの鍵は渡さない）を経て AWS の環境（ネットワーク・ECS・Aurora・権限・監視）ができる。'
+            f'GitHub Actions による反映（OIDC、AI に書き込みの鍵は渡さない）を経て AWS の環境（ネットワーク・ECS・Aurora・権限・監視。検証環境ができてから、いまは無い）ができる。'
             f'環境を使うと環境のデータが出る: 意図（IaC のコード）、変更の記録、実際の状態（スタック・リソース・ドリフト）、運用の記録（メトリクス・ログ・CloudTrail・費用）。'
             f'下段は読む流れで、Claude Code（AWS の MCP サーバー）と AWS Ops Agent（旧 DevOps Agent）が読み取りだけで環境のデータを読み、障害の調査・原因・対処手順・予防策・PR のリスク判定を出す。'
             f'人が原因を判断し、復旧の操作を 1 件ごとに承認し、改善の PR を取り込む。直すのは IaC の PR で、復旧の操作は人が承認したものだけが環境に届く。" '
