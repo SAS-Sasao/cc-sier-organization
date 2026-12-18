@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-18T12:19:36",
-  "case_count": 410,
+  "updated_at": "2026-12-18T12:32:22",
+  "case_count": 411,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -12675,6 +12675,34 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-18T13:00:00"
+      }
+    },
+    {
+      "id": "20261218-150000-erp-guide-positioning",
+      "state": {
+        "request_keywords": [
+          "PJ運営ガイドラインの役割分担の記述先が変わる",
+          "人の職務記述書ではなく",
+          "Subagent",
+          "定義と",
+          "Skill",
+          "が実体になる",
+          "完了",
+          "の扱いが変わる"
+        ],
+        "request_head": "PJ運営ガイドラインの役割分担の記述先が変わる — 人の職務記述書ではなく、Subagent 定義と Skill が実体",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-18T15:00:00"
       }
     }
   ],
