@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-18T15:48:43",
-  "case_count": 414,
+  "updated_at": "2026-12-19T00:53:06",
+  "case_count": 415,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -39,6 +39,24 @@
         "複数",
         "subagent",
         "で設計書を並列生成する際"
+      ]
+    },
+    {
+      "subagent": "general",
+      "failure_reason": "オーナーへの返答・状況報告は常に日本語で書く（英語に流れると 2 回指摘された）",
+      "count": 1,
+      "avg_score": 0.0,
+      "source": "feedback-memory",
+      "feedback_id": "reply-in-japanese",
+      "how_to_apply": "長いセッション・要約（compaction）の後・subagent の英語混じりの報告を受けた直後ほど流れやすい。送る前に本文が日本語かを確かめる。コード・コマンド・固有名詞は英語のままでよい。関連: [[user-prefers-decisive-action]]",
+      "match_keywords": [
+        "reply",
+        "in",
+        "japanese",
+        "オーナーへの返答",
+        "状況報告は常に日本語で書く",
+        "英語に流れると",
+        "回指摘された"
       ]
     },
     {
@@ -12782,6 +12800,34 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-18T22:00:00"
+      }
+    },
+    {
+      "id": "20261219-000500-erp-repos-migration",
+      "state": {
+        "request_keywords": [
+          "OKごめんgit",
+          "hubのAI駆動開発のリポジトリなんだけど1案件にアプリ開発とインフラ",
+          "IaC",
+          "の2リポジトリで運用する形にできないかな？",
+          "Git",
+          "hubの理解度が高い人材が不足しており",
+          "いきなり複数のリポジトリ跨ぐ開発はハードルが高い気がする",
+          "また"
+        ],
+        "request_head": "OKごめんgit hubのAI駆動開発のリポジトリなんだけど1案件にアプリ開発とインフラ（IaC）の2リポジトリで運用す",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-19T00:05:00"
       }
     }
   ],
