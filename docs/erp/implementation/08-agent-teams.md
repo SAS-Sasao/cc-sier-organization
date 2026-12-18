@@ -995,7 +995,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 
 ### 7.6 hooks の一覧
 
-**hooks はリポジトリの `settings.json` か Plugin の hooks に置く。** 公式ドキュメントでは、Subagent の定義（フロントマター）に書いた hooks は、そのフォルダの信頼を受け入れたあとにしか動かず、**`-p` のセッションは受け入れたことにならない**。Actions で回す実装のループでは動かない恐れがある。どの Subagent で起きたかは、hooks の入力の `agent_type` で見分けられる。
+**hooks はリポジトリの `settings.json` か Plugin の hooks に置く。** 公式ドキュメントでは、Subagent の定義（フロントマター）に書いた hooks は、そのフォルダの信頼を受け入れたあとにしか動かず、**`-p` のセッションは受け入れたことにならない**。そのため、プロジェクトの Subagent の定義に書いた hooks は Actions で回す実装のループ（`-p`）では動かず、Plugin の Subagent では定義の hooks がそもそも無視される。どの Subagent で起きたかは、hooks の入力の `agent_type` で見分けられる。
 
 | # | 契機（イベント） | 対象 | やること | 止めるか |
 |---|---|---|---|---|
@@ -1003,7 +1003,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 | H2 | `UserPromptSubmit` | — | 顧客名・個人の名前・メールアドレスらしき文字列を見つけたら警告する（要件定義の入力。伏せる範囲は N45） | 警告 |
 | H3 | `PreToolUse` | `Edit`・`Write` | **合格の条件を守る**: `specs/features/**`・`specs/design/**` と、確定したテストの期待値（`tests/steps/`・`tests/unit/` のうち、PR の本文の状態の表で「確定」とした版）を、`agent_type` が `implementer`・`review-*`・`release-engineer` のときに書き換えたら止める。`test-writer` はループの段 3 では書けるが、確定のあとは止める（インプリメント設計「BDD のループ」 §4.4） | 止める |
 | H12 | `PreToolUse` | `Edit`・`Write` | **書いてよい場所を絞る**: `agent_type` ごとに書いてよいパス（§7.5 の表）以外への書き込みを止める | 止める |
-| H4 | `PreToolUse` | `Bash` | force push・本番の AWS への書き込み・秘密情報の読み出しを止める | 止める |
+| H4 | `PreToolUse` | `Bash` | force push・本番の AWS への書き込み・秘密情報の読み出しを止める。H3・H12 で守るパス（`specs/`・確定したテスト）へ Bash で書き込むコマンド（`sed -i`・リダイレクトなど）も止める。コマンドの文字列で見分けるため漏れは残り、最後は CODEOWNERS と `spec-check` がマージの段で止める | 止める |
 | H5 | `PostToolUse` | `Edit`・`Write` | 整形・lint・Gherkin の構文の検査（非同期） | 警告 |
 | H6 | `Stop` | — | 速い検査（型・lint・単体テスト）を走らせ、落ちていれば終わらせずに続けさせる。**公式の決まりで、連続 8 回続けさせると打ち切られる**（環境変数で上限を変えられる） | 続けさせる |
 | H7 | `SubagentStop` | レビュアー | 出力が決めた JSON の形か、エビデンスのファイルがあるか | 続けさせる |

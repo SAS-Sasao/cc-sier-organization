@@ -1162,14 +1162,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>Actions の Subagent（<code>-p</code>）</td><td>プロジェクトの Subagent の定義に書いた hooks は動かない</td><td>同上（hooks は設定か Plugin）</td></tr>
 </tbody></table></div>
 <h3>7.6 hooks の一覧</h3>
-<p><strong>hooks はリポジトリの <code>settings.json</code> か Plugin の hooks に置く。</strong> 公式ドキュメントでは、Subagent の定義（フロントマター）に書いた hooks は、そのフォルダの信頼を受け入れたあとにしか動かず、<strong><code>-p</code> のセッションは受け入れたことにならない</strong>。Actions で回す実装のループでは動かない恐れがある。どの Subagent で起きたかは、hooks の入力の <code>agent_type</code> で見分けられる。</p>
+<p><strong>hooks はリポジトリの <code>settings.json</code> か Plugin の hooks に置く。</strong> 公式ドキュメントでは、Subagent の定義（フロントマター）に書いた hooks は、そのフォルダの信頼を受け入れたあとにしか動かず、<strong><code>-p</code> のセッションは受け入れたことにならない</strong>。そのため、プロジェクトの Subagent の定義に書いた hooks は Actions で回す実装のループ（<code>-p</code>）では動かず、Plugin の Subagent では定義の hooks がそもそも無視される。どの Subagent で起きたかは、hooks の入力の <code>agent_type</code> で見分けられる。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>契機（イベント）</th><th>対象</th><th>やること</th><th>止めるか</th></tr></thead><tbody>
 <tr><td>H1</td><td><code>SessionStart</code></td><td><span class="badge b-mute">—</span></td><td>状態を読む: ブランチ・Issue・関門の状態・ループの回数・未決の一覧を要約して渡す</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>H2</td><td><code>UserPromptSubmit</code></td><td><span class="badge b-mute">—</span></td><td>顧客名・個人の名前・メールアドレスらしき文字列を見つけたら警告する（要件定義の入力。伏せる範囲は N45）</td><td>警告</td></tr>
 <tr><td>H3</td><td><code>PreToolUse</code></td><td><code>Edit</code>・<code>Write</code></td><td><strong>合格の条件を守る</strong>: <code>specs/features/**</code>・<code>specs/design/**</code> と、確定したテストの期待値（<code>tests/steps/</code>・<code>tests/unit/</code> のうち、PR の本文の状態の表で「確定」とした版）を、<code>agent_type</code> が <code>implementer</code>・<code>review-*</code>・<code>release-engineer</code> のときに書き換えたら止める。<code>test-writer</code> はループの段 3 では書けるが、確定のあとは止める（インプリメント設計「BDD のループ」 §4.4）</td><td>止める</td></tr>
 <tr><td>H12</td><td><code>PreToolUse</code></td><td><code>Edit</code>・<code>Write</code></td><td><strong>書いてよい場所を絞る</strong>: <code>agent_type</code> ごとに書いてよいパス（§7.5 の表）以外への書き込みを止める</td><td>止める</td></tr>
-<tr><td>H4</td><td><code>PreToolUse</code></td><td><code>Bash</code></td><td>force push・本番の AWS への書き込み・秘密情報の読み出しを止める</td><td>止める</td></tr>
+<tr><td>H4</td><td><code>PreToolUse</code></td><td><code>Bash</code></td><td>force push・本番の AWS への書き込み・秘密情報の読み出しを止める。H3・H12 で守るパス（<code>specs/</code>・確定したテスト）へ Bash で書き込むコマンド（<code>sed -i</code>・リダイレクトなど）も止める。コマンドの文字列で見分けるため漏れは残り、最後は CODEOWNERS と <code>spec-check</code> がマージの段で止める</td><td>止める</td></tr>
 <tr><td>H5</td><td><code>PostToolUse</code></td><td><code>Edit</code>・<code>Write</code></td><td>整形・lint・Gherkin の構文の検査（非同期）</td><td>警告</td></tr>
 <tr><td>H6</td><td><code>Stop</code></td><td><span class="badge b-mute">—</span></td><td>速い検査（型・lint・単体テスト）を走らせ、落ちていれば終わらせずに続けさせる。<strong>公式の決まりで、連続 8 回続けさせると打ち切られる</strong>（環境変数で上限を変えられる）</td><td>続けさせる</td></tr>
 <tr><td>H7</td><td><code>SubagentStop</code></td><td>レビュアー</td><td>出力が決めた JSON の形か、エビデンスのファイルがあるか</td><td>続けさせる</td></tr>
@@ -1421,7 +1421,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a></li>
 <li><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — ソフトウェアファクトリー（§9）</li>
 </ul>
-  <p class="updated">生成: 2026-12-18 15:36</p>
+  <p class="updated">生成: 2026-12-18 15:41</p>
 </div>
 
 <div id="figBar">
