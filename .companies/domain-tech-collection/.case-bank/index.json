@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-19T00:53:06",
-  "case_count": 415,
+  "updated_at": "2026-12-19T01:24:46",
+  "case_count": 416,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -12828,6 +12828,34 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-19T00:05:00"
+      }
+    },
+    {
+      "id": "20261219-020000-erp-n45-n49-decision",
+      "state": {
+        "request_keywords": [
+          "N45",
+          "よい※もしかすると議事録はMDファイルなどでAIが判断しやすい形で運用するかも知れない",
+          "※これはPJ運営ガイドラインで整理したら連携する",
+          "N49はデフォルトでExcel",
+          "指定があればそのフォーマットで対応する",
+          "やり取りはAI側にも見れるようにする",
+          "※ghで管理するかシェアポイント",
+          "one"
+        ],
+        "request_head": "N45 よい※もしかすると議事録はMDファイルなどでAIが判断しやすい形で運用するかも知れない。※これはPJ運営ガイドラ",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-19T02:00:00"
       }
     }
   ],
