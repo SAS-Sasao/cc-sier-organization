@@ -293,7 +293,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">システムインプリメント設計</text>
-  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 7 本。開発の仕組み</text>
+  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 9 本。開発の仕組み</text>
   <path d="M682,278 H902 A8,8 0 0 1 910,286 V324 C843.9,333 740.1,315 674,324 V286 A8,8 0 0 1 682,278 Z" fill="color-mix(in srgb,var(--accent) 12%,var(--bg2))" stroke="var(--accent)" stroke-width="3" filter="url(#shD)"/>
   <path d="M675,304 H909" stroke="var(--accent)" stroke-width="2" opacity="1"/>
   <text x="792.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-03 成果物一覧</text>
@@ -303,7 +303,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 78 件 / 実装済み 59</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 85 件 / 実装済み 66</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -408,9 +408,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>D-2</td><td><strong>マルチテナント要件</strong></td><td>分離水準。後から変えられない</td><td>開</td><td>方式の候補だけ</td><td><a href="basics/05-data-tenant.html">ERP 入門「全データ保有とマルチテナント」</a>（<code>LB-05</code>）・<a href="architecture/03-infrastructure.html">インフラ構成</a>（<code>AR-03</code>）・データモデル（<code>AR-04</code>）・<a href="implementation/05-product-standards.html">インプリメント設計「プロダクトの標準」</a>（<code>AI-05</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>E-1</td><td>アーキテクチャ方針</td><td>概要設計への橋渡し</td><td>開</td><td>ブループリント</td><td>アーキテクチャ全体像（<code>AR-00</code>）・<a href="architecture/02-system.html">システム構成</a>（<code>AR-02</code>）・データモデル（<code>AR-04</code>）・データの置き場所と管理（<code>AR-05</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>E-2</td><td>技術スタック前提</td><td>本番 AWS・PoC は Vercel（D-12 で決定）/ Next.js / Claude Code × GitHub</td><td>開</td><td>前提の素案</td><td>システム構成（<code>AR-02</code>）・インフラ構成（<code>AR-03</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>E-3</td><td><strong>AI 駆動開発の方式</strong>（インプリメント設計）</td><td>開発の仕組みの全体。どこで何を AI に任せるか</td><td>開</td><td>素案</td><td><a href="system-implementation-design.html">システムインプリメント設計</a>（<code>AI-00</code>）・<a href="implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a>（<code>AI-02</code>）・インプリメント設計「プロダクトの標準」（<code>AI-05</code>）・<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>（<code>AR-06</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>E-3</td><td><strong>AI 駆動開発の方式</strong>（インプリメント設計）</td><td>開発の仕組みの全体。どこで何を AI に任せるか</td><td>開</td><td>素案</td><td><a href="system-implementation-design.html">システムインプリメント設計</a>（<code>AI-00</code>）・<a href="implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a>（<code>AI-02</code>）・インプリメント設計「プロダクトの標準」（<code>AI-05</code>）・<a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（<code>AI-08</code>）・<a href="implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a>（<code>AI-09</code>）・<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>（<code>AR-06</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>E-4</td><td>ドキュメント運用ルール</td><td>HTML と MS365 の使い分け</td><td>合 開</td><td>素案</td><td><a href="pj-operation-guide.html">PJ 運営ガイド</a>（<code>PM-01</code>）§6・本書（<code>PM-03</code>）§5・<a href="implementation/06-docs-generation.html">インプリメント設計「ドキュメント生成」</a>（<code>AI-06</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>E-5</td><td><strong>AI 駆動開発標準</strong></td><td>使うツールと機能の標準化。Skill / Subagent / Memory / Plugin の作り方と置き場所</td><td>開</td><td>素案（章 3・4・6・7）</td><td>システムインプリメント設計（<code>AI-00</code>）・<a href="implementation/01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a>（<code>AI-01</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>E-5</td><td><strong>AI 駆動開発標準</strong></td><td>使うツールと機能の標準化。Skill / Subagent / Memory / Plugin の作り方と置き場所</td><td>開</td><td>素案（章 3・4・6・7）</td><td>システムインプリメント設計（<code>AI-00</code>）・<a href="implementation/01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a>（<code>AI-01</code>）・インプリメント設計「エージェントチームとハーネス」（<code>AI-08</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>E-8</td><td><strong>アーキテクチャ全体図（ブループリント）</strong></td><td>正本の所在・連携方式・ゾーン構成</td><td>合 開</td><td>ブループリント</td><td>アーキテクチャ全体像（<code>AR-00</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>F-1</td><td><strong>未決事項台帳</strong></td><td>何が決まっていないか</td><td>合 開 投</td><td>期限の引き直し（N24: 期限切れ・期限間近の 29 件の期限を引き直すか）</td><td><a href="open-questions.html">未決事項台帳</a>（<code>PM-04</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>F-2</td><td>前提・制約一覧</td><td>要件が成立する条件</td><td>合 開</td><td>素案</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-info">○</span></td></tr>
@@ -689,7 +689,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="system-implementation-design.html">システムインプリメント設計</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-18 12:49</p>
+  <p class="updated">生成: 2026-12-18 15:25</p>
 </div>
 
 <div id="figBar">

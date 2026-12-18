@@ -296,7 +296,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">システムインプリメント設計</text>
-  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 7 本。開発の仕組み</text>
+  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 9 本。開発の仕組み</text>
   <path d="M682,278 H902 A8,8 0 0 1 910,286 V324 C843.9,333 740.1,315 674,324 V286 A8,8 0 0 1 682,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,304 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-03 成果物一覧</text>
@@ -304,7 +304,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 78 件 / 実装済み 59</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 85 件 / 実装済み 66</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -679,7 +679,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>打鍵</td><td><strong>Playwright で画面を操作し、録画・画面・ログを残す</strong>。段階反映で一部に出したあと、全体に広げる前に行う案（本番か検証環境かは未決。確認事項一覧の AR-06-37）</td><td><span class="badge b-mute">—</span></td><td><strong>人が後から結果を確認する</strong>。人の確認は全体への反映を止めない案（おかしければ人が差し戻して反映を戻す。確認事項一覧の AR-06-39）</td></tr>
 <tr><td>運用・監視</td><td>CloudWatch で見張り、AWS Ops Agent が障害を調べて原因・予防策を出し、異常・改善の候補をチケットにする（§9.11）</td><td><span class="badge b-mute">—</span></td><td>障害の原因の判断、本番環境の操作の承認（案。N42）</td></tr>
 </tbody></table></div>
-<p><strong>開発（実装）を回す流れは、まだ設計していない</strong>（§2.4 の点線と同じ）。工程の切り方と検査の置き方は案だ。</p>
+<p><strong>開発（実装）を回す流れは、<a href="../implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> に素案を置いた</strong>（Gherkin の仕様書を読み、テストを先に書き、E2E まで通してから人がエビデンスで受け入れる）。チームの構成は <a href="../implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>。工程の切り方と検査の置き方は案だ。</p>
 <p><strong>人の仕事（上段）</strong>: 担うのは PM・開発担当者・業務の担当だ（誰が何を受け持つかは決めていない）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>人の仕事</th><th>中身</th><th>図の線</th></tr></thead><tbody>
@@ -1024,7 +1024,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>11</td><td>振り返り（自己改善）</td><td>一定の期間ごと</td><td>PR・Issue・Actions の集計と改善案の PR</td><td><strong>改善案を人がチェック</strong></td><td>G2</td><td>X-09</td></tr>
 <tr><td>12</td><td>文書・図</td><td>変更に合わせて</td><td>HTML・図</td><td>自動</td><td>G1</td><td>L-16・L-17</td></tr>
 </tbody></table></div>
-<p><strong>実装（4）は設計していない</strong>（§2 の点線と同じ）。タスクの切り方は、記事の例（レビュー・調査・実装・ラチェット・修正・夜間のアーキ点検・振り返り）を GrowthNow に当てはめた案だ。</p>
+<p><strong>実装（4）の具体はインプリメント設計「BDD のループ」に置いた（素案）。</strong> タスクの切り方は、記事の例（レビュー・調査・実装・ラチェット・修正・夜間のアーキ点検・振り返り）を GrowthNow に当てはめた案だ。</p>
 <h3>9.5 ブレーキ — 人へ回す例外と、自動で流すもの</h3>
 <p>近い将来の既定は<strong>自動で流す</strong>（作り手と別の AI がレビューし、差し戻すか承認して、人を通さずに次の工程へ進め、自動でマージする）こと。人へ回すのは例外だけだ（GrowthNow のソフトウェアファクトリー（図 A-24）の「例外だけ人へ」）。Osmani の呼び方では、既定がダーク、例外がライトに当たる。</p>
 <div class="table-wrap"><table>
@@ -1250,7 +1250,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 <li>GrowthNow のソフトウェアファクトリー（図 A-24）の原本: <a href="drawio/a-24-software-factory.drawio">a-24-software-factory.drawio</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-18 13:18</p>
+  <p class="updated">生成: 2026-12-18 15:25</p>
 </div>
 
 <div id="figBar">

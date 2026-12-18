@@ -70,7 +70,7 @@
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">システムインプリメント設計</text>
-  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 7 本。開発の仕組み</text>
+  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 9 本。開発の仕組み</text>
   <path d="M682,278 H902 A8,8 0 0 1 910,286 V324 C843.9,333 740.1,315 674,324 V286 A8,8 0 0 1 682,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,304 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-03 成果物一覧</text>
@@ -78,7 +78,7 @@
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 78 件 / 実装済み 59</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 85 件 / 実装済み 66</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -401,8 +401,8 @@
 
 | # | 作るもの | 成果物一覧 | 依存する未決 | 中身 |
 |---|---|---|---|---|
-| 3-1 | **文書の位置づけ** | E-3・E-5 | Q-24 | 親（[システムインプリメント設計](system-implementation-design.md)）とサブ 7 本、[AI 駆動開発の将来像](architecture/06-ai-driven-future.md) を、**要件定義の成果物に入れるか、社内の作り方の文書として分けるか**。社内に既存の標準があるか（Q-24）で変わる |
-| 3-2 | サブ設計の穴の明示 | E-5〜E-7 | 3-1 | サブ設計 7 本のうち、2 月に決めることと素案のまま持ち込むことを分ける |
+| 3-1 | **文書の位置づけ** | E-3・E-5 | Q-24 | 親（[システムインプリメント設計](system-implementation-design.md)）とサブ 9 本、[AI 駆動開発の将来像](architecture/06-ai-driven-future.md) を、**要件定義の成果物に入れるか、社内の作り方の文書として分けるか**。社内に既存の標準があるか（Q-24）で変わる |
+| 3-2 | サブ設計の穴の明示 | E-5〜E-7 | 3-1 | サブ設計 9 本のうち、2 月に決めることと素案のまま持ち込むことを分ける |
 | 3-3 | 小さな試行（任意） | — | N7・N10 | AI 駆動開発の将来像の生成の段階 G1（台帳を YAML にして検査を 1 つ動かす）を試すか |
 
 ---
