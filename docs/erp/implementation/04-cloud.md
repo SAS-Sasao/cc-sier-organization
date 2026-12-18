@@ -170,6 +170,8 @@
 | ② 知識を読む | AWS Glue Data Catalog | Skill から検索 API を呼び、業務文脈つきのカタログを引く | 業務文脈の機能が東京で使えるかは**未確認**（[データの置き場所と管理](../architecture/05-data-future.md) §9.1） |
 | ⑥ 反映 | Amazon Aurora | 承認された DDL を適用する（Actions から ECS の 1 回実行タスク経由。[インフラ構成](../architecture/03-infrastructure.md) §8） | クラウドは本番 AWS（D-12: AWS と Vercel の使い分け）。検証環境の用意が前提 |
 | ⑥ 反映 | AWS Glue Data Catalog | 承認された台帳をカタログへ同期する（Actions `sync`） | Aurora のテーブルの中身の取り込みはプレビュー（データの置き場所と管理 §9.1） |
+| ⑥ 反映 | AWS の環境（ネットワーク・ECS・Aurora・権限・監視） | 承認された IaC を Actions が反映する。最初の AWS の検証環境から IaC で作る案（[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §9.10） | 書き方は未決（N41）。検証環境はまだ無い（D-12） |
+| ⑦ 運用する | CloudWatch・CloudTrail・AWS Ops Agent | Ops Agent と Claude Code が読み取りで障害を調べ、原因・予防策を出す。環境の操作は人が 1 件ずつ承認する（同 §9.11） | 機能は公式情報で確認（2026-12-18）、触っていない。任せる範囲は未決（N42） |
 
 **MCP でつなぐ AWS Context は東京に提供されていない**（[データの置き場所と管理](../architecture/05-data-future.md) §9.1）。使うかどうかは同書の N9（メタデータを東京の外で扱ってよいか）次第だ。
 

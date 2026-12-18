@@ -4072,15 +4072,18 @@ A15_LABEL = ("どこで何を管理するか。置き場所は 4 つ。製品共
              "ハブの外は認証基盤の利用者・権限。各アプリはハブの API で書き、ハブの値は読み取り専用で読む。")
 A10_DRAWIO = ERP / "architecture/drawio/a-10-blueprint.drawio"
 A10_LABEL = ("AI 駆動開発のブループリント。縦に観点（人・AI＝Claude Code・ソリューション＝GitHub と AWS）、"
-             "横に段階（1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流）を取った表。"
+             "横に段階（1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流、7 運用する）を取った表。"
              "PM が Issue に書き、Skill が Issue と knowledge/ を読み、Subagent がデータモデル案と構成案を作り PR を出す。"
              "Actions が検査 V1〜V8 と L2 を走らせ、人が結果を読んで承認するか差し戻す。差し戻しは AI が直して同じ PR に push する。"
              "承認はルールセットと CODEOWNERS で必須にし、main にマージされた差分が knowledge/ に還流して次の案件で読まれる。"
-             "AWS（Glue Data Catalog の検索、Aurora への DDL 適用とカタログ同期）は G3 から点線で示す。"
+             "Subagent は構成と一緒に IaC も書き、Actions が IaC の差分を出し、承認されたものを AWS の環境へ反映する（検証環境から）。"
+             "7 運用するでは、AWS Ops Agent と Claude Code が CloudWatch・CloudTrail などの環境のデータを読み取りで読み、障害の原因と予防策を出して人へ結果を返し、Issue と IaC・コードの改善の PR にする（次の 1 の依頼になる）。人は原因を判断し、環境の操作を 1 件ずつ承認する。"
+             "AWS（Glue Data Catalog の検索、AWS の環境、Aurora への DDL 適用とカタログ同期、運用の AWS）は G3 から点線で示す。"
              "最下段は各段階で扱うもの（オブジェクト）。1 は Issue とテンプレート、2 は knowledge/ の YAML（業務・台帳・判定・標準・決定）と CLAUDE.md、"
-             "3 は台帳の差分 entities-diff.yaml・ER 図・DDL 案・arch.md と adr.md、プログラム（API・画面・テスト）は点線で未設計、"
-             "4 は検査 tools/validate/・schemas/・チェック結果・L2 の講評、5 は CODEOWNERS と承認の記録、"
-             "6 は knowledge/ とタグ・db/migrations/ の版番号つき SQL・db/reference/・台帳と ER の HTML・task-log と Memory。"
+             "3 は台帳の差分 entities-diff.yaml・ER 図・DDL 案・arch.md と adr.md・infra/（IaC のコード）、プログラム（API・画面・テスト）は点線で未設計、"
+             "4 は検査 tools/validate/・schemas/・チェック結果・L2 の講評・IaC の差分、5 は CODEOWNERS と承認の記録、"
+             "6 は knowledge/ とタグ・db/migrations/ の版番号つき SQL・db/reference/・台帳と ER の HTML・task-log と Memory・環境（IaC で反映した状態）、"
+             "7 は環境のデータ（状態・ログ・CloudTrail・費用）・調査の記録・Issue。"
              "人・Claude Code・GitHub・GitHub Actions・AWS とオブジェクトの種類をアイコンで示す。")
 
 A03_DRAWIO = ERP / "architecture/drawio/a-03-product-structure.drawio"
@@ -4093,13 +4096,14 @@ A03_LABEL = ("GrowthNow の製品構成。上段は業務アプリで、ERP（�
 A24_DRAWIO = ERP / "architecture/drawio/a-24-software-factory.drawio"
 A24_LABEL = ("GrowthNow のソフトウェアファクトリー（近い将来・素案）。上段は人の仕事（PM・開発担当者・業務の担当）で、知識ベースを整理する（過去案件を知識にし、AI の改善案をチェックして取り込む）、"
              "次のアプリの仕様と事業を考える、ループ中の例外を確認・判断する、打鍵の結果を確認する、の 4 つ。"
-             "中段は AI の自動ループで、両端を楕円の弧でつないだトラック型に、投入口（仕様のチケット）→ 設計 → AI が承認 → 開発 → AI が承認 → テスト → AI が承認 → リリース（本番 AWS）→ "
-             "段階反映（AI が判定）→ 打鍵（AI が Playwright で操作し録画・画面・ログを残す。人は後から結果を確認）→ 運用・監視（CloudWatch）→ 投入口へ戻る。"
+             "中段は AI の自動ループで、両端を楕円の弧でつないだトラック型に、投入口（仕様のチケット）→ 設計（データモデル・構成・IaC）→ AI が承認 → 開発 → AI が承認 → テスト → AI が承認 → リリース（Actions が IaC とアプリを本番 AWS へ）→ "
+             "段階反映（AI が判定）→ 打鍵（AI が Playwright で操作し録画・画面・ログを残す。人は後から結果を確認）→ 運用・監視（CloudWatch と AWS Ops Agent が障害を調べ、原因・予防策をチケットにする）→ 投入口へ戻る。"
              "ループの内側に、各工程の中も AI が回す小さなループ（作る＝Claude Code → レビュー＝別の AI → 承認＝AI、だめなら AI が差し戻す）と、"
-             "例外だけ人へ呼ぶ枠（判定基準を満たせない・AI の差し戻しで直らない、区分の確定・会計・税・電子帳簿保存法・権限・テナント・公開 API の契約、検査を弱める変更、予算を超える）。"
-             "左は知識ベース（AWS）で、Amazon S3・AWS Glue Data Catalog・Amazon Aurora のアイコンと、製品の知識 K1〜K8・過去案件 K9・開発の仕方 K10（案）。"
+             "例外だけ人へ呼ぶ枠（判定基準を満たせない・AI の差し戻しで直らない、区分の確定・会計・税・電子帳簿保存法・権限・テナント・公開 API の契約、検査を弱める変更、本番環境の操作（N42）、予算を超える）。"
+             "左は知識ベース（AWS）で、Amazon S3・AWS Glue Data Catalog・Amazon Aurora のアイコンと、製品の知識 K1〜K8・過去案件 K9・開発の仕方 K10（案）・環境の知識 K11（案）。"
              "左の知識ベースから投入口へ、ループが知識を読む線がある。下段はラインを直すループで、設計・開発・テスト・リリースから実行の記録（PR・Issue・Actions の結果。打鍵・運用を含む全工程）へ矢印が向き、GitHub Actions × Claude Code が定期に集計し、"
-             "Claude Code が改善案の PR を出し、人がチェックして取り込み、知識ベースに戻る。最下段は土台（ハーネス・GitHub・GitHub Actions・Claude Code・モデル Claude・Playwright・Ubuntu のランナー・Docker）。")
+             "Claude Code が改善案の PR を出し、人がチェックして取り込み、知識ベースに戻る。最下段は土台（ハーネス・GitHub・GitHub Actions・Claude Code・モデル Claude・Playwright・Ubuntu のランナー・Docker）。"
+             "土台に AWS Ops Agent（障害の調査・リスク判定）と IaC（書き方は N41）を含む。")
 
 
 # ── A-11 知識のメタモデル（ER 風） ──
