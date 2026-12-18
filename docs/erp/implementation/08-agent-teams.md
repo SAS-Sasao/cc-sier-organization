@@ -144,7 +144,7 @@
 
 | # | 仕組み | 本書で書くこと | ほかのサブ設計との分担 |
 |---|---|---|---|
-| L-02 | 要求ヒアリング | 議事録・チケット・チャットから要望を抜き出す（§4） | — |
+| L-02 | 要求ヒアリング | 顧客の RFP と議事録・チケット・チャットから要望を抜き出し、明確でないものを問合せ一覧にする（§4） | — |
 | L-03 | 要件定義 | 要件定義チームの構成と出すもの（§4） | — |
 | L-04 | 見積もり | 工数・金額の見積もりの案（§4。金額を決めるのは人） | — |
 | L-06 | 詳細設計 | 設計チームの構成と出すもの・設計書のつながり（§5） | AI 用の設計書の形はインプリメント設計「BDD のループ」 §3 |
@@ -167,7 +167,7 @@
   <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">3 つのチームと人の関門 — チーム間はファイルとタグで渡す（会話では渡さない）</text>
   <rect x="20" y="44" width="190" height="196" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
   <text x="32" y="65" font-size="13" font-weight="700" fill="var(--text)">顧客との接点</text>
-  <text x="32" y="84" font-size="10.5" fill="var(--muted)">議事録・チャット</text>
+  <text x="32" y="84" font-size="10.5" fill="var(--muted)">RFP・議事録・チャット</text>
   <text x="32" y="100" font-size="10.5" fill="var(--muted)">チケット（Backlog・Jira・</text>
   <text x="32" y="116" font-size="10.5" fill="var(--muted)">GitHub Issues）</text>
   <text x="32" y="132" font-size="10.5" fill="var(--muted)">→ MCP で読む（読むだけ）</text>
@@ -179,7 +179,7 @@
   <text x="262" y="100" font-size="10.5" fill="var(--muted)">要望の抽出・スコープ・WBS</text>
   <text x="262" y="116" font-size="10.5" fill="var(--muted)">機能・非機能・構成と利用技術</text>
   <text x="262" y="132" font-size="10.5" fill="var(--muted)">PJ 計画・課題とリスク・見積もり</text>
-  <text x="262" y="148" font-size="10.5" fill="var(--muted)">レビュー 3 観点</text>
+  <text x="262" y="148" font-size="10.5" fill="var(--muted)">問合せ一覧・レビュー 4 観点</text>
   <text x="262" y="164" font-size="10.5" fill="var(--muted)">出す: docs/01-requirements/</text>
   <text x="478" y="65" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent2)">手元・Agent Teams</text>
   <rect x="580" y="44" width="240" height="196" rx="9" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.8"/>
@@ -217,7 +217,7 @@
   <text x="1035.0" y="298.5" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">PR を承認（CODEOWNERS）→ リリース</text>
   <rect x="20" y="330" width="1140" height="62" rx="9" fill="color-mix(in srgb,var(--accent2) 7%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.6"/>
   <text x="32" y="352" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">ハーネス — 共通の Plugin を版で配り、案件の設定と合わせて 3 チームを囲む</text>
-  <text x="32" y="374" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--muted)">CLAUDE.md（200 行未満）・ルール（対象パスつき）・Skill・Subagent・hooks H1〜H12（設定か Plugin に置く）・settings.json（権限）・.mcp.json（版を固定）</text>
+  <text x="32" y="374" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--muted)">CLAUDE.md（200 行未満）・ルール（対象パスつき）・Skill・Subagent・hooks H1〜H13（設定か Plugin に置く）・settings.json（権限）・.mcp.json（版を固定）</text>
   <rect x="20" y="410" width="190" height="96" rx="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.8"/>
   <text x="32" y="431" font-size="13" font-weight="700" fill="var(--text)">GitHub（正本）</text>
   <text x="32" y="450" font-size="10.5" fill="var(--muted)">案件ごとに 2 つ: アプリ</text>
@@ -261,7 +261,7 @@
 
 | | 要件定義チーム | 設計チーム | 実装チーム |
 |---|---|---|---|
-| 入力 | 顧客との議事録・チケット（Backlog・GitHub Issues）・チャット・既存資料、過去案件の知識（K9） | 承認済みの要件定義書、知識（K1〜K9）、過去案件の設計 | 凍結した仕様書（Gherkin・AI 用の設計書）、基本設計書、知識 |
+| 入力 | 顧客の RFP・議事録・チケット（Backlog・GitHub Issues）・チャット・既存資料、過去案件の知識（K9） | 承認済みの要件定義書、知識（K1〜K9）、過去案件の設計 | 凍結した仕様書（Gherkin・AI 用の設計書）、基本設計書、知識 |
 | 出すもの | 要件定義書一式（§4.3） | 基本設計書一式と AI 用の設計書（§5.3） | コード・テスト・IaC・エビデンス（「BDD のループ」） |
 | 動かす場所 | 手元の対話のセッション（Agent Teams） | 手元の対話のセッション（Agent Teams） | GitHub Actions（ヘッドレス。Subagent） |
 | 人の関門 | **要件の承認**（PM が顧客と合意。金額は人が決める） | **設計の承認**（仕様書を凍結する。タグを打つ） | **受入**（E2E のエビデンスを人が確かめる） |
@@ -473,7 +473,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 | チケット（Jira・Confluence） | Atlassian MCP Server | Atlassian の公式。v2 が出ており、2027-03-01 に v1 の利用は v2 の道具に切り替わる |
 | チャット（Slack） | Slack MCP Server | Slack の公式。メッセージの検索・取得ができ、送信の道具も持つ。MCP のクライアントはワークスペースの管理者が承認する |
 | RFP・資料（SharePoint・OneDrive にある PDF・Word・PowerPoint・Excel） | claude.ai の Microsoft 365 のコネクタ（Anthropic が提供） | Word・Excel・PowerPoint（古い `.doc`・`.xls`・`.ppt` を含む）と PDF を読める。OneNote は読めない。仕事用のアカウントでは、組織の管理者が接続を用意し、Microsoft Entra の全体管理者が承認する。書き込み（ファイルの作成・削除、メールの送信）は管理者が許したときだけ（Claude の公式ドキュメント） |
-| RFP（メールの添付などで手元にあるファイル） | Claude Code の Read（PDF）と、Anthropic の公式の Plugin `document-skills`（docx・pdf・pptx・xlsx の Skill） | Read は PDF を読み、10 ページを超えると 1 回 20 ページまでに分けて読む（ページを画像にする poppler が要る）。`document-skills` は Anthropic の skills のリポジトリから Plugin として入れる（README）。Word・PowerPoint・Excel を Markdown に変える道具には Microsoft の MarkItDown もある（README） |
+| RFP（メールの添付などで手元にあるファイル） | Claude Code の Read（PDF）と、Anthropic の公式の Plugin `document-skills`（docx・pdf・pptx・xlsx の Skill） | Read は PDF を読み、10 ページを超えると 1 回 20 ページまでに分けて読む（ページを画像にする poppler が要る）。`document-skills` は Anthropic の skills のリポジトリから Plugin として入れる（README）。Word・PowerPoint・Excel を Markdown に変える道具には Microsoft の MarkItDown もある（README）。**この経路は hooks H13（MCP の道具だけが対象）を通らない。** 手元のファイルは、先にプログラム（MarkItDown など）でテキストにして伏せ字にしてから読ませる案とし、ページを画像として読む PDF（スキャンなど）は文字の置き換えで伏せられないため、読ませるかを N45 で決める |
 | 議事録・チャット（Microsoft 365・Teams） | claude.ai の Microsoft 365 のコネクタ。代わりに Microsoft の Work IQ MCP | コネクタは Teams のチャット・チャンネルと**会議の文字起こし**を読める。ただし Microsoft は既定で文字起こしをアプリに読ませないため、Teams の管理者の設定が要る（Claude の公式ドキュメント）。Work IQ MCP は 2026-06-16 に一般提供で、使った分の課金（Microsoft のブログ） |
 | チケット（GitHub Issues） | GitHub の MCP か `gh` | 本リポジトリで使っている |
 
@@ -532,7 +532,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 2. PM が確かめて顧客に送る。人が読む形は、問合せ一覧の YAML から Excel を生成する（送るのは人。コネクタのメールの送信は止めておく）
 3. 回答を取り込む。顧客が Excel に書いて返したものは RFP と同じく読み、会議で答えたものは議事録から取る（§4.5）
 4. `req-elicitor` が回答を要件に反映し、状態を反映済みにする。決まったことは決定の記録にも残す
-5. 要件のタグを打つ前に、止まるものが設計の問合せが未回答で残っていないことを `spec-check` が確かめる。残っていればタグを打たない（仮置きにした分を除く）
+5. 要件のタグを打つ前に、止まるものが設計の問合せが未回答で残っていないことを確かめる。**タグは人が手で打たず、PM が起動する workflow（`req-release`）が `spec-check` の要件の検査を通したときだけ打つ。** 人の手の push でタグを作れないよう、タグのルールセットで workflow の GitHub App だけを例外にする（GitHub のルールセットはタグにも効き、例外に GitHub App を指定できる。公式ドキュメント）。未回答が残っていれば打たない（仮置きにした分を除く）
 
 **問合せ一覧を顧客とどの形でやり取りするか**（Excel を送る / 顧客のチケット管理に起票する / 共有の SharePoint のリスト）と、回答期限の既定は N49 で決める。
 
@@ -1514,7 +1514,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 
 H3 を置く理由: AI のエージェントは、通らないテストを消す・期待値を書き換える・検査の仕掛けを触る、という近道を取ることが報告されている（§13 の aq.dev の記事）。**ループの合格の条件を、ループの中の AI が変えられないようにする。**
 
-### 8.7 設定（`settings.json`）と外部接続（`.mcp.json`）
+### 8.7 設定（`settings.json`）と外部接続（`.mcp.json`・claude.ai のコネクタ）
 
 | 設定 | 中身（案） |
 |---|---|
@@ -1527,11 +1527,11 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 |---|---|---|---|
 | GitHub | 全チーム | `gh` コマンドで足りるなら MCP を使わない | — |
 | チケット（Backlog・Jira）・チャット（Slack） | 要件定義 | 読み取り。プロジェクト・チャンネルを限る | 公式の MCP サーバーがある（§4.5） |
-| Microsoft 365（SharePoint・OneDrive・Outlook・Teams） | 要件定義 | 読み取り。書き込みの道具は組織の設定で止める | claude.ai の Microsoft 365 のコネクタ（§4.5）。手元のファイルは Plugin `document-skills` |
+| Microsoft 365（SharePoint・OneDrive・Outlook・Teams） | 要件定義 | 読み取り。書き込みの道具は組織の設定で止める | **`.mcp.json` には書かない。** claude.ai のコネクタとして claude.ai の組織の設定で管理し、版は案件の側で固定できない（§4.5）。手元のファイルは Plugin `document-skills` |
 | Playwright | 実装（E2E の調査） | 検証環境だけ | — |
 | AWS（IaC の MCP・AWS MCP Server） | 設計・実装 | 読み取り（AWS MCP Server は read-only mode がある） | [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §9.10 |
 
-**MCP サーバーは版を固定する**（固定していなかったため再現できなくなった実例がある）。
+**`.mcp.json` に書く MCP サーバーは版を固定する**（固定していなかったため再現できなくなった実例がある）。claude.ai のコネクタは版を固定できないため、道具の名前と出力の形が変わっても H13 が効くかを、実行の記録で見る。コネクタが Agent Teams のチームメイトのセッションでも使えるかは確かめていない（確認事項一覧の AI-08-32）。
 
 ---
 
@@ -1687,7 +1687,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 │   ├── settings.json       権限・hooks（H1〜H13）・Plugin の版
 │   ├── rules/              §8.3
 │   └── skills/ agents/     案件固有のものだけ（共通はハーネスの Plugin）
-├── .mcp.json               版を固定。チケット・チャット・議事録の MCP（認証情報は環境変数）
+├── .mcp.json               版を固定。チケット・チャットの MCP（認証情報は環境変数）。M365 は claude.ai のコネクタで、ここには書かない
 ├── docs/
 │   ├── 00-sources/         API で取り込んだ議事録・チケット・チャット（伏せ字済み。置くかは N45）
 │   ├── 01-requirements/    要件定義書一式・RFP 項目一覧・問合せ一覧（YAML が原本。人が読む形は生成する。RFP の原本は置かない）
@@ -1743,6 +1743,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 | CODEOWNERS | `docs/01-requirements/` → PM、`docs/02-design/` → 設計の担当、**`specs/features/`・`specs/design/` → PM と業務の担当（受け入れの条件と、その期待値の細部だから）**、`specs/unit/` → 設計の担当と業務の担当（期待値）、`specs/design/{業務}/entities/`・`db/` → データスチュワード（§5.6）、`tests/golden/` → 業務の担当（マイグレーションの型）、`tests/steps/` → 開発の担当。インフラのリポジトリは全体をインフラの担当 |
 | ルールセット（main の保護） | PR 必須・検査の合格が必須・CODEOWNERS の承認が必須・force push の禁止・**マージ前にブランチを最新にすることを必須**（スキーマのマイグレーションの版がぶつからないように。§5.6） |
 | `spec-check` | PR ごと。Gherkin の構文・タグ（要件 ID が実在するか）・§5.4 の ID のつながり。単体テスト仕様の網羅（§5.7）。凍結した版から `specs/` が変わっていたら人の承認を要求する。変わった YAML から生成した HTML のプレビューを PR に付け、承認する人はそれを見る。要件の PR では、RFP の全項目の行き先と、設計に要る項目・曖昧な言葉・未回答の問合せ（§4.6）を見る |
+| `req-release` | PM が起動する。要件の検査（RFP の行き先・未回答の問合せ）を通したら、要件のタグ（`req/vN`）を打つ。タグはこの workflow だけが打てる（タグのルールセット。§4.6） |
 | `build-loop` | ラベル `loop:run` で起動。claude-code-action でループを回す（インプリメント設計「BDD のループ」 §4） |
 | `db-migrate` | エンティティ定義の YAML が変わった PR ごと。DDL を生成し、スキーマの次の版を PR に足し、同じ workflow の中で検査する（§5.6） |
 | `ci` | 型・lint・単体テスト・API のテスト。単体テストと単体テスト仕様の対応（`UT-NNN`）を検査する（§5.7） |
@@ -1802,7 +1803,7 @@ GitHub が用意する使い捨ての Ubuntu から始め、回数が増えた�
 | N48 | 現行のソースと本番のデータの写しを、どこで・どう伏せて AI に扱わせるか | 顧客の環境で動かす / 伏せて検証環境へ持ち出す / 出力だけを受け取る | 契約を確かめてから。決まるまで現新比較は出力を受け取る形 |
 | N49 | 問合せ一覧を顧客とどの形でやり取りするか。回答期限の既定をどうするか | Excel を送る / 顧客のチケット管理に起票する / 共有の SharePoint のリスト | 顧客ごとに選べるようにし、既定は Excel（§4.6） |
 
-N43〜N48 は[未決事項台帳](../open-questions.md)の起票前の候補に足した。**作る順（G1 で 1 機能を通す）はインプリメント設計「BDD のループ」 §8 に置く。**
+N43〜N49 は[未決事項台帳](../open-questions.md)の起票前の候補に足した。**作る順（G1 で 1 機能を通す）はインプリメント設計「BDD のループ」 §8 に置く。**
 
 ---
 
@@ -1849,6 +1850,8 @@ N43〜N48 は[未決事項台帳](../open-questions.md)の起票前の候補に�
 | [anthropics/claude-plugins-official（marketplace.json）](https://github.com/anthropics/claude-plugins-official) | curl（190,849 バイト。Microsoft・Office・Teams・SharePoint などで検索し、Microsoft 365 の Plugin が無いことを確かめた） | §0 |
 | [microsoft/markitdown（GitHub の README）](https://github.com/microsoft/markitdown) | curl（21,555 字） | §4.5 |
 | [Work IQ MCP overview（Microsoft Learn）](https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/work-iq/mcp/overview)・[Work IQ のブログ（2026-06-02）](https://devblogs.microsoft.com/microsoft365dev/work-iq-production-ready-intelligence-for-every-agent/) | curl（4,623 字・15,573 字） | §4.5 |
+| [Triggering a workflow（GitHub Docs）](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow) | curl（34,737 字） | §5.6（GITHUB_TOKEN で起きたイベントでは別の workflow が起動しない） |
+| [About rulesets（GitHub Docs）](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) | curl（10,377 字） | §4.6（ルールセットはタグにも効き、例外に GitHub App を指定できる） |
 | [Automatic Schema Migration Planning（Atlas）](https://atlasgo.io/versioned/diff) と [Feature Compatibility](https://atlasgo.io/features)・[Migration Linting](https://atlasgo.io/versioned/lint)・[HCL の Row Level Security](https://atlasgo.io/atlas-schema/hcl) | curl（38,477 字・15,806 字・26,985 字・91,984 字。字数はナビゲーションを含む） | §5.6（差分からマイグレーションを作る・無償版と有償版の範囲） |
 | [Auto Generating Migrations（Alembic）](https://alembic.sqlalchemy.org/en/latest/autogenerate.html) | curl（39,185 字） | §5.6（生成物は候補・名前の変更は検出できない） |
 | [sqldef（GitHub の README）](https://github.com/sqldef/sqldef) | curl（12,644 字） | §5.6 |

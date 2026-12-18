@@ -4354,11 +4354,11 @@ def teams_overview() -> str:
     u = "a26"
     g = [_mk(u)]
     _tx(g, 20, 24, "3 つのチームと人の関門 — チーム間はファイルとタグで渡す（会話では渡さない）", 13.5, AC2, 700)
-    g.append(_bbox(20, 44, 190, 196, "顧客との接点", ["議事録・チャット", "チケット（Backlog・Jira・", "GitHub Issues）", "→ MCP で読む（読むだけ）", "既存資料", "過去案件の知識（K9）"]))
+    g.append(_bbox(20, 44, 190, 196, "顧客との接点", ["RFP・議事録・チャット", "チケット（Backlog・Jira・", "GitHub Issues）", "→ MCP で読む（読むだけ）", "既存資料", "過去案件の知識（K9）"]))
     teams = [
         (250, 240, "要件定義チーム", "手元・Agent Teams", AC2,
          ["リード: PM（Skill req-team）", "要望の抽出・スコープ・WBS", "機能・非機能・構成と利用技術",
-          "PJ 計画・課題とリスク・見積もり", "レビュー 3 観点", "出す: docs/01-requirements/"]),
+          "PJ 計画・課題とリスク・見積もり", "問合せ一覧・レビュー 4 観点", "出す: docs/01-requirements/"]),
         (580, 240, "設計チーム", "手元・Agent Teams", AC2,
          ["リード: 設計の担当（design-team）", "機能・画面・IF・API・データ", "アーキテクチャ・諸元・モジュール",
           "AI 用の設計書・単体テスト仕様", "攻めるレビュー・3 観点", "出す: docs/02-design/・specs/"]),
@@ -4379,7 +4379,7 @@ def teams_overview() -> str:
     # ハーネス
     g.append(f'<rect x="20" y="330" width="1140" height="62" rx="9" fill="{_tint(AC2, 7)}" stroke="{AC2}" stroke-width="1.6"/>')
     _tx(g, 32, 352, "ハーネス — 共通の Plugin を版で配り、案件の設定と合わせて 3 チームを囲む", 13, T, 700)
-    _tx(g, 32, 374, "CLAUDE.md（200 行未満）・ルール（対象パスつき）・Skill・Subagent・hooks H1〜H12（設定か Plugin に置く）・"
+    _tx(g, 32, 374, "CLAUDE.md（200 行未満）・ルール（対象パスつき）・Skill・Subagent・hooks H1〜H13（設定か Plugin に置く）・"
         "settings.json（権限）・.mcp.json（版を固定）", 10.5, M)
     # GitHub
     g.append(_bbox(20, 410, 190, 96, "GitHub（正本）", ["案件ごとに 2 つ: アプリ", "とインフラ。版はタグ", "承認は CODEOWNERS"], col=T))
