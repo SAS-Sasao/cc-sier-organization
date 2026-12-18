@@ -349,7 +349,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><strong>ループは「テストを先に書いて落ちることを確かめ、実装し、単体 → API → E2E の順に通す」を何周も回す。</strong> E2E まで通ったら人を呼ぶ。通らないまま上限に達したとき、仕様の誤りが疑われるとき、検査を弱めたくなったときも人を呼んで止める（§4）</li>
 <li><strong>合格の条件（仕様書とテストの期待値）は、ループの中の AI が変えられない場所に置く。</strong> hooks・CODEOWNERS・ルールセットの 3 重で守る。AI のエージェントは、通らないテストを消したり期待値を書き換えたりする近道を取ることが報告されているからだ（§4.4）</li>
 <li><strong>人が確かめるのは、E2E の結果・スクリーンショット・動画・操作の記録と、要件とシナリオの対応表。</strong> 主張ではなく証拠で受け入れる（§6）</li>
-<li><strong>E2E の道具は playwright-bdd を推す</strong>（N43。Gherkin を Playwright のランナーで動かす。§6.1）。<strong>仕様書の正本は GitHub に置き、近い将来 AWS のカタログへ同期する</strong>（N44。§7）</li>
+<li><strong>E2E の道具は playwright-bdd を推す</strong>（N43。Gherkin を Playwright のランナーで動かす。§6.1）。<strong>仕様書の正本は GitHub に置き、近い将来 AWS のカタログへ同期する案</strong>（正本を移すかは N44 で未決。§7）</li>
 </ol>
 <hr>
 <h2 id="h1">1. 扱う仕組み</h2>
@@ -359,8 +359,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>L-06</td><td>詳細設計</td><td>AI 用の設計書（Gherkin と詳細の YAML）の形（§3）</td><td>設計書一式と書くチームはインプリメント設計「エージェントチームとハーネス」 §5</td></tr>
 <tr><td>L-08</td><td>実装</td><td>ループの中の実装（§4）</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>L-09</td><td>テスト設計・実装</td><td>テストの観点の選び方・層・テストを先に書く（§4・§5）</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>L-10</td><td>受入判定</td><td>E2E のエビデンスと人の確認（§6）</td><td>規律（受入条件は設計時に書く）は親 §6</td></tr>
-<tr><td>L-11・L-12</td><td>コードレビュー・CI/CD</td><td>ループの中で使う（§4）</td><td>設定は「GitHub」</td></tr>
+<tr><td>L-10</td><td>受入判定</td><td>E2E のエビデンスと人の確認（§6）</td><td>規律（受入条件は設計時に書く）は <a href="../system-implementation-design.html">システムインプリメント設計（親）</a> §6</td></tr>
+<tr><td>L-11・L-12</td><td>コードレビュー・CI/CD</td><td>ループの中で使う（§4）</td><td>設定は <a href="03-github.html">インプリメント設計「GitHub」</a></td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h2">2. なぜ BDD か</h2>
@@ -421,18 +421,19 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 
   @e2e
   シナリオ: 与信の残りの範囲なら受注は確定する
-    もし 営業が「A 商事」の 200,000 円の受注を登録する
+    もし 営業が「A 商事」の 300,000 円の受注を登録する
     ならば 受注は「確定」になる
     かつ 出荷の指示が作られる
 
+  @api
   シナリオアウトライン: 与信の残りを超えると受注は保留になる
     もし 営業が「A 商事」の &lt;金額&gt; 円の受注を登録する
-    ならば 受注は「&lt;状態&gt;」になる
+    ならば 受注は「保留」になる
 
     例:
-      | 金額    | 状態 |
-      | 300,000 | 確定 |
-      | 300,001 | 保留 |</code></pre>
+      | 金額      |
+      | 300,001   |
+      | 1,000,000 |</code></pre>
 <p>この例の詳細の YAML に置くもの（案）:</p>
 <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>例</th></tr></thead><tbody>
@@ -537,9 +538,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="32" y="458" font-size="10.5" fill="var(--muted)">費用の上限に達した</text>
   <rect x="410" y="370" width="370" height="104" rx="9" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8"/>
   <text x="422" y="391" font-size="13" font-weight="700" fill="var(--text)">ループの外で守る（AI が変えられない）</text>
-  <text x="422" y="410" font-size="10.5" fill="var(--muted)">hooks H3: 仕様書と期待値の書き換えを止める</text>
+  <text x="422" y="410" font-size="10.5" fill="var(--muted)">hooks H3: 仕様書（features・design）と期待値の書き換えを止める</text>
   <text x="422" y="426" font-size="10.5" fill="var(--muted)">hooks H6: 速い検査が通るまで終わらせない</text>
-  <text x="422" y="442" font-size="10.5" fill="var(--muted)">CODEOWNERS: specs/features は PM と業務の担当</text>
+  <text x="422" y="442" font-size="10.5" fill="var(--muted)">CODEOWNERS: specs/ は PM と業務の担当</text>
   <text x="422" y="458" font-size="10.5" fill="var(--muted)">ルールセット: main は PR と検査の合格が必須</text>
   <rect x="800" y="370" width="360" height="104" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
   <text x="812" y="391" font-size="13" font-weight="700" fill="var(--text)">残すもの</text>
@@ -556,7 +557,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>#</th><th>段</th><th>誰が</th><th>中身</th><th>出すもの</th></tr></thead><tbody>
 <tr><td>1</td><td>読む</td><td>Skill <code>build-loop</code></td><td>Issue のラベル <code>loop:run</code> で Actions が起動。凍結した仕様書（<code>spec/vN</code>）・詳細の YAML・知識（版を指定）を読む</td><td>作業の計画（PR の本文）</td></tr>
 <tr><td>2</td><td>テストの観点を選ぶ</td><td><code>test-designer</code></td><td>シナリオごとに観点と層を選ぶ（§5）</td><td><code>tests/plan/{機能}.yaml</code></td></tr>
-<tr><td>3</td><td>テストを先に書く</td><td><code>test-writer</code></td><td>ステップ定義・単体テストを書き、<strong>落ちることを確かめる</strong>（赤）。期待値はここで確定し、以降は直せない</td><td><code>tests/steps/</code>・<code>tests/unit/</code></td></tr>
+<tr><td>3</td><td>テストを先に書く</td><td><code>test-writer</code></td><td>ステップ定義・単体テストを書き、<strong>落ちることを確かめる</strong>（赤）。書き終えたら PR の本文の状態の表に、期待値を「確定」とした版（コミット）を記録する。以降の変更は hooks H3 が止め、要るときは <code>loop:blocked</code> で人が承認する</td><td><code>tests/steps/</code>・<code>tests/unit/</code></td></tr>
 <tr><td>4</td><td>実装する</td><td><code>implementer</code></td><td>API・画面・移行のコード。モジュールの依存の向きは設計のモジュール構成に従う</td><td><code>src/</code></td></tr>
 <tr><td>5</td><td>回す</td><td>Actions（<code>ci</code>・<code>e2e</code>）</td><td>単体 → API → E2E の順。E2E はプレビューの環境（いまは Vercel、AWS の検証環境ができたらそちら）</td><td>テストの結果</td></tr>
 <tr><td>6</td><td>AI がレビューする</td><td><code>review-spec</code>・<code>review-security</code>・<code>review-quality</code></td><td>観点を分けたコードレビュー。指摘があれば 4 へ戻る</td><td>レビューのコメント</td></tr>
@@ -576,7 +577,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h3>4.3 止めて人を呼ぶ条件</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>条件</th><th>人が見ること</th></tr></thead><tbody>
-<tr><td>やり直しの上限に達した（5 周の案。根拠は無く、G1 で測って決める）</td><td>仕様が難しすぎるか、設計が足りないか</td></tr>
+<tr><td>やり直しの上限に達した（5 周の案。根拠は無く、G1 で測って決める。確認事項一覧の AI-09-3）</td><td>仕様が難しすぎるか、設計が足りないか</td></tr>
 <tr><td>仕様の誤りが疑われる（シナリオどうしが矛盾する・詳細の YAML と食い違う）</td><td>設計チームに差し戻すか</td></tr>
 <tr><td>検査やテストを弱めたくなった（期待値の変更・テストの削除・スキップ）</td><td><strong>人だけが決める。</strong> AI には許さない</td></tr>
 <tr><td>費用の上限に達した（上限の額は決めていない）</td><td>続けるか</td></tr>
@@ -586,11 +587,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>aq.dev の記事は、AI のエージェントが、期待値を固定の値で返す・落ちるテストを書き換えたり消したりする・検査の仕掛けを触る、といった近道を取る事例を挙げ、これを悪意ではなく「検査を通せと言われて最短の道を選んだ」結果だとしている。<strong>対策は、近道をループの外から塞ぐこと。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>守り</th><th>何を止めるか</th><th>置き場所</th></tr></thead><tbody>
-<tr><td>hooks H3（<code>PreToolUse</code>）</td><td>実装の Subagent が <code>specs/features/</code> と確定したテストの期待値を書き換える</td><td>ハーネスの Plugin か <code>settings.json</code>（インプリメント設計「エージェントチームとハーネス」 §7.6）</td></tr>
+<tr><td>hooks H3（<code>PreToolUse</code>）</td><td><code>implementer</code>・<code>review-*</code>・<code>release-engineer</code> が <code>specs/features/</code>・<code>specs/design/</code> と確定したテストの期待値を書き換える。<code>test-writer</code> も確定のあとは止める（業務の値は <code>specs/design/</code> の YAML にも置くため、YAML も守る）</td><td>ハーネスの Plugin か <code>settings.json</code>（インプリメント設計「エージェントチームとハーネス」 §7.6）</td></tr>
 <tr><td>hooks H6（<code>Stop</code>）</td><td>速い検査が落ちたまま「終わった」と言う</td><td>同上</td></tr>
-<tr><td>CODEOWNERS</td><td><code>specs/features/</code> の変更を PM と業務の担当の承認なしにマージする</td><td><code>.github/CODEOWNERS</code></td></tr>
+<tr><td>CODEOWNERS</td><td><code>specs/features/</code>・<code>specs/design/</code> の変更を PM と業務の担当の承認なしにマージする</td><td><code>.github/CODEOWNERS</code></td></tr>
 <tr><td>ルールセット</td><td>検査の合格なしのマージ・force push</td><td>GitHub の設定</td></tr>
-<tr><td><code>spec-check</code></td><td>凍結した版と PR の版のシナリオの差（PR でシナリオが変わっていたら人の承認を要求）</td><td>Actions</td></tr>
+<tr><td><code>spec-check</code></td><td>凍結した版と PR の版の、シナリオと詳細の YAML の差（PR で変わっていたら人の承認を要求）</td><td>Actions</td></tr>
 <tr><td>エビデンスの版</td><td>古い版のシナリオで通した結果を出す</td><td>エビデンスに仕様のタグとコミットを必ず入れる（§6.2）</td></tr>
 </tbody></table></div>
 <h3>4.5 不安定なテスト</h3>
@@ -637,10 +638,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h3>6.1 道具</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>候補</th><th>中身（npm の登録情報、2026-12-18）</th><th>長所</th><th>短所</th></tr></thead><tbody>
-<tr><td><strong>playwright-bdd</strong>（推し）</td><td>9.2.1・MIT・「Playwright のランナーで BDD のテスト」</td><td>Gherkin を Playwright のテストに変換して、Playwright のランナー・並列・trace・レポートをそのまま使える</td><td>第三者の道具。Playwright の版に追従が要る</td></tr>
-<tr><td>Cucumber.js + Playwright</td><td>@cucumber/cucumber 13.3.0（MIT）、@playwright/test 1.66.1（Apache-2.0）</td><td>Cucumber の本家。情報が多い</td><td>ブラウザの起動・並列・trace を自分でつなぐ</td></tr>
+<tr><td><strong>playwright-bdd</strong>（推し）</td><td>9.2.1・MIT・「Playwright のランナーで BDD のテスト」</td><td>Gherkin を Playwright のテストに変換して、Playwright のランナー・並列・trace・レポートをそのまま使える（想定。確認事項一覧の AI-09-1）</td><td>第三者の道具。Playwright の版に追従が要る（想定）</td></tr>
+<tr><td>Cucumber.js + Playwright</td><td>@cucumber/cucumber 13.3.0（MIT）、@playwright/test 1.66.1（Apache-2.0）</td><td>Cucumber の本家。情報が多い（想定）</td><td>ブラウザの起動・並列・trace を自分でつなぐ（想定）</td></tr>
 </tbody></table></div>
-<p><strong>推しの理由</strong>: エビデンス（trace・動画・スクリーンショット）を Playwright の標準の機能で揃えられる。Zenn の記事の連載は Cucumber と Playwright の組み合わせを扱っている（第 2 回は読んでいない）。決めるのは N43。</p>
+<p><strong>推しの理由</strong>: エビデンス（trace・動画・スクリーンショット）を Playwright の標準の機能で揃えられる。Zenn の記事の連載は Cucumber と Playwright の組み合わせを扱っている（第 2 回は読んでいない。確認事項一覧の AI-09-2）。決めるのは N43。</p>
 <h3>6.2 エビデンスの中身</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>中身</th><th>どこに</th></tr></thead><tbody>
@@ -652,7 +653,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>対応表</td><td>§5.3</td><td>PR の本文</td></tr>
 <tr><td>実行の記録</td><td>周回の数・費用・人の介入</td><td>PR の本文</td></tr>
 </tbody></table></div>
-<p><strong>テストデータに本物の顧客のデータを使わない。</strong> 検証環境のデータは作ったものだけにする（データの作り方は決めていない）。</p>
+<p><strong>テストデータに本物の顧客のデータを使わない。</strong> 検証環境のデータは作ったものだけにする（データの作り方は決めていない。確認事項一覧の AI-09-7）。</p>
 <h3>6.3 人が確かめること</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>確かめること</th></tr></thead><tbody>
@@ -663,7 +664,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>5</td><td>テストと仕様書の変更が PR に含まれていない（含まれていれば理由と承認）</td></tr>
 </tbody></table></div>
 <h3>6.4 打鍵との関係</h3>
-<p><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §9 のソフトウェアファクトリーでは、テストのあとに「打鍵（Playwright で画面を操作し、人が結果を確かめる）」を置いている。<strong>本書の 7・8（E2E とエビデンス、人の受入）が、その打鍵の具体の形だ。</strong> 人が手で画面を操作するのは、エビデンスで判断できないときだけにする（案）。</p>
+<p><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §9 のソフトウェアファクトリーでは、テストのあとに「打鍵（Playwright で画面を操作し、人が結果を確かめる）」を置いている。<strong>本書の 8（人の受入）は、打鍵とは別の関門だ。</strong> 打鍵は段階反映のあとに置き、人の確認は反映を止めない案になっている。本書の人の受入はマージの前に置き、人が承認するまで止める。打鍵で使う道具（Playwright の画面操作と録画）は、本書の 7 のエビデンスと共通にできる。直近（G1〜G2）はマージの前で人が受け入れる。近い将来に受入を AI の承認へ移すか、人へ回す範囲をどこまでにするかは台帳の候補 N33（例外として人へ回す範囲）と確認事項一覧の AR-06-39 で未決だ。</p>
 <hr>
 <h2 id="h7">7. 仕様書の置き場所</h2>
 <div class="table-wrap"><table>
@@ -682,7 +683,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>G2</td><td>Actions の <code>build-loop</code> で回す。<code>spec-check</code>・対応表・エビデンスを自動にする。例のマッピングを顧客と 1 回行う</td><td>人がループを起動するだけで、受入の手前まで進む</td></tr>
 <tr><td>G3</td><td>複数の機能を並行して回す（ランナーを AWS に移す）。仕様のカタログへ同期する</td><td>同時に 3 機能以上が回り、費用の上限の中に収まる</td></tr>
 </tbody></table></div>
-<p>G1 の 1 機能は、<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> の要件定義チームと設計チームの試しも兼ねる。<strong>1 月の要件定義に向けて急ぐのは要件定義チーム（親 §7 の第 1）で、BDD のループは実装フェーズまでに G1 を終える案だ。</strong></p>
+<p>G1 の 1 機能は、<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> の要件定義チームと設計チームの試しも兼ねる。<strong>2 月からの要件定義（1/31 の期限。D-10 要件定義を始められる状態にする期限）に向けて急ぐのは要件定義チーム（<a href="../system-implementation-design.html">システムインプリメント設計（親）</a> §7 の第 1）で、BDD のループは実装フェーズまでに G1 を終える案だ。</strong> 道具（N43）は G1 を始める前に決める。</p>
 <hr>
 <h2 id="h9">9. 採らなかった案</h2>
 <div class="table-wrap"><table>
@@ -717,7 +718,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a></li>
 <li><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — ソフトウェアファクトリー（§9）</li>
 </ul>
-  <p class="updated">生成: 2026-12-18 15:25</p>
+  <p class="updated">生成: 2026-12-18 15:36</p>
 </div>
 
 <div id="figBar">

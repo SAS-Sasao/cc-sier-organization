@@ -4379,7 +4379,7 @@ def teams_overview() -> str:
     # ハーネス
     g.append(f'<rect x="20" y="330" width="1140" height="62" rx="9" fill="{_tint(AC2, 7)}" stroke="{AC2}" stroke-width="1.6"/>')
     _tx(g, 32, 352, "ハーネス — 共通の Plugin を版で配り、案件の設定と合わせて 3 チームを囲む", 13, T, 700)
-    _tx(g, 32, 374, "CLAUDE.md（200 行未満）・ルール（対象パスつき）・Skill・Subagent・hooks H1〜H11（設定か Plugin に置く）・"
+    _tx(g, 32, 374, "CLAUDE.md（200 行未満）・ルール（対象パスつき）・Skill・Subagent・hooks H1〜H12（設定か Plugin に置く）・"
         "settings.json（権限）・.mcp.json（版を固定）", 10.5, M)
     # GitHub
     g.append(_bbox(20, 410, 190, 96, "GitHub（正本）", ["案件リポジトリ", "版はタグ", "承認は CODEOWNERS"], col=T))
@@ -4460,7 +4460,7 @@ def req_team() -> str:
 def design_team() -> str:
     u = "a31"
     g = [_mk(u)]
-    _tx(g, 20, 24, "設計チーム — 特許庁の設計書関連図・C4 モデル・arc42 から引いた担当", 13.5, AC2, 700)
+    _tx(g, 20, 24, "設計チーム — 特許庁の設計書関連図・C4 モデル・arc42、BDD の記事から引いた担当", 13.5, AC2, 700)
     g.append(_bbox(20, 112, 180, 198, "入力", ["承認済みの要件", "（タグ req/vN）", "知識（K1〜K9）", "過去案件の設計", "プロダクトの標準"]))
     g.append(_bbox(240, 44, 600, 54, "リード: 設計の担当 + Skill design-team", ["要件の版を固定して読む。割り振り、ID のつながりを検査する"], col=T))
     A, D, S = AC2, T, AC
@@ -4472,7 +4472,7 @@ def design_team() -> str:
          ("ux-designer", "画面と帳票（UI/UX）", "画面一覧・遷移図・画面設計書", "特許庁: 画面一覧・遷移図", D, False, "2"),
          ("interface-designer", "IF と API・入出力", "外部 IF・API・データフロー", "特許庁: 外部 IF・サービス IF", D, False, "2")],
         [("spec-writer", "AI 用の設計書", "Gherkin のシナリオと詳細 YAML", "BDD（発見・定式化・自動化）", S, False, "3"),
-         ("spec-challenger", "仕様を攻める", "抜け・矛盾・テストできない書き方", "下書き → 攻める → 人が承認", S, False, "3"),
+         ("spec-challenger", "仕様を攻める", "抜け・矛盾・テストできない書き方", "O'Reilly: 下書き → 攻める → 人", S, False, "3"),
          ("trace-check（Skill）", "ID のつながりの検査", "要件 → 機能 → 画面・API → データ", "特許庁: ID と外部キー", M, True, None)],
     ]
     for r, row in enumerate(rows):
@@ -4500,7 +4500,7 @@ def design_team() -> str:
                 "先に system-architect が C4 のコンテナ図・配置・ADR・諸元を出す。並行して data-architect（エンティティ・ER・CRUD・DDL 案）、module-designer（モジュール構成と主要なクラス）、"
                 "function-designer（機能一覧・機能設計書・バッチ）、ux-designer（画面一覧・遷移図・画面設計書・帳票）、interface-designer（外部 IF・API・データフロー）が書く。"
                 "そのあと spec-writer が Gherkin のシナリオと詳細の YAML を書き、spec-challenger が攻める。Skill trace-check が要件から機能・画面・API・データへの ID のつながりを検査する。"
-                "担当は特許庁の設計書関連図、C4 モデル、arc42 から引いた。design-reviewer が 3 観点で採点し、人が承認して仕様書を凍結（タグ spec/vN）し、実装チームへ渡す。",
+                "担当は特許庁の設計書関連図、C4 モデル、arc42 と、BDD の記事（Cucumber・O'Reilly Radar）から引いた。design-reviewer が 3 観点で採点し、人が承認して仕様書を凍結（タグ spec/vN）し、実装チームへ渡す。",
                 "\n  ".join(g))
 
 
@@ -4535,8 +4535,8 @@ def bdd_loop() -> str:
     # 下段: 止める・守る・残す
     g.append(_bbox(20, 370, 370, 104, "人を呼んで止める（loop:blocked）", ["やり直しの上限に達した", "仕様の誤りの疑い（シナリオが矛盾する）",
                                                                      "検査やテストを弱めたい", "費用の上限に達した"], col=WARN, dash=True))
-    g.append(_bbox(410, 370, 370, 104, "ループの外で守る（AI が変えられない）", ["hooks H3: 仕様書と期待値の書き換えを止める",
-                                                                         "hooks H6: 速い検査が通るまで終わらせない", "CODEOWNERS: specs/features は PM と業務の担当",
+    g.append(_bbox(410, 370, 370, 104, "ループの外で守る（AI が変えられない）", ["hooks H3: 仕様書（features・design）と期待値の書き換えを止める",
+                                                                         "hooks H6: 速い検査が通るまで終わらせない", "CODEOWNERS: specs/ は PM と業務の担当",
                                                                          "ルールセット: main は PR と検査の合格が必須"], col=AC2))
     g.append(_bbox(800, 370, 360, 104, "残すもの", ["エビデンス: Actions の成果物 → S3（AWS ができたら）", "実行の記録: 周回の数・費用・人の介入",
                                                   "状態はランナーの外（Issue と PR）に置く", "不安定なテストは隔離して Issue にする"]))
@@ -4561,7 +4561,7 @@ def repos_aws() -> str:
     rows = [("docs/01-requirements/", "要件定義書一式", "req/vN", "PM"),
             ("docs/02-design/", "基本設計書一式", "—", "設計の担当"),
             ("specs/features/", "Gherkin（受け入れの条件）", "spec/vN", "PM・業務の担当"),
-            ("specs/design/", "AI 用の詳細の YAML", "spec/vN", "設計の担当"),
+            ("specs/design/", "AI 用の詳細の YAML", "spec/vN", "PM・業務の担当"),
             ("src/・tests/", "コードとテスト", "vX.Y.Z", "開発の担当"),
             ("infra/", "IaC", "vX.Y.Z", "インフラの担当"),
             (".claude/・CLAUDE.md", "案件の設定・ルール・hooks", "—", "ハーネスの担当")]
@@ -4669,14 +4669,14 @@ def harness_hooks() -> str:
     _tx(g, 20, 24, "ハーネスの部品 — どこに置き、hooks がセッションのどの時点で効くか", 13.5, AC2, 700)
     cols = [(20, "ハーネスの Plugin（共通・版で配る）", AC2,
              ["Skill: req-team・design-team・build-loop", "  req-extract・estimate・design-docs", "  trace-check・spec-gen・test-plan",
-              "  e2e-evidence・review・status", "Subagent: 3 チームのメンバー約 25", "hooks のスクリプト（H1〜H11）", "検査のスクリプト・テンプレート"]),
+              "  e2e-evidence・review・status", "Subagent: 3 チームのメンバー約 25", "hooks のスクリプト（H1〜H12）", "検査のスクリプト・テンプレート"]),
             (410, "案件リポジトリ（案件ごと）", T,
              ["CLAUDE.md（200 行未満）", "  チームと触ってよい場所・人の関門", "  やってはいけないこと・完了の言い方",
               ".claude/rules/（対象パスつき）", "  requirements・design・spec-writing", "  testing・coding・infra・security",
               ".claude/settings.json・.mcp.json（版を固定）"]),
             (800, "各人の手元（~/.claude/）", M,
              ["Agent Teams を有効にする設定", "  （実験的。要件定義と設計の人だけ）", "表示の好み",
-              "", "※ Subagent の定義に書いた hooks は", "  ヘッドレスでは動かない恐れがある", "  → hooks は設定か Plugin に置く"])]
+              "", "※ 定義に書いた hooks は、プロジェクトの", "  Subagent では -p で動かず、Plugin の", "  Subagent では無視される → 設定か Plugin へ"])]
     for x, t, col, subs in cols:
         g.append(_bbox(x, 44, 360, 150, t, subs, col=col, fill=_tint(col, 5) if col != M else None))
     # タイムライン
@@ -4686,6 +4686,7 @@ def harness_hooks() -> str:
           (190, "UserPromptSubmit", "H2 顧客名を警告", None),
           (330, "PreToolUse", "H3 仕様書の書き換え", "止める"),
           (330, "", "H4 force push・本番", "止める"),
+          (330, "", "H12 書いてよい場所", "止める"),
           (480, "PostToolUse", "H5 整形・lint・構文", None),
           (630, "SubagentStop", "H7 出力の形・証拠", "続けさせる"),
           (770, "TaskCompleted", "H8 成果物と検査", "止める"),
@@ -4712,11 +4713,11 @@ def harness_hooks() -> str:
                                                                    "TaskCompleted・TeammateIdle は終了コード 2 で完了を止めて差し戻す（Agent Teams）"], col=AC))
     _tx(g, 590, 482, "全体が案。H2 の伏せ字の範囲は N45、Skill と Subagent の数は試しに 1 機能を通してから見直す", 10.5, M, 400, "middle")
     return _svg(1180, 498,
-                "ハーネスの部品と hooks（案）。置き場所は 3 つ: ハーネスの Plugin（Skill: req-team・design-team・build-loop など 14、Subagent 約 25、hooks のスクリプト、検査とテンプレート）、"
+                "ハーネスの部品と hooks（案）。置き場所は 3 つ: ハーネスの Plugin（Skill: req-team・design-team・build-loop など 15、Subagent 約 25、hooks のスクリプト、検査とテンプレート）、"
                 "案件リポジトリ（CLAUDE.md 200 行未満、対象パスつきのルール、settings.json と .mcp.json）、各人の手元（Agent Teams を有効にする設定）。"
-                "hooks はセッションの流れの各時点で効く: SessionStart で状態を読む、UserPromptSubmit で顧客名を警告、PreToolUse で仕様書の書き換えと force push・本番の操作を止める、"
+                "hooks はセッションの流れの各時点で効く: SessionStart で状態を読む、UserPromptSubmit で顧客名を警告、PreToolUse で仕様書と期待値の書き換え・force push と本番の操作・書いてよい場所の外への書き込みを止める、"
                 "PostToolUse で整形・lint、SubagentStop で出力の形、TaskCompleted と TeammateIdle で成果物と検査、Stop で速い検査が通るまで続けさせる、PreCompact で途中の状態、SessionEnd で実行の記録。"
-                "Subagent の定義に書いた hooks はヘッドレスでは動かない恐れがあるため、設定か Plugin に置く。",
+                "Subagent の定義に書いた hooks は、プロジェクトの Subagent では -p で動かず、Plugin の Subagent では無視されるため、設定か Plugin に置く。",
                 "\n  ".join(g))
 
 

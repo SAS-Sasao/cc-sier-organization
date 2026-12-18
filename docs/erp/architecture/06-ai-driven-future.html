@@ -629,7 +629,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>直近（図 A-10・G1〜G2）</th><th>近い将来（図 A-24・G3 以降）</th></tr></thead><tbody>
 <tr><td>人の主な仕事</td><td>依頼を書く・案を読む・承認する（毎回）</td><td>知識ベースの整理（過去案件・AI の改善案のチェック）、次のアプリの仕様と事業、打鍵の結果の確認、例外の判断</td></tr>
-<tr><td>AI がやる範囲</td><td>データモデルと構成の<strong>案</strong>まで（プログラムは未設計）</td><td>設計 → 開発 → テスト → リリース → 打鍵 → 運用（各工程の中もループ）</td></tr>
+<tr><td>AI がやる範囲</td><td>データモデルと構成の<strong>案</strong>まで（プログラムを作る流れは素案だけ。インプリメント設計「BDD のループ」）</td><td>設計 → 開発 → テスト → リリース → 打鍵 → 運用（各工程の中もループ）</td></tr>
 <tr><td>動き出すきっかけ</td><td>人が Issue を書く</td><td>仕様のチケットに加えて、定期・監視・顧客の依頼・前の工程の合格（トリガー）</td></tr>
 <tr><td>人が見るところ</td><td>すべての PR（CODEOWNERS の承認）</td><td>ループが止めて呼んだ例外（§2.5）、打鍵の結果（後から）、仕様（人が書く）、ラインを直す改善案の PR、移行の突き合わせの結果</td></tr>
 <tr><td>確かめ方</td><td>検査 V1〜V8 + L2 + 人の承認</td><td>工程の間で AI がレビューし、差し戻すか承認する（設計の検査・CI・受け入れ・段階反映）。打鍵も AI（Playwright）</td></tr>
@@ -663,7 +663,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>⑥ 反映・還流</td><td><code>knowledge/</code> とタグ、<strong><code>db/migrations/</code></strong>（版番号つきの SQL）・<code>db/reference/</code>（リファレンス値。どちらも <a href="03-infrastructure.html">インフラ構成</a> §8）、台帳と ER の HTML、task-log・Memory、環境（IaC で反映した状態）</td></tr>
 <tr><td>⑦ 運用する</td><td>環境のデータ（状態・ログ・CloudTrail・費用）、調査の記録（原因・対処・予防策）、Issue（障害・改善）</td></tr>
 </tbody></table></div>
-<p><strong>製品のプログラム（API・画面・テスト）は点線だ。</strong> 本書の流れ（§4）が作るのはデータモデルと構成の案までで、プログラムを生成する流れは設計していない。③ の DDL 案を ⑥ の <code>db/migrations/</code> へ移す手順も未定だ（確認事項一覧の AR-06-17）。</p>
+<p><strong>製品のプログラム（API・画面・テスト）は点線だ。</strong> 本書の流れ（§4）が作るのはデータモデルと構成の案までで、プログラムを生成する流れは本書では設計していない（素案は <a href="../implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a>）。③ の DDL 案を ⑥ の <code>db/migrations/</code> へ移す手順も未定だ（確認事項一覧の AR-06-17）。</p>
 <p><strong>表と図は、すべての部品が揃ったとき（G2 以降）の姿だ。</strong> いまはどれも作っていない（確認事項一覧の AR-06-1）。それぞれの設定は、AI 側が <a href="../implementation/01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a>・<a href="../implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a>、GitHub が <a href="../implementation/03-github.html">インプリメント設計「GitHub」</a>、AWS が <a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> だ。</p>
 <p>図の原本は <a href="drawio/a-10-blueprint.drawio">a-10-blueprint.drawio</a> だ（<code>tools/visual/gen-erp-diagrams.py</code> で SVG にして差し込む）。</p>
 <p><strong>ソリューションの下段（点線）の AWS は G3 だ</strong>（§6。データ管理の段階 2〜3 に当たる）。<strong>環境（⑥）と運用（⑦）の AWS は、AWS の検証環境（まだ無い。D-12）ができたときから IaC で作り、AI と運用する案だ。</strong>最初の環境から IaC にしておけば、後から手で作った環境をコードに起こし直す手間が出ない。Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を想定している（<a href="05-data-future.html">データの置き場所と管理</a> §0 の 7）。MCP でつなぐ AWS Context は東京に提供されていない。Glue Data Catalog の業務文脈の機能が東京で使えるかは未確認で、Aurora のテーブルの中身の取り込みはプレビューだ（データの置き場所と管理 §9.1）。</p>
@@ -679,7 +679,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>打鍵</td><td><strong>Playwright で画面を操作し、録画・画面・ログを残す</strong>。段階反映で一部に出したあと、全体に広げる前に行う案（本番か検証環境かは未決。確認事項一覧の AR-06-37）</td><td><span class="badge b-mute">—</span></td><td><strong>人が後から結果を確認する</strong>。人の確認は全体への反映を止めない案（おかしければ人が差し戻して反映を戻す。確認事項一覧の AR-06-39）</td></tr>
 <tr><td>運用・監視</td><td>CloudWatch で見張り、AWS Ops Agent が障害を調べて原因・予防策を出し、異常・改善の候補をチケットにする（§9.11）</td><td><span class="badge b-mute">—</span></td><td>障害の原因の判断、本番環境の操作の承認（案。N42）</td></tr>
 </tbody></table></div>
-<p><strong>開発（実装）を回す流れは、<a href="../implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> に素案を置いた</strong>（Gherkin の仕様書を読み、テストを先に書き、E2E まで通してから人がエビデンスで受け入れる）。チームの構成は <a href="../implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>。工程の切り方と検査の置き方は案だ。</p>
+<p><strong>開発（実装）を回す流れは、<a href="../implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> に素案を置いた</strong>（Gherkin の仕様書を読み、テストを先に書き、E2E まで通してから人がエビデンスで受け入れる）。この人の受入はマージの前に置く直近（G1〜G2）の形で、上の表の打鍵（反映のあと・止めない）とは別の関門だ。近い将来に受入を AI の承認へ移すかは未決（台帳の候補 N33 例外として人へ回す範囲、確認事項一覧の AR-06-39）。チームの構成は <a href="../implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>。工程の切り方と検査の置き方は案だ。</p>
 <p><strong>人の仕事（上段）</strong>: 担うのは PM・開発担当者・業務の担当だ（誰が何を受け持つかは決めていない）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>人の仕事</th><th>中身</th><th>図の線</th></tr></thead><tbody>
@@ -1250,7 +1250,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 <li>GrowthNow のソフトウェアファクトリー（図 A-24）の原本: <a href="drawio/a-24-software-factory.drawio">a-24-software-factory.drawio</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-18 15:25</p>
+  <p class="updated">生成: 2026-12-18 15:36</p>
 </div>
 
 <div id="figBar">

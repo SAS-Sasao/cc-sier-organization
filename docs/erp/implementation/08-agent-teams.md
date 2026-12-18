@@ -126,10 +126,10 @@
 要件定義・設計・実装の 3 つのエージェントチームと、それを囲むハーネスの案だ。**全体が案で、決まっていない点は §10 に挙げる。**
 
 1. **チームは 3 つ。間に人の関門を 3 つ置く。** 要件定義チームが要件定義書一式を出し、人（PM・顧客）が承認する。設計チームが基本設計書と **AI 用の設計書（Gherkin のシナリオと詳細の YAML）** を出し、人が承認して凍結する。実装チームが仕様書を読んで開発・テストのループを回し、E2E まで通したところで人がエビデンスを確かめる（[インプリメント設計「BDD のループ」](09-bdd-loop.md)）
-2. **チームの構成は、要件定義は PMBOK 第 8 版の 7 つのパフォーマンス領域、設計は特許庁の設計書関連図と C4 モデル・arc42 から引いた**（§4・§5。出典は §11）
-3. **要件定義と設計は手元の対話のセッションで、実装は GitHub Actions で回す。** Claude Code の Agent Teams（複数のセッションが話し合うチーム）は実験的な機能で、対話のセッションでしか作れない（ヘッドレスの `-p` と Agent SDK では作らず、Subagent として動く）。人と話しながら決める要件定義・設計には向き、無人で回す実装には向かない（§3）
-4. **hooks は設定ファイル（`settings.json`）か Plugin に置き、Subagent の定義には置かない。** Subagent の定義に書いた hooks は、フォルダを信頼していないヘッドレスのセッションでは動かない（公式ドキュメント。§7.6）
-5. **リポジトリは 3 種類**: ハーネス（Plugin）・知識・案件。**仕様書（Gherkin と AI 用の設計書）は案件リポジトリに置き、コードと同じ PR で変える**。AWS のカタログ（S3・Glue Data Catalog・AWS Context）へは、近い将来に GitHub から同期する（§8・§9）
+2. **チームの構成は、要件定義は PMBOK 第 8 版の 7 つのパフォーマンス領域、設計は特許庁の設計書関連図と C4 モデル・arc42 から引いた**（§4・§5。出典は §12）
+3. **要件定義と設計は手元の対話のセッションで、実装は GitHub Actions で回す（実装も G1 は手元で試し、G2 から Actions）。** Claude Code の Agent Teams（複数のセッションが話し合うチーム）は実験的な機能で、対話のセッションでしか作れない（ヘッドレスの `-p` と Agent SDK では作らず、Subagent として動く）。人と話しながら決める要件定義・設計には向き、無人で回す実装には向かない（§3）
+4. **hooks と権限は案件リポジトリの設定（`settings.json`）か Plugin の hooks に置き、Subagent の定義には置かない。** 公式ドキュメントでは、プロジェクトの Subagent の定義に書いた hooks は `-p` のセッションでは動かず、Plugin の Subagent では hooks・MCP・権限のモードの項目がそもそも無視される（§7.5・§7.6）
+5. **リポジトリは 3 種類**: ハーネス（Plugin）・知識・案件。**仕様書（Gherkin と AI 用の設計書）は案件リポジトリに置き、コードと同じ PR で変える**。AWS のカタログ（S3・Glue Data Catalog・AWS Context）へは、近い将来に GitHub から同期する案（正本を移すかは N44 で未決。§8・§9）
 
 ---
 
@@ -210,7 +210,7 @@
   <text x="1035.0" y="298.5" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">PR を承認（CODEOWNERS）→ リリース</text>
   <rect x="20" y="330" width="1140" height="62" rx="9" fill="color-mix(in srgb,var(--accent2) 7%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.6"/>
   <text x="32" y="352" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">ハーネス — 共通の Plugin を版で配り、案件の設定と合わせて 3 チームを囲む</text>
-  <text x="32" y="374" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--muted)">CLAUDE.md（200 行未満）・ルール（対象パスつき）・Skill・Subagent・hooks H1〜H11（設定か Plugin に置く）・settings.json（権限）・.mcp.json（版を固定）</text>
+  <text x="32" y="374" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--muted)">CLAUDE.md（200 行未満）・ルール（対象パスつき）・Skill・Subagent・hooks H1〜H12（設定か Plugin に置く）・settings.json（権限）・.mcp.json（版を固定）</text>
   <rect x="20" y="410" width="190" height="96" rx="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.8"/>
   <text x="32" y="431" font-size="13" font-weight="700" fill="var(--text)">GitHub（正本）</text>
   <text x="32" y="450" font-size="10.5" fill="var(--muted)">案件リポジトリ</text>
@@ -273,7 +273,7 @@
 | チームメイトを作れるのは**対話のセッションだけ**。`-p` と Agent SDK では作らず、名前を付けた Subagent は普通の Subagent として動く | 無人で回す実装のループ（Actions）は Subagent で組む |
 | 1 セッションに 1 チーム。**チームの入れ子は不可**。リードは固定 | 3 チームを 1 セッションにまとめない。チームごとにセッションを分ける |
 | チームメイトは共有のタスク一覧で仕事を取り、直接メッセージを送り合う。トークンは Subagent より多く使う | 観点の違う意見をぶつける場面（要件の抜け、設計の矛盾）に使う。順番に進む作業は Subagent で足りる |
-| Subagent の定義をチームメイトに使える | **同じ Subagent の定義を、手元ではチームメイト、Actions では Subagent として使い回す** |
+| Subagent の定義をチームメイトに使える。ただしチームメイトに効くのは定義の一部で、`skills` は効かない。`disallowedTools` は in-process 表示（全員が 1 つの端末の中で動く既定の表示）のチームメイトだけに効き、`mcpServers` は in-process では無視される | **同じ Subagent の定義を、手元ではチームメイト、Actions では Subagent として使い回す。** 要件定義・設計のチームは **in-process 表示で動かす**。Skill と MCP は定義ではなく案件リポジトリの設定から読ませる（§7.5） |
 | チームメイトの数に上限は無いが、トークンは人数に比例し、調整の手間も増える。**まず 3〜5 人から始める**よう勧めている | §4・§5 のメンバーは役割の定義（Subagent）で、**一度に立てるのは段階ごとに 3〜5 人**にする（§4.4・§5.5） |
 | `TeammateIdle`・`TaskCreated`・`TaskCompleted` の hooks で、終了コード 2 を返すと完了を止めて差し戻せる | 「成果物が無いのに完了」を止める品質ゲートにする（§7.6） |
 
@@ -281,7 +281,7 @@
 |---|---|---|
 | 要件定義 | 手元。PM が話すセッションをリードにし、§4.2 のメンバーをチームメイトにする | 顧客の言葉の解釈に人の判断が要る。観点の違う担当が互いの抜けを指摘し合う場面が多い |
 | 設計 | 手元。設計の担当が話すセッションをリードにし、§5.2 のメンバーをチームメイトにする | IF・データ・画面が互いに食い違いやすく、担当どうしの突き合わせが要る |
-| 実装 | GitHub Actions（claude-code-action・ヘッドレス）。オーケストレーターの Skill が Subagent を順に呼ぶ | 無人で何周も回す。ヘッドレスでは Agent Teams が作れない。並列は G3 で複数のランナーに分ける |
+| 実装 | G1 は手元のセッションで試し、G2 から GitHub Actions（claude-code-action・ヘッドレス）。オーケストレーターの Skill が Subagent を順に呼ぶ（インプリメント設計「BDD のループ」 §8） | 無人で何周も回す。ヘッドレスでは Agent Teams が作れない。並列は G3 で複数のランナーに分ける |
 
 Agent Teams を使わなくても、**同じ Subagent の定義を Subagent として呼べば同じ形で動く**（Agent Teams は実験的なので、使えないときの逃げ道として残す）。
 
@@ -394,7 +394,7 @@ Agent Teams を使わなくても、**同じ Subagent の定義を Subagent と�
 
 ### 4.1 PMBOK 第 8 版から引いた構成
 
-PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォーマンス領域**（ガバナンス・スコープ・スケジュール・ファイナンス・ステークホルダー・資源・リスク）を持ち、**40 のプロセス**を領域の中に置いた（第 7 版で外した具体のプロセスを戻した）。**領域の名前と 40 のプロセスは二次情報**（PMI の公式ページは自動取得を拒んだ。§11）で、PMI の原文では確かめていない。
+PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォーマンス領域**（ガバナンス・スコープ・スケジュール・ファイナンス・ステークホルダー・資源・リスク）を持ち、**40 のプロセス**を領域の中に置いた（第 7 版で外した具体のプロセスを戻した）。**領域の名前と 40 のプロセスは二次情報**（PMI の公式ページは自動取得を拒んだ。§12）で、PMI の原文では確かめていない（確認事項一覧の AI-08-1）。
 
 | パフォーマンス領域（第 8 版） | 要件定義で効くプロセス（二次情報の名前） | 受け持つメンバー（§4.2） |
 |---|---|---|
@@ -406,7 +406,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 | 資源 | 体制・要員（チームと物的資源） | `pm-planner` |
 | リスク | リスクの特定・分析（定性と定量を 1 つに）・対応の計画 | `risk-manager` |
 
-**PMBOK に無い、SIer の要件定義に固有のもの**（機能要件・非機能要件・システム構成の全体像・利用技術）は、`fr-analyst`・`nfr-analyst`・`system-architect` が受け持つ。非機能要件は IPA の非機能要求グレードの大項目（可用性・性能拡張性・運用保守性・移行性・セキュリティ・システム環境とエコロジー）で漏れを見る案だ（版は確かめていない）。
+**PMBOK に無い、SIer の要件定義に固有のもの**（機能要件・非機能要件・システム構成の全体像・利用技術）は、`fr-analyst`・`nfr-analyst`・`system-architect` が受け持つ。非機能要件は IPA の非機能要求グレードの大項目（可用性・性能拡張性・運用保守性・移行性・セキュリティ・システム環境とエコロジー）で漏れを見る案だ（確認事項一覧の AI-08-2）。
 
 ### 4.2 メンバー
 
@@ -458,9 +458,9 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 
 <!-- diagram:a-31 -->
 
-<svg viewBox="0 0 1180 530" role="img" aria-label="設計チームの構成（案）。入力は承認済みの要件（req/vN）・知識・過去案件の設計・プロダクトの標準。リードは設計の担当と Skill design-team。先に system-architect が C4 のコンテナ図・配置・ADR・諸元を出す。並行して data-architect（エンティティ・ER・CRUD・DDL 案）、module-designer（モジュール構成と主要なクラス）、function-designer（機能一覧・機能設計書・バッチ）、ux-designer（画面一覧・遷移図・画面設計書・帳票）、interface-designer（外部 IF・API・データフロー）が書く。そのあと spec-writer が Gherkin のシナリオと詳細の YAML を書き、spec-challenger が攻める。Skill trace-check が要件から機能・画面・API・データへの ID のつながりを検査する。担当は特許庁の設計書関連図、C4 モデル、arc42 から引いた。design-reviewer が 3 観点で採点し、人が承認して仕様書を凍結（タグ spec/vN）し、実装チームへ渡す。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 530" role="img" aria-label="設計チームの構成（案）。入力は承認済みの要件（req/vN）・知識・過去案件の設計・プロダクトの標準。リードは設計の担当と Skill design-team。先に system-architect が C4 のコンテナ図・配置・ADR・諸元を出す。並行して data-architect（エンティティ・ER・CRUD・DDL 案）、module-designer（モジュール構成と主要なクラス）、function-designer（機能一覧・機能設計書・バッチ）、ux-designer（画面一覧・遷移図・画面設計書・帳票）、interface-designer（外部 IF・API・データフロー）が書く。そのあと spec-writer が Gherkin のシナリオと詳細の YAML を書き、spec-challenger が攻める。Skill trace-check が要件から機能・画面・API・データへの ID のつながりを検査する。担当は特許庁の設計書関連図、C4 モデル、arc42 と、BDD の記事（Cucumber・O'Reilly Radar）から引いた。design-reviewer が 3 観点で採点し、人が承認して仕様書を凍結（タグ spec/vN）し、実装チームへ渡す。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a31m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a31a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a31w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a31g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a31c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
-  <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">設計チーム — 特許庁の設計書関連図・C4 モデル・arc42 から引いた担当</text>
+  <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">設計チーム — 特許庁の設計書関連図・C4 モデル・arc42、BDD の記事から引いた担当</text>
   <rect x="20" y="112" width="180" height="198" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
   <text x="32" y="133" font-size="13" font-weight="700" fill="var(--text)">入力</text>
   <text x="32" y="152" font-size="10.5" fill="var(--muted)">承認済みの要件</text>
@@ -525,7 +525,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
   <text x="457" y="319" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">spec-challenger</text>
   <text x="457" y="337" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">仕様を攻める</text>
   <text x="457" y="354" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">抜け・矛盾・テストできない書き方</text>
-  <text x="457" y="372" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent)">下書き → 攻める → 人が承認</text>
+  <text x="457" y="372" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent)">O'Reilly: 下書き → 攻める → 人</text>
   <circle cx="621" cy="315" r="9" fill="var(--accent)"/><text x="621" y="318.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)">3</text>
   <rect x="650" y="300" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--muted) 6%,var(--bg2))" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="5 4"/>
   <rect x="650" y="308" width="3.5" height="68" rx="1.5" fill="var(--muted)"/>
@@ -571,7 +571,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 |---|---|
 | 特許庁「システム構築の各工程における成果物」の設計書関連図（様式案 1） | 業務フロー図 → 機能一覧 → 機能設計書、画面一覧 → 画面遷移図 → 画面設計書、外部インタフェース一覧、サービスインタフェース一覧、バッチ一覧、CRUD マトリックス、エンティティ一覧 → エンティティ定義書、概念 ER 図。**設計書どうしを ID（主キー・外部キー）でつなぐ**考え方 |
 | C4 モデル（Simon Brown） | ソフトウェアシステム → コンテナ → コンポーネント → コードの 4 段の抽象と、それぞれの図（システムコンテキスト・コンテナ・コンポーネント・コード）、配置図 |
-| arc42（12 章） | 制約・コンテキスト・解決の方針・**ビルディングブロック（ソースコードの構造とモジュール分割）**・実行時の動き・配置・横断的な概念・決定（ADR）・品質の要求・リスク・用語 |
+| arc42（12 章） | 導入と目標・制約・コンテキスト・解決の方針・**ビルディングブロック（ソースコードの構造とモジュール分割）**・実行時の動き・配置・横断的な概念・決定（ADR）・品質の要求・リスク・用語 |
 
 様式案は特許庁自身が「様式や関連性を規定するものではない」と断っている。**本書は ID でつなぐ考え方を借り、項目は GrowthNow の台帳（K3）に合わせる。**
 
@@ -586,13 +586,13 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 | `data-architect` | データ設計: エンティティ一覧・定義・ER 図・CRUD マトリックス・DDL 案。台帳の差分として出す（[インプリメント設計「知識からデータモデル・アプリ構成を作る」](02-knowledge-generation.md) の `model-gen`） | あり |
 | `system-architect` | アーキテクチャ: C4 のコンテキスト・コンテナ図、配置、横断的な概念（認証・ログ・テナント）、ADR、**諸元**（件数・データ量・性能の目標とサイジング） | あり |
 | `module-designer` | **モジュール構成**（C4 のコンポーネント・arc42 のビルディングブロック。層・パッケージ・依存の向き）と**クラス設計**（集約・エンティティ・値オブジェクトなど主要なドメインのクラス） | 無し |
-| `spec-writer` | AI 用の設計書: Gherkin のシナリオと詳細の YAML（[インプリメント設計「BDD のループ」](09-bdd-loop.md) §3） | 無し |
+| `spec-writer` | AI 用の設計書: Gherkin のシナリオと詳細の YAML（BDD の担当。出典は Cucumber と O'Reilly Radar。[インプリメント設計「BDD のループ」](09-bdd-loop.md) §3） | 無し |
 | `spec-challenger` | 仕様の案を別の役割で攻める: 抜け・矛盾・テストできない書き方・要件 ID との対応漏れ | 無し |
 | `design-reviewer`（観点ごとに 3 つ） | データ・セキュリティ・テストのしやすさの観点で採点する | `/company-erp` の L2 と同じ形 |
 
 **クラス設計の扱い（案）**: 細かいクラス図を設計書として先に書くと、AI がコードを書いた時点で食い違う。**設計で決めるのはモジュールの境界・依存の向き・主要なドメインのクラス（業務の言葉と対応するもの）まで**とし、細かいクラス図はコードから生成して、決まりに合っているかの検査に使う。
 
-`spec-writer` と `spec-challenger` を分けたのは、O'Reilly Radar の記事が「AI が下書きし、別の AI が攻めてレビューし、人が承認した仕様」を勧めているためだ（§11）。
+`spec-writer` と `spec-challenger` を分けたのは、O'Reilly Radar の記事が「AI が下書きし、別の AI が攻めてレビューし、人が承認した仕様」を勧めているためだ（§12）。
 
 ### 5.3 出すもの（基本設計書一式と AI 用の設計書）
 
@@ -798,9 +798,9 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
   <text x="32" y="458" font-size="10.5" fill="var(--muted)">費用の上限に達した</text>
   <rect x="410" y="370" width="370" height="104" rx="9" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8"/>
   <text x="422" y="391" font-size="13" font-weight="700" fill="var(--text)">ループの外で守る（AI が変えられない）</text>
-  <text x="422" y="410" font-size="10.5" fill="var(--muted)">hooks H3: 仕様書と期待値の書き換えを止める</text>
+  <text x="422" y="410" font-size="10.5" fill="var(--muted)">hooks H3: 仕様書（features・design）と期待値の書き換えを止める</text>
   <text x="422" y="426" font-size="10.5" fill="var(--muted)">hooks H6: 速い検査が通るまで終わらせない</text>
-  <text x="422" y="442" font-size="10.5" fill="var(--muted)">CODEOWNERS: specs/features は PM と業務の担当</text>
+  <text x="422" y="442" font-size="10.5" fill="var(--muted)">CODEOWNERS: specs/ は PM と業務の担当</text>
   <text x="422" y="458" font-size="10.5" fill="var(--muted)">ルールセット: main は PR と検査の合格が必須</text>
   <rect x="800" y="370" width="360" height="104" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
   <text x="812" y="391" font-size="13" font-weight="700" fill="var(--text)">残すもの</text>
@@ -830,7 +830,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 
 <!-- diagram:a-32 -->
 
-<svg viewBox="0 0 1180 498" role="img" aria-label="ハーネスの部品と hooks（案）。置き場所は 3 つ: ハーネスの Plugin（Skill: req-team・design-team・build-loop など 14、Subagent 約 25、hooks のスクリプト、検査とテンプレート）、案件リポジトリ（CLAUDE.md 200 行未満、対象パスつきのルール、settings.json と .mcp.json）、各人の手元（Agent Teams を有効にする設定）。hooks はセッションの流れの各時点で効く: SessionStart で状態を読む、UserPromptSubmit で顧客名を警告、PreToolUse で仕様書の書き換えと force push・本番の操作を止める、PostToolUse で整形・lint、SubagentStop で出力の形、TaskCompleted と TeammateIdle で成果物と検査、Stop で速い検査が通るまで続けさせる、PreCompact で途中の状態、SessionEnd で実行の記録。Subagent の定義に書いた hooks はヘッドレスでは動かない恐れがあるため、設定か Plugin に置く。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 498" role="img" aria-label="ハーネスの部品と hooks（案）。置き場所は 3 つ: ハーネスの Plugin（Skill: req-team・design-team・build-loop など 15、Subagent 約 25、hooks のスクリプト、検査とテンプレート）、案件リポジトリ（CLAUDE.md 200 行未満、対象パスつきのルール、settings.json と .mcp.json）、各人の手元（Agent Teams を有効にする設定）。hooks はセッションの流れの各時点で効く: SessionStart で状態を読む、UserPromptSubmit で顧客名を警告、PreToolUse で仕様書と期待値の書き換え・force push と本番の操作・書いてよい場所の外への書き込みを止める、PostToolUse で整形・lint、SubagentStop で出力の形、TaskCompleted と TeammateIdle で成果物と検査、Stop で速い検査が通るまで続けさせる、PreCompact で途中の状態、SessionEnd で実行の記録。Subagent の定義に書いた hooks は、プロジェクトの Subagent では -p で動かず、Plugin の Subagent では無視されるため、設定か Plugin に置く。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a32m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a32a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a32w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a32g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a32c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
   <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">ハーネスの部品 — どこに置き、hooks がセッションのどの時点で効くか</text>
   <rect x="20" y="44" width="360" height="150" rx="9" fill="color-mix(in srgb,var(--accent2) 5%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.8"/>
@@ -840,7 +840,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
   <text x="32" y="116" font-size="10.5" fill="var(--muted)">  trace-check・spec-gen・test-plan</text>
   <text x="32" y="132" font-size="10.5" fill="var(--muted)">  e2e-evidence・review・status</text>
   <text x="32" y="148" font-size="10.5" fill="var(--muted)">Subagent: 3 チームのメンバー約 25</text>
-  <text x="32" y="164" font-size="10.5" fill="var(--muted)">hooks のスクリプト（H1〜H11）</text>
+  <text x="32" y="164" font-size="10.5" fill="var(--muted)">hooks のスクリプト（H1〜H12）</text>
   <text x="32" y="180" font-size="10.5" fill="var(--muted)">検査のスクリプト・テンプレート</text>
   <rect x="410" y="44" width="360" height="150" rx="9" fill="color-mix(in srgb,var(--text) 5%,var(--bg2))" stroke="var(--text)" stroke-width="1.8"/>
   <text x="422" y="65" font-size="13" font-weight="700" fill="var(--text)">案件リポジトリ（案件ごと）</text>
@@ -857,9 +857,9 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
   <text x="812" y="100" font-size="10.5" fill="var(--muted)">  （実験的。要件定義と設計の人だけ）</text>
   <text x="812" y="116" font-size="10.5" fill="var(--muted)">表示の好み</text>
   <text x="812" y="132" font-size="10.5" fill="var(--muted)"></text>
-  <text x="812" y="148" font-size="10.5" fill="var(--muted)">※ Subagent の定義に書いた hooks は</text>
-  <text x="812" y="164" font-size="10.5" fill="var(--muted)">  ヘッドレスでは動かない恐れがある</text>
-  <text x="812" y="180" font-size="10.5" fill="var(--muted)">  → hooks は設定か Plugin に置く</text>
+  <text x="812" y="148" font-size="10.5" fill="var(--muted)">※ 定義に書いた hooks は、プロジェクトの</text>
+  <text x="812" y="164" font-size="10.5" fill="var(--muted)">  Subagent では -p で動かず、Plugin の</text>
+  <text x="812" y="180" font-size="10.5" fill="var(--muted)">  Subagent では無視される → 設定か Plugin へ</text>
   <text x="20" y="230" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--text)">hooks が効く時点（1 セッションの流れ）</text>
   <line x1="40" y1="262" x2="1150" y2="262" stroke="var(--border2)" stroke-width="3"/>
   <circle cx="70" cy="262" r="6" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="2"/>
@@ -874,6 +874,8 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
   <text x="330" y="301" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn)">止める</text>
   <text x="330" y="330" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">H4 force push・本番</text>
   <text x="330" y="345" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn)">止める</text>
+  <text x="330" y="374" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">H12 書いてよい場所</text>
+  <text x="330" y="389" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn)">止める</text>
   <circle cx="480" cy="262" r="6" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="2"/>
   <text x="480" y="250" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">PostToolUse</text>
   <text x="480" y="286" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">H5 整形・lint・構文</text>
@@ -914,7 +916,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 
 | 置き場所 | 置くもの | 理由 |
 |---|---|---|
-| **ハーネスのリポジトリ（Plugin）** | 3 チームの Skill・Subagent・hooks のスクリプト・ルールのひな形・検査のスクリプト・Issue と PR のテンプレート | 案件をまたいで同じものを使い、版で配る（[インプリメント設計「AI 駆動開発の環境」](01-claude-code.md) の Plugin 配布）。**Plugin の hooks は Subagent の hooks と違い、どこでも動く** |
+| **ハーネスのリポジトリ（Plugin）** | 3 チームの Skill・Subagent・hooks のスクリプト・ルールのひな形・検査のスクリプト・Issue と PR のテンプレート | 案件をまたいで同じものを使い、版で配る（[インプリメント設計「AI 駆動開発の環境」](01-claude-code.md) の Plugin 配布）。**Plugin の hooks は Subagent の中でも動く**。ただし Plugin の Subagent の定義に書いた hooks・MCP・権限のモードは無視される（§7.5） |
 | 案件リポジトリ | CLAUDE.md・`.claude/rules/`（案件の固有）・`.claude/settings.json`・`.mcp.json`・案件固有の Skill | 案件の言葉・決まり・権限 |
 | 各人の手元（`~/.claude/`） | Agent Teams を有効にする設定・表示の好み | チームを作るのは手元の対話のセッションだけ |
 
@@ -968,9 +970,9 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 
 ### 7.5 Subagent の一覧
 
-§4.2・§5.2・§6 のメンバーをまとめたもの。**定義（`.claude/agents/*.md`）の項目は公式ドキュメントで確かめた**（`tools`・`disallowedTools`・`model`・`permissionMode`・`maxTurns`・`skills`・`isolation` など）。
+§4.2・§5.2・§6 のメンバーをまとめたもの。**定義の項目は公式ドキュメントで確かめた**（`tools`・`disallowedTools`・`model`・`permissionMode`・`maxTurns`・`skills`・`isolation` など）。
 
-| Subagent | チーム | 使える道具（案） | 許さないこと（`disallowedTools` と hooks） | モデル（案） |
+| Subagent | チーム | 使える道具（案） | 許さないこと（hooks H3・H4・H12 と設定の deny） | モデル（案） |
 |---|---|---|---|---|
 | `req-elicitor`・`stakeholder-analyst`・`scope-analyst`・`fr-analyst`・`nfr-analyst`・`risk-manager`・`pm-planner`・`estimator` | 要件定義 | 読む・書く（`docs/01-requirements/` だけ）・MCP（チケット・チャットは読み取り） | コードと仕様書を書く | 既定のモデル |
 | `function-designer`・`ux-designer`・`interface-designer`・`module-designer`・`spec-writer`・`spec-challenger` | 設計 | 読む・書く（`docs/02-design/`・`specs/`） | コードを書く | 既定のモデル |
@@ -983,15 +985,24 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 
 モデルの使い分けは案で、費用を測ってから決める（X-10）。
 
+**定義のどの項目が効くかは、置き場所と動かし方で変わる**（公式ドキュメント）。そのため、書き込みの範囲と外部接続は定義ではなく、案件リポジトリの設定と hooks で絞る。
+
+| 動かし方 | 効かない項目 | 本書での扱い |
+|---|---|---|
+| Plugin で配った Subagent | `hooks`・`mcpServers`・`permissionMode` は無視される | hooks は Plugin の hooks か `settings.json` に置く（§7.6）。MCP は `.mcp.json`、権限は `settings.json` の permissions で絞る（§7.7） |
+| チームメイト（Agent Teams） | `skills` は効かない。`disallowedTools` は in-process 表示のときだけ効き、`mcpServers` は in-process では無視される | Skill と MCP は案件リポジトリから読ませる。表の「使える道具」は `tools` で絞り、書いてよいパスは hooks H12 で止める |
+| Actions の Subagent（`-p`） | プロジェクトの Subagent の定義に書いた hooks は動かない | 同上（hooks は設定か Plugin） |
+
 ### 7.6 hooks の一覧
 
-**hooks はリポジトリの `settings.json` か Plugin に置く。** 公式ドキュメントでは、Subagent の定義（フロントマター）に書いた hooks は、そのフォルダの信頼を受け入れたあとにしか動かず、**`-p` のセッションは受け入れたことにならない**。Actions で回す実装のループでは動かない恐れがある。どの Subagent で起きたかは、hooks の入力の `agent_type` で見分けられる。
+**hooks はリポジトリの `settings.json` か Plugin の hooks に置く。** 公式ドキュメントでは、Subagent の定義（フロントマター）に書いた hooks は、そのフォルダの信頼を受け入れたあとにしか動かず、**`-p` のセッションは受け入れたことにならない**。Actions で回す実装のループでは動かない恐れがある。どの Subagent で起きたかは、hooks の入力の `agent_type` で見分けられる。
 
 | # | 契機（イベント） | 対象 | やること | 止めるか |
 |---|---|---|---|---|
 | H1 | `SessionStart` | — | 状態を読む: ブランチ・Issue・関門の状態・ループの回数・未決の一覧を要約して渡す | — |
 | H2 | `UserPromptSubmit` | — | 顧客名・個人の名前・メールアドレスらしき文字列を見つけたら警告する（要件定義の入力。伏せる範囲は N45） | 警告 |
-| H3 | `PreToolUse` | `Edit`・`Write` | **`specs/features/**` と承認済みのテストの期待値を、実装チームの Subagent（`agent_type` で判定）が書き換えたら止める** | 止める |
+| H3 | `PreToolUse` | `Edit`・`Write` | **合格の条件を守る**: `specs/features/**`・`specs/design/**` と、確定したテストの期待値（`tests/steps/`・`tests/unit/` のうち、PR の本文の状態の表で「確定」とした版）を、`agent_type` が `implementer`・`review-*`・`release-engineer` のときに書き換えたら止める。`test-writer` はループの段 3 では書けるが、確定のあとは止める（インプリメント設計「BDD のループ」 §4.4） | 止める |
+| H12 | `PreToolUse` | `Edit`・`Write` | **書いてよい場所を絞る**: `agent_type` ごとに書いてよいパス（§7.5 の表）以外への書き込みを止める | 止める |
 | H4 | `PreToolUse` | `Bash` | force push・本番の AWS への書き込み・秘密情報の読み出しを止める | 止める |
 | H5 | `PostToolUse` | `Edit`・`Write` | 整形・lint・Gherkin の構文の検査（非同期） | 警告 |
 | H6 | `Stop` | — | 速い検査（型・lint・単体テスト）を走らせ、落ちていれば終わらせずに続けさせる。**公式の決まりで、連続 8 回続けさせると打ち切られる**（環境変数で上限を変えられる） | 続けさせる |
@@ -1001,7 +1012,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 | H10 | `PreCompact` | — | 途中の状態（ループの回数・残りのシナリオ）を書き出す | — |
 | H11 | `SessionEnd` | — | 実行の記録（使った知識の版・回数・費用・人の介入）を残す（X-09） | — |
 
-H3 を置く理由: AI のエージェントは、通らないテストを消す・期待値を書き換える・検査の仕掛けを触る、という近道を取ることが報告されている（§11 の aq.dev の記事）。**ループの合格の条件を、ループの中の AI が変えられないようにする。**
+H3 を置く理由: AI のエージェントは、通らないテストを消す・期待値を書き換える・検査の仕掛けを触る、という近道を取ることが報告されている（§12 の aq.dev の記事）。**ループの合格の条件を、ループの中の AI が変えられないようにする。**
 
 ### 7.7 設定（`settings.json`）と外部接続（`.mcp.json`）
 
@@ -1015,8 +1026,8 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 | 外部接続（MCP） | 使うチーム | 権限（案） | 確かめたこと |
 |---|---|---|---|
 | GitHub | 全チーム | `gh` コマンドで足りるなら MCP を使わない | — |
-| Backlog | 要件定義 | 読み取り | **公式の MCP サーバーがあるかは確かめていない** |
-| チャット（Slack・Teams） | 要件定義 | 読み取り。チャンネルを限る | 確かめていない |
+| Backlog | 要件定義 | 読み取り | 公式の MCP サーバーがあるかは未確認（確認事項一覧の AI-08-7） |
+| チャット（Slack・Teams） | 要件定義 | 読み取り。チャンネルを限る | 未確認（確認事項一覧の AI-08-7） |
 | Playwright | 実装（E2E の調査） | 検証環境だけ | — |
 | AWS（IaC の MCP・AWS MCP Server） | 設計・実装 | 読み取り（AWS MCP Server は read-only mode がある） | [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §9.10 |
 
@@ -1068,7 +1079,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
   <text x="334" y="206" text-anchor="start" font-size="10.5" font-weight="700" fill="var(--text)">specs/design/</text>
   <text x="480" y="206" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">AI 用の詳細の YAML</text>
   <text x="616" y="206" text-anchor="start" font-size="10" font-weight="700" fill="var(--accent2)">spec/vN</text>
-  <text x="670" y="206" text-anchor="start" font-size="9.5" font-weight="400" fill="var(--muted)">設計の担当</text>
+  <text x="670" y="206" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--warn)">PM・業務の担当</text>
   <line x1="330" y1="220" x2="750" y2="220" stroke="var(--border)"/>
   <text x="334" y="236" text-anchor="start" font-size="10.5" font-weight="700" fill="var(--text)">src/・tests/</text>
   <text x="480" y="236" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">コードとテスト</text>
@@ -1139,7 +1150,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 {案件}/
 ├── CLAUDE.md
 ├── .claude/
-│   ├── settings.json       権限・hooks（H1〜H11）
+│   ├── settings.json       権限・hooks（H1〜H12）
 │   ├── rules/              §7.3
 │   └── skills/ agents/     案件固有のものだけ（共通はハーネスの Plugin）
 ├── .mcp.json               版を固定
@@ -1171,7 +1182,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 |---|---|
 | ラベル | `team:req` / `team:design` / `team:build`、`gate:req-approval` / `gate:spec-freeze` / `gate:acceptance`、`loop:run`（ループの起動）、`loop:blocked`（人を呼んだ） |
 | Issue | 要件定義・設計は案件の Issue 1 本にチェックリスト。実装は**シナリオのまとまり（feature）ごとに 1 本** |
-| ブランチ | `req/{日付}-{概要}`・`design/{日付}-{概要}`・`build/{feature}`。ループは 1 feature 1 ブランチ |
+| ブランチ | `{type}/{日付}-{概要}`（インプリメント設計「GitHub」 §2 の形）に揃え、`{type}` にチームを入れる: `req/{日付}-{概要}`・`design/{日付}-{概要}`・`build/{日付}-{feature}`。ループは 1 feature 1 ブランチ。チームを `{type}` にするのは、ブランチ名からどのチームの作業か（どの CODEOWNERS とどの hooks が効くか）を読めるようにするため |
 | Projects | 案件ボード。列は関門に合わせる（要件 → 要件の承認待ち → 設計 → 設計の承認待ち → 実装のループ → 受入待ち → 完了） |
 | タグ | `req/vN`（要件の承認）・`spec/vN`（設計の承認と仕様書の凍結）・`vX.Y.Z`（リリース） |
 
@@ -1179,9 +1190,9 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 
 | 設定 | 中身（案） |
 |---|---|
-| CODEOWNERS | `docs/01-requirements/` → PM、`docs/02-design/` → 設計の担当、**`specs/features/` → PM と業務の担当（受け入れの条件だから）**、`tests/steps/` → 開発の担当、`infra/` → インフラの担当 |
+| CODEOWNERS | `docs/01-requirements/` → PM、`docs/02-design/` → 設計の担当、**`specs/features/`・`specs/design/` → PM と業務の担当（受け入れの条件と、その期待値の細部だから）**、`tests/steps/` → 開発の担当、`infra/` → インフラの担当 |
 | ルールセット（main の保護） | PR 必須・検査の合格が必須・CODEOWNERS の承認が必須・force push の禁止 |
-| `spec-check` | PR ごと。Gherkin の構文・タグ（要件 ID が実在するか）・§5.4 の ID のつながり |
+| `spec-check` | PR ごと。Gherkin の構文・タグ（要件 ID が実在するか）・§5.4 の ID のつながり。凍結した版から `specs/features/`・`specs/design/` が変わっていたら人の承認を要求する |
 | `build-loop` | ラベル `loop:run` で起動。claude-code-action でループを回す（インプリメント設計「BDD のループ」 §4） |
 | `ci` | 型・lint・単体テスト・API のテスト |
 | `e2e` | プレビューの環境に出して E2E を回し、エビデンスを成果物として残す（インプリメント設計「BDD のループ」 §6） |
@@ -1206,12 +1217,12 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 
 ### 9.2 近い将来 — 仕様書を AWS のカタログで管理する
 
-オーナーの方針は「仕様書は AWS のカタログで管理したいが、取り急ぎは GitHub で管理する」。[データの置き場所と管理](../architecture/05-data-future.md) と同じく、**版と承認は GitHub に残し、Actions が AWS へ同期する**形を案にする。
+仕様書を AWS のカタログで管理したい意向があり、直近は GitHub に置く案だ。[データの置き場所と管理](../architecture/05-data-future.md) と同じく、**版と承認は GitHub に残し、Actions が AWS へ同期する**形を案にする。
 
 | 置くもの | AWS の置き場所（案） | 理由・未確認 |
 |---|---|---|
 | 仕様書のファイル（Gherkin・YAML・設計書の書き出し） | S3 | 文書の置き場所 |
-| 仕様の項目（要件・機能・シナリオ・エンティティの対応） | Glue Data Catalog の業務文脈 | Glue Data Catalog はデータのメタデータの置き場所で、**文書そのものを置く所ではない**。項目の対応だけを載せる案。東京で使えるかは未確認（[データの置き場所と管理](../architecture/05-data-future.md) §9.1） |
+| 仕様の項目（要件・機能・シナリオ・エンティティの対応） | Glue Data Catalog の業務文脈 | Glue Data Catalog はデータのメタデータの置き場所で、**文書そのものを置く所ではない**。項目の対応だけを載せる案。東京で使えるかは未確認（[データの置き場所と管理](../architecture/05-data-future.md) §9.1、確認事項一覧の AI-08-9） |
 | エージェントへの渡し方 | AWS Context（MCP）か、Bedrock のナレッジベース | AWS Context は東京で提供されていない（[データの置き場所と管理](../architecture/05-data-future.md)） |
 | エビデンス | S3（保存の期間は契約と監査で決める） | — |
 
@@ -1219,7 +1230,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 
 ### 9.3 ループを回す場所
 
-GitHub が用意する使い捨ての Ubuntu から始め、回数が増えたら AWS 上の自前のランナー（ECS など）に移す案だ（[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §9.7。N32 の候補: オーケストレーターの置き場所）。実行の時間の上限と費用は確かめていない。
+GitHub が用意する使い捨ての Ubuntu から始め、回数が増えたら AWS 上の自前のランナー（ECS など）に移す案だ（[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §9.7。N32 の候補: オーケストレーターの置き場所）。実行の時間の上限と費用は未確認（確認事項一覧の AI-08-10）。
 
 ---
 
@@ -1238,7 +1249,20 @@ N43〜N45 は[未決事項台帳](../open-questions.md)の起票前の候補に�
 
 ---
 
-## 11. 出典
+## 11. 採らなかった案
+
+| 案 | 採らなかった理由 |
+|---|---|
+| 3 チームを 1 つのチームにまとめる | 1 セッションに 1 チームで入れ子にできず、チームメイトは 3〜5 人が勧められている。要件・設計・実装は承認の関門で区切られ、同時には動かない（§2・§3） |
+| Agent Teams を使わず、全部 Subagent で回す | 要件の抜けや設計の食い違いは、観点の違う担当が互いに指摘し合う場面で見つかる。Subagent は結果を親に返すだけで、担当どうしが話さない。ただし Agent Teams は実験的なので、同じ定義を Subagent として呼ぶ逃げ道は残す（§3） |
+| 実装も Agent Teams で回す | ヘッドレス（Actions）ではチームメイトを作れない。無人で何周も回すには向かない（§3） |
+| 仕様書だけを別のリポジトリに置く | どの版の仕様でどのコードが通ったかが追えなくなる（§8.1） |
+| Subagent の定義に hooks・MCP・権限を書く | Plugin で配ると無視され、`-p` では hooks が動かない（§7.5） |
+| 仕様書の正本を最初から AWS のカタログに置く | 承認（CODEOWNERS）と版（タグ）を AWS 側で持つ方法が決まっていない（§9.2。N44） |
+
+---
+
+## 12. 出典
 
 | 出典 | 取得 | 使ったところ |
 |---|---|---|
@@ -1246,9 +1270,9 @@ N43〜N45 は[未決事項台帳](../open-questions.md)の起票前の候補に�
 | [Project Management Body of Knowledge（Wikipedia）](https://en.wikipedia.org/wiki/Project_Management_Body_of_Knowledge) | curl（15,782 字） | 第 8 版（2025）が 6 つの原則と 7 つのパフォーマンス領域を持つこと |
 | [PMBOK Guide 7th vs 8th Edition（BrainBOK）](https://www.brainbok.com/blog/pmp/pmbok-guide-7th-vs-8th-edition-what-has-changed) | curl（28,839 字）。**二次情報** | 7 つの領域の名前・40 のプロセスと旧プロセスとの対応 |
 | PMI の公式ページ（`pmi.org/standards/pmbok`） | curl を拒まれた（エラーのページだけ） | — |
-| [特許庁 設計書関連図（様式案 1）](https://www.jpo.go.jp/system/laws/sesaku/gyomu/document/system_kouchiku_17/yosiki_1.pdf) | curl で PDF を取得して読んだ（1 ページ） | §5.1・§5.4 |
-| [C4 モデル](https://c4model.com/) | curl | §5.1 |
-| [arc42 の 12 章](https://arc42.org/overview) | curl | §5.1 |
+| [特許庁 設計書関連図（様式案 1）](https://www.jpo.go.jp/system/laws/sesaku/gyomu/document/system_kouchiku_17/yosiki_1.pdf) | curl で PDF を取得して読んだ（1 ページ・252,319 バイト。User-Agent を付けないと 403 を返す） | §5.1・§5.4 |
+| [C4 モデル](https://c4model.com/) | curl（733 字。トップページの概要だけ） | §5.1 |
+| [arc42 の 12 章](https://arc42.org/overview) | curl（2,144 字） | §5.1 |
 | [Why AI Coding Agents Still Need Clear Specs（O'Reilly Radar）](https://oreillyradar.substack.com/p/why-ai-coding-agents-still-need-clear) | curl（14,386 字） | §5.2（下書き・攻めるレビュー・人の承認） |
 | [Executable Specs as Guardrails for AI Coding Agents（aq.dev。ベンダーの記事）](https://aq.dev/guides/executable-specs-for-ai-coding-agents/) | curl（14,174 字） | §7.6 の H3 の理由 |
 

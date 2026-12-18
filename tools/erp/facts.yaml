@@ -16,7 +16,7 @@ facts:
     pattern: '実装済み(?:は)? (\d+)(?: 件)?'
     computed: diagram_done
   - name: 未決の候補の件数（台帳 §4）
-    pattern: '候補は \*\*(\d+) 件\*\*'
+    pattern: '候補(?:は|が) \*\*(\d+) 件\*\*'
     computed: candidate_open
   - name: ターゲットの年商（D-16）
     pattern: '年商 (\d+) 億円以上'
