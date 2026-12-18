@@ -350,7 +350,7 @@ def positioning(current: str, sub: str = "") -> str:
 
     # ── 状態 ──
     g.append(docbox(cx[1] - 180, 434, 360, 72, "PM-04 未決事項台帳",
-                    [("何が決まっていないか — 未決 38・確認中 1 / 決定 18", 11, M, 400)],
+                    [("何が決まっていないか — 未決 38・確認中 1 / 決定 19", 11, M, 400)],
                     current=(current == "open-questions"), accent=WARN, tone=BG3))
     g.append(f'<text x="{cx[1]}" y="{524}" text-anchor="middle" font-size="10.5" fill="{M}">'
              f'台帳に載っていない未決は「決まった」ものとして扱われる</text>')
@@ -4417,7 +4417,7 @@ def req_team() -> str:
     u = "a30"
     g = [_mk(u)]
     _tx(g, 20, 24, "要件定義チーム — PMBOK 第 8 版の 7 つのパフォーマンス領域と、SIer の要件定義に固有の担当", 13.5, AC2, 700)
-    g.append(_bbox(20, 112, 180, 198, "入力（MCP で読む）", ["RFP（PDF・Word・PPT・Excel）", "議事録・チャット（M365）", "チケット（Backlog・Jira）", "hooks H13 で伏せ字に", "してから AI に渡す", "過去案件の型（K9）"]))
+    g.append(_bbox(20, 112, 180, 198, "入力（MCP で読む）", ["RFP（PDF・Word・PPT・Excel）", "議事録・チャット（M365）", "チケット（Backlog・Jira）", "議事録などは H13 で", "伏せ字にして渡す", "過去案件の型（K9）"]))
     g.append(_bbox(240, 44, 600, 54, "リード: PM のセッション + Skill req-team", ["計画・割り振り・突き合わせ。問合せ一覧（INQ）をまとめ、PM が顧客に送る"], col=T))
     P, S = AC2, AC
     rows = [
@@ -4451,7 +4451,7 @@ def req_team() -> str:
         "緑 = PMBOK に無く、SIer の要件定義に固有の担当", 10.5, M)
     _tx(g, 20, 514, "メンバーどうしは直接メッセージで食い違いを指摘し合う（Agent Teams）。領域とプロセスの名前は二次情報で確認し、PMI の原文では確かめていない。全体が案", 10.5, M)
     return _svg(1180, 530,
-                "要件定義チームの構成（案）。入力は顧客の RFP（PDF・Word・PowerPoint・Excel）・議事録・チャット・チケット（MCP で読むだけにし、hooks H13 で伏せ字にしてから渡す）・既存資料・過去案件の型。リードは PM のセッションと Skill req-team。"
+                "要件定義チームの構成（案）。入力は顧客の RFP（PDF・Word・PowerPoint・Excel）・議事録・チャット・チケット（MCP で読むだけにし、議事録・チャット・チケットは hooks H13 で伏せ字にしてから渡す。RFP は伏せない）・既存資料・過去案件の型。リードは PM のセッションと Skill req-team。"
                 "メンバーは PMBOK 第 8 版の領域から引いた 6 つ: req-elicitor（要望を出典つきで抜き出す、スコープ）、stakeholder-analyst（ステークホルダー）、"
                 "scope-analyst（スコープと WBS・未決）、pm-planner（PJ 計画書・日程、ガバナンス・スケジュール・資源）、risk-manager（課題とリスク）、"
                 "estimator（工数・金額の見積もりの案、ファイナンス）。SIer の要件定義に固有の 3 つ: fr-analyst（機能要件）、nfr-analyst（非機能要件、非機能要求グレード）、"
@@ -4840,7 +4840,7 @@ def harness_hooks() -> str:
                                                   "合格の条件（仕様書と期待値）を、ループの中の AI が変えられない場所に置く（agent_type で判定）"], col=WARN))
     g.append(_bbox(600, 380, 560, 76, "公式の決まり（2026-12-18 に確認）", ["Stop で続けさせるのは連続 8 回で打ち切り（環境変数で変更可）",
                                                                    "TaskCompleted・TeammateIdle は終了コード 2 で完了を止めて差し戻す（Agent Teams）"], col=AC))
-    _tx(g, 590, 482, "全体が案。取り方は D-17（MCP で都度読み、原文を置かない）、H2・H13 の伏せ字の範囲は N50、Skill と Subagent の数は試しに 1 機能を通してから見直す", 10.5, M, 400, "middle")
+    _tx(g, 590, 482, "全体が案。取り方は D-17・D-19（MCP で都度読み、原文を置かない。RFP は伏せない）、議事録などの伏せ字の範囲は N50、Skill と Subagent の数は試しに 1 機能を通してから見直す", 10.5, M, 400, "middle")
     return _svg(1180, 498,
                 "ハーネスの部品と hooks（案）。置き場所は 3 つ: ハーネスの Plugin（Skill: req-team・design-team・build-loop など 17、Subagent 約 30、hooks のスクリプト、検査とテンプレート、案件の型の定義）、"
                 "アプリのリポジトリ（CLAUDE.md 200 行未満、対象パスつきのルール、settings.json と .mcp.json）、各人の手元（Agent Teams を有効にする設定）。"
