@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-18T12:01:30",
-  "case_count": 408,
+  "updated_at": "2026-12-18T12:17:39",
+  "case_count": 409,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -12627,6 +12627,29 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-17T23:40:00"
+      }
+    },
+    {
+      "id": "20261218-130000-erp-design-b",
+      "state": {
+        "request_keywords": [
+          "https://github.com/anthropics/claude-plugins-official",
+          "このプラグインを導入して既存のERPのページのAIっぽさを修正したいんだけど可能？",
+          "B案で行こうかな！全ページ適用してPR出せる？ちなみに目次はハンバーガーメニューにして欲しい"
+        ],
+        "request_head": "https://github.com/anthropics/claude-plugins-official このプラグイ",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-18T13:00:00"
       }
     }
   ],
