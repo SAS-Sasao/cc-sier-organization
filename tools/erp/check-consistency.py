@@ -446,6 +446,10 @@ def check_facts(docs, fd):
         print(f"  （{rel(FACTS)} が無いため、決まった事実の検査はしない）", file=sys.stderr)
         return
     spec = yaml.safe_load(FACTS.read_text(encoding="utf-8")) or {}
+    for n, i in enumerate(spec.get("ignore", []) or [], 1):
+        miss = [k for k in ("kind", "file", "contains", "reason") if not i.get(k)]
+        if miss:
+            fd.add("F", True, FACTS, 0, f"ignore の {n} 件目に {'・'.join(miss)} が無い（誤検知を外すときは理由を必ず書く）")
     comp = computed_facts(docs)
     for f in spec.get("facts", []):
         exp = str(f["expect"]) if "expect" in f else comp.get(f.get("computed", ""))
@@ -535,7 +539,10 @@ def base_warning_keys(base):
             shutil.copy(Path(__file__).resolve().parent / f, tmp / "tools" / "erp" / f)
         r = subprocess.run([sys.executable, str(tmp / "tools" / "erp" / "check-consistency.py"), "--no-base", "--dump-keys"],
                            capture_output=True, text=True, env={**__import__("os").environ, "PYTHONDONTWRITEBYTECODE": "1"})
-        return {tuple(k) for k in json.loads(r.stdout)}
+        if r.returncode != 0:
+            raise RuntimeError(f"BASE 側の検査が落ちた: {(r.stderr.strip().splitlines() or ['（stderr なし）'])[-1]}")
+        from collections import Counter
+        return Counter(tuple(k) for k in json.loads(r.stdout))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -547,7 +554,7 @@ def ignored(kind, path, msg):
         spec = yaml.safe_load(FACTS.read_text(encoding="utf-8")) or {}
     except Exception:
         return False
-    return any(i.get("kind") == kind and i.get("file") == path and i.get("contains", "") in msg
+    return any(i.get("kind") == kind and i.get("file") == path and i.get("contains") and i["contains"] in msg
                for i in spec.get("ignore", []) or [])
 
 
@@ -566,9 +573,14 @@ def promote(fd, docs, base, explicit=False):
     secs = {p: {section_of(docs[p], n) for n in v[1]} - {None} for p, v in ch.items() if p in docs}
     lines = {rel(p): v[1] for p, v in ch.items()}
     n = 0
-    for it in fd.items:
+    old = old.copy()
+    for it in sorted(fd.items, key=lambda x: x[3]):
         kind, fatal, path, lineno, msg, target = it
-        if fatal or kind not in ("Q", "T") or (kind, path, msg) in old or ignored(kind, path, msg):
+        if fatal or kind not in ("Q", "T") or ignored(kind, path, msg):
+            continue
+        # 前からあった警告は件数で相殺する（同じ文面の 2 件目が新しく出たら、それは格上げの対象）
+        if old[(kind, path, msg)] > 0:
+            old[(kind, path, msg)] -= 1
             continue
         hit = lineno in lines.get(path, set())
         if target and target[0] in secs:
