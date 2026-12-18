@@ -356,6 +356,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><strong>単体テストのパターン（網羅の仕様と期待値）は、設計チームが詳細設計と同時に書き、仕様書と一緒に凍結する。</strong> 実装チームはそれをテストコードに起こす（TDD）だけにし、書く AI によってテストがぶれないようにする。網羅の判定はプログラムで行う（§5.7）</li>
 <li><strong>要件定義の入力（顧客の RFP・チャット・議事録・チケット）は MCP（公式の Plugin・Skill があればそれ）で読み、API での取り込みは置かない（D-19）。整理まで要件定義チームが行う。</strong> RFP（PDF・Word・PowerPoint・Excel）と Microsoft 365 の議事録・チャットは、Anthropic が提供する claude.ai の <strong>Microsoft 365 のコネクタ</strong>で読む案だ（Anthropic の公式の Plugin の一覧に Microsoft 365 の Plugin は無い）。書き込みの道具は止め、議事録・チャット・チケットは hooks で伏せ字にしてから AI に渡す。RFP は、出す時点で AI を使うことの合意を顧客と取るため伏せない（D-19。§4.5）</li>
 <li><strong>要件が明確でないもの・設計できない粒度の記載は、問合せ一覧（<code>INQ-NNN</code>）にして顧客に聞く。</strong> 欠けや曖昧な言葉はプログラムで候補を出し、問いの形にするのは AI、送るのは PM だ。設計できない粒度の問合せが残ったままでは要件を承認しない（§4.6）</li>
+<li><strong>用語の意味は人が用語集（ユビキタス言語。<code>TM-NNN</code>）で決め、AI は確定した用語だけで書く。</strong> AI は顧客の言い方とのずれを候補に上げ、プログラム（<code>spec-check</code>）が使わない言い方とエンティティ名のずれを拾う（§4.7）</li>
 </ol>
 <hr>
 <h2 id="h1">1. 扱う仕組み</h2>
