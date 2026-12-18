@@ -300,7 +300,7 @@ Agent Teams を使わなくても、**同じ Subagent の定義を Subagent と�
 
 <!-- diagram:a-30 -->
 
-<svg viewBox="0 0 1180 530" role="img" aria-label="要件定義チームの構成（案）。入力は顧客の RFP（PDF・Word・PowerPoint・Excel）・議事録・チャット・チケット（MCP で読むだけにし、議事録・チャット・チケットは hooks H13 で伏せ字にしてから渡す。RFP は伏せない）・既存資料・過去案件の型。リードは PM のセッションと Skill req-team。メンバーは PMBOK 第 8 版の領域から引いた 6 つ: req-elicitor（要望を出典つきで抜き出す、スコープ）、stakeholder-analyst（ステークホルダー）、scope-analyst（スコープと WBS・未決）、pm-planner（PJ 計画書・日程、ガバナンス・スケジュール・資源）、risk-manager（課題とリスク）、estimator（工数・金額の見積もりの案、ファイナンス）。SIer の要件定義に固有の 3 つ: fr-analyst（機能要件）、nfr-analyst（非機能要件、非機能要求グレード）、system-architect（構成と利用技術）。req-reviewer が 4 観点（網羅・整合・顧客の言葉との対応・設計できる粒度か）で採点する。リードが問合せ一覧（INQ）をまとめ、PM が顧客に送る。出すものは要件定義書一式 11 種と RFP 項目一覧・入力の整理表・問合せ一覧・用語集（確定は人）で、人（PM と顧客）が承認してタグ req/vN を打ち、設計チームへ渡す。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 530" role="img" aria-label="要件定義チームの構成（案）。入力は顧客の RFP（PDF・Word・PowerPoint・Excel）・議事録・チャット・チケット（MCP で読むだけにし、議事録・チャット・チケットは hooks H13 で伏せ字にしてから渡す。RFP は伏せない）・既存資料・過去案件の型。リードは PM のセッションと Skill req-team。メンバーは PMBOK 第 8 版の領域から引いた 6 つ: req-elicitor（要望を出典つきで抜き出す、スコープ）、stakeholder-analyst（ステークホルダー）、scope-analyst（スコープと WBS・未決）、pm-planner（PJ 計画書・日程、ガバナンス・スケジュール・資源）、risk-manager（課題とリスク）、estimator（工数・金額の見積もりの案、ファイナンス）。SIer の要件定義に固有の 3 つ: fr-analyst（機能要件）、nfr-analyst（非機能要件、非機能要求グレード）、system-architect（構成と利用技術）。req-reviewer が 4 観点（網羅・整合・顧客の言葉との対応・設計できる粒度か）で採点する。リードが問合せ一覧（INQ）をまとめ、PM が顧客に送る。出すものは要件定義書一式 11 種と RFP 項目一覧・入力の整理表・問合せ一覧・用語集（確定は PM と業務の担当。顧客の承認は N51）で、要件定義書一式を人（PM と顧客）が承認してタグ req/vN を打ち、設計チームへ渡す。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a30m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a30a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a30w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a30g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a30c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
   <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">要件定義チーム — PMBOK 第 8 版の 7 つのパフォーマンス領域と、SIer の要件定義に固有の担当</text>
   <rect x="20" y="112" width="180" height="198" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
@@ -572,7 +572,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 
 実装チームは、アプリのリポジトリの CLAUDE.md から用語集へのリンクをたどり（§8.2）、テーブル・クラスの名前を「対応するもの」に合わせる。
 
-[インプリメント設計「知識からデータモデルとアプリ構成を作る」](02-knowledge-generation.md) §4 の検査 V7（表・列の名前が業務用語集にあるか）は、製品の共通の知識 K1 に対する検査だ。本節の用語の検査は、案件の用語集に対する検査になる。
+[インプリメント設計「知識からデータモデル・アプリ構成を作る」](02-knowledge-generation.md) §5 の検査 V7（表・列の名前が業務用語集にあるか）は、製品の共通の知識 K1 に対する検査だ。本節の用語の検査は、案件の用語集に対する検査になる。
 
 ---
 
