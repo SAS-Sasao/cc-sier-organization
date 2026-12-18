@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-18T12:32:22",
-  "case_count": 411,
+  "updated_at": "2026-12-18T13:22:39",
+  "case_count": 412,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -12703,6 +12703,34 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-18T15:00:00"
+      }
+    },
+    {
+      "id": "20261218-170000-erp-business-iac-ops",
+      "state": {
+        "request_keywords": [
+          "昨日指定した作業をしたい",
+          "2026-12-18",
+          "指示:",
+          "ビジネスアーキテクチャを簡潔にまとめ",
+          "最終的なターゲットは絵で分かりやすく",
+          "AI",
+          "駆動開発でインフラ構築も",
+          "IaC"
+        ],
+        "request_head": "昨日指定した作業をしたい（2026-12-18 指示: ビジネスアーキテクチャを簡潔にまとめ、最終的なターゲットは絵で分",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-18T17:00:00"
       }
     }
   ],
