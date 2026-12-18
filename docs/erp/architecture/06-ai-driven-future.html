@@ -304,7 +304,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 77 件 / 実装済み 58</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 78 件 / 実装済み 59</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -352,6 +352,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><strong>本書の段階は生成の段階 G1〜G3 と呼び、データ管理の段階 1〜3（<a href="05-data-future.html">データの置き場所と管理</a> §8）と区別する</strong>（§6 に対応表）。<strong>G1・G2 は GitHub と Claude Code だけで始められる。</strong> AWS（Glue Data Catalog）を使うのは G3（= データ管理の段階 2 以降）で、データ管理の段階 2 の前提である AWS の検証環境を待つ（D-12: クラウドは本番 AWS と決定）</li>
 <li><strong>決めることは N10〜N14（知識の形式・置くリポジトリ・顧客ごとの知識の分け方・再現テストの合格基準・データスチュワード）と、N31（過去の受託・SES の知識をどこまで読ませてよいか）・N32〜N34（ラインの置き場所・人へ回す範囲・知識と記録の共有）の候補だ</strong>（<a href="../open-questions.html">未決事項台帳</a>）。前提としてデータの置き場所と管理の N7（定義の原本を GitHub に置くか）が要る</li>
 <li><strong>近い将来は、この流れを AI の自動ループ（ソフトウェアファクトリー）で回す</strong>（§2.2・GrowthNow のソフトウェアファクトリー（図 A-24）、背景は §9。素案）。AI が設計 → 開発 → テスト → リリース → 打鍵 → 運用を回し（工程ごとのレビュー・差し戻し・承認も基本は AI）、人は<strong>知識ベースの整理</strong>・<strong>次のアプリの仕様と事業</strong>・<strong>打鍵の結果の確認</strong>・<strong>例外の判断</strong>を受け持つ。区分の確定・会計・税・電子帳簿保存法・権限などは例外として人に回す案だ（範囲は N33）。知識ベースは AWS（S3・Glue Data Catalog・Aurora）に置く案で、版と承認は GitHub、正本をどちらに置くかは未決だ</li>
+<li><strong>環境もコード（IaC）で作り、環境のデータを Claude Code に読ませる。運用保守も AI と協業する</strong>（§9.10・§9.11。案）。AWS Ops Agent（旧 DevOps Agent）が障害を調べて案を出し、Claude Code が IaC とコードの PR にし、人が判断して承認する。運用の AI は既定で読み取りだけ。IaC を何で書くか（N41）と、運用で AI に任せる範囲（N42）は未決</li>
 </ol>
 <hr>
 <h2 id="h1">1. 何をしたいか</h2>
@@ -687,6 +688,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>K8</td><td>実物の形</td><td>動いている DB のスキーマ</td><td>（まだ無い）</td><td>マイグレーションのファイル。G3 で Glue Data Catalog</td><td>開発</td></tr>
 <tr><td><strong>K9</strong></td><td><strong>過去の受託・SES の業務知識</strong></td><td>過去の受託開発・SES で得た業務の流れ・用語・判定の決まり・つまずいた点</td><td>人の記憶と、各案件の手元の資料（棚卸ししていない）</td><td><code>knowledge/past/*.yaml</code>（案）。顧客を特定できない形で</td><td>未決（起票していない）</td></tr>
 <tr><td><strong>K10（案）</strong></td><td><strong>開発の仕方の知識</strong>（§9.3）</td><td>工程の Skill・観点表・品質ゲート・繰り返す失敗の型</td><td>cc-sier の Skill・rules・quality-gates・Case Bank（本リポジトリ）</td><td>Skill は Plugin、観点表とゲートは <code>knowledge/method/</code>（案）</td><td>未決（起票していない）。案件をまたいだ共有は N34 の候補</td></tr>
+<tr><td><strong>K11（案）</strong></td><td><strong>環境の知識</strong>（§9.10）</td><td>IaC のコード・反映の記録・実際の状態・運用の記録</td><td>（まだ無い）</td><td>IaC のリポジトリ + AWS から読み取りで引く</td><td>開発（インフラ）</td></tr>
 </tbody></table></div>
 <p><strong>K9</strong> は過去の受託開発や SES の業務知識を Claude Code で使うものだ（オーナー方針）。取り込むもの・取り込まないもの（案）は <a href="../system-implementation-design.html">システムインプリメント設計</a> §2.3 にある。<strong>どこまで使ってよいかは契約ごとに違うはずで、確かめていない（N31 の候補）。</strong> AI 駆動開発のブループリント（図 A-10）には描いていない。</p>
 <p><strong>K1〜K6 は、いまは Markdown の文章だ。</strong> Claude Code は文章も読めるが、検査（V1〜V8）が読めるのは項目に分かれた形だけだ。そのため K3・K4 から YAML にする（G1）。</p>
@@ -1058,6 +1060,113 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>1 つのエージェント</td><td>採らない（全部を 1 つの大きなエージェントに任せる案）。タスクを小さく分け、流れ（グラフ）をライン側が持つ（Osmani）。1 実行を 1 タスクで終わる短いものにする（Cursor）</td></tr>
 <tr><td>過去の案件を似た文で検索する</td><td>採らない。項目で引く（§7.1 と同じ）</td></tr>
 </tbody></table></div>
+<h3>9.10 環境もコードで作り、環境のデータを Claude Code に読ませる（IaC・案）</h3>
+<p><strong>環境（AWS のネットワーク・ECS・Aurora・権限・監視）も、アプリと同じくコードで書き、PR で変え、Actions で反映する。</strong> 手で作った環境は、何があり、いつ誰が変えたかを AI も人も追えない。コードで作れば、<strong>環境そのものが Claude Code の読めるデータになる</strong>。</p>
+<p><strong>図 A-25</strong> 環境のデータが回る流れ — IaC と、運用保守の AI 協業（案）</p>
+<!-- diagram:a-25 -->
+<div class="fig">
+<svg viewBox="0 0 1180 410" role="img" aria-label="環境のデータが回る流れ（案）。上段は作る流れで、IaC のコード（何で書くかは未決）から PR と検査（人が承認）、GitHub Actions による反映（OIDC、AI に書き込みの鍵は渡さない）を経て AWS の環境（ネットワーク・ECS・Aurora・権限・監視）ができる。環境を使うと環境のデータが出る: 意図（IaC のコード）、変更の記録、実際の状態（スタック・リソース・ドリフト）、運用の記録（メトリクス・ログ・CloudTrail・費用）。下段は読む流れで、Claude Code（AWS の MCP サーバー）と AWS Ops Agent（旧 DevOps Agent）が読み取りだけで環境のデータを読み、障害の調査・原因・対処手順・予防策・PR のリスク判定を出す。人が原因を判断し、復旧の操作を 1 件ごとに承認し、改善の PR を取り込む。直すのは IaC の PR で、復旧の操作は人が承認したものだけが環境に届く。" style="width:100%;height:auto;min-width:900px;max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs><marker id="a25m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a25g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a25w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker></defs>
+  <text x="20" y="26" font-size="13.5" font-weight="700" fill="var(--accent2)">作る — 環境もコードで書き、PR で変え、Actions で反映する</text>
+  <rect x="20" y="44" width="250" height="92" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
+  <text x="32" y="65" font-size="13" font-weight="700" fill="var(--text)">IaC のコード</text>
+  <text x="32" y="84" font-size="10.5" fill="var(--muted)">スタックの定義（GitHub）</text>
+  <text x="32" y="100" font-size="10.5" fill="var(--muted)">何で書くかは未決（N41）</text>
+  <text x="32" y="116" font-size="10.5" fill="var(--muted)">CDK / CloudFormation / Terraform</text>
+  <rect x="320" y="44" width="250" height="92" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
+  <text x="332" y="65" font-size="13" font-weight="700" fill="var(--text)">PR と検査</text>
+  <text x="332" y="84" font-size="10.5" fill="var(--muted)">差分・検査・AI のレビュー</text>
+  <text x="332" y="100" font-size="10.5" fill="var(--muted)">人が承認する</text>
+  <text x="332" y="116" font-size="10.5" fill="var(--muted)">（近い将来は §9.5 の範囲で自動）</text>
+  <text x="558" y="65" text-anchor="end" font-size="10" font-weight="700" fill="var(--warn)">人が承認</text>
+  <rect x="620" y="44" width="250" height="92" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
+  <text x="632" y="65" font-size="13" font-weight="700" fill="var(--text)">反映</text>
+  <text x="632" y="84" font-size="10.5" fill="var(--muted)">GitHub Actions が OIDC で反映</text>
+  <text x="632" y="100" font-size="10.5" fill="var(--muted)">長期の鍵を置かない</text>
+  <text x="632" y="116" font-size="10.5" fill="var(--muted)">AI に書き込みの鍵は渡さない</text>
+  <rect x="920" y="44" width="220" height="92" rx="9" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8"/>
+  <text x="932" y="65" font-size="13" font-weight="700" fill="var(--text)">AWS の環境</text>
+  <text x="932" y="84" font-size="10.5" fill="var(--muted)">ネットワーク・ECS・Aurora</text>
+  <text x="932" y="100" font-size="10.5" fill="var(--muted)">権限・監視</text>
+  <text x="932" y="116" font-size="10.5" fill="var(--muted)">CloudFormation のスタック</text>
+  <line x1="270" y1="90" x2="316" y2="90" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a25m)"/>
+  <line x1="570" y1="90" x2="616" y2="90" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a25m)"/>
+  <line x1="870" y1="90" x2="916" y2="90" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a25m)"/>
+  <line x1="1030" y1="136" x2="1030" y2="196" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a25m)"/>
+  <text x="1080" y="170" text-anchor="middle" font-size="10" fill="var(--muted)">使うと出る</text>
+  <text x="410" y="186" font-size="13.5" font-weight="700" fill="var(--accent2)">読む — 環境のデータを AI が読む（読み取りだけ）</text>
+  <rect x="780" y="200" width="360" height="120" rx="9" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8"/>
+  <text x="792" y="221" font-size="13" font-weight="700" fill="var(--text)">環境のデータ</text>
+  <text x="792" y="240" font-size="10.5" fill="var(--muted)">意図: IaC のコード</text>
+  <text x="792" y="256" font-size="10.5" fill="var(--muted)">変更の記録: PR・反映の結果・変更セット</text>
+  <text x="792" y="272" font-size="10.5" fill="var(--muted)">実際の状態: スタック・リソース・ドリフト</text>
+  <text x="792" y="288" font-size="10.5" fill="var(--muted)">運用の記録: メトリクス・ログ・CloudTrail・費用</text>
+  <rect x="410" y="200" width="320" height="120" rx="9" fill="color-mix(in srgb,var(--ok) 7%,var(--bg2))" stroke="var(--ok)" stroke-width="1.8"/>
+  <text x="422" y="221" font-size="13" font-weight="700" fill="var(--text)">AI が読んで、調べて、案を出す</text>
+  <text x="422" y="240" font-size="10.5" fill="var(--muted)">Claude Code（AWS の MCP サーバー）</text>
+  <text x="422" y="256" font-size="10.5" fill="var(--muted)">AWS Ops Agent（旧 DevOps Agent）:</text>
+  <text x="422" y="272" font-size="10.5" fill="var(--muted)">  障害の調査・原因・対処手順・予防策</text>
+  <text x="422" y="288" font-size="10.5" fill="var(--muted)">  PR のリスク判定（SAFE / CAUTION / BLOCK）</text>
+  <line x1="776" y1="260" x2="734" y2="260" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#a25g)"/>
+  <rect x="20" y="200" width="300" height="120" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.8"/>
+  <text x="32" y="221" font-size="13" font-weight="700" fill="var(--text)">人が判断する</text>
+  <text x="32" y="240" font-size="10.5" fill="var(--muted)">原因の判断・顧客への連絡</text>
+  <text x="32" y="256" font-size="10.5" fill="var(--muted)">復旧の操作を 1 件ごとに承認</text>
+  <text x="32" y="272" font-size="10.5" fill="var(--muted)">改善の PR をチェックして取り込む</text>
+  <text x="32" y="288" font-size="10.5" fill="var(--muted)">検査とルールを弱める変更は人だけ</text>
+  <line x1="406" y1="260" x2="324" y2="260" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#a25g)"/>
+  <text x="365" y="248" text-anchor="middle" font-size="10" fill="var(--muted)">調査の結果</text>
+  <text x="365" y="278" text-anchor="middle" font-size="10" fill="var(--muted)">改善の PR</text>
+  <path d="M140,200 V140" fill="none" stroke="var(--ok)" stroke-width="2" marker-end="url(#a25g)"/>
+  <text x="150" y="176" font-size="10" fill="var(--ok)" font-weight="700">直すのは IaC の PR で</text>
+  <path d="M570,320 V350 H1170 V90 H1144" fill="none" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a25w)"/>
+  <text x="860" y="366" text-anchor="middle" font-size="10" fill="var(--warn)">復旧の操作は、人が承認したものだけ（Ops Agent の承認付きの操作。既定は無効）</text>
+  <text x="580" y="396" text-anchor="middle" font-size="10.5" fill="var(--muted)">全体が案。IaC を何で書くか（N41）と、運用で AI に任せる範囲・承認する人・費用の上限（N42）は未決。Ops Agent の機能は 2026-12-18 に公式情報で確認</text>
+</svg>
+</div>
+<!-- /diagram:a-25 -->
+<div class="table-wrap"><table>
+<thead><tr><th>環境のデータ</th><th>中身</th><th>どこにある</th><th>Claude Code の読み方（案）</th><th>使い道</th></tr></thead><tbody>
+<tr><td>意図</td><td>IaC のコード（スタックの定義）</td><td>GitHub</td><td>リポジトリを読む</td><td>設計の前提、変更の影響範囲</td></tr>
+<tr><td>変更の記録</td><td>PR・Actions の反映の結果、CloudFormation の変更セット</td><td>GitHub・AWS</td><td><code>gh</code>・Actions のログ、AWS IaC MCP サーバー</td><td>障害と変更を結びつける</td></tr>
+<tr><td>実際の状態</td><td>スタックとリソース、設定、コードとのずれ（ドリフト）</td><td>AWS（CloudFormation・Resource Explorer）</td><td>AWS MCP Server・AWS IaC MCP サーバー（読み取り）</td><td>ずれを見つけて Issue にする</td></tr>
+<tr><td>運用の記録</td><td>メトリクス・ログ・CloudTrail・費用</td><td>CloudWatch・CloudTrail・請求</td><td>awslabs の CloudWatch・CloudTrail・Billing and Cost Management の各 MCP サーバー</td><td>障害の調査、費用の見直し</td></tr>
+</tbody></table></div>
+<ul>
+<li>§3.1 の知識に、<strong>環境の知識（K11・案）</strong> を足す。K5（アーキ標準）が「どう作るべきか」、K11 は「いま実際にどうなっているか」で、K8（実物の DB のスキーマ）を環境全体に広げたもの</li>
+<li><strong>決まり（案）</strong></li>
+<li>環境の変更は IaC の PR だけで行う。緊急の手作業は、あとで IaC に戻す。戻し忘れはドリフトとして AI が見つけて Issue にする</li>
+<li>Claude Code に渡す AWS の権限は読み取りだけにする。反映は Actions が GitHub OIDC で行う（§9.7 の「AWS への認証」「秘密情報」と同じ）</li>
+<li>検証環境を IaC で使い捨てに作れるようにし、打鍵（§9.5）と移行の突き合わせに使う</li>
+<li><strong>何で書くか（CDK / CloudFormation / Terraform）は未決</strong>（N41: IaC の書き方と、環境のデータを AI に読ませる範囲。<a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> §2.2 の論点 3）。判断の材料として、AWS Ops Agent（§9.11）は CloudFormation（CDK を含む）のスタックを読んで環境の構成をつかむ。Terraform の状態を直接読むという記述は見つけていない（未確認）</li>
+<li>いまある物: 本リポジトリの MCP 設定に AWS IaC MCP サーバーが入っている。IaC の標準手順は無い（システムインプリメント設計 L-13 は 🔶 一部）</li>
+</ul>
+<h3>9.11 運用保守まで AI と協業する（案）</h3>
+<p>運用・監視はラインの最後の工程で、見つかった異常と改善の候補が次のチケットになる（§2.5）。<strong>ここを人が手で回すと、ラインは運用で止まる。</strong> 運用保守も、AI が調べて案を出し、人が判断して承認する形にする。</p>
+<p><strong>AWS の運用エージェント</strong>（公式情報で確認。2026-12-18）</p>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>中身</th><th>出典</th></tr></thead><tbody>
+<tr><td>名前と提供状況</td><td><strong>AWS Ops Agent</strong>（旧 AWS DevOps Agent。2026-12-02 に改称）。2025-12 にプレビュー、2026-03-31 に一般提供。東京リージョンで使える</td><td><a href="https://aws.amazon.com/blogs/mt/aws-ops-agent-evolution-of-aws-devops-agent/">Ops Agent の発表</a>・<a href="https://docs.aws.amazon.com/devopsagent/latest/userguide/about-aws-devops-agent-supported-regions.html">提供リージョン</a></td></tr>
+<tr><td>すること</td><td>アラートを受けてインシデントを自動で調べ、原因と対処手順を出す。過去のインシデントから予防策を出す（コーディングエージェントに渡せる仕様の形）。PR ごとに変更のリスクを判定する（SAFE / CAUTION / BLOCK）</td><td><a href="https://aws.amazon.com/devops-agent/">製品ページ</a>・<a href="https://aws.amazon.com/devops-agent/faqs/">FAQ</a></td></tr>
+<tr><td>環境の読み方</td><td>CloudFormation（CDK を含む）のスタックとリソースを読んで構成をつかむ。それ以外のリソースはタグと Resource Explorer で見つける。CI/CD とつなぐと、リソースを反映の工程とコードの変更に結びつける</td><td><a href="https://docs.aws.amazon.com/devopsagent/latest/userguide/about-aws-devops-agent-what-is-a-devops-agent-topology.html">トポロジーの説明</a></td></tr>
+<tr><td>権限</td><td><strong>既定は読み取りだけ。</strong> 変更の操作は既定で無効で、使うときも 1 件ごとに人が承認し、承認した人が CloudTrail に残る。削除はしない</td><td><a href="https://docs.aws.amazon.com/devopsagent/latest/userguide/aws-devops-agent-security-limiting-agent-access-in-an-aws-account.html">権限の制限</a>・<a href="https://docs.aws.amazon.com/devopsagent/latest/userguide/working-with-devops-agent-working-with-directed-actions.html">承認付きの操作</a></td></tr>
+<tr><td>つながる先</td><td>CloudWatch ほかの監視、GitHub・GitLab、Slack・Teams・ServiceNow・PagerDuty、独自の MCP サーバー。<strong>Claude Code のプラグインと MCP の口がある</strong></td><td><a href="https://docs.aws.amazon.com/devopsagent/latest/userguide/connecting-to-devops-agent-remote-servers-connecting-to-the-devops-agent-mcp-server.html">MCP での接続</a></td></tr>
+<tr><td>料金</td><td>動いた秒数で課金（調査・評価は 1 秒 0.0083 ドル。1 時間動けば約 30 ドルの計算）。変更のリスク判定は 2027-02-02 まで無料</td><td><a href="https://aws.amazon.com/devops-agent/pricing/">料金</a></td></tr>
+</tbody></table></div>
+<p><strong>人と AI の分担（案）</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>場面</th><th>AI（AWS Ops Agent・Claude Code）</th><th>人</th></tr></thead><tbody>
+<tr><td>障害の検知と調査</td><td>アラートを受けて調べ、原因の仮説と対処手順を出す（Ops Agent）。結果を Issue にする</td><td>原因の判断、顧客への連絡</td></tr>
+<tr><td>復旧の操作</td><td>承認された操作だけを行う</td><td>操作の 1 件ごとの承認</td></tr>
+<tr><td>再発防止</td><td>予防策を仕様にし、Claude Code が IaC やコードの PR にする</td><td>PR のチェックと取り込み（検査とルールを弱める変更は人だけ。§9.5）</td></tr>
+<tr><td>変更の前</td><td>PR のリスクを判定する（Ops Agent）</td><td>BLOCK と出たものの扱い</td></tr>
+<tr><td>定期の点検</td><td>ドリフト・費用・構成の見直しの案を出す（§9.10、Ops Agent の Well-Architected・FinOps の機能。FinOps はプレビュー）</td><td>採るかの判断</td></tr>
+</tbody></table></div>
+<ul>
+<li>§9.4 のタスク 8（障害の調査）を、この分担で埋める案。システムインプリメント設計の L-15（監視・障害対応）は ❌ 無し</li>
+<li><strong>運用の AI は既定で読み取りだけ。</strong> 環境を変えるのは IaC の PR か、人が承認した操作だけにする（§9.10 の決まりと同じ）</li>
+<li><strong>使うかどうか、誰が承認するか、費用の上限、顧客のデータが調査に入る範囲は未決</strong>（N42: 運用保守で AI に任せる範囲）。調査の記録は Agent Space を作ったリージョンに保存される。同じ AWS には、CloudWatch の中で調査だけを行う CloudWatch investigations もある</li>
+</ul>
 <hr>
 <h2 id="h10">10. 用語</h2>
 <div class="table-wrap"><table>
@@ -1097,7 +1206,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 <li>GrowthNow のソフトウェアファクトリー（図 A-24）の原本: <a href="drawio/a-24-software-factory.drawio">a-24-software-factory.drawio</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-18 12:40</p>
+  <p class="updated">生成: 2026-12-18 12:49</p>
 </div>
 
 <div id="figBar">

@@ -79,7 +79,7 @@
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 77 件 / 実装済み 58</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 78 件 / 実装済み 59</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -156,6 +156,8 @@
 | 5 | 顧客ごとの分離をインフラ層でやるか、アプリ層でやるか |
 
 **現状、Vercel を扱う標準は 1 件もない。**
+
+論点 3（IaC を何で書くか）は、環境のデータを Claude Code に読ませる考え方（[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §9.10）と組で決める。台帳の候補 N41（IaC の書き方と、環境のデータを AI に読ませる範囲）。
 
 ---
 
