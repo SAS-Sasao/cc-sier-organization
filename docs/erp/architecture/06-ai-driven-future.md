@@ -73,7 +73,7 @@
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">システムインプリメント設計</text>
-  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 7 本。開発の仕組み</text>
+  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 9 本。開発の仕組み</text>
   <path d="M682,278 H902 A8,8 0 0 1 910,286 V324 C843.9,333 740.1,315 674,324 V286 A8,8 0 0 1 682,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,304 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-03 成果物一覧</text>
@@ -81,7 +81,7 @@
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 78 件 / 実装済み 59</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 85 件 / 実装済み 66</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -422,7 +422,7 @@
 | | 直近（図 A-10・G1〜G2） | 近い将来（図 A-24・G3 以降） |
 |---|---|---|
 | 人の主な仕事 | 依頼を書く・案を読む・承認する（毎回） | 知識ベースの整理（過去案件・AI の改善案のチェック）、次のアプリの仕様と事業、打鍵の結果の確認、例外の判断 |
-| AI がやる範囲 | データモデルと構成の**案**まで（プログラムは未設計） | 設計 → 開発 → テスト → リリース → 打鍵 → 運用（各工程の中もループ） |
+| AI がやる範囲 | データモデルと構成の**案**まで（プログラムを作る流れは素案だけ。インプリメント設計「BDD のループ」） | 設計 → 開発 → テスト → リリース → 打鍵 → 運用（各工程の中もループ） |
 | 動き出すきっかけ | 人が Issue を書く | 仕様のチケットに加えて、定期・監視・顧客の依頼・前の工程の合格（トリガー） |
 | 人が見るところ | すべての PR（CODEOWNERS の承認） | ループが止めて呼んだ例外（§2.5）、打鍵の結果（後から）、仕様（人が書く）、ラインを直す改善案の PR、移行の突き合わせの結果 |
 | 確かめ方 | 検査 V1〜V8 + L2 + 人の承認 | 工程の間で AI がレビューし、差し戻すか承認する（設計の検査・CI・受け入れ・段階反映）。打鍵も AI（Playwright） |
@@ -460,7 +460,7 @@
 | ⑥ 反映・還流 | `knowledge/` とタグ、**`db/migrations/`**（版番号つきの SQL）・`db/reference/`（リファレンス値。どちらも [インフラ構成](03-infrastructure.md) §8）、台帳と ER の HTML、task-log・Memory、環境（IaC で反映した状態） |
 | ⑦ 運用する | 環境のデータ（状態・ログ・CloudTrail・費用）、調査の記録（原因・対処・予防策）、Issue（障害・改善） |
 
-**製品のプログラム（API・画面・テスト）は点線だ。** 本書の流れ（§4）が作るのはデータモデルと構成の案までで、プログラムを生成する流れは設計していない。③ の DDL 案を ⑥ の `db/migrations/` へ移す手順も未定だ（確認事項一覧の AR-06-17）。
+**製品のプログラム（API・画面・テスト）は点線だ。** 本書の流れ（§4）が作るのはデータモデルと構成の案までで、プログラムを生成する流れは本書では設計していない（素案は [インプリメント設計「BDD のループ」](../implementation/09-bdd-loop.md)）。③ の DDL 案を ⑥ の `db/migrations/` へ移す手順も未定だ（確認事項一覧の AR-06-17）。
 
 **表と図は、すべての部品が揃ったとき（G2 以降）の姿だ。** いまはどれも作っていない（確認事項一覧の AR-06-1）。それぞれの設定は、AI 側が [インプリメント設計「AI 駆動開発の環境」](../implementation/01-claude-code.md)・[インプリメント設計「知識からデータモデル・アプリ構成を作る」](../implementation/02-knowledge-generation.md)、GitHub が [インプリメント設計「GitHub」](../implementation/03-github.md)、AWS が [インプリメント設計「クラウド」](../implementation/04-cloud.md) だ。
 
@@ -482,7 +482,7 @@
 | 打鍵 | **Playwright で画面を操作し、録画・画面・ログを残す**。段階反映で一部に出したあと、全体に広げる前に行う案（本番か検証環境かは未決。確認事項一覧の AR-06-37） | — | **人が後から結果を確認する**。人の確認は全体への反映を止めない案（おかしければ人が差し戻して反映を戻す。確認事項一覧の AR-06-39） |
 | 運用・監視 | CloudWatch で見張り、AWS Ops Agent が障害を調べて原因・予防策を出し、異常・改善の候補をチケットにする（§9.11） | — | 障害の原因の判断、本番環境の操作の承認（案。N42） |
 
-**開発（実装）を回す流れは、まだ設計していない**（§2.4 の点線と同じ）。工程の切り方と検査の置き方は案だ。
+**開発（実装）を回す流れは、[インプリメント設計「BDD のループ」](../implementation/09-bdd-loop.md) に素案を置いた**（Gherkin の仕様書を読み、テストを先に書き、E2E まで通してから人がエビデンスで受け入れる）。この人の受入はマージの前に置く直近（G1〜G2）の形で、上の表の打鍵（反映のあと・止めない）とは別の関門だ。近い将来に受入を AI の承認へ移すかは未決（台帳の候補 N33 例外として人へ回す範囲、確認事項一覧の AR-06-39）。チームの構成は [インプリメント設計「エージェントチームとハーネス」](../implementation/08-agent-teams.md)。工程の切り方と検査の置き方は案だ。
 
 **人の仕事（上段）**: 担うのは PM・開発担当者・業務の担当だ（誰が何を受け持つかは決めていない）。
 
@@ -880,7 +880,7 @@ AWS のアイコンは AWS Architecture Icons（npm の `aws-icons` 3.3.0、MIT 
 | 11 | 振り返り（自己改善） | 一定の期間ごと | PR・Issue・Actions の集計と改善案の PR | **改善案を人がチェック** | G2 | X-09 |
 | 12 | 文書・図 | 変更に合わせて | HTML・図 | 自動 | G1 | L-16・L-17 |
 
-**実装（4）は設計していない**（§2 の点線と同じ）。タスクの切り方は、記事の例（レビュー・調査・実装・ラチェット・修正・夜間のアーキ点検・振り返り）を GrowthNow に当てはめた案だ。
+**実装（4）の具体はインプリメント設計「BDD のループ」に置いた（素案）。** タスクの切り方は、記事の例（レビュー・調査・実装・ラチェット・修正・夜間のアーキ点検・振り返り）を GrowthNow に当てはめた案だ。
 
 ### 9.5 ブレーキ — 人へ回す例外と、自動で流すもの
 

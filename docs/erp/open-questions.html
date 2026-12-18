@@ -291,7 +291,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">システムインプリメント設計</text>
-  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 7 本。開発の仕組み</text>
+  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 9 本。開発の仕組み</text>
   <path d="M682,278 H902 A8,8 0 0 1 910,286 V324 C843.9,333 740.1,315 674,324 V286 A8,8 0 0 1 682,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,304 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-03 成果物一覧</text>
@@ -299,7 +299,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 78 件 / 実装済み 59</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 85 件 / 実装済み 66</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -438,7 +438,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><span class="badge b-warn">🟡 確認中</span></td><td>1</td></tr>
 <tr><td><span class="badge b-ok">✅ 決定</span></td><td>16</td></tr>
 </tbody></table></div>
-<p>このほか、起票前の候補が <strong>37 件</strong>ある（§4。件数には入れていない）。</p>
+<p>このほか、起票前の候補が <strong>42 件</strong>ある（§4。件数には入れていない）。</p>
 <h3>期限別</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>期限</th><th>件数</th><th>内容</th></tr></thead><tbody>
@@ -494,8 +494,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>N40</td><td>DX 推進指標の各群のレベルを、設問のいくつがどのレベルなら決めるか（しきい値）。設問をどの群に分けるか（設問 7・15 を入れるか）。どちらかの群がレベル 4 以上の企業を狙う範囲に入れるか。ヒアリングを誰がいつ行うか</td><td>ターゲットの絞り込み（企画の成果物「ターゲット市場・顧客像」）と、入口の事業への振り分けが決まらない</td><td><a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §2.1・§2.5.3・§2.5.4・§7</td><td>🔴 未起票の候補（決める人の案: 企画 + 笹尾、期限の案: 12/26）</td></tr>
 <tr><td>N41</td><td>環境（インフラ）を何で IaC にするか（CDK / CloudFormation / Terraform）。環境のデータ（IaC のコード・反映の記録・実際の状態・運用の記録）を Claude Code にどこまで読ませるか</td><td>環境の作り方と、AI に渡す AWS の権限（読み取りの範囲）が決まらない</td><td><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §2.4・§9.10、<a href="implementation/04-cloud.html">インプリメント設計「クラウド」</a> §2.2</td><td>🔴 未起票の候補（決める人の案: アーキ + 笹尾、期限の案: 実装フェーズまで。いずれも未合意）</td></tr>
 <tr><td>N42</td><td>運用保守で AI に何を任せるか。AWS Ops Agent（旧 DevOps Agent）を使うか、復旧の操作を誰が承認するか、費用の上限、顧客のデータが調査に入る範囲</td><td>障害の調査（システムインプリメント設計 L-15）の作り方と、運用の体制が決まらない。近い将来で人へ回す例外の範囲（N33）にも入る</td><td>AI 駆動開発の将来像 §2.5・§9.11</td><td>🔴 未起票の候補（決める人の案: アーキ + 笹尾、期限の案: 実装フェーズまで。いずれも未合意）</td></tr>
+<tr><td>N43</td><td>BDD の実行の道具を何にするか（playwright-bdd で Gherkin を Playwright のランナーで動かすか、Cucumber.js と Playwright を組み合わせるか）</td><td>ステップ定義の書き方・エビデンスの集め方・Actions の構成が決まらず、BDD のループの G1 を始められない</td><td><a href="implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> §6.1、インプリメント設計「エージェントチームとハーネス」 §10</td><td>🔴 未起票の候補（決める人の案: アーキ + 笹尾、期限の案: BDD のループの G1 を始める前。いずれも未合意）</td></tr>
+<tr><td>N44</td><td>仕様書（Gherkin と AI 用の設計書）の正本を、いつ AWS のカタログへ移すか。GitHub を正本にしたまま同期だけにするか</td><td>仕様の承認（CODEOWNERS）と版（タグ）をどこで持つかが決まらない。データのカタログとの結び付け方も決まらない</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §9.2、インプリメント設計「BDD のループ」 §7</td><td>🔴 未起票の候補（決める人の案: アーキ + 笹尾、期限の案: G3 の前。いずれも未合意）</td></tr>
+<tr><td>N45</td><td>要件定義チームに、顧客との議事録・チケット・チャットをどこまで読ませてよいか（伏せ字の範囲・リポジトリに置くか・契約）</td><td>要件定義チームの入力と、要望の出典の残し方が決まらない。顧客の情報がリポジトリや実行の記録に残る</td><td>インプリメント設計「エージェントチームとハーネス」 §4.4・§7.6・§8.2</td><td>🔴 未起票の候補（決める人の案: 企画 + 笹尾、期限の案: 要件定義チームを試す前。いずれも未合意。過去案件の知識の範囲（N31）とは別に、進行中の案件の入力の話）</td></tr>
 </tbody></table></div>
-<blockquote>候補は <strong>39 件</strong>（N1〜N27・N31〜N42 のうち未決のもの）。</blockquote>
+<blockquote>候補は <strong>42 件</strong>（N1〜N27・N31〜N45 のうち未決のもの）。</blockquote>
 <hr>
 <h2 id="h5">5. 文書別の未決 — どの文書のどこに効くか</h2>
 <h3>5.1 文書が依存している未決</h3>
@@ -614,6 +617,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>N40</td><td><a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §2.1・§2.5.3・§2.5.4・§7</td><td>ターゲットの絞り込みと、入口の事業への振り分けが決まらない</td></tr>
 <tr><td>N41</td><td><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §0・§2.3・§2.4・§2.5・§9.10、<a href="implementation/04-cloud.html">インプリメント設計「クラウド」</a> §2.2・§3</td><td>環境の作り方と、AI に渡す AWS の権限が決まらない</td></tr>
 <tr><td>N42</td><td>AI 駆動開発の将来像 §0・§2.3・§2.5・§9.10・§9.11、インプリメント設計「クラウド」 §3</td><td>障害の調査の作り方と、運用の体制が決まらない</td></tr>
+<tr><td>N43</td><td><a href="implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> §6.1、<a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §10</td><td>ステップ定義の書き方・エビデンスの集め方が決まらず、BDD のループの G1 を始められない</td></tr>
+<tr><td>N44</td><td>インプリメント設計「エージェントチームとハーネス」 §9.2・§10、インプリメント設計「BDD のループ」 §7</td><td>仕様の承認と版をどこで持つかが決まらない</td></tr>
+<tr><td>N45</td><td>インプリメント設計「エージェントチームとハーネス」 §4.4・§7.6・§8.2・§10</td><td>要件定義チームの入力と、要望の出典の残し方が決まらない</td></tr>
 </tbody></table></div>
 <h3>5.2 文書ごとに出てくる未決（索引）</h3>
 <p>本文に ID が出てくる未決（§1 と §4 の未決のみ）。<code>tools/erp/build-ledger-index.py</code> が書き出す。</p>
@@ -635,6 +641,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a></td><td>Q-03（§5）、Q-05（§5）、Q-31（§8）、Q-39（§8）、Q-40（§3）、N11（§2）、N13（§8）、N14（§7）、N31（§1・§2）</td></tr>
 <tr><td><a href="implementation/04-cloud.html">インプリメント設計「クラウド」</a></td><td>N9（§3）、N41（§2.2・§3）、N42（§3）</td></tr>
 <tr><td><a href="implementation/05-product-standards.html">インプリメント設計「プロダクトの標準」</a></td><td>Q-29（§1）、Q-30（§1）、Q-33（§2）、Q-34（§1）</td></tr>
+<tr><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a></td><td>N11（§8.1・§10）、N31（§4.2・§10）、N32（§9.3・§10）、N41（§7.3）、N43（§10）、N44（§0・§9.2・§10・§11）、N45（§4.4・§7.6・§8.2・§10）</td></tr>
+<tr><td><a href="implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a></td><td>N33（§6.4）、N43（§0・§6.1・§8）、N44（§0・§7）</td></tr>
 <tr><td><a href="basics/00-curriculum.html">ERP 入門「学習ロードマップ」</a></td><td>Q-02（§1）、Q-03（§1）、Q-04（§1）、Q-05（§1）、Q-06（§1）、Q-18（§1）</td></tr>
 <tr><td><a href="basics/01-erp-toha.html">ERP 入門「ERP とは何か」</a></td><td>Q-01（§4.2）、Q-02（§4.2・§4.3）、Q-03（§4.3）、Q-29（§4.3）、Q-30（§4.3）、Q-31（§2.3・§4.3）、Q-39（§2.3）</td></tr>
 <tr><td><a href="basics/02-kaikei.html">ERP 入門「会計の基本」</a></td><td>Q-03（§4.3・§6）、Q-18（§4.1・§6）、Q-31（§2.4）</td></tr>
@@ -657,7 +665,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-18 13:29</p>
+  <p class="updated">生成: 2026-12-18 15:36</p>
 </div>
 
 <div id="figBar">

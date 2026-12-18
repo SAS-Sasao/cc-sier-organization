@@ -299,7 +299,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">システムインプリメント設計</text>
-  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 7 本。開発の仕組み</text>
+  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 9 本。開発の仕組み</text>
   <path d="M682,278 H902 A8,8 0 0 1 910,286 V324 C843.9,333 740.1,315 674,324 V286 A8,8 0 0 1 682,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,304 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-03 成果物一覧</text>
@@ -307,7 +307,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="color-mix(in srgb,var(--accent) 12%,var(--bg2))" stroke="var(--accent)" stroke-width="3" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--accent)" stroke-width="2" opacity="1"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 78 件 / 実装済み 59</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 85 件 / 実装済み 66</text>
   <rect x="850" y="327" width="60" height="21" rx="10.5" fill="var(--accent)"/>
   <text x="880" y="342" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">現在地</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -427,7 +427,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h3>How — どうやって</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>図</th><th>伝えること</th><th>載せる文書</th><th>手段</th><th>優先</th><th>状態</th></tr></thead><tbody>
-<tr><td><strong>O-01</strong></td><td><strong>ドキュメント立ち位置</strong></td><td>本書 §1。文書 ID、事前整理の計画、1/31 の意味（D-10: 2 月に要件定義を始められる状態にする期限）を含む。サブ文書（アーキテクチャ 01〜06・インプリメント設計 01〜07）では左上に「この文書」を示し、シリーズの箱を現在地にする</td><td>20 文書</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>O-01</strong></td><td><strong>ドキュメント立ち位置</strong></td><td>本書 §1。文書 ID、事前整理の計画、1/31 の意味（D-10: 2 月に要件定義を始められる状態にする期限）を含む。サブ文書（アーキテクチャ 01〜06・インプリメント設計 01〜09）では左上に「この文書」を示し、シリーズの箱を現在地にする</td><td>22 文書</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>O-02</td><td>開発プロセスとゲート</td><td>7 フェーズと抜ける条件</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 <tr><td><strong>E-04</strong></td><td><strong>前提とする構成</strong></td><td>人 → Claude Code → GitHub → 本番 AWS・PoC Vercel（D-12）。手元の開発環境は Docker</td><td><a href="system-implementation-design.html">システムインプリメント設計</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>O-03</td><td>3 層レビュー</td><td>L0 / L1 / L2 と致命軸</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
@@ -458,9 +458,16 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>A-23</strong></td><td><strong>サービス HUB とデータ HUB</strong></td><td>オーナーのイメージ。アプリ同士は直接つながずサービス HUB（SCM と取引の共通・中継）を通し、確定した取引とマスタは時間・日次でデータ HUB（唯一の正式データ）へ。P2P 21 本とハブ 7 本の比較つき</td><td>データの置き場所と管理</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-24</strong></td><td><strong>GrowthNow のソフトウェアファクトリー（近い将来・素案）</strong></td><td>AI の自動ループを、両端を楕円の弧でつないだトラック型で描く（投入口 → 設計 → 開発 → テスト → リリース → 段階反映 → 打鍵 → 運用 → 投入口。工程の間は AI が承認）。設計で IaC も作り、リリースで IaC とアプリを反映し、運用・監視は AWS Ops Agent が調べてチケットにする。本番環境の操作は人へ回す例外。左の知識ベースに環境の知識 K11（案）、土台に AWS Ops Agent と IaC。ループの内側に「作る → AI のレビュー → AI の承認／差し戻し」と、例外だけ人へ呼ぶ枠。上段に人の仕事（知識ベースの整理・仕様と事業・例外の判断・打鍵の結果の確認）、左に知識ベース（AWS: S3・Glue Data Catalog・Aurora のアイコン）、左の知識ベースから投入口へ読む線。下段に設計・開発・テスト・リリースから実行の記録へ向かう矢印と、Actions × Claude Code の集計 → 改善案の PR → 人が取り込むループ。打鍵と土台に Playwright のロゴ</td><td>AI 駆動開発の将来像（§2.2。AI 駆動開発のブループリント〈図 A-10〉と並べる）</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-25</strong></td><td><strong>環境のデータが回る流れ（直近の形。案）</strong></td><td>作る流れ（IaC のコード → PR と検査 → Actions の反映 → AWS の環境）と、読む流れ（環境のデータ → Claude Code・AWS Ops Agent が読み取りで調べて案を出す → 人が判断）。直すのは IaC の PR、復旧の操作は人が承認したものだけ</td><td><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §9.10</td><td>SVG（フロー）</td><td><span class="badge b-info">★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-26</strong></td><td><strong>3 つのエージェントチームと人の関門（案）</strong></td><td>要件定義・設計・実装のチームと、間の関門 3 つ（要件の承認・設計の承認・受入）。チーム間はファイルとタグで渡す。下にハーネス・GitHub・AWS の帯</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-27</strong></td><td><strong>BDD のループ（案）</strong></td><td>読む → テストの観点 → テストを先に書く → 実装 → 回す → AI のレビュー → E2E とエビデンス → 人の受入。落ちたら戻る・人を呼んで止める・ループの外で守る</td><td><a href="implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a>・インプリメント設計「エージェントチームとハーネス」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-28</strong></td><td><strong>GitHub のリポジトリと AWS の置き場所（案）</strong></td><td>ハーネス・知識・案件の 3 つのリポジトリ、案件リポジトリの置き場所とタグと承認、AWS の検証環境・エビデンス・仕様のカタログ</td><td>インプリメント設計「エージェントチームとハーネス」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-29</strong></td><td><strong>設計書のつながり（案）</strong></td><td>要望 → 機能 → 画面・API・バッチ・外部 IF → エンティティ、要件 → シナリオ → テスト。ID と外部キーでつなぎ、切れていないかを検査する</td><td>インプリメント設計「エージェントチームとハーネス」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-30</strong></td><td><strong>要件定義チーム（案）</strong></td><td>PMBOK 第 8 版の領域から引いた 6 担当と、SIer の要件定義に固有の 3 担当。入力・出すもの 11 種・要件の承認</td><td>インプリメント設計「エージェントチームとハーネス」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-31</strong></td><td><strong>設計チーム（案）</strong></td><td>特許庁の設計書関連図・C4 モデル・arc42 から引いた 6 担当と BDD の 2 担当、ID のつながりの検査。書く順・出すもの・設計の承認</td><td>インプリメント設計「エージェントチームとハーネス」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-32</strong></td><td><strong>ハーネスの部品と hooks（案）</strong></td><td>Plugin・案件リポジトリ・各人の手元に置くものと、hooks H1〜H12 がセッションのどの時点で効くか</td><td>インプリメント設計「エージェントチームとハーネス」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-07</strong></td><td><strong>開発のループ</strong></td><td>誰が・いつ・どこで・何を使って。外側＝案件の周回／内側＝やり直しの周回</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-08</strong></td><td><strong>標準化の 2 軸</strong></td><td>開発環境（直せる）とプロダクト（直せない）の対比</td><td><a href="implementation/05-product-standards.html">インプリメント設計「プロダクトの標準」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>O-09</strong></td><td><strong>インプリメント設計の親とサブ</strong></td><td>親 1 本とサブ 7 本を 3 つのまとまりで。扱う仕組みの ID つき</td><td>システムインプリメント設計</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>O-09</strong></td><td><strong>インプリメント設計の親とサブ</strong></td><td>親 1 本とサブ 9 本を 3 つのまとまりで。扱う仕組みの ID つき</td><td>システムインプリメント設計</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>O-06</td><td>仕組み 35 項目の充足状況</td><td>✅3 / 🔶12 / ❌20 の分布</td><td>システムインプリメント設計</td><td>SVG（ヒートマップ）</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 <tr><td><strong>R-03</strong></td><td><strong>フェーズ × 成果物</strong></td><td>横軸=フェーズ / 縦軸=成果物の系統 / 矢印=依存。束ね方と紐づきを統合</td><td>成果物一覧</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 </tbody></table></div>
@@ -480,12 +487,12 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>Who</td><td>3</td><td>2</td></tr>
 <tr><td>When</td><td>3</td><td>1</td></tr>
 <tr><td>Where</td><td>4</td><td>4</td></tr>
-<tr><td>How</td><td>36</td><td>33</td></tr>
+<tr><td>How</td><td>43</td><td>40</td></tr>
 <tr><td>How much</td><td>3</td><td>1</td></tr>
 <tr><td>ERP 入門シリーズ</td><td>15</td><td>15</td></tr>
-<tr><td><strong>合計</strong></td><td><strong>78</strong></td><td><strong>68</strong></td></tr>
+<tr><td><strong>合計</strong></td><td><strong>85</strong></td><td><strong>75</strong></td></tr>
 </tbody></table></div>
-<p><strong>実装済みは 59 件</strong>（A-01〜A-25 / H-02 / O-01 / O-04 / O-05 / O-07 / O-08 / O-09 / E-01 / E-04 / E-05 / R-03 / N-01 / Y-01 / Y-02 / Y-04 / Y-05 / Y-06 / Y-07 / Y-08 / B-01〜B-15）、<strong>残り 19 件</strong>。★★ 68 件のうち 58 件が実装済み。</p>
+<p><strong>実装済みは 66 件</strong>（A-01〜A-32 / H-02 / O-01 / O-04 / O-05 / O-07 / O-08 / O-09 / E-01 / E-04 / E-05 / R-03 / N-01 / Y-01 / Y-02 / Y-04 / Y-05 / Y-06 / Y-07 / Y-08 / B-01〜B-15）、<strong>残り 19 件</strong>。★★ 75 件のうち 65 件が実装済み。</p>
 <hr>
 <h2 id="h4">4. 作る順</h2>
 <div class="table-wrap"><table>
@@ -564,7 +571,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-18 12:59</p>
+  <p class="updated">生成: 2026-12-18 15:36</p>
 </div>
 
 <div id="figBar">

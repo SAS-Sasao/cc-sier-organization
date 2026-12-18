@@ -866,7 +866,7 @@ sections = "\n".join([
             '\n  <p class="sec-links">ID なしの材料: <a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画（12/07、組織の決定記録）</a> — A-1・B-1・C-5 の材料</p>'),
     section("アーキテクチャ", "ERP 製品をどう作るか。全体像・ビジネス・システム構成・インフラ・データモデル・データの置き場所と管理・AI 駆動開発の将来像。",
             kind_cards("AR-"), series_link('architecture')),
-    section("インプリメント設計", "開発の仕組み（AI 駆動開発の標準化）。親 1 本とツール・内容ごとのサブ 7 本。",
+    section("インプリメント設計", "開発の仕組み（AI 駆動開発の標準化）。親 1 本とツール・内容ごとのサブ 9 本。",
             kind_cards("AI-"), series_link('implementation')),
     section("成果物 — まだ文書が無いもの（〜1/29）",
             f"成果物一覧 §1 の {len(deliv_rows('pre'))} 件のうち {len(pre_missing)} 件。企画の柱はここから書き起こす。",

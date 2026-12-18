@@ -69,7 +69,7 @@
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">システムインプリメント設計</text>
-  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 7 本。開発の仕組み</text>
+  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 9 本。開発の仕組み</text>
   <path d="M682,278 H902 A8,8 0 0 1 910,286 V324 C843.9,333 740.1,315 674,324 V286 A8,8 0 0 1 682,278 Z" fill="color-mix(in srgb,var(--accent) 12%,var(--bg2))" stroke="var(--accent)" stroke-width="3" filter="url(#shD)"/>
   <path d="M675,304 H909" stroke="var(--accent)" stroke-width="2" opacity="1"/>
   <text x="792.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-03 成果物一覧</text>
@@ -79,7 +79,7 @@
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 78 件 / 実装済み 59</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 85 件 / 実装済み 66</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -138,7 +138,7 @@ ERP の文書と成果物には、次の ID とタグを付けている。**同�
 |---|---|---|---|
 | **PM** | PJ 運営（Project Management）。計画・台帳・一覧 | `PM-01` PJ 運営ガイド / `PM-02` 事前整理の計画 / `PM-03` 成果物一覧 / `PM-04` 未決事項台帳 / `PM-05` 図の棚卸し / `PM-06` 改版履歴 / `PM-07` 確認事項一覧 | `docs/erp/` 直下 |
 | **AR** | アーキテクチャ（ARchitecture）。ERP 製品をどう作るか | `AR-00`〜`AR-06` | `architecture/` |
-| **AI** | AI 駆動開発。開発の仕組み（インプリメント設計） | `AI-00` 親 / `AI-01`〜`AI-07` サブ | `system-implementation-design.md` と `implementation/` |
+| **AI** | AI 駆動開発。開発の仕組み（インプリメント設計） | `AI-00` 親 / `AI-01`〜`AI-09` サブ | `system-implementation-design.md` と `implementation/` |
 | **LB** | 学習（ERP 入門。Learning Basics）。番号はファイル名の番号と同じ | `LB-00`〜`LB-60` | `basics/` |
 
 AI 駆動開発の将来像（`AR-06`）は、置き場所はアーキテクチャだが、領域のタグは「AI 駆動開発」である。
@@ -208,9 +208,9 @@ AI 駆動開発の将来像（`AR-06`）は、置き場所はアーキテクチ�
 | D-2 | **マルチテナント要件** | 分離水準。後から変えられない | 開 | 方式の候補だけ | [ERP 入門「全データ保有とマルチテナント」](basics/05-data-tenant.md)（`LB-05`）・[インフラ構成](architecture/03-infrastructure.md)（`AR-03`）・データモデル（`AR-04`）・[インプリメント設計「プロダクトの標準」](implementation/05-product-standards.md)（`AI-05`） | 🟡 | ◎ |
 | E-1 | アーキテクチャ方針 | 概要設計への橋渡し | 開 | ブループリント | アーキテクチャ全体像（`AR-00`）・[システム構成](architecture/02-system.md)（`AR-02`）・データモデル（`AR-04`）・データの置き場所と管理（`AR-05`） | 🟡 | ◎ |
 | E-2 | 技術スタック前提 | 本番 AWS・PoC は Vercel（D-12 で決定）/ Next.js / Claude Code × GitHub | 開 | 前提の素案 | システム構成（`AR-02`）・インフラ構成（`AR-03`） | 🟡 | ◎ |
-| E-3 | **AI 駆動開発の方式**（インプリメント設計） | 開発の仕組みの全体。どこで何を AI に任せるか | 開 | 素案 | [システムインプリメント設計](system-implementation-design.md)（`AI-00`）・[インプリメント設計「知識からデータモデル・アプリ構成を作る」](implementation/02-knowledge-generation.md)（`AI-02`）・インプリメント設計「プロダクトの標準」（`AI-05`）・[AI 駆動開発の将来像](architecture/06-ai-driven-future.md)（`AR-06`） | 🟡 | ◎ |
+| E-3 | **AI 駆動開発の方式**（インプリメント設計） | 開発の仕組みの全体。どこで何を AI に任せるか | 開 | 素案 | [システムインプリメント設計](system-implementation-design.md)（`AI-00`）・[インプリメント設計「知識からデータモデル・アプリ構成を作る」](implementation/02-knowledge-generation.md)（`AI-02`）・インプリメント設計「プロダクトの標準」（`AI-05`）・[インプリメント設計「エージェントチームとハーネス」](implementation/08-agent-teams.md)（`AI-08`）・[インプリメント設計「BDD のループ」](implementation/09-bdd-loop.md)（`AI-09`）・[AI 駆動開発の将来像](architecture/06-ai-driven-future.md)（`AR-06`） | 🟡 | ◎ |
 | E-4 | ドキュメント運用ルール | HTML と MS365 の使い分け | 合 開 | 素案 | [PJ 運営ガイド](pj-operation-guide.md)（`PM-01`）§6・本書（`PM-03`）§5・[インプリメント設計「ドキュメント生成」](implementation/06-docs-generation.md)（`AI-06`） | 🟡 | ◎ |
-| E-5 | **AI 駆動開発標準** | 使うツールと機能の標準化。Skill / Subagent / Memory / Plugin の作り方と置き場所 | 開 | 素案（章 3・4・6・7） | システムインプリメント設計（`AI-00`）・[インプリメント設計「AI 駆動開発の環境」](implementation/01-claude-code.md)（`AI-01`） | 🟡 | ◎ |
+| E-5 | **AI 駆動開発標準** | 使うツールと機能の標準化。Skill / Subagent / Memory / Plugin の作り方と置き場所 | 開 | 素案（章 3・4・6・7） | システムインプリメント設計（`AI-00`）・[インプリメント設計「AI 駆動開発の環境」](implementation/01-claude-code.md)（`AI-01`）・インプリメント設計「エージェントチームとハーネス」（`AI-08`） | 🟡 | ◎ |
 | E-8 | **アーキテクチャ全体図（ブループリント）** | 正本の所在・連携方式・ゾーン構成 | 合 開 | ブループリント | アーキテクチャ全体像（`AR-00`） | 🟡 | ◎ |
 | F-1 | **未決事項台帳** | 何が決まっていないか | 合 開 投 | 期限の引き直し（N24: 期限切れ・期限間近の 29 件の期限を引き直すか） | [未決事項台帳](open-questions.md)（`PM-04`） | 🟡 | ◎ |
 | F-2 | 前提・制約一覧 | 要件が成立する条件 | 合 開 | 素案 | — | ⚪ | ○ |
