@@ -402,7 +402,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>Skill <code>knowledge-import</code></td><td>データモデルの Markdown の表を YAML 台帳に変換する（G1 で 1 度）</td><td>無し</td></tr>
 <tr><td>Skill <code>model-gen</code></td><td>手順 1〜5 を通す。読む範囲を決め、data-architect に渡し、検査して PR を出す</td><td>本リポジトリの <code>/company-erp</code> が近い形（L0〜L2・PR）</td></tr>
 <tr><td>Skill <code>arch-gen</code></td><td>データモデルの承認後に、アプリ構成と ADR を作る</td><td>無し</td></tr>
-<tr><td>Subagent <code>data-architect</code></td><td>台帳の差分・ER・DDL 案</td><td>本リポジトリにある（<code>.claude/agents/</code>）</td></tr>
+<tr><td>Subagent <code>data-architect</code></td><td>台帳の差分・ER・DDL 案（<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §5.6 の案を採る場合、DDL は台帳の YAML から生成器が作る）</td><td>本リポジトリにある（<code>.claude/agents/</code>）</td></tr>
 <tr><td>Subagent <code>system-architect</code></td><td>アプリ構成・イベント・API</td><td>本リポジトリにある</td></tr>
 <tr><td>Hooks（手元の検査）</td><td>PR を出す前に、手元で V1〜V8 を走らせる（Actions の <code>validate</code> と同じスクリプト）</td><td>本リポジトリの L0（<code>review-erp-docs.sh</code> を手で実行）が近い形。Hooks にはしていない</td></tr>
 <tr><td>L2 レビュー</td><td>独立した文脈で採点する</td><td><code>/company-erp</code> の L2 と同じ形</td></tr>
@@ -453,7 +453,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="../architecture/04-data.html">データモデル</a> — 台帳の中身（63 エンティティ）と判定基準</li>
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> — 承認と検査の設定</li>
 </ul>
-  <p class="updated">生成: 2026-12-19 00:20</p>
+  <p class="updated">生成: 2026-12-19 00:33</p>
 </div>
 
 <div id="figBar">

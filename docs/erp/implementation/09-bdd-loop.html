@@ -397,7 +397,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>ファイル</th><th>置き場所</th><th>中身</th><th>読む人</th></tr></thead><tbody>
 <tr><td>シナリオ（<code>*.feature</code>）</td><td><code>specs/features/{業務}/</code></td><td>業務の言葉で書いた振る舞い。<strong>受け入れの条件</strong></td><td>顧客・PM・業務の担当・AI</td></tr>
-<tr><td>詳細の YAML</td><td><code>specs/design/{業務}/</code></td><td>画面の項目・API の入出力・データ（台帳のエンティティ ID）・業務ルール・エラー・権限</td><td>開発の担当・AI</td></tr>
+<tr><td>詳細の YAML</td><td><code>specs/design/{業務}/</code></td><td>画面の項目・API の入出力・データ（台帳のエンティティ ID）・業務ルール・エラー・権限</td><td>AI（人は生成した HTML・M365 で読む。PR では生成した HTML のプレビューを見る）</td></tr>
 </tbody></table></div>
 <p>Cucumber の公式ドキュメントは、シナリオには<strong>振る舞いを書き、実装を書かない</strong>（「ボタンを押す」ではなく「ログインする」）よう勧め、具体的な値や手順はステップ定義（自動化のコード）に置くとしている。<strong>本書ではその細部を詳細の YAML に置き、ステップ定義が YAML を読む</strong>（案）。</p>
 <p><strong>AI が実装で読む本体は Gherkin（振る舞い）だ。</strong> AI は振る舞いを読んでプログラムに起こし、Gherkin に書かない細部（画面の項目・API の入出力・データ・ルール）を YAML で補う。人は YAML を直接読まず、YAML から生成した HTML と M365（Word・Excel・PowerPoint）を読む（インプリメント設計「エージェントチームとハーネス」 §5.3）。YAML は人と AI の間の中間点になる。こうすると、画面が変わってもシナリオは変わらず、YAML とステップ定義だけが変わる。</p>
@@ -610,13 +610,13 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>マイグレーションの案件（インプリメント設計「エージェントチームとハーネス」 §7）でも、ループの 8 段は変えない。変わるのは期待値の出どころと、テストの観点だ（案。確認事項一覧の AI-09-11）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>段</th><th>標準からの違い</th></tr></thead><tbody>
-<tr><td>2 テストの仕様を読む</td><td>現新比較の観点（件数・合計・キー・値・処理の結果・期間の処理・時間）が仕様に入っている（設計で足す）</td></tr>
+<tr><td>2 テストの仕様を読む</td><td>現新比較の観点（件数・合計・キー・値・処理の結果・期間の処理・時間・切替）が仕様に入っている（設計で足す。切替はリハーサルで見る）</td></tr>
 <tr><td>3 テストを先に書く</td><td>期待値を現行の出力（golden master）から取り、<code>tests/golden/</code> に置く。現行と同じ振る舞いには <code>@asis</code>、意図して変える振る舞いには <code>@changed</code> を付ける</td></tr>
 <tr><td>5 回す</td><td>同じ入力を新に流し、揺れる値を伏せて golden master と比べる（<code>compare-runner</code>）</td></tr>
 <tr><td>7 E2E とエビデンス</td><td>現新比較の結果（観点ごとの差の件数と分類・不一致 0）をエビデンスに足す</td></tr>
 <tr><td>8 人の受入</td><td><code>@changed</code> のシナリオと、許容する差・意図した差の一覧を人が確かめる</td></tr>
 </tbody></table></div>
-<p><strong>golden master は現行の動きを記録するだけで、正しさは示さない。</strong> 現行の不具合を引き継ぐか直すかは人が決め、直すものは対応表の「意図した差」に載せる。不一致を AI が「許容」に分類し直すことは許さない（hooks H3 が対応表と <code>tests/golden/</code> を守る）。</p>
+<p><strong>golden master は現行の動きを記録するだけで、正しさは示さない。</strong> 現行の不具合を引き継ぐか直すかは人が決め、直すものは対応表の「意図した差」に載せる。不一致を AI が「許容」に分類し直すことは許さない（hooks H3・H12 が対応表と <code>tests/golden/</code> を守る）。</p>
 <hr>
 <h2 id="h5">5. テストの観点の選び方</h2>
 <h3>5.1 観点</h3>
@@ -734,7 +734,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a></li>
 <li><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — ソフトウェアファクトリー（§9）</li>
 </ul>
-  <p class="updated">生成: 2026-12-19 00:28</p>
+  <p class="updated">生成: 2026-12-19 00:33</p>
 </div>
 
 <div id="figBar">

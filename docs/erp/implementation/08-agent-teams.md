@@ -131,7 +131,7 @@
 4. **hooks と権限は案件のリポジトリの設定（`settings.json`）か Plugin の hooks に置き、Subagent の定義には置かない。** 公式ドキュメントでは、プロジェクトの Subagent の定義に書いた hooks は `-p` のセッションでは動かず、Plugin の Subagent では hooks・MCP・権限のモードの項目がそもそも無視される（§8.5・§8.6）
 5. **案件ごとのリポジトリは、アプリとインフラ（IaC）の 2 つ。** 案件のメンバーが毎日触るのはアプリのリポジトリだけにする。ハーネス（Plugin）と知識は案件をまたぐ共通のもので、案件のメンバーは入れる・読むだけ。**仕様書（Gherkin と詳細の YAML）はアプリのリポジトリに置き、コードと同じ PR で変える**。AWS のカタログ（S3・Glue Data Catalog・AWS Context）へは、近い将来に GitHub から同期する案（正本を移すかは N44 で未決。§9・§10）
 6. **案件の型（標準 / マイグレーション）ではチームを増やさない。** チームは工程（要件定義・設計・実装）で切り、マイグレーションは各チームに担当と検査を足す。期待値は現行の動きから取り、現新比較の結果を受入の証拠に加える（§7）
-7. **AI が読む本体は Gherkin（振る舞い）で、細部は詳細の YAML で補う。人が読む文書は YAML から HTML と M365（Word・Excel・PowerPoint）を生成する**（§5.3。YAML は人と AI の間の中間点）。DB は YAML から DDL とマイグレーションをプログラムで作り、マイグレーションは Actions が PR に足す（§5.6）
+7. **AI が読む本体は Gherkin（振る舞い）で、細部は詳細の YAML で補う。** Gherkin は受け入れの条件なので、顧客・PM・業務の担当も直接読んで承認する。**人が読む文書は YAML から HTML と M365（Word・Excel・PowerPoint）を生成する**（§5.3。YAML は人と AI の間の中間点）。DB は YAML から DDL とスキーマのマイグレーションをプログラムで作り、スキーマのマイグレーションは Actions が PR に足す（§5.6）
 8. **単体テストのパターン（網羅の仕様と期待値）は、設計チームが詳細設計と同時に書き、仕様書と一緒に凍結する。** 実装チームはそれをテストコードに起こす（TDD）だけにし、書く AI によってテストがぶれないようにする。網羅の判定はプログラムで行う（§5.7）
 9. **要件定義の入力（チャット・議事録・チケット）は MCP で読み（定期の取り込みは API）、整理まで要件定義チームが行う。** 書き込みの道具は止め、取ってきた中身は hooks で伏せ字にしてから AI に渡す（§4.5）
 
@@ -628,7 +628,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 | `function-designer` | 機能一覧・機能設計書（入力・処理・出力）・バッチ一覧 | 無し |
 | `ux-designer` | 画面一覧・画面遷移図・画面設計書（レイアウト・項目・動き）・帳票・UI の標準（[インプリメント設計「プロダクトの標準」](05-product-standards.md)） | `frontend-developer` の一部 |
 | `interface-designer` | 外部 IF 一覧・IF 定義（方向・方式・頻度・項目）・API 一覧（サービス IF）・**データの入出力**（データフロー） | 無し |
-| `data-architect` | データ設計: エンティティ一覧・定義・ER 図・CRUD マトリックス・DDL 案。台帳の差分として出す（[インプリメント設計「知識からデータモデル・アプリ構成を作る」](02-knowledge-generation.md) の `model-gen`） | あり |
+| `data-architect` | データ設計: エンティティ一覧・定義・ER 図・CRUD マトリックス。台帳の差分（エンティティ定義の YAML）として出し、DDL は生成器が作る（§5.6。[インプリメント設計「知識からデータモデル・アプリ構成を作る」](02-knowledge-generation.md) の `model-gen`） | あり |
 | `system-architect` | アーキテクチャ: C4 のコンテキスト・コンテナ図、配置、横断的な概念（認証・ログ・テナント）、ADR、**諸元**（件数・データ量・性能の目標とサイジング） | あり |
 | `module-designer` | **モジュール構成**（C4 のコンポーネント・arc42 のビルディングブロック。層・パッケージ・依存の向き）と**クラス設計**（集約・エンティティ・値オブジェクトなど主要なドメインのクラス） | 無し |
 | `spec-writer` | AI 用の設計書: Gherkin のシナリオと詳細の YAML（BDD の担当。出典は Cucumber と O'Reilly Radar。[インプリメント設計「BDD のループ」](09-bdd-loop.md) §3） | 無し |
@@ -769,15 +769,15 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 4. リードが §5.4 の検査を回し、`spec-writer` が AI 用の設計書を書き、`test-designer` が単体テスト仕様を書き（§5.7）、`spec-challenger` が攻める
 5. `design-reviewer` が採点する。人（設計の担当・PM・業務の担当）が承認し、**設計のタグ（`spec/v1` など）を打って仕様書を凍結する**
 
-### 5.6 DB の設計から DDL とマイグレーションを作る
+### 5.6 DB の設計から DDL とスキーマのマイグレーションを作る
 
 **詳細の YAML が補うのは、画面・API・データ・ルールの 4 つだ。** Gherkin は振る舞いを書き、項目や型は書かない。API は OpenAPI（YAML で書く。[データの置き場所と管理](../architecture/05-data-future.md) §1.6）、データはエンティティ台帳（K3）の YAML、画面とルールは本書で決める形の YAML で書く。
 
 <!-- diagram:a-35 -->
 
-<svg viewBox="0 0 1180 428" role="img" aria-label="DB の設計から DDL とマイグレーションまで（案）。詳細の YAML は、画面は画面定義の YAML、API は OpenAPI、データはエンティティ定義の YAML、ルールは決定表の YAML で書き、振る舞いは Gherkin で書く。data-architect がエンティティ定義の YAML（台帳 K3 の差分）を書き、AI を使わない生成器が db/schema.sql（あるべき姿の DDL）を作る。Actions の db-migrate が PR ごとに差分を取り、次の版のマイグレーションを db/migrations/ に足して検査する（破壊的な変更・データ次第で失敗する変更・後方互換の崩れ・長いロック）。破壊的な変更はデータスチュワードが承認し、release の前に deploy-db が ECS の 1 回実行タスクで Aurora に当てる。名前の変更（YAML の renamed_from）とデータの移し替え（db/data/ に人が書く）は差分から作れない。道具は N15 で決める。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 428" role="img" aria-label="DB の設計から DDL とスキーマのマイグレーションまで（案）。詳細の YAML は、画面は画面定義の YAML、API は OpenAPI、データはエンティティ定義の YAML、ルールは決定表の YAML で書き、振る舞いは Gherkin で書く。data-architect がエンティティ定義の YAML（台帳 K3 の差分）を書き、AI を使わない生成器が db/schema.sql（あるべき姿の DDL）を作る。Actions の db-migrate が PR ごとに差分を取り、次の版のマイグレーションを db/migrations/ に足して検査する（破壊的な変更・データ次第で失敗する変更・後方互換の崩れ・長いロック）。YAML と版はデータスチュワードが承認し（破壊的な変更はラベルで示す）、release の前に deploy-db が ECS の 1 回実行タスクで Aurora に当てる。名前の変更（YAML の renamed_from）とデータの移し替え（db/data/ に人が書く）は差分から作れない。道具は N15 で決める。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a35m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a35a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a35w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a35g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a35c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
-  <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">DB の設計から DDL とマイグレーションまで — AI は YAML だけを書き、DDL とマイグレーションはプログラムと Actions が作る</text>
+  <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">DB の設計から DDL とスキーマのマイグレーションまで — AI は YAML だけを書き、DDL と版はプログラムと Actions が作る</text>
   <rect x="20" y="48" width="210" height="196" rx="9" fill="color-mix(in srgb,var(--text) 6%,var(--bg2))" stroke="var(--text)" stroke-width="1.8"/>
   <text x="32" y="69" font-size="13" font-weight="700" fill="var(--text)">何で起こすか（詳細の YAML）</text>
   <text x="32" y="88" font-size="10.5" fill="var(--muted)">振る舞い → Gherkin</text>
@@ -794,9 +794,9 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
   <rect x="480" y="48" width="150" height="96" rx="9" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.8"/>
   <text x="492" y="69" font-size="13" font-weight="700" fill="var(--text)">生成器（プログラム）</text>
   <text x="492" y="88" font-size="10.5" fill="var(--muted)">AI を使わない</text>
-  <text x="492" y="104" font-size="10.5" fill="var(--muted)">同じ YAML → 同じ DDL</text>
-  <text x="492" y="120" font-size="10.5" fill="var(--muted)">tenant_id と RLS は</text>
-  <text x="492" y="136" font-size="10.5" fill="var(--muted)">ひな形から出す</text>
+  <text x="492" y="104" font-size="10.5" fill="var(--muted)">台帳（K3）の版と合わせる</text>
+  <text x="492" y="120" font-size="10.5" fill="var(--muted)">テナントの表に RLS の</text>
+  <text x="492" y="136" font-size="10.5" fill="var(--muted)">ひな形（N1・N16）</text>
   <rect x="660" y="48" width="140" height="96" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
   <text x="672" y="69" font-size="13" font-weight="700" fill="var(--text)">db/schema.sql</text>
   <text x="672" y="88" font-size="10.5" fill="var(--muted)">あるべき姿の DDL</text>
@@ -820,11 +820,11 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
   <rect x="280" y="176" width="430" height="68" rx="9" fill="color-mix(in srgb,var(--warn) 6%,var(--bg2))" stroke="var(--warn)" stroke-width="1.8"/>
   <text x="292" y="197" font-size="13" font-weight="700" fill="var(--text)">検査（PR に結果を書く）</text>
   <text x="292" y="216" font-size="10.5" fill="var(--muted)">破壊的な変更（表・列の削除）・データ次第で失敗する変更（NOT NULL の追加など）</text>
-  <text x="292" y="232" font-size="10.5" fill="var(--muted)">後方互換の崩れ・長いロック</text>
+  <text x="292" y="232" font-size="10.5" fill="var(--muted)">後方互換の崩れ・長いロック。同じ workflow で検査まで終える</text>
   <rect x="740" y="176" width="190" height="68" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
   <text x="752" y="197" font-size="13" font-weight="700" fill="var(--text)">人の承認</text>
-  <text x="752" y="216" font-size="10.5" fill="var(--muted)">破壊的な変更は CODEOWNERS</text>
-  <text x="752" y="232" font-size="10.5" fill="var(--muted)">（データスチュワード）</text>
+  <text x="752" y="216" font-size="10.5" fill="var(--muted)">データスチュワードが承認</text>
+  <text x="752" y="232" font-size="10.5" fill="var(--muted)">破壊的な変更はラベルで示す</text>
   <rect x="960" y="176" width="200" height="68" rx="9" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.8"/>
   <text x="972" y="197" font-size="13" font-weight="700" fill="var(--text)">反映</text>
   <text x="972" y="216" font-size="10.5" fill="var(--muted)">release の前に deploy-db</text>
@@ -861,43 +861,44 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 | 振る舞い | Gherkin（`specs/features/`） | テスト（ステップ定義は `test-writer` が書く） |
 | 画面 | 画面定義の YAML（`SC-NNN`） | 人が読む画面設計書 |
 | API | OpenAPI（`API-NNN`） | 人が読む API 定義書 |
-| データ | エンティティ定義の YAML（台帳 K3 の差分） | **DDL（`db/schema.sql`）とマイグレーション（`db/migrations/`）**、人が読むエンティティ定義書・ER 図 |
+| データ | エンティティ定義の YAML（台帳 K3 の差分。`specs/design/{業務}/entities/`） | **DDL（`db/schema.sql`）とスキーマのマイグレーション（`db/migrations/`）**、人が読むエンティティ定義書・ER 図 |
 | ルール | 決定表の YAML | 人が読む業務ルールの一覧 |
 
-**DB の設計の原本はエンティティ定義の YAML にし、DDL は YAML からプログラム（生成器）で作る。** 台帳を正本にして DDL を台帳から作る方針（[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §7.3）を、実装の手順まで下ろしたものだ。生成器は AI を使わないプログラムにする（まだ作っていない。確認事項一覧の AI-08-22・AI-08-23）。同じ YAML から同じ DDL が出るので、AI や人の書き間違いが DDL に入らない。AI（`data-architect`）が書くのは YAML だけだ。
+**DB の設計の原本はエンティティ定義の YAML にし、DDL は YAML からプログラム（生成器）で作る。** 台帳を正本にして DDL を台帳から作る方針（[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §7.3）を、実装の手順まで下ろしたものだ。**本節のマイグレーションは DB のスキーマの版のことで、§7 の案件の型（AX のマイグレーション）とは別だ。**生成器は AI を使わないプログラムにする（まだ作っていない。確認事項一覧の AI-08-22・AI-08-23）。同じ YAML から同じ DDL が出るので、AI や人の書き間違いが DDL に入らない。AI（`data-architect`）が書くのは YAML だけだ。
 
 | # | 誰が | 何をする |
 |---|---|---|
-| 1 | `data-architect` | エンティティ定義の YAML（台帳の差分）を書き、PR を出す |
-| 2 | Actions `db-migrate`（PR ごと） | 生成器が YAML から `db/schema.sql`（あるべき姿の DDL）を作る。差分を取る道具が、既存のマイグレーションを空の DB に当てた結果と `db/schema.sql` を比べ、次の版のマイグレーションを作って PR に足す |
-| 3 | 同じ workflow | 足したマイグレーションを検査し、結果を PR に書く: 破壊的な変更（表・列の削除）、データ次第で失敗する変更（行のある表への NOT NULL の追加など）、後方互換の崩れ、長いロック |
-| 4 | 人 | YAML と、生成された DDL・マイグレーションを見て承認する。破壊的な変更を含むときは CODEOWNERS（データスチュワード）の承認を必須にする |
-| 5 | Actions `release` | アプリを出す前に `deploy-db` で当てる（[インフラ構成](../architecture/03-infrastructure.md) §8.2 の ECS の 1 回実行タスク） |
+| 1 | `data-architect` | エンティティ定義の YAML（台帳の差分）を書き、PR を出す。PR には、変わった YAML から生成した HTML（エンティティ定義書・ER 図）のプレビューを `spec-check` が付ける |
+| 2 | Actions `db-migrate`（PR ごと） | 生成器が、共通の知識の台帳（K3。版をタグで固定する。置き場所は N11）とアプリのリポジトリの差分を合わせて、`db/schema.sql`（あるべき姿の全体の DDL）を作る。差分を取る道具が、既存の版を当てた状態と `db/schema.sql` を比べ、次の版を作って PR に足す |
+| 3 | 同じ workflow | 足した版を、**同じ workflow の中で**検査まで終え、結果を PR に書く: 破壊的な変更（表・列の削除）、データ次第で失敗する変更（行のある表への NOT NULL の追加など）、後方互換の崩れ、長いロック（Atlas では有償版の検査）。`GITHUB_TOKEN` で push したコミットでは別の workflow が起動しないため（GitHub の公式ドキュメント。PR の更新は承認待ちで起動する）、検査を別の workflow に分けない（確認事項一覧の AI-08-29） |
+| 4 | 人 | データスチュワードが、生成した HTML と DDL・版を見て承認する（CODEOWNERS で `specs/design/{業務}/entities/` と `db/` をデータスチュワードに割り当てる）。検査が破壊的な変更を見つけたら PR にラベル `db:destructive` を付け、戻し方を書かせてから承認する |
+| 5 | Actions `release`（アプリのリポジトリ） | アプリを出す前に `deploy-db` で当てる（[インフラ構成](../architecture/03-infrastructure.md) §8.2 の ECS の 1 回実行タスク。権限は §9.1） |
 
 | 決まり（案） | 理由 |
 |---|---|
 | `db/schema.sql` と `db/migrations/` は AI も人も手で書かない。書けるのは workflow だけ（hooks H3・CODEOWNERS） | 生成物を手で直すと YAML とずれる |
-| マージしたマイグレーションは直さない。直すときは次の版を足す | 当てた環境と当てていない環境で中身が変わる |
-| 2 本の PR が同時に版を足すと順番がぶつかる。後からマージする PR は main を取り込み、workflow が版を作り直す | 版の順序を 1 本に保つ |
-| 全テーブルの `tenant_id` と RLS のポリシーは、生成器がひな形から出す（[インフラ構成](../architecture/03-infrastructure.md) §4.1） | 書き忘れると他社のデータが見える |
+| マージした版は直さない。直すときは次の版を足す | 当てた環境と当てていない環境で中身が変わる |
+| 2 本の PR が同時に版を足すと順番がぶつかる。ルールセットでマージ前にブランチを最新にすることを必須にし（§9.4）、main を取り込んだら workflow が版を作り直す。版に紐づく `db/data/` の番号も付け直す | 版の順序を 1 本に保つ |
+| テナントの表の `tenant_id` と RLS のポリシーは、生成器がひな形から出す（[インフラ構成](../architecture/03-infrastructure.md) §4.1）。全テナント共通のコードの表とリファレンス値を対象にするかは N1・N16 で未決のため、YAML に「テナントの表か」の印を持たせ、ひな形はその表だけに当てる | 書き忘れると他社のデータが見える |
+| データ次第で失敗する変更（行のある表への NOT NULL の追加など）を検査が見つけたら、その PR では止め、2 段に分ける: 1 本目で NULL 可の列を足して `db/data/` で埋め、2 本目で NOT NULL にする | 1 つの版では、埋める前に制約がかかり失敗する |
 
-**差分から作れないものがある。** 差分を取る道具は「今の形」と「あるべき形」しか見ないため、変え方の意図は読めない。
+**差分から作れないものがある。** 差分を取る道具は基本的に「今の形」と「あるべき形」しか見ないため、変え方の意図は読めない（道具によっては注釈で意図を受け取れる）。
 
 | もの | なぜ作れないか | 扱い（案） |
 |---|---|---|
-| 名前の変更（表・列） | 差分では削除と追加に見え、データが消える。Alembic の公式ドキュメントも、表と列の名前の変更は検出できず、追加と削除の組になると書く | YAML に変更前の名前（`renamed_from`）を書き、生成器が名前の変更の SQL を出す |
-| データの移し替え（空の列を埋める・表を分ける・コードを付け替える） | 構造ではなくデータの操作 | `db/data/` に人が書いてレビューし、マイグレーションの版と順番を合わせる |
+| 名前の変更（表・列） | 差分では削除と追加に見え、データが消える。Alembic の公式ドキュメントも、表と列の名前の変更は検出できず、追加と削除の組になると書く | YAML に変更前の名前（`renamed_from`）を書き、生成器が道具の注釈（sqldef なら `-- @renamed from=`）に変換するか、名前の変更の SQL を出す |
+| データの移し替え（空の列を埋める・表を分ける・コードを付け替える） | 構造ではなくデータの操作 | `db/data/` に人が書いてレビューし、版と順番を合わせる（当てる順は[インフラ構成](../architecture/03-infrastructure.md) §8.2） |
 | 道具が扱えないもの | 道具によって扱える範囲が違う | 次の表。決めるのは N15 |
 
-**差分を取る道具は N15（移行ツール）で決める。** 候補と、2026-12-19 に公式ドキュメントで確かめたこと:
+**差分を取る道具は N15（移行ツール）で決める。** 生成した `db/schema.sql`（SQL）を入力にできることが条件になる。 候補と、2026-12-19 に公式ドキュメントで確かめたこと:
 
 | 候補 | 何をするか | 確かめたこと |
 |---|---|---|
-| Atlas | あるべき姿（SQL・HCL・ORM）と既存のマイグレーションから、次のマイグレーションの SQL を作る（`atlas migrate diff`） | オープンコア。PostgreSQL の表・列・索引・制約・外部キーは無償版で扱える。**RLS のポリシー・ビュー・関数・トリガー・パーティションは有償版**。マイグレーションの検査（lint）が無償版で使えるかは、公式の機能表の中で記述が食い違う（確認事項一覧の AI-08-21） |
-| sqldef | あるべき姿の SQL と DB を比べ、差分の DDL を作って当てる | 1 つの SQL ファイルで全体を持つ作り（README）。版つきのマイグレーションを残すなら、作った DDL を保存する工夫が要る |
-| Alembic | ORM（SQLAlchemy）のモデルと DB を比べ、マイグレーションを作る | 公式ドキュメントは生成物を「候補」と呼び、人が見て直す前提。言語が Python のときの候補（Q-38） |
+| Atlas | あるべき姿（SQL・HCL・ORM）と既存の版から、次の版の SQL を作る（`atlas migrate diff`） | オープンコア。PostgreSQL の表・列・索引・制約・外部キーは無償版で扱える。**RLS のポリシー・ビュー・関数・トリガー・パーティションは有償版**。**版の検査（lint）は有償版が要る**（Migration Linting のページ）。PostgreSQL のロックの検査も有償版。機能表は破壊的な変更などの規則を無償としているが、無償版で何が動くかは試していない（確認事項一覧の AI-08-21） |
+| sqldef | あるべき姿の SQL と DB を比べ、差分の DDL を作って当てる | 1 つの SQL ファイルで全体を持つ作り。`-- @renamed from=` の注釈で表・列・索引の名前の変更を出せる。DB につながずに 2 つの SQL ファイルを比べるオフラインモード（CI 向け）がある（README）。版を残すなら、作った DDL を版として保存する工夫が要る |
+| Alembic | ORM（SQLAlchemy）のモデルと DB を比べ、版を作る | 入力は SQLAlchemy のモデルで、`db/schema.sql` は読めない。使うなら生成器がモデルを出す必要がある。公式ドキュメントは生成物を「候補」と呼び、人が見て直す前提（言語が Python のとき。Q-38） |
 
-RLS のポリシーを無償の道具で扱えない場合は、生成器がポリシーを別のファイルに出し、マイグレーションの後に毎回当て直す（何度当てても同じ結果になる書き方にする）案がある。
+RLS のポリシーを無償の道具で扱えない場合は、生成器がポリシーを別のファイルに出し、版を当てた後に毎回当て直す（何度当てても同じ結果になる書き方にする）案がある。
 
 ### 5.7 単体テスト仕様 — パターンを設計で決め、実装は起こすだけ
 
@@ -1077,7 +1078,7 @@ RLS のポリシーを無償の道具で扱えない場合は、生成器がポ�
   <path d="M850,100 L886,100" fill="none" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#a33w)"/>
   <text x="558" y="90" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn)">承認</text>
   <text x="868" y="90" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn)">承認</text>
-  <text x="270" y="174" text-anchor="start" font-size="11" font-weight="700" fill="var(--warn)">マイグレーションの型で足す担当（段の人数 3〜5 人の中で入れ替える）</text>
+  <text x="270" y="174" text-anchor="start" font-size="11" font-weight="700" fill="var(--warn)">マイグレーションの型で足す担当（要件定義・設計は段の 3〜5 人の中で入れ替え、実装は順に呼ぶ）</text>
   <rect x="270" y="184" width="270" height="82" rx="8" fill="color-mix(in srgb,var(--warn) 6%,var(--bg2))" stroke="var(--warn)" stroke-width="1.4" stroke-dasharray="5 4"/>
   <rect x="270" y="192" width="3.5" height="66" rx="1.5" fill="var(--warn)"/>
   <text x="282" y="203" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">asis-analyst</text>
@@ -1155,7 +1156,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 | 実装 | `data-migrator` | 移行のスクリプト・リハーサル・戻しの手順 | 移行のスクリプト・リハーサルの記録 |
 | 実装 | `compare-runner` | 現新比較を回し、差を分類する（§7.4） | 現新比較の結果（エビデンス） |
 
-段ごとに立てる人数（§4.4・§5.5 の 3〜5 人）は変えず、足す担当はその段のメンバーと入れ替えて立てる。成果物は[成果物一覧](../requirements-deliverables.md)の D-5（移行要件）と G-5（移行方式の案）に当たる。
+要件定義・設計では、段ごとに立てる人数（§4.4・§5.5 の 3〜5 人）は変えず、足す担当はその段のメンバーと入れ替えて立てる。実装の `data-migrator`・`compare-runner` は、ほかの実装のメンバーと同じく Subagent として順に呼ぶ。成果物は[成果物一覧](../requirements-deliverables.md)の D-5（移行要件）と G-5（移行方式の案）に当たる。
 
 ### 7.3 期待値は現行の動きから取る
 
@@ -1225,11 +1226,11 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
   <text x="32" y="302" font-size="10.5" fill="var(--muted)">そのまま合格</text>
   <rect x="308" y="262" width="276" height="76" rx="9" fill="color-mix(in srgb,var(--text) 6%,var(--bg2))" stroke="var(--text)" stroke-width="1.8"/>
   <text x="320" y="283" font-size="13" font-weight="700" fill="var(--text)">許容する差</text>
-  <text x="320" y="302" font-size="10.5" fill="var(--muted)">丸め・日時の形式・並び順・採番</text>
+  <text x="320" y="302" font-size="10.5" fill="var(--muted)">日時の形式・並び順・採番</text>
   <text x="320" y="318" font-size="10.5" fill="var(--muted)">伏せて比べる。人が承認した範囲だけ</text>
   <rect x="596" y="262" width="276" height="76" rx="9" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.8"/>
   <text x="608" y="283" font-size="13" font-weight="700" fill="var(--text)">意図した差</text>
-  <text x="608" y="302" font-size="10.5" fill="var(--muted)">仕様の変更・現行の不具合の修正</text>
+  <text x="608" y="302" font-size="10.5" fill="var(--muted)">仕様の変更・不具合の修正・端数処理</text>
   <text x="608" y="318" font-size="10.5" fill="var(--muted)">対応表に載せ、人が承認したものだけ</text>
   <rect x="884" y="262" width="276" height="76" rx="9" fill="color-mix(in srgb,var(--warn) 6%,var(--bg2))" stroke="var(--warn)" stroke-width="1.8"/>
   <text x="896" y="283" font-size="13" font-weight="700" fill="var(--text)">不一致</text>
@@ -1247,7 +1248,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 | 観点 | 比べるもの | 合格の条件（案） |
 |---|---|---|
 | 件数 | 移行前後のテーブルごとの件数 | 一致（捨てると決めたものを除く） |
-| 合計 | 金額・数量の合計（コントロールトータル。科目別・月別） | 一致 |
+| 合計 | 金額・数量の合計（コントロールトータル。科目別・月別） | 一致（端数処理を変えた場合は、新しい規則で計算し直した値と一致） |
 | キー | 主キーの突き合わせ（漏れ・余り・重複） | 漏れ・余り 0 |
 | 値 | 項目ごとの値（コード値の変換・桁・端数） | 対応表の変換の規則どおり |
 | 処理の結果 | 同じ入力を現行と新に流した結果（DB の更新・帳票・IF ファイル・画面） | 差が全部、許容する差か意図した差に分類されている |
@@ -1258,9 +1259,9 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 | 差の分類 | 中身 | 扱い |
 |---|---|---|
 | 一致 | — | そのまま合格 |
-| 許容する差 | 丸め・日時の形式・並び順・採番 | 伏せて比べる。伏せる範囲は人が承認する |
-| 意図した差 | 仕様の変更・現行の不具合の修正 | 対応表に載せ、人が承認したものだけ |
-| 不一致 | 上のどれでもない | 不具合か対応表の漏れ。ループへ戻す。**AI が「許容」「意図」に分類し直すことは許さない**（対応表は `specs/design/` に置き、hooks H3 で守る） |
+| 許容する差 | 日時の形式・並び順・採番（業務の値でないもの） | 伏せて比べる。伏せる範囲は人が承認する |
+| 意図した差 | 仕様の変更・現行の不具合の修正・端数処理の変更 | 対応表に載せ、人が承認したものだけ |
+| 不一致 | 上のどれでもない | 不具合か対応表の漏れ。ループへ戻す。**AI が「許容」「意図」に分類し直すことは許さない**（対応表は `specs/design/` に置き、hooks H3・H12 で守る） |
 
 許容する差の範囲と合格の条件を誰が決めるかは N47 で決める。
 
@@ -1422,7 +1423,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 
 ### 8.5 Subagent の一覧
 
-§4.2・§5.2・§6 のメンバーをまとめたもの。**定義の項目は公式ドキュメントで確かめた**（`tools`・`disallowedTools`・`model`・`permissionMode`・`maxTurns`・`skills`・`isolation` など）。
+§4.2・§5.2・§6・§7.2 のメンバーをまとめたもの。**定義の項目は公式ドキュメントで確かめた**（`tools`・`disallowedTools`・`model`・`permissionMode`・`maxTurns`・`skills`・`isolation` など）。
 
 | Subagent | チーム | 使える道具（案） | 許さないこと（hooks H3・H4・H12 と設定の deny） | モデル（案） |
 |---|---|---|---|---|
@@ -1456,7 +1457,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 |---|---|---|---|---|
 | H1 | `SessionStart` | — | 状態を読む: ブランチ・Issue・関門の状態・ループの回数・未決の一覧を要約して渡す | — |
 | H2 | `UserPromptSubmit` | — | 顧客名・個人の名前・メールアドレスらしき文字列を見つけたら警告する（要件定義の入力。伏せる範囲は N45） | 警告 |
-| H3 | `PreToolUse` | `Edit`・`Write` | **合格の条件を守る**: `specs/features/**`・`specs/design/**`（マイグレーションの対応表を含む）・`specs/unit/**`・`tests/golden/**` と、確定したテストの期待値（`tests/steps/`・`tests/unit/` のうち、PR の本文の状態の表で「確定」とした版）を、`agent_type` が `implementer`・`review-*`・`release-engineer` のときに書き換えたら止める。生成物の `db/schema.sql`・`db/migrations/**` は全員について止める（§5.6）。`test-writer` はループの段 3 では書けるが、確定のあとは止める（インプリメント設計「BDD のループ」 §4.4） | 止める |
+| H3 | `PreToolUse` | `Edit`・`Write` | **合格の条件を守る**: `specs/features/**`・`specs/design/**`（マイグレーションの対応表を含む）・`specs/unit/**`・`tests/golden/**` と、確定したテストの期待値（`tests/steps/`・`tests/unit/` のうち、PR の本文の状態の表で「確定」とした版）を、`agent_type` が `implementer`・`review-*`・`release-engineer`・`data-migrator`・`compare-runner` のときに書き換えたら止める。生成物の `db/schema.sql`・`db/migrations/**` は全員について止める（§5.6）。`test-writer` はループの段 3 では書けるが、確定のあとは止める（インプリメント設計「BDD のループ」 §4.4） | 止める |
 | H12 | `PreToolUse` | `Edit`・`Write` | **書いてよい場所を絞る**: `agent_type` ごとに書いてよいパス（§8.5 の表）以外への書き込みを止める | 止める |
 | H4 | `PreToolUse` | `Bash` | force push・本番の AWS への書き込み・秘密情報の読み出しを止める。H3・H12 で守るパス（`specs/`・確定したテスト）へ Bash で書き込むコマンド（`sed -i`・リダイレクトなど）も止める。コマンドの文字列で見分けるため漏れは残り、最後は CODEOWNERS と `spec-check` がマージの段で止める | 止める |
 | H5 | `PostToolUse` | `Edit`・`Write` | 整形・lint・Gherkin の構文の検査（非同期） | 警告 |
@@ -1552,13 +1553,13 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
   <rect x="334" y="270" width="412" height="88" rx="8" fill="color-mix(in srgb,var(--ok) 7%,var(--bg2))" stroke="var(--ok)" stroke-width="1.4"/>
   <text x="346" y="290" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">.github/workflows/</text>
   <text x="346" y="308" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">spec-check・ci・review・build-loop（loop:run）・e2e</text>
-  <text x="346" y="324" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">release: アプリの反映だけ（イメージとサービスの更新）</text>
+  <text x="346" y="324" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">release: アプリとスキーマの反映だけ（環境は変えない）</text>
   <text x="346" y="344" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--ok)">ルールセット: PR 必須・検査の合格・CODEOWNERS・force push 禁止</text>
   <rect x="320" y="400" width="440" height="128" rx="10" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.8"/>
-  <text x="334" y="422" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">{案件}-infra — インフラの担当と release-engineer だけ</text>
+  <text x="334" y="422" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">{案件}-infra — インフラの担当と IaC を書く担当だけ</text>
   <text x="334" y="444" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--muted)">IaC: 環境ごと（プレビュー・検証・本番）。何で書くかは N41</text>
   <text x="334" y="462" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--muted)">workflows: 差分の確認（PR ごと）・反映（マージ後。本番は人の承認）</text>
-  <text x="334" y="480" text-anchor="start" font-size="10.5" font-weight="700" fill="var(--warn)">環境を変える権限（ネットワーク・DB・IAM）はこのリポジトリだけ</text>
+  <text x="334" y="480" text-anchor="start" font-size="10.5" font-weight="700" fill="var(--warn)">環境（ネットワーク・DB の設定・IAM）を変える権限はここだけ</text>
   <text x="334" y="498" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--muted)">Issue は立てない。PR はアプリの Issue を指す</text>
   <text x="334" y="516" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--muted)">環境の変更はインフラの PR を先にマージする</text>
   <path d="M540,400 L540,374" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#a28m)"/>
@@ -1618,7 +1619,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 
 | 理由 | 中身 |
 |---|---|
-| 権限 | 環境を変える権限（ネットワーク・DB・IAM）を、インフラのリポジトリの Actions だけに渡す。アプリのリポジトリに渡すのはアプリの反映（イメージの登録とサービスの更新）だけ。どちらも GitHub OIDC で、信頼の条件でリポジトリを絞る（案。確認事項一覧の AI-08-14） |
+| 権限 | 環境（ネットワーク・DB のインスタンスと設定・IAM）を変える権限を、インフラのリポジトリの Actions だけに渡す。アプリのリポジトリに渡すのは、アプリの反映（イメージの登録とサービスの更新）と、DB のスキーマの反映（`deploy-db`。移行用のタスクだけを動かせる権限: そのタスクの `ecs:RunTask` と、移行用のタスクロールへの `iam:PassRole`）だけ。どちらも GitHub OIDC で、信頼の条件でリポジトリを絞る（案。確認事項一覧の AI-08-14） |
 | レビュー | 環境の変更（費用・セキュリティ・本番）を、アプリの変更とは別の人が別の観点で見る |
 | 変える頻度 | アプリは毎日、環境はまれ。インフラのリポジトリを触る人は少なくてよい |
 
@@ -1630,7 +1631,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 | 2 | Projects（案件ボード）は 1 枚にし、両方の Issue・PR を載せる | Projects はほかのリポジトリの Issue・PR を載せられる。自動で載せる workflow はリポジトリごとに要り、作れる数は GitHub Free 1・Pro と Team 5・Enterprise Cloud 20（公式ドキュメント）。2 つを自動で載せるには Free では足りない（確認事項一覧の AI-08-15） |
 | 3 | 環境の変更が要るときは、インフラの PR を先にマージし、アプリの PR はそのあと | アプリが、まだ無い環境を前提にしない |
 | 4 | 接続先などの環境の値はアプリのリポジトリに書かず、AWS 側（Parameter Store など）から読む | 同じ値を 2 か所で持たない |
-| 5 | 実装のループがインフラを読む必要があるときは、Actions でインフラのリポジトリを読み取りだけで取り出す | 書き込みはインフラの担当と `release-engineer` に限る |
+| 5 | 実装のループがインフラを読む必要があるときは、Actions でインフラのリポジトリを読み取りだけで取り出す | 書き込みはインフラの担当・`release-engineer`・`system-architect`（IaC の案の PR）に限る |
 
 **仕様書をアプリのリポジトリに置く理由**: 仕様・実装・テストを同じ Git で版管理し、仕様の変更とコードの変更を同じ PR で見られるようにする（BDD の記事の主張と同じ。インプリメント設計「BDD のループ」 §2）。仕様だけ別のリポジトリにすると、どの版の仕様でどのコードが通ったかが追えなくなる。
 
@@ -1650,11 +1651,11 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 │   └── 02-design/          基本設計書一式（同上）
 ├── specs/
 │   ├── features/{業務}/    Gherkin（*.feature）。AI が読む本体
-│   ├── design/{業務}/      詳細の YAML（画面・API・データ・ルール。マイグレーションは対応表も）
+│   ├── design/{業務}/      詳細の YAML（画面・API・ルール、entities/ にエンティティ定義。マイグレーションの型は対応表も）
 │   └── unit/{業務}/        単体テスト仕様（UT-NNN。パターンと期待値）
 ├── db/
 │   ├── schema.sql          あるべき姿の DDL（YAML から生成。手で直さない）
-│   ├── migrations/         版つきの SQL（Actions が PR に足す）
+│   ├── migrations/         スキーマの版（SQL。Actions が PR に足す）
 │   ├── reference/          リファレンス値（インフラ構成 §8.2 の ②）
 │   └── data/               データの移し替え（人が書く）
 ├── src/
@@ -1696,13 +1697,13 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 
 | 設定 | 中身（案） |
 |---|---|
-| CODEOWNERS | `docs/01-requirements/` → PM、`docs/02-design/` → 設計の担当、**`specs/features/`・`specs/design/` → PM と業務の担当（受け入れの条件と、その期待値の細部だから）**、`specs/unit/` → 設計の担当と業務の担当（期待値）、`tests/golden/` → 業務の担当（マイグレーションの型）、`db/migrations/` → データスチュワード、`tests/steps/` → 開発の担当。インフラのリポジトリは全体をインフラの担当 |
-| ルールセット（main の保護） | PR 必須・検査の合格が必須・CODEOWNERS の承認が必須・force push の禁止 |
-| `spec-check` | PR ごと。Gherkin の構文・タグ（要件 ID が実在するか）・§5.4 の ID のつながり。単体テスト仕様の網羅（§5.7）。凍結した版から `specs/` が変わっていたら人の承認を要求する |
+| CODEOWNERS | `docs/01-requirements/` → PM、`docs/02-design/` → 設計の担当、**`specs/features/`・`specs/design/` → PM と業務の担当（受け入れの条件と、その期待値の細部だから）**、`specs/unit/` → 設計の担当と業務の担当（期待値）、`specs/design/{業務}/entities/`・`db/` → データスチュワード（§5.6）、`tests/golden/` → 業務の担当（マイグレーションの型）、`tests/steps/` → 開発の担当。インフラのリポジトリは全体をインフラの担当 |
+| ルールセット（main の保護） | PR 必須・検査の合格が必須・CODEOWNERS の承認が必須・force push の禁止・**マージ前にブランチを最新にすることを必須**（スキーマのマイグレーションの版がぶつからないように。§5.6） |
+| `spec-check` | PR ごと。Gherkin の構文・タグ（要件 ID が実在するか）・§5.4 の ID のつながり。単体テスト仕様の網羅（§5.7）。凍結した版から `specs/` が変わっていたら人の承認を要求する。変わった YAML から生成した HTML のプレビューを PR に付け、承認する人はそれを見る |
 | `build-loop` | ラベル `loop:run` で起動。claude-code-action でループを回す（インプリメント設計「BDD のループ」 §4） |
-| `db-migrate` | エンティティ定義の YAML が変わった PR ごと。DDL を生成し、次の版のマイグレーションを PR に足して検査する（§5.6） |
+| `db-migrate` | エンティティ定義の YAML が変わった PR ごと。DDL を生成し、スキーマの次の版を PR に足し、同じ workflow の中で検査する（§5.6） |
 | `ci` | 型・lint・単体テスト・API のテスト。単体テストと単体テスト仕様の対応（`UT-NNN`）を検査する（§5.7） |
-| `e2e` | プレビューの環境に出して E2E を回し、エビデンスを成果物として残す（インプリメント設計「BDD のループ」 §6） |
+| `e2e` | プレビューの環境に出して E2E を回し、エビデンスを成果物として残す（インプリメント設計「BDD のループ」 §6）。プレビューの環境は、インフラのリポジトリで前もって作った共有の環境とし、アプリのリポジトリはサービスの更新だけを行う（案。確認事項一覧の AI-08-30） |
 | `review` | 観点を分けた AI のレビュー（本リポジトリの `claude-code-review.yml` と同じ形） |
 | `release` | アプリを反映する（GitHub OIDC。環境は変えない。[インプリメント設計「クラウド」](04-cloud.md)） |
 | インフラの workflow | インフラのリポジトリで、PR ごとに差分を確かめ、マージ後に反映する。本番は環境ごとの承認を通す |
@@ -1752,7 +1753,7 @@ GitHub が用意する使い捨ての Ubuntu から始め、回数が増えた�
 | N31（既存） | 過去の受託・SES の知識をどこまで Claude Code に読ませてよいか | 決まるまで `estimator` は過去案件の型（K9）を引けない | 未決のまま |
 | N11（既存） | 知識をどのリポジトリに置くか | 製品のリポジトリの中 / 知識専用 | 未決のまま |
 | N32 の候補（既存） | オーケストレーターの置き場所 | GitHub Actions / AWS 上のワークフロー | G1〜G2 は Actions |
-| N15（既存） | 移行ツール（差分を取る道具）を何にするか | Atlas / sqldef / Alembic ほか | 差分から次の版を作れて、RLS のポリシーを扱えるもの（§5.6） |
+| N15（既存） | 移行ツール（差分を取る道具）を何にするか | Atlas / sqldef / Alembic（生成器がモデルを出す場合）ほか | 差分から次の版を作れて、RLS のポリシーを扱えるもの（§5.6） |
 | N46 | 案件のリポジトリをアプリとインフラの 2 つにするか | 2 つ / 1 つ（パスと環境の承認で分ける） | 2 つ（§9.1） |
 | N47 | マイグレーションの現新比較で、許容する差の範囲と合格の条件を誰が決めるか | 顧客の業務の担当 / PM / 両方の合意 | 顧客の業務の担当が決め、PM が記録する |
 | N48 | 現行のソースと本番のデータの写しを、どこで・どう伏せて AI に扱わせるか | 顧客の環境で動かす / 伏せて検証環境へ持ち出す / 出力だけを受け取る | 契約を確かめてから。決まるまで現新比較は出力を受け取る形 |
@@ -1811,4 +1812,4 @@ N43〜N48 は[未決事項台帳](../open-questions.md)の起票前の候補に�
 - [インプリメント設計「AI 駆動開発の環境」](01-claude-code.md) — Subagent・Skill の作り方の決まり
 - [インプリメント設計「知識からデータモデル・アプリ構成を作る」](02-knowledge-generation.md) — `model-gen`・`arch-gen`・検査 V1〜V8
 - [インプリメント設計「GitHub」](03-github.md) / [インプリメント設計「クラウド」](04-cloud.md)
-- [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) — ソフトウェアファクトリー（§10）
+- [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) — ソフトウェアファクトリー（§9）

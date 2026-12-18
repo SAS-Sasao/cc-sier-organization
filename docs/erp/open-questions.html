@@ -469,7 +469,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>N12</td><td>顧客ごとの知識（顧客が足した用語・区分）をどう分けて置くか</td><td>G3（他の案件・顧客への展開）が始められない</td><td>AI 駆動開発の将来像 §6・§8</td><td>🔴 未決・未起票（決める人案: 企画 + アーキ／期限案: 1/16）</td></tr>
 <tr><td>N13</td><td>再現テストの合格の基準をどうするか</td><td>G2 の終わりが判定できない</td><td>AI 駆動開発の将来像 §6</td><td>🔴 未決・未起票（決める人案: オーナー／期限案: 1/16）</td></tr>
 <tr><td>N14</td><td>データスチュワード（台帳の差分を承認する人）を誰にするか</td><td>CODEOWNERS が書けず、承認の流れ（AI 駆動開発の将来像 §4 の 7）が回らない</td><td>AI 駆動開発の将来像 §4・§6</td><td>🔴 未決・未起票（決める人案: オーナー + 業務／期限案: 1/9）</td></tr>
-<tr><td>N15</td><td>移行ツールを何にするか（エンティティ定義の YAML から作った DDL との差分で、次の版を Actions が作る案を含む。候補: Atlas・sqldef・Alembic ほか）</td><td>① の版の書き方と、タスクのイメージが決まらない</td><td>インフラ構成 §8.2・<a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §5.6</td><td>🔴 未決（未起票の候補。決める人（案）: アーキ担当 / 期限（案）: Q-38 の後）</td></tr>
+<tr><td>N15</td><td>移行ツールを何にするか（エンティティ定義の YAML から作った DDL との差分で、次の版を Actions が作る案を含む。候補: Atlas・sqldef・Alembic（生成器がモデルを出す場合）ほか）</td><td>① の版の書き方と、タスクのイメージが決まらない</td><td>インフラ構成 §8.2・<a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §5.6</td><td>🔴 未決（未起票の候補。決める人（案）: アーキ担当 / 期限（案）: Q-38 の後）</td></tr>
 <tr><td>N16</td><td>リファレンス値（②）と業務の値（④）の境目</td><td>区分やコードを GitHub と画面のどちらで直すかが決まらない</td><td>インフラ構成 §8.1</td><td>🔴 未決（未起票の候補。決める人（案）: アーキ担当 + 業務 / 期限（案）: N1 と同時）</td></tr>
 <tr><td>N17</td><td>本番の適用の承認者と作業の時間帯</td><td>本番の Environments を設定できない</td><td>インフラ構成 §8.4</td><td>🔴 未決（未起票の候補。決める人（案）: オーナー + 運用 / 期限（案）: 本番段階の前）</td></tr>
 <tr><td>N18</td><td>Glue のカタログを全環境に持つか、本番だけか</td><td><code>sync-catalog</code> の対象と費用が決まらない</td><td>インフラ構成 §8.3</td><td>🔴 未決（未起票の候補。決める人（案）: アーキ担当 / 期限（案）: 検証段階の前）</td></tr>
@@ -647,7 +647,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a></td><td>Q-03（§5）、Q-05（§5）、Q-31（§8）、Q-39（§8）、Q-40（§3）、N11（§2）、N13（§8）、N14（§7）、N31（§1・§2）</td></tr>
 <tr><td><a href="implementation/04-cloud.html">インプリメント設計「クラウド」</a></td><td>N9（§3）、N41（§2.2・§3）、N42（§3）</td></tr>
 <tr><td><a href="implementation/05-product-standards.html">インプリメント設計「プロダクトの標準」</a></td><td>Q-29（§1）、Q-30（§1）、Q-33（§2）、Q-34（§1）</td></tr>
-<tr><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a></td><td>Q-38（§5.6）、N11（§9.1・§11）、N15（§5.6・§11）、N31（§4.2・§11）、N32（§10.3・§11）、N41（§1・§8.3）、N43（§11）、N44（§0・§10.2・§11・§12）、N45（§4.4・§4.5・§8.6・§9.2・§11）、N46（§9.1・§11・§12）、N47（§7.4・§11）、N48（§7.5・§11）</td></tr>
+<tr><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a></td><td>Q-38（§5.6）、N1（§5.6）、N11（§5.6・§9.1・§11）、N15（§5.6・§11）、N16（§5.6）、N31（§4.2・§11）、N32（§10.3・§11）、N41（§1・§8.3）、N43（§11）、N44（§0・§10.2・§11・§12）、N45（§4.4・§4.5・§8.6・§9.2・§11）、N46（§9.1・§11・§12）、N47（§7.4・§11）、N48（§7.5・§11）</td></tr>
 <tr><td><a href="implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a></td><td>N33（§6.4）、N43（§0・§6.1・§8）、N44（§0・§7）</td></tr>
 <tr><td><a href="basics/00-curriculum.html">ERP 入門「学習ロードマップ」</a></td><td>Q-02（§1）、Q-03（§1）、Q-04（§1）、Q-05（§1）、Q-06（§1）、Q-18（§1）</td></tr>
 <tr><td><a href="basics/01-erp-toha.html">ERP 入門「ERP とは何か」</a></td><td>Q-01（§4.2）、Q-02（§4.2・§4.3）、Q-03（§4.3）、Q-29（§4.3）、Q-30（§4.3）、Q-31（§2.3・§4.3）、Q-39（§2.3）</td></tr>
@@ -671,7 +671,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-19 00:28</p>
+  <p class="updated">生成: 2026-12-19 00:33</p>
 </div>
 
 <div id="figBar">

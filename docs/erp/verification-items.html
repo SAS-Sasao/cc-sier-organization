@@ -649,21 +649,23 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>Actions の成果物（artifact）の保存の期間の既定は確かめていない</li>
 <li>Subagent の定義のどの項目が効くか（§8.5。Plugin の Subagent で無視される項目、チームメイトで効く項目）は公式ドキュメントの記述で、Plugin で配った Subagent・in-process のチームメイトで試していない。パスで書き込みを止める hooks H12 も作っていない</li>
 <li>特許庁の様式案の PDF は User-Agent を付けないと 403 を返す（2026-12-18）。C4 モデルはトップページの概要だけを読んだ</li>
-<li>案件ごとに 2 つのリポジトリ（アプリ・インフラ）にする形は、どの案件でも作っていない。GitHub OIDC の信頼の条件でロールをリポジトリごとに絞れることと、アプリの反映だけを許すロールの権限の範囲は、AWS と GitHub の公式ドキュメントで確かめていない</li>
+<li>案件ごとに 2 つのリポジトリ（アプリ・インフラ）にする形は、どの案件でも作っていない。GitHub OIDC の信頼の条件でロールをリポジトリごとに絞れることと、アプリとスキーマの反映だけを許すロールの権限の範囲（移行用のタスクの <code>ecs:RunTask</code> と、移行用のタスクロールへの <code>iam:PassRole</code> に絞れるか）は、AWS と GitHub の公式ドキュメントで確かめていない</li>
 <li>Projects の自動で載せる workflow の数（Free 1・Pro と Team 5・Enterprise Cloud 20）は 2026-12-19 の GitHub の公式ドキュメントで確かめた。本組織の GitHub のプランは確かめていない</li>
 <li>マイグレーションの型（§7）は IPA のセミナー資料（ガイドの解説、39 ページ）を読んで組んだ。ガイドの本体（再構築手法の選択・計画策定・事例）は読んでいない。資料に「現新比較」の語は無く、§7.4 の観点と差の分類は筆者の整理</li>
 <li>characterization test の出典は Wikipedia と J. B. Rainsberger の記事で、Michael Feathers の原著は読んでいない</li>
 <li>マイグレーションで足す 4 担当・Skill 2 つ・<code>tests/golden/</code> の守りは作っていない。現行のシステムが顧客の環境にしか無い場合に、現行の出力をどう受け取るかも試していない</li>
 <li>案件の型を CLAUDE.md の <code>project_type</code> で示し、型の定義を Plugin にまとめる形は、Plugin でそうした切り替えができるかを確かめていない</li>
 <li>YAML から HTML と M365（Word・Excel・PowerPoint）を生成する変換は無い（インプリメント設計「ドキュメント生成」はいま Markdown を原本にしている）</li>
-<li>Atlas の公式の機能表（Feature Compatibility、2026-12-19 取得）は、CLI の機能の表で「Migration Linting」を有償版とし、検査の規則の表で破壊的な変更・後方互換の崩れ・データ次第の変更を無償としている。どちらが正しいか（無償版で PR の検査に使えるか）は確かめていない</li>
-<li>生成器（エンティティ定義の YAML → DDL）と <code>db-migrate</code> の workflow は作っていない。<code>renamed_from</code> から名前の変更を出す方法、RLS のポリシーのひな形、版の作り直し（main を取り込んだとき）は試していない。Atlas・sqldef が名前の変更をどう扱うかも確かめていない</li>
-<li>差分を取るのに要る空の PostgreSQL を Actions の中でどう立てるか（Atlas は dev-url と呼ぶ）は試していない。有償版の費用は見積もっていない</li>
+<li>Atlas の Migration Linting のページ（2026-12-19 取得）は、版の検査（lint）に有償版が要ると書く。機能表の検査の規則の表は、破壊的な変更・後方互換の崩れ・データ次第の変更を無償（Open）としており、無償版で何が動くかは試していない。PostgreSQL のロックの検査は機能表で有償版</li>
+<li>生成器（エンティティ定義の YAML → DDL）と <code>db-migrate</code> の workflow は作っていない。共通の知識の台帳（K3）の版を固定して差分と合わせる方法、<code>renamed_from</code> を道具の注釈に変える方法、RLS のポリシーのひな形、版と <code>db/data/</code> の作り直し（main を取り込んだとき）は試していない。Atlas が名前の変更をどう扱うかは確かめていない（sqldef は README に <code>-- @renamed from=</code> の注釈がある）</li>
+<li>差分を取るのに要る空の PostgreSQL を Actions の中でどう立てるか（Atlas は dev-url と呼ぶ）は試していない。sqldef のオフラインモード（2 つの SQL ファイルを DB なしで比べる）を使えば要らない可能性があるが、試していない。有償版の費用は見積もっていない</li>
 <li>単体テスト仕様（§5.7）の YAML の形と、詳細の YAML から要るパターンを数える検査は作っていない。設計チームが書く件数と手間は見積もっていない</li>
 <li>テストの名前に <code>UT-NNN</code> を入れて 1 パターン 1 テストを検査する方法は、言語とテストの道具（Q-38）が決まるまで試せない</li>
 <li>Microsoft 365（Teams・会議の文字起こし・OneNote）の議事録とチャットを MCP か Microsoft Graph の API で読めるか、その権限の範囲は確かめていない</li>
 <li>Backlog・Atlassian・Slack の MCP は公式のページを読んだだけで、つないでいない。読み取りだけのトークンで動くか、settings.json の deny で書き込みの道具を全部止められるか（道具の名前の一覧）は確かめていない</li>
 <li>hooks H13 の伏せ字（<code>updatedToolOutput</code> で MCP の出力を置き換える）は作っていない。名前を正しく見つけられる割合も測っていない</li>
+<li><code>GITHUB_TOKEN</code> で PR のブランチに push したコミットで、ルールセットの必須の検査がどう扱われるか（公式ドキュメントは、別の workflow は起動せず、PR の更新は承認待ちで起動すると書く）は試していない。必須の検査を通す方法（同じ workflow の中で検査を終える・GitHub App のトークンで push する）は決めていない</li>
+<li>プレビューの環境をインフラのリポジトリで前もって作り、アプリのリポジトリからはサービスの更新だけを行う形（§9.4 の <code>e2e</code>）は、PR を並べて流せるかを含め試していない</li>
 </ol>
 <h2 id="h24">AI-09 インプリメント設計 09 BDD のループ（AI 用の設計書から E2E とエビデンスまで）</h2>
 <p>文書: <a href="implementation/09-bdd-loop.html">インプリメント設計 09 BDD のループ</a></p>
@@ -843,7 +845,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="revision-history.html">改版履歴</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-19 00:28</p>
+  <p class="updated">生成: 2026-12-19 00:33</p>
 </div>
 
 <div id="figBar">

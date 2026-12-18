@@ -195,7 +195,7 @@ knowledge-repo/            ← 製品リポジトリの中か、知識専用か�
 | Skill `knowledge-import` | データモデルの Markdown の表を YAML 台帳に変換する（G1 で 1 度） | 無し |
 | Skill `model-gen` | 手順 1〜5 を通す。読む範囲を決め、data-architect に渡し、検査して PR を出す | 本リポジトリの `/company-erp` が近い形（L0〜L2・PR） |
 | Skill `arch-gen` | データモデルの承認後に、アプリ構成と ADR を作る | 無し |
-| Subagent `data-architect` | 台帳の差分・ER・DDL 案 | 本リポジトリにある（`.claude/agents/`） |
+| Subagent `data-architect` | 台帳の差分・ER・DDL 案（[インプリメント設計「エージェントチームとハーネス」](08-agent-teams.md) §5.6 の案を採る場合、DDL は台帳の YAML から生成器が作る） | 本リポジトリにある（`.claude/agents/`） |
 | Subagent `system-architect` | アプリ構成・イベント・API | 本リポジトリにある |
 | Hooks（手元の検査） | PR を出す前に、手元で V1〜V8 を走らせる（Actions の `validate` と同じスクリプト） | 本リポジトリの L0（`review-erp-docs.sh` を手で実行）が近い形。Hooks にはしていない |
 | L2 レビュー | 独立した文脈で採点する | `/company-erp` の L2 と同じ形 |

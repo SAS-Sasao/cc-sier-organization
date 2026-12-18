@@ -4081,7 +4081,7 @@ A10_LABEL = ("AI 駆動開発のブループリント。縦に観点（人・AI�
              "7 運用するでは、AWS Ops Agent と Claude Code が CloudWatch・CloudTrail などの環境のデータを読み取りで読み、障害の原因と予防策を出して人へ結果を返し、Issue と IaC・コードの改善の PR にする（次の 1 の依頼になる）。人は原因を判断し、環境の操作を 1 件ずつ承認する。"
              "AWS（Glue Data Catalog の検索、AWS の環境、Aurora への DDL 適用とカタログ同期、運用の AWS）は G3 から点線で示す。"
              "最下段は各段階で扱うもの（オブジェクト）。1 は Issue とテンプレート、2 は knowledge/ の YAML（業務・台帳・判定・標準・決定）と CLAUDE.md、"
-             "3 は台帳の差分 entities-diff.yaml・ER 図・DDL 案・arch.md と adr.md・infra/（IaC のコード）、プログラム（API・画面・テスト）は点線で未設計、"
+             "3 は台帳の差分 entities-diff.yaml・ER 図・DDL 案・arch.md と adr.md・IaC のコード（インフラのリポジトリ）、プログラム（API・画面・テスト）は点線で未設計、"
              "4 は検査 tools/validate/・schemas/・チェック結果・L2 の講評・IaC の差分、5 は CODEOWNERS と承認の記録、"
              "6 は knowledge/ とタグ・db/migrations/ の版番号つき SQL・db/reference/・台帳と ER の HTML・task-log と Memory・環境（IaC で反映した状態）、"
              "7 は環境のデータ（状態・ログ・CloudTrail・費用）・調査の記録・Issue。"
@@ -4582,14 +4582,14 @@ def repos_aws() -> str:
     g.append(f'<rect x="334" y="270" width="412" height="88" rx="8" fill="{_tint(OK, 7)}" stroke="{OK}" stroke-width="1.4"/>')
     _tx(g, 346, 290, ".github/workflows/", 11, T, 700)
     _tx(g, 346, 308, "spec-check・ci・review・build-loop（loop:run）・e2e", 10, M)
-    _tx(g, 346, 324, "release: アプリの反映だけ（イメージとサービスの更新）", 10, M)
+    _tx(g, 346, 324, "release: アプリとスキーマの反映だけ（環境は変えない）", 10, M)
     _tx(g, 346, 344, "ルールセット: PR 必須・検査の合格・CODEOWNERS・force push 禁止", 9.5, OK, 700)
     # infra
     g.append(f'<rect x="320" y="400" width="440" height="128" rx="10" fill="{BG2}" stroke="{T}" stroke-width="1.8"/>')
-    _tx(g, 334, 422, "{案件}-infra — インフラの担当と release-engineer だけ", 13, T, 700)
+    _tx(g, 334, 422, "{案件}-infra — インフラの担当と IaC を書く担当だけ", 13, T, 700)
     _tx(g, 334, 444, "IaC: 環境ごと（プレビュー・検証・本番）。何で書くかは N41", 10.5, M)
     _tx(g, 334, 462, "workflows: 差分の確認（PR ごと）・反映（マージ後。本番は人の承認）", 10.5, M)
-    _tx(g, 334, 480, "環境を変える権限（ネットワーク・DB・IAM）はこのリポジトリだけ", 10.5, WARN, 700)
+    _tx(g, 334, 480, "環境（ネットワーク・DB の設定・IAM）を変える権限はここだけ", 10.5, WARN, 700)
     _tx(g, 334, 498, "Issue は立てない。PR はアプリの Issue を指す", 10.5, M)
     _tx(g, 334, 516, "環境の変更はインフラの PR を先にマージする", 10.5, M)
     _ar(g, u, [(540, 400), (540, 374)], M, "m", dash=True)
@@ -4639,7 +4639,7 @@ def migration_profile() -> str:
     _ar(g, u, [(850, 100), (886, 100)], WARN, "w")
     _tx(g, 558, 90, "承認", 9.5, WARN, 700, "middle")
     _tx(g, 868, 90, "承認", 9.5, WARN, 700, "middle")
-    _tx(g, 270, 174, "マイグレーションの型で足す担当（段の人数 3〜5 人の中で入れ替える）", 11, WARN, 700)
+    _tx(g, 270, 174, "マイグレーションの型で足す担当（要件定義・設計は段の 3〜5 人の中で入れ替え、実装は順に呼ぶ）", 11, WARN, 700)
     _member(g, 270, 184, 270, 82, "asis-analyst", "現行の調査", "ソース・DB・帳票・IF・運用の記録を読む", "持っていく・変える・捨てるの仕分け", WARN, dash=True)
     _member(g, 580, 184, 270, 82, "migration-mapper", "現行 → 新の対応表", "機能・項目・コード値と変換の規則", "意図した差・伏せる項目の一覧", WARN, dash=True)
     _member(g, 890, 184, 130, 82, "data-migrator", "移行", "スクリプト", "リハーサル・戻し", WARN, dash=True)
@@ -4665,10 +4665,10 @@ def migration_profile() -> str:
 def ddl_flow() -> str:
     u = "a35"
     g = [_mk(u)]
-    _tx(g, 20, 24, "DB の設計から DDL とマイグレーションまで — AI は YAML だけを書き、DDL とマイグレーションはプログラムと Actions が作る", 13.5, AC2, 700)
+    _tx(g, 20, 24, "DB の設計から DDL とスキーマのマイグレーションまで — AI は YAML だけを書き、DDL と版はプログラムと Actions が作る", 13.5, AC2, 700)
     g.append(_bbox(20, 48, 210, 196, "何で起こすか（詳細の YAML）", ["振る舞い → Gherkin", "画面 → 画面定義の YAML", "API → OpenAPI", "データ → エンティティ定義の YAML", "ルール → 決定表の YAML", "人が読む形はどれも生成する"], col=T, fill=_tint(T, 6)))
     g.append(_bbox(260, 48, 190, 96, "エンティティ定義", ["YAML（台帳 K3 の差分）", "data-architect が書く", "データスチュワードが承認"], col=T))
-    g.append(_bbox(480, 48, 150, 96, "生成器（プログラム）", ["AI を使わない", "同じ YAML → 同じ DDL", "tenant_id と RLS は", "ひな形から出す"], col=AC2, fill=_tint(AC2, 6)))
+    g.append(_bbox(480, 48, 150, 96, "生成器（プログラム）", ["AI を使わない", "台帳（K3）の版と合わせる", "テナントの表に RLS の", "ひな形（N1・N16）"], col=AC2, fill=_tint(AC2, 6)))
     g.append(_bbox(660, 48, 140, 96, "db/schema.sql", ["あるべき姿の DDL", "生成物。手で直さない"]))
     g.append(_bbox(830, 48, 160, 96, "Actions db-migrate", ["PR ごとに差分を取る", "次の版を PR に足す", "main を取り込んだら", "作り直す"], col=OK, fill=_tint(OK, 6)))
     g.append(_bbox(1020, 48, 140, 96, "db/migrations", ["版つきの SQL", "マージ後は", "直さない"]))
@@ -4677,8 +4677,8 @@ def ddl_flow() -> str:
     _ar(g, u, [(630, 96), (656, 96)])
     _ar(g, u, [(800, 96), (826, 96)])
     _ar(g, u, [(990, 96), (1016, 96)])
-    g.append(_bbox(280, 176, 430, 68, "検査（PR に結果を書く）", ["破壊的な変更（表・列の削除）・データ次第で失敗する変更（NOT NULL の追加など）", "後方互換の崩れ・長いロック"], col=WARN, fill=_tint(WARN, 6)))
-    g.append(_bbox(740, 176, 190, 68, "人の承認", ["破壊的な変更は CODEOWNERS", "（データスチュワード）"]))
+    g.append(_bbox(280, 176, 430, 68, "検査（PR に結果を書く）", ["破壊的な変更（表・列の削除）・データ次第で失敗する変更（NOT NULL の追加など）", "後方互換の崩れ・長いロック。同じ workflow で検査まで終える"], col=WARN, fill=_tint(WARN, 6)))
+    g.append(_bbox(740, 176, 190, 68, "人の承認", ["データスチュワードが承認", "破壊的な変更はラベルで示す"]))
     g.append(_bbox(960, 176, 200, 68, "反映", ["release の前に deploy-db", "ECS の 1 回実行タスク → Aurora"], col=OK))
     _ar(g, u, [(1090, 144), (1090, 160), (495, 160), (495, 172)])
     _ar(g, u, [(710, 210), (736, 210)])
@@ -4691,10 +4691,10 @@ def ddl_flow() -> str:
     _tx(g, 590, 396, "全体が案。生成器と db-migrate は作っていない。差分を取る道具の候補は Atlas・sqldef・Alembic（N15）", 10.5, M, 400, "middle")
     _tx(g, 590, 414, "台帳を正本にし DDL を台帳から作る方針（AI 駆動開発の将来像 §7.3）を、実装の手順まで下ろしたもの", 10.5, M, 400, "middle")
     return _svg(1180, 428,
-                "DB の設計から DDL とマイグレーションまで（案）。詳細の YAML は、画面は画面定義の YAML、API は OpenAPI、データはエンティティ定義の YAML、ルールは決定表の YAML で書き、振る舞いは Gherkin で書く。"
+                "DB の設計から DDL とスキーマのマイグレーションまで（案）。詳細の YAML は、画面は画面定義の YAML、API は OpenAPI、データはエンティティ定義の YAML、ルールは決定表の YAML で書き、振る舞いは Gherkin で書く。"
                 "data-architect がエンティティ定義の YAML（台帳 K3 の差分）を書き、AI を使わない生成器が db/schema.sql（あるべき姿の DDL）を作る。"
                 "Actions の db-migrate が PR ごとに差分を取り、次の版のマイグレーションを db/migrations/ に足して検査する（破壊的な変更・データ次第で失敗する変更・後方互換の崩れ・長いロック）。"
-                "破壊的な変更はデータスチュワードが承認し、release の前に deploy-db が ECS の 1 回実行タスクで Aurora に当てる。"
+                "YAML と版はデータスチュワードが承認し（破壊的な変更はラベルで示す）、release の前に deploy-db が ECS の 1 回実行タスクで Aurora に当てる。"
                 "名前の変更（YAML の renamed_from）とデータの移し替え（db/data/ に人が書く）は差分から作れない。道具は N15 で決める。",
                 "\n  ".join(g))
 
@@ -4718,8 +4718,8 @@ def compare_flow() -> str:
     _ar(g, u, [(680, 186), (716, 186)])
     _ar(g, u, [(880, 136), (916, 136)])
     cls = [(20, "一致", ["そのまま合格"], OK, False),
-           (308, "許容する差", ["丸め・日時の形式・並び順・採番", "伏せて比べる。人が承認した範囲だけ"], T, False),
-           (596, "意図した差", ["仕様の変更・現行の不具合の修正", "対応表に載せ、人が承認したものだけ"], AC2, False),
+           (308, "許容する差", ["日時の形式・並び順・採番", "伏せて比べる。人が承認した範囲だけ"], T, False),
+           (596, "意図した差", ["仕様の変更・不具合の修正・端数処理", "対応表に載せ、人が承認したものだけ"], AC2, False),
            (884, "不一致", ["不具合か対応表の漏れ", "ループへ戻す（AI は分類し直せない）"], WARN, False)]
     g.append(f'<path d="M1040,224 V246 H150 V258 M438,246 V258 M726,246 V258 M1014,246 V258" fill="none" stroke="{M}" stroke-width="1.6"/>')
     for x, t, ls, col, d in cls:
