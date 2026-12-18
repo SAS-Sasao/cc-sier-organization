@@ -91,3 +91,14 @@ note: 要約品質・クロスドメイン分析とも高水準。4トピック�
 ### 整合性（s2, s5 → 整合）
 score: 0.95
 note: 全記事リンク完備。同系統記事の分散はあるが重複記事は適切に除去済み。
+
+## reward
+```yaml
+score: 0.8
+signals:
+    completed: true
+    artifacts_exist: false
+    excessive_edits: false
+    retry_detected: false
+evaluated_at: "2026-12-18T12:19:36"
+```

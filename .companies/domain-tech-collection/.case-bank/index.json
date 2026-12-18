@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-18T12:17:39",
-  "case_count": 409,
+  "updated_at": "2026-12-18T12:19:36",
+  "case_count": 410,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -12627,6 +12627,31 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-17T23:40:00"
+      }
+    },
+    {
+      "id": "20261218-103536-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "/company-daily-digest",
+          "自動実行",
+          "GitHub",
+          "Actions",
+          "daily-digest-automation.yml"
+        ],
+        "request_head": "/company-daily-digest 自動実行（GitHub Actions daily-digest-autom",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.98,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-18T10:35:36"
       }
     },
     {
