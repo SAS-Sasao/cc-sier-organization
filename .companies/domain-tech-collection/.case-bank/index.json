@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-18T14:47:07",
-  "case_count": 413,
+  "updated_at": "2026-12-18T15:42:55",
+  "case_count": 414,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -12675,6 +12675,34 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-18T13:00:00"
+      }
+    },
+    {
+      "id": "20261218-150000-erp-agent-teams",
+      "state": {
+        "request_keywords": [
+          "AI駆動開発を進める上でBDDという考えを採用し",
+          "詳細設計Gherkinで記載できるレベルまで落としたうえでその仕様書をAIが読込/開発/テストパターンの選出/テストコード生成/実施を行いループを回し",
+          "E2Eまで完了した時点で人間がエビデンスを確認するような仕組み",
+          "要件定義用",
+          "設計用",
+          "実装の複数",
+          "Claude",
+          "Code"
+        ],
+        "request_head": "AI駆動開発を進める上でBDDという考えを採用し、詳細設計Gherkinで記載できるレベルまで落としたうえでその仕様書を",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-18T15:00:00"
       }
     },
     {
