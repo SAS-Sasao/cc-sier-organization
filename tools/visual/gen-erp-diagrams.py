@@ -340,7 +340,7 @@ def positioning(current: str, sub: str = "") -> str:
                     [("要件定義まで 21 / から 24", 10.5, M, 400)],
                     current=(current == "requirements-deliverables")))
     g.append(docbox(COLS[2][0], 338, COLS[2][1], 54, "PM-05 図の棚卸し",
-                    [("図 85 件 / 実装済み 66", 10.5, M, 400)],
+                    [("図 88 件 / 実装済み 69", 10.5, M, 400)],
                     current=(current == "diagram-inventory")))
 
     for i in range(3):
@@ -4364,7 +4364,7 @@ def teams_overview() -> str:
           "AI 用の設計書（Gherkin・YAML）", "攻めるレビュー・3 観点", "出す: docs/02-design/・specs/"]),
         (910, 250, "実装チーム", "Actions・Subagent", OK,
          ["オーケストレーター（build-loop）", "テストの観点・テストを先に書く", "実装（仕様書と期待値は直せない）",
-          "観点別のレビュー・リリース", "エビデンス・運用の調査", "出す: src/・tests/・infra/"]),
+          "観点別のレビュー・リリース", "エビデンス・運用の調査", "出す: src/・tests/（IaC は別）"]),
     ]
     for x, w, t, tag, col, subs in teams:
         g.append(_bbox(x, 44, w, 196, t, subs, col=col, fill=_tint(col, 6)))
@@ -4382,10 +4382,10 @@ def teams_overview() -> str:
     _tx(g, 32, 374, "CLAUDE.md（200 行未満）・ルール（対象パスつき）・Skill・Subagent・hooks H1〜H12（設定か Plugin に置く）・"
         "settings.json（権限）・.mcp.json（版を固定）", 10.5, M)
     # GitHub
-    g.append(_bbox(20, 410, 190, 96, "GitHub（正本）", ["案件リポジトリ", "版はタグ", "承認は CODEOWNERS"], col=T))
+    g.append(_bbox(20, 410, 190, 96, "GitHub（正本）", ["案件ごとに 2 つ: アプリ", "とインフラ。版はタグ", "承認は CODEOWNERS"], col=T))
     cells = [(250, 240, "docs/01-requirements/", ["要件定義書一式（YAML が原本）", "タグ req/vN（要件の承認）"]),
              (580, 240, "docs/02-design/・specs/", ["設計書・Gherkin・詳細の YAML", "タグ spec/vN（仕様書の凍結）"]),
-             (910, 250, "src/・tests/・infra/", ["PR と Actions（build-loop・e2e）", "タグ vX.Y.Z（リリース）"])]
+             (910, 250, "src/・tests/ と IaC", ["IaC はインフラのリポジトリ", "タグ vX.Y.Z（リリース）"])]
     for x, w, t, subs in cells:
         g.append(_bbox(x, 410, w, 96, t, subs))
     _ar(g, u, [(490, 458), (576, 458)])
@@ -4401,12 +4401,14 @@ def teams_overview() -> str:
     _ar(g, u, [(1035, 506), (1035, 520)], AC, "c")
     _tx(g, 590, 628, "全体が案。Agent Teams は実験的な機能で、対話のセッションでしか作れない（2026-12-18 に公式ドキュメントで確認）。"
         "そのため実装は Actions で Subagent として回す", 10.5, M, 400, "middle")
-    return _svg(1180, 644,
+    _tx(g, 590, 646, "案件の型（標準 / マイグレーション）ではチームを増やさず、各チームに担当と検査を足す", 10.5, M, 400, "middle")
+    return _svg(1180, 662,
                 "3 つのエージェントチームと人の関門（案）。顧客との接点（議事録・チケット・チャット・既存資料・過去案件の知識）を要件定義チームが読み、"
                 "要件の承認（タグ req/vN）を経て設計チームが読み、設計の承認（仕様書の凍結、タグ spec/vN）を経て実装チームが読む。"
                 "要件定義と設計は手元の対話のセッションで Agent Teams として、実装は GitHub Actions で Subagent として動く。"
                 "実装の最後に人がエビデンスを確かめて PR を承認する受入がある。全体をハーネス（CLAUDE.md・ルール・Skill・Subagent・hooks・設定）が囲む。"
-                "GitHub の案件リポジトリが正本で、docs/01-requirements、docs/02-design と specs、src・tests・infra を置く。"
+                "GitHub が正本で、案件ごとにアプリのリポジトリ（docs/01-requirements、docs/02-design と specs、src・tests）とインフラのリポジトリ（IaC）の 2 つを置く。"
+                "案件の型（標準 / マイグレーション）ではチームを増やさず、各チームに担当と検査を足す。"
                 "AWS は検証環境での E2E とエビデンスの置き場所、近い将来は仕様のカタログ（GitHub から同期）に使う。",
                 "\n  ".join(g))
 
@@ -4553,57 +4555,183 @@ def bdd_loop() -> str:
 def repos_aws() -> str:
     u = "a28"
     g = [_mk(u)]
-    _tx(g, 20, 24, "GitHub のリポジトリと AWS の置き場所 — 正本と承認は GitHub、AWS は実行先と同期先", 13.5, AC2, 700)
-    g.append(_bbox(20, 48, 250, 120, "ハーネス（Plugin）", ["3 チームの Skill・Subagent", "hooks のスクリプト・検査", "ルールと CLAUDE.md のひな形", "版はタグ（Plugin の版）"], col=AC2, fill=_tint(AC2, 6)))
-    g.append(_bbox(20, 200, 250, 120, "知識", ["K1〜K10（業務・データの型・台帳", "判定・アーキ・決定・過去案件）", "持ち主ごとに CODEOWNERS", "置き場所は未決（N11）"], col=AC2, fill=_tint(AC2, 6)))
-    g.append(f'<rect x="320" y="48" width="440" height="388" rx="10" fill="{BG2}" stroke="{T}" stroke-width="1.8"/>')
-    _tx(g, 334, 70, "案件リポジトリ（仕様・コード・テストを同じ Git に）", 13, T, 700)
+    _tx(g, 20, 24, "GitHub のリポジトリと AWS の置き場所 — 案件ごとにアプリとインフラの 2 つ。正本と承認は GitHub", 13.5, AC2, 700)
+    _tx(g, 20, 48, "共通（案件のメンバーは触らない）", 11, M, 700)
+    g.append(_bbox(20, 58, 250, 120, "ハーネス（Plugin）", ["3 チームの Skill・Subagent", "hooks のスクリプト・検査", "案件の型の定義（標準・移行）", "入れるだけ。版は設定で固定"], col=AC2, fill=_tint(AC2, 6)))
+    g.append(_bbox(20, 196, 250, 120, "知識", ["K1〜K10（業務・データの型・台帳", "判定・アーキ・決定・過去案件）", "読むだけ。持ち主ごとに承認", "置き場所は未決（N11）"], col=AC2, fill=_tint(AC2, 6)))
+    _tx(g, 145, 342, "版を指定して読む", 10, M, 400, "middle")
+    _tx(g, 145, 358, "（どの版の知識で作ったかを残す）", 10, M, 400, "middle")
+    # app
+    g.append(f'<rect x="320" y="40" width="440" height="330" rx="10" fill="{BG2}" stroke="{T}" stroke-width="1.8"/>')
+    _tx(g, 334, 62, "{案件}-app — 案件のメンバーが毎日触る", 13, T, 700)
     rows = [("docs/01-requirements/", "要件定義書一式", "req/vN", "PM"),
             ("docs/02-design/", "基本設計書一式", "—", "設計の担当"),
             ("specs/features/", "Gherkin（受け入れの条件）", "spec/vN", "PM・業務の担当"),
-            ("specs/design/", "AI 用の詳細の YAML", "spec/vN", "PM・業務の担当"),
-            ("src/・tests/", "コードとテスト", "vX.Y.Z", "開発の担当"),
-            ("infra/", "IaC", "vX.Y.Z", "インフラの担当"),
-            (".claude/・CLAUDE.md", "案件の設定・ルール・hooks", "—", "ハーネスの担当")]
-    _tx(g, 334, 94, "置き場所", 10, M, 700); _tx(g, 480, 94, "中身", 10, M, 700)
-    _tx(g, 616, 94, "タグ", 10, M, 700); _tx(g, 670, 94, "承認", 10, M, 700)
+            ("specs/design/", "詳細の YAML・対応表", "spec/vN", "PM・業務の担当"),
+            ("src/・tests/", "コードとテスト（golden）", "vX.Y.Z", "開発の担当"),
+            (".claude/・CLAUDE.md", "案件の設定・型・hooks", "—", "ハーネスの担当")]
+    _tx(g, 334, 86, "置き場所", 10, M, 700); _tx(g, 480, 86, "中身", 10, M, 700)
+    _tx(g, 616, 86, "タグ", 10, M, 700); _tx(g, 670, 86, "承認", 10, M, 700)
     for i, (p, d, t, o) in enumerate(rows):
-        y = 116 + i * 30
+        y = 108 + i * 28
         g.append(f'<line x1="330" y1="{y - 16}" x2="750" y2="{y - 16}" stroke="{B}"/>')
         _tx(g, 334, y, p, 10.5, T, 700)
         _tx(g, 480, y, d, 10, M)
         _tx(g, 616, y, t, 10, AC2 if t != "—" else M, 700)
         _tx(g, 670, y, o, 9.5, WARN if "PM" in o else M, 700 if "PM" in o else 400)
-    g.append(f'<rect x="334" y="326" width="412" height="98" rx="8" fill="{_tint(OK, 7)}" stroke="{OK}" stroke-width="1.4"/>')
-    _tx(g, 346, 346, ".github/workflows/", 11, T, 700)
-    _tx(g, 346, 364, "spec-check（Gherkin・ID のつながり）・ci・review", 10, M)
-    _tx(g, 346, 380, "build-loop（ラベル loop:run）・e2e（エビデンス）", 10, M)
-    _tx(g, 346, 396, "release（OIDC）・sync-catalog（近い将来）", 10, M)
-    _tx(g, 346, 414, "ルールセット: PR 必須・検査の合格・CODEOWNERS の承認・force push 禁止", 9.5, OK, 700)
+    g.append(f'<rect x="334" y="270" width="412" height="88" rx="8" fill="{_tint(OK, 7)}" stroke="{OK}" stroke-width="1.4"/>')
+    _tx(g, 346, 290, ".github/workflows/", 11, T, 700)
+    _tx(g, 346, 308, "spec-check・ci・review・build-loop（loop:run）・e2e", 10, M)
+    _tx(g, 346, 324, "release: アプリの反映だけ（イメージとサービスの更新）", 10, M)
+    _tx(g, 346, 344, "ルールセット: PR 必須・検査の合格・CODEOWNERS・force push 禁止", 9.5, OK, 700)
+    # infra
+    g.append(f'<rect x="320" y="400" width="440" height="128" rx="10" fill="{BG2}" stroke="{T}" stroke-width="1.8"/>')
+    _tx(g, 334, 422, "{案件}-infra — インフラの担当と release-engineer だけ", 13, T, 700)
+    _tx(g, 334, 444, "IaC: 環境ごと（プレビュー・検証・本番）。何で書くかは N41", 10.5, M)
+    _tx(g, 334, 462, "workflows: 差分の確認（PR ごと）・反映（マージ後。本番は人の承認）", 10.5, M)
+    _tx(g, 334, 480, "環境を変える権限（ネットワーク・DB・IAM）はこのリポジトリだけ", 10.5, WARN, 700)
+    _tx(g, 334, 498, "Issue は立てない。PR はアプリの Issue を指す", 10.5, M)
+    _tx(g, 334, 516, "環境の変更はインフラの PR を先にマージする", 10.5, M)
+    _ar(g, u, [(540, 400), (540, 374)], M, "m", dash=True)
+    _tx(g, 548, 390, "接続先などは AWS 側から読む（二重に持たない）", 9.5, M)
     _ar(g, u, [(270, 108), (316, 108)], AC2, "a")
     _tx(g, 293, 100, "導入", 10, AC2, 700, "middle")
-    _ar(g, u, [(270, 260), (316, 260)], AC2, "a")
-    _tx(g, 293, 252, "読む", 10, AC2, 700, "middle")
-    _tx(g, 145, 346, "版を指定して読む", 10, M, 400, "middle")
-    _tx(g, 145, 362, "（どの版の知識で作ったかを残す）", 10, M, 400, "middle")
+    _ar(g, u, [(270, 256), (316, 256)], AC2, "a")
+    _tx(g, 293, 248, "読む", 10, AC2, 700, "middle")
+    g.append(_bbox(20, 400, 250, 128, "Projects（案件ボード 1 枚）", ["アプリとインフラの Issue・PR を", "1 枚に載せる", "自動で載せる workflow は", "リポジトリごと（Free は 1 つまで）"], col=T))
     # AWS
-    g.append(f'<rect x="810" y="48" width="350" height="388" rx="10" fill="{_tint(AC, 5)}" stroke="{AC}" stroke-width="1.8"/>')
-    _tx(g, 824, 70, "AWS", 13, T, 700)
-    g.append(_bbox(826, 84, 318, 92, "直近: 検証環境（ECS・Aurora）", ["IaC で作り、release が OIDC で反映", "E2E の実行先（いまは Vercel のプレビュー）", "AI に書き込みの鍵は渡さない"], col=AC))
-    g.append(_bbox(826, 188, 318, 76, "直近: エビデンスの置き場所（S3）", ["いまは Actions の成果物（保存の期間は未確認）", "保存の期間は契約と監査で決める"], col=AC))
-    g.append(_bbox(826, 276, 318, 92, "近い将来: 仕様のカタログ", ["ファイル: S3（GitHub から同期）", "項目の対応: Glue Data Catalog の業務文脈", "AI へ: AWS Context か Bedrock KB"], col=AC, dash=True))
-    g.append(_bbox(826, 380, 318, 48, "G3: ループを回すランナー（ECS など）", []))
-    _ar(g, u, [(746, 360), (774, 360), (774, 130), (822, 130)], AC, "c")
-    _ar(g, u, [(746, 380), (786, 380), (786, 226), (822, 226)], AC, "c")
-    _ar(g, u, [(746, 400), (798, 400), (798, 322), (822, 322)], AC, "c", dash=True)
-    _tx(g, 590, 466, "全体が案。仕様書の正本は GitHub に残し、AWS のカタログへは同期だけ（正本を移すかは N44）。Glue Data Catalog は文書の置き場所ではなく、項目の対応だけを載せる", 10.5, M, 400, "middle")
-    _tx(g, 590, 484, "AWS Context は東京で提供されていない。検証環境はまだ無い（D-12）", 10.5, M, 400, "middle")
-    return _svg(1180, 498,
-                "GitHub のリポジトリと AWS の置き場所（案）。リポジトリは 3 種類: ハーネス（Plugin。3 チームの Skill・Subagent・hooks・ルールのひな形、版はタグ）、"
-                "知識（K1〜K10、置き場所は未決）、案件（仕様・コード・テストを同じ Git に）。案件リポジトリには docs/01-requirements（タグ req/vN、承認は PM）、docs/02-design、"
-                "specs/features（Gherkin、タグ spec/vN、承認は PM と業務の担当）、specs/design、src と tests、infra、.claude を置き、workflows は spec-check・ci・review・build-loop・e2e・release・sync-catalog。"
-                "AWS は直近に検証環境（ECS・Aurora、OIDC で反映、E2E の実行先）とエビデンスの置き場所（S3）、近い将来に仕様のカタログ（S3・Glue Data Catalog の業務文脈・AWS Context か Bedrock のナレッジベース、GitHub から同期）、"
-                "G3 でループを回すランナーに使う。",
+    g.append(f'<rect x="810" y="40" width="350" height="488" rx="10" fill="{_tint(AC, 5)}" stroke="{AC}" stroke-width="1.8"/>')
+    _tx(g, 824, 62, "AWS", 13, T, 700)
+    g.append(_bbox(826, 76, 318, 92, "直近: 検証環境（ECS・Aurora）", ["インフラのリポジトリが IaC で作る", "E2E の実行先（いまは Vercel のプレビュー）", "AI に書き込みの鍵は渡さない（OIDC）"], col=AC))
+    g.append(_bbox(826, 180, 318, 76, "直近: エビデンスの置き場所（S3）", ["いまは Actions の成果物（保存の期間は未確認）", "現新比較の結果もここへ"], col=AC))
+    g.append(_bbox(826, 268, 318, 92, "近い将来: 仕様のカタログ", ["ファイル: S3（GitHub から同期）", "項目の対応: Glue Data Catalog の業務文脈", "AI へ: AWS Context か Bedrock KB"], col=AC, dash=True))
+    g.append(_bbox(826, 372, 318, 48, "G3: ループを回すランナー（ECS など）", []))
+    _ar(g, u, [(746, 300), (786, 300), (786, 130), (822, 130)], AC, "c")
+    _tx(g, 778, 296, "アプリ", 9.5, AC, 700, "end")
+    _ar(g, u, [(760, 450), (798, 450), (798, 150), (822, 150)], AC, "c")
+    _tx(g, 790, 446, "環境", 9.5, AC, 700, "end")
+    _ar(g, u, [(746, 316), (774, 316), (774, 226), (822, 226)], AC, "c")
+    _ar(g, u, [(746, 336), (762, 336), (762, 314), (822, 314)], AC, "c", dash=True)
+    _tx(g, 590, 556, "全体が案。仕様書の正本はアプリのリポジトリに残し、AWS のカタログへは同期だけ（正本を移すかは N44）。2 つに分けるかは N46", 10.5, M, 400, "middle")
+    _tx(g, 590, 574, "AWS Context は東京で提供されていない。検証環境はまだ無い（D-12）", 10.5, M, 400, "middle")
+    return _svg(1180, 588,
+                "GitHub のリポジトリと AWS の置き場所（案）。案件ごとのリポジトリはアプリ（{案件}-app）とインフラ（{案件}-infra）の 2 つ。"
+                "アプリには docs/01-requirements（タグ req/vN、承認は PM）、docs/02-design、specs/features（Gherkin、タグ spec/vN、承認は PM と業務の担当）、specs/design（詳細の YAML・対応表）、src と tests、.claude を置き、"
+                "workflows は spec-check・ci・review・build-loop・e2e・release（アプリの反映だけ）。案件のメンバーが毎日触るのはアプリだけ。"
+                "インフラには環境ごとの IaC と、差分の確認・反映の workflows を置き、環境を変える権限はここだけに渡す。Issue はアプリにだけ立て、インフラの PR はアプリの Issue を指す。"
+                "ハーネス（Plugin）と知識は案件をまたぐ共通のもので、案件のメンバーは入れる・読むだけ。Projects は 1 枚に両方の Issue・PR を載せる。"
+                "AWS は直近に検証環境とエビデンスの置き場所（S3）、近い将来に仕様のカタログ（GitHub から同期）、G3 でループを回すランナーに使う。",
+                "\n  ".join(g))
+
+
+def migration_profile() -> str:
+    u = "a33"
+    g = [_mk(u)]
+    _tx(g, 20, 24, "案件の型 — チームは工程で切り、型の違いは担当・成果物・検査を足して吸収する", 13.5, AC2, 700)
+    g.append(_bbox(20, 44, 210, 112, "標準（新規開発）", ["入力: 顧客の要望", "（議事録・チケット・チャット）", "期待値: 顧客と決めた振る舞い", "改修・保守も標準を小さく回す"], col=T))
+    g.append(_bbox(20, 176, 210, 168, "マイグレーション", ["入力: 現行のシステム", "（ソース・DB・帳票・IF・バッチ）", "と顧客の要望", "期待値: 現行の動き", "＋ 人が承認した意図した差", "IPA: 現行踏襲の「現行」を", "明確にし、業務継続性を担保"], col=WARN, fill=_tint(WARN, 6)))
+    cols = [(270, "要件定義チーム", AC2, ["PMBOK の領域の担当 + SIer 固有の担当", "（変えない）"]),
+            (580, "設計チーム", AC2, ["設計書の担当 + BDD の担当", "（変えない）"]),
+            (890, "実装チーム", OK, ["BDD のループの担当", "（変えない）"])]
+    for x, t, col, subs in cols:
+        g.append(_bbox(x, 44, 270, 112, t, ["標準のメンバー"] + subs, col=col, fill=_tint(col, 6)))
+    _ar(g, u, [(540, 100), (576, 100)], WARN, "w")
+    _ar(g, u, [(850, 100), (886, 100)], WARN, "w")
+    _tx(g, 558, 90, "承認", 9.5, WARN, 700, "middle")
+    _tx(g, 868, 90, "承認", 9.5, WARN, 700, "middle")
+    _tx(g, 270, 174, "マイグレーションの型で足す担当（段の人数 3〜5 人の中で入れ替える）", 11, WARN, 700)
+    _member(g, 270, 184, 270, 82, "asis-analyst", "現行の調査", "ソース・DB・帳票・IF・運用の記録を読む", "持っていく・変える・捨てるの仕分け", WARN, dash=True)
+    _member(g, 580, 184, 270, 82, "migration-mapper", "現行 → 新の対応表", "機能・項目・コード値と変換の規則", "意図した差・伏せる項目の一覧", WARN, dash=True)
+    _member(g, 890, 184, 130, 82, "data-migrator", "移行", "スクリプト", "リハーサル・戻し", WARN, dash=True)
+    _member(g, 1030, 184, 130, 82, "compare-runner", "現新比較", "差を分類", "不一致は戻す", WARN, dash=True)
+    outs = [(270, ["現行の機能・データの一覧（AS）", "現行踏襲の範囲"]),
+            (580, ["対応表（MP）・移行方式の案", "成果物一覧の G-5"]),
+            (890, ["移行のスクリプトと記録", "現新比較の結果（エビデンス）"])]
+    for x, ls in outs:
+        g.append(_bbox(x, 280, 270 if x < 890 else 270, 64, "足す成果物", ls))
+    _gatebox(g, 580, 364, 580, 46, [("受入: E2E のエビデンス + 現新比較の結果（不一致 0、許容・意図の差は人が承認）", 700), ("関門の数と位置は標準と同じ", 400)])
+    _ar(g, u, [(1025, 344), (1025, 360)], WARN, "w")
+    _tx(g, 590, 436, "全体が案。型は当面 2 つ。型は CLAUDE.md の project_type で示し、足す担当・Skill・ルール・検査は Plugin の中の型の定義にまとめる", 10.5, M, 400, "middle")
+    _tx(g, 590, 454, "型ごとにチームを作らない（関門・Skill・hooks が型の数だけ増え、ハーネスの担当が持ちきれない）", 10.5, M, 400, "middle")
+    return _svg(1180, 468,
+                "案件の型（案）。チームは工程（要件定義・設計・実装）で切り、案件の型（標準 / マイグレーション）では切らない。"
+                "標準は入力が顧客の要望、期待値が顧客と決めた振る舞い。マイグレーションは入力が現行のシステム（ソース・DB・帳票・IF・バッチ）と要望、期待値が現行の動きと人が承認した意図した差。"
+                "マイグレーションの型では、要件定義に asis-analyst（現行の調査と仕分け）、設計に migration-mapper（現行から新への対応表・変換の規則・意図した差）、"
+                "実装に data-migrator（移行のスクリプト・リハーサル・戻し）と compare-runner（現新比較）を足し、成果物として現行の一覧・対応表・移行方式・現新比較の結果を足す。"
+                "人の関門の数と位置は標準と同じで、受入の証拠に現新比較の結果が加わる。",
+                "\n  ".join(g))
+
+
+def ddl_flow() -> str:
+    u = "a35"
+    g = [_mk(u)]
+    _tx(g, 20, 24, "DB の設計から DDL とマイグレーションまで — AI は YAML だけを書き、DDL とマイグレーションはプログラムと Actions が作る", 13.5, AC2, 700)
+    g.append(_bbox(20, 48, 210, 196, "何で起こすか（詳細の YAML）", ["振る舞い → Gherkin", "画面 → 画面定義の YAML", "API → OpenAPI", "データ → エンティティ定義の YAML", "ルール → 決定表の YAML", "人が読む形はどれも生成する"], col=T, fill=_tint(T, 6)))
+    g.append(_bbox(260, 48, 190, 96, "エンティティ定義", ["YAML（台帳 K3 の差分）", "data-architect が書く", "データスチュワードが承認"], col=T))
+    g.append(_bbox(480, 48, 150, 96, "生成器（プログラム）", ["AI を使わない", "同じ YAML → 同じ DDL", "tenant_id と RLS は", "ひな形から出す"], col=AC2, fill=_tint(AC2, 6)))
+    g.append(_bbox(660, 48, 140, 96, "db/schema.sql", ["あるべき姿の DDL", "生成物。手で直さない"]))
+    g.append(_bbox(830, 48, 160, 96, "Actions db-migrate", ["PR ごとに差分を取る", "次の版を PR に足す", "main を取り込んだら", "作り直す"], col=OK, fill=_tint(OK, 6)))
+    g.append(_bbox(1020, 48, 140, 96, "db/migrations", ["版つきの SQL", "マージ後は", "直さない"]))
+    _ar(g, u, [(230, 96), (256, 96)])
+    _ar(g, u, [(450, 96), (476, 96)])
+    _ar(g, u, [(630, 96), (656, 96)])
+    _ar(g, u, [(800, 96), (826, 96)])
+    _ar(g, u, [(990, 96), (1016, 96)])
+    g.append(_bbox(280, 176, 430, 68, "検査（PR に結果を書く）", ["破壊的な変更（表・列の削除）・データ次第で失敗する変更（NOT NULL の追加など）", "後方互換の崩れ・長いロック"], col=WARN, fill=_tint(WARN, 6)))
+    g.append(_bbox(740, 176, 190, 68, "人の承認", ["破壊的な変更は CODEOWNERS", "（データスチュワード）"]))
+    g.append(_bbox(960, 176, 200, 68, "反映", ["release の前に deploy-db", "ECS の 1 回実行タスク → Aurora"], col=OK))
+    _ar(g, u, [(1090, 144), (1090, 160), (495, 160), (495, 172)])
+    _ar(g, u, [(710, 210), (736, 210)])
+    _ar(g, u, [(930, 210), (956, 210)])
+    _tx(g, 280, 276, "差分から作れないもの（変え方の意図は差分に出ない）", 11.5, M, 700)
+    g.append(_bbox(280, 288, 290, 76, "名前の変更（表・列）", ["差分では削除と追加に見え、データが消える", "YAML の renamed_from から生成器が出す"], col=WARN))
+    g.append(_bbox(590, 288, 280, 76, "データの移し替え", ["空の列を埋める・表を分ける", "db/data/ に人が書き、版と順番を合わせる"]))
+    g.append(_bbox(890, 288, 270, 76, "道具が扱えないもの", ["RLS のポリシーは Atlas では有償版", "道具は N15 で決める"]))
+    g.append(_bbox(20, 268, 210, 96, "AI（data-architect）", ["YAML を書く・直す", "DDL とマイグレーションは", "書かない（hooks H3）"], col=T))
+    _tx(g, 590, 396, "全体が案。生成器と db-migrate は作っていない。差分を取る道具の候補は Atlas・sqldef・Alembic（N15）", 10.5, M, 400, "middle")
+    _tx(g, 590, 414, "台帳を正本にし DDL を台帳から作る方針（AI 駆動開発の将来像 §7.3）を、実装の手順まで下ろしたもの", 10.5, M, 400, "middle")
+    return _svg(1180, 428,
+                "DB の設計から DDL とマイグレーションまで（案）。詳細の YAML は、画面は画面定義の YAML、API は OpenAPI、データはエンティティ定義の YAML、ルールは決定表の YAML で書き、振る舞いは Gherkin で書く。"
+                "data-architect がエンティティ定義の YAML（台帳 K3 の差分）を書き、AI を使わない生成器が db/schema.sql（あるべき姿の DDL）を作る。"
+                "Actions の db-migrate が PR ごとに差分を取り、次の版のマイグレーションを db/migrations/ に足して検査する（破壊的な変更・データ次第で失敗する変更・後方互換の崩れ・長いロック）。"
+                "破壊的な変更はデータスチュワードが承認し、release の前に deploy-db が ECS の 1 回実行タスクで Aurora に当てる。"
+                "名前の変更（YAML の renamed_from）とデータの移し替え（db/data/ に人が書く）は差分から作れない。道具は N15 で決める。",
+                "\n  ".join(g))
+
+
+def compare_flow() -> str:
+    u = "a34"
+    g = [_mk(u)]
+    _tx(g, 20, 24, "現新比較 — 同じ入力を現行と新に流し、揺れる値を伏せて比べ、差を 4 つに分ける", 13.5, AC2, 700)
+    g.append(_bbox(20, 48, 190, 176, "同じ入力", ["業務の期間（日次・月次・締め・", "年次）と境界から選ぶ", "件数で網羅したと言わない", "本番の写しを使うなら", "どこでどう伏せるかは N48"], col=T))
+    g.append(_bbox(250, 48, 180, 76, "現行のシステム", ["顧客の環境で動かすか", "出力をもらう"]))
+    g.append(_bbox(250, 148, 180, 76, "新のシステム", ["検証環境（BDD のループ）"], col=OK))
+    g.append(_bbox(470, 48, 210, 76, "現行の出力（golden master）", ["tests/golden/ に置く", "AI は直せない（hooks H3）"], col=WARN, fill=_tint(WARN, 6)))
+    g.append(_bbox(470, 148, 210, 76, "新の出力", ["DB の更新・帳票・IF・画面"]))
+    g.append(_bbox(720, 48, 160, 176, "揺れる値を伏せる", ["日時・採番", "並び順", "伏せる項目は", "対応表に書き", "人が承認する"]))
+    g.append(_bbox(920, 48, 240, 176, "比べる観点", ["件数（テーブルごと）", "合計（金額・数量、科目別・月別）", "キー（漏れ・余り・重複）", "値（変換の規則どおりか）", "処理の結果（DB・帳票・IF・画面）", "期間の処理・時間・切替"], col=AC2, fill=_tint(AC2, 6)))
+    _ar(g, u, [(210, 86), (246, 86)])
+    _ar(g, u, [(210, 186), (246, 186)])
+    _ar(g, u, [(430, 86), (466, 86)])
+    _ar(g, u, [(430, 186), (466, 186)])
+    _ar(g, u, [(680, 86), (716, 86)])
+    _ar(g, u, [(680, 186), (716, 186)])
+    _ar(g, u, [(880, 136), (916, 136)])
+    cls = [(20, "一致", ["そのまま合格"], OK, False),
+           (308, "許容する差", ["丸め・日時の形式・並び順・採番", "伏せて比べる。人が承認した範囲だけ"], T, False),
+           (596, "意図した差", ["仕様の変更・現行の不具合の修正", "対応表に載せ、人が承認したものだけ"], AC2, False),
+           (884, "不一致", ["不具合か対応表の漏れ", "ループへ戻す（AI は分類し直せない）"], WARN, False)]
+    g.append(f'<path d="M1040,224 V246 H150 V258 M438,246 V258 M726,246 V258 M1014,246 V258" fill="none" stroke="{M}" stroke-width="1.6"/>')
+    for x, t, ls, col, d in cls:
+        g.append(_bbox(x, 262, 276, 76, t, ls, col=col, fill=_tint(col, 6)))
+    _gatebox(g, 20, 360, 1140, 46, [("受入の証拠: 観点ごとの差の件数と分類・不一致 0・承認した許容と意図の差の一覧（BDD のループの 7 と 8）", 700), ("現新比較の結果は E2E のエビデンスと一緒に PR に付ける", 400)])
+    _tx(g, 590, 432, "全体が案。golden master は現行の動きを記録するだけで、正しさは示さない（characterization test）。現行の不具合を引き継ぐか直すかは人が決める", 10.5, M, 400, "middle")
+    _tx(g, 590, 450, "許容する差の範囲と合格の条件を誰が決めるかは N47", 10.5, M, 400, "middle")
+    return _svg(1180, 464,
+                "現新比較（案）。業務の期間と境界から選んだ同じ入力を、現行のシステムと新のシステムに流す。現行の出力は golden master として tests/golden/ に置き、AI は直せない。"
+                "日時・採番・並び順など揺れる値を伏せてから、件数・合計・キー・値・処理の結果・期間の処理・時間・切替の観点で比べる。"
+                "差は一致・許容する差（人が承認した範囲）・意図した差（対応表に載せて人が承認したもの）・不一致（不具合か対応表の漏れ、ループへ戻す）の 4 つに分ける。"
+                "受入の証拠は観点ごとの差の件数と分類、不一致 0、承認した許容と意図の差の一覧。",
                 "\n  ".join(g))
 
 
@@ -4669,8 +4797,8 @@ def harness_hooks() -> str:
     _tx(g, 20, 24, "ハーネスの部品 — どこに置き、hooks がセッションのどの時点で効くか", 13.5, AC2, 700)
     cols = [(20, "ハーネスの Plugin（共通・版で配る）", AC2,
              ["Skill: req-team・design-team・build-loop", "  req-extract・estimate・design-docs", "  trace-check・spec-gen・test-plan",
-              "  e2e-evidence・review・status", "Subagent: 3 チームのメンバー約 25", "hooks のスクリプト（H1〜H12）", "検査のスクリプト・テンプレート"]),
-            (410, "案件リポジトリ（案件ごと）", T,
+              "  e2e-evidence・review・status ほか", "Subagent 約 30・案件の型の定義", "hooks のスクリプト（H1〜H12）", "検査のスクリプト・テンプレート"]),
+            (410, "アプリのリポジトリ（案件ごと）", T,
              ["CLAUDE.md（200 行未満）", "  チームと触ってよい場所・人の関門", "  やってはいけないこと・完了の言い方",
               ".claude/rules/（対象パスつき）", "  requirements・design・spec-writing", "  testing・coding・infra・security",
               ".claude/settings.json・.mcp.json（版を固定）"]),
@@ -4713,8 +4841,8 @@ def harness_hooks() -> str:
                                                                    "TaskCompleted・TeammateIdle は終了コード 2 で完了を止めて差し戻す（Agent Teams）"], col=AC))
     _tx(g, 590, 482, "全体が案。H2 の伏せ字の範囲は N45、Skill と Subagent の数は試しに 1 機能を通してから見直す", 10.5, M, 400, "middle")
     return _svg(1180, 498,
-                "ハーネスの部品と hooks（案）。置き場所は 3 つ: ハーネスの Plugin（Skill: req-team・design-team・build-loop など 15、Subagent 約 25、hooks のスクリプト、検査とテンプレート）、"
-                "案件リポジトリ（CLAUDE.md 200 行未満、対象パスつきのルール、settings.json と .mcp.json）、各人の手元（Agent Teams を有効にする設定）。"
+                "ハーネスの部品と hooks（案）。置き場所は 3 つ: ハーネスの Plugin（Skill: req-team・design-team・build-loop など 17、Subagent 約 30、hooks のスクリプト、検査とテンプレート、案件の型の定義）、"
+                "アプリのリポジトリ（CLAUDE.md 200 行未満、対象パスつきのルール、settings.json と .mcp.json）、各人の手元（Agent Teams を有効にする設定）。"
                 "hooks はセッションの流れの各時点で効く: SessionStart で状態を読む、UserPromptSubmit で顧客名を警告、PreToolUse で仕様書と期待値の書き換え・force push と本番の操作・書いてよい場所の外への書き込みを止める、"
                 "PostToolUse で整形・lint、SubagentStop で出力の形、TaskCompleted と TeammateIdle で成果物と検査、Stop で速い検査が通るまで続けさせる、PreCompact で途中の状態、SessionEnd で実行の記録。"
                 "Subagent の定義に書いた hooks は、プロジェクトの Subagent では -p で動かず、Plugin の Subagent では無視されるため、設定か Plugin に置く。",
@@ -4767,7 +4895,7 @@ if __name__ == "__main__":
         "implementation/05-product-standards": [("o-08", std_axes())],
         "implementation/06-docs-generation": [("e-05", doc_pipeline())],
         "implementation/07-change-intake": [("o-04", card_review())],
-        "implementation/08-agent-teams": [("a-26", teams_overview()), ("a-30", req_team()),
+        "implementation/08-agent-teams": [("a-26", teams_overview()), ("a-33", migration_profile()), ("a-34", compare_flow()), ("a-35", ddl_flow()), ("a-30", req_team()),
                                           ("a-31", design_team()), ("a-29", design_trace()),
                                           ("a-27", bdd_loop()), ("a-32", harness_hooks()),
                                           ("a-28", repos_aws())],

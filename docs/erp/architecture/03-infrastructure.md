@@ -80,7 +80,7 @@
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 85 件 / 実装済み 66</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 88 件 / 実装済み 69</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -850,7 +850,7 @@ PR の検査 V1〜V8 は [インプリメント設計「知識からデータモ
 
 > PostgreSQL の公式ドキュメント（5.9 Row Security Policies、2026-12-15 取得）: 表の所有者は通常 RLS を素通りし、`ALTER TABLE ... FORCE ROW LEVEL SECURITY` を付けると所有者にもかかる。スーパーユーザーと `BYPASSRLS` 属性のロールは常に素通りする。
 
-**移行ツールは未決**（N15）。言語（Q-38）が Python なら Alembic、言語に依らないなら Flyway などが候補だ。条件は「版の順序と適用履歴を持つ」「SQL をそのまま書ける（RLS のポリシーを書くため）」「当てずに差分を見られる」の 3 つと置いた。
+**移行ツールは未決**（N15）。言語（Q-38）が Python なら Alembic、言語に依らないなら Flyway などが候補だ。条件は「版の順序と適用履歴を持つ」「SQL をそのまま書ける（RLS のポリシーを書くため）」「当てずに差分を見られる」の 3 つと置いた。[インプリメント設計「エージェントチームとハーネス」](../implementation/08-agent-teams.md) §5.6 は、エンティティ定義の YAML から DDL を生成し、次の版のマイグレーションを差分から Actions で作る案を出した。この案を採るなら条件に「あるべき姿の DDL との差分から次の版を作れる」が加わり、候補に Atlas・sqldef が入る（Atlas は RLS のポリシーを有償版でだけ扱う）。
 
 ### 8.3 Glue に意味を入れる（③）
 

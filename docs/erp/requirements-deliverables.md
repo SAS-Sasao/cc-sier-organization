@@ -79,7 +79,7 @@
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 85 件 / 実装済み 66</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 88 件 / 実装済み 69</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -266,7 +266,7 @@ AI 駆動開発の将来像（`AR-06`）は、置き場所はアーキテクチ�
 | D-1 | 非機能要求一覧 | IPA 非機能要求グレードを下敷きにする | 開 投 | 要件定義 | — | ⚪ | ○ |
 | D-3 | セキュリティ・監査要件 | 監査証跡、アクセス制御 | 開 合 | 要件定義 | [インプリメント設計「プロダクトの標準」](implementation/05-product-standards.md)（`AI-05`） | 🟡 | ○ |
 | D-4 | 性能・規模要件 | 830 社 / 18 万 Lic を前提にした規模感 | 開 | 要件定義 | — | ⚪ | ○ |
-| D-5 | 移行要件 | 現行レガシーからの AX マイグレーション | 開 投 | 要件定義 | — | ⚪ | ○ |
+| D-5 | 移行要件 | 現行レガシーからの AX マイグレーション | 開 投 | 要件定義 | [インプリメント設計「エージェントチームとハーネス」](implementation/08-agent-teams.md)（`AI-08`）§7（現行の調査・現行踏襲の範囲の作り方） | ⚪ | ○ |
 | D-6 | 運用・保守要件 | 法改正対応のランニング含む | 投 開 | 要件定義 | — | ⚪ | △ |
 | E-6 | **GitHub 運用標準** | リポジトリ構成・ブランチ・権限・PR・Actions・Pages | 開 | 要件定義 | [インプリメント設計「GitHub」](implementation/03-github.md)（`AI-03`） | 🟡 | ○ |
 | E-7 | **クラウド標準（AWS / Vercel）** | 環境構成・IaC・命名・ネットワーク・監視・コスト管理 | 開 | 要件定義 | [インプリメント設計「クラウド」](implementation/04-cloud.md)（`AI-04`）・[インフラ構成](architecture/03-infrastructure.md)（`AR-03`） | 🟡 | ○ |
@@ -323,7 +323,7 @@ AI 駆動開発の将来像（`AR-06`）は、置き場所はアーキテクチ�
 | G-2 | 外部 IF 設計（案） | C-5 を受けた項目・電文・エラー処理 | 開 | 概要設計 | — | ⚪ | — |
 | G-3 | アーキテクチャ方針・確定版（案） | E-1・E-8 の確定。サービス HUB の方式（未決 N21）を含む | 開 | 概要設計 | [アーキテクチャ全体像](architecture/00-overview.md)（`AR-00`）・[システム構成](architecture/02-system.md)（`AR-02`）・[インフラ構成](architecture/03-infrastructure.md)（`AR-03`）・[データの置き場所と管理](architecture/05-data-future.md)（`AR-05`） | 🟡 | — |
 | G-4 | テナント分離方式（案） | D-2 を受けた分離の実装方式 | 開 | 概要設計 | [ERP 入門「全データ保有とマルチテナント」](basics/05-data-tenant.md)（`LB-05`）・データモデル（`AR-04`）・[インプリメント設計「プロダクトの標準」](implementation/05-product-standards.md)（`AI-05`） | 🟡 | — |
-| G-5 | 移行方式（案） | D-5 を受けた移行の手順と順番 | 開 | 概要設計 | — | ⚪ | — |
+| G-5 | 移行方式（案） | D-5 を受けた移行の手順と順番 | 開 | 概要設計 | [インプリメント設計「エージェントチームとハーネス」](implementation/08-agent-teams.md)（`AI-08`）§7（対応表・現新比較） | ⚪ | — |
 <!-- /deliverables:bd -->
 
 ---

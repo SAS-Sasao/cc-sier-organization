@@ -641,14 +641,24 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>特許庁の設計書関連図は様式案 1 の 1 ページだけを読んだ。ガイドライン本体の設計書の一覧は読んでいない。クラス設計・モジュール構成の設計書の標準は、日本語の公的な資料では見つからなかった</li>
 <li>Agent Teams・Subagent・hooks の仕様は 2026-12-18 の公式ドキュメントで確かめたが、実際にチームを作って動かしてはいない。とくに「Subagent の定義に書いた hooks がヘッドレスで動かない」ことと、<code>agent_type</code> で実装の Subagent を見分けて止める H3 は試していない</li>
 <li>Agent Teams のトークンの使用量と費用は測っていない。段階ごとに 3〜5 人ずつ立てる分け方（公式の推奨に合わせた案）で、要件定義・設計が 1 セッションに収まるかも試していない</li>
-<li>Skill 15・Subagent 約 25 という数は、書いた一覧を数えたもので、1 機能を通して要るかどうかを試していない</li>
+<li>Skill 17・Subagent 約 30（マイグレーションの型で足す分を含む）という数は、書いた一覧を数えたもので、1 機能を通して要るかどうかを試していない</li>
 <li>Backlog の MCP サーバーがあるか、チャット（Slack・Teams）の MCP サーバーで読める範囲は確かめていない</li>
 <li>見積もりで過去案件の型（K9）を引くのは、使ってよい範囲（N31）が決まっていないため、いまはできない</li>
 <li>仕様のカタログに Glue Data Catalog の業務文脈を使う案は、Glue Data Catalog が仕様の項目の対応を載せるのに向くかを試していない。東京で業務文脈が使えるかも確かめていない（データの置き場所と管理の確認事項と同じ）</li>
 <li>GitHub が用意するランナーでループを回すときの実行の時間の上限と費用は確かめていない</li>
 <li>Actions の成果物（artifact）の保存の期間の既定は確かめていない</li>
-<li>Subagent の定義のどの項目が効くか（§7.5。Plugin の Subagent で無視される項目、チームメイトで効く項目）は公式ドキュメントの記述で、Plugin で配った Subagent・in-process のチームメイトで試していない。パスで書き込みを止める hooks H12 も作っていない</li>
+<li>Subagent の定義のどの項目が効くか（§8.5。Plugin の Subagent で無視される項目、チームメイトで効く項目）は公式ドキュメントの記述で、Plugin で配った Subagent・in-process のチームメイトで試していない。パスで書き込みを止める hooks H12 も作っていない</li>
 <li>特許庁の様式案の PDF は User-Agent を付けないと 403 を返す（2026-12-18）。C4 モデルはトップページの概要だけを読んだ</li>
+<li>案件ごとに 2 つのリポジトリ（アプリ・インフラ）にする形は、どの案件でも作っていない。GitHub OIDC の信頼の条件でロールをリポジトリごとに絞れることと、アプリの反映だけを許すロールの権限の範囲は、AWS と GitHub の公式ドキュメントで確かめていない</li>
+<li>Projects の自動で載せる workflow の数（Free 1・Pro と Team 5・Enterprise Cloud 20）は 2026-12-19 の GitHub の公式ドキュメントで確かめた。本組織の GitHub のプランは確かめていない</li>
+<li>マイグレーションの型（§7）は IPA のセミナー資料（ガイドの解説、39 ページ）を読んで組んだ。ガイドの本体（再構築手法の選択・計画策定・事例）は読んでいない。資料に「現新比較」の語は無く、§7.4 の観点と差の分類は筆者の整理</li>
+<li>characterization test の出典は Wikipedia と J. B. Rainsberger の記事で、Michael Feathers の原著は読んでいない</li>
+<li>マイグレーションで足す 4 担当・Skill 2 つ・<code>tests/golden/</code> の守りは作っていない。現行のシステムが顧客の環境にしか無い場合に、現行の出力をどう受け取るかも試していない</li>
+<li>案件の型を CLAUDE.md の <code>project_type</code> で示し、型の定義を Plugin にまとめる形は、Plugin でそうした切り替えができるかを確かめていない</li>
+<li>YAML から HTML と M365（Word・Excel・PowerPoint）を生成する変換は無い（インプリメント設計「ドキュメント生成」はいま Markdown を原本にしている）</li>
+<li>Atlas の公式の機能表（Feature Compatibility、2026-12-19 取得）は、CLI の機能の表で「Migration Linting」を有償版とし、検査の規則の表で破壊的な変更・後方互換の崩れ・データ次第の変更を無償としている。どちらが正しいか（無償版で PR の検査に使えるか）は確かめていない</li>
+<li>生成器（エンティティ定義の YAML → DDL）と <code>db-migrate</code> の workflow は作っていない。<code>renamed_from</code> から名前の変更を出す方法、RLS のポリシーのひな形、版の作り直し（main を取り込んだとき）は試していない。Atlas・sqldef が名前の変更をどう扱うかも確かめていない</li>
+<li>差分を取るのに要る空の PostgreSQL を Actions の中でどう立てるか（Atlas は dev-url と呼ぶ）は試していない。有償版の費用は見積もっていない</li>
 </ol>
 <h2 id="h24">AI-09 インプリメント設計 09 BDD のループ（AI 用の設計書から E2E とエビデンスまで）</h2>
 <p>文書: <a href="implementation/09-bdd-loop.html">インプリメント設計 09 BDD のループ</a></p>
@@ -663,6 +673,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>単体テスト・API のテストの道具は、製品の言語が決まっていないため決めていない</li>
 <li>ヘッドレスの JSON の出力に費用が入ることは公式ドキュメントで確かめたが、Actions（claude-code-action）から周回ごとに取り出す方法は試していない</li>
 <li>ループ（§4.1 の 8 段）は作っていない・回していない。hooks H3・H6、<code>spec-check</code>、エビデンスのまとめ方もすべて案で、動かしていない</li>
+<li>§4.6 のマイグレーションの型の段の違いは案で、現新比較をループの中で回したことは無い。golden master を取る入力の選び方（業務の期間と境界）で足りるかも確かめていない</li>
 </ol>
 <h2 id="h25">LB-00 ERP 入門 — 学習ロードマップ</h2>
 <p>文書: <a href="basics/00-curriculum.html">ERP 入門 — 学習ロードマップ</a></p>
@@ -827,7 +838,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="revision-history.html">改版履歴</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-18 15:36</p>
+  <p class="updated">生成: 2026-12-19 00:20</p>
 </div>
 
 <div id="figBar">

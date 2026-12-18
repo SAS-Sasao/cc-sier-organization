@@ -87,7 +87,7 @@
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 85 件 / 実装済み 66</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 88 件 / 実装済み 69</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -580,7 +580,7 @@ K1〜K8 は [AI 駆動開発の将来像](architecture/06-ai-driven-future.md) �
 | 05 | [プロダクトの標準](implementation/05-product-standards.md) | X-11 / X-12 / L-19〜L-21 |
 | 06 | [ドキュメント生成](implementation/06-docs-generation.md) | L-16 |
 | 07 | [顧客からの改修受付](implementation/07-change-intake.md) | L-18 |
-| 08 | [エージェントチームとハーネス](implementation/08-agent-teams.md) | L-02 / L-03 / L-04 / L-06 / X-09（X-01〜X-03・X-07 の 3 チームの一覧） |
+| 08 | [エージェントチームとハーネス](implementation/08-agent-teams.md) | L-02 / L-03 / L-04 / L-06 / L-13（IaC のリポジトリ）/ X-09（X-01〜X-03・X-07 の 3 チームの一覧）。マイグレーションは案件の型として担当と検査を足す |
 | 09 | [BDD のループ](implementation/09-bdd-loop.md) | L-08 / L-09 / L-10（AI 用の設計書は L-06） |
 
 ### 5.1 分け方

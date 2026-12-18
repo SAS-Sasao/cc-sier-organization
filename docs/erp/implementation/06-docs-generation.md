@@ -79,7 +79,7 @@
   <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
-  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 85 件 / 実装済み 66</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 88 件 / 実装済み 69</text>
   <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
@@ -190,6 +190,7 @@
 | 2 | 変換で再現できるか。できないなら、どこまでを変換に任せるか |
 | 3 | 承認後の版をどこに置くか（SharePoint か Git か） |
 | 4 | 図をどう埋め込むか |
+| 5 | AI 駆動開発の案件の文書（要件定義書・設計書）は YAML を原本にする案（[インプリメント設計「エージェントチームとハーネス」](08-agent-teams.md) §5.3）。YAML から HTML と M365（Word・Excel・PowerPoint）を生成する変換をどう作るか |
 
 > **社内フォーマットが決まっている場合、Markdown からの変換では再現できない可能性がある。** その場合は「中身は MD、体裁はテンプレート」の分離が要る。**未検証。**
 
