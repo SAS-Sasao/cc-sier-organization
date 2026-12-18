@@ -4468,7 +4468,7 @@ def design_team() -> str:
     A, D, S = AC2, T, AC
     rows = [
         [("system-architect", "アーキテクチャと諸元", "C4 のコンテナ図・配置・ADR", "C4・arc42（横断の概念）", A, False, "1"),
-         ("data-architect", "データ設計", "エンティティ・ER・CRUD・DDL 案", "特許庁: エンティティ一覧・定義", A, False, "2"),
+         ("data-architect", "データ設計", "エンティティ定義の YAML・ER・CRUD", "特許庁: エンティティ一覧・定義", A, False, "2"),
          ("module-designer", "モジュール構成とクラス", "層・依存の向き・主要なクラス", "arc42: ビルディングブロック", A, False, "2")],
         [("function-designer", "機能とバッチ", "機能一覧・機能設計書・バッチ", "特許庁: 機能一覧・バッチ一覧", D, False, "2"),
          ("ux-designer", "画面と帳票（UI/UX）", "画面一覧・遷移図・画面設計書", "特許庁: 画面一覧・遷移図", D, False, "2"),
@@ -4499,7 +4499,7 @@ def design_team() -> str:
     _tx(g, 20, 514, "クラス設計は、モジュールの境界・依存の向き・業務の言葉と対応する主要なクラスまでを設計で決め、細かいクラス図はコードから生成して検査に使う（案）", 10.5, M)
     return _svg(1180, 530,
                 "設計チームの構成（案）。入力は承認済みの要件（req/vN）・知識・過去案件の設計・プロダクトの標準。リードは設計の担当と Skill design-team。"
-                "先に system-architect が C4 のコンテナ図・配置・ADR・諸元を出す。並行して data-architect（エンティティ・ER・CRUD・DDL 案）、module-designer（モジュール構成と主要なクラス）、"
+                "先に system-architect が C4 のコンテナ図・配置・ADR・諸元を出す。並行して data-architect（エンティティ定義の YAML・ER・CRUD。DDL は生成器が作る）、module-designer（モジュール構成と主要なクラス）、"
                 "function-designer（機能一覧・機能設計書・バッチ）、ux-designer（画面一覧・遷移図・画面設計書・帳票）、interface-designer（外部 IF・API・データフロー）が書く。"
                 "そのあと spec-writer が Gherkin のシナリオと詳細の YAML を書き、test-designer が単体テスト仕様（パターン網羅と期待値）を書き、spec-challenger が攻める。リードは Skill trace-check で要件から機能・画面・API・データへの ID のつながりを検査する。"
                 "担当は特許庁の設計書関連図、C4 モデル、arc42 と、BDD の記事（Cucumber・O'Reilly Radar）から引いた。design-reviewer が 3 観点で採点し、人が承認して仕様書を凍結（タグ spec/vN）し、実装チームへ渡す。",

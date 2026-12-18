@@ -440,7 +440,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 |---|---|---|---|
 | RFP 項目一覧 | RFP を 1 項目ずつに分けたもの: 本文・出典（ファイル・ページなど）・種類（要求・制約・前提・提出物・評価の基準）・行き先（要望 `RQ` / 対象外と理由 / 問合せ `INQ`）（§4.5） | `RFP-NNN` | `req-elicitor` |
 | 入力の整理表 | 取り込んだ発言・チケットを要望・課題・決定・質問・前提に分けた一覧と出典（§4.5） | — | `req-elicitor` |
-| 要望一覧 | 要望・出典・要望を出した人・扱い（要件にした／対象外／未決） | `RQ-001` | `req-elicitor` |
+| 要望一覧 | 要望・出典・要望を出した人（記号か役割。§4.5 の伏せ字）・扱い（要件にした／対象外／未決） | `RQ-001` | `req-elicitor` |
 | スコープ定義 | 対象・対象外・前提・制約 | — | `scope-analyst` |
 | 未決の一覧（プレースホルダ） | 決まっていないこと・決める人・期限・止まるもの | `Q-NN`（本案件の未決事項台帳と同じ形） | `scope-analyst` |
 | 問合せ一覧 | 顧客に聞くこと: 出典・種類・問い・推す案・止まるもの・回答期限・状態・回答と反映先（§4.6）。人が読む形は YAML から Excel を生成する | `INQ-NNN` | リード（候補はメンバー・設計チーム） |
@@ -487,7 +487,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 | 守り | 中身 |
 |---|---|
 | 読むだけ | 投稿・課題の作成・更新・削除・メールの送信・ファイルの変更の道具は、案件のリポジトリの `settings.json` の deny で止める。claude.ai のコネクタは、組織の設定で道具ごとに止められる（`blocked` にすると Claude Code は道具を見せない。公式ドキュメント）。トークンも読み取りの権限に絞る |
-| 伏せ字 | MCP の道具の出力を hooks H13（`PostToolUse`）が受け、顧客名・個人の名前・メールアドレス・電話番号を置き換えてから AI に渡す。`PostToolUse` の hooks は道具の出力を差し替えられる（公式ドキュメント、`updatedToolOutput`） |
+| 伏せ字 | MCP の道具の出力を hooks H13（`PostToolUse`）が受け、顧客名・個人の名前・メールアドレス・電話番号を置き換えてから AI に渡す（`updatedToolOutput`。公式ドキュメント）。**個人の名前は、案件の中で同じ人を同じ記号（例: `P-07`）に置き換え、記号と実名の対応表は AI が読めない場所に置く**（要望を出した人・決めた人を記号で追えるようにするため。役割で書く案もある。方針は N45）。置き換えた値は道具の出力の形に合わせる（合わないと元の出力が渡ることがある）。**置き換わるのは Claude が見る出力だけで、OpenTelemetry のスパンなどの計測は置き換える前の元の出力を記録する**（公式ドキュメント）ため、計測と実行の記録（H11）に元の顧客情報が残らないかを確かめる |
 | 読む範囲 | 読むチャンネル・プロジェクト・期間を案件の設定に書き、それ以外は読まない |
 | 認証情報 | `.mcp.json` には書かず、環境変数で渡す（`.mcp.json` は環境変数の展開に対応する。公式ドキュメント） |
 | 記録 | どの道具で何を何件読んだかを実行の記録に残す（hooks H11） |
@@ -500,7 +500,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 2. 種類に分ける: 要望・課題・決定・質問・前提
 3. 出典（システム・ID・URL・取得日時）を付ける
 4. 言い方の割れと、決まっていないことを分ける。決まっていないことは `scope-analyst` のプレースホルダへ、顧客に聞くことは問合せの候補としてリードへ回す（§4.6）
-5. 決定は決定の記録へ回す（誰がいつ決めたかを出典から引く）
+5. 決定は決定の記録へ回す（誰がいつ決めたかを出典から引く。人は記号か役割で書く）
 
 ### 4.6 問合せ一覧 — 明確でない要件・設計できない粒度を顧客に聞く
 
@@ -542,7 +542,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 
 <!-- diagram:a-31 -->
 
-<svg viewBox="0 0 1180 530" role="img" aria-label="設計チームの構成（案）。入力は承認済みの要件（req/vN）・知識・過去案件の設計・プロダクトの標準。リードは設計の担当と Skill design-team。先に system-architect が C4 のコンテナ図・配置・ADR・諸元を出す。並行して data-architect（エンティティ・ER・CRUD・DDL 案）、module-designer（モジュール構成と主要なクラス）、function-designer（機能一覧・機能設計書・バッチ）、ux-designer（画面一覧・遷移図・画面設計書・帳票）、interface-designer（外部 IF・API・データフロー）が書く。そのあと spec-writer が Gherkin のシナリオと詳細の YAML を書き、test-designer が単体テスト仕様（パターン網羅と期待値）を書き、spec-challenger が攻める。リードは Skill trace-check で要件から機能・画面・API・データへの ID のつながりを検査する。担当は特許庁の設計書関連図、C4 モデル、arc42 と、BDD の記事（Cucumber・O'Reilly Radar）から引いた。design-reviewer が 3 観点で採点し、人が承認して仕様書を凍結（タグ spec/vN）し、実装チームへ渡す。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 530" role="img" aria-label="設計チームの構成（案）。入力は承認済みの要件（req/vN）・知識・過去案件の設計・プロダクトの標準。リードは設計の担当と Skill design-team。先に system-architect が C4 のコンテナ図・配置・ADR・諸元を出す。並行して data-architect（エンティティ定義の YAML・ER・CRUD。DDL は生成器が作る）、module-designer（モジュール構成と主要なクラス）、function-designer（機能一覧・機能設計書・バッチ）、ux-designer（画面一覧・遷移図・画面設計書・帳票）、interface-designer（外部 IF・API・データフロー）が書く。そのあと spec-writer が Gherkin のシナリオと詳細の YAML を書き、test-designer が単体テスト仕様（パターン網羅と期待値）を書き、spec-challenger が攻める。リードは Skill trace-check で要件から機能・画面・API・データへの ID のつながりを検査する。担当は特許庁の設計書関連図、C4 モデル、arc42 と、BDD の記事（Cucumber・O'Reilly Radar）から引いた。design-reviewer が 3 観点で採点し、人が承認して仕様書を凍結（タグ spec/vN）し、実装チームへ渡す。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a31m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a31a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a31w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a31g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a31c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
   <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">設計チーム — 特許庁の設計書関連図・C4 モデル・arc42、BDD の記事から引いた担当</text>
   <rect x="20" y="112" width="180" height="198" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
@@ -566,7 +566,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
   <rect x="445" y="120" width="3.5" height="68" rx="1.5" fill="var(--accent2)"/>
   <text x="457" y="131" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">data-architect</text>
   <text x="457" y="149" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">データ設計</text>
-  <text x="457" y="166" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">エンティティ・ER・CRUD・DDL 案</text>
+  <text x="457" y="166" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">エンティティ定義の YAML・ER・CRUD</text>
   <text x="457" y="184" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent2)">特許庁: エンティティ一覧・定義</text>
   <circle cx="621" cy="127" r="9" fill="var(--accent2)"/><text x="621" y="130.6" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg)">2</text>
   <rect x="650" y="112" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.4"/>
@@ -1764,7 +1764,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 |---|---|---|
 | E2E の実行先 | PoC 段階は Vercel のプレビュー（D-12）。AWS の検証環境ができたら、IaC で作った検証環境（ECS・Aurora）に出して E2E を回す | 検証環境は無い（D-12） |
 | エビデンスの置き場 | Actions の成果物（artifact）。検証環境ができたら S3 に移す | — |
-| 認証 | GitHub OIDC。長期の鍵を置かず、AI に書き込みの鍵を渡さない。環境を変えるロールはインフラのリポジトリだけ、アプリのリポジトリはアプリの反映だけ（§9.1） | 本リポジトリでは使っていない |
+| 認証 | GitHub OIDC。長期の鍵を置かず、AI に書き込みの鍵を渡さない。環境を変えるロールはインフラのリポジトリだけ、アプリのリポジトリはアプリとスキーマの反映だけ（§9.1） | 本リポジトリでは使っていない |
 | 環境のデータ・運用 | [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §9.10・§9.11 のとおり（IaC・AWS Ops Agent は読み取りから） | — |
 
 ### 10.2 近い将来 — 仕様書を AWS のカタログで管理する

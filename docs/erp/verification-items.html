@@ -663,7 +663,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>テストの名前に <code>UT-NNN</code> を入れて 1 パターン 1 テストを検査する方法は、言語とテストの道具（Q-38）が決まるまで試せない</li>
 <li>claude.ai の Microsoft 365 のコネクタが Teams の会議の文字起こし・チャットと SharePoint・OneDrive のファイルを読めることは公式ドキュメントで確かめたが、つないで試していない。自社の Claude の契約（Team・Enterprise か）と Microsoft 365 のテナントで、Entra の承認と Teams の文字起こしの設定ができるかは確かめていない。顧客のテナントにある議事録・ファイルを、こちらのアカウントで読めるか（ゲストの権限）も確かめていない</li>
 <li>Backlog・Atlassian・Slack の MCP は公式のページを読んだだけで、つないでいない。読み取りだけのトークンで動くか、settings.json の deny で書き込みの道具を全部止められるか（道具の名前の一覧）は確かめていない</li>
-<li>hooks H13 の伏せ字（<code>updatedToolOutput</code> で MCP の出力を置き換える）は作っていない。名前を正しく見つけられる割合も測っていない</li>
+<li>hooks H13 の伏せ字（<code>updatedToolOutput</code> で MCP の出力を置き換える）は作っていない。名前を正しく見つけられる割合も測っていない。<code>updatedToolOutput</code> で置き換わるのは Claude が見る出力だけで、OpenTelemetry のスパンなどの計測は元の出力を記録する（公式ドキュメント）。置き換えた値を MCP の道具の出力の形に合わせられるか、計測と実行の記録（H11）に元の顧客情報が残らない設定にできるか、同じ人を同じ記号にする対応表をどこに置くかは試していない</li>
 <li><code>GITHUB_TOKEN</code> で PR のブランチに push したコミットで、ルールセットの必須の検査がどう扱われるか（公式ドキュメントは、別の workflow は起動せず、PR の更新は承認待ちで起動すると書く）は試していない。必須の検査を通す方法（同じ workflow の中で検査を終える・GitHub App のトークンで push する）は決めていない</li>
 <li>プレビューの環境をインフラのリポジトリで前もって作り、アプリのリポジトリからはサービスの更新だけを行う形（§9.4 の <code>e2e</code>）は、PR を並べて流せるかを含め試していない</li>
 <li>Anthropic の公式の Plugin の一覧（marketplace.json）に Microsoft 365 の Plugin が無いことは 2026-12-19 に確かめた。今後足される可能性は追っていない。Microsoft の Work IQ MCP の費用と、claude.ai のコネクタとの違いは比べていない</li>
@@ -849,7 +849,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="revision-history.html">改版履歴</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-19 00:40</p>
+  <p class="updated">生成: 2026-12-19 00:42</p>
 </div>
 
 <div id="figBar">
