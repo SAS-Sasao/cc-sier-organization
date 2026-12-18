@@ -340,7 +340,7 @@ def positioning(current: str, sub: str = "") -> str:
                     [("要件定義まで 21 / から 24", 10.5, M, 400)],
                     current=(current == "requirements-deliverables")))
     g.append(docbox(COLS[2][0], 338, COLS[2][1], 54, "PM-05 図の棚卸し",
-                    [("図 76 件 / 実装済み 57", 10.5, M, 400)],
+                    [("図 77 件 / 実装済み 58", 10.5, M, 400)],
                     current=(current == "diagram-inventory")))
 
     for i in range(3):
@@ -534,6 +534,59 @@ def dx_level_map() -> str:
             f'データの設問 5・6 は訴求点の選び方、人材の設問 22 は伴走の重み、定量指標のデータ鮮度・決算の日数・業務のデジタル化率は削減の根拠に使う。どちらかがレベル 4 以上の企業としきい値は未決。" '
             f'style="width:100%;height:auto;min-width:900px;max-width:1160px;display:block;margin:4px auto;'
             f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
+
+
+# ════════════════════════════════════════════════════════════
+# Y-08 最終的なターゲット — 2026-12-18 オーナー指示: 最終的なターゲットは絵で分かりやすく
+#   条件を入れ子の枠で絞り、一番内側（DX レベル 3 以下）を 0〜1 / 2〜3 に分ける。右にどこから当たるか。
+# ════════════════════════════════════════════════════════════
+def target_map() -> str:
+    G = OK
+    g = []
+    layers = [(20, 40, 700, 470, "国内の法人 233 万社（うち企業 163 万社）", "ブループリントの数字", BD, BG3, 1.2),
+              (40, 84, 660, 414, "中小企業・年商 20 億円以上（目安）", "社数は未確認", BD, BG2, 1.2),
+              (60, 128, 620, 358, "製造（生産管理）・販売が主", "社数は未確認", BD, BG3, 1.2),
+              (80, 172, 580, 302, "DX レベル 3 以下 — 狙う顧客（D-16）", "レベル 4〜5 は未決（N40）", G,
+               f"color-mix(in srgb,{G} 6%,{BG2})", 2.4)]
+    for x, y, w, h, t, r, col, fill, sw in layers:
+        g.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fill}" stroke="{col}" stroke-width="{sw}"/>')
+        g.append(f'<text x="{x+16}" y="{y+27}" font-size="13.5" font-weight="700" fill="{T}">{t}</text>')
+        g.append(f'<text x="{x+w-16}" y="{y+27}" text-anchor="end" font-size="10.5" fill="{M}">{r}</text>')
+    cards = [(100, WARN, "レベル 0〜1", "DX が進んでいない",
+              ["入口: AX コンサルティング・", "　AX マイグレーション（道筋 1・2）", "訴求: 守り — 二重入力と突合を", "　減らす（案）", "業務の見直しとシステムの入れ替えの", "両方が要る"]),
+             (375, G, "レベル 2〜3", "既存システムの移行の対象",
+              ["入口: AX マイグレーション、または", "　直接の導入（どちらかは未確認）", "訴求: 攻め — 1 つに持ったデータで", "　経営を決める（案）", "部門ごとのシステムの寄せ集めを", "1 つにまとめる"])]
+    for x, col, t, sub, lines in cards:
+        g.append(f'<rect x="{x}" y="214" width="265" height="240" rx="10" fill="{BG2}" stroke="{col}" stroke-width="2"/>')
+        g.append(f'<text x="{x+16}" y="244" font-size="15" font-weight="700" fill="{col}">{t}</text>')
+        g.append(f'<text x="{x+16}" y="266" font-size="12.5" font-weight="700" fill="{T}">{sub}</text>')
+        g.append(f'<line x1="{x+16}" y1="280" x2="{x+249}" y2="280" stroke="{B}"/>')
+        for i, ln in enumerate(lines):
+            g.append(f'<text x="{x+16}" y="{302+i*22}" font-size="11" fill="{M if i >= 4 else T}">{ln}</text>')
+    g.append(f'<text x="770" y="30" font-size="13.5" font-weight="700" fill="{AC2}">どこから当たるか</text>')
+    srcs = [(70, "既存: 勤怠・経費・明細の利用企業",
+             ["830 社・18 万 Lic と読める（Q-15）", "→ アップセル（道筋 3。D-16）", "勤怠・経費・明細 → HCM・会計 → ERP（案）", "条件に合わない企業は HCM・会計まで（案）"], True),
+            (200, "既存: 案件で取引のある企業",
+             ["ERP カスタマイズ・AX → 置き換え（案）", "SES・ERP と無関係の受託", "　→ クロスセルにもなる（見立て）", "数と内訳は未確認"], False),
+            (330, "新規",
+             ["入口の事業から（道筋 1・2。D-16）", "AX マイグレーション・AX コンサルティング", "届け方はマーケティング素案（A-9）で決める"], True)]
+    for y, t, subs, solid in srcs:
+        g.append(_bbox(770, y, 370, 110, t, subs, col=G if solid else None))
+        d = '' if solid else ' stroke-dasharray="5 4"'
+        g.append(f'<line x1="770" y1="{y+55}" x2="664" y2="{y+55}" stroke="{G}" stroke-width="2.2"{d} marker-end="url(#y8g)"/>')
+    g.append(f'<text x="580" y="540" text-anchor="middle" font-size="10.5" fill="{M}">'
+             f'緑の実線は D-16（オーナー決定）。点線は売り方が案・見立てで未決。外側の 233 万社・163 万社（ブループリント）を除き、どの層も社数は未確認。DX レベルの判定は §2.5</text>')
+    body = "\n  ".join(g)
+    return (f'<svg viewBox="0 0 1160 556" role="img" aria-label="最終的なターゲット。左は条件を入れ子の枠で絞った図で、外から国内の法人 233 万社（うち企業 163 万社、ブループリントの数字）、'
+            f'中小企業・年商 20 億円以上（目安）、製造（生産管理）・販売が主、DX レベル 3 以下（狙う顧客、D-16）。社数は外側以外は未確認。レベル 4〜5 は未決。'
+            f'一番内側を 2 つに分け、レベル 0〜1 は DX が進んでいない企業で、入口は AX コンサルティングと AX マイグレーション、訴求は守り（案）。'
+            f'レベル 2〜3 は既存システムの移行の対象で、入口は AX マイグレーションか直接の導入（未確認）、訴求は攻め（案）。'
+            f'右はどこから当たるか: 既存の勤怠・経費・明細の利用企業（830 社）はアップセル（D-16）で、勤怠・経費・明細から HCM・会計・ERP へ段階的に広げる案。'
+            f'既存の案件で取引のある企業は、ERP カスタマイズと AX の取引先は置き換え（案）、SES と ERP と無関係の受託の取引先はクロスセル（見立て）。新規は入口の事業から（D-16）。" '
+            f'style="width:100%;height:auto;min-width:900px;max-width:1160px;display:block;margin:4px auto;'
+            f'font-family:system-ui,sans-serif">\n'
+            f'  <defs><marker id="y8g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
+            f'<path d="M0 0 L10 5 L0 10 z" fill="{G}"/></marker></defs>\n  {body}\n</svg>')
 
 
 # ════════════════════════════════════════════════════════════
@@ -4206,7 +4259,7 @@ if __name__ == "__main__":
                                      ("a-01", with_strip(architecture(), {"L1", "GW", "L3", "L4", "L5", "L6", "X"})),
                                      ("a-02", module_maturity()),
                                      ("a-03", drawio_svg(A03_DRAWIO, "A03", A03_LABEL))],
-        "architecture/01-business": [("y-06", business_map()), ("y-07", dx_level_map()), ("y-05", biz_flow()), ("y-01", revenue_path())],
+        "architecture/01-business": [("y-06", business_map()), ("y-08", target_map()), ("y-07", dx_level_map()), ("y-05", biz_flow()), ("y-01", revenue_path())],
         "architecture/03-infrastructure": [("e-01", with_strip(system_landscape(), {"L1", "L2", "GW", "L3", "L4", "L5", "L6", "L7", "X"})),
                                           ("a-13", drawio_svg(A13_DRAWIO, "A13", A13_LABEL)),
                                           ("a-14", drawio_svg(A14_DRAWIO, "A14", A14_LABEL))],
