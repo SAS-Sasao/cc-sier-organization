@@ -136,6 +136,7 @@
 9. **要件定義の入力（顧客の RFP・チャット・議事録・チケット）は MCP（公式の Plugin・Skill があればそれ）で読み、API での取り込みは置かない（D-19）。整理まで要件定義チームが行う。** RFP（PDF・Word・PowerPoint・Excel）と Microsoft 365 の議事録・チャットは、Anthropic が提供する claude.ai の **Microsoft 365 のコネクタ**で読む案だ（Anthropic の公式の Plugin の一覧に Microsoft 365 の Plugin は無い）。書き込みの道具は止め、議事録・チャット・チケットは hooks で伏せ字にしてから AI に渡す。RFP は、出す時点で AI を使うことの合意を顧客と取るため伏せない（D-19。§4.5）
 10. **要件が明確でないもの・設計できない粒度の記載は、問合せ一覧（`INQ-NNN`）にして顧客に聞く。** 欠けや曖昧な言葉はプログラムで候補を出し、問いの形にするのは AI、送るのは PM だ。設計できない粒度の問合せが残ったままでは要件を承認しない（§4.6）
 11. **用語の意味は人が用語集（ユビキタス言語。`TM-NNN`）で決め、AI は確定した用語だけで書く。** AI は顧客の言い方とのずれを候補に上げ、プログラム（`spec-check`）が使わない言い方とエンティティ名のずれを拾う（§4.7）
+12. **要件定義の出すものは、業務要件とシステム要件に分ける。** 業務要件（`BR-NNN`）で誰の業務を、どう変えたいかを決め、システム要件（機能要件 `FN`・非機能要件 `NF`）は 1 行ずつ根拠の業務要件を持つ（§4.8）
 
 ---
 
@@ -300,7 +301,7 @@ Agent Teams を使わなくても、**同じ Subagent の定義を Subagent と�
 
 <!-- diagram:a-30 -->
 
-<svg viewBox="0 0 1180 530" role="img" aria-label="要件定義チームの構成（案）。入力は顧客の RFP（PDF・Word・PowerPoint・Excel）・議事録・チャット・チケット（MCP で読むだけにし、議事録・チャット・チケットは hooks H13 で伏せ字にしてから渡す。RFP は伏せない）・既存資料・過去案件の型。リードは PM のセッションと Skill req-team。メンバーは PMBOK 第 8 版の領域から引いた 6 つ: req-elicitor（要望を出典つきで抜き出す、スコープ）、stakeholder-analyst（ステークホルダー）、scope-analyst（スコープと WBS・未決）、pm-planner（PJ 計画書・日程、ガバナンス・スケジュール・資源）、risk-manager（課題とリスク）、estimator（工数・金額の見積もりの案、ファイナンス）。SIer の要件定義に固有の 3 つ: fr-analyst（機能要件）、nfr-analyst（非機能要件、非機能要求グレード）、system-architect（構成と利用技術）。req-reviewer が 4 観点（網羅・整合・顧客の言葉との対応・設計できる粒度か）で採点する。リードが問合せ一覧（INQ）をまとめ、PM が顧客に送る。出すものは要件定義書一式 11 種と RFP 項目一覧・入力の整理表・問合せ一覧・用語集（確定は PM と業務の担当。顧客の承認は N51）で、要件定義書一式を人（PM と顧客）が承認してタグ req/vN を打ち、設計チームへ渡す。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 530" role="img" aria-label="要件定義チームの構成（案）。入力は顧客の RFP（PDF・Word・PowerPoint・Excel）・議事録・チャット・チケット（MCP で読むだけにし、議事録・チャット・チケットは hooks H13 で伏せ字にしてから渡す。RFP は伏せない）・既存資料・過去案件の型。リードは PM のセッションと Skill req-team。メンバーは PMBOK 第 8 版の領域から引いた 6 つ: req-elicitor（要望を出典つきで抜き出す、スコープ）、stakeholder-analyst（ステークホルダー）、scope-analyst（スコープと WBS・未決）、pm-planner（PJ 計画書・日程、ガバナンス・スケジュール・資源）、risk-manager（課題とリスク）、estimator（工数・金額の見積もりの案、ファイナンス）。SIer の要件定義に固有の 4 つ: biz-analyst（業務要件。誰の業務をどう変えるか）、fr-analyst（システム要件の機能要件）、nfr-analyst（システム要件の非機能要件、非機能要求グレード）、system-architect（構成と利用技術）。req-reviewer が 4 観点（網羅・整合・顧客の言葉との対応・設計できる粒度か）で採点する。リードが問合せ一覧（INQ）をまとめ、PM が顧客に送る。出すものは要件定義書一式 12 種（業務要件とシステム要件に分ける）と RFP 項目一覧・入力の整理表・問合せ一覧・用語集（確定は PM と業務の担当。顧客の承認は N51）で、要件定義書一式を人（PM と顧客）が承認してタグ req/vN を打ち、設計チームへ渡す。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a30m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a30a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a30w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a30g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a30c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
   <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">要件定義チーム — PMBOK 第 8 版の 7 つのパフォーマンス領域と、SIer の要件定義に固有の担当</text>
   <rect x="20" y="112" width="180" height="198" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
@@ -332,42 +333,49 @@ Agent Teams を使わなくても、**同じ Subagent の定義を Subagent と�
   <text x="662" y="149" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">スコープと WBS</text>
   <text x="662" y="166" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">対象・対象外・未決（Q）</text>
   <text x="662" y="184" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent2)">PMBOK: スコープ（定義・構造）</text>
-  <rect x="240" y="206" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.4"/>
-  <rect x="240" y="214" width="3.5" height="68" rx="1.5" fill="var(--accent2)"/>
-  <text x="252" y="225" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">pm-planner</text>
-  <text x="252" y="243" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">PJ 計画書・日程</text>
-  <text x="252" y="260" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">体制・会議体・変更管理</text>
-  <text x="252" y="278" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent2)">PMBOK: ガバナンス・日程・資源</text>
-  <rect x="445" y="206" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.4"/>
-  <rect x="445" y="214" width="3.5" height="68" rx="1.5" fill="var(--accent2)"/>
-  <text x="457" y="225" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">risk-manager</text>
-  <text x="457" y="243" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">課題とリスク</text>
-  <text x="457" y="260" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">影響・対応・期限・持ち主</text>
-  <text x="457" y="278" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent2)">PMBOK: リスク</text>
-  <rect x="650" y="206" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.4"/>
-  <rect x="650" y="214" width="3.5" height="68" rx="1.5" fill="var(--accent2)"/>
-  <text x="662" y="225" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">estimator</text>
-  <text x="662" y="243" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">見積もり（案）</text>
-  <text x="662" y="260" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">工数・金額。過去案件が根拠</text>
-  <text x="662" y="278" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent2)">PMBOK: ファイナンス</text>
-  <rect x="240" y="300" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.4"/>
-  <rect x="240" y="308" width="3.5" height="68" rx="1.5" fill="var(--accent)"/>
-  <text x="252" y="319" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">fr-analyst</text>
-  <text x="252" y="337" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">機能要件</text>
-  <text x="252" y="354" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">業務フロー・機能・ルール・帳票</text>
-  <text x="252" y="372" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent)">SIer 固有</text>
-  <rect x="445" y="300" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.4"/>
-  <rect x="445" y="308" width="3.5" height="68" rx="1.5" fill="var(--accent)"/>
-  <text x="457" y="319" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">nfr-analyst</text>
-  <text x="457" y="337" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">非機能要件</text>
-  <text x="457" y="354" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">非機能要求グレードの大項目</text>
-  <text x="457" y="372" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent)">SIer 固有（IPA）</text>
-  <rect x="650" y="300" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.4"/>
-  <rect x="650" y="308" width="3.5" height="68" rx="1.5" fill="var(--accent)"/>
-  <text x="662" y="319" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">system-architect</text>
-  <text x="662" y="337" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">構成と利用技術</text>
-  <text x="662" y="354" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">ハード・OS・ミドル・ソフト</text>
-  <text x="662" y="372" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent)">SIer 固有</text>
+  <rect x="240" y="206" width="142" height="84" rx="8" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.4"/>
+  <rect x="240" y="214" width="3.5" height="68" rx="1.5" fill="var(--accent)"/>
+  <text x="252" y="225" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">biz-analyst</text>
+  <text x="252" y="243" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">業務要件</text>
+  <text x="252" y="260" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">誰の業務をどう変えるか</text>
+  <text x="252" y="278" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent)">SIer 固有（BR）</text>
+  <rect x="392" y="206" width="142" height="84" rx="8" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.4"/>
+  <rect x="392" y="214" width="3.5" height="68" rx="1.5" fill="var(--accent)"/>
+  <text x="404" y="225" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">fr-analyst</text>
+  <text x="404" y="243" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">システム要件: 機能</text>
+  <text x="404" y="260" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">機能・画面・帳票・IF</text>
+  <text x="404" y="278" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent)">SIer 固有（FN）</text>
+  <rect x="544" y="206" width="142" height="84" rx="8" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.4"/>
+  <rect x="544" y="214" width="3.5" height="68" rx="1.5" fill="var(--accent)"/>
+  <text x="556" y="225" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">nfr-analyst</text>
+  <text x="556" y="243" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">システム要件: 非機能</text>
+  <text x="556" y="260" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">非機能要求グレード</text>
+  <text x="556" y="278" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent)">SIer 固有（NF）</text>
+  <rect x="696" y="206" width="142" height="84" rx="8" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.4"/>
+  <rect x="696" y="214" width="3.5" height="68" rx="1.5" fill="var(--accent)"/>
+  <text x="708" y="225" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">system-architect</text>
+  <text x="708" y="243" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">構成と利用技術</text>
+  <text x="708" y="260" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">ハード・OS・ミドル</text>
+  <text x="708" y="278" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent)">SIer 固有</text>
+  <path d="M382,248 L391,248" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a30m)"/>
+  <rect x="240" y="300" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.4"/>
+  <rect x="240" y="308" width="3.5" height="68" rx="1.5" fill="var(--accent2)"/>
+  <text x="252" y="319" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">pm-planner</text>
+  <text x="252" y="337" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">PJ 計画書・日程</text>
+  <text x="252" y="354" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">体制・会議体・変更管理</text>
+  <text x="252" y="372" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent2)">PMBOK: ガバナンス・日程・資源</text>
+  <rect x="445" y="300" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.4"/>
+  <rect x="445" y="308" width="3.5" height="68" rx="1.5" fill="var(--accent2)"/>
+  <text x="457" y="319" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">risk-manager</text>
+  <text x="457" y="337" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">課題とリスク</text>
+  <text x="457" y="354" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">影響・対応・期限・持ち主</text>
+  <text x="457" y="372" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent2)">PMBOK: リスク</text>
+  <rect x="650" y="300" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.4"/>
+  <rect x="650" y="308" width="3.5" height="68" rx="1.5" fill="var(--accent2)"/>
+  <text x="662" y="319" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">estimator</text>
+  <text x="662" y="337" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">見積もり（案）</text>
+  <text x="662" y="354" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">工数・金額。過去案件が根拠</text>
+  <text x="662" y="372" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent2)">PMBOK: ファイナンス</text>
   <path d="M200,196 L236,196" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a30m)"/>
   <path d="M540,98 L540,108" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a30m)"/>
   <rect x="240" y="410" width="600" height="54" rx="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.8" stroke-dasharray="5 4"/>
@@ -383,8 +391,8 @@ Agent Teams を使わなくても、**同じ Subagent の定義を Subagent と�
   <text x="892" y="148" font-size="10.5" fill="var(--muted)">WBS・スケジュール</text>
   <text x="892" y="164" font-size="10.5" fill="var(--muted)">課題・リスク管理表（IS・RK）</text>
   <text x="892" y="180" font-size="10.5" fill="var(--muted)">PJ 計画書</text>
-  <text x="892" y="196" font-size="10.5" fill="var(--muted)">機能要件（BP・FN）</text>
-  <text x="892" y="212" font-size="10.5" fill="var(--muted)">非機能要件（NF）</text>
+  <text x="892" y="196" font-size="10.5" fill="var(--muted)">業務要件（BR・BP。誰の業務か）</text>
+  <text x="892" y="212" font-size="10.5" fill="var(--muted)">システム要件: 機能（FN）・非機能（NF）</text>
   <text x="892" y="228" font-size="10.5" fill="var(--muted)">構成の全体イメージ・利用技術</text>
   <text x="892" y="244" font-size="10.5" fill="var(--muted)">見積もり（工数・金額）</text>
   <text x="892" y="260" font-size="10.5" fill="var(--muted)">用語集（TM。確定は人）</text>
@@ -426,8 +434,9 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 | `req-elicitor` | **顧客の RFP（PDF・Word・PowerPoint・Excel）を読み、1 項目ずつ出典（ファイル・ページ・スライド・シート とセル）を付けた RFP 項目一覧にする。** 議事録・チケット・チャットも MCP で取り込み（§4.5）、整理して要望を抜き出し、**出典**を付けて要望一覧にする。言い方の割れと、決まっていないことを分ける。問合せの回答を要件に反映する。**顧客の言葉を用語集に当て、無い言葉・割れる言葉を出典つきで用語集の候補に足す**（§4.7） | 無し |
 | `stakeholder-analyst` | ステークホルダー一覧（誰が何を決め、何に関心があるか）・会議体・コミュニケーション計画 | 無し |
 | `scope-analyst` | 要望を対象・対象外・**プレースホルダ（決まっていないこと）**に分ける。WBS（スコープの構造） | `project-manager` の一部 |
-| `fr-analyst` | 機能要件: 業務フロー（現状と将来）・機能一覧・業務ルール・帳票・外部 IF の候補 | 無し |
-| `nfr-analyst` | 非機能要件: 可用性・性能・運用・移行・セキュリティ・環境の要求と目標値 | 無し |
+| `biz-analyst` | **業務要件**: 誰の業務を、どう変えたいか。改善の対象（役割・部署）・As-Is と To-Be の業務フロー・業務の量と場面・管理する指標・業務ルール・システム化の範囲（§4.8） | 無し |
+| `fr-analyst` | **システム要件の機能要件**: 業務要件から機能・画面・帳票・情報（データ）・外部 IF を取り出す。1 行ずつ根拠の業務要件 ID を持つ（§4.8） | 無し |
+| `nfr-analyst` | **システム要件の非機能要件**: 可用性・性能・運用・移行・セキュリティ・環境の要求と目標値。業務の量と場面を根拠にする（§4.8） | 無し |
 | `system-architect` | システム構成の全体イメージ・利用技術（ハード・OS・ミドルウェア・ソフトウェア）と選んだ理由 | あり（`.claude/agents/`） |
 | `pm-planner` | PJ 計画書（目的・体制・日程・会議体・成果物・変更管理）・スケジュール | `project-manager` を直して使う |
 | `risk-manager` | 課題・リスク管理表（影響・確からしさ・対応・期限・持ち主） | 無し |
@@ -451,18 +460,19 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 | WBS・スケジュール | 作業の分解と日程 | WBS 番号（本リポジトリの WBS の拡張スキーマと同じ形） | `scope-analyst`・`pm-planner` |
 | 課題・リスク管理表 | 課題とリスク・影響・対応・期限 | `IS-NN`・`RK-NN` | `risk-manager` |
 | PJ 計画書 | 目的・体制・日程・会議体・成果物・変更管理 | — | `pm-planner` |
-| 機能要件 | 業務フロー（BPMN）・機能一覧・業務ルール・帳票・外部 IF の候補 | 業務 `BP-NN`・機能 `FN-NNN` | `fr-analyst` |
-| 非機能要件 | 大項目ごとの要求と目標値 | `NF-NN` | `nfr-analyst` |
+| 業務要件 | 誰の業務を、どう変えたいか: 目的・改善の対象（役割・部署）・As-Is と To-Be の業務フロー（BPMN）・業務の量と場面・管理する指標・業務ルール・システム化の範囲（§4.8） | 業務要件 `BR-NNN`・業務 `BP-NN` | `biz-analyst` |
+| 機能要件（システム要件） | 業務要件を実現する機能・画面・帳票・情報（データ）・外部 IF。1 行ずつ根拠の業務要件 ID を持つ | 機能 `FN-NNN` | `fr-analyst` |
+| 非機能要件（システム要件） | 大項目ごとの要求と目標値。根拠の業務要件 ID を持つ | `NF-NN` | `nfr-analyst` |
 | システム構成の全体イメージ・利用技術 | 構成図・ハード・OS・ミドル・ソフトと理由 | — | `system-architect` |
 | 見積もり | 工数（WBS ごと）・金額・前提・根拠にした過去案件 | — | `estimator` |
 
-**業務 ID・機能 ID は設計チームがそのまま使う**（§5.4 の設計書のつながりの根）。
+**業務要件 ID・業務 ID・機能 ID は設計チームがそのまま使う**（§5.4 の設計書のつながりの根）。業務要件とシステム要件の分け方は §4.8。
 
 ### 4.4 流れ
 
 1. PM が Issue（案件の入力。K7）を立て、Skill `req-team` を起動する
 2. `req-elicitor` が RFP と入力を MCP で読み、RFP 項目一覧と整理表を作り、要望一覧にする（§4.5）。**議事録・チャット・チケットの顧客名・個人の名前は hooks H13 で伏せてから読む**（読ませる範囲は未決事項台帳の D-17、RFP を伏せないのは D-19）
-3. リードが段階ごとにチームメイトを 3〜5 人立てる（案）: 段 1 は `req-elicitor`・`stakeholder-analyst`・`scope-analyst`（何を作るか）、段 2 は `fr-analyst`・`nfr-analyst`・`system-architect`（要件と構成）、段 3 は `pm-planner`・`risk-manager`・`estimator`（計画・リスク・見積もり）。メンバーは互いの出したものを読み、食い違いをメッセージで指摘する
+3. リードが段階ごとにチームメイトを 3〜5 人立てる（案）: 段 1 は `req-elicitor`・`stakeholder-analyst`・`scope-analyst`（何を作るか）、段 2 は `biz-analyst`・`stakeholder-analyst`・`scope-analyst`（業務要件: 誰の業務を、どう変えるか。顧客の業務の担当と読み合わせる。別の関門にするかは N52）、段 3 は `fr-analyst`・`nfr-analyst`・`system-architect`（システム要件と構成）、段 4 は `pm-planner`・`risk-manager`・`estimator`（計画・リスク・見積もり）。メンバーは互いの出したものを読み、食い違いをメッセージで指摘する
 4. `req-reviewer` が 4 観点で採点する。0.85 未満なら 1 回だけ直す（本リポジトリの L2 と同じ決まり）。**要件の段ごとに、リードが問合せ一覧をまとめ、PM が顧客に送る**（§4.6）
 5. PM が顧客と読み合わせ、承認したら要件のタグ（`req/v1` など）を打つ。**設計できない粒度の問合せ（止まるものが設計）が未回答のままなら打たない**（PM が仮置きにした分を除く。§4.6）。**承認していない版を設計チームは読まない**
 
@@ -573,6 +583,52 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 実装チームは、アプリのリポジトリの CLAUDE.md から用語集へのリンクをたどり（§8.2）、テーブル・クラスの名前を「対応するもの」に合わせる。
 
 [インプリメント設計「知識からデータモデル・アプリ構成を作る」](02-knowledge-generation.md) §5 の検査 V7（表・列の名前が業務用語集にあるか）は、製品の共通の知識 K1 に対する検査だ。本節の用語の検査は、案件の用語集に対する検査になる。
+
+### 4.8 業務要件とシステム要件を分ける
+
+**要件定義書一式の中身は、業務要件とシステム要件に分ける。** 業務要件では「誰の、どの業務を、どう変えたいか」を決める。システム要件では、それをシステムの機能要件と非機能要件として整理する。システム要件の 1 行ずつに、根拠になる業務要件の ID を持たせる。
+
+公的な手引きも、この順で分けている。
+
+| 手引き | 分け方 |
+|---|---|
+| デジタル庁「デジタル・ガバメント推進標準ガイドライン 実践ガイドブック」（DS-120、2024-05-31） | 要件定義は業務要件・機能要件・非機能要件の 3 種類（第 3 編第 5 章 Step.1）。業務要件は、業務フローや、業務をいつ・どういう役割の職員が行うのかといった業務の姿そのもので、実際に業務を行う人の視点に立たないと定義できない（第 3 編第 4 章 Step.7）。機能要件と非機能要件は、既に定めた業務要件を満たすために情報システムに求める要件（第 3 編第 5 章 Step.5・Step.6） |
+| IPA「ユーザのための要件定義ガイド 第 2 版」（2019）の解説資料（2020） | ビジネス要求定義（BR）とシステム化要求定義（SR）に分ける。BR では経営や業務に貢献する要求を見極め、要求を実現する新しい業務を作り上げる。SR では要求仕様を抜け・漏れ・あいまいなくシステム開発につなげる（資料の 27 枚目）。WBS の例も「ビジネス要件」と「システム要件」に分けて作業を並べる（49・50 枚目） |
+
+| | 業務要件 | システム要件 |
+|---|---|---|
+| 問い | 誰の、どの業務を、どう変えたいか（PJ で達成したいこと・改善したいこと） | 業務要件を、システムの機能と非機能でどう実現するか |
+| 書く中身 | 下の表 | 機能要件は、機能・画面・帳票・情報（データ）・外部 IF の 5 つ（DS-120 第 3 編第 5 章 Step.5）。非機能要件は、本書では IPA の非機能要求グレードの大項目で書く（DS-120 は「ユーザビリティ及びアクセシビリティ」から「保守」までの 17 項目） |
+| 書くメンバー | `biz-analyst` | 機能は `fr-analyst`、非機能は `nfr-analyst`（構成と利用技術は `system-architect`） |
+| ID | 業務要件 `BR-NNN`・業務フロー `BP-NN` | 機能 `FN-NNN`・非機能 `NF-NN` |
+| 定義できる人 | 業務を行う当事者（DS-120）。本書の案では、`biz-analyst` が RFP・議事録から原案を書き、顧客の業務の担当が読み合わせで確かめる（誰が書き誰が確定するかは N52） | 要件定義チームが書き、顧客と読み合わせる |
+
+**業務要件の項目（案）。**
+
+| 項目 | 中身 | 拠りどころ |
+|---|---|---|
+| 目的 | PJ で達成したいこと・改善したいこと。経営の目標とのつながり | IPA の WBS の例（KGI・KPI の作成） |
+| 改善の対象（誰の業務か） | 業務を行う人の役割・部署・人数。ステークホルダー一覧の誰にあたるか | DS-120（業務をどういう役割の職員が行うか） |
+| 今の業務と困りごと | As-Is の業務フローと、問題・改善したい点 | IPA の WBS の例（As-Is 業務フロー・業務改善要求） |
+| あるべき業務 | To-Be の業務フロー（BPMN）と、変わる点（Before / After） | DS-120（新しい業務実施手順）・IPA の WBS の例（To-Be 業務フロー・現新比較表） |
+| 業務の量と場面 | 規模（件数・人数）・時期と時間・場所 | DS-120 |
+| 管理する指標 | 改善できたかを測る指標と目標値 | DS-120（目標として管理すべき指標） |
+| 業務ルール | 計算・判定・例外の決まり | 筆者の案 |
+| システム化の範囲 | 業務の段ごとに、システムでやるか・人がやるか・対象外か。例外の業務の扱い | DS-120（システム化の範囲）・IPA の WBS の例（例外業務のシステム化対応範囲） |
+| 業務用語 | 用語集（§4.7）の用語で書く | IPA の WBS の例（業務用語集の作成） |
+
+業務の量と場面（規模・時期・場所）は、非機能要件（性能・規模・運用）の根拠になる。1 つの業務要件は複数の機能に分かれ、1 つの機能が複数の業務要件に使われることもある（DS-120 第 3 編第 5 章 Step.5）。そのため、業務要件と機能要件の対応は多対多で持つ。
+
+**つながりの検査（案。`spec-check` の要件の検査に足す）。**
+
+| 検査 | 落ちるとき |
+|---|---|
+| 要望 → 業務要件 | 要望一覧で「要件にした」の行が、どの業務要件にもつながっていない |
+| 業務要件 → 誰の業務か | 改善の対象が空か、ステークホルダー一覧に無い |
+| 業務要件 → システム要件 | システム化の範囲で「システムでやる」とした業務要件が、どの機能要件・非機能要件にもつながっていない |
+| システム要件 → 業務要件 | 根拠の業務要件を持たない機能要件・非機能要件がある（誰の業務も良くしない機能） |
+
+**流れ（案）。** 段 2 で `biz-analyst` が業務要件を書き、顧客の業務の担当と読み合わせてから、段 3 でシステム要件に進む（§4.4 の 3）。DS-120 も、業務要件を関係者と共有し、変更の要望を反映してから後の工程へ渡すとしている（第 3 編第 4 章 Step.7）。この読み合わせを要件の承認とは別の関門にするかは N52。
 
 ---
 
@@ -743,7 +799,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 
 <!-- diagram:a-29 -->
 
-<svg viewBox="0 0 1180 496" role="img" aria-label="設計書のつながり（案）。要望一覧（RQ）と業務フロー（BP）から機能一覧（FN）がつながり、機能 ID を画面一覧・画面設計書（SC）、API 一覧・定義、バッチ一覧（BT）、外部 IF 一覧（IF）が外部キーで持つ。CRUD マトリックスが機能とエンティティ（台帳 K3）をつなぎ、画面の項目と IF の項目はエンティティの属性を指す。シナリオ（*.feature）は要件 ID のタグで要望と機能を指し、テストと結果はシナリオを指す。trace-check の検査は、要望が機能につながらない・機能に画面や API が無い・項目が属性に無い・要件にシナリオが無いを見つける。特許庁の設計書関連図（様式案 1）の考え方を借りた。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 496" role="img" aria-label="設計書のつながり（案）。要望一覧（RQ）と業務要件・業務フロー（BR・BP）から機能一覧（FN）がつながり、機能 ID を画面一覧・画面設計書（SC）、API 一覧・定義、バッチ一覧（BT）、外部 IF 一覧（IF）が外部キーで持つ。CRUD マトリックスが機能とエンティティ（台帳 K3）をつなぎ、画面の項目と IF の項目はエンティティの属性を指す。シナリオ（*.feature）は要件 ID のタグで要望と機能を指し、テストと結果はシナリオを指す。trace-check の検査は、要望が機能につながらない・機能に画面や API が無い・項目が属性に無い・要件にシナリオが無いを見つける。特許庁の設計書関連図（様式案 1）の考え方を借りた。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a29m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a29a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a29w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a29g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a29c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
   <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">設計書のつながり — 一覧は 1 行を ID で特定し、ほかの設計書はその ID を外部キーで持つ</text>
   <rect x="20" y="60" width="200" height="60" rx="7" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.5"/>
@@ -753,14 +809,14 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
   <text x="30" y="116" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">扱い（要件にした／対象外）</text>
   <rect x="20" y="190" width="200" height="60" rx="7" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.5"/>
   <rect x="20" y="190" width="200" height="24" rx="7" fill="color-mix(in srgb,var(--accent) 18%,var(--bg2))"/>
-  <text x="30" y="207" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">業務フロー（BPMN）</text>
-  <text x="30" y="230" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">BP-NN 業務</text>
-  <text x="30" y="246" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">要望 ID（FK）</text>
+  <text x="30" y="207" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">業務要件・業務フロー</text>
+  <text x="30" y="230" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">BR-NNN 業務要件・BP-NN</text>
+  <text x="30" y="246" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">要望 ID（FK）・誰の業務か</text>
   <rect x="270" y="120" width="200" height="60" rx="7" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.5"/>
   <rect x="270" y="120" width="200" height="24" rx="7" fill="color-mix(in srgb,var(--accent2) 18%,var(--bg2))"/>
   <text x="280" y="137" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">機能一覧</text>
   <text x="280" y="160" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">FN-NNN 機能</text>
-  <text x="280" y="176" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">業務 ID（FK）・要望 ID（FK）</text>
+  <text x="280" y="176" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">業務要件 ID（FK）・要望 ID（FK）</text>
   <rect x="520" y="48" width="200" height="60" rx="7" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.5"/>
   <rect x="520" y="48" width="200" height="24" rx="7" fill="color-mix(in srgb,var(--accent2) 18%,var(--bg2))"/>
   <text x="530" y="65" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">画面一覧・画面設計書</text>
@@ -820,7 +876,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
   <path d="M520,380 L474,380" fill="none" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#a29w)"/>
   <rect x="770" y="340" width="390" height="112" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="5 4"/>
   <text x="782" y="361" font-size="13" font-weight="700" fill="var(--text)">検査（trace-check の案）</text>
-  <text x="782" y="380" font-size="10.5" fill="var(--muted)">要件にした要望が、どの機能にもつながっていない</text>
+  <text x="782" y="380" font-size="10.5" fill="var(--muted)">要件にした要望が、業務要件を通じて機能につながらない</text>
   <text x="782" y="396" font-size="10.5" fill="var(--muted)">機能に画面・API・バッチのどれもつながっていない</text>
   <text x="782" y="412" font-size="10.5" fill="var(--muted)">画面・API の項目がエンティティの属性に無い</text>
   <text x="782" y="428" font-size="10.5" fill="var(--muted)">要件に受け入れのシナリオが 1 本も無い</text>
@@ -833,7 +889,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 
 | 検査（案） | 落ちるとき |
 |---|---|
-| 要件 → 機能 | 要望一覧で「要件にした」の行が、どの機能にもつながっていない |
+| 要件 → 機能 | 要望一覧で「要件にした」の行が、業務要件を通じてどの機能にもつながっていない（業務要件の検査は §4.8） |
 | 機能 → 画面・バッチ・API | 機能に、画面・バッチ・API のどれもつながっていない |
 | 機能 → エンティティ（CRUD） | 機能が使うエンティティが CRUD マトリックスに無い。誰も作らない（C の無い）エンティティがある |
 | 画面・API → エンティティ | 画面の項目・API の項目が、エンティティの属性に無い |
@@ -1727,7 +1783,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 │   └── skills/ agents/     案件固有のものだけ（共通はハーネスの Plugin）
 ├── .mcp.json               版を固定。チケット・チャットの MCP（認証情報は環境変数）。M365 は claude.ai のコネクタで、ここには書かない
 ├── docs/
-│   ├── 01-requirements/    要件定義書一式・RFP 項目一覧・問合せ一覧・用語集（YAML が原本。人が読む形は生成する。RFP の原本は置かない）
+│   ├── 01-requirements/    要件定義書一式（業務要件・システム要件）・RFP 項目一覧・問合せ一覧・用語集（YAML が原本。人が読む形は生成する。RFP の原本は置かない）
 │   └── 02-design/          基本設計書一式（同上）
 ├── specs/
 │   ├── features/{業務}/    Gherkin（*.feature）。AI が読む本体
@@ -1841,8 +1897,9 @@ GitHub が用意する使い捨ての Ubuntu から始め、回数が増えた�
 | N49 | 問合せ一覧を顧客とどの形でやり取りするか。回答期限の既定をどうするか | Excel を送る / 顧客のチケット管理に起票する / 共有の SharePoint のリスト | **決定（D-18）**: 既定は Excel、顧客の指定があればその形式。やり取りは AI からも見られるようにし、置き場所は案件ごとに決める。回答期限の既定は未決 |
 | N50 | 議事録・チャット・チケットの伏せ方（伏せる範囲・人の仮の名前）。RFP の時点の AI 利用の合意がその後の会議にも及ぶか | 同じ人を同じ記号にする / 役割で書く | 記号にする案（§4.5）。RFP と取り込みの経路は D-19 で決めた（RFP は伏せない。API は置かず MCP か公式の Plugin・Skill） |
 | N51 | 用語集で案件ごとに決めた用語を、共通の知識の K1 へ戻すか。用語の検査で止めるか警告にとどめるか。用語集を顧客にも承認してもらうか | 案件だけ / K1 へ戻す（伏せて）。止める / 警告。顧客も承認する / 社内（PM と業務の担当）で確定する | 案件だけで始める。使わない言い方は止め、候補のままの用語は要件のタグの前に止める。顧客の承認は要件の読み合わせ（§4.4 の 5）で一緒に取る |
+| N52 | 業務要件を誰が書き、誰が確定するか。業務要件の読み合わせを、要件の承認とは別の関門にするか | 顧客が書く / `biz-analyst` が原案を書き顧客の業務の担当が確定する。要件の承認の中で行う / 別の関門にする | `biz-analyst` が原案を書き、顧客の業務の担当が確定する。関門は増やさず、段 2 の終わりに読み合わせる |
 
-N43〜N51 は[未決事項台帳](../open-questions.md)の起票前の候補に足した。**N45 と N49 は決定し、台帳の D-17・D-18 に移した。N50 のうち RFP と取り込みの経路も決定し、D-19 に移した**（上の表の行は経緯として残す）。**作る順（G1 で 1 機能を通す）はインプリメント設計「BDD のループ」 §8 に置く。**
+N43〜N52 は[未決事項台帳](../open-questions.md)の起票前の候補に足した。**N45 と N49 は決定し、台帳の D-17・D-18 に移した。N50 のうち RFP と取り込みの経路も決定し、D-19 に移した**（上の表の行は経緯として残す）。**作る順（G1 で 1 機能を通す）はインプリメント設計「BDD のループ」 §8 に置く。**
 
 ---
 
@@ -1874,6 +1931,8 @@ N43〜N51 は[未決事項台帳](../open-questions.md)の起票前の候補に�
 | [Project Management Body of Knowledge（Wikipedia）](https://en.wikipedia.org/wiki/Project_Management_Body_of_Knowledge) | curl（15,782 字） | 第 8 版（2025）が 6 つの原則と 7 つのパフォーマンス領域を持つこと |
 | [PMBOK Guide 7th vs 8th Edition（BrainBOK）](https://www.brainbok.com/blog/pmp/pmbok-guide-7th-vs-8th-edition-what-has-changed) | curl（28,839 字）。**二次情報** | 7 つの領域の名前・40 のプロセスと旧プロセスとの対応 |
 | [Ubiquitous Language（Martin Fowler の bliki、2006-10-31）](https://martinfowler.com/bliki/UbiquitousLanguage.html) | curl（1,705 字）。Evans の原著は読んでいない | §4.7 |
+| [デジタル・ガバメント推進標準ガイドライン 実践ガイドブック（DS-120、デジタル庁、2024-05-31）](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/d85eeb55/20240605_resources_standard_guidelines_guideline_05.pdf) | curl で PDF を取得（443 ページ・24,353,695 バイト）。pypdf で抜き出して読んだのは第 3 編第 4 章 Step.7（PDF の 177〜179 ページ）と第 3 編第 5 章 Step.1・Step.5・Step.6（PDF の 185・199・219 ページ） | §4.8 |
+| [ユーザが自ら実践！最新事例で学ぶ要件定義の勘どころ 第一部 全体概要（IPA、2020）](https://www.ipa.go.jp/files/000085749.pdf) | curl で PDF を取得（76 枚・39,688 字）。「ユーザのための要件定義ガイド 第 2 版」の解説資料で、ガイドの本体（498 ページ）は読んでいない | §4.8 |
 | PMI の公式ページ（`pmi.org/standards/pmbok`） | curl を拒まれた（エラーのページだけ） | — |
 | [特許庁 設計書関連図（様式案 1）](https://www.jpo.go.jp/system/laws/sesaku/gyomu/document/system_kouchiku_17/yosiki_1.pdf) | curl で PDF を取得して読んだ（1 ページ・252,319 バイト。User-Agent を付けないと 403 を返す） | §5.1・§5.4 |
 | [C4 モデル](https://c4model.com/) | curl（733 字。トップページの概要だけ） | §5.1 |
