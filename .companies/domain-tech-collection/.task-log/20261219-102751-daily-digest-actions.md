@@ -83,3 +83,14 @@ Phase 4 L1 セルフ構造ゲート: PASS（retries=0）
 | 構造 | 0.95 | (s1 0.90 + s6 1.00) / 2 |
 | 情報品質 | 0.95 | (s2 1.00 + s3 0.90 + s5 0.95) / 3 |
 | 分析力 | 0.95 | s4 0.95 |
+
+## reward
+```yaml
+score: 0.8
+signals:
+    completed: true
+    artifacts_exist: false
+    excessive_edits: false
+    retry_detected: false
+evaluated_at: "2026-12-19T17:20:28"
+```
