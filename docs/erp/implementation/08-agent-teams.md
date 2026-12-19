@@ -435,7 +435,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 | `req-elicitor` | **顧客の RFP（PDF・Word・PowerPoint・Excel）を読み、1 項目ずつ出典（ファイル・ページ・スライド・シート とセル）を付けた RFP 項目一覧にする。** 議事録・チケット・チャットも MCP で取り込み（§4.5）、整理して要望を抜き出し、**出典**を付けて要望一覧にする。言い方の割れと、決まっていないことを分ける。問合せの回答を要件に反映する。**顧客の言葉を用語集に当て、無い言葉・割れる言葉を出典つきで用語集の候補に足す**（§4.7） | 無し |
 | `stakeholder-analyst` | ステークホルダー一覧（誰が何を決め、何に関心があるか）・会議体・コミュニケーション計画 | 無し |
 | `scope-analyst` | 要望を対象・対象外・**プレースホルダ（決まっていないこと）**に分ける。WBS（スコープの構造） | `project-manager` の一部 |
-| `biz-analyst` | **業務要件**: 誰の業務を、どう変えたいか。改善の対象（役割・部署）・As-Is と To-Be の業務フロー・業務の量と場面・管理する指標・業務ルール・システム化の範囲（§4.8） | 無し |
+| `biz-analyst` | **業務要件**: 誰の業務を、どう変えたいか。改善の対象（役割・部署）・As-Is と To-Be の業務フロー・業務の量と場面・管理する指標・業務ルール・システム化の範囲・業務の継続など（項目は §4.8 の表） | 無し |
 | `fr-analyst` | **システム要件の機能要件**: 業務要件から機能・画面・帳票・情報（データ）・外部 IF を取り出す。1 行ずつ根拠の業務要件 ID を持つ（§4.8） | 無し |
 | `nfr-analyst` | **システム要件の非機能要件**: 可用性・性能・運用・移行・セキュリティ・環境の要求と目標値。業務の量と場面を根拠にする（§4.8） | 無し |
 | `system-architect` | システム構成の全体イメージ・利用技術（ハード・OS・ミドルウェア・ソフトウェア）と選んだ理由 | あり（`.claude/agents/`） |
@@ -461,7 +461,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 | WBS・スケジュール | 作業の分解と日程 | WBS 番号（本リポジトリの WBS の拡張スキーマと同じ形） | `scope-analyst`・`pm-planner` |
 | 課題・リスク管理表 | 課題とリスク・影響・対応・期限 | `IS-NN`・`RK-NN` | `risk-manager` |
 | PJ 計画書 | 目的・体制・日程・会議体・成果物・変更管理 | — | `pm-planner` |
-| 業務要件 | 誰の業務を、どう変えたいか: 目的・改善の対象（役割・部署）・As-Is と To-Be の業務フロー（BPMN）・業務の量と場面・管理する指標・業務ルール・システム化の範囲（§4.8） | 業務要件 `BR-NNN`・業務 `BP-NN` | `biz-analyst` |
+| 業務要件 | 誰の業務を、どう変えたいか: 目的・改善の対象（役割・部署）・As-Is と To-Be の業務フロー（BPMN）・業務の量と場面・管理する指標・業務ルール・システム化の範囲・業務の継続など（項目は §4.8 の表） | 業務要件 `BR-NNN`・業務 `BP-NN` | `biz-analyst` |
 | 機能要件（システム要件） | 業務要件を実現する機能・画面・帳票・情報（データ）・外部 IF。1 行ずつ根拠の業務要件 ID（1 つ以上。多対多）を持つ | 機能 `FN-NNN` | `fr-analyst` |
 | 非機能要件（システム要件） | 大項目ごとの要求と目標値。根拠の業務要件 ID を持つ | `NF-NN` | `nfr-analyst` |
 | システム構成の全体イメージ・利用技術 | 構成図・ハード・OS・ミドル・ソフトと理由 | — | `system-architect` |
@@ -1639,13 +1639,13 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 
 **人が読む形は、HTML ならこの ERP PJ の文書の図と同じ粒度で描き、Word・Excel・PowerPoint なら決まった様式に流し込む。** 原本はどちらも YAML で、人が読む形は生成する（§5.3）。
 
-**HTML の図の粒度。** 本 PJ の ERP 文書の図に合わせる。本 PJ の図（`docs/erp` の 138 枚。2026-12-19 に SVG を数えた）は、次のとおりだ。
+**HTML の図の粒度。** 本 PJ の ERP 文書の図に合わせる。本 PJ の図（`docs/erp` の MD の 69 枚。同じ図は 1 回と数えた。2026-12-19 に SVG を数えた）は、次のとおりだ。
 
 | 見るところ | 本 PJ の図の実測 | 決まり（案） |
 |---|---|---|
 | 大きさ | 幅の中央値 1,180（最小 668・最大 1,960） | 横幅 1,180 前後で描き、画面に合わせて縮める |
 | 箱の数 | 長方形の数の中央値 19（9 割が 49 以下） | 1 枚で 1 つの問いに答える（図の棚卸しの 5W2H のどれか）。描き込みすぎたら図を分ける |
-| 文字 | 大きさは 10 が中心（9〜12）。1 行の字数の中央値 9 | 箱の中は短い語句で書き、説明は本文と図の説明文（`aria-label`）に回す |
+| 文字 | 大きさは 10.5 がいちばん多く、次が 10・9.5（おおむね 9〜12）。1 行の字数の中央値 9 | 箱の中は短い語句で書き、説明は本文と図の説明文（`aria-label`）に回す |
 | 題・凡例 | 上端に言い切りの題、下端に凡例と「案」「未確認」の注記 | 同じ |
 | 色 | テーマ（明るい・暗い）に追従する変数の色。強調だけ固定色 | 同じ |
 | 作り方 | 生成のスクリプト（`tools/visual/gen-erp-diagrams.py` の箱・メンバー・矢印・関門の部品）か、配置が込み入るものは draw.io を原本にして SVG に変換する。文字で図を描かない | 同じ部品をハーネスの Plugin に移し、案件のリポジトリの生成で使う（移し方は N53） |
@@ -1659,7 +1659,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 | 要件定義書（業務要件・機能要件・非機能要件） | Word | デジタル庁「要件定義書標準テンプレート」 | [DS-120 の各種テンプレート](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/9117f22a/20260715_resources_standard_guidelines_guideline_07.zip)。公共データ利用規約（PDL1.0）: 出典を書き、加工したら加工した旨と主体を書く |
 | 非機能要件の詳細 | Excel | IPA「非機能要求グレード 2018」の活用シート | [IPA](https://www.ipa.go.jp/archive/digital/iot-en-ci/jyouryuu/hikinou/ent03-b.html)。Excel 形式は改変・再配布を許す。使用条件を添え、著作権表示を書く |
 | WBS・スケジュール | Excel | デジタル庁「WBS例」 | DS-120 の各種テンプレート（PDL1.0） |
-| 課題・リスク管理表 | Excel | デジタル庁「課題管理の書式例」「リスク分析の検討事項」 | 同上 |
+| 課題・リスク管理表 | Excel | デジタル庁「課題管理の書式例」。リスクは「リスク分析の検討事項」を観点として使う（リスク管理表そのものの公的な様式は見つけていない） | 同上 |
 | PJ 計画書 | Word | デジタル庁「プロジェクト計画書テンプレート例」 | 同上 |
 | 現状分析（As-Is の業務） | Word | デジタル庁「現状分析結果報告書テンプレート例」 | 同上 |
 | 受入テスト計画書 | Word | デジタル庁「受入テスト計画書テンプレート例」 | 同上 |
@@ -1668,7 +1668,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 
 デジタル庁の様式は政府の情報システムの調達向けで、ISMAP など政府向けの項目を含む。民間の案件では、その項目を削るか置き換えて使う（加工した旨を書く）。
 
-**作り方（案）。** 様式はハーネスの Plugin の `templates/` に置き（共通・仮）、顧客の指定の様式は案件のリポジトリの `docs/templates/` に置く。Skill `doc-render` が YAML の原本を様式に流し込み、Anthropic の公式の Plugin `document-skills`（docx・xlsx・pptx）で書き出す。社内の標準の様式を作るか・図の部品をどう Plugin に移すかは N53。様式で確かめた範囲は確認事項一覧の AI-08-41〜43。
+**作り方（案）。** 様式はハーネスの Plugin の `templates/` に置き（共通・仮）、顧客の指定の様式は案件のリポジトリの `docs/templates/` に置く。Skill `doc-render` が YAML の原本を様式に流し込み、Anthropic の公式の Plugin `document-skills`（docx・xlsx・pptx）で書き出す。変換の方式（体裁をテンプレートに任せるか）は [インプリメント設計「ドキュメント生成」](06-docs-generation.md) §2 と合わせる。社内の標準の様式を作るか・図の部品をどう Plugin に移すかは N53。様式で確かめた範囲は確認事項一覧の AI-08-41〜43。
 
 ---
 
@@ -1996,7 +1996,7 @@ N43〜N53 は[未決事項台帳](../open-questions.md)の起票前の候補に�
 | [Microsoft 365 connector（Claude の公式ドキュメント）](https://claude.com/docs/connectors/microsoft/365) | curl（15,724 字） | §0・§4.5・§8.7 |
 | [Connect Claude Code to tools via MCP（Claude Code の公式ドキュメント）](https://code.claude.com/docs/en/mcp) | curl（197,878 字。claude.ai のコネクタの節と組織の道具の設定の節を読んだ） | §4.5 |
 | [Tools reference（Claude Code の公式ドキュメント）](https://code.claude.com/docs/en/tools-reference) | curl（91,655 字。Read の PDF の節を読んだ） | §4.5 |
-| [anthropics/skills（GitHub の README）](https://github.com/anthropics/skills) | curl（5,547 字） | §4.5 |
+| [anthropics/skills（GitHub の README）](https://github.com/anthropics/skills) | curl（5,547 字） | §4.5・§8.8 |
 | [anthropics/claude-plugins-official（marketplace.json）](https://github.com/anthropics/claude-plugins-official) | curl（190,849 バイト。Microsoft・Office・Teams・SharePoint などで検索し、Microsoft 365 の Plugin が無いことを確かめた） | §0 |
 | [microsoft/markitdown（GitHub の README）](https://github.com/microsoft/markitdown) | curl（21,555 字） | §4.5 |
 | [Work IQ MCP overview（Microsoft Learn）](https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/work-iq/mcp/overview)・[Work IQ のブログ（2026-06-02）](https://devblogs.microsoft.com/microsoft365dev/work-iq-production-ready-intelligence-for-every-agent/) | curl（4,623 字・15,573 字） | §4.5 |

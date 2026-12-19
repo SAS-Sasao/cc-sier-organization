@@ -637,7 +637,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><code>req-elicitor</code></td><td><strong>顧客の RFP（PDF・Word・PowerPoint・Excel）を読み、1 項目ずつ出典（ファイル・ページ・スライド・シート とセル）を付けた RFP 項目一覧にする。</strong> 議事録・チケット・チャットも MCP で取り込み（§4.5）、整理して要望を抜き出し、<strong>出典</strong>を付けて要望一覧にする。言い方の割れと、決まっていないことを分ける。問合せの回答を要件に反映する。<strong>顧客の言葉を用語集に当て、無い言葉・割れる言葉を出典つきで用語集の候補に足す</strong>（§4.7）</td><td>無し</td></tr>
 <tr><td><code>stakeholder-analyst</code></td><td>ステークホルダー一覧（誰が何を決め、何に関心があるか）・会議体・コミュニケーション計画</td><td>無し</td></tr>
 <tr><td><code>scope-analyst</code></td><td>要望を対象・対象外・<strong>プレースホルダ（決まっていないこと）</strong>に分ける。WBS（スコープの構造）</td><td><code>project-manager</code> の一部</td></tr>
-<tr><td><code>biz-analyst</code></td><td><strong>業務要件</strong>: 誰の業務を、どう変えたいか。改善の対象（役割・部署）・As-Is と To-Be の業務フロー・業務の量と場面・管理する指標・業務ルール・システム化の範囲（§4.8）</td><td>無し</td></tr>
+<tr><td><code>biz-analyst</code></td><td><strong>業務要件</strong>: 誰の業務を、どう変えたいか。改善の対象（役割・部署）・As-Is と To-Be の業務フロー・業務の量と場面・管理する指標・業務ルール・システム化の範囲・業務の継続など（項目は §4.8 の表）</td><td>無し</td></tr>
 <tr><td><code>fr-analyst</code></td><td><strong>システム要件の機能要件</strong>: 業務要件から機能・画面・帳票・情報（データ）・外部 IF を取り出す。1 行ずつ根拠の業務要件 ID を持つ（§4.8）</td><td>無し</td></tr>
 <tr><td><code>nfr-analyst</code></td><td><strong>システム要件の非機能要件</strong>: 可用性・性能・運用・移行・セキュリティ・環境の要求と目標値。業務の量と場面を根拠にする（§4.8）</td><td>無し</td></tr>
 <tr><td><code>system-architect</code></td><td>システム構成の全体イメージ・利用技術（ハード・OS・ミドルウェア・ソフトウェア）と選んだ理由</td><td>あり（<code>.claude/agents/</code>）</td></tr>
@@ -661,7 +661,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>WBS・スケジュール</td><td>作業の分解と日程</td><td>WBS 番号（本リポジトリの WBS の拡張スキーマと同じ形）</td><td><code>scope-analyst</code>・<code>pm-planner</code></td></tr>
 <tr><td>課題・リスク管理表</td><td>課題とリスク・影響・対応・期限</td><td><code>IS-NN</code>・<code>RK-NN</code></td><td><code>risk-manager</code></td></tr>
 <tr><td>PJ 計画書</td><td>目的・体制・日程・会議体・成果物・変更管理</td><td><span class="badge b-mute">—</span></td><td><code>pm-planner</code></td></tr>
-<tr><td>業務要件</td><td>誰の業務を、どう変えたいか: 目的・改善の対象（役割・部署）・As-Is と To-Be の業務フロー（BPMN）・業務の量と場面・管理する指標・業務ルール・システム化の範囲（§4.8）</td><td>業務要件 <code>BR-NNN</code>・業務 <code>BP-NN</code></td><td><code>biz-analyst</code></td></tr>
+<tr><td>業務要件</td><td>誰の業務を、どう変えたいか: 目的・改善の対象（役割・部署）・As-Is と To-Be の業務フロー（BPMN）・業務の量と場面・管理する指標・業務ルール・システム化の範囲・業務の継続など（項目は §4.8 の表）</td><td>業務要件 <code>BR-NNN</code>・業務 <code>BP-NN</code></td><td><code>biz-analyst</code></td></tr>
 <tr><td>機能要件（システム要件）</td><td>業務要件を実現する機能・画面・帳票・情報（データ）・外部 IF。1 行ずつ根拠の業務要件 ID（1 つ以上。多対多）を持つ</td><td>機能 <code>FN-NNN</code></td><td><code>fr-analyst</code></td></tr>
 <tr><td>非機能要件（システム要件）</td><td>大項目ごとの要求と目標値。根拠の業務要件 ID を持つ</td><td><code>NF-NN</code></td><td><code>nfr-analyst</code></td></tr>
 <tr><td>システム構成の全体イメージ・利用技術</td><td>構成図・ハード・OS・ミドル・ソフトと理由</td><td><span class="badge b-mute">—</span></td><td><code>system-architect</code></td></tr>
@@ -1746,12 +1746,12 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong><code>.mcp.json</code> に書く MCP サーバーは版を固定する</strong>（固定していなかったため再現できなくなった実例がある）。claude.ai のコネクタは版を固定できないため、道具の名前と出力の形が変わっても H13 が効くかを、実行の記録で見る。コネクタが Agent Teams のチームメイトのセッションでも使えるかは確かめていない（確認事項一覧の AI-08-32）。</p>
 <h3>8.8 人が読む形の表現 — 図の粒度と様式</h3>
 <p><strong>人が読む形は、HTML ならこの ERP PJ の文書の図と同じ粒度で描き、Word・Excel・PowerPoint なら決まった様式に流し込む。</strong> 原本はどちらも YAML で、人が読む形は生成する（§5.3）。</p>
-<p><strong>HTML の図の粒度。</strong> 本 PJ の ERP 文書の図に合わせる。本 PJ の図（<code>docs/erp</code> の 138 枚。2026-12-19 に SVG を数えた）は、次のとおりだ。</p>
+<p><strong>HTML の図の粒度。</strong> 本 PJ の ERP 文書の図に合わせる。本 PJ の図（<code>docs/erp</code> の MD の 69 枚。同じ図は 1 回と数えた。2026-12-19 に SVG を数えた）は、次のとおりだ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>見るところ</th><th>本 PJ の図の実測</th><th>決まり（案）</th></tr></thead><tbody>
 <tr><td>大きさ</td><td>幅の中央値 1,180（最小 668・最大 1,960）</td><td>横幅 1,180 前後で描き、画面に合わせて縮める</td></tr>
 <tr><td>箱の数</td><td>長方形の数の中央値 19（9 割が 49 以下）</td><td>1 枚で 1 つの問いに答える（図の棚卸しの 5W2H のどれか）。描き込みすぎたら図を分ける</td></tr>
-<tr><td>文字</td><td>大きさは 10 が中心（9〜12）。1 行の字数の中央値 9</td><td>箱の中は短い語句で書き、説明は本文と図の説明文（<code>aria-label</code>）に回す</td></tr>
+<tr><td>文字</td><td>大きさは 10.5 がいちばん多く、次が 10・9.5（おおむね 9〜12）。1 行の字数の中央値 9</td><td>箱の中は短い語句で書き、説明は本文と図の説明文（<code>aria-label</code>）に回す</td></tr>
 <tr><td>題・凡例</td><td>上端に言い切りの題、下端に凡例と「案」「未確認」の注記</td><td>同じ</td></tr>
 <tr><td>色</td><td>テーマ（明るい・暗い）に追従する変数の色。強調だけ固定色</td><td>同じ</td></tr>
 <tr><td>作り方</td><td>生成のスクリプト（<code>tools/visual/gen-erp-diagrams.py</code> の箱・メンバー・矢印・関門の部品）か、配置が込み入るものは draw.io を原本にして SVG に変換する。文字で図を描かない</td><td>同じ部品をハーネスの Plugin に移し、案件のリポジトリの生成で使う（移し方は N53）</td></tr>
@@ -1763,7 +1763,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>要件定義書（業務要件・機能要件・非機能要件）</td><td>Word</td><td>デジタル庁「要件定義書標準テンプレート」</td><td><a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/9117f22a/20260715_resources_standard_guidelines_guideline_07.zip">DS-120 の各種テンプレート</a>。公共データ利用規約（PDL1.0）: 出典を書き、加工したら加工した旨と主体を書く</td></tr>
 <tr><td>非機能要件の詳細</td><td>Excel</td><td>IPA「非機能要求グレード 2018」の活用シート</td><td><a href="https://www.ipa.go.jp/archive/digital/iot-en-ci/jyouryuu/hikinou/ent03-b.html">IPA</a>。Excel 形式は改変・再配布を許す。使用条件を添え、著作権表示を書く</td></tr>
 <tr><td>WBS・スケジュール</td><td>Excel</td><td>デジタル庁「WBS例」</td><td>DS-120 の各種テンプレート（PDL1.0）</td></tr>
-<tr><td>課題・リスク管理表</td><td>Excel</td><td>デジタル庁「課題管理の書式例」「リスク分析の検討事項」</td><td>同上</td></tr>
+<tr><td>課題・リスク管理表</td><td>Excel</td><td>デジタル庁「課題管理の書式例」。リスクは「リスク分析の検討事項」を観点として使う（リスク管理表そのものの公的な様式は見つけていない）</td><td>同上</td></tr>
 <tr><td>PJ 計画書</td><td>Word</td><td>デジタル庁「プロジェクト計画書テンプレート例」</td><td>同上</td></tr>
 <tr><td>現状分析（As-Is の業務）</td><td>Word</td><td>デジタル庁「現状分析結果報告書テンプレート例」</td><td>同上</td></tr>
 <tr><td>受入テスト計画書</td><td>Word</td><td>デジタル庁「受入テスト計画書テンプレート例」</td><td>同上</td></tr>
@@ -1771,7 +1771,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>説明の資料</td><td>PowerPoint</td><td>公的な説明資料の様式は見つけていない。DS-120 の ZIP に PowerPoint のファイルはあるが、様式として使えるかは確かめていない</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
 <p>デジタル庁の様式は政府の情報システムの調達向けで、ISMAP など政府向けの項目を含む。民間の案件では、その項目を削るか置き換えて使う（加工した旨を書く）。</p>
-<p><strong>作り方（案）。</strong> 様式はハーネスの Plugin の <code>templates/</code> に置き（共通・仮）、顧客の指定の様式は案件のリポジトリの <code>docs/templates/</code> に置く。Skill <code>doc-render</code> が YAML の原本を様式に流し込み、Anthropic の公式の Plugin <code>document-skills</code>（docx・xlsx・pptx）で書き出す。社内の標準の様式を作るか・図の部品をどう Plugin に移すかは N53。様式で確かめた範囲は確認事項一覧の AI-08-41〜43。</p>
+<p><strong>作り方（案）。</strong> 様式はハーネスの Plugin の <code>templates/</code> に置き（共通・仮）、顧客の指定の様式は案件のリポジトリの <code>docs/templates/</code> に置く。Skill <code>doc-render</code> が YAML の原本を様式に流し込み、Anthropic の公式の Plugin <code>document-skills</code>（docx・xlsx・pptx）で書き出す。変換の方式（体裁をテンプレートに任せるか）は <a href="06-docs-generation.html">インプリメント設計「ドキュメント生成」</a> §2 と合わせる。社内の標準の様式を作るか・図の部品をどう Plugin に移すかは N53。様式で確かめた範囲は確認事項一覧の AI-08-41〜43。</p>
 <hr>
 <h2 id="h9">9. GitHub のリポジトリの扱い</h2>
 <!-- diagram:a-28 -->
@@ -2067,7 +2067,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="https://claude.com/docs/connectors/microsoft/365">Microsoft 365 connector（Claude の公式ドキュメント）</a></td><td>curl（15,724 字）</td><td>§0・§4.5・§8.7</td></tr>
 <tr><td><a href="https://code.claude.com/docs/en/mcp">Connect Claude Code to tools via MCP（Claude Code の公式ドキュメント）</a></td><td>curl（197,878 字。claude.ai のコネクタの節と組織の道具の設定の節を読んだ）</td><td>§4.5</td></tr>
 <tr><td><a href="https://code.claude.com/docs/en/tools-reference">Tools reference（Claude Code の公式ドキュメント）</a></td><td>curl（91,655 字。Read の PDF の節を読んだ）</td><td>§4.5</td></tr>
-<tr><td><a href="https://github.com/anthropics/skills">anthropics/skills（GitHub の README）</a></td><td>curl（5,547 字）</td><td>§4.5</td></tr>
+<tr><td><a href="https://github.com/anthropics/skills">anthropics/skills（GitHub の README）</a></td><td>curl（5,547 字）</td><td>§4.5・§8.8</td></tr>
 <tr><td><a href="https://github.com/anthropics/claude-plugins-official">anthropics/claude-plugins-official（marketplace.json）</a></td><td>curl（190,849 バイト。Microsoft・Office・Teams・SharePoint などで検索し、Microsoft 365 の Plugin が無いことを確かめた）</td><td>§0</td></tr>
 <tr><td><a href="https://github.com/microsoft/markitdown">microsoft/markitdown（GitHub の README）</a></td><td>curl（21,555 字）</td><td>§4.5</td></tr>
 <tr><td><a href="https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/work-iq/mcp/overview">Work IQ MCP overview（Microsoft Learn）</a>・<a href="https://devblogs.microsoft.com/microsoft365dev/work-iq-production-ready-intelligence-for-every-agent/">Work IQ のブログ（2026-06-02）</a></td><td>curl（4,623 字・15,573 字）</td><td>§4.5</td></tr>
@@ -2088,7 +2088,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a></li>
 <li><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — ソフトウェアファクトリー（§9）</li>
 </ul>
-  <p class="updated">生成: 2026-12-19 16:52</p>
+  <p class="updated">生成: 2026-12-19 16:57</p>
 </div>
 
 <div id="figBar">
