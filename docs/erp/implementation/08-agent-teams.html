@@ -357,6 +357,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><strong>要件定義の入力（顧客の RFP・チャット・議事録・チケット）は MCP（公式の Plugin・Skill があればそれ）で読み、API での取り込みは置かない（D-19）。整理まで要件定義チームが行う。</strong> RFP（PDF・Word・PowerPoint・Excel）と Microsoft 365 の議事録・チャットは、Anthropic が提供する claude.ai の <strong>Microsoft 365 のコネクタ</strong>で読む案だ（Anthropic の公式の Plugin の一覧に Microsoft 365 の Plugin は無い）。書き込みの道具は止め、議事録・チャット・チケットは hooks で伏せ字にしてから AI に渡す。RFP は、出す時点で AI を使うことの合意を顧客と取るため伏せない（D-19。§4.5）</li>
 <li><strong>要件が明確でないもの・設計できない粒度の記載は、問合せ一覧（<code>INQ-NNN</code>）にして顧客に聞く。</strong> 欠けや曖昧な言葉はプログラムで候補を出し、問いの形にするのは AI、送るのは PM だ。設計できない粒度の問合せが残ったままでは要件を承認しない（§4.6）</li>
 <li><strong>用語の意味は人が用語集（ユビキタス言語。<code>TM-NNN</code>）で決め、AI は確定した用語だけで書く。</strong> AI は顧客の言い方とのずれを候補に上げ、プログラム（<code>spec-check</code>）が使わない言い方とエンティティ名のずれを拾う（§4.7）</li>
+<li><strong>要件定義の出すものは、業務要件とシステム要件に分ける。</strong> 業務要件（<code>BR-NNN</code>）で誰の業務を、どう変えたいかを決め、システム要件（機能要件 <code>FN</code>・非機能要件 <code>NF</code>）は 1 行ずつ根拠の業務要件を持つ（§4.8）</li>
+<li><strong>人が読む形は、HTML ならこの ERP PJ の図と同じ粒度で描き、Word・Excel・PowerPoint なら決まった様式に流し込む。</strong> 様式は顧客の指定 → 社内の標準 → 仮に公的な様式（デジタル庁・IPA）の順で使う（§8.8）</li>
 </ol>
 <hr>
 <h2 id="h1">1. 扱う仕組み</h2>
@@ -507,7 +509,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h2 id="h4">4. 要件定義チーム</h2>
 <!-- diagram:a-30 -->
 <div class="fig">
-<svg viewBox="0 0 1180 530" role="img" aria-label="要件定義チームの構成（案）。入力は顧客の RFP（PDF・Word・PowerPoint・Excel）・議事録・チャット・チケット（MCP で読むだけにし、議事録・チャット・チケットは hooks H13 で伏せ字にしてから渡す。RFP は伏せない）・既存資料・過去案件の型。リードは PM のセッションと Skill req-team。メンバーは PMBOK 第 8 版の領域から引いた 6 つ: req-elicitor（要望を出典つきで抜き出す、スコープ）、stakeholder-analyst（ステークホルダー）、scope-analyst（スコープと WBS・未決）、pm-planner（PJ 計画書・日程、ガバナンス・スケジュール・資源）、risk-manager（課題とリスク）、estimator（工数・金額の見積もりの案、ファイナンス）。SIer の要件定義に固有の 3 つ: fr-analyst（機能要件）、nfr-analyst（非機能要件、非機能要求グレード）、system-architect（構成と利用技術）。req-reviewer が 4 観点（網羅・整合・顧客の言葉との対応・設計できる粒度か）で採点する。リードが問合せ一覧（INQ）をまとめ、PM が顧客に送る。出すものは要件定義書一式 11 種と RFP 項目一覧・入力の整理表・問合せ一覧・用語集（確定は PM と業務の担当。顧客の承認は N51）で、要件定義書一式を人（PM と顧客）が承認してタグ req/vN を打ち、設計チームへ渡す。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 530" role="img" aria-label="要件定義チームの構成（案）。入力は顧客の RFP（PDF・Word・PowerPoint・Excel）・議事録・チャット・チケット（MCP で読むだけにし、議事録・チャット・チケットは hooks H13 で伏せ字にしてから渡す。RFP は伏せない）・既存資料・過去案件の型。リードは PM のセッションと Skill req-team。メンバーは PMBOK 第 8 版の領域から引いた 6 つ: req-elicitor（要望を出典つきで抜き出す、スコープ）、stakeholder-analyst（ステークホルダー）、scope-analyst（スコープと WBS・未決）、pm-planner（PJ 計画書・日程、ガバナンス・スケジュール・資源）、risk-manager（課題とリスク）、estimator（工数・金額の見積もりの案、ファイナンス）。SIer の要件定義に固有の 4 つ: biz-analyst（業務要件。誰の業務をどう変えるか）、fr-analyst（システム要件の機能要件）、nfr-analyst（システム要件の非機能要件、非機能要求グレード）、system-architect（構成と利用技術）。req-reviewer が 4 観点（網羅・整合・顧客の言葉との対応・設計できる粒度か）で採点する。リードが問合せ一覧（INQ）をまとめ、PM が顧客に送る。出すものは要件定義書一式 12 種（業務要件とシステム要件に分ける）と RFP 項目一覧・入力の整理表・問合せ一覧・用語集（確定は PM と業務の担当。顧客の承認は N51）で、要件定義書一式を人（PM と顧客）が承認してタグ req/vN を打ち、設計チームへ渡す。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a30m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a30a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a30w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a30g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a30c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
   <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">要件定義チーム — PMBOK 第 8 版の 7 つのパフォーマンス領域と、SIer の要件定義に固有の担当</text>
   <rect x="20" y="112" width="180" height="198" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
@@ -539,42 +541,49 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="662" y="149" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">スコープと WBS</text>
   <text x="662" y="166" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">対象・対象外・未決（Q）</text>
   <text x="662" y="184" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent2)">PMBOK: スコープ（定義・構造）</text>
-  <rect x="240" y="206" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.4"/>
-  <rect x="240" y="214" width="3.5" height="68" rx="1.5" fill="var(--accent2)"/>
-  <text x="252" y="225" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">pm-planner</text>
-  <text x="252" y="243" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">PJ 計画書・日程</text>
-  <text x="252" y="260" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">体制・会議体・変更管理</text>
-  <text x="252" y="278" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent2)">PMBOK: ガバナンス・日程・資源</text>
-  <rect x="445" y="206" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.4"/>
-  <rect x="445" y="214" width="3.5" height="68" rx="1.5" fill="var(--accent2)"/>
-  <text x="457" y="225" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">risk-manager</text>
-  <text x="457" y="243" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">課題とリスク</text>
-  <text x="457" y="260" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">影響・対応・期限・持ち主</text>
-  <text x="457" y="278" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent2)">PMBOK: リスク</text>
-  <rect x="650" y="206" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.4"/>
-  <rect x="650" y="214" width="3.5" height="68" rx="1.5" fill="var(--accent2)"/>
-  <text x="662" y="225" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">estimator</text>
-  <text x="662" y="243" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">見積もり（案）</text>
-  <text x="662" y="260" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">工数・金額。過去案件が根拠</text>
-  <text x="662" y="278" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent2)">PMBOK: ファイナンス</text>
-  <rect x="240" y="300" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.4"/>
-  <rect x="240" y="308" width="3.5" height="68" rx="1.5" fill="var(--accent)"/>
-  <text x="252" y="319" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">fr-analyst</text>
-  <text x="252" y="337" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">機能要件</text>
-  <text x="252" y="354" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">業務フロー・機能・ルール・帳票</text>
-  <text x="252" y="372" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent)">SIer 固有</text>
-  <rect x="445" y="300" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.4"/>
-  <rect x="445" y="308" width="3.5" height="68" rx="1.5" fill="var(--accent)"/>
-  <text x="457" y="319" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">nfr-analyst</text>
-  <text x="457" y="337" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">非機能要件</text>
-  <text x="457" y="354" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">非機能要求グレードの大項目</text>
-  <text x="457" y="372" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent)">SIer 固有（IPA）</text>
-  <rect x="650" y="300" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.4"/>
-  <rect x="650" y="308" width="3.5" height="68" rx="1.5" fill="var(--accent)"/>
-  <text x="662" y="319" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">system-architect</text>
-  <text x="662" y="337" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">構成と利用技術</text>
-  <text x="662" y="354" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">ハード・OS・ミドル・ソフト</text>
-  <text x="662" y="372" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent)">SIer 固有</text>
+  <rect x="240" y="206" width="142" height="84" rx="8" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.4"/>
+  <rect x="240" y="214" width="3.5" height="68" rx="1.5" fill="var(--accent)"/>
+  <text x="252" y="225" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">biz-analyst</text>
+  <text x="252" y="243" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">業務要件</text>
+  <text x="252" y="260" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">誰の業務をどう変えるか</text>
+  <text x="252" y="278" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent)">SIer 固有（BR）</text>
+  <rect x="392" y="206" width="142" height="84" rx="8" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.4"/>
+  <rect x="392" y="214" width="3.5" height="68" rx="1.5" fill="var(--accent)"/>
+  <text x="404" y="225" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">fr-analyst</text>
+  <text x="404" y="243" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">システム要件: 機能</text>
+  <text x="404" y="260" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">機能・画面・帳票・IF</text>
+  <text x="404" y="278" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent)">SIer 固有（FN）</text>
+  <rect x="544" y="206" width="142" height="84" rx="8" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.4"/>
+  <rect x="544" y="214" width="3.5" height="68" rx="1.5" fill="var(--accent)"/>
+  <text x="556" y="225" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">nfr-analyst</text>
+  <text x="556" y="243" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">システム要件: 非機能</text>
+  <text x="556" y="260" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">非機能要求グレード</text>
+  <text x="556" y="278" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent)">SIer 固有（NF）</text>
+  <rect x="696" y="206" width="142" height="84" rx="8" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.4"/>
+  <rect x="696" y="214" width="3.5" height="68" rx="1.5" fill="var(--accent)"/>
+  <text x="708" y="225" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">system-architect</text>
+  <text x="708" y="243" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">構成と利用技術</text>
+  <text x="708" y="260" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">ハード・OS・ミドル</text>
+  <text x="708" y="278" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent)">SIer 固有</text>
+  <path d="M382,248 L391,248" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a30m)"/>
+  <rect x="240" y="300" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.4"/>
+  <rect x="240" y="308" width="3.5" height="68" rx="1.5" fill="var(--accent2)"/>
+  <text x="252" y="319" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">pm-planner</text>
+  <text x="252" y="337" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">PJ 計画書・日程</text>
+  <text x="252" y="354" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">体制・会議体・変更管理</text>
+  <text x="252" y="372" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent2)">PMBOK: ガバナンス・日程・資源</text>
+  <rect x="445" y="300" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.4"/>
+  <rect x="445" y="308" width="3.5" height="68" rx="1.5" fill="var(--accent2)"/>
+  <text x="457" y="319" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">risk-manager</text>
+  <text x="457" y="337" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">課題とリスク</text>
+  <text x="457" y="354" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">影響・対応・期限・持ち主</text>
+  <text x="457" y="372" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent2)">PMBOK: リスク</text>
+  <rect x="650" y="300" width="190" height="84" rx="8" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.4"/>
+  <rect x="650" y="308" width="3.5" height="68" rx="1.5" fill="var(--accent2)"/>
+  <text x="662" y="319" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">estimator</text>
+  <text x="662" y="337" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">見積もり（案）</text>
+  <text x="662" y="354" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">工数・金額。過去案件が根拠</text>
+  <text x="662" y="372" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--accent2)">PMBOK: ファイナンス</text>
   <path d="M200,196 L236,196" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a30m)"/>
   <path d="M540,98 L540,108" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a30m)"/>
   <rect x="240" y="410" width="600" height="54" rx="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.8" stroke-dasharray="5 4"/>
@@ -590,8 +599,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="892" y="148" font-size="10.5" fill="var(--muted)">WBS・スケジュール</text>
   <text x="892" y="164" font-size="10.5" fill="var(--muted)">課題・リスク管理表（IS・RK）</text>
   <text x="892" y="180" font-size="10.5" fill="var(--muted)">PJ 計画書</text>
-  <text x="892" y="196" font-size="10.5" fill="var(--muted)">機能要件（BP・FN）</text>
-  <text x="892" y="212" font-size="10.5" fill="var(--muted)">非機能要件（NF）</text>
+  <text x="892" y="196" font-size="10.5" fill="var(--muted)">業務要件（BR・BP。誰の業務か）</text>
+  <text x="892" y="212" font-size="10.5" fill="var(--muted)">システム要件: 機能（FN）・非機能（NF）</text>
   <text x="892" y="228" font-size="10.5" fill="var(--muted)">構成の全体イメージ・利用技術</text>
   <text x="892" y="244" font-size="10.5" fill="var(--muted)">見積もり（工数・金額）</text>
   <text x="892" y="260" font-size="10.5" fill="var(--muted)">用語集（TM。確定は人）</text>
@@ -620,7 +629,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>資源</td><td>体制・要員（チームと物的資源）</td><td><code>pm-planner</code></td></tr>
 <tr><td>リスク</td><td>リスクの特定・分析（定性と定量を 1 つに）・対応の計画</td><td><code>risk-manager</code></td></tr>
 </tbody></table></div>
-<p><strong>PMBOK に無い、SIer の要件定義に固有のもの</strong>（機能要件・非機能要件・システム構成の全体像・利用技術）は、<code>fr-analyst</code>・<code>nfr-analyst</code>・<code>system-architect</code> が受け持つ。非機能要件は IPA の非機能要求グレードの大項目（可用性・性能拡張性・運用保守性・移行性・セキュリティ・システム環境とエコロジー）で漏れを見る案だ（確認事項一覧の AI-08-2）。</p>
+<p><strong>PMBOK に無い、SIer の要件定義に固有のもの</strong>（業務要件・機能要件・非機能要件・システム構成の全体像・利用技術）は、<code>biz-analyst</code>・<code>fr-analyst</code>・<code>nfr-analyst</code>・<code>system-architect</code> が受け持つ（業務要件とシステム要件の分け方は §4.8）。非機能要件は IPA の非機能要求グレードの大項目（可用性・性能拡張性・運用保守性・移行性・セキュリティ・システム環境とエコロジー）で漏れを見る案だ（確認事項一覧の AI-08-2）。</p>
 <h3>4.2 メンバー</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>メンバー（Subagent）</th><th>やること</th><th>手元の資産</th></tr></thead><tbody>
@@ -628,8 +637,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><code>req-elicitor</code></td><td><strong>顧客の RFP（PDF・Word・PowerPoint・Excel）を読み、1 項目ずつ出典（ファイル・ページ・スライド・シート とセル）を付けた RFP 項目一覧にする。</strong> 議事録・チケット・チャットも MCP で取り込み（§4.5）、整理して要望を抜き出し、<strong>出典</strong>を付けて要望一覧にする。言い方の割れと、決まっていないことを分ける。問合せの回答を要件に反映する。<strong>顧客の言葉を用語集に当て、無い言葉・割れる言葉を出典つきで用語集の候補に足す</strong>（§4.7）</td><td>無し</td></tr>
 <tr><td><code>stakeholder-analyst</code></td><td>ステークホルダー一覧（誰が何を決め、何に関心があるか）・会議体・コミュニケーション計画</td><td>無し</td></tr>
 <tr><td><code>scope-analyst</code></td><td>要望を対象・対象外・<strong>プレースホルダ（決まっていないこと）</strong>に分ける。WBS（スコープの構造）</td><td><code>project-manager</code> の一部</td></tr>
-<tr><td><code>fr-analyst</code></td><td>機能要件: 業務フロー（現状と将来）・機能一覧・業務ルール・帳票・外部 IF の候補</td><td>無し</td></tr>
-<tr><td><code>nfr-analyst</code></td><td>非機能要件: 可用性・性能・運用・移行・セキュリティ・環境の要求と目標値</td><td>無し</td></tr>
+<tr><td><code>biz-analyst</code></td><td><strong>業務要件</strong>: 誰の業務を、どう変えたいか。改善の対象（役割・部署）・As-Is と To-Be の業務フロー・業務の量と場面・管理する指標・業務ルール・システム化の範囲・業務の継続など（項目は §4.8 の表）</td><td>無し</td></tr>
+<tr><td><code>fr-analyst</code></td><td><strong>システム要件の機能要件</strong>: 業務要件から機能・画面・帳票・情報（データ）・外部 IF を取り出す。1 行ずつ根拠の業務要件 ID を持つ（§4.8）</td><td>無し</td></tr>
+<tr><td><code>nfr-analyst</code></td><td><strong>システム要件の非機能要件</strong>: 可用性・性能・運用・移行・セキュリティ・環境の要求と目標値。業務の量と場面を根拠にする（§4.8）</td><td>無し</td></tr>
 <tr><td><code>system-architect</code></td><td>システム構成の全体イメージ・利用技術（ハード・OS・ミドルウェア・ソフトウェア）と選んだ理由</td><td>あり（<code>.claude/agents/</code>）</td></tr>
 <tr><td><code>pm-planner</code></td><td>PJ 計画書（目的・体制・日程・会議体・成果物・変更管理）・スケジュール</td><td><code>project-manager</code> を直して使う</td></tr>
 <tr><td><code>risk-manager</code></td><td>課題・リスク管理表（影響・確からしさ・対応・期限・持ち主）</td><td>無し</td></tr>
@@ -651,17 +661,18 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>WBS・スケジュール</td><td>作業の分解と日程</td><td>WBS 番号（本リポジトリの WBS の拡張スキーマと同じ形）</td><td><code>scope-analyst</code>・<code>pm-planner</code></td></tr>
 <tr><td>課題・リスク管理表</td><td>課題とリスク・影響・対応・期限</td><td><code>IS-NN</code>・<code>RK-NN</code></td><td><code>risk-manager</code></td></tr>
 <tr><td>PJ 計画書</td><td>目的・体制・日程・会議体・成果物・変更管理</td><td><span class="badge b-mute">—</span></td><td><code>pm-planner</code></td></tr>
-<tr><td>機能要件</td><td>業務フロー（BPMN）・機能一覧・業務ルール・帳票・外部 IF の候補</td><td>業務 <code>BP-NN</code>・機能 <code>FN-NNN</code></td><td><code>fr-analyst</code></td></tr>
-<tr><td>非機能要件</td><td>大項目ごとの要求と目標値</td><td><code>NF-NN</code></td><td><code>nfr-analyst</code></td></tr>
+<tr><td>業務要件</td><td>誰の業務を、どう変えたいか: 目的・改善の対象（役割・部署）・As-Is と To-Be の業務フロー（BPMN）・業務の量と場面・管理する指標・業務ルール・システム化の範囲・業務の継続など（項目は §4.8 の表）</td><td>業務要件 <code>BR-NNN</code>・業務 <code>BP-NN</code></td><td><code>biz-analyst</code></td></tr>
+<tr><td>機能要件（システム要件）</td><td>業務要件を実現する機能・画面・帳票・情報（データ）・外部 IF。1 行ずつ根拠の業務要件 ID（1 つ以上。多対多）を持つ</td><td>機能 <code>FN-NNN</code></td><td><code>fr-analyst</code></td></tr>
+<tr><td>非機能要件（システム要件）</td><td>大項目ごとの要求と目標値。根拠の業務要件 ID を持つ</td><td><code>NF-NN</code></td><td><code>nfr-analyst</code></td></tr>
 <tr><td>システム構成の全体イメージ・利用技術</td><td>構成図・ハード・OS・ミドル・ソフトと理由</td><td><span class="badge b-mute">—</span></td><td><code>system-architect</code></td></tr>
 <tr><td>見積もり</td><td>工数（WBS ごと）・金額・前提・根拠にした過去案件</td><td><span class="badge b-mute">—</span></td><td><code>estimator</code></td></tr>
 </tbody></table></div>
-<p><strong>業務 ID・機能 ID は設計チームがそのまま使う</strong>（§5.4 の設計書のつながりの根）。</p>
+<p><strong>業務要件 ID・業務 ID・機能 ID は設計チームがそのまま使う</strong>（§5.4 の設計書のつながりの根）。業務要件とシステム要件の分け方は §4.8。</p>
 <h3>4.4 流れ</h3>
 <ol>
 <li>PM が Issue（案件の入力。K7）を立て、Skill <code>req-team</code> を起動する</li>
 <li><code>req-elicitor</code> が RFP と入力を MCP で読み、RFP 項目一覧と整理表を作り、要望一覧にする（§4.5）。<strong>議事録・チャット・チケットの顧客名・個人の名前は hooks H13 で伏せてから読む</strong>（読ませる範囲は未決事項台帳の D-17、RFP を伏せないのは D-19）</li>
-<li>リードが段階ごとにチームメイトを 3〜5 人立てる（案）: 段 1 は <code>req-elicitor</code>・<code>stakeholder-analyst</code>・<code>scope-analyst</code>（何を作るか）、段 2 は <code>fr-analyst</code>・<code>nfr-analyst</code>・<code>system-architect</code>（要件と構成）、段 3 は <code>pm-planner</code>・<code>risk-manager</code>・<code>estimator</code>（計画・リスク・見積もり）。メンバーは互いの出したものを読み、食い違いをメッセージで指摘する</li>
+<li>リードが段階ごとにチームメイトを 3〜5 人立てる（案）: 段 1 は <code>req-elicitor</code>・<code>stakeholder-analyst</code>・<code>scope-analyst</code>（何を作るか）、段 2 は <code>biz-analyst</code>・<code>stakeholder-analyst</code>・<code>scope-analyst</code>（業務要件: 誰の業務を、どう変えるか。顧客の業務の担当と読み合わせる。別の関門にするかは N52）、段 3 は <code>fr-analyst</code>・<code>nfr-analyst</code>・<code>system-architect</code>（システム要件と構成）、段 4 は <code>pm-planner</code>・<code>risk-manager</code>・<code>estimator</code>（計画・リスク・見積もり）。メンバーは互いの出したものを読み、食い違いをメッセージで指摘する</li>
 <li><code>req-reviewer</code> が 4 観点で採点する。0.85 未満なら 1 回だけ直す（本リポジトリの L2 と同じ決まり）。<strong>要件の段ごとに、リードが問合せ一覧をまとめ、PM が顧客に送る</strong>（§4.6）</li>
 <li>PM が顧客と読み合わせ、承認したら要件のタグ（<code>req/v1</code> など）を打つ。<strong>設計できない粒度の問合せ（止まるものが設計）が未回答のままなら打たない</strong>（PM が仮置きにした分を除く。§4.6）。<strong>承認していない版を設計チームは読まない</strong></li>
 </ol>
@@ -758,6 +769,48 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <p>実装チームは、アプリのリポジトリの CLAUDE.md から用語集へのリンクをたどり（§8.2）、テーブル・クラスの名前を「対応するもの」に合わせる。</p>
 <p><a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> §5 の検査 V7（表・列の名前が業務用語集にあるか）は、製品の共通の知識 K1 に対する検査だ。本節の用語の検査は、案件の用語集に対する検査になる。</p>
+<h3>4.8 業務要件とシステム要件を分ける</h3>
+<p><strong>要件定義書一式の中身は、業務要件とシステム要件に分ける。</strong> 業務要件では「誰の、どの業務を、どう変えたいか」を決める。システム要件では、それをシステムの機能要件と非機能要件として整理する。システム要件の 1 行ずつに、根拠になる業務要件の ID を持たせる。</p>
+<p>公的な手引きも、この順で分けている。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>手引き</th><th>分け方</th></tr></thead><tbody>
+<tr><td>デジタル庁「デジタル・ガバメント推進標準ガイドライン 実践ガイドブック」（DS-120、2026-06-12）</td><td>要件定義は業務要件・機能要件・非機能要件の 3 種類（第 3 編第 5 章 Step.1）。業務要件は、業務フローや、業務をいつ・どういう役割の職員が行うのかといった業務の姿そのもので、実際に業務を行う人の視点に立たないと定義できない（第 3 編第 4 章 Step.7）。<strong>業務要件定義書は発注者が作るもので、初案を事業者が作るかどうかなど作業の役割を調達仕様書に明示する</strong>（同じ Step.7 のコラム）。機能要件と非機能要件は、既に定めた業務要件を満たすために情報システムに求める要件（第 3 編第 5 章 Step.5・Step.6）</td></tr>
+<tr><td>デジタル庁「要件定義書標準テンプレート」（DS-120 の各種テンプレート、2026-07-15 更新）</td><td>章が「業務要件定義」「機能要件定義」「非機能要件定義」の 3 つ。業務要件定義の節は、業務実施手順（業務範囲・業務フロー・業務の実施に必要な体制・入出力情報項目及び取扱量・管理対象情報一覧）・業務の規模・業務実施の時期・時間・業務の実施場所等・業務観点で管理すべき指標・情報システム化の範囲・業務の継続の方針等・情報セキュリティ対策の方針等</td></tr>
+<tr><td>IPA「ユーザのための要件定義ガイド 第 2 版」（2019）の解説資料（2020）</td><td>ビジネス要求定義（BR）とシステム化要求定義（SR）に分ける。BR では経営や業務に貢献する要求を見極め、要求を実現する新しい業務を作り上げる。SR では要求仕様を抜け・漏れ・あいまいなくシステム開発につなげる（資料の 27 枚目）。WBS の例も「ビジネス要件」と「システム要件」に分けて作業を並べる（49・50 枚目）</td></tr>
+</tbody></table></div>
+<p>手引きで確かめた範囲は確認事項一覧の AI-08-38。</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>業務要件</th><th>システム要件</th></tr></thead><tbody>
+<tr><td>問い</td><td>誰の、どの業務を、どう変えたいか（PJ で達成したいこと・改善したいこと）</td><td>業務要件を、システムの機能と非機能でどう実現するか</td></tr>
+<tr><td>書く中身</td><td>下の表</td><td>機能要件は、機能・画面・帳票・情報（データ）・外部 IF の 5 つ（DS-120 第 3 編第 5 章 Step.5）。非機能要件は、本書では IPA の非機能要求グレードの大項目で書く（DS-120 の 2026 年版は、目次では「ユーザビリティ及びアクセシビリティ」から「保守」までの 18 項目で「データマネジメント」が加わったが、本文は「17 個の内容（A～Q まで）」のままで食い違っている）</td></tr>
+<tr><td>書くメンバー</td><td><code>biz-analyst</code></td><td>機能は <code>fr-analyst</code>、非機能は <code>nfr-analyst</code>（構成と利用技術は <code>system-architect</code>）</td></tr>
+<tr><td>ID</td><td>業務要件 <code>BR-NNN</code>・業務フロー <code>BP-NN</code></td><td>機能 <code>FN-NNN</code>・非機能 <code>NF-NN</code></td></tr>
+<tr><td>定義できる人</td><td>業務を行う当事者。DS-120 は業務要件定義書を発注者が作るものとし、初案を事業者が作るかを調達仕様書に明示せよとする。本書の案では、<code>biz-analyst</code> が RFP・議事録から原案を書き、顧客の業務の担当が読み合わせで確かめる。原案を当社が書くことは契約（調達仕様）に書いておく前提（誰が書き誰が確定するかは N52）</td><td>要件定義チームが書き、顧客と読み合わせる</td></tr>
+</tbody></table></div>
+<p><strong>業務要件の項目（案）。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>中身</th><th>拠りどころ</th></tr></thead><tbody>
+<tr><td>目的</td><td>PJ で達成したいこと・改善したいこと。経営の目標とのつながり</td><td>IPA の WBS の例（KGI・KPI の作成）</td></tr>
+<tr><td>改善の対象（誰の業務か）</td><td>業務を行う人の役割・部署・人数。ステークホルダー一覧の誰にあたるか</td><td>DS-120（業務をどういう役割の職員が行うか）・要件定義書標準テンプレート（業務の実施に必要な体制）</td></tr>
+<tr><td>今の業務と困りごと</td><td>As-Is の業務フローと、問題・改善したい点</td><td>IPA の WBS の例（As-Is 業務フロー・業務改善要求）</td></tr>
+<tr><td>あるべき業務</td><td>To-Be の業務フロー（BPMN）と、変わる点（Before / After）</td><td>DS-120（新しい業務実施手順）・IPA の WBS の例（To-Be 業務フロー・現新比較表）</td></tr>
+<tr><td>業務の量と場面</td><td>規模（件数・人数）・時期と時間・場所・入出力の情報とその量</td><td>DS-120・要件定義書標準テンプレート（入出力情報項目及び取扱量）</td></tr>
+<tr><td>管理する指標</td><td>改善できたかを測る指標と目標値</td><td>DS-120（目標として管理すべき指標）</td></tr>
+<tr><td>業務ルール</td><td>計算・判定・例外の決まり</td><td>筆者の案（確認事項一覧の AI-08-39）</td></tr>
+<tr><td>システム化の範囲</td><td>業務の段ごとに、システムでやるか・人がやるか・対象外か。例外の業務の扱い</td><td>DS-120（システム化の範囲）・IPA の WBS の例（例外業務のシステム化対応範囲）</td></tr>
+<tr><td>業務の継続</td><td>システムが止まったときに業務をどう続けるか</td><td>要件定義書標準テンプレート（業務の継続の方針等）</td></tr>
+<tr><td>業務用語</td><td>用語集（§4.7）の用語で書く</td><td>IPA の WBS の例（業務用語集の作成）</td></tr>
+</tbody></table></div>
+<p>業務の量と場面（規模・時期・場所）は、非機能要件（性能・規模・運用）の根拠になる。1 つの業務要件は複数の機能に分かれ、1 つの機能が複数の業務要件に使われることもある（DS-120 第 3 編第 5 章 Step.5）。そのため、業務要件と機能要件の対応は多対多で持つ（機能要件の行に根拠の業務要件 ID を 1 つ以上並べる）。</p>
+<p><strong>つながりの検査（案。<code>spec-check</code> の要件の検査に足す。作っていない。確認事項一覧の AI-08-40）。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>検査</th><th>落ちるとき</th></tr></thead><tbody>
+<tr><td>要望 → 業務要件</td><td>要望一覧で「要件にした」の行が、どの業務要件にもつながっていない</td></tr>
+<tr><td>業務要件 → 誰の業務か</td><td>改善の対象が空か、ステークホルダー一覧に無い</td></tr>
+<tr><td>業務要件 → システム要件</td><td>システム化の範囲で「システムでやる」とした業務要件が、どの機能要件・非機能要件にもつながっていない</td></tr>
+<tr><td>システム要件 → 業務要件</td><td>根拠の業務要件を持たない機能要件・非機能要件がある（誰の業務も良くしない機能）。ただし、セキュリティ・法令・移行・保守など全体に効く非機能要件は、根拠に <code>BR-000</code>（全体）か制約の出典（<code>RFP-NNN</code> など）を置けば通す（案）</td></tr>
+</tbody></table></div>
+<p><strong>流れ（案）。</strong> 段 2 で <code>biz-analyst</code> が業務要件を書き、顧客の業務の担当と読み合わせてから、段 3 でシステム要件に進む（§4.4 の 3）。DS-120 も、業務要件を関係者と共有し、変更の要望を反映してから後の工程へ渡すとしている（第 3 編第 4 章 Step.7）。この読み合わせを要件の承認とは別の関門にするかは N52。</p>
 <hr>
 <h2 id="h5">5. 設計チーム</h2>
 <!-- diagram:a-31 -->
@@ -916,7 +969,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h3>5.4 設計書のつながりを ID で検査する</h3>
 <!-- diagram:a-29 -->
 <div class="fig">
-<svg viewBox="0 0 1180 496" role="img" aria-label="設計書のつながり（案）。要望一覧（RQ）と業務フロー（BP）から機能一覧（FN）がつながり、機能 ID を画面一覧・画面設計書（SC）、API 一覧・定義、バッチ一覧（BT）、外部 IF 一覧（IF）が外部キーで持つ。CRUD マトリックスが機能とエンティティ（台帳 K3）をつなぎ、画面の項目と IF の項目はエンティティの属性を指す。シナリオ（*.feature）は要件 ID のタグで要望と機能を指し、テストと結果はシナリオを指す。trace-check の検査は、要望が機能につながらない・機能に画面や API が無い・項目が属性に無い・要件にシナリオが無いを見つける。特許庁の設計書関連図（様式案 1）の考え方を借りた。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 496" role="img" aria-label="設計書のつながり（案）。要望一覧（RQ）と業務要件・業務フロー（BR・BP）から機能一覧（FN）がつながり、機能 ID を画面一覧・画面設計書（SC）、API 一覧・定義、バッチ一覧（BT）、外部 IF 一覧（IF）が外部キーで持つ。CRUD マトリックスが機能とエンティティ（台帳 K3）をつなぎ、画面の項目と IF の項目はエンティティの属性を指す。シナリオ（*.feature）は要件 ID のタグで要望と機能を指し、テストと結果はシナリオを指す。trace-check の検査は、要望が業務要件を通じて機能につながらない・機能に画面や API が無い・項目が属性に無い・要件にシナリオが無いを見つける。特許庁の設計書関連図（様式案 1）の考え方を借りた。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a29m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a29a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a29w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a29g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a29c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
   <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">設計書のつながり — 一覧は 1 行を ID で特定し、ほかの設計書はその ID を外部キーで持つ</text>
   <rect x="20" y="60" width="200" height="60" rx="7" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.5"/>
@@ -926,14 +979,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="30" y="116" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">扱い（要件にした／対象外）</text>
   <rect x="20" y="190" width="200" height="60" rx="7" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.5"/>
   <rect x="20" y="190" width="200" height="24" rx="7" fill="color-mix(in srgb,var(--accent) 18%,var(--bg2))"/>
-  <text x="30" y="207" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">業務フロー（BPMN）</text>
-  <text x="30" y="230" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">BP-NN 業務</text>
-  <text x="30" y="246" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">要望 ID（FK）</text>
+  <text x="30" y="207" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">業務要件・業務フロー</text>
+  <text x="30" y="230" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">BR-NNN 業務要件・BP-NN</text>
+  <text x="30" y="246" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">要望 ID（FK）・誰の業務か</text>
   <rect x="270" y="120" width="200" height="60" rx="7" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.5"/>
   <rect x="270" y="120" width="200" height="24" rx="7" fill="color-mix(in srgb,var(--accent2) 18%,var(--bg2))"/>
   <text x="280" y="137" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">機能一覧</text>
   <text x="280" y="160" text-anchor="start" font-size="10" font-weight="700" fill="var(--text)">FN-NNN 機能</text>
-  <text x="280" y="176" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">業務 ID（FK）・要望 ID（FK）</text>
+  <text x="280" y="176" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">業務要件 ID（多対多）・要望 ID（FK）</text>
   <rect x="520" y="48" width="200" height="60" rx="7" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.5"/>
   <rect x="520" y="48" width="200" height="24" rx="7" fill="color-mix(in srgb,var(--accent2) 18%,var(--bg2))"/>
   <text x="530" y="65" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">画面一覧・画面設計書</text>
@@ -993,7 +1046,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M520,380 L474,380" fill="none" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#a29w)"/>
   <rect x="770" y="340" width="390" height="112" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="5 4"/>
   <text x="782" y="361" font-size="13" font-weight="700" fill="var(--text)">検査（trace-check の案）</text>
-  <text x="782" y="380" font-size="10.5" fill="var(--muted)">要件にした要望が、どの機能にもつながっていない</text>
+  <text x="782" y="380" font-size="10.5" fill="var(--muted)">要件にした要望が、業務要件を通じて機能につながらない</text>
   <text x="782" y="396" font-size="10.5" fill="var(--muted)">機能に画面・API・バッチのどれもつながっていない</text>
   <text x="782" y="412" font-size="10.5" fill="var(--muted)">画面・API の項目がエンティティの属性に無い</text>
   <text x="782" y="428" font-size="10.5" fill="var(--muted)">要件に受け入れのシナリオが 1 本も無い</text>
@@ -1004,7 +1057,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>特許庁の様式案と同じく、<strong>一覧の設計書は 1 行を ID で特定し、ほかの設計書はその ID を外部キーとして持つ</strong>。YAML にしておけば、つながりを機械で検査できる（<a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> の検査 V1〜V8 に足す案）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>検査（案）</th><th>落ちるとき</th></tr></thead><tbody>
-<tr><td>要件 → 機能</td><td>要望一覧で「要件にした」の行が、どの機能にもつながっていない</td></tr>
+<tr><td>要件 → 機能</td><td>要望一覧で「要件にした」の行が、業務要件を通じてどの機能にもつながっていない（業務要件の検査は §4.8）</td></tr>
 <tr><td>機能 → 画面・バッチ・API</td><td>機能に、画面・バッチ・API のどれもつながっていない</td></tr>
 <tr><td>機能 → エンティティ（CRUD）</td><td>機能が使うエンティティが CRUD マトリックスに無い。誰も作らない（C の無い）エンティティがある</td></tr>
 <tr><td>画面・API → エンティティ</td><td>画面の項目・API の項目が、エンティティの属性に無い</td></tr>
@@ -1607,6 +1660,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><code>migration.md</code></td><td><code>migration/**</code>・<code>tests/golden/**</code></td><td>現新比較の決まり・golden master を直さない・伏せる項目は対応表から読む（マイグレーションの型だけ）</td></tr>
 <tr><td><code>infra.md</code></td><td>インフラのリポジトリ全体</td><td>IaC の決まり（何で書くかは N41 で未決）・本番に触れる変更は人の承認</td></tr>
 <tr><td><code>security.md</code></td><td>全体</td><td>秘密情報・個人情報・顧客名の扱い</td></tr>
+<tr><td><code>presentation.md</code></td><td><code>docs/**</code></td><td>人が読む形の決まり: 図の粒度・色・題と凡例、様式の選び方（§8.8）</td></tr>
 </tbody></table></div>
 <h3>8.4 Skill の一覧</h3>
 <div class="table-wrap"><table>
@@ -1627,13 +1681,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><code>compare</code></td><td>実装（マイグレーションの型）</td><td><code>compare-runner</code> が使う</td><td>現新比較の回し方・伏せ方・差の分類（§7.4）</td></tr>
 <tr><td><code>review</code></td><td>共通</td><td>PR</td><td>観点を分けたレビュー（L2 の形）</td></tr>
 <tr><td><code>status</code></td><td>共通</td><td>人</td><td>案件の状態（関門・未決・ループの回数・費用）を答える</td></tr>
+<tr><td><code>doc-render</code></td><td>共通</td><td>メンバーが使う</td><td>YAML の原本から人が読む形を作る。HTML は本 PJ の図の粒度、Word・Excel・PowerPoint は様式に流し込む（§8.8）</td></tr>
 </tbody></table></div>
 <p><strong>Skill の長さは本文 2,000 語以内に収め、ひな形は <code>references/</code> に出す</strong>（本リポジトリの Skill の決まりと同じ）。</p>
 <h3>8.5 Subagent の一覧</h3>
 <p>§4.2・§5.2・§6・§7.2 のメンバーをまとめたもの。<strong>定義の項目は公式ドキュメントで確かめた</strong>（<code>tools</code>・<code>disallowedTools</code>・<code>model</code>・<code>permissionMode</code>・<code>maxTurns</code>・<code>skills</code>・<code>isolation</code> など）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Subagent</th><th>チーム</th><th>使える道具（案）</th><th>許さないこと（hooks H3・H4・H12 と設定の deny）</th><th>モデル（案）</th></tr></thead><tbody>
-<tr><td><code>req-elicitor</code>・<code>stakeholder-analyst</code>・<code>scope-analyst</code>・<code>fr-analyst</code>・<code>nfr-analyst</code>・<code>risk-manager</code>・<code>pm-planner</code>・<code>estimator</code></td><td>要件定義</td><td>読む・書く（<code>docs/01-requirements/</code> だけ）・MCP（チケット・チャットは読み取り）</td><td>コードと仕様書を書く</td><td>既定のモデル</td></tr>
+<tr><td><code>req-elicitor</code>・<code>stakeholder-analyst</code>・<code>scope-analyst</code>・<code>biz-analyst</code>・<code>fr-analyst</code>・<code>nfr-analyst</code>・<code>risk-manager</code>・<code>pm-planner</code>・<code>estimator</code></td><td>要件定義</td><td>読む・書く（<code>docs/01-requirements/</code> だけ）・MCP（チケット・チャットは読み取り）</td><td>コードと仕様書を書く</td><td>既定のモデル</td></tr>
 <tr><td><code>function-designer</code>・<code>ux-designer</code>・<code>interface-designer</code>・<code>module-designer</code>・<code>spec-writer</code>・<code>spec-challenger</code></td><td>設計</td><td>読む・書く（<code>docs/02-design/</code>・<code>specs/</code>）</td><td>コードを書く</td><td>既定のモデル</td></tr>
 <tr><td><code>data-architect</code>・<code>system-architect</code></td><td>要件定義・設計</td><td>読む・書く・Bash（検査のスクリプト）</td><td>本番の操作</td><td>上位のモデル</td></tr>
 <tr><td><code>test-designer</code></td><td>設計</td><td>読む・書く（<code>specs/unit/</code>）</td><td>コードとテストを書く</td><td>既定のモデル</td></tr>
@@ -1689,6 +1744,34 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>AWS（IaC の MCP・AWS MCP Server）</td><td>設計・実装</td><td>読み取り（AWS MCP Server は read-only mode がある）</td><td><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §9.10</td></tr>
 </tbody></table></div>
 <p><strong><code>.mcp.json</code> に書く MCP サーバーは版を固定する</strong>（固定していなかったため再現できなくなった実例がある）。claude.ai のコネクタは版を固定できないため、道具の名前と出力の形が変わっても H13 が効くかを、実行の記録で見る。コネクタが Agent Teams のチームメイトのセッションでも使えるかは確かめていない（確認事項一覧の AI-08-32）。</p>
+<h3>8.8 人が読む形の表現 — 図の粒度と様式</h3>
+<p><strong>人が読む形は、HTML ならこの ERP PJ の文書の図と同じ粒度で描き、Word・Excel・PowerPoint なら決まった様式に流し込む。</strong> 原本はどちらも YAML で、人が読む形は生成する（§5.3）。</p>
+<p><strong>HTML の図の粒度。</strong> 本 PJ の ERP 文書の図に合わせる。本 PJ の図（<code>docs/erp</code> の MD の 69 枚。同じ図は 1 回と数えた。2026-12-19 に SVG を数えた）は、次のとおりだ。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>見るところ</th><th>本 PJ の図の実測</th><th>決まり（案）</th></tr></thead><tbody>
+<tr><td>大きさ</td><td>幅の中央値 1,180（最小 668・最大 1,960）</td><td>横幅 1,180 前後で描き、画面に合わせて縮める</td></tr>
+<tr><td>箱の数</td><td>長方形の数の中央値 19（9 割が 49 以下）</td><td>1 枚で 1 つの問いに答える（図の棚卸しの 5W2H のどれか）。描き込みすぎたら図を分ける</td></tr>
+<tr><td>文字</td><td>大きさは 10.5 がいちばん多く、次が 10・9.5（おおむね 9〜12）。1 行の字数の中央値 9</td><td>箱の中は短い語句で書き、説明は本文と図の説明文（<code>aria-label</code>）に回す</td></tr>
+<tr><td>題・凡例</td><td>上端に言い切りの題、下端に凡例と「案」「未確認」の注記</td><td>同じ</td></tr>
+<tr><td>色</td><td>テーマ（明るい・暗い）に追従する変数の色。強調だけ固定色</td><td>同じ</td></tr>
+<tr><td>作り方</td><td>生成のスクリプト（<code>tools/visual/gen-erp-diagrams.py</code> の箱・メンバー・矢印・関門の部品）か、配置が込み入るものは draw.io を原本にして SVG に変換する。文字で図を描かない</td><td>同じ部品をハーネスの Plugin に移し、案件のリポジトリの生成で使う（移し方は N53）</td></tr>
+</tbody></table></div>
+<p>生成した HTML は、本 PJ と同じくブラウザで撮って崩れ（図の潰れ・はみ出し・文字の重なり）を見る（本リポジトリの <code>capture-visual.sh</code> と同じ形）。</p>
+<p><strong>Word・Excel・PowerPoint は決まった様式を使う。</strong> 顧客の指定があればそれを使う（問合せ一覧の D-18 と同じ考え）。指定が無ければ社内の標準を使うが、まだ無いので、<strong>仮に公的な様式を使う</strong>。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>文書</th><th>形式</th><th>仮の様式</th><th>出典と使用条件</th></tr></thead><tbody>
+<tr><td>要件定義書（業務要件・機能要件・非機能要件）</td><td>Word</td><td>デジタル庁「要件定義書標準テンプレート」</td><td><a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/9117f22a/20260715_resources_standard_guidelines_guideline_07.zip">DS-120 の各種テンプレート</a>。公共データ利用規約（PDL1.0）: 出典を書き、加工したら加工した旨と主体を書く</td></tr>
+<tr><td>非機能要件の詳細</td><td>Excel</td><td>IPA「非機能要求グレード 2018」の活用シート</td><td><a href="https://www.ipa.go.jp/archive/digital/iot-en-ci/jyouryuu/hikinou/ent03-b.html">IPA</a>。Excel 形式は改変・再配布を許す。使用条件を添え、著作権表示を書く</td></tr>
+<tr><td>WBS・スケジュール</td><td>Excel</td><td>デジタル庁「WBS例」</td><td>DS-120 の各種テンプレート（PDL1.0）</td></tr>
+<tr><td>課題・リスク管理表</td><td>Excel</td><td>デジタル庁「課題管理の書式例」。リスクは「リスク分析の検討事項」を観点として使う（リスク管理表そのものの公的な様式は見つけていない）</td><td>同上</td></tr>
+<tr><td>PJ 計画書</td><td>Word</td><td>デジタル庁「プロジェクト計画書テンプレート例」</td><td>同上</td></tr>
+<tr><td>現状分析（As-Is の業務）</td><td>Word</td><td>デジタル庁「現状分析結果報告書テンプレート例」</td><td>同上</td></tr>
+<tr><td>受入テスト計画書</td><td>Word</td><td>デジタル庁「受入テスト計画書テンプレート例」</td><td>同上</td></tr>
+<tr><td>問合せ一覧</td><td>Excel</td><td>公的な様式は見つけていない。§4.6 の列で作る</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>説明の資料</td><td>PowerPoint</td><td>公的な説明資料の様式は見つけていない。DS-120 の ZIP に PowerPoint のファイルはあるが、様式として使えるかは確かめていない</td><td><span class="badge b-mute">—</span></td></tr>
+</tbody></table></div>
+<p>デジタル庁の様式は政府の情報システムの調達向けで、ISMAP など政府向けの項目を含む。民間の案件では、その項目を削るか置き換えて使う（加工した旨を書く）。</p>
+<p><strong>作り方（案）。</strong> 様式はハーネスの Plugin の <code>templates/</code> に置き（共通・仮）、顧客の指定の様式は案件のリポジトリの <code>docs/templates/</code> に置く。Skill <code>doc-render</code> が YAML の原本を様式に流し込み、Anthropic の公式の Plugin <code>document-skills</code>（docx・xlsx・pptx）で書き出す。変換の方式（体裁をテンプレートに任せるか）は <a href="06-docs-generation.html">インプリメント設計「ドキュメント生成」</a> §2 と合わせる。社内の標準の様式を作るか・図の部品をどう Plugin に移すかは N53。様式で確かめた範囲は確認事項一覧の AI-08-41〜43。</p>
 <hr>
 <h2 id="h9">9. GitHub のリポジトリの扱い</h2>
 <!-- diagram:a-28 -->
@@ -1835,8 +1918,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 │   └── skills/ agents/     案件固有のものだけ（共通はハーネスの Plugin）
 ├── .mcp.json               版を固定。チケット・チャットの MCP（認証情報は環境変数）。M365 は claude.ai のコネクタで、ここには書かない
 ├── docs/
-│   ├── 01-requirements/    要件定義書一式・RFP 項目一覧・問合せ一覧・用語集（YAML が原本。人が読む形は生成する。RFP の原本は置かない）
-│   └── 02-design/          基本設計書一式（同上）
+│   ├── 01-requirements/    要件定義書一式（業務要件・システム要件）・RFP 項目一覧・問合せ一覧・用語集（YAML が原本。人が読む形は生成する。RFP の原本は置かない）
+│   ├── 02-design/          基本設計書一式（同上）
+│   └── templates/          顧客の指定の様式（Word・Excel・PowerPoint。§8.8）
 ├── specs/
 │   ├── features/{業務}/    Gherkin（*.feature）。AI が読む本体
 │   ├── design/{業務}/      詳細の YAML（画面・API・ルール、entities/ にエンティティ定義。マイグレーションの型は対応表も）
@@ -1882,8 +1966,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>設定</th><th>中身（案）</th></tr></thead><tbody>
 <tr><td>CODEOWNERS</td><td><code>docs/01-requirements/</code> → PM（用語集 <code>glossary.yaml</code> は PM と業務の担当。§4.7）、<code>docs/02-design/</code> → 設計の担当、<strong><code>specs/features/</code>・<code>specs/design/</code> → PM と業務の担当（受け入れの条件と、その期待値の細部だから）</strong>、<code>specs/unit/</code> → 設計の担当と業務の担当（期待値）、<code>specs/design/{業務}/entities/</code>・<code>db/</code> → データスチュワード（§5.6）、<code>tests/golden/</code> → 業務の担当（マイグレーションの型）、<code>tests/steps/</code> → 開発の担当。インフラのリポジトリは全体をインフラの担当</td></tr>
 <tr><td>ルールセット（main の保護）</td><td>PR 必須・検査の合格が必須・CODEOWNERS の承認が必須・force push の禁止・<strong>マージ前にブランチを最新にすることを必須</strong>（スキーマのマイグレーションの版がぶつからないように。§5.6）</td></tr>
-<tr><td><code>spec-check</code></td><td>PR ごと。Gherkin の構文・タグ（要件 ID が実在するか）・§5.4 の ID のつながり。用語の検査（§4.7。止めるか警告にとどめるかは N51）。単体テスト仕様の網羅（§5.7）。凍結した版から <code>specs/</code> が変わっていたら人の承認を要求する。変わった YAML から生成した HTML のプレビューを PR に付け、承認する人はそれを見る。要件の PR では、RFP の全項目の行き先と、設計に要る項目・曖昧な言葉・未回答の問合せ（§4.6）を見る</td></tr>
-<tr><td><code>req-release</code></td><td>PM が起動する。要件の検査（RFP の行き先・未回答の問合せ・候補のままの用語。用語で止めるかは N51）を通したら、要件のタグ（<code>req/vN</code>）を打つ。タグはこの workflow だけが打てる（タグのルールセット。§4.6）</td></tr>
+<tr><td><code>spec-check</code></td><td>PR ごと。Gherkin の構文・タグ（要件 ID が実在するか）・§5.4 の ID のつながり。業務要件のつながり（§4.8 の 4 つの検査。案）。用語の検査（§4.7。止めるか警告にとどめるかは N51）。単体テスト仕様の網羅（§5.7）。凍結した版から <code>specs/</code> が変わっていたら人の承認を要求する。変わった YAML から生成した HTML のプレビューを PR に付け、承認する人はそれを見る。要件の PR では、RFP の全項目の行き先と、設計に要る項目・曖昧な言葉・未回答の問合せ（§4.6）を見る</td></tr>
+<tr><td><code>req-release</code></td><td>PM が起動する。要件の検査（RFP の行き先・未回答の問合せ・業務要件のつながり・候補のままの用語。用語で止めるかは N51）を通したら、要件のタグ（<code>req/vN</code>）を打つ。タグはこの workflow だけが打てる（タグのルールセット。§4.6）</td></tr>
 <tr><td><code>build-loop</code></td><td>ラベル <code>loop:run</code> で起動。claude-code-action でループを回す（インプリメント設計「BDD のループ」 §4）</td></tr>
 <tr><td><code>db-migrate</code></td><td>エンティティ定義の YAML が変わった PR ごと。DDL を生成し、スキーマの次の版を PR に足し、同じ workflow の中で検査する（§5.6）</td></tr>
 <tr><td><code>ci</code></td><td>型・lint・単体テスト・API のテスト。単体テストと単体テスト仕様の対応（<code>UT-NNN</code>）を検査する（§5.7）</td></tr>
@@ -1933,8 +2017,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>N49</td><td>問合せ一覧を顧客とどの形でやり取りするか。回答期限の既定をどうするか</td><td>Excel を送る / 顧客のチケット管理に起票する / 共有の SharePoint のリスト</td><td><strong>決定（D-18）</strong>: 既定は Excel、顧客の指定があればその形式。やり取りは AI からも見られるようにし、置き場所は案件ごとに決める。回答期限の既定は未決</td></tr>
 <tr><td>N50</td><td>議事録・チャット・チケットの伏せ方（伏せる範囲・人の仮の名前）。RFP の時点の AI 利用の合意がその後の会議にも及ぶか</td><td>同じ人を同じ記号にする / 役割で書く</td><td>記号にする案（§4.5）。RFP と取り込みの経路は D-19 で決めた（RFP は伏せない。API は置かず MCP か公式の Plugin・Skill）</td></tr>
 <tr><td>N51</td><td>用語集で案件ごとに決めた用語を、共通の知識の K1 へ戻すか。用語の検査で止めるか警告にとどめるか。用語集を顧客にも承認してもらうか</td><td>案件だけ / K1 へ戻す（伏せて）。止める / 警告。顧客も承認する / 社内（PM と業務の担当）で確定する</td><td>案件だけで始める。使わない言い方は止め、候補のままの用語は要件のタグの前に止める。顧客の承認は要件の読み合わせ（§4.4 の 5）で一緒に取る</td></tr>
+<tr><td>N52</td><td>業務要件を誰が書き、誰が確定するか。業務要件の読み合わせを、要件の承認とは別の関門にするか</td><td>顧客が書く / <code>biz-analyst</code> が原案を書き顧客の業務の担当が確定する。要件の承認の中で行う / 別の関門にする</td><td><code>biz-analyst</code> が原案を書き、顧客の業務の担当が確定する。原案を当社が書くことは契約に書く（DS-120 は業務要件定義書を発注者が作るものとする）。関門は増やさず、段 2 の終わりに読み合わせる</td></tr>
+<tr><td>N53</td><td>Word・Excel・PowerPoint の社内の標準の様式を作るか。それまで公的な様式（デジタル庁・IPA）を仮に使うか。説明の資料の様式。図の部品をどうハーネスに移すか</td><td>公的な様式のまま / 社内で作る。部品をそのまま移す / 案件ごとに写す</td><td>試しのリポジトリでは公的な様式で始め、使ってから社内の標準を決める。図の部品は Plugin に移す</td></tr>
 </tbody></table></div>
-<p>N43〜N51 は<a href="../open-questions.html">未決事項台帳</a>の起票前の候補に足した。<strong>N45 と N49 は決定し、台帳の D-17・D-18 に移した。N50 のうち RFP と取り込みの経路も決定し、D-19 に移した</strong>（上の表の行は経緯として残す）。<strong>作る順（G1 で 1 機能を通す）はインプリメント設計「BDD のループ」 §8 に置く。</strong></p>
+<p>N43〜N53 は<a href="../open-questions.html">未決事項台帳</a>の起票前の候補に足した。<strong>N45 と N49 は決定し、台帳の D-17・D-18 に移した。N50 のうち RFP と取り込みの経路も決定し、D-19 に移した</strong>（上の表の行は経緯として残す）。<strong>作る順（G1 で 1 機能を通す）はインプリメント設計「BDD のループ」 §8 に置く。</strong></p>
 <hr>
 <h2 id="h12">12. 採らなかった案</h2>
 <div class="table-wrap"><table>
@@ -1944,6 +2030,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>実装も Agent Teams で回す</td><td>ヘッドレス（Actions）ではチームメイトを作れない。無人で何周も回すには向かない（§3）</td></tr>
 <tr><td>単体テストの観点を実装のループの中で選ぶ（前の版の案）</td><td>書く AI と周回ごとにパターンが変わり、期待値をテストを書く側が決めることになる（§5.7）</td></tr>
 <tr><td>仕様書だけを別のリポジトリに置く</td><td>どの版の仕様でどのコードが通ったかが追えなくなる（§9.1）</td></tr>
+<tr><td>業務フローを機能要件の中に置き、業務要件を分けない（前の版）</td><td>誰の業務を良くするかが書かれず、根拠の無い機能を検査で拾えない（§4.8）</td></tr>
 <tr><td>AI に用語を確定させる</td><td>意味の取り違えを防ぐという目的に反する。意味を決めるのは業務を知る人で、AI は候補を上げるまで（§4.7）</td></tr>
 <tr><td>用語集を置かず、レビューだけで言葉の揺れを見る</td><td>揺れを拾うのが毎回のレビューの判断任せになり、エンティティの名前との対応を機械で確かめられない（§4.7）</td></tr>
 <tr><td>用語を共通の知識 K1 だけで持つ</td><td>顧客ごとの言い方や、案件の中だけの意味を持てない（§4.7。K1 へ戻すかは N51）</td></tr>
@@ -1961,6 +2048,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="https://en.wikipedia.org/wiki/Project_Management_Body_of_Knowledge">Project Management Body of Knowledge（Wikipedia）</a></td><td>curl（15,782 字）</td><td>第 8 版（2025）が 6 つの原則と 7 つのパフォーマンス領域を持つこと</td></tr>
 <tr><td><a href="https://www.brainbok.com/blog/pmp/pmbok-guide-7th-vs-8th-edition-what-has-changed">PMBOK Guide 7th vs 8th Edition（BrainBOK）</a></td><td>curl（28,839 字）。<strong>二次情報</strong></td><td>7 つの領域の名前・40 のプロセスと旧プロセスとの対応</td></tr>
 <tr><td><a href="https://martinfowler.com/bliki/UbiquitousLanguage.html">Ubiquitous Language（Martin Fowler の bliki、2006-10-31）</a></td><td>curl（1,705 字）。Evans の原著は読んでいない</td><td>§4.7</td></tr>
+<tr><td><a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/0af5ce68/20260715_resources_standard_guidelines_guideline_05.pdf">デジタル・ガバメント推進標準ガイドライン 実践ガイドブック（DS-120、デジタル庁、2026-06-12）</a></td><td>curl で PDF を取得（460 ページ・24,998,886 バイト）。pypdf で抜き出して読んだのは第 3 編第 4 章 Step.7（PDF の 182〜184 ページ）、第 3 編第 5 章 Step.1・Step.5・Step.6（PDF の 189・202〜203・223 ページ）と、非機能要件の目次（PDF の 187 ページ）。先に 2024-05-31 版で読み、2026 年版で同じ文があることを確かめた</td><td>§4.8</td></tr>
+<tr><td><a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/9117f22a/20260715_resources_standard_guidelines_guideline_07.zip">DS-120 の各種テンプレート（ZIP、2026-07-15 更新）</a></td><td>curl（7,963,827 バイト）。中のファイル名と、要件定義書標準テンプレート（docx）の見出しを抜き出して読んだ。中身の本文は読んでいない。使用条件はデジタル庁のサイトの利用規約（公共データ利用規約 PDL1.0。出典を書き、加工したら加工した旨と主体を書く）</td><td>§4.8・§8.8</td></tr>
+<tr><td><a href="https://www.ipa.go.jp/archive/digital/iot-en-ci/jyouryuu/hikinou/ent03-b.html">非機能要求グレード（IPA）</a></td><td>curl でページと一括ダウンロードの ZIP（10,081,446 バイト）を取得し、ファイル名と使用条件のページを読んだ。活用シート（xls）の中身は開いていない</td><td>§8.8</td></tr>
+<tr><td><a href="https://www.ipa.go.jp/files/000085749.pdf">ユーザが自ら実践！最新事例で学ぶ要件定義の勘どころ 第一部 全体概要（IPA、2020）</a></td><td>curl で PDF を取得（76 枚・39,688 字）。「ユーザのための要件定義ガイド 第 2 版」の解説資料で、ガイドの本体（498 ページ）は読んでいない</td><td>§4.8</td></tr>
 <tr><td>PMI の公式ページ（<code>pmi.org/standards/pmbok</code>）</td><td>curl を拒まれた（エラーのページだけ）</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><a href="https://www.jpo.go.jp/system/laws/sesaku/gyomu/document/system_kouchiku_17/yosiki_1.pdf">特許庁 設計書関連図（様式案 1）</a></td><td>curl で PDF を取得して読んだ（1 ページ・252,319 バイト。User-Agent を付けないと 403 を返す）</td><td>§5.1・§5.4</td></tr>
 <tr><td><a href="https://c4model.com/">C4 モデル</a></td><td>curl（733 字。トップページの概要だけ）</td><td>§5.1</td></tr>
@@ -1976,7 +2067,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="https://claude.com/docs/connectors/microsoft/365">Microsoft 365 connector（Claude の公式ドキュメント）</a></td><td>curl（15,724 字）</td><td>§0・§4.5・§8.7</td></tr>
 <tr><td><a href="https://code.claude.com/docs/en/mcp">Connect Claude Code to tools via MCP（Claude Code の公式ドキュメント）</a></td><td>curl（197,878 字。claude.ai のコネクタの節と組織の道具の設定の節を読んだ）</td><td>§4.5</td></tr>
 <tr><td><a href="https://code.claude.com/docs/en/tools-reference">Tools reference（Claude Code の公式ドキュメント）</a></td><td>curl（91,655 字。Read の PDF の節を読んだ）</td><td>§4.5</td></tr>
-<tr><td><a href="https://github.com/anthropics/skills">anthropics/skills（GitHub の README）</a></td><td>curl（5,547 字）</td><td>§4.5</td></tr>
+<tr><td><a href="https://github.com/anthropics/skills">anthropics/skills（GitHub の README）</a></td><td>curl（5,547 字）</td><td>§4.5・§8.8</td></tr>
 <tr><td><a href="https://github.com/anthropics/claude-plugins-official">anthropics/claude-plugins-official（marketplace.json）</a></td><td>curl（190,849 バイト。Microsoft・Office・Teams・SharePoint などで検索し、Microsoft 365 の Plugin が無いことを確かめた）</td><td>§0</td></tr>
 <tr><td><a href="https://github.com/microsoft/markitdown">microsoft/markitdown（GitHub の README）</a></td><td>curl（21,555 字）</td><td>§4.5</td></tr>
 <tr><td><a href="https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/work-iq/mcp/overview">Work IQ MCP overview（Microsoft Learn）</a>・<a href="https://devblogs.microsoft.com/microsoft365dev/work-iq-production-ready-intelligence-for-every-agent/">Work IQ のブログ（2026-06-02）</a></td><td>curl（4,623 字・15,573 字）</td><td>§4.5</td></tr>
@@ -1997,7 +2088,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a></li>
 <li><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — ソフトウェアファクトリー（§9）</li>
 </ul>
-  <p class="updated">生成: 2026-12-19 01:23</p>
+  <p class="updated">生成: 2026-12-19 16:57</p>
 </div>
 
 <div id="figBar">
