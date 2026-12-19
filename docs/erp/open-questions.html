@@ -441,7 +441,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><span class="badge b-warn">🟡 確認中</span></td><td>1</td></tr>
 <tr><td><span class="badge b-ok">✅ 決定</span></td><td>19</td></tr>
 </tbody></table></div>
-<p>このほか、起票前の候補が <strong>47 件</strong>ある（§4。件数には入れていない）。</p>
+<p>このほか、起票前の候補が <strong>48 件</strong>ある（§4。件数には入れていない）。</p>
 <h3>期限別</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>期限</th><th>件数</th><th>内容</th></tr></thead><tbody>
@@ -505,8 +505,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>N50</td><td>要件定義の入力のうち、議事録・チャット・チケットで何をどう伏せるか（伏せる範囲、人の仮の名前を同じ人を同じ記号にするか役割で書くか）。RFP を出す時点で取る AI 利用の合意（D-19）が、その後の会議・チャットにも及ぶか</td><td>hooks H2・H13 の中身と、要望一覧の「要望を出した人」・決定の記録の「決めた人」の書き方が決まらない</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §4.3・§4.5・§8.6・§11</td><td>🔴 未起票の候補（D-17 の残りから起こし、RFP と取り込みの経路は D-19 で決めた。決める人の案: 企画 + 笹尾、期限の案: 要件定義チームを試す前。いずれも未合意）</td></tr>
 <tr><td>N51</td><td>用語集（ユビキタス言語）で案件ごとに決めた用語を、共通の知識の K1 へ戻すか。用語の検査で止めるか警告にとどめるか。用語集を顧客にも承認してもらうか</td><td>用語の検査（<code>spec-check</code>）の強さと、案件をまたいだ用語の再利用が決まらない</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §4.7・§9.4・§11</td><td>🔴 未起票の候補（決める人の案: 企画 + 笹尾、期限の案: 要件定義チームを試す前。いずれも未合意）</td></tr>
 <tr><td>N52</td><td>業務要件を誰が書き、誰が確定するか（顧客が書く / 要件定義チームが原案を書き顧客の業務の担当が確定する）。業務要件の読み合わせを、要件の承認とは別の関門にするか</td><td>業務要件の書き手と、システム要件へ進む条件が決まらない</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §4.4・§4.8・§11</td><td>🔴 未起票の候補（決める人の案: 企画 + 笹尾、期限の案: 要件定義チームを試す前。いずれも未合意）</td></tr>
+<tr><td>N53</td><td>人が読む形の Word・Excel・PowerPoint で、社内の標準の様式を作るか。それまで公的な様式（デジタル庁・IPA）を仮に使うか。説明の資料の様式をどうするか。図の部品をどうハーネスに移すか</td><td>要件定義書などを顧客に出す形と、図の生成の置き場所が決まらない</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §8.8・§11</td><td>🔴 未起票の候補（決める人の案: 笹尾、期限の案: 試しのリポジトリを作る前。いずれも未合意）</td></tr>
 </tbody></table></div>
-<blockquote>候補は <strong>47 件</strong>（N1〜N27・N31〜N52 のうち未決のもの）。</blockquote>
+<blockquote>候補は <strong>48 件</strong>（N1〜N27・N31〜N53 のうち未決のもの）。</blockquote>
 <hr>
 <h2 id="h5">5. 文書別の未決 — どの文書のどこに効くか</h2>
 <h3>5.1 文書が依存している未決</h3>
@@ -636,6 +637,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>N50</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §4.3・§4.5・§8.6・§11</td><td>hooks H2・H13 の中身と、要望を出した人・決めた人の書き方が決まらない</td></tr>
 <tr><td>N51</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §4.7・§9.4・§11</td><td>用語の検査の強さと、案件をまたいだ用語の再利用が決まらない</td></tr>
 <tr><td>N52</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §4.4・§4.8・§11</td><td>業務要件の書き手と、システム要件へ進む条件が決まらない</td></tr>
+<tr><td>N53</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §8.8・§11</td><td>顧客に出す形と、図の生成の置き場所が決まらない</td></tr>
 </tbody></table></div>
 <h3>5.2 文書ごとに出てくる未決（索引）</h3>
 <p>本文に ID が出てくる未決（§1 と §4 の未決のみ）。<code>tools/erp/build-ledger-index.py</code> が書き出す。</p>
@@ -657,7 +659,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a></td><td>Q-03（§5）、Q-05（§5）、Q-31（§8）、Q-39（§8）、Q-40（§3）、N11（§2）、N13（§8）、N14（§7）、N31（§1・§2）</td></tr>
 <tr><td><a href="implementation/04-cloud.html">インプリメント設計「クラウド」</a></td><td>N9（§3）、N41（§2.2・§3）、N42（§3）</td></tr>
 <tr><td><a href="implementation/05-product-standards.html">インプリメント設計「プロダクトの標準」</a></td><td>Q-29（§1）、Q-30（§1）、Q-33（§2）、Q-34（§1）</td></tr>
-<tr><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a></td><td>Q-38（§5.6）、N1（§5.6）、N11（§5.6・§9.1・§11）、N15（§5.6・§11）、N16（§5.6）、N31（§4.2・§11）、N32（§10.3・§11）、N41（§1・§8.3）、N43（§11）、N44（§0・§10.2・§11・§12）、N46（§9.1・§11・§12）、N47（§7.4・§11）、N48（§7.5・§11）、N50（§4.3・§4.5・§8.6・§11）、N51（§4.7・§9.4・§11・§12）、N52（§4.4・§4.8・§11）</td></tr>
+<tr><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a></td><td>Q-38（§5.6）、N1（§5.6）、N11（§5.6・§9.1・§11）、N15（§5.6・§11）、N16（§5.6）、N31（§4.2・§11）、N32（§10.3・§11）、N41（§1・§8.3）、N43（§11）、N44（§0・§10.2・§11・§12）、N46（§9.1・§11・§12）、N47（§7.4・§11）、N48（§7.5・§11）、N50（§4.3・§4.5・§8.6・§11）、N51（§4.7・§9.4・§11・§12）、N52（§4.4・§4.8・§11）、N53（§8.8・§11）</td></tr>
 <tr><td><a href="implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a></td><td>N33（§6.4）、N43（§0・§6.1・§8）、N44（§0・§7）</td></tr>
 <tr><td><a href="basics/00-curriculum.html">ERP 入門「学習ロードマップ」</a></td><td>Q-02（§1）、Q-03（§1）、Q-04（§1）、Q-05（§1）、Q-06（§1）、Q-18（§1）</td></tr>
 <tr><td><a href="basics/01-erp-toha.html">ERP 入門「ERP とは何か」</a></td><td>Q-01（§4.2）、Q-02（§4.2・§4.3）、Q-03（§4.3）、Q-29（§4.3）、Q-30（§4.3）、Q-31（§2.3・§4.3）、Q-39（§2.3）</td></tr>
@@ -681,7 +683,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-19 16:45</p>
+  <p class="updated">生成: 2026-12-19 16:52</p>
 </div>
 
 <div id="figBar">
