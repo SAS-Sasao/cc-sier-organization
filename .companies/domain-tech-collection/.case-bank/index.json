@@ -1,7 +1,7 @@
 {
   "org_slug": "domain-tech-collection",
-  "updated_at": "2026-12-19T01:24:46",
-  "case_count": 416,
+  "updated_at": "2026-12-19T17:00:19",
+  "case_count": 418,
   "failure_patterns": [
     {
       "subagent": "general",
@@ -12856,6 +12856,57 @@
       "outcome": {
         "files_written": [],
         "started": "2026-12-19T02:00:00"
+      }
+    },
+    {
+      "id": "20261219-102751-daily-digest-actions",
+      "state": {
+        "request_keywords": [
+          "日次ダイジェスト生成",
+          "GitHub",
+          "Actions",
+          "経由",
+          "Phase",
+          "2-5"
+        ],
+        "request_head": "日次ダイジェスト生成（GitHub Actions 経由、Phase 2-5）",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "agent-teams",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-19T10:27:51"
+      }
+    },
+    {
+      "id": "20261219-170000-erp-business-system-requirements",
+      "state": {
+        "request_keywords": [
+          "要件定義チームの出力する内容について業務要件とシステム要件は分けてほしい",
+          "業務要件でPJTで達成したい/改善したい業務フローや業務内容",
+          "誰の業務内容の改善なのかの明確化",
+          "システム要件で業務要件で明確にした改善を機能要件/非機能要件として整理する感じ",
+          "※業務要件とシステム要件の違いや記載内容はWEB検索かけた上で整理してほしい"
+        ],
+        "request_head": "要件定義チームの出力する内容について業務要件とシステム要件は分けてほしい 業務要件でPJTで達成したい/改善したい業務フ",
+        "org_slug": "domain-tech-collection"
+      },
+      "action": {
+        "subagent": "secretary",
+        "mode": "direct",
+        "artifact_count": 0
+      },
+      "reward": 0.8,
+      "judge": null,
+      "outcome": {
+        "files_written": [],
+        "started": "2026-12-19T17:00:00"
       }
     }
   ],
