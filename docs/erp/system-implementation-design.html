@@ -610,7 +610,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>生成の段階</th><th>やること（AI 駆動開発の将来像 §6）</th><th>本書の作る順（§7）</th></tr></thead><tbody>
 <tr><td><strong>G1</strong>（要件定義中〜1 月）</td><td>データモデルの表を YAML 台帳に。V1〜V3 を Actions で。CODEOWNERS を仮の承認者で</td><td>第 3（L-05・L-07・<strong>X-13</strong>）</td></tr>
 <tr><td><strong>G2</strong>（要件定義後半〜概要設計）</td><td><code>model-gen</code> と再現テスト。L2 を Actions で。V4〜V8</td><td>第 3〜第 4（L-10・X-08）。<strong>この対応は筆者の当てはめ</strong>（確認事項一覧の AI-00-11）</td></tr>
-<tr><td><strong>G3</strong>（概要設計以降）</td><td>Plugin で他案件へ。DDL の適用、Glue Data Catalog への同期</td><td>第 5（X-05）・第 6（L-14。L-13 IaC と L-15 監視・障害対応は、IaC のコードを G1 から書き、環境への反映と運用は AWS の検証環境ができたときから。AI 駆動開発の将来像 §9.10・§9.11）</td></tr>
+<tr><td><strong>G3</strong>（概要設計以降）</td><td>汎用版のリポジトリから他案件へ（D-20）。DDL の適用、Glue Data Catalog への同期</td><td>第 5（X-05）・第 6（L-14。L-13 IaC と L-15 監視・障害対応は、IaC のコードを G1 から書き、環境への反映と運用は AWS の検証環境ができたときから。AI 駆動開発の将来像 §9.10・§9.11）</td></tr>
 <tr><td>（生成の段階なし）</td><td>過去の受託・SES の知識の取り込み</td><td>第 3 の後（<strong>X-14</strong>。N31 が決まってから）</td></tr>
 </tbody></table></div>
 <hr>
@@ -648,7 +648,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>X-02</td><td>Skill カタログ</td><td>工程手順の標準定義</td></tr>
 <tr><td>X-03</td><td>ルール体系</td><td>守らせる制約。AI が読む</td></tr>
 <tr><td>X-04</td><td>Memory 運用</td><td>案件を越えて持ち越す事実</td></tr>
-<tr><td>X-05</td><td>Plugin 配布</td><td>他メンバー・他案件への展開</td></tr>
+<tr><td>X-05</td><td>ハーネスの配布（D-20）</td><td>他メンバー・他案件への展開（汎用版のリポジトリから写して同期する）</td></tr>
 <tr><td>X-06</td><td>秘密情報管理</td><td>トークン・鍵の扱い</td></tr>
 <tr><td>X-07</td><td>権限設計</td><td>AI に何を許すか／許さないか</td></tr>
 <tr><td>X-08</td><td>完了判定の規律</td><td>主張ではなく証拠（<a href="pj-operation-guide.html">PJ 運営ガイド</a> §12）</td></tr>
@@ -697,7 +697,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>X-02</td><td>Skill カタログ</td><td><span class="badge b-warn">🔶 一部</span></td><td>台帳はあるが <strong>3 件が真ソース未同期</strong></td></tr>
 <tr><td>X-03</td><td>ルール体系</td><td><span class="badge b-ok">✅ あり</span></td><td>9 本。ただし変更に人のレビューが無い</td></tr>
 <tr><td>X-04</td><td>Memory 運用</td><td><span class="badge b-warn">🔶 一部</span></td><td>8 件。運用基準が未定義</td></tr>
-<tr><td>X-05</td><td>Plugin 配布</td><td><span class="badge b-warn">🔶 一部</span></td><td>構造はあるが版管理・配布手順が未確立</td></tr>
+<tr><td>X-05</td><td>ハーネスの配布（D-20）</td><td><span class="badge b-warn">🔶 一部</span></td><td>汎用版のリポジトリに版（<code>.harness/lock.yaml</code>）と作成・同期のコマンドがある。GitHub を実際に使う作成と同期は試していない</td></tr>
 <tr><td>X-06</td><td>秘密情報管理</td><td><span class="badge b-warn">🔶 一部</span></td><td>個別対応。標準なし</td></tr>
 <tr><td>X-07</td><td>権限設計</td><td><span class="badge b-ng">❌ 無し</span></td><td>AI に許す操作の定義が無い</td></tr>
 <tr><td>X-08</td><td>完了判定</td><td>❌ <strong>機能していない</strong></td><td><code>completed</code> 237 件中 <strong>92.4%</strong> が未検証事項を書いていない</td></tr>
@@ -800,7 +800,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>第 3</strong></td><td>L-05 基本設計 / L-07 設計レビュー / <strong>X-13 知識の正本</strong></td><td>概要設計に直結。X-13 は AI 駆動開発の将来像の G1（データモデルの表の YAML 化）と同じ作業</td></tr>
 <tr><td><strong>第 3 の後</strong></td><td><strong>X-14 過去の知識の取り込み</strong></td><td>N31（使ってよい範囲）が決まってから。決まる前に取り込まない</td></tr>
 <tr><td><strong>第 4</strong></td><td>L-10 受入判定 / X-08 完了判定</td><td><strong>緑なのに使えない</strong>を止める。BDD のループの G1（1 機能を E2E まで通す）で作る</td></tr>
-<tr><td><strong>第 5</strong></td><td>L-01 リポジトリ立ち上げ / X-05 Plugin 配布</td><td>横展開</td></tr>
+<tr><td><strong>第 5</strong></td><td>L-01 リポジトリ立ち上げ / X-05 ハーネスの配布（D-20）</td><td>横展開</td></tr>
 <tr><td><strong>第 6</strong></td><td>L-12 CI/CD / L-13 IaC / L-14 リリース / L-15 監視・障害対応</td><td>実装フェーズまでに。ただし L-13 の IaC のコードは G1 から書き、環境への反映（L-13）と運用（L-15）は検証環境ができたときから始める（§2.2 の ⑥・⑦、§2.4）</td></tr>
 <tr><td><strong>第 7</strong></td><td>L-18 顧客改修受付</td><td>製品機能。要件が固まってから</td></tr>
 </tbody></table></div>
@@ -816,7 +816,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — 何を作りたいか（本書 §2 に要約）。実装は<a href="implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a></li>
 <li><a href="architecture/00-overview.html">アーキテクチャ全体像</a> — GrowthNow 全体イメージ詳細（図 A-20。過去の受託・SES の知識から Claude Code への線）</li>
 </ul>
-  <p class="updated">生成: 2026-12-19 01:10</p>
+  <p class="updated">生成: 2026-12-21 01:51</p>
 </div>
 
 <div id="figBar">

@@ -714,7 +714,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>K7</td><td>案件の入力</td><td>対象業務・規模・既存システム・期限</td><td>（無し）</td><td>Issue テンプレート</td><td>PM</td></tr>
 <tr><td>K8</td><td>実物の形</td><td>動いている DB のスキーマ</td><td>（まだ無い）</td><td>マイグレーションのファイル。G3 で Glue Data Catalog</td><td>開発</td></tr>
 <tr><td><strong>K9</strong></td><td><strong>過去の受託・SES の業務知識</strong></td><td>過去の受託開発・SES で得た業務の流れ・用語・判定の決まり・つまずいた点</td><td>人の記憶と、各案件の手元の資料（棚卸ししていない）</td><td><code>knowledge/past/*.yaml</code>（案）。顧客を特定できない形で</td><td>未決（起票していない）</td></tr>
-<tr><td><strong>K10（案）</strong></td><td><strong>開発の仕方の知識</strong>（§9.3）</td><td>工程の Skill・観点表・品質ゲート・繰り返す失敗の型</td><td>cc-sier の Skill・rules・quality-gates・Case Bank（本リポジトリ）</td><td>Skill は Plugin、観点表とゲートは <code>knowledge/method/</code>（案）</td><td>未決（起票していない）。案件をまたいだ共有は N34 の候補</td></tr>
+<tr><td><strong>K10（案）</strong></td><td><strong>開発の仕方の知識</strong>（§9.3）</td><td>工程の Skill・観点表・品質ゲート・繰り返す失敗の型</td><td>cc-sier の Skill・rules・quality-gates・Case Bank（本リポジトリ）</td><td>Skill は汎用版のリポジトリから案件へ写して同期し（D-20）、観点表とゲートは <code>knowledge/method/</code>（案）</td><td>未決（起票していない）。案件をまたいだ共有は N34 の候補</td></tr>
 <tr><td><strong>K11（案）</strong></td><td><strong>環境の知識</strong>（§9.10）</td><td>IaC のコード・反映の記録・実際の状態・運用の記録</td><td>（まだ無い）</td><td>IaC のリポジトリ + AWS から読み取りで引く</td><td>開発（インフラ）</td></tr>
 </tbody></table></div>
 <p><strong>K9</strong> は過去の受託開発や SES の業務知識を Claude Code で使うものだ（オーナー方針）。取り込むもの・取り込まないもの（案）は <a href="../system-implementation-design.html">システムインプリメント設計</a> §2.3 にある。<strong>どこまで使ってよいかは契約ごとに違うはずで、確かめていない（N31 の候補）。</strong> AI 駆動開発のブループリント（図 A-10）には描いていない。</p>
@@ -900,7 +900,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>生成の段階</th><th>時期（案）</th><th>やること</th><th>前提</th></tr></thead><tbody>
 <tr><td><strong>G1</strong></td><td>要件定義中（〜1 月）</td><td>データモデルの表を YAML 台帳にする（<code>knowledge-import</code>）。V1〜V3 を Actions で動かす。CODEOWNERS とルールセットを仮の承認者で試す（正式な承認者は N14）</td><td><strong>N7</strong>（定義の原本を GitHub に置くか）、N10（知識の形式）、N11（知識のリポジトリ）</td></tr>
 <tr><td><strong>G2</strong></td><td>要件定義の後半〜概要設計</td><td><code>model-gen</code> を作り、再現テスト（<a href="../implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> §8）。L2 を Actions で。V4〜V8</td><td>G1、N13（再現テストの合格基準）、N14（データスチュワード）</td></tr>
-<tr><td><strong>G3</strong></td><td>概要設計以降</td><td>他の案件・顧客の導入へ（Plugin で配る）。DDL の適用、Glue Data Catalog への同期（データ管理の段階 2〜3）</td><td>AWS の検証環境（D-12 で本番 AWS と決定。データ管理の段階 2 の前提）、Glue の業務文脈・検索が東京で使えること（未確認）、N12（顧客ごとの知識の置き方）</td></tr>
+<tr><td><strong>G3</strong></td><td>概要設計以降</td><td>他の案件・顧客の導入へ（ハーネスは汎用版のリポジトリから案件のリポジトリを作って配る。D-20）。DDL の適用、Glue Data Catalog への同期（データ管理の段階 2〜3）</td><td>AWS の検証環境（D-12 で本番 AWS と決定。データ管理の段階 2 の前提）、Glue の業務文脈・検索が東京で使えること（未確認）、N12（顧客ごとの知識の置き方）</td></tr>
 </tbody></table></div>
 <p><strong>G1 はデータ管理の段階 1 と同じ作業だ。</strong> 台帳の YAML は、管理（データの置き場所と管理）にも生成（本書）にも使う。</p>
 <hr>
@@ -996,7 +996,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>製品の知識（K1〜K8）</td><td>業務・データの型・台帳・判定・アーキ・決定</td><td><code>knowledge/</code></td><td>§3〜§4 のとおり</td></tr>
 <tr><td>過去の案件の知識（K9）</td><td>業務の流れ・用語・判定の決まり・つまずいた点</td><td><code>knowledge/past/</code>（顧客を特定しない形。N31）</td><td>Skill が案件の業種・業務で引き、要るものだけ読む</td></tr>
 <tr><td>過去の案件の型</td><td>K9 に含める案。業種・規模・対象業務・使った Skill・やり直しの回数・つまずき</td><td><code>knowledge/past/cases/*.yaml</code>（案）</td><td>見積もり（L-04）と計画で、似た案件を項目で引く（似た文の検索はしない。§7.1）</td></tr>
-<tr><td><strong>開発の仕方の知識（K10・案）</strong></td><td>工程の Skill・観点表・品質ゲート・繰り返す失敗の型</td><td>Skill は Plugin（X-05）、観点表とゲートは <code>knowledge/method/</code>（案）</td><td>タスクが起動時に読む。振り返りで直す</td></tr>
+<tr><td><strong>開発の仕方の知識（K10・案）</strong></td><td>工程の Skill・観点表・品質ゲート・繰り返す失敗の型</td><td>Skill は汎用版のリポジトリから写して同期し（X-05 ハーネスの配布。D-20）、観点表とゲートは <code>knowledge/method/</code>（案）</td><td>タスクが起動時に読む。振り返りで直す</td></tr>
 <tr><td>実行の記録</td><td>どのタスクが・何を読み・何回やり直し・いくら掛かり・人が何を直したか</td><td>task-log・PR・Actions のログ（G1）。集計は Case Bank 型（X-09）</td><td>振り返りタスクの入力</td></tr>
 </tbody></table></div>
 <p><strong>外側のループ</strong>（ラインを直す流れ。GrowthNow のソフトウェアファクトリー（図 A-24）の下段）:</p>
@@ -1250,7 +1250,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 <li>GrowthNow のソフトウェアファクトリー（図 A-24）の原本: <a href="drawio/a-24-software-factory.drawio">a-24-software-factory.drawio</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-19 01:10</p>
+  <p class="updated">生成: 2026-12-21 01:51</p>
 </div>
 
 <div id="figBar">

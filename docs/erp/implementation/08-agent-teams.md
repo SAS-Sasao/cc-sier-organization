@@ -3,6 +3,7 @@
 | 項目 | 内容 |
 |---|---|
 | 作成日 | 2026-12-18 |
+| 更新日 | 2026-12-21 |
 | ドキュメント種別 | 方式設計（サブ設計・v0.1 素案） |
 | 文書 ID | **AI-08** |
 | 領域 | AI 駆動開発 |
@@ -125,11 +126,11 @@
 
 要件定義・設計・実装の 3 つのエージェントチームと、それを囲むハーネスの案だ。**全体が案で、決まっていない点は §11 に挙げる。**
 
-1. **チームは 3 つ。間に人の関門を 3 つ置く。** 要件定義チームが要件定義書一式を出し、人（PM・顧客）が承認する。設計チームが基本設計書と **AI 用の設計書（Gherkin のシナリオと詳細の YAML）** を出し、人が承認して凍結する。実装チームが仕様書を読んで開発・テストのループを回し、E2E まで通したところで人がエビデンスを確かめる（[インプリメント設計「BDD のループ」](09-bdd-loop.md)）
+1. **チームは要件定義・設計・実装の 3 つと、インフラのリポジトリのチーム。3 つのチームの間に人の関門を 3 つ置く。** 要件定義チームが要件定義書一式を出し、人（PM・顧客）が承認する。設計チームが基本設計書と **AI 用の設計書（Gherkin のシナリオと詳細の YAML）** を出し、人が承認して凍結する。実装チームが仕様書を読んで開発・テストのループを回し、E2E まで通したところで人がエビデンスを確かめる（[インプリメント設計「BDD のループ」](09-bdd-loop.md)）。インフラのチームは、設計で確定した技術スタックから、インフラのリポジトリで環境を IaC で作る（§6・§8.9）
 2. **チームの構成は、要件定義は PMBOK 第 8 版の 7 つのパフォーマンス領域、設計は特許庁の設計書関連図と C4 モデル・arc42 から引いた**（§4・§5。出典は §13）
 3. **要件定義と設計は手元の対話のセッションで、実装は GitHub Actions で回す（実装も G1 は手元で試し、G2 から Actions）。** Claude Code の Agent Teams（複数のセッションが話し合うチーム）は実験的な機能で、対話のセッションでしか作れない（ヘッドレスの `-p` と Agent SDK では作らず、Subagent として動く）。人と話しながら決める要件定義・設計には向き、無人で回す実装には向かない（§3）
-4. **hooks と権限は案件のリポジトリの設定（`settings.json`）か Plugin の hooks に置き、Subagent の定義には置かない。** 公式ドキュメントでは、プロジェクトの Subagent の定義に書いた hooks は `-p` のセッションでは動かず、Plugin の Subagent では hooks・MCP・権限のモードの項目がそもそも無視される（§8.5・§8.6）
-5. **案件ごとのリポジトリは、アプリとインフラ（IaC）の 2 つ。** 案件のメンバーが毎日触るのはアプリのリポジトリだけにする。ハーネス（Plugin）と知識は案件をまたぐ共通のもので、案件のメンバーは入れる・読むだけ。**仕様書（Gherkin と詳細の YAML）はアプリのリポジトリに置き、コードと同じ PR で変える**。AWS のカタログ（S3・Glue Data Catalog・AWS Context）へは、近い将来に GitHub から同期する案（正本を移すかは N44 で未決。§9・§10）
+4. **hooks と権限は案件のリポジトリの設定（`settings.json`）に置き、Subagent の定義には置かない。** 公式ドキュメントでは、プロジェクトの Subagent の定義に書いた hooks は `-p` のセッションでは動かず、Plugin の Subagent では hooks・MCP・権限のモードの項目がそもそも無視される（§8.5・§8.6）。ハーネスは汎用版のリポジトリから写して配るため（D-20）、hooks はそのまま案件の `settings.json` に入る
+5. **案件ごとのリポジトリは、アプリとインフラ（IaC）の 2 つ。** 案件のメンバーが毎日触るのはアプリのリポジトリだけにする。知識は案件をまたぐ共通のもので、案件のメンバーは読むだけ。**ハーネスは汎用版のリポジトリ（`SAS-Sasao/growthnow-harness`）から `/new-project` で案件のリポジトリを作るときに写し、直しは `/sync-projects` の PR で届ける（D-20。§8.1・§8.9）**。**仕様書（Gherkin と詳細の YAML）はアプリのリポジトリに置き、コードと同じ PR で変える**。AWS のカタログ（S3・Glue Data Catalog・AWS Context）へは、近い将来に GitHub から同期する案（正本を移すかは N44 で未決。§9・§10）
 6. **案件の型（標準 / マイグレーション）ではチームを増やさない。** チームは工程（要件定義・設計・実装）で切り、マイグレーションは各チームに担当と検査を足す。期待値は現行の動きから取り、現新比較の結果を受入の証拠に加える（§7）
 7. **AI が読む本体は Gherkin（振る舞い）で、細部は詳細の YAML で補う。** Gherkin は受け入れの条件なので、顧客・PM・業務の担当も直接読んで承認する。**人が読む文書は YAML から HTML と M365（Word・Excel・PowerPoint）を生成する**（§5.3。YAML は人と AI の間の中間点）。DB は YAML から DDL とスキーマのマイグレーションをプログラムで作り、スキーマのマイグレーションは Actions が PR に足す（§5.6）
 8. **単体テストのパターン（網羅の仕様と期待値）は、設計チームが詳細設計と同時に書き、仕様書と一緒に凍結する。** 実装チームはそれをテストコードに起こす（TDD）だけにし、書く AI によってテストがぶれないようにする。網羅の判定はプログラムで行う（§5.7）
@@ -138,6 +139,7 @@
 11. **用語の意味は人が用語集（ユビキタス言語。`TM-NNN`）で決め、AI は確定した用語だけで書く。** AI は顧客の言い方とのずれを候補に上げ、プログラム（`spec-check`）が使わない言い方とエンティティ名のずれを拾う（§4.7）
 12. **要件定義の出すものは、業務要件とシステム要件に分ける。** 業務要件（`BR-NNN`）で誰の業務を、どう変えたいかを決め、システム要件（機能要件 `FN`・非機能要件 `NF`）は 1 行ずつ根拠の業務要件を持つ（§4.8）
 13. **人が読む形は、HTML ならこの ERP PJ の図と同じ粒度で描き、Word・Excel・PowerPoint なら決まった様式に流し込む。** 様式は顧客の指定 → 社内の標準 → 仮に公的な様式（デジタル庁・IPA）の順で使う（§8.8）
+14. **技術スタックは、要件定義チームが全体図と案を出し、設計チームが確定し、実装チームが開発の前に環境を用意する。** 既定は開発が Ubuntu と Docker、RDB は PostgreSQL で、変えるときは理由を決定の記録に書く（D-21）。案件の作業の入口は `/pj` の 1 つで、入口（初回・改訂・PoC・続き・壁打ち）・範囲・環境・上限（既定 180 分）を人が Q&A で選ぶ。汎用版のリポジトリと、試しで分かったことは §8.9
 
 ---
 
@@ -165,9 +167,9 @@
 
 <!-- diagram:a-26 -->
 
-<svg viewBox="0 0 1180 662" role="img" aria-label="3 つのエージェントチームと人の関門（案）。顧客との接点（議事録・チケット・チャット・既存資料・過去案件の知識）を要件定義チームが読み、要件の承認（タグ req/vN）を経て設計チームが読み、設計の承認（仕様書の凍結、タグ spec/vN）を経て実装チームが読む。要件定義と設計は手元の対話のセッションで Agent Teams として、実装は GitHub Actions で Subagent として動く。実装の最後に人がエビデンスを確かめて PR を承認する受入がある。全体をハーネス（CLAUDE.md・ルール・Skill・Subagent・hooks・設定）が囲む。GitHub が正本で、案件ごとにアプリのリポジトリ（docs/01-requirements、docs/02-design と specs、src・tests）とインフラのリポジトリ（IaC）の 2 つを置く。案件の型（標準 / マイグレーション）ではチームを増やさず、各チームに担当と検査を足す。AWS は検証環境での E2E とエビデンスの置き場所、近い将来は仕様のカタログ（GitHub から同期）に使う。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 662" role="img" aria-label="3 つのエージェントチームと人の関門（案）。顧客との接点（議事録・チケット・チャット・既存資料・過去案件の知識）を要件定義チームが読み、要件の承認（タグ req/vN）を経て設計チームが読み、設計の承認（仕様書の凍結、タグ spec/vN）を経て実装チームが読む。要件定義と設計は手元の対話のセッションで Agent Teams として、実装は GitHub Actions で Subagent として動く。実装の最後に人がエビデンスを確かめて PR を承認する受入がある。環境は、設計で確定した技術スタックから、インフラのリポジトリのチーム（Skill infra-team）が IaC で作る。全体をハーネス（CLAUDE.md・ルール・Skill・Subagent・hooks・設定）が囲む。GitHub が正本で、案件ごとにアプリのリポジトリ（docs/01-requirements、docs/02-design と specs、src・tests）とインフラのリポジトリ（IaC）の 2 つを置く。案件の型（標準 / マイグレーション）ではチームを増やさず、各チームに担当と検査を足す。AWS は検証環境での E2E とエビデンスの置き場所、近い将来は仕様のカタログ（GitHub から同期）に使う。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a26m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a26a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a26w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a26g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a26c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
-  <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">3 つのチームと人の関門 — チーム間はファイルとタグで渡す（会話では渡さない）</text>
+  <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">3 つのチームと人の関門（環境はインフラのリポジトリのチーム） — チーム間はファイルとタグで渡す</text>
   <rect x="20" y="44" width="190" height="196" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
   <text x="32" y="65" font-size="13" font-weight="700" fill="var(--text)">顧客との接点</text>
   <text x="32" y="84" font-size="10.5" fill="var(--muted)">RFP・議事録・チャット</text>
@@ -219,8 +221,8 @@
   <text x="1035.0" y="283.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warn)">受入: 人がエビデンスを確かめる</text>
   <text x="1035.0" y="298.5" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">PR を承認（CODEOWNERS）→ リリース</text>
   <rect x="20" y="330" width="1140" height="62" rx="9" fill="color-mix(in srgb,var(--accent2) 7%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.6"/>
-  <text x="32" y="352" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">ハーネス — 共通の Plugin を版で配り、案件の設定と合わせて 3 チームを囲む</text>
-  <text x="32" y="374" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--muted)">CLAUDE.md（200 行未満）・ルール（対象パスつき）・Skill・Subagent・hooks H1〜H13（設定か Plugin に置く）・settings.json（権限）・.mcp.json（版を固定）</text>
+  <text x="32" y="352" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">ハーネス — 汎用版から案件へ写し、直しは同期の PR で届けて 3 チームを囲む</text>
+  <text x="32" y="374" text-anchor="start" font-size="10.5" font-weight="400" fill="var(--muted)">CLAUDE.md（200 行未満）・ルール（対象パスつき）・Skill・Subagent・hooks H1〜H13（案件の設定に置く）・settings.json（権限）・.mcp.json（版を固定）</text>
   <rect x="20" y="410" width="190" height="96" rx="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.8"/>
   <text x="32" y="431" font-size="13" font-weight="700" fill="var(--text)">GitHub（正本）</text>
   <text x="32" y="450" font-size="10.5" fill="var(--muted)">案件ごとに 2 つ: アプリ</text>
@@ -769,7 +771,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 | `ux-designer` | 画面一覧・画面遷移図・画面設計書（レイアウト・項目・動き）・帳票・UI の標準（[インプリメント設計「プロダクトの標準」](05-product-standards.md)） | `frontend-developer` の一部 |
 | `interface-designer` | 外部 IF 一覧・IF 定義（方向・方式・頻度・項目）・API 一覧（サービス IF）・**データの入出力**（データフロー） | 無し |
 | `data-architect` | データ設計: エンティティ一覧・定義・ER 図・CRUD マトリックス。台帳の差分（エンティティ定義の YAML）として出し、DDL は生成器が作る（§5.6。[インプリメント設計「知識からデータモデル・アプリ構成を作る」](02-knowledge-generation.md) の `model-gen`） | あり |
-| `system-architect` | アーキテクチャ: C4 のコンテキスト・コンテナ図、配置、横断的な概念（認証・ログ・テナント）、ADR、**諸元**（件数・データ量・性能の目標とサイジング） | あり |
+| `system-architect` | アーキテクチャ: C4 のコンテキスト・コンテナ図、配置、横断的な概念（認証・ログ・テナント）、ADR、**諸元**（件数・データ量・性能の目標とサイジング）、**技術スタックの確定**（要件定義の案を設計に合わせて確定する。D-21） | あり |
 | `module-designer` | **モジュール構成**（C4 のコンポーネント・arc42 のビルディングブロック。層・パッケージ・依存の向き）と**クラス設計**（集約・エンティティ・値オブジェクトなど主要なドメインのクラス） | 無し |
 | `spec-writer` | AI 用の設計書: Gherkin のシナリオと詳細の YAML（BDD の担当。出典は Cucumber と O'Reilly Radar。[インプリメント設計「BDD のループ」](09-bdd-loop.md) §3） | 無し |
 | `test-designer` | **単体テスト仕様**: 詳細の YAML から単体テストのパターン（同値・境界値・決定表・状態遷移・エラー・権限・組み合わせ）と期待値を書く（§5.7） | `qa-lead` を直して使う |
@@ -1173,9 +1175,19 @@ RLS のポリシーを無償の道具で扱えない場合は、生成器がポ�
 | `test-writer` | ステップ定義と単体テストを**先に**書き、失敗することを確かめる。単体テストは単体テスト仕様（§5.7）の 1 パターンを 1 テストに起こす | `test-engineer` を直して使う |
 | `implementer` | API・画面・移行のコードを書く。**仕様書とテストの期待値は直せない**（§8.6 の hooks） | `backend-developer`・`frontend-developer` |
 | `review-spec` / `review-security` / `review-quality` | 観点を分けたコードレビュー（仕様との一致・セキュリティ・保守性と規約） | `lead-developer` の一部 |
-| `release-engineer` | IaC・Actions・段階反映（[インプリメント設計「クラウド」](04-cloud.md)） | `ci-cd-engineer`・`cloud-engineer` |
+| `env-engineer` | 確定した技術スタックから、開発の前に環境（Dockerfile・`compose.yaml`・`.devcontainer/`）を作り、起動と疎通を確かめる（D-21。§8.9） | 無し |
+| `release-engineer` | アプリのリポジトリの Actions（段階反映。[インプリメント設計「クラウド」](04-cloud.md)）。IaC は下のインフラのチームが書く（§8.9） | `ci-cd-engineer`・`cloud-engineer` |
 | `evidence-reporter` | E2E の結果からエビデンスの要約・要件とシナリオの対応表を作り、PR に書く | 無し |
 | `ops-analyst` | 運用: AWS Ops Agent の調査の結果と CloudWatch を読み、改善を Issue にする（[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §9.11） | `sre-engineer` |
+
+**インフラのリポジトリのチーム**（Skill `infra-team` が編成する。§8.9）。インフラの環境を IaC で作るのはこのチームで、アプリのリポジトリの実装チームは書かない。PoC（Vercel + Neon）は人の承認の環境を置かず、PR のマージで反映する（マージは人。アプリの `poc/` を出す `poc-deploy` は手で起動する）。AWS は plan まで進めて、環境ごとの人の承認で止める（承認なしで反映まで進めるかは N54）。
+
+| メンバー（Subagent） | やること |
+|---|---|
+| `infra-architect` | アプリの確定した技術スタックと非機能要件から、環境の設計（`infra.yaml`）を書く |
+| `iac-engineer` | `infra.yaml` から IaC を書く（Terraform を仮置き。何で書くかは N41 で未決）。手元は fmt・validate・plan まで |
+| `infra-reviewer` | IaC の差分と plan を、セキュリティ・コスト・壊す変更・設計との一致の観点で採点する（読むだけ） |
+| `deploy-engineer` | 反映の workflow を書き、反映の結果と疎通を確かめて記録する。反映そのものは Actions が行う |
 
 ---
 
@@ -1261,7 +1273,7 @@ RLS のポリシーを無償の道具で扱えない場合は、生成器がポ�
   <text x="870.0" y="383.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warn)">受入: E2E のエビデンス + 現新比較の結果（不一致 0、許容・意図の差は人が承認）</text>
   <text x="870.0" y="398.5" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">関門の数と位置は標準と同じ</text>
   <path d="M1025,344 L1025,360" fill="none" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#a33w)"/>
-  <text x="590" y="436" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">全体が案。型は当面 2 つ。型は CLAUDE.md の project_type で示し、足す担当・Skill・ルール・検査は Plugin の中の型の定義にまとめる</text>
+  <text x="590" y="436" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">全体が案。型は当面 2 つ。型は project.yaml の project_type で示し、足す担当・Skill・ルール・検査は汎用版の中の型の定義にまとめる</text>
   <text x="590" y="454" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">型ごとにチームを作らない（関門・Skill・hooks が型の数だけ増え、ハーネスの担当が持ちきれない）</text>
 </svg>
 
@@ -1277,7 +1289,7 @@ RLS のポリシーを無償の道具で扱えない場合は、生成器がポ�
 | 入力・期待値の出どころ・成果物が違う | 案件の型（担当・Skill・ルール・検査） | マイグレーション |
 | 範囲が小さいだけ | 何も足さない（標準を小さく回す） | 改修・保守（[インプリメント設計「顧客からの改修受付」](07-change-intake.md)） |
 
-型は当面 2 つ（標準 / マイグレーション）にする案だ。案件の型は CLAUDE.md の項目（`project_type`）で示し、型ごとに足す担当・Skill・ルール・検査は、ハーネスの Plugin の中の「型の定義」にまとめる。
+型は当面 2 つ（標準 / マイグレーション）にする案だ。案件の型は案件のリポジトリの `project.yaml` の項目（`project_type`）で示し（CLAUDE.md にも同じ値と正本の場所を書く）、型ごとに足す担当・Skill・ルール・検査は、汎用版のリポジトリの中の「型の定義」にまとめる。
 
 | 観点 | 標準（新規開発） | マイグレーション |
 |---|---|---|
@@ -1419,11 +1431,11 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 
 <!-- diagram:a-32 -->
 
-<svg viewBox="0 0 1180 498" role="img" aria-label="ハーネスの部品と hooks（案）。置き場所は 3 つ: ハーネスの Plugin（Skill: req-team・design-team・build-loop など 17、Subagent 約 30、hooks のスクリプト、検査とテンプレート、案件の型の定義）、アプリのリポジトリ（CLAUDE.md 200 行未満、対象パスつきのルール、settings.json と .mcp.json）、各人の手元（Agent Teams を有効にする設定）。hooks はセッションの流れの各時点で効く: SessionStart で状態を読む、UserPromptSubmit で顧客名を警告、PreToolUse で仕様書と期待値の書き換え・force push と本番の操作・書いてよい場所の外への書き込みを止める、PostToolUse で整形・lint と、MCP の出力（チケット・チャット・議事録）を伏せ字に置き換える、SubagentStop で出力の形、TaskCompleted と TeammateIdle で成果物と検査、Stop で速い検査が通るまで続けさせる、PreCompact で途中の状態、SessionEnd で実行の記録。Subagent の定義に書いた hooks は、プロジェクトの Subagent では -p で動かず、Plugin の Subagent では無視されるため、設定か Plugin に置く。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 498" role="img" aria-label="ハーネスの部品と hooks（案）。置き場所は 3 つ: 汎用版のリポジトリ（案件へ写して同期する。Skill: req-team・design-team・build-loop など約 20、Subagent 約 30、hooks のスクリプト、検査とテンプレート、案件の型の定義）、アプリのリポジトリ（CLAUDE.md 200 行未満、対象パスつきのルール、settings.json と .mcp.json）、各人の手元（Agent Teams を有効にする設定）。hooks はセッションの流れの各時点で効く: SessionStart で状態を読む、UserPromptSubmit で顧客名を警告、PreToolUse で仕様書と期待値の書き換え・force push と本番の操作・書いてよい場所の外への書き込みを止める、PostToolUse で整形・lint と、MCP の出力（チケット・チャット・議事録）を伏せ字に置き換える、SubagentStop で出力の形、TaskCompleted と TeammateIdle で成果物と検査、Stop で速い検査が通るまで続けさせる、PreCompact で途中の状態、SessionEnd で実行の記録。Subagent の定義に書いた hooks は、プロジェクトの Subagent では -p で動かず、Plugin の Subagent では無視されるため、案件の設定に置く。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a32m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a32a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a32w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a32g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a32c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
   <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">ハーネスの部品 — どこに置き、hooks がセッションのどの時点で効くか</text>
   <rect x="20" y="44" width="360" height="150" rx="9" fill="color-mix(in srgb,var(--accent2) 5%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.8"/>
-  <text x="32" y="65" font-size="13" font-weight="700" fill="var(--text)">ハーネスの Plugin（共通・版で配る）</text>
+  <text x="32" y="65" font-size="13" font-weight="700" fill="var(--text)">汎用版のリポジトリ（写して同期する）</text>
   <text x="32" y="84" font-size="10.5" fill="var(--muted)">Skill: req-team・design-team・build-loop</text>
   <text x="32" y="100" font-size="10.5" fill="var(--muted)">  req-extract・estimate・design-docs</text>
   <text x="32" y="116" font-size="10.5" fill="var(--muted)">  trace-check・spec-gen・test-plan</text>
@@ -1448,7 +1460,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
   <text x="812" y="132" font-size="10.5" fill="var(--muted)"></text>
   <text x="812" y="148" font-size="10.5" fill="var(--muted)">※ 定義に書いた hooks は、プロジェクトの</text>
   <text x="812" y="164" font-size="10.5" fill="var(--muted)">  Subagent では -p で動かず、Plugin の</text>
-  <text x="812" y="180" font-size="10.5" fill="var(--muted)">  Subagent では無視される → 設定か Plugin へ</text>
+  <text x="812" y="180" font-size="10.5" fill="var(--muted)">  Subagent では無視される → 案件の設定へ</text>
   <text x="20" y="230" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--text)">hooks が効く時点（1 セッションの流れ）</text>
   <line x1="40" y1="262" x2="1150" y2="262" stroke="var(--border2)" stroke-width="3"/>
   <circle cx="70" cy="262" r="6" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="2"/>
@@ -1507,11 +1519,11 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 
 | 置き場所 | 置くもの | 理由 |
 |---|---|---|
-| **ハーネスのリポジトリ（Plugin）** | 3 チームの Skill・Subagent・hooks のスクリプト・ルールのひな形・検査のスクリプト・Issue と PR のテンプレート・案件の型の定義（§7） | 案件をまたいで同じものを使い、版で配る（[インプリメント設計「AI 駆動開発の環境」](01-claude-code.md) の Plugin 配布）。**Plugin の hooks は Subagent の中でも動く**。ただし Plugin の Subagent の定義に書いた hooks・MCP・権限のモードは無視される（§8.5） |
-| 案件のリポジトリ（アプリ・インフラ） | CLAUDE.md・`.claude/rules/`（案件の固有）・`.claude/settings.json`・`.mcp.json`・案件固有の Skill。アプリには案件の型（`project_type`） | 案件の言葉・決まり・権限 |
+| **汎用版のリポジトリ（`SAS-Sasao/growthnow-harness`）** | 3 チームとインフラのチームの Skill・Subagent・hooks のスクリプト・ルールのひな形・検査と生成のスクリプト・Actions・Issue のテンプレート・文書の様式の目録・案件の型の定義（§7） | 案件をまたいで同じものを使う。`/new-project` で案件のリポジトリを作るときに写し、直しは `/sync-projects` が PR で届ける（D-20。§8.9） |
+| 案件のリポジトリ（アプリ・インフラ） | 汎用版から写したもの一式（版と各ファイルのハッシュは `.harness/lock.yaml`）と、CLAUDE.md・`project.yaml`（案件の型 `project_type`）・`.claude/rules/` の案件の固有分・`.mcp.json`・案件固有の Skill | 案件の言葉・決まり・権限。写したものの実体があるので、案件の中で読める（直したものは同期で衝突として PR に出る） |
 | 各人の手元（`~/.claude/`） | Agent Teams を有効にする設定・表示の好み | チームを作るのは手元の対話のセッションだけ |
 
-**本リポジトリ（cc-sier）は Skill の原本を `plugins/` に置き、手でコピーして同期している。手の同期は守られていない**（[インプリメント設計「AI 駆動開発の環境」](01-claude-code.md) §2.3）。ハーネスは最初から Plugin として配り、二重に置かない。
+**本リポジトリ（cc-sier）は Skill の原本を `plugins/` に置き、手でコピーして同期している。手の同期は守られていない**（[インプリメント設計「AI 駆動開発の環境」](01-claude-code.md) §2.3）。**ハーネスは汎用版のリポジトリから写して配り、同期はコマンドに寄せる（D-20）。** 同期は `.harness/lock.yaml` の版を基準に、汎用版の今・案件の今と 3 方向で比べ、案件で書き換えたファイルは上書きせず `.harness/conflicts/` に置いて、PR で人に決めてもらう。手の同期が守られない問題は、lock と PR で機械に寄せる。前の版の案（Plugin で配る）は §12。
 
 ### 8.2 CLAUDE.md（アプリのリポジトリのルート）
 
@@ -1520,7 +1532,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 | 章（案） | 中身 |
 |---|---|
 | この案件 | 目的・顧客の業務（伏せた名前で）・用語集へのリンク |
-| 案件の型 | `project_type: standard` か `migration`（§7）。型の定義は Plugin から読む |
+| 案件の型 | `standard` か `migration`（§7）。正本は `project.yaml` の `project_type` で、CLAUDE.md には作るときに同じ値を差し込み、正本の場所を書く（汎用版 0.2.0 の `payload/CLAUDE.md`）。型の定義は汎用版から写したもの（`.claude/`）にある |
 | 3 つのチームと触ってよい場所 | 要件定義 → `docs/01-requirements/`、設計 → `docs/02-design/`・`specs/`、実装 → `src/`・`tests/`（マイグレーションは `migration/` も）。IaC はインフラのリポジトリ |
 | 人の関門 | 要件の承認・設計の承認（仕様書の凍結）・受入。**関門を越えずに次へ進まない** |
 | やってはいけないこと | 仕様書とテストの期待値を実装で直す・検査を弱める・本番の操作・秘密情報の読み出し・force push |
@@ -1554,7 +1566,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 | `design-docs` | 設計 | メンバーが使う | §5.3 の各設計書の YAML の形と書き出し |
 | `trace-check` | 設計 | リードが使う | §5.4 の ID のつながりの検査 |
 | `spec-gen` | 設計 | `spec-writer` が使う | Gherkin と詳細の YAML を書く（インプリメント設計「BDD のループ」 §3） |
-| `build-loop` | 実装 | Issue のラベル `loop:run`（Actions） | BDD のループの 1 周を回す（インプリメント設計「BDD のループ」 §4） |
+| `build-loop` | 実装 | 2 つの経路: 手元は `/pj` から（G1）。G2 からは Issue のラベル `loop:run`（Actions） | BDD のループの 1 周を回す（インプリメント設計「BDD のループ」 §4） |
 | `test-plan` | 設計 | `test-designer` が使う | 単体テスト仕様の書き方と網羅の条件（§5.7・インプリメント設計「BDD のループ」 §5） |
 | `e2e-evidence` | 実装 | `evidence-reporter` が使う | E2E の実行とエビデンスのまとめ（インプリメント設計「BDD のループ」 §6） |
 | `asis-scan` | 要件定義（マイグレーションの型） | `asis-analyst` が使う | 現行のソース・DB・帳票・IF の読み取りと一覧の作り方（§7.2） |
@@ -1562,12 +1574,22 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 | `review` | 共通 | PR | 観点を分けたレビュー（L2 の形） |
 | `status` | 共通 | 人 | 案件の状態（関門・未決・ループの回数・費用）を答える |
 | `doc-render` | 共通 | メンバーが使う | YAML の原本から人が読む形を作る。HTML は本 PJ の図の粒度、Word・Excel・PowerPoint は様式に流し込む（§8.8） |
+| `pj` | 共通（入口） | 人 | 案件の作業の入口。Q&A でメタ情報（入口・範囲・環境・実行時間の上限・入力のパス）を聞いて実行の記録に残し、範囲のチームの Skill を順に呼ぶ（§8.9） |
+| `env-setup` | 実装 | `/pj`（設計の凍結の後） | `env-engineer` を呼び、開発の環境を用意する（D-21） |
+| `poc` | 要件定義（PoC） | `/pj` の入口「PoC」 | `poc-builder` を呼んで `poc/` に一部の機能を作り、Vercel + Neon に出す（§8.9） |
+| `infra-team` | インフラ（インフラのリポジトリ） | 人 | インフラのチームを編成し、環境の設計 → IaC → plan のレビュー → 反映（PoC）か承認待ち（AWS）まで進める（§6・§8.9） |
+| `new-project`・`sync-projects` | 汎用版のリポジトリだけ | 人（ハーネスの担当） | 案件のリポジトリを作る / 汎用版の直しを、選んだ案件のリポジトリへ同期の PR で届ける（D-20。§8.9）。案件のリポジトリには写さない |
+| `doc-talk` | 共通（壁打ち） | `/pj` の入口「壁打ち」 | 人が成果物を見ながら指摘し、AI が原本の YAML・目録の体裁・図の指定を直して見せる。チームは編成しない。案件の中で直せない指摘は汎用版への要望に書く（§8.9） |
+| `visual-check` | 共通 | 各チームのリードが PR の前に使う | 人が読む形（HTML・Word・Excel・PowerPoint）と画面の見かけを実際に描いて確かめ、崩れを直す（直すのは 1 回まで。残りは PR に書く） |
+| `frontend-design` | 設計・実装（画面） | `ux-designer`・`implementer`・`poc-builder` が従う | Anthropic の公式の Plugin（`frontend-design@claude-plugins-official`）の Skill。ハーネスではないため写さず、案件の設定の `enabledPlugins` と Actions の `plugins` で入れる（§8.9） |
 
 **Skill の長さは本文 2,000 語以内に収め、ひな形は `references/` に出す**（本リポジトリの Skill の決まりと同じ）。
 
+**入口は `/pj` の 1 つで、チームの Skill は `/pj` から順に呼ばれる**（汎用版 0.2.0 の `payload/.claude/skills/pj/SKILL.md`）。入口が初回なら `/req-team` →（フェーズゲート: 要件の承認 `req/vN`）→ `/design-team` →（フェーズゲート: 設計の凍結 `spec/vN`）→ `/env-setup` → `/build-loop`（feature ごと）→ インフラのリポジトリの `/infra-team` の順で、Q&A で選んだ範囲まで進む。改訂は `tools/impact.py` で変わった範囲を出し、当たるチームだけを同じ順に呼ぶ。PoC は `/poc`、壁打ちは `/doc-talk` を呼ぶ。`/pj` はフェーズゲートを越えず、承認の手順を案内して止まる。
+
 ### 8.5 Subagent の一覧
 
-§4.2・§5.2・§6・§7.2 のメンバーをまとめたもの。**定義の項目は公式ドキュメントで確かめた**（`tools`・`disallowedTools`・`model`・`permissionMode`・`maxTurns`・`skills`・`isolation` など）。
+§4.2・§5.2・§6・§7.2 のメンバーと、§8.9 の担当をまとめたもの。**定義の項目は公式ドキュメントで確かめた**（`tools`・`disallowedTools`・`model`・`permissionMode`・`maxTurns`・`skills`・`isolation` など）。
 
 | Subagent | チーム | 使える道具（案） | 許さないこと（hooks H3・H4・H12 と設定の deny） | モデル（案） |
 |---|---|---|---|---|
@@ -1578,10 +1600,14 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 | `test-writer` | 実装 | 読む・書く（`tests/`）・Bash（テストの実行） | 仕様書（単体テスト仕様を含む）を書く | 既定のモデル |
 | `implementer` | 実装 | 読む・書く（`src/`）・Bash | **仕様書とテストの期待値を書く**・force push・本番の操作 | 既定のモデル |
 | `review-*`・`req-reviewer`・`design-reviewer` | 共通 | 読むだけ | 書く | 上位のモデル |
-| `release-engineer` | 実装 | 読む・書く（インフラのリポジトリ・`.github/workflows/`） | 本番への反映（Actions だけが行う） | 既定のモデル |
+| `release-engineer` | 実装 | 読む・書く（アプリのリポジトリの `.github/workflows/`。インフラのリポジトリは下のインフラのチームが書く） | 本番への反映（Actions だけが行う） | 既定のモデル |
+| `env-engineer` | 実装 | 読む・書く（Dockerfile・`docker/`・`compose.yaml`・`.devcontainer/`）・Bash | 環境のファイル以外を書く | 既定のモデル |
+| `poc-builder` | 要件定義（PoC） | 読む・書く（`poc/` だけ）・Bash | `src/`・`specs/`・`tests/` を書く | 既定のモデル |
 | `asis-analyst`・`migration-mapper` | 要件定義・設計（マイグレーションの型） | 読む（現行のソース・DB の写し）・書く（`docs/01-requirements/`・`specs/design/`） | コードを書く・現行のシステムに書き込む | 上位のモデル |
 | `data-migrator`・`compare-runner` | 実装（マイグレーションの型） | 読む・書く（`migration/`・比較の結果）・Bash | golden master と対応表の許容・意図の差を書く・本番の操作 | 既定のモデル |
 | `evidence-reporter`・`ops-analyst` | 実装 | 読む・Bash（読み取りのコマンド） | 書く（PR のコメントだけ可） | 既定のモデル |
+| `infra-architect`・`iac-engineer`・`deploy-engineer` | インフラ（インフラのリポジトリ） | 読む・書く（順に `infra.yaml` と `docs/`、`envs/` と `modules/`、`.github/workflows/` と `docs/runs/`）・Bash | state・`*.tfvars`・`.env` を書く・本番への反映（Actions が人の承認の後に行う） | `infra-architect` は上位、ほかは既定のモデル |
+| `infra-reviewer` | インフラ | 読む・Bash | 書く | 上位のモデル |
 
 モデルの使い分けは案で、費用を測ってから決める（X-10）。
 
@@ -1589,13 +1615,13 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 
 | 動かし方 | 効かない項目 | 本書での扱い |
 |---|---|---|
-| Plugin で配った Subagent | `hooks`・`mcpServers`・`permissionMode` は無視される | hooks は Plugin の hooks か `settings.json` に置く（§8.6）。MCP は `.mcp.json`、権限は `settings.json` の permissions で絞る（§8.7） |
+| Plugin で配った Subagent | `hooks`・`mcpServers`・`permissionMode` は無視される | hooks は案件の `settings.json` に置く（§8.6。汎用版から写すので Plugin では配らない。D-20）。MCP は `.mcp.json`、権限は `settings.json` の permissions で絞る（§8.7） |
 | チームメイト（Agent Teams） | `skills` は効かない。`disallowedTools` は in-process 表示のときだけ効き、`mcpServers` は in-process では無視される | Skill と MCP は案件のリポジトリから読ませる。表の「使える道具」は `tools` で絞り、書いてよいパスは hooks H12 で止める |
-| Actions の Subagent（`-p`） | プロジェクトの Subagent の定義に書いた hooks は動かない | 同上（hooks は設定か Plugin） |
+| Actions の Subagent（`-p`） | プロジェクトの Subagent の定義に書いた hooks は動かない | 同上（hooks は案件の設定） |
 
 ### 8.6 hooks の一覧
 
-**hooks はリポジトリの `settings.json` か Plugin の hooks に置く。** 公式ドキュメントでは、Subagent の定義（フロントマター）に書いた hooks は、そのフォルダの信頼を受け入れたあとにしか動かず、**`-p` のセッションは受け入れたことにならない**。そのため、プロジェクトの Subagent の定義に書いた hooks は Actions で回す実装のループ（`-p`）では動かず、Plugin の Subagent では定義の hooks がそもそも無視される。どの Subagent で起きたかは、hooks の入力の `agent_type` で見分けられる。
+**hooks はリポジトリの `settings.json` に置く（汎用版から写す。D-20）。** 公式ドキュメントでは、Subagent の定義（フロントマター）に書いた hooks は、そのフォルダの信頼を受け入れたあとにしか動かず、**`-p` のセッションは受け入れたことにならない**。そのため、プロジェクトの Subagent の定義に書いた hooks は Actions で回す実装のループ（`-p`）では動かず、Plugin の Subagent では定義の hooks がそもそも無視される。どの Subagent で起きたかは、hooks の入力の `agent_type` で見分けられる。
 
 | # | 契機（イベント） | 対象 | やること | 止めるか |
 |---|---|---|---|---|
@@ -1648,7 +1674,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 | 文字 | 大きさは 10.5 がいちばん多く、次が 10・9.5（おおむね 9〜12）。1 行の字数の中央値 9 | 箱の中は短い語句で書き、説明は本文と図の説明文（`aria-label`）に回す |
 | 題・凡例 | 上端に言い切りの題、下端に凡例と「案」「未確認」の注記 | 同じ |
 | 色 | テーマ（明るい・暗い）に追従する変数の色。強調だけ固定色 | 同じ |
-| 作り方 | 生成のスクリプト（`tools/visual/gen-erp-diagrams.py` の箱・メンバー・矢印・関門の部品）か、配置が込み入るものは draw.io を原本にして SVG に変換する。文字で図を描かない | 同じ部品をハーネスの Plugin に移し、案件のリポジトリの生成で使う（移し方は N53） |
+| 作り方 | 生成のスクリプト（`tools/visual/gen-erp-diagrams.py` の箱・メンバー・矢印・関門の部品）か、配置が込み入るものは draw.io を原本にして SVG に変換する。文字で図を描かない | 同じ部品を汎用版のリポジトリに移し、案件のリポジトリの生成で使う（移し方は N53） |
 
 生成した HTML は、本 PJ と同じくブラウザで撮って崩れ（図の潰れ・はみ出し・文字の重なり）を見る（本リポジトリの `capture-visual.sh` と同じ形）。
 
@@ -1668,7 +1694,64 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 
 デジタル庁の様式は政府の情報システムの調達向けで、ISMAP など政府向けの項目を含む。民間の案件では、その項目を削るか置き換えて使う（加工した旨を書く）。
 
-**作り方（案）。** 様式はハーネスの Plugin の `templates/` に置き（共通・仮）、顧客の指定の様式は案件のリポジトリの `docs/templates/` に置く。Skill `doc-render` が YAML の原本を様式に流し込み、Anthropic の公式の Plugin `document-skills`（docx・xlsx・pptx）で書き出す。変換の方式（体裁をテンプレートに任せるか）は [インプリメント設計「ドキュメント生成」](06-docs-generation.md) §2 と合わせる。社内の標準の様式を作るか・図の部品をどう Plugin に移すかは N53。様式で確かめた範囲は確認事項一覧の AI-08-41〜43。
+**作り方（案）。** 様式は汎用版の文書の目録（`docs/documents.yaml`）と `templates/` に置き（共通・仮）、顧客の指定の様式は案件のリポジトリの `docs/templates/` に置く。Skill `doc-render` が YAML の原本を様式に流し込み、Anthropic の公式の Plugin `document-skills`（docx・xlsx・pptx）で書き出す。変換の方式（体裁をテンプレートに任せるか）は [インプリメント設計「ドキュメント生成」](06-docs-generation.md) §2 と合わせる。社内の標準の様式を作るか・図の部品をどう汎用版に移すかは N53。様式で確かめた範囲は確認事項一覧の AI-08-41〜43。
+
+
+### 8.9 汎用版のリポジトリと、試しで分かったこと
+
+本節は汎用版 0.2.0（[growthnow-harness の PR #1](https://github.com/SAS-Sasao/growthnow-harness/pull/1)。2026-12-19 マージ）の時点の記述である。以降の版で変わったことは[汎用版の改版履歴](https://sas-sasao.github.io/growthnow-harness/changelog.html)を見る。
+
+**ハーネスの実体は、汎用版のリポジトリ `SAS-Sasao/growthnow-harness` に置いた（D-20）。** 案件のリポジトリは汎用版の `/new-project` で作り、以降の作業は案件のリポジトリのチームで行う。汎用版を直したら `/sync-projects` で、当てるリポジトリを選んで同期の PR を出す。実行手順書は [GrowthNow ハーネス（GitHub Pages）](https://sas-sasao.github.io/growthnow-harness/) に置く。**案件から汎用版への要望は、案件の `docs/00-project/harness-feedback.yaml` に書き、汎用版の担当が `bin/collect_feedback.py` で集めて汎用版を直し、`/sync-projects` で案件へ戻す。**
+
+| 置き場所（汎用版） | 中身 |
+|---|---|
+| `harness.yaml` | 何を配るか。同期で上書きするもの（`sync`）と、作るときに 1 度だけ写すもの（`template`）・置き換える値 |
+| `payload/` | アプリのリポジトリに写すもの（担当・Skill・hooks・ルール・検査と生成のスクリプト・Actions・文書の目録・ひな形） |
+| `payload-infra/` | インフラのリポジトリに写すもの（インフラのチーム・IaC の骨組み・反映の Actions） |
+| `bin/`・`.claude/skills/` | 管理コマンド `/new-project`（Q&A でリポジトリ名・公開か非公開か・案件の型・インフラのリポジトリを作るかを聞く）と `/sync-projects`（`.harness/lock.yaml` を基準に 3 方向で比べ、案件で変えたファイルは上書きせず衝突として PR に出す） |
+| `docs/` | 汎用版の設計と実行手順書（MD が原本。HTML を生成して Pages に出す） |
+
+**汎用版 0.2.0 で足したもの。** どれも PR #1 で入れた（経緯は[改版履歴](../revision-history.md)）。
+
+| 項目 | 中身 |
+|---|---|
+| 入口 `/pj` の Q&A | 入口（初回・改訂・PoC・続き・壁打ち）・どのチームまで進めるか・環境（PoC は Vercel + Neon / AWS / 作らない）・入力のパスと実行時間の上限（**既定 180 分**）を聞く。聞くのはメタ情報だけで、要件の中身は聞かない。答えは実行の記録に残し、次の起動の既定にする |
+| 改訂の伝わり方 | 問合せの回答・議事録が来たら、決定（`DC-NNN`）を起こしてから要件を直す。`tools/impact.py` が版の間で変わった ID と、それを参照する下流（設計・仕様・単体テスト仕様）を出し、範囲に当たるチームだけを要件 → 設計 → テスト → 実装 → インフラの順に回す |
+| PoC | 要件定義の途中で画面の動きを見せるため、凍結していない仕様で一部の機能だけを `poc/` に作り、Vercel + Neon に出す。顧客の反応は要望と決定として要件に戻す。本体へ持ち上げるかは人が決める |
+| 技術選定の段（D-21） | 要件定義の `system-architect` がアーキテクチャ全体図と技術スタックの**案**を、設計の `system-architect` が設計に合わせて**確定**を書き、実装の `env-engineer` が開発の前に環境（Dockerfile・`compose.yaml`）を用意する。既定は開発が Ubuntu と Docker、RDB は PostgreSQL |
+| インフラのチーム | インフラのリポジトリに `infra-architect`・`iac-engineer`・`infra-reviewer`・`deploy-engineer`。IaC を何で書くかは N41 で未決のため Terraform を仮置きにした。PoC は人の承認の環境を置かず、PR のマージで反映する（マージは人。`poc-deploy` は手で起動）。AWS は plan まで進めて、環境ごとの人の承認で止める（承認なしで反映まで進めるかは N54） |
+| 画面 | `ux-designer` と画面を作る担当は Skill `frontend-design` に従い、決まりきった見た目を避ける。項目と動きの原本は設計の YAML |
+| 原本の YAML の置き場所と `meta` | 要件は `00-input`〜`04-plan` と `shared`、設計は `00-architecture`〜`05-modules` に工程の順で分ける。各 YAML の先頭の `meta.renders_to` に、どの文書の何章の元かを書く（複数の文書にまたがってよい）。生成では文書の様式（`docs/documents.yaml`）の章の順に集め、文書から元の YAML を引く逆向きの目次も出す |
+| 決定の記録と実行の記録 | `docs/00-project/decisions.yaml`（`DC-NNN`。決めたこと・日・役割・根拠・影響する ID）と `docs/00-project/runs/`（入口・Q&A の答え・読んだ版・結果・PR）。要件と設計の行は `decided_by` で決定を指す |
+| チームの終わり方 | 各チームの最後は、検査 → 人が読む形の生成 → コミット → ドラフトの PR まで進めて止まる |
+
+**試しの結果。** 架空の案件（医療機器の卸の販売管理。BtoB・フルスクラッチ）の RFP で、要件定義チームをヘッドレスで回した（2026-12-19。汎用版を作る前に、試しのリポジトリ `growthnow-trial-app` に入れたハーネスで回した）。数は試しのリポジトリのコミットと、試しのセッションの記録から取った。試しのリポジトリの PR #2 の本文は同期のたびに書き換わり、いまはこれらの数を載せていないため出典にしない。
+
+| 見たもの | 結果 | 出典 |
+|---|---|---|
+| 出したもの | RFP 項目 80 → 要望 40・業務要件 24・業務フロー 9・機能要件 44・非機能要件 44・構成 25・問合せ 101・未決 18・用語の候補 41・WBS 69 行・見積もり 59 行 | 試しのリポジトリのコミット `e273099`（2026-12-19 18:29。段 4 と再採点の後）の `docs/01-requirements/*.yaml` の各一覧の件数（2026-12-21 に数えた。未決は `scope.yaml` の `Q-NN`） |
+| レビュー（4 観点） | 網羅 0.94／整合 0.73 → 0.84 → 0.90／顧客の言葉との対応 0.84 → 0.89／設計できる粒度 0.49 → 0.80 → 0.86。4 観点とも最後は合格の線（0.85）を超えた | 試しのセッション（`8ceb6207`。手元の `~/.claude/projects/` の下の記録で、リポジトリには無い）のレビュアーの出力。1 回目は 2026-12-19 17:55〜17:57、最後の採点は 18:27 |
+| 承認の検査（`--release req`） | エラー 105 件（未回答の問合せ 78・候補のままの用語 27）。どちらも人の作業待ちで、想定どおり | `e273099` の中身を取り出して `tools/spec_check.py --release req` を回し直し、同じ数（R6 78・T2 27）を得た（2026-12-21）。コミットの本文は、落ちる検査（R6・T2）だけを書き件数は書いていない |
+| 時間と費用 | 1 回目は上限 50 分で段 4 の途中で止まり、同じセッションを `--resume` で再開して約 17 分で終えた。費用は 1 回目の終わりで 26.64 USD、再開を足した累計で 41.97 USD（再開分は差の 15.33 USD） | 上限 50 分はコミット `ca93e37` の本文。経過と費用は試しのセッションの記録の `cost-state` の 2 行（1 回目の終わり: 経過 2,962,605 ms・26.64 USD、再開の後: 3,974,914 ms・41.97 USD）。開始の時刻が同じで経過が足し上がっているため、後の行を累計と読んだ |
+
+問合せの数は時点で違う。**92 件**は 1 回目の終わり（コミット `ca93e37`。2026-12-19 18:11）で、再開の起動の時点もこの中身だった。**101 件**は再開して段 4 と再採点を終えた後（`e273099`。18:29）。**78 件**は、その 101 件のうち止まるもの（`stage`）が「要件」か「設計」で、回答の無いもの（検査 R6 の条件）だ。
+
+**試しで分かったことと、汎用版での直し方。** 直しは汎用版 0.2.0 に入れた（PR #1）。直した後に要件定義チームを回し直して効いたかは確かめていない（確認事項一覧の AI-08-50）。
+
+| # | 分かったこと | 直し方 |
+|---|---|---|
+| 1 | 担当に Bash が無く、終わりの条件の検査を自分で回せない。毎回リードが回した | 要件・設計の担当に検査を回させ、自分のファイルのエラーを 0 にしてから返す |
+| 2 | 問合せの番号が二重になる（担当が仮の番号で返し、リードが振り直す往復） | 担当ごとの候補ファイルに書き、`tools/inquiries.py merge` が番号を振って参照を置き換える |
+| 3 | 参照が両方向か（問合せの `blocks` と各行の `inquiry`）を検査が見ない。1 回目は 308 件ずれていた | 検査 B1 と `tools/inquiries.py link` |
+| 4 | 用語集が空から始まり、「確定した用語だけで書く」を最初は守れない。候補の警告が 27 行並ぶ | 候補の警告を件数の 1 行にまとめる（承認のときは 1 件ずつエラー）。避ける語と「発注元」の言い方の衝突を直す |
+| 5 | RFP の言葉を写した箇所にも、曖昧な言葉の警告（A2）が掛かる | 「」で囲んだ引用は A2 の対象外にする |
+| 6 | YAML の形の決まりに穴がある（入力の整理・状態の遷移・計画の WBS 以外の欄・リスクの出典・`question` の形） | 形の定義に足す |
+| 7 | 役割の曖昧さ（WBS をどの担当が書くか）。設計で止まる問合せまで要件の承認を止める | WBS は `pm-planner` が持つ。要件の承認を止めるのは stage が「要件」の問合せだけにする |
+| 8 | 起動時の hooks の問合せの数が実際と違った（再開の起動で 52 件と表示、その時点の実際は 92 件） | YAML を読んで数える |
+| 9 | 生成した文書の見出しが YAML のキー名のまま。入れ子の表が 1 つのセルにまとまる | 見出しを日本語にし、入れ子は小さな表で出す |
+| 10 | 一時のスクリプトの置き場所・上限の時間・BR-000 の扱いが担当に伝わっていない | 置き場所を `.claude/state/tmp/` に決める。上限は Q&A で聞く。BR-000 をレビューの観点に書く |
+
+確かめていないことは[確認事項一覧](../verification-items.md)の AI-08-44〜52 に置く。
 
 ---
 
@@ -1676,16 +1759,16 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 
 <!-- diagram:a-28 -->
 
-<svg viewBox="0 0 1180 588" role="img" aria-label="GitHub のリポジトリと AWS の置き場所（案）。案件ごとのリポジトリはアプリ（{案件}-app）とインフラ（{案件}-infra）の 2 つ。アプリには docs/01-requirements（タグ req/vN、承認は PM）、docs/02-design、specs/features（Gherkin、タグ spec/vN、承認は PM と業務の担当）、specs/design（詳細の YAML・対応表）、src と tests、.claude を置き、workflows は spec-check・ci・review・build-loop・e2e・release（アプリの反映だけ）。案件のメンバーが毎日触るのはアプリだけ。インフラには環境ごとの IaC と、差分の確認・反映の workflows を置き、環境を変える権限はここだけに渡す。Issue はアプリにだけ立て、インフラの PR はアプリの Issue を指す。ハーネス（Plugin）と知識は案件をまたぐ共通のもので、案件のメンバーは入れる・読むだけ。Projects は 1 枚に両方の Issue・PR を載せる。AWS は直近に検証環境とエビデンスの置き場所（S3）、近い将来に仕様のカタログ（GitHub から同期）、G3 でループを回すランナーに使う。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 588" role="img" aria-label="GitHub のリポジトリと AWS の置き場所（案）。案件ごとのリポジトリはアプリ（{案件}-app）とインフラ（{案件}-infra）の 2 つ。アプリには docs/01-requirements（タグ req/vN、承認は PM）、docs/02-design、specs/features（Gherkin、タグ spec/vN、承認は PM と業務の担当）、specs/design（詳細の YAML・対応表）、src と tests、.claude を置き、workflows は spec-check・ci・review・build-loop・e2e・release（アプリの反映だけ）。案件のメンバーが毎日触るのはアプリだけ。インフラには環境ごとの IaC と、差分の確認・反映の workflows を置き、環境を変える権限はここだけに渡す。Issue はアプリにだけ立て、インフラの PR はアプリの Issue を指す。ハーネス（汎用版。案件へ写して同期する）と知識は案件をまたぐ共通のもので、案件のメンバーは汎用版を直さず、知識は読むだけ。Projects は 1 枚に両方の Issue・PR を載せる。AWS は直近に検証環境とエビデンスの置き場所（S3）、近い将来に仕様のカタログ（GitHub から同期）、G3 でループを回すランナーに使う。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a28m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a28a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a28w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a28g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a28c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
   <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">GitHub のリポジトリと AWS の置き場所 — 案件ごとにアプリとインフラの 2 つ。正本と承認は GitHub</text>
   <text x="20" y="48" text-anchor="start" font-size="11" font-weight="700" fill="var(--muted)">共通（案件のメンバーは触らない）</text>
   <rect x="20" y="58" width="250" height="120" rx="9" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.8"/>
-  <text x="32" y="79" font-size="13" font-weight="700" fill="var(--text)">ハーネス（Plugin）</text>
+  <text x="32" y="79" font-size="13" font-weight="700" fill="var(--text)">ハーネス（汎用版）</text>
   <text x="32" y="98" font-size="10.5" fill="var(--muted)">3 チームの Skill・Subagent</text>
   <text x="32" y="114" font-size="10.5" fill="var(--muted)">hooks のスクリプト・検査</text>
   <text x="32" y="130" font-size="10.5" fill="var(--muted)">案件の型の定義（標準・移行）</text>
-  <text x="32" y="146" font-size="10.5" fill="var(--muted)">入れるだけ。版は設定で固定</text>
+  <text x="32" y="146" font-size="10.5" fill="var(--muted)">写して配り、同期は PR</text>
   <rect x="20" y="196" width="250" height="120" rx="9" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.8"/>
   <text x="32" y="217" font-size="13" font-weight="700" fill="var(--text)">知識</text>
   <text x="32" y="236" font-size="10.5" fill="var(--muted)">K1〜K10（業務・データの型・台帳</text>
@@ -1786,13 +1869,13 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 
 ### 9.1 リポジトリの分け方 — 案件ごとに 2 つ
 
-**案件ごとのリポジトリは、アプリ（`{案件}-app`）とインフラ（`{案件}-infra`）の 2 つにする案だ（N46）。** GitHub に慣れた人が少ないことを前提に、案件のメンバーが毎日触るのはアプリのリポジトリ 1 つで済むようにする。ハーネスと知識は案件をまたぐ共通のもので、案件のメンバーは直さない。
+**案件ごとのリポジトリは、アプリ（`{案件}-app`）とインフラ（`{案件}-infra`）の 2 つにする案だ（N46）。** GitHub に慣れた人が少ないことを前提に、案件のメンバーが毎日触るのはアプリのリポジトリ 1 つで済むようにする。ハーネスは汎用版の持ち物で、案件のメンバーは直さない（直すと同期で衝突として PR に出る。不具合は汎用版への要望 `docs/00-project/harness-feedback.yaml` に残す。§8.9）。知識は読むだけ。
 
 | リポジトリ | 中身 | 案件のメンバー | 直す人 | 版の付け方 |
 |---|---|---|---|---|
 | **アプリ**（案件ごと） | 要件定義書・設計書・**仕様書**（Gherkin・詳細の YAML）・コード・テスト・アプリの CI | **毎日触る** | 3 チームと人 | 要件のタグ・設計（仕様）のタグ・リリースのタグ |
-| **インフラ**（案件ごと） | IaC（環境ごと）・反映の workflow | インフラの担当だけ | `system-architect`（IaC の案）・`release-engineer`・インフラの担当 | 反映のタグ |
-| ハーネス（共通） | 3 チームの Skill・Subagent・hooks・ルールのひな形・検査のスクリプト・テンプレート・案件の型の定義 | 触らない（Plugin として入れるだけ。版は設定で固定） | ハーネスの担当。外側のループ（振り返り）の改善案を人がチェックして取り込む | Plugin の版（タグ） |
+| **インフラ**（案件ごと） | IaC（環境ごと）・反映の workflow | インフラの担当だけ | インフラのチーム（`infra-architect`・`iac-engineer`・`deploy-engineer`。`infra-reviewer` は読むだけ。§6・§8.9）と、承認する人（インフラの担当） | 反映のタグ |
+| ハーネス（共通。汎用版のリポジトリ） | 3 チームの Skill・Subagent・hooks・ルールのひな形・検査のスクリプト・テンプレート・案件の型の定義 | 触らない（案件のリポジトリを作るときに写し、直しは同期の PR で受け取る） | ハーネスの担当。外側のループ（振り返り）の改善案を人がチェックして取り込む | 汎用版の版（`harness.yaml` の version と `.harness/lock.yaml`） |
 | 知識（共通） | K1〜K10（業務・データの型・台帳・判定・アーキ・決定・過去案件・開発の仕方） | 触らない（読むだけ） | 持ち主ごと（CODEOWNERS）。置き場所は N11 で未決 | 知識のタグ |
 
 アプリとインフラを分ける理由:
@@ -1811,7 +1894,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 | 2 | Projects（案件ボード）は 1 枚にし、両方の Issue・PR を載せる | Projects はほかのリポジトリの Issue・PR を載せられる。自動で載せる workflow はリポジトリごとに要り、作れる数は GitHub Free 1・Pro と Team 5・Enterprise Cloud 20（公式ドキュメント）。2 つを自動で載せるには Free では足りない（確認事項一覧の AI-08-15） |
 | 3 | 環境の変更が要るときは、インフラの PR を先にマージし、アプリの PR はそのあと | アプリが、まだ無い環境を前提にしない |
 | 4 | 接続先などの環境の値はアプリのリポジトリに書かず、AWS 側（Parameter Store など）から読む | 同じ値を 2 か所で持たない |
-| 5 | 実装のループがインフラを読む必要があるときは、Actions でインフラのリポジトリを読み取りだけで取り出す | 書き込みはインフラの担当・`release-engineer`・`system-architect`（IaC の案の PR）に限る |
+| 5 | 実装のループがインフラを読む必要があるときは、Actions でインフラのリポジトリを読み取りだけで取り出す | 書き込みはインフラのチームとインフラの担当に限る（§8.9） |
 
 **仕様書をアプリのリポジトリに置く理由**: 仕様・実装・テストを同じ Git で版管理し、仕様の変更とコードの変更を同じ PR で見られるようにする（BDD の記事の主張と同じ。インプリメント設計「BDD のループ」 §2）。仕様だけ別のリポジトリにすると、どの版の仕様でどのコードが通ったかが追えなくなる。
 
@@ -1819,13 +1902,16 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 
 ```
 {案件}-app/
-├── CLAUDE.md               案件の型（project_type）を含む
+├── CLAUDE.md               §8.2。案件の型も書く（正本は project.yaml）
+├── project.yaml            案件の型（project_type）・インフラのリポジトリの名前（infra_repo）・/pj の既定
 ├── .claude/
-│   ├── settings.json       権限・hooks（H1〜H13）・Plugin の版
+│   ├── settings.json       権限・hooks（H1〜H13）。汎用版から写す
 │   ├── rules/              §8.3
-│   └── skills/ agents/     案件固有のものだけ（共通はハーネスの Plugin）
+│   └── skills/ agents/     汎用版から写したものと、案件固有のもの
+├── .harness/lock.yaml      写した汎用版の版とファイルのハッシュ（同期のコマンドが使う）
 ├── .mcp.json               版を固定。チケット・チャットの MCP（認証情報は環境変数）。M365 は claude.ai のコネクタで、ここには書かない
 ├── docs/
+│   ├── 00-project/         決定の記録（decisions.yaml。DC-NNN）と実行の記録（runs/。/pj の答え・読んだ版・結果）。§8.9
 │   ├── 01-requirements/    要件定義書一式（業務要件・システム要件）・RFP 項目一覧・問合せ一覧・用語集（YAML が原本。人が読む形は生成する。RFP の原本は置かない）
 │   ├── 02-design/          基本設計書一式（同上）
 │   └── templates/          顧客の指定の様式（Word・Excel・PowerPoint。§8.8）
@@ -1839,6 +1925,8 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 │   ├── reference/          リファレンス値（インフラ構成 §8.2 の ②）
 │   └── data/               データの移し替え（人が書く）
 ├── src/
+├── poc/                    PoC（凍結していない仕様で一部の機能だけ。poc-builder が作る。§8.9）
+├── Dockerfile・compose.yaml 開発の環境（env-engineer が作る。D-21）
 ├── migration/              移行のスクリプト（マイグレーションの型だけ）
 ├── tests/
 │   ├── steps/              ステップ定義
@@ -1850,6 +1938,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 
 {案件}-infra/
 ├── CLAUDE.md               IaC の決まり（短く）
+├── infra.yaml              環境の設計（infra-architect が書く。§8.9）
 ├── .claude/
 │   └── settings.json       権限・hooks（本番への書き込みを止める）
 ├── envs/
@@ -1860,6 +1949,8 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 └── .github/
     └── workflows/          差分の確認（PR ごと）・反映（マージ後。本番は人の承認）
 ```
+
+汎用版 0.2.0 のインフラのひな形（`payload-infra/`）は、環境を `envs/poc/`（Vercel + Neon）と `envs/aws/` の 2 つに分けている。上の preview・staging・prod の分け方とはまだ揃えていない（§8.9）。
 
 取り込んだ議事録・チケット・チャットと RFP の原本はリポジトリに置かない（D-17）。要望一覧・RFP 項目一覧の出典は元の場所へのリンクだけにする。議事録を MD ファイルなど AI が判断しやすい形で運用する場合の置き場所は、[PJ 運営ガイド](../pj-operation-guide.md)で整理してから本書に合わせる。
 
@@ -1887,6 +1978,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 | `e2e` | プレビューの環境に出して E2E を回し、エビデンスを成果物として残す（インプリメント設計「BDD のループ」 §6）。プレビューの環境は、インフラのリポジトリで前もって作った共有の環境とし、アプリのリポジトリはサービスの更新だけを行う（案。確認事項一覧の AI-08-30） |
 | `review` | 観点を分けた AI のレビュー（本リポジトリの `claude-code-review.yml` と同じ形） |
 | `release` | アプリを反映する（GitHub OIDC。環境は変えない。[インプリメント設計「クラウド」](04-cloud.md)） |
+| `poc-deploy` | 人が手で起動する。`poc/` を Vercel + Neon に出す（§8.9） |
 | インフラの workflow | インフラのリポジトリで、PR ごとに差分を確かめ、マージ後に反映する。本番は環境ごとの承認を通す |
 | `sync-catalog`（近い将来） | 承認した仕様書と設計の項目を AWS のカタログへ同期する（§10.2） |
 
@@ -1942,9 +2034,12 @@ GitHub が用意する使い捨ての Ubuntu から始め、回数が増えた�
 | N50 | 議事録・チャット・チケットの伏せ方（伏せる範囲・人の仮の名前）。RFP の時点の AI 利用の合意がその後の会議にも及ぶか | 同じ人を同じ記号にする / 役割で書く | 記号にする案（§4.5）。RFP と取り込みの経路は D-19 で決めた（RFP は伏せない。API は置かず MCP か公式の Plugin・Skill） |
 | N51 | 用語集で案件ごとに決めた用語を、共通の知識の K1 へ戻すか。用語の検査で止めるか警告にとどめるか。用語集を顧客にも承認してもらうか | 案件だけ / K1 へ戻す（伏せて）。止める / 警告。顧客も承認する / 社内（PM と業務の担当）で確定する | 案件だけで始める。使わない言い方は止め、候補のままの用語は要件のタグの前に止める。顧客の承認は要件の読み合わせ（§4.4 の 5）で一緒に取る |
 | N52 | 業務要件を誰が書き、誰が確定するか。業務要件の読み合わせを、要件の承認とは別の関門にするか | 顧客が書く / `biz-analyst` が原案を書き顧客の業務の担当が確定する。要件の承認の中で行う / 別の関門にする | `biz-analyst` が原案を書き、顧客の業務の担当が確定する。原案を当社が書くことは契約に書く（DS-120 は業務要件定義書を発注者が作るものとする）。関門は増やさず、段 2 の終わりに読み合わせる |
-| N53 | Word・Excel・PowerPoint の社内の標準の様式を作るか。それまで公的な様式（デジタル庁・IPA）を仮に使うか。説明の資料の様式。図の部品をどうハーネスに移すか | 公的な様式のまま / 社内で作る。部品をそのまま移す / 案件ごとに写す | 試しのリポジトリでは公的な様式で始め、使ってから社内の標準を決める。図の部品は Plugin に移す |
+| N53 | Word・Excel・PowerPoint の社内の標準の様式を作るか。それまで公的な様式（デジタル庁・IPA）を仮に使うか。説明の資料の様式。図の部品をどうハーネスに移すか | 公的な様式のまま / 社内で作る。部品をそのまま移す / 案件ごとに写す | 試しのリポジトリでは公的な様式で始め、使ってから社内の標準を決める。図の部品は汎用版に移す |
+| N54 | インフラのチームが AWS の環境を、人の承認なしで反映まで進めてよいか（オーナーの言葉は「自立でデプロイまで」。D-21） | 承認なしで反映まで / plan まで進めて環境ごとの人の承認で止める | plan まで進めて人の承認で止める（汎用版 0.2.0 の形。本番に触れる変更は人の承認とする §8.3 の `infra.md` に合わせた。§6・§8.9） |
 
-N43〜N53 は[未決事項台帳](../open-questions.md)の起票前の候補に足した。**N45 と N49 は決定し、台帳の D-17・D-18 に移した。N50 のうち RFP と取り込みの経路も決定し、D-19 に移した**（上の表の行は経緯として残す）。**作る順（G1 で 1 機能を通す）はインプリメント設計「BDD のループ」 §8 に置く。**
+N43〜N54 は[未決事項台帳](../open-questions.md)の起票前の候補に足した。**N45 と N49 は決定し、台帳の D-17・D-18 に移した。N50 のうち RFP と取り込みの経路も決定し、D-19 に移した**（上の表の行は経緯として残す）。**作る順（G1 で 1 機能を通す）はインプリメント設計「BDD のループ」 §8 に置く。**
+
+**ハーネスの配り方は D-20、技術選定の既定と段の分け方は D-21 で決定済み。** IaC を何で書くか（N41）は未決のまま、汎用版では Terraform を仮置きにした（§8.9）。AWS を人の承認なしで反映まで進めるか（N54）も未決。
 
 ---
 
@@ -1962,7 +2057,8 @@ N43〜N53 は[未決事項台帳](../open-questions.md)の起票前の候補に�
 | 用語集を置かず、レビューだけで言葉の揺れを見る | 揺れを拾うのが毎回のレビューの判断任せになり、エンティティの名前との対応を機械で確かめられない（§4.7） |
 | 用語を共通の知識 K1 だけで持つ | 顧客ごとの言い方や、案件の中だけの意味を持てない（§4.7。K1 へ戻すかは N51） |
 | 案件を 1 つのリポジトリにまとめる（アプリと IaC を同じ所に） | 案件のメンバーが触る場所は 1 つで済むが、環境を変える権限とレビューをアプリと分けにくい。パスと環境の承認でも分けられるため、2 つにする利点は権限とレビューの分けやすさにある（N46） |
-| ハーネスと知識も案件のリポジトリに入れる | 案件ごとに複製され、直しが案件の数だけ要る。案件のメンバーが触るリポジトリも増える |
+| 知識も案件のリポジトリに入れる | 案件ごとに複製され、直しが案件の数だけ要る。ハーネスは写して配ることにしたが（D-20）、直しは同期のコマンドが届ける。知識にはその仕組みが無い |
+| ハーネスを Plugin で配る（前の版の案） | Plugin で配った Subagent では hooks・MCP・権限のモードが無視される（§8.5）。案件のリポジトリに実体を置けば、案件の中で読める（直したものは同期で衝突として PR に出る）。更新は `/sync-projects` の PR で届け、手の同期が守られない問題は `.harness/lock.yaml` と PR で機械に寄せる（D-20） |
 | 案件の型ごとにチームを作る（マイグレーション専用の要件定義・設計・実装チーム） | 関門・Skill・hooks・ルールが型の数だけ増え、ハーネスの担当が持ちきれない。型の違いは担当・成果物・検査で吸収できる（§7.1） |
 | Subagent の定義に hooks・MCP・権限を書く | Plugin で配ると無視され、`-p` では hooks が動かない（§8.5） |
 | 仕様書の正本を最初から AWS のカタログに置く | 承認（CODEOWNERS）と版（タグ）を AWS 側で持つ方法が決まっていない（§10.2。N44） |
