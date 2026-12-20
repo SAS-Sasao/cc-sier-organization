@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>インプリメント設計 10 ハーネスの知見集（汎用版と試しの案件で分かったこと） | ERP / GrowthNow</title>
+<style>
+/* ---- パレット（ダーク既定 / ライト上書き）。2026-12-18 B 案「業務アプリ」: 藍の帯・データグリッド・緑と藍 ---- */
+:root{
+  --bg:#0f1317; --bg2:#161b21; --bg3:#1d232b; --bg4:#252d37;
+  --text:#e2e7ee; --muted:#8f9bab; --border:#2b3440; --border2:#3d4857;
+  --accent:#4cc09a; --accent2:#7fb0e6; --code:#e9c27a;
+  --ok:#4cc09a; --warn:#e8a64a; --ng:#ef6b5d; --info:#6fb0e0;
+  --band:#13263d; --bandtext:#e7eef7; --bandmuted:#a9bbd0;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#eef1f4; --bg2:#ffffff; --bg3:#f5f7f9; --bg4:#e9edf2;
+    --text:#17202c; --muted:#5d6878; --border:#dfe4ea; --border2:#bcc5d0;
+    --accent:#17795a; --accent2:#22507f; --code:#8a4b08;
+    --ok:#17795a; --warn:#a9600b; --ng:#c43b2c; --info:#22679a;
+    --band:#1b3553; --bandtext:#f2f6fb; --bandmuted:#bccbdd;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; color:var(--text); background:var(--bg); line-height:1.75; font-size:14.5px;
+  font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-feature-settings:"palt" 1; font-variant-numeric:tabular-nums;
+}
+.wrap{
+  max-width:1180px; margin:0 auto; padding:0 32px 56px; min-height:100vh;
+  background:var(--bg2); border-left:1px solid var(--border); border-right:1px solid var(--border);
+}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* ---- 上の帯: 固定のバー（目次ボタン + パンくず）と、題名・メタ情報 ---- */
+.topbar{
+  position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:14px;
+  margin:0 -32px; padding:8px 32px; background:var(--band); color:var(--bandtext);
+  border-bottom:1px solid color-mix(in srgb,var(--bandtext) 14%,transparent);
+}
+.crumb{font-size:12px;color:var(--bandmuted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.crumb a{color:var(--bandtext);}
+.toc-btn{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+  background:transparent; color:var(--bandtext); font:inherit; font-size:12.5px; font-weight:700;
+  border:1px solid color-mix(in srgb,var(--bandtext) 40%,transparent); border-radius:4px; padding:4px 10px;
+}
+.toc-btn:hover{background:color-mix(in srgb,var(--bandtext) 12%,transparent);}
+.toc-btn svg{display:block;}
+.band{margin:0 -32px 28px; padding:14px 32px 16px; background:var(--band); color:var(--bandtext);}
+.band h1{font-size:24px;line-height:1.45;margin:0;font-weight:700;color:var(--bandtext);}
+.metabar{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:8px;}
+.tag{font-size:12px;color:var(--bandmuted);}
+
+/* ---- 目次（ハンバーガーで開く引き出し）---- */
+.toc{
+  position:fixed; top:0; bottom:0; left:0; z-index:40; width:min(340px,88vw);
+  overflow:auto; padding:16px 18px 28px; background:var(--bg2); border-right:1px solid var(--border2);
+  transform:translateX(-100%); visibility:hidden; transition:transform .2s ease, visibility 0s linear .2s;
+}
+.toc.open{transform:none; visibility:visible; transition:transform .2s ease;}
+.toc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.toc-title{font-weight:700;font-size:13px;color:var(--muted);}
+.toc-close{background:none;border:1px solid var(--border2);border-radius:4px;color:var(--text);font:inherit;font-size:12px;padding:2px 9px;cursor:pointer;}
+.toc ol{list-style:none;margin:0;padding:0;font-size:13.5px;}
+.toc li{margin:0;}
+.toc a{display:block;padding:7px 10px;border-radius:4px;color:var(--text);line-height:1.5;}
+.toc a:hover{background:var(--bg3);text-decoration:none;}
+.toc a[aria-current="true"]{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:700;}
+.toc-shade{position:fixed;inset:0;z-index:39;background:rgba(8,12,18,.42);opacity:0;visibility:hidden;transition:opacity .2s, visibility 0s linear .2s;}
+.toc-shade.open{opacity:1;visibility:visible;transition:opacity .2s;}
+@media (prefers-reduced-motion: reduce){ .toc,.toc.open,.toc-shade,.toc-shade.open{transition:none;} }
+
+/* ---- 見出し・本文 ---- */
+h1{font-size:24px;line-height:1.45;}
+h2{font-size:19px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border2);scroll-margin-top:56px;}
+h3{font-size:15.5px;margin:28px 0 8px;scroll-margin-top:56px;}
+h4{font-size:14px;margin:20px 0 6px;color:var(--muted);}
+p{margin:10px 0;}
+ul,ol{padding-left:24px;margin:10px 0;}
+li{margin:5px 0;}
+hr{border:0;border-top:1px solid var(--border);margin:32px 0;}
+strong{font-weight:700;}
+
+/* ---- コード ---- */
+code{
+  font-family:"BIZ UDGothic",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;
+  background:var(--bg4);color:var(--code);padding:1px 5px;border-radius:3px;word-break:break-all;
+}
+pre{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:12px 14px;overflow-x:auto;}
+pre code{background:none;padding:0;color:var(--text);font-size:12.5px;line-height:1.7;}
+
+/* ---- 注記 ---- */
+blockquote{
+  margin:16px 0;padding:10px 14px;color:var(--text);
+  background:color-mix(in srgb,var(--info) 8%,var(--bg2));
+  border:1px solid color-mix(in srgb,var(--info) 35%,var(--border));border-radius:4px;
+}
+blockquote p{margin:4px 0;}
+
+/* ---- テーブル（データグリッド）---- */
+.table-wrap{margin:16px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border2);border-radius:4px;}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:520px;}
+thead th{
+  background:var(--bg4);text-align:left;font-weight:700;font-size:12.5px;color:var(--muted);
+  padding:7px 10px;border-bottom:1px solid var(--border2);white-space:nowrap;
+}
+tbody td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:0;}
+tbody tr:nth-child(even){background:var(--bg3);}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 7%,transparent);}
+tbody td:first-child{font-weight:700;min-width:6em;}
+
+/* ---- バッジ（状態・優先度）---- */
+.badge{display:inline-block;font-size:11.5px;font-weight:700;line-height:1.7;padding:0 7px;border-radius:3px;white-space:nowrap;}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent);}
+.b-ng{color:var(--ng);background:color-mix(in srgb,var(--ng) 15%,transparent);}
+.b-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 15%,transparent);}
+.b-info{color:var(--info);background:color-mix(in srgb,var(--info) 15%,transparent);}
+.b-key{color:var(--accent2);background:color-mix(in srgb,var(--accent2) 15%,transparent);}
+.b-mute{color:var(--muted);background:var(--bg4);}
+
+/* ---- 図（影は CSS で消す。SVG の filter 属性は CSS で上書きできる）---- */
+svg{height:auto;}
+svg [filter]{filter:none !important;}
+.fig{
+  position:relative;margin:20px 0;padding:14px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.fig>svg{display:block;margin:0 auto;}
+.wrap > svg, p > svg{display:block;margin:20px auto;padding:14px;background:var(--bg3);border:1px solid var(--border);border-radius:4px;}
+figure{margin:20px 0;}
+figcaption{font-size:12px;color:var(--muted);margin-top:6px;}
+.fig-zoom{
+  position:absolute;top:8px;right:10px;z-index:3;cursor:pointer;font-family:inherit;
+  background:var(--bg2);border:1px solid var(--border2);color:var(--muted);
+  border-radius:4px;padding:3px 10px;font-size:11.5px;font-weight:700;
+}
+.fig-zoom:hover{border-color:var(--accent);color:var(--accent);}
+#figOverlay{position:fixed;inset:0;z-index:9999;display:none;background:var(--bg);overflow:auto;padding:56px 20px 20px;}
+#figOverlay.on{display:block;}
+#figOverlay svg{display:block;margin:0 auto;height:auto;width:var(--zw,160%);max-width:none !important;min-width:0 !important;}
+#figBar{
+  position:fixed;top:0;left:0;right:0;height:46px;z-index:10000;display:none;
+  align-items:center;gap:10px;padding:0 18px;background:var(--band);color:var(--bandtext);
+}
+#figBar.on{display:flex;}
+#figBar button{
+  background:transparent;border:1px solid color-mix(in srgb,var(--bandtext) 40%,transparent);color:var(--bandtext);
+  border-radius:4px;padding:4px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+}
+#figBar button:hover{background:color-mix(in srgb,var(--bandtext) 12%,transparent);}
+#figBar .sp{flex:1;}
+#figBar .hint{font-size:11.5px;color:var(--bandmuted);}
+#figPct{font-size:12px;font-weight:700;min-width:46px;text-align:center;}
+
+/* ---- 折りたたみ（詳細補足）---- */
+details{margin:14px 0;border:1px solid var(--border);border-radius:4px;}
+details>summary{cursor:pointer;list-style:none;padding:9px 12px;font-weight:700;font-size:13px;}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{content:"▸ ";color:var(--muted);}
+details[open]>summary::before{content:"▾ ";}
+details[open]>summary{border-bottom:1px solid var(--border);}
+details>*:not(summary){margin-left:12px;margin-right:12px;}
+details>*:last-child{margin-bottom:12px;}
+
+/* ---- 一覧カード ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:16px;}
+.card{
+  display:block;background:var(--bg2);border:1px solid var(--border2);border-top:3px solid var(--accent);
+  border-radius:4px;padding:14px 16px;color:var(--text);
+}
+.card:hover{border-color:var(--accent);text-decoration:none;}
+.card-title{font-size:14.5px;font-weight:700;line-height:1.55;margin-bottom:8px;}
+.card-meta{font-size:11.8px;color:var(--muted);}
+.cid{display:inline-block;font-size:11.5px;font-weight:700;--c:var(--accent2);color:var(--c);
+  background:color-mix(in srgb,var(--c) 14%,var(--bg2));border-radius:3px;padding:0 6px;margin-right:8px;vertical-align:1px;}
+/* 2026-12-17 オーナー指示: ID の種類で色を分ける（PM 橙 / AR 青 / AI 紫 / LB 緑 / 成果物 灰） */
+.card.k-pm{border-top-color:var(--warn);} .card.k-ar{border-top-color:var(--info);} .card.k-ai{border-top-color:var(--accent2);}
+.cid.pm{--c:var(--warn);} .cid.ar{--c:var(--info);} .cid.ai{--c:var(--accent2);} .cid.lb{--c:var(--ok);} .cid.dl{--c:var(--muted);}
+.ctags{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px;}
+.ctag{font-size:11px;border-radius:3px;padding:0 7px;color:var(--muted);background:var(--bg4);}
+.ctag.dom{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);}
+.ctag.del{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);}
+.ctag.st{font-weight:700;}
+.sec-h{margin:40px 0 4px;font-size:18px;padding-bottom:6px;border-bottom:1px solid var(--border2);}
+.sec-h.sub{margin-top:26px;font-size:15px;border-bottom-style:dashed;}
+.sec-d{margin:6px 0 0;font-size:13px;color:var(--muted);}
+.sec-links{font-size:13px;color:var(--muted);margin-top:12px;}
+.card.dl{border-top-color:var(--border2);padding:12px 14px;}
+.card.nolink{cursor:default;border-style:dashed;}
+.card.nolink:hover{border-color:var(--border2);}
+a.ctag:hover{color:var(--accent);text-decoration:none;}
+.card.dl .card-title{font-size:13.5px;margin-bottom:6px;}
+.legend{background:var(--bg3);border:1px solid var(--border2);border-radius:4px;padding:10px 14px;margin:18px 0 6px;font-size:13px;}
+.legend summary{cursor:pointer;font-weight:700;color:var(--text);}
+.legend table{margin:10px 0;font-size:12.5px;}
+.updated{margin-top:44px;font-size:12px;color:var(--muted);}
+
+@media(max-width:720px){
+  .wrap{padding:0 16px 40px;border:0;}
+  .topbar,.band{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;}
+  .band h1{font-size:20px;}
+}
+
+/* ---- 印刷 ---- */
+@media print{
+  body{background:#fff;}
+  .wrap{border:0;max-width:none;margin:0;padding:0;}
+  .topbar,.toc,.toc-shade,.fig-zoom,#figOverlay,#figBar{display:none !important;}
+  .band{background:none;color:#000;margin:0 0 20px;padding:0;} .band h1,.tag{color:#000;}
+  .fig{overflow:visible;} .fig>svg{min-width:0 !important;}
+  h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><button type="button" class="toc-btn" aria-controls="toc" aria-expanded="false"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 1h16M0 6h16M0 11h16" stroke="currentColor" stroke-width="1.8"/></svg>目次</button><div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">インプリメント設計（サブ）</a></div></div>
+  <header class="band">
+    <h1>インプリメント設計 10 ハーネスの知見集（汎用版と試しの案件で分かったこと）</h1>
+    <div class="metabar"><span class="tag">作成日: 2026-12-21</span><span class="tag">ドキュメント種別: 知見集（随時更新）</span><span class="tag">文書 ID: AI-10</span><span class="tag">領域: AI 駆動開発</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: E-3</span></div>
+  </header>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">0. 先に結論</a></li><li><a href="#h1">1. 読み方と元にしたもの</a></li><li><a href="#h2">2. 汎用版の知見の要約</a></li><li><a href="#h3">3. GrowthNow の実案件で使うときに効くこと</a></li><li><a href="#h4">4. 本リポジトリの夜間の運営に効くこと</a></li><li><a href="#h5">5. 本リポジトリの決まりと文書に足す案</a></li><li><a href="#h6">6. 採らなかった案</a></li><li><a href="#h7">関連</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-21</td></tr>
+<tr><td>ドキュメント種別</td><td>知見集（随時更新）</td></tr>
+<tr><td>文書 ID</td><td><strong>AI-10</strong></td></tr>
+<tr><td>領域</td><td>AI 駆動開発</td></tr>
+<tr><td>段階</td><td>事前整理</td></tr>
+<tr><td>成果物</td><td>E-3</td></tr>
+<tr><td>対象</td><td>2026-12-19〜12-21 に汎用版のハーネス（<code>SAS-Sasao/growthnow-harness</code> 0.2.0〜0.4.0、作業中の 0.4.1）を作り、架空の案件で要件定義チームを回して分かったこと。GrowthNow の実案件で使うときと、本リポジトリの Skill（<code>/company-erp</code> など）に効くことを足した</td></tr>
+<tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> / <a href="06-docs-generation.html">インプリメント設計「ドキュメント生成」</a> / <a href="https://sas-sasao.github.io/growthnow-harness/lessons.html">汎用版の知見集（GitHub Pages）</a></td></tr>
+</tbody></table></div>
+<hr>
+<h3>文書の立ち位置</h3>
+<!-- diagram:o-01 -->
+<div class="fig">
+<svg viewBox="0 0 944 696" role="img" aria-label="ERP ドキュメント体系図。縦軸は層（入力・計画・基準・状態・成果）、横軸は問い（どう進めるか・どう作るか・何を出すか）。現在開いているページを現在地として強調している。" style="width:100%;height:auto;min-width:774px;max-width:944px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><filter id="shD" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter></defs>
+  <text x="96" y="19" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--accent)">この文書: インプリメント設計 10 ハーネスの知見集<tspan font-weight="400" fill="var(--muted)">（下の太枠のシリーズの 1 本）</tspan></text>
+  <rect x="96" y="30" width="836" height="38" rx="8" fill="var(--bg4)" stroke="var(--border2)"/>
+  <text x="52" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent2)" letter-spacing="2">問い</text>
+  <text x="236.0" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">どう進めるか</text>
+  <text x="514.0" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">どう作るか</text>
+  <line x1="375" y1="36" x2="375" y2="62" stroke="var(--border2)"/>
+  <text x="792.0" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">何を出すか</text>
+  <line x1="653" y1="36" x2="653" y2="62" stroke="var(--border2)"/>
+  <line x1="375" y1="74" x2="375" y2="652" stroke="var(--border2)" stroke-dasharray="2 6" opacity=".7"/>
+  <line x1="653" y1="74" x2="653" y2="652" stroke="var(--border2)" stroke-dasharray="2 6" opacity=".7"/>
+  <rect x="12" y="76" width="68" height="576" rx="8" fill="var(--bg4)" stroke="var(--border2)"/>
+  <text x="46" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent2)" letter-spacing="2">層</text>
+  <text x="46" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">入力</text>
+  <text x="46" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">計画</text>
+  <text x="46" y="306" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">基準</text>
+  <text x="46" y="460" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">状態</text>
+  <text x="46" y="574" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">成果</text>
+  <path d="M372.0,80 H656.0 A8,8 0 0 1 664.0,88 V136 C580.0,145 448.0,127 364.0,136 V88 A8,8 0 0 1 372.0,80 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M365.0,106 H663.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
+  <text x="514.0" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">GrowthNow ブループリント</text>
+  <text x="514.0" y="120" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">画像 PDF・テキスト層なし / 目視で書き起こし</text>
+  <line x1="374.0" y1="146" x2="374.0" y2="172" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
+  <path d="M212.0,176 H486.0 A8,8 0 0 1 494.0,184 V232 C412.8,241 285.2,223 204.0,232 V184 A8,8 0 0 1 212.0,176 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M205.0,202 H493.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
+  <text x="349.0" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">プログラム計画</text>
+  <text x="349.0" y="216" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">読解・外部 IF・論点（12/07）</text>
+  <line x1="496.0" y1="208" x2="530.0" y2="208" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
+  <path d="M542.0,176 H816.0 A8,8 0 0 1 824.0,184 V232 C742.8,241 615.2,223 534.0,232 V184 A8,8 0 0 1 542.0,176 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M535.0,202 H823.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
+  <text x="679.0" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-02 事前整理の計画</text>
+  <text x="679.0" y="216" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">〜1/29・企画 / アーキ / インプリの 3 本</text>
+  <line x1="679.0" y1="242" x2="679.0" y2="256" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="236.0" y1="256" x2="792.0" y2="256" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="236.0" y1="256" x2="236.0" y2="274" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="514.0" y1="256" x2="514.0" y2="274" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="792.0" y1="256" x2="792.0" y2="274" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
+  <path d="M126,278 H346 A8,8 0 0 1 354,286 V379 C287.9,397 184.1,365 118,379 V286 A8,8 0 0 1 126,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M119,304 H353" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
+  <text x="236.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-01 PJ 運営ガイド</text>
+  <text x="236.0" y="324" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent)">どう進めるか</text>
+  <text x="236.0" y="345" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">体制・進め方・管理の各章</text>
+  <path d="M404,278 H624 A8,8 0 0 1 632,286 V324 C565.9,333 462.1,315 396,324 V286 A8,8 0 0 1 404,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M397,304 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
+  <text x="514.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">アーキテクチャシリーズ</text>
+  <text x="514.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">全体像ほか 7 本。製品の構造</text>
+  <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="color-mix(in srgb,var(--accent) 12%,var(--bg2))" stroke="var(--accent)" stroke-width="3" filter="url(#shD)"/>
+  <path d="M397,364 H631" stroke="var(--accent)" stroke-width="2" opacity="1"/>
+  <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">システムインプリメント設計</text>
+  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 10 本。開発の仕組み</text>
+  <rect x="572" y="327" width="60" height="21" rx="10.5" fill="var(--accent)"/>
+  <text x="602" y="342" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">現在地</text>
+  <path d="M682,278 H902 A8,8 0 0 1 910,286 V324 C843.9,333 740.1,315 674,324 V286 A8,8 0 0 1 682,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M675,304 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
+  <text x="792.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-03 成果物一覧</text>
+  <text x="792.0" y="318" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">要件定義まで 21 / から 24</text>
+  <path d="M682,338 H902 A8,8 0 0 1 910,346 V384 C843.9,393 740.1,375 674,384 V346 A8,8 0 0 1 682,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M675,364 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
+  <text x="792.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-05 図の棚卸し</text>
+  <text x="792.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">図 88 件 / 実装済み 69</text>
+  <line x1="236.0" y1="394" x2="236.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="514.0" y1="394" x2="514.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="792.0" y1="394" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="236.0" y1="408" x2="792.0" y2="408" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="514.0" y1="408" x2="514.0" y2="430" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
+  <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
+  <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-04 未決事項台帳</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 19</text>
+  <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
+  <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="263" y1="546" x2="263" y2="564" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="629" y1="546" x2="629" y2="564" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ah)"/>
+  <path d="M136,558 H410 A8,8 0 0 1 418,566 V629 C336.8,647 209.2,615 128,629 V566 A8,8 0 0 1 136,558 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.2" opacity=".55"/>
+  <path d="M131,563 H405 A8,8 0 0 1 413,571 V634 C331.8,652 204.2,620 123,634 V571 A8,8 0 0 1 131,563 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.2" opacity=".55"/>
+  <path d="M126,568 H400 A8,8 0 0 1 408,576 V639 C326.8,657 199.2,625 118,639 V576 A8,8 0 0 1 126,568 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M119,594 H407" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
+  <text x="263.0" y="586" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">要件定義書（文書群）</text>
+  <text x="263.0" y="614" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">業務要件 / 機能要件 / 非機能要件 / 外部 IF</text>
+  <text x="263.0" y="630.5" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">2 月〜・合意・投資判断・開発指示</text>
+  <line x1="416" y1="608" x2="476" y2="608" stroke="var(--accent2)" stroke-width="2.4" marker-end="url(#ah)"/>
+  <text x="446" y="598" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent2)">の内容を受けて</text>
+  <path d="M502,558 H776 A8,8 0 0 1 784,566 V629 C702.8,647 575.2,615 494,629 V566 A8,8 0 0 1 502,558 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.2" opacity=".55"/>
+  <path d="M497,563 H771 A8,8 0 0 1 779,571 V634 C697.8,652 570.2,620 489,634 V571 A8,8 0 0 1 497,563 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.2" opacity=".55"/>
+  <path d="M492,568 H766 A8,8 0 0 1 774,576 V639 C692.8,657 565.2,625 484,639 V576 A8,8 0 0 1 492,568 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
+  <path d="M485,594 H773" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
+  <text x="629.0" y="586" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">概要設計書（文書群）</text>
+  <text x="629.0" y="614" text-anchor="middle" font-size="9.5" font-weight="400" fill="var(--muted)">アーキ方針 / データモデル / 外部 IF / テナント / 移行</text>
+  <text x="629.0" y="629.5" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">G 群（案）・方式を決める</text>
+  <rect x="800" y="568" width="126" height="60" rx="10" fill="none" stroke="#ef4444" stroke-dasharray="4 3" stroke-width="1.6"/>
+  <text x="863" y="594" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ef4444">2027-01-31</text>
+  <text x="863" y="610" text-anchor="middle" font-size="10.5" fill="var(--muted)">事前整理の期限</text>
+  <text x="863" y="623" text-anchor="middle" font-size="9.5" fill="var(--muted)">（D-10）</text>
+  <text x="446" y="672" text-anchor="middle" font-size="10.5" fill="var(--muted)">どちらも 1 冊ではなく、2 月の PJ 開始後に書く。章ごとに版を切り、要件が固まった章から設計へ送る</text>
+</svg>
+</div>
+<!-- /diagram:o-01 -->
+<hr>
+<h2 id="h0">0. 先に結論</h2>
+<ol>
+<li><strong>知見の本体は汎用版の知見集に置き、本書は GrowthNow の実案件と本リポジトリの Skill に効くことだけを書く。</strong> 汎用版の知見集は 44 項目（ハーネスの作り 9・要件定義 8・基本設計と詳細設計 7・人が読む文書 10・エージェントの運営 7・オーナーとのやり取り 3）。本書の §2 はそのうち GrowthNow と本リポジトリに効く項目の抜粋、§3〜§5 が本書だけの視点である</li>
+<li><strong>実案件で先に決めること・確かめることが 4 つある。</strong> リポジトリと Pages の公開範囲（N55）、取り込んだ原文を Git に残すこと（D-17 との関係）、文書の様式（N53）、客先とのやり取りの場（D-18 と同じ向き）（§3.1〜§3.4）</li>
+<li><strong>本リポジトリの文書と台帳のうち、汎用版の今の形と食い違う所が 3 つある。</strong> 未決事項台帳の D-17、<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §8.8 の仮の様式、<a href="06-docs-generation.html">インプリメント設計「ドキュメント生成」</a> §2 の形式ごとの現状である。直す案を §5 の案 3〜5 に置き、本書では直さない</li>
+<li><strong>エージェントの運営の知見（止まりの見つけ方・報告の確かめ方・統合での突き合わせ）は、本リポジトリの夜間の作業にもそのまま効く</strong>（§4）</li>
+<li>本リポジトリの CLAUDE.md・<code>.claude/rules/</code>・台帳の決定済みの欄に足すものは案だけを §5 に書いた。公開範囲の問いは N55 として起票前の候補に足した。足すかはオーナーが決める</li>
+</ol>
+<hr>
+<h2 id="h1">1. 読み方と元にしたもの</h2>
+<p>本書は、汎用版の <a href="https://sas-sasao.github.io/growthnow-harness/lessons.html">知見集</a> の要約と、それを GrowthNow の実案件・本リポジトリに当てはめた所からなる。根拠の書き方は汎用版と同じで、指摘の番号（オーナーの指摘の通し番号）・PR・コミット・版を書き、数を測ったものは「実測」と書く。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>元にしたもの</th><th>置き場所</th></tr></thead><tbody>
+<tr><td>汎用版の改版履歴・オーナーに判断してほしいこと・後でやること</td><td><a href="https://sas-sasao.github.io/growthnow-harness/">汎用版の GitHub Pages</a></td></tr>
+<tr><td>夜間の担当の判断の記録（判断ごとに 1 節）</td><td>作業場所の一時のファイル（Git に入っていない。読み手は辿れないので、本書ではこれだけに依る根拠をそう書く）</td></tr>
+<tr><td>試しの案件（架空の医療機器の卸の販売管理。BtoB・フルスクラッチ）のコミット（数値は PR #2 の本文でなく、コミット <code>e273099</code> とレビュアーの出力による。インプリメント設計「エージェントチームとハーネス」 §8.9）</td><td><code>SAS-Sasao/growthnow-trial-app</code>（公開。マージしない PR #2）</td></tr>
+<tr><td>ハーネスの設計と試しの結果</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §8.8・§8.9</td></tr>
+<tr><td>統合の担当の運営の記録</td><td>Git に入っていない手元の記録。本書ではこれだけに依る根拠をそう書く</td></tr>
+</tbody></table></div>
+<p>確かめていないことは、<a href="../verification-items.html">確認事項一覧</a>の AI-10-1〜AI-10-8 に置いた。</p>
+<hr>
+<h2 id="h2">2. 汎用版の知見の要約</h2>
+<p>汎用版の知見集 44 項目のうち、GrowthNow の実案件か本リポジトリの Skill の作り方に効くものを抜き出し、近い項目はまとめた（汎用版の中だけで閉じる道具の直し方などは外した）。右の列は汎用版の知見集の項目の番号である。詳しい根拠は汎用版の知見集にある。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>分類</th><th>知見（要約）</th><th>汎用版の番号</th></tr></thead><tbody>
+<tr><td>ハーネスの作り</td><td>担当に検査を回させ、自分のエラーを 0 にしてから返させる</td><td>1-1</td></tr>
+<tr><td>ハーネスの作り</td><td>複数の担当が作る ID は候補を書かせ、道具で番号を振る（問合せの番号の二重・参照の両向きのずれ 308 件が起きた）</td><td>1-2</td></tr>
+<tr><td>ハーネスの作り</td><td>検査の記号は並列に出す前に割り振る（0.4.1 の作業中に D10・D11 を 2 つの担当が別の意味で使っていた）</td><td>1-3</td></tr>
+<tr><td>ハーネスの作り</td><td>直した崩れは同じ PR で検査に足す（0.2.3 で足した致命の検査が、0.3.0 の退行を同期の段で拾った）</td><td>1-5</td></tr>
+<tr><td>ハーネスの作り</td><td>自動で直す道具は、入りきらないときに黙って伸ばさず止める（前後関係の直しで日程が 2028 年まで伸びた）</td><td>1-7</td></tr>
+<tr><td>要件定義</td><td>業務からだけ画面と機能を起こすと共通の画面と機能が抜けるので、点検表を回す</td><td>2-1</td></tr>
+<tr><td>要件定義</td><td>要件の承認の前に、人の作業（問合せの回答・用語の確定）を日程に置く（承認の検査のエラー 105 件はすべて人の作業待ちだった）</td><td>2-4</td></tr>
+<tr><td>要件定義</td><td>「設計できる粒度」は 1 回目のレビューで落ちる前提で組む（0.49 → 0.80 → 0.86）</td><td>2-7</td></tr>
+<tr><td>基本設計・詳細設計</td><td>基本設計は業務の単位、1 件 1 ファイルは詳細設計（指摘 91）。データは概念・論理・物理の 3 段（指摘 92）。移行は設計・ツール・テストまでつなぐ（指摘 105）</td><td>3-1〜3-3</td></tr>
+<tr><td>基本設計・詳細設計</td><td>データ設計の標準・テストの抜けの点検・方式の既定（作業中・未マージ）</td><td>3-5〜3-7</td></tr>
+<tr><td>人が読む文書</td><td>図で見せる層と詳細で決める層を対にし、内部の名前（YAML の項目・ID・様式の名前）を人に見せない</td><td>4-1・4-2</td></tr>
+<tr><td>人が読む文書</td><td>図の見た目のために文書どうしの線を黙って落とさない。落とすかはオーナーが決める</td><td>4-6</td></tr>
+<tr><td>人が読む文書</td><td>スライドの改行を文節で固定すると 1 つの文が複数の run に分かれ、run の単位の置き換えが漏れる。置き換えは段落の単位で考える</td><td>4-7</td></tr>
+<tr><td>人が読む文書</td><td>最後の見た目の確かめは本物の Office でやる</td><td>4-8</td></tr>
+<tr><td>エージェントの運営</td><td>知らせを待たず出力を読みに行く・報告を信じず「N passed」を読む・行き違いは「最終」の 1 通・止めた担当は他の担当の言葉で再開しない</td><td>5-1〜5-4</td></tr>
+<tr><td>オーナーとのやり取り</td><td>原文を残す・仮で決めて影響を添えて並べる・言葉の案より 1 枚の見本</td><td>6-1〜6-3</td></tr>
+</tbody></table></div>
+<p>設計チームは試しの案件でまだ回していない。基本設計・詳細設計の知見は、オーナーの指摘と生成物から得たもので、設計チームの動きの実測ではない。</p>
+<hr>
+<h2 id="h3">3. GrowthNow の実案件で使うときに効くこと</h2>
+<h3>3.1 リポジトリと Pages の公開範囲を最初に決める</h3>
+<ul>
+<li><strong>知見</strong>: 汎用版は、社内向けの文書（社内用の見積内訳・PJ 運営ガイドライン）も Pages に載せる方向にした。前提は「実案件の Pages は社内向け」である。</li>
+<li><strong>根拠</strong>: 汎用版の後でやることの指摘 121（オーナー、2026-12-20「pagesはじつあんけんでは内部向けに使用したい」）。試しの案件のリポジトリと Pages は公開なので、載せる前に中身を確かめる注記を付けた。</li>
+<li><strong>どう使う</strong>: GrowthNow の案件のリポジトリを <code>/new-project</code> で作るとき、非公開を推す（案）。公開か非公開かは作るときに聞く形で（D-20）、GrowthNow でどちらにするかは N55 で未決である。Pages の閲覧を社内に限れるかは、使う前に確かめる（確認事項一覧の AI-10-1）。</li>
+</ul>
+<h3>3.2 取り込んだ原文を Git に残す決めと、未決事項台帳の D-17 を突き合わせる</h3>
+<ul>
+<li><strong>知見</strong>: 汎用版 0.4.0 は、取り込んだ議事録・回答の入った問合せ一覧・客先のレビュー指摘の台帳を、原文のまま <code>deliverables/_incoming/done/</code> に移して Git に残す。未決事項台帳の D-17 は「原文はリポジトリに置かない」である。</li>
+<li><strong>根拠</strong>: 汎用版の取り込みの Skill（<code>payload/.claude/skills/doc-import/SKILL.md</code>）と道具（<code>payload/tools/doc_import.py</code>）に「取り込んだ原文は done/ に Git で残る（客先の文書が入るので、リポジトリの公開範囲に注意）」とある（Git で辿れる）。オーナーが 2026-12-20 にこれを D-17 の例外として確かめた旨は、汎用版の取り込みの Skill の同じ節に「D-17 の例外。オーナー確認済み 12-20」とあり（Git で辿れる）、経緯は汎用版の担当の判断の記録「114-1 追記」にある（Git に入っていない）。未決事項台帳の D-17 の「残り」には、この例外がまだ書かれていない（2026-12-21 に読んで確かめた）。</li>
+<li><strong>どう使う</strong>: 台帳の D-17 にこの例外を記録するかをオーナーに確かめる（§5 の案 3）。実案件で使えるかは、リポジトリの公開範囲（N55）が決まってからになる。汎用版の Skill と道具の注記は、原文を Git に残すならリポジトリの公開範囲に注意するとしている。</li>
+</ul>
+<h3>3.3 文書の様式は、汎用版の今の形から始める</h3>
+<ul>
+<li><strong>知見</strong>: <a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §8.8 は、社内の標準が無い間は仮に公的な様式（デジタル庁の Word の様式など）を使うとした。汎用版はその後、自前の様式を PowerPoint にし、デジタル庁の様式を補足資料に下げ、様式の名前を人に見せない形にした。</li>
+<li><strong>根拠</strong>: 汎用版 0.2.2（PR #3）で自前の様式の文書を Word から PowerPoint にした。0.4.0（PR #8）でデジタル庁の様式の文書を <code>deliverables/99-補足資料/</code> に出し、成果物一覧と関連の図から外した（指摘 99）。人に見せる名前から様式の名前を外した（オーナー「客先はどんな様式なのかは興味ない」）。</li>
+<li><strong>どう使う</strong>: 実案件では、顧客の指定の様式があればそれを本体にし、無ければ汎用版の自前の様式を使う（案。社内の標準の様式を作るかは N53 で未決）。インプリメント設計「エージェントチームとハーネス」 §8.8 の表を直す案は §5 の案 4。</li>
+</ul>
+<h3>3.4 客先とのやり取りは共有の場と Excel の台帳、GitHub は内部の管理</h3>
+<ul>
+<li><strong>知見</strong>: 汎用版は、課題・リスク・レビュー指摘のやり取りを客先とは Excel の台帳と共有の場（SharePoint など）で行い、GitHub の Issue と Projects は開発側の内部の管理にした。</li>
+<li><strong>根拠</strong>: 指摘 98（Issue・Projects は内部管理、顧客とのやり取りは Excel の台帳）・指摘 111（客先のレビュー指摘表は共有の場で回し、リポジトリには雛形と取り込んだ台帳）。未決事項台帳の D-18（問合せ一覧は既定 Excel）と同じ向きである。</li>
+<li><strong>どう使う</strong>: <a href="../pj-operation-guide.html">PJ 運営ガイド（AI 駆動開発前提）</a> の文書管理・コミュニケーションの章を書くとき、この分け方を前提にする。共有の場の名前と場所は、汎用版の PJ 計画書の文書管理の節（<code>management.documents.place</code>）に書く。</li>
+</ul>
+<h3>3.5 PJ 運営ガイドの章立ては、汎用版の PJ 運営ガイドラインの骨子になる</h3>
+<ul>
+<li><strong>知見</strong>: 汎用版は、案件ごとの PJ 運営ガイドラインを作る機能の骨子に、本リポジトリの <a href="../pj-operation-guide.html">PJ 運営ガイド（AI 駆動開発前提）</a> の章立てを使うと決めた。ERP 案件の固有の中身は持ち込まない。</li>
+<li><strong>根拠</strong>: 汎用版の後でやることの指摘 121（オーナー、2026-12-20「骨子としてはERPにあるPJ運営ガイドラインでよい」）。状態は未着手。</li>
+<li><strong>どう使う</strong>: PJ 運営ガイドの章を足したり名前を変えたりしたら、汎用版の後でやることの 121 に知らせる。中身を書くときは、ERP 案件に固有の文と、どの案件にも効く決まりを分けて書く。</li>
+</ul>
+<h3>3.6 2 月の要件定義の日程に、人の作業と再採点を置く</h3>
+<ul>
+<li><strong>知見</strong>: 要件定義チームが出し切っても、承認は人の作業（問合せの回答・用語の確定）が終わるまで通らない。設計できる粒度は 1 回目のレビューで落ちた。</li>
+<li><strong>根拠</strong>: 試しの案件の要件定義の実測（<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §8.9 の試しの結果の表からの引用。汎用版の知見集の 2-4・2-7・2-8 も同じ値）で、承認の検査のエラー 105 件（未回答の問合せ 78・候補のままの用語 27）、レビューの設計できる粒度 0.49 → 0.80 → 0.86。要件定義チームの 1 回目の実行は上限 50 分で段 4 の途中で止まり、再開して約 17 分で終えた。</li>
+<li><strong>どう使う</strong>: <a href="../pre-project-plan.html">事前整理の計画</a> から 2 月の要件定義へ渡すとき、日程に「問合せの回答待ち」「用語の確定」「レビューの後の直し 2 回」を置く。試しの規模（RFP の項目 80）と GrowthNow の規模の違いで、時間がどう変わるかは分からない（確認事項一覧の AI-10-4）。</li>
+</ul>
+<h3>3.7 設計チームは、試しの案件で回してから実案件に使う</h3>
+<ul>
+<li><strong>知見</strong>: 設計チームは汎用版にあるが、試しの案件でまだ回していない。汎用版の後でやること（113・116〜121・86）は「設計チームを試しの案件で回した後」に順番を決める。</li>
+<li><strong>根拠</strong>: 汎用版の後でやることの 2 章「設計チームを回して出た指摘」は空である（2026-12-21 時点）。試しの案件の設計の原本は受注を中心にした架空の一部で、道具で作った。</li>
+<li><strong>どう使う</strong>: 実案件の基本設計に入る前に、試しの案件で設計チームを 1 回回し、出た指摘を汎用版に返す。</li>
+</ul>
+<hr>
+<h2 id="h4">4. 本リポジトリの夜間の運営に効くこと</h2>
+<p>この 3 日間、汎用版と本リポジトリの作業を、統合の担当と多数の担当で並列に進めた。汎用版 0.4.0（PR #8）だけで、担当ごとの作業のブランチ 15 本以上を統合した（マージのコミット 26。汎用版のリポジトリで <code>git log 690a975..874d154</code> を数えた実測）。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>知見</th><th>根拠</th><th>どう使う</th></tr></thead><tbody>
+<tr><td>4-1</td><td>並列の担当は、知らせを待って止まる。終わっても報告しないことがある</td><td>インフラの担当が終わった後に約 10 時間報告を出さなかった（2026-12-20。統合の担当の記録で、Git に入っていない。汎用版の知見集 5-1）</td><td>担当に出力のファイルを自分で読みに行かせる。リードは作業場所の最後の変更の時刻と未コミットの数を定点で見る</td></tr>
+<tr><td>4-2</td><td>テストの結果は報告を信じない</td><td>統合の担当の運営の記録（件数は記録していない）</td><td>報告に、実行したコマンドと出力の「N passed」の行を貼らせる</td></tr>
+<tr><td>4-3</td><td>行き違いのメッセージは「最終」の 1 通で決め直す</td><td>汎用版 0.4.0 の WBS の前後関係で、いったん実装した決めを取り消した（担当の判断の記録「110 再改の訂正」。Git に入っていない）</td><td>前の指示の取り消しと新しい決めを 1 通にまとめる</td></tr>
+<tr><td>4-4</td><td>共有の名前（検査の記号・ID）は並列の担当の間でぶつかる</td><td>汎用版 0.4.1 の作業中に spec_check の D10・D11 がぶつかっていた（汎用版の知見集 1-3 による。汎用版の担当が 2026-12-21 に作業場所を grep して確かめた。本書では確かめ直していない。統合で変わりうることは確認事項一覧の AI-10-6）</td><td><code>/company-erp</code> の L0（<code>review-erp-docs.sh</code> の A〜K・M）に検査を足すときも、記号の一覧を先に見て、並列の担当には範囲を割り振る</td></tr>
+<tr><td>4-5</td><td>並列の担当は作業場所を分け、本体の作業ディレクトリで git を触らせない</td><td>汎用版 0.4.0 の夜間の作業は、担当ごとに <code>git worktree</code> で作業場所を分けて進め、上のとおり統合した。本リポジトリでは観測データ（<code>.case-bank/</code> など）を hook が書き換え、PR #807 では 7 ファイル中 5 件が観測データだった（<code>/company-erp</code> の Skill の前処理の節に記録）</td><td>並列の担当には <code>git worktree add</code> で作業場所を分けさせ、コミットは成果物のパスを明示する。作業ブランチでは観測データを add しない（観測データ自体は Git 管理対象で、main へ直接コミットする）</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h5">5. 本リポジトリの決まりと文書に足す案</h2>
+<p>ここに挙げるものは<strong>案だけ</strong>で、本書では直していない。CLAUDE.md と <code>.claude/rules/</code> の変更、台帳の決定の追記はオーナーの判断が要る。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>対象</th><th>足す・直す案</th><th>根拠</th></tr></thead><tbody>
+<tr><td>案 1</td><td>CLAUDE.md の注意事項</td><td>「並列の担当の報告を信じず、テストの出力の『N passed』を自分で読む。待つときは知らせを待たず、作業場所の最後の変更の時刻と未コミットの数を見る」</td><td>§4 の 4-1・4-2</td></tr>
+<tr><td>案 2</td><td>CLAUDE.md の注意事項</td><td>「Office の成果物（PowerPoint・Excel・Word）の最後の見た目の確かめは本物の Office でやる（WSL から PowerShell の COM で画像にできる）。LibreOffice では出ない崩れがある」</td><td>体制図の折れ線のコネクタの飛び出しをオーナーが PowerPoint で見つけた（2026-12-19）</td></tr>
+<tr><td>案 3</td><td>未決事項台帳の D-17</td><td>「残り」に、汎用版 0.4.0 で取り込んだ原文（議事録・問合せ一覧の回答・レビュー指摘の台帳）を Git に残す例外を、オーナーが 2026-12-20 に確かめた旨を書く</td><td>§3.2</td></tr>
+<tr><td>案 4</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §8.8</td><td>仮の様式の表を、汎用版の今の形（自前の様式は PowerPoint、デジタル庁の様式は補足資料、様式の名前を人に見せない）に合わせる</td><td>§3.3</td></tr>
+<tr><td>案 5</td><td><a href="06-docs-generation.html">インプリメント設計「ドキュメント生成」</a> §2</td><td>形式ごとの現状の表（2026-12-07 実測で Word・PowerPoint は「無し」）に、汎用版で PowerPoint・Excel・HTML を YAML から生成し、手で直した文書を取り込む仕組みがあることを足す。本リポジトリの Skill から汎用版の生成器を使うかは決めていない</td><td>汎用版 0.2.2・0.3.0</td></tr>
+<tr><td>案 6</td><td><code>.claude/rules/review-pattern.md</code>（3 層レビューのパターン）</td><td>「図の見た目のために文書どうしの関係（線）を黙って落とさない。描けないつながりは生成の出力に出し、落とすかはオーナーに聞く」</td><td>汎用版の知見集の 4-6</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h6">6. 採らなかった案</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>案</th><th>採らなかった理由</th></tr></thead><tbody>
+<tr><td>知見を本リポジトリの CLAUDE.md と <code>.claude/rules/</code> に直接足す</td><td>決まりを足すにはオーナーの判断が要る。本書では §5 に案として並べるだけにした</td></tr>
+<tr><td>汎用版の知見集の全文を本書に写す</td><td>同じ知見を 2 か所で直すことになり、食い違う。本書は要約（§2）とリンクにし、本書だけの視点（§3〜§5）を書いた</td></tr>
+<tr><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §8.9 に追記する</td><td>知見はハーネスの設計だけでなく、要件定義・基本設計・文書の様式・運営にまたがる。インプリメント設計「エージェントチームとハーネス」 §8.9 は試しの結果の記録として残し、知見は別の文書に分けた</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h7">関連</h2>
+<ul>
+<li><a href="https://sas-sasao.github.io/growthnow-harness/lessons.html">汎用版の知見集（GitHub Pages）</a> — 本書の §2 の元</li>
+<li><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> — ハーネスの設計と試しの結果（§8.9）</li>
+<li><a href="06-docs-generation.html">インプリメント設計「ドキュメント生成」</a> — 形式ごとの現状と方式</li>
+<li><a href="../pj-operation-guide.html">PJ 運営ガイド（AI 駆動開発前提）</a> — 汎用版の PJ 運営ガイドラインの骨子</li>
+<li><a href="../open-questions.html">未決事項台帳</a> — D-17・D-18</li>
+</ul>
+  <p class="updated">生成: 2026-12-21 03:53</p>
+</div>
+
+<div id="figBar">
+  <button type="button" data-z="-">− 縮小</button>
+  <button type="button" data-z="+">＋ 拡大</button>
+  <button type="button" data-z="1">等倍</button>
+  <span id="figPct">100%</span>
+  <span class="sp"></span>
+  <span class="hint">Esc または背景クリックで閉じる</span>
+  <button type="button" id="figClose">閉じる</button>
+</div>
+<div id="figOverlay"></div>
+<script>
+(function(){
+  var ov = document.getElementById('figOverlay'),
+      bar = document.getElementById('figBar'), z = 100,
+      pct = document.getElementById('figPct');
+  function apply(){ ov.style.setProperty('--zw', z + '%'); if(pct) pct.textContent = z + '%'; }
+  function open(svg){
+    ov.innerHTML = ''; z = 100; apply();
+    var c = svg.cloneNode(true);
+    c.removeAttribute('style');
+    ov.appendChild(c);
+    ov.classList.add('on'); bar.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    ov.classList.remove('on'); bar.classList.remove('on');
+    ov.innerHTML = ''; document.body.style.overflow = '';
+  }
+  // 各図に拡大ボタンを付ける
+  document.querySelectorAll('.fig').forEach(function(f){
+    var svg = f.querySelector('svg'); if(!svg) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'fig-zoom'; b.textContent = '⤢ 拡大';
+    b.addEventListener('click', function(e){ e.stopPropagation(); open(svg); });
+    f.appendChild(b);
+    svg.style.cursor = 'zoom-in';
+    svg.addEventListener('click', function(){ open(svg); });
+  });
+  bar.addEventListener('click', function(e){
+    var t = e.target.closest('button'); if(!t) return;
+    if(t.id === 'figClose'){ close(); return; }
+    var d = t.getAttribute('data-z');
+    if(d === '+') z = Math.min(z + 15, 400);
+    else if(d === '-') z = Math.max(z - 15, 40);
+    else z = 100;
+    apply();
+  });
+  ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') close();
+    if(!ov.classList.contains('on')) return;
+    if(e.key === '+' || e.key === '='){ z = Math.min(z + 15, 400); apply(); }
+    if(e.key === '-'){ z = Math.max(z - 15, 40); apply(); }
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  var btn = document.querySelector('.toc-btn'), toc = document.getElementById('toc'),
+      shade = document.querySelector('.toc-shade');
+  if(!btn || !toc) return;
+  function setOpen(on){
+    toc.classList.toggle('open', on); shade.hidden = false; shade.classList.toggle('open', on);
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if(on){ var cur = toc.querySelector('a[aria-current="true"]') || toc.querySelector('a'); if(cur) cur.focus(); }
+    else { btn.focus(); }
+  }
+  btn.addEventListener('click', function(){ setOpen(!toc.classList.contains('open')); });
+  toc.querySelector('.toc-close').addEventListener('click', function(){ setOpen(false); });
+  shade.addEventListener('click', function(){ setOpen(false); });
+  toc.addEventListener('click', function(e){ if(e.target.closest('a')){ toc.classList.remove('open'); shade.classList.remove('open'); btn.setAttribute('aria-expanded','false'); } });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && toc.classList.contains('open')) setOpen(false); });
+  // いま読んでいる章を目次で示す
+  var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+  var heads = links.map(function(a){ return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+  function mark(){
+    var y = 80, idx = 0;
+    heads.forEach(function(h, i){ if(h && h.getBoundingClientRect().top <= y) idx = i; });
+    links.forEach(function(a, i){ if(i === idx) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('scroll', mark, {passive:true}); mark();
+})();
+</script>
+
+</body>
+</html>
