@@ -406,7 +406,7 @@ aq.dev の記事は、AI のエージェントが、期待値を固定の値で�
 
 | 守り | 何を止めるか | 置き場所 |
 |---|---|---|
-| hooks H3（`PreToolUse`） | `implementer`・`review-*`・`release-engineer` が `specs/features/`・`specs/design/` と確定したテストの期待値を書き換える。`test-writer` も確定のあとは止める（業務の値は `specs/design/` の YAML にも置くため、YAML も守る） | ハーネスの Plugin か `settings.json`（インプリメント設計「エージェントチームとハーネス」 §8.6） |
+| hooks H3（`PreToolUse`） | `implementer`・`review-*`・`release-engineer` が `specs/features/`・`specs/design/` と確定したテストの期待値を書き換える。`test-writer` も確定のあとは止める（業務の値は `specs/design/` の YAML にも置くため、YAML も守る） | 案件の `settings.json`（汎用版から写す。D-20。インプリメント設計「エージェントチームとハーネス」 §8.6） |
 | hooks H6（`Stop`） | 速い検査が落ちたまま「終わった」と言う | 同上 |
 | CODEOWNERS | `specs/features/`・`specs/design/` の変更を PM と業務の担当の承認なしにマージする | `.github/CODEOWNERS` |
 | ルールセット | 検査の合格なしのマージ・force push | GitHub の設定 |
@@ -499,7 +499,7 @@ E2E は環境やタイミングで落ちることがある。**落ちたテス�
 | 画面 | ステップごとのスクリーンショット・失敗の動画 | Actions の成果物 → S3（AWS ができたら） |
 | 操作の記録 | Playwright の trace（あとから 1 ステップずつ見返せる） | 同上 |
 | ログ | アプリと API のログ（期間を限る） | 同上 |
-| 版 | コミット・仕様のタグ（`spec/vN`）・知識の版・Plugin の版 | PR の本文 |
+| 版 | コミット・仕様のタグ（`spec/vN`）・知識の版・汎用版の版（`.harness/lock.yaml`） | PR の本文 |
 | 対応表 | §5.3 | PR の本文 |
 | 実行の記録 | 周回の数・費用・人の介入 | PR の本文 |
 | 現新比較の結果 | 観点ごとの差の件数と分類・承認した許容と意図の差の一覧（マイグレーションの型だけ。§4.6） | PR の本文（要約）・Actions の成果物 |

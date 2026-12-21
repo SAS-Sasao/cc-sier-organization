@@ -352,7 +352,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>X-02</td><td>Skill カタログ</td><td><span class="badge b-warn">🔶 一部</span></td><td>台帳はあるが <strong>3 件が真ソース未同期</strong></td></tr>
 <tr><td>X-03</td><td>ルール体系</td><td><span class="badge b-ok">✅ あり</span></td><td>9 本。ただし変更に人のレビューが無い</td></tr>
 <tr><td>X-04</td><td>Memory 運用</td><td><span class="badge b-warn">🔶 一部</span></td><td>8 件。運用基準が未定義</td></tr>
-<tr><td>X-05</td><td>Plugin 配布</td><td><span class="badge b-warn">🔶 一部</span></td><td>構造はあるが版管理・配布手順が未確立</td></tr>
+<tr><td>X-05</td><td>ハーネスの配布（D-20）</td><td><span class="badge b-warn">🔶 一部</span></td><td>汎用版のリポジトリに版（<code>.harness/lock.yaml</code>）と作成・同期のコマンドがある。GitHub を実際に使う作成と同期は試していない</td></tr>
 <tr><td>X-06</td><td>秘密情報管理</td><td><span class="badge b-warn">🔶 一部</span></td><td>個別対応。標準なし</td></tr>
 <tr><td>X-07</td><td>権限設計</td><td><span class="badge b-ng">❌ 無し</span></td><td>AI に許す操作の定義が無い</td></tr>
 <tr><td>X-10</td><td>コスト管理</td><td><span class="badge b-warn">🔶 一部</span></td><td>方針設定のみ</td></tr>
@@ -447,7 +447,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <!-- /diagram:o-05 -->
 <h3>2.1 リポジトリ初期構成（L-01）</h3>
-<p>案件リポジトリに最初から入れるもの。<strong>AI 駆動開発の案件（要件定義・設計・実装のエージェントチームで回す形）のリポジトリの構成は、<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §9.2 が正本</strong>（アプリとインフラの 2 つ。設計書は YAML が原本。共通の Skill・Subagent は Plugin に置く）。下の構成はその前に置いた素案だ。</p>
+<p>案件リポジトリに最初から入れるもの。<strong>AI 駆動開発の案件（要件定義・設計・実装のエージェントチームで回す形）のリポジトリの構成は、<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §9.2 が正本</strong>（アプリとインフラの 2 つ。設計書は YAML が原本。共通の Skill・Subagent は汎用版のリポジトリから写す。D-20）。下の構成はその前に置いた素案だ。</p>
 <pre><code>{repo}/
 ├── CLAUDE.md              規約（AI が常時読む）
 ├── .claude/
@@ -492,7 +492,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>鮮度</td><td>古くなったら消す。<strong>書いた時点の観測</strong>であることを明示</td></tr>
 <tr><td>案件を越えるか</td><td>案件固有 / 人固有 / 組織共通を分ける</td></tr>
 </tbody></table></div>
-<h3>2.5 Plugin 配布（X-05）</h3>
+<h3>2.5 ハーネスの配布（X-05。D-20）</h3>
+<p><strong>GrowthNow の案件のハーネス（Skill・Subagent・hooks・ルール・検査）は Plugin では配らず、汎用版のリポジトリ（<code>SAS-Sasao/growthnow-harness</code>）から案件のリポジトリを作るときに写し、直しは同期のコマンドの PR で届ける（D-20。<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §8.1・§8.9）。</strong> 下の表の論点は、汎用版では次が受け持つ。版は <code>.harness/lock.yaml</code>、配布は <code>/new-project</code>、汎用版から案件への更新は <code>/sync-projects</code>、案件から汎用版へ戻す道筋は、案件の <code>docs/00-project/harness-feedback.yaml</code> を汎用版の <code>bin/collect_feedback.py</code> で集めることだ。Plugin で入れるのは、Anthropic の公式の Plugin（<code>frontend-design</code> など）のようにハーネスの外のものだけだ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>決めること</th><th>論点</th></tr></thead><tbody>
 <tr><td>版</td><td>版を付ける。どの案件がどの版か追える</td></tr>
@@ -506,7 +507,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> — この環境の上で動く生成の仕組み</li>
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> — PR・Actions・承認の設定</li>
 </ul>
-  <p class="updated">生成: 2026-12-19 16:57</p>
+  <p class="updated">生成: 2026-12-21 01:51</p>
 </div>
 
 <div id="figBar">

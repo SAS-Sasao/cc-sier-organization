@@ -4353,7 +4353,7 @@ def _member(g, x, y, w, h, name, role, detail, src, col, *, dash=False, num=None
 def teams_overview() -> str:
     u = "a26"
     g = [_mk(u)]
-    _tx(g, 20, 24, "3 つのチームと人の関門 — チーム間はファイルとタグで渡す（会話では渡さない）", 13.5, AC2, 700)
+    _tx(g, 20, 24, "3 つのチームと人の関門（環境はインフラのリポジトリのチーム） — チーム間はファイルとタグで渡す", 13.5, AC2, 700)
     g.append(_bbox(20, 44, 190, 196, "顧客との接点", ["RFP・議事録・チャット", "チケット（Backlog・Jira・", "GitHub Issues）", "→ MCP で読む（読むだけ）", "既存資料", "過去案件の知識（K9）"]))
     teams = [
         (250, 240, "要件定義チーム", "手元・Agent Teams", AC2,
@@ -4378,8 +4378,8 @@ def teams_overview() -> str:
     _gatebox(g, 930, 264, 210, 46, [("受入: 人がエビデンスを確かめる", 700), ("PR を承認（CODEOWNERS）→ リリース", 400)])
     # ハーネス
     g.append(f'<rect x="20" y="330" width="1140" height="62" rx="9" fill="{_tint(AC2, 7)}" stroke="{AC2}" stroke-width="1.6"/>')
-    _tx(g, 32, 352, "ハーネス — 共通の Plugin を版で配り、案件の設定と合わせて 3 チームを囲む", 13, T, 700)
-    _tx(g, 32, 374, "CLAUDE.md（200 行未満）・ルール（対象パスつき）・Skill・Subagent・hooks H1〜H13（設定か Plugin に置く）・"
+    _tx(g, 32, 352, "ハーネス — 汎用版から案件へ写し、直しは同期の PR で届けて 3 チームを囲む", 13, T, 700)
+    _tx(g, 32, 374, "CLAUDE.md（200 行未満）・ルール（対象パスつき）・Skill・Subagent・hooks H1〜H13（案件の設定に置く）・"
         "settings.json（権限）・.mcp.json（版を固定）", 10.5, M)
     # GitHub
     g.append(_bbox(20, 410, 190, 96, "GitHub（正本）", ["案件ごとに 2 つ: アプリ", "とインフラ。版はタグ", "承認は CODEOWNERS"], col=T))
@@ -4406,7 +4406,7 @@ def teams_overview() -> str:
                 "3 つのエージェントチームと人の関門（案）。顧客との接点（議事録・チケット・チャット・既存資料・過去案件の知識）を要件定義チームが読み、"
                 "要件の承認（タグ req/vN）を経て設計チームが読み、設計の承認（仕様書の凍結、タグ spec/vN）を経て実装チームが読む。"
                 "要件定義と設計は手元の対話のセッションで Agent Teams として、実装は GitHub Actions で Subagent として動く。"
-                "実装の最後に人がエビデンスを確かめて PR を承認する受入がある。全体をハーネス（CLAUDE.md・ルール・Skill・Subagent・hooks・設定）が囲む。"
+                "実装の最後に人がエビデンスを確かめて PR を承認する受入がある。環境は、設計で確定した技術スタックから、インフラのリポジトリのチーム（Skill infra-team）が IaC で作る。全体をハーネス（CLAUDE.md・ルール・Skill・Subagent・hooks・設定）が囲む。"
                 "GitHub が正本で、案件ごとにアプリのリポジトリ（docs/01-requirements、docs/02-design と specs、src・tests）とインフラのリポジトリ（IaC）の 2 つを置く。"
                 "案件の型（標準 / マイグレーション）ではチームを増やさず、各チームに担当と検査を足す。"
                 "AWS は検証環境での E2E とエビデンスの置き場所、近い将来は仕様のカタログ（GitHub から同期）に使う。",
@@ -4562,7 +4562,7 @@ def repos_aws() -> str:
     g = [_mk(u)]
     _tx(g, 20, 24, "GitHub のリポジトリと AWS の置き場所 — 案件ごとにアプリとインフラの 2 つ。正本と承認は GitHub", 13.5, AC2, 700)
     _tx(g, 20, 48, "共通（案件のメンバーは触らない）", 11, M, 700)
-    g.append(_bbox(20, 58, 250, 120, "ハーネス（Plugin）", ["3 チームの Skill・Subagent", "hooks のスクリプト・検査", "案件の型の定義（標準・移行）", "入れるだけ。版は設定で固定"], col=AC2, fill=_tint(AC2, 6)))
+    g.append(_bbox(20, 58, 250, 120, "ハーネス（汎用版）", ["3 チームの Skill・Subagent", "hooks のスクリプト・検査", "案件の型の定義（標準・移行）", "写して配り、同期は PR"], col=AC2, fill=_tint(AC2, 6)))
     g.append(_bbox(20, 196, 250, 120, "知識", ["K1〜K10（業務・データの型・台帳", "判定・アーキ・決定・過去案件）", "読むだけ。持ち主ごとに承認", "置き場所は未決（N11）"], col=AC2, fill=_tint(AC2, 6)))
     _tx(g, 145, 342, "版を指定して読む", 10, M, 400, "middle")
     _tx(g, 145, 358, "（どの版の知識で作ったかを残す）", 10, M, 400, "middle")
@@ -4624,7 +4624,7 @@ def repos_aws() -> str:
                 "アプリには docs/01-requirements（タグ req/vN、承認は PM）、docs/02-design、specs/features（Gherkin、タグ spec/vN、承認は PM と業務の担当）、specs/design（詳細の YAML・対応表）、src と tests、.claude を置き、"
                 "workflows は spec-check・ci・review・build-loop・e2e・release（アプリの反映だけ）。案件のメンバーが毎日触るのはアプリだけ。"
                 "インフラには環境ごとの IaC と、差分の確認・反映の workflows を置き、環境を変える権限はここだけに渡す。Issue はアプリにだけ立て、インフラの PR はアプリの Issue を指す。"
-                "ハーネス（Plugin）と知識は案件をまたぐ共通のもので、案件のメンバーは入れる・読むだけ。Projects は 1 枚に両方の Issue・PR を載せる。"
+                "ハーネス（汎用版。案件へ写して同期する）と知識は案件をまたぐ共通のもので、案件のメンバーは汎用版を直さず、知識は読むだけ。Projects は 1 枚に両方の Issue・PR を載せる。"
                 "AWS は直近に検証環境とエビデンスの置き場所（S3）、近い将来に仕様のカタログ（GitHub から同期）、G3 でループを回すランナーに使う。",
                 "\n  ".join(g))
 
@@ -4656,7 +4656,7 @@ def migration_profile() -> str:
         g.append(_bbox(x, 280, 270 if x < 890 else 270, 64, "足す成果物", ls))
     _gatebox(g, 580, 364, 580, 46, [("受入: E2E のエビデンス + 現新比較の結果（不一致 0、許容・意図の差は人が承認）", 700), ("関門の数と位置は標準と同じ", 400)])
     _ar(g, u, [(1025, 344), (1025, 360)], WARN, "w")
-    _tx(g, 590, 436, "全体が案。型は当面 2 つ。型は CLAUDE.md の project_type で示し、足す担当・Skill・ルール・検査は Plugin の中の型の定義にまとめる", 10.5, M, 400, "middle")
+    _tx(g, 590, 436, "全体が案。型は当面 2 つ。型は project.yaml の project_type で示し、足す担当・Skill・ルール・検査は汎用版の中の型の定義にまとめる", 10.5, M, 400, "middle")
     _tx(g, 590, 454, "型ごとにチームを作らない（関門・Skill・hooks が型の数だけ増え、ハーネスの担当が持ちきれない）", 10.5, M, 400, "middle")
     return _svg(1180, 468,
                 "案件の型（案）。チームは工程（要件定義・設計・実装）で切り、案件の型（標準 / マイグレーション）では切らない。"
@@ -4800,7 +4800,7 @@ def harness_hooks() -> str:
     u = "a32"
     g = [_mk(u)]
     _tx(g, 20, 24, "ハーネスの部品 — どこに置き、hooks がセッションのどの時点で効くか", 13.5, AC2, 700)
-    cols = [(20, "ハーネスの Plugin（共通・版で配る）", AC2,
+    cols = [(20, "汎用版のリポジトリ（写して同期する）", AC2,
              ["Skill: req-team・design-team・build-loop", "  req-extract・estimate・design-docs", "  trace-check・spec-gen・test-plan",
               "  e2e-evidence・review・status ほか", "Subagent 約 30・案件の型の定義", "hooks のスクリプト（H1〜H13）", "検査のスクリプト・テンプレート"]),
             (410, "アプリのリポジトリ（案件ごと）", T,
@@ -4809,7 +4809,7 @@ def harness_hooks() -> str:
               ".claude/settings.json・.mcp.json（版を固定）"]),
             (800, "各人の手元（~/.claude/）", M,
              ["Agent Teams を有効にする設定", "  （実験的。要件定義と設計の人だけ）", "表示の好み",
-              "", "※ 定義に書いた hooks は、プロジェクトの", "  Subagent では -p で動かず、Plugin の", "  Subagent では無視される → 設定か Plugin へ"])]
+              "", "※ 定義に書いた hooks は、プロジェクトの", "  Subagent では -p で動かず、Plugin の", "  Subagent では無視される → 案件の設定へ"])]
     for x, t, col, subs in cols:
         g.append(_bbox(x, 44, 360, 150, t, subs, col=col, fill=_tint(col, 5) if col != M else None))
     # タイムライン
@@ -4847,11 +4847,11 @@ def harness_hooks() -> str:
                                                                    "TaskCompleted・TeammateIdle は終了コード 2 で完了を止めて差し戻す（Agent Teams）"], col=AC))
     _tx(g, 590, 482, "全体が案。取り方は D-17・D-19（MCP で都度読み、原文を置かない。RFP は伏せない）、議事録などの伏せ字の範囲は N50、Skill と Subagent の数は試しに 1 機能を通してから見直す", 10.5, M, 400, "middle")
     return _svg(1180, 498,
-                "ハーネスの部品と hooks（案）。置き場所は 3 つ: ハーネスの Plugin（Skill: req-team・design-team・build-loop など 17、Subagent 約 30、hooks のスクリプト、検査とテンプレート、案件の型の定義）、"
+                "ハーネスの部品と hooks（案）。置き場所は 3 つ: 汎用版のリポジトリ（案件へ写して同期する。Skill: req-team・design-team・build-loop など約 20、Subagent 約 30、hooks のスクリプト、検査とテンプレート、案件の型の定義）、"
                 "アプリのリポジトリ（CLAUDE.md 200 行未満、対象パスつきのルール、settings.json と .mcp.json）、各人の手元（Agent Teams を有効にする設定）。"
                 "hooks はセッションの流れの各時点で効く: SessionStart で状態を読む、UserPromptSubmit で顧客名を警告、PreToolUse で仕様書と期待値の書き換え・force push と本番の操作・書いてよい場所の外への書き込みを止める、"
                 "PostToolUse で整形・lint と、MCP の出力（チケット・チャット・議事録）を伏せ字に置き換える、SubagentStop で出力の形、TaskCompleted と TeammateIdle で成果物と検査、Stop で速い検査が通るまで続けさせる、PreCompact で途中の状態、SessionEnd で実行の記録。"
-                "Subagent の定義に書いた hooks は、プロジェクトの Subagent では -p で動かず、Plugin の Subagent では無視されるため、設定か Plugin に置く。",
+                "Subagent の定義に書いた hooks は、プロジェクトの Subagent では -p で動かず、Plugin の Subagent では無視されるため、案件の設定に置く。",
                 "\n  ".join(g))
 
 

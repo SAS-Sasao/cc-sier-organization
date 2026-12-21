@@ -591,7 +591,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>aq.dev の記事は、AI のエージェントが、期待値を固定の値で返す・落ちるテストを書き換えたり消したりする・検査の仕掛けを触る、といった近道を取る事例を挙げ、これを悪意ではなく「検査を通せと言われて最短の道を選んだ」結果だとしている。<strong>対策は、近道をループの外から塞ぐこと。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>守り</th><th>何を止めるか</th><th>置き場所</th></tr></thead><tbody>
-<tr><td>hooks H3（<code>PreToolUse</code>）</td><td><code>implementer</code>・<code>review-*</code>・<code>release-engineer</code> が <code>specs/features/</code>・<code>specs/design/</code> と確定したテストの期待値を書き換える。<code>test-writer</code> も確定のあとは止める（業務の値は <code>specs/design/</code> の YAML にも置くため、YAML も守る）</td><td>ハーネスの Plugin か <code>settings.json</code>（インプリメント設計「エージェントチームとハーネス」 §8.6）</td></tr>
+<tr><td>hooks H3（<code>PreToolUse</code>）</td><td><code>implementer</code>・<code>review-*</code>・<code>release-engineer</code> が <code>specs/features/</code>・<code>specs/design/</code> と確定したテストの期待値を書き換える。<code>test-writer</code> も確定のあとは止める（業務の値は <code>specs/design/</code> の YAML にも置くため、YAML も守る）</td><td>案件の <code>settings.json</code>（汎用版から写す。D-20。インプリメント設計「エージェントチームとハーネス」 §8.6）</td></tr>
 <tr><td>hooks H6（<code>Stop</code>）</td><td>速い検査が落ちたまま「終わった」と言う</td><td>同上</td></tr>
 <tr><td>CODEOWNERS</td><td><code>specs/features/</code>・<code>specs/design/</code> の変更を PM と業務の担当の承認なしにマージする</td><td><code>.github/CODEOWNERS</code></td></tr>
 <tr><td>ルールセット</td><td>検査の合格なしのマージ・force push</td><td>GitHub の設定</td></tr>
@@ -664,7 +664,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>画面</td><td>ステップごとのスクリーンショット・失敗の動画</td><td>Actions の成果物 → S3（AWS ができたら）</td></tr>
 <tr><td>操作の記録</td><td>Playwright の trace（あとから 1 ステップずつ見返せる）</td><td>同上</td></tr>
 <tr><td>ログ</td><td>アプリと API のログ（期間を限る）</td><td>同上</td></tr>
-<tr><td>版</td><td>コミット・仕様のタグ（<code>spec/vN</code>）・知識の版・Plugin の版</td><td>PR の本文</td></tr>
+<tr><td>版</td><td>コミット・仕様のタグ（<code>spec/vN</code>）・知識の版・汎用版の版（<code>.harness/lock.yaml</code>）</td><td>PR の本文</td></tr>
 <tr><td>対応表</td><td>§5.3</td><td>PR の本文</td></tr>
 <tr><td>実行の記録</td><td>周回の数・費用・人の介入</td><td>PR の本文</td></tr>
 <tr><td>現新比較の結果</td><td>観点ごとの差の件数と分類・承認した許容と意図の差の一覧（マイグレーションの型だけ。§4.6）</td><td>PR の本文（要約）・Actions の成果物</td></tr>
@@ -734,7 +734,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a></li>
 <li><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — ソフトウェアファクトリー（§9）</li>
 </ul>
-  <p class="updated">生成: 2026-12-19 01:10</p>
+  <p class="updated">生成: 2026-12-21 01:51</p>
 </div>
 
 <div id="figBar">
