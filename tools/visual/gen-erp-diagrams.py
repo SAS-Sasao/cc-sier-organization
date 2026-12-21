@@ -334,7 +334,7 @@ def positioning(current: str, sub: str = "") -> str:
                     [("全体像ほか 7 本。製品の構造", 10.5, M, 400)],
                     current=(current == "architecture")))
     g.append(docbox(COLS[1][0], 338, COLS[1][1], 54, "システムインプリメント設計",
-                    [("親 1 本 + 9 本。開発の仕組み", 10.5, M, 400)],
+                    [("親 1 本 + 10 本。開発の仕組み", 10.5, M, 400)],
                     current=(current == "system-implementation-design")))
     g.append(docbox(COLS[2][0], 278, COLS[2][1], 54, "PM-03 成果物一覧",
                     [("要件定義まで 21 / から 24", 10.5, M, 400)],
@@ -3975,8 +3975,8 @@ def _num(x, y, n, col=None):
 # ── O-09 インプリメント設計の親とサブ ──
 O09_DRAWIO = ERP / "drawio/o-09-implementation-map.drawio"
 O09_LABEL = ("インプリメント設計の構成。親のシステムインプリメント設計（目指す姿・必要な仕組み 35 項目・現状・作る順・完了判定）の下に、"
-             "3 つのまとまりでサブ設計 9 本を置く。AI 駆動開発: 01 環境（Claude Code）、02 知識からの生成（知識の正本と、過去の受託・SES の知識の取り込みを含む）、"
-             "08 エージェントチームとハーネス（要件定義・設計・実装の 3 チーム）、09 BDD のループ（Gherkin の仕様書から E2E とエビデンスまで）。"
+             "3 つのまとまりでサブ設計 10 本を置く。AI 駆動開発: 01 環境（Claude Code）、02 知識からの生成（知識の正本と、過去の受託・SES の知識の取り込みを含む）、"
+             "08 エージェントチームとハーネス（要件定義・設計・実装の 3 チーム）、09 BDD のループ（Gherkin の仕様書から E2E とエビデンスまで）、10 ハーネスの知見集（汎用版と試しの案件で分かったこと）。"
              "ソリューション: 03 GitHub、04 クラウド（AWS / Vercel）。プロダクトと周辺: 05 プロダクトの標準、06 ドキュメント生成、07 顧客改修受付。"
              "各箱に扱う仕組みの ID を添えている。")
 
@@ -4927,8 +4927,8 @@ if __name__ == "__main__":
         "basics/32-seisan-flow": [("b-10", seisan_swim_a()), ("b-11", seisan_swim_b()),
                                   ("b-12", seisan_cycles())],
     }
-    # 2026-12-17 オーナー指示: サブ系の文書（アーキテクチャ 01〜06・インプリメント設計 01〜09）の冒頭にも立ち位置の図
-    for sub_md in sorted(list((ERP / "architecture").glob("0[1-9]-*.md")) + list((ERP / "implementation").glob("0[1-9]-*.md"))):
+    # 2026-12-17 オーナー指示: サブ系の文書（アーキテクチャ 01〜06・インプリメント設計 01〜10）の冒頭にも立ち位置の図
+    for sub_md in sorted(list((ERP / "architecture").glob("0[1-9]-*.md")) + list((ERP / "implementation").glob("[0-9][0-9]-*.md"))):
         slug = f"{sub_md.parent.name}/{sub_md.stem}"
         h1 = sub_md.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()
         label = re.sub(r"^\d\d\s*(—\s*)?", "", h1)            # 「01 — 」を外す

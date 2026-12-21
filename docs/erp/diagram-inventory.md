@@ -77,7 +77,7 @@
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">システムインプリメント設計</text>
-  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 9 本。開発の仕組み</text>
+  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 10 本。開発の仕組み</text>
   <path d="M682,278 H902 A8,8 0 0 1 910,286 V324 C843.9,333 740.1,315 674,324 V286 A8,8 0 0 1 682,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,304 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-03 成果物一覧</text>
@@ -266,7 +266,7 @@
 | **A-35** | **DB の設計から DDL とマイグレーションまで（案）** | 何で起こすか（Gherkin・画面定義・OpenAPI・エンティティ定義・決定表）。エンティティ定義の YAML → 生成器 → あるべき姿の DDL → Actions が次の版のマイグレーションを PR に足す → 検査・人の承認・反映。差分から作れないもの | インプリメント設計「エージェントチームとハーネス」 | SVG | ★★ | **✅** |
 | **O-07** | **開発のループ** | 誰が・いつ・どこで・何を使って。外側＝案件の周回／内側＝やり直しの周回 | PJ 運営ガイド | SVG | ★★ | **✅** |
 | **O-08** | **標準化の 2 軸** | 開発環境（直せる）とプロダクト（直せない）の対比 | [インプリメント設計「プロダクトの標準」](implementation/05-product-standards.md) | SVG | ★★ | **✅** |
-| **O-09** | **インプリメント設計の親とサブ** | 親 1 本とサブ 9 本を 3 つのまとまりで。扱う仕組みの ID つき | システムインプリメント設計 | SVG（原本は draw.io） | ★★ | **✅** |
+| **O-09** | **インプリメント設計の親とサブ** | 親 1 本とサブ設計 10 本（ツールと内容の設計 9 本を 3 つのまとまりで、知見集 1 本は AI 駆動開発のまとまりに）。扱う仕組みの ID つき | システムインプリメント設計 | SVG（原本は draw.io） | ★★ | **✅** |
 | O-06 | 仕組み 35 項目の充足状況 | ✅3 / 🔶12 / ❌20 の分布 | システムインプリメント設計 | SVG（ヒートマップ） | ★ | ⬜ |
 | **R-03** | **フェーズ × 成果物** | 横軸=フェーズ / 縦軸=成果物の系統 / 矢印=依存。束ね方と紐づきを統合 | 成果物一覧 | SVG | ★★ | **✅** |
 

@@ -291,7 +291,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M404,338 H624 A8,8 0 0 1 632,346 V384 C565.9,393 462.1,375 396,384 V346 A8,8 0 0 1 404,338 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M397,364 H631" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="356" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">システムインプリメント設計</text>
-  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 9 本。開発の仕組み</text>
+  <text x="514.0" y="378" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">親 1 本 + 10 本。開発の仕組み</text>
   <path d="M682,278 H902 A8,8 0 0 1 910,286 V324 C843.9,333 740.1,315 674,324 V286 A8,8 0 0 1 682,278 Z" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M675,304 H909" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="792.0" y="296" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-03 成果物一覧</text>
@@ -443,7 +443,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><span class="badge b-warn">🟡 確認中</span></td><td>1</td></tr>
 <tr><td><span class="badge b-ok">✅ 決定</span></td><td>21</td></tr>
 </tbody></table></div>
-<p>このほか、起票前の候補が <strong>49 件</strong>ある（§4。件数には入れていない）。</p>
+<p>このほか、起票前の候補が <strong>50 件</strong>ある（§4。件数には入れていない）。</p>
 <h3>期限別</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>期限</th><th>件数</th><th>内容</th></tr></thead><tbody>
@@ -509,8 +509,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>N52</td><td>業務要件を誰が書き、誰が確定するか（顧客が書く / 要件定義チームが原案を書き顧客の業務の担当が確定する）。業務要件の読み合わせを、要件の承認とは別の関門にするか</td><td>業務要件の書き手と、システム要件へ進む条件が決まらない</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §4.4・§4.8・§11</td><td>🔴 未起票の候補（決める人の案: 企画 + 笹尾、期限の案: 要件定義チームを試す前。いずれも未合意）</td></tr>
 <tr><td>N53</td><td>人が読む形の Word・Excel・PowerPoint で、社内の標準の様式を作るか。それまで公的な様式（デジタル庁・IPA）を仮に使うか。説明の資料の様式をどうするか。図の部品をどうハーネスに移すか</td><td>要件定義書などを顧客に出す形と、図の生成の置き場所が決まらない</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §8.8・§11</td><td>🔴 未起票の候補（決める人の案: 笹尾、期限の案: 試しのリポジトリを作る前。いずれも未合意）</td></tr>
 <tr><td>N54</td><td>インフラのチームが AWS の環境を、人の承認なしで反映まで進めてよいか（オーナーの言葉は「自立でデプロイまで」。汎用版 0.2.0 は plan まで進めて環境ごとの人の承認で止めた。D-21 の残り）</td><td>インフラのリポジトリの反映の workflow（環境ごとの承認者）と、AI に渡す AWS の権限が決まらない</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §6・§8.9・§11</td><td>🔴 未起票の候補（決める人の案: 笹尾、期限の案: 実装フェーズまで。いずれも未合意）</td></tr>
+<tr><td>N55</td><td>GrowthNow の案件のリポジトリと GitHub Pages を、公開・非公開のどちらにするか。Pages の閲覧を社内に限るか（汎用版は作るときに聞く形。D-20）</td><td>取り込んだ原文（議事録・問合せの回答）を Git に残す例外（D-17 の残りに足す案）を実案件で使えるかと、Pages に何を出すかが決まらない</td><td><a href="implementation/10-harness-lessons.html">インプリメント設計「ハーネスの知見集」</a> §3.1・§3.2</td><td>🔴 未起票の候補（決める人の案: 笹尾、期限の案: 最初の案件のリポジトリを作る前。いずれも未合意）</td></tr>
 </tbody></table></div>
-<blockquote>候補は <strong>49 件</strong>（N1〜N27・N31〜N54 のうち未決のもの）。</blockquote>
+<blockquote>候補は <strong>50 件</strong>（N1〜N27・N31〜N55 のうち未決のもの）。</blockquote>
 <hr>
 <h2 id="h5">5. 文書別の未決 — どの文書のどこに効くか</h2>
 <h3>5.1 文書が依存している未決</h3>
@@ -631,7 +632,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>N42</td><td>AI 駆動開発の将来像 §0・§2.3・§2.5・§9.10・§9.11、インプリメント設計「クラウド」 §3</td><td>障害の調査の作り方と、運用の体制が決まらない</td></tr>
 <tr><td>N43</td><td><a href="implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> §6.1、<a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §11</td><td>ステップ定義の書き方・エビデンスの集め方が決まらず、BDD のループの G1 を始められない</td></tr>
 <tr><td>N44</td><td>インプリメント設計「エージェントチームとハーネス」 §10.2・§11、インプリメント設計「BDD のループ」 §7</td><td>仕様の承認と版をどこで持つかが決まらない</td></tr>
-<tr><td>D-17（旧 N45）</td><td>インプリメント設計「エージェントチームとハーネス」 §4.4・§4.5・§8.6・§9.2・§11</td><td>（決定済み）残り: 契約の確認、議事録の運用の形（PJ 運営ガイドで整理）。議事録などの伏せ方は N50</td></tr>
+<tr><td>D-17（旧 N45）</td><td>インプリメント設計「エージェントチームとハーネス」 §4.4・§4.5・§8.6・§9.2・§11、<a href="implementation/10-harness-lessons.html">インプリメント設計「ハーネスの知見集」</a> §3.2・§5（案 3）</td><td>（決定済み）残り: 契約の確認、議事録の運用の形（PJ 運営ガイドで整理）。議事録などの伏せ方は N50</td></tr>
 <tr><td>N46</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §9.1・§11</td><td>案件のリポジトリの構成と Actions の権限が決まらない</td></tr>
 <tr><td>N47</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §7.4・§11</td><td>現新比較の合否が決まらない</td></tr>
 <tr><td>N48</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §7.5・§11</td><td>現行の調査と現新比較の入力が決まらない</td></tr>
@@ -644,6 +645,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>N52</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §4.4・§4.8・§11</td><td>業務要件の書き手と、システム要件へ進む条件が決まらない</td></tr>
 <tr><td>N53</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §8.8・§11</td><td>顧客に出す形と、図の生成の置き場所が決まらない</td></tr>
 <tr><td>N54</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §6・§8.9・§11</td><td>インフラの反映の承認者と、AI に渡す AWS の権限が決まらない</td></tr>
+<tr><td>N55</td><td><a href="implementation/10-harness-lessons.html">インプリメント設計「ハーネスの知見集」</a> §3.1・§3.2</td><td>取り込んだ原文を Git に残せるかと、Pages に何を出すかが決まらない</td></tr>
 </tbody></table></div>
 <h3>5.2 文書ごとに出てくる未決（索引）</h3>
 <p>本文に ID が出てくる未決（§1 と §4 の未決のみ）。<code>tools/erp/build-ledger-index.py</code> が書き出す。</p>
@@ -668,6 +670,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="implementation/06-docs-generation.html">インプリメント設計「ドキュメント生成」</a></td><td>N53（§2.2）</td></tr>
 <tr><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a></td><td>Q-38（§5.6）、N1（§5.6）、N11（§5.6・§9.1・§11）、N15（§5.6・§11）、N16（§5.6）、N31（§4.2・§11）、N32（§10.3・§11）、N41（§1・§6・§8.3・§8.9・§11）、N43（§11）、N44（§0・§10.2・§11・§12）、N46（§9.1・§11・§12）、N47（§7.4・§11）、N48（§7.5・§11）、N50（§4.3・§4.5・§8.6・§11）、N51（§4.7・§9.4・§11・§12）、N52（§4.4・§4.8・§11）、N53（§8.8・§11）、N54（§6・§8.9・§11）</td></tr>
 <tr><td><a href="implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a></td><td>N33（§6.4）、N43（§0・§6.1・§8）、N44（§0・§7）</td></tr>
+<tr><td><a href="implementation/10-harness-lessons.html">インプリメント設計「ハーネスの知見集」</a></td><td>N53（§0・§3.3）、N55（§0・§3.1・§3.2）</td></tr>
 <tr><td><a href="basics/00-curriculum.html">ERP 入門「学習ロードマップ」</a></td><td>Q-02（§1）、Q-03（§1）、Q-04（§1）、Q-05（§1）、Q-06（§1）、Q-18（§1）</td></tr>
 <tr><td><a href="basics/01-erp-toha.html">ERP 入門「ERP とは何か」</a></td><td>Q-01（§4.2）、Q-02（§4.2・§4.3）、Q-03（§4.3）、Q-29（§4.3）、Q-30（§4.3）、Q-31（§2.3・§4.3）、Q-39（§2.3）</td></tr>
 <tr><td><a href="basics/02-kaikei.html">ERP 入門「会計の基本」</a></td><td>Q-03（§4.3・§6）、Q-18（§4.1・§6）、Q-31（§2.4）</td></tr>
@@ -690,7 +693,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-21 01:51</p>
+  <p class="updated">生成: 2026-12-21 03:53</p>
 </div>
 
 <div id="figBar">
