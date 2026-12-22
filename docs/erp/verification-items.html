@@ -641,7 +641,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>特許庁の設計書関連図は様式案 1 の 1 ページだけを読んだ。ガイドライン本体の設計書の一覧は読んでいない。クラス設計・モジュール構成の設計書の標準は、日本語の公的な資料では見つからなかった</li>
 <li>Agent Teams・Subagent・hooks の仕様は 2026-12-18 の公式ドキュメントで確かめたが、実際にチームを作って動かしてはいない。とくに「Subagent の定義に書いた hooks がヘッドレスで動かない」ことと、<code>agent_type</code> で実装の Subagent を見分けて止める H3 は試していない</li>
 <li>Agent Teams のトークンの使用量と費用は測っていない。段階ごとに 3〜5 人ずつ立てる分け方（公式の推奨に合わせた案）で、要件定義・設計が 1 セッションに収まるかも試していない</li>
-<li>Skill 約 20（§8.4 の表で 24。管理コマンド <code>new-project</code>・<code>sync-projects</code> と公式の Plugin の <code>frontend-design</code> を除く）・Subagent 約 30（マイグレーションの型で足す分を含む）という数は、書いた一覧を数えたもので、1 機能を通して要るかどうかを試していない</li>
+<li>Skill 約 20（§8.4 の表で 24。管理コマンド <code>new-project</code>・<code>sync-projects</code> と公式の Plugin の <code>frontend-design</code> を除く）・Subagent 約 30（マイグレのチームの分を含む）という数は、書いた一覧を数えたもので、1 機能を通して要るかどうかを試していない</li>
 <li>チケット（Backlog・Jira）・チャット（Slack）の公式の MCP サーバーがあることは確かめた（インプリメント設計「エージェントチームとハーネス」 §4.5）。読み取りの権限だけに絞ったトークンで、要る道具が動くかは試していない</li>
 <li>見積もりで過去案件の型（K9）を引くのは、使ってよい範囲（N31）が決まっていないため、いまはできない</li>
 <li>仕様のカタログに Glue Data Catalog の業務文脈を使う案は、Glue Data Catalog が仕様の項目の対応を載せるのに向くかを試していない。東京で業務文脈が使えるかも確かめていない（データの置き場所と管理の確認事項と同じ）</li>
@@ -651,10 +651,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>特許庁の様式案の PDF は User-Agent を付けないと 403 を返す（2026-12-18）。C4 モデルはトップページの概要だけを読んだ</li>
 <li>案件ごとに 2 つのリポジトリ（アプリ・インフラ）にする形は、どの案件でも作っていない。GitHub OIDC の信頼の条件でロールをリポジトリごとに絞れることと、アプリとスキーマの反映だけを許すロールの権限の範囲（移行用のタスクの <code>ecs:RunTask</code> と、移行用のタスクロールへの <code>iam:PassRole</code> に絞れるか）は、AWS と GitHub の公式ドキュメントで確かめていない</li>
 <li>Projects の自動で載せる workflow の数（Free 1・Pro と Team 5・Enterprise Cloud 20）は 2026-12-19 の GitHub の公式ドキュメントで確かめた。本組織の GitHub のプランは確かめていない</li>
-<li>マイグレーションの型（§7）は IPA のセミナー資料（ガイドの解説、39 ページ）を読んで組んだ。ガイドの本体（再構築手法の選択・計画策定・事例）は読んでいない。資料に「現新比較」の語は無く、§7.4 の観点と差の分類は筆者の整理</li>
+<li>マイグレーション（§7）は IPA のセミナー資料（ガイドの解説、39 ページ）を読んで組んだ。ガイドの本体（再構築手法の選択・計画策定・事例）は読んでいない。資料に「現新比較」の語は無く、§7.4 の観点と差の分類は筆者の整理</li>
 <li>characterization test の出典は Wikipedia と J. B. Rainsberger の記事で、Michael Feathers の原著は読んでいない</li>
-<li>マイグレーションで足す 4 担当・Skill 2 つ・<code>tests/golden/</code> の守りは作っていない。現行のシステムが顧客の環境にしか無い場合に、現行の出力をどう受け取るかも試していない</li>
-<li>型の定義を汎用版のリポジトリにまとめ、<code>/sync-projects</code> で型ごとの差分を配れるかは確かめていない</li>
+<li>マイグレのチーム（担当 2 つ・Skill・<code>tests/golden/</code> の守り）は、本書の側では作った・回したことを確かめていない。現行のシステムが顧客の環境にしか無い場合に、現行の出力をどう受け取るかも試していない</li>
+<li>マイグレのチーム（<code>/mig-team</code>）の定義を汎用版のリポジトリに置き、案件の種別に応じて <code>/new-project</code>・<code>/sync-projects</code> で配れるかは確かめていない</li>
 <li>YAML から HTML と M365（Word・Excel・PowerPoint）を生成する変換は無い（インプリメント設計「ドキュメント生成」はいま Markdown を原本にしている）</li>
 <li>Atlas の Migration Linting のページ（2026-12-19 取得）は、版の検査（lint）に有償版が要ると書く。機能表の検査の規則の表は、破壊的な変更・後方互換の崩れ・データ次第の変更を無償（Open）としており、無償版で何が動くかは試していない。PostgreSQL のロックの検査は機能表で有償版</li>
 <li>生成器（エンティティ定義の YAML → DDL）と <code>db-migrate</code> の workflow は作っていない。共通の知識の台帳（K3）の版を固定して差分と合わせる方法、<code>renamed_from</code> を道具の注釈に変える方法、RLS のポリシーのひな形、版と <code>db/data/</code> の作り直し（main を取り込んだとき）は試していない。Atlas が名前の変更をどう扱うかは確かめていない（sqldef は README に <code>-- @renamed from=</code> の注釈がある）</li>
@@ -688,6 +688,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>§8.9 の「試しで分かったこと」の直し（汎用版 0.2.0。PR #1 で入れた）について、直した後に要件定義チームを回し直して効いたかは確かめていない</li>
 <li>§8.9 の費用 41.97 USD を 1 回目と再開の累計と読んだのは、試しのセッションの記録の <code>cost-state</code> の 2 行（開始の時刻が同じで、経過が足し上がっている）からの読みで、<code>--resume</code> で費用を足し上げる仕様は公式のドキュメントで確かめていない。レビューの採点と費用はリポジトリに無く、手元のセッションの記録にしか残っていない</li>
 <li>D-21 で、オーナーの言葉（AWS も含めて「自立でデプロイまで」）に対し、汎用版 0.2.0 が AWS を plan で止めたことを、オーナーに確かめていない（N54）。PoC も、承認の環境は置かないが PR のマージ（人）と <code>poc-deploy</code> の起動（人）を通るため、言葉どおりの「自立」ではない。これもオーナーに確かめていない</li>
+<li>2026-12-22 の決定（別のチーム・種別の確定・データ移行の印・担当 2 つ）の汎用版への実装と、実際の RFP での種別の判定は確かめていない。汎用版の定義は要点と図だけを §7 に写し、突き合わせは §7 の範囲に限る</li>
+<li>要件定義の移行計画の担当（<code>migration-planner</code>）と PJ 管理チームは、本書の §4.2 の担当の一覧・§2 の全体像（図 A-26）・ハーネスの部品（図 A-32）に足していない</li>
+<li>§7.4 の観点の受け持ち（データの照合・現新比較・移行リハーサル）は決定の範囲の分け方から割り当てた。「時間」の受け持ちは決定に無く、案</li>
+<li>マイグレの担当のモデル（実作業は既定）、hooks H3 で止める担当、現新比較方針書と非互換の一覧の置き場所と守り方は、本書の案で確かめていない。「許容」「意図」の列だけを書き換えられなくする仕組みを hooks で作れるかも試していない</li>
 </ol>
 <h2 id="h24">AI-09 インプリメント設計 09 BDD のループ（AI 用の設計書から E2E とエビデンスまで）</h2>
 <p>文書: <a href="implementation/09-bdd-loop.html">インプリメント設計 09 BDD のループ</a></p>
@@ -702,7 +706,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>単体テスト・API のテストの道具は、製品の言語が決まっていないため決めていない</li>
 <li>ヘッドレスの JSON の出力に費用が入ることは公式ドキュメントで確かめたが、Actions（claude-code-action）から周回ごとに取り出す方法は試していない</li>
 <li>ループ（§4.1 の 8 段）は作っていない・回していない。hooks H3・H6、<code>spec-check</code>、エビデンスのまとめ方もすべて案で、動かしていない</li>
-<li>§4.6 のマイグレーションの型の段の違いは案で、現新比較をループの中で回したことは無い。golden master を取る入力の選び方（業務の期間と境界）で足りるかも確かめていない</li>
+<li>§4.6 のマイグレーションの段の違いは案で、現新比較をループの中で回したことは無い。golden master を取る入力の選び方（業務の期間と境界）で足りるかも確かめていない</li>
 </ol>
 <h2 id="h25">AI-10 インプリメント設計 10 ハーネスの知見集（汎用版と試しの案件で分かったこと）</h2>
 <p>文書: <a href="implementation/10-harness-lessons.html">インプリメント設計 10 ハーネスの知見集</a></p>
@@ -879,7 +883,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="revision-history.html">改版履歴</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-21 03:53</p>
+  <p class="updated">生成: 2026-12-22 21:50</p>
 </div>
 
 <div id="figBar">
