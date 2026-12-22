@@ -606,11 +606,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>隔離は人が決める</td><td>隔離のタグ（<code>@quarantine</code>）を付けるのは人。付けたら Issue を立てる</td></tr>
 <tr><td>記録する</td><td>再実行で通ったテストを一覧に残し、週に 1 回見る</td></tr>
 </tbody></table></div>
-<h3>4.6 マイグレーションの型</h3>
+<h3>4.6 マイグレーションの案件（マイグレ・混在）</h3>
 <p>マイグレーションの案件（種別がマイグレか混在。インプリメント設計「エージェントチームとハーネス」 §7）でも、ループの 8 段は変えない。変わるのは期待値の出どころと、テストの観点だ（案。確認事項一覧の AI-09-11）。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>段</th><th>標準からの違い</th></tr></thead><tbody>
-<tr><td>2 テストの仕様を読む</td><td>現新比較の観点（件数・合計・キー・値・処理の結果・期間の処理・時間・切替）が仕様に入っている（設計で足す。切替はリハーサルで見る）</td></tr>
+<thead><tr><th>段</th><th>スクラッチからの違い</th></tr></thead><tbody>
+<tr><td>2 テストの仕様を読む</td><td>現新比較の観点（処理の結果・期間の処理・時間）が仕様に入る（設計で足す）。件数・合計・キー・値の照合と切替（移行リハーサル）はデータ移行の共通の作業（インプリメント設計「エージェントチームとハーネス」 §7.4）</td></tr>
 <tr><td>3 テストを先に書く</td><td>期待値を現行の出力（golden master）から取り、<code>tests/golden/</code> に置く。現行と同じ振る舞いには <code>@asis</code>、意図して変える振る舞いには <code>@changed</code> を付ける</td></tr>
 <tr><td>5 回す</td><td>同じ入力を新に流し、揺れる値を伏せて golden master と比べる（差の原因の分類は <code>legacy-analyst</code>）</td></tr>
 <tr><td>7 E2E とエビデンス</td><td>現新比較の結果（観点ごとの差の件数と分類・不一致 0）をエビデンスに足す</td></tr>
@@ -667,7 +667,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>版</td><td>コミット・仕様のタグ（<code>spec/vN</code>）・知識の版・汎用版の版（<code>.harness/lock.yaml</code>）</td><td>PR の本文</td></tr>
 <tr><td>対応表</td><td>§5.3</td><td>PR の本文</td></tr>
 <tr><td>実行の記録</td><td>周回の数・費用・人の介入</td><td>PR の本文</td></tr>
-<tr><td>現新比較の結果</td><td>観点ごとの差の件数と分類・承認した許容と意図の差の一覧（マイグレーションの型だけ。§4.6）</td><td>PR の本文（要約）・Actions の成果物</td></tr>
+<tr><td>現新比較の結果</td><td>観点ごとの差の件数と分類・承認した許容と意図の差の一覧（マイグレ・混在だけ。§4.6）</td><td>PR の本文（要約）・Actions の成果物</td></tr>
 </tbody></table></div>
 <p><strong>テストデータに本物の顧客のデータを使わない。</strong> 検証環境のデータは作ったものだけにする（データの作り方は決めていない。確認事項一覧の AI-09-7）。</p>
 <h3>6.3 人が確かめること</h3>
@@ -734,7 +734,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a></li>
 <li><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — ソフトウェアファクトリー（§9）</li>
 </ul>
-  <p class="updated">生成: 2026-12-22 21:41</p>
+  <p class="updated">生成: 2026-12-22 21:50</p>
 </div>
 
 <div id="figBar">
