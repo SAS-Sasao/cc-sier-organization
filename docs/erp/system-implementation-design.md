@@ -581,7 +581,7 @@ K1〜K8 は [AI 駆動開発の将来像](architecture/06-ai-driven-future.md) �
 | 05 | [プロダクトの標準](implementation/05-product-standards.md) | X-11 / X-12 / L-19〜L-21 |
 | 06 | [ドキュメント生成](implementation/06-docs-generation.md) | L-16 |
 | 07 | [顧客からの改修受付](implementation/07-change-intake.md) | L-18 |
-| 08 | [エージェントチームとハーネス](implementation/08-agent-teams.md) | L-02 / L-03 / L-04 / L-06 / L-13（IaC のリポジトリ）/ X-09（X-01〜X-03・X-07 の 3 チームの一覧）。マイグレーションは案件の型として担当と検査を足す |
+| 08 | [エージェントチームとハーネス](implementation/08-agent-teams.md) | L-02 / L-03 / L-04 / L-06 / L-13（IaC のリポジトリ）/ X-09（X-01〜X-03・X-07 の 3 チームの一覧）。マイグレーションは別のチーム（種別がマイグレか混在のときだけ呼ぶ） |
 | 09 | [BDD のループ](implementation/09-bdd-loop.md) | L-08 / L-09 / L-10（AI 用の設計書は L-06） |
 | 10 | [ハーネスの知見集](implementation/10-harness-lessons.md) | —（仕組みを持たない。エージェントチームとハーネスを汎用版と試しの案件（要件定義チームまで）で使って分かったこと） |
 

@@ -456,7 +456,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>D-1</td><td>非機能要求一覧</td><td>IPA 非機能要求グレードを下敷きにする</td><td>開 投</td><td>要件定義</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-info">○</span></td></tr>
 <tr><td>D-3</td><td>セキュリティ・監査要件</td><td>監査証跡、アクセス制御</td><td>開 合</td><td>要件定義</td><td><a href="implementation/05-product-standards.html">インプリメント設計「プロダクトの標準」</a>（<code>AI-05</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-info">○</span></td></tr>
 <tr><td>D-4</td><td>性能・規模要件</td><td>830 社 / 18 万 Lic を前提にした規模感</td><td>開</td><td>要件定義</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-info">○</span></td></tr>
-<tr><td>D-5</td><td>移行要件</td><td>現行レガシーからの AX マイグレーション</td><td>開 投</td><td>要件定義</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（<code>AI-08</code>）§7（現行の調査・現行踏襲の範囲の作り方）</td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-info">○</span></td></tr>
+<tr><td>D-5</td><td>移行要件</td><td>現行レガシーからの AX マイグレーション</td><td>開 投</td><td>要件定義</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（<code>AI-08</code>）§7（マイグレのチームの受け持ちとデータ移行の印）</td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-info">○</span></td></tr>
 <tr><td>D-6</td><td>運用・保守要件</td><td>法改正対応のランニング含む</td><td>投 開</td><td>要件定義</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-mute">△</span></td></tr>
 <tr><td>E-6</td><td><strong>GitHub 運用標準</strong></td><td>リポジトリ構成・ブランチ・権限・PR・Actions・Pages</td><td>開</td><td>要件定義</td><td><a href="implementation/03-github.html">インプリメント設計「GitHub」</a>（<code>AI-03</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-info">○</span></td></tr>
 <tr><td>E-7</td><td><strong>クラウド標準（AWS / Vercel）</strong></td><td>環境構成・IaC・命名・ネットワーク・監視・コスト管理</td><td>開</td><td>要件定義</td><td><a href="implementation/04-cloud.html">インプリメント設計「クラウド」</a>（<code>AI-04</code>）・<a href="architecture/03-infrastructure.html">インフラ構成</a>（<code>AR-03</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-info">○</span></td></tr>
@@ -503,7 +503,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>G-2</td><td>外部 IF 設計（案）</td><td>C-5 を受けた項目・電文・エラー処理</td><td>開</td><td>概要設計</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>G-3</td><td>アーキテクチャ方針・確定版（案）</td><td>E-1・E-8 の確定。サービス HUB の方式（未決 N21）を含む</td><td>開</td><td>概要設計</td><td><a href="architecture/00-overview.html">アーキテクチャ全体像</a>（<code>AR-00</code>）・<a href="architecture/02-system.html">システム構成</a>（<code>AR-02</code>）・<a href="architecture/03-infrastructure.html">インフラ構成</a>（<code>AR-03</code>）・<a href="architecture/05-data-future.html">データの置き場所と管理</a>（<code>AR-05</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>G-4</td><td>テナント分離方式（案）</td><td>D-2 を受けた分離の実装方式</td><td>開</td><td>概要設計</td><td><a href="basics/05-data-tenant.html">ERP 入門「全データ保有とマルチテナント」</a>（<code>LB-05</code>）・データモデル（<code>AR-04</code>）・<a href="implementation/05-product-standards.html">インプリメント設計「プロダクトの標準」</a>（<code>AI-05</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>G-5</td><td>移行方式（案）</td><td>D-5 を受けた移行の手順と順番</td><td>開</td><td>概要設計</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（<code>AI-08</code>）§7（対応表・現新比較）</td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>G-5</td><td>移行方式（案）</td><td>D-5 を受けた移行の手順と順番</td><td>開</td><td>概要設計</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（<code>AI-08</code>）§7（移行の方式・対応表・現新比較）</td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
 <!-- /deliverables:bd -->
 <hr>
@@ -689,7 +689,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="system-implementation-design.html">システムインプリメント設計</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-21 03:53</p>
+  <p class="updated">生成: 2026-12-22 21:41</p>
 </div>
 
 <div id="figBar">

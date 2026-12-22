@@ -3,13 +3,13 @@
 | 項目 | 内容 |
 |---|---|
 | 作成日 | 2026-12-18 |
-| 更新日 | 2026-12-21 |
+| 更新日 | 2026-12-22 |
 | ドキュメント種別 | 方式設計（サブ設計・v0.1 素案） |
 | 文書 ID | **AI-08** |
 | 領域 | AI 駆動開発 |
 | 段階 | 事前整理 |
 | 成果物 | D-5・E-3・E-5・G-5 |
-| 対象 | 要件定義・設計・実装の 3 つの Claude Code のエージェントチームと、それを囲むハーネス（CLAUDE.md・ルール・Skill・Subagent・hooks・設定）、GitHub のリポジトリと AWS の扱い |
+| 対象 | 要件定義・設計・実装の 3 つの Claude Code のエージェントチームと、マイグレのときに呼ぶチーム、それを囲むハーネス（CLAUDE.md・ルール・Skill・Subagent・hooks・設定）、GitHub のリポジトリと AWS の扱い |
 | 親 | [システムインプリメント設計（親）](../system-implementation-design.md) |
 | 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
 | 関連 | [インプリメント設計「BDD のループ」](09-bdd-loop.md) / [インプリメント設計「AI 駆動開発の環境」](01-claude-code.md) / [インプリメント設計「知識からデータモデル・アプリ構成を作る」](02-knowledge-generation.md) / [インプリメント設計「GitHub」](03-github.md) / [インプリメント設計「クラウド」](04-cloud.md) / [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) |
@@ -131,7 +131,7 @@
 3. **要件定義と設計は手元の対話のセッションで、実装は GitHub Actions で回す（実装も G1 は手元で試し、G2 から Actions）。** Claude Code の Agent Teams（複数のセッションが話し合うチーム）は実験的な機能で、対話のセッションでしか作れない（ヘッドレスの `-p` と Agent SDK では作らず、Subagent として動く）。人と話しながら決める要件定義・設計には向き、無人で回す実装には向かない（§3）
 4. **hooks と権限は案件のリポジトリの設定（`settings.json`）に置き、Subagent の定義には置かない。** 公式ドキュメントでは、プロジェクトの Subagent の定義に書いた hooks は `-p` のセッションでは動かず、Plugin の Subagent では hooks・MCP・権限のモードの項目がそもそも無視される（§8.5・§8.6）。ハーネスは汎用版のリポジトリから写して配るため（D-20）、hooks はそのまま案件の `settings.json` に入る
 5. **案件ごとのリポジトリは、アプリとインフラ（IaC）の 2 つ。** 案件のメンバーが毎日触るのはアプリのリポジトリだけにする。知識は案件をまたぐ共通のもので、案件のメンバーは読むだけ。**ハーネスは汎用版のリポジトリ（`SAS-Sasao/growthnow-harness`）から `/new-project` で案件のリポジトリを作るときに写し、直しは `/sync-projects` の PR で届ける（D-20。§8.1・§8.9）**。**仕様書（Gherkin と詳細の YAML）はアプリのリポジトリに置き、コードと同じ PR で変える**。AWS のカタログ（S3・Glue Data Catalog・AWS Context）へは、近い将来に GitHub から同期する案（正本を移すかは N44 で未決。§9・§10）
-6. **案件の型（標準 / マイグレーション）ではチームを増やさない。** チームは工程（要件定義・設計・実装）で切り、マイグレーションは各チームに担当と検査を足す。期待値は現行の動きから取り、現新比較の結果を受入の証拠に加える（§7）
+6. **マイグレーションは別のチーム（`/mig-team`）にする。必ず呼ぶチームではない（決定 2026-12-22）。** PJ 管理チームが案件の種別（スクラッチ・マイグレ・混在・未定）を確定し、マイグレか混在のときだけ呼ぶ。受け持ちは現行のシステムを引き継ぐ部分だけ（担当は `legacy-analyst`・`migration-mapper`）。データ移行は種別とは別の印 `data_migration` で決め、移行手順書は全種別で作る（§7）
 7. **AI が読む本体は Gherkin（振る舞い）で、細部は詳細の YAML で補う。** Gherkin は受け入れの条件なので、顧客・PM・業務の担当も直接読んで承認する。**人が読む文書は YAML から HTML と M365（Word・Excel・PowerPoint）を生成する**（§5.3。YAML は人と AI の間の中間点）。DB は YAML から DDL とスキーマのマイグレーションをプログラムで作り、スキーマのマイグレーションは Actions が PR に足す（§5.6）
 8. **単体テストのパターン（網羅の仕様と期待値）は、設計チームが詳細設計と同時に書き、仕様書と一緒に凍結する。** 実装チームはそれをテストコードに起こす（TDD）だけにし、書く AI によってテストがぶれないようにする。網羅の判定はプログラムで行う（§5.7）
 9. **要件定義の入力（顧客の RFP・チャット・議事録・チケット）は MCP（公式の Plugin・Skill があればそれ）で読み、API での取り込みは置かない（D-19）。整理まで要件定義チームが行う。** RFP（PDF・Word・PowerPoint・Excel）と Microsoft 365 の議事録・チャットは、Anthropic が提供する claude.ai の **Microsoft 365 のコネクタ**で読む案だ（Anthropic の公式の Plugin の一覧に Microsoft 365 の Plugin は無い）。書き込みの道具は止め、議事録・チャット・チケットは hooks で伏せ字にしてから AI に渡す。RFP は、出す時点で AI を使うことの合意を顧客と取るため伏せない（D-19。§4.5）
@@ -157,7 +157,7 @@
 | X-01〜X-03・X-07 | Subagent・Skill・ルール・権限 | 3 チームで要る一覧と設定（§8） | 作り方の決まり（命名・粒度・同期）は「AI 駆動開発の環境」 |
 | X-09 | 記録と学習 | 実行の記録を残す hooks（§8.6 の H11） | — |
 | L-13 | IaC | IaC をインフラのリポジトリに分けて置く（§9.1） | IaC の書き方（N41）は [インプリメント設計「クラウド」](04-cloud.md) |
-| （親に項目なし） | マイグレーション | 案件の型として担当・成果物・検査を足す（§7） | 移行要件・移行方式は[成果物一覧](../requirements-deliverables.md)の D-5・G-5 |
+| （親に項目なし） | マイグレーション | 種別がマイグレか混在の案件だけ呼ぶ別のチーム。データ移行は種別とは別の印で決める（§7） | 移行要件・移行方式は[成果物一覧](../requirements-deliverables.md)の D-5・G-5 |
 
 [インプリメント設計「AI 駆動開発の環境」](01-claude-code.md)は Subagent・Skill の**作り方の決まり**（命名・粒度・同期）を持ち、本書は**何を作るかの一覧**を持つ。
 
@@ -259,7 +259,7 @@
   <path d="M700,506 L700,520" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#a26c)"/>
   <path d="M1035,506 L1035,520" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#a26c)"/>
   <text x="590" y="628" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">全体が案。Agent Teams は実験的な機能で、対話のセッションでしか作れない（2026-12-18 に公式ドキュメントで確認）。そのため実装は Actions で Subagent として回す</text>
-  <text x="590" y="646" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">案件の型（標準 / マイグレーション）ではチームを増やさず、各チームに担当と検査を足す</text>
+  <text x="590" y="646" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">種別がマイグレか混在の案件は、要件定義の前にマイグレのチームも呼ぶ（§7。この図には描いていない）</text>
 </svg>
 
 <!-- /diagram:a-26 -->
@@ -1191,136 +1191,129 @@ RLS のポリシーを無償の道具で扱えない場合は、生成器がポ�
 
 ---
 
-## 7. 案件の型 — マイグレーションはチームを増やさず担当を足す
+## 7. 案件の種別 — マイグレーションは別のチームにする
+
+**2026-12-22 の決定**: マイグレーションは別のチーム（`/mig-team`）にする。必ず呼ぶチームではない。2026-12-19 の案（チームは増やさず担当を足す）は 2026-12-22 に改めた。汎用版（§8.9）での実装と試しは確かめていない（確認事項一覧の AI-08-53）。
 
 <!-- diagram:a-33 -->
 
-<svg viewBox="0 0 1180 468" role="img" aria-label="案件の型（案）。チームは工程（要件定義・設計・実装）で切り、案件の型（標準 / マイグレーション）では切らない。標準は入力が顧客の要望、期待値が顧客と決めた振る舞い。マイグレーションは入力が現行のシステム（ソース・DB・帳票・IF・バッチ）と要望、期待値が現行の動きと人が承認した意図した差。マイグレーションの型では、要件定義に asis-analyst（現行の調査と仕分け）、設計に migration-mapper（現行から新への対応表・変換の規則・意図した差）、実装に data-migrator（移行のスクリプト・リハーサル・戻し）と compare-runner（現新比較）を足し、成果物として現行の一覧・対応表・移行方式・現新比較の結果を足す。人の関門の数と位置は標準と同じで、受入の証拠に現新比較の結果が加わる。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 560" role="img" aria-label="案件の種別とチーム（2026-12-22 の決定）。PJ 管理チームが案件の種別（スクラッチ・マイグレ・混在・未定）を確定する。人が選び、AI は RFP と食い違えば警告する。種別がマイグレか混在のときだけマイグレのチーム mig-team を呼ぶ。担当は legacy-analyst（現行の解析）と migration-mapper（非互換と変換の材料）。要件定義・設計・実装のチームはどの種別でも回す。データ移行は種別とは別の印 data_migration（既定は有）で決め、有なら移行計画書・移行設計書・対応表・移行ツール・移行手順書・照合とリハーサル・変換仕様のデータの部分・移行結果報告書を、設計と要件定義の移行計画の担当とインフラが主で作る。移行手順書は全種別で作る。共同の成果物は、現行を知る側が書くものはマイグレが主、新しい作りを決めるものは設計が主。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a33m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a33a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a33w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a33g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a33c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
-  <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">案件の型 — チームは工程で切り、型の違いは担当・成果物・検査を足して吸収する</text>
-  <rect x="20" y="44" width="210" height="112" rx="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.8"/>
-  <text x="32" y="65" font-size="13" font-weight="700" fill="var(--text)">標準（新規開発）</text>
-  <text x="32" y="84" font-size="10.5" fill="var(--muted)">入力: 顧客の要望</text>
-  <text x="32" y="100" font-size="10.5" fill="var(--muted)">（議事録・チケット・チャット）</text>
-  <text x="32" y="116" font-size="10.5" fill="var(--muted)">期待値: 顧客と決めた振る舞い</text>
-  <text x="32" y="132" font-size="10.5" fill="var(--muted)">改修・保守も標準を小さく回す</text>
-  <rect x="20" y="176" width="210" height="168" rx="9" fill="color-mix(in srgb,var(--warn) 6%,var(--bg2))" stroke="var(--warn)" stroke-width="1.8"/>
-  <text x="32" y="197" font-size="13" font-weight="700" fill="var(--text)">マイグレーション</text>
-  <text x="32" y="216" font-size="10.5" fill="var(--muted)">入力: 現行のシステム</text>
-  <text x="32" y="232" font-size="10.5" fill="var(--muted)">（ソース・DB・帳票・IF・バッチ）</text>
-  <text x="32" y="248" font-size="10.5" fill="var(--muted)">と顧客の要望</text>
-  <text x="32" y="264" font-size="10.5" fill="var(--muted)">期待値: 現行の動き</text>
-  <text x="32" y="280" font-size="10.5" fill="var(--muted)">＋ 人が承認した意図した差</text>
-  <text x="32" y="296" font-size="10.5" fill="var(--muted)">IPA: 現行踏襲の「現行」を</text>
-  <text x="32" y="312" font-size="10.5" fill="var(--muted)">明確にし、業務継続性を担保</text>
-  <rect x="270" y="44" width="270" height="112" rx="9" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.8"/>
-  <text x="282" y="65" font-size="13" font-weight="700" fill="var(--text)">要件定義チーム</text>
-  <text x="282" y="84" font-size="10.5" fill="var(--muted)">標準のメンバー</text>
-  <text x="282" y="100" font-size="10.5" fill="var(--muted)">PMBOK の領域の担当 + SIer 固有の担当</text>
-  <text x="282" y="116" font-size="10.5" fill="var(--muted)">（変えない）</text>
-  <rect x="580" y="44" width="270" height="112" rx="9" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.8"/>
-  <text x="592" y="65" font-size="13" font-weight="700" fill="var(--text)">設計チーム</text>
-  <text x="592" y="84" font-size="10.5" fill="var(--muted)">標準のメンバー</text>
-  <text x="592" y="100" font-size="10.5" fill="var(--muted)">設計書の担当 + BDD の担当</text>
-  <text x="592" y="116" font-size="10.5" fill="var(--muted)">（変えない）</text>
-  <rect x="890" y="44" width="270" height="112" rx="9" fill="color-mix(in srgb,var(--ok) 6%,var(--bg2))" stroke="var(--ok)" stroke-width="1.8"/>
-  <text x="902" y="65" font-size="13" font-weight="700" fill="var(--text)">実装チーム</text>
-  <text x="902" y="84" font-size="10.5" fill="var(--muted)">標準のメンバー</text>
-  <text x="902" y="100" font-size="10.5" fill="var(--muted)">BDD のループの担当</text>
-  <text x="902" y="116" font-size="10.5" fill="var(--muted)">（変えない）</text>
-  <path d="M540,100 L576,100" fill="none" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#a33w)"/>
-  <path d="M850,100 L886,100" fill="none" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#a33w)"/>
-  <text x="558" y="90" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn)">承認</text>
-  <text x="868" y="90" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn)">承認</text>
-  <text x="270" y="174" text-anchor="start" font-size="11" font-weight="700" fill="var(--warn)">マイグレーションの型で足す担当（要件定義・設計は段の 3〜5 人の中で入れ替え、実装は順に呼ぶ）</text>
-  <rect x="270" y="184" width="270" height="82" rx="8" fill="color-mix(in srgb,var(--warn) 6%,var(--bg2))" stroke="var(--warn)" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <rect x="270" y="192" width="3.5" height="66" rx="1.5" fill="var(--warn)"/>
-  <text x="282" y="203" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">asis-analyst</text>
-  <text x="282" y="221" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">現行の調査</text>
-  <text x="282" y="238" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">ソース・DB・帳票・IF・運用の記録を読む</text>
-  <text x="282" y="256" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--warn)">持っていく・変える・捨てるの仕分け</text>
-  <rect x="580" y="184" width="270" height="82" rx="8" fill="color-mix(in srgb,var(--warn) 6%,var(--bg2))" stroke="var(--warn)" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <rect x="580" y="192" width="3.5" height="66" rx="1.5" fill="var(--warn)"/>
-  <text x="592" y="203" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">migration-mapper</text>
-  <text x="592" y="221" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">現行 → 新の対応表</text>
-  <text x="592" y="238" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">機能・項目・コード値と変換の規則</text>
-  <text x="592" y="256" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--warn)">意図した差・伏せる項目の一覧</text>
-  <rect x="890" y="184" width="130" height="82" rx="8" fill="color-mix(in srgb,var(--warn) 6%,var(--bg2))" stroke="var(--warn)" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <rect x="890" y="192" width="3.5" height="66" rx="1.5" fill="var(--warn)"/>
-  <text x="902" y="203" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">data-migrator</text>
-  <text x="902" y="221" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">移行</text>
-  <text x="902" y="238" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">スクリプト</text>
-  <text x="902" y="256" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--warn)">リハーサル・戻し</text>
-  <rect x="1030" y="184" width="130" height="82" rx="8" fill="color-mix(in srgb,var(--warn) 6%,var(--bg2))" stroke="var(--warn)" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <rect x="1030" y="192" width="3.5" height="66" rx="1.5" fill="var(--warn)"/>
-  <text x="1042" y="203" text-anchor="start" font-size="11.5" font-weight="700" fill="var(--text)">compare-runner</text>
-  <text x="1042" y="221" text-anchor="start" font-size="11" font-weight="700" fill="var(--text)">現新比較</text>
-  <text x="1042" y="238" text-anchor="start" font-size="10" font-weight="400" fill="var(--muted)">差を分類</text>
-  <text x="1042" y="256" text-anchor="start" font-size="9.5" font-weight="700" fill="var(--warn)">不一致は戻す</text>
-  <rect x="270" y="280" width="270" height="64" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
-  <text x="282" y="301" font-size="13" font-weight="700" fill="var(--text)">足す成果物</text>
-  <text x="282" y="320" font-size="10.5" fill="var(--muted)">現行の機能・データの一覧（AS）</text>
-  <text x="282" y="336" font-size="10.5" fill="var(--muted)">現行踏襲の範囲</text>
-  <rect x="580" y="280" width="270" height="64" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
-  <text x="592" y="301" font-size="13" font-weight="700" fill="var(--text)">足す成果物</text>
-  <text x="592" y="320" font-size="10.5" fill="var(--muted)">対応表（MP）・移行方式の案</text>
-  <text x="592" y="336" font-size="10.5" fill="var(--muted)">成果物一覧の G-5</text>
-  <rect x="890" y="280" width="270" height="64" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
-  <text x="902" y="301" font-size="13" font-weight="700" fill="var(--text)">足す成果物</text>
-  <text x="902" y="320" font-size="10.5" fill="var(--muted)">移行のスクリプトと記録</text>
-  <text x="902" y="336" font-size="10.5" fill="var(--muted)">現新比較の結果（エビデンス）</text>
-  <rect x="580" y="364" width="580" height="46" rx="10" fill="color-mix(in srgb,var(--warn) 14%,var(--bg2))" stroke="var(--warn)" stroke-width="1.8"/>
-  <text x="870.0" y="383.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warn)">受入: E2E のエビデンス + 現新比較の結果（不一致 0、許容・意図の差は人が承認）</text>
-  <text x="870.0" y="398.5" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">関門の数と位置は標準と同じ</text>
-  <path d="M1025,344 L1025,360" fill="none" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#a33w)"/>
-  <text x="590" y="436" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">全体が案。型は当面 2 つ。型は project.yaml の project_type で示し、足す担当・Skill・ルール・検査は汎用版の中の型の定義にまとめる</text>
-  <text x="590" y="454" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">型ごとにチームを作らない（関門・Skill・hooks が型の数だけ増え、ハーネスの担当が持ちきれない）</text>
+  <text x="20" y="24" font-size="13.5" font-weight="700" fill="var(--accent2)">案件の種別とチーム — マイグレは別のチーム、データ移行は別の印</text>
+  <rect x="20" y="44" width="250" height="132" rx="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.8"/>
+  <text x="32" y="65" font-size="13" font-weight="700" fill="var(--text)">PJ 管理チーム</text>
+  <text x="32" y="85" font-size="10.5" fill="var(--muted)">案件の種別を確定する</text>
+  <text x="32" y="101" font-size="10.5" fill="var(--muted)">スクラッチ・マイグレ・混在・未定</text>
+  <text x="32" y="121" font-size="10.5" fill="var(--muted)">人が選び、AI は RFP と</text>
+  <text x="32" y="137" font-size="10.5" fill="var(--muted)">食い違えば警告する</text>
+  <text x="32" y="161" font-size="10.5" fill="var(--muted)">データ移行の印（有・無）も決める</text>
+  <rect x="330" y="44" width="830" height="132" rx="9" fill="color-mix(in srgb,var(--warn) 6%,var(--bg2))" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="342" y="65" font-size="12" font-weight="700" fill="var(--warn)">マイグレのチーム /mig-team — 種別がマイグレか混在のときだけ呼ぶ（混在は現行を引き継ぐまとまりだけ）</text>
+  <rect x="342" y="76" width="398" height="90" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="354" y="96" font-size="11.5" font-weight="700" fill="var(--text)">legacy-analyst（現行の解析）</text>
+  <text x="354" y="115" font-size="10.5" fill="var(--muted)">現行資産一覧・現行仕様書</text>
+  <text x="354" y="132" font-size="10.5" fill="var(--muted)">現新比較の方針と差の分類（出力の比較）</text>
+  <text x="354" y="149" font-size="10.5" fill="var(--muted)">凍結の後の現行の変更の追随</text>
+  <rect x="750" y="76" width="398" height="90" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="762" y="96" font-size="11.5" font-weight="700" fill="var(--text)">migration-mapper（非互換と変換の材料）</text>
+  <text x="762" y="115" font-size="10.5" fill="var(--muted)">非互換の一覧の下書き</text>
+  <text x="762" y="132" font-size="10.5" fill="var(--muted)">プログラムやジョブの移し方の材料</text>
+  <text x="762" y="149" font-size="10.5" fill="var(--muted)">トレーサビリティマトリックスの現行の列</text>
+  <path d="M270,100 L326,100" fill="none" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#a33w)"/>
+  <text x="299" y="90" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn)">マイグレ</text>
+  <text x="299" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn)">混在</text>
+  <text x="1160" y="204" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent2)">どの種別でも回すチーム（人の関門の数と位置は同じ）</text>
+  <rect x="330" y="214" width="250" height="66" rx="9" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.8"/>
+  <text x="342" y="235" font-size="13" font-weight="700" fill="var(--text)">要件定義チーム</text>
+  <text x="342" y="253" font-size="10.5" fill="var(--muted)">次期の要件を決める</text>
+  <text x="342" y="269" font-size="10.5" fill="var(--muted)">移行計画の担当を含む</text>
+  <rect x="620" y="214" width="250" height="66" rx="9" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.8"/>
+  <text x="632" y="235" font-size="13" font-weight="700" fill="var(--text)">設計チーム</text>
+  <text x="632" y="253" font-size="10.5" fill="var(--muted)">新しい作りを決める</text>
+  <text x="632" y="269" font-size="10.5" fill="var(--muted)">変換仕様書・移行設計書は設計が主</text>
+  <rect x="910" y="214" width="250" height="66" rx="9" fill="color-mix(in srgb,var(--ok) 6%,var(--bg2))" stroke="var(--ok)" stroke-width="1.8"/>
+  <text x="922" y="235" font-size="13" font-weight="700" fill="var(--text)">実装チーム</text>
+  <text x="922" y="253" font-size="10.5" fill="var(--muted)">開発とテストのループ</text>
+  <text x="922" y="269" font-size="10.5" fill="var(--muted)">移行ツールの実装を含む</text>
+  <path d="M145,176 V247 H326" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a33m)"/>
+  <text x="152" y="240" font-size="9.5" font-weight="700" fill="var(--muted)">全種別</text>
+  <path d="M580,247 L616,247" fill="none" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#a33w)"/>
+  <path d="M870,247 L906,247" fill="none" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#a33w)"/>
+  <text x="598" y="238" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn)">承認</text>
+  <text x="888" y="238" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--warn)">承認</text>
+  <path d="M455,176 L455,210" fill="none" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#a33w)"/>
+  <text x="465" y="190" font-size="9.5" font-weight="700" fill="var(--warn)">現行の側の材料を渡す（マイグレと混在のときだけ）</text>
+  <rect x="20" y="304" width="1140" height="104" rx="9" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="32" y="325" font-size="12" font-weight="700" fill="var(--accent)">データ移行 — 種別とは別の印 data_migration（既定は「有」）。「有」なら種別に関わらず作る</text>
+  <text x="32" y="346" font-size="10.5" fill="var(--muted)">移行計画書・移行設計書・データの対応表・移行ツール・データの照合と移行リハーサル・変換仕様書のデータの部分・移行結果報告書</text>
+  <text x="32" y="364" font-size="10.5" fill="var(--muted)">主は設計・要件定義の移行計画の担当・インフラ。マイグレの案件では、マイグレのチームが現行の側の材料を足す</text>
+  <text x="32" y="390" font-size="11" font-weight="700" fill="var(--text)">移行手順書は、印が「無」でも全種別で作る</text>
+  <rect x="20" y="424" width="560" height="70" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
+  <text x="32" y="445" font-size="12" font-weight="700" fill="var(--text)">共同の成果物の主と副</text>
+  <text x="32" y="465" font-size="10.5" fill="var(--muted)">現行を知る側が書くもの → マイグレが主</text>
+  <text x="32" y="482" font-size="10.5" fill="var(--muted)">新しい作りを決めるもの（変換仕様書・移行設計書の章） → 設計が主</text>
+  <rect x="620" y="424" width="540" height="70" rx="9" fill="color-mix(in srgb,var(--warn) 14%,var(--bg2))" stroke="var(--warn)" stroke-width="1.8"/>
+  <text x="890" y="452" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warn)">受入（マイグレ・混在）: E2E のエビデンス + 現新比較の結果</text>
+  <text x="890" y="474" text-anchor="middle" font-size="10" fill="var(--muted)">切り替えの判断は人だけが決める</text>
+  <text x="590" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">チームの分け方・担当・データ移行の印は決定（2026-12-22）。汎用版での実装と試しはまだ無い。PJ 管理チームの構成は本書に未記載</text>
+  <text x="590" y="544" text-anchor="middle" font-size="10.5" fill="var(--muted)">2026-12-19 の案（チームは増やさず担当を足す）は 2026-12-22 に改めた</text>
 </svg>
 
 <!-- /diagram:a-33 -->
 
-### 7.1 チームを増やさない理由
+**案件の種別は PJ 管理チームが確定し、`/mig-team` を呼ぶかを決める。** 人が種別を選び、AI は選んだ種別を前提に RFP を読んで、食い違う記述があれば警告する。
 
-**チームは工程（要件定義・設計・実装）で切り、案件の型では切らない。** 型ごとにチームを作ると、関門・Skill・hooks・ルールが型の数だけ増え、ハーネスの担当が持ちきれない。型による違いは「入力」「期待値の出どころ」「足す成果物と検査」の 3 つで、工程と人の関門は変わらない。
-
-| 何が違うか | 足すもの | 例 |
+| 種別 | `/mig-team` | `project.yaml` の `project_type` |
 |---|---|---|
-| 工程と人の関門が違う | チーム | いまは無い |
-| 入力・期待値の出どころ・成果物が違う | 案件の型（担当・Skill・ルール・検査） | マイグレーション |
-| 範囲が小さいだけ | 何も足さない（標準を小さく回す） | 改修・保守（[インプリメント設計「顧客からの改修受付」](07-change-intake.md)） |
+| スクラッチ | 呼ばない | `standard` |
+| マイグレ | 呼ぶ | `migration` |
+| 混在 | 呼ぶ。現行を引き継ぐまとまりだけを回す | `migration`（まとまりごとの種別は `scopes`） |
+| 未定 | AI が RFP から判定し、人が確定してから上の 3 つに従う | 確定した値 |
 
-型は当面 2 つ（標準 / マイグレーション）にする案だ。案件の型は案件のリポジトリの `project.yaml` の項目（`project_type`）で示し（CLAUDE.md にも同じ値と正本の場所を書く）、型ごとに足す担当・Skill・ルール・検査は、汎用版のリポジトリの中の「型の定義」にまとめる。
+**データ移行は、種別とは別の印 `data_migration`（既定は「有」）で決める。** フルスクラッチでもデータ移行がある案件があるためだ。
 
-| 観点 | 標準（新規開発） | マイグレーション |
+| 成果物・作業 | いつ作る | 主 |
 |---|---|---|
-| 入力 | 顧客の要望（議事録・チケット・チャット） | **現行のシステム**（ソース・DB・帳票・IF ファイル・バッチ・運用の記録）と顧客の要望 |
-| 期待値の出どころ | 顧客と決めた振る舞い | **現行の動き**と、人が承認した意図した差 |
-| 足す成果物 | — | 現行の機能・データの一覧、現行踏襲の範囲、対応表、移行方式の案、現新比較の結果 |
-| 足す検査 | — | 現新比較（§7.4） |
-| 人の関門 | 要件の承認・設計の承認・受入 | 同じ。受入の証拠に現新比較の結果が加わる |
+| 移行手順書 | **全種別**（印が「無」でも作る） | 要件定義の移行計画の担当・インフラ |
+| 移行計画書・データの照合と移行リハーサル・移行結果報告書 | 印が「有」 | 要件定義の移行計画の担当・インフラ（照合の SQL は設計） |
+| 移行設計書（データの章）・データの対応表・移行ツール・変換仕様書のデータの部分 | 印が「有」 | 設計 |
 
-IPA のシステム再構築ガイドのセミナー資料（2019 年）は、再構築では「現行踏襲」の「現行」が何かについてユーザ企業とベンダ企業の間でギャップが生じやすく、品質保証では業務継続性の担保が求められると述べ、最初の段階に現行システムの調査・分析を置く。**マイグレーションの型は、この 2 点（現行の明確化・業務継続性）を担当と検査で受ける。** 現新比較の観点と差の分類（§7.4）は資料に無く、筆者の整理だ（確認事項一覧の AI-08-16）。
+印が「無」のとき、移行計画書は切り替えの章だけで作る案だ。
 
-### 7.2 マイグレーションで足す担当
+改修・保守は種別を足さず、スクラッチの扱いで小さく回す（[インプリメント設計「顧客からの改修受付」](07-change-intake.md)）。
 
-| チーム | 足す担当 | やること | 出すもの（ID） |
-|---|---|---|---|
-| 要件定義 | `asis-analyst` | 現行のソース・DB・帳票・IF・バッチ・運用の記録を読み、現行の機能と使われ方を起こす。「持っていく・変えて持っていく・捨てる」の仕分けの案を出す | 現行の機能・データの一覧（`AS-NN`）・現行踏襲の範囲 |
-| 設計 | `migration-mapper` | 現行 → 新の対応表（機能・画面・帳票・項目・コード値）と変換の規則、意図して変える差、比べる前に伏せる項目を書く | 対応表（`MP-NN`）・移行方式の案 |
-| 実装 | `data-migrator` | 移行のスクリプト・リハーサル・戻しの手順 | 移行のスクリプト・リハーサルの記録 |
-| 実装 | `compare-runner` | 現新比較を回し、差を分類する（§7.4） | 現新比較の結果（エビデンス） |
+### 7.1 別のチームにした理由
 
-要件定義・設計では、段ごとに立てる人数（§4.4・§5.5 の 3〜5 人）は変えず、足す担当はその段のメンバーと入れ替えて立てる。実装の `data-migrator`・`compare-runner` は、ほかの実装のメンバーと同じく Subagent として順に呼ぶ。成果物は[成果物一覧](../requirements-deliverables.md)の D-5（移行要件）と G-5（移行方式の案）に当たる。
+決定の理由の記録は無いため、次は本書の整理だ（確認事項一覧の AI-08-54）。
+
+| 理由 | 中身 |
+|---|---|
+| 工程 1 つに収まらない | 現行の調査は要件定義の前から始まり、現新比較と現行の変更の追随は移行・稼働の判定まで続く |
+| スクラッチでは要らない | 必ず呼ぶチームにしないので、現行が無い案件では回らない |
+| 主と副が決まる | 現行を知る側が書くものはマイグレが主、新しい作りを決めるものは設計が主と分けられる |
+
+IPA のシステム再構築ガイドのセミナー資料（2019 年）は、再構築では「現行踏襲」の「現行」が何かについてユーザ企業とベンダ企業の間でギャップが生じやすく、品質保証では業務継続性の担保が求められると述べ、最初の段階に現行システムの調査・分析を置く。**マイグレのチームは、この 2 点（現行の明確化・業務継続性）を受ける。** 現新比較の観点と差の分類（§7.4）は資料に無く、筆者の整理だ（確認事項一覧の AI-08-16）。
+
+### 7.2 マイグレのチームの受け持ちと担当
+
+**受け持ちは、現行のシステムを引き継ぐ部分だけ。** 出すのは、現行資産一覧・現行仕様書・非互換の一覧の下書き・プログラムやジョブの移し方の材料・出力の現新比較・現行の変更の追随。データ移行は受け持たず、現行の側の材料を足す。
+
+| 担当 | 役目 | 主に出すもの |
+|---|---|---|
+| legacy-analyst | 現行の解析（現行のソース・DB・帳票・IF・バッチ・運用の記録を読む）。現新比較の方針と差の原因の分類、現行の変更の追随 | 現行資産一覧・現行仕様書（根拠つき）・現新比較方針書・現新比較の結果・追随の台帳 |
+| migration-mapper | 非互換と変換の材料 | 非互換の一覧の下書き・プログラムやジョブの移し方の材料・トレーサビリティマトリックスの現行の列・照合の旧の側の材料 |
+
+統括は `/mig-team`、レビューは要件定義と設計のレビュアーを共用する。非互換の直し方・変換仕様書・移行設計書の章は設計が主で、マイグレは材料を出す。移行の方式（リホスト・リライト・作り直し・製品への置き換え・版上げ）は、調査の後に人がまとまりごとに確定し、復元の深さと比べる範囲を変える。成果物一覧の D-5（移行要件）と G-5（移行方式の案）は、この方式とデータ移行の文書に当たる（[成果物一覧](../requirements-deliverables.md)）。
 
 ### 7.3 期待値は現行の動きから取る
 
-マイグレーションのシナリオは「現行と同じ入力なら、新も現行と同じ結果を出す」を基本にする。この形のテストは characterization test（golden master とも呼ぶ。Michael Feathers の用語）で、既存のソフトウェアの実際の振る舞いを記録し、意図しない変化を見つける。Wikipedia の記事は、golden master は結果の正しさを示さず変化を見つけるだけだと注意し、揺れる値は golden master と結果の両方から伏せる必要があるとする。J. B. Rainsberger は、長い処理では golden master が取りうる出力のごく一部しか表さないことを挙げる（Feathers の原著は読んでいない。確認事項一覧の AI-08-17）。
+マイグレ（混在を含む）のシナリオは「現行と同じ入力なら、新も現行と同じ結果を出す」を基本にする。この形のテストは characterization test（golden master とも呼ぶ。Michael Feathers の用語）で、既存のソフトウェアの実際の振る舞いを記録し、意図しない変化を見つける。Wikipedia の記事は、golden master は結果の正しさを示さず変化を見つけるだけだと注意し、揺れる値は golden master と結果の両方から伏せる必要があるとする。J. B. Rainsberger は、長い処理では golden master が取りうる出力のごく一部しか表さないことを挙げる（Feathers の原著は読んでいない。確認事項一覧の AI-08-17）。
 
 | 決まり（案） | 理由 |
 |---|---|
 | 現行の出力（golden master）は `tests/golden/` に置き、仕様書と同じく AI が変えられない場所にする（hooks H3・CODEOWNERS） | 期待値の書き換えを止める |
-| 現行の不具合を引き継ぐか直すかは人が決め、直すものは対応表の「意図した差」に載せる | golden master は正しさを示さない |
-| 日時・採番・並び順など揺れる値は、比べる前に伏せる。伏せる項目は対応表に書き、人が承認する | 揺れる値で毎回不一致になる |
+| 現行の不具合を引き継ぐか直すかは人が決め、直すものは非互換の一覧かトレーサビリティマトリックスの「変える」に載せて「意図した差」にする | golden master は正しさを示さない |
+| 日時・採番・並び順など揺れる値は、比べる前に伏せる。伏せる項目は現新比較方針書に書き、人が承認する | 揺れる値で毎回不一致になる |
 | 入力は業務の期間（日次・月次・締め・年次）と境界から選び、件数で網羅したとは言わない | 長い処理では一部の出力しか見ていない |
 | シナリオにタグを付ける: 現行と同じ `@asis`・意図して変える `@changed` | 人が受入で見る範囲を分ける |
 
@@ -1328,7 +1321,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 
 <!-- diagram:a-34 -->
 
-<svg viewBox="0 0 1180 464" role="img" aria-label="現新比較（案）。業務の期間と境界から選んだ同じ入力を、現行のシステムと新のシステムに流す。現行の出力は golden master として tests/golden/ に置き、AI は直せない。日時・採番・並び順など揺れる値を伏せてから、件数・合計・キー・値・処理の結果・期間の処理・時間・切替の観点で比べる。差は一致・許容する差（人が承認した範囲）・意図した差（対応表に載せて人が承認したもの）・不一致（不具合か対応表の漏れ、ループへ戻す）の 4 つに分ける。受入の証拠は観点ごとの差の件数と分類、不一致 0、承認した許容と意図の差の一覧。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1180 484" role="img" aria-label="現新比較（案）。業務の期間と境界から選んだ同じ入力を、現行のシステムと新のシステムに流す。現行の出力は golden master として tests/golden/ に置き、AI は直せない。日時・採番・並び順など揺れる値を伏せてから、件数・合計・キー・値・処理の結果・期間の処理・時間・切替の観点で比べる。差は一致・許容する差（人が承認した範囲）・意図した差（非互換の一覧などに載せて人が承認したもの）・不一致（不具合か方針の漏れ、ループへ戻す）の 4 つに分ける。受入の証拠は観点ごとの差の件数と分類、不一致 0、承認した許容と意図の差の一覧。件数・合計・キー・値の照合はデータ移行の共通の作業で、処理の結果と期間の処理の比較はマイグレのチームが受け持つ。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs><marker id="a34m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a34a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a34w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a34g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a34c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
   <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">現新比較 — 同じ入力を現行と新に流し、揺れる値を伏せて比べ、差を 4 つに分ける</text>
   <rect x="20" y="48" width="190" height="176" rx="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.8"/>
@@ -1357,7 +1350,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
   <text x="732" y="88" font-size="10.5" fill="var(--muted)">日時・採番</text>
   <text x="732" y="104" font-size="10.5" fill="var(--muted)">並び順</text>
   <text x="732" y="120" font-size="10.5" fill="var(--muted)">伏せる項目は</text>
-  <text x="732" y="136" font-size="10.5" fill="var(--muted)">対応表に書き</text>
+  <text x="732" y="136" font-size="10.5" fill="var(--muted)">現新比較方針書に書き</text>
   <text x="732" y="152" font-size="10.5" fill="var(--muted)">人が承認する</text>
   <rect x="920" y="48" width="240" height="176" rx="9" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.8"/>
   <text x="932" y="69" font-size="13" font-weight="700" fill="var(--text)">比べる観点</text>
@@ -1385,43 +1378,46 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
   <rect x="596" y="262" width="276" height="76" rx="9" fill="color-mix(in srgb,var(--accent2) 6%,var(--bg2))" stroke="var(--accent2)" stroke-width="1.8"/>
   <text x="608" y="283" font-size="13" font-weight="700" fill="var(--text)">意図した差</text>
   <text x="608" y="302" font-size="10.5" fill="var(--muted)">仕様の変更・不具合の修正・端数処理</text>
-  <text x="608" y="318" font-size="10.5" fill="var(--muted)">対応表に載せ、人が承認したものだけ</text>
+  <text x="608" y="318" font-size="10.5" fill="var(--muted)">非互換の一覧などに載せ、人が承認する</text>
   <rect x="884" y="262" width="276" height="76" rx="9" fill="color-mix(in srgb,var(--warn) 6%,var(--bg2))" stroke="var(--warn)" stroke-width="1.8"/>
   <text x="896" y="283" font-size="13" font-weight="700" fill="var(--text)">不一致</text>
-  <text x="896" y="302" font-size="10.5" fill="var(--muted)">不具合か対応表の漏れ</text>
+  <text x="896" y="302" font-size="10.5" fill="var(--muted)">不具合か方針の漏れ</text>
   <text x="896" y="318" font-size="10.5" fill="var(--muted)">ループへ戻す（AI は分類し直せない）</text>
   <rect x="20" y="360" width="1140" height="46" rx="10" fill="color-mix(in srgb,var(--warn) 14%,var(--bg2))" stroke="var(--warn)" stroke-width="1.8"/>
   <text x="590.0" y="379.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--warn)">受入の証拠: 観点ごとの差の件数と分類・不一致 0・承認した許容と意図の差の一覧（BDD のループの 7 と 8）</text>
   <text x="590.0" y="394.5" text-anchor="middle" font-size="10" font-weight="400" fill="var(--muted)">現新比較の結果は E2E のエビデンスと一緒に PR に付ける</text>
   <text x="590" y="432" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">全体が案。golden master は現行の動きを記録するだけで、正しさは示さない（characterization test）。現行の不具合を引き継ぐか直すかは人が決める</text>
   <text x="590" y="450" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">許容する差の範囲と合格の条件を誰が決めるかは N47</text>
+  <text x="590" y="470" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent)">件数・合計・キー・値の照合はデータ移行の共通の作業、処理の結果・期間の処理の比較はマイグレのチーム（§7.4 の表）</text>
 </svg>
 
 <!-- /diagram:a-34 -->
 
-| 観点 | 比べるもの | 合格の条件（案） |
-|---|---|---|
-| 件数 | 移行前後のテーブルごとの件数 | 一致（捨てると決めたものを除く） |
-| 合計 | 金額・数量の合計（コントロールトータル。科目別・月別） | 一致（端数処理を変えた場合は、新しい規則で計算し直した値と一致） |
-| キー | 主キーの突き合わせ（漏れ・余り・重複） | 漏れ・余り 0 |
-| 値 | 項目ごとの値（コード値の変換・桁・端数） | 対応表の変換の規則どおり |
-| 処理の結果 | 同じ入力を現行と新に流した結果（DB の更新・帳票・IF ファイル・画面） | 差が全部、許容する差か意図した差に分類されている |
-| 期間の処理 | 月次・締め・年次を、特定の日付のデータで流した結果 | 同上（業務継続性） |
-| 時間 | バッチの処理時間・画面の応答 | 現行の業務の時間帯に収まる |
-| 切替 | リハーサルの所要時間・戻しの手順 | 決めた切替の時間に収まり、戻しを 1 回は試した |
+| 観点 | 受け持ち | 比べるもの | 合格の条件（案） |
+|---|---|---|---|
+| 件数 | データの照合（共通） | 移行前後のテーブルごとの件数 | 一致（捨てると決めたものを除く） |
+| 合計 | データの照合（共通） | 金額・数量の合計（コントロールトータル。科目別・月別） | 一致（端数処理を変えた場合は、新しい規則で計算し直した値と一致） |
+| キー | データの照合（共通） | 主キーの突き合わせ（漏れ・余り・重複） | 漏れ・余り 0 |
+| 値 | データの照合（共通） | 項目ごとの値（コード値の変換・桁・端数） | データの対応表の変換の規則どおり |
+| 処理の結果 | 現新比較（マイグレ） | 同じ入力を現行と新に流した結果（DB の更新・帳票・IF ファイル・画面） | 差が全部、許容する差か意図した差に分類されている |
+| 期間の処理 | 現新比較（マイグレ） | 月次・締め・年次を、特定の日付のデータで流した結果 | 同上（業務継続性） |
+| 時間 | 現新比較（マイグレ。案） | バッチの処理時間・画面の応答 | 現行の業務の時間帯に収まる |
+| 切替 | 移行リハーサル（共通） | リハーサルの所要時間・戻しの手順 | 決めた切替の時間に収まり、戻しを 1 回は試した |
+
+データの照合と移行リハーサルは、印 `data_migration` が「有」なら種別に関わらず行う（§7）。マイグレの案件では、同じ回で現新比較を回す。
 
 | 差の分類 | 中身 | 扱い |
 |---|---|---|
 | 一致 | — | そのまま合格 |
 | 許容する差 | 日時の形式・並び順・採番（業務の値でないもの） | 伏せて比べる。伏せる範囲は人が承認する |
-| 意図した差 | 仕様の変更・現行の不具合の修正・端数処理の変更 | 対応表に載せ、人が承認したものだけ |
-| 不一致 | 上のどれでもない | 不具合か対応表の漏れ。ループへ戻す。**AI が「許容」「意図」に分類し直すことは許さない**（対応表は `specs/design/` に置き、hooks H3・H12 で守る） |
+| 意図した差 | 仕様の変更・現行の不具合の修正・端数処理の変更 | 非互換の一覧かトレーサビリティマトリックスに載せ、人が承認したものだけ |
+| 不一致 | 上のどれでもない | 不具合か方針の漏れ。ループへ戻す。**AI が「許容」「意図」に分類し直すことは許さない**（現新比較方針書と非互換の一覧は hooks H3・H12 で守る案） |
 
 許容する差の範囲と合格の条件を誰が決めるかは N47 で決める。
 
 ### 7.5 ループと人の確認
 
-実装はインプリメント設計「BDD のループ」 §4 のループをそのまま使い、テストの観点に現新比較を足す（インプリメント設計「BDD のループ」 §4.6）。人の受入では、E2E のエビデンスに加えて、現新比較の結果（観点ごとの差の件数と分類・不一致 0・承認した許容と意図の差の一覧）を確かめる。
+実装はインプリメント設計「BDD のループ」 §4 のループをそのまま使い、テストの観点に現新比較を足す（インプリメント設計「BDD のループ」 §4.6）。差の原因の分類は `legacy-analyst` が行い、結果の記録は道具が行う。比べる回は、パイロット移行・移行リハーサル・並行稼働に合わせる。人の受入では、E2E のエビデンスに加えて、現新比較の結果（観点ごとの差の件数と分類・不一致 0・承認した許容と意図の差の一覧）を確かめる。
 
 **現新比較には本番に近いデータが要る。** 一方、インプリメント設計「BDD のループ」 §6.2 は検証環境に本物の顧客のデータを使わないとしている。現行のソースと本番の写しを、どこで（顧客の環境か検証環境か）、どう伏せて AI に扱わせるかは N48 で決める。現行のシステムを AI が直接動かせない場合は、顧客の環境で現行を動かして出力を受け取る形になる。
 
@@ -1532,8 +1528,8 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 | 章（案） | 中身 |
 |---|---|
 | この案件 | 目的・顧客の業務（伏せた名前で）・用語集へのリンク |
-| 案件の型 | `standard` か `migration`（§7）。正本は `project.yaml` の `project_type` で、CLAUDE.md には作るときに同じ値を差し込み、正本の場所を書く（汎用版 0.2.0 の `payload/CLAUDE.md`）。型の定義は汎用版から写したもの（`.claude/`）にある |
-| 3 つのチームと触ってよい場所 | 要件定義 → `docs/01-requirements/`、設計 → `docs/02-design/`・`specs/`、実装 → `src/`・`tests/`（マイグレーションは `migration/` も）。IaC はインフラのリポジトリ |
+| 案件の型 | `standard` か `migration`（§7。混在は `migration` で、まとまりごとの種別は `scopes`。データ移行の印 `data_migration` も書く）。正本は `project.yaml` の `project_type` で、CLAUDE.md には作るときに同じ値を差し込み、正本の場所を書く（汎用版 0.2.0 の `payload/CLAUDE.md`）。型の定義は汎用版から写したもの（`.claude/`）にある |
+| 3 つのチームと触ってよい場所 | 要件定義 → `docs/01-requirements/`、設計 → `docs/02-design/`・`specs/`、実装 → `src/`・`tests/`（データ移行が「有」なら `migration/` も）。IaC はインフラのリポジトリ |
 | 人の関門 | 要件の承認・設計の承認（仕様書の凍結）・受入。**関門を越えずに次へ進まない** |
 | やってはいけないこと | 仕様書とテストの期待値を実装で直す・検査を弱める・本番の操作・秘密情報の読み出し・force push |
 | 完了の言い方 | 主張ではなく証拠（コマンドと出力、エビデンスの場所）を書く |
@@ -1548,7 +1544,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 | `spec-writing.md` | `specs/**` | Gherkin の書き方（宣言的に・業務の言葉で・1 シナリオ 1 振る舞い・要件 ID のタグ）。インプリメント設計「BDD のループ」 §3.2 |
 | `testing.md` | `tests/**` | テストの層・名前・テストデータ・不安定なテストの扱い |
 | `coding.md` | `src/**` | 規約・モジュールの依存の向き（設計のモジュール構成）・ログ |
-| `migration.md` | `migration/**`・`tests/golden/**` | 現新比較の決まり・golden master を直さない・伏せる項目は対応表から読む（マイグレーションの型だけ） |
+| `migration.md` | `migration/**`・`tests/golden/**` | データ移行の決まり（印が「有」なら全種別）。現新比較の決まり・golden master を直さない・伏せる項目は現新比較方針書から読む（マイグレ・混在） |
 | `infra.md` | インフラのリポジトリ全体 | IaC の決まり（何で書くかは N41 で未決）・本番に触れる変更は人の承認 |
 | `security.md` | 全体 | 秘密情報・個人情報・顧客名の扱い |
 | `presentation.md` | `docs/**` | 人が読む形の決まり: 図の粒度・色・題と凡例、様式の選び方（§8.8） |
@@ -1569,8 +1565,8 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 | `build-loop` | 実装 | 2 つの経路: 手元は `/pj` から（G1）。G2 からは Issue のラベル `loop:run`（Actions） | BDD のループの 1 周を回す（インプリメント設計「BDD のループ」 §4） |
 | `test-plan` | 設計 | `test-designer` が使う | 単体テスト仕様の書き方と網羅の条件（§5.7・インプリメント設計「BDD のループ」 §5） |
 | `e2e-evidence` | 実装 | `evidence-reporter` が使う | E2E の実行とエビデンスのまとめ（インプリメント設計「BDD のループ」 §6） |
-| `asis-scan` | 要件定義（マイグレーションの型） | `asis-analyst` が使う | 現行のソース・DB・帳票・IF の読み取りと一覧の作り方（§7.2） |
-| `compare` | 実装（マイグレーションの型） | `compare-runner` が使う | 現新比較の回し方・伏せ方・差の分類（§7.4） |
+| `mig-team` | マイグレ（種別がマイグレか混在のときだけ） | `/pj` か人 | マイグレのチームを編成し、現行の解析と材料づくりを回す（§7.2） |
+| `compare` | マイグレ | `legacy-analyst` が使う | 現新比較の回し方・伏せ方・差の分類（§7.4） |
 | `review` | 共通 | PR | 観点を分けたレビュー（L2 の形） |
 | `status` | 共通 | 人 | 案件の状態（関門・未決・ループの回数・費用）を答える |
 | `doc-render` | 共通 | メンバーが使う | YAML の原本から人が読む形を作る。HTML は本 PJ の図の粒度、Word・Excel・PowerPoint は様式に流し込む（§8.8） |
@@ -1585,7 +1581,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 
 **Skill の長さは本文 2,000 語以内に収め、ひな形は `references/` に出す**（本リポジトリの Skill の決まりと同じ）。
 
-**入口は `/pj` の 1 つで、チームの Skill は `/pj` から順に呼ばれる**（汎用版 0.2.0 の `payload/.claude/skills/pj/SKILL.md`）。入口が初回なら `/req-team` →（フェーズゲート: 要件の承認 `req/vN`）→ `/design-team` →（フェーズゲート: 設計の凍結 `spec/vN`）→ `/env-setup` → `/build-loop`（feature ごと）→ インフラのリポジトリの `/infra-team` の順で、Q&A で選んだ範囲まで進む。改訂は `tools/impact.py` で変わった範囲を出し、当たるチームだけを同じ順に呼ぶ。PoC は `/poc`、壁打ちは `/doc-talk` を呼ぶ。`/pj` はフェーズゲートを越えず、承認の手順を案内して止まる。
+**入口は `/pj` の 1 つで、チームの Skill は `/pj` から順に呼ばれる**（汎用版 0.2.0 の `payload/.claude/skills/pj/SKILL.md`）。入口が初回なら `/req-team` →（フェーズゲート: 要件の承認 `req/vN`）→ `/design-team` →（フェーズゲート: 設計の凍結 `spec/vN`）→ `/env-setup` → `/build-loop`（feature ごと）→ インフラのリポジトリの `/infra-team` の順で、Q&A で選んだ範囲まで進む。改訂は `tools/impact.py` で変わった範囲を出し、当たるチームだけを同じ順に呼ぶ。PoC は `/poc`、壁打ちは `/doc-talk` を呼ぶ。`/pj` はフェーズゲートを越えず、承認の手順を案内して止まる。2026-12-22 の決定では、種別がマイグレか混在のときだけ、`/pj` が要件定義チームの前に `/mig-team` を呼ぶ（汎用版 0.2.0 には無い）。
 
 ### 8.5 Subagent の一覧
 
@@ -1603,8 +1599,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 | `release-engineer` | 実装 | 読む・書く（アプリのリポジトリの `.github/workflows/`。インフラのリポジトリは下のインフラのチームが書く） | 本番への反映（Actions だけが行う） | 既定のモデル |
 | `env-engineer` | 実装 | 読む・書く（Dockerfile・`docker/`・`compose.yaml`・`.devcontainer/`）・Bash | 環境のファイル以外を書く | 既定のモデル |
 | `poc-builder` | 要件定義（PoC） | 読む・書く（`poc/` だけ）・Bash | `src/`・`specs/`・`tests/` を書く | 既定のモデル |
-| `asis-analyst`・`migration-mapper` | 要件定義・設計（マイグレーションの型） | 読む（現行のソース・DB の写し）・書く（`docs/01-requirements/`・`specs/design/`） | コードを書く・現行のシステムに書き込む | 上位のモデル |
-| `data-migrator`・`compare-runner` | 実装（マイグレーションの型） | 読む・書く（`migration/`・比較の結果）・Bash | golden master と対応表の許容・意図の差を書く・本番の操作 | 既定のモデル |
+| `legacy-analyst`・`migration-mapper` | マイグレ（種別がマイグレか混在のときだけ） | 読む（現行のソース・DB の写し）・書く（`docs/01-requirements/`・`docs/02-design/` の移行の一覧） | コードを書く・現行のシステムに書き込む | 既定のモデル |
 | `evidence-reporter`・`ops-analyst` | 実装 | 読む・Bash（読み取りのコマンド） | 書く（PR のコメントだけ可） | 既定のモデル |
 | `infra-architect`・`iac-engineer`・`deploy-engineer` | インフラ（インフラのリポジトリ） | 読む・書く（順に `infra.yaml` と `docs/`、`envs/` と `modules/`、`.github/workflows/` と `docs/runs/`）・Bash | state・`*.tfvars`・`.env` を書く・本番への反映（Actions が人の承認の後に行う） | `infra-architect` は上位、ほかは既定のモデル |
 | `infra-reviewer` | インフラ | 読む・Bash | 書く | 上位のモデル |
@@ -1627,7 +1622,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 |---|---|---|---|---|
 | H1 | `SessionStart` | — | 状態を読む: ブランチ・Issue・関門の状態・ループの回数・未決の一覧を要約して渡す | — |
 | H2 | `UserPromptSubmit` | — | 顧客名・個人の名前・メールアドレスらしき文字列を見つけたら警告する（要件定義の入力。伏せる範囲は N50） | 警告 |
-| H3 | `PreToolUse` | `Edit`・`Write` | **合格の条件を守る**: `specs/features/**`・`specs/design/**`（マイグレーションの対応表を含む）・`specs/unit/**`・`tests/golden/**` と、確定したテストの期待値（`tests/steps/`・`tests/unit/` のうち、PR の本文の状態の表で「確定」とした版）を、`agent_type` が `implementer`・`review-*`・`release-engineer`・`data-migrator`・`compare-runner` のときに書き換えたら止める。生成物の `db/schema.sql`・`db/migrations/**` は全員について止める（§5.6）。`test-writer` はループの段 3 では書けるが、確定のあとは止める（インプリメント設計「BDD のループ」 §4.4） | 止める |
+| H3 | `PreToolUse` | `Edit`・`Write` | **合格の条件を守る**: `specs/features/**`・`specs/design/**`（データの対応表を含む）・`specs/unit/**`・`tests/golden/**` と、確定したテストの期待値（`tests/steps/`・`tests/unit/` のうち、PR の本文の状態の表で「確定」とした版）を、`agent_type` が `implementer`・`review-*`・`release-engineer`・`legacy-analyst`・`migration-mapper` のときに書き換えたら止める。生成物の `db/schema.sql`・`db/migrations/**` は全員について止める（§5.6）。`test-writer` はループの段 3 では書けるが、確定のあとは止める（インプリメント設計「BDD のループ」 §4.4） | 止める |
 | H12 | `PreToolUse` | `Edit`・`Write` | **書いてよい場所を絞る**: `agent_type` ごとに書いてよいパス（§8.5 の表）以外への書き込みを止める | 止める |
 | H4 | `PreToolUse` | `Bash` | force push・本番の AWS への書き込み・秘密情報の読み出しを止める。H3・H12 で守るパス（`specs/`・確定したテスト）へ Bash で書き込むコマンド（`sed -i`・リダイレクトなど）も止める。コマンドの文字列で見分けるため漏れは残り、最後は CODEOWNERS と `spec-check` がマージの段で止める | 止める |
 | H5 | `PostToolUse` | `Edit`・`Write` | 整形・lint・Gherkin の構文の検査（非同期） | 警告 |
@@ -1903,7 +1898,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 ```
 {案件}-app/
 ├── CLAUDE.md               §8.2。案件の型も書く（正本は project.yaml）
-├── project.yaml            案件の型（project_type）・インフラのリポジトリの名前（infra_repo）・/pj の既定
+├── project.yaml            案件の型（project_type・data_migration）・インフラのリポジトリの名前（infra_repo）・/pj の既定
 ├── .claude/
 │   ├── settings.json       権限・hooks（H1〜H13）。汎用版から写す
 │   ├── rules/              §8.3
@@ -1917,7 +1912,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 │   └── templates/          顧客の指定の様式（Word・Excel・PowerPoint。§8.8）
 ├── specs/
 │   ├── features/{業務}/    Gherkin（*.feature）。AI が読む本体
-│   ├── design/{業務}/      詳細の YAML（画面・API・ルール、entities/ にエンティティ定義。マイグレーションの型は対応表も）
+│   ├── design/{業務}/      詳細の YAML（画面・API・ルール、entities/ にエンティティ定義。データ移行が有なら対応表も）
 │   └── unit/{業務}/        単体テスト仕様（UT-NNN。パターンと期待値）
 ├── db/
 │   ├── schema.sql          あるべき姿の DDL（YAML から生成。手で直さない）
@@ -1927,10 +1922,10 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 ├── src/
 ├── poc/                    PoC（凍結していない仕様で一部の機能だけ。poc-builder が作る。§8.9）
 ├── Dockerfile・compose.yaml 開発の環境（env-engineer が作る。D-21）
-├── migration/              移行のスクリプト（マイグレーションの型だけ）
+├── migration/              移行のスクリプト（データ移行が「有」のとき）
 ├── tests/
 │   ├── steps/              ステップ定義
-│   ├── golden/             現行の出力（マイグレーションの型だけ）
+│   ├── golden/             現行の出力（マイグレ・混在だけ）
 │   ├── unit/
 │   └── e2e/
 └── .github/
@@ -2059,7 +2054,8 @@ N43〜N54 は[未決事項台帳](../open-questions.md)の起票前の候補に�
 | 案件を 1 つのリポジトリにまとめる（アプリと IaC を同じ所に） | 案件のメンバーが触る場所は 1 つで済むが、環境を変える権限とレビューをアプリと分けにくい。パスと環境の承認でも分けられるため、2 つにする利点は権限とレビューの分けやすさにある（N46） |
 | 知識も案件のリポジトリに入れる | 案件ごとに複製され、直しが案件の数だけ要る。ハーネスは写して配ることにしたが（D-20）、直しは同期のコマンドが届ける。知識にはその仕組みが無い |
 | ハーネスを Plugin で配る（前の版の案） | Plugin で配った Subagent では hooks・MCP・権限のモードが無視される（§8.5）。案件のリポジトリに実体を置けば、案件の中で読める（直したものは同期で衝突として PR に出る）。更新は `/sync-projects` の PR で届け、手の同期が守られない問題は `.harness/lock.yaml` と PR で機械に寄せる（D-20） |
-| 案件の型ごとにチームを作る（マイグレーション専用の要件定義・設計・実装チーム） | 関門・Skill・hooks・ルールが型の数だけ増え、ハーネスの担当が持ちきれない。型の違いは担当・成果物・検査で吸収できる（§7.1） |
+| 型ごとに要件定義・設計・実装のチームを別に持つ（マイグレーション専用の 3 チーム） | 関門・Skill・hooks・ルールが型の数だけ増え、ハーネスの担当が持ちきれない。足すのは、現行を引き継ぐ部分だけを受け持つマイグレのチーム 1 つにする（§7） |
+| チームを増やさず、各チームに担当と検査を足す（2026-12-19 の案） | 2026-12-22 の決定で改めた（§7） |
 | Subagent の定義に hooks・MCP・権限を書く | Plugin で配ると無視され、`-p` では hooks が動かない（§8.5） |
 | 仕様書の正本を最初から AWS のカタログに置く | 承認（CODEOWNERS）と版（タグ）を AWS 側で持つ方法が決まっていない（§10.2。N44） |
 

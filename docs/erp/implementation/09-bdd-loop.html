@@ -607,16 +607,16 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>記録する</td><td>再実行で通ったテストを一覧に残し、週に 1 回見る</td></tr>
 </tbody></table></div>
 <h3>4.6 マイグレーションの型</h3>
-<p>マイグレーションの案件（インプリメント設計「エージェントチームとハーネス」 §7）でも、ループの 8 段は変えない。変わるのは期待値の出どころと、テストの観点だ（案。確認事項一覧の AI-09-11）。</p>
+<p>マイグレーションの案件（種別がマイグレか混在。インプリメント設計「エージェントチームとハーネス」 §7）でも、ループの 8 段は変えない。変わるのは期待値の出どころと、テストの観点だ（案。確認事項一覧の AI-09-11）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>段</th><th>標準からの違い</th></tr></thead><tbody>
 <tr><td>2 テストの仕様を読む</td><td>現新比較の観点（件数・合計・キー・値・処理の結果・期間の処理・時間・切替）が仕様に入っている（設計で足す。切替はリハーサルで見る）</td></tr>
 <tr><td>3 テストを先に書く</td><td>期待値を現行の出力（golden master）から取り、<code>tests/golden/</code> に置く。現行と同じ振る舞いには <code>@asis</code>、意図して変える振る舞いには <code>@changed</code> を付ける</td></tr>
-<tr><td>5 回す</td><td>同じ入力を新に流し、揺れる値を伏せて golden master と比べる（<code>compare-runner</code>）</td></tr>
+<tr><td>5 回す</td><td>同じ入力を新に流し、揺れる値を伏せて golden master と比べる（差の原因の分類は <code>legacy-analyst</code>）</td></tr>
 <tr><td>7 E2E とエビデンス</td><td>現新比較の結果（観点ごとの差の件数と分類・不一致 0）をエビデンスに足す</td></tr>
 <tr><td>8 人の受入</td><td><code>@changed</code> のシナリオと、許容する差・意図した差の一覧を人が確かめる</td></tr>
 </tbody></table></div>
-<p><strong>golden master は現行の動きを記録するだけで、正しさは示さない。</strong> 現行の不具合を引き継ぐか直すかは人が決め、直すものは対応表の「意図した差」に載せる。不一致を AI が「許容」に分類し直すことは許さない（hooks H3・H12 が対応表と <code>tests/golden/</code> を守る）。</p>
+<p><strong>golden master は現行の動きを記録するだけで、正しさは示さない。</strong> 現行の不具合を引き継ぐか直すかは人が決め、直すものは非互換の一覧かトレーサビリティマトリックスに載せて「意図した差」にする。不一致を AI が「許容」に分類し直すことは許さない（hooks H3・H12 が現新比較方針書・非互換の一覧と <code>tests/golden/</code> を守る案）。</p>
 <hr>
 <h2 id="h5">5. テストの観点の選び方</h2>
 <h3>5.1 観点</h3>
@@ -734,7 +734,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a></li>
 <li><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — ソフトウェアファクトリー（§9）</li>
 </ul>
-  <p class="updated">生成: 2026-12-21 03:53</p>
+  <p class="updated">生成: 2026-12-22 21:41</p>
 </div>
 
 <div id="figBar">
