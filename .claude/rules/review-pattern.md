@@ -1,6 +1,6 @@
 # 3層レビュー + auto-merge パターン
 
-`/company-daily-digest`, `/company-diagram`, `/company-drawio` で採用する共通レビュー設計。PR 自動マージまでを統合実行する Skill は全てこのパターンに従う。
+`/company-daily-digest`, `/company-diagram`, `/company-drawio`, `/company-erp` で採用する共通レビュー設計。PR 自動マージまでを統合実行する Skill は全てこのパターンに従う。
 
 ## 3層レビューの全体像
 
@@ -48,6 +48,7 @@ Skill ごとに軸の中身は変わるが、**共通で必ず 6軸 + composite 
 - 各層 **1 回まで** 自動修正リトライ
 - L1 fail → 秘書が自動修正 → 再チェック → それでも fail なら中断
 - L2 fail → reviewer の findings/fix_suggestions を秘書にフィードバック → 1 回修正 → 再採点 → fail なら **auto-merge 中止**
+- L2 リトライ後も fail の場合: round 2 の findings も修正した上で、PR 本文に L2 スコア・findings を記載して提出。**auto-merge は設定せず**オーナーの手動マージ判断を待つ（2026-12-12〜19 の週で 4 件がこのパスを通過）
 
 ## Skill 別の致命軸設計
 
@@ -64,6 +65,7 @@ Skill ごとに軸の中身は変わるが、**共通で必ず 6軸 + composite 
 | `/company-diagram` | s1 構造準拠 / s2 IaC生成 / s6 英語ラベル | L0: IaC存在+英語ラベル、L1: HTML 7セクション |
 | `/company-drawio` | s2 エッジ貫通 / s6 HTML埋め込み禁則 | L0: `review-drawio.js` 実行 |
 | `/company-diagram-v2` | s2 IaC / s6 drawio品質 | L0①: `validate_drawio.py` + L0②: `review-drawio.js`（貫通検査） |
+| `/company-erp` | s4 横断整合 | L0: `review-erp-docs.sh`（構造・参照）+ `check-consistency.py`（横断整合 M/R/N/S/F/Q/T、正本 `facts.yaml`）。L2 に `impact.py` の影響範囲一覧を渡して横断観点で採点（#1124） |
 
 ### `/company-diagram-v2` L0 エッジ貫通誤検知の回避（フラット構造パターン）
 
@@ -107,6 +109,19 @@ L2 reviewer が「事実でない記述を事実として書いている」こ�
 - 想定は「〜と想定」「〜の見込み（未確認）」等の語尾を付ける
 - 文書を分割・移設する際は、共通要素の記述を照合して整合性を確認する
 - CLAUDE.md の「不確実さを分量で埋めない」ルールの具体的適用
+
+### L2 失敗パターン: 再採点で初回と異なる新規指摘
+
+L2 round 1 の findings を修正して再採点すると、round 1 では指摘されなかった**新規の問題**が round 2 で発見されるパターン。2026-12-12〜12-19 の週次実測で、L2 対象 37 件中 27 件（73%）が retry を要し、うち 4 件は retry 後も composite < 0.85 だった。
+
+**原因**: round 1 で重大な問題（件数の不一致、参照切れ等）が多い場合、reviewer はそこに注力し、文書間の整合性や語尾の一貫性など二次的な問題を見落とす。round 1 の修正後は一次的な問題が消え、二次的な問題が浮上する。
+
+**主因軸**: s4（横断整合）が最頻の fail 軸。複数文書を同時に変更するタスクで顕著（ERP の 31 文書同時整理で round 1: 0.75 → round 2: 0.84 fail、14 件修正 → 7 件新規指摘）。
+
+**対策**:
+- 1 回の修正で round 1 の findings **だけでなく**、同種の問題が他にないか横断確認する（例: 「§0 の参照が古い」→ 他の §0 も確認）
+- 特に s4: 1 文書の修正が他文書の参照に波及するため、修正時に `check-consistency.py`（ERP）や grep で参照先も更新する
+- round 2 fail で新規指摘が出た場合もすべて修正を反映する（リトライ上限のため再採点はしないが、指摘内容は反映してからオーナーに提出）
 
 ## 9フェーズ統合実行フロー（diagram/drawio 型）
 
