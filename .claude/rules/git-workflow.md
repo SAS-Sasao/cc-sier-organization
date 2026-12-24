@@ -52,6 +52,7 @@ Conventional Commits 準拠:
 
 - ダッシュボード HTML 再生成（`/company-dashboard`）
 - ダイジェスト HTML 再生成（`/company-digest-html`）
+- 知見の索引の再生成（`docs/knowledge/index.jsonl` + `meta.json`。`daily-digest-automation` の Phase 7 でダイジェスト HTML と同じコミットに入る。作り方は `.claude/hooks/build-knowledge-index.py`）。**道具や形を変えるときは PR 運用**
 - TodoInsights HTML 再生成（`daily-insights-sync` workflow 経由、`docs/insights/index.html` + `docs/index.html`）
 - 知見解析レポート HTML 再生成（`/company-insights-cycle` Phase 2 経由、`docs/insights/analyses/*.html` + `docs/index.html`）。**MD 本体は PR 運用**
 - Case Bank 自動報酬スコア追記（hook 経由）

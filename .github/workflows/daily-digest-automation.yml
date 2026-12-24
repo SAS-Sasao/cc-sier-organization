@@ -13,7 +13,7 @@ name: Daily Digest Automation (07:30 JST)
 #   4. L1 セルフ構造ゲート                 — claude-code-action (Bash/Grep)
 #   5. L2 独立レビュー                     — claude-code-action (fresh Task)
 #   6. PR 作成 & auto-merge                — shell
-#   7. HTML 再生成（main 直コミット）      — shell (generate-daily-digest-html.sh)
+#   7. HTML 再生成（main 直コミット）      — shell (generate-daily-digest-html.sh + build-knowledge-index.py)
 #   8. Issue 作成 + tracking issue         — shell
 #
 # 既知の課題への対策:
@@ -601,7 +601,12 @@ jobs:
 
           bash .claude/hooks/generate-daily-digest-html.sh "${ORG_SLUG}"
 
+          # 知見の索引（docs/knowledge/）もダイジェストから作り直す。ほかのリポジトリの AI が
+          # raw.githubusercontent.com か Pages から語で引く（作り方と形は docs/knowledge/README.md）
+          python3 .claude/hooks/build-knowledge-index.py
+
           git add docs/daily-digest/ docs/index.html 2>/dev/null || true
+          git add docs/knowledge/index.jsonl docs/knowledge/meta.json
 
           if git diff --cached --quiet; then
             echo "::notice::HTML 変更なし（既に最新）"
