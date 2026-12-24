@@ -7,7 +7,7 @@
 | 索引 | `index.jsonl`（1 件 1 行） |
 | 件数と期間 | `meta.json`（`rows`・`kinds`・`digest_from`〜`digest_to`） |
 | 作り方 | `python3 .claude/hooks/build-knowledge-index.py`（元の MD から作る。手で直さない）。`--check` で食い違いを見る |
-| 作り直す時 | 毎朝の `daily-digest-automation` の Phase 7（ダイジェスト HTML と同じ main のコミット） |
+| 作り直す時 | 毎朝の `daily-digest-automation` の Phase 6（当日のダイジェストと同じ PR。ERP・解析の文書の変更は次の朝に入る） |
 | 取り方 | クラウドの環境にこのリポジトリを付けたなら、その写しの `docs/knowledge/index.jsonl`（本文も grep できる）。付けていない所からは `https://raw.githubusercontent.com/SAS-Sasao/cc-sier-organization/main/docs/knowledge/index.jsonl`（公開のファイル）か Pages の `knowledge/index.jsonl` |
 | 書き込み | **ほかのリポジトリの作業からは読むだけ。** 写しに書き込み・commit・push をしない。直すのはこのリポジトリの作業（PC か PR）で行う |
 
