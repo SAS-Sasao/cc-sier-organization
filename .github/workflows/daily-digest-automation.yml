@@ -522,6 +522,11 @@ jobs:
 
           git add "$MD_PATH" "$TASKLOG_PATH"
 
+          # 知見の索引（docs/knowledge/）を当日の MD を含めて作り直し、ダイジェストと同じ PR に入れる
+          # （main 直コミットにしない。ERP・解析の文書の変更は次の朝の PR で入る。形は docs/knowledge/README.md）
+          python3 .claude/hooks/build-knowledge-index.py
+          git add docs/knowledge/index.jsonl docs/knowledge/meta.json
+
           COMMIT_MSG=$(cat <<EOF
           feat: 日次ダイジェスト ${DATE_JST} (${DOW_JP}) [${ORG_SLUG}] by github-actions
 

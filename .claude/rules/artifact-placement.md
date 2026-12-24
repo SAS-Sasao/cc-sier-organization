@@ -18,6 +18,7 @@
 | Excel/Office 成果物（xlsx） | `docs/office/`（バイナリ）+ `.companies/{org}/docs/{dept}/sheet-{name}.yaml`（YAML設計図） | DL用に commit（Pages配信なし）+ 設計証跡は組織スコープ |
 | ダッシュボード HTML | `docs/secretary/dashboard.html` および `.companies/{org}/docs/secretary/` | Pages 配信 + 組織スコープ |
 | ナレッジポータル HTML | `docs/handover/` | Pages 配信 |
+| 知見の索引（JSON Lines） | `docs/knowledge/` | ほかのリポジトリの AI が raw.githubusercontent.com か Pages から引く。元の MD から道具が作る（手で直さない） |
 | トップ `index.html` | `docs/index.html` | Pages ルート |
 | Subagent 定義 | `.claude/agents/` | グローバルリソース（組織外） |
 | Skill 定義 | `plugins/cc-sier/skills/` + `.claude/skills/`（同期） | プラグインソース + ランタイム |
