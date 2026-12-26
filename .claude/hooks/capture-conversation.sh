@@ -124,22 +124,24 @@ def mask_text(text):
 # ================================================================
 # JSONL のパース
 # ================================================================
-turns = []
-try:
-    for line in conv_file.read_text(encoding="utf-8", errors="ignore").splitlines():
-        line = line.strip()
-        if not line:
-            continue
-        try:
-            entry = json.loads(line)
-            turns.append(entry)
-        except json.JSONDecodeError:
-            continue
-except Exception:
-    sys.exit(0)
+# 会話の記録は数百 MB になる。全部を一度に読むと数 GB のメモリーを使うため、1 行ずつ読んで使う
+def read_turns(path):
+    try:
+        with path.open(encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    yield json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+    except OSError:
+        return
 
-if not turns:
+if next(read_turns(conv_file), None) is None:
     sys.exit(0)
+turns = read_turns(conv_file)
 
 # ================================================================
 # Markdown 生成
