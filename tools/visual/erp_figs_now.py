@@ -85,7 +85,7 @@ def now_loops() -> str:
     f.row(244, 1622, 79, 57, [("Skill 24", ["要件・設計・実装で使う"], ON, dict(glyph="doc")), ("担当 35", ["役割ごとのエージェント"], ON, dict(icon="Claude")),
                               ("hooks", ["危ない操作を止める"], ON, dict(glyph="key")), ("機械の検査", ["ID・古さ・見た目・赤と緑"], ON, dict(glyph="gear")),
                               ("文書の様式と道具", ["原本から HTML・Excel ほか"], ON, dict(glyph="paper")),
-                              ("GitHub Actions", ["10 本のうち 6 本が動いた"], HALF, dict(icon="GitHub Actions"))])
+                              ("GitHub Actions", ["10 本のうち 6 本が起動した"], HALF, dict(icon="GitHub Actions"))])
 
     # ── 案件（輪の中）──
     F = f.target(182, 170, 1502, 466, BG3)
@@ -164,12 +164,12 @@ def now_loops() -> str:
     # ── 将来: AWS Glue へ ──
     f.band(236, 794, 1394, 122, BG3, M, dash=True)
     f._pill(430, 802, 66, NEXT)
-    f.text(504, 817, "将来像: 知識を AWS Glue へ渡す流れ", 17, 700); f.text(834, 816, "予定で、まだ作っていない。仕組みと技術は図 A-37", SUB, 400, M)
-    items = [("渡す知識", ["過去の案件の知見・構成・", "用語・データの定義"], dict(icon="GitHub")), ("人が PR で承認", ["渡してよいかも見る"], dict(glyph="user")),
-             ("自動の検査", ["形・用語・顧客名の残り"], dict(glyph="gear")), ("変換して登録", ["Actions。鍵は置かない"], dict(icon="GitHub Actions")),
+    f.text(504, 817, "将来像: 知識を AWS Glue へ渡す流れ", 17, 700); f.text(834, 816, "1 から 6 へ、右から左に読む。予定で、まだ作っていない。仕組みと技術は図 A-37", SUB, 400, M)
+    items = [("渡す知識", ["過去の案件の知見・構成・", "用語・データの定義"], dict(icon="GitHub")), ("自動の検査", ["形・用語・顧客名の残り"], dict(glyph="gear")),
+             ("人が PR で承認", ["渡してよいかも見る"], dict(glyph="user")), ("変換して登録", ["Actions。鍵は置かない"], dict(icon="GitHub Actions")),
              ("AWS Glue", ["意味で探せる目録"], dict(icon="AWS Glue")), ("次の案件が引く", ["Claude Code と担当"], dict(icon="Claude"))]
     w = (1378 - 5 * 26) / 6
-    bs = [f.box(244 + (5 - i) * (w + 26), 832, w, 74, n, s, future=True, **k) for i, (n, s, k) in enumerate(items)]
+    bs = [f.box(244 + (5 - i) * (w + 26), 832, w, 74, n, s, future=True, num=i + 1, **k) for i, (n, s, k) in enumerate(items)]
     for a, b in zip(bs, bs[1:]):
         f.link(a.left, b.right, dash=True)
     f.link((1500, kb.b), (1500, 794), dash=True)
@@ -182,7 +182,7 @@ def now_loops() -> str:
 def glue_future() -> str:
     """図 A-37。知識を AWS Glue へ渡す仕組み。将来像で、まだ作っていない。"""
     HH = 854
-    f = Now("AM", HH, "知識を AWS Glue へ渡す仕組みの将来像。まだ作っていない。案件のリポジトリの知識を、人が PR で承認し、自動の検査を通し、GitHub Actions が鍵を置かずに AWS へ入り、変換して Glue Data Catalog に登録する。"
+    f = Now("AM", HH, "知識を AWS Glue へ渡す仕組みの将来像。まだ作っていない。案件のリポジトリの知識を、自動の検査を通し、人が PR で承認し、GitHub Actions が鍵を置かずに AWS へ入り、変換して Glue Data Catalog に登録する。"
                       "本文は GitHub に残し、カタログには名前・説明・用語・参照リンクを載せる。次の案件の Claude Code と担当が意味で検索し、参照リンクから本文を読む。使った結果は知識を直す PR として戻る。")
     icon = lambda n, x, y, s=20: f.back.append(product_icon(n, x, y, s))
     box = lambda *a, **k: f.box(*a, future=True, **k)
@@ -192,7 +192,7 @@ def glue_future() -> str:
         f.text(x + 36, y + 24, name, 17, 700); f.text(x + 10, y + 46, sub, SUB, 400, M)
     f._pill(1, 6, 66, NEXT)
     f.text(76, 22, "将来像。まだ作っていない", 17, 700)
-    f.text(300, 21, "決まっているのは「将来は AWS Glue へ寄せる予定」だけ。ほかは案で、原本は GitHub、Glue は反映先の形で描いた（原本の置き場所は未決 N7）", SUB, 700, T)
+    f.text(300, 21, "決まっているのは「将来は AWS Glue へ寄せる予定」だけ。ほかは案で、原本は GitHub、Glue は反映先の形で描いた（原本の置き場所は未決。定義の分は N7）", SUB, 700, T)
 
     # 1 GitHub
     G = (1, 44, 700, 640)
@@ -203,13 +203,13 @@ def glue_future() -> str:
         ("アーキテクチャ", ["構成と、選んだ理由・", "採らなかった案"], "gear"),
         ("用語", ["業務の言葉と意味。", "使ってよい言い換え"], "doc"),
         ("データの定義", ["表と列の意味・決める人・", "正本・履歴の持ち方"], "paper")])]
-    pr = box(330, 138, 340, 96, "人が PR で承認", ["中身が正しいか、ほかの案件へ", "渡してよいかを見る"], glyph="user")
-    ck = box(330, 270, 340, 96, "自動の検査", ["決めた形か・用語が重なっていないか・", "顧客名が残っていないか"], glyph="gear")
+    pr = box(330, 270, 340, 96, "人が PR で承認", ["中身が正しいか、ほかの案件へ", "渡してよいかを見る"], glyph="user")
+    ck = box(330, 138, 340, 96, "自動の検査", ["決めた形か・用語が重なっていないか・", "顧客名が残っていないか"], glyph="gear")
     ac = box(330, 402, 340, 96, "カタログの形へ変換（GitHub Actions）", ["main に入ったら動く。YAML と Markdown", "から、載せる項目を作る"], icon="GitHub Actions")
     oi = box(330, 534, 340, 96, "鍵を置かずに入る（OIDC）", ["実行ごとの身分証を見せて、", "短い時間だけ使える権限をもらう"], icon="OpenID Connect")
     f.target(8, 106, 252, 552, "none")
-    f.link((260, pr.cy), pr.left, dash=True)
-    f.link(pr.bottom, ck.top, dash=True); f.link(ck.bottom, ac.top, dash=True); f.link(ac.bottom, oi.top, dash=True)
+    f.link((260, ck.cy), ck.left, dash=True)
+    f.link(ck.bottom, pr.top, dash=True); f.link(pr.bottom, ac.top, dash=True); f.link(ac.bottom, oi.top, dash=True)
 
     # 2 AWS
     A = (745, 44, 640, 640)

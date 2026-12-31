@@ -127,7 +127,7 @@ def ai_blueprint() -> str:
     # 扱うもの（中身は §2.4 の表）
     for i, s in enumerate(["Issue", "知識の YAML", "差分・DDL・IaC", "検査と講評", "承認の記録", "知識・SQL・環境", "環境のデータ"]):
         f.box(X(i) + 2, 585, 136, 28, s)
-    f.box(X(2) + 2, 619, 136, 28, "プログラムは A-36", future=True)
+    f.box(X(2) + 2, 619, 136, 28, "汎用版の輪が作る", future=True)
     f.legend(678, {"solid": "流れ", "dash": "差し戻しと、後で使う流れ", "future": "後で使う（AWS）・別の図"})
     return f.svg()
 
