@@ -19,6 +19,7 @@ def part(name: str) -> str:
 
 
 FIT = part("FIT_CSS")
+ROOM = part("ROOM_CSS") if "ROOM_CSS = " in HOOK else ""
 PAGE = """<!doctype html><html lang="ja"><meta charset="utf-8"><title>試し</title><style>
 body{margin:0} .topbar{height:49px} .fig{position:relative;padding:14px;border:1px solid} .fig-zoom{position:absolute;top:8px;right:10px} .fig>svg{display:block}
 @media (max-width:1124px){.fig{overflow-x:auto}}
@@ -87,6 +88,12 @@ class OneScreen(unittest.TestCase):
         code, out = run(fig(400, 'class="fit" data-name="14"', inner='<text x="940" y="12" font-size="14">右上の字</text>'))
         self.assertEqual(code, 1)
         self.assertIn("「拡大」のボタンが図の字に重なる（試し: 右上の字）", out)
+
+    def test_上に余白の無い図は狭い画面でボタンの段が空く(self):
+        """図の上の端まで字がある図（viewBox が 0 から始まる）。狭い画面では横に送って見るので、どの字もボタンの下に来うる。"""
+        body = fig(400, 'class="fit" data-name="14"', inner="".join(f'<text x="{x}" y="14" font-size="14">上の端の字</text>' for x in range(0, 900, 90)))
+        code, out = run(body, FIT + ROOM)
+        self.assertEqual(code, 0, out)
 
     def test_上の帯と枠を足すと入らない図は止まる(self):
         code, out = run(fig(560, 'data-name="14"'))           # 図だけなら 560px、枠を足して 590px、上の帯も足して 639px
