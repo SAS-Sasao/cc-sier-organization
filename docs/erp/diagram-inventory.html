@@ -230,22 +230,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <h1>図の棚卸し（5W2H）</h1>
     <div class="metabar"><span class="tag">作成日: 2026-12-07</span><span class="tag">ドキュメント種別: 棚卸し（随時更新）</span><span class="tag">文書 ID: PM-05</span><span class="tag">領域: PJ 運営</span><span class="tag">段階: 常設</span><span class="tag">成果物: —（図の一覧）</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">0. なぜ図が要るか</a></li><li><a href="#h1">1. 立ち位置図（実装済み）</a></li><li><a href="#h2">2. 5W2H による棚卸し</a></li><li><a href="#h3">3. 集計</a></li><li><a href="#h4">4. 作る順</a></li><li><a href="#h5">5. 表現手段の使い分け</a></li><li><a href="#h6">関連</a></li></ol></nav><div class="toc-shade" hidden></div>
-  <div class="table-wrap"><table>
-<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
-<tr><td>作成日</td><td>2026-12-07</td></tr>
-<tr><td>ドキュメント種別</td><td>棚卸し（随時更新）</td></tr>
-<tr><td>文書 ID</td><td><strong>PM-05</strong></td></tr>
-<tr><td>領域</td><td>PJ 運営</td></tr>
-<tr><td>段階</td><td>常設</td></tr>
-<tr><td>成果物</td><td>—（図の一覧）</td></tr>
-<tr><td>対象</td><td>GrowthNow 関連ドキュメント全体</td></tr>
-<tr><td>表現手段</td><td>インライン SVG（テーマ追従）。動きが要るものだけ JavaScript</td></tr>
-<tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a> ・ <a href="open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="pj-operation-guide.html">PJ 運営ガイド</a> / <a href="system-implementation-design.html">システムインプリメント設計</a></td></tr>
-</tbody></table></div>
-<hr>
-<h3>文書の立ち位置</h3>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">0. なぜ図が要るか</a></li><li><a href="#h2">1. 立ち位置図（実装済み）</a></li><li><a href="#h3">2. 5W2H による棚卸し</a></li><li><a href="#h4">3. 集計</a></li><li><a href="#h5">4. 作る順</a></li><li><a href="#h6">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
@@ -442,14 +428,36 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>受ける物・渡す物</strong>: 決まった相手は無い。どの段階でも開いて使う。</p>
 <!-- /diagram:o-01 -->
 <hr>
-<h2 id="h0">0. なぜ図が要るか</h2>
+<p><strong>目的</strong>: 図を描く担当と各頁の書き手が、図の番号・置き場所・状態を引くための頁である。</p>
+<p><strong>背景</strong>: 文章と表だけでは、物と物の関係と、文書の立ち位置が伝わらない（§0）。要る図を先に並べ、描いた物と残りを見えるようにしている。</p>
+<p><strong>伝えること</strong>:</p>
+<ol>
+<li>図は §2 に、5W2H の問いごとに並ぶ。描いたかどうかは、右端の「状態」の列で分かる</li>
+<li>残りの件数は §3、作る順は §4 にある</li>
+<li>手段の選び方と、形・色・書き方の決まりは、<a href="diagram-guide.html">図の描き方</a>にある</li>
+</ol>
+<h2 id="h0">全体の見取り図</h2>
+<p>番号の頭の字から、§2 の表を引ける。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>頭の字</th><th>表</th><th>例</th></tr></thead><tbody>
+<tr><td>Y</td><td>Why — なぜ作るのか</td><td>目標 120 億への道筋（図 Y-01）</td></tr>
+<tr><td>T</td><td>What — 何を作るのか</td><td>製品全体像（図 T-01）</td></tr>
+<tr><td>B</td><td>ERP 入門シリーズの図</td><td>ERP が解くこと（図 B-01）</td></tr>
+<tr><td>H</td><td>Who — 誰が</td><td>体制図（図 H-02）</td></tr>
+<tr><td>N</td><td>When — いつ</td><td>週次スケジュール（図 N-01）</td></tr>
+<tr><td>E</td><td>Where — どこに</td><td>システム全体構成（図 E-01）</td></tr>
+<tr><td>O・A・R と、前提とする構成（図 E-04）</td><td>How — どうやって</td><td>システムアーキテクチャ全体図（図 A-01）</td></tr>
+<tr><td>M</td><td>How much — いくら</td><td>価格比較（図 M-01）</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h1">0. なぜ図が要るか</h2>
 <p>文章と表だけでは、次の 2 つが伝わらない。</p>
 <ol>
 <li><strong>関係</strong> — 外部 IF・未決・成果物のうち、何と何が繋がっているか</li>
 <li><strong>立ち位置</strong> — どの文書が何を決めるのか（先頭の立ち位置図）</li>
 </ol>
 <hr>
-<h2 id="h1">1. 立ち位置図（実装済み）</h2>
+<h2 id="h2">1. 立ち位置図（実装済み）</h2>
 <p>図は、この頁の先頭の「文書の立ち位置」にある。</p>
 <div class="table-wrap"><table>
 <tr><td>ID</td><td>O-01</td></tr>
@@ -459,7 +467,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <p><strong>基準文書は「どう進めるか / どう作るか / 何を出すか」の 3 つの問いで割れている。</strong> 重なっているように見えたら、どちらかに寄せること。</p>
 <hr>
-<h2 id="h2">2. 5W2H による棚卸し</h2>
+<h2 id="h3">2. 5W2H による棚卸し</h2>
 <p>凡例 — 優先度 <strong>★★</strong> 1 月必須 / <strong>★</strong> 1 月に素案 / ☆ 2 月以降 状態 ✅ 実装済み / ⬜ 未着手</p>
 <h3>Why — なぜ作るのか</h3>
 <div class="table-wrap"><table>
@@ -544,7 +552,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h3>How — どうやって</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>図</th><th>伝えること</th><th>載せる文書</th><th>手段</th><th>優先</th><th>状態</th></tr></thead><tbody>
-<tr><td><strong>O-01</strong></td><td><strong>ドキュメント立ち位置</strong></td><td>本書 §1。入力と計画 → 事前整理で作る設計の文書 → 要件定義から先の文書、の流れと、どの段階でも使う文書。開いている文書だけを太い枠にする。文書の名前は各文書の管理の表から読む</td><td>全部の文書</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>O-01</strong></td><td><strong>ドキュメント立ち位置</strong></td><td>この頁の先頭にある図。入力と計画 → 事前整理で作る設計の文書 → 要件定義から先の文書、の流れと、どの段階でも使う文書。開いている文書だけを太い枠にする。文書の名前は各文書の管理の表から読む</td><td>全部の文書</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>O-02</td><td>開発プロセスとゲート</td><td>7 フェーズと抜ける条件</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 <tr><td><strong>E-04</strong></td><td><strong>前提とする構成</strong></td><td>人 → Claude Code → GitHub → 本番 AWS・PoC Vercel（D-12）。手元の開発環境は Ubuntu と Docker（D-21）</td><td><a href="system-implementation-design.html">システムインプリメント設計</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>O-03</td><td>3 層レビュー</td><td>L0 / L1 / L2 と致命軸</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
@@ -636,7 +644,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>M-03</td><td>開発費と回収</td><td>投資とリターンの時系列</td><td>企画書</td><td>SVG</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h3">3. 集計</h2>
+<h2 id="h4">3. 集計</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>観点</th><th>件数</th><th>うち ★★</th></tr></thead><tbody>
 <tr><td>Why</td><td>8</td><td>7</td></tr>
@@ -660,7 +668,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>Y-01・Y-02・Y-04・Y-05・Y-06・Y-07・Y-08</li>
 </ul>
 <hr>
-<h2 id="h4">4. 作る順</h2>
+<h2 id="h5">4. 作る順</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>順</th><th>図</th><th>理由</th></tr></thead><tbody>
 <tr><td>第 1</td><td>ドキュメント立ち位置（図 O-01）✅ / <strong>製品全体像（図 T-01）</strong> / <strong>人と AI の分担（図 H-01）</strong></td><td>読み手が迷わないための土台。製品全体像は、唯一の全体像が目視書き起こしのため</td></tr>
@@ -670,75 +678,22 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>第 5</td><td>残り</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h5">5. 表現手段の使い分け</h2>
+<h2 id="h6">この文書の管理</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>手段</th><th>使う場面</th><th>注意</th></tr></thead><tbody>
-<tr><td><strong>インライン SVG</strong></td><td>既定。構造・流れ・比較</td><td>配色は CSS 変数（<code>var(--text)</code> 等）でテーマに追従させる</td></tr>
-<tr><td>JavaScript</td><td>絞り込み・切り替えが要るもの（外部 IF 関連図〈図 T-03〉等）</td><td><strong>外部 CDN を使わない</strong>。素の DOM 操作で書く</td></tr>
-<tr><td>Markdown の表</td><td>一覧・集計</td><td>関係を表すのには向かない</td></tr>
-<tr><td>生成スクリプト（SVG）</td><td>インフラ構成（システム全体構成。図 E-01）</td><td>ほかの図と同じ部品で描き、線の端や字の重なりを機械で確かめられる</td></tr>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-07</td></tr>
+<tr><td>更新日</td><td>2027-01-01</td></tr>
+<tr><td>ドキュメント種別</td><td>棚卸し（随時更新）</td></tr>
+<tr><td>文書 ID</td><td><strong>PM-05</strong></td></tr>
+<tr><td>領域</td><td>PJ 運営</td></tr>
+<tr><td>段階</td><td>常設</td></tr>
+<tr><td>成果物</td><td>—（図の一覧）</td></tr>
+<tr><td>対象</td><td>GrowthNow 関連ドキュメント全体</td></tr>
+<tr><td>表現手段</td><td>インライン SVG（テーマ追従）。動きが要るものだけ JavaScript</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a> ・ <a href="open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="diagram-guide.html">図の描き方</a> / <a href="pj-operation-guide.html">PJ 運営ガイド</a> / <a href="system-implementation-design.html">システムインプリメント設計</a> / <a href="open-questions.html">未決事項台帳</a> / <a href="requirements-deliverables.html">成果物一覧</a></td></tr>
 </tbody></table></div>
-<h3>文字で図を描かない</h3>
-<p><strong>囲み罫線や矢印で作る「文字の図」は使わない。</strong> 視認性が低く、折り返しで崩れ、検索もできないためである。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>用途</th><th>使うもの</th></tr></thead><tbody>
-<tr><td>関係・流れ・比較</td><td><strong>SVG</strong></td></tr>
-<tr><td>ディレクトリ構成</td><td>コードブロック（これは図ではなく構造の列挙）</td></tr>
-<tr><td>式・コマンド</td><td>コードブロック</td></tr>
-</tbody></table></div>
-<h3>リンクは必ずクリックできる形にする</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>書き方</th><th>結果</th></tr></thead><tbody>
-<tr><td><code>[表示文字](URL)</code></td><td>✅ クリックできる</td></tr>
-<tr><td>URL をコードスパンに入れる</td><td>❌ クリックできない</td></tr>
-<tr><td>裸の URL</td><td>❌ クリックできない</td></tr>
-<tr><td>全角 <code>【表示文字】(URL)</code></td><td>❌ <strong>リンクにならない</strong></td></tr>
-</tbody></table></div>
-<p>公開前の機械の検査（L0 の検査 H）が、この 3 つを警告する。</p>
-<h3>種別は形で表す</h3>
-<p>何がアプリで何がデータかを形で区別する。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>種別</th><th>形</th></tr></thead><tbody>
-<tr><td>アプリ</td><td>四角</td></tr>
-<tr><td>画面</td><td>窓の枠（上に帯）</td></tr>
-<tr><td>データベース</td><td>円柱</td></tr>
-<tr><td>ストレージ</td><td>フォルダ</td></tr>
-<tr><td>API</td><td>四角と左右の端子</td></tr>
-<tr><td>イベント・キュー</td><td>横向きの円柱</td></tr>
-<tr><td>バッチ</td><td>縁が二重の四角</td></tr>
-<tr><td>外部システム</td><td>両端に二重の縦線</td></tr>
-</tbody></table></div>
-<h3>図は拡大できる</h3>
-<p>各図の右上の「⤢ 拡大」ボタン（または図そのもの）をクリックすると全画面表示になり、＋／−／等倍で倍率を変えられる（Esc または背景クリックで閉じる）。</p>
-<h3>形と色の使い分け</h3>
-<p>「どこで動くか」を形で区別する。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>対象</th><th>形</th></tr></thead><tbody>
-<tr><td>手元（ローカル端末）</td><td>見出しの付いた帯</td></tr>
-<tr><td>繰り返す工程</td><td>左から右の工程と、<strong>前へ戻る線</strong>（直線だけだと「終わる」と言ってしまう）</td></tr>
-<tr><td>クラウド</td><td>見出しの付いた帯か枠</td></tr>
-<tr><td>文書</td><td><strong>書類の形</strong>（下辺が波打つ）</td></tr>
-<tr><td>文書群</td><td>書類を<strong>重ねる</strong></td></tr>
-<tr><td>担い手</td><td>箱か帯の見出しに<strong>アイコン</strong>（人・製品のロゴ）</td></tr>
-</tbody></table></div>
-<p>アイコンは頁の中に埋め込む（外部アセットを読まない方針のため）。</p>
-<h3>書き方の決まり</h3>
-<ol>
-<li><code>&lt;svg viewBox="..."&gt;</code> を<strong>行頭から</strong>書く（生成器が素通しする条件）</li>
-<li><code>role="img"</code> と <code>aria-label</code> を付ける</li>
-<li><code>style="width:100%;height:auto;max-width:NNNpx"</code> で横はみ出しを防ぐ</li>
-<li>色は <code>var(--text)</code> <code>var(--muted)</code> <code>var(--border)</code> <code>var(--bg2)</code> <code>var(--bg3)</code> <code>var(--accent)</code> を使う</li>
-<li>強調だけ固定色を使ってよい（締切の赤、未決の橙）</li>
-</ol>
-<hr>
-<h2 id="h6">関連</h2>
-<ul>
-<li><a href="pj-operation-guide.html">PJ 運営ガイド</a></li>
-<li><a href="system-implementation-design.html">システムインプリメント設計</a></li>
-<li><a href="open-questions.html">未決事項台帳</a></li>
-<li><a href="requirements-deliverables.html">成果物一覧</a></li>
-</ul>
-  <p class="updated">生成: 2027-01-01 03:01</p>
+  <p class="updated">生成: 2027-01-01 03:07</p>
 </div>
 
 <div id="figBar">

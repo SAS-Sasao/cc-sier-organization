@@ -230,21 +230,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <h1>未決事項台帳</h1>
     <div class="metabar"><span class="tag">作成日: 2026-12-07</span><span class="tag">ドキュメント種別: 未決事項台帳（随時更新）</span><span class="tag">文書 ID: PM-04</span><span class="tag">領域: PJ 運営</span><span class="tag">段階: 常設</span><span class="tag">成果物: F-1</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">0. この台帳の使い方</a></li><li><a href="#h1">1. 未決事項</a></li><li><a href="#h2">2. 決定済み</a></li><li><a href="#h3">3. 集計</a></li><li><a href="#h4">4. 起票前の候補（N 番号）</a></li><li><a href="#h5">5. 文書別の未決 — どの文書のどこに効くか</a></li><li><a href="#h6">関連</a></li></ol></nav><div class="toc-shade" hidden></div>
-  <div class="table-wrap"><table>
-<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
-<tr><td>作成日</td><td>2026-12-07</td></tr>
-<tr><td>ドキュメント種別</td><td>未決事項台帳（随時更新）</td></tr>
-<tr><td>文書 ID</td><td><strong>PM-04</strong></td></tr>
-<tr><td>領域</td><td>PJ 運営</td></tr>
-<tr><td>段階</td><td>常設</td></tr>
-<tr><td>成果物</td><td>F-1</td></tr>
-<tr><td>対象</td><td>GrowthNow 開発 / AI 駆動開発の標準化</td></tr>
-<tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a></td></tr>
-<tr><td>方針</td><td><strong>未決がはみ出すことは許容する。ただし台帳に載っていないものは「決まった」ものとして扱われる</strong></td></tr>
-</tbody></table></div>
-<hr>
-<h3>文書の立ち位置</h3>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">0. この台帳の使い方</a></li><li><a href="#h2">1. 未決事項</a></li><li><a href="#h3">2. 決定済み</a></li><li><a href="#h4">3. 集計</a></li><li><a href="#h5">4. 起票前の候補（N 番号）</a></li><li><a href="#h6">5. 文書別の未決 — どの文書のどこに効くか</a></li><li><a href="#h7">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
@@ -440,9 +427,28 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>この文書で受け持つ成果物</strong>: 「F-1 未決事項台帳」。</p>
 <!-- /diagram:o-01 -->
-<p>本書は「状態」段にあたる。基準文書すべてから参照され、<strong>ここに載っていない未決は「決まった」ものとして扱われる</strong>。</p>
 <hr>
-<h2 id="h0">0. この台帳の使い方</h2>
+<p><strong>目的</strong>: オーナーと各頁の書き手が、まだ決まっていない問いと、もう決まったことを、番号と期限から引くための頁である。</p>
+<p><strong>背景</strong>: 基準文書すべてから参照される。<strong>ここに載っていない未決は「決まった」ものとして扱われる</strong>。</p>
+<p><strong>伝えること</strong>:</p>
+<ol>
+<li>期限の早い未決は、§3 の「期限別」で引ける。期限を過ぎたままの未決があり、引き直すかは起票前の候補にある（N24）</li>
+<li>決まったことは §2、起票前の候補は §4 にある</li>
+<li>頁の名前から引くときは、§5.2 の索引を使う</li>
+</ol>
+<h2 id="h0">全体の見取り図</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>見る所</th><th>分かること</th></tr></thead><tbody>
+<tr><td>§0</td><td>書き方の決まりと、状態の印</td></tr>
+<tr><td>§1</td><td>未決の問い（Q 番号）。決まらないと何が止まるか、決める人、期限</td></tr>
+<tr><td>§2</td><td>決まったこと（D 番号）。先頭に、番号と題だけの一覧がある</td></tr>
+<tr><td>§3</td><td>状態別と期限別の件数</td></tr>
+<tr><td>§4</td><td>起票前の候補（N 番号）</td></tr>
+<tr><td>§5.1</td><td>文書ごとに、どの未決がどの箇所に効くか</td></tr>
+<tr><td>§5.2</td><td>文書ごとに、どの節にどの未決が出てくるかの索引</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h1">0. この台帳の使い方</h2>
 <ul>
 <li><strong>問いは疑問形で書く</strong>。「〜の検討」は何も決まらないまま残る</li>
 <li><strong>決める人と期限を空欄にしない</strong>。空欄は「誰も決めない」と同義</li>
@@ -452,7 +458,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </ul>
 <blockquote>状態: 🔴 未決 / 🟡 確認中 / ⚪ 保留（理由あり） / ✅ 決定</blockquote>
 <hr>
-<h2 id="h1">1. 未決事項</h2>
+<h2 id="h2">1. 未決事項</h2>
 <h3>1.1 製品・事業（GrowthNow）</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>問い</th><th>これが決まらないと</th><th>決める人</th><th>期限</th><th>状態</th></tr></thead><tbody>
@@ -510,7 +516,33 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>Q-28</td><td>1 月必須 20 件の工数は足りるか</td><td><strong>見積もっていない</strong>。「7 週で足りるか」に答えられていない</td><td>オーナー</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h2">2. 決定済み</h2>
+<h2 id="h3">2. 決定済み</h2>
+<p>番号と題だけの一覧で、題のかっこの補いは省いた。問いの全文・答え・決めた日は、下の表にある。</p>
+<!-- decided:index -->
+<ul>
+<li>D-01: AI 駆動開発は (a) 開発手法 / (b) 製品機能 のどちらか</li>
+<li>D-02: 「キントーン化」の意味</li>
+<li>D-03: ブループリントの数値の扱い</li>
+<li>D-04: 要件定義書の読み手</li>
+<li>D-05: 1 月の対象範囲</li>
+<li>D-06: 未決事項を残したまま 1 月に出してよいか</li>
+<li>D-07: GrowthNow の対象モジュールに販売管理・生産管理・店舗管理を含むか</li>
+<li>D-08: 各モジュールはどこまでできているか</li>
+<li>D-09: 製品の括り方</li>
+<li>D-10: 1/31 の期限は何の期限か</li>
+<li>D-11: 製品の中の AI エージェントも Claude Code に寄せるか</li>
+<li>D-12: AWS と Vercel の使い分け基準は。GrowthNow はどちらか</li>
+<li>D-13: 「両方」で持つデータがデータ HUB とサービス HUB で食い違ったとき、どちらを正とするか</li>
+<li>D-14: 個別の取引で、発生元のアプリの正本とデータ HUB のどちらが正か</li>
+<li>D-15: データ HUB に何を残すか。計算のロジックはどこに置くか</li>
+<li>D-16: 既存の 830 社・18 万 Lic は移行対象か、新規開拓か。誰に売り、どの道筋で GrowthNow へつなげるか</li>
+<li>D-17: 要件定義チームに、顧客の RFP・議事録・チケット・チャットをどこまで読ませてよいか</li>
+<li>D-18: 要件定義チームが作る問合せ一覧を、顧客とどの形でやり取りするか</li>
+<li>D-19: 要件定義の入力のうち、RFP を伏せるか。定期の取り込みを API で残すか</li>
+<li>D-20: ハーネスを案件のリポジトリへどう配るか</li>
+<li>D-21: 技術スタックをどの段で誰が決めるか。既定の技術を何にするか</li>
+</ul>
+<!-- /decided:index -->
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>問い</th><th>決定</th><th>決定日</th><th>決めた人</th></tr></thead><tbody>
 <tr><td>D-01</td><td>AI 駆動開発は (a) 開発手法 / (b) 製品機能 のどちらか</td><td><strong>案件未確定のため、まず (a) を「標準化すべき仕組み」として整理する</strong>。Claude Code × GitHub（<code>gh</code>）× AWS/Vercel を前提に、Skill / Subagent / Plugin / Memory、およびドキュメント運用（HTML / MS365）を標準化する</td><td>2026-12-07</td><td>オーナー</td></tr>
@@ -536,7 +568,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>D-21</td><td>技術スタックをどの段で誰が決めるか。既定の技術を何にするか（<a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §6・<a href="implementation/17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a> §1）</td><td><strong>要件定義チームがアーキテクチャ全体図と技術スタックの案を出し、設計チームが設計に合わせて確定し、実装チームが開発の前に環境を用意する。開発は Ubuntu（Linux）と Docker、RDB は理由が無ければ PostgreSQL、それ以外は要件に合わせて選ぶ。</strong> 理由: 試しの要件定義で技術を選ぶ段が無いことが分かったため（オーナーの指摘）。インフラは別のチームが IaC で作る（IaC を何で書くかは N41 で未決）（オーナーの言葉は「これやってて思ったんだけど技術選定するフェーズがないね。要件定義の実装が完了したらそこも改善したいかも　要件定義のチームがアーキテクチャ全体図を作成→具体的な技術スタックの確定は要件定義チームで案を出し、設計チームが設計に合わせて確定。環境準備は実装チームが開発する前に必要な環境を用意する　開発は基本ubuntu（Linux）でdocker使用する。DBはpostgreを理由がなければRDBとして使用することベースで他のものは要件定義に合わせて最適な技術スタックを考えるようにしてほしい。また、インフラ環境はインフラ環境構築用のエージェントチーム（IaCで実装AWS上で環境構築することは前提だがPoCの場合はvercel/neonなどを使用する）で自立でデプロイまで行けるようにしてほしいかな。」）。残り: AWS も人の承認なしで反映まで進めるか（N54）。汎用版 0.2.0 は、本番に触れる変更は人が承認するという決まり（<a href="implementation/15-harness-parts.html">インプリメント設計「ハーネスの部品」</a> §3 の <code>infra.md</code>）に合わせて AWS を plan で止め、PoC は人の承認の環境を置かず PR のマージで反映する（マージは人。<code>poc-deploy</code> は手で起動）。オーナーの言葉（AWS も含めて「自立でデプロイまで」）との差は、オーナーに確かめていない（確認事項一覧 AI-08-52）</td><td>2026-12-19</td><td>オーナー</td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h3">3. 集計</h2>
+<h2 id="h4">3. 集計</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>状態</th><th>件数</th></tr></thead><tbody>
 <tr><td><span class="badge b-ng">🔴 未決</span></td><td><strong>38</strong></td></tr>
@@ -545,6 +577,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <p>このほか、起票前の候補が <strong>50 件</strong>ある（§4。件数には入れていない）。</p>
 <h3>期限別</h3>
+<p>🔴 だけを数えた。🟡 確認中の Q-29（期限 12/19）は入っていない。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>期限</th><th>件数</th><th>内容</th></tr></thead><tbody>
 <tr><td><strong>12/12</strong></td><td><strong>7</strong></td><td>Q-15, Q-16, Q-24, Q-25, Q-27, Q-31, <strong>Q-39</strong></td></tr>
@@ -556,7 +589,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <blockquote><strong>12/12 の 7 件は、どれも「聞けば分かる」類だ。</strong> とくに <strong>Q-25（体制）が埋まらないと、他の 23 件の「決める人」が埋まらない</strong>。ここが最初の詰まりどころになる。</blockquote>
 <blockquote><strong>Q-24（社内に既存標準があるか）も先に潰すべきだ。</strong> あれば <a href="pj-operation-guide.html">PJ 運営ガイド</a> と <a href="system-implementation-design.html">システムインプリメント設計</a> は作り直しになる。</blockquote>
 <hr>
-<h2 id="h4">4. 起票前の候補（N 番号）</h2>
+<h2 id="h5">4. 起票前の候補（N 番号）</h2>
 <p>各文書の検討で出た問いのうち、§1 に起票していないもの。<strong>番号は文書から参照されているので変えない。</strong> 起票するときは §1 へ移し、この表の状態を「→ Q-NN」にする。決まったものは §2 へ移す（N28 → D-13、N29 → D-14、N30 → D-11、N45 → D-17、N49 → D-18、N50 の一部 → D-19）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>問い</th><th>決まらないと</th><th>影響する文書・箇所</th><th>状態（決める人・期限は案）</th></tr></thead><tbody>
@@ -613,7 +646,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <blockquote>候補は <strong>50 件</strong>（N1〜N27・N31〜N55 のうち、未決と保留のもの）。</blockquote>
 <hr>
-<h2 id="h5">5. 文書別の未決 — どの文書のどこに効くか</h2>
+<h2 id="h6">5. 文書別の未決 — どの文書のどこに効くか</h2>
 <h3>5.1 文書が依存している未決</h3>
 <p>各文書が「これが決まらないと書けない」としている未決と、効く箇所。状態は §1・§2・§4 が正本である。</p>
 <h4><a href="pre-project-plan.html">事前整理の計画</a></h4>
@@ -804,14 +837,22 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <!-- /ledger:index -->
 <hr>
-<h2 id="h6">関連</h2>
-<ul>
-<li><a href="pj-operation-guide.html">PJ 運営ガイド</a></li>
-<li><a href="system-implementation-design.html">システムインプリメント設計</a></li>
-<li><a href="requirements-deliverables.html">成果物一覧</a></li>
-<li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
-</ul>
-  <p class="updated">生成: 2027-01-01 03:01</p>
+<h2 id="h7">この文書の管理</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-07</td></tr>
+<tr><td>更新日</td><td>2027-01-01</td></tr>
+<tr><td>ドキュメント種別</td><td>未決事項台帳（随時更新）</td></tr>
+<tr><td>文書 ID</td><td><strong>PM-04</strong></td></tr>
+<tr><td>領域</td><td>PJ 運営</td></tr>
+<tr><td>段階</td><td>常設</td></tr>
+<tr><td>成果物</td><td>F-1</td></tr>
+<tr><td>対象</td><td>GrowthNow 開発 / AI 駆動開発の標準化</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a></td></tr>
+<tr><td>方針</td><td><strong>未決がはみ出すことは許容する。ただし台帳に載っていないものは「決まった」ものとして扱われる</strong></td></tr>
+<tr><td>関連</td><td><a href="pj-operation-guide.html">PJ 運営ガイド</a> / <a href="system-implementation-design.html">システムインプリメント設計</a> / <a href="requirements-deliverables.html">成果物一覧</a> / <a href="diagram-inventory.html">図の棚卸し（5W2H）</a></td></tr>
+</tbody></table></div>
+  <p class="updated">生成: 2027-01-01 03:07</p>
 </div>
 
 <div id="figBar">
