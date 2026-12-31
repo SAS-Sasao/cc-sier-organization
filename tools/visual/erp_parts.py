@@ -35,12 +35,10 @@ NAME, SUB = 14, 12
 NO_HEAD = "・、。，．）」』】〉？！ー々ぁぃぅぇぉっゃゅょァィゥェォッャュョ%"      # 行の頭に置かない字
 # 小さいノートパソコン（1366×768）の表示域 625 から、上の帯 49・枠 30・すき間 10 を引いた、図に使える高さ
 LOW_H = 625 - 89
+WIDE = 1.85                  # 広く組んだ図の、幅と高さの比の下限。低い画面で本文の幅の 9 割以上を使う
 NAME_MIN = 9                 # 縮めた後の箱の名前の下限（px）
-# 9px を下回ってよい図: uid → (下限の px, 理由)。増やさない。組み直したら消す
-REDO = "横長への組み直しを待っている"
-SMALL_OK = {"OV": (7.5, "全体の詳細を 1 枚で見せる図。拡大で読む"), "OT": (7.5, "全体の詳細を 1 枚で見せる図。拡大で読む"),
-            "AR": (6.5, REDO), "A19": (7.0, REDO), "E01": (6.2, REDO), "HO": (8.2, REDO), "TXM": (8.3, REDO), "A23": (8.3, REDO),
-            "DMX": (8.7, REDO), "A27": (8.8, REDO), "A32": (8.8, REDO), "A24": (8.9, REDO)}
+# 9px を下回ってよい図: uid → (下限の px, 理由)。増やさない。横に広く組んで届かせる
+SMALL_OK = {"OV": (7.5, "全体の詳細を 1 枚で見せる図。拡大で読む"), "OT": (7.5, "全体の詳細を 1 枚で見せる図。拡大で読む")}
 HEAD = 28                    # 図の上の余白。頁の「拡大」のボタンが図に掛からないようにする
 
 
@@ -261,10 +259,11 @@ class Fig:
         if sub:
             self.text(cx, m + 14, sub, SUB, 400, M, "middle")
 
-    def lane(self, y, h, name, *, ext=False, head=94, alt=False, glyph=None, x=0):
-        """業務フローの横の帯。見出しは人の印と名前。社外は「外」の印と薄い橙の地。"""
+    def lane(self, y, h, name, *, ext=False, head=94, alt=False, glyph=None, x=0, right=None):
+        """業務フローの横の帯。見出しは人の印と名前。社外は「外」の印と薄い橙の地。right: 帯の右の端（省くと図の端まで）。"""
+        right = self.W if right is None else right
         fill = f"color-mix(in srgb,{WARN} 7%,{BG3})" if ext else BG4 if alt else BG2
-        self.back.append(f'<rect x="{x:g}" y="{y:g}" width="{W - x:g}" height="{h:g}" fill="{fill}" stroke="var(--border)"/>')
+        self.back.append(f'<rect x="{x:g}" y="{y:g}" width="{right - x:g}" height="{h:g}" fill="{fill}" stroke="var(--border)"/>')
         self.back.append(f'<rect x="{x:g}" y="{y:g}" width="{head:g}" height="{h:g}" fill="{BG4}" stroke="var(--border)"/>')
         ns = name.split("\n")
         cy = y + h / 2
@@ -504,6 +503,8 @@ class Fig:
         shown = min(self.sizes) * min(1, W / self.W, LOW_H / (self.H + self.head))
         if shown < SMALL_OK.get(self.uid, (NAME_MIN,))[0]:
             self.err.append(f"縮めた後の箱の名前が {SMALL_OK.get(self.uid, (NAME_MIN,))[0]}px を下回る: {shown:.1f}px。横長に組み直す")
+        if self.W > W and self.W / (self.H + self.head) < WIDE:
+            self.err.append(f"低い画面で左右が空く: {self.W}×{self.H + self.head}。幅は高さの {WIDE} 倍以上にする")
         # 箱の外の太字に出る製品は、図のどこかにそのアイコンがあること
         have = set(re.findall(r"<title>([^<]*)</title>", "".join(self.back + self.lines + self.front)))
         have |= {"AWS"} if "AWS Cloud" in have else set()
