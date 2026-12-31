@@ -200,7 +200,7 @@ def system_layers() -> str:
 
     # L3
     layer(222, 100, "L3 業務アプリ", "業務アプリ\n（取引の正本）", whole=True)
-    apps = [("販売管理", ["ベータ版", "Python"], None), ("生産管理", ["PoC", "Java と仮置き"], None),
+    apps = [("販売管理", ["ベータ版", "Python（仮）"], None), ("生産管理", ["PoC", "Java と仮置き"], None),
             ("店舗管理・購買", ["有無と中身は", "未確認"], "未決 Q-31"), ("HCM", ["ほぼ完成"], None),
             ("勤怠・経費・明細", ["群の分けは仮"], "未決 Q-39"), ("会計", ["群の分けは未決"], "未決 Q-39")]
     ic = {"販売管理": "Python", "生産管理": "Java"}
@@ -318,7 +318,7 @@ def system_landscape_v2() -> str:
     f.text(362, 142, "業務アプリ（ECS on Fargate）", NAME, 700)
     f.text(362, 159, "コンテナの土台は Ubuntu（仮）", SUB, 400, M)
     _icon(f, "Amazon ECS", 592, 128)
-    node(362, 170, 121, 58, "販売管理", ["Python", "ベータ版"], "pri", shape="app", icon="Python")
+    node(362, 170, 121, 58, "販売管理", ["Python（仮）", "ベータ版"], "pri", shape="app", icon="Python")
     node(493, 170, 121, 58, "生産管理", ["PoC", "Java と仮置き"], "pri", shape="app", icon="Java")
     node(362, 240, 121, 70, "HCM", ["ほぼ完成", "言語は未確認"], "pri", shape="app")
     acc = node(493, 240, 121, 70, "会計・勤怠\nほか", "経費・明細も", "pri", shape="app", future=True, tag="未決 Q-39")

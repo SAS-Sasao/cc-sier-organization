@@ -2,20 +2,20 @@
 task_id: "20261231-203000-erp-overall-image"
 org: "domain-tech-collection"
 operator: "SAS-Sasao"
-status: in-progress
+status: completed
 mode: "subagent"
 started: "2026-12-31T19:55:00"
-completed: ""
+completed: "2026-12-31T21:32:00"
 request: "全体イメージ詳細（図 A-20）に、技術のアイコン・つながり・AI 駆動開発の輪を描き、事業の全体が 1 枚で分かるようにする"
 issue_number: null
 pr_number: 1181
 subagents: [general-purpose]
 l0_gate: pass
 l0_retries: 1
-l1_gate: null
+l1_gate: pass
 l1_retries: 0
-l2_composite: 0.83
-l2_retries: 0
+l2_composite: 0.92
+l2_retries: 1
 ---
 
 ## 実行計画
@@ -34,7 +34,9 @@ l2_retries: 0
 ### general-purpose（レビューの指摘の直し）
 L2 の 1 回目は 0.83（致命軸なし、中 4・軽 5）で、全部を直した。図の全部の箱と線を台帳と照らし、仮置き・想定・未確認の印の漏れも直した。図の形・並び・アイコンは変えていない
 
+### general-purpose（L2 の 2 回目）
+0.92 で合格。1 回目の 9 件は全部直っている。軽い指摘 2 件（図 A-01 の Python の「仮」の印、決定の番号の書き漏れ）は、図のアイコンを戻す作業で直した
+
 ## 未検証
-- L2 の再採点はこれから
 - AI 受託開発が ERP に加わるという読みは解釈（確認事項一覧にある）
 - 印刷での見え方
