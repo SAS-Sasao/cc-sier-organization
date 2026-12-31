@@ -603,6 +603,9 @@ class Fig:
         body = flat("\n  ".join([d] + self.back + self.lines + self.front), u)
         # 社外の人の印に付く「外」は、読む字でなく記号。撮影の検査が小さい字と数えないように印を付ける
         body = re.sub(r'<text (?=[^>]*font-size="(?:\d|1[01])(?:\.\d+)?")([^>]*)>外</text>', r'<text \1 class="mk">外</text>', body)
+        # 箱の部品を使わずに名前を書く図（ER 図など）にも、箱の名前の印を付ける
+        if ' class="nm"' not in body:
+            body = re.sub(rf'<text ((?=[^>]*font-size="{min(self.sizes):g}")(?=[^>]*font-weight="700")[^>]*)>', r'<text \1 class="nm">', body)
         fit = (' class="fit"' if self.fit else "") + f' data-name="{min(self.sizes):g}"'      # 撮影の検査（capture.mjs）が読む
         fit += f' data-small="{u}"' if u in SMALL_OK else ""
         return (f'<svg viewBox="0 {-self.head} {self.W} {self.H + self.head}"{fit} role="img" aria-label="{escape(self.label)}" '

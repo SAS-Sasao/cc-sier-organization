@@ -23,18 +23,18 @@
   <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
-  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
-  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
-  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
-  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
-  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">ERP 製品</text>
   <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
   <a href="../architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
   <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="235" y="125" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">アーキテクチャ全体像</text>
   </a>
   <rect x="226" y="138" width="284" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="235" y="157" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">ビジネスアーキテクチャ</text>
+  <text x="235" y="157" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">ビジネスアーキテクチャ</text>
   <a href="../architecture/02-system.html"><title>システム構成を開く</title>
   <rect x="226" y="170" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="235" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">システム構成</text>
@@ -51,7 +51,7 @@
   <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
   </a>
-  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">AI 駆動開発</text>
   <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
   <a href="../system-implementation-design.html"><title>システムインプリメント設計を開く</title>
   <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -102,7 +102,7 @@
   <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
   </a>
-  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">入力と計画</text>
   <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
   <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
@@ -112,13 +112,13 @@
   <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
   </a>
-  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">要件定義から先の文書</text>
   <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
   <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
   <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
-  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">PJ 運営</text>
   <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
   <a href="../diagram-inventory.html"><title>図の棚卸しを開く</title>
   <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -144,7 +144,7 @@
   <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">確認事項一覧</text>
   </a>
-  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">学習</text>
   <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
   <a href="../basics/00-curriculum.html"><title>学習ロードマップを開く</title>
   <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -813,21 +813,21 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
   <rect x="320" y="213" width="432.0" height="26" rx="3" fill="color-mix(in srgb,var(--ok,#3b7d56) 60%,var(--bg2))" stroke="var(--ok,#3b7d56)" stroke-width="1.4"/>
   <rect x="320" y="257" width="622.1" height="26" rx="3" fill="color-mix(in srgb,var(--accent) 34%,var(--bg2))" stroke="var(--accent)" stroke-width="1.4"/>
   <text x="10" y="55" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">現状（ブループリントの記載）</text>
-  <text x="349.6" y="55" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">6 億</text>
+  <text x="349.6" y="55" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">6 億</text>
   <text x="10" y="99" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">現状（18 万 Lic × @400 円 × 12 か月）</text>
-  <text x="359.104" y="99" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">8.64 億</text>
+  <text x="359.104" y="99" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">8.64 億</text>
   <text x="437.104" y="99" text-anchor="start" font-size="12" font-weight="700" fill="var(--warn)">記載と 1.44 倍ずれる（Q-15）</text>
   <text x="10" y="143" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">@8,000 円で 30% が移行（5.4 万 Lic）</text>
-  <text x="514.624" y="143" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">51.8 億</text>
+  <text x="514.624" y="143" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">51.8 億</text>
   <text x="10" y="187" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">@8,000 円で 50% が移行（9 万 Lic）</text>
-  <text x="639.04" y="187" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">86.4 億</text>
-  <text x="10" y="231" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">@8,000 円で 69% が移行（12.5 万 Lic）</text>
-  <text x="760" y="231" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">120 億</text>
+  <text x="639.04" y="187" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">86.4 億</text>
+  <text x="10" y="231" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">@8,000 円で 69% が移行（12.5 万 Lic）</text>
+  <text x="760" y="231" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">120 億</text>
   <text x="826" y="231" text-anchor="start" font-size="12" font-weight="700" fill="var(--ok,#3b7d56)">ここで目標に届く</text>
   <text x="10" y="275" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">@8,000 円で全数が移行（18 万 Lic）</text>
-  <text x="950.08" y="275" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">172.8 億</text>
+  <text x="950.08" y="275" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">172.8 億</text>
   <path d="M752 22 V292" fill="none" stroke="var(--text)" stroke-width="2.4"/>
-  <text x="752" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">目標 120 億</text>
+  <text x="752" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">目標 120 億</text>
   <text x="10" y="314" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">ライセンス数 × 月額 × 12 か月。含めていないもの: 新規顧客の獲得・初期移行費用・受託追加開発・AX コンサルフィー</text>
   <text x="10" y="332" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">確認できていないこと: 120 億が年額か 5 年累計か ／ 18 万 Lic が何を数えた数字か（Q-15）</text>
 </svg>

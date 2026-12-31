@@ -23,11 +23,11 @@
   <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
-  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
-  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
-  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
-  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
-  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">ERP 製品</text>
   <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
   <a href="../architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
   <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -46,12 +46,12 @@
   <text x="527" y="125" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">インフラ構成</text>
   </a>
   <rect x="518" y="138" width="222" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="527" y="157" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">データモデル</text>
+  <text x="527" y="157" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">データモデル</text>
   <a href="../architecture/05-data-future.html"><title>データの置き場所と管理を開く</title>
   <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
   </a>
-  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">AI 駆動開発</text>
   <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
   <a href="../system-implementation-design.html"><title>システムインプリメント設計を開く</title>
   <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -102,7 +102,7 @@
   <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
   </a>
-  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">入力と計画</text>
   <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
   <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
@@ -112,13 +112,13 @@
   <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
   </a>
-  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">要件定義から先の文書</text>
   <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
   <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
   <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
-  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">PJ 運営</text>
   <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
   <a href="../diagram-inventory.html"><title>図の棚卸しを開く</title>
   <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -144,7 +144,7 @@
   <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">確認事項一覧</text>
   </a>
-  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">学習</text>
   <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
   <a href="../basics/00-curriculum.html"><title>学習ロードマップを開く</title>
   <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -251,125 +251,125 @@
   <path d="M1095 690 L1095 674" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M1594 521 L1608 521 L1608 59 L1594 59" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4"/>
   <path d="M1594 651 L1608 651 L1608 521" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4"/>
-  <text x="275" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">自社組織</text>
-  <text x="691" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">取引先</text>
-  <text x="1095" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">品目</text>
-  <text x="1449" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">横断</text>
-  <text x="6" y="70" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">リファレンス</text>
-  <text x="6" y="200" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">リソース</text>
-  <text x="6" y="330" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">関係</text>
-  <text x="6" y="451" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">ビジネス</text>
-  <text x="6" y="469" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">ルール</text>
-  <text x="6" y="581" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">トランザク</text>
-  <text x="6" y="599" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">ション・残高</text>
+  <text x="275" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">自社組織</text>
+  <text x="691" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">取引先</text>
+  <text x="1095" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">品目</text>
+  <text x="1449" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">横断</text>
+  <text x="6" y="70" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">リファレンス</text>
+  <text x="6" y="200" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">リソース</text>
+  <text x="6" y="330" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">関係</text>
+  <text x="6" y="451" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">ビジネス</text>
+  <text x="6" y="469" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">ルール</text>
+  <text x="6" y="581" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">トランザク</text>
+  <text x="6" y="599" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">ション・残高</text>
   <rect x="130" y="42" width="290" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="275" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">役職・組織の種別</text>
+  <text x="275" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">役職・組織の種別</text>
   <text x="275" y="78" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">共通コード 2 件</text>
   <rect x="130" y="108" width="290" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="275" y="127" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">雇用区分</text>
+  <text x="275" y="127" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">雇用区分</text>
   <text x="275" y="144" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">個別 1 件</text>
   <rect x="546" y="42" width="290" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="691" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">取引先の区分・締め</text>
+  <text x="691" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">取引先の区分・締め</text>
   <text x="691" y="78" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">共通コード 2 件</text>
   <rect x="950" y="42" width="290" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="1095" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">品目区分・分類</text>
+  <text x="1095" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">品目区分・分類</text>
   <text x="1095" y="78" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">共通コード 2 件</text>
   <rect x="1304" y="42" width="290" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="1449" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">通貨・税・勘定科目ほか</text>
+  <text x="1449" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">通貨・税・勘定科目ほか</text>
   <text x="1449" y="78" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">共通コード 6 件</text>
   <rect x="130" y="172" width="290" height="46" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
-  <text x="275" y="191" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">会社・組織・拠点・従業員</text>
+  <text x="275" y="191" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">会社・組織・拠点・従業員</text>
   <text x="275" y="208" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン 7 件</text>
   <rect x="130" y="238" width="290" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="275" y="257" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">設備・作業区</text>
+  <text x="275" y="257" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">設備・作業区</text>
   <text x="275" y="274" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">個別 1 件</text>
   <rect x="450" y="174" width="66" height="46" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
-  <text x="483" y="193" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">法人</text>
+  <text x="483" y="193" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">法人</text>
   <text x="483" y="210" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">推奨案</text>
   <rect x="459.12" y="159" width="56.88" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="487.56" y="172.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N2</text>
   <rect x="546" y="172" width="290" height="46" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
-  <text x="691" y="191" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">取引先・拠点・口座</text>
+  <text x="691" y="191" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">取引先・拠点・口座</text>
   <text x="691" y="208" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン 3 件</text>
   <rect x="546" y="238" width="290" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="691" y="257" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">取引先の担当者</text>
+  <text x="691" y="257" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">取引先の担当者</text>
   <text x="691" y="274" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">個別 1 件</text>
   <rect x="950" y="172" width="290" height="46" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
-  <text x="1095" y="191" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">品目</text>
+  <text x="1095" y="191" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">品目</text>
   <text x="1095" y="208" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン 1 件</text>
   <rect x="950" y="238" width="290" height="46" rx="4" fill="color-mix(in srgb,var(--warn) 14%,var(--bg2))" stroke="var(--warn)" stroke-width="1.2"/>
-  <text x="1095" y="257" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">ロット・シリアル</text>
+  <text x="1095" y="257" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">ロット・シリアル</text>
   <text x="1095" y="274" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">共通トランザクション 1 件</text>
   <rect x="1212" y="224" width="24" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="1224" y="237.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">仮</text>
   <rect x="130" y="302" width="290" height="46" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
-  <text x="275" y="321" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">所属・階層・原価の対応</text>
+  <text x="275" y="321" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">所属・階層・原価の対応</text>
   <text x="275" y="338" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン 3 件</text>
   <rect x="546" y="302" width="290" height="46" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
-  <text x="691" y="321" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">取引口座・役割ほか</text>
+  <text x="691" y="321" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">取引口座・役割ほか</text>
   <text x="691" y="338" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン 3 件</text>
   <rect x="546" y="368" width="290" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="691" y="387" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">得意先 × 担当営業</text>
+  <text x="691" y="387" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">得意先 × 担当営業</text>
   <text x="691" y="404" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">個別 1 件</text>
   <rect x="950" y="302" width="290" height="46" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
-  <text x="1095" y="321" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">品目×拠点・代替品</text>
+  <text x="1095" y="321" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">品目×拠点・代替品</text>
   <text x="1095" y="338" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン 2 件</text>
   <rect x="1176" y="288" width="60" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="1206" y="301.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">拠点は仮</text>
   <rect x="950" y="368" width="290" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="1095" y="387" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">取引先の品番</text>
+  <text x="1095" y="387" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">取引先の品番</text>
   <text x="1095" y="404" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">個別 1 件</text>
   <rect x="1304" y="302" width="290" height="46" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
-  <text x="1449" y="321" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">コード対応表</text>
+  <text x="1449" y="321" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">コード対応表</text>
   <text x="1449" y="338" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン 1 件</text>
   <rect x="130" y="432" width="290" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="275" y="451" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">承認経路・人事の規程</text>
+  <text x="275" y="451" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">承認経路・人事の規程</text>
   <text x="275" y="468" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">個別 3 件</text>
   <rect x="332" y="418" width="84" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="374" y="431.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">承認は要判断</text>
   <rect x="546" y="432" width="290" height="46" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
-  <text x="691" y="451" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">取引条件</text>
+  <text x="691" y="451" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">取引条件</text>
   <text x="691" y="468" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン 1 件（付帯）</text>
   <rect x="775.12" y="418" width="56.88" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="803.56" y="431.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N4</text>
   <rect x="546" y="498" width="290" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="691" y="517" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">与信・価格・仕入単価</text>
+  <text x="691" y="517" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">与信・価格・仕入単価</text>
   <text x="691" y="534" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">個別 3 件</text>
   <rect x="950" y="432" width="290" height="46" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
-  <text x="1095" y="451" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">単位換算・在庫ルール</text>
+  <text x="1095" y="451" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">単位換算・在庫ルール</text>
   <text x="1095" y="468" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン 2 件（付帯）</text>
   <rect x="1176" y="418" width="60" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="1206" y="431.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">在庫は仮</text>
   <rect x="950" y="498" width="290" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="1095" y="517" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">価格表・部品表・補充</text>
+  <text x="1095" y="517" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">価格表・部品表・補充</text>
   <text x="1095" y="534" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">個別 3 件</text>
   <rect x="1304" y="432" width="290" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="1449" y="451" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">採番・端数処理</text>
+  <text x="1449" y="451" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">採番・端数処理</text>
   <text x="1449" y="468" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">共通コード 2 件</text>
   <rect x="1304" y="498" width="290" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="1449" y="517" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">仕訳の決め方</text>
+  <text x="1449" y="517" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">仕訳の決め方</text>
   <text x="1449" y="534" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">個別 1 件</text>
   <rect x="130" y="562" width="290" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="275" y="581" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">勤怠・給与・評価の記録</text>
+  <text x="275" y="581" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">勤怠・給与・評価の記録</text>
   <text x="275" y="598" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">個別 1 件</text>
   <rect x="546" y="562" width="290" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="691" y="581" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">受注〜請求・発注・受入</text>
+  <text x="691" y="581" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">受注〜請求・発注・受入</text>
   <text x="691" y="598" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">個別 2 件</text>
   <rect x="950" y="562" width="290" height="46" rx="4" fill="color-mix(in srgb,var(--warn) 14%,var(--bg2))" stroke="var(--warn)" stroke-width="1.2"/>
-  <text x="1095" y="581" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">在庫の移動と残高・引当</text>
+  <text x="1095" y="581" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">在庫の移動と残高・引当</text>
   <text x="1095" y="598" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">共通トランザクション 2 件</text>
   <rect x="1093.2" y="548" width="142.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="1164.6" y="561.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">仮 Q-40・引当は要判断</text>
   <rect x="950" y="628" width="290" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="1095" y="647" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">製造指図・POS の売上</text>
+  <text x="1095" y="647" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">製造指図・POS の売上</text>
   <text x="1095" y="664" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">個別 2 件</text>
   <rect x="1304" y="562" width="290" height="46" rx="4" fill="color-mix(in srgb,var(--warn) 14%,var(--bg2))" stroke="var(--warn)" stroke-width="1.2"/>
-  <text x="1449" y="581" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">伝票の連結</text>
+  <text x="1449" y="581" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">伝票の連結</text>
   <text x="1449" y="598" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">共通トランザクション 1 件</text>
   <rect x="1566" y="548" width="24" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="1578" y="561.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">仮</text>
   <rect x="1304" y="628" width="290" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="1449" y="647" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">仕訳・元帳</text>
+  <text x="1449" y="647" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">仕訳・元帳</text>
   <text x="1449" y="664" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">個別 1 件</text>
   <path d="M1101 172 L1095 162 L1089 172" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M1089 95 L1101 95" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
@@ -523,60 +523,60 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う。そ�
   <path d="M360 390 L360 150" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M430 390 L430 150" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M920 390 L920 345 L470 345 L470 150" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
-  <text x="14" y="22" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">hub スキーマ — ゴールデンマスタ（品目の例）</text>
+  <text x="14" y="22" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">hub スキーマ — ゴールデンマスタ（品目の例）</text>
   <rect x="10" y="40" width="210" height="91" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.2"/><rect x="11" y="41" width="208" height="25" rx="3" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))"/><line x1="10" y1="66" x2="220" y2="66" stroke="var(--accent)" stroke-width="1"/>
-  <text x="115" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">コード対応表</text>
+  <text x="115" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">コード対応表</text>
   <text x="19" y="84" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">販売の商品コード</text>
   <text x="19" y="103" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">全社品目 ID</text>
   <text x="19" y="122" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">移行期は必須</text>
   <rect x="290" y="40" width="250" height="110" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.2"/><rect x="291" y="41" width="248" height="25" rx="3" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))"/><line x1="290" y1="66" x2="540" y2="66" stroke="var(--accent)" stroke-width="1"/>
-  <text x="415" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">ID 台帳</text>
+  <text x="415" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">ID 台帳</text>
   <text x="299" y="84" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">全社品目 ID</text>
   <text x="299" y="103" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">作った日</text>
   <text x="299" y="122" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">廃止した日</text>
   <text x="299" y="141" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">中身は変えない</text>
   <rect x="610" y="40" width="220" height="129" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.2"/><rect x="611" y="41" width="218" height="25" rx="3" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))"/><line x1="610" y1="66" x2="830" y2="66" stroke="var(--accent)" stroke-width="1"/>
-  <text x="720" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">版</text>
+  <text x="720" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">版</text>
   <text x="619" y="84" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">全社品目 ID</text>
   <text x="619" y="103" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">名称・基準単位</text>
   <text x="619" y="122" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">税区分・JAN</text>
   <text x="619" y="141" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">有効期間（4/1〜）</text>
   <text x="619" y="160" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">版を足していく</text>
   <rect x="900" y="40" width="174" height="110" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/><rect x="901" y="41" width="172" height="25" rx="3" fill="var(--bg2)"/><line x1="900" y1="66" x2="1074" y2="66" stroke="var(--muted)" stroke-width="1"/>
-  <text x="987" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">共通コード</text>
+  <text x="987" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">共通コード</text>
   <text x="909" y="84" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">コード値</text>
   <text x="909" y="103" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">品目区分・単位・税区分</text>
   <text x="909" y="122" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">区分の名前が変わっても</text>
   <text x="909" y="141" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">版は直さない</text>
   <rect x="10" y="200" width="230" height="110" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.2"/><rect x="11" y="201" width="228" height="25" rx="3" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))"/><line x1="10" y1="226" x2="240" y2="226" stroke="var(--accent)" stroke-width="1"/>
-  <text x="125" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">付帯ルール</text>
+  <text x="125" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">付帯ルール</text>
   <text x="19" y="244" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">全社品目 ID</text>
   <text x="19" y="263" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">単位換算</text>
   <text x="19" y="282" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">在庫の管理ルール</text>
   <text x="19" y="301" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">1 件に付く値だけハブ（§3.2）</text>
   <rect x="610" y="200" width="220" height="110" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.2"/><rect x="611" y="201" width="218" height="25" rx="3" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))"/><line x1="610" y1="226" x2="830" y2="226" stroke="var(--accent)" stroke-width="1"/>
-  <text x="720" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">関係</text>
+  <text x="720" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">関係</text>
   <text x="619" y="244" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">ID・ID</text>
   <text x="619" y="263" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">種類</text>
   <text x="619" y="282" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">有効期間</text>
   <text x="619" y="301" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">品目 × 拠点、代替品など</text>
   <rect x="900" y="200" width="174" height="72" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.2"/><rect x="901" y="201" width="172" height="25" rx="3" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))"/><line x1="900" y1="226" x2="1074" y2="226" stroke="var(--accent)" stroke-width="1"/>
-  <text x="987" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">別の ID 台帳</text>
+  <text x="987" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">別の ID 台帳</text>
   <text x="909" y="244" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">拠点・組織・取引先の ID</text>
   <text x="909" y="263" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">同じ型で作る</text>
-  <text x="14" y="356" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">各アプリのスキーマ — アプリだけが使う属性</text>
+  <text x="14" y="356" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">各アプリのスキーマ — アプリだけが使う属性</text>
   <rect x="130" y="390" width="260" height="91" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/><rect x="131" y="391" width="258" height="25" rx="3" fill="var(--bg2)"/><line x1="130" y1="416" x2="390" y2="416" stroke="var(--muted)" stroke-width="1"/>
-  <text x="260" y="408" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">販売（sales）</text>
+  <text x="260" y="408" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">販売（sales）</text>
   <text x="139" y="434" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">全社品目 ID（外部キー）</text>
   <text x="139" y="453" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">販売単位・標準売価</text>
   <text x="139" y="472" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">販売の可否</text>
   <rect x="405" y="390" width="260" height="91" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/><rect x="406" y="391" width="258" height="25" rx="3" fill="var(--bg2)"/><line x1="405" y1="416" x2="665" y2="416" stroke="var(--muted)" stroke-width="1"/>
-  <text x="535" y="408" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">生産（production）</text>
+  <text x="535" y="408" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">生産（production）</text>
   <text x="414" y="434" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">全社品目 ID（外部キー）</text>
   <text x="414" y="453" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">部品表・工順</text>
   <text x="414" y="472" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">リードタイム</text>
   <rect x="790" y="390" width="260" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/><rect x="791" y="391" width="258" height="25" rx="3" fill="var(--bg2)"/><line x1="790" y1="416" x2="1050" y2="416" stroke="var(--muted)" stroke-width="1"/>
-  <text x="920" y="408" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">拡張（ext）</text>
+  <text x="920" y="408" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">拡張（ext）</text>
   <text x="799" y="434" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">全社品目 ID（外部キー）</text>
   <text x="799" y="453" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">顧客が足した項目</text>
   <text x="255" y="73" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">対応</text>
@@ -706,22 +706,22 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う。そ�
   <text x="118" y="159" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">アプリごとに別の値は</text>
   <text x="118" y="176" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">数えない</text>
   <rect x="10" y="320" width="200" height="66" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="110" y="340.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">個別アプリ</text>
+  <text x="110" y="340.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">個別アプリ</text>
   <text x="110" y="357.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">そのアプリのスキーマ</text>
   <text x="110" y="374.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">（全社 ID は持つ）</text>
   <rect x="250" y="320" width="200" height="66" rx="4" fill="color-mix(in srgb,var(--warn) 14%,var(--bg2))" stroke="var(--warn)" stroke-width="1.2"/>
-  <text x="350" y="349" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">共通トランザクション</text>
+  <text x="350" y="349" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">共通トランザクション</text>
   <text x="350" y="366" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ハブ。例: 在庫</text>
   <rect x="387.2" y="306" width="58.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="416.6" y="319.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">仮 Q-40</text>
   <rect x="490" y="320" width="200" height="66" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
-  <text x="590" y="349" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">ゴールデンマスタ</text>
+  <text x="590" y="349" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">ゴールデンマスタ</text>
   <text x="590" y="366" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ハブ。申請と承認で更新</text>
   <rect x="740" y="176" width="200" height="58" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="840" y="201" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">共通コード（製品共通）</text>
+  <text x="840" y="201" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">共通コード（製品共通）</text>
   <text x="840" y="218" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">提供元が全テナントへ配る</text>
   <rect x="830" y="320" width="214" height="66" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="937" y="349" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">共通コード（テナント設定）</text>
+  <text x="937" y="349" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">共通コード（テナント設定）</text>
   <text x="937" y="366" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ハブ。顧客が管理画面で設定</text>
   <text x="230" y="77" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">はい</text>
   <text x="470" y="77" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">いいえ</text>
@@ -734,7 +734,7 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う。そ�
   <text x="598" y="222" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">はい</text>
   <text x="848" y="146" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">はい</text>
   <text x="1058" y="220" text-anchor="end" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">いいえ</text>
-  <text x="10" y="414" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">1 つのエンティティを丸ごと仕分けるのではない。属性ごとに同じ問いを当てる（品目なら、税区分はゴールデン・部品表は個別。§4）。</text>
+  <text x="10" y="414" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">1 つのエンティティを丸ごと仕分けるのではない。属性ごとに同じ問いを当てる（品目なら、税区分はゴールデン・部品表は個別。§4）。</text>
   <text x="10" y="452" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
   <rect x="50" y="440" width="26" height="16" rx="3" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
   <text x="82" y="452" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">ゴールデンマスタ</text>

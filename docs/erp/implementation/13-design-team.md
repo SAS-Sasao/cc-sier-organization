@@ -23,11 +23,11 @@
   <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
-  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
-  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
-  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
-  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
-  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">ERP 製品</text>
   <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
   <a href="../architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
   <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -53,7 +53,7 @@
   <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
   </a>
-  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">AI 駆動開発</text>
   <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
   <a href="../system-implementation-design.html"><title>システムインプリメント設計を開く</title>
   <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -93,7 +93,7 @@
   <text x="527" y="355" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">顧客からの改修受付</text>
   </a>
   <rect x="518" y="368" width="222" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="527" y="387" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">エージェントチームとハーネス</text>
+  <text x="527" y="387" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">エージェントチームとハーネス</text>
   <a href="../implementation/09-bdd-loop.html"><title>BDD のループを開く</title>
   <rect x="518" y="400" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="419" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">BDD のループ</text>
@@ -102,7 +102,7 @@
   <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
   </a>
-  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">入力と計画</text>
   <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
   <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
@@ -112,13 +112,13 @@
   <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
   </a>
-  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">要件定義から先の文書</text>
   <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
   <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
   <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
-  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">PJ 運営</text>
   <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
   <a href="../diagram-inventory.html"><title>図の棚卸しを開く</title>
   <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -144,7 +144,7 @@
   <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">確認事項一覧</text>
   </a>
-  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">学習</text>
   <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
   <a href="../basics/00-curriculum.html"><title>学習ロードマップを開く</title>
   <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -447,47 +447,47 @@
   <path d="M296 470 L10 470 L10 66 L26 66" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M572 470 L536 470" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <rect x="26" y="30" width="230" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/><rect x="27" y="31" width="228" height="25" rx="3" fill="var(--bg2)"/><line x1="26" y1="56" x2="256" y2="56" stroke="var(--muted)" stroke-width="1"/>
-  <text x="141" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要望一覧（要件定義）</text>
+  <text x="141" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">要望一覧（要件定義）</text>
   <text x="35" y="74" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">RQ-001 要望・出典</text>
   <text x="35" y="93" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">扱い（要件にした／対象外）</text>
   <rect x="26" y="180" width="230" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/><rect x="27" y="181" width="228" height="25" rx="3" fill="var(--bg2)"/><line x1="26" y1="206" x2="256" y2="206" stroke="var(--muted)" stroke-width="1"/>
-  <text x="141" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">業務要件・業務フロー</text>
+  <text x="141" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">業務要件・業務フロー</text>
   <text x="35" y="224" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">BR-NNN 業務要件・BP-NN</text>
   <text x="35" y="243" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">要望 ID（FK）・誰の業務か</text>
   <rect x="296" y="100" width="240" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/><rect x="297" y="101" width="238" height="25" rx="3" fill="var(--bg2)"/><line x1="296" y1="126" x2="536" y2="126" stroke="var(--muted)" stroke-width="1"/>
-  <text x="416" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">機能一覧</text>
+  <text x="416" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">機能一覧</text>
   <text x="305" y="144" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">FN-NNN 機能</text>
   <text x="305" y="163" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">業務要件 ID（多対多）・要望 ID（FK）</text>
   <rect x="572" y="20" width="200" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/><rect x="573" y="21" width="198" height="25" rx="3" fill="var(--bg2)"/><line x1="572" y1="46" x2="772" y2="46" stroke="var(--muted)" stroke-width="1"/>
-  <text x="672" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">画面一覧・画面設計書</text>
+  <text x="672" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">画面一覧・画面設計書</text>
   <text x="581" y="64" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">SC-NNN 画面</text>
   <text x="581" y="83" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">機能 ID（FK）・画面の項目</text>
   <rect x="572" y="110" width="200" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/><rect x="573" y="111" width="198" height="25" rx="3" fill="var(--bg2)"/><line x1="572" y1="136" x2="772" y2="136" stroke="var(--muted)" stroke-width="1"/>
-  <text x="672" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">API 一覧・API 定義</text>
+  <text x="672" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">API 一覧・API 定義</text>
   <text x="581" y="154" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">API-NNN エンドポイント</text>
   <text x="581" y="173" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">機能 ID（FK）・入出力の項目</text>
   <rect x="572" y="226" width="200" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/><rect x="573" y="227" width="198" height="25" rx="3" fill="var(--bg2)"/><line x1="572" y1="252" x2="772" y2="252" stroke="var(--muted)" stroke-width="1"/>
-  <text x="672" y="244" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">バッチ一覧</text>
+  <text x="672" y="244" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">バッチ一覧</text>
   <text x="581" y="270" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">BT-NN バッチ</text>
   <text x="581" y="289" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">機能 ID（FK）・入出力</text>
   <rect x="572" y="316" width="200" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/><rect x="573" y="317" width="198" height="25" rx="3" fill="var(--bg2)"/><line x1="572" y1="342" x2="772" y2="342" stroke="var(--muted)" stroke-width="1"/>
-  <text x="672" y="334" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">外部 IF 一覧・IF 定義</text>
+  <text x="672" y="334" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">外部 IF 一覧・IF 定義</text>
   <text x="581" y="360" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">IF-NN 相手・方向・方式</text>
   <text x="581" y="379" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">機能 ID（FK）・項目の行き先</text>
   <rect x="888" y="20" width="196" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/><rect x="889" y="21" width="194" height="25" rx="3" fill="var(--bg2)"/><line x1="888" y1="46" x2="1084" y2="46" stroke="var(--muted)" stroke-width="1"/>
-  <text x="986" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">エンティティ一覧・定義</text>
+  <text x="986" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">エンティティ一覧・定義</text>
   <text x="897" y="64" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">エンティティ ID（台帳 K3）</text>
   <text x="897" y="83" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">属性・型・制約</text>
   <rect x="888" y="168" width="196" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/><rect x="889" y="169" width="194" height="25" rx="3" fill="var(--bg2)"/><line x1="888" y1="194" x2="1084" y2="194" stroke="var(--muted)" stroke-width="1"/>
-  <text x="986" y="186" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">CRUD マトリックス</text>
+  <text x="986" y="186" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">CRUD マトリックス</text>
   <text x="897" y="212" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">機能 ID × エンティティ ID</text>
   <text x="897" y="231" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">C / R / U / D</text>
   <rect x="296" y="434" width="240" height="72" rx="4" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.2"/><rect x="297" y="435" width="238" height="25" rx="3" fill="color-mix(in srgb,var(--warn) 14%,var(--bg2))"/><line x1="296" y1="460" x2="536" y2="460" stroke="var(--warn)" stroke-width="1"/>
-  <text x="416" y="452" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">シナリオ（*.feature）</text>
+  <text x="416" y="452" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">シナリオ（*.feature）</text>
   <text x="305" y="478" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">Scenario（要件 ID のタグ）</text>
   <text x="305" y="497" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">@RQ・@FN（FK）</text>
   <rect x="572" y="434" width="200" height="72" rx="4" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.2"/><rect x="573" y="435" width="198" height="25" rx="3" fill="color-mix(in srgb,var(--warn) 14%,var(--bg2))"/><line x1="572" y1="460" x2="772" y2="460" stroke="var(--warn)" stroke-width="1"/>
-  <text x="672" y="452" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">テストと結果</text>
+  <text x="672" y="452" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">テストと結果</text>
   <text x="581" y="478" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">テスト（tests/）</text>
   <text x="581" y="497" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">シナリオ（FK）・結果</text>
   <path d="M147 180 L141 170 L135 180" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
@@ -520,7 +520,7 @@
   <path d="M19 60 L19 72" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M572 464 L562 470 L572 476" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M543 476 L543 464" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
-  <text x="12" y="548" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">検査（trace-check の案）— 次などを見つけたら落とす。全部は図の下の表</text>
+  <text x="12" y="548" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">検査（trace-check の案）— 次などを見つけたら落とす。全部は図の下の表</text>
   <text x="12" y="568" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">要件にした要望が、業務要件を通じて機能につながらない</text>
   <text x="560" y="568" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">機能に画面・API・バッチのどれもつながっていない</text>
   <text x="12" y="586" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">画面・API の項目がエンティティの属性に無い</text>
