@@ -293,13 +293,17 @@ def overview_v2() -> str:
     goal = f.box(bx, 474, bw, 92, "目標", ["120 億 / 5 年以内", "@8,000 円（20 倍）", "社数・ライセンスは同じ"])
     now = f.box(bx, 614, bw, 110, "現状クラウドサービス", ["6 億（@400 円/月）", "830 社・18 万ライセンス", "勤怠・経費・明細の利用", "年額かは未確認"], num=3, tag="未決 Q-15")
     f.link((now.x + 40, now.y), (now.x + 40, goal.b), label="単価を 20 倍に", at=(now.x + 48, 588), anchor="start")
-    f.target(RX + 4, 1252, RW - 8, 286, BG3)
+    f.target(RX + 4, 1252, RW - 8, 328, BG3)
     f.text(RX + RW / 2, 1274, "収益源", NAME, 700, T, "middle")
     f.text(RX + RW / 2, 1292, "番号は、出どころの段", SUB, 400, M, "middle")
-    for i, (no, n, s) in enumerate([(3, "ライセンスフィー", "本体の利用料（月額）"), (6, "初期移行費用", "レガシーの AX 移行"),
-                                    (6, "受託追加開発", "他新規開発"), (2, "AX コンサルフィー", "AX コンサルティング")]):
-        b = f.box(bx, 1304 + i * 58, bw, 48, n, s)
-        f.badge(b.x + 14, b.cy, str(no))
+    y = 1304
+    for n, src in [("ライセンスフィー", [(3, "本体の利用料（月額）")]), ("初期移行費用", [(3, "導入のとき"), (6, "レガシーの AX 移行")]),
+                   ("受託追加開発", [(3, "導入後のアドオン"), (6, "他新規開発")]), ("AX コンサルフィー", [(2, "AX コンサルティング")])]:
+        two = len(src) > 1
+        b = f.box(bx, y, bw, 70 if two else 48, n, [s for _, s in src])
+        for k, (no, _) in enumerate(src):
+            f.badge(b.x + 14, b.cy + (k * 21 - 3 if two else 0), str(no))      # 出どころの行の頭にそろえる
+        y += b.h + 10
     f.use("badge")
     f.legend(2120, {"shape:db": "DB", "badge": "段の番号", "main": "★ ブループリントの黄色の網掛け（1 月の主な対象）", "future": "将来作る", "tag": "未決。番号は台帳の番号",
                     "target": "枠の中の全部が相手", "solid": "支える・渡す", "dash": "後から写す・移す"})

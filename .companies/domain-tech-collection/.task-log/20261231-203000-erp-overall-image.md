@@ -1,0 +1,37 @@
+---
+task_id: "20261231-203000-erp-overall-image"
+org: "domain-tech-collection"
+operator: "SAS-Sasao"
+status: in-progress
+mode: "subagent"
+started: "2026-12-31T19:55:00"
+completed: ""
+request: "全体イメージ詳細（図 A-20）に、技術のアイコン・つながり・AI 駆動開発の輪を描き、事業の全体が 1 枚で分かるようにする"
+issue_number: null
+pr_number: null
+subagents: [general-purpose]
+l0_gate: pass
+l0_retries: 1
+l1_gate: null
+l1_retries: 0
+l2_composite: null
+l2_retries: 0
+---
+
+## 実行計画
+- **実行モード**: subagent
+- **アサインされたロール**: general-purpose（図と文）
+- **参照したマスタ**: company-erp の Skill、quality-gates
+- **判断理由**: 図 1 枚と、その図を指す文だけの直しなので、1 名で行う。見本の了承を先に取り、その後に頁へ入れた
+
+## エージェント作業ログ
+### general-purpose（見本）
+図 A-20 を描き直した。1 回目の画像で、札が名前に掛かる所、線が字を通る所、印の崩れを見つけて直した
+
+### general-purpose（頁への反映）
+3 つの頁に図を入れ、アーキテクチャ全体像 §1.1・§1.3 とビジネスアーキテクチャ §1.1 を図に合わせた。初期移行費用と受託追加開発は、本体と請負のどちらからも発生する書き方にそろえた。L0 は未決の索引が古くて 1 回落ち、索引を書き出して PASS（致命 0・警告 1）
+
+## 未検証
+- 別の担当のレビュー（L2）はこれから
+- AI 受託開発が ERP に加わるという読みは解釈（確認事項一覧にある）
+- 印刷での見え方
