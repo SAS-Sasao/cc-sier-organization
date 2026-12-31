@@ -230,9 +230,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <h1>図の描き方 — 手段の選び方と、形・色・書き方の決まり</h1>
     <div class="metabar"><span class="tag">作成日: 2027-01-01（図の棚卸しから分けた）</span><span class="tag">ドキュメント種別: 手順（随時更新）</span><span class="tag">文書 ID: PM-08</span><span class="tag">領域: PJ 運営</span><span class="tag">段階: 常設</span><span class="tag">成果物: —</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. 手段の選び方</a></li><li><a href="#h2">2. 文字で図を描かない</a></li><li><a href="#h3">3. 種別は形で表す</a></li><li><a href="#h4">4. 形と色の使い分け</a></li><li><a href="#h5">5. 書き方の決まり</a></li><li><a href="#h6">6. リンクは必ずクリックできる形にする</a></li><li><a href="#h7">7. 図は拡大できる</a></li><li><a href="#h8">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. 手段の選び方</a></li><li><a href="#h2">2. 文字で図を描かない</a></li><li><a href="#h3">3. 種別は形で表す</a></li><li><a href="#h4">4. 動く場所と担い手も形で表す</a></li><li><a href="#h5">5. 書き方の決まり</a></li><li><a href="#h6">6. リンクは必ずクリックできる形にする</a></li><li><a href="#h7">7. 図は拡大できる</a></li><li><a href="#h8">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
   <h3>文書の立ち位置</h3>
-<p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <p><strong>この文書</strong>: <a href="diagram-inventory.html">図の棚卸し</a>から分けた頁。図では、元の文書を太い枠で示す。</p>
 <div class="fig">
@@ -429,7 +428,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <!-- /diagram:o-01 -->
 <hr>
 <p><strong>目的</strong>: 図を描く担当が、手段・形・色・書き方の決まりを引くための頁である。</p>
-<p><strong>背景</strong>: 図の番号・置き場所・状態は、<a href="diagram-inventory.html">図の棚卸し（5W2H）</a>にある。</p>
+<p><strong>背景</strong>: 図の一覧と描き方が 1 頁に混ざって引きにくかったため、分けた。図の番号・置き場所・状態は、<a href="diagram-inventory.html">図の棚卸し（5W2H）</a>にある。</p>
 <p><strong>伝えること</strong>:</p>
 <ol>
 <li>既定はインライン SVG で、文字で図を描かない</li>
@@ -440,8 +439,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>見る所</th><th>分かること</th></tr></thead><tbody>
 <tr><td>§1・§2</td><td>SVG・JavaScript・表のどれを使うか。文字の図の代わりに使うもの</td></tr>
-<tr><td>§3・§4</td><td>種別ごとの形と、動く場所ごとの形</td></tr>
-<tr><td>§5</td><td>SVG の書き方の決まり 5 つ</td></tr>
+<tr><td>§3・§4</td><td>種別ごとの形と、動く場所・担い手ごとの形</td></tr>
+<tr><td>§5</td><td>SVG の書き方の決まり 5 つ（色はここ）</td></tr>
 <tr><td>§6・§7</td><td>リンクの書き方と、図の拡大の使い方</td></tr>
 </tbody></table></div>
 <hr>
@@ -477,7 +476,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>外部システム</td><td>両端に二重の縦線</td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h4">4. 形と色の使い分け</h2>
+<h2 id="h4">4. 動く場所と担い手も形で表す</h2>
 <p>「どこで動くか」を形で区別する。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>対象</th><th>形</th></tr></thead><tbody>
@@ -527,7 +526,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a> ・ <a href="open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="diagram-inventory.html">図の棚卸し（5W2H）</a> / <a href="implementation/06-docs-generation.html">インプリメント設計「ドキュメント生成」</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 02:51</p>
+  <p class="updated">生成: 2027-01-01 02:59</p>
 </div>
 
 <div id="figBar">
