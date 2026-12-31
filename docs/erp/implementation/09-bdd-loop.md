@@ -416,6 +416,7 @@ AI はこの場の前に、要件定義書から黄・青・緑の下書きを�
   <path d="M924 465 L987 465 L987 514" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA27)"/>
   <path d="M1038 551 L1057 551" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA27)"/>
   <path d="M645 68 L645 22 L417 22 L417 156" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aA27)"/>
+  <path d="M645 142 L645 279 L582 279" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aA27)"/>
   <path d="M759 402 L759 414 L531 414 L531 316" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aA27)"/>
   <text x="9" y="88.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">build-loop と</text>
   <text x="9" y="105.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">Actions</text>
@@ -497,7 +498,7 @@ AI はこの場の前に、要件定義書から黄・青・緑の下書きを�
   <text x="10" y="673.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">仕様の誤りの疑い（シナリオが矛盾する）</text>
   <text x="10" y="690.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">検査やテストを弱めたい</text>
   <text x="10" y="707.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">費用の上限に達した（額は未決）</text>
-  <text x="10" y="724.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)"> </text>
+  <text x="10" y="724.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">ほかの条件は、BDD のループ §4.3</text>
   <text x="10" y="741.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)"> </text>
   <rect x="364" y="608" width="356" height="156" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
   <text x="374" y="639.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">ループの外で守る（AI が変えられない）</text>

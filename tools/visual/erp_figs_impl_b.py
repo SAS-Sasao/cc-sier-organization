@@ -55,13 +55,14 @@ def bdd_loop_v2() -> str:
     f.link(b8.right, e.left)
     f.link(b5.top, (b5.cx, 22), (b3.cx, 22), b3.top, dash=True,
            label="落ちた: 失敗を記録して 3・4 へ戻る（上限 5 周の案）", at=((b3.cx + b5.cx) / 2, 15))
+    f.link(b5.bottom, (b5.cx, b4.cy), b4.right, dash=True)
     yb = ys[3] + 92
     f.link(b6.bottom, (b6.cx, yb), (b4.cx, yb), b4.bottom, dash=True, label="指摘があれば 4 へ戻る", at=(622, yb - 6))
 
     y += 14
     f.box(0, y, 356, 156, "人を呼んで止める（loop:blocked）",
           ["やり直しの上限に達した（5 周の案）", "仕様の誤りの疑い（シナリオが矛盾する）", "検査やテストを弱めたい",
-           "費用の上限に達した（額は未決）", " ", " "], align="start")
+           "費用の上限に達した（額は未決）", "ほかの条件は、BDD のループ §4.3", " "], align="start")
     f.box(364, y, 356, 156, "ループの外で守る（AI が変えられない）",
           ["hooks H3: 仕様書と期待値の書き換えを止める", "（features・design・unit）", "hooks H6: 速い検査が通るまで終わらせない",
            "CODEOWNERS: specs/ は PM と業務の担当", "ルールセット: main は PR と検査の合格が必須", " "], align="start", main=True)
