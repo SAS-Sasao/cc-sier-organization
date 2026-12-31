@@ -6,7 +6,7 @@
 
 <!-- diagram:o-01 -->
 
-<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -220,7 +220,7 @@
 
 <!-- diagram:a-04 -->
 
-<svg viewBox="0 -28 1084 854" role="img" aria-label="汎化したデータモデル。縦はリファレンス・リソース・関係・ビジネスルール・トランザクションと残高の 5 層、横は自社組織・取引先・品目・横断の 4 主題。升目ごとに代表の名前と件数を書き、63 件のうち MDM の外の 1 件を除く 62 件を入れた。区分はゴールデンマスタ 23、共通コード 14、共通トランザクション 4（仮）、個別アプリ 21。線は参照で、鳥の足が多の側。会社と取引先は法人を指す（推奨案。N2 で未決）。所属などの関係は会社・組織の升目を、取引口座は取引先と会社を、品目×拠点は品目と拠点を、取引条件は取引口座を、単位換算と在庫ルールは品目を、在庫の移動は品目×拠点を指す。伝票の連結は各アプリの伝票と在庫を結ぶ。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 854" class="fit" data-name="14" data-small="DMX" role="img" aria-label="汎化したデータモデル。縦はリファレンス・リソース・関係・ビジネスルール・トランザクションと残高の 5 層、横は自社組織・取引先・品目・横断の 4 主題。升目ごとに代表の名前と件数を書き、63 件のうち MDM の外の 1 件を除く 62 件を入れた。区分はゴールデンマスタ 23、共通コード 14、共通トランザクション 4（仮）、個別アプリ 21。線は参照で、鳥の足が多の側。会社と取引先は法人を指す（推奨案。N2 で未決）。所属などの関係は会社・組織の升目を、取引口座は取引先と会社を、品目×拠点は品目と拠点を、取引条件は取引口座を、単位換算と在庫ルールは品目を、在庫の移動は品目×拠点を指す。伝票の連結は各アプリの伝票と在庫を結ぶ。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aDMX" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bDMX" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="114" y="0" width="180" height="28" rx="4" fill="var(--bg4)" stroke="none"/>
   <rect x="400" y="0" width="180" height="28" rx="4" fill="var(--bg4)" stroke="none"/>
@@ -509,7 +509,7 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う。そ�
 
 <!-- diagram:a-05 -->
 
-<svg viewBox="0 -28 1084 568" role="img" aria-label="ゴールデンマスタの持ち方の型。品目を例にした ER 図。hub スキーマの中心に全社 ID だけを持つ ID 台帳を置く。版（名称・基準単位・税区分・JAN と有効期間）は ID 台帳を指し、区分は共通コードのコード値で持つ。関係は 2 つの ID と種類と有効期間を持ち、別の ID 台帳と結ぶ。コード対応表は各アプリのコードと全社 ID を結ぶ。付帯ルール（単位換算・在庫の管理ルール）は品目 1 件に付く。販売・生産・拡張の各スキーマの表は、版ではなく ID 台帳を外部キーで指す。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 568" class="fit" data-name="14" role="img" aria-label="ゴールデンマスタの持ち方の型。品目を例にした ER 図。hub スキーマの中心に全社 ID だけを持つ ID 台帳を置く。版（名称・基準単位・税区分・JAN と有効期間）は ID 台帳を指し、区分は共通コードのコード値で持つ。関係は 2 つの ID と種類と有効期間を持ち、別の ID 台帳と結ぶ。コード対応表は各アプリのコードと全社 ID を結ぶ。付帯ルール（単位換算・在庫の管理ルール）は品目 1 件に付く。販売・生産・拡張の各スキーマの表は、版ではなく ID 台帳を外部キーで指す。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aGPT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bGPT" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="1" y="0" width="1082" height="324" rx="12" fill="color-mix(in srgb,var(--accent) 5%,var(--bg3))" stroke="var(--accent)" stroke-width="1.8"/>
   <rect x="622" y="32" width="220" height="129" rx="4" fill="var(--bg2)" stroke="var(--border2)"/>
@@ -672,7 +672,7 @@ GrowthNow は 1 つの製品を多くの会社（テナント）で使う。そ�
 
 <!-- diagram:a-06 -->
 
-<svg viewBox="0 -28 1084 496" role="img" aria-label="ゴールデンマスタか個別アプリかの判断の流れ。2 つ以上のアプリが業務の処理中に同じ値を使わなければ個別アプリ（照会だけ・分析だけ・アプリごとに別の値は数えない）。使う場合、日々増える記録なら、2 つ以上のアプリが書くときは共通トランザクション、書かないときは個別アプリでハブには伝票の連結だけを置く。記録でない場合、同一と識別するか、ゴールデンマスタの 1 件に付く値ならゴールデンマスタ。違う場合、法令や標準で決まれば製品共通の共通コード、決まらなければテナント設定の共通コード。属性ごとに同じ問いを当てる。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 496" class="fit" data-name="14" role="img" aria-label="ゴールデンマスタか個別アプリかの判断の流れ。2 つ以上のアプリが業務の処理中に同じ値を使わなければ個別アプリ（照会だけ・分析だけ・アプリごとに別の値は数えない）。使う場合、日々増える記録なら、2 つ以上のアプリが書くときは共通トランザクション、書かないときは個別アプリでハブには伝票の連結だけを置く。記録でない場合、同一と識別するか、ゴールデンマスタの 1 件に付く値ならゴールデンマスタ。違う場合、法令や標準で決まれば製品共通の共通コード、決まらなければテナント設定の共通コード。属性ごとに同じ問いを当てる。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aMDC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bMDC" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M210 84 L250 84" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aMDC)"/>
   <path d="M450 84 L490 84" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aMDC)"/>
