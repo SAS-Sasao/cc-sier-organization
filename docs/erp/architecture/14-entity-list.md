@@ -7,7 +7,7 @@
 **伝えること**:
 
 1. 一覧は主題ごとに 4 つある。自社組織（O1〜O18）・取引先（P1〜P16）・品目（I1〜I16）・横断（X1〜X13）で、計 63 件である
-2. 「ハブ」は置き場所、「ゴールデンマスタ」はハブに入れるものの 1 種類で、別の軸である。共通コードにも、ハブに置くものがある
+2. 「ハブ」は置き場所、「ゴールデンマスタ」はデータの種類で、同じ意味ではない。ゴールデンマスタはハブに入れるものの 1 つである。共通コードにも、ハブに置くものがある
 3. 置き場所と区分は仮である。どこまでハブに上げるか（Q-40）と、購買・在庫や会計が対象か（Q-31・Q-39）が未決だからである
 
 ## 全体の見取り図
@@ -39,8 +39,8 @@
   <text x="108" y="108.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">国・地域 X2</text>
   <text x="108" y="125.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">税区分・税率 X4</text>
   <text x="108" y="142.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">祝日 X5</text>
-  <rect x="93.12" y="7" width="116.88" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
-  <text x="151.56" y="20.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">置き場所は未決 N1</text>
+  <rect x="93.12" y="2" width="116.88" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="151.56" y="15.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">置き場所は未決 N1</text>
   <rect x="8" y="176" width="200" height="134" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="108" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">標準を配り、顧客が足す</text>
   <text x="108" y="222" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">組織の種別 O2</text>
@@ -201,7 +201,7 @@
 | 使うアプリ | To-Be の想定。購買・在庫が対象か（Q-31）、会計が GrowthNow の中にあるか（Q-39）は未決 |
 | 範囲 | 誰の持ち物か。意味は [データモデル](04-data.md) §1.3 |
 
-個別にした理由とゴールデンマスタにした理由は [データモデル](04-data.md) §3.2、区分ごと・層ごとの件数は同 §3.4 にある。
+区分の条件と、判断が分かれたものの理由は [データモデル](04-data.md) §3.2、区分ごと・層ごとの件数は同 §3.4 にある。
 
 ### 2.1 自社組織（18 件）
 
