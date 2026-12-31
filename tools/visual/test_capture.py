@@ -19,15 +19,13 @@ def part(name: str) -> str:
 
 
 FIT = part("FIT_CSS")
-PAGE = """<!doctype html><html lang="ja"><meta charset="utf-8"><title>試し</title><style>
-body{margin:0} .topbar{height:49px} .fig{position:relative;padding:14px;border:1px solid} .fig-zoom{position:absolute;top:8px;right:10px} .fig>svg{display:block}
-@media (max-width:1124px){.fig{overflow-x:auto}}
-@FIT@ @SWITCH@
-</style><div class="topbar"></div>@BODY@@JS@</html>"""
+PAGE = """<!doctype html><html lang="ja"><meta charset="utf-8"><title>試し</title><style>@STYLE@ @FIT@ @SWITCH@</style>
+<div class="wrap"><div class="topbar" style="height:49px"></div><p>本文</p>@BODY@</div>@JS@</html>"""
 
 
-def fig(height: int, attrs: str, label: str = "試し", inner: str = "", size: float = 14) -> str:
-    return (f'<div class="fig"><svg viewBox="0 0 1084 {height}" {attrs} role="img" aria-label="{label}" '
+def fig(height: int, attrs: str, label: str = "試し", inner: str = "", size: float = 14, width: int = 1084) -> str:
+    frame = '"fig"' if width == 1084 else f'"fig wide" style="--vb:{width}"'
+    return (f'<div class={frame}><svg viewBox="0 0 {width} {height}" {attrs} role="img" aria-label="{label}" '
             f'style="width:100%;min-width:1084px;max-width:1084px;height:auto"><text x="20" y="40" font-size="{size}" font-weight="700">受注</text>{inner}</svg>'
             '<button class="fig-zoom">拡大</button></div>')
 
@@ -38,7 +36,7 @@ def switch(*figs) -> str:
 
 def run(body: str, fit: str = FIT) -> tuple:
     page = PAGE
-    for k, v in (("@FIT@", fit), ("@SWITCH@", part("SWITCH_CSS")), ("@BODY@", body), ("@JS@", part("SWITCH_JS"))):
+    for k, v in (("@STYLE@", part("STYLE")), ("@FIT@", fit), ("@SWITCH@", part("SWITCH_CSS")), ("@BODY@", body), ("@JS@", part("SWITCH_JS"))):
         page = page.replace(k, v)
     with tempfile.TemporaryDirectory() as t:
         (Path(t) / "a.html").write_text(page, encoding="utf-8")
@@ -84,7 +82,7 @@ class OneScreen(unittest.TestCase):
         self.assertIn("箱の名前の大きさ（data-name）が無い", out)
 
     def test_拡大のボタンが字に重なると止まる(self):
-        code, out = run(fig(400, 'class="fit" data-name="14"', inner='<text x="940" y="12" font-size="14">右上の字</text>'))
+        code, out = run(fig(400, 'class="fit" data-name="14"', inner='<text x="1026" y="12" font-size="14">右上の字</text>'))
         self.assertEqual(code, 1)
         self.assertIn("「拡大」のボタンが図の字に重なる（試し: 右上の字）", out)
 
@@ -127,12 +125,43 @@ class OneScreen(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("12px より小さい字", out)
 
-    def test_アイコンの中の1文字の印は小さくてよい(self):
-        icon = '<g><rect width="10" height="10"/><text x="20" y="80" font-size="7">外</text></g>'       # 社外の人の印。意味は凡例にある
-        code, out = run(fig(400, 'class="fit" data-name="14"', inner=icon))
+    def small(self, inner: str) -> tuple:
+        return run(fig(400, 'class="fit" data-name="14"', inner=inner))
+
+    def test_アイコンの印だけは小さくてよい(self):
+        icon = '<g><rect width="10" height="10"/><text x="20" y="80" font-size="7" class="mk">外</text></g>'       # 社外の人の印。意味は凡例にある
+        code, out = self.small(icon)
         self.assertEqual(code, 0, out)
-        code, out = run(fig(400, 'class="fit" data-name="14"', inner=icon.replace("外", "外の人")))
+        for name, bad in (("印の名乗りが無い 1 文字", icon.replace(' class="mk"', "")), ("2 文字の印", icon.replace("外", "社外")),
+                          ("囲みの外の 1 文字", icon.replace("<g>", "").replace("</g>", ""))):
+            with self.subTest(name):
+                self.assertEqual(self.small(bad)[0], 1)
+
+    def test_一部だけ小さい字と縮める変形も止まる(self):
+        for name, bad in (("tspan", '<text x="20" y="80" font-size="14">大きい<tspan font-size="6">小さい</tspan></text>'),
+                          ("変形", '<g transform="scale(0.4)"><text x="50" y="200" font-size="14">縮めた字</text></g>')):
+            with self.subTest(name):
+                code, out = self.small(bad)
+                self.assertEqual(code, 1, out)
+                self.assertIn("12px より小さい字", out)
+
+    def test_一番小さい箱の名前より大きく書くと止まる(self):
+        code, out = self.small('<text x="20" y="80" font-size="12" font-weight="700" class="nm">出荷</text>')
         self.assertEqual(code, 1, out)
+        self.assertIn("一番小さい箱の名前は 12px", out)
+
+    def test_広い画面では横長の図を本文より広く見せる(self):
+        one = fig(700, 'class="fit" data-name="14"', width=1600)
+        code, out = run(one)
+        self.assertEqual(code, 0, out)
+        code, out = run(one, FIT.split("/* 広い画面")[0])
+        self.assertEqual(code, 1, out)
+        self.assertIn("[1536×785] 図「試し」が広い画面でも本文の幅のまま", out)
+
+    def test_広い画面でも文章の幅は広げない(self):
+        code, out = run(fig(700, 'class="fit" data-name="14"', width=1600), FIT + "@media (min-width:1367px){.wrap{padding-left:32px;padding-right:32px}}")
+        self.assertEqual(code, 1, out)
+        self.assertIn("[1536×785] 文章の幅が", out)
 
     def test_枠の外に置いた図は止まる(self):
         code, out = run('<figure><svg viewBox="0 0 300 1500" role="img" aria-label="枠の無い図" style="width:300px"></svg></figure>')

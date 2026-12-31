@@ -4,6 +4,7 @@
 
 使い方: python3 tools/visual/test_erp_parts.py
 """
+import re
 import unittest
 
 from erp_docmap import doc_map, documents
@@ -80,6 +81,14 @@ class OneScreen(unittest.TestCase):
 
     def test_一番小さい箱の名前の大きさを図に書く(self):
         self.assertIn(' data-name="13"', self.head())
+
+    def test_箱の名前とアイコンの印に検査用の印を付ける(self):
+        f = Fig("T", 200, "試し")
+        f.box(0, 0, 200, 60, "受注", "補い")
+        f.box(0, 80, 200, 60, "取引先", glyph="user_ext")
+        svg = f.svg()
+        self.assertEqual(["受注", "取引先"], re.findall(r'<text [^>]*class="nm"[^>]*>([^<]*)<', svg))
+        self.assertEqual(["外"], re.findall(r'<text [^>]*class="mk"[^>]*>([^<]*)<', svg))
 
     def test_低い画面で名前が9pxを下回る高さで止まる(self):
         def tall(h):
