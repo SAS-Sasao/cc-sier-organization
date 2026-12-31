@@ -8,7 +8,7 @@ started: "2026-12-31T19:42:00"
 completed: "2026-12-31T20:02:34"
 request: "ERP の頁の図と文章を、同じ描き方・書き方にそろえる（4 回のうち 3 回目: 実装 11 本）"
 issue_number: 1179
-pr_number: null
+pr_number: 1180
 subagents: [general-purpose, general-purpose, general-purpose, general-purpose, general-purpose, general-purpose]
 l0_gate: pass
 l0_retries: 1
