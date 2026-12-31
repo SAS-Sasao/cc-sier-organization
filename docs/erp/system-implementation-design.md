@@ -888,4 +888,4 @@ IaC（L-13）のコードは G1 から書く。環境への反映（L-13）と�
 - [成果物一覧](requirements-deliverables.md)
 - [図の棚卸し（5W2H）](diagram-inventory.md)
 - [AI 駆動開発の将来像](architecture/06-ai-driven-future.md) — 何を作りたいか（本書 §2 に要約）。実装は[インプリメント設計「知識からデータモデル・アプリ構成を作る」](implementation/02-knowledge-generation.md)
-- [アーキテクチャ全体像](architecture/00-overview.md) — GrowthNow 全体イメージ詳細（図 A-20。過去の受託・SES の知識から Claude Code への線）
+- [アーキテクチャ全体像](architecture/00-overview.md) — GrowthNow 全体イメージ詳細（図 A-20。請負・受託・SES の業務の知識が「知識と記録」に入り、そこから Claude Code へ戻る線）
