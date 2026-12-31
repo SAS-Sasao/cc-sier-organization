@@ -21,13 +21,23 @@ const VIEWS = [
 ];
 
 // ノートパソコン（1366×768 と 1536×960）で、ブラウザの枠を除いた表示域。どの図も、この中に全体が入ること
-const NOTES = [{ width: 1366, height: 625 }, { width: 1536, height: 785 }];
+// 1440×813 は、その間の大きさ。高さに余りがあり、横長の図の大きさが幅で決まる
+const NOTES = [{ width: 1366, height: 625 }, { width: 1440, height: 813 }, { width: 1536, height: 785 }];
 // 縮めた後の箱の名前の下限（px）。これより小さくなる図は横長に組み直す
 const NAME_MIN = 9;
 // 下限の例外の一覧（uid → [下限の px, 理由]）。図の道具（erp_parts.py）と同じ物を読む。図に書いてある数は信じない
 const SMALL_OK = JSON.parse(readFileSync(new URL('./small-ok.json', import.meta.url), 'utf8'));
 // 図の中の一番小さい字（図の座標での px）。図の道具の SUB と同じ
 const TEXT_MIN = 12;
+// この幅（px）を超える画面では、白い紙を広げて横長の図に使う。文章と表は TEXT_WIDTH のまま
+const PAPER = 1366;
+const TEXT_WIDTH = 1114;
+// そのときの白い紙の幅。どの頁も同じにする（頁を移っても枠が動かない。横長の図が使える幅もこれで決まる）
+const paperAt = (w) => (w < 1536 ? w - 40 : Math.min(w - 96, 1780));
+// 「拡大」で開いた図の字。ノートパソコンとスマートフォンで見る。初めは一番小さい字でも ZOOM_TEXT（px）以上で、
+// 幅 ZOOM_BASE の図を画面の幅いっぱいに出した大きさより小さくしない。最大は、その ZOOM_MAX 倍まで大きくできること
+const ZOOMED = [...NOTES, { width: 390, height: 844 }];
+const ZOOM_TEXT = 14, ZOOM_BASE = 1084, ZOOM_MAX = 4;
 // ブラウザの倍率。この倍率に上げたら、図の字も縮めない大きさ × 倍率になること
 const SCALES = [1.5, 2];
 
@@ -91,6 +101,12 @@ function pressSwitch([n, k]) {
 
 /** 図を 1 枚ずつ（切り替えで隠れている図は出してから）、上の帯・ボタン・枠を含めた高さと、表示の箱の名前の大きさを測る。 */
 function oneScreen() {
+  // 図の座標での字の大きさ。tspan と、縮める変形も含める
+  const px = (t, s) => {
+    const a = t.getScreenCTM(), b = s.getScreenCTM();
+    return Math.round(parseFloat(getComputedStyle(t).fontSize) * Math.hypot(a.a, a.b) / Math.hypot(b.a, b.b) * 10) / 10;
+  };
+  const icon = (t) => t.matches('g .mk') && t.textContent.length === 1;      // 図の道具が付けた、アイコンの 1 文字の印（社外の人の「外」）
   const bar = document.querySelector('.topbar')?.getBoundingClientRect().height ?? 0;
   return [...document.querySelectorAll('.fig>svg')].map((s) => {
     const w = s.closest('.fig-switch');
@@ -101,14 +117,42 @@ function oneScreen() {
       label: (s.getAttribute('aria-label') ?? '').slice(0, 20),
       height: Math.round(bar + (w ?? s.parentElement).getBoundingClientRect().height),
       k,
-      full: parseFloat(getComputedStyle(s).maxWidth) / s.viewBox.baseVal.width,      // 縮めないときの倍率
+      full: s.dataset.small ? parseFloat(getComputedStyle(s).maxWidth) / s.viewBox.baseVal.width : 1,      // 縮めないときの倍率。例外の図のほかは、どれも等倍
       name: Number(s.dataset.name),              // 図の道具が書いた、一番小さい箱の名前の大きさ
-      bold: [...s.querySelectorAll('text[font-weight="700"]')].map((t) => parseFloat(getComputedStyle(t).fontSize)),
-      // アイコンの中の 1 文字の印（社外の人の「外」）は、読む字でなく記号なので除く
-      least: Math.min(...[...s.querySelectorAll('text')].filter((t) => !(t.closest('g') && t.textContent.length === 1)).map((t) => parseFloat(getComputedStyle(t).fontSize))),
+      width: Math.round(r.width),
+      long: s.viewBox.baseVal.width > r.width + 1 && s.viewBox.baseVal.width > 1084,
+      names: [...s.querySelectorAll('text.nm')].map((t) => px(t, s)),        // 図の道具が印を付けた、箱の名前
+      bold: [...s.querySelectorAll('text[font-weight="700"]')].filter((t) => !icon(t)).map((t) => px(t, s)),
+      least: Math.min(...[...s.querySelectorAll('text,tspan')].filter((t) => !icon(t)).map((t) => px(t, s))),
       small: s.dataset.small ?? null,
       own: !!s.dataset.small && !!s.querySelector(`#a${CSS.escape(s.dataset.small)}`),      // 図の中の矢じりの id が、名乗った uid と合うか
     };
+  });
+}
+
+/** 文章・見出し・表の、いちばん広い物の幅。 */
+function textWidth() {
+  return Math.round(Math.max(0, ...[...document.querySelectorAll('.wrap>p,.wrap>h2,.wrap>h3,.wrap>ul,.wrap>ol,.wrap>.table-wrap')].map((e) => e.getBoundingClientRect().width)));
+}
+
+/** 図を 1 枚ずつ「拡大」で開き、初め・最大・最小の倍率（図の 1 目盛りが何 px か）を測る。room は図を置ける幅。 */
+function openZoom() {
+  const ov = document.getElementById('figOverlay'), bar = document.getElementById('figBar');
+  return [...document.querySelectorAll('.fig>svg')].map((s) => {
+    const w = s.closest('.fig-switch');
+    if (w) w.querySelectorAll('.fig-tabs button')[[...w.querySelectorAll(':scope > .fig')].indexOf(s.parentElement)]?.click();
+    const label = (s.getAttribute('aria-label') ?? '').slice(0, 20);
+    const at = (e) => e.getBoundingClientRect().width / s.viewBox.baseVal.width;
+    const page = at(s);
+    s.parentElement.querySelector('.fig-zoom')?.click();
+    const big = ov?.querySelector('svg');
+    if (!big) return { label };
+    const first = at(big);
+    const push = (d) => { for (let i = 0, last = -1; i < 80 && at(big) !== last; i++) { last = at(big); bar.querySelector(`[data-z="${d}"]`).click(); } return at(big); };
+    const got = { label, page, first, max: push('+'), min: push('-') * s.viewBox.baseVal.width, room: ov.clientWidth - 40,
+      least: Math.min(...[...big.querySelectorAll('text:not(.mk)')].map((t) => parseFloat(getComputedStyle(t).fontSize))) };
+    document.getElementById('figClose').click();
+    return got;
   });
 }
 
@@ -248,12 +292,19 @@ for (const file of files) {
         const min = f.small && f.own && SMALL_OK[f.small]?.[0];
         if (f.small && !min) findings.push(`FAIL ${at}は下限の例外を名乗るが、例外の一覧（small-ok.json）に無い（${f.small}）`);
         if (f.name && !f.bold.includes(f.name)) findings.push(`FAIL ${at}の data-name=${f.name} の太字が図に無い。図は tools/visual の道具で作る`);
+        if (f.name && f.names.length && Math.min(...f.names) !== f.name) findings.push(`FAIL ${at}の data-name=${f.name} が違う（一番小さい箱の名前は ${Math.min(...f.names)}px）`);
+        if (note.width > PAPER && f.long && f.width <= 1084 && note.height - f.height > 12) findings.push(`FAIL ${at}が広い画面でも本文の幅のまま（${f.width}px）`);
+        if (f.name && !f.names.length) findings.push(`FAIL ${at}に箱の名前の印（class="nm"）が無い。図は tools/visual の道具で作る`);
         if (f.least < TEXT_MIN) findings.push(`FAIL ${at}に ${TEXT_MIN}px より小さい字がある（${f.least}px）`);
         if (f.height > note.height) findings.push(`FAIL ${at}が 1 画面に入らない（上の帯を含めて ${f.height}px）`);
         if (!f.name) findings.push(`FAIL ${at}に箱の名前の大きさ（data-name）が無い。図は tools/visual の道具で作る`);
         else if (px < (min || NAME_MIN)) findings.push(`FAIL ${at}の箱の名前が ${px}px（下限 ${min || NAME_MIN}px）。横長に組み直す`);
         else if (px < NAME_MIN) findings.push(`WARN ${at}の箱の名前が ${px}px（下限の例外）`);
       }
+      const paper = await page.evaluate(() => Math.round(document.querySelector('.wrap')?.getBoundingClientRect().width ?? 0));
+      if (paper && note.width > PAPER && Math.abs(paper - paperAt(note.width)) > 1) findings.push(`FAIL ${file} [${note.width}×${note.height}] 白い紙の幅が ${paper}px（ほかの頁は ${paperAt(note.width)}px）`);
+      const text = await page.evaluate(textWidth);
+      if (text > TEXT_WIDTH) findings.push(`FAIL ${file} [${note.width}×${note.height}] 文章の幅が ${text}px（${TEXT_WIDTH}px まで。広げるのは横長の図だけ）`);
       // 倍率を上げると、表示域はその分狭く低くなる
       for (const z of SCALES) {
         await page.setViewportSize({ width: Math.floor(note.width / z), height: Math.floor(note.height / z) });
@@ -263,6 +314,20 @@ for (const file of files) {
       }
     }
     if (v.name === 'desktop-light') (await page.evaluate(outside)).forEach((n) => findings.push(`FAIL ${file} 図「${n}」が図の枠（.fig）の外にある`));
+
+    // 「拡大」で開いた図は、頁の中より大きく、狭い画面でも読め、縮めれば全体が見えること
+    for (const size of v.name === 'desktop-light' ? ZOOMED : []) {
+      await page.setViewportSize(size);
+      for (const f of await page.evaluate(openZoom)) {
+        const at = `${file} [${size.width}×${size.height}] 図「${f.label}」`;
+        const px = (k) => `${(f.least * k).toFixed(1)}px`;
+        const want = Math.max(f.page, f.room / ZOOM_BASE, ZOOM_TEXT / f.least);
+        if (!f.first) findings.push(`FAIL ${at}が「拡大」で開かない`);
+        else if (f.first < want * 0.99) findings.push(`FAIL ${at}の「拡大」の初めの字が小さい（一番小さい字が ${px(f.first)}。${px(want)} 以上にする）`);
+        if (f.max < Math.max(want, ZOOM_MAX * f.room / ZOOM_BASE) * 0.99) findings.push(`FAIL ${at}の「拡大」の最大の字が小さい（一番小さい字が ${px(f.max)}）`);
+        if (f.min > f.room + 1) findings.push(`FAIL ${at}が「縮小」を押し切っても画面の幅に入らない（${Math.round(f.min)}px）`);
+      }
+    }
 
     // 「拡大」のボタンは、どの幅でも図の字を隠さないこと
     for (const width of v.name === 'desktop-light' ? ZOOM_WIDTHS : []) {

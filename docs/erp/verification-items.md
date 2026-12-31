@@ -23,11 +23,11 @@
   <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
-  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
-  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
-  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
-  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
-  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">ERP 製品</text>
   <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
   <a href="architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
   <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -53,7 +53,7 @@
   <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
   </a>
-  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">AI 駆動開発</text>
   <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
   <a href="system-implementation-design.html"><title>システムインプリメント設計を開く</title>
   <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -104,7 +104,7 @@
   <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
   </a>
-  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">入力と計画</text>
   <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
   <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
@@ -114,13 +114,13 @@
   <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
   </a>
-  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">要件定義から先の文書</text>
   <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
   <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
   <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
-  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">PJ 運営</text>
   <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
   <a href="diagram-inventory.html"><title>図の棚卸しを開く</title>
   <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -143,8 +143,8 @@
   <text x="598.911" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">改版履歴</text>
   </a>
   <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">確認事項一覧</text>
-  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">確認事項一覧</text>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">学習</text>
   <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
   <a href="basics/00-curriculum.html"><title>学習ロードマップを開く</title>
   <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -223,7 +223,7 @@
 | [事前整理の計画](#pm-02) | 9 |
 | [成果物一覧](#pm-03) | 7 |
 | [未決事項台帳](#pm-04) | 6 |
-| [図の棚卸し](#pm-05) | 7 |
+| [図の棚卸し](#pm-05) | 8 |
 | [改版履歴](#pm-06) | 1 |
 | [確認事項一覧](#pm-07) | 1 |
 | [図の描き方](#pm-08) | 2（ほかに [図の棚卸し](#pm-05) の節） |
@@ -363,7 +363,8 @@
 4. JavaScript を使う図はまだ 1 つも作っておらず、生成器での動作も未検証（SVG のみ確認済み）
 5. 印刷・PDF 書き出し時の見え方を確認していない
 6. Word / PowerPoint へ図をどう持ち込むかが未定（Q-10 / Q-11 / Q-12）
-7. 図が 1 画面に収まることは、表示域 1366×625 と 1536×785 の画面を機械で撮って確かめた。実物のノートパソコンのブラウザと、スマートフォンの実機では見ていない。図 A-20 を除く図のうち 10 枚（図 A-01・A-04・A-19・A-22・A-23・A-24・A-27・A-32・E-01・Y-05）は、1366×625 で箱の名前が 6.3〜8.9px になり、横長に組み直すまでは「拡大」で読む前提。補いの字は、この 10 枚で 5.6px まで、ほかの 8 枚（図 A-10・A-16・A-17・A-26・A-30・A-31・B-10・R-03）で 8.2〜8.97px になる
+7. 図が 1 画面に収まることは、表示域 1366×625 と 1536×785 の画面を機械で撮って確かめた。実物のノートパソコンのブラウザと、スマートフォンの実機では見ていない。縮めた後の箱の名前は、図 A-20 を除いて 1366×625 で 9px 以上。補いの字はそれより小さく、横長に並べ直した 11 枚（図 A-01・A-04・A-19・A-22・A-23・A-24・A-27・A-32・E-01・O-09・Y-05）で 7.7〜9.7px、ほかの 8 枚（図 A-10・A-16・A-17・A-26・A-30・A-31・B-10・R-03）で 8.2〜8.97px、図 A-36・A-38 で 7.9px（番号の輪の数字は 7.0px）、図 A-37 で 7.0px になる
+8. ブラウザの倍率を上げても、表示域の幅が 1125px 以上で高さが 560px 以上のうちは、図を画面に合わせて縮めたままにする。1536×785 の 125% や 1920×950 の 150% では、図の字が 100% のときとほとんど変わらない。それより倍率を上げるか、図の「拡大」で読む
 
 <!-- 節の目印 --><a id="pm-06" style="scroll-margin-top:56px"></a>
 

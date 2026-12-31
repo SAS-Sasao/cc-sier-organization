@@ -4,6 +4,7 @@
 
 使い方: python3 tools/visual/test_erp_parts.py
 """
+import re
 import unittest
 
 from erp_docmap import doc_map, documents
@@ -81,6 +82,22 @@ class OneScreen(unittest.TestCase):
     def test_一番小さい箱の名前の大きさを図に書く(self):
         self.assertIn(' data-name="13"', self.head())
 
+    def test_箱の名前とアイコンの印に検査用の印を付ける(self):
+        f = Fig("T", 200, "試し")
+        f.box(0, 0, 200, 60, "受注", "補い")
+        f.box(0, 80, 200, 60, "取引先", glyph="user_ext")
+        svg = f.svg()
+        self.assertEqual(["受注", "取引先"], re.findall(r'<text [^>]*class="nm"[^>]*>([^<]*)<', svg))
+        self.assertEqual(["外"], re.findall(r'<text [^>]*class="mk"[^>]*>([^<]*)<', svg))
+
+    def test_箱の部品を使わない図も名前に印を付ける(self):
+        """ER 図のように、名前を字の部品で書く図。印が無いと、撮影の検査が一番小さい名前を見つけられない。"""
+        f = Fig("T", 200, "試し")
+        f.text(20, 40, "受注", 14, 700)
+        f.text(20, 60, "1 件の注文", 12)
+        f.text(20, 90, "凡例", 12, 700)
+        self.assertEqual(["受注"], re.findall(r'<text [^>]*class="nm"[^>]*>([^<]*)<', f.svg()))
+
     def test_低い画面で名前が9pxを下回る高さで止まる(self):
         def tall(h):
             f = Fig("T", h, "試し")
@@ -94,7 +111,7 @@ class OneScreen(unittest.TestCase):
         self.assertIn("9px を下回る", tall(806))
 
     # 9px を下回ってよい図と、その下限。ここは増やさない・下げない（減らすのと上げるのはよい）
-    LIMIT = {"OV": 7.5, "OT": 7.5, "AR": 6.5, "A19": 7.0, "E01": 6.2, "HO": 8.2, "TXM": 8.3, "A23": 8.3, "DMX": 8.7, "A27": 8.8, "A32": 8.8, "A24": 8.9}
+    LIMIT = {"OV": 7.5, "OT": 7.5}
 
     def test_例外は増やせず下限も下げられない(self):
         self.assertEqual(set(), set(SMALL_OK) - set(self.LIMIT))
@@ -124,6 +141,21 @@ class OneScreen(unittest.TestCase):
         f.box(0, 0, 200, 60, "受注")
         with self.assertRaises(SystemExit):
             f.check()
+
+    def test_例外は全体イメージ詳細の2つの版だけ(self):
+        self.assertEqual({"OV", "OT"}, set(SMALL_OK))
+
+    def test_広く組んだ図は頁の幅いっぱいに出る(self):
+        def wide(w, h):
+            f = Fig("T", h, "試し", width=w)
+            f.box(0, 0, 200, 60, "受注")
+            try:
+                f.check()
+            except SystemExit as e:
+                return str(e)
+            return ""
+        self.assertEqual("", wide(1600, 740))
+        self.assertIn("左右が空く", wide(1300, 760))
 
 
 class DocMap(unittest.TestCase):

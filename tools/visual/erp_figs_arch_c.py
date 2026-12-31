@@ -23,27 +23,28 @@ def _band(f, y, h, key, name, *, x2=W - 16, whole=True):
 
 # ── 図 A-23 サービス HUB とデータ HUB ──
 def two_hubs() -> str:
-    f = Fig("A23", 868, "サービス HUB とデータ HUB。上から利用者（L1）、業務アプリ（L3）、サービス HUB（L4）、同期、データ HUB（L5 の hub）の順。"
+    f = Fig("A23", 708, "サービス HUB とデータ HUB。上から利用者（L1）、業務アプリ（L3）、サービス HUB（L4）、同期、データ HUB（L5 の hub）の順。"
                         "業務アプリは自分のデータを持ち（取引の正本はアプリ。D-14）、アプリどうしは直接つながず、同期 API でサービス HUB を通す。"
                         "サービス HUB には在庫の照会・引当・移動・ロット、与信（候補）・採番・承認の受付（候補）、同期 API の受け口、イベントの中継、仕訳ゲートウェイ、取込がある。"
                         "仕訳は仕訳ゲートウェイから会計へ渡す。アプリの確定した取引とサービス HUB の結果は、時間または日次でデータ HUB へ同期し、"
                         "データ HUB はマスタと取引の正式なデータを 1 つだけ持つ。マスタは業務アプリ（読むだけ）とサービス HUB へ配信する案で、分析・AI・BI はデータ HUB を読む。"
-                        "右上は 7 アプリをつなぐ線の数の比べで、直接つなぐと 21 本、サービス HUB を通すと 7 本。持つ場所は 3 区分（中身は案）。")
-    CX = 150
+                        "右上は 7 アプリをつなぐ線の数の比べで、直接つなぐと 21 本、サービス HUB を通すと 7 本。右の列には、つながりの系と記録の系、持つ場所の 3 区分（中身は案）も並べる。", width=1560)
+    CX, X2 = 150, 1232                        # 段の中の左の端と、段の右の端
+    IN = X2 - 8 - CX                          # 段の中の幅
     # L1 利用者
     f.text(16, 20, "L1 利用者接点", SUB, 400, M)
     f.text(16, 40, "利用者", NAME, 700)
     f.text(16, 57, "SoE の窓口（解釈）", SUB, 400, M)
-    w3 = (876 - CX - 28) / 3
+    w3 = (IN - 28) / 3
     us = [f.box(CX, 0, w3, 56, "社員・店舗・倉庫", "画面（TypeScript）", icon="TypeScript"),
           f.box(CX + w3 + 14, 0, w3, 56, "顧客", "EC・店頭", glyph="user"),
           f.box(CX + 2 * (w3 + 14), 0, w3, 56, "外部", ["他社の API（アドオンは", "L2 拡張・自動化）"], shape="external", tone="ext")]
     f.front.append(DG.glyph("user", us[0].r - 30, us[0].cy - 10, 20, T))     # 人の印は右（左は製品のアイコン）
     # L3 業務アプリ
-    _band(f, 76, 122, "L3 業務アプリ", "業務アプリ\n（取引の正本）", x2=884)
+    _band(f, 76, 122, "L3 業務アプリ", "業務アプリ\n（取引の正本）", x2=X2)
     f.text(16, 176, "取引が起きる場所", SUB, 400, M)
     f.text(CX, 96, "それぞれ自分のデータを持つ（正本はアプリ。D-14）。アプリどうしは直接つながない", NAME, 700)
-    wa = (876 - CX - 6 * 8) / 7
+    wa = (IN - 6 * 8) / 7
     apps = [("販売管理", ["Python", "（仮置き）"], None), ("生産管理", ["Java", "（仮置き）"], None), ("店舗管理", [], "未決 Q-31"),
             ("購買", [], "未決 Q-31"), ("HCM", [], None), ("勤怠・経費・\n明細", ["群は仮"], "未決 Q-39"),
             ("会計", ["イベントで", "受ける"], "未決 Q-39")]
@@ -53,97 +54,96 @@ def two_hubs() -> str:
     for u in us:
         f.link(u.bottom, (u.cx, 76))
     # L4 サービス HUB
-    _band(f, 224, 228, "L4 サービス HUB", "すぐに要る\n共通の処理", x2=852)
+    _band(f, 224, 160, "L4 サービス HUB", "すぐに要る\n共通の処理", x2=X2 - 32)
     f.text(16, 302, "SoE 側・整理と中継", SUB, 400, M)
     f.tag(96, 328, "未決 N21")
     f.text(CX, 244, "複数のアプリが使い、アプリごとに持つと項目が増えて絡まる共通を整理する", NAME, 700)
 
-    def group(y, title, items):
-        f.band(CX, y, 548, 68, BG2, BD)
-        f.text(CX + 8, y + 16, title, SUB, 700, M)
+    def group(x, gw, title, items):
+        f.band(x, 254, gw, 74, BG2, BD)
+        f.text(x + 8, 271, title, SUB, 700, M)
         n = len(items)
-        w = (548 - 16 - (n - 1) * 8) / n
+        w = (gw - 16 - (n - 1) * 8) / n
         for i, (nm, sub) in enumerate(items):
-            f.box(CX + 8 + i * (w + 8), y + 22, w, 40, nm, sub, shape="app", tone="sys")
-    group(254, "SoE・SCM の共通（在庫まわり。当てはめは案）",
+            f.box(x + 8 + i * (w + 8), 280, w, 42, nm, sub, shape="app", tone="sys")
+    group(CX, 504, "SoE・SCM の共通（在庫まわり。当てはめは案）",
           [("在庫の照会", "TR-01"), ("引当", "TR-02"), ("在庫の移動", "TR-03"), ("ロット", "TR-04")])
-    group(330, "取引の共通", [("与信", "TR-13・候補"), ("採番", "TR-71"), ("承認の受付", "TR-72・候補")])
-    jgw = f.box(712, 254, 132, 92, "仕訳\nゲートウェイ", ["会計へは 1 経路", "（構成の規則 1）"], shape="app", tone="sys")
-    f.box(712, 354, 132, 44, "取込", "ファイル・SFTP", shape="app", tone="sys", icon="AWS Transfer Family")
-    f.box(CX, 406, 340, 40, "同期 API の受け口", "P2P でつながない線の集約点", shape="api", tone="sys")
-    f.box(CX + 356, 406, 844 - CX - 356, 40, "イベントの中継", "アプリ → アプリの通り道", shape="queue", tone="sys")
+    group(CX + 512, 388, "取引の共通", [("与信", "TR-13・候補"), ("採番", "TR-71"), ("承認の受付", "TR-72・候補")])
+    jgw = f.box(1060, 254, 132, 74, "仕訳\nゲートウェイ", ["会計へは 1 経路", "（構成の規則 1）"], shape="app", tone="sys")
+    f.box(1060, 336, 132, 40, "取込", "ファイル・SFTP", shape="app", tone="sys", icon="AWS Transfer Family")
+    f.box(CX, 336, 442, 40, "同期 API の受け口", "P2P でつながない線の集約点", shape="api", tone="sys")
+    f.box(CX + 458, 336, 442, 40, "イベントの中継", "アプリ → アプリの通り道", shape="queue", tone="sys")
     for a in ab[:6]:
         f.link(a.bottom, (a.cx, 224))
     f.text(ab[0].cx + 8, 215, "同期 API", SUB, 400, T)
     f.link(jgw.top if abs(jgw.cx - ab[6].cx) < 1 else (ab[6].cx - 12, jgw.y), (ab[6].cx - 12, ab[6].b),
            label="仕訳を渡す", at=(ab[6].cx - 18, 215), anchor="end", dash=True)
     # 同期
-    f.text(16, 493, "同期", NAME, 700)
-    f.text(16, 510, "L3・L4 → L5", SUB, 400, M)
-    f.text(16, 527, "時間・日次", SUB, 400, M)
-    f.text(16, 544, "（分の遅れは別）", SUB, 400, M)
-    sy = f.box(300, 480, 584, 58, "確定した取引とマスタの変更を送る",
+    f.text(16, 425, "同期", NAME, 700)
+    f.text(16, 442, "L3・L4 → L5", SUB, 400, M)
+    f.text(16, 459, "時間・日次", SUB, 400, M)
+    f.text(16, 476, "（分の遅れは別）", SUB, 400, M)
+    sy = f.box(300, 412, X2 - 300, 58, "確定した取引とマスタの変更を送る",
                ["イベント（Outbox）と定時の同期。間隔は時間・日次", "伝票の連結 TR-70・操作の記録 TR-73 は分の遅れ（置き場所は §1.0）"])
     f.tag(468, sy.y, "間隔は未決 N27")
-    f.link((360, 452), (360, sy.y), dash=True, label="サービス HUB の結果（引当・移動など）", at=(368, 466), anchor="start")
-    f.link((868, 198), (868, sy.y), dash=True, label="アプリの確定した取引", at=(861, 466), anchor="end")
+    f.link((360, 384), (360, sy.y), dash=True, label="サービス HUB の結果（引当・移動など）", at=(368, 398), anchor="start")
+    f.link((X2 - 16, 198), (X2 - 16, sy.y), dash=True, label="アプリの確定した取引", at=(X2 - 23, 398), anchor="end")
     # L5 データ HUB
-    _band(f, 558, 138, "L5 データ基盤", "データ HUB\n（唯一の\n正式データ）", x2=884)
-    _icon(f, "Amazon Aurora", 16, 646)
-    _icon(f, "PostgreSQL", 42, 646)
-    f.text(CX, 575, "マスタも取引も、時間または日次で同期した「正式なデータ」を 1 つだけ持つ", NAME, 700)
-    wd = (876 - CX - 3 * 10) / 4
+    _band(f, 490, 138, "L5 データ基盤", "データ HUB\n（唯一の\n正式データ）", x2=X2)
+    _icon(f, "Amazon Aurora", 16, 578)
+    _icon(f, "PostgreSQL", 42, 578)
+    f.text(CX, 509, "マスタも取引も、時間または日次で同期した「正式なデータ」を 1 つだけ持つ", NAME, 700)
+    wd = (IN - 3 * 10) / 4
     for i, (n, s, t) in enumerate([("マスタ（MDM）", ["ゴールデンマスタ・", "共通コード"], "未決 N26"),
                                    ("トランザクション", ["全アプリの確定取引と", "サービス HUB の結果"], None),
                                    ("伝票の連結", ["元の取引 ↔ 先の取引", "（X8）"], None),
                                    ("履歴", ["追記のみ・基準日で引ける", "訂正・削除の記録"], None)]):
-        f.box(CX + i * (wd + 10), 590, wd, 80, n, s, shape="db", tone="sys", tag=t)
-    f.text(CX, 688, "置き場所（同じ Aurora の別スキーマか別の DB か）は未決（N27）。L5 のほかの区画は図 A-19", SUB, 400, M)
-    f.link(sy.bottom, (sy.cx, 558), dash=True, label="時間・日次で同期", at=(sy.cx + 8, 553), anchor="start")
-    f.link((136, 558), (136, 198), dash=True, label="アプリへ配信（読むだけ）", at=(143, 504), anchor="start")
-    f.link((122, 558), (122, 452), dash=True, label="サービス HUB へ配信（案）", at=(143, 522), anchor="start")
+        f.box(CX + i * (wd + 10), 523, wd, 80, n, s, shape="db", tone="sys", tag=t)
+    f.text(CX, 620, "置き場所（同じ Aurora の別スキーマか別の DB か）は未決（N27）。L5 のほかの区画は図 A-19", SUB, 400, M)
+    f.link(sy.bottom, (sy.cx, 490), dash=True, label="時間・日次で同期", at=(sy.cx + 8, 485), anchor="start")
+    f.link((136, 490), (136, 198), dash=True, label="アプリへ配信（読むだけ）", at=(143, 436), anchor="start")
+    f.link((122, 490), (122, 384), dash=True, label="サービス HUB へ配信（案）", at=(143, 454), anchor="start")
 
-    # 右の列: 線の数の比べと、2 つの系
-    RX, RW = 908, 174
-    MX = RX + RW / 2
-    f.text(MX, 16, "7 アプリをつなぐ線の数", NAME, 700, T, "middle")
+    # 右の列: 線の数の比べ、2 つの系、持つ場所の 3 区分
+    RX, RW = 1256, 304
+    PX, QX = RX + 74, RX + RW - 74            # 直接つなぐ形と、サービス HUB を通す形の真ん中
+    f.text(RX + RW / 2, 16, "7 アプリをつなぐ線の数", NAME, 700, T, "middle")
 
-    def nodes(cy, r):
-        return [(MX + r * math.sin(2 * math.pi * i / 7), cy - r * math.cos(2 * math.pi * i / 7)) for i in range(7)]
+    def nodes(cx, cy, r):
+        return [(cx + r * math.sin(2 * math.pi * i / 7), cy - r * math.cos(2 * math.pi * i / 7)) for i in range(7)]
 
     def dot(x, y, r=6):
         f.front.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{DG.SYSF}" stroke="{AC}" stroke-width="1.4"/>')
 
-    p = nodes(68, 36)
+    p = nodes(PX, 68, 36)
     for i in range(7):
         for j in range(i + 1, 7):
             f.back.append(f'<line x1="{p[i][0]:.1f}" y1="{p[i][1]:.1f}" x2="{p[j][0]:.1f}" y2="{p[j][1]:.1f}" '
                           f'stroke="{WARN}" stroke-width="1"/>')
     for x, y in p:
         dot(x, y)
-    f.text(MX, 128, "直接（P2P）: 21 本", NAME, 700, T, "middle")
-    q = nodes(182, 36)
+    f.text(PX, 128, "直接（P2P）: 21 本", NAME, 700, T, "middle")
+    q = nodes(QX, 68, 36)
     for x, y in q:
-        f.back.append(f'<line x1="{MX:.1f}" y1="182" x2="{x:.1f}" y2="{y:.1f}" stroke="{AC}" stroke-width="1.8"/>')
+        f.back.append(f'<line x1="{QX:.1f}" y1="68" x2="{x:.1f}" y2="{y:.1f}" stroke="{AC}" stroke-width="1.8"/>')
     for x, y in q:
         dot(x, y)
-    dot(MX, 182, 11)
-    f.text(MX, 242, "サービス HUB: 7 本", NAME, 700, T, "middle")
-    f.box(RX, 290, RW, 92, "SoE（つながりの系）", ["利用者の操作に応える側", "速さ・止まらないこと", "（呼び方は解釈。未確認）"])
-    f.box(RX, 540, RW, 80, "SoR（記録の系）", ["正式な記録を持つ側", "正しさ・1 つであること", "（呼び方は解釈。未確認）"])
-    an = f.box(RX, 632, RW, 62, "分析・AI・BI", ["データ HUB を", "読む（L6）"])
-    f.link((884, an.cy), an.left)
+    dot(QX, 68, 11)
+    f.text(QX, 128, "サービス HUB: 7 本", NAME, 700, T, "middle")
+    f.box(RX, 148, RW, 76, "SoE（つながりの系）", ["利用者の操作に応える側", "速さ・止まらないこと", "（呼び方は解釈。未確認）"])
+    f.box(RX, 466, RW, 80, "SoR（記録の系）", ["正式な記録を持つ側", "正しさ・1 つであること", "（呼び方は解釈。未確認）"])
+    an = f.box(RX, 562, RW, 66, "分析・AI・BI", ["データ HUB を", "読む（L6）"])
+    f.link((X2, an.cy), an.left)
 
     # 持つ場所の 3 区分（中身は下の表）
-    f.text(16, 726, "持つ場所の", NAME, 700)
-    f.text(16, 744, "3 区分（中身は案）", SUB, 400, M)
-    wk = (884 - CX - 24) / 3
+    f.text(RX, 256, "持つ場所の", NAME, 700)
+    f.text(RX + 78, 256, "3 区分（中身は案）", SUB, 400, M)
     for i, (n, s) in enumerate([("サービス HUB だけ", "L5 のサービス HUB のデータ"), ("両方", "いまの値は L4、正式は L5 の hub"),
                                 ("データ HUB だけ", "L5 の hub")]):
-        f.box(CX + i * (wk + 12), 708, wk, 46, n, s)
-    f.text(RX, 728, "各区分の中身は §1.0 の表", SUB, 400, M)
-    layers(f, 772, {"L4", "L5"})
-    f.legend(834, {"shape:external": "外のシステム", "shape:app": "アプリ・処理", "shape:api": "API", "shape:queue": "イベント",
+        f.box(RX, 268 + i * 52, RW, 46, n, s)
+    f.text(RX, 438, "各区分の中身は §1.0 の表", SUB, 400, M)
+    layers(f, 668, {"L4", "L5"})
+    f.legend(650, {"shape:external": "外のシステム", "shape:app": "アプリ・処理", "shape:api": "API", "shape:queue": "イベント",
                    "shape:db": "DB（データ）", "tag": "未決", "target": "枠に着く線 = 枠の中の全部が相手",
                    "solid": "すぐにやり取り（同期 API は図 A-21）", "dash": "イベント、または時間・日次で写す"})
     return f.svg()

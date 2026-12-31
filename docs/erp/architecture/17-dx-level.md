@@ -23,18 +23,18 @@
   <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
-  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
-  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
-  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
-  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
-  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">ERP 製品</text>
   <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
   <a href="../architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
   <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="235" y="125" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">アーキテクチャ全体像</text>
   </a>
   <rect x="226" y="138" width="284" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="235" y="157" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">ビジネスアーキテクチャ</text>
+  <text x="235" y="157" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">ビジネスアーキテクチャ</text>
   <a href="../architecture/02-system.html"><title>システム構成を開く</title>
   <rect x="226" y="170" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="235" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">システム構成</text>
@@ -51,7 +51,7 @@
   <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
   </a>
-  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">AI 駆動開発</text>
   <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
   <a href="../system-implementation-design.html"><title>システムインプリメント設計を開く</title>
   <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -102,7 +102,7 @@
   <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
   </a>
-  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">入力と計画</text>
   <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
   <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
@@ -112,13 +112,13 @@
   <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
   </a>
-  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">要件定義から先の文書</text>
   <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
   <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
   <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
-  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">PJ 運営</text>
   <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
   <a href="../diagram-inventory.html"><title>図の棚卸しを開く</title>
   <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -144,7 +144,7 @@
   <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">確認事項一覧</text>
   </a>
-  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">学習</text>
   <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
   <a href="../basics/00-curriculum.html"><title>学習ロードマップを開く</title>
   <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -235,47 +235,47 @@
   <path d="M684 456 L698 456 L698 493 L748 493" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aY07)"/>
   <text x="0" y="16" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">成熟度レベル（全設問に共通の考え方）と、狙う範囲</text>
   <rect x="0" y="84" width="172" height="50" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
-  <text x="86" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">レベル 0</text>
+  <text x="86" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">レベル 0</text>
   <text x="86" y="122" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">未着手</text>
   <rect x="182.4" y="74" width="172" height="60" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
-  <text x="268.4" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">レベル 1</text>
+  <text x="268.4" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">レベル 1</text>
   <text x="268.4" y="117" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">一部の部門で散発的</text>
   <rect x="364.8" y="64" width="172" height="70" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
-  <text x="450.8" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">レベル 2</text>
+  <text x="450.8" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">レベル 2</text>
   <text x="450.8" y="112" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">全社戦略・一部の部門</text>
   <rect x="547.2" y="54" width="172" height="80" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
-  <text x="633.2" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">レベル 3</text>
+  <text x="633.2" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">レベル 3</text>
   <text x="633.2" y="107" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">全社戦略・各部門</text>
   <rect x="729.6" y="44" width="172" height="90" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="815.6" y="85" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">レベル 4</text>
+  <text x="815.6" y="85" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">レベル 4</text>
   <text x="815.6" y="102" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">不断の見直し・部門横断</text>
   <rect x="912" y="34" width="172" height="100" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="998" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">レベル 5</text>
+  <text x="998" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">レベル 5</text>
   <text x="998" y="97" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">社会価値を創出</text>
   <text x="177.2" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">DX が進んでいない</text>
   <text x="542" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">既存システムの移行の対象（D-16）</text>
   <text x="906.8" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">狙う範囲に入れるかは未決（N40）</text>
   <text x="0" y="204" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">2 群のレベルで、入口へ振り分ける（群への当て方と振り分けは案）</text>
   <rect x="748" y="222" width="336" height="62" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="916" y="240.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">AX コンサル → AX マイグレーション</text>
+  <text x="916" y="240.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">AX コンサル → AX マイグレーション</text>
   <text x="916" y="257.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">経営の DX が未着手で、システムも足かせ</text>
   <text x="916" y="274.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">業務の見直しから入る</text>
   <rect x="748" y="296" width="336" height="62" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="916" y="314.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">AX マイグレーション（道筋 1）</text>
+  <text x="916" y="314.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">AX マイグレーション（道筋 1）</text>
   <text x="916" y="331.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">全社戦略はあるが、システムが足かせ</text>
   <text x="916" y="348.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">移行先として GrowthNow</text>
   <rect x="748" y="388" width="336" height="62" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="916" y="406.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">AX コンサルティング（道筋 2）</text>
+  <text x="916" y="406.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">AX コンサルティング（道筋 2）</text>
   <text x="916" y="423.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">IT の方針はあるが、DX 戦略が不明確</text>
   <text x="916" y="440.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">業務の見直しから GrowthNow へ</text>
   <rect x="748" y="462" width="336" height="62" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="916" y="480.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">既存システムの移行</text>
+  <text x="916" y="480.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">既存システムの移行</text>
   <text x="916" y="497.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">戦略もシステムもあるが部門ごとの寄せ集め</text>
   <text x="916" y="514.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">GrowthNow へ移す（D-16）</text>
   <circle cx="10" cy="373" r="8" fill="var(--text)"/>
   <rect x="34" y="333" width="176" height="80" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="122" y="351.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">2 群のレベルを</text>
-  <text x="122" y="369.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">聞き取る</text>
+  <text x="122" y="351.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">2 群のレベルを</text>
+  <text x="122" y="369.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">聞き取る</text>
   <text x="122" y="386.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">戦略・体制: 4・10・17</text>
   <text x="122" y="403.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">IT: 23・24・25</text>
   <path d="M308 342 L383 373 L308 404 L233 373 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -287,8 +287,8 @@
   <path d="M624 428 L684 456 L624 484 L564 456 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="624" y="460.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">戦略が 0〜1</text>
   <rect x="208" y="462" width="200" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="308" y="480" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">狙う範囲に</text>
-  <text x="308" y="498" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">入れるかは未決</text>
+  <text x="308" y="480" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">狙う範囲に</text>
+  <text x="308" y="498" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">入れるかは未決</text>
   <text x="308" y="515" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">どちらかが 4 以上。N40</text>
   <text x="406.5" y="366" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">はい</text>
   <text x="316" y="437" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">いいえ</text>

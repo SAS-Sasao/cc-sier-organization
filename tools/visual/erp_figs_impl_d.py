@@ -43,48 +43,52 @@ def stack_v2() -> str:
 
 # ── O-09 インプリメント設計の親とサブ ──
 def impl_map() -> str:
-    f = Fig("O09", 658, "インプリメント設計の構成。親のシステムインプリメント設計の下に、サブ 10 本が AI 駆動開発、ソリューション、"
-                        "プロダクトと周辺の 3 つのまとまりで並ぶ。各サブは扱う仕組みの ID を持つ。02 は承認と検査に 03 を、G3 の AWS に 04 を使う。")
-    CW, GAP = 340, 32
-    cx = [i * (CW + GAP) for i in range(3)]
+    f = Fig("O09", 478, "インプリメント設計の構成。上に親のシステムインプリメント設計、その下にサブ 10 本が、左から AI 駆動開発（5 本）、ソリューション（2 本）、"
+                        "プロダクトと周辺（3 本）の 3 つのまとまりで並ぶ。各サブは扱う仕組みの ID を持つ。02 は承認と検査に 03 を、G3 の AWS に 04 を使う。", width=1336)
+    CW, GAP = 306, 8                          # サブの箱の幅と間
     TOP, RY, RH, PITCH = 112, 170, 74, 82
+    groups = [(0, 2, "AI 駆動開発", "Claude Code に何を置き、何を読ませて作らせるか"),              # (左の端, 箱の列の数, 名前, 補い)
+              (668, 1, "ソリューション", "置く・つなぐ・守る（ブループリントの同名の段）"),
+              (1014, 1, "プロダクトと周辺", "製品の決まりと、成果物・顧客との接点")]
+    wide = [GAP + n * (CW + GAP) for _, n, _, _ in groups]
+    cx = [groups[0][0] + GAP, groups[0][0] + 2 * GAP + CW, groups[1][0] + GAP, groups[2][0] + GAP]      # 箱の 4 つの列
+    mid = groups[1][0] + wide[1] / 2
 
-    parent = f.box(322, 2, 440, 70, "システムインプリメント設計（親）",
+    parent = f.box(mid - 220, 2, 440, 70, "システムインプリメント設計（親）",
                    ["必要な仕組み 35 項目（L-01〜L-21・X-01〜X-14）", "仕組みの受け持ち・作る順・完了判定（L-10・X-08）"], main=True)
-    for x, name, desc in zip(cx, ["AI 駆動開発", "ソリューション", "プロダクトと周辺"],
-                             ["Claude Code に何を置き、何を読ませて作らせるか", "置く・つなぐ・守る（ブループリントの同名の段）",
-                              "製品の決まりと、成果物・顧客との接点"]):
-        f.band(x, TOP, CW, 470, BG4, _BD)
+    for (x, _, name, desc), w in zip(groups, wide):
+        f.band(x, TOP, w, RY + 3 * PITCH - TOP, BG4, _BD)
         f.text(x + 12, TOP + 24, name, NAME, 700)
         f.text(x + 12, TOP + 43, desc, SUB, 400, M)
-    f.front.append(product_icon("Claude", cx[0] + CW - 30, TOP + 8))
-    mid = cx[1] + CW / 2
-    f.link(parent.bottom, (mid, TOP))
-    for x in (cx[0], cx[2]):
-        f.link(parent.bottom, (mid, 92), (x + CW / 2, 92), (x + CW / 2, TOP), join=True)
+        c = x + w / 2
+        if c == mid:
+            f.link(parent.bottom, (mid, TOP))
+        else:
+            f.link(parent.bottom, (mid, 92), (c, 92), (c, TOP), join=True)
+    f.front.append(product_icon("Claude", wide[0] - 30, TOP + 8))
 
     def sub(col, row, name, what, ids, **kw):
-        return f.box(cx[col] + 8, RY + row * PITCH, CW - 16, RH, name, [*what.split("\n"), ids], **kw)
+        return f.box(cx[col], RY + row * PITCH, CW, RH, name, [*what.split("\n"), ids], **kw)
 
     sub(0, 0, "01 環境（Claude Code）", "CLAUDE.md・Skill・Subagent・Plugin ほか", "L-01 / X-01〜X-07 / X-10", icon="Claude")
-    s02 = sub(0, 1, "02 知識からの生成", "台帳・検査 V1〜V8・再現テスト", "L-05 / L-07 / X-13 / X-14")
-    sub(0, 2, "08 エージェントチームとハーネス", "3 チームと hooks（詳しくは 11〜17 の 7 頁）", "L-02〜L-04 / L-06 / L-13（IaC）/ X-09")
-    sub(0, 3, "09 BDD のループ", "Gherkin の仕様書 → テスト → E2E → エビデンス", "L-08 / L-09 / L-10")
-    sub(0, 4, "10 ハーネスの知見集", "汎用版と試しの案件で分かったこと", "知見集（仕組みは持たない）")
-    s03 = sub(1, 0, "03 GitHub", "Issue・PR・Actions・\nCODEOWNERS・ルールセット", "L-11 / L-12", icon=("GitHub", "GitHub Actions"))
-    s04 = sub(1, 1, "04 クラウド（AWS / Vercel）", "選び方・G3 で AWS を使うところ", "L-13 / L-14", icon=("AWS", "Vercel"))
-    sub(2, 0, "05 プロダクトの標準", "共通マスタ・API・イベント・テナント・監査", "X-11 / X-12 / L-19〜L-21")
-    sub(2, 1, "06 ドキュメント生成", "MD 原本 → HTML・Word・PowerPoint", "L-16")
-    sub(2, 2, "07 顧客からの改修受付", "画面 → CI → AI → 記録", "L-18")
+    s02 = sub(1, 0, "02 知識からの生成", "台帳・検査 V1〜V8・再現テスト", "L-05 / L-07 / X-13 / X-14")
+    sub(0, 1, "08 エージェントチームとハーネス", "3 チームと hooks（詳しくは 11〜17 の 7 頁）", "L-02〜L-04 / L-06 / L-13（IaC）/ X-09")
+    sub(1, 1, "09 BDD のループ", "Gherkin の仕様書 → テスト → E2E → エビデンス", "L-08 / L-09 / L-10")
+    sub(0, 2, "10 ハーネスの知見集", "汎用版と試しの案件で分かったこと", "知見集（仕組みは持たない）")
+    s03 = sub(2, 0, "03 GitHub", "Issue・PR・Actions・\nCODEOWNERS・ルールセット", "L-11 / L-12", icon=("GitHub", "GitHub Actions"))
+    s04 = sub(2, 1, "04 クラウド（AWS / Vercel）", "選び方・G3 で AWS を使うところ", "L-13 / L-14", icon=("AWS", "Vercel"))
+    sub(3, 0, "05 プロダクトの標準", "共通マスタ・API・イベント・テナント・監査", "X-11 / X-12 / L-19〜L-21")
+    sub(3, 1, "06 ドキュメント生成", "MD 原本 → HTML・Word・PowerPoint", "L-16")
+    sub(3, 2, "07 顧客からの改修受付", "画面 → CI → AI → 記録", "L-18")
 
-    gx = cx[0] + CW + GAP / 2
-    f.link((s02.r, s02.cy - 12), (gx, s02.cy - 12), (gx, s03.cy), s03.left)
-    f.link((s02.r, s04.cy + 12), (s04.x, s04.cy + 12))
+    gx = (s02.r + s03.x) / 2
+    f.link((s02.r, s02.cy - 12), (s03.x, s02.cy - 12))
+    f.link((s02.r, s02.cy + 12), (gx, s02.cy + 12), (gx, s04.cy), s04.left)
 
     for i, t in enumerate(["02 から 03・04 への矢印 = 02 が使う設定・基盤", "（承認と検査は 03、G3 の AWS は 04）"]):
         f.text(s04.x, s04.b + 26 + i * 18, t, SUB, 400, T)
-    f.text(0, 606, "サブ設計が無い仕組み: L-15・L-17（親 §5.2）", SUB, 700, WARN)
-    f.legend(638, {"main": "この文書（親）", "solid": "親からまとまりへの分け・02 が使う先"})
+    f.text(0, 440, "サブ設計が無い仕組み: L-15・L-17（親 §5.2）", SUB, 700, WARN)
+    f.legend(462, {"main": "この文書（親）", "solid": "親からまとまりへの分け・02 が使う先"})
     return f.svg()
 
 

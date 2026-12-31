@@ -282,13 +282,13 @@ def ai_steps() -> str:
 
 # ── A-24 ラインの素案（元の図）──
 def software_factory() -> str:
-    f = Fig("A24", 810, "ラインの素案（元の図）。中央は AI の自動ループで、両端を弧でつないだトラックの上に、"
+    f = Fig("A24", 654, "ラインの素案（元の図）。中央は AI の自動ループで、両端を弧でつないだトラックの上に、"
                         "投入口、設計、AI が承認、開発、AI が承認、テスト、AI が承認、リリース、段階反映、打鍵、運用・監視が並び、投入口へ戻る。"
                         "各工程の中も AI が作る、別の AI がレビュー、承認か差し戻しを回す。例外だけループを止めて人を呼ぶ。"
                         "ループの外に、人の仕事（知識ベースを整理する、次のアプリの仕様と事業を考える、例外を判断する、打鍵の結果を確認する）、"
                         "知識ベース（AWS の S3・Glue Data Catalog・Aurora）、ラインを直すループ（実行の記録、定期の集計、改善案の PR、"
-                        "人が確かめて取り込む）がある。いちばん下は土台で、ハーネス、GitHub、GitHub Actions、Claude Code、モデル（Claude。経路は未決）、"
-                        "AWS Ops Agent、IaC、Playwright、ランナー（Ubuntu）、Docker。")
+                        "人が確かめて取り込む）がある。右の端の列は全工程で使う土台で、ハーネス、GitHub、GitHub Actions、Claude Code、モデル（Claude。経路は未決）、"
+                        "AWS Ops Agent、IaC、Playwright、ランナー（Ubuntu）、Docker。", width=1370)
     u = f.uid
 
     # 人の仕事（ループの外）
@@ -388,9 +388,9 @@ def software_factory() -> str:
     f.link((84, r1.y), (84, 414), dash=True, label="改善が戻る", at=(90, 436), anchor="start")
 
     # 土台（中身は §2.5 の表）
-    f.band(0, 630, W, 146, BG4)
-    f.text(14, 700, "土台", NAME, 700)
-    f.text(14, 718, "全工程で使う", SUB, 400, M)
+    f.band(1104, -8, 266, 626, BG4)
+    f.text(1114, 18, "土台", NAME, 700)
+    f.text(1150, 18, "全工程で使う", SUB, 400, M)
     base = [("ハーネス", ["ルール・Skill・", "検査・権限"], dict(glyph="gear")), ("GitHub", ["リポジトリ・PR・Issue"], dict(icon="GitHub")),
             ("GitHub Actions", ["ループの起動・", "状態・ログ"], dict(icon="GitHub Actions")),
             ("Claude Code", ["Skill・Subagent・", "Agent SDK"], dict(icon="Claude")),
@@ -399,8 +399,8 @@ def software_factory() -> str:
             ("Playwright", ["打鍵・E2E の操作と", "録画"], dict(icon="Playwright")), ("ランナー（Ubuntu）", ["使い捨て", "実行ごとに消える"], dict(icon="Ubuntu")),
             ("Docker", ["手元と CI で同じ土台"], dict(icon="Docker"))]
     for i, (nm, subs, kw) in enumerate(base):
-        f.box(98 + i % 5 * 196, 640 + i // 5 * 66, 190, 60, nm, subs, **kw)
-    f.legend(792, {"main": "ループを止める条件", "solid": "流れ", "dash": "差し戻し・例外・記録（条件つき・戻り）"})
+        f.box(1112, 30 + i * 58.6, 250, 54, nm, subs, **kw)
+    f.legend(638, {"main": "ループを止める条件", "solid": "流れ", "dash": "差し戻し・例外・記録（条件つき・戻り）"})
     return f.svg()
 
 

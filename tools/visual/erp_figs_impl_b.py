@@ -7,20 +7,21 @@ from erp_parts import BD, BG2, BG4, M, NAME, SUB, T, W, Fig, product_icon
 def _notes(f, y, lines):
     """図の下の但し書き。"""
     for i, s in enumerate(lines):
-        f.text(W / 2, y + 18 * i, s, SUB, 400, M, "middle")
+        f.text(f.W / 2, y + 18 * i, s, SUB, 400, M, "middle")
 
 
 # ── 図 A-27 BDD のループ ──
 def bdd_loop_v2() -> str:
-    f = Fig("A27", 812, "BDD のループ（案）。担当ごとの横の帯に、1 読む、2 テストの仕様を読む、3 テストを先に書く、4 実装する、5 回す、"
+    f = Fig("A27", 654, "BDD のループ（案）。左は担当ごとの横の帯に、1 読む、2 テストの仕様を読む、3 テストを先に書く、4 実装する、5 回す、"
                         "6 AI がレビューする、7 E2E とエビデンス、8 人の受入を並べた業務フロー。5 で落ちたら 3・4 へ戻り、6 の指摘は 4 へ戻る。"
-                        "下に、人を呼んで止める条件、ループの外で合格の条件を守る仕組み、残すもの。")
+                        "右に、人を呼んで止める条件、ループの外で合格の条件を守る仕組み、残すもの。", width=1464)
+    RX, RW = 1100, 364                        # 右の列
     X0, STEP, BW, BH, HEAD_W = 138, 114, 102, 74, 134
     lanes = [("build-loop と\nActions", 116, ""), ("test-writer", 86, ""), ("implementer", 86, ""),
              ("review-*\n（3 観点）", 100, ""), ("evidence-\nreporter", 86, ""), ("PM・業務の\n担当", 86, "user")]
     ys, y = [], 34
     for i, (n, h, g) in enumerate(lanes):
-        f.lane(y, h, n, head=HEAD_W, alt=i % 2 == 1, glyph=g)
+        f.lane(y, h, n, head=HEAD_W, alt=i % 2 == 1, glyph=g, right=W)
         # 見出しの印: Actions で回す帯と、Claude Code の担当（Skill・Subagent）の帯
         if i == 0:
             f.front += [product_icon("GitHub Actions", 9, y + 12), product_icon("Claude", 35, y + 12)]
@@ -59,21 +60,21 @@ def bdd_loop_v2() -> str:
     yb = ys[3] + 92
     f.link(b6.bottom, (b6.cx, yb), (b4.cx, yb), b4.bottom, dash=True, label="指摘があれば 4 へ戻る", at=(622, yb - 6))
 
-    y += 14
-    f.box(0, y, 356, 156, "人を呼んで止める（loop:blocked）",
+    bh, bp = 176, 192                         # 右の 3 つの箱の高さと送り。帯の上の端から下の端までに並べる
+    f.box(RX, ys[0], RW, bh, "人を呼んで止める（loop:blocked）",
           ["やり直しの上限に達した（5 周の案）", "仕様の誤りの疑い（シナリオが矛盾する）", "検査やテストを弱めたい",
            "費用の上限に達した（額は未決）", "ほかの条件は、BDD のループ §4.3", " "], align="start")
-    f.box(364, y, 356, 156, "ループの外で守る（AI が変えられない）",
+    f.box(RX, ys[0] + bp, RW, bh, "ループの外で守る（AI が変えられない）",
           ["hooks H3: 仕様書と期待値の書き換えを止める", "（features・design・unit）", "hooks H6: 速い検査が通るまで終わらせない",
            "CODEOWNERS: specs/ は PM・業務・設計の担当ほか", "ルールセット: main は PR と検査の合格が必須", " "], align="start", main=True)
-    f.box(728, y, 356, 156, "残すもの",
+    f.box(RX, ys[0] + 2 * bp, RW, bh, "残すもの",
           ["エビデンス: 結果・スクリーンショット・動画・", "trace・ログ・版・費用・対応表", "Actions の成果物 → S3（AWS ができたら）",
            "実行の記録: 周回の数・費用・人の介入", "状態はランナーの外（Issue と PR）に置く", "不安定なテストは隔離して Issue にする"],
           align="start", icon=("GitHub Actions", "Amazon S3", "AWS"))
-    _notes(f, y + 176, ["全体が案。周回の上限の数・費用の上限の額・E2E の道具（N43）は未決。合格の条件（仕様書と期待値）は、ループの中の AI が変えられない場所に置く"])
-    f.legend(y + 200, {"badge": "段の順番", "start": "始まり", "end": "終わり", "main": "合格の条件を守る所",
+    _notes(f, y + 20, ["全体が案。周回の上限の数・費用の上限の額・E2E の道具（N43）は未決。合格の条件（仕様書と期待値）は、ループの中の AI が変えられない場所に置く"])
+    f.legend(y + 44, {"badge": "段の順番", "start": "始まり", "end": "終わり", "main": "合格の条件を守る所",
                        "solid": "次の段へ", "dash": "戻り"})
-    f.H = y + 214
+    f.H = y + 58
     return f.svg()
 
 
@@ -202,8 +203,10 @@ def design_trace_v2() -> str:
 
 # ── 図 A-32 ハーネスの部品と hooks ──
 def harness_parts_v2() -> str:
-    f = Fig("A32", 796, "ハーネスの部品と hooks（案）。上は置き場所の 3 つ（汎用版のリポジトリ、アプリのリポジトリ、各人の手元）。"
-                        "下は 1 セッションの流れの各時点で効く hooks H1〜H13。H3、H4、H12、H8 は止め、H7、H6 は続けさせ、H13 は伏せ字に置き換える。")
+    f = Fig("A32", 700, "ハーネスの部品と hooks（案）。左の上は置き場所の 3 つ（汎用版のリポジトリ、アプリのリポジトリ、各人の手元）。"
+                        "左の下は 1 セッションの流れの各時点で効く hooks H1〜H13。H3、H4、H12、H8 は止め、H7、H6 は続けさせ、H13 は伏せ字に置き換える。"
+                        "右は、H3 が要の理由と、hooks の公式の決まり。", width=1464)
+    RX, RW = 1100, 364                        # 右の列
     f.box(0, 0, 356, 166, "汎用版のリポジトリ（写して同期する）",
           ["Skill: req-team・design-team・build-loop", "req-extract・estimate・design-docs", "trace-check・spec-gen・test-plan",
            "e2e-evidence・review・status ほか", "Subagent 約 30・マイグレのチーム（/mig-team）", "hooks のスクリプト（H1〜H13）",
@@ -228,24 +231,24 @@ def harness_parts_v2() -> str:
     y0 = y = 204
     for i, (ev, hooks) in enumerate(lanes):
         h = 48
-        f.lane(y, h, ev, x=30, head=170, alt=i % 2 == 1, glyph="")
+        f.lane(y, h, ev, x=30, head=170, alt=i % 2 == 1, glyph="", right=W)
         for k, (name, act) in enumerate(hooks):
             f.box(212 + k * 290, y + 3, 280, 42, name, act or (), main=name.startswith("H3 "))
         y += h
     s, e = f.start(12, y0 + 12), f.end(12, y - 12)
     f.link(s.bottom, e.top)
 
-    y += 14
-    f.box(0, y, 356, 92, "H3 が要の理由", ["AI は、通らないテストを消す・期待値を書き換える・", "検査の仕掛けを触る近道を取ることがある。合格の条件",
+    bh, bp = 201, 217                         # 右の 3 つの箱の高さと送り。図の上の端から帯の下の端までに並べる
+    f.box(RX, 0, RW, bh, "H3 が要の理由", ["AI は、通らないテストを消す・期待値を書き換える・", "検査の仕掛けを触る近道を取ることがある。合格の条件",
                                           "（仕様書と期待値）を、ループの中の AI が変えられない", "場所に置く（agent_type で判定）"], align="start")
-    f.box(364, y, 356, 92, "公式の決まり（2026-12-18 に確認）", ["Stop で続けさせるのは連続 8 回で打ち切り", "（環境変数で変更可）",
+    f.box(RX, bp, RW, bh, "公式の決まり（2026-12-18 に確認）", ["Stop で続けさせるのは連続 8 回で打ち切り", "（環境変数で変更可）",
                                                        "TaskCompleted・TeammateIdle は終了コード 2 で", "完了を止めて差し戻す（Agent Teams）"], align="start")
-    f.box(728, y, 356, 92, "Subagent の定義に書いた hooks", ["プロジェクトの Subagent では -p で動かず、", "Plugin の Subagent では無視される",
+    f.box(RX, 2 * bp, RW, bh, "Subagent の定義に書いた hooks", ["プロジェクトの Subagent では -p で動かず、", "Plugin の Subagent では無視される",
                                                     "→ 案件の設定（settings.json）に置く"], align="start")
-    _notes(f, y + 112, ["全体が案。取り方は D-17・D-19（MCP で都度読み、原文を置かない。RFP は伏せない）。議事録などの伏せ字の範囲は N50（未決）",
+    _notes(f, y + 20, ["全体が案。取り方は D-17・D-19（MCP で都度読み、原文を置かない。RFP は伏せない）。議事録などの伏せ字の範囲は N50（未決）",
                         "Skill と Subagent の数は、試しに 1 機能を通してから見直す"])
-    f.legend(y + 156, {"start": "始まり（セッション）", "end": "終わり", "main": "要の hook（合格の条件を守る）", "solid": "時間の順"})
-    f.H = y + 170
+    f.legend(y + 62, {"start": "始まり（セッション）", "end": "終わり", "main": "要の hook（合格の条件を守る）", "solid": "時間の順"})
+    f.H = y + 74
     return f.svg()
 
 
