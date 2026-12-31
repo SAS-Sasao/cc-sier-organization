@@ -11,7 +11,7 @@
 | 対象 | Claude Code に業務・データ・アーキの知識を渡し、案件ごとのデータモデル案とアプリ構成案を PR で出させる仕組み |
 | 親 | [システムインプリメント設計（親）](../system-implementation-design.md) |
 | 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
-| 関連 | [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) / [データモデル](../architecture/04-data.md) / [インプリメント設計「GitHub」](03-github.md) |
+| 関連 | [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) / [データモデル](../architecture/04-data.md) / [エンティティの一覧](../architecture/14-entity-list.md) / [インプリメント設計「GitHub」](03-github.md) |
 
 ---
 
@@ -282,7 +282,7 @@ knowledge-repo/            ← 製品リポジトリの中か、知識専用か�
 
 ## 3. エンティティ台帳の項目（案）
 
-[データモデル](../architecture/04-data.md) §3.3 の列を、そのまま項目にする。
+[エンティティの一覧](../architecture/14-entity-list.md) §2 の列を、そのまま項目にする。
 
 | 項目 | 例（I3 品目） | データモデルでの列 |
 |---|---|---|
@@ -371,9 +371,9 @@ Issue テンプレート・CODEOWNERS・ルールセット・Actions（validate 
 
 | | 中身 |
 |---|---|
-| 入力 | K2（[データモデル](../architecture/04-data.md) §1・§2.2）、K4（データモデル §3.2 の判定基準）、K5（[システム構成](../architecture/02-system.md) のアプリ一覧）、K1 の用語。**データモデル §3.3 の仕分け結果は渡さない** |
+| 入力 | K2（[データモデル](../architecture/04-data.md) §1・§2.2）、K4（データモデル §3.2 の判定基準）、K5（[システム構成](../architecture/02-system.md) のアプリ一覧）、K1 の用語。**[エンティティの一覧](../architecture/14-entity-list.md) §2 の仕分け結果は渡さない** |
 | させること | 63 エンティティの区分・正本・履歴を判定させる |
-| 比べるもの | 手で書いたデータモデル §3.3。**ただしこの節自体が To-Be の想定**（購買・在庫が対象か（Q-31）、会計が中にあるか（Q-39）が未決）で、正解ではなく比較の基準 |
+| 比べるもの | 手で書いた[エンティティの一覧](../architecture/14-entity-list.md) §2。**ただしこの節自体が To-Be の想定**（購買・在庫が対象か（Q-31）、会計が中にあるか（Q-39）が未決）で、正解ではなく比較の基準 |
 | 見るところ | 区分の一致の割合。食い違った行ごとに、知識が足りないのか、データモデルが間違っているのか |
 | 合格の基準 | **決めていない**（N13: 再現テストの合格の基準） |
 
@@ -385,5 +385,6 @@ Issue テンプレート・CODEOWNERS・ルールセット・Actions（validate 
 
 - [システムインプリメント設計（親）](../system-implementation-design.md)
 - [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) — 何を作りたいか（AI 駆動開発のブループリント（図 A-10）・知識のメタモデル（図 A-11）・生成の流れ（図 A-12））
-- [データモデル](../architecture/04-data.md) — 台帳の中身（63 エンティティ）と判定基準
+- [データモデル](../architecture/04-data.md) — 判定基準
+- [エンティティの一覧](../architecture/14-entity-list.md) — 台帳の中身（63 エンティティ）
 - [インプリメント設計「GitHub」](03-github.md) — 承認と検査の設定

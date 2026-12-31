@@ -391,7 +391,7 @@ def catalog_asset_v2() -> str:
                         "Glue Data Catalog の資産 hub.item_version（名前は仮）のフォーム「MDM 台帳」の項目に写す。用語は用語集に、判定の理由と照会の規則は参照リンクにする。"
                         "列・型・キー・制約・行レベルセキュリティの設定は自動で入る（プレビュー）。リネージはハブの API、hub.item_version、分析基盤の品目の順。")
     LW, RX = 286, 374
-    f.text(0, 16, "データモデル §3.3 の 1 行（I3 品目）", NAME, 700)
+    f.text(0, 16, "エンティティの一覧 §2.3 の 1 行（I3 品目）", NAME, 700)
     f.edge(RX - 14, 0, W - RX + 13, 562)
     f.back.append(f'<rect x="{RX - 14}" y="0" width="{W - RX + 13}" height="562" rx="10" fill="{BG4}" stroke="{AC}" stroke-width="1.8"/>')
     _icon(f, "AWS Glue", RX, 8, 22)

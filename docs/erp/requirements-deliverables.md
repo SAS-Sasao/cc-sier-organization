@@ -10,7 +10,7 @@
 | 成果物 | E-4 |
 | 対象 | GrowthNow（データドリブン ERP） |
 | 期限 | 2027-01-31 = **2 月に要件定義を始められる状態にする期限**（D-10）。要件定義・概要設計は 2 月以降 |
-| 更新日 | 2026-12-16 |
+| 更新日 | 2026-12-31 |
 | 前提 | **案件は未確定。** 特定顧客向けではなく自社製品の要件定義 |
 | 履歴・確認事項 | [改版履歴](revision-history.md) ・ [確認事項一覧](verification-items.md) ・ [未決事項台帳](open-questions.md) |
 
@@ -234,7 +234,7 @@ ERP の文書と成果物には、次の ID とタグを付けている。**同�
 | 接頭辞 | 意味 | 範囲 | 置き場所 |
 |---|---|---|---|
 | **PM** | PJ 運営（Project Management）。計画・台帳・一覧 | `PM-01` PJ 運営ガイド / `PM-02` 事前整理の計画 / `PM-03` 成果物一覧 / `PM-04` 未決事項台帳 / `PM-05` 図の棚卸し / `PM-06` 改版履歴 / `PM-07` 確認事項一覧 | `docs/erp/` 直下 |
-| **AR** | アーキテクチャ（ARchitecture）。ERP 製品をどう作るか | `AR-00`〜`AR-06`・`AR-09`〜`AR-13`（07・08 は欠番） | `architecture/` |
+| **AR** | アーキテクチャ（ARchitecture）。ERP 製品をどう作るか | `AR-00`〜`AR-06`・`AR-09`〜`AR-15`（07・08 は欠番） | `architecture/` |
 | **AI** | AI 駆動開発。開発の仕組み（インプリメント設計） | `AI-00` 親 / `AI-01`〜`AI-10` サブ | `system-implementation-design.md` と `implementation/` |
 | **LB** | 学習（ERP 入門。Learning Basics）。番号はファイル名の番号と同じ | `LB-00`〜`LB-60` | `basics/` |
 
