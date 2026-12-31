@@ -190,14 +190,14 @@ class Page(unittest.TestCase):
         self.assertEqual(len([x for x in ai if role in x]), 2)
         self.assertEqual([x[:60] for x in prose(Figures.READ) if x.startswith("| Amazon S3") and role not in x], [])
         for did in ("a-36", "a-37"):
-            self.assertIn(role, words(block(Figures.AI, did)), did)
+            self.assertIn(role, "".join(words(block(Figures.AI, did))), did)          # 箱の幅で 2 行に分かれることがある
         self.assertEqual([x[:80] for x in prose(Figures.AI) + words(block(Figures.AI, "a-37")) if "本文の写し" in x or "要れば S3" in x], [])
 
     def test_汎用版の文書に無い物まであると言わない(self):
         self.assertEqual([f"{p}: {x[:60]}" for p in (Figures.AI, Figures.IMPL) for x in prose(p) if "growthnow-harness/)" in x and re.search("今の状態|動くかどうか", x)], [])
 
     def test_図A36を実績の根拠に引かない(self):
-        self.assertEqual([f"{p.relative_to(ERP)}: {x[:70]}" for p in sorted(ERP.rglob("*.md")) if p.name not in ("revision-history.md", "verification-items.md")
+        self.assertEqual([f"{p.relative_to(ERP)}: {x[:70]}" for p in sorted(ERP.rglob("*.md")) if p.name not in ("revision-history.md", "verification-items.md", "diagram-inventory.md")     # 履歴・確認事項・図の棚卸し（作図の済みを持つ）は状態を持つ文書
                           for x in prose(str(p.relative_to(ERP))[:-3]) if re.search("A-3[68]", x) and State.bad(x)], [])
 
     def test_部品の流れを古い名前で呼ばない(self):
