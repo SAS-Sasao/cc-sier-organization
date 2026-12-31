@@ -65,13 +65,13 @@ if __name__ == "__main__":
         # 2026-12-31 に 03 を分けた: Aurora と Glue への反映（A-13・A-14）は 16
         "architecture/16-aurora-glue": [("a-13", ARCH_A.catalog_entry()),
                                         ("a-14", ARCH_A.schema_release())],
-        # 2026-12-16 再編: 旧 07 の取引（A-18・A-22）は 04、2 つの HUB（A-16・A-17・A-21・A-23）は 05、旧 08 の A-20 は 00
+        # 2026-12-31 に 04 を分けた: エンティティの一覧（A-15）は 14、取引（A-18・A-22）は 15。旧 08 の A-20 は 00
         "architecture/04-data": [("a-04", ARCH_B.data_matrix_v2()),
                                  ("a-05", ARCH_B.golden_pattern_v2()),
-                                 ("a-06", ARCH_B.master_decision_v2()),
-                                 ("a-15", ARCH_B.manage_place()),
-                                 ("a-18", ARCH_B.latency_map()),
-                                 ("a-22", ARCH_B.transaction_model())],
+                                 ("a-06", ARCH_B.master_decision_v2())],
+        "architecture/14-entity-list": [("a-15", ARCH_B.manage_place())],
+        "architecture/15-transaction-items": [("a-18", ARCH_B.latency_map()),
+                                              ("a-22", ARCH_B.transaction_model())],
         # 2026-12-31 に 05 を分けた: サービス HUB の作り方（A-16・A-17・A-21）は 12、意味の管理（A-07〜A-09）は 13
         "architecture/05-data-future": [("a-23", ARCH_C.two_hubs())],
         "architecture/12-service-hub": [("a-16", ARCH_C.hub_plan_a()),

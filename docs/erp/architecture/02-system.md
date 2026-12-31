@@ -36,7 +36,8 @@
   <path d="M636 126 L636 150" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA19)"/>
   <path d="M932 126 L932 150" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA19)"/>
   <path d="M604 202 L604 222" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA19)"/>
-  <path d="M318 312 L318 366" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA19)"/>
+  <path d="M318 322 L318 366" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA19)"/>
+  <path d="M740 322 L740 366" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aA19)"/>
   <path d="M332 399 L356 399" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA19)"/>
   <path d="M880 399 L892 399" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA19)"/>
   <path d="M196 312 L196 490.46" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA19)" marker-start="url(#bA19)"/>
@@ -152,6 +153,7 @@
   <text x="944" y="404" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">ゲートウェイ</text>
   <text x="944" y="421" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕訳の経路</text>
   <text x="310" y="340" text-anchor="end" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">同期 API</text>
+  <text x="748" y="340" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">確定した事実</text>
   <text x="16" y="494" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">L5 データ基盤</text>
   <text x="16" y="514" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">各アプリの DB</text>
   <text x="16" y="532" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">とデータ HUB</text>
@@ -298,7 +300,7 @@
   <path d="M579.68 1024 L613.68 1024" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA19)"/>
   <text x="619.68" y="1028" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">すぐに呼ぶ・読み書き</text>
   <path d="M757.68 1024 L791.68 1024" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aA19)"/>
-  <text x="797.68" y="1028" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">同期・配信・コピー</text>
+  <text x="797.68" y="1028" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">イベント・同期・配信・コピー</text>
 </svg>
 
 <!-- /diagram:a-19 -->

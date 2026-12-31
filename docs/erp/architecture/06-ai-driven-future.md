@@ -40,7 +40,7 @@
 | | いま | 目指す形 |
 |---|---|---|
 | 入力 | 人の頭の中と、既存のアーキテクチャ文書（アーキテクチャ全体像〜データの置き場所と管理） | **knowledge/ の構造化された知識** + 案件の入力（Issue） |
-| データモデル | 人と Claude Code が対話で書く（[データモデル](04-data.md)の 63 行） | Claude Code が台帳の差分として**提案**する |
+| データモデル | 人と Claude Code が対話で書く（[エンティティの一覧](14-entity-list.md)の 63 行） | Claude Code が台帳の差分として**提案**する |
 | 判定の根拠 | 文書の本文に書く | 台帳の項目（使うアプリ・処理中か）に書き、**検査が読む** |
 | 確かめ方 | L2 の独立レビュー | 機械検査 V1〜V8 + L2 + 人の承認 |
 | 次の案件 | 文書を読み直す | **承認済みの知識をそのまま読む** |
@@ -598,7 +598,7 @@
 |---|---|---|---|---|---|
 | K1 | 業務 | 業務プロセス・業務用語 | [ビジネスアーキテクチャ](01-business.md)、[ERP 入門](../basics/00-curriculum.md)の用語集 | `knowledge/business/*.yaml` | 業務の担当 |
 | K2 | データの型 | 5 層 × 4 主題、ゴールデンの共通の型 | [データモデル](04-data.md) §1・§2.2 | `knowledge/model/metamodel.yaml` | アーキ担当 |
-| K3 | エンティティ台帳 | 63 行（区分・決める人・正本・履歴・範囲） | [データモデル](04-data.md) §3.3 | `knowledge/model/entities/*.yaml`（1 件 1 ファイル） | データスチュワード |
+| K3 | エンティティ台帳 | 63 行（区分・決める人・正本・履歴・範囲） | [エンティティの一覧](14-entity-list.md) §2 | `knowledge/model/entities/*.yaml`（1 件 1 ファイル） | データスチュワード |
 | K4 | 判定ルール | ゴールデンの条件、命名、テナント | [データモデル](04-data.md) §3.2・§1.3 | `knowledge/rules/*.yaml` + 検査（[インプリメント設計「知識からデータモデル・アプリ構成を作る」](../implementation/02-knowledge-generation.md) §5） | アーキ担当 |
 | K5 | アーキ標準 | アプリ・スキーマ・イベント・API の決まり | [システム構成](02-system.md)、[インフラ構成](03-infrastructure.md) | `knowledge/arch/` | アーキ担当 |
 | K6 | 決定と未決 | D-NN・Q-NN・ADR | [未決事項台帳](../open-questions.md) | `knowledge/decisions/` | PM |
@@ -1034,7 +1034,7 @@ G1 はデータ管理の段階 1 と同じ作業で、台帳の YAML は管理�
 | 段階 | 事前整理 |
 | 成果物 | E-3 |
 | 対象 | Claude Code に知識を渡し、案件に合ったデータモデルとアプリ構成を作らせる仕組み。GitHub での作業とソース管理を含む |
-| 前提 | [データの意味の管理](13-data-meaning.md)（意味の正本を GitHub に置く）、[データモデル](04-data.md)（63 エンティティの仕分け） |
+| 前提 | [データの意味の管理](13-data-meaning.md)（意味の正本を GitHub に置く）、[データモデル](04-data.md)・[エンティティの一覧](14-entity-list.md)（63 エンティティの仕分け） |
 | 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
 | 関連 | [システムインプリメント設計](../system-implementation-design.md)（AI 駆動開発の標準化 L-05・L-07・X-03・X-11） / [インプリメント設計「知識からデータモデル・アプリ構成を作る」](../implementation/02-knowledge-generation.md)（本書の実装） / [インプリメント設計「GitHub」](../implementation/03-github.md) / [インプリメント設計「クラウド」](../implementation/04-cloud.md) / [システム構成](02-system.md) |
 

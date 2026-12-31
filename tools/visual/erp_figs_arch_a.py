@@ -217,7 +217,8 @@ def system_layers() -> str:
     evt = f.box(698, 366, 182, 66, "イベント", ["Outbox 中継", "EventBridge・SQS"], shape="queue", tone="sys", tag="未決 Q-34",
                 icon=("Amazon EventBridge", "Amazon SQS"))
     jgw = f.box(892, 366, 104, 66, "仕訳\nゲートウェイ", "仕訳の経路", shape="app", tone="sys")
-    f.link((318, ab[1].b), (318, api.y), label="同期 API", at=(310, 340), anchor="end")
+    f.link((318, 322), (318, api.y), label="同期 API", at=(310, 340), anchor="end")
+    f.link((740, 322), (740, evt.y), dash=True, label="確定した事実", at=(748, 340), anchor="start")
     f.link(api.right, ctx.left)
     f.link(evt.right, jgw.left)
 
@@ -271,7 +272,7 @@ def system_layers() -> str:
     f.legend(1000, {"badge": "テナントを効かせる 3 か所", "shape:external": "外のシステム", "shape:app": "アプリ・処理", "shape:api": "API",
                    "shape:queue": "イベント", "shape:db": "DB", "shape:storage": "ファイル", "shape:auth": "認証", "shape:monitor": "運用",
                    "future": "将来作る（中身は未決 Q-32）", "tag": "未決", "target": "枠に着く線 = 中の全部が相手",
-                   "solid": "すぐに呼ぶ・読み書き", "dash": "同期・配信・コピー"})
+                   "solid": "すぐに呼ぶ・読み書き", "dash": "イベント・同期・配信・コピー"})
     return f.svg()
 
 
@@ -371,12 +372,12 @@ def system_landscape_v2() -> str:
         _icon(f, ic, 894, y + 5)
         f.text(922, y + 13, n, SUB, 700)
         f.text(922, y + 29, t, SUB, 400, M)
-    _area(f, 878, 428, 206, 318, "分析基盤", fill=BG2, dash=True)
-    f.text(1074, 448, "未決 Q-32", SUB, 700, WARN, "end")
-    lake = node(896, 516, 180, 66, "S3 データレイク", ["Iceberg + AWS Glue"], "out", shape="storage", future=True, icon=("Amazon S3", "AWS Glue"))
-    red = node(896, 604, 180, 70, "Amazon Redshift\nServerless", "集計済みのデータ", "pri", shape="db", future=True, icon="Amazon Redshift")
+    _area(f, 878, 428, 198, 318, "分析基盤", fill=BG2, dash=True)
+    f.text(1066, 448, "未決 Q-32", SUB, 700, WARN, "end")
+    lake = node(890, 516, 178, 66, "S3 データレイク", ["Iceberg + AWS Glue"], "out", shape="storage", future=True, icon=("Amazon S3", "AWS Glue"))
+    red = node(890, 604, 178, 70, "Amazon Redshift\nServerless", "集計済みのデータ", "pri", shape="db", future=True, icon="Amazon Redshift")
     for i, s in enumerate(["組み込み分析の画面は", "API ゲートウェイ経由で", "照会する。BI ツールを", "別に持たない前提"]):
-        f.text(981, 690 + i * 15, s, SUB, 400, T, "middle")
+        f.text(977, 690 + i * 15, s, SUB, 400, T, "middle")
 
     # 流れ
     num = lambda x, y, n, c=AC: f.mark(x, y, str(n), c)
@@ -385,7 +386,7 @@ def system_landscape_v2() -> str:
     f.link(cf.right, alb.left); num(336, cf.cy - 18, 3)
     f.link(alb.right, agw.left)
     f.link((548, agw.b), (548, apps.y))
-    f.link((614, mdm.cy), mdm.left, both=True); num(638, mdm.cy - 18, 4)
+    f.link((apps.r, mdm.cy), mdm.left, both=True); num(638, mdm.cy - 18, 4)
     f.link((420, apps.b), (420, Y)); num(420, 448, 5)
     f.link((756, Y), obx.bottom, dash=True); num(773, 484, 6)
     f.link(obx.top, eb.bottom, dash=True)
@@ -401,7 +402,7 @@ def system_landscape_v2() -> str:
     f.link((730, outw.b), (730, s3out.cy), s3out.right); num(520, s3out.cy, 10, WARN)
     f.link(s3out.left, (file_ex.r, s3out.cy)); num(156, s3out.cy - 18, 10, WARN)
     f.link((api_ex.r, nat.cy), nat.left, both=True); num(156, nat.cy - 18, 11)
-    f.link(agw.right, (s3ev.x, agw.cy)); num(873, agw.cy - 18, 12)
+    f.link((604, apps.y), (604, 109), (872, 109), (872, 78), (s3ev.x, 78)); num(738, 109, 12)
     f.link((X + DW, lake.cy), lake.left, dash=True); num(868, lake.cy - 18, 13)
     f.link(lake.bottom, red.top, dash=True)
 
@@ -467,10 +468,10 @@ def catalog_entry() -> str:
                 tone="sys", icon=("Amazon ECS", "AWS Secrets Manager"))
     app = f.box(544, 328, 154, 64, "業務アプリ・\nハブサービス", "ECS（図 E-01）", tone="sys", icon="Amazon ECS")
     ing = f.box(544, 404, 154, 62, "取込ワーカー", ["件数と合計を", "照合して登録"], tone="sys")
-    aur = f.box(722, 204, 156, 262, "Amazon\nAurora", ["PostgreSQL", "hub / sales", "production / hcm", "accounting",
-                                                    "integration / ext", "ロール: 所有者・", "アプリ・読み取り"], shape="db", tone="sys",
+    aur = f.box(722, 204, 142, 262, "Amazon\nAurora", ["PostgreSQL", "hub / sales", "production", "hcm / ext", "accounting",
+                                                    "integration", "ロール: 所有者・", "アプリ・読み取り"], shape="db", tone="sys",
                 icon=("Amazon Aurora", "PostgreSQL"))
-    glue = f.box(894, 204, 186, 236, "AWS Glue\nData Catalog", ["VPC の外（API で書く）", "技術メタ: 自動検出", "（取り込みはプレビュー）",
+    glue = f.box(900, 204, 180, 236, "AWS Glue\nData Catalog", ["VPC の外（API で書く）", "技術メタ: 自動検出", "（取り込みはプレビュー）",
                                                             "業務文脈: 用語集・", "フォーム・参照リンク", "（③ で書く）",
                                                             "アカウント ×", "リージョンに 1 つ"], tone="sys", icon="AWS Glue")
     s3b = f.box(544, 484, 154, 66, "S3 取込バケット", ["VPC エンドポイント", "経由"], shape="storage", tone="sys", icon="Amazon S3")

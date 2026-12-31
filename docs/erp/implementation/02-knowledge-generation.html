@@ -237,7 +237,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>対象</td><td>Claude Code に業務・データ・アーキの知識を渡し、案件ごとのデータモデル案とアプリ構成案を PR で出させる仕組み</td></tr>
 <tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> / <a href="../architecture/04-data.html">データモデル</a> / <a href="03-github.html">インプリメント設計「GitHub」</a></td></tr>
+<tr><td>関連</td><td><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> / <a href="../architecture/04-data.html">データモデル</a> / <a href="../architecture/14-entity-list.html">エンティティの一覧</a> / <a href="03-github.html">インプリメント設計「GitHub」</a></td></tr>
 </tbody></table></div>
 <hr>
 <h3>文書の立ち位置</h3>
@@ -490,7 +490,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>エンティティを 1 件 1 ファイルにする理由</strong>: 63 行の表 1 つだと、2 つの案件が同時に別の行を直しても同じファイルの衝突になる。1 件 1 ファイルなら、PR の差分がそのままレビューの単位になる。</p>
 <hr>
 <h2 id="h2">3. エンティティ台帳の項目（案）</h2>
-<p><a href="../architecture/04-data.html">データモデル</a> §3.3 の列を、そのまま項目にする。</p>
+<p><a href="../architecture/14-entity-list.html">エンティティの一覧</a> §2 の列を、そのまま項目にする。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>例（I3 品目）</th><th>データモデルでの列</th></tr></thead><tbody>
 <tr><td><code>id</code> / <code>name</code></td><td><code>I3</code> / 品目</td><td># / エンティティ</td></tr>
@@ -566,9 +566,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h2 id="h7">8. 再現テスト（GrowthNow 自身で確かめる）</h2>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>中身</th></tr></thead><tbody>
-<tr><td>入力</td><td>K2（<a href="../architecture/04-data.html">データモデル</a> §1・§2.2）、K4（データモデル §3.2 の判定基準）、K5（<a href="../architecture/02-system.html">システム構成</a> のアプリ一覧）、K1 の用語。<strong>データモデル §3.3 の仕分け結果は渡さない</strong></td></tr>
+<tr><td>入力</td><td>K2（<a href="../architecture/04-data.html">データモデル</a> §1・§2.2）、K4（データモデル §3.2 の判定基準）、K5（<a href="../architecture/02-system.html">システム構成</a> のアプリ一覧）、K1 の用語。<strong><a href="../architecture/14-entity-list.html">エンティティの一覧</a> §2 の仕分け結果は渡さない</strong></td></tr>
 <tr><td>させること</td><td>63 エンティティの区分・正本・履歴を判定させる</td></tr>
-<tr><td>比べるもの</td><td>手で書いたデータモデル §3.3。<strong>ただしこの節自体が To-Be の想定</strong>（購買・在庫が対象か（Q-31）、会計が中にあるか（Q-39）が未決）で、正解ではなく比較の基準</td></tr>
+<tr><td>比べるもの</td><td>手で書いた<a href="../architecture/14-entity-list.html">エンティティの一覧</a> §2。<strong>ただしこの節自体が To-Be の想定</strong>（購買・在庫が対象か（Q-31）、会計が中にあるか（Q-39）が未決）で、正解ではなく比較の基準</td></tr>
 <tr><td>見るところ</td><td>区分の一致の割合。食い違った行ごとに、知識が足りないのか、データモデルが間違っているのか</td></tr>
 <tr><td>合格の基準</td><td><strong>決めていない</strong>（N13: 再現テストの合格の基準）</td></tr>
 </tbody></table></div>
@@ -578,10 +578,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <ul>
 <li><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></li>
 <li><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — 何を作りたいか（AI 駆動開発のブループリント（図 A-10）・知識のメタモデル（図 A-11）・生成の流れ（図 A-12））</li>
-<li><a href="../architecture/04-data.html">データモデル</a> — 台帳の中身（63 エンティティ）と判定基準</li>
+<li><a href="../architecture/04-data.html">データモデル</a> — 判定基準</li>
+<li><a href="../architecture/14-entity-list.html">エンティティの一覧</a> — 台帳の中身（63 エンティティ）</li>
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> — 承認と検査の設定</li>
 </ul>
-  <p class="updated">生成: 2026-12-31 20:01</p>
+  <p class="updated">生成: 2026-12-31 23:40</p>
 </div>
 
 <div id="figBar">
