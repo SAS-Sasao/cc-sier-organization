@@ -434,7 +434,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <ol>
 <li>機能は「定義する → 計画する → 指示して記録する → 評価する」の 4 段に並ぶ</li>
 <li>中核は部品表・所要量計算（MRP）・製造指図・実績・原価の 5 つである。一般に、計算の機能は、記録の機能が回ってから載せる</li>
-<li>機能の数では競いにくい。差になりうるのは「作業時間」と「勤怠・給与」が同じ製品にあることだが、仮説で、成り立つかは確かめていない</li>
+<li>競合の製品と、機能の数では競いにくい。差になりうるのは「作業時間」と「勤怠・給与」が同じ製品にあることだが、仮説で、成り立つかは確かめていない</li>
 </ol>
 <h2 id="h0">全体の見取り図</h2>
 <div class="table-wrap"><table>
@@ -580,7 +580,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h3>2.2 機能の一覧</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>段</th><th>#</th><th>機能</th><th>何をするか</th><th>主に使う人</th><th>無いと何が起きるか</th></tr></thead><tbody>
-<tr><td><strong>定義する</strong></td><td>1</td><td>品目</td><td>製品・部品・材料を登録する。単位、作るか買うか、リードタイムを持つ</td><td>生産管理・設計</td><td>同じ物が別の名前で二重に登録される</td></tr>
+<tr><td><strong>定義する</strong></td><td>1</td><td>品目</td><td>製品・部品・材料を登録する。単位、作るか買うか、リードタイム（注文や着手から、届く・できあがるまでの期間）を持つ</td><td>生産管理・設計</td><td>同じ物が別の名前で二重に登録される</td></tr>
 <tr><td></td><td>2</td><td>部品表（BOM）</td><td>親 1 つに子がいくつ要るかを登録する</td><td>設計・生産技術</td><td>必要な部品を人が毎回拾い出す</td></tr>
 <tr><td></td><td>3</td><td>工順</td><td>工程の順序、設備、段取り時間と加工時間を登録する</td><td>生産技術</td><td>日程も労務費も計算できない</td></tr>
 <tr><td></td><td>4</td><td>設備・カレンダー</td><td>設備の能力、稼働日を登録する</td><td>生産管理</td><td>休日に完成する計画ができる</td></tr>
@@ -686,7 +686,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>1. 総所要量</td><td>親の計画数量 × 員数</td></tr>
 <tr><td>2. 正味所要量</td><td>総所要量 − 有効在庫。JIS の式では、有効在庫 ＝ 手持在庫 − 引当量 ＋ 発注残</td></tr>
 <tr><td>3. ロットまとめ</td><td>最小発注数や発注単位に丸める</td></tr>
-<tr><td>4. 先行</td><td>必要な日からリードタイムの分だけさかのぼって、着手日・発注日を決める</td></tr>
+<tr><td>4. 先行</td><td>必要な日からリードタイム（着手・発注から、できあがる・届くまでの期間）の分だけさかのぼって、着手日・発注日を決める</td></tr>
 </tbody></table></div>
 <h4>計算例</h4>
 <p>製品 A を第 5 週に 100 個出荷する。A は部品 B を 2 個と部品 C を 1 個使う。 話を簡単にするため、<strong>引当量（ほかの使い道が決まっている数）は 0</strong> とし、C の発注残 30 個は第 4 週までに納入される前提にする。</p>
@@ -994,10 +994,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><span class="badge b-mute">—</span></td><td>AI</td></tr>
 <tr><td>2・5・9・11・12・14</td><td>その他の主な機能（計画生産、製番管理、購買管理、外注管理、在庫管理、品質管理、<strong>構成表</strong>、BI 分析 など）</td></tr>
 </tbody></table></div>
-<p>MRP と製番管理の併用、間接費の配賦、API、ノーコードで足せる範囲（帳票・画面・項目・計算式）は、ERP 入門「世の中の ERP と GrowthNow の差別化」§2.3 にある。そこに無い中身は次の 3 つだ。</p>
+<p>MRP と製番管理の併用、間接費の配賦、API、ノーコードで足せる範囲（帳票・画面・項目・計算式）は、ERP 入門「世の中の ERP と GrowthNow の差別化」§2.3 にある。ほかに、公式ページには次の 3 つがある。</p>
 <ul>
 <li>実績登録で取るのは、製造残数・作業者・設備・不適合理由</li>
-<li>負荷管理は山崩しまで行う</li>
+<li>負荷管理は、山崩し（能力を超えた分を前後の期間へ移すこと）まで行う</li>
 <li>AI はレポートデータの分析と、数式の助言</li>
 </ul>
 <p>§1 の中核 5 つは、<strong>どれも公式ページに記載がある</strong>。部品表は「構成表」として機能一覧に、製造指図は負荷管理の説明の中に「製造指示」として出てくる。ただし記載があることを確かめただけで、中身の深さは見ていない。</p>
@@ -1053,7 +1053,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>GrowthNow で決めること</strong>: 先に実績の粒度（§4.3）を決める。AI の機能を要件に書くのは、その後になる。</p>
 <p>AI の活用の候補は、需要予測、日程の調整案、不良や遅れの兆候の検知だ。 GEN は生産管理のページで、すでに AI 機能を 2 つ掲げている（§4.1）。 ただし<strong>どれも過去の実績データを前提にする</strong>。PoC レベルの生産管理には、まだその実績がない。 この節は検証していない見通しだ。</p>
 <!-- 節の目印 --><a id="s4-8" style="scroll-margin-top:56px"></a>
-<h3>4.8 台帳にまだ無い問い</h3>
+<h3>4.8 起票前の問い</h3>
 <p><a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> §4.2 の対象形態（N35）に加えて、本トピックから次の 3 つの問いが出る（<a href="../open-questions.html">未決事項台帳</a> §4 の起票前の候補）。</p>
 <ul>
 <li>現場の実績を<strong>どの粒度まで</strong>製品で取るか。現場システム（MES）との境界はどこか（N37。§4.3・§3.5）</li>
@@ -1090,7 +1090,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="00-curriculum.html">ERP 入門「学習ロードマップ」</a> / <a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> / <a href="32-seisan-flow.html">ERP 入門「生産管理の業務フロー」</a> / <a href="33-seisan-yogo.html">ERP 入門「生産管理の用語集」</a> / <a href="03-master-rireki.html">ERP 入門「マスタと履歴」</a> / <a href="06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 02:02</p>
+  <p class="updated">生成: 2027-01-01 02:25</p>
 </div>
 
 <div id="figBar">

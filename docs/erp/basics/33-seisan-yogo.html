@@ -456,7 +456,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <hr>
 <h2 id="h1">1. ひとことで</h2>
-<p><strong>どの説明も、次の机を例に使う。</strong></p>
+<p><strong>例には、次の机を使う。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>例に使う製品</th><th>中身</th></tr></thead><tbody>
 <tr><td><strong>机 1 台</strong></td><td>天板 1 枚・脚 4 本・ねじ 16 本を組み立てて作る</td></tr>
@@ -478,6 +478,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>法</td><td>法律の条文に基づく</td></tr>
 <tr><td><span class="badge b-mute">—</span></td><td><strong>外部の一次情報で確かめていない</strong>。モデルの知識による説明</td></tr>
 </tbody></table></div>
+<p><strong>印は、語の出どころを示す。</strong> 行に添えた使い方の注意と、データとしての説明は、J・D・I の印が付いた語でも、一次情報で確かめていない（§6）。</p>
 <hr>
 <h2 id="h2">2. 業務の視点 — 現場で使う言葉</h2>
 <!-- 節の目印 --><a id="s2-1" style="scroll-margin-top:56px"></a>
@@ -649,7 +650,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>親品目・子品目</strong></td><td></td><td>部品表の上と下。机が親、脚が子。脚を親と見れば、パイプとキャップが子</td><td>J</td></tr>
 <tr><td><strong>員数</strong></td><td>いんずう</td><td>親 1 つに対して、子がいくつ要るか。机に対する脚の員数は 4。単位（個・kg・m）に注意する</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>多段階の部品表</strong></td><td></td><td>子がさらに子を持つ、何段にもなった部品表。机 → 脚 → パイプ</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td><strong>E-BOM / M-BOM</strong></td><td>設計部品表 / 製造部品表</td><td>同じ製品を、設計の都合（機能ごと）でまとめた表と、作る都合（組む順）でまとめた表。単純な場合は 1 つで兼ねる</td><td>D</td></tr>
+<tr><td><strong>E-BOM / M-BOM</strong></td><td>設計部品表 / 製造部品表</td><td>同じ製品を、設計の都合（機能ごと）でまとめた表と、作る都合（組む順）でまとめた表。単純な製品なら、1 つで兼ねられることがある</td><td>D</td></tr>
 <tr><td><strong>版・有効期間</strong></td><td>はん</td><td>部品表や工順が「いつからいつまで有効か」の区切り。設計が変わると版が増える</td><td>D</td></tr>
 <tr><td><strong>ファントム</strong></td><td></td><td>部品表の上では 1 つのまとまりだが、在庫として持たず、指図も作らない中間の品目</td><td>D</td></tr>
 <tr><td><strong>配合表</strong></td><td>フォーミュラ</td><td>プロセス型の部品表。個数ではなく割合や重さで書く</td><td>D</td></tr>
@@ -687,7 +688,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>バックフラッシュ</strong></td><td>後引き</td><td>完成を報告したときに「部品表どおりに材料を使ったはず」として、材料の在庫を自動で減らす方法。入力は楽だが、実際に使った数は記録に残らない</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>在庫移動</strong></td><td>受払（うけはらい）とも</td><td>在庫が増えた・減った 1 件ずつの記録。入庫・出庫・移動・調整</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>残高</strong></td><td>ざんだか</td><td>いまの数量や金額。在庫移動を全部足すと残高になる</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td><strong>締め</strong></td><td>しめ</td><td>その月の数字を確定させて、以後は動かさないこと</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td><strong>締め</strong></td><td>しめ</td><td>その月の数字を確定させて、以後は原則として動かさないこと</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>ロット番号</strong></td><td></td><td>ロットごとに付ける番号。トレーサビリティの手がかり</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>シリアル番号</strong></td><td></td><td>製品 1 個ずつに付ける番号</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
@@ -727,7 +728,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <hr>
 <h2 id="h4">4. データドリブンな ERP を作る立場からの論点</h2>
 <h3>4.1 同じ物に、呼び名がいくつもある</h3>
-<p>生産管理の言葉は、会社・業界・製品によって呼び名が違う。</p>
+<p>次の 8 つは、呼び名が 2 つ以上ある。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>この資料の呼び名</th><th>ほかの呼び名</th></tr></thead><tbody>
 <tr><td>製造指図</td><td>製造指示、製造オーダ、作業指示</td></tr>
@@ -827,7 +828,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="00-curriculum.html">ERP 入門「学習ロードマップ」</a> / <a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> / <a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> / <a href="32-seisan-flow.html">ERP 入門「生産管理の業務フロー」</a> / <a href="../requirements-deliverables.html">成果物一覧</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 02:02</p>
+  <p class="updated">生成: 2027-01-01 02:25</p>
 </div>
 
 <div id="figBar">
