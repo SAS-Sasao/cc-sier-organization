@@ -282,6 +282,45 @@
 
 ### 3.2 有効期間つきの基本形
 
+社員の所属は「いつからいつまで」を付けた行で持つ。
+次の図は 10 月 1 日の発令で営業部から管理部へ異動した例で、基準日を渡すと、その日の所属が返る。
+
+<!-- diagram:b-16 -->
+
+<svg viewBox="0 -28 1084 240" role="img" aria-label="人事異動の例。10 月 1 日の発令より前は営業部、この日からは管理部。基準日を 4 月にして参照すると営業部が返り、12 月に 4 月分を再発行しても営業部になる。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
+  <defs><marker id="aIA6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bIA6" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
+  <line x1="120" y1="166" x2="1070" y2="166" stroke="var(--muted)" stroke-width="1.6"/><path d="M1074 166 L1064 161 L1064 171 Z" fill="var(--muted)"/><line x1="640" y1="148" x2="640" y2="172" stroke="var(--muted)" stroke-width="1.6"/>
+  <path d="M275 52 L275 92" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aIA6)"/>
+  <path d="M774 26 L560 26 L560 92" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aIA6)"/>
+  <rect x="150" y="0" width="250" height="52" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="275" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">基準日 2026-04-15</text>
+  <text x="275" y="39" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">この日の所属を聞く</text>
+  <rect x="774" y="0" width="300" height="52" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="924" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">12 月に 4 月分の明細を再発行</text>
+  <text x="924" y="39" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">基準日は 4 月のまま</text>
+  <rect x="120" y="92" width="520" height="56" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="380" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">営業部</text>
+  <text x="380" y="133" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">valid_to = 10/1（この日は含まない）</text>
+  <rect x="640" y="92" width="434" height="56" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="857" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">管理部</text>
+  <text x="857" y="133" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">valid_from = 10/1。次の発令が無ければ無期限</text>
+  <text x="10" y="116" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">社員の</text>
+  <text x="10" y="134" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">所属</text>
+  <text x="283" y="76" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">営業部が返る</text>
+  <text x="667" y="19" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">後から出しても営業部</text>
+  <text x="640" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">10/1（発令日）</text>
+  <text x="1074" y="186" text-anchor="end" font-size="12" font-weight="400" fill="var(--muted)">時間</text>
+  <text x="10" y="204" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
+  <path d="M50 200 L84 200" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aIA6)"/>
+  <text x="90" y="204" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">基準日を渡して参照</text>
+  <path d="M216.0 200 L250.0 200" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aIA6)"/>
+  <text x="256" y="204" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">後で出す帳票の参照</text>
+</svg>
+
+<!-- /diagram:b-16 -->
+
+行に持つ列は次の 4 つである。
+
 ```
 employee_assignment
   employee_id
@@ -292,10 +331,17 @@ employee_assignment
 
 参照するときは**必ず基準日を渡す**。
 
+<details>
+<summary>基準日を渡して所属を引く SQL の例</summary>
+
 ```sql
 -- 2026-04-15 時点の所属
-WHERE valid_from <= '2026-04-15' AND '2026-04-15' < valid_to
+-- valid_to が空の行は、次の発令がまだ無い（無期限の）行
+WHERE valid_from <= '2026-04-15'
+  AND (valid_to IS NULL OR '2026-04-15' < valid_to)
 ```
+
+</details>
 
 > **基準日を渡さない参照が 1 つでもあると、そこから履歴が崩れる。**
 > 「今の所属を取る」API を安易に作ると、必ず誤用される。
@@ -328,9 +374,9 @@ WHERE valid_from <= '2026-04-15' AND '2026-04-15' < valid_to
 
 ### 4.1 Q-05 はここで決める
 
-> **Q-05 人事マスタの履歴をどう持つか（現在値のみ / 時点指定可能）** — 期限 12/19
+> **人事マスタの履歴をどう持つか（現在値のみ / 時点指定可能）**（Q-05） — 期限 12/19
 
-本トピックの結論として、**現在値のみでは成立しない**。理由は次の 2 つ。
+結論は、**現在値のみでは成立しない**。理由は次の 2 つ。
 
 1. **給与・勤怠は過去の時点を再計算する**（遡及訂正・年末調整・訂正支給）
 2. **部門別の損益を出すなら、会計も組織の履歴を参照する**
@@ -361,7 +407,7 @@ WHERE valid_from <= '2026-04-15' AND '2026-04-15' < valid_to
 - 本体のマスタは有効期間つき、アドオン項目は現在値のみ
 - → 時点指定で引くと、本体の値は過去、アドオン項目は現在。**混ざった結果が返る**
 
-→ **Q-01**（改修の線引き）を決めるとき、**「アドオン項目も履歴の仕組みに乗せる」**か
+→ 改修の線引き（**Q-01**）を決めるとき、**「アドオン項目も履歴の仕組みに乗せる」**か
 **「アドオン項目は時点指定の対象外と明示する」**かを決める必要がある。
 
 ---
@@ -387,6 +433,6 @@ WHERE valid_from <= '2026-04-15' AND '2026-04-15' < valid_to
 | 内容 | 出典 |
 |---|---|
 | バイテンポラル | **外部の一次情報を取得していない**。モデルの知識に基づく記述 |
-| Q-05（人事マスタの履歴）/ Q-01（改修の線引き） | [未決事項台帳](../open-questions.md) |
+| 人事マスタの履歴（Q-05）/ 改修の線引き（Q-01） | [未決事項台帳](../open-questions.md) |
 | 「全データ保有」の主張 | ブループリント（画像 PDF の目視読み取り） |
 

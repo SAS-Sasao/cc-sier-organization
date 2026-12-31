@@ -243,47 +243,48 @@ ERP は Enterprise Resource Planning の略だが、**名前から意味を読�
 
 **1 つの取引を 1 回だけ記録し、各部門がそれぞれの見方で同じデータを見る。**
 
+次の図は受注を例にした流れで、左の 1 回の入力が 1 件のデータになり、右の 4 つの部門が同じデータを見る。
+
 <!-- diagram:b-01 -->
 
-<svg viewBox="0 0 880 330" role="img" aria-label="ERP が解くこと。受注を 1 回だけ入力すると、営業・在庫・会計・経営がそれぞれの見方で同じデータを見る。" style="width:100%;height:auto;min-width:min(100%,721px);max-width:880px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
-  <defs>
-  <marker id="arB1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
-  <marker id="arAB1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
-  <marker id="arWB1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
-  <marker id="arNB1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
-  <filter id="shB1" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
-  <filter id="shlB1" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
-  <linearGradient id="gAB1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
-  </defs>
-  <rect x="300" y="22" width="280" height="68" rx="13" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4" filter="url(#shB1)"/>
-  <circle cx="336" cy="56" r="19" fill="color-mix(in srgb,var(--accent) 16%,transparent)" stroke="var(--accent)" stroke-width="1.6"/><g fill="none" stroke="var(--accent)" stroke-width="2.59" stroke-linecap="round"><circle cx="336" cy="51.0524" r="4.0052"/><path d="M328.6964,64.4816 a7.303599999999999,6.832399999999999 0 0 1 14.607199999999999,0"/></g>
-  <text x="366" y="50" font-size="15" font-weight="700" fill="var(--text)">受注を 1 回だけ入力</text>
-  <text x="366" y="70" font-size="10.5" fill="var(--muted)">入力する人も、入力する場所も 1 つ</text>
-  <line x1="440" y1="90" x2="440" y2="118" stroke="var(--muted)" stroke-width="1.8"/>
-  <line x1="118" y1="118" x2="762" y2="118" stroke="var(--muted)" stroke-width="1.8"/>
-  <line x1="118" y1="118" x2="118" y2="144" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arB1)"/>
-  <rect x="22" y="148" width="192" height="92" rx="12" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8" filter="url(#shB1)"/>
-  <circle cx="118.0" cy="180" r="17" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="2.32" stroke-linecap="round"><circle cx="118.0" cy="175.5732" r="3.5836"/><path d="M111.4652,187.5888 a6.5348,6.113199999999999 0 0 1 13.0696,0"/></g>
-  <text x="118" y="216" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">営業</text>
-  <text x="118" y="233" text-anchor="middle" font-size="9.5" fill="var(--muted)">受注残として見える</text>
-  <line x1="333" y1="118" x2="333" y2="144" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arB1)"/>
-  <rect x="237" y="148" width="192" height="92" rx="12" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.8" filter="url(#shB1)"/>
-  <circle cx="332.66999999999996" cy="180" r="17" fill="color-mix(in srgb,var(--ok) 16%,transparent)" stroke="var(--ok)" stroke-width="1.6"/><g fill="none" stroke="var(--ok)" stroke-width="1.90"><ellipse cx="332.66999999999996" cy="174.73" rx="6.9563999999999995" ry="2.7403999999999997"/><path d="M325.7136,174.73 v10.54 a6.9563999999999995,2.7403999999999997 0 0 0 13.912799999999999,0 v-10.54"/><path d="M325.7136,180 a6.9563999999999995,2.7403999999999997 0 0 0 13.912799999999999,0"/></g>
-  <text x="333" y="216" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">在庫</text>
-  <text x="333" y="233" text-anchor="middle" font-size="9.5" fill="var(--muted)">引当がかかる</text>
-  <line x1="547" y1="118" x2="547" y2="144" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arB1)"/>
-  <rect x="451" y="148" width="192" height="92" rx="12" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shB1)"/>
-  <circle cx="547.3399999999999" cy="180" r="17" fill="color-mix(in srgb,var(--accent) 16%,transparent)" stroke="var(--accent)" stroke-width="1.6"/><g fill="none" stroke="var(--accent)" stroke-width="1.90" stroke-linejoin="round"><path d="M541.8591999999999,171.568 h7.1672 l3.7943999999999996,3.7943999999999996 v13.0696 h-10.961599999999999 Z"/><path d="M544.3888,180.4216 h5.9024"/><path d="M544.3888,183.7944 h5.9024"/></g>
-  <text x="547" y="216" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">会計</text>
-  <text x="547" y="233" text-anchor="middle" font-size="9.5" fill="var(--muted)">売掛金が立つ</text>
-  <line x1="762" y1="118" x2="762" y2="144" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arB1)"/>
-  <rect x="666" y="148" width="192" height="92" rx="12" fill="var(--bg2)" stroke="var(--info)" stroke-width="1.8" filter="url(#shB1)"/>
-  <circle cx="762.01" cy="180" r="17" fill="color-mix(in srgb,var(--info) 16%,transparent)" stroke="var(--info)" stroke-width="1.6"/><g fill="none" stroke="var(--info)" stroke-width="1.90" stroke-linecap="round"><rect x="755.8968" y="173.8868" width="12.226399999999998" height="12.226399999999998" rx="1.8971999999999998"/><rect x="759.4804" y="177.4704" width="5.0592" height="5.0592" rx="0.8432"/><path d="M758.848,173.8868 V171.1464"/><path d="M758.848,186.1132 V188.8536"/><path d="M755.8968,176.838 H753.1564"/><path d="M768.1232,176.838 H770.8636"/><path d="M762.01,173.8868 V171.1464"/><path d="M762.01,186.1132 V188.8536"/><path d="M755.8968,180 H753.1564"/><path d="M768.1232,180 H770.8636"/><path d="M765.172,173.8868 V171.1464"/><path d="M765.172,186.1132 V188.8536"/><path d="M755.8968,183.162 H753.1564"/><path d="M768.1232,183.162 H770.8636"/></g>
-  <text x="762" y="216" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">経営</text>
-  <text x="762" y="233" text-anchor="middle" font-size="9.5" fill="var(--muted)">売上見込みに反映</text>
-  <rect x="80" y="258" width="720" height="40" rx="11" fill="var(--bg3)" stroke="var(--border2)" stroke-dasharray="6 5"/>
-  <text x="440" y="275" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">見え方は部門ごとに違うが、元になっているデータは同じ 1 件</text>
-  <text x="440" y="291" text-anchor="middle" font-size="10" fill="var(--muted)">これが無いと、二重入力・数字の不一致・月次の遅れが起きる</text>
+<svg viewBox="0 -28 1084 380" role="img" aria-label="ERP が解くこと。受注を 1 回だけ入力して 1 件のデータにすると、営業・在庫・会計・経営がそれぞれの見方で同じデータを見る。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
+  <defs><marker id="aIA1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bIA1" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
+  <rect x="10" y="292" width="1064" height="30" rx="4" fill="color-mix(in srgb,var(--warn) 9%,var(--bg3))" stroke="none"/>
+  <path d="M270 140 L380 140" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aIA1)"/>
+  <path d="M650 140 L796 140" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+  <path d="M796 32 L796 248" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+  <path d="M796 32 L820 32" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aIA1)"/>
+  <path d="M796 104 L820 104" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aIA1)"/>
+  <path d="M796 176 L820 176" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aIA1)"/>
+  <path d="M796 248 L820 248" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aIA1)"/>
+  <rect x="10" y="104" width="260" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g transform="translate(17.0,130.0)"><circle cx="10.00" cy="5.67" r="4.17" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.00 19.17 Q2.50 11.00 10.00 11.00 Q17.50 11.00 18.00 19.17" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="154" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">受注を 1 回だけ入力</text>
+  <text x="154" y="153" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">入力する人も、入力する場所も 1 つ</text>
+  <path d="M380.0,87.0 A135.0,7.0 0 0 1 650.0,87.0 V193.0 A135.0,7.0 0 0 1 380.0,193.0 Z" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/><path d="M380.0,87.0 A135.0,7.0 0 0 0 650.0,87.0" fill="none" stroke="var(--accent)" stroke-width="1.3"/>
+  <text x="515" y="129.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">同じ 1 件のデータ</text>
+  <text x="515" y="146.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">見え方は部門ごとに違うが、</text>
+  <text x="515" y="163.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">元になっているデータは同じ</text>
+  <rect x="820" y="6" width="254" height="52" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="947" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">営業</text>
+  <text x="947" y="45" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">受注残として見える</text>
+  <rect x="820" y="78" width="254" height="52" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="947" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">在庫</text>
+  <text x="947" y="117" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">引当がかかる</text>
+  <rect x="820" y="150" width="254" height="52" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="947" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">会計</text>
+  <text x="947" y="189" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">売掛金が立つ</text>
+  <rect x="820" y="222" width="254" height="52" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="947" y="244" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">経営</text>
+  <text x="947" y="261" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">売上見込みに反映</text>
+  <text x="325" y="132" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">記録する</text>
+  <text x="723" y="131" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">同じデータを見る</text>
+  <text x="542" y="312" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">これが無いと、二重入力・数字の不一致・月次の遅れが起きる</text>
+  <text x="10" y="346" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
+  <path d="M50.0,336.0 A13.0,4.0 0 0 1 76.0,336.0 V348.0 A13.0,4.0 0 0 1 50.0,348.0 Z" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/><path d="M50.0,336.0 A13.0,4.0 0 0 0 76.0,336.0" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="82" y="346" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">データ（DB）</text>
+  <path d="M173.92000000000002 342 L207.92000000000002 342" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aIA1)"/>
+  <text x="213.92" y="346" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">記録する・見る</text>
 </svg>
 
 <!-- /diagram:b-01 -->
@@ -301,27 +302,24 @@ ERP は Enterprise Resource Planning の略だが、**名前から意味を読�
 
 **GrowthNow が対象にするのは次の通り。**
 
-| モジュール | 単体機能の状態 | 連携機能 | 笹尾さんの関わり |
-|---|---|---|---|
-| **HCM・GW** | **ほぼ完成** | **未実装** | 連携先として理解が要る |
-| **販売管理** | **ベータ版あり**（Python / PostgreSQL） | **未実装** | **メインで担当** |
-| **生産管理** | **PoC レベル** | **未実装** | **メインで担当** |
-| 店舗管理 | 未確認（Q-31: 既存アプリの有無） | 未実装 | 対象に含む |
-| 会計 | 未確認（Q-39: 会計・勤怠・経費・明細をどの群に置くか） | 未実装 | 連携先として理解が要る |
-| 勤怠・経費・明細発行 | 未確認（同上） | 未実装 | 連携先として理解が要る |
-| 購買 ／ 在庫 | 未確認（Q-31: 対象かどうか） | — | 不明 |
+| モジュール | 単体機能の状態 | 連携機能 |
+|---|---|---|
+| **HCM・GW** | **ほぼ完成** | **未実装** |
+| **販売管理** | **ベータ版あり**（Python / PostgreSQL） | **未実装** |
+| **生産管理** | **PoC レベル** | **未実装** |
+| 店舗管理 | 未確認（既存アプリの有無。Q-31） | 未実装 |
+| 会計 | 未確認（会計・勤怠・経費・明細をどの群に置くか。Q-39） | 未実装 |
+| 勤怠・経費・明細発行 | 未確認（同上） | 未実装 |
+| 購買 ／ 在庫 | 未確認（対象かどうか。Q-31） | — |
 
 HCM・GW は人事・労務・評価・給与を指す。出どころ: ブループリント（モジュールの一覧）＋ オーナー確認（成熟度）
 
-> **ブループリントの ERP 箱に書かれているのは表の下半分だけ。** 担当の中心である
-> 販売管理・生産管理は図に明記されていないため、**図だけを読むと範囲を取り違える。**
+この表を読むときの注意は次のとおり。
 
-> **「既存アプリのブラッシュアップ」の意味が、モジュールごとに違う。**
-> HCM は仕上げ、販売管理は改良、**生産管理は実質これから作る**（PoC レベル）。
-> 同じ扱いで工数を見積もると外す。
-
-> **連携機能はどのモジュールでも未実装。** 残っている仕事の本体はモジュールではなく
-> **連携層**である（[アーキテクチャ全体像](../architecture/00-overview.md) §2）。
+- 作る範囲の中心は販売管理と生産管理で、店舗管理も対象に含む。HCM・会計・勤怠・経費・明細発行は連携先として理解が要る。購買・在庫の扱いは分かっていない（Q-31）。
+- **ブループリントの ERP 箱に書かれているのは表の下半分だけである。** 中心の販売管理・生産管理は図に明記されていないため、**図だけを読むと範囲を取り違える。**
+- **「既存アプリのブラッシュアップ」の意味は、モジュールごとに違う。** HCM は仕上げ、販売管理は改良、**生産管理は実質これから作る**（PoC レベル）。
+- **連携機能はどのモジュールでも未実装である。** 残っている仕事の本体はモジュールではなく**連携層**である（[アーキテクチャ全体像](../architecture/00-overview.md) §2）。
 
 ---
 
@@ -349,8 +347,7 @@ HCM・GW は人事・労務・評価・給与を指す。出どころ: ブルー
 | **業務が会社ごとに違う** | 「標準で入る」業務が実は入らない。アドオンが増える |
 | **間違いが金銭に直結する** | テストで落とすと決算が狂う |
 
-> **「AI で速く作る」が最も効きにくいのがこの領域だ。** 速く書けても、
-> 正しさの担保（監査証跡・職務分離・締め処理）は速度では解決しない。
+> **「AI で速く作る」が最も効きにくいのがこの領域だ。** 理由は [ERP 入門「会計の基本」](02-kaikei.md) §4.1 にある。
 
 ### 3.3 モノリスかモジュールか
 
@@ -383,13 +380,13 @@ ERP で分割を選ぶ場合、**「仕訳が二重に立たない」「マス�
 | 全データを保有 | 統一されたデータ構造 | アドオンの自由度を縛る |
 | 個社アドオン | 自由にデータ構造を足せる | 統一構造を壊す |
 
-→ **Q-01**（改修の線引き）と **Q-02**（データの持ち方）は**対で決める**必要がある。
+→ 改修の線引き（**Q-01**）とデータの持ち方（**Q-02**）は**対で決める**必要がある。
 片方だけ決めると、もう片方で破綻する。
 
 ### 4.3 対象モジュールは「持つ」。ただし既存アプリがある
 
 **販売管理・生産管理・店舗管理も対象**である。うち**販売管理と生産管理は既存アプリが存在**し、
-**ブラッシュアップ**が担当範囲だ。既存アプリがあることで、次の論点が立つ。
+それを**ブラッシュアップ**する。既存アプリがあることで、次の論点が立つ。
 
 | 論点 | 新規開発なら | 既存アプリのブラッシュアップなら |
 |---|---|---|
@@ -403,74 +400,72 @@ ERP で分割を選ぶ場合、**「仕訳が二重に立たない」「マス�
 「全業務アプリ＋全データを保有」という主張は、**既存アプリを作り直すか、統合層を挟むか**の
 どちらかを選ばないと成立しない。
 
-→ [ERP 入門「全データ保有とマルチテナント」](05-data-tenant.md) §4.1（Q-02: データの持ち方 / Q-03: 分離水準）に
-**既存アプリという条件が加わる**。関連する未決は **Q-29**（既存アプリの中身）/ **Q-30**（統合か連携か）/ **Q-31**（店舗管理・購買・在庫の扱い）（[未決事項台帳](../open-questions.md)）。
+→ データの持ち方（Q-02）と分離の水準（Q-03）の判断に、**既存アプリという条件が加わる**（[ERP 入門「全データ保有とマルチテナント」](05-data-tenant.md) §4.1）。
+関連する未決は次の 3 つである（[未決事項台帳](../open-questions.md)）。
+
+- 既存アプリの中身（**Q-29**）
+- 統合か連携か（**Q-30**）
+- 店舗管理・購買・在庫の扱い（**Q-31**）
 
 ### 4.4 会計への仕訳はどこから来るか
 
 販売管理・生産管理を持つなら、**売上と原価の仕訳はそこから流れてくる**。
+次の図は、左の出どころから仕訳が会計に集まり、試算表と決算書になる流れを、既存アプリと新規に分けて示す。
 
 <!-- diagram:b-02 -->
 
-<svg viewBox="0 0 880 352" role="img" aria-label="会計への仕訳の出どころ。販売管理の売上、生産管理の原価、経費管理の費用、勤怠と給与の人件費が会計の総勘定元帳へ集まり、試算表と決算書になる。販売と生産は既存アプリのため既存システム連携になる。" style="width:100%;height:auto;min-width:min(100%,721px);max-width:880px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
-  <defs>
-  <marker id="arB2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
-  <marker id="arAB2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
-  <marker id="arWB2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
-  <marker id="arNB2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
-  <filter id="shB2" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
-  <filter id="shlB2" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
-  <linearGradient id="gAB2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
-  </defs>
-  <text x="24" y="24" font-size="11.5" font-weight="700" fill="var(--accent2)">仕訳の出どころ</text>
-  <rect x="24" y="40" width="248" height="54" rx="11" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8" filter="url(#shB2)"/>
-  <circle cx="54" cy="67" r="16" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.79" stroke-linejoin="round"><path d="M48.8416,59.064 h6.7456000000000005 l3.5711999999999997,3.5711999999999997 v12.3008 h-10.3168 Z"/><path d="M51.2224,67.3968 h5.5552"/><path d="M51.2224,70.5712 h5.5552"/></g>
-  <text x="80" y="64" font-size="13" font-weight="700" fill="var(--text)">販売管理</text>
-  <text x="80" y="81" font-size="9.5" fill="var(--muted)">売上計上</text>
-  <rect x="188" y="57" width="72" height="20" rx="10" fill="color-mix(in srgb,var(--accent2) 14%,transparent)" stroke="var(--accent2)"/>
-  <text x="224.0" y="71" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent2)">既存アプリ</text>
-  <path d="M280,67 C340,67 340,190 396,190" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".8" marker-end="url(#arB2)"/>
-  <rect x="24" y="106" width="248" height="54" rx="11" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8" filter="url(#shB2)"/>
-  <circle cx="54" cy="133" r="16" fill="color-mix(in srgb,var(--accent2) 16%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/><g fill="none" stroke="var(--accent2)" stroke-width="1.79" stroke-linecap="round"><rect x="48.2464" y="127.2464" width="11.5072" height="11.5072" rx="1.7855999999999999"/><rect x="51.6192" y="130.6192" width="4.7616" height="4.7616" rx="0.7936"/><path d="M51.024,127.2464 V124.66720000000001"/><path d="M51.024,138.7536 V141.3328"/><path d="M48.2464,130.024 H45.6672"/><path d="M59.7536,130.024 H62.3328"/><path d="M54,127.2464 V124.66720000000001"/><path d="M54,138.7536 V141.3328"/><path d="M48.2464,133 H45.6672"/><path d="M59.7536,133 H62.3328"/><path d="M56.976,127.2464 V124.66720000000001"/><path d="M56.976,138.7536 V141.3328"/><path d="M48.2464,135.976 H45.6672"/><path d="M59.7536,135.976 H62.3328"/></g>
-  <text x="80" y="130" font-size="13" font-weight="700" fill="var(--text)">生産管理</text>
-  <text x="80" y="147" font-size="9.5" fill="var(--muted)">原価計上</text>
-  <rect x="188" y="123" width="72" height="20" rx="10" fill="color-mix(in srgb,var(--accent2) 14%,transparent)" stroke="var(--accent2)"/>
-  <text x="224.0" y="137" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent2)">既存アプリ</text>
-  <path d="M280,133 C340,133 340,190 396,190" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".8" marker-end="url(#arB2)"/>
-  <rect x="24" y="172" width="248" height="54" rx="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shB2)"/>
-  <circle cx="54" cy="199" r="16" fill="color-mix(in srgb,var(--accent) 16%,transparent)" stroke="var(--accent)" stroke-width="1.6"/><g fill="none" stroke="var(--accent)" stroke-width="1.79" stroke-linejoin="round"><path d="M48.8416,191.064 h6.7456000000000005 l3.5711999999999997,3.5711999999999997 v12.3008 h-10.3168 Z"/><path d="M51.2224,199.3968 h5.5552"/><path d="M51.2224,202.5712 h5.5552"/></g>
-  <text x="80" y="196" font-size="13" font-weight="700" fill="var(--text)">経費管理</text>
-  <text x="80" y="213" font-size="9.5" fill="var(--muted)">費用計上</text>
-  <rect x="202" y="189" width="58" height="20" rx="10" fill="color-mix(in srgb,var(--accent) 14%,transparent)" stroke="var(--accent)"/>
-  <text x="231.0" y="203" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent)">新規</text>
-  <path d="M280,199 C340,199 340,190 396,190" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".8" marker-end="url(#arB2)"/>
-  <rect x="24" y="238" width="248" height="54" rx="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shB2)"/>
-  <circle cx="54" cy="265" r="16" fill="color-mix(in srgb,var(--accent) 16%,transparent)" stroke="var(--accent)" stroke-width="1.6"/><g fill="none" stroke="var(--accent)" stroke-width="2.18" stroke-linecap="round"><circle cx="54" cy="260.8336" r="3.3728000000000002"/><path d="M47.8496,272.1424 a6.1504,5.7536 0 0 1 12.3008,0"/></g>
-  <text x="80" y="262" font-size="13" font-weight="700" fill="var(--text)">勤怠 → 給与</text>
-  <text x="80" y="279" font-size="9.5" fill="var(--muted)">人件費</text>
-  <rect x="202" y="255" width="58" height="20" rx="10" fill="color-mix(in srgb,var(--accent) 14%,transparent)" stroke="var(--accent)"/>
-  <text x="231.0" y="269" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent)">新規</text>
-  <path d="M280,265 C340,265 340,190 396,190" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".8" marker-end="url(#arB2)"/>
-  <rect x="404" y="150" width="212" height="80" rx="13" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6" filter="url(#shlB2)"/>
-  <circle cx="440" cy="190" r="20" fill="color-mix(in srgb,var(--accent) 16%,transparent)" stroke="var(--accent)" stroke-width="1.6"/><g fill="none" stroke="var(--accent)" stroke-width="2.23"><ellipse cx="440" cy="183.8" rx="8.184000000000001" ry="3.224"/><path d="M431.816,183.8 v12.4 a8.184000000000001,3.224 0 0 0 16.368000000000002,0 v-12.4"/><path d="M431.816,190 a8.184000000000001,3.224 0 0 0 16.368000000000002,0"/></g>
-  <text x="470" y="184" font-size="15" font-weight="700" fill="var(--text)">会計（GL）</text>
-  <text x="470" y="203" font-size="10" fill="var(--muted)">総勘定元帳</text>
-  <text x="470" y="219" font-size="10" fill="var(--muted)">追記のみ・締めでロック</text>
-  <line x1="620" y1="190" x2="656" y2="190" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arB2)"/>
-  <rect x="664" y="150" width="190" height="38" rx="10" fill="var(--bg3)" stroke="var(--border2)"/>
-  <text x="680" y="167" font-size="12" font-weight="700" fill="var(--text)">試算表</text>
-  <text x="680" y="181" font-size="9.5" fill="var(--muted)">締めた結果</text>
-  <rect x="664" y="196" width="190" height="38" rx="10" fill="var(--bg3)" stroke="var(--border2)"/>
-  <text x="680" y="213" font-size="12" font-weight="700" fill="var(--text)">決算書</text>
-  <text x="680" y="227" font-size="9.5" fill="var(--muted)">年度の確定</text>
-  <rect x="24" y="306" width="830" height="34" rx="10" fill="var(--bg3)" stroke="var(--warn)" stroke-dasharray="6 5"/>
-  <text x="40" y="327" font-size="10.5" fill="var(--text)">販売管理・生産管理は既存アプリ。会計へ渡す仕訳の IF は「モジュール間」ではなく「既存システム連携」になる（Q-30）</text>
+<svg viewBox="0 -28 1084 384" role="img" aria-label="会計への仕訳の出どころ。既存アプリの販売管理の売上と生産管理の原価、新規の経費管理の費用と勤怠・給与の人件費が、会計の総勘定元帳へ集まり、試算表と決算書になる。既存アプリからの仕訳は既存システム連携になる。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
+  <defs><marker id="aIA2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bIA2" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
+  <rect x="0" y="0" width="560" height="150" rx="4" fill="var(--bg4)" stroke="none"/>
+  <rect x="0" y="166" width="560" height="150" rx="4" fill="var(--bg4)" stroke="none"/>
+  <path d="M226 60 L590 60" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+  <path d="M226 116 L590 116" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+  <path d="M226 226 L590 226" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+  <path d="M226 282 L590 282" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+  <path d="M590 60 L590 282" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+  <path d="M590 169 L628 169" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aIA2)"/>
+  <path d="M842 169 L874 169" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+  <path d="M874 123 L874 215" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+  <path d="M874 123 L906 123" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aIA2)"/>
+  <path d="M874 215 L906 215" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aIA2)"/>
+  <text x="16" y="23" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">既存アプリ</text>
+  <text x="104" y="23" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">仕訳の IF は「モジュール間」でなく「既存システム連携」（Q-30）</text>
+  <text x="16" y="189" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">新規</text>
+  <rect x="16" y="36" width="210" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="121" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">販売管理</text>
+  <text x="121" y="73" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">売上計上</text>
+  <rect x="16" y="92" width="210" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="121" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">生産管理</text>
+  <text x="121" y="129" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">原価計上</text>
+  <rect x="16" y="202" width="210" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="121" y="222" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">経費管理</text>
+  <text x="121" y="239" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">費用計上</text>
+  <rect x="16" y="258" width="210" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="121" y="278" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">勤怠 → 給与</text>
+  <text x="121" y="295" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">人件費</text>
+  <rect x="628" y="122" width="214" height="94" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="735" y="156.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">会計（GL）</text>
+  <text x="735" y="173.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">総勘定元帳</text>
+  <text x="735" y="190.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">追記のみ・締めでロック</text>
+  <text x="400" y="52" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">仕訳（既存システム連携）</text>
+  <text x="400" y="218" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">仕訳</text>
+  <rect x="906" y="98" width="168" height="50" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="990" y="119" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">試算表</text>
+  <text x="990" y="136" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">締めた結果</text>
+  <rect x="906" y="190" width="168" height="50" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="990" y="211" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">決算書</text>
+  <text x="990" y="228" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">年度の確定</text>
+  <text x="10" y="344" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
+  <rect x="50" y="332" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="82" y="344" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">仕訳が集まる所</text>
+  <path d="M184.0 340 L218.0 340" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aIA2)"/>
+  <text x="224" y="344" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">仕訳・数字の流れ</text>
 </svg>
 
 <!-- /diagram:b-02 -->
 
-既存アプリから仕訳を受け取る場合、**モジュール間 IF（外部 IF 一覧の A 系）が内部ではなく
-既存システム連携**になる。外部 IF 一覧の見直しが必要だ。
+既存アプリから仕訳を受け取る場合、**会計へ渡す連携は内部のモジュール間ではなく既存システムとの連携**になる（外部 IF 一覧の A 系）。
+外部 IF 一覧の見直しが必要だ。
 
 ---
 
