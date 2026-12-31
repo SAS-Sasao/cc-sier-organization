@@ -8,7 +8,7 @@ started: "2026-12-31T23:39:00"
 completed: ""
 request: "全体イメージ詳細（図 A-20）を 1 画面に収まる形に組み直し、横に並べる版と縦に並べる版を頁の中で切り替えられるようにする"
 issue_number: null
-pr_number: null
+pr_number: 1192
 subagents: [general-purpose]
 l0_gate: pass
 l0_retries: 0
