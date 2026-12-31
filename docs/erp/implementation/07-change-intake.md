@@ -23,11 +23,11 @@
   <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
-  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
-  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
-  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
-  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
-  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">ERP 製品</text>
   <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
   <a href="../architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
   <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -53,7 +53,7 @@
   <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
   </a>
-  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">AI 駆動開発</text>
   <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
   <a href="../system-implementation-design.html"><title>システムインプリメント設計を開く</title>
   <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -89,7 +89,7 @@
   <text x="527" y="323" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ドキュメント生成</text>
   </a>
   <rect x="518" y="336" width="222" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="527" y="355" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">顧客からの改修受付</text>
+  <text x="527" y="355" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">顧客からの改修受付</text>
   <a href="../implementation/08-agent-teams.html"><title>エージェントチームとハーネスを開く</title>
   <rect x="518" y="368" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="387" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">エージェントチームとハーネス</text>
@@ -102,7 +102,7 @@
   <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
   </a>
-  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">入力と計画</text>
   <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
   <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
@@ -112,13 +112,13 @@
   <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
   </a>
-  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">要件定義から先の文書</text>
   <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
   <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
   <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
-  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">PJ 運営</text>
   <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
   <a href="../diagram-inventory.html"><title>図の棚卸しを開く</title>
   <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -144,7 +144,7 @@
   <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">確認事項一覧</text>
   </a>
-  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">学習</text>
   <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
   <a href="../basics/00-curriculum.html"><title>学習ロードマップを開く</title>
   <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -241,29 +241,29 @@
   <text x="9" y="168.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">DB</text>
   <text x="9" y="265" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">CI の中</text>
   <rect x="160" y="20" width="160" height="60" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="240" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">画面のカード</text>
+  <text x="240" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">画面のカード</text>
   <text x="240" y="63" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">利用者が押す</text>
   <circle cx="166" cy="16" r="9" fill="var(--text)"/>
   <text x="166" y="20.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">1</text>
   <rect x="346" y="125" width="160" height="60" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="426" y="151" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">受理</text>
+  <text x="426" y="151" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">受理</text>
   <text x="426" y="168" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">サーバ側で引き当て</text>
   <circle cx="352" cy="121" r="9" fill="var(--text)"/>
   <text x="352" y="125.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">2</text>
   <rect x="610" y="125" width="160" height="60" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <g><title>GitHub Actions</title><rect x="616.0" y="144.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(619.1,147.1) scale(0.65833) translate(-0,-0)"><g fill="#2088FF"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></g></g></g>
-  <text x="704" y="142.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">CI を起動</text>
+  <text x="704" y="142.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">CI を起動</text>
   <text x="704" y="159.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">GitHub Actions の</text>
   <text x="704" y="176.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">workflow_dispatch</text>
   <circle cx="616" cy="121" r="9" fill="var(--text)"/>
   <text x="616" y="125.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">3</text>
   <rect x="736" y="230" width="160" height="60" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="816" y="256" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">AI が実行</text>
+  <text x="816" y="256" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">AI が実行</text>
   <text x="816" y="273" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">CI の中で動く</text>
   <circle cx="742" cy="226" r="9" fill="var(--text)"/>
   <text x="742" y="230.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">4</text>
   <rect x="910" y="125" width="160" height="60" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="990" y="151" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">結果を記録</text>
+  <text x="990" y="151" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">結果を記録</text>
   <text x="990" y="168" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">画面が取りに来る</text>
   <circle cx="916" cy="121" r="9" fill="var(--text)"/>
   <text x="916" y="125.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">5</text>

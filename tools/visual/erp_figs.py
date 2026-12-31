@@ -1,5 +1,5 @@
 """共通の部品（erp_parts.py）で描く図。1 つの関数が 1 枚。"""
-from erp_parts import AC, BG2, BG3, BG4, DG, M, NAME, SUB, T, W, WARN, Fig, product_icon
+from erp_parts import AC, BG2, BG3, BG4, DG, M, NAME, SUB, T, W, WARN, Fig, product_icon, tw
 
 
 # ── 生産管理の業務フロー（26 工程を 1 枚で）──
@@ -103,17 +103,31 @@ def seisan_cycles_v2() -> str:
 
 # ── システムアーキテクチャ全体図（図 A-01）──
 def architecture_v2() -> str:
-    f = Fig("AR", 1124, "GrowthNow 本体の構成。利用者は画面と企業 SSO と API ゲートウェイを通って業務アプリを使う。アプリどうしは直接つながず、"
-                        "すぐに要る処理はサービス HUB、確定した取引とマスタはデータ HUB を通す。分析は将来。本体は AWS の上に置く。"
-                        "下の段は本図の外（ユーザー企業、AX 化、データモデル、AI 駆動開発、開発・インフラ環境、請負・受託）。")
-    CX, R = 150, 1058
+    f = Fig("AR", 790, "GrowthNow 本体の構成。利用者は画面と企業 SSO と API ゲートウェイを通って業務アプリを使う。アプリどうしは直接つながず、"
+                        "すぐに要る処理はサービス HUB、確定した取引とマスタはデータ HUB を通す。右の列は、全部に効く横断の 3 帯と、将来の分析。本体は AWS の上に置く。"
+                        "右の端の列は本図の外（ユーザー企業、AX 化、データモデル、AI 駆動開発、開発・インフラ環境、請負・受託）。", width=1680)
+    CX, R = 150, 1058                         # 主な列の、箱の左の端と右の端
+    SX, SR = 1084, 1390                       # 右の列（横断・分析）
+    OX = 1420                                 # 本図の外の列
 
     def layer(y, h, key, name, whole=False):
         # whole: 線の相手が段の中の全部。枠を引いて、線をその辺に付ける
-        (f.target if whole else f.band)(8, y, W - 16, h, BG4)
+        (f.target if whole else f.band)(8, y, 1068, h, BG4)
         f.text(16, y + 20, key, SUB, 400, M)
         for i, s in enumerate(name.split("\n")):
             f.text(16, y + 40 + i * 18, s, NAME, 700)
+
+    def side(y, h, key, name, whole=False):
+        """右の列の段。見出しは上に置き、箱は下へ積む。"""
+        (f.target if whole else f.band)(SX, y, SR - SX, h, BG4)
+        f.text(SX + 10, y + 19, key, SUB, 400, M)
+        x = SX + 10
+        for s in name.split("\n"):
+            f.text(x, y + 38, s, NAME, 700)
+            x += tw(s, NAME) + 8
+
+    def stack(y, h, pitch, items, **kw):
+        return [f.box(SX + 8, y + i * pitch, SR - SX - 16, h, n, s, **{**kw, **k}) for i, (n, s, k) in enumerate(items)]
 
     def cells(y, h, items, gap=12, **kw):
         n = len(items); w = (R - CX - gap * (n - 1)) / n
@@ -122,28 +136,28 @@ def architecture_v2() -> str:
     f.text(16, 20, "L1 利用者接点", SUB, 400, M); f.text(16, 40, "利用者", NAME, 700)
     us = cells(4, 48, [("社員・店舗スタッフ", "画面から使う", dict(glyph="user")), ("顧客企業の利用者", "自社の ID で入る", dict(glyph="user")),
                        ("外部システム・取引先", "API で受け渡す", dict(shape="external", tone="ext"))], gap=30)
-    f.frame(0, 84, W, 888, "GrowthNow 本体", icon="aws_cloud", sub=[(302, "全業務アプリと全データを持つ"), (616, "本番は AWS（D-12）・テナント方式")])
-    layer(120, 82, "L1・入口バー", "入口")
-    en = cells(130, 62, [("画面", "TypeScript（枠組みは未決）", dict(shape="screen", icon="TypeScript")),
+    f.frame(0, 78, SR + 10, 654, "GrowthNow 本体", icon="aws_cloud", sub=[(302, "全業務アプリと全データを持つ"), (616, "本番は AWS（D-12）・テナント方式")])
+    layer(110, 78, "L1・入口バー", "入口")
+    en = cells(118, 62, [("画面", "TypeScript（枠組みは未決）", dict(shape="screen", icon="TypeScript")),
                          ("企業 SSO", ["Amazon Cognito", "SAML / OIDC"], dict(shape="auth", icon=("Amazon Cognito", "OpenID Connect"))),
                          ("API ゲートウェイ", ["ただ 1 つの入口。認証・テナント", "確定・監査・課金計測（自作・仮）"], dict(shape="api", tag="未決 Q-03"))], gap=30, tone="sys")
-    layer(236, 134, "L3 業務アプリ", "業務アプリ\n（取引の正本）", whole=True)
-    ab = cells(280, 80, [("販売管理", ["ベータ版", "Python（仮）"], dict(icon="Python", tag="未決 Q-38")), ("生産管理", ["PoC", "Java と仮置き"], dict(tag="未決 Q-38", icon="Java")),
+    layer(218, 134, "L3 業務アプリ", "業務アプリ\n（取引の正本）", whole=True)
+    ab = cells(262, 80, [("販売管理", ["ベータ版", "Python（仮）"], dict(icon="Python", tag="未決 Q-38")), ("生産管理", ["PoC", "Java と仮置き"], dict(tag="未決 Q-38", icon="Java")),
                          ("店舗管理・購買", ["有無と中身は", "未確認"], dict(tag="未決 Q-31")), ("会計", ["仕訳を受ける側", "未確認"], dict(tag="未決 Q-39")),
                          ("人事・労務・評価\n給与・タレント", ["ほぼ完成"], {}), ("勤怠・経費・明細", ["未確認"], dict(tag="未決 Q-39"))], shape="app", tone="sys")
     for i, j, g in [(0, 2, "ERP"), (3, 3, "会計"), (4, 4, "HCM"), (5, 5, "勤怠・経費・明細")]:
-        f.text(ab[i].x + 2, 256, g, SUB, 700, M)
-        f.back.append(f'<line x1="{ab[i].x:g}" y1="262" x2="{ab[j].r:g}" y2="262" stroke="{M}" stroke-width="1.6"/>')
-    layer(430, 112, "L4 サービス HUB", "すぐに要る\n共通の処理")
-    f.tag(96, 516, "未決 N21")
-    sv = cells(446, 80, [("同期 API", ["REST + JSON・OpenAPI", "認証は Cognito の JWT"], dict(shape="api", icon="Amazon Cognito")),
+        f.text(ab[i].x + 2, 238, g, SUB, 700, M)
+        f.back.append(f'<line x1="{ab[i].x:g}" y1="244" x2="{ab[j].r:g}" y2="244" stroke="{M}" stroke-width="1.6"/>')
+    layer(412, 104, "L4 サービス HUB", "すぐに要る\n共通の処理")
+    f.tag(96, 494, "未決 N21")
+    sv = cells(424, 80, [("同期 API", ["REST + JSON・OpenAPI", "認証は Cognito の JWT"], dict(shape="api", icon="Amazon Cognito")),
                          ("共通トランザクション", ["採番・二重の防止・", "引当・与信の残り"], dict(shape="app")),
                          ("イベント", ["Outbox から送る", "EventBridge・SQS（仮）"], dict(shape="queue", icon=("Amazon EventBridge", "Amazon SQS"))),
                          ("仕訳ゲートウェイ", ["業務の結果を仕訳にする", "会計への道は 1 本だけ"], dict(shape="app"))], gap=26, tone="sys")
-    layer(602, 150, "L5 データ基盤", "データ HUB\n（唯一の\n正式データ）")
-    md = f.box(CX, 650, 136, 76, "ハブサービス\n（MDM）", "マスタを配る", shape="app", tone="sys", tag="未決 N26")
+    layer(574, 150, "L5 データ基盤", "データ HUB\n（唯一の\n正式データ）")
+    md = f.box(CX, 622, 136, 76, "ハブサービス\n（MDM）", "マスタを配る", shape="app", tone="sys", tag="未決 N26")
     # Aurora の円柱。中に置くデータを 3 つの箱で示す
-    X, YY, DW, DH = 322, 608, 566, 138
+    X, YY, DW, DH = 322, 580, 566, 138
     f.use("shape:db")
     f.edge(X, YY, DW, DH, "db")
     f.back.append(DG.shape_svg("db", X, YY, DW, DH, stroke=AC, fill=DG.SYSF, sw=2))
@@ -156,19 +170,20 @@ def architecture_v2() -> str:
         ("共通マスタ", "正本はここ（案）", None), ("「両方」で持つ記録", ["正本はここ", "在庫・引当（案）", "与信の残り（未決 N22）"], None),
         ("確定した取引", ["正本はアプリ。結果を", "ここに集める"], None)])]
     f.tag(X + DW - 12, YY + 28, "未決 N27")
-    s3 = f.box(906, 650, R - 906, 76, "Amazon S3", ["原本（画像・", "動画・帳票）"], shape="storage", tone="sys", icon="Amazon S3")
-    layer(796, 100, "L6 分析・活用", "分析\n（将来）", whole=True)
-    an = cells(808, 78, [("データレイク", ["S3・Iceberg"], dict(shape="storage", icon="Amazon S3")), ("DWH", ["Redshift", "Serverless が候補"], dict(shape="db", tag="未決 Q-32", icon="Amazon Redshift")),
-                         ("意味の目録", ["Glue Data Catalog", "原本は GitHub"], dict(shape="app", icon=("AWS Glue", "GitHub"), tag="未決 N7")),
-                         ("組み込み BI", ["「BI 不要」の実体"], dict(shape="screen")), ("非構造データ処理", ["OCR・文字起こし"], dict(shape="batch"))], future=True)
-    layer(908, 56, "横断 3 帯", "全部に効く")
-    cells(915, 42, [("A 認証・認可・テナント", "Aurora の行の権限（RLS）", dict(shape="auth", tag="未決 Q-03", icon="Amazon Aurora")),
-                    ("B 監査・記録・法令", "操作記録・電帳法・S3 Object Lock", dict(shape="app", icon="Amazon S3")), ("C 運用", "締めと夜間のジョブ・監視・リリース", dict(shape="monitor"))], align="start")
+    s3 = f.box(906, 632, R - 906, 76, "Amazon S3", ["原本（画像・", "動画・帳票）"], shape="storage", tone="sys", icon="Amazon S3")
+    side(110, 224, "横断 3 帯", "全部に効く")
+    stack(158, 50, 57, [("A 認証・認可・テナント", "Aurora の行の権限（RLS）", dict(shape="auth", tag="未決 Q-03", icon="Amazon Aurora")),
+                        ("B 監査・記録・法令", "操作記録・電帳法・S3 Object Lock", dict(shape="app", icon="Amazon S3")),
+                        ("C 運用", "締めと夜間のジョブ・監視・リリース", dict(shape="monitor"))], align="start")
+    side(344, 380, "L6 分析・活用", "分析\n（将来）", whole=True)
+    stack(395, 58, 66, [("データレイク", "S3・Iceberg", dict(shape="storage", icon="Amazon S3")),
+                        ("DWH", "Redshift Serverless が候補", dict(shape="db", tag="未決 Q-32", icon="Amazon Redshift")),
+                        ("意味の目録", ["Glue Data Catalog", "原本は GitHub"], dict(shape="app", icon=("AWS Glue", "GitHub"), tag="未決 N7")),
+                        ("組み込み BI", "「BI 不要」の実体", dict(shape="screen")), ("非構造データ処理", "OCR・文字起こし", dict(shape="batch"))], future=True)
     # 本図の外（全体イメージ詳細の、本体ではない段）
-    f.text(8, 1008, "本図の外", NAME, 700)
-    f.text(8, 1027, "図 A-20 の", SUB, 400, M)
-    f.text(8, 1044, "ほかの段", SUB, 400, M)
-    ow = (1076 - 110 - 5 * 8) / 6
+    f.text(OX, 98, "本図の外", NAME, 700)
+    f.text(OX + 72, 98, "図 A-20 の", SUB, 400, M)
+    f.text(OX + 136, 98, "ほかの段", SUB, 400, M)
     for i, (n, s, kw) in enumerate([
             ("ユーザー企業", ["A〜E 社・AI・市場"], {}),
             ("AX 化", ["アドオン環境を含む", "AI は Claude Code"], dict(icon="Claude", tag="未決 Q-01")),
@@ -176,26 +191,26 @@ def architecture_v2() -> str:
             ("AI 駆動開発", ["Claude Code →", "GitHub → AWS"], dict(icon=("Claude", "GitHub", "AWS"))),
             ("開発・\nインフラ環境", ["本番は AWS・PoC", "は Vercel（D-12）"], dict(icon=("AWS", "Vercel"))),
             ("請負・受託", ["将来は本体・", "AX 化へ"], {})]):
-        f.box(110 + i * (ow + 8), 984, ow, 82, n, s, **kw)
+        f.box(OX, 110 + i * 104, f.W - OX, 94, n, s, **kw)
     # 線
     for u, e in zip(us, en):
         f.link(u.bottom, e.top)
     f.link(en[0].right, en[1].left); f.link(en[1].right, en[2].left)
-    f.link(en[2].bottom, (en[2].cx, 236), label="認証した要求だけを通す", at=(en[2].cx + 8, 222), anchor="start")
-    B3 = 370                                    # 業務アプリの段の下の端
-    f.link((sv[0].cx, B3), sv[0].top, both=True, label="すぐに照会・更新", at=(sv[0].cx + 8, 404), anchor="start")
-    f.link((sv[1].cx, B3), sv[1].top, both=True, label="引当・残の更新", at=(sv[1].cx + 8, 404), anchor="start")
+    f.link(en[2].bottom, (en[2].cx, 218), label="認証した要求だけを通す", at=(en[2].cx + 8, 208), anchor="start")
+    B3 = 352                                    # 業務アプリの段の下の端
+    f.link((sv[0].cx, B3), sv[0].top, both=True, label="すぐに照会・更新", at=(sv[0].cx + 8, 386), anchor="start")
+    f.link((sv[1].cx, B3), sv[1].top, both=True, label="引当・残の更新", at=(sv[1].cx + 8, 386), anchor="start")
     ev = sv[2].x + 34
-    f.link((ev, sv[2].y), (ev, B3), label="変更の知らせ", at=(ev + 8, 404), anchor="start")
-    f.link(sv[3].top, (sv[3].cx, 388), (ab[3].r - 24, 388), (ab[3].r - 24, ab[3].b), label="仕訳を会計へ", at=(sv[3].cx + 8, 404), anchor="start")
+    f.link((ev, sv[2].y), (ev, B3), label="変更の知らせ", at=(ev + 8, 386), anchor="start")
+    f.link(sv[3].top, (sv[3].cx, 370), (ab[3].r - 24, 370), (ab[3].r - 24, ab[3].b), label="仕訳を会計へ", at=(sv[3].cx + 8, 386), anchor="start")
     for i in range(3):
         f.link(sv[i].right, sv[i + 1].left)
-    f.link(sv[1].bottom, (sv[1].cx, 572), (da[1].cx, 572), (da[1].cx, YY), dash=True, label="確定した分を同期", at=(da[1].cx + 8, 592), anchor="start")
-    f.link((1069, B3), (1069, 572), (da[2].cx, 572), (da[2].cx, YY), dash=True, label="アプリの確定した取引を同期", at=(da[2].cx + 8, 592), anchor="start")
-    f.link((md.x + 40, md.y), (md.x + 40, 572), (140, 572), (140, B3), dash=True, label="マスタを配信", at=(md.x + 48, 592), anchor="start")
+    f.link(sv[1].bottom, (sv[1].cx, 544), (da[1].cx, 544), (da[1].cx, YY), dash=True, label="確定した分を同期", at=(da[1].cx + 8, 564), anchor="start")
+    f.link((1069, B3), (1069, 544), (da[2].cx, 544), (da[2].cx, YY), dash=True, label="アプリの確定した取引を同期", at=(da[2].cx + 8, 564), anchor="start")
+    f.link((md.x + 40, md.y), (md.x + 40, 544), (140, 544), (140, B3), dash=True, label="マスタを配信", at=(md.x + 48, 564), anchor="start")
     f.link(md.right, (X, md.cy))
-    f.link((da[1].cx, YY + DH), (da[1].cx, 796), dash=True, label="写しを送る", at=(da[1].cx + 8, 778), anchor="start")
-    f.legend(1088, {"shape:screen": "画面", "shape:auth": "認証", "shape:api": "API", "shape:app": "アプリ・処理", "shape:queue": "イベント（キュー）",
+    f.link((X + DW, 612), (SX, 612), dash=True, label="写しを送る", at=(914, 605), anchor="start")
+    f.legend(754, {"shape:screen": "画面", "shape:auth": "認証", "shape:api": "API", "shape:app": "アプリ・処理", "shape:queue": "イベント（キュー）",
                    "shape:db": "DB", "shape:storage": "ファイルの置き場", "shape:batch": "バッチ", "shape:monitor": "監視・運用", "shape:external": "外のシステム",
                    "future": "将来作る", "tag": "未決。番号は下の表", "target": "枠に着く線 = 枠の中の全部が相手", "solid": "すぐにやり取りする", "dash": "時間・日次で写す"})
     return f.svg()
@@ -290,20 +305,23 @@ HO_ROWS = [
 HO_KIND = {no: k for k, _, _, items in HO_ROWS for no, _, _ in items}
 
 
+FLOW_R = 1058                # 業務の流れの帯の右の端
+
+
 def _ho_flow(f, y0, mark):
     """受注から締め、入社から人件費、締めから判断までの流れ。mark(f, x, y, 番号) が線の上の印を置く。戻り値は下の端。"""
-    X0, STEP, BW, BH = 138, 118, 90, 40
-    rows = [("経営", 46), ("経営企画", 50), ("販売管理", 50), ("生産管理", 50), ("会計", 96), ("給与管理", 50), ("労務管理", 46), ("人事", 46)]
+    X0, STEP, BW, BH = 132, 115, 90, 40
+    rows = [("経営", 58), ("経営企画", 62), ("販売管理", 62), ("生産管理", 62), ("会計", 120), ("給与管理", 62), ("労務管理", 58), ("人事", 58)]
     y, mid, top = y0, {}, {}
     for i, (n, h) in enumerate(rows):
-        f.lane(y, h, n, x=22, head=80, alt=i % 2 == 1, glyph="")
+        f.lane(y, h, n, x=22, head=80, alt=i % 2 == 1, glyph="", right=FLOW_R)
         mid[n], top[n] = y + h / 2, y
         y += h
     f.strip(y0, top["販売管理"] - y0, "経営"); f.strip(top["販売管理"], top["給与管理"] - top["販売管理"], "モノとカネ"); f.strip(top["給与管理"], y - top["給与管理"], "ヒト")
     n = lambda c, lane, name, dy=0: f.box(X0 + (c - 1) * STEP, mid[lane] + dy - BH / 2, BW, BH, name)
     a = [n(1, "販売管理", "見積・受注"), n(2, "生産管理", "製造指示・\n在庫引当"), n(3, "販売管理", "出荷"), n(4, "販売管理", "請求・\n入金消込"),
-         n(5, "会計", "仕訳計上", -24), n(6, "会計", "月次締め", -24), n(7, "経営企画", "経営レポート\n作成"), n(8, "経営", "意思決定")]
-    h = [n(2, "人事", "入社・異動"), n(3, "労務管理", "勤怠"), n(4, "給与管理", "給与計算"), n(5, "会計", "仕訳計上\n（人件費）", 24)]
+         n(5, "会計", "仕訳計上", -30), n(6, "会計", "月次締め", -30), n(7, "経営企画", "経営レポート\n作成"), n(8, "経営", "意思決定")]
+    h = [n(2, "人事", "入社・異動"), n(3, "労務管理", "勤怠"), n(4, "給与管理", "給与計算"), n(5, "会計", "仕訳計上\n（人件費）", 30)]
 
     def go(p, q, no):
         gx = (p.r + q.x) / 2 - 2
@@ -316,44 +334,44 @@ def _ho_flow(f, y0, mark):
     for i in range(3):
         go(h[i], h[i + 1], i + 6)
     go(a[5], a[6], 9); go(a[6], a[7], 10)
-    f.link(f.start(118, a[0].cy).right, a[0].left); f.link(f.start(h[0].x - 22, h[0].cy).right, h[0].left)
-    f.link(a[7].right, f.end(1072, a[7].cy).left); f.link(h[3].right, f.end(h[3].r + 26, h[3].cy).left)
+    f.link(f.start(113, a[0].cy).right, a[0].left); f.link(f.start(h[0].x - 22, h[0].cy).right, h[0].left)
+    f.link(a[7].right, f.end(1049, a[7].cy).left); f.link(h[3].right, f.end(h[3].r + 26, h[3].cy).left)
     return y
 
 
 def handoff_v2() -> str:
-    """上に業務の流れ、下に人手の型ごとの「いま → GrowthNow を入れた後 → 変わること」。"""
-    f = Fig("HO", 830, "業務の流れと、工程の間の 10 箇所の人手が GrowthNow でどう変わるか。上は業務の流れで、線の番号が受け渡しの箇所。"
-                       "下は人手の型ごとに、いまと、GrowthNow を入れた後と、変わること。いまは想定で、7 番は未確認。連携はまだ作っていない。")
+    """左に業務の流れ、右に人手の型ごとの「いま → GrowthNow を入れた後」。"""
+    f = Fig("HO", 600, "業務の流れと、工程の間の 10 箇所の人手が GrowthNow でどう変わるか。左は業務の流れで、線の番号が受け渡しの箇所。"
+                       "右は人手の型ごとに、いまと、GrowthNow を入れた後と、変わること。いまは想定で、7 番は未確認。連携はまだ作っていない。", width=1684)
     y = _ho_flow(f, 0, lambda f, x, y, no: f.mark(x, y, str(no), HO_COL[HO_KIND[no]]))
-    f.legend(y + 18, {"start": "始まり", "end": "終わり"})
-    f.text(210, y + 22, "番号は人の手でつないでいると想定した箇所（7 は未確認）。下の帯の番号と対になる", SUB, 400, T)
-    X = [0, 226, 548, 860, W]                 # 型 / いま / 後 / 変わること
-    y += 40
-    f.band(X[1], y, X[2] - X[1] - 26, 26, BG4); f.band(X[2], y, W - X[2], 26, f"color-mix(in srgb,{AC} 16%,{BG3})")
-    f.text(X[0] + 10, y + 18, "人手の型", NAME, 700)
-    f.text(X[1] + 10, y + 18, "いま（想定）", NAME, 700)
-    f.text(X[2] + 10, y + 18, "GrowthNow を入れた後（連携は未実装）", NAME, 700, AC)
-    f.text(X[3] + 10, y + 18, "変わること", NAME, 700, AC)
-    y += 32
+    f.legend(y + 24, {"start": "始まり", "end": "終わり"})
+    f.text(210, y + 28, "番号は人の手でつないでいると想定した箇所（7 は未確認）。右の表の番号と対になる", SUB, 400, T)
+    # 右の表。左の枠に型と「いま」、右の枠に変わることと「入れた後」。どちらも 1・2 行目が型と変わること、その下が箇所ごとの行
+    L, LW, R = 1066, 288, 1376
+    RW = f.W - R
+    f.band(L, 0, LW, 44, BG4); f.band(R, 0, RW, 44, f"color-mix(in srgb,{AC} 16%,{BG3})")
+    f.text(L + 14, 18, "人手の型", NAME, 700)
+    f.text(L + 14, 36, "いま（想定）", NAME, 700)
+    f.text(R + 8, 18, "変わること", NAME, 700, AC)
+    f.text(R + 8, 36, "GrowthNow を入れた後（連携は未実装）", NAME, 700, AC)
+    y = 50
     for k, mean, change, items in HO_ROWS:
-        c, h = HO_COL[k], max(len(items) * 28 + 8, 46)
+        c, h = HO_COL[k], 44 + len(items) * 28 + 4
         un = k == "未確認"
-        f.band(0, y, X[2] - 26, h, BG2, "var(--border)")
-        f.band(X[2], y, W - X[2], h, BG2 if un else f"color-mix(in srgb,{AC} 7%,{BG2})", M if un else AC, dash=un)
-        f.band(0, y, 5, h, c)
-        f.text(X[0] + 14, y + h / 2 - 3, k, NAME, 700)
-        f.text(X[0] + 14, y + h / 2 + 14, mean, SUB, 400, M)
-        if not un:
-            f.link((X[2] - 24, y + h / 2), (X[2] - 2, y + h / 2))
-        for i, (no, now, then) in enumerate(items):
-            cy = y + h / 2 + (i - (len(items) - 1) / 2) * 28
-            f.mark(X[1] + 12, cy, str(no), c)
-            f.text(X[1] + 30, cy + 4.5, now, 13, 400)
-            f.text(X[2] + 14, cy + 4.5, then, 13, 400, M if un else T)
+        f.band(L, y, LW, h, BG2, "var(--border)")
+        f.band(R, y, RW, h, BG2 if un else f"color-mix(in srgb,{AC} 7%,{BG2})", M if un else AC, dash=un)
+        f.band(L, y, 5, h, c)
+        f.text(L + 14, y + 19, k, NAME, 700)
+        f.text(L + 14, y + 36, mean, SUB, 400, M)
         for i, s in enumerate(change):
-            f.text(X[3] + 10, y + h / 2 + 5 + (i - (len(change) - 1) / 2) * 18, s, 13, 700, M if un else AC)
+            f.text(R + 8, y + 19 + i * 18, s, 13, 700, M if un else AC)
+        if not un:
+            f.link((L + LW, y + h / 2), (R, y + h / 2))
+        for i, (no, now, then) in enumerate(items):
+            cy = y + 58 + i * 28
+            f.mark(L + 19, cy, str(no), c)
+            f.text(L + 34, cy + 4.5, now, 13, 400)
+            f.text(R + 8, cy + 4.5, then, 13, 400, M if un else T)
         y += h + 6
-    f.H = y + 2
+    f.H = max(f.H, y)
     return f.svg()
-

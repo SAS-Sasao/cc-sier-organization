@@ -36,6 +36,7 @@ NAME, SUB = 14, 12
 NO_HEAD = "・、。，．）」』】〉？！ー々ぁぃぅぇぉっゃゅょァィゥェォッャュョ%"      # 行の頭に置かない字
 # 小さいノートパソコン（1366×768）の表示域 625 から、上の帯 49・枠 30・すき間 10 を引いた、図に使える高さ
 LOW_H = 625 - 89
+WIDE = 1.85                  # 広く組んだ図の、幅と高さの比の下限。低い画面で本文の幅の 9 割以上を使う
 NAME_MIN = 9                 # 縮めた後の箱の名前の下限（px）
 # 9px を下回ってよい図: uid → (下限の px, 理由)。撮影の検査（capture.mjs）も同じ一覧を読む。
 # 増やさない・下げない（test_erp_parts.py が止める）。組み直したら消す
@@ -146,8 +147,8 @@ class Fig:
         self.heads = []         # 太字（箱の外の見出しの検査に使う）
 
     # ── 字 ──
-    def text(self, x, y, s, size=NAME, weight=400, col=T, anchor="start", bg=False, layer=None, line=None):
-        """line: この字が付いている線の番号（自分の線との重なりは見ない）。"""
+    def text(self, x, y, s, size=NAME, weight=400, col=T, anchor="start", bg=False, layer=None, line=None, cls=""):
+        """line: この字が付いている線の番号（自分の線との重なりは見ない）。cls: 撮影の検査が読む印（箱の名前は nm）。"""
         if s[:1] in NO_HEAD:
             self.err.append(f"行の頭に置かない字で始まる: {s}")
         if size < SUB:
@@ -162,7 +163,7 @@ class Fig:
         halo = f' paint-order="stroke" stroke="{BG3}" stroke-width="5" stroke-linejoin="round"' if bg else ""
         (self.front if layer is None else layer).append(
             f'<text x="{x:g}" y="{y:g}" text-anchor="{anchor}" font-size="{size:g}" '
-            f'font-weight="{weight}" fill="{col}"{halo}>{escape(s)}</text>')
+            f'font-weight="{weight}" fill="{col}"{halo}{f' class="{cls}"' if cls else ""}>{escape(s)}</text>')
 
     # ── 帯（段・レーン）。中に箱を置く地 ──
     def band(self, x, y, w, h, tone=BG4, stroke="none", dash=False):
@@ -261,10 +262,11 @@ class Fig:
         if sub:
             self.text(cx, m + 14, sub, self.sub, 400, M, "middle")
 
-    def lane(self, y, h, name, *, ext=False, head=94, alt=False, glyph=None, x=0):
-        """業務フローの横の帯。見出しは人の印と名前。社外は「外」の印と薄い橙の地。"""
+    def lane(self, y, h, name, *, ext=False, head=94, alt=False, glyph=None, x=0, right=None):
+        """業務フローの横の帯。見出しは人の印と名前。社外は「外」の印と薄い橙の地。right: 帯の右の端（省くと図の端まで）。"""
+        right = self.W if right is None else right
         fill = f"color-mix(in srgb,{WARN} 7%,{BG3})" if ext else BG4 if alt else BG2
-        self.back.append(f'<rect x="{x:g}" y="{y:g}" width="{W - x:g}" height="{h:g}" fill="{fill}" stroke="var(--border)"/>')
+        self.back.append(f'<rect x="{x:g}" y="{y:g}" width="{right - x:g}" height="{h:g}" fill="{fill}" stroke="var(--border)"/>')
         self.back.append(f'<rect x="{x:g}" y="{y:g}" width="{head:g}" height="{h:g}" fill="{BG4}" stroke="var(--border)"/>')
         ns = name.split("\n")
         cy = y + h / 2
@@ -340,7 +342,7 @@ class Fig:
         for s in names:
             if tw(s, size) > w - 4:
                 self.err.append(f"箱から字がはみ出す: {s}（{tw(s, size):.0f} > {w - 4:g}）")
-            self.text(tx, yy, s, size, 700, T, align)
+            self.text(tx, yy, s, size, 700, T, align, cls="nm")
             yy += lh
         yy -= 1
         self.heads = self.heads[:nh]         # 箱の名前は上の検査で見た（箱の外の見出しと 2 度見ない）
@@ -504,6 +506,8 @@ class Fig:
         shown = min(self.sizes) * min(1, W / self.W, LOW_H / (self.H + self.head))
         if shown < SMALL_OK.get(self.uid, (NAME_MIN,))[0]:
             self.err.append(f"縮めた後の箱の名前が {SMALL_OK.get(self.uid, (NAME_MIN,))[0]}px を下回る: {shown:.1f}px。横長に組み直す")
+        if self.W > W and self.W / (self.H + self.head) < WIDE:
+            self.err.append(f"低い画面で左右が空く: {self.W}×{self.H + self.head}。幅は高さの {WIDE} 倍以上にする")
         # 箱の外の太字に出る製品は、図のどこかにそのアイコンがあること
         have = set(re.findall(r"<title>([^<]*)</title>", "".join(self.back + self.lines + self.front)))
         have |= {"AWS"} if "AWS Cloud" in have else set()
@@ -598,6 +602,11 @@ class Fig:
              f'<marker id="b{u}" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" '
              f'markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="{M}"/></marker></defs>')
         body = flat("\n  ".join([d] + self.back + self.lines + self.front), u)
+        # 社外の人の印に付く「外」は、読む字でなく記号。撮影の検査が小さい字と数えないように印を付ける
+        body = re.sub(r'<text (?=[^>]*font-size="(?:\d|1[01])(?:\.\d+)?")([^>]*)>外</text>', r'<text \1 class="mk">外</text>', body)
+        # 箱の部品を使わずに名前を書く図（ER 図など）にも、箱の名前の印を付ける
+        if ' class="nm"' not in body:
+            body = re.sub(rf'<text ((?=[^>]*font-size="{min(self.sizes):g}")(?=[^>]*font-weight="700")[^>]*)>', r'<text \1 class="nm">', body)
         fit = (' class="fit"' if self.fit else "") + f' data-name="{min(self.sizes):g}"'      # 撮影の検査（capture.mjs）が読む
         fit += f' data-small="{u}"' if u in SMALL_OK else ""
         return (f'<svg viewBox="0 {-self.head} {self.W} {self.H + self.head}"{fit} role="img" aria-label="{escape(self.label)}" '

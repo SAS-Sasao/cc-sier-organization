@@ -23,11 +23,11 @@
   <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
-  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
-  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
-  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
-  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
-  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">ERP 製品</text>
   <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
   <a href="../architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
   <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -53,7 +53,7 @@
   <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
   </a>
-  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">AI 駆動開発</text>
   <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
   <a href="../system-implementation-design.html"><title>システムインプリメント設計を開く</title>
   <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -104,7 +104,7 @@
   <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
   </a>
-  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">入力と計画</text>
   <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
   <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
@@ -114,13 +114,13 @@
   <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
   </a>
-  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">要件定義から先の文書</text>
   <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
   <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
   <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
-  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">PJ 運営</text>
   <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
   <a href="../diagram-inventory.html"><title>図の棚卸しを開く</title>
   <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -146,7 +146,7 @@
   <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">確認事項一覧</text>
   </a>
-  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">学習</text>
   <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
   <a href="../basics/00-curriculum.html"><title>学習ロードマップを開く</title>
   <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -173,7 +173,7 @@
   <text x="159" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">全データ保有とマルチテナント</text>
   </a>
   <rect x="379.88" y="586" width="283.598" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="388.88" y="605" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">世の中の ERP と GrowthNow の差別化</text>
+  <text x="388.88" y="605" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">世の中の ERP と GrowthNow の差別化</text>
   <a href="../basics/30-seisan-gyomu.html"><title>生産管理の業務を開く</title>
   <rect x="671.478" y="586" width="120.94" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="680.478" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の業務</text>
@@ -417,13 +417,13 @@ kintone / Microsoft Power Platform など。**ERP ではない。**
   <rect x="548" y="358" width="536" height="26" rx="4" fill="var(--bg3)" stroke="none"/>
   <rect x="548" y="384" width="536" height="26" rx="4" fill="var(--bg2)" stroke="none"/>
   <rect x="548" y="410" width="536" height="26" rx="4" fill="var(--bg3)" stroke="none"/>
-  <text x="231" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">D365 BC</text>
+  <text x="231" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">D365 BC</text>
   <text x="231" y="34" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Microsoft Learn</text>
-  <text x="353" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">GEN</text>
+  <text x="353" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">GEN</text>
   <text x="353" y="34" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">公式サイト</text>
-  <text x="475" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">GrowthNow</text>
+  <text x="475" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">GrowthNow</text>
   <text x="475" y="34" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ブループリント・想定</text>
-  <text x="8" y="65" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">販売・物</text>
+  <text x="8" y="65" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">販売・物</text>
   <text x="14" y="90" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">販売</text>
   <circle cx="231" cy="85" r="10" fill="color-mix(in srgb,var(--ok) 16%,var(--bg2))" stroke="var(--ok)" stroke-width="1.4"/>
   <text x="231" y="89.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">✓</text>
@@ -452,7 +452,7 @@ kintone / Microsoft Power Platform など。**ERP ではない。**
   <text x="353" y="167.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">?</text>
   <circle cx="475" cy="163" r="10" fill="color-mix(in srgb,var(--muted) 16%,var(--bg2))" stroke="var(--muted)" stroke-width="1.4"/>
   <text x="475" y="167.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">?</text>
-  <text x="8" y="195" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">生産・原価</text>
+  <text x="8" y="195" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">生産・原価</text>
   <text x="14" y="220" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">生産・製造</text>
   <circle cx="231" cy="215" r="10" fill="color-mix(in srgb,var(--ok) 16%,var(--bg2))" stroke="var(--ok)" stroke-width="1.4"/>
   <text x="231" y="219.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">P</text>
@@ -474,7 +474,7 @@ kintone / Microsoft Power Platform など。**ERP ではない。**
   <text x="353" y="271.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">✓</text>
   <circle cx="475" cy="267" r="10" fill="color-mix(in srgb,var(--muted) 16%,var(--bg2))" stroke="var(--muted)" stroke-width="1.4"/>
   <text x="475" y="271.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">?</text>
-  <text x="8" y="299" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">会計・お金</text>
+  <text x="8" y="299" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">会計・お金</text>
   <text x="14" y="324" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">会計・財務</text>
   <circle cx="231" cy="319" r="10" fill="color-mix(in srgb,var(--ok) 16%,var(--bg2))" stroke="var(--ok)" stroke-width="1.4"/>
   <text x="231" y="323.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">✓</text>
@@ -496,13 +496,13 @@ kintone / Microsoft Power Platform など。**ERP ではない。**
   <text x="353" y="375.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">?</text>
   <circle cx="475" cy="371" r="10" fill="color-mix(in srgb,var(--ok) 16%,var(--bg2))" stroke="var(--ok)" stroke-width="1.4"/>
   <text x="475" y="375.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">✓</text>
-  <text x="779" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">D365 BC</text>
+  <text x="779" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">D365 BC</text>
   <text x="779" y="34" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Microsoft Learn</text>
-  <text x="901" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">GEN</text>
+  <text x="901" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">GEN</text>
   <text x="901" y="34" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">公式サイト</text>
-  <text x="1023" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">GrowthNow</text>
+  <text x="1023" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">GrowthNow</text>
   <text x="1023" y="34" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ブループリント・想定</text>
-  <text x="556" y="65" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">人</text>
+  <text x="556" y="65" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">人</text>
   <text x="562" y="90" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">人事（記録）</text>
   <circle cx="779" cy="85" r="10" fill="color-mix(in srgb,var(--ok) 16%,var(--bg2))" stroke="var(--ok)" stroke-width="1.4"/>
   <text x="779" y="89.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">✓</text>
@@ -524,7 +524,7 @@ kintone / Microsoft Power Platform など。**ERP ではない。**
   <text x="901" y="141.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">?</text>
   <circle cx="1023" cy="137" r="10" fill="color-mix(in srgb,var(--ok) 16%,var(--bg2))" stroke="var(--ok)" stroke-width="1.4"/>
   <text x="1023" y="141.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">✓</text>
-  <text x="556" y="169" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">顧客・仕事の進め方</text>
+  <text x="556" y="169" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">顧客・仕事の進め方</text>
   <text x="562" y="194" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">CRM・顧客管理</text>
   <circle cx="779" cy="189" r="10" fill="color-mix(in srgb,var(--ok) 16%,var(--bg2))" stroke="var(--ok)" stroke-width="1.4"/>
   <text x="779" y="193.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">✓</text>
@@ -546,7 +546,7 @@ kintone / Microsoft Power Platform など。**ERP ではない。**
   <text x="901" y="245.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">?</text>
   <circle cx="1023" cy="241" r="10" fill="color-mix(in srgb,var(--muted) 16%,var(--bg2))" stroke="var(--muted)" stroke-width="1.4"/>
   <text x="1023" y="245.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">?</text>
-  <text x="556" y="273" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">分析・拡張・提供の形</text>
+  <text x="556" y="273" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">分析・拡張・提供の形</text>
   <text x="562" y="298" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">組み込み分析</text>
   <circle cx="779" cy="293" r="10" fill="color-mix(in srgb,var(--ok) 16%,var(--bg2))" stroke="var(--ok)" stroke-width="1.4"/>
   <text x="779" y="297.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">✓</text>
@@ -590,7 +590,7 @@ kintone / Microsoft Power Platform など。**ERP ではない。**
   <circle cx="1023" cy="423" r="10" fill="color-mix(in srgb,var(--ng) 16%,var(--bg2))" stroke="var(--ng)" stroke-width="1.4"/>
   <text x="1023" y="427.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ng)">—</text>
   <rect x="736" y="98.5" width="86" height="51" rx="6" fill="none" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="10" y="458" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">D365 BC は範囲が最も広いが、勤怠と給与計算は持たない（人事は記録が中心）。</text>
+  <text x="10" y="458" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">D365 BC は範囲が最も広いが、勤怠と給与計算は持たない（人事は記録が中心）。</text>
   <text x="10" y="480" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">GEN も人事まわりは公式サイトで確認できなかった。GrowthNow の ? が多いのは、まだ決めていないということ。</text>
   <text x="10" y="514" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
   <circle cx="62" cy="510" r="10" fill="color-mix(in srgb,var(--ok) 16%,var(--bg2))" stroke="var(--ok)" stroke-width="1.4"/>
@@ -661,7 +661,7 @@ GrowthNow はブループリントと想定しか根拠がないため、?（未
   <line x1="90" y1="30" x2="90" y2="336" stroke="var(--border2)" stroke-width="1.6"/>
   <rect x="953.37" y="61.15" width="81.09" height="141.517" fill="color-mix(in srgb,var(--accent) 10%,transparent)" stroke="var(--accent)" stroke-dasharray="4 4"/>
   <line x1="128.16" y1="256" x2="128.16" y2="319.333" stroke="var(--muted)" stroke-width="1"/>
-  <text x="10" y="16" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">月額（円 / ユーザー）</text>
+  <text x="10" y="16" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">月額（円 / ユーザー）</text>
   <text x="80" y="340" text-anchor="end" font-size="12" font-weight="400" fill="var(--muted)">0</text>
   <text x="80" y="273.333" text-anchor="end" font-size="12" font-weight="400" fill="var(--muted)">4,000</text>
   <text x="80" y="206.667" text-anchor="end" font-size="12" font-weight="400" fill="var(--muted)">8,000</text>
@@ -669,22 +669,22 @@ GrowthNow はブループリントと想定しか根拠がないため、?（未
   <text x="80" y="73.3333" text-anchor="end" font-size="12" font-weight="400" fill="var(--muted)">16,000</text>
   <text x="90" y="358" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">狭い</text>
   <text x="1044" y="358" text-anchor="end" font-size="12" font-weight="400" fill="var(--muted)">全業務</text>
-  <text x="567" y="358" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">カバーする業務範囲 →</text>
-  <text x="993.915" y="136.908" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">約 1/2</text>
+  <text x="567" y="358" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">カバーする業務範囲 →</text>
+  <text x="993.915" y="136.908" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)" class="nm">約 1/2</text>
   <circle cx="128.16" cy="329.333" r="8" fill="var(--bg2)" stroke="var(--muted)" stroke-width="2.4" stroke-dasharray="4 3"/>
-  <text x="100" y="232" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">現状クラウドサービス</text>
+  <text x="100" y="232" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">現状クラウドサービス</text>
   <text x="100" y="250" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">¥400／範囲は未確認</text>
   <circle cx="223.56" cy="316.017" r="9" fill="var(--info,#4f6fa8)"/>
-  <text x="243.56" y="302.017" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">D365 BC Team Members</text>
+  <text x="243.56" y="302.017" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">D365 BC Team Members</text>
   <text x="243.56" y="320.017" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">¥1,199／参照・承認・限定更新</text>
   <circle cx="681.48" cy="136.1" r="9" fill="var(--info,#4f6fa8)"/>
-  <text x="661.48" y="112.1" text-anchor="end" font-size="14" font-weight="700" fill="var(--text)">D365 BC Essentials</text>
+  <text x="661.48" y="112.1" text-anchor="end" font-size="14" font-weight="700" fill="var(--text)" class="nm">D365 BC Essentials</text>
   <text x="661.48" y="130.1" text-anchor="end" font-size="12" font-weight="400" fill="var(--muted)">¥11,994／財務・営業・業務管理</text>
   <circle cx="910.44" cy="61.15" r="9" fill="var(--info,#4f6fa8)"/>
-  <text x="890.44" y="47.15" text-anchor="end" font-size="14" font-weight="700" fill="var(--text)">D365 BC Premium</text>
+  <text x="890.44" y="47.15" text-anchor="end" font-size="14" font-weight="700" fill="var(--text)" class="nm">D365 BC Premium</text>
   <text x="890.44" y="65.15" text-anchor="end" font-size="12" font-weight="400" fill="var(--muted)">¥16,491／＋サービス管理・製造</text>
   <circle cx="996.3" cy="202.667" r="9" fill="var(--accent)"/><circle cx="996.3" cy="202.667" r="15" fill="none" stroke="var(--accent)" stroke-width="2"/>
-  <text x="972.3" y="216.667" text-anchor="end" font-size="14" font-weight="700" fill="var(--text)">GrowthNow（目標）</text>
+  <text x="972.3" y="216.667" text-anchor="end" font-size="14" font-weight="700" fill="var(--text)" class="nm">GrowthNow（目標）</text>
   <text x="972.3" y="234.667" text-anchor="end" font-size="12" font-weight="400" fill="var(--muted)">¥8,000／全業務アプリ＋全データ</text>
   <text x="10" y="388" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">D365 の 3 点: Microsoft 公式（日本）の価格ページ。年払い・税別。2026-12-08 取得</text>
   <text x="10" y="407" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">現状クラウド / GrowthNow の 2 点: ブループリント（画像 PDF の目視読み取り）。数値は目標値（D-03）。現状の数字は Q-15 で要確認</text>

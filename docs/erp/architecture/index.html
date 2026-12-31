@@ -207,6 +207,17 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .band h1{font-size:20px;}
 }
 
+/* ---- 広い画面: 白い紙を画面に合わせて広げる。文章と表は今までの幅のまま、紙の中央に置く ----
+   紙は 1180（文章 1114 + 左右 32 + 線 2）から 1780 まで。--side は文章の左右の余白、--edge は横長の図の左右の余白。
+   図の無い頁も同じ幅にする（頁を移っても枠が動かない）。1536 より狭い画面は、図の大きさが幅で決まるので余白を詰める */
+@media screen and (min-width:1367px){
+  .wrap{--sheet:min(100vw - 96px,1780px);--edge:32px;--side:calc((var(--sheet) - 1116px)/2);max-width:var(--sheet);padding-left:var(--side);padding-right:var(--side);}
+  .topbar,.band{margin-left:calc(-1*var(--side));margin-right:calc(-1*var(--side));padding-left:var(--side);padding-right:var(--side);}
+}
+@media screen and (min-width:1367px) and (max-width:1535.98px){
+  .wrap{--sheet:calc(100vw - 40px);--edge:8px;}
+}
+
 /* ---- 印刷 ---- */
 @media print{
   body{background:#fff;}
@@ -227,7 +238,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <a href="./00-overview.html" class="card k-ar">
       <div class="card-title"><span class="cid ar">AR-00</span>00 アーキテクチャ全体像 — 製品の部品のつながりと、いま有る物・無い物（ブループリント）</div>
       <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 B-1・E-1・E-8・G-3</span></div>
-      <div class="card-meta">2026-12-10 ・ アーキテクチャ ・ 6,843 字</div>
+      <div class="card-meta">2026-12-10 ・ アーキテクチャ ・ 6,875 字</div>
     </a>
     <a href="./01-business.html" class="card k-ar">
       <div class="card-title"><span class="cid ar">AR-01</span>01 ビジネスアーキテクチャ — 誰に何を売り、120 億に何が要るか（素案）</div>
@@ -237,12 +248,12 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <a href="./02-system.html" class="card k-ar">
       <div class="card-title"><span class="cid ar">AR-02</span>02 システム構成 — 正本の置き場所・連携の規則・データベース・層の分け方</div>
       <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 E-1・E-2・G-3</span></div>
-      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.1 素案） ・ 7,646 字</div>
+      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.1 素案） ・ 7,667 字</div>
     </a>
     <a href="./03-infrastructure.html" class="card k-ar">
       <div class="card-title"><span class="cid ar">AR-03</span>03 インフラ構成 — 使う技術とサービス、データの流れ、外部とのつなぎ方（仮案）</div>
       <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 D-2・E-2・E-7・G-3</span></div>
-      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.2 仮案） ・ 11,676 字</div>
+      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.2 仮案） ・ 11,684 字</div>
     </a>
     <a href="./04-data.html" class="card k-ar">
       <div class="card-title"><span class="cid ar">AR-04</span>04 データモデル — データを整理する枠と、ハブと個別アプリの仕分け</div>
@@ -252,7 +263,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <a href="./05-data-future.html" class="card k-ar">
       <div class="card-title"><span class="cid ar">AR-05</span>05 データの置き場所と管理 — サービス HUB・データ HUB の役割と、読み書きの経路</div>
       <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 C-4・E-1・G-3</span></div>
-      <div class="card-meta">2026-12-15 ・ アーキテクチャ（素案。方式は未決。v0.1 叩き台） ・ 8,414 字</div>
+      <div class="card-meta">2026-12-15 ・ アーキテクチャ（素案。方式は未決。v0.1 叩き台） ・ 8,428 字</div>
     </a>
     <a href="./06-ai-driven-future.html" class="card k-ar">
       <div class="card-title"><span class="cid ar">AR-06</span>06 AI 駆動開発の将来像 — いまの形と、将来の形</div>
@@ -262,7 +273,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <a href="./09-blueprint-reading.html" class="card k-ar">
       <div class="card-title"><span class="cid ar">AR-09</span>09 2 つのブループリントの読み方 — 段階・工程ごとの担当・道具・物と、用語</div>
       <div class="ctags"><span class="ctag dom">AI 駆動開発</span><span class="ctag">事前整理</span></div>
-      <div class="card-meta">2026-12-31（AI 駆動開発の将来像から分けた） ・ 調べる頁（専用の部品の流れとラインの素案の細目。決まったものではない） ・ 7,717 字</div>
+      <div class="card-meta">2026-12-31（AI 駆動開発の将来像から分けた） ・ 調べる頁（専用の部品の流れとラインの素案の細目。決まったものではない） ・ 7,721 字</div>
     </a>
     <a href="./10-software-factory.html" class="card k-ar">
       <div class="card-title"><span class="cid ar">AR-10</span>10 ソフトウェアファクトリーの検討 — 近い将来のラインの根拠・部品・例外の線引き</div>
@@ -305,7 +316,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
       <div class="card-meta">2026-12-31（ビジネスアーキテクチャから分けた） ・ 手順の頁（案） ・ 3,550 字</div>
     </a>
   </div>
-  <p class="updated">16 本 — 生成: 2027-01-01 02:54</p>
+  <p class="updated">16 本 — 生成: 2027-01-01 03:09</p>
 </div>
 </body>
 </html>

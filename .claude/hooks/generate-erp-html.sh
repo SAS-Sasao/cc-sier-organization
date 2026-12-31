@@ -219,7 +219,10 @@ def md_to_html(body, slugs):
                 # SVG は横スクロールできる箱に入れる。幅の広い図を画面幅に
                 # 押し込むと、縮小されて文字が読めなくなるため（min-width と対で効く）
                 if opener == '<svg':
-                    out.append('<div class="fig">')
+                    # 本文の幅（1084）より横に長い図は、広い画面で本文より広く見せる（FIT_CSS の「広い画面」）
+                    vb = re.search(r'viewBox="\S+ \S+ ([\d.]+) ', stripped)
+                    wide = vb and 'class="fit"' in stripped and float(vb[1]) > 1084
+                    out.append(f'<div class="fig wide" style="--vb:{vb[1]}">' if wide else '<div class="fig">')
                 if closer in stripped:          # 1 行で閉じている
                     out.append(line)
                     if opener == '<svg':
@@ -526,6 +529,17 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .band h1{font-size:20px;}
 }
 
+/* ---- 広い画面: 白い紙を画面に合わせて広げる。文章と表は今までの幅のまま、紙の中央に置く ----
+   紙は 1180（文章 1114 + 左右 32 + 線 2）から 1780 まで。--side は文章の左右の余白、--edge は横長の図の左右の余白。
+   図の無い頁も同じ幅にする（頁を移っても枠が動かない）。1536 より狭い画面は、図の大きさが幅で決まるので余白を詰める */
+@media screen and (min-width:1367px){
+  .wrap{--sheet:min(100vw - 96px,1780px);--edge:32px;--side:calc((var(--sheet) - 1116px)/2);max-width:var(--sheet);padding-left:var(--side);padding-right:var(--side);}
+  .topbar,.band{margin-left:calc(-1*var(--side));margin-right:calc(-1*var(--side));padding-left:var(--side);padding-right:var(--side);}
+}
+@media screen and (min-width:1367px) and (max-width:1535.98px){
+  .wrap{--sheet:calc(100vw - 40px);--edge:8px;}
+}
+
 /* ---- 印刷 ---- */
 @media print{
   body{background:#fff;}
@@ -671,16 +685,23 @@ ZOOM_JS = """
 <script>
 (function(){
   var ov = document.getElementById('figOverlay'),
-      bar = document.getElementById('figBar'), z = 100,
+      bar = document.getElementById('figBar'), z = 100, vb = 1084,
       pct = document.getElementById('figPct');
-  function apply(){ ov.style.setProperty('--zw', z + '%'); if(pct) pct.textContent = z + '%'; }
+  // 100% は、幅 1084 の図を画面の幅いっぱいに出したときの字の大きさ。横長の図も同じ字の大きさで開く（はみ出す分は送って見る）。
+  // 狭い画面では図の 1 目盛りを 1.2px より小さくしない。いちばん縮めると、図の全体が画面の幅に入る
+  function apply(){
+    var room = ov.clientWidth - 40, base = vb * Math.max(room / 1084, 1.2);
+    z = Math.max(Math.min(z, 400), Math.min(40, Math.floor(100 * room / base)));
+    ov.style.setProperty('--zw', base * z / 100 + 'px'); if(pct) pct.textContent = z + '%';
+  }
   function open(svg){
-    ov.innerHTML = ''; z = 100; apply();
+    ov.innerHTML = ''; z = 100; vb = svg.viewBox.baseVal.width || 1084;
     var c = svg.cloneNode(true);
     c.removeAttribute('style');
     ov.appendChild(c);
     ov.classList.add('on'); bar.classList.add('on');
     document.body.style.overflow = 'hidden';
+    apply();
   }
   function close(){
     ov.classList.remove('on'); bar.classList.remove('on');
@@ -700,8 +721,8 @@ ZOOM_JS = """
     var t = e.target.closest('button'); if(!t) return;
     if(t.id === 'figClose'){ close(); return; }
     var d = t.getAttribute('data-z');
-    if(d === '+') z = Math.min(z + 15, 400);
-    else if(d === '-') z = Math.max(z - 15, 40);
+    if(d === '+') z += 15;
+    else if(d === '-') z -= 15;
     else z = 100;
     apply();
   });
@@ -709,9 +730,10 @@ ZOOM_JS = """
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape') close();
     if(!ov.classList.contains('on')) return;
-    if(e.key === '+' || e.key === '='){ z = Math.min(z + 15, 400); apply(); }
-    if(e.key === '-'){ z = Math.max(z - 15, 40); apply(); }
+    if(e.key === '+' || e.key === '='){ z += 15; apply(); }
+    if(e.key === '-'){ z -= 15; apply(); }
   });
+  window.addEventListener('resize', function(){ if(ov.classList.contains('on')) apply(); });
 })();
 </script>
 """
@@ -724,6 +746,16 @@ FIT_CSS = """
 @media screen and (min-width:1125px) and (min-height:560px){
   .fig>svg.fit{--used:89px;max-height:max(400px,calc(100vh - var(--used)));max-height:max(400px,calc(100dvh - var(--used)));}
   .fig-switch>.fig>svg.fit{--used:117px;}
+}
+/* 縮めない画面（スマートフォン・低い画面・倍率を上げたとき）: 横長の図も字を小さくせず、横に送って見る。
+   全体を 1 枚で見せる図（data-small。字が小さい例外）は、今までの幅のまま */
+@media screen and (max-width:1124.98px), screen and (max-height:559.98px){
+  .fig.wide>svg.fit:not([data-small]){min-width:calc(var(--vb)*1px) !important;max-width:calc(var(--vb)*1px) !important;}
+}
+/* 広い画面: 広げた白い紙（STYLE の --side・--edge）を、横長の図だけが使う */
+@media screen and (min-width:1367px){
+  .wrap>.fig.wide,.wrap>.fig-switch:has(>.fig.wide){margin-left:calc(var(--edge) - var(--side));margin-right:calc(var(--edge) - var(--side));}
+  .fig.wide>svg.fit{max-width:calc(var(--vb)*1px) !important;}
 }
 """
 

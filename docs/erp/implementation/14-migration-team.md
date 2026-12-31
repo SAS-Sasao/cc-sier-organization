@@ -23,11 +23,11 @@
   <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
-  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
-  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
-  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
-  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
-  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">ERP 製品</text>
   <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
   <a href="../architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
   <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -53,7 +53,7 @@
   <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
   </a>
-  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">AI 駆動開発</text>
   <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
   <a href="../system-implementation-design.html"><title>システムインプリメント設計を開く</title>
   <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -93,7 +93,7 @@
   <text x="527" y="355" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">顧客からの改修受付</text>
   </a>
   <rect x="518" y="368" width="222" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="527" y="387" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">エージェントチームとハーネス</text>
+  <text x="527" y="387" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">エージェントチームとハーネス</text>
   <a href="../implementation/09-bdd-loop.html"><title>BDD のループを開く</title>
   <rect x="518" y="400" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="419" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">BDD のループ</text>
@@ -102,7 +102,7 @@
   <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
   </a>
-  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">入力と計画</text>
   <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
   <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
@@ -112,13 +112,13 @@
   <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
   </a>
-  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">要件定義から先の文書</text>
   <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
   <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
   <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
-  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">PJ 運営</text>
   <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
   <a href="../diagram-inventory.html"><title>図の棚卸しを開く</title>
   <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -144,7 +144,7 @@
   <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">確認事項一覧</text>
   </a>
-  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">学習</text>
   <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
   <a href="../basics/00-curriculum.html"><title>学習ロードマップを開く</title>
   <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -228,7 +228,7 @@
   <path d="M500 242 L570 242" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA33)"/>
   <path d="M800 242 L870 242" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA33)"/>
   <rect x="0" y="0" width="250" height="148" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="125" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">PJ 管理チーム</text>
+  <text x="125" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">PJ 管理チーム</text>
   <text x="125" y="53" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">案件の種別を確定する</text>
   <text x="125" y="70" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">スクラッチ・マイグレ・混在・未定</text>
   <text x="125" y="87" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">人が選び、AI は RFP と</text>
@@ -237,28 +237,28 @@
   <text x="484" y="22" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">マイグレのチーム /mig-team — 種別がマイグレか混在のときだけ呼ぶ</text>
   <text x="484" y="40" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">混在は、現行を引き継ぐまとまりだけを回す</text>
   <rect x="482" y="50" width="292" height="90" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="628" y="65.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">legacy-analyst（現行の解析）</text>
+  <text x="628" y="65.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">legacy-analyst（現行の解析）</text>
   <text x="628" y="82.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">現行資産一覧・現行仕様書</text>
   <text x="628" y="99.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">現新比較の方針と差の原因の分類</text>
   <text x="628" y="116.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">（出力の比較）</text>
   <text x="628" y="133.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">凍結の後の現行の変更の追随</text>
   <rect x="782" y="50" width="292" height="90" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="928" y="65.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">migration-mapper</text>
+  <text x="928" y="65.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">migration-mapper</text>
   <text x="928" y="82.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">非互換と変換の材料</text>
   <text x="928" y="99.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">非互換の一覧の下書き</text>
   <text x="928" y="116.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">プログラムやジョブの移し方の材料</text>
   <text x="928" y="133.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">トレーサビリティマトリックスの現行の列</text>
   <text x="1078" y="192" text-anchor="end" font-size="12" font-weight="700" fill="var(--muted)">どの種別でも回すチーム（人の関門の数と位置は同じ）</text>
   <rect x="270" y="206" width="230" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="385" y="229.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義チーム</text>
+  <text x="385" y="229.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">要件定義チーム</text>
   <text x="385" y="246.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">次期の要件を決める</text>
   <text x="385" y="263.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">移行計画の担当を含む</text>
   <rect x="570" y="206" width="230" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="685" y="229.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">設計チーム</text>
+  <text x="685" y="229.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">設計チーム</text>
   <text x="685" y="246.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">新しい作りを決める</text>
   <text x="685" y="263.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">変換仕様書・移行設計書は設計が主</text>
   <rect x="870" y="206" width="214" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="977" y="229.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">実装チーム</text>
+  <text x="977" y="229.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">実装チーム</text>
   <text x="977" y="246.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">開発とテストのループ</text>
   <text x="977" y="263.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">移行ツールの実装を含む</text>
   <text x="361" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">マイグレ・混在</text>
@@ -269,25 +269,25 @@
   <text x="835" y="234" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">承認</text>
   <text x="12" y="318" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">データ移行 — 種別とは別の印 data_migration（既定は「有」）で決める。マイグレの案件では、マイグレのチームが現行の側の材料を足す</text>
   <rect x="12" y="330" width="420" height="106" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="22" y="362" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">「有」なら種別に関わらず作る。主は migration-planner</text>
+  <text x="22" y="362" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">「有」なら種別に関わらず作る。主は migration-planner</text>
   <text x="22" y="379" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">移行計画書・データの照合と移行リハーサル・</text>
   <text x="22" y="396" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">移行結果報告書</text>
   <text x="22" y="413" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">インフラは副。照合の SQL は設計</text>
   <rect x="442" y="330" width="370" height="106" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="452" y="370.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">「有」なら作る。主は設計</text>
+  <text x="452" y="370.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">「有」なら作る。主は設計</text>
   <text x="452" y="387.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">移行設計書・データの対応表・移行ツール・</text>
   <text x="452" y="404.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">変換仕様書のデータの部分</text>
   <rect x="822" y="330" width="250" height="106" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="832" y="362" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">全種別で作る（印が「無」でも）</text>
+  <text x="832" y="362" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">全種別で作る（印が「無」でも）</text>
   <text x="832" y="379" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">移行手順書</text>
   <text x="832" y="396" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">主は migration-planner と</text>
   <text x="832" y="413" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">インフラ</text>
   <rect x="0" y="466" width="560" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="10" y="489.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">共同の成果物の主と副</text>
+  <text x="10" y="489.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">共同の成果物の主と副</text>
   <text x="10" y="506.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">現行を知る側が書くもの → マイグレが主</text>
   <text x="10" y="523.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">新しい作りを決めるもの（変換仕様書・移行設計書の章） → 設計が主</text>
   <rect x="570" y="466" width="514" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="580" y="489.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">受入（マイグレ・混在）</text>
+  <text x="580" y="489.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">受入（マイグレ・混在）</text>
   <text x="580" y="506.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">E2E のエビデンス + 現新比較の結果</text>
   <text x="580" y="523.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">切り替えの判断は人だけが決める</text>
   <text x="542" y="564" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">チームの分け方・担当・データ移行の印は決定（2026-12-22）。汎用版での実装と試しはまだ無い。PJ 管理チームの構成は本書に未記載</text>
@@ -408,7 +408,7 @@
   <text x="9" y="55" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">現行</text>
   <text x="9" y="155" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">新</text>
   <rect x="100" y="14" width="168" height="172" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="184" y="36.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">同じ入力</text>
+  <text x="184" y="36.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">同じ入力</text>
   <text x="184" y="53.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">業務の期間（日次・</text>
   <text x="184" y="70.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">月次・締め・年次）</text>
   <text x="184" y="87.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">と境界から選ぶ</text>
@@ -418,31 +418,31 @@
   <text x="184" y="155.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">どう伏せるかは</text>
   <text x="184" y="172.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">N48（未決）</text>
   <rect x="292" y="12" width="158" height="76" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="371" y="37.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">現行のシステム</text>
+  <text x="371" y="37.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">現行のシステム</text>
   <text x="371" y="54.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">顧客の環境で</text>
   <text x="371" y="71.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">動かすか出力をもらう</text>
   <rect x="292" y="112" width="158" height="76" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="371" y="137.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">新のシステム</text>
+  <text x="371" y="137.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">新のシステム</text>
   <text x="371" y="154.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">検証環境</text>
   <text x="371" y="171.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">（BDD のループ）</text>
   <rect x="472" y="12" width="188" height="76" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="566" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">現行の出力</text>
+  <text x="566" y="29" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">現行の出力</text>
   <text x="566" y="46" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">golden master</text>
   <text x="566" y="63" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">tests/golden/ に置く。</text>
   <text x="566" y="80" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">AI は直せない（hooks H3）</text>
   <rect x="472" y="112" width="188" height="76" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="566" y="137.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">新の出力</text>
+  <text x="566" y="137.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">新の出力</text>
   <text x="566" y="154.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">DB の更新・帳票・</text>
   <text x="566" y="171.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">IF・画面</text>
   <rect x="684" y="14" width="148" height="172" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="758" y="61.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">揺れる値を</text>
-  <text x="758" y="79.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">伏せる</text>
+  <text x="758" y="61.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">揺れる値を</text>
+  <text x="758" y="79.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">伏せる</text>
   <text x="758" y="96.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">日時・採番・並び順</text>
   <text x="758" y="113.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">伏せる項目は</text>
   <text x="758" y="130.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">現新比較方針書に</text>
   <text x="758" y="147.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">書き、人が承認する</text>
   <rect x="856" y="14" width="228" height="172" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="970" y="53.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">比べる観点</text>
+  <text x="970" y="53.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">比べる観点</text>
   <text x="970" y="70.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">件数（テーブルごと）</text>
   <text x="970" y="87.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">合計（金額・数量。科目別・月別）</text>
   <text x="970" y="104.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">キー（漏れ・余り・重複）</text>
@@ -451,24 +451,24 @@
   <text x="970" y="155.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">期間の処理・時間・切替</text>
   <circle cx="70" cy="100" r="8" fill="var(--text)"/>
   <rect x="0" y="236" width="262" height="76" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="131" y="270" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">一致</text>
+  <text x="131" y="270" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">一致</text>
   <text x="131" y="287" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">そのまま合格</text>
   <rect x="274" y="236" width="262" height="76" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="405" y="261.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">許容する差</text>
+  <text x="405" y="261.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">許容する差</text>
   <text x="405" y="278.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">日時の形式・並び順・採番</text>
   <text x="405" y="295.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">伏せて比べる。人が承認した範囲だけ</text>
   <rect x="468.16" y="224" width="63.84" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="500.08" y="237.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N47</text>
   <rect x="548" y="236" width="262" height="76" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="679" y="261.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">意図した差</text>
+  <text x="679" y="261.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">意図した差</text>
   <text x="679" y="278.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕様の変更・不具合の修正・端数処理</text>
   <text x="679" y="295.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">非互換の一覧などに載せ、人が承認</text>
   <rect x="822" y="236" width="262" height="76" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="953" y="261.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">不一致</text>
+  <text x="953" y="261.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">不一致</text>
   <text x="953" y="278.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">不具合か方針の漏れ</text>
   <text x="953" y="295.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ループへ戻す（AI は分類し直せない）</text>
   <rect x="0" y="332" width="1084" height="54" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
-  <text x="542" y="355" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">受入の証拠: 観点ごとの差の件数と分類・不一致 0・承認した許容と意図の差の一覧（BDD のループの 7 と 8）</text>
+  <text x="542" y="355" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">受入の証拠: 観点ごとの差の件数と分類・不一致 0・承認した許容と意図の差の一覧（BDD のループの 7 と 8）</text>
   <text x="542" y="372" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">現新比較の結果は E2E のエビデンスと一緒に PR に付ける</text>
   <rect x="1016.16" y="320" width="63.84" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="1048.08" y="333.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N47</text>

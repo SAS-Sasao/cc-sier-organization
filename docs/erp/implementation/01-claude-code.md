@@ -23,11 +23,11 @@
   <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
-  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
-  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
-  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
-  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
-  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">ERP 製品</text>
   <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
   <a href="../architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
   <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -53,7 +53,7 @@
   <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
   </a>
-  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">AI 駆動開発</text>
   <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
   <a href="../system-implementation-design.html"><title>システムインプリメント設計を開く</title>
   <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -65,7 +65,7 @@
   </a>
   <text x="228" y="294" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">システムインプリメント設計のサブ 10 本</text>
   <rect x="226" y="304" width="284" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="235" y="323" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">AI 駆動開発の環境</text>
+  <text x="235" y="323" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">AI 駆動開発の環境</text>
   <a href="../implementation/02-knowledge-generation.html"><title>知識からデータモデル・アプリ構成を作るを開く</title>
   <rect x="226" y="336" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="235" y="355" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">知識からデータモデル・アプリ構成を作る</text>
@@ -102,7 +102,7 @@
   <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
   </a>
-  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">入力と計画</text>
   <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
   <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
@@ -112,13 +112,13 @@
   <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
   </a>
-  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">要件定義から先の文書</text>
   <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
   <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
   <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
-  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">PJ 運営</text>
   <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
   <a href="../diagram-inventory.html"><title>図の棚卸しを開く</title>
   <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -144,7 +144,7 @@
   <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">確認事項一覧</text>
   </a>
-  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">学習</text>
   <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
   <a href="../basics/00-curriculum.html"><title>学習ロードマップを開く</title>
   <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -244,53 +244,53 @@ Claude Code で標準化する 12 の単位を、役割（行。本書での分�
   <text x="10" y="40" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">役割＼現状</text>
   <text x="9" y="95" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">指示と記憶</text>
   <rect x="132" y="59" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="206" y="77.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">CLAUDE.md</text>
+  <text x="206" y="77.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">CLAUDE.md</text>
   <text x="206" y="94.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">プロジェクト指示書</text>
   <text x="206" y="111.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">201 行</text>
   <rect x="288" y="59" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="362" y="77.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">rules/ ※非公式</text>
+  <text x="362" y="77.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">rules/ ※非公式</text>
   <text x="362" y="94.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">CLAUDE.md の分割</text>
   <text x="362" y="111.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">9 本</text>
   <rect x="452" y="59" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="526" y="77.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">memory</text>
+  <text x="526" y="77.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">memory</text>
   <text x="526" y="94.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">持ち越す事実</text>
   <text x="526" y="111.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">基準未定</text>
   <text x="9" y="173" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">手順と役割</text>
   <rect x="132" y="137" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="206" y="155.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">skills/</text>
+  <text x="206" y="155.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">skills/</text>
   <text x="206" y="172.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">工程の手順＋スラッシュ</text>
   <text x="206" y="189.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">19 種</text>
   <rect x="452" y="137" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="526" y="155.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">agents/</text>
+  <text x="526" y="155.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">agents/</text>
   <text x="526" y="172.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">役割（Subagent）</text>
   <text x="526" y="189.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">命名未統一</text>
   <rect x="772" y="137" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="846" y="164" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">agent-teams</text>
+  <text x="846" y="164" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">agent-teams</text>
   <text x="846" y="181" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">並列編成の定義</text>
   <text x="9" y="251" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">制御と接続</text>
   <rect x="132" y="215" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="206" y="233.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">hooks/</text>
+  <text x="206" y="233.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">hooks/</text>
   <text x="206" y="250.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">自動実行</text>
   <text x="206" y="267.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">26 本</text>
   <rect x="288" y="215" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="362" y="233.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">.mcp.json</text>
+  <text x="362" y="233.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">.mcp.json</text>
   <text x="362" y="250.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">外部接続（版を固定）</text>
   <text x="362" y="267.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">あり</text>
   <rect x="452" y="215" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="526" y="233.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">settings.json</text>
+  <text x="526" y="233.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">settings.json</text>
   <text x="526" y="250.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">許す・許さない操作</text>
   <text x="526" y="267.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">方針未定</text>
   <text x="9" y="320.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">配布と</text>
   <text x="9" y="337.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">操作・表示</text>
   <rect x="452" y="293" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="526" y="311.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">plugins/</text>
+  <text x="526" y="311.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">plugins/</text>
   <text x="526" y="328.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">配布の単位</text>
   <text x="526" y="345.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">版管理なし</text>
   <rect x="772" y="293" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="846" y="320" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">keybindings</text>
+  <text x="846" y="320" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">keybindings</text>
   <text x="846" y="337" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">操作の割り当て</text>
   <rect x="928" y="293" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="1002" y="320" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">statusline 他</text>
+  <text x="1002" y="320" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">statusline 他</text>
   <text x="1002" y="337" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">表示・出力スタイル</text>
   <text x="10" y="384" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
   <rect x="50" y="372" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
