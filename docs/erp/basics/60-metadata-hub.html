@@ -237,7 +237,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>対象</td><td>初学者（業務・エンジニア両方）。データカタログを初めて聞く人</td></tr>
 <tr><td>根拠</td><td>クラスメソッド DevelopersIO のセッションレポート（本文 13,451 字）と AWS ブログ「AWS でエージェントのデータ活用能力を最大化」（2026-12-15、本文 7,481 字・§3.8）を <strong>curl で取得</strong>。AWS の公式ドキュメントと動画は読んでいない</td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="00-curriculum.html">学習ロードマップ</a> / <a href="../architecture/13-data-meaning.html">データの意味の管理</a> / <a href="../architecture/05-data-future.html">データの置き場所と管理</a> / <a href="../architecture/03-infrastructure.html">インフラ構成</a> §8 / <a href="../architecture/04-data.html">データモデル</a> / <a href="../architecture/14-entity-list.html">エンティティの一覧</a> / <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a></td></tr>
+<tr><td>関連</td><td><a href="00-curriculum.html">学習ロードマップ</a> / <a href="../architecture/13-data-meaning.html">データの意味の管理</a> / <a href="../architecture/05-data-future.html">データの置き場所と管理</a> / <a href="../architecture/03-infrastructure.html">インフラ構成</a> / <a href="../architecture/16-aurora-glue.html">Aurora と Glue への反映</a> / <a href="../architecture/04-data.html">データモデル</a> / <a href="../architecture/14-entity-list.html">エンティティの一覧</a> / <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a></td></tr>
 </tbody></table></div>
 <blockquote><strong>この資料は、記事 2 本を初学者向けに読み解いたもの。</strong> 1 本目（§1〜§3.7）は AWS re:Invent 2026 のセッション「ANT313: Architect your metadata hub with AWS Glue Data Catalog」のレポート、2 本目（§3.8）は re:Invent と同じ週の AWS ブログ「AWS でエージェントのデータ活用能力を最大化」。 書いてあることは<strong>記事の記述</strong>で、AWS の公式ドキュメントで確かめたものではない。ただし §3.8 の AWS Context の提供リージョン・料金・Glue との関係は、<a href="../architecture/13-data-meaning.html">データの意味の管理</a> が公式で確かめた結果を引いている。確かめていないことは<a href="../verification-items.html">確認事項一覧</a>にまとめた（LB-60-1〜LB-60-16）。</blockquote>
 <hr>
@@ -896,15 +896,15 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>§1〜§3.7 の Glue Data Catalog との関係は、この記事には書かれていない。</strong> ただし <a href="../architecture/13-data-meaning.html">データの意味の管理</a> が出典に挙げた公式文書（AWS Glue tables and S3 tables - AWS Context）では、<strong>Glue のテーブルが AWS Context の情報源の 1 つ</strong>になっている。 また、AWS Context のプレビュー機能（Snowflake・Databricks のカタログ、メタデータとリネージの自動検出）は、§3.2 の Glue Data Catalog の機能（一般提供）と名前が重なる。AWS Context が Glue の上に乗る形なのか、機能が重なる別のものなのか、全体像は確かめていない（<a href="../verification-items.html">確認事項一覧</a> の LB-60-10）。文書（Markdown など）は Bedrock ナレッジベース（S3）を経由して取り込む形だ（<a href="../architecture/13-data-meaning.html">データの意味の管理</a> §4.1）。</p>
 <hr>
 <h2 id="h3">4. データドリブンな ERP を作る立場からの論点</h2>
-<p>GrowthNow のアーキテクチャ文書（インフラ構成・データモデル・エンティティの一覧・データの置き場所と管理・データの意味の管理・AI 駆動開発の将来像）と照らし合わせる。<strong>ここに書く当てはめは筆者の考えで、試していない。</strong></p>
+<p>GrowthNow のアーキテクチャ文書（インフラ構成・Aurora と Glue への反映・データモデル・エンティティの一覧・データの置き場所と管理・データの意味の管理・AI 駆動開発の将来像）と照らし合わせる。<strong>ここに書く当てはめは筆者の考えで、試していない。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>記事のポイント</th><th>GrowthNow ではどこに当たるか</th><th>論点</th></tr></thead><tbody>
 <tr><td>1</td><td>フォームで項目を揃える（Finance Certification）</td><td><a href="../architecture/14-entity-list.html">エンティティの一覧</a> §2 の列を、そのままフォームの項目にする案（列と案の中身は表の下）</td><td>フォームの項目名と値の一覧を誰が決めるか。スチュワードを誰にするか（<a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> の N14）と同じ論点</td></tr>
-<tr><td>2</td><td>参照リンクで手順書を指す。本体は Git に置ける</td><td>定義の原本を GitHub に置く案。Glue へは Actions で同期（<a href="../architecture/03-infrastructure.html">インフラ構成</a> §8.3）</td><td>原本を GitHub に置くかは未決（<a href="../architecture/13-data-meaning.html">データの意味の管理</a> §3.1 の N7）。決まれば記事の形と揃う</td></tr>
+<tr><td>2</td><td>参照リンクで手順書を指す。本体は Git に置ける</td><td>定義の原本を GitHub に置く案。Glue へは Actions で同期（<a href="../architecture/16-aurora-glue.html">Aurora と Glue への反映</a> §3）</td><td>原本を GitHub に置くかは未決（<a href="../architecture/13-data-meaning.html">データの意味の管理</a> §3.1 の N7）。決まれば記事の形と揃う</td></tr>
 <tr><td>3</td><td>見本の SQL（Golden query）</td><td>データモデルの「照会の規則」（基準日を付けて読む等）を、見本の SQL にして参照リンクで渡す</td><td>基準日を強制する方法がまだ無い（データの置き場所と管理 §2.2）</td></tr>
 <tr><td>4</td><td><strong>間違えやすいデータにも注意書き</strong></td><td>データ HUB と各アプリに似た名前の表ができる場合は、<strong>写しの側に「正式な値はデータ HUB」と書く</strong>想定</td><td>どの写しに注意書きを付けるかの一覧が無い</td></tr>
-<tr><td>5</td><td>自動検出（数分で反映、クローラ不要）</td><td>Aurora の取り込みは<strong>プレビュー</strong>（東京は対象）</td><td>一般提供を待つか、インフラ構成 §8.3 のクローラ案で始めるかは保留（N19）。記事の「数分」は登壇者の説明で、Aurora で同じかは不明</td></tr>
-<tr><td>6</td><td>システムテーブルで「フォームの無い表」を抜く</td><td>インフラ構成 §8.4 の点検の段（スキーマ変更を反映する順番。図 A-14）と同じ使い方</td><td>記事の SQL の例で、そのまま始められそう</td></tr>
+<tr><td>5</td><td>自動検出（数分で反映、クローラ不要）</td><td>Aurora の取り込みは<strong>プレビュー</strong>（東京は対象）</td><td>一般提供を待つか、<a href="../architecture/16-aurora-glue.html">Aurora と Glue への反映</a> §3 のクローラ案で始めるかは保留（N19）。記事の「数分」は登壇者の説明で、Aurora で同じかは不明</td></tr>
+<tr><td>6</td><td>システムテーブルで「フォームの無い表」を抜く</td><td><a href="../architecture/16-aurora-glue.html">Aurora と Glue への反映</a> §4 の点検の段（スキーマ変更を反映する順番。図 A-14）と同じ使い方</td><td>記事の SQL の例で、そのまま始められそう</td></tr>
 <tr><td>7</td><td>AI の回答に根拠を添える</td><td>AI 駆動開発の将来像の「読んだ知識の版と未検証事項を残す」と同じ考え</td><td>GrowthNow の製品の中の AI にも同じ形を求めるか</td></tr>
 <tr><td>8</td><td>3 つの役割</td><td>管理者 = アーキテクチャ担当・運用、利用者 = 開発者と Claude Code。スチュワードは<strong>未決</strong>（AI 駆動開発の将来像の N14）</td><td>スチュワードが決まらないと Enrich が回らない</td></tr>
 <tr><td>9</td><td>カタログはアカウント × リージョン単位</td><td>GrowthNow は 1 つの DB を多数のテナントで共有する。<strong>顧客ごとの用語・指標は製品の中に別に持つ</strong>想定（<a href="../architecture/13-data-meaning.html">データの意味の管理</a> §5.2）</td><td>記事は「社内の分析」の話で、マルチテナントの製品の話ではない</td></tr>
@@ -973,7 +973,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>§3.8 が挙げた製品ページ</td><td><a href="https://aws.amazon.com/data/context">AWS Context</a> / <a href="https://aws.amazon.com/athena/">Amazon Athena</a> / <a href="https://aws.amazon.com/products/developer-tools/agent-toolkit-for-aws/">Agent Toolkit for AWS</a> / <a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates">re:Invent News Brief</a></td><td><strong>取得していない</strong>（リンクの記載のみ）。Aurora の新機能には記事内のリンクが無い</td></tr>
 <tr><td>図のアイコン</td><td>AWS のアイコンは <a href="https://aws.amazon.com/architecture/icons/">AWS Architecture Icons</a>（2026-07-31 の版）。Claude のロゴは <a href="https://simpleicons.org/">Simple Icons</a>（v16.41.0、CC0-1.0）。人は自作</td><td>2026-12-19</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2026-12-31 23:40</p>
+  <p class="updated">生成: 2026-12-31 23:42</p>
 </div>
 
 <div id="figBar">

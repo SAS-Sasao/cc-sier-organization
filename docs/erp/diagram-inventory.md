@@ -358,8 +358,8 @@
 | **A-10** | **AI 駆動開発のブループリント（直近）** | 縦に人・AI（Claude Code）・ソリューション（GitHub・AWS）、横に 7 段階（依頼〜反映・還流・運用する）。各マスに使う製品・機能（表の下の補い） | [AI 駆動開発の将来像](architecture/06-ai-driven-future.md)・システムインプリメント設計 §2.2 | SVG | ★★ | **✅** |
 | **A-11** | **知識のメタモデル（ER 風）** | 案件・要求・業務・用語・分類・アプリ・利用・エンティティ・属性・ルール・関連・決定・ADR の 13 個のつながり | AI 駆動開発の将来像 | SVG | ★★ | **✅** |
 | **A-12** | **生成の流れ（9 手順）** | 人・GitHub・Claude Code・Actions の 4 レーン。始まりと終わり、承認の分かれ道、差し戻しと還流 | AI 駆動開発の将来像 | SVG | ★★ | **✅** |
-| **A-13** | **Aurora・Glue への入口と経路（素案）** | 入口 5 つ（構造・リファレンス値・意味・業務の値・初期移行）。GitHub → Actions → OIDC → ECS の 1 回実行タスク → Aurora、Actions → Glue の API | インフラ構成 | SVG | ★★ | **✅** |
-| **A-14** | **スキーマ変更を反映する順番（素案）** | 人・Actions・Aurora・Glue × PR・開発・検証・本番・点検。下段に拡張 → 移行 → 縮約 | インフラ構成 | SVG | ★★ | **✅** |
+| **A-13** | **Aurora・Glue への入口と経路（素案）** | 入口 5 つ（構造・リファレンス値・意味・業務の値・初期移行）。GitHub → Actions → OIDC → ECS の 1 回実行タスク → Aurora、Actions → Glue の API | [Aurora と Glue への反映](architecture/16-aurora-glue.md) | SVG | ★★ | **✅** |
+| **A-14** | **スキーマ変更を反映する順番（素案）** | 人・Actions・Aurora・Glue × PR・開発・検証・本番・点検。下段に拡張 → 移行 → 縮約 | [Aurora と Glue への反映](architecture/16-aurora-glue.md) | SVG | ★★ | **✅** |
 | **A-15** | **どこで何を管理するか** | 置き場所（製品共通・ハブ・各アプリ・ハブの外）× 区分。ハブの中にゴールデン・共通コード・共通トランザクション | [エンティティの一覧](architecture/14-entity-list.md) | SVG | ★★ | **✅** |
 | **A-16** | **サービス HUB 案 A（今のハブを広げる）** | アプリ → 同期 API → ハブサービスのモジュール（在庫・マスタ・仕訳ゲートウェイ・採番・連結）→ Aurora 1 クラスタ。止まったときと強みは [サービス HUB の作り方](architecture/12-service-hub.md) §2 の表 | [サービス HUB の作り方](architecture/12-service-hub.md) | SVG | ★★ | **✅** |
 | **A-17** | **サービス HUB 案 B（共通ごとにサービスに分け、入口を置く）** | アプリと外部 → API の入口 → 共通サービス 5〜6 → イベントの通り道 → サービスごとのスキーマ。サービス HUB 案 A（図 A-16）と同じ骨格 | [サービス HUB の作り方](architecture/12-service-hub.md) | SVG | ★★ | **✅** |
