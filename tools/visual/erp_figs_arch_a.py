@@ -1,5 +1,5 @@
 """ERP のアーキテクチャの頁（01〜03）の図。共通の部品（erp_parts.py）で描く。1 つの関数が 1 枚。"""
-from erp_parts import AC, BG2, BG3, BG4, DG, M, NAME, SUB, T, W, WARN, Fig, tw
+from erp_parts import AC, BG2, BG3, BG4, DG, M, NAME, SUB, T, W, WARN, Fig, product_icon, tw
 
 _BD = "var(--border)"
 
@@ -164,7 +164,7 @@ def target_map_v2() -> str:
 # ── A-19 システム構成のレイヤー ──
 def system_layers() -> str:
     """層の名前・並び・色・形は図 A-01（erp_figs.architecture_v2）とそろえる。言うのは層の決まりだけ。"""
-    f = Fig("A19", 942, "システム構成のレイヤー。上から利用者、拡張・自動化、入口、業務アプリ、サービス HUB、"
+    f = Fig("A19", 1038, "システム構成のレイヤー。上から利用者、拡張・自動化、入口、業務アプリ、サービス HUB、"
                         "データ基盤、分析、実行基盤の順で、下に横断の 3 帯。同期は入口を通り、業務アプリは自分のスキーマだけを読み書きし、"
                         "会計への書き込みは仕訳ゲートウェイの 1 経路。")
     CX, R = 150, 1058
@@ -180,16 +180,19 @@ def system_layers() -> str:
 
     # L1・L2・入口
     layer(0, 62, "L1 利用者接点", "利用者")
-    u1 = f.box(150, 8, 280, 46, "社員・店舗スタッフ", "画面から使う（枠組みは未決）", glyph="user", num=1)
-    u2 = f.box(454, 8, 280, 46, "顧客企業の利用者", "企業 SSO で入る", glyph="user")
+    u1 = f.box(150, 8, 280, 46, "社員・店舗スタッフ", "画面は TypeScript（枠組みは未決）", icon="TypeScript", num=1)
+    u2 = f.box(454, 8, 280, 46, "顧客企業の利用者", "企業 SSO（SAML / OIDC）で入る", icon="OpenID Connect")
+    for u in (u1, u2):                   # 人の印は右に置く（左は製品のアイコン）
+        f.front.append(DG.glyph("user", u.r - 28, u.cy - 10, 20, T))
     u3 = f.box(758, 8, 300, 46, "外部システム・取引先", "API・ファイル連携", shape="external", tone="ext")
     layer(68, 66, "L2 本体の外側", "拡張・自動化")
-    x1 = f.box(230, 76, 236, 50, "顧客改修機構", "線引きは未決（Q-01）", shape="app", tone="sys")
+    x1 = f.box(230, 76, 236, 50, "顧客改修機構", "Lambda。線引きは未決（Q-01）", shape="app", tone="sys", icon="AWS Lambda")
     x2 = f.box(518, 76, 236, 50, "ノーコード設定", "顧客が足す項目（ext）", shape="app", tone="sys")
-    x3 = f.box(806, 76, 252, 50, "AI エージェント", "Claude（D-11）。経路は未決", shape="app", tone="sys")
+    x3 = f.box(806, 76, 252, 50, "AI エージェント", "Claude（D-11）。経路は未決", shape="app", tone="sys", icon="Claude")
     layer(146, 60, "層ではなくバー", "入口")
-    gw = f.box(CX, 152, R - CX, 48, "API ゲートウェイ（同期の単一入口）", "認証・監査・課金計測を必ず通す。自作の薄い層（仮置き）",
-               shape="api", tone="sys", num=2)
+    gw = f.box(CX, 150, R - CX, 52, "API ゲートウェイ（同期の単一入口）",
+               "認証・監査・課金計測を必ず通す自作の薄い層（仮置き）。前段は CloudFront・ALB、認証は Cognito",
+               shape="api", tone="sys", num=2, icon=("Amazon CloudFront", "Amazon Cognito"))
     for u, x in ((u1, 190), (u2, 490), (u3, 780)):
         f.link((x, u.b), (x, gw.y))
     for b in (x1, x2, x3):
@@ -197,10 +200,11 @@ def system_layers() -> str:
 
     # L3
     layer(222, 100, "L3 業務アプリ", "業務アプリ\n（取引の正本）", whole=True)
-    apps = [("販売管理", ["ベータ版"], None), ("生産管理", ["PoC", "言語は仮置き"], None),
+    apps = [("販売管理", ["ベータ版", "Python"], None), ("生産管理", ["PoC", "Java と仮置き"], None),
             ("店舗管理・購買", ["有無と中身は", "未確認"], "未決 Q-31"), ("HCM", ["ほぼ完成"], None),
             ("勤怠・経費・明細", ["群の分けは仮"], "未決 Q-39"), ("会計", ["群の分けは未決"], "未決 Q-39")]
-    ab = [f.box(col(i), 244, w6, 68, n, s, tag=t, shape="app", tone="sys") for i, (n, s, t) in enumerate(apps)]
+    ic = {"販売管理": "Python", "生産管理": "Java"}
+    ab = [f.box(col(i), 244, w6, 68, n, s, tag=t, shape="app", tone="sys", icon=ic.get(n, ())) for i, (n, s, t) in enumerate(apps)]
     f.link(gw.bottom, (gw.cx, 222))
 
     # L4
@@ -209,17 +213,19 @@ def system_layers() -> str:
     api = f.box(210, 366, 122, 66, "同期 API", ["照会・引当", "採番"], shape="api", tone="sys")
     ctx = f.box(356, 366, 214, 66, "共通トランザクション", ["在庫の照会・引当・移動・ロット", "採番。与信・承認は候補（N22・N3）"],
                 shape="app", tone="sys")
-    f.box(580, 366, 96, 66, "取込", ["ファイル・", "SFTP"], shape="app", tone="sys")
-    evt = f.box(704, 366, 122, 66, "イベント", ["Outbox 中継", "仮置き Q-34"], shape="queue", tone="sys")
-    jgw = f.box(846, 366, 110, 66, "仕訳\nゲートウェイ", "仕訳の経路", shape="app", tone="sys")
+    f.box(580, 366, 108, 66, "取込", ["ファイル・", "SFTP"], shape="app", tone="sys", icon="AWS Transfer Family")
+    evt = f.box(698, 366, 182, 66, "イベント", ["Outbox 中継", "EventBridge・SQS"], shape="queue", tone="sys", tag="未決 Q-34",
+                icon=("Amazon EventBridge", "Amazon SQS"))
+    jgw = f.box(892, 366, 104, 66, "仕訳\nゲートウェイ", "仕訳の経路", shape="app", tone="sys")
     f.link((318, ab[1].b), (318, api.y), label="同期 API", at=(310, 340), anchor="end")
     f.link(api.right, ctx.left)
     f.link(evt.right, jgw.left)
 
     # L5
     layer(474, 196, "L5 データ基盤", "各アプリの DB\nとデータ HUB")
-    f.text(16, 580, "DB は 1 クラスタ", SUB, 400, M)
-    f.text(16, 597, "（仮置き。N27）", SUB, 400, M)
+    f.front.append(product_icon("Amazon Aurora", 16, 552, 22) + product_icon("PostgreSQL", 42, 552, 22))
+    for k, t in enumerate(["Aurora", "PostgreSQL の", "1 クラスタ", "（仮置き。N27）"]):
+        f.text(16, 592 + k * 17, t, SUB, 400, M)
     f.badge(122, 490, "3")
     sc = {i: f.box(col(i), 490, w6, 56, n, s, shape="db", tone="sys")
           for i, n, s in ((0, "sales", "販売"), (1, "production", "生産"), (3, "hcm", "HCM"), (5, "accounting", "書くのは仕訳 GW"))}
@@ -233,7 +239,7 @@ def system_layers() -> str:
     # 自分のスキーマだけを読み書き
     for i, x in ((0, 196), (1, 346), (3, 690), (5, 1008)):
         f.link((x, ab[i].b), (x, sc[i].y), both=True)
-    f.link(jgw.bottom, (jgw.cx, 460), (966, 460), (966, sc[5].y), label="仕訳はここだけ", at=(894, 456))
+    f.link(jgw.bottom, (jgw.cx, 460), (966, 460), (966, sc[5].y), label="仕訳はここだけ", at=(918, 456))
     f.link((540, ctx.b), (540, itg.y), label="すぐに更新", at=(548, 564), anchor="start")
     f.link((250, sc[0].b), (250, hub.y), dash=True, label="確定した分を同期（D-14。線は販売の例）", at=(258, 565), anchor="start")
     f.link(itg.left, hub.right, dash=True)
@@ -243,18 +249,26 @@ def system_layers() -> str:
 
     # L6・L7・横断
     layer(686, 68, "L6 分析・活用", "分析\n（将来）")
-    lake = f.box(150, 694, 270, 52, "データレイク", "分析用の写し", shape="storage", tone="sys", future=True)
-    f.box(444, 694, 260, 52, "意味の目録", "原本は GitHub（N7）", shape="app", tone="sys", future=True)
-    f.box(728, 694, 330, 52, "DWH・組み込み BI（C-7）", "集計して画面に出す", shape="db", tone="sys", tag="未決 Q-32", future=True)
+    lake = f.box(150, 692, 270, 60, "データレイク", ["分析用の写し", "S3・Iceberg"], shape="storage", tone="sys", future=True, icon="Amazon S3")
+    f.box(444, 692, 260, 60, "意味の目録", ["Glue Data Catalog", "原本は GitHub（N7）"], shape="app", tone="sys", future=True,
+          icon=("AWS Glue", "GitHub"))
+    f.box(728, 692, 330, 60, "DWH・組み込み BI（C-7）", "Redshift Serverless が候補。集計して出す", shape="db", tone="sys", tag="未決 Q-32",
+          future=True, icon="Amazon Redshift")
     f.link((236, hub.b), (236, lake.y), dash=True, label="分析へコピー", at=(244, 682), anchor="start")
-    layer(760, 56, "L7 実行基盤", "実行基盤")
-    f.box(150, 766, 556, 44, "本番は AWS（D-12）", "アプリ・拡張・イベント・保存と鍵を載せる")
-    f.box(730, 766, 328, 44, "PoC 段階は Vercel", "D-12")
-    layer(822, 66, "横断 3 帯", "全部に効く")
-    f.box(150, 828, 370, 54, "A 認証・認可・テナント", ["1 L1 で識別 → 2 入口で確定", "→ 3 L5 で行の権限（RLS）"], align="start", shape="auth")
-    f.box(532, 828, 262, 54, "B 監査・記録・法令", ["操作の記録（TR-73 は候補）", "訂正・削除の履歴（電帳法）・保存"], align="start", shape="app")
-    f.box(806, 828, 252, 54, "C 運用", "ジョブ・監視・課金・リリース", align="start", shape="monitor")
-    f.legend(904, {"badge": "テナントを効かせる 3 か所", "shape:external": "外のシステム", "shape:app": "アプリ・処理", "shape:api": "API",
+    layer(760, 128, "L7 実行基盤", "実行基盤")
+    f.box(150, 766, 556, 44, "本番は AWS（D-12）", "アプリ・拡張・イベント・保存と鍵を載せる", icon="AWS")
+    f.box(730, 766, 328, 44, "PoC 段階は Vercel", "D-12", icon="Vercel")
+    f.box(150, 818, 250, 64, "ECS on Fargate", ["アプリとサービス HUB", "土台は Ubuntu（仮）"], icon=("Amazon ECS", "Ubuntu"))
+    f.box(412, 818, 130, 64, "Lambda", "改修機構", icon="AWS Lambda")
+    f.box(554, 818, 200, 64, "EventBridge・SQS", "イベント（仮置き Q-34）", icon=("Amazon EventBridge", "Amazon SQS"))
+    f.box(766, 818, 292, 64, "S3・Secrets Manager・KMS", "保存と鍵", icon=("Amazon S3", "AWS Secrets Manager"))
+    layer(894, 90, "横断 3 帯", "全部に効く")
+    f.box(150, 900, 332, 78, "A 認証・認可・テナント", ["1 L1 で識別 → 2 入口で確定", "→ 3 L5 で行の権限（RLS）"], align="start", shape="auth")
+    f.box(492, 900, 316, 78, "B 監査・記録・法令", ["操作の記録（CloudTrail・TR-73 は候補）", "訂正・削除の履歴（電帳法）", "保存は S3 Object Lock"],
+          align="start", shape="app", icon=("AWS CloudTrail", "Amazon S3"))
+    f.box(818, 900, 240, 78, "C 運用", ["ジョブ・監視・課金・リリース", "ジョブは PostgreSQL の表から", "監視は CloudWatch・Actions"],
+          align="start", shape="monitor", icon=("PostgreSQL", "Amazon CloudWatch", "GitHub Actions"))
+    f.legend(1000, {"badge": "テナントを効かせる 3 か所", "shape:external": "外のシステム", "shape:app": "アプリ・処理", "shape:api": "API",
                    "shape:queue": "イベント", "shape:db": "DB", "shape:storage": "ファイル", "shape:auth": "認証", "shape:monitor": "運用",
                    "future": "将来作る（中身は未決 Q-32）", "tag": "未決", "target": "枠に着く線 = 中の全部が相手",
                    "solid": "すぐに呼ぶ・読み書き", "dash": "同期・配信・コピー"})
@@ -272,7 +286,7 @@ def _dot(f, x, y, kind):
 
 
 def system_landscape_v2() -> str:
-    f = Fig("E01", 974, "システム全体構成の仮案。左に利用者と外のシステム、AWS の中に入口、業務アプリ、サービス HUB、データ、ワーカー、"
+    f = Fig("E01", 998, "システム全体構成の仮案。左に利用者と外のシステム、AWS の中に入口、業務アプリ、サービス HUB、データ、ワーカー、"
                         "保存・横断・分析を置き、データの流れを 13 の番号で示す。下は開発とリリースの流れ。")
     f.frame(160, 0, 924, 778, "AWS（本番。D-12）", icon="aws_cloud",
             sub="東京リージョンを想定・単一リージョン。PoC 段階の Vercel はこの図の外")
@@ -284,32 +298,33 @@ def system_landscape_v2() -> str:
         return b
     ext = dict(shape="external", tone="ext")
     user = f.box(0, 40, 140, 56, "利用者", "ブラウザ", glyph="user")
-    idp = f.box(0, 112, 140, 56, "顧客の\nID 基盤", "SAML / OIDC", **ext)
+    idp = f.box(0, 112, 140, 56, "顧客の\nID 基盤", "SAML / OIDC", icon="OpenID Connect", **ext)
     api_ex = f.box(0, 184, 140, 148, "API で\nつなぐ相手", ["決済代行", "電子インボイス", "（Peppol）", "行政の電子申請",
                                                        "（将来）", "銀行 API（将来）"], **ext)
     file_ex = f.box(0, 530, 140, 238, "ファイルで\nつなぐ相手", ["顧客の現行システム", "（移行）", "銀行（振込・", "入金明細）",
                                                           "行政（e-Tax・", "eLTAX・e-Gov）", "会計事務所（仕訳）", "取引先（EDI）"], **ext)
     # 入口（VPC の外。NAT だけ公開サブネット）
-    cf = node(172, 40, 148, 56, "CloudFront\n+ AWS WAF", "画面の配信・防御", "out", icon="Amazon CloudFront", shape="api")
+    cf = node(172, 40, 148, 56, "CloudFront\n+ AWS WAF", "画面の配信・防御", "out", icon=("Amazon CloudFront", "AWS WAF"), shape="api")
     cog = node(172, 112, 148, 56, "Amazon\nCognito", "認証・企業 SSO", "out", icon="Amazon Cognito")
     nat = node(172, 230, 148, 56, "NAT Gateway", ["出力ワーカーの", "外向きの出口"], "pub")
     tr = node(172, 560, 148, 62, "AWS Transfer\nFamily", "SFTP の受け口", "out", icon="AWS Transfer Family", shape="api")
     s3in = node(172, 642, 148, 62, "S3 取込\nバケット", "原本を置く", "out", icon="Amazon S3", shape="storage")
     s3out = node(172, 714, 148, 56, "S3 出力\nバケット", [], "out", icon="Amazon S3", shape="storage")
-    alb = node(352, 40, 88, 56, "ALB", "負荷分散", "pub")
+    alb = node(352, 40, 88, 56, "ALB", "負荷分散", "pub", icon="Elastic Load Balancing")
     agw = node(464, 40, 396, 56, "API ゲートウェイ（自作の薄い層）", "認証の検証・テナント確定・監査・計測", "pri", shape="api")
 
     # 業務アプリ
     apps = f.target(352, 122, 272, 278, BG4)
     f.text(362, 142, "業務アプリ（ECS on Fargate）", NAME, 700)
     f.text(362, 159, "コンテナの土台は Ubuntu（仮）", SUB, 400, M)
-    node(362, 170, 121, 58, "販売管理", ["Python", "ベータ版"], "pri", shape="app")
-    node(493, 170, 121, 58, "生産管理", ["PoC", "Java と仮置き"], "pri", shape="app")
+    _icon(f, "Amazon ECS", 592, 128)
+    node(362, 170, 121, 58, "販売管理", ["Python", "ベータ版"], "pri", shape="app", icon="Python")
+    node(493, 170, 121, 58, "生産管理", ["PoC", "Java と仮置き"], "pri", shape="app", icon="Java")
     node(362, 240, 121, 70, "HCM", ["ほぼ完成", "言語は未確認"], "pri", shape="app")
     acc = node(493, 240, 121, 70, "会計・勤怠\nほか", "経費・明細も", "pri", shape="app", future=True, tag="未決 Q-39")
     node(362, 322, 121, 70, "店舗管理\n購買", "有無が未確認", "pri", shape="app", future=True, tag="未決 Q-31")
-    extai = node(493, 322, 121, 70, "拡張・AI", ["顧客改修・Claude"], "pri", shape="app")
-    lam = node(493, 416, 121, 60, "Lambda", ["拡張の実行。", "Claude は経路未決"], "out")
+    extai = node(493, 322, 121, 70, "拡張・AI", ["顧客改修・", "Claude"], "pri", shape="app", icon="Claude")
+    lam = node(460, 416, 188, 60, "Lambda", ["拡張の実行。", "Claude は経路未決"], "out", icon=("AWS Lambda", "Claude"))
 
     # サービス HUB
     _area(f, 652, 122, 208, 348)
@@ -317,7 +332,8 @@ def system_landscape_v2() -> str:
     f.text(662, 159, "方式は未決（N21）", SUB, 400, M)
     mdm = node(660, 170, 192, 58, "ハブサービス（MDM）", ["動くのはここ。", "データはデータ HUB"], "pri", shape="app")
     jgw = node(660, 246, 192, 58, "仕訳ゲートウェイ", "仕訳の唯一の経路", "pri", shape="api")
-    eb = node(660, 328, 192, 56, "EventBridge→SQS", "購読ごとのキュー", "out", shape="queue", icon="Amazon EventBridge")
+    eb = node(660, 328, 192, 56, "EventBridge\n→SQS", "購読ごとのキュー", "out", shape="queue",
+              icon=("Amazon EventBridge", "Amazon SQS"))
     obx = node(660, 406, 192, 52, "Outbox リレー", "未送信を取り出して送る", "pri", shape="app")
 
     # データ
@@ -326,7 +342,8 @@ def system_landscape_v2() -> str:
     f.edge(X, Y, DW, DH, "db")
     f.back.append(DG.shape_svg("db", X, Y, DW, DH, stroke=AC, fill=DG.SYSF, sw=2))
     _icon(f, "Amazon Aurora", X + 14, Y + 14)
-    f.text(X + 44, Y + 30, "Amazon Aurora PostgreSQL", NAME, 700)
+    _icon(f, "PostgreSQL", X + 40, Y + 14)
+    f.text(X + 70, Y + 30, "Amazon Aurora PostgreSQL", NAME, 700)
     f.text(X + DW - 14, Y + 30, "隔離サブネット", SUB, 400, M, "end")
     f.text(X + 14, Y + 50, "書き込み 1 + 読み取り 1（複数 AZ）。行レベルセキュリティでテナントを分離", SUB, 400, M)
     f.text(X + 14, Y + 68, "hub = データ HUB（SoR）、ほかは各アプリなど（N27）。スキーマ 7 つ（仮）", SUB, 400, M)
@@ -338,19 +355,26 @@ def system_landscape_v2() -> str:
 
     # ワーカー
     f.text(352, 728, "ワーカー（ECS on Fargate）", SUB, 700, M)
+    _icon(f, "Amazon ECS", 522, 711, 18)
     imp = node(352, 640, 152, 62, "取込ワーカー", ["件数・合計を", "照合して登録"], "pri", shape="app")
     job = node(524, 640, 152, 62, "ジョブワーカー", ["締め・集計などの", "非同期の処理"], "pri", shape="batch")
     outw = node(696, 640, 164, 72, "出力・外部連携\nワーカー", ["ファイル生成と", "外部 API 呼び出し"], "pri", shape="app")
 
     # 保存・横断・分析
     s3ev = node(886, 40, 190, 58, "S3 証憑・帳票", "バケット（Object Lock）", "out", icon="Amazon S3", shape="storage")
-    f.box(886, 122, 190, 212, "横断（全体に効く）",
-          ["CloudTrail: 操作の記録", "CloudWatch: 監視・ログ", "KMS: 暗号鍵", "Secrets Manager: 接続情報", "Backup: 復元は全テナント単位",
-           "GuardDuty: 脅威の検知", "EventBridge Scheduler:", "定期ジョブの起動", "SES: メール送信"])
+    _area(f, 886, 104, 190, 320, "横断（全体に効く）", fill=BG2)
+    for i, (ic, n, t) in enumerate([("AWS CloudTrail", "CloudTrail", "操作の記録"), ("Amazon CloudWatch", "CloudWatch", "監視・ログ"),
+                                    ("AWS KMS", "KMS", "暗号鍵"), ("AWS Secrets Manager", "Secrets Manager", "接続情報"),
+                                    ("AWS Backup", "Backup", "復元は全テナント単位"), ("Amazon GuardDuty", "GuardDuty", "脅威の検知"),
+                                    ("Amazon EventBridge", "EventBridge", "Scheduler: 定期ジョブ"), ("Amazon SES", "SES", "メール送信")]):
+        y = 134 + i * 36
+        _icon(f, ic, 894, y + 5)
+        f.text(922, y + 13, n, SUB, 700)
+        f.text(922, y + 29, t, SUB, 400, M)
     _area(f, 878, 428, 206, 318, "分析基盤", fill=BG2, dash=True)
     f.text(1074, 448, "未決 Q-32", SUB, 700, WARN, "end")
-    lake = node(896, 516, 180, 66, "S3 データレイク", ["Iceberg + AWS Glue"], "out", shape="storage", future=True, icon="Amazon S3")
-    red = node(896, 604, 180, 70, "Amazon Redshift\nServerless", "集計済みのデータ", "pri", shape="db", future=True)
+    lake = node(896, 516, 180, 66, "S3 データレイク", ["Iceberg + AWS Glue"], "out", shape="storage", future=True, icon=("Amazon S3", "AWS Glue"))
+    red = node(896, 604, 180, 70, "Amazon Redshift\nServerless", "集計済みのデータ", "pri", shape="db", future=True, icon="Amazon Redshift")
     for i, s in enumerate(["組み込み分析の画面は", "API ゲートウェイ経由で", "照会する。BI ツールを", "別に持たない前提"]):
         f.text(981, 690 + i * 15, s, SUB, 400, T, "middle")
 
@@ -382,24 +406,24 @@ def system_landscape_v2() -> str:
     f.link(lake.bottom, red.top, dash=True)
 
     # 開発・リリース
-    f.text(0, 808, "開発・リリース", NAME, 700)
-    f.text(0, 826, "IaC は未決", SUB, 400, WARN)
-    dev = [("Docker", "開発環境・Ubuntu", "Docker"), ("GitHub", "原本", "GitHub"),
-           ("GitHub Actions", "OIDC で AWS に入る", "GitHub Actions"), ("Amazon ECR", "コンテナイメージ", "Amazon ECR"),
+    f.text(0, 822, "開発・リリース", NAME, 700)
+    f.text(0, 840, "IaC は未決", SUB, 400, WARN)
+    dev = [("Docker", "開発環境・Ubuntu", ("Docker", "Ubuntu")), ("GitHub", "原本", "GitHub"),
+           ("GitHub Actions", "OIDC で AWS に入る", ("GitHub Actions", "OpenID Connect", "AWS")), ("Amazon ECR", "コンテナイメージ", "Amazon ECR"),
            ("ECS on Fargate", "へ配置", "Amazon ECS")]
     prev = None
     for i, (n, s, ic) in enumerate(dev):
-        b = f.box(128 + i * 193, 790, 172, 48, n, s, icon=ic)
+        b = f.box(128 + i * 193, 788, 172, 78, n, s, icon=ic)
         if prev:
             f.link(prev.right, b.left)
         prev = b
 
     # 凡例（記号は部品、置き場所の点と番号の輪の色はこの図だけ）
-    f.legend(862, {"shape:api": "受け口・API", "shape:app": "アプリ・処理", "shape:queue": "イベント", "shape:db": "DB",
+    f.legend(886, {"shape:api": "受け口・API", "shape:app": "アプリ・処理", "shape:queue": "イベント", "shape:db": "DB",
                    "shape:storage": "ファイル", "shape:batch": "バッチ", "shape:external": "外のシステム",
                    "future": "未確認・未着手・未決", "tag": "未決", "target": "枠に着く線 = 中の全部が相手",
                    "solid": "呼び出し・読み書き・ファイル", "dash": "非同期イベント・分析への抽出"})
-    y = 912
+    y = 936
     f.text(10, y + 4, "左上の点 = 置き場所", SUB, 700, M)
     x = 150
     for k, s in (("pub", "公開サブネット"), ("pri", "プライベートサブネット"), ("iso", "隔離サブネット"), ("out", "VPC の外")):
@@ -413,7 +437,7 @@ def system_landscape_v2() -> str:
         f.front.append(f'<circle cx="{x}" cy="{y}" r="9" fill="{BG2}" stroke="{c}" stroke-width="2.6"/>')
         f.text(x + 14, y + 4, s, SUB, 400, T)
         x += 34 + len(s) * 12
-    _layers(f, 934, {"L1", "L2", "GW", "L3", "L4", "L5", "L6", "L7", "X"})
+    _layers(f, 958, {"L1", "L2", "GW", "L3", "L4", "L5", "L6", "L7", "X"})
     return f.svg()
 
 
@@ -423,30 +447,33 @@ def catalog_entry() -> str:
                         "業務の値と初期移行は GitHub を通らずに製品の入口から Aurora に入る。")
     f.text(0, 16, "入口（何を入れるか）", NAME, 700)
     _area(f, 208, 0, 296, 332, "GitHub（定義の原本と承認）", fill=BG4)
+    _icon(f, "GitHub", 414, 4)
     f.frame(520, 0, 564, 556, "AWS（環境ごとのアカウント: 開発・検証・本番）", icon="aws_cloud")
     s1 = f.box(0, 40, 184, 72, "① 構造", ["db/migrations/", "版番号つき SQL", "表・列・制約・RLS・権限"])
     s2 = f.box(0, 120, 184, 72, "② リファレンス値", ["db/reference/*.yaml", "区分・コード体系・税率"])
     s3 = f.box(0, 198, 184, 72, "③ 意味（カタログ）", ["catalog/*.yaml", "用語集・フォーム・参照リンク"])
-    pr = f.box(216, 40, 160, 226, "Pull Request", ["①②③ を同じ PR で", "審査する", "Actions validate:", "使い捨て PostgreSQL",
-                                                  "に当てて検査", "V1〜V8・SQL の", "静的検査", "CODEOWNERS が", "承認"])
+    pr = f.box(216, 40, 160, 226, "Pull Request", ["①②③ を同じ PR で", "審査する", "Actions validate:", "使い捨ての",
+                                                  "PostgreSQL に当てて", "検査", "V1〜V8・SQL の", "静的検査", "CODEOWNERS が", "承認"], icon=("GitHub Actions", "PostgreSQL"))
     dd = f.box(388, 60, 108, 66, "deploy-db", ["マージ後", "①②"])
     sc = f.box(388, 180, 108, 66, "sync-catalog", ["deploy-db の", "後。③"])
-    iam = f.box(700, 34, 220, 66, "IAM ロール", ["GitHub の OIDC で引き受ける", "環境ごとに別ロール"], tone="sys")
+    iam = f.box(700, 34, 220, 66, "IAM ロール", ["GitHub の OIDC で引き受ける", "環境ごとに別ロール"], tone="sys",
+                icon=("GitHub", "OpenID Connect"))
 
     _area(f, 532, 150, 352, 324, fill=BG2, dash=True)
     f.text(544, 170, "VPC（環境ごと）", NAME, 700)
     f.text(544, 190, "プライベートサブネット", SUB, 700, M)
     f.text(722, 190, "隔離（外と通信しない）", SUB, 700, M)
-    mig = f.box(544, 204, 154, 90, "マイグレーション\n用タスク", ["ECS Fargate・1 回だけ", "接続情報は", "Secrets Manager"], tone="sys")
-    app = f.box(544, 328, 154, 64, "業務アプリ・\nハブサービス", "ECS（§1 の図）", tone="sys")
+    mig = f.box(544, 204, 154, 110, "マイグレーション\n用タスク", ["ECS Fargate・", "1 回だけ", "接続情報は", "Secrets Manager"],
+                tone="sys", icon=("Amazon ECS", "AWS Secrets Manager"))
+    app = f.box(544, 328, 154, 64, "業務アプリ・\nハブサービス", "ECS（§1 の図）", tone="sys", icon="Amazon ECS")
     ing = f.box(544, 404, 154, 62, "取込ワーカー", ["件数と合計を", "照合して登録"], tone="sys")
-    aur = f.box(722, 204, 152, 262, "Amazon\nAurora", ["PostgreSQL", "hub / sales", "production / hcm", "accounting",
-                                                    "integration / ext", "ロール: 所有者・", "アプリ・読み取り"], shape="db", tone="sys")
-    _icon(f, "Amazon Aurora", 786, 222)
-    glue = f.box(902, 204, 174, 236, "AWS Glue\nData Catalog", ["VPC の外（API で書く）", "技術メタ: 自動検出", "（取り込みはプレビュー）",
+    aur = f.box(722, 204, 156, 262, "Amazon\nAurora", ["PostgreSQL", "hub / sales", "production / hcm", "accounting",
+                                                    "integration / ext", "ロール: 所有者・", "アプリ・読み取り"], shape="db", tone="sys",
+                icon=("Amazon Aurora", "PostgreSQL"))
+    glue = f.box(894, 204, 186, 236, "AWS Glue\nData Catalog", ["VPC の外（API で書く）", "技術メタ: 自動検出", "（取り込みはプレビュー）",
                                                             "業務文脈: 用語集・", "フォーム・参照リンク", "（③ で書く）",
-                                                            "アカウント ×", "リージョンに 1 つ"], tone="sys")
-    s3b = f.box(544, 488, 154, 56, "S3 取込バケット", "VPC エンドポイント経由", shape="storage", tone="sys")
+                                                            "アカウント ×", "リージョンに 1 つ"], tone="sys", icon="AWS Glue")
+    s3b = f.box(544, 484, 154, 66, "S3 取込バケット", ["VPC エンドポイント", "経由"], shape="storage", tone="sys", icon="Amazon S3")
 
     for i, t in enumerate(["検証・本番は GitHub Environments の", "承認後に動く。OIDC のトークンに", "環境名が入り、ロールを環境ごとに絞る"]):
         f.text(218, 290 + i * 17, t, SUB, 400, M)
@@ -490,7 +517,10 @@ def schema_release() -> str:
     y, top = 38, []
     for i, (n, h, ic) in enumerate(lanes):
         f.lane(y, h, n, head=150, alt=i % 2 == 1, glyph="" if ic else None)
-        if ic:
+        if ic == "GitHub Actions":       # 名前が 2 段なので、段ごとに置く
+            _icon(f, "GitHub", 118, y + h / 2 - 24)
+            _icon(f, ic, 118, y + h / 2 + 2)
+        elif ic:
             _icon(f, ic, 118, y + h / 2 - 11)
         top.append((y, h))
         y += h
@@ -504,7 +534,7 @@ def schema_release() -> str:
     h2 = n(2, 0, "検証の承認者", "Environments で承認")
     h3 = n(3, 0, "本番の承認者", "作業の時間帯を決めて承認")
     h4 = n(4, 0, "スチュワード", "登録漏れを直す")
-    a0 = n(0, 1, "validate", ["使い捨て PostgreSQL に", "全版を当て直す・V1〜V8"])
+    a0 = n(0, 1, "validate", ["使い捨ての", "PostgreSQL に全版を", "当て直す・V1〜V8"], icon="PostgreSQL")
     a1 = n(1, 1, "deploy-db（開発）", "main へのマージで自動")
     a2 = n(2, 1, "deploy-db（検証）", "開発で成功した版だけ")
     a3 = n(3, 1, "deploy-db（本番）", "適用前にスナップショット")
