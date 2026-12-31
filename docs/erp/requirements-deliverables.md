@@ -239,7 +239,7 @@ ERP の文書と成果物には、次の ID とタグを付けている。**同�
 
 | 接頭辞 | 意味 | 範囲 | 置き場所 |
 |---|---|---|---|
-| **PM** | PJ 運営（Project Management）。計画・台帳・一覧 | `PM-01` PJ 運営ガイド / `PM-02` 事前整理の計画 / `PM-03` 成果物一覧 / `PM-04` 未決事項台帳 / `PM-05` 図の棚卸し / `PM-06` 改版履歴 / `PM-07` 確認事項一覧 | `docs/erp/` 直下 |
+| **PM** | PJ 運営（Project Management）。計画・台帳・一覧 | `PM-01` PJ 運営ガイド / `PM-02` 事前整理の計画 / `PM-03` 成果物一覧 / `PM-04` 未決事項台帳 / `PM-05` 図の棚卸し / `PM-06` 改版履歴 / `PM-07` 確認事項一覧 / `PM-08` 図の描き方 | `docs/erp/` 直下 |
 | **AR** | アーキテクチャ（ARchitecture）。ERP 製品をどう作るか | `AR-00`〜`AR-06`・`AR-09`〜`AR-17`（07・08 は欠番） | `architecture/` |
 | **AI** | AI 駆動開発。開発の仕組み（インプリメント設計） | `AI-00` 親 / `AI-01`〜`AI-17` サブ | `system-implementation-design.md` と `implementation/` |
 | **LB** | 学習（ERP 入門。Learning Basics）。番号はファイル名の番号と同じ | `LB-00`〜`LB-61` | `basics/` |

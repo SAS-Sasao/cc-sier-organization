@@ -920,7 +920,7 @@ LEGEND = """  <details class="legend" open>
   <div class="table-wrap"><table>
   <thead><tr><th>ID</th><th>意味</th><th>範囲</th></tr></thead>
   <tbody>
-  <tr><td><span class="cid pm">PM</span></td><td>PJ 運営（Project Management）。計画・台帳・一覧</td><td>PM-01 運営ガイド / PM-02 事前整理の計画 / PM-03 成果物一覧 / PM-04 未決事項台帳 / PM-05 図の棚卸し / PM-06 改版履歴 / PM-07 確認事項一覧</td></tr>
+  <tr><td><span class="cid pm">PM</span></td><td>PJ 運営（Project Management）。計画・台帳・一覧</td><td>PM-01 運営ガイド / PM-02 事前整理の計画 / PM-03 成果物一覧 / PM-04 未決事項台帳 / PM-05 図の棚卸し / PM-06 改版履歴 / PM-07 確認事項一覧 / PM-08 図の描き方</td></tr>
   <tr><td><span class="cid ar">AR</span></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-06・AR-09〜AR-17（07・08 は欠番）。AR-06 と AR-09〜AR-11 は置き場所はアーキだが領域は AI 駆動開発</td></tr>
   <tr><td><span class="cid ai">AI</span></td><td>AI 駆動開発。開発の仕組み（インプリメント設計）</td><td>AI-00 親 / AI-01〜AI-17 サブ（AI-11〜AI-17 は AI-08 から分けた頁）</td></tr>
   <tr><td><span class="cid lb">LB</span></td><td>学習（ERP 入門。Learning Basics）。番号はファイル名と同じ</td><td>LB-00〜LB-61（LB-61 は LB-60 から分けた頁）</td></tr>
