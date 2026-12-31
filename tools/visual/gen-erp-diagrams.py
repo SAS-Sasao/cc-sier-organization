@@ -120,8 +120,9 @@ if __name__ == "__main__":
                          ("a-20", a20)],
         "architecture/02-system": [("a-19", ARCH_A.system_layers())],
         "basics/60-metadata-hub": [("b-13", IB.hub_overview()),
-                                   ("b-14", IB.claude_demo()),
-                                   ("b-15", IB.agent_foundation())],
+                                   ("b-14", IB.claude_demo())],
+        # 2027-01-01 に 60 を分けた: 続報の記事（B-15）は 61
+        "basics/61-agent-data-platform": [("b-15", IB.agent_foundation())],
         "basics/31-seisan-kinou": [("b-06", IB.seisan_functions_v2()), ("b-07", IB.mrp_backward_v2()),
                                    ("b-08", IB.order_states_v2()), ("b-09", IB.cost_flow_v2())],
         "basics/32-seisan-flow": [("b-10", seisan_flow_all()), ("b-12", seisan_cycles_v2())],
