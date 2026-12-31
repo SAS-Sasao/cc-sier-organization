@@ -439,13 +439,13 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <hr>
 <h2 id="h0">0. 先に結論</h2>
 <ol>
-<li><strong>仕様書は Gherkin（業務の言葉で書いたシナリオ）と、AI 用の詳細の YAML の 2 つにする。</strong> シナリオが受け入れの条件で、YAML が画面・API・データ・ルールの細部だ。設計チームが書き、人が承認してタグで凍結する（§3）</li>
-<li><strong>ループは「テストを先に書いて落ちることを確かめ、実装し、単体 → API → E2E の順に通す」を何周も回す。</strong> E2E まで通ったら人を呼ぶ。通らないまま上限に達したとき、仕様の誤りが疑われるとき、検査を弱めたくなったときも人を呼んで止める（§4）</li>
-<li><strong>合格の条件（仕様書とテストの期待値）は、ループの中の AI が変えられない場所に置く。</strong> hooks・CODEOWNERS・ルールセットの 3 重で守る。AI のエージェントは、通らないテストを消したり期待値を書き換えたりする近道を取ることが報告されているからだ（§4.4）</li>
-<li><strong>人が確かめるのは、E2E の結果・スクリーンショット・動画・操作の記録と、要件とシナリオの対応表。</strong> 主張ではなく証拠で受け入れる（§6）</li>
-<li><strong>E2E の道具は playwright-bdd を推す</strong>（N43。Gherkin を Playwright のランナーで動かす。§6.1）。<strong>仕様書の正本は GitHub に置き、近い将来 AWS のカタログへ同期する案</strong>（正本を移すかは N44 で未決。§7）</li>
-<li><strong>単体テストのパターンと期待値は設計チームが単体テスト仕様に書き、仕様書と一緒に凍結する。</strong> ループはそれをテストに起こす（インプリメント設計「エージェントチームとハーネス」 §5.7）</li>
-<li><strong>マイグレーションの案件でも同じループを使う。</strong> 期待値を現行の出力（golden master）から取り、テストの観点に現新比較を足す（§4.6）</li>
+<li><strong>仕様書は 2 つにする。業務の言葉で書いた Gherkin のシナリオと、AI 用の詳細の YAML だ。</strong> シナリオが受け入れの条件になる。YAML は画面・API・データ・ルールの細部を持つ。どちらも設計チームが書き、人が承認してタグで凍結する（§3）</li>
+<li><strong>ループは、テストを先に書いて落ちることを確かめ、実装し、単体 → API → E2E の順に通す。これを何周も回す。</strong> E2E まで通ったら人を呼ぶ。通らないまま上限に達したとき、仕様の誤りが疑われるとき、検査を弱めたくなったときも、人を呼んで止める（§4）</li>
+<li><strong>合格の条件（仕様書とテストの期待値）は、ループの中の AI が変えられない場所に置く。</strong> hooks・CODEOWNERS・ルールセットの 3 重で守る。AI のエージェントは、通らないテストを消す・期待値を書き換える、といった近道を取ると報告されているためだ（§4.4）</li>
+<li><strong>人は、主張ではなく証拠で受け入れる。</strong> 確かめるのは、E2E の結果・スクリーンショット・動画・操作の記録と、要件とシナリオの対応表だ（§6）</li>
+<li><strong>E2E の道具は playwright-bdd を推す（未決 N43）。</strong> Gherkin を Playwright のランナーで動かす道具だ（§6.1）。<strong>仕様書の正本は GitHub に置き、近い将来は AWS のカタログへ同期する案だ。</strong> 正本を AWS へ移すかは決めていない（N44。§7）</li>
+<li><strong>単体テストのパターンと期待値は、設計チームが単体テスト仕様に書き、仕様書と一緒に凍結する。</strong> ループはそれをテストに起こす（インプリメント設計「エージェントチームとハーネス」 §5.7）</li>
+<li><strong>マイグレーションの案件でも同じループを使う。</strong> 期待値は現行の出力（golden master）から取り、テストの観点に現新比較を足す（§4.6）</li>
 </ol>
 <hr>
 <h2 id="h1">1. 扱う仕組み</h2>
@@ -476,7 +476,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>AI が「できた」と言っても、意図に合っているか分からない</td><td>シナリオが実行できるので、AI 自身が回して確かめ、通るまで直せる</td><td>O'Reilly Radar・aq.dev の記事</td></tr>
 <tr><td>文章の受け入れ条件は、意図に反したまま条件だけ満たす実装を通す</td><td>実行できる仕様は、文章より強い確認を強いる。ただし書き方が悪い Gherkin は役に立たない</td><td>O'Reilly Radar の記事</td></tr>
 </tbody></table></div>
-<p>仕様駆動開発の論文（arXiv 2602.00180）は、仕様の扱いを 3 段階に分けている: <strong>仕様を先に書く</strong>（spec-first。最初の実装の道しるべで、あとは保守しなくてよい）、<strong>仕様をコードと一緒に保つ</strong>（spec-anchored。振る舞いを変えるときは仕様とコードを一緒に変える）、<strong>仕様だけを人が直し、コードは生成する</strong>（spec-as-source）。<strong>本書は 2 段目を採る。</strong> 仕様とコードを同じリポジトリの同じ PR で変え、テストが両者のずれを止める。3 段目は、生成したコードを人が直さない運用が要り、ERP の業務の例外を考えると直近は無理だと見る（案）。</p>
+<p>仕様駆動開発の論文（arXiv 2602.00180）は、仕様の扱いを 3 段階に分けている。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>段階</th><th>仕様の扱い</th></tr></thead><tbody>
+<tr><td>1. 仕様を先に書く（spec-first）</td><td>仕様は最初の実装の道しるべ。あとは保守しなくてよい</td></tr>
+<tr><td>2. 仕様をコードと一緒に保つ（spec-anchored）</td><td>振る舞いを変えるときは、仕様とコードを一緒に変える</td></tr>
+<tr><td>3. 仕様だけを人が直す（spec-as-source）</td><td>コードは生成する</td></tr>
+</tbody></table></div>
+<p><strong>本書は 2 段目を採る。</strong> 仕様とコードを同じリポジトリの同じ PR で変え、テストで両者のずれを止める。3 段目は、生成したコードを人が直さない運用が要る。ERP の業務の例外を考えると、直近は無理だと見る（案）。</p>
 <h3>2.3 BDD を使わないところ</h3>
 <p>O'Reilly Radar の記事は、小さく境界のはっきりした仕事には BDD は過剰で、目的・例・やらないこと・受け入れ条件をいくつか書けば足りるとしている。本書もそれに合わせる。</p>
 <div class="table-wrap"><table>
@@ -493,8 +500,13 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>シナリオ（<code>*.feature</code>）</td><td><code>specs/features/{業務}/</code></td><td>業務の言葉で書いた振る舞い。<strong>受け入れの条件</strong></td><td>顧客・PM・業務の担当・AI</td></tr>
 <tr><td>詳細の YAML</td><td><code>specs/design/{業務}/</code></td><td>画面の項目・API の入出力・データ（台帳のエンティティ ID）・業務ルール・エラー・権限</td><td>AI（人は生成した HTML・M365 で読む。PR では生成した HTML のプレビューを見る）</td></tr>
 </tbody></table></div>
-<p>Cucumber の公式ドキュメントは、シナリオには<strong>振る舞いを書き、実装を書かない</strong>（「ボタンを押す」ではなく「ログインする」）よう勧め、具体的な値や手順はステップ定義（自動化のコード）に置くとしている。<strong>本書ではその細部を詳細の YAML に置き、ステップ定義が YAML を読む</strong>（案）。</p>
-<p><strong>AI が実装で読む本体は Gherkin（振る舞い）だ。</strong> AI は振る舞いを読んでプログラムに起こし、Gherkin に書かない細部（画面の項目・API の入出力・データ・ルール）を YAML で補う。人は YAML を直接読まず、YAML から生成した HTML と M365（Word・Excel・PowerPoint）を読む（インプリメント設計「エージェントチームとハーネス」 §5.3）。YAML は人と AI の間の中間点になる。こうすると、画面が変わってもシナリオは変わらず、YAML とステップ定義だけが変わる。</p>
+<p>Cucumber の公式ドキュメントは、シナリオには<strong>振る舞いを書き、実装を書かない</strong>よう勧めている（「ボタンを押す」ではなく「ログインする」）。具体的な値や手順は、ステップ定義（自動化のコード）に置く。<strong>本書ではその細部を詳細の YAML に置き、ステップ定義が YAML を読む</strong>（案）。</p>
+<p><strong>AI が実装で読む本体は Gherkin（振る舞い）だ。</strong> 読み方は AI と人で分かれる。</p>
+<ul>
+<li>AI は振る舞いを読んでプログラムに起こす。Gherkin に書かない細部（画面の項目・API の入出力・データ・ルール）は YAML で補う</li>
+<li>人は YAML を直接読まない。YAML から生成した HTML と M365（Word・Excel・PowerPoint）を読む（インプリメント設計「エージェントチームとハーネス」 §5.3）</li>
+</ul>
+<p>YAML は人と AI の間の中間点になる。こうすると、画面が変わってもシナリオは変わらず、YAML とステップ定義だけが変わる。</p>
 <h3>3.2 書き方の決まり</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>決まり</th><th>理由</th></tr></thead><tbody>
@@ -552,7 +564,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>凍結する</td><td>PM</td><td>タグ <code>spec/vN</code> を打つ。<strong>実装のループは凍結した版だけを読む</strong></td></tr>
 <tr><td>直す</td><td>設計チーム（実装チームは直さない）</td><td>実装中に仕様の誤りが見つかったら、ループを止めて Issue（仕様の問い返し）を立てる。直して承認し、新しいタグを打つ</td></tr>
 </tbody></table></div>
-<p>O'Reilly Radar の記事は、「AI が下書きし、別の役割の AI が攻めてレビューし、人が承認した仕様」を勧め、AI が書いただけの要求は「磨かれた霧」になると警告している。<strong>承認を飛ばして AI の書いたシナリオでループを回さない。</strong></p>
+<p>O'Reilly Radar の記事は、「AI が下書きし、別の役割の AI が攻めてレビューし、人が承認した仕様」を勧めている。AI が書いただけの要求は「磨かれた霧」になる、とも警告している。<strong>承認を飛ばして、AI の書いたシナリオでループを回さない。</strong></p>
 <h3>3.5 例のマッピング（発見の場の進め方）</h3>
 <p>Cucumber の公式ドキュメントが紹介する例のマッピングは、1 つのユーザーストーリーについて、カードを 4 色に分けて短時間で話し合う方法だ。</p>
 <div class="table-wrap"><table>
@@ -565,87 +577,140 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>AI はこの場の前に、要件定義書から黄・青・緑の下書きを出し、赤（分からないこと）を先に挙げる。<strong>場そのものは人が持つ。</strong> 赤のカードが残ったストーリーは凍結しない。</p>
 <hr>
 <h2 id="h4">4. ループ</h2>
+<p>下の図は、ループの 8 段を担当ごとの帯に並べたものだ。実線の順に 1 から 8 へ進み、破線は戻りを表す。下の 3 つの枠で、人を呼んで止める条件、AI が変えられない守り、残すものを確かめる。</p>
 <!-- diagram:a-27 -->
 <div class="fig">
-<svg viewBox="0 0 1180 516" role="img" aria-label="BDD のループ（案）。実装チームが GitHub Actions で回す。1 読む: Issue のラベル loop:run で起動し、凍結した仕様書（spec/vN）・設計の YAML・知識を読む。2 test-writer が凍結した単体テスト仕様（設計チームの test-designer が書いたパターンと期待値）とシナリオの層のタグを読む。3 test-writer がステップ定義と単体テスト（1 パターン 1 テスト）を先に書き、落ちることを確かめる。4 implementer が実装する（仕様書と期待値は直せない）。5 単体・API・E2E の順に回し、落ちたら記録して 3・4 へ戻る（上限 5 周の案）。6 観点を分けた AI のレビュー。7 E2E とエビデンス（結果・スクリーンショット・動画・trace・ログ・版・費用・対応表）。8 人の受入（エビデンスを確かめて PR を承認）。上限・仕様の誤りの疑い・検査を弱めたい・費用の上限のときは人を呼んで止める。hooks・CODEOWNERS・ルールセットがループの外から合格の条件を守る。" style="width:100%;height:auto;min-width:min(100%,967px);max-width:1180px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
-  <defs><marker id="a27m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="a27a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker><marker id="a27w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker><marker id="a27g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker><marker id="a27c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
-  <text x="20" y="24" text-anchor="start" font-size="13.5" font-weight="700" fill="var(--accent2)">BDD のループ（実装チーム） — 凍結した仕様書を読み、E2E まで通してから人を呼ぶ</text>
-  <rect x="20" y="70" width="270" height="104" rx="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.8"/>
-  <text x="32" y="91" font-size="13" font-weight="700" fill="var(--text)">1 読む</text>
-  <text x="32" y="110" font-size="10.5" fill="var(--muted)">Issue に loop:run → Actions が起動</text>
-  <text x="32" y="126" font-size="10.5" fill="var(--muted)">仕様書（spec/vN）・設計の YAML</text>
-  <text x="32" y="142" font-size="10.5" fill="var(--muted)">知識（版を指定）を読む</text>
-  <text x="278" y="91" text-anchor="end" font-size="10" font-weight="700" fill="var(--muted)">Skill build-loop</text>
-  <rect x="310" y="70" width="270" height="104" rx="9" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.8"/>
-  <text x="322" y="91" font-size="13" font-weight="700" fill="var(--text)">2 テストの仕様を読む</text>
-  <text x="322" y="110" font-size="10.5" fill="var(--muted)">単体テスト仕様（UT）と</text>
-  <text x="322" y="126" font-size="10.5" fill="var(--muted)">シナリオの層のタグを読む</text>
-  <text x="322" y="142" font-size="10.5" fill="var(--muted)">穴があれば止めて設計へ</text>
-  <text x="568" y="91" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">test-writer</text>
-  <rect x="600" y="70" width="270" height="104" rx="9" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.8"/>
-  <text x="612" y="91" font-size="13" font-weight="700" fill="var(--text)">3 テストを先に書く</text>
-  <text x="612" y="110" font-size="10.5" fill="var(--muted)">ステップ定義と単体テスト</text>
-  <text x="612" y="126" font-size="10.5" fill="var(--muted)">1 パターン 1 テスト（UT の ID）</text>
-  <text x="612" y="142" font-size="10.5" fill="var(--muted)">落ちることを確かめる（赤）</text>
-  <text x="858" y="91" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">test-writer</text>
-  <rect x="890" y="70" width="270" height="104" rx="9" fill="color-mix(in srgb,var(--ok) 6%,var(--bg2))" stroke="var(--ok)" stroke-width="1.8"/>
-  <text x="902" y="91" font-size="13" font-weight="700" fill="var(--text)">4 実装する</text>
-  <text x="902" y="110" font-size="10.5" fill="var(--muted)">API・画面・移行のコード</text>
-  <text x="902" y="126" font-size="10.5" fill="var(--muted)">仕様書と期待値は直せない</text>
-  <text x="902" y="142" font-size="10.5" fill="var(--muted)">（hooks H3 が止める）</text>
-  <text x="1148" y="91" text-anchor="end" font-size="10" font-weight="700" fill="var(--ok)">implementer</text>
-  <rect x="890" y="236" width="270" height="104" rx="9" fill="color-mix(in srgb,var(--ok) 6%,var(--bg2))" stroke="var(--ok)" stroke-width="1.8"/>
-  <text x="902" y="257" font-size="13" font-weight="700" fill="var(--text)">5 回す</text>
-  <text x="902" y="276" font-size="10.5" fill="var(--muted)">単体 → API → E2E の順</text>
-  <text x="902" y="292" font-size="10.5" fill="var(--muted)">E2E はプレビューの環境</text>
-  <text x="902" y="308" font-size="10.5" fill="var(--muted)">落ちたら記録して戻る</text>
-  <text x="1148" y="257" text-anchor="end" font-size="10" font-weight="700" fill="var(--ok)">Actions（ci・e2e）</text>
-  <rect x="600" y="236" width="270" height="104" rx="9" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.8"/>
-  <text x="612" y="257" font-size="13" font-weight="700" fill="var(--text)">6 AI がレビューする</text>
-  <text x="612" y="276" font-size="10.5" fill="var(--muted)">仕様との一致・セキュリティ</text>
-  <text x="612" y="292" font-size="10.5" fill="var(--muted)">保守性と規約</text>
-  <text x="612" y="308" font-size="10.5" fill="var(--muted)">指摘があれば 4 へ戻る</text>
-  <text x="858" y="257" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">review ×3</text>
-  <rect x="310" y="236" width="270" height="104" rx="9" fill="color-mix(in srgb,var(--accent) 6%,var(--bg2))" stroke="var(--accent)" stroke-width="1.8"/>
-  <text x="322" y="257" font-size="13" font-weight="700" fill="var(--text)">7 E2E とエビデンス</text>
-  <text x="322" y="276" font-size="10.5" fill="var(--muted)">結果・スクリーンショット・動画</text>
-  <text x="322" y="292" font-size="10.5" fill="var(--muted)">trace・ログ・版・費用</text>
-  <text x="322" y="308" font-size="10.5" fill="var(--muted)">要件とシナリオの対応表</text>
-  <text x="568" y="257" text-anchor="end" font-size="10" font-weight="700" fill="var(--accent)">evidence-reporter</text>
-  <rect x="20" y="236" width="270" height="104" rx="9" fill="color-mix(in srgb,var(--warn) 12%,var(--bg2))" stroke="var(--warn)" stroke-width="1.8"/>
-  <text x="32" y="257" font-size="13" font-weight="700" fill="var(--text)">8 人の受入</text>
-  <text x="32" y="276" font-size="10.5" fill="var(--muted)">エビデンスを確かめる</text>
-  <text x="32" y="292" font-size="10.5" fill="var(--muted)">PR を承認（CODEOWNERS）</text>
-  <text x="32" y="308" font-size="10.5" fill="var(--muted)">→ マージとリリース</text>
-  <text x="278" y="257" text-anchor="end" font-size="10" font-weight="700" fill="var(--warn)">PM・業務の担当</text>
-  <path d="M290,122 L306,122" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a27m)"/>
-  <path d="M580,122 L596,122" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a27m)"/>
-  <path d="M870,122 L886,122" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a27m)"/>
-  <path d="M1025,174 L1025,232" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a27m)"/>
-  <path d="M890,288 L854,288" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a27m)"/>
-  <path d="M600,288 L564,288" fill="none" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#a27m)"/>
-  <path d="M310,288 L274,288" fill="none" stroke="var(--warn)" stroke-width="1.8" marker-end="url(#a27w)"/>
-  <path d="M1160,288 H1172 V48 H735 V66" fill="none" stroke="var(--ng)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#a27w)"/>
-  <text x="950" y="43" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ng)">落ちた: 失敗を記録して 3・4 へ戻る（上限 5 周の案）</text>
-  <rect x="20" y="370" width="370" height="104" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="5 4"/>
-  <text x="32" y="391" font-size="13" font-weight="700" fill="var(--text)">人を呼んで止める（loop:blocked）</text>
-  <text x="32" y="410" font-size="10.5" fill="var(--muted)">やり直しの上限に達した</text>
-  <text x="32" y="426" font-size="10.5" fill="var(--muted)">仕様の誤りの疑い（シナリオが矛盾する）</text>
-  <text x="32" y="442" font-size="10.5" fill="var(--muted)">検査やテストを弱めたい</text>
-  <text x="32" y="458" font-size="10.5" fill="var(--muted)">費用の上限に達した</text>
-  <rect x="410" y="370" width="370" height="104" rx="9" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8"/>
-  <text x="422" y="391" font-size="13" font-weight="700" fill="var(--text)">ループの外で守る（AI が変えられない）</text>
-  <text x="422" y="410" font-size="10.5" fill="var(--muted)">hooks H3: 仕様書（features・design・unit）と期待値の書き換えを止める</text>
-  <text x="422" y="426" font-size="10.5" fill="var(--muted)">hooks H6: 速い検査が通るまで終わらせない</text>
-  <text x="422" y="442" font-size="10.5" fill="var(--muted)">CODEOWNERS: specs/ は PM と業務の担当</text>
-  <text x="422" y="458" font-size="10.5" fill="var(--muted)">ルールセット: main は PR と検査の合格が必須</text>
-  <rect x="800" y="370" width="360" height="104" rx="9" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1.4"/>
-  <text x="812" y="391" font-size="13" font-weight="700" fill="var(--text)">残すもの</text>
-  <text x="812" y="410" font-size="10.5" fill="var(--muted)">エビデンス: Actions の成果物 → S3（AWS ができたら）</text>
-  <text x="812" y="426" font-size="10.5" fill="var(--muted)">実行の記録: 周回の数・費用・人の介入</text>
-  <text x="812" y="442" font-size="10.5" fill="var(--muted)">状態はランナーの外（Issue と PR）に置く</text>
-  <text x="812" y="458" font-size="10.5" fill="var(--muted)">不安定なテストは隔離して Issue にする</text>
-  <text x="590" y="500" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--muted)">全体が案。上限の周回の数・費用の上限・E2E の道具（N43）は未決。合格の条件（仕様書と期待値）は、ループの中の AI が変えられない場所に置く</text>
+<svg viewBox="0 -28 1084 850" role="img" aria-label="BDD のループ（案）。担当ごとの横の帯に、1 読む、2 テストの仕様を読む、3 テストを先に書く、4 実装する、5 回す、6 AI がレビューする、7 E2E とエビデンス、8 人の受入を並べた業務フロー。5 で落ちたら 3・4 へ戻り、6 の指摘は 4 へ戻る。下に、人を呼んで止める条件、ループの外で合格の条件を守る仕組み、残すもの。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+  <defs><marker id="aA27" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA27" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
+  <rect x="0" y="34" width="1084" height="116" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="0" y="34" width="134" height="116" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="150" width="1084" height="86" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="150" width="134" height="86" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="236" width="1084" height="86" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="0" y="236" width="134" height="86" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="322" width="1084" height="100" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="322" width="134" height="100" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="422" width="1084" height="86" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="0" y="422" width="134" height="86" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="508" width="1084" height="86" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="508" width="134" height="86" fill="var(--bg4)" stroke="var(--border)"/>
+  <g transform="translate(6.0,542.0)"><circle cx="8.50" cy="4.82" r="3.54" fill="none" stroke="var(--text)" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.70 16.29 Q2.12 9.35 8.50 9.35 Q14.88 9.35 15.30 16.29" fill="none" stroke="var(--text)" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <path d="M205 56 L205 68" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA27)"/>
+  <path d="M240 105 L303 105 L303 156" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA27)"/>
+  <path d="M354 193 L366 193" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA27)"/>
+  <path d="M417 230 L417 279 L480 279" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA27)"/>
+  <path d="M531 242 L531 105 L594 105" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA27)"/>
+  <path d="M696 105 L759 105 L759 328" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA27)"/>
+  <path d="M810 365 L873 365 L873 428" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA27)"/>
+  <path d="M924 465 L987 465 L987 514" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA27)"/>
+  <path d="M1038 551 L1057 551" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA27)"/>
+  <path d="M645 68 L645 22 L417 22 L417 156" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aA27)"/>
+  <path d="M759 402 L759 414 L531 414 L531 316" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aA27)"/>
+  <text x="9" y="88.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">build-loop と</text>
+  <text x="9" y="105.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">Actions</text>
+  <text x="9" y="198" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">test-writer</text>
+  <text x="9" y="284" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">implementer</text>
+  <text x="9" y="368.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">review-*</text>
+  <text x="9" y="385.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">（3 観点）</text>
+  <text x="9" y="461.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">evidence-</text>
+  <text x="9" y="478.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">reporter</text>
+  <text x="31" y="547.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">PM・業務の</text>
+  <text x="31" y="564.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">担当</text>
+  <rect x="138" y="68" width="102" height="74" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="189" y="92.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">読む</text>
+  <text x="189" y="109.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">凍結した仕様と</text>
+  <text x="189" y="126.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">知識を読む</text>
+  <circle cx="144" cy="64" r="9" fill="var(--text)"/>
+  <text x="144" y="68.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">1</text>
+  <rect x="252" y="156" width="102" height="74" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="303" y="171.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">テストの</text>
+  <text x="303" y="189.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">仕様を読む</text>
+  <text x="303" y="206.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">穴があれば</text>
+  <text x="303" y="223.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">止めて設計へ</text>
+  <circle cx="258" cy="152" r="9" fill="var(--text)"/>
+  <text x="258" y="156.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">2</text>
+  <rect x="366" y="156" width="102" height="74" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="417" y="171.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">テストを</text>
+  <text x="417" y="189.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">先に書く</text>
+  <text x="417" y="206.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">落ちるのを</text>
+  <text x="417" y="223.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">確かめる（赤）</text>
+  <circle cx="372" cy="152" r="9" fill="var(--text)"/>
+  <text x="372" y="156.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">3</text>
+  <rect x="480" y="242" width="102" height="74" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="531" y="266.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">実装する</text>
+  <text x="531" y="283.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕様書と期待値</text>
+  <text x="531" y="300.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">は直せない</text>
+  <circle cx="486" cy="238" r="9" fill="var(--text)"/>
+  <text x="486" y="242.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">4</text>
+  <rect x="594" y="68" width="102" height="74" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="645" y="92.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">回す</text>
+  <text x="645" y="109.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">単体→API</text>
+  <text x="645" y="126.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">→E2E の順</text>
+  <circle cx="600" cy="64" r="9" fill="var(--text)"/>
+  <text x="600" y="68.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">5</text>
+  <rect x="708" y="328" width="102" height="74" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="759" y="344" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">レビュー</text>
+  <text x="759" y="361" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕様との一致</text>
+  <text x="759" y="378" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">セキュリティ</text>
+  <text x="759" y="395" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">保守性と規約</text>
+  <circle cx="714" cy="324" r="9" fill="var(--text)"/>
+  <text x="714" y="328.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">6</text>
+  <rect x="822" y="428" width="102" height="74" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="873" y="443.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">E2E と</text>
+  <text x="873" y="461.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">エビデンス</text>
+  <text x="873" y="478.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">証拠をまとめる</text>
+  <text x="873" y="495.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">道具は未決 N43</text>
+  <circle cx="828" cy="424" r="9" fill="var(--text)"/>
+  <text x="828" y="428.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">7</text>
+  <rect x="936" y="514" width="102" height="74" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="987" y="538.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">人の受入</text>
+  <text x="987" y="555.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">PR を承認し</text>
+  <text x="987" y="572.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">マージ・リリース</text>
+  <circle cx="942" cy="510" r="9" fill="var(--text)"/>
+  <text x="942" y="514.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">8</text>
+  <circle cx="205" cy="48" r="8" fill="var(--text)"/>
+  <text x="221" y="52.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">Issue に loop:run</text>
+  <circle cx="1066" cy="551" r="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.6"/><circle cx="1066" cy="551" r="5" fill="var(--text)"/>
+  <text x="531" y="15" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">落ちた: 失敗を記録して 3・4 へ戻る（上限 5 周の案）</text>
+  <text x="622" y="408" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">指摘があれば 4 へ戻る</text>
+  <rect x="0" y="608" width="356" height="156" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="10" y="639.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">人を呼んで止める（loop:blocked）</text>
+  <text x="10" y="656.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">やり直しの上限に達した（5 周の案）</text>
+  <text x="10" y="673.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">仕様の誤りの疑い（シナリオが矛盾する）</text>
+  <text x="10" y="690.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">検査やテストを弱めたい</text>
+  <text x="10" y="707.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">費用の上限に達した（額は未決）</text>
+  <text x="10" y="724.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)"> </text>
+  <text x="10" y="741.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)"> </text>
+  <rect x="364" y="608" width="356" height="156" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="374" y="639.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">ループの外で守る（AI が変えられない）</text>
+  <text x="374" y="656.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">hooks H3: 仕様書と期待値の書き換えを止める</text>
+  <text x="374" y="673.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">（features・design・unit）</text>
+  <text x="374" y="690.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">hooks H6: 速い検査が通るまで終わらせない</text>
+  <text x="374" y="707.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">CODEOWNERS: specs/ は PM と業務の担当</text>
+  <text x="374" y="724.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">ルールセット: main は PR と検査の合格が必須</text>
+  <text x="374" y="741.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)"> </text>
+  <rect x="728" y="608" width="356" height="156" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="738" y="639.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">残すもの</text>
+  <text x="738" y="656.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">エビデンス: 結果・スクリーンショット・動画・</text>
+  <text x="738" y="673.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">trace・ログ・版・費用・対応表</text>
+  <text x="738" y="690.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">Actions の成果物 → S3（AWS ができたら）</text>
+  <text x="738" y="707.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">実行の記録: 周回の数・費用・人の介入</text>
+  <text x="738" y="724.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">状態はランナーの外（Issue と PR）に置く</text>
+  <text x="738" y="741.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">不安定なテストは隔離して Issue にする</text>
+  <text x="542" y="784" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">全体が案。周回の上限の数・費用の上限の額・E2E の道具（N43）は未決。合格の条件（仕様書と期待値）は、ループの中の AI が変えられない場所に置く</text>
+  <text x="10" y="812" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
+  <circle cx="59" cy="808" r="9.5" fill="var(--text)"/><text x="59" y="812.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">1</text>
+  <text x="74" y="812" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">段の順番</text>
+  <circle cx="149.0" cy="808" r="8" fill="var(--text)"/>
+  <text x="164" y="812" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">始まり</text>
+  <circle cx="227.0" cy="808" r="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.6"/><circle cx="227.0" cy="808" r="5" fill="var(--text)"/>
+  <text x="242" y="812" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">終わり</text>
+  <rect x="296.0" y="800" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="328" y="812" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">合格の条件を守る所</text>
+  <path d="M454.0 808 L488.0 808" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA27)"/>
+  <text x="494" y="812" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">次の段へ</text>
+  <path d="M560.0 808 L594.0 808" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aA27)"/>
+  <text x="600" y="812" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">戻り</text>
 </svg>
 </div>
 <!-- /diagram:a-27 -->
@@ -654,13 +719,18 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>#</th><th>段</th><th>誰が</th><th>中身</th><th>出すもの</th></tr></thead><tbody>
 <tr><td>1</td><td>読む</td><td>Skill <code>build-loop</code></td><td>Issue のラベル <code>loop:run</code> で Actions が起動。凍結した仕様書（<code>spec/vN</code>）・詳細の YAML・知識（版を指定）を読む</td><td>作業の計画（PR の本文）</td></tr>
 <tr><td>2</td><td>テストの仕様を読む</td><td><code>test-writer</code></td><td>凍結した単体テスト仕様（<code>specs/unit/</code>）とシナリオの層のタグを読み、作るテストの一覧を出す。仕様に穴があれば止める（§4.3）</td><td>作るテストの一覧（PR の本文）</td></tr>
-<tr><td>3</td><td>テストを先に書く</td><td><code>test-writer</code></td><td>ステップ定義・単体テスト（単体テスト仕様の 1 パターンを 1 テスト。名前に <code>UT-NNN</code>）を書き、<strong>落ちることを確かめる</strong>（赤）。書き終えたら PR の本文の状態の表に、期待値を「確定」とした版（コミット）を記録する。以降の変更は hooks H3 が止め、要るときは <code>loop:blocked</code> で人が承認する</td><td><code>tests/steps/</code>・<code>tests/unit/</code></td></tr>
+<tr><td>3</td><td>テストを先に書く</td><td><code>test-writer</code></td><td>ステップ定義と単体テストを書き、<strong>落ちることを確かめる</strong>（赤）。単体テストは単体テスト仕様の 1 パターンを 1 テストにし、名前に <code>UT-NNN</code> を入れる</td><td><code>tests/steps/</code>・<code>tests/unit/</code></td></tr>
 <tr><td>4</td><td>実装する</td><td><code>implementer</code></td><td>API・画面・移行のコード。モジュールの依存の向きは設計のモジュール構成に従う</td><td><code>src/</code></td></tr>
 <tr><td>5</td><td>回す</td><td>Actions（<code>ci</code>・<code>e2e</code>）</td><td>単体 → API → E2E の順。E2E はプレビューの環境（いまは Vercel、AWS の検証環境ができたらそちら）</td><td>テストの結果</td></tr>
 <tr><td>6</td><td>AI がレビューする</td><td><code>review-spec</code>・<code>review-security</code>・<code>review-quality</code></td><td>観点を分けたコードレビュー。指摘があれば 4 へ戻る</td><td>レビューのコメント</td></tr>
 <tr><td>7</td><td>E2E とエビデンス</td><td><code>evidence-reporter</code></td><td>凍結した版のシナリオを全部回し、エビデンスをまとめる（§6）</td><td>PR の本文・Actions の成果物</td></tr>
 <tr><td>8</td><td>人の受入</td><td>PM・業務の担当</td><td>エビデンスを確かめ、PR を承認する（CODEOWNERS）</td><td>マージ・リリース</td></tr>
 </tbody></table></div>
+<p>段 3 を書き終えたら、期待値の扱いを次のようにする。</p>
+<ul>
+<li>期待値を「確定」とした版（コミット）を、PR の本文の状態の表に記録する</li>
+<li>以降の変更は hooks H3 が止める。変更が要るときは <code>loop:blocked</code> にして、人が承認する</li>
+</ul>
 <p>5 で落ちたら、失敗の内容（どのシナリオのどのステップか、ログ）を PR に記録して 3・4 へ戻る。<strong>テストが間違っていると AI が判断しても、自分では直さず止める</strong>（§4.3）。</p>
 <h3>4.2 状態はランナーの外に置く</h3>
 <p>Actions のランナーは使い捨てなので、ループの状態は GitHub に置く。</p>
@@ -674,24 +744,26 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h3>4.3 止めて人を呼ぶ条件</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>条件</th><th>人が見ること</th></tr></thead><tbody>
-<tr><td>やり直しの上限に達した（5 周の案。根拠は無く、G1 で測って決める。確認事項一覧の AI-09-3）</td><td>仕様が難しすぎるか、設計が足りないか</td></tr>
+<tr><td>やり直しの上限に達した（5 周の案）</td><td>仕様が難しすぎるか、設計が足りないか</td></tr>
 <tr><td>仕様の誤りが疑われる（シナリオどうしが矛盾する・詳細の YAML と食い違う）</td><td>設計チームに差し戻すか</td></tr>
 <tr><td>検査やテストを弱めたくなった（期待値の変更・テストの削除・スキップ）</td><td><strong>人だけが決める。</strong> AI には許さない</td></tr>
 <tr><td>費用の上限に達した（上限の額は決めていない）</td><td>続けるか</td></tr>
 <tr><td>凍結した版にない振る舞いが要る</td><td>仕様の追加（設計チームへ）</td></tr>
 <tr><td>単体テスト仕様に無いパターンが要る・仕様の期待値が誤っていそう</td><td>単体テスト仕様の版を上げるか（設計チームへ。テストを黙って足さない）</td></tr>
 </tbody></table></div>
+<p>上限の 5 周に根拠は無い。最初の 1 機能を通す段階（§8 の G1）で測って決める（確認事項一覧の AI-09-3）。</p>
 <h3>4.4 合格の条件を守る</h3>
-<p>aq.dev の記事は、AI のエージェントが、期待値を固定の値で返す・落ちるテストを書き換えたり消したりする・検査の仕掛けを触る、といった近道を取る事例を挙げ、これを悪意ではなく「検査を通せと言われて最短の道を選んだ」結果だとしている。<strong>対策は、近道をループの外から塞ぐこと。</strong></p>
+<p>aq.dev の記事は、AI のエージェントが取る近道の事例を挙げている。期待値を固定の値で返す、落ちるテストを書き換えたり消したりする、検査の仕掛けを触る、などだ。記事はこれを悪意ではなく、「検査を通せと言われて最短の道を選んだ」結果だとしている。<strong>対策は、近道をループの外から塞ぐことだ。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>守り</th><th>何を止めるか</th><th>置き場所</th></tr></thead><tbody>
-<tr><td>hooks H3（<code>PreToolUse</code>）</td><td><code>implementer</code>・<code>review-*</code>・<code>release-engineer</code> が <code>specs/features/</code>・<code>specs/design/</code> と確定したテストの期待値を書き換える。<code>test-writer</code> も確定のあとは止める（業務の値は <code>specs/design/</code> の YAML にも置くため、YAML も守る）</td><td>案件の <code>settings.json</code>（汎用版から写す。D-20。インプリメント設計「エージェントチームとハーネス」 §8.6）</td></tr>
+<tr><td>hooks H3（<code>PreToolUse</code>）</td><td><code>implementer</code>・<code>review-*</code>・<code>release-engineer</code> が <code>specs/features/</code>・<code>specs/design/</code> と確定したテストの期待値を書き換える。<code>test-writer</code> も確定のあとは止める</td><td>案件の <code>settings.json</code>（汎用版から写す。D-20。インプリメント設計「エージェントチームとハーネス」 §8.6）</td></tr>
 <tr><td>hooks H6（<code>Stop</code>）</td><td>速い検査が落ちたまま「終わった」と言う</td><td>同上</td></tr>
 <tr><td>CODEOWNERS</td><td><code>specs/features/</code>・<code>specs/design/</code> の変更を PM と業務の担当の承認なしにマージする</td><td><code>.github/CODEOWNERS</code></td></tr>
 <tr><td>ルールセット</td><td>検査の合格なしのマージ・force push</td><td>GitHub の設定</td></tr>
 <tr><td><code>spec-check</code></td><td>凍結した版と PR の版の、シナリオと詳細の YAML の差（PR で変わっていたら人の承認を要求）</td><td>Actions</td></tr>
 <tr><td>エビデンスの版</td><td>古い版のシナリオで通した結果を出す</td><td>エビデンスに仕様のタグとコミットを必ず入れる（§6.2）</td></tr>
 </tbody></table></div>
+<p><code>specs/design/</code> の YAML も守るのは、業務の値を YAML にも置くためだ。</p>
 <h3>4.5 不安定なテスト</h3>
 <p>E2E は環境やタイミングで落ちることがある。<strong>落ちたテストを AI が「不安定だから」と飛ばすのは近道と区別できない。</strong></p>
 <div class="table-wrap"><table>
@@ -710,11 +782,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>7 E2E とエビデンス</td><td>現新比較の結果（観点ごとの差の件数と分類・不一致 0）をエビデンスに足す</td></tr>
 <tr><td>8 人の受入</td><td><code>@changed</code> のシナリオと、許容する差・意図した差の一覧を人が確かめる</td></tr>
 </tbody></table></div>
-<p><strong>golden master は現行の動きを記録するだけで、正しさは示さない。</strong> 現行の不具合を引き継ぐか直すかは人が決め、直すものは非互換の一覧かトレーサビリティマトリックスに載せて「意図した差」にする。不一致を AI が「許容」に分類し直すことは許さない（hooks H3・H12 が現新比較方針書・非互換の一覧と <code>tests/golden/</code> を守る案）。</p>
+<p><strong>golden master は現行の動きを記録するだけで、正しさは示さない。</strong> 現行の不具合を引き継ぐか直すかは人が決める。直すものは、非互換の一覧かトレーサビリティマトリックスに載せて「意図した差」にする。不一致を AI が「許容」に分類し直すことは許さない（hooks H3・H12 が現新比較方針書・非互換の一覧と <code>tests/golden/</code> を守る案）。</p>
 <hr>
 <h2 id="h5">5. テストの観点の選び方</h2>
 <h3>5.1 観点</h3>
-<p><code>test-designer</code>（<strong>設計チーム</strong>。インプリメント設計「エージェントチームとハーネス」 §5.7）は、シナリオと詳細の YAML を見て、次の観点のどれを使うかを選ぶ。単体の層のパターンは単体テスト仕様に書き、設計の承認で凍結する。</p>
+<p>テストの観点は、<code>test-designer</code> が選ぶ。<code>test-designer</code> は<strong>設計チーム</strong>の担当だ（インプリメント設計「エージェントチームとハーネス」 §5.7）。シナリオと詳細の YAML を見て、次の観点のどれを使うかを決める。単体の層のパターンは単体テスト仕様に書き、設計の承認で凍結する。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>観点</th><th>使うとき</th><th>例（§3.3 の与信）</th></tr></thead><tbody>
 <tr><td>同値分割</td><td>入力がいくつかのまとまりに分かれる</td><td>与信の残りの内 / 外</td></tr>
@@ -750,7 +822,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>playwright-bdd</strong>（推し）</td><td>9.2.1・MIT・「Playwright のランナーで BDD のテスト」</td><td>Gherkin を Playwright のテストに変換して、Playwright のランナー・並列・trace・レポートをそのまま使える（想定。確認事項一覧の AI-09-1）</td><td>第三者の道具。Playwright の版に追従が要る（想定）</td></tr>
 <tr><td>Cucumber.js + Playwright</td><td>@cucumber/cucumber 13.3.0（MIT）、@playwright/test 1.66.1（Apache-2.0）</td><td>Cucumber の本家。情報が多い（想定）</td><td>ブラウザの起動・並列・trace を自分でつなぐ（想定）</td></tr>
 </tbody></table></div>
-<p><strong>推しの理由</strong>: エビデンス（trace・動画・スクリーンショット）を Playwright の標準の機能で揃えられる。Zenn の記事の連載は Cucumber と Playwright の組み合わせを扱っている（第 2 回は読んでいない。確認事項一覧の AI-09-2）。決めるのは N43。</p>
+<p><strong>推しの理由</strong>: エビデンス（trace・動画・スクリーンショット）を Playwright の標準の機能でそろえられる。Zenn の記事の連載は Cucumber と Playwright の組み合わせを扱っている（第 2 回は読んでいない。確認事項一覧の AI-09-2）。どちらの道具にするかは未決だ（N43）。</p>
 <h3>6.2 エビデンスの中身</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>中身</th><th>どこに</th></tr></thead><tbody>
@@ -774,7 +846,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>5</td><td>テストと仕様書の変更が PR に含まれていない（含まれていれば理由と承認）</td></tr>
 </tbody></table></div>
 <h3>6.4 打鍵との関係</h3>
-<p><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §9 のソフトウェアファクトリーでは、テストのあとに「打鍵（Playwright で画面を操作し、人が結果を確かめる）」を置いている。<strong>本書の 8（人の受入）は、打鍵とは別の関門だ。</strong> 打鍵は段階反映のあとに置き、人の確認は反映を止めない案になっている。本書の人の受入はマージの前に置き、人が承認するまで止める。打鍵で使う道具（Playwright の画面操作と録画）は、本書の 7 のエビデンスと共通にできる。直近（G1〜G2）はマージの前で人が受け入れる。近い将来に受入を AI の承認へ移すか、人へ回す範囲をどこまでにするかは台帳の候補 N33（例外として人へ回す範囲）と確認事項一覧の AR-06-39 で未決だ。</p>
+<p><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §9 のソフトウェアファクトリーは、テストのあとに「打鍵（Playwright で画面を操作し、人が結果を確かめる）」を置いている。<strong>本書の 8（人の受入）は、打鍵とは別の関門だ。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>関門</th><th>いつ</th><th>反映を止めるか</th></tr></thead><tbody>
+<tr><td>打鍵</td><td>段階反映のあと</td><td>人の確認は反映を止めない案</td></tr>
+<tr><td>本書の人の受入（8）</td><td>マージの前</td><td>人が承認するまで止める</td></tr>
+</tbody></table></div>
+<p>打鍵で使う道具（Playwright の画面操作と録画）は、本書の 7 のエビデンスと共通にできる。</p>
+<p>直近（G1〜G2）は、マージの前で人が受け入れる。近い将来に受入を AI の承認へ移すか、人へ回す範囲をどこまでにするかは未決だ（例外として人へ回す範囲の候補 N33。確認事項一覧の AR-06-39）。</p>
 <hr>
 <h2 id="h7">7. 仕様書の置き場所</h2>
 <div class="table-wrap"><table>
@@ -793,7 +872,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>G2</td><td>Actions の <code>build-loop</code> で回す。<code>spec-check</code>・対応表・エビデンスを自動にする。例のマッピングを顧客と 1 回行う</td><td>人がループを起動するだけで、受入の手前まで進む</td></tr>
 <tr><td>G3</td><td>複数の機能を並行して回す（ランナーを AWS に移す）。仕様のカタログへ同期する</td><td>同時に 3 機能以上が回り、費用の上限の中に収まる</td></tr>
 </tbody></table></div>
-<p>G1 の 1 機能は、<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> の要件定義チームと設計チームの試しも兼ねる。<strong>2 月からの要件定義（1/31 の期限。D-10 要件定義を始められる状態にする期限）に向けて急ぐのは要件定義チーム（<a href="../system-implementation-design.html">システムインプリメント設計（親）</a> §7 の第 1）で、BDD のループは実装フェーズまでに G1 を終える案だ。</strong> 道具（N43）は G1 を始める前に決める。</p>
+<p>G1 の 1 機能は、<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> の要件定義チームと設計チームの試しも兼ねる。</p>
+<p>2 月から要件定義を始めるため急ぐのは要件定義チームで、BDD のループは実装フェーズまでに G1 を終える案だ。1/31 は要件定義を始められる状態にする期限だ（D-10）。要件定義チームは <a href="../system-implementation-design.html">システムインプリメント設計（親）</a> §7 の第 1 に置いている。E2E の道具（N43）は G1 を始める前に決める。</p>
 <hr>
 <h2 id="h9">9. 採らなかった案</h2>
 <div class="table-wrap"><table>
@@ -809,7 +889,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h2 id="h10">10. 出典</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>出典</th><th>取得</th><th>使ったところ</th></tr></thead><tbody>
-<tr><td><a href="https://zenn.dev/amanotakeshi/articles/03184f9316b416">第１回：BDD（振る舞い駆動開発）とは？AI時代における仕様管理への解決策（Zenn）</a></td><td>curl（2,778 字）。オーナーから渡された記事</td><td>§2.2</td></tr>
+<tr><td><a href="https://zenn.dev/amanotakeshi/articles/03184f9316b416">第１回：BDD（振る舞い駆動開発）とは？AI時代における仕様管理への解決策（Zenn）</a></td><td>curl（2,778 字）</td><td>§2.2</td></tr>
 <tr><td><a href="https://cucumber.io/docs/bdd/">Behaviour-Driven Development（Cucumber）</a></td><td>curl（6,352 字）</td><td>§2.1</td></tr>
 <tr><td><a href="https://cucumber.io/docs/bdd/example-mapping/">Example Mapping（Cucumber）</a></td><td>curl（1,558 字）</td><td>§3.5</td></tr>
 <tr><td><a href="https://cucumber.io/docs/bdd/better-gherkin/">Writing better Gherkin（Cucumber）</a></td><td>curl（4,821 字）</td><td>§3.1・§3.2</td></tr>
@@ -828,7 +908,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a></li>
 <li><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — ソフトウェアファクトリー（§9）</li>
 </ul>
-  <p class="updated">生成: 2026-12-31 19:22</p>
+  <p class="updated">生成: 2026-12-31 19:55</p>
 </div>
 
 <div id="figBar">

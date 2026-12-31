@@ -437,16 +437,32 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>受ける物</strong>: <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>・<a href="../system-implementation-design.html">システムインプリメント設計</a>。<strong>この文書で受け持つ成果物</strong>: 「E-3 AI 駆動開発の方式」。</p>
 <!-- /diagram:o-01 -->
 <p><strong>何を作りたいか（将来像・ブループリント・知識の一覧・生成の流れ）は <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> にある。</strong> 本書はそれを動かすための部品の設計である。知識 K1〜K9、手順 1〜9、生成の段階 G1〜G3 は同書の番号をそのまま使う。</p>
+<p>本書で使う番号は次のとおり。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>番号</th><th>指すもの</th><th>中身がある所</th></tr></thead><tbody>
+<tr><td>K1〜K9</td><td>Claude Code に渡す知識。K1 業務、K2 データの型、K3 エンティティ台帳、K4 判定ルール、K5 アーキ標準、K6 決定と未決、K7 案件の入力、K8 実物の形（DB のスキーマ）、K9 過去の受託・SES の業務知識</td><td><a href="../system-implementation-design.html">システムインプリメント設計</a> §2.3</td></tr>
+<tr><td>手順 1〜9</td><td>生成の流れの順番</td><td><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §4</td></tr>
+<tr><td>G1〜G3</td><td>生成の段階</td><td><a href="../system-implementation-design.html">システムインプリメント設計</a> §2.4</td></tr>
+<tr><td>V1〜V8</td><td>機械検査</td><td>本書 §5</td></tr>
+<tr><td>L- / X-</td><td>工程の仕組み / 工程をまたぐ仕組み</td><td><a href="../system-implementation-design.html">システムインプリメント設計</a> §3</td></tr>
+<tr><td>Q- / N / D-</td><td>未決 / 未決の候補 / 決定</td><td><a href="../open-questions.html">未決事項台帳</a></td></tr>
+</tbody></table></div>
+<p>業務の担当が承認するのは業務用語と業務プロセス、データスチュワードが承認するのは台帳の差分（区分・正本・履歴）である（§7）。直しは PR で出し、形式・分類・区分の根拠・テナント・履歴・用語などを機械で検査する案である（§5。まだ作っていない）。</p>
 <hr>
 <h2 id="h0">1. 扱う仕組み</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>#</th><th>仕組み</th><th>状況（2026-12-07 実測。X-13・X-14 は 2026-12-16）</th><th>根拠（実測）</th></tr></thead><tbody>
-<tr><td>L-05</td><td>基本設計</td><td>❌ 本リポジトリに無し</td><td>decision-cockpit に <code>basic-design</code> あり</td></tr>
-<tr><td>L-07</td><td>設計レビュー</td><td>❌ 本リポジトリに無し</td><td>decision-cockpit に多観点レビュアー 3 種あり</td></tr>
-<tr><td>X-13</td><td>知識の正本と版管理</td><td><span class="badge b-ng">❌ 無し</span></td><td><code>knowledge/</code> は未作成。構成案は §2</td></tr>
-<tr><td>X-14</td><td>過去の受託・SES の知識の取り込み</td><td><span class="badge b-ng">❌ 無し</span></td><td>棚卸し未着手。使ってよい範囲（N31）が未決</td></tr>
+<thead><tr><th>仕組み（番号）</th><th>状況（2026-12-07 実測。知識の 2 つは 2026-12-16）</th><th>根拠（実測）</th></tr></thead><tbody>
+<tr><td>基本設計（L-05）</td><td>❌ 本リポジトリに無し</td><td>decision-cockpit に <code>basic-design</code> あり</td></tr>
+<tr><td>設計レビュー（L-07）</td><td>❌ 本リポジトリに無し</td><td>decision-cockpit に多観点レビュアー 3 種あり</td></tr>
+<tr><td>知識の正本と版管理（X-13）</td><td><span class="badge b-ng">❌ 無し</span></td><td><code>knowledge/</code> は未作成。構成案は §2</td></tr>
+<tr><td>過去の受託・SES の知識の取り込み（X-14）</td><td><span class="badge b-ng">❌ 無し</span></td><td>棚卸し未着手。使ってよい範囲（N31）が未決</td></tr>
 </tbody></table></div>
-<p><a href="../system-implementation-design.html">システムインプリメント設計</a> §3 の L-05 基本設計・L-07 設計レビュー・X-13・X-14 を受け持つ。X-14 は<strong>システムインプリメント設計 §2.3 の K9（過去の受託開発・SES の業務知識）を <code>knowledge/past/</code> に取り込む仕組み</strong>である。取り込む前に N31（使ってよい範囲）を決める必要があるため、中身はまだ書かない。L-17 図の生成（ER 図。サブ設計は無い。システムインプリメント設計 §5.2）と X-03 ルール体系（<a href="01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a>）は<strong>使う側</strong>だ。X-11 の中身（共通マスタの形）は <a href="05-product-standards.html">インプリメント設計「プロダクトの標準」</a> で決め、本書は検査で守らせる側だ。</p>
+<p>本書は、この 4 つ（<a href="../system-implementation-design.html">システムインプリメント設計</a> §3）を受け持つ。</p>
+<ul>
+<li><strong>過去の知識の取り込み（X-14）</strong>は、過去の受託開発・SES の業務知識（K9。システムインプリメント設計 §2.3）を <code>knowledge/past/</code> に取り込む仕組みである。取り込む前に使ってよい範囲（N31）を決める必要があるため、中身はまだ書かない</li>
+<li>図の生成（L-17。ER 図。サブ設計は無い。システムインプリメント設計 §5.2）とルール体系（X-03。<a href="01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a>）は、本書の仕組みを<strong>使う側</strong>だ</li>
+<li>共通データ構造（X-11）の中身（共通マスタの形）は <a href="05-product-standards.html">インプリメント設計「プロダクトの標準」</a> で決め、本書は検査で守らせる側だ</li>
+</ul>
 <hr>
 <h2 id="h1">2. リポジトリの構成（案）</h2>
 <pre><code>knowledge-repo/            ← 製品リポジトリの中か、知識専用か（N11）
@@ -484,23 +500,34 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><code>uses[]</code></td><td><code>{app: 販売, use: 読む, in_process: true, same_value: true}</code> を 2 件以上</td><td>使うアプリ</td></tr>
 <tr><td><code>history</code> / <code>scope</code></td><td>有効期間 / テナント</td><td>履歴 / 範囲</td></tr>
 <tr><td><code>terms[]</code></td><td>品目、商品</td><td>（新規。業務用語への参照）</td></tr>
-<tr><td><code>depends_on[]</code></td><td>Q-40（MDM にどこまで上げるか）</td><td>（本文の Q-NN）</td></tr>
+<tr><td><code>depends_on[]</code></td><td>MDM にどこまで上げるか（Q-40）</td><td>（本文の Q-NN）</td></tr>
 <tr><td><code>identity_needed</code></td><td>true（同じ品目だと識別する必要がある）</td><td>（新規。データモデル §3.2 の問い）</td></tr>
-<tr><td><code>exception_reason</code></td><td>空（V3 の (a)・(b) に当たる行だけ必須）</td><td>（新規。(a) を満たさない理由、または複数のアプリが処理中に使うのに個別にした理由。データモデル §3.2 の 7 件の「値が別」「照会だけ」など）</td></tr>
+<tr><td><code>exception_reason</code></td><td>空（区分の検査 V3 の (a)・(b) に当たる行だけ必須）</td><td>（新規。下の 1 つ目の箇条）</td></tr>
 </tbody></table></div>
-<p><strong><code>in_process</code>・<code>same_value</code>・<code>identity_needed</code> がデータモデルに無かった列だ。</strong> データモデルでは本文で判断していた。データモデルで個別にした理由「値が別」（I7・I10・I12・P6 など）は <code>same_value: false</code> で表す。<strong><code>same_value: false</code> の行も、V3 の (b) に当たれば理由の記入が要る</strong>（見落としを拾うため、あえて人に一言書かせる）。<strong>この 3 項目でデータモデル §3.2 の判定をすべて表せるかは確かめていない</strong>（<a href="../verification-items.html">確認事項一覧</a> の AI-02-6）。</p>
+<ul>
+<li><code>exception_reason</code> に書くのは、V3 の (a) を満たさない理由か、複数のアプリが処理中に使うのに個別にした理由である（データモデル §3.2 の 7 件の「値が別」「照会だけ」など）</li>
+</ul>
+<p><strong><code>in_process</code>・<code>same_value</code>・<code>identity_needed</code> がデータモデルに無かった列だ。</strong> データモデルでは本文で判断していた。</p>
+<ul>
+<li>データモデルで個別にした理由「値が別」（I7・I10・I12・P6 など）は <code>same_value: false</code> で表す</li>
+<li><strong><code>same_value: false</code> の行も、V3 の (b) に当たれば理由の記入が要る</strong>。見落としを拾うため、あえて人に一言書かせる</li>
+<li><strong>この 3 項目でデータモデル §3.2 の判定をすべて表せるかは確かめていない</strong>（<a href="../verification-items.html">確認事項一覧</a> の AI-02-6）</li>
+</ul>
 <hr>
 <h2 id="h3">4. Skill と Subagent（案）</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>部品</th><th>役割</th><th>手元の資産</th></tr></thead><tbody>
+<thead><tr><th>部品</th><th>役割</th><th>現状</th></tr></thead><tbody>
 <tr><td>Skill <code>knowledge-import</code></td><td>データモデルの Markdown の表を YAML 台帳に変換する（G1 で 1 度）</td><td>無し</td></tr>
-<tr><td>Skill <code>model-gen</code></td><td>手順 1〜5 を通す。読む範囲を決め、data-architect に渡し、検査して PR を出す</td><td>本リポジトリの <code>/company-erp</code> が近い形（L0〜L2・PR）</td></tr>
+<tr><td>Skill <code>model-gen</code></td><td>手順 1〜5 を通す。読む範囲を決め、data-architect に渡し、検査して PR を出す</td><td>本リポジトリの <code>/company-erp</code> が近い形（3 層レビュー L0〜L2・PR）</td></tr>
 <tr><td>Skill <code>arch-gen</code></td><td>データモデルの承認後に、アプリ構成と ADR を作る</td><td>無し</td></tr>
-<tr><td>Subagent <code>data-architect</code></td><td>台帳の差分・ER・DDL 案（<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §5.6 の案を採る場合、DDL は台帳の YAML から生成器が作る）</td><td>本リポジトリにある（<code>.claude/agents/</code>）</td></tr>
+<tr><td>Subagent <code>data-architect</code></td><td>台帳の差分・ER・DDL 案（表の下の箇条）</td><td>本リポジトリにある（<code>.claude/agents/</code>）</td></tr>
 <tr><td>Subagent <code>system-architect</code></td><td>アプリ構成・イベント・API</td><td>本リポジトリにある</td></tr>
 <tr><td>Hooks（手元の検査）</td><td>PR を出す前に、手元で V1〜V8 を走らせる（Actions の <code>validate</code> と同じスクリプト）</td><td>本リポジトリの L0（<code>review-erp-docs.sh</code> を手で実行）が近い形。Hooks にはしていない</td></tr>
 <tr><td>L2 レビュー</td><td>独立した文脈で採点する</td><td><code>/company-erp</code> の L2 と同じ形</td></tr>
 </tbody></table></div>
+<ul>
+<li><code>data-architect</code> の DDL 案は、<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §5.6 の案を採る場合、台帳の YAML から生成器が作る</li>
+</ul>
 <hr>
 <h2 id="h4">5. 機械検査 V1〜V8（案）</h2>
 <div class="table-wrap"><table>
@@ -514,10 +541,17 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>V7</td><td>用語</td><td>表・列の名前が業務用語集にあるか（無ければ同じ PR に用語の追加があるか）</td><td>K1</td></tr>
 <tr><td>V8</td><td>未決と決定</td><td>未決（Q-NN）に依存する箇所に印があるか。決定済み（D-NN）と矛盾しないか</td><td>K6</td></tr>
 </tbody></table></div>
-<p><strong>V1〜V3 は G1 で作れる</strong>（YAML と台帳だけで判定できるため）。V4〜V6 は DDL が要るので G2、V7・V8 は用語集と決定の YAML ができてからだ。DDL を台帳の YAML から生成する案（<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §5.6）を採れば、V4〜V6 は生成した DDL を読む。</p>
+<p>検査は、次の順で作れる。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>検査</th><th>作れる時期と理由</th></tr></thead><tbody>
+<tr><td><strong>V1〜V3</strong></td><td><strong>生成の段階 G1 で作れる</strong>。YAML と台帳だけで判定できる</td></tr>
+<tr><td>V4〜V6</td><td>生成の段階 G2。DDL が要る</td></tr>
+<tr><td>V7・V8</td><td>用語集と決定の YAML ができてから</td></tr>
+</tbody></table></div>
+<p>DDL を台帳の YAML から生成する案（<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §5.6）を採れば、V4〜V6 は生成した DDL を読む。</p>
 <hr>
 <h2 id="h5">6. GitHub の設定</h2>
-<p>Issue テンプレート・CODEOWNERS・ルールセット・Actions（validate / review / publish / sync）は <a href="03-github.html">インプリメント設計「GitHub」</a> §3 にまとめた。本リポジトリでの実績も同じ表にある。</p>
+<p>Issue テンプレート・CODEOWNERS・ルールセット・Actions（validate / review / publish / sync）は <a href="03-github.html">インプリメント設計「GitHub」</a> §3 にまとめた。本リポジトリでの実績も同じ節にある。</p>
 <hr>
 <h2 id="h6">7. 人の役割</h2>
 <div class="table-wrap"><table>
@@ -527,7 +561,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>アーキ担当</td><td>アプリ構成・ADR・判定ルールの変更</td><td><code>knowledge/arch/</code>・<code>knowledge/rules/</code></td></tr>
 <tr><td>業務の担当</td><td>業務用語・業務プロセス</td><td><code>knowledge/business/</code></td></tr>
 </tbody></table></div>
-<p><strong>誰がスチュワードになるかは未決</strong>（<a href="../open-questions.html">未決事項台帳</a> §4 の N14）。</p>
+<p><strong>データスチュワードを誰にするかは未決</strong>（<a href="../open-questions.html">未決事項台帳</a> §4 の N14）。</p>
 <hr>
 <h2 id="h7">8. 再現テスト（GrowthNow 自身で確かめる）</h2>
 <div class="table-wrap"><table>
@@ -547,7 +581,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="../architecture/04-data.html">データモデル</a> — 台帳の中身（63 エンティティ）と判定基準</li>
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> — 承認と検査の設定</li>
 </ul>
-  <p class="updated">生成: 2026-12-31 19:22</p>
+  <p class="updated">生成: 2026-12-31 19:55</p>
 </div>
 
 <div id="figBar">
