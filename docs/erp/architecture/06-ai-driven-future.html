@@ -893,12 +893,12 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>生成の段階</th><th>データ管理の段階との対応</th></tr></thead><tbody>
 <tr><td>G1</td><td>データ管理の段階 1 と同じ作業（台帳の YAML 化・CODEOWNERS・Actions の検査）</td></tr>
-<tr><td>G2</td><td>データ管理の段階 1 の範囲の中（知識の置き場所に AWS を使わない。環境（IaC）と運用の AWS は検証環境ができたときから。§9.10・§9.11）</td></tr>
+<tr><td>G2</td><td>時期はデータ管理の段階 1 の後。知識の置き場所に AWS を使わない点は段階 1 と同じ（環境（IaC）と運用の AWS は検証環境ができたときから。§9.10・§9.11）</td></tr>
 <tr><td>G3</td><td>データ管理の段階 2〜3（Glue Data Catalog。AWS Context は東京に無く、使うかは N9（メタデータや照会を東京の外で扱ってよいか）次第）</td></tr>
 </tbody></table></div>
 <div class="table-wrap"><table>
 <thead><tr><th>生成の段階</th><th>時期（案）</th><th>やること</th><th>前提</th></tr></thead><tbody>
-<tr><td><strong>G1</strong></td><td>事前整理中（〜1 月）</td><td>データモデルの表を YAML 台帳にする（<code>knowledge-import</code>）。V1〜V3 を Actions で動かす。CODEOWNERS とルールセットを仮の承認者で試す（正式な承認者は N14）</td><td><strong>N7</strong>（定義の原本を GitHub に置くか）、N10（知識の形式）、N11（知識のリポジトリ）</td></tr>
+<tr><td><strong>G1</strong></td><td>事前整理中（〜1 月）。1 月は任意の試行（事前整理の計画 3-3）</td><td>データモデルの表を YAML 台帳にする（<code>knowledge-import</code>）。V1〜V3 を Actions で動かす。CODEOWNERS とルールセットを仮の承認者で試す（正式な承認者は N14）</td><td><strong>N7</strong>（定義の原本を GitHub に置くか）、N10（知識の形式）、N11（知識のリポジトリ）</td></tr>
 <tr><td><strong>G2</strong></td><td>要件定義の後半〜概要設計</td><td><code>model-gen</code> を作り、再現テスト（<a href="../implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> §8）。L2 を Actions で。V4〜V8</td><td>G1、N13（再現テストの合格基準）、N14（データスチュワード）</td></tr>
 <tr><td><strong>G3</strong></td><td>概要設計以降</td><td>他の案件・顧客の導入へ（ハーネスは汎用版のリポジトリから案件のリポジトリを作って配る。D-20）。DDL の適用、Glue Data Catalog への同期（データ管理の段階 2〜3）</td><td>AWS の検証環境（D-12 で本番 AWS と決定。データ管理の段階 2 の前提）、Glue の業務文脈・検索が東京で使えること（未確認）、N12（顧客ごとの知識の置き方）</td></tr>
 </tbody></table></div>
@@ -1250,7 +1250,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 <li>GrowthNow のソフトウェアファクトリー（図 A-24）の原本: <a href="drawio/a-24-software-factory.drawio">a-24-software-factory.drawio</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-31 16:48</p>
+  <p class="updated">生成: 2026-12-31 16:52</p>
 </div>
 
 <div id="figBar">
