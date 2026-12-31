@@ -10,7 +10,7 @@
 | 成果物 | E-4 |
 | 対象 | GrowthNow（データドリブン ERP） |
 | 期限 | 2027-01-31 = **2 月に要件定義を始められる状態にする期限**（D-10）。要件定義・概要設計は 2 月以降 |
-| 更新日 | 2026-12-16 |
+| 更新日 | 2026-12-31 |
 | 前提 | **案件は未確定。** 特定顧客向けではなく自社製品の要件定義 |
 | 履歴・確認事項 | [改版履歴](revision-history.md) ・ [確認事項一覧](verification-items.md) ・ [未決事項台帳](open-questions.md) |
 
@@ -234,7 +234,7 @@ ERP の文書と成果物には、次の ID とタグを付けている。**同�
 | 接頭辞 | 意味 | 範囲 | 置き場所 |
 |---|---|---|---|
 | **PM** | PJ 運営（Project Management）。計画・台帳・一覧 | `PM-01` PJ 運営ガイド / `PM-02` 事前整理の計画 / `PM-03` 成果物一覧 / `PM-04` 未決事項台帳 / `PM-05` 図の棚卸し / `PM-06` 改版履歴 / `PM-07` 確認事項一覧 | `docs/erp/` 直下 |
-| **AR** | アーキテクチャ（ARchitecture）。ERP 製品をどう作るか | `AR-00`〜`AR-06`・`AR-09`〜`AR-13`（07・08 は欠番） | `architecture/` |
+| **AR** | アーキテクチャ（ARchitecture）。ERP 製品をどう作るか | `AR-00`〜`AR-06`・`AR-09`〜`AR-15`（07・08 は欠番） | `architecture/` |
 | **AI** | AI 駆動開発。開発の仕組み（インプリメント設計） | `AI-00` 親 / `AI-01`〜`AI-10` サブ | `system-implementation-design.md` と `implementation/` |
 | **LB** | 学習（ERP 入門。Learning Basics）。番号はファイル名の番号と同じ | `LB-00`〜`LB-60` | `basics/` |
 
@@ -305,7 +305,7 @@ AI 駆動開発の将来像（`AR-06`）と、そこから分けた 3 本（`AR-
 | A-8 | ブランディング素案 | 約束する価値・名前・トーン | 合 投 | 素案 | — | ⚪ | ○ |
 | A-9 | マーケティング素案 | 誰にどう届けるか | 合 投 | 素案 | [ビジネスアーキテクチャ](architecture/01-business.md)（`AR-01`） | 🟡 | ○ |
 | B-1 | **スコープ定義（対象 / 対象外）** | 境界の明示。これが無いと際限なく広がる | 合 開 | 対象・対象外の線だけ | [プログラム計画](../../.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md)の対象 4 領域（ID なし・組織の決定記録）・[アーキテクチャ全体像](architecture/00-overview.md)（`AR-00`） | 🟡 | ◎ |
-| C-4 | **概念データモデル** | 「全データを保有」の実体 | 開 | 叩き台 | [データモデル](architecture/04-data.md)（`AR-04`）・[データの置き場所と管理](architecture/05-data-future.md)（`AR-05`） | 🟡 | ◎ |
+| C-4 | **概念データモデル** | 「全データを保有」の実体 | 開 | 叩き台 | [データモデル](architecture/04-data.md)（`AR-04`。分けた頁: [エンティティの一覧](architecture/14-entity-list.md)・[取引の仕分けと項目](architecture/15-transaction-items.md)）・[データの置き場所と管理](architecture/05-data-future.md)（`AR-05`） | 🟡 | ◎ |
 | C-5 | **外部 IF 一覧** | 内部 8 / 外部 11 / 商流 3 | 合 開 | 済 | [プログラム計画](../../.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md)§2（ID なし・組織の決定記録） | ✅ | ◎ |
 | D-2 | **マルチテナント要件** | 分離水準。後から変えられない | 開 | 方式の候補だけ | [ERP 入門「全データ保有とマルチテナント」](basics/05-data-tenant.md)（`LB-05`）・[インフラ構成](architecture/03-infrastructure.md)（`AR-03`）・データモデル（`AR-04`）・[インプリメント設計「プロダクトの標準」](implementation/05-product-standards.md)（`AI-05`） | 🟡 | ◎ |
 | E-1 | アーキテクチャ方針 | 概要設計への橋渡し | 開 | ブループリント | アーキテクチャ全体像（`AR-00`）・[システム構成](architecture/02-system.md)（`AR-02`）・データモデル（`AR-04`）・データの置き場所と管理（`AR-05`） | 🟡 | ◎ |

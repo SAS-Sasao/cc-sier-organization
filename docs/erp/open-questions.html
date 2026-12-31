@@ -557,9 +557,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>ID</th><th>問い</th><th>決まらないと</th><th>影響する文書・箇所</th><th>状態（決める人・期限は案）</th></tr></thead><tbody>
 <tr><td>N1</td><td>全テナント共通のコード（税率・通貨・祝日）を、どのスキーマに置くか</td><td><a href="architecture/03-infrastructure.html">インフラ構成</a> §4.1 の「全テーブルに <code>tenant_id</code>」と矛盾したまま。税率の改定の配り方が決まらない</td><td><a href="architecture/04-data.html">データモデル</a> §1.3、<a href="architecture/05-data-future.html">データの置き場所と管理</a> §2.4 の食い違い 1</td><td>🔴 未決（未起票。決める人（案）アーキ、期限（案）12/19、Q-40 と同時）</td></tr>
 <tr><td>N2</td><td>自社の会社と取引先を、法人の共通台帳で揃えるか</td><td>グループ会社間の取引で、同じ法人を 2 回登録することになる</td><td>データモデル §2.3</td><td>🔴 未決（未起票。アーキ + 業務、12/26）</td></tr>
-<tr><td>N3</td><td>承認経路（O15）を共通の仕組みにするか、各アプリに持たせるか</td><td>アプリごとに承認の作りがばらばらになる。承認の受付（TR-72）を共通にするかも決まらない</td><td>データモデル §3.2・§5.5</td><td>🔴 未決（未起票。企画 + アーキ、1/9）</td></tr>
+<tr><td>N3</td><td>承認経路（O15）を共通の仕組みにするか、各アプリに持たせるか</td><td>アプリごとに承認の作りがばらばらになる。承認の受付（TR-72）を共通にするかも決まらない</td><td>データモデル §3.2、<a href="architecture/15-transaction-items.html">取引の仕分けと項目</a> §5</td><td>🔴 未決（未起票。企画 + アーキ、1/9）</td></tr>
 <tr><td>N4</td><td>取引条件（P11）をハブサービス（MDM）に置くか</td><td>販売の請求と会計の債権で、締め日・支払日がずれうる</td><td>データモデル §3.2</td><td>🔴 未決（未起票。業務 + アーキ、12/26）</td></tr>
-<tr><td>N5</td><td>在庫をハブサービスに置く場合、引当（I14）はどのサービスが行うか</td><td>受注と在庫の整合を誰が守るかが決まらない</td><td>データモデル §3.3・§5.4.2、<a href="architecture/12-service-hub.html">サービス HUB の作り方</a> §1・§2</td><td>🔴 未決（未起票。アーキ、12/19、Q-40 と同時）</td></tr>
+<tr><td>N5</td><td>在庫をハブサービスに置く場合、引当（I14）はどのサービスが行うか</td><td>受注と在庫の整合を誰が守るかが決まらない</td><td><a href="architecture/14-entity-list.html">エンティティの一覧</a> §2.3、<a href="architecture/15-transaction-items.html">取引の仕分けと項目</a> §4.2、<a href="architecture/12-service-hub.html">サービス HUB の作り方</a> §1・§2</td><td>🔴 未決（未起票。アーキ、12/19、Q-40 と同時）</td></tr>
 <tr><td>N6</td><td>配信方式の段階 1（同じ DB の <code>hub</code> を直接読む）でも、各アプリにマスタのローカルコピーを持たせるか</td><td><a href="architecture/02-system.html">システム構成</a> §2 の 1 とデータの置き場所と管理 §2.4 の 3 が食い違ったまま。ハブサービスや DB が止まったときに何を続けられるかが決まらない（N25 と一緒に決める）</td><td>データの置き場所と管理 §2.4 の食い違い 3</td><td>🔴 未決（未起票。アーキ、12/26）</td></tr>
 <tr><td>N7</td><td>定義の原本を GitHub に置くか（カタログを原本にするか）</td><td>定義の承認の流れが決まらない。データ管理の段階 1 が始められない</td><td><a href="architecture/13-data-meaning.html">データの意味の管理</a> §3・§3.1、<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §6・§2.3、<a href="architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a> §2</td><td>🔴 未決（未起票。決める人（案）アーキ + 業務、期限（案）12/26）</td></tr>
 <tr><td>N8</td><td>顧客向けの用語集・指標定義を製品の機能にするか</td><td>Q-06（BI ツール不要の水準）の答えの形が決まらない</td><td><a href="architecture/13-data-meaning.html">データの意味の管理</a> §3.1・§5.2</td><td>🔴 未決（未起票。企画、1/9）</td></tr>
@@ -574,9 +574,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>N17</td><td>本番の適用の承認者と作業の時間帯</td><td>本番の Environments を設定できない</td><td>インフラ構成 §8.4</td><td>🔴 未決（未起票の候補。決める人（案）: オーナー + 運用 / 期限（案）: 本番段階の前）</td></tr>
 <tr><td>N18</td><td>Glue のカタログを全環境に持つか、本番だけか</td><td><code>sync-catalog</code> の対象と費用が決まらない</td><td>インフラ構成 §8.3</td><td>🔴 未決（未起票の候補。決める人（案）: アーキ担当 / 期限（案）: 検証段階の前）</td></tr>
 <tr><td>N19</td><td>Aurora の自動検出の一般提供を待つか、クローラで始めるか</td><td>技術メタが載る時期が決まらない</td><td>インフラ構成 §8.3</td><td>🔴 未決（未起票の候補。決める人（案）: アーキ担当 / 期限（案）: 検証段階の前）</td></tr>
-<tr><td>N20</td><td>リアルタイムの線（線 1〜3）をどこに引くか。選択肢: 案（1 秒・数分・当日）のまま / 変える</td><td>同期 API の数と、ハブ（入口）に求める可用性が決まらない</td><td>データモデル §5.3、データの置き場所と管理 §1.5</td><td>🔴 未決（未起票。オーナー + 業務、12/18）</td></tr>
+<tr><td>N20</td><td>リアルタイムの線（線 1〜3）をどこに引くか。選択肢: 案（1 秒・数分・当日）のまま / 変える</td><td>同期 API の数と、ハブ（入口）に求める可用性が決まらない</td><td><a href="architecture/15-transaction-items.html">取引の仕分けと項目</a> §3、データの置き場所と管理 §1.5</td><td>🔴 未決（未起票。オーナー + 業務、12/18）</td></tr>
 <tr><td>N21</td><td>サービス HUB をどの形にするか。選択肢: A / B / 折衷案（推し）。費用の試算（P3）の後に決める</td><td>システムアーキテクチャ全体図（図 A-01）、インフラ構成、システム構成の連携の規則が描けない</td><td><a href="architecture/12-service-hub.html">サービス HUB の作り方</a> §1・§2・§3、データの置き場所と管理 §3、<a href="architecture/00-overview.html">アーキテクチャ全体像</a> §1.2（図 A-01）のサービス HUB（「未決 N21」の札）</td><td>🔴 未決（未起票。オーナー + アーキ、1/8）</td></tr>
-<tr><td>N22</td><td>与信の消費と操作の記録を共通にするか（承認は N3）。選択肢: 両方 / 一部 / 個別アプリに残す</td><td>データモデルの P12 の判定を変えるか、ハブサービスの範囲（Q-40）とデータモデルの一覧が決まらない</td><td>データモデル §5.5、データの置き場所と管理 §1.5</td><td>🔴 未決（未起票。オーナー + 業務、12/25）</td></tr>
+<tr><td>N22</td><td>与信の消費と操作の記録を共通にするか（承認は N3）。選択肢: 両方 / 一部 / 個別アプリに残す</td><td>データモデルの P12 の判定を変えるか、ハブサービスの範囲（Q-40）とエンティティの一覧が決まらない</td><td><a href="architecture/15-transaction-items.html">取引の仕分けと項目</a> §5、データの置き場所と管理 §1.5</td><td>🔴 未決（未起票。オーナー + 業務、12/25）</td></tr>
 <tr><td>N23</td><td>ブランディング・マーケティングを社内で誰が持つか（素案のレビュー役）</td><td>1-7・1-8 の方向が決まらない</td><td><a href="pre-project-plan.html">事前整理の計画</a> §2.1</td><td>🔴 未起票の候補（決める人: オーナー / 期限: 12/25）</td></tr>
 <tr><td>N24</td><td>期限を過ぎた 32 件（2026-12-31 時点。🔴 のみ。12/12 が 7 件、12/19 が 19 件、12/26 が 6 件）の期限を、D-10 に合わせて引き直すか</td><td>台帳の期限が意味を失う</td><td>事前整理の計画 §3</td><td>⚪ 保留（オーナーの返事〔2026-12-31〕は「引き直しはまだいい」。期限は変えていない）</td></tr>
 <tr><td>N25</td><td>ハブ（入口）が止まったとき、引当・与信を使う受注をどうするか（N6 と同じ問いを引当・与信に広げたもの。N6 と一緒に決める。N6 に吸収してもよい）。選択肢: 仮受付で登録し復旧後に引当 / 止める / 一部の品目だけ止める</td><td>システム構成 §2 の「既存取引先の受注は続けられる」と、同期 API の範囲が両立しない</td><td>データの置き場所と管理 §1.5、サービス HUB の作り方 §2</td><td>🔴 未決（未起票。オーナー + アーキ、1/8）</td></tr>
@@ -643,21 +643,21 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>効く箇所</th><th>決まらないと</th></tr></thead><tbody>
 <tr><td>Q-40</td><td><a href="architecture/04-data.html">データモデル</a> §6.1（全体）</td><td>データモデル全体が仮置きのまま。同書 §6.1 の「中」（推奨案）が確定しない</td></tr>
-<tr><td>Q-02</td><td>データモデル §3</td><td>データ HUB 方式を前提にしている。崩れると同節の「置き場所（正本）」の列がすべて変わる</td></tr>
+<tr><td>Q-02</td><td>データモデル §1、<a href="architecture/14-entity-list.html">エンティティの一覧</a> §2</td><td>データ HUB 方式を前提にしている。崩れると同節の「置き場所（正本）」の列がすべて変わる</td></tr>
 <tr><td>Q-05</td><td><a href="architecture/05-data-future.html">データの置き場所と管理</a> §2.3（データモデルの整理）</td><td>履歴の持ち方（推奨）が確定しない</td></tr>
 <tr><td>Q-01</td><td>データモデル §4.1</td><td>「顧客が足した項目」（<code>ext</code>）の範囲が決まらない</td></tr>
 <tr><td>Q-03 / Q-36</td><td>データモデル §1.3、データの置き場所と管理 §2.4</td><td>テナントごとのゴールデンマスタ・名寄せの範囲と、製品共通コードの置き場所（食い違い 1）が決まらない</td></tr>
-<tr><td>Q-29 / Q-35</td><td>データの置き場所と管理 §2.5（データモデル §3 の正本も）</td><td>「今の持ち主」などの想定がすべて確かめられない</td></tr>
+<tr><td>Q-29 / Q-35</td><td>データの置き場所と管理 §2.5（<a href="architecture/14-entity-list.html">エンティティの一覧</a> §2 の正本も）</td><td>「今の持ち主」などの想定がすべて確かめられない</td></tr>
 <tr><td>Q-33</td><td>データの置き場所と管理 §2.1・§2.2・§2.4 の 3</td><td>配信方式の段階 1（<code>hub</code> を直接読む）を前提にした箇所が確定しない</td></tr>
 <tr><td>Q-37</td><td>データの置き場所と管理 §2.5</td><td>B2（マスタの所有権をハブサービス〈MDM〉へ移す合意が前提）の扱いが決まらない</td></tr>
-<tr><td>Q-31</td><td>データモデル §3.3</td><td>P14・P16・I4・I13・I14 の置き場所が確定しない</td></tr>
-<tr><td>Q-39</td><td>データモデル §3.3</td><td>X6・X11・X12、O10・O14 の置き場所が確定しない</td></tr>
+<tr><td>Q-31</td><td><a href="architecture/14-entity-list.html">エンティティの一覧</a> §2</td><td>P14・P16・I4・I13・I14 の置き場所が確定しない</td></tr>
+<tr><td>Q-39</td><td><a href="architecture/14-entity-list.html">エンティティの一覧</a> §2</td><td>X6・X11・X12、O10・O14 の置き場所が確定しない</td></tr>
 <tr><td>Q-32</td><td>データの置き場所と管理 §2.6</td><td>分析だけで使うデータを全社 ID で結ぶ先が決まらない</td></tr>
 <tr><td>N1</td><td>データモデル §1.3、データの置き場所と管理 §2.4 の食い違い 1</td><td><a href="architecture/03-infrastructure.html">インフラ構成</a> §4.1 の「全テーブルに <code>tenant_id</code>」と矛盾したまま。税率の改定の配り方が決まらない</td></tr>
 <tr><td>N2</td><td>データモデル §2.3</td><td>グループ会社間の取引で、同じ法人を 2 回登録することになる</td></tr>
-<tr><td>N3</td><td>データモデル §3.2・§5.5</td><td>アプリごとに承認の作りがばらばらになる。承認の受付（TR-72）を共通にするかも決まらない</td></tr>
+<tr><td>N3</td><td>データモデル §3.2、<a href="architecture/15-transaction-items.html">取引の仕分けと項目</a> §5</td><td>アプリごとに承認の作りがばらばらになる。承認の受付（TR-72）を共通にするかも決まらない</td></tr>
 <tr><td>N4</td><td>データモデル §3.2</td><td>販売の請求と会計の債権で、締め日・支払日がずれうる</td></tr>
-<tr><td>N5</td><td>データモデル §3.3・§5.4.2</td><td>受注と在庫の整合を誰が守るかが決まらない</td></tr>
+<tr><td>N5</td><td><a href="architecture/14-entity-list.html">エンティティの一覧</a> §2.3、<a href="architecture/15-transaction-items.html">取引の仕分けと項目</a> §4.2</td><td>受注と在庫の整合を誰が守るかが決まらない</td></tr>
 <tr><td>N6</td><td>データの置き場所と管理 §2.4 の食い違い 3</td><td><a href="architecture/02-system.html">システム構成</a> §2 の 1 とデータの置き場所と管理 §2.4 の 3 が食い違ったまま。ハブサービスや DB が止まったときに何を続けられるかが決まらない（N25〈ハブ（入口）が止まったときの受注〉と一緒に決める）</td></tr>
 </tbody></table></div>
 <h4><a href="architecture/05-data-future.html">データの置き場所と管理</a></h4>
@@ -666,22 +666,22 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>D-12</td><td><a href="architecture/13-data-meaning.html">データの意味の管理</a> §3</td><td>データ管理の段階 2 以降は AWS を前提にできる（決定済み: 本番 AWS・PoC は Vercel）。検証環境はまだ無い</td></tr>
 <tr><td>Q-06</td><td><a href="architecture/13-data-meaning.html">データの意味の管理</a> §5.2</td><td>顧客向けの用語集・指標定義の置き場所が決まらない</td></tr>
 <tr><td>Q-32</td><td><a href="architecture/13-data-meaning.html">データの意味の管理</a> §4.1</td><td>リネージ・Lake Formation・Data Quality を使うか判断できない</td></tr>
-<tr><td>Q-40 / Q-05</td><td>データの置き場所と管理 §1.0、<a href="architecture/13-data-meaning.html">データの意味の管理</a> §2</td><td>カタログに載せる「区分」「履歴」の値が<a href="architecture/04-data.html">データモデル</a>の仮置きのまま。サービス HUB に上げる共通（共通 6 件を上げる前提。候補 3 件のうち与信・操作の記録は N22、承認は N3）が確定しない</td></tr>
+<tr><td>Q-40 / Q-05</td><td>データの置き場所と管理 §1.0、<a href="architecture/13-data-meaning.html">データの意味の管理</a> §2</td><td>カタログに載せる「区分」「履歴」の値が<a href="architecture/14-entity-list.html">エンティティの一覧</a>の仮置きのまま。サービス HUB に上げる共通（共通 6 件を上げる前提。候補 3 件のうち与信・操作の記録は N22、承認は N3）が確定しない</td></tr>
 <tr><td>Q-01</td><td><a href="architecture/13-data-meaning.html">データの意味の管理</a> §5.2</td><td>顧客が足した項目の説明をどこに持つかが決まらない</td></tr>
 <tr><td>Q-36</td><td><a href="architecture/13-data-meaning.html">データの意味の管理</a> §5.1</td><td>同節のデータの置き場所と同じく、契約・SLA で決まる</td></tr>
-<tr><td>Q-33</td><td>データの置き場所と管理 §1・§2</td><td>即時は同期 API、それ以外はイベントか定時の処理（データモデル §5.3）という仮置きが確定しない</td></tr>
+<tr><td>Q-33</td><td>データの置き場所と管理 §1・§2</td><td>即時は同期 API、それ以外はイベントか定時の処理（<a href="architecture/15-transaction-items.html">取引の仕分けと項目</a> §3）という仮置きが確定しない</td></tr>
 <tr><td>Q-34</td><td><a href="architecture/12-service-hub.html">サービス HUB の作り方</a> §2</td><td>案 A・折衷案は PostgreSQL のジョブ表で始める前提（<a href="architecture/02-system.html">システム構成</a> §3）。案 B は最初から要る</td></tr>
-<tr><td>Q-31</td><td>データモデル §5.4</td><td>購買を仮に入れた（TR-20・21）ままになる</td></tr>
-<tr><td>Q-39</td><td>データモデル §5.4</td><td>会計・経費を仮に入れた（TR-60〜62）ままになる</td></tr>
-<tr><td>N3</td><td>データモデル §5.5</td><td>承認の受付（TR-72）を共通の候補にしたまま</td></tr>
+<tr><td>Q-31</td><td><a href="architecture/15-transaction-items.html">取引の仕分けと項目</a> §4</td><td>購買を仮に入れた（TR-20・21）ままになる</td></tr>
+<tr><td>Q-39</td><td><a href="architecture/15-transaction-items.html">取引の仕分けと項目</a> §4</td><td>会計・経費を仮に入れた（TR-60〜62）ままになる</td></tr>
+<tr><td>N3</td><td><a href="architecture/15-transaction-items.html">取引の仕分けと項目</a> §5</td><td>承認の受付（TR-72）を共通の候補にしたまま</td></tr>
 <tr><td>N5</td><td><a href="architecture/12-service-hub.html">サービス HUB の作り方</a> §1・§2</td><td>ハブサービス（MDM。案 A）か引当サービス（案 B）かが決まらない</td></tr>
 <tr><td>N6</td><td>データの置き場所と管理 §2.4 の食い違い 3</td><td>止まったときに何を続けるかが決まらない。N25（ハブ（入口）が止まったときの受注）と一緒に決める</td></tr>
 <tr><td>N7</td><td><a href="architecture/13-data-meaning.html">データの意味の管理</a> §3・§3.1</td><td>定義の承認の流れが決まらない。データ管理の段階 1 が始められない</td></tr>
 <tr><td>N8</td><td><a href="architecture/13-data-meaning.html">データの意味の管理</a> §3.1・§5.2</td><td>Q-06（BI ツール不要の水準）の答えの形が決まらない</td></tr>
 <tr><td>N9</td><td><a href="architecture/13-data-meaning.html">データの意味の管理</a> §5.1</td><td>AWS Context を検討できるかが決まらない</td></tr>
-<tr><td>N20</td><td>データモデル §5.3、データの置き場所と管理 §1.5</td><td>同期 API の数と、ハブ（入口）に求める可用性が決まらない</td></tr>
+<tr><td>N20</td><td><a href="architecture/15-transaction-items.html">取引の仕分けと項目</a> §3、データの置き場所と管理 §1.5</td><td>同期 API の数と、ハブ（入口）に求める可用性が決まらない</td></tr>
 <tr><td>N21</td><td><a href="architecture/12-service-hub.html">サービス HUB の作り方</a> §1・§2・§3、データの置き場所と管理 §3</td><td>システムアーキテクチャ全体図（図 A-01）、<a href="architecture/03-infrastructure.html">インフラ構成</a>、システム構成の連携の規則が描けない</td></tr>
-<tr><td>N22</td><td>データモデル §5.5、データの置き場所と管理 §1.5</td><td>データモデルの P12 の判定を変えるか、ハブサービスの範囲（Q-40）とデータモデルの一覧が決まらない</td></tr>
+<tr><td>N22</td><td><a href="architecture/15-transaction-items.html">取引の仕分けと項目</a> §5、データの置き場所と管理 §1.5</td><td>データモデルの P12 の判定を変えるか、ハブサービスの範囲（Q-40）とエンティティの一覧が決まらない</td></tr>
 <tr><td>N25</td><td>データの置き場所と管理 §1.5、サービス HUB の作り方 §2</td><td>システム構成 §2 の「既存取引先の受注は続けられる」と、同期 API の範囲が両立しない</td></tr>
 <tr><td>N26</td><td>データの置き場所と管理 §1.0</td><td>同書 §2 のマスタの流れと、システム構成の「データ HUB 方式」の中身が決まらない。サービス HUB がマスタの写しを持つなら「両方」の区分に移る</td></tr>
 <tr><td>N27</td><td>データの置き場所と管理 §1.0・§2・§3</td><td>インフラ構成と費用の試算（P3）、分の遅れの共通（TR-70・73）の行き先、<code>hub</code> をサービス HUB とデータ HUB にどう分けるかが決まらない</td></tr>
@@ -691,7 +691,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>効く箇所</th><th>決まらないと</th></tr></thead><tbody>
 <tr><td>D-12（旧 Q-20）</td><td>AI 駆動開発の将来像 §6（G3 の前提）</td><td>（決定済み）G3 は AWS を前提にできる。検証環境はまだ無い</td></tr>
-<tr><td>Q-31</td><td>AI 駆動開発の将来像 §0 の 2（再現テスト）・<a href="implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> §8</td><td>再現テストの比較の基準（<a href="architecture/04-data.html">データモデル</a> §3.3 の「使うアプリ」）が定まらない</td></tr>
+<tr><td>Q-31</td><td>AI 駆動開発の将来像 §0 の 2（再現テスト）・<a href="implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> §8</td><td>再現テストの比較の基準（<a href="architecture/14-entity-list.html">エンティティの一覧</a> §2 の「使うアプリ」）が定まらない</td></tr>
 <tr><td>Q-39</td><td>AI 駆動開発の将来像 §0 の 2（再現テスト）・インプリメント設計「知識からデータモデル・アプリ構成を作る」 §8</td><td>同上（再現テストの比較の基準）</td></tr>
 <tr><td>Q-32</td><td>AI 駆動開発の将来像 §2.1（AI 駆動開発のブループリント。図 A-10）</td><td>同図の分析基盤の箱が描けない</td></tr>
 <tr><td>N9</td><td>AI 駆動開発の将来像 §6、<a href="architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §2</td><td>G3 で AWS Context を使うか、運用の点検で FinOps の機能（プレビューで us-east-1 だけ）を使うかが決まらない</td></tr>
@@ -755,7 +755,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="architecture/01-business.html">ビジネスアーキテクチャ</a></td><td>Q-01（§1.3・§3.1・§4.3・§8）、Q-06（§1.3・§3.1・§3.2・§4.1・§4.2・§8）、Q-14（§6・§7）、Q-15（§2.2・§4・§5・§6.3・§7）、Q-32（§3.1・§3.2・§4.1・§4.2・§8）、Q-33（§4.1・§4.2・§8）、Q-34（§3.3・§4.1・§4.2・§8）、Q-35（§6.4）、Q-37（§4.1・§4.2・§8）、Q-39（§3.1・§3.2・§4.1・§4.2・§7・§8）、Q-40（§4.1・§4.2・§8）、Q-41（§0・§1.1・§3.1・§6.3・§7）、N31（§1.1・§1.2）、N36（§2.1・§2.4・§7）、N40（§2.1・§2.5.3・§2.5.4・§7）</td></tr>
 <tr><td><a href="architecture/02-system.html">システム構成</a></td><td>Q-01（§6）、Q-02（冒頭）、Q-06（§4）、Q-15（§7）、Q-17（§6）、Q-29（§5）、Q-32（§4）、Q-34（§3）、Q-35（§7）、Q-38（§4）、Q-40（§1・§2）、N3（§4）、N21（§4）、N22（§4）、N25（§2・§4）、N26（§1・§4）、N27（§1・§4）</td></tr>
 <tr><td><a href="architecture/03-infrastructure.html">インフラ構成</a></td><td>Q-02（§0）、Q-03（§0・§1.2・§7・§10）、Q-04（§3）、Q-30（§0・§1.2）、Q-32（§0・§1.2）、Q-33（§0）、Q-34（§0・§5.1・§9）、Q-35（§4.1）、Q-36（§0・§1.2・§7・§9）、Q-37（§0）、Q-38（§0・§8.2）、Q-39（§0・§4.1）、Q-40（§4.1）、N1（§8.1・§8.2）、N7（§8・§8.1）、N15（§8・§8.2）、N16（§8.1・§8.2）、N17（§8.4）、N18（§5・§8.3）、N19（§8）、N26（§1.1）、N27（§1.1・§4.1）</td></tr>
-<tr><td><a href="architecture/04-data.html">データモデル</a></td><td>Q-02（冒頭）、Q-03（§1.3）、Q-31（§3.2・§3.3・§4.2・§5.4）、Q-32（§0）、Q-33（§5.4.2）、Q-36（§1.3）、Q-37（§6.2）、Q-39（§3.3・§5.4・§5.4.2）、Q-40（§1.1・§3.1・§3.3・§6.1・関連）、N2（§2.1・§2.3）、N3（§3.2・§5.4.2・§5.5）、N4（§3.2・§3.3）、N5（§5.4.2）、N20（§0・§5.3）、N22（§5.5）、N26（§3.1・§3.3）、N27（§3.1）</td></tr>
+<tr><td><a href="architecture/04-data.html">データモデル</a></td><td>Q-01（§4.1）、Q-02（§1）、Q-03（§1.3）、Q-31（§3.2・§4.2）、Q-32（§3.2）、Q-36（§1.3）、Q-37（§6.2）、Q-40（冒頭・§1.1・§3.1・§6・§6.1・この文書の管理）、N1（§1.3）、N2（§2.1・§2.3）、N3（§3.2）、N4（§3.2）、N26（§3.1）、N27（§3.1）</td></tr>
 <tr><td><a href="architecture/05-data-future.html">データの置き場所と管理</a></td><td>Q-01（§2.4）、Q-05（§2.3）、Q-29（§2.5）、Q-33（§1.0・§2.1・§2.2・§2.4）、Q-34（§1.0）、Q-35（§2.5）、Q-37（§2.5）、Q-40（§1.0・§2.1・§2.4）、N1（§2.4）、N3（§1.0・§3）、N6（§2.4）、N20（§1.5）、N21（冒頭・§1.5・§3）、N22（§1.0・§1.5・§3）、N25（§1.5）、N26（冒頭・§1.0・§1.5・§2.2・この文書の管理）、N27（冒頭・§1.0・§1.5・§2・§3・この文書の管理）</td></tr>
 <tr><td><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a></td><td>N7（§0・§2.3・§6）、N9（§6）、N10（§2.3・§3.2・§6）、N11（§2.3・§6）、N12（§0・§6・§8）、N13（§2.3・§6）、N14（§2.3・§6）、N31（§2.3・§3.1）、N32（§2.3）、N33（§1.2・§2.3）、N34（§2.3・§3.1）、N41（§0・§2.3）、N42（§0・§2.3）</td></tr>
 <tr><td><a href="architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a></td><td>Q-03（§3）、N7（§2.3）、N31（§2.2）、N33（§2.1・§2.2）、N41（§1.2）、N42（§2.1）</td></tr>
@@ -763,6 +763,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a></td><td>N9（§2.1）、N33（§2.1）、N41（冒頭・§1.4）、N42（冒頭・§1.1・§2.1）</td></tr>
 <tr><td><a href="architecture/12-service-hub.html">サービス HUB の作り方</a></td><td>Q-01（§2・§4）、Q-03（§4）、Q-17（§2・§4）、Q-25（§2）、Q-34（全体の見取り図・§2・§3）、Q-36（§2）、Q-38（§4）、N5（§1・§2）、N21（冒頭・§1・§2・§3・この文書の管理）、N25（§2）</td></tr>
 <tr><td><a href="architecture/13-data-meaning.html">データの意味の管理</a></td><td>Q-01（§5.2）、Q-05（§2）、Q-06（§3・§5.2）、Q-32（§4.1）、Q-33（§4.1）、Q-34（§4.1）、Q-36（§5.1）、Q-40（§2）、N7（冒頭・§1.1・§3・§3.1・この文書の管理）、N8（冒頭・§3.1・§5.2）、N9（§5.1）</td></tr>
+<tr><td><a href="architecture/14-entity-list.html">エンティティの一覧</a></td><td>Q-02（§2）、Q-31（冒頭・§2・§2.2）、Q-39（冒頭・§2・§2.4）、Q-40（冒頭・§2.3・この文書の管理）、N4（§2.2）、N5（§2.3）、N26（§1）、N27（§1）</td></tr>
+<tr><td><a href="architecture/15-transaction-items.html">取引の仕分けと項目</a></td><td>Q-31（§4）、Q-33（§4.2）、Q-39（§4・§4.2）、N3（冒頭・§4.2・§5・この文書の管理）、N5（§4.2）、N20（冒頭・§3・この文書の管理）、N22（冒頭・§5・この文書の管理）、N27（§1）</td></tr>
 <tr><td><a href="system-implementation-design.html">システムインプリメント設計</a></td><td>Q-29（§4.2）、Q-30（§4.2）、Q-34（§4.2）、N31（§2.1・§2.3・§2.4・§4.2・§5.2・§7）、N33（§2）</td></tr>
 <tr><td><a href="implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a></td><td>Q-03（§5）、Q-05（§5）、Q-31（§8）、Q-39（§8）、Q-40（§3）、N11（§2）、N13（§8）、N14（§7）、N31（§1・§2）</td></tr>
 <tr><td><a href="implementation/04-cloud.html">インプリメント設計「クラウド」</a></td><td>N9（§3）、N41（§2.2・§3）、N42（§3）</td></tr>
@@ -793,7 +795,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-31 23:23</p>
+  <p class="updated">生成: 2026-12-31 23:53</p>
 </div>
 
 <div id="figBar">
