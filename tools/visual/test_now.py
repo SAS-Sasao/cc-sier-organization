@@ -163,6 +163,12 @@ class Page(unittest.TestCase):
         self.assertIn("変わらない所", two)
         self.assertIn("担当が、言葉が違っても意味の近い知識を探す", two)
 
+    def test_頁の頭から2章の図へ飛べる(self):
+        """見出しの id は並び順で決まる。章を足して番号がずれたら止める。"""
+        to = re.search(r"\[2 章の図\]\(#(h\d+)\)", "\n".join(prose(Figures.AI)))
+        self.assertTrue(to)
+        self.assertRegex((ERP / f"{Figures.AI}.html").read_text(encoding="utf-8"), rf'<h2 id="{to[1]}">2\. ')
+
     def test_切り替えのボタンの名前が並べ方に限らない(self):
         """読み上げで「図の並べ方」と読まれると、いまと将来の切り替えだと分からない。"""
         s = (ROOT / ".claude/hooks/generate-erp-html.sh").read_text(encoding="utf-8")
