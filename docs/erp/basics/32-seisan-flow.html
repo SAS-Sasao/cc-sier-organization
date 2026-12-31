@@ -230,22 +230,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <h1>32 — 生産管理の業務フロー（だれが・いつ・何を）</h1>
     <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: ERP 入門（第 3 部 生産管理）</span><span class="tag">文書 ID: LB-32</span><span class="tag">領域: 学習</span><span class="tag">段階: 常設</span><span class="tag">成果物: B-3</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語</a></li><li><a href="#h5">6. 出典</a></li></ol></nav><div class="toc-shade" hidden></div>
-  <div class="table-wrap"><table>
-<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
-<tr><td>作成日</td><td>2026-12-15</td></tr>
-<tr><td>ドキュメント種別</td><td>ERP 入門（第 3 部 生産管理）</td></tr>
-<tr><td>文書 ID</td><td><strong>LB-32</strong></td></tr>
-<tr><td>領域</td><td>学習</td></tr>
-<tr><td>段階</td><td>常設</td></tr>
-<tr><td>成果物</td><td>B-3</td></tr>
-<tr><td>対象</td><td>初学者（業務・エンジニア両方）。<a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> を読んだ人</td></tr>
-<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="00-curriculum.html">ERP 入門「学習ロードマップ」</a> / <a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> / <a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> / <a href="33-seisan-yogo.html">ERP 入門「生産管理の用語集」</a> / <a href="../architecture/01-business.html">ビジネスアーキテクチャ</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
-</tbody></table></div>
-<blockquote><strong>この資料はモデルケースだ。</strong> 特定の会社の実際の流れではなく、「注文を受けてから作る組立型の中小メーカー」を想定して組み立てた（§2.1）。 GrowthNow の顧客の業務も、既存の生産管理アプリ（PoC レベル）の画面の流れも見ていない（<a href="../verification-items.html">確認事項一覧</a> の LB-32-2・3）。</blockquote>
-<hr>
-<h3>文書の立ち位置</h3>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. ひとことで</a></li><li><a href="#h2">2. 業務の視点</a></li><li><a href="#h3">3. エンジニアの視点</a></li><li><a href="#h4">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h5">5. 用語</a></li><li><a href="#h6">6. 出典</a></li><li><a href="#h7">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
@@ -442,9 +428,28 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>渡す物</strong>: 要件定義書へ「B-3 To-Be 業務フロー」。</p>
 <!-- /diagram:o-01 -->
 <hr>
-<h2 id="h0">1. ひとことで</h2>
-<p><strong>生産管理の業務は 9 つの立場の間を、26 の工程が行き来する。大事なのは工程そのものより、立場をまたぐ「受け渡し」だ。</strong></p>
-<p><a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> では流れを 8 つに丸めた。このトピックではそれを <strong>26 工程</strong>に開き、 それぞれについて「<strong>だれが・いつ・何を見て・何をして・何を残すか</strong>」を並べる。</p>
+<p><strong>目的</strong>: <a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> を読んだ人が、1 つの注文がだれの手をどの順に通るかをつかむ頁である。業務の担当は、§2.4 の一覧を工程ごとに引く。</p>
+<p><strong>背景</strong>: 生産管理の業務の頁で 8 つに丸めた流れを、26 工程に開き、「だれが・いつ・何を見て・何をして・何を残すか」を並べる。中身は「注文を受けてから作る組立型の中小メーカー」を想定したモデルケースで、特定の会社の実際の流れではない。GrowthNow の顧客の業務も、既存の生産管理アプリ（PoC レベル）の画面の流れも見ていない（<a href="../verification-items.html">確認事項一覧</a> の LB-32-2・3）。</p>
+<p><strong>伝えること</strong>:</p>
+<ol>
+<li>生産管理の業務は 9 つの立場の間を、26 の工程が行き来する</li>
+<li>大事なのは工程そのものより、立場をまたぐ「受け渡し」である</li>
+<li>この流れは To-Be 業務フロー（成果物 B-3）の下敷きで、成果物そのものではない。相手にする生産形態も、まだ未決である（N35）</li>
+</ol>
+<h2 id="h0">全体の見取り図</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>見る所</th><th>分かること</th></tr></thead><tbody>
+<tr><td>§2.1〜§2.3</td><td>想定した会社、26 工程の 1 枚の図（図 B-10）、仕事が止まりやすい所</td></tr>
+<tr><td>§2.4</td><td>26 工程の一覧。だれが・いつ・何を見て・何をして・何を残すか</td></tr>
+<tr><td>§2.5</td><td>月・週・日・随時の周期（図 B-12）</td></tr>
+<tr><td>§2.6・§2.7</td><td>予定どおりに進まないときの動きと、立場ごとの仕事</td></tr>
+<tr><td>§3</td><td>工程がデータ・権限・処理の種類・通知の設計になること</td></tr>
+<tr><td>§4</td><td>GrowthNow で決めること。モジュールの境目（Q-31・Q-39・Q-40）、連携の方式（Q-33）、形態が変わると変わる所</td></tr>
+<tr><td>§5</td><td>言葉の意味の引き先（<a href="33-seisan-yogo.html">生産管理の用語集</a>）</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h1">1. ひとことで</h2>
+<p><strong>1 枚の流れを、縦・横・受け渡しの 3 つの見方で読む。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>見方</th><th>分かること</th></tr></thead><tbody>
 <tr><td>縦（立場ごと）</td><td>その人の 1 日・1 か月の仕事</td></tr>
@@ -452,7 +457,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>矢印が立場をまたぐ箇所</td><td>待ち・連絡漏れ・二重入力が起きやすい場所</td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h1">2. 業務の視点</h2>
+<h2 id="h2">2. 業務の視点</h2>
 <h3>2.1 想定した会社</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>想定</th></tr></thead><tbody>
@@ -855,7 +860,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>注文の数量や納期が変わる</td><td>営業</td><td>生産管理</td><td>所要量計算のやり直し（7）、確定済みの指図・注文の見直し（8・9）</td></tr>
 <tr><td>設計が変わる</td><td>設計（図に無い立場）</td><td>生産管理・購買</td><td>部品表の改版、注文済みの材料の扱い、指図の作り直し</td></tr>
 </tbody></table></div>
-<p><strong>どの行も「決める人」は生産管理だ。</strong> 気づいた人から生産管理へ、どれだけ早く・正確に伝わるかが、対応の速さを決める。</p>
+<p><strong>どの行も「決める人」に生産管理が入る。</strong> 気づいた人から生産管理へ、どれだけ早く・正確に伝わるかが、対応の速さを決める。</p>
 <h3>2.7 立場ごとに見ると</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>立場</th><th>担当する工程</th><th>仕事の性格</th></tr></thead><tbody>
@@ -869,7 +874,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <p>生産管理は 26 工程のうち 7 つを担当し、§2.6 のすべての行で判断役になる。</p>
 <hr>
-<h2 id="h2">3. エンジニアの視点</h2>
+<h2 id="h3">3. エンジニアの視点</h2>
 <h3>3.1 工程ごとに、どのデータが生まれて、どう変わるか</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>工程</th><th>生まれる・変わるデータ</th><th>状態の変化（<a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> §3.4）</th></tr></thead><tbody>
@@ -922,9 +927,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <p><strong>画面を 1 つずつ作るだけでは、この受け渡しは良くならない。</strong> 「相手の一覧に自動で出る」ところまで作って初めて、連絡の手間が減る。</p>
 <hr>
-<h2 id="h3">4. データドリブンな ERP を作る立場からの論点</h2>
+<h2 id="h4">4. データドリブンな ERP を作る立場からの論点</h2>
 <h3>4.1 これは To-Be 業務フローの下敷きで、成果物そのものではない</h3>
-<p>要件定義の成果物に「To-Be 業務フロー」（B-3）がある。<strong>本トピックの図はその下敷きにはなるが、成果物ではない。</strong> 一般的なモデルケースであって、GrowthNow の対象とする生産形態（<a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> §4.2。未起票）が決まっていないためだ。</p>
+<p>要件定義の成果物に「To-Be 業務フロー」（B-3）がある。<strong>本トピックの図はその下敷きにはなるが、成果物ではない。</strong> 一般的なモデルケースであって、GrowthNow の対象とする生産形態（N35。<a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> §4.2。未起票）が決まっていないためだ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>本トピックの図</th><th>成果物 B-3</th></tr></thead><tbody>
 <tr><td>対象</td><td>モデルケース（受注生産・組立型）</td><td>GrowthNow が相手にする生産形態</td></tr>
@@ -974,6 +979,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h3>4.4 役割を人に固定しない</h3>
 <p>§3.2 のとおり、顧客が小さな会社であれば 1 人が複数の役割を持つ。権限の設計（成果物 C-3）で、 「役割を部署に固定する」作りにすると、こうした会社で使えない。<strong>既存 830 社の規模の分布を確認していない</strong>（台帳に無い問い。前提になる「830 社は何のサービスの顧客か」は Q-15）ため、どちらに寄せるべきかは分かっていない。</p>
 <h3>4.5 生産形態が変わると、図のどこが変わるか</h3>
+<p>形態ごとの違いは <a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> §2.3 にある。図 B-10 で変わるのは次の箇所だ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>生産形態</th><th>図の変わる箇所</th></tr></thead><tbody>
 <tr><td>見込生産</td><td>3〜6 が流れの先頭ではなくなる。1 → 2 → 7 が主役になり、注文は「在庫から出す」だけになる</td></tr>
@@ -981,30 +987,37 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>プロセス型</td><td>15 で複数の製品が同時にできる。12・17 の検査の結果で、ロットごとに使い道が変わる</td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h4">5. 用語</h2>
-<p>このトピックで初めて出る言葉は少なく、ほとんどは <a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a>・<a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> に出てきたものだ。 <strong>まとめて調べるときは <a href="33-seisan-yogo.html">ERP 入門「生産管理の用語集」</a> を使う。</strong></p>
+<h2 id="h5">5. 用語</h2>
+<p>言葉の意味と注意は、<a href="33-seisan-yogo.html">ERP 入門「生産管理の用語集」</a> にまとめた。用語集に無い 2 つだけを、ここに置く。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>業務用語</th><th>技術的には</th><th>注意</th></tr></thead><tbody>
-<tr><td>作業票</td><td>現場へ出す作業の指示。指図をリリースした結果</td><td>紙でも画面でも役割は同じ</td></tr>
-<tr><td>検収</td><td>受け取った物が注文どおりだと認めること</td><td>納入とは別の時点。多くの会社が支払や売上計上の起点にする。ただし取適法の対象になる外注では、支払期日は検収ではなく受け取った日から数える</td></tr>
-<tr><td>受入</td><td>届いた物を受け取り、数量を確かめること</td><td>検査の前。まだ使える在庫ではない</td></tr>
 <tr><td>納期の回答</td><td>生産管理が見積もった「いつ納められるか」</td><td>顧客の希望納期とは別のデータ</td></tr>
-<tr><td>締め</td><td>その月の数字を確定させること</td><td>締めたあとは原則として動かさない</td></tr>
 <tr><td>役割</td><td>業務上の立場。権限の単位</td><td>部署や人と 1 対 1 ではない</td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h5">6. 出典</h2>
+<h2 id="h6">6. 出典</h2>
+<p>JIS・Microsoft Learn・取適法の出典は、<a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> §6 の「フロー」の所にまとめた。この頁だけの出典と、一次情報の無い記述は次のとおりだ。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>出典</th><th>使った内容</th><th>取得方法</th></tr></thead><tbody>
-<tr><td><a href="https://kikakurui.com/z8/Z8141-2001-01.html">JIS Z 8141:2001</a></td><td>日程計画（月別・部門別・日々）、進捗管理、作業伝票の種類（作業票・出庫票・移動票・検査票）、内示、棚卸し</td><td>JIS Z 8141:2001 生産管理用語。kikakurui.com の転載。curl で原文取得（46,227 字）。<strong>旧版</strong></td></tr>
-<tr><td><a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/production-process-overview">MS Learn 製造の概要</a></td><td>指図のリリース・着手・完了報告・終了という状態と、品質検査・入庫がそのあとに続くこと</td><td>Production process overview。curl で原文取得（13,718 字、英語版）</td></tr>
-<tr><td><a href="https://laws.e-gov.go.jp/law/331AC0000000120">e-Gov 取適法</a></td><td>外注先への明示と、受け取りから 60 日以内の支払期日（取適法 第 3・4 条）</td><td>昭和三十一年法律第百二十号。法令 API で条文を取得（11,715 字）</td></tr>
-<tr><td><a href="../open-questions.html">未決事項台帳</a></td><td>D-07 / D-08 / Q-15 / Q-29 / Q-31 / Q-33 / Q-39 / Q-40</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td><a href="../requirements-deliverables.html">成果物一覧</a></td><td>成果物 B-3・C-3</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>一次情報なし</td><td><strong>§2.1 の想定、26 工程の区切り方と順序、だれが担当するか、いつ行うか（周期）、§2.4 の「機能」列の対応付け、§2.6、§2.7、§3、§4.2 のモジュールへの割り振り、§4.3、§4.5、§5 の説明</strong></td><td>モデルの知識と、こちらの整理に基づく記述</td></tr>
+<thead><tr><th>出典</th><th>対象</th></tr></thead><tbody>
+<tr><td><a href="../open-questions.html">未決事項台帳</a></td><td>D-07 / D-08 / Q-15 / Q-29 / Q-31 / Q-33 / Q-39 / Q-40</td></tr>
+<tr><td><a href="../requirements-deliverables.html">成果物一覧</a></td><td>成果物 B-3・C-3</td></tr>
+<tr><td>一次情報なし。モデルの知識と、こちらの整理に基づく記述</td><td><strong>§2.1 の想定、26 工程の区切り方と順序、だれが担当するか、いつ行うか（周期）、§2.4 の「機能」列の対応付け、§2.6、§2.7、§3、§4.2 のモジュールへの割り振り、§4.3、§4.5、§5 の説明</strong></td></tr>
 </tbody></table></div>
-<p>出典の原文は <a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a>・<a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> と同じだ。</p>
-  <p class="updated">生成: 2027-01-01 01:08</p>
+<hr>
+<h2 id="h7">この文書の管理</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-15</td></tr>
+<tr><td>ドキュメント種別</td><td>ERP 入門（第 3 部 生産管理）</td></tr>
+<tr><td>文書 ID</td><td><strong>LB-32</strong></td></tr>
+<tr><td>領域</td><td>学習</td></tr>
+<tr><td>段階</td><td>常設</td></tr>
+<tr><td>成果物</td><td>B-3</td></tr>
+<tr><td>対象</td><td>初学者（業務・エンジニア両方）。<a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> を読んだ人</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="00-curriculum.html">ERP 入門「学習ロードマップ」</a> / <a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> / <a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> / <a href="33-seisan-yogo.html">ERP 入門「生産管理の用語集」</a> / <a href="../architecture/01-business.html">ビジネスアーキテクチャ</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
+</tbody></table></div>
+  <p class="updated">生成: 2027-01-01 02:25</p>
 </div>
 
 <div id="figBar">
