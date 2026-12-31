@@ -23,6 +23,9 @@ const VIEWS = [
 // 小さいノートパソコン（1366×768）で、ブラウザの枠を除いた表示域
 const LOW = { width: 1366, height: 625 };
 
+// 図の「拡大」のボタンが図の字に重ならないかを見る幅。1100px 未満では、図は横に送って見る
+const ZOOM_WIDTHS = [390, 1024, 1366, 1536];
+
 /** ページ内で測る。レンダリングしないと分からないものだけを見る。 */
 function probe() {
   const doc = document.documentElement;
@@ -90,6 +93,24 @@ function lowScreen() {
     const w = s.closest('.fig-switch');
     if (w) w.querySelectorAll('.fig-tabs button')[[...w.querySelectorAll(':scope > .fig')].indexOf(s.parentElement)]?.click();
     check(w ?? s.parentElement, (s.getAttribute('aria-label') ?? '').slice(0, 20));
+  });
+  return bad;
+}
+
+/** 図を 1 枚ずつ（切り替えで隠れている図は出してから）、「拡大」のボタンと重なる字を探す。 */
+function underZoom() {
+  const bad = [];
+  document.querySelectorAll('.fig>svg').forEach((s) => {
+    const w = s.closest('.fig-switch');
+    if (w) w.querySelectorAll('.fig-tabs button')[[...w.querySelectorAll(':scope > .fig')].indexOf(s.parentElement)]?.click();
+    const b = s.parentElement.querySelector('.fig-zoom')?.getBoundingClientRect();
+    const name = (s.getAttribute('aria-label') ?? '').slice(0, 20);
+    if (!b?.width) { bad.push(`${name}: ボタンが見えない`); return; }
+    const hit = [...s.querySelectorAll('text'), ...(w?.querySelectorAll('.fig-tabs button') ?? [])].filter((t) => {
+      const r = t.getBoundingClientRect();
+      return r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top;
+    });
+    if (hit.length) bad.push(`${name}: ${hit.map((t) => t.textContent.slice(0, 24)).join(' / ')}`);
   });
   return bad;
 }
@@ -196,6 +217,12 @@ for (const file of files) {
     });
     if (r.sameColor > 0) findings.push(`FAIL ${where} 前景色と背景色が同一の要素が ${r.sameColor} 件`);
     consoleErrors.forEach((e) => findings.push(`WARN ${where} console: ${e.slice(0, 120)}`));
+
+    // 「拡大」のボタンは、どの幅でも図の字を隠さないこと
+    for (const width of v.name === 'desktop-light' ? ZOOM_WIDTHS : []) {
+      await page.setViewportSize({ width, height: v.height });
+      for (const n of await page.evaluate(underZoom)) findings.push(`FAIL ${where} 幅 ${width}px で「拡大」のボタンが図の字に重なる（${n}）`);
+    }
 
     // 高さの上限の付いた図（svg.fit）は、低い画面でも、上の帯・ボタン・枠と一緒に全体が見えること
     if (v.name === 'desktop-light' && (await page.locator('svg.fit').count())) {
