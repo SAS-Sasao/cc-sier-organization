@@ -253,22 +253,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <h1>PJ 運営ガイド（AI 駆動開発前提）</h1>
     <div class="metabar"><span class="tag">作成日: 2026-12-07</span><span class="tag">ドキュメント種別: 運営ガイド（v0.1 素案）</span><span class="tag">文書 ID: PM-01</span><span class="tag">領域: PJ 運営</span><span class="tag">段階: 常設</span><span class="tag">成果物: E-4・F-3</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">0. このガイドの立ち位置</a></li><li><a href="#h1">1. アーキテクチャ全体図（ブループリント）</a></li><li><a href="#h2">2. 体制と役割</a></li><li><a href="#h3">3. PJ 進め方</a></li><li><a href="#h4">4. 進捗管理</a></li><li><a href="#h5">5. 変更・スコープ管理</a></li><li><a href="#h6">6. 文書管理</a></li><li><a href="#h7">7. コミュニケーション管理</a></li><li><a href="#h8">8. 課題管理</a></li><li><a href="#h9">9. 障害管理</a></li><li><a href="#h10">10. リスク管理</a></li><li><a href="#h11">11. 意思決定と未決管理</a></li><li><a href="#h12">12. レビュー管理</a></li><li><a href="#h13">13. 品質管理</a></li><li><a href="#h14">14. ツール管理（AI / クラウド）</a></li><li><a href="#h15">15. セキュリティ・情報管理</a></li><li><a href="#h16">16. コスト管理</a></li><li><a href="#h17">17. 運用・保守への引渡し管理</a></li><li><a href="#h18">関連</a></li></ol></nav><div class="toc-shade" hidden></div>
-  <div class="table-wrap"><table>
-<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
-<tr><td>作成日</td><td>2026-12-07</td></tr>
-<tr><td>ドキュメント種別</td><td>運営ガイド（v0.1 素案）</td></tr>
-<tr><td>文書 ID</td><td><strong>PM-01</strong></td></tr>
-<tr><td>領域</td><td>PJ 運営</td></tr>
-<tr><td>段階</td><td>常設</td></tr>
-<tr><td>成果物</td><td>E-4・F-3</td></tr>
-<tr><td>対象</td><td>GrowthNow 開発、および今後の AI 駆動開発案件</td></tr>
-<tr><td>前提</td><td>Claude Code × GitHub（<code>gh</code> コマンド操作） / 本番は AWS、PoC 段階は Vercel（D-12） / 開発環境は Ubuntu と Docker（D-21）</td></tr>
-<tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a> ・ <a href="open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="architecture/00-overview.html">アーキテクチャ全体像</a> / <a href="system-implementation-design.html">システムインプリメント設計</a> / <a href="open-questions.html">未決事項台帳</a></td></tr>
-</tbody></table></div>
-<hr>
-<h3>文書の立ち位置</h3>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">0. このガイドの立ち位置</a></li><li><a href="#h2">1. アーキテクチャ全体図（ブループリント）</a></li><li><a href="#h3">2. 体制と役割</a></li><li><a href="#h4">3. PJ 進め方</a></li><li><a href="#h5">4. 進捗管理</a></li><li><a href="#h6">5. 変更・スコープ管理</a></li><li><a href="#h7">6. 文書管理</a></li><li><a href="#h8">7. コミュニケーション管理</a></li><li><a href="#h9">8. 課題管理</a></li><li><a href="#h10">9. 障害管理</a></li><li><a href="#h11">10. リスク管理</a></li><li><a href="#h12">11. 意思決定と未決管理</a></li><li><a href="#h13">12. レビュー管理</a></li><li><a href="#h14">13. 品質管理</a></li><li><a href="#h15">14. ツール管理（AI / クラウド）</a></li><li><a href="#h16">15. セキュリティ・情報管理</a></li><li><a href="#h17">16. コスト管理</a></li><li><a href="#h18">17. 運用・保守への引渡し管理</a></li><li><a href="#h19">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
@@ -464,28 +450,40 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>この文書で受け持つ成果物</strong>: 「E-4 ドキュメント運用ルール」「F-3 WBS・体制図」。</p>
 <!-- /diagram:o-01 -->
-<p>本書は「どう進めるか」にあたる。図の一覧は<a href="diagram-inventory.html">図の棚卸し</a>にある。</p>
 <hr>
-<h2 id="h0">0. このガイドの立ち位置</h2>
-<p><strong>案件が決まっていない段階のガイドである。</strong> 特定案件の運営手順ではなく、<strong>案件が来たときにそのまま持ち込める運営の型</strong>を定める。</p>
-<p>従来の PJ 運営ガイドと決定的に違うのは、<strong>作業者の多くが AI になる</strong>ことだ。<strong>本ガイドは人が読む運営ガイドだが、中身は AI 駆動開発の形に合わせて PJ を進めるための決めごとである。</strong></p>
-<p>開発の形は、直近と近い将来の 2 段で置く（<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §2）。2 段をどの仕組みで作るかは、<a href="system-implementation-design.html">システムインプリメント設計</a>にある。本ガイドはこの 2 段に合わせて運営を決める（要約は §2.3）。</p>
+<p><strong>目的</strong>: PJ に入る全員が、人と AI の分担・レビュー・未決の扱いなど、PJ の進め方の決まりを引くための頁である（v0.1 素案）。</p>
+<p><strong>背景</strong>: 案件はまだ決まっていない。そこで特定の案件の手順ではなく、<strong>案件が来たときにそのまま持ち込める運営の型</strong>を定める。従来の PJ 運営ガイドと決定的に違うのは、<strong>作業者の多くが AI になる</strong>ことである。</p>
+<p><strong>伝えること</strong>:</p>
+<ol>
+<li>決めるのは人で、作るのは AI である（§2.2）。AI に任せる範囲は、直近と近い将来（素案）で変わる（§2.3）</li>
+<li>完了は、AI の主張ではなく証拠で判定する（§12）</li>
+<li>未決は隠さず台帳に載せる。台帳にあり、どの成果物の前提かが分かれば、未決のまま次の工程へ進んでよい（§11）</li>
+</ol>
+<h2 id="h0">全体の見取り図</h2>
 <div class="table-wrap"><table>
-<thead><tr><th></th><th>直近 — AI 駆動開発のブループリント（G1〜G2）</th><th>近い将来 — GrowthNow のソフトウェアファクトリー（G3 以降。素案）</th></tr></thead><tbody>
-<tr><td>AI がやる範囲</td><td>データモデルと構成の<strong>案</strong>までとする</td><td>設計からリリース・運用までを AI のループで回す案</td></tr>
-<tr><td>人が見るところ</td><td>すべての PR</td><td>ループが止めて呼んだ例外、打鍵の結果、仕様、ラインを直す改善案の PR など（§2.3）</td></tr>
+<thead><tr><th>見る所</th><th>引けること</th></tr></thead><tbody>
+<tr><td>§1 全体図（図 A-20・A-01）</td><td>何を作る前提の運営か（図 A-20 は素案、図 A-01 は未決を含む）</td></tr>
+<tr><td>§2 体制と役割（図 H-02・O-07）</td><td>誰が決め、誰が作り、誰が確かめるか。開発がどう回るか（体制図は役割の箱だけの仮置き。Q-25）</td></tr>
+<tr><td>§3 進め方、§4 進捗</td><td>フェーズを抜ける条件と、週次の配信に載せること（会議・承認の流れは 2/1 以降に書く）</td></tr>
+<tr><td>§5 変更・スコープ</td><td>対象外を書く決まり（変更の受け付け〈§5.2〉は枠だけ）</td></tr>
+<tr><td>§6 文書</td><td>原本の形と、文書ごとの形式（Word・PowerPoint の生成は未決。Q-10・Q-11）</td></tr>
+<tr><td>§11 未決、§12 レビュー</td><td>台帳の列、完了の判定、人が必ず見る変更</td></tr>
+<tr><td>§14 ツール、§16 コスト</td><td>使うツール、GitHub の決まり、コストの考え方（ツールの追加・契約の管理は 2/1 以降に書く）</td></tr>
+<tr><td>§7〜§10・§13・§15・§17</td><td><strong>枠だけ</strong>で、決めることの案を並べた（中身は 2/1 以降に書く）</td></tr>
 </tbody></table></div>
-<p><strong>どちらの段もまだ作っていない</strong>（AI 駆動開発の将来像 §2）。表は目指す形で、いまの運営は表の直近より手前にある。</p>
+<p>本書は「どう進めるか」を受け持つ。「どう作るか」は<a href="system-implementation-design.html">システムインプリメント設計</a>、「何を出すか」は<a href="requirements-deliverables.html">成果物一覧</a>、図の一覧は<a href="diagram-inventory.html">図の棚卸し</a>にある。</p>
+<hr>
+<h2 id="h1">0. このガイドの立ち位置</h2>
+<p><strong>人が読む運営ガイドだが、中身は AI 駆動開発の形に合わせて PJ を進めるための決めごとである。</strong> 開発の形は、直近と近い将来の 2 段で置く（<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §2。要約は §2.3）。2 段をどの仕組みで作るかは、<a href="system-implementation-design.html">システムインプリメント設計</a>にある。</p>
 <p>この形に合わせるため、従来のガイドから次の 3 つが変わる。</p>
 <ol>
 <li><strong>人と AI の分担が段で変わる</strong> — 誰が決め、誰が作り、誰が確かめるかを、直近と近い将来のそれぞれで決める（§2.2・§2.3）</li>
-<li><strong>「完了」を証拠で判定する</strong> — AI の「できました」は主張であって事実ではない。何を証拠とし、どの変更を人が見るかを決める（§12）</li>
-<li><strong>開発の形が進めば運営も改める</strong> — インプリメント設計が直近から近い将来へ進むとき、本ガイドも合わせて改める。一度には移らず、自動の検査で足りると分かった種類から人の確認を外す（§2.3）</li>
+<li><strong>「完了」を証拠で判定する</strong> — 何を証拠とし、どの変更を人が見るかを決める（§12）</li>
+<li><strong>開発の形が進めば運営も改める</strong> — インプリメント設計が直近から近い将来へ進むとき、本ガイドも合わせて改める。一度には移らない（§2.3）</li>
 </ol>
-<p>§2 以降は管理の領域ごとの章だ。<strong>枠だけの章（§5.2・§7〜§10・§13・§15・§17）は、2/1 以降に中身を書く。</strong> 体制図（§2.1）も役割の箱だけの仮置きだ。</p>
 <hr>
-<h2 id="h1">1. アーキテクチャ全体図（ブループリント）</h2>
-<p>GrowthNow の全体像を 2 枚の図で示す。<strong>§1.1 の全体イメージ詳細（図 A-20）が一番大きな概要</strong>、<strong>§1.2 のシステムアーキテクチャ全体図（図 A-01）が「何をどこに置き、どこが何の正本になるか」</strong>の構成図だ。以降の体制・ゲート・未決管理は、すべて「これを作る」前提だ。</p>
+<h2 id="h2">1. アーキテクチャ全体図（ブループリント）</h2>
+<p><strong>以降の体制・ゲート・未決管理は、すべて次の 2 枚の図を「作る」前提である。</strong></p>
 <h3>1.1 GrowthNow 全体イメージ詳細（図 A-20）— 一番大きな概要</h3>
 <p>全体イメージ詳細は、誰に・何を・どう作り・何で稼ぐかを 1 枚にした<strong>素案</strong>だ。読み方は <a href="architecture/00-overview.html">アーキテクチャ全体像</a> §1.1、図の補いと未決は同 §1.3。</p>
 <p><strong>図 A-20</strong> GrowthNow 全体イメージ詳細</p>
@@ -1644,23 +1642,13 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <!-- /diagram:a-20 -->
 <h3>1.2 システムアーキテクチャ全体図（図 A-01）— 何をどこに置くか</h3>
-<p>システムアーキテクチャ全体図は、全体イメージ詳細（図 A-20）の「GrowthNow 本体」の段を拡大し、<strong>何をどこに置き、どこが何の正本になるか</strong>を示す。図の部品と想定の技術は、<a href="architecture/00-overview.html">アーキテクチャ全体像</a> §1.2 の表にある。</p>
+<p>システムアーキテクチャ全体図は、全体イメージ詳細（図 A-20）の「GrowthNow 本体」の段を拡大し、<strong>何をどこに置き、どこが何の正本になるか</strong>を示す。図の部品・想定の技術・決まっていないことは、<a href="architecture/00-overview.html">アーキテクチャ全体像</a> §1.2 にある。</p>
 <ul>
-<li><strong>2 つの HUB</strong>: サービス HUB（SoE・リアルタイムの中継点）とデータ HUB（SoR・時間・日次で同期した唯一の正式データ）（<a href="architecture/05-data-future.html">データの置き場所と管理</a> §1.0）</li>
-<li><strong>未決</strong>
-<ul>
-<li>サービス HUB の方式（案 A / B / 折衷。N21）。図は両案に共通する機能だけを並べる</li>
-<li>マスタの登録の場所（N26）とデータ HUB の置き場所（N27）</li>
-<li>DWH・インフラ・テナント分離</li>
-</ul></li>
-<li><strong>決定</strong>
-<ul>
-<li>「両方」で持つデータは、データ HUB が完全な正本（D-13）。マスタもデータ HUB に置くのはデータの置き場所と管理 §1.0 からの解釈で、マスタを登録・変更する場所は未決（N26）</li>
-<li>個別の取引はアプリが正本で、データ HUB へ同期する（D-14）</li>
-<li>データ HUB には業務ロジックの結果だけを残し、計算ロジックはアプリが持つ（D-15）</li>
-</ul></li>
-<li><strong>技術前提</strong>: Python / PostgreSQL（オーナー確認済み）。生産管理は Java と仮置き（言語を Python に統一するか: Q-38）</li>
+<li><strong>2 つの HUB</strong>: サービス HUB はいまの値、データ HUB は正式なデータを持つ（<a href="architecture/05-data-future.html">データの置き場所と管理</a> §1.0）</li>
+<li><strong>決定</strong>: 2 つの HUB の両方で持つデータは、データ HUB が完全な正本（D-13）。個別の取引は、アプリが正本（D-14）。データ HUB には業務ロジックの結果だけを残し、計算ロジックはアプリが持つ（D-15）</li>
+<li><strong>技術の前提</strong>: Python / PostgreSQL（オーナー確認済み）。生産管理は Java と仮置き（言語を Python に統一するか: Q-38）</li>
 </ul>
+<p><strong>図 A-01</strong> GrowthNow システムアーキテクチャ全体図</p>
 <!-- diagram:a-01 -->
 <div class="fig">
 <svg viewBox="0 -28 1084 1152" class="fit" data-name="14" data-small="AR" role="img" aria-label="GrowthNow 本体の構成。利用者は画面と企業 SSO と API ゲートウェイを通って業務アプリを使う。アプリどうしは直接つながず、すぐに要る処理はサービス HUB、確定した取引とマスタはデータ HUB を通す。分析は将来。本体は AWS の上に置く。下の段は本図の外（ユーザー企業、AX 化、データモデル、AI 駆動開発、開発・インフラ環境、請負・受託）。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
@@ -1952,18 +1940,19 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <!-- /diagram:a-01 -->
 <h3>1.3 A-01 から運営に効くこと</h3>
+<p>図の読み取りのうち、運営の仕方を変えるのは次の 3 つである。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>読み取り</th><th>運営への効き方</th></tr></thead><tbody>
 <tr><td>1</td><td><strong>残っている仕事の本体は連携層</strong>（中央の 2 つの HUB）。モジュールの作り込みではない</td><td>要件定義・概要設計は、連携層に重心を置く</td></tr>
 <tr><td>2</td><td><strong>図の「未決」の札と、表の下に挙げる箇所はまだ決まっていない</strong></td><td>未決のまま進める前提で、§11 の台帳運用に乗せる</td></tr>
-<tr><td>3</td><td>モジュールごとに成熟度が違う（HCM ほぼ完成 / 販売管理ベータ / 生産管理 PoC）</td><td><strong>同じ扱いで工数を見積もらない</strong></td></tr>
+<tr><td>3</td><td>モジュールごとに成熟度が違う（HCM ほぼ完成 / 販売管理ベータ / 生産管理 PoC。アーキテクチャ全体像 §2）</td><td><strong>同じ扱いで工数を見積もらない</strong></td></tr>
 </tbody></table></div>
 <p>読み取り 2 の未決の箇所は次のとおり。</p>
 <ul>
-<li>サービス HUB の方式（N21）・インフラ・DWH・顧客改修の線引き・店舗と購買・会計と経費と明細発行の位置づけ・テナント分離の方式</li>
-<li>図の中に N 番号で示した箇所。データ HUB の置き場所と同期間隔（N27）、マスタの登録の場所（N26）</li>
+<li>サービス HUB の方式（案 A / B / 折衷。N21）、データ HUB の置き場所と同期間隔（N27）、マスタの登録の場所（N26）</li>
+<li>DWH（Q-32）・顧客改修の線引き（Q-01）・店舗と購買（Q-31）・会計と経費と明細発行の位置づけ（Q-39）・テナント分離の方式（Q-03）・インフラ</li>
 </ul>
-<p>食い違いの正は D-13・D-14 で決定した。</p>
+<p>図の「未決」の札に付けた番号は、アーキテクチャ全体像 §1.2 の表で引ける。</p>
 <h3>1.4 詳細はアーキテクチャ文書で管理する</h3>
 <p><strong>本ガイドに置くのはシステムアーキテクチャ全体図（図 A-01）と全体イメージ詳細（図 A-20）だけ。</strong> 製品構成・データベース・連携・クラウド配置は書き足さない。</p>
 <div class="table-wrap"><table>
@@ -1974,11 +1963,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="architecture/03-infrastructure.html">インフラ構成</a></td><td>使う技術と AWS のサービス、外部とのつなぎ方、ファイルのやり取り、データの流れ</td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h2">2. 体制と役割</h2>
+<h2 id="h3">2. 体制と役割</h2>
 <p><strong>体制はまだ決まっていない</strong>。実際の体制（Q-25）は 2026-12-17 時点で未決だ。§2.1 の体制図は役割の箱だけを置いた仮置きで、人の割り当てはこの問いで決める。AI の役割は §2.3 に補足として書く。</p>
 <h3>2.1 体制図（仮置き）</h3>
-<p>図 H-02 は指揮の上下の案を示す。上から決裁者、PJ 責任者、PM、5 つの役割の順で、下の帯は「作る」を受け持つ AI と、確かめて記録する仕組みだ。</p>
 <p><strong>図 H-02</strong> 体制図（仮置き）</p>
+<p>指揮の上下の案を示す。上から決裁者、PJ 責任者、PM、5 つの役割の順で、下の帯は「作る」を受け持つ AI と、確かめて記録する仕組みである。</p>
 <!-- diagram:h-02 -->
 <div class="fig">
 <svg viewBox="0 -28 1084 642" class="fit" data-name="14" role="img" aria-label="体制図（仮置き）。上から決裁者、PJ 責任者、PM の順に並び、PM の下に業務・要件、アーキテクチャ、開発、品質・レビュー、インフラ・運用の 5 つの役割が並ぶ。PJ 責任者の左に顧客・ユーザー企業を破線で置く。顧客のほかの箱の担当はすべて未定。5 つの役割の下に、「作る」を受け持つ AI（Claude Code / Claude）の帯と、CI・レビュー・記録の仕組みの帯がある。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
@@ -2059,6 +2048,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>顧客・ユーザー企業との接点は、案件が決まってから描く</li>
 </ul>
 <h3>2.2 人と AI の分担</h3>
+<p><strong>人が決め、AI が作り、人と仕組みで確かめる。</strong> 知識からデータモデルを作る流れで AI がどこまでやるかは、直近と近い将来で変わる（§2.3）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>区分</th><th>担当</th><th>具体</th></tr></thead><tbody>
 <tr><td><strong>決める</strong></td><td>人</td><td>範囲、優先順位、トレードオフ、投資判断、顧客合意</td></tr>
@@ -2067,7 +2057,6 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>回す</strong></td><td>仕組み</td><td>CI、レビュー、公開、記録</td></tr>
 </tbody></table></div>
 <blockquote><strong>人の仕事は減るが、難しくなる。</strong> 「どこまでを AI に任せ、どこで引き取るか」の設計が主業務になるため、<strong>判断の質がそのまま成果物の質</strong>になる。</blockquote>
-<p>表は人と AI の分担の型だ。知識からデータモデルを作る流れで AI がどこまでやるかは、直近と近い将来で変わる（§2.3）。</p>
 <h3>2.3 補足 — AI の役割（2026-12-17 時点）</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>いまの状態</th><th>出典</th></tr></thead><tbody>
@@ -2075,7 +2064,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>製品の中の AI</td><td>Claude Code と Claude（チャット形式のものをカスタマイズして使う）に寄せる。呼ぶ経路とカスタマイズの形は未決</td><td>D-11</td></tr>
 <tr><td>AI の役割の実体</td><td>Subagent 定義・Skill・ルール（§2.5）</td><td><a href="system-implementation-design.html">システムインプリメント設計</a></td></tr>
 </tbody></table></div>
-<p>AI に任せる範囲は、直近と近い将来で変わる（<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §2.3）。</p>
+<p>AI に任せる範囲は、直近と近い将来で変わる。次の表は、運営に効く 4 行だけの要約である（全部の行は<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §2.3）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>直近（AI 駆動開発のブループリント。図 A-10・G1〜G2）</th><th>近い将来（GrowthNow のソフトウェアファクトリー。図 A-24・G3 以降。<strong>素案</strong>で、まだ作っていない）</th></tr></thead><tbody>
 <tr><td>AI がやる範囲</td><td>データモデルと構成の<strong>案</strong>まで</td><td>設計 → 開発 → テスト → リリース → 打鍵 → 運用を AI のループで回す案</td></tr>
@@ -2083,20 +2072,21 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>人が見るところ</td><td>すべての PR</td><td>ループが止めて呼んだ例外、打鍵の結果、仕様、ラインを直す改善案の PR</td></tr>
 <tr><td>前提・未決</td><td>定義の原本（N7）・知識の形式（N10）・知識のリポジトリ（N11）・再現テストの合格基準（N13）・データスチュワード（N14）</td><td>直近に加えて、過去案件の知識を読ませる範囲（N31）・ラインの置き場所（N32）・人へ回す例外の範囲（N33）・知識と記録の共有（N34）</td></tr>
 </tbody></table></div>
+<p><strong>どちらの段もまだ作っていない</strong>（AI 駆動開発の将来像 §2）。表は目指す形で、いまの運営は表の直近より手前にある。</p>
 <ul>
 <li><strong>任せないこと（直近）</strong>: 区分（ゴールデン／個別）の確定、未決事項の決定、main へのマージ、知識の削除（AI 駆動開発の将来像 §1.2）</li>
 <li><strong>近い将来へは一度に移らない。</strong> 全部の変更を人が見るところから始め、自動の検査で足りると分かった種類から人の確認を外す（<a href="architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a> §6）</li>
 <li>いまの ERP 文書は、すべてオーナーがマージしている</li>
 </ul>
 <h3>2.4 開発のループ</h3>
-<p>図は<strong>誰が・いつ・どこで・何を使って</strong>作るのかを 1 枚にしたものだ。左から右へ 6 つの工程が進み（いつ）、下の段が誰が・どこで・何を使ってを示す。</p>
-<p><strong>レビューの指摘</strong>と<strong>記録</strong>が次の周回の入力になるため、破線の戻りでループにしている。ループは<strong>入れ子</strong>だ。</p>
+<p><strong>開発は 6 つの工程のループで回り、レビューの指摘と記録が次の周回の入力になる。</strong> ループは<strong>入れ子</strong>である。</p>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>何が回るか</th><th>どれくらい回るか</th></tr></thead><tbody>
 <tr><td><strong>外側</strong></td><td>案件の周回（決める → 作る → 検証 → レビュー → 公開 → 動かす）</td><td>案件ごと</td></tr>
 <tr><td><strong>内側</strong></td><td>やり直しの周回（CI/CD・L0/L1/L2）</td><td><strong>1 周の中で何度も</strong></td></tr>
 </tbody></table></div>
-<p>図の一番下の段の<strong>記録</strong>（未決事項台帳 / task-log / Case Bank）が、周回をまたいで残る唯一のものだ。ここが更新されないと、<strong>同じ議論と同じ失敗を繰り返す</strong>。</p>
+<p><strong>図 O-07</strong> 開発のループ</p>
+<p><strong>誰が・いつ・どこで・何を使って</strong>作るのかを 1 枚にした図である。左から右へ工程が進み（いつ）、下の段が誰が・どこで・何を使ってを示す。破線は戻り（次の周回と、やり直し）である。</p>
 <!-- diagram:o-07 -->
 <div class="fig">
 <svg viewBox="0 -28 1084 442" class="fit" data-name="14" role="img" aria-label="開発のループ。左から、決める、作る、検証する、レビューする、公開する、動かす・学ぶの 6 つの工程が並び、工程ごとに誰が・どこで・何を使ってを升目で示す。工程の間は依頼、成果物、合格したら、承認、配信で進む。外側の周回は 6 から 1 へ次の開発として戻り、内側の周回は 3 の検証で不合格なら 2 に戻って直す。下に、周回ごとに更新され次の入力になる記録（未決事項台帳、task-log、Case Bank）がある。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
@@ -2219,7 +2209,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </svg>
 </div>
 <!-- /diagram:o-07 -->
+<p>図の一番下の段の<strong>記録</strong>（未決事項台帳 / task-log / Case Bank）が、周回をまたいで残る唯一のものである。ここが更新されないと、<strong>同じ議論と同じ失敗を繰り返す</strong>。</p>
 <h3>2.5 ロール定義の置き場所</h3>
+<p><strong>人の体制図と AI の体制定義を別管理にしないこと。</strong> 片方だけ更新されると、誰も気づかないまま分担がズレる。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>ロール記述</th><th>置き場所</th><th>版管理</th></tr></thead><tbody>
 <tr><td>AI の役割</td><td>Subagent 定義（<code>.claude/agents/*.md</code>）</td><td>Git</td></tr>
@@ -2227,10 +2219,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>守らせたい制約</td><td><code>CLAUDE.md</code> / <code>rules/</code></td><td>Git</td></tr>
 <tr><td>人の役割</td><td>本ガイド §2.1 体制図 + §2.2</td><td>Git（MD 原本）</td></tr>
 </tbody></table></div>
-<p><strong>人の体制図と AI の体制定義を別管理にしないこと。</strong> 片方だけ更新されると、誰も気づかないまま分担がズレる。</p>
 <hr>
-<h2 id="h3">3. PJ 進め方</h2>
+<h2 id="h4">3. PJ 進め方</h2>
 <h3>3.1 フェーズとゲート</h3>
+<p><strong>ゲート条件を「できていること」ではなく「書かれていること」で定義している。</strong> 曖昧な完了宣言を止めるためである（§12）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>フェーズ</th><th>主な成果物</th><th>抜けるための条件（ゲート）</th></tr></thead><tbody>
 <tr><td>0</td><td>立ち上げ</td><td>リポジトリ初期構成、ルール、体制</td><td>標準資産が配置され、AI が規約どおりに動くことを 1 件で確認</td></tr>
@@ -2241,40 +2233,39 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>5</td><td>リリース</td><td>デプロイ、手順</td><td>ロールバック手順が実在する</td></tr>
 <tr><td>6</td><td>運用</td><td>監視、ポストモーテム</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
-<blockquote><strong>ゲート条件を「できていること」ではなく「書かれていること」で定義している。</strong> 曖昧な完了宣言を止めるためだ（§12）。</blockquote>
 <p>スコープの扱いは §5、品質の基準は §13、運用・保守への引き渡しは §17 にある。各フェーズの詳しい進め方（会議・成果物の承認の流れ）は 2/1 以降に書く。</p>
 <hr>
-<h2 id="h4">4. 進捗管理</h2>
+<h2 id="h5">4. 進捗管理</h2>
+<p><strong>週次配信には「今週決まったこと」と「今週も決まらなかったこと」を両方載せること。</strong> 後者が溜まっているときほど、進んでいるように見えて止まっている。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>単位</th><th>方法</th><th>頻度</th></tr></thead><tbody>
 <tr><td>日</td><td>作業記録（タスクログ）</td><td>都度</td></tr>
 <tr><td>週</td><td>進捗・決定事項・未決の更新を HTML 配信</td><td>週次</td></tr>
 <tr><td>フェーズ</td><td>ゲート判定</td><td>フェーズ末</td></tr>
 </tbody></table></div>
-<p><strong>週次配信には「今週決まったこと」と「今週も決まらなかったこと」を両方載せること。</strong> 後者が溜まっているときほど、進んでいるように見えて止まっている。</p>
 <hr>
-<h2 id="h5">5. 変更・スコープ管理</h2>
+<h2 id="h6">5. 変更・スコープ管理</h2>
 <h3>5.1 スコープの扱い</h3>
 <p><strong>対象を書くだけでは足りず、対象外を明記する。</strong> 本件のように案件が未確定で製品構想が大きい場合、境界を書かないと要件は際限なく広がる。</p>
 <h3>5.2 変更の受け付け</h3>
-<blockquote><strong>枠のみ。中身は 2/1 以降に書く</strong>（2026-12-17 時点）。</blockquote>
-<p>決めること（案）:</p>
+<p><strong>枠だけで、中身は 2/1 以降に書く</strong>（2026-12-17 時点）。決めること（案）は次のとおり。</p>
 <ul>
 <li>要件・仕様の変更を誰が受け付け、影響（工数・スケジュール・他の成果物）を誰が見積もるか</li>
 <li>変更を承認する人と、承認の記録の置き場所（決まったことは §11 の決定記録に残す）</li>
 <li>製品リリース後に顧客から来る改修の受け付けとの関係（<a href="implementation/07-change-intake.html">インプリメント設計「顧客からの改修受付」</a>）</li>
 </ul>
 <hr>
-<h2 id="h6">6. 文書管理</h2>
+<h2 id="h7">6. 文書管理</h2>
 <h3>6.1 原本は Markdown、Git 管理</h3>
+<p><strong>手で二重管理しないこと。</strong> MS365 側を直接編集すると原本が 2 つになり、必ず食い違う。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>形式</th><th>役割</th></tr></thead><tbody>
 <tr><td><strong>Markdown</strong></td><td><strong>原本</strong>。Git で差分管理</td></tr>
 <tr><td>HTML</td><td>読む用。MD から自動生成。GitHub Pages</td></tr>
 <tr><td>MS365</td><td>承認・社外提示用。MD から書き出す</td></tr>
 </tbody></table></div>
-<p><strong>手で二重管理しないこと。</strong> MS365 側を直接編集すると原本が 2 つになり、必ず食い違う。</p>
 <h3>6.2 使い分け</h3>
+<p><strong>更新が頻繁な文書は HTML で読み、承認や提示が要る文書は Markdown から MS365 へ書き出す。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>文書</th><th>形式</th><th>理由</th></tr></thead><tbody>
 <tr><td>技術文書・標準・台帳</td><td>HTML</td><td>更新が頻繁。差分が要る</td></tr>
@@ -2282,14 +2273,21 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>企画・投資判断資料</td><td>MD 原本 → PowerPoint</td><td>社内提示</td></tr>
 <tr><td>一覧・集計</td><td>MD/YAML 原本 → Excel</td><td>既に <code>/company-sheet</code> がある</td></tr>
 </tbody></table></div>
-<blockquote><strong>Word / PowerPoint の生成は未整備</strong>で、どう実現するかは未決だ（Q-10 / Q-11）。Office 系は Excel（xlsx）のみで、実績は 1 本だ。</blockquote>
+<p>2 つの形式の違いは次のとおり。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>観点</th><th>HTML（GitHub Pages）</th><th>MS365</th></tr></thead><tbody>
+<tr><td>向く文書</td><td>技術文書、標準、台帳、更新が頻繁なもの</td><td>承認が要る文書、社外提示、押印・版管理が商習慣のもの</td></tr>
+<tr><td>差分管理</td><td>Git で行単位</td><td>変更履歴機能（粒度は粗い）</td></tr>
+<tr><td>同時編集</td><td>不可（PR 経由）</td><td>可</td></tr>
+<tr><td>AI との相性</td><td><strong>高い</strong>（MD が原本）</td><td>低い（バイナリ）</td></tr>
+<tr><td>検索・リンク</td><td>高い</td><td>低い</td></tr>
+</tbody></table></div>
+<blockquote><strong>Word / PowerPoint の生成は未整備</strong>で、どう実現するかは未決である（Q-10 / Q-11）。Office 系は Excel（xlsx）のみで、実績は 1 本である。社内フォーマットを変換で再現できるかも未検証である（Q-12）。</blockquote>
 <h3>6.3 文書の鮮度</h3>
 <p><strong>更新されない文書は害になる。</strong> 「いつ時点の情報か」を全文書の冒頭に置き、古いものは古いと分かるようにする。</p>
 <hr>
-<h2 id="h7">7. コミュニケーション管理</h2>
-<blockquote><strong>枠のみ。中身は 2/1 以降に書く</strong>（2026-12-17 時点）。</blockquote>
-<p>関係者の間で、何を・いつ・どの経路で伝えるかを定める。</p>
-<p>決めること（案）:</p>
+<h2 id="h8">7. コミュニケーション管理</h2>
+<p><strong>枠だけで、中身は 2/1 以降に書く</strong>（2026-12-17 時点）。関係者の間で、何を・いつ・どの経路で伝えるかを定める。決めること（案）は次のとおり。</p>
 <ul>
 <li>会議体（定例・レビュー・判断の場）と頻度</li>
 <li>連絡の経路の使い分け（チャット・メール・GitHub の Issue / PR）</li>
@@ -2297,20 +2295,16 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>関係者（ステークホルダー）の一覧と、それぞれに伝えること</li>
 </ul>
 <hr>
-<h2 id="h8">8. 課題管理</h2>
-<blockquote><strong>枠のみ。中身は 2/1 以降に書く</strong>（2026-12-17 時点）。</blockquote>
-<p><strong>課題はすでに起きている問題</strong>を指す（言葉の定義。運用の規則ではない）。</p>
-<p>決めること（案）:</p>
+<h2 id="h9">8. 課題管理</h2>
+<p><strong>枠だけで、中身は 2/1 以降に書く</strong>（2026-12-17 時点）。<strong>課題はすでに起きている問題</strong>を指す（言葉の定義。運用の規則ではない）。決めること（案）は次のとおり。</p>
 <ul>
 <li>課題の記録先（GitHub の Issue にするか、台帳にするか）</li>
 <li>担当・期限・状態の持ち方</li>
 <li>リスク（§10）・未決（§11）と分けて扱うか、どう行き来させるか（課題が判断を要するときに未決へ起票する 等）</li>
 </ul>
 <hr>
-<h2 id="h9">9. 障害管理</h2>
-<blockquote><strong>枠のみ。中身は 2/1 以降に書く</strong>（2026-12-17 時点）。</blockquote>
-<p>本番・検証・開発の各環境で起きた障害の扱いを定める。</p>
-<p>決めること（案）:</p>
+<h2 id="h10">9. 障害管理</h2>
+<p><strong>枠だけで、中身は 2/1 以降に書く</strong>（2026-12-17 時点）。本番・検証・開発の各環境で起きた障害の扱いを定める。決めること（案）は次のとおり。</p>
 <ul>
 <li>障害の区分（重大度）と、連絡・初動の流れ</li>
 <li>原因の調査と再発防止の記録（ポストモーテム）</li>
@@ -2318,10 +2312,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>運用に入った後の障害対応を、引き渡し（§17）で運用・保守の側へ移すか</li>
 </ul>
 <hr>
-<h2 id="h10">10. リスク管理</h2>
-<blockquote><strong>枠のみ。中身は 2/1 以降に書く</strong>（2026-12-17 時点）。</blockquote>
-<p><strong>リスクはまだ起きていない問題</strong>を指す（言葉の定義。運用の規則ではない）。</p>
-<p>決めること（案）:</p>
+<h2 id="h11">10. リスク管理</h2>
+<p><strong>枠だけで、中身は 2/1 以降に書く</strong>（2026-12-17 時点）。<strong>リスクはまだ起きていない問題</strong>を指す（言葉の定義。運用の規則ではない）。決めること（案）は次のとおり。</p>
 <ul>
 <li>リスクの洗い出しの頻度と記録先</li>
 <li>影響・発生しやすさの評価と、対応（避ける・減らす・移す・受け入れる）</li>
@@ -2329,7 +2321,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>起きたリスクを課題（§8）へ移す手順</li>
 </ul>
 <hr>
-<h2 id="h11">11. 意思決定と未決管理</h2>
+<h2 id="h12">11. 意思決定と未決管理</h2>
 <h3>11.1 未決事項は隠さず台帳にする</h3>
 <p>未決事項は <a href="open-questions.html">未決事項台帳</a> に一元管理し、<strong>HTML で公開</strong>する。</p>
 <div class="table-wrap"><table>
@@ -2351,7 +2343,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </ol>
 <p>載っていない未決は、「決まった」ものとして扱われる。</p>
 <hr>
-<h2 id="h12">12. レビュー管理</h2>
+<h2 id="h13">12. レビュー管理</h2>
 <h3>12.1 完了は主張ではなく証拠で判定する</h3>
 <blockquote>AI の「終わりました」は事実ではなく、ただの主張である。</blockquote>
 <p><strong>実測（2026-08-16）</strong>: 本リポジトリの <code>status: completed</code> のタスク記録 <strong>237 件のうち、未検証事項を書いていたのは 18 件（7.6%）</strong>。<strong>残る 92.4% は、確認していないことを書かずに「完了」と記録していた。</strong></p>
@@ -2378,10 +2370,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h3>12.4 自動マージの条件</h3>
 <p>レビューを通さずに自動マージしないこと。<strong>ただし「レビュー通過 = 実用可」ではない</strong>（§12.1）。</p>
 <hr>
-<h2 id="h13">13. 品質管理</h2>
-<blockquote><strong>枠のみ。中身は 2/1 以降に書く</strong>（2026-12-17 時点）。</blockquote>
-<p>レビュー（§12）は品質を確かめる手段の 1 つにすぎない。この章では、何をもって品質が足りているとするかを定める。</p>
-<p>決めること（案）:</p>
+<h2 id="h14">13. 品質管理</h2>
+<p><strong>枠だけで、中身は 2/1 以降に書く</strong>（2026-12-17 時点）。レビュー（§12）は品質を確かめる手段の 1 つにすぎない。この章では、何をもって品質が足りているとするかを定める。決めること（案）は次のとおり。</p>
 <ul>
 <li>テストの方針（単体・結合・受け入れ・性能。AI が書くテストを誰がどう確かめるか）</li>
 <li>品質の指標と目標値</li>
@@ -2389,8 +2379,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>機械の検査（CI・L0）と独立レビュー（L2）の位置づけ（<a href="system-implementation-design.html">システムインプリメント設計</a>の仕組みとの対応）</li>
 </ul>
 <hr>
-<h2 id="h14">14. ツール管理（AI / クラウド）</h2>
+<h2 id="h15">14. ツール管理（AI / クラウド）</h2>
 <h3>14.1 使うツール</h3>
+<p>PJ で使うツールと、いまの状態を示す。ツールの追加・版の固定・利用者の権限・契約（ライセンス）の管理は、2/1 以降に書く。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>区分</th><th>ツール</th><th>いまの状態</th></tr></thead><tbody>
 <tr><td>AI</td><td>Claude Code（開発）/ Claude Code と Claude（製品の中の AI、D-11）</td><td>開発で使用中</td></tr>
@@ -2399,7 +2390,6 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>開発環境</td><td>Ubuntu と Docker</td><td>決定（D-21）</td></tr>
 <tr><td>文書の承認・社外提示</td><td>MS365（Word / PowerPoint / Excel）</td><td>生成は Excel のみ（§6.2）</td></tr>
 </tbody></table></div>
-<p>ツールの追加・版の固定・利用者の権限・契約（ライセンス）の管理は、2/1 以降に書く。</p>
 <h3>14.2 GitHub 運用</h3>
 <h4>原則</h4>
 <ul>
@@ -2424,15 +2414,12 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>Skill / Subagent</td><td>Git。真ソースとランタイムの同期を定期確認</td></tr>
 <tr><td>ルール</td><td>Git。変更は人のレビュー必須（§12.3）</td></tr>
 <tr><td>Memory</td><td>事実のみ。古くなったら消す</td></tr>
-<tr><td>ハーネス（Skill・Subagent・hooks・ルール）</td><td>汎用版のリポジトリから写して配り、版は <code>.harness/lock.yaml</code> で追う。直しは同期の PR で届ける（D-20）</td></tr>
+<tr><td>ハーネス（Skill・Subagent・hooks・ルール）</td><td>汎用版のリポジトリから写して配り、版は <code>.harness/lock.yaml</code> で追う。直しは同期の PR で届ける（D-20。<a href="implementation/15-harness-parts.html">インプリメント設計「ハーネスの部品」</a> §1）</td></tr>
 </tbody></table></div>
-<blockquote><strong>実測（2026-12-07）</strong>: 本リポジトリは真ソース（<code>plugins/</code>）とランタイム（<code>.claude/skills/</code>）が <strong>3 件ずれて</strong>いる。<strong>「同期する」と規約に書いてあるのに守られていない。</strong> 手動コピーに頼る設計自体を見直す必要がある（手動コピー同期をやめるかは未決。Q-07）。</blockquote>
-<p>詳細は<a href="system-implementation-design.html">システムインプリメント設計</a>。</p>
+<p><strong>「同期する」と規約に書いてあるのに、本リポジトリの真ソース（<code>plugins/</code>）とランタイム（<code>.claude/skills/</code>）はずれていた</strong>（2026-12-07 の実測。件数は<a href="system-implementation-design.html">システムインプリメント設計</a> §4.2 の X-02 の行）。手動コピーに頼る設計自体を見直す必要がある（手動コピー同期をやめるかは未決。Q-07）。</p>
 <hr>
-<h2 id="h15">15. セキュリティ・情報管理</h2>
-<blockquote><strong>枠のみ。中身は 2/1 以降に書く</strong>（2026-12-17 時点）。</blockquote>
-<p>顧客の情報と、AI に渡してよい情報の線引きを定める。AI を使う PJ では、ここが決まらないと知識を取り込めない。</p>
-<p>決めること（案）:</p>
+<h2 id="h16">15. セキュリティ・情報管理</h2>
+<p><strong>枠だけで、中身は 2/1 以降に書く</strong>（2026-12-17 時点）。顧客の情報と、AI に渡してよい情報の線引きを定める。AI を使う PJ では、ここが決まらないと知識を取り込めない。決めること（案）は次のとおり。</p>
 <ul>
 <li>顧客の業務データ（値）の扱い（いまは AI に<strong>読ませない</strong>。AI 駆動開発の将来像 §3.3）</li>
 <li>過去の受託開発・SES の業務知識を、どの範囲まで AI に読ませてよいか（N31）</li>
@@ -2441,7 +2428,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>情報の区分（社外秘・顧客限定 等）と、公開してよい範囲（いまの ERP 文書は GitHub Pages で公開している）</li>
 </ul>
 <hr>
-<h2 id="h16">16. コスト管理</h2>
+<h2 id="h17">16. コスト管理</h2>
+<p>対象ごとの考え方だけを置く。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>対象</th><th>考え方</th></tr></thead><tbody>
 <tr><td>AI 実行コスト</td><td>並列実行は便利だが消費が大きい。既定は単体、並列は明示指定時</td></tr>
@@ -2449,10 +2437,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>人のコスト</td><td><strong>レビュー待ちが最大のコスト</strong>。判断の期限を台帳に入れる</td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h17">17. 運用・保守への引渡し管理</h2>
-<blockquote><strong>枠のみ。中身は 2/1 以降に書く</strong>（2026-12-17 時点）。</blockquote>
-<p>開発から運用・保守へ、何を渡せば引き渡したとするかを定める（フェーズの 5 リリース → 6 運用。§3.1）。</p>
-<p>決めること（案）:</p>
+<h2 id="h18">17. 運用・保守への引渡し管理</h2>
+<p><strong>枠だけで、中身は 2/1 以降に書く</strong>（2026-12-17 時点）。開発から運用・保守へ、何を渡せば引き渡したとするかを定める（フェーズの 5 リリース → 6 運用。§3.1）。決めること（案）は次のとおり。</p>
 <ul>
 <li>引き渡すもの（運用手順・監視・障害対応の連絡先・既知の制約・残っている未決）</li>
 <li>引き渡しの判定（誰が受け取り、何を確かめたら完了か）</li>
@@ -2460,15 +2446,21 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>AI のライン（近い将来。§2.3）を運用する側に、Skill・ルール・記録をどう渡すか</li>
 </ul>
 <hr>
-<h2 id="h18">関連</h2>
-<ul>
-<li><a href="architecture/00-overview.html">アーキテクチャ全体像</a></li>
-<li><a href="system-implementation-design.html">システムインプリメント設計</a></li>
-<li><a href="open-questions.html">未決事項台帳</a></li>
-<li><a href="requirements-deliverables.html">成果物一覧</a></li>
-<li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
-</ul>
-  <p class="updated">生成: 2027-01-01 01:08</p>
+<h2 id="h19">この文書の管理</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-07</td></tr>
+<tr><td>ドキュメント種別</td><td>運営ガイド（v0.1 素案）</td></tr>
+<tr><td>文書 ID</td><td><strong>PM-01</strong></td></tr>
+<tr><td>領域</td><td>PJ 運営</td></tr>
+<tr><td>段階</td><td>常設</td></tr>
+<tr><td>成果物</td><td>E-4・F-3</td></tr>
+<tr><td>対象</td><td>GrowthNow 開発、および今後の AI 駆動開発案件</td></tr>
+<tr><td>前提</td><td>Claude Code × GitHub（<code>gh</code> コマンド操作） / 本番は AWS、PoC 段階は Vercel（D-12） / 開発環境は Ubuntu と Docker（D-21）</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a> ・ <a href="open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="architecture/00-overview.html">アーキテクチャ全体像</a> / <a href="system-implementation-design.html">システムインプリメント設計</a> / <a href="open-questions.html">未決事項台帳</a> / <a href="requirements-deliverables.html">成果物一覧</a> / <a href="diagram-inventory.html">図の棚卸し（5W2H）</a></td></tr>
+</tbody></table></div>
+  <p class="updated">生成: 2027-01-01 02:01</p>
 </div>
 
 <div id="figBar">
