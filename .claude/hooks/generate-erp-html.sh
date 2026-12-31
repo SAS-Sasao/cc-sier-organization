@@ -297,7 +297,9 @@ def parse_report(path, slugs):
     body = raw[title_m.end():] if title_m else raw
 
     meta = {}
-    for k, v in re.findall(r'^\|\s*([^|]+?)\s*\|\s*(.+?)\s*\|$', body, re.M):
+    # 管理の表（「文書 ID」の行がある表）は、頁の頭にも末尾にも置ける
+    tab = re.search(r'(?m)(?:^\|.*\n)*^\| 文書 ID \|.*\n(?:^\|.*\n?)*', body)
+    for k, v in re.findall(r'^\|\s*([^|]+?)\s*\|\s*(.+?)\s*\|$', tab[0] if tab else body, re.M):
         key = k.strip()
         if key in ('ドキュメント種別', '作成日', '作成者', 'ステータス', '対象期間', '母数', '精読', '対象', '依頼', '目的',
                    '文書 ID', '領域', '段階', '成果物'):

@@ -78,11 +78,13 @@ for p in mds:
         if not (p.parent / tgt).resolve().exists():
             fatal.append(f"B リンク切れ: {p.relative_to(d)} → {tgt}")
 
-# --- C) 冒頭メタ表（警告）---
+# --- C) 管理の表（警告）--- 頁の頭か、末尾の「この文書の管理」に置く
 for p in mds:
-    head = "\n".join(p.read_text(encoding="utf-8").splitlines()[:15])
-    if "| 作成日 " not in head and "| 項目 " not in head:
-        warn.append(f"C 冒頭メタ表がない: {p.relative_to(d)}")
+    t = p.read_text(encoding="utf-8")
+    head = "\n".join(t.splitlines()[:15])
+    tail = t.rsplit("\n## この文書の管理", 1)
+    if not any("| 作成日 " in x or "| 項目 " in x for x in (head, tail[1] if len(tail) == 2 else "")):
+        warn.append(f"C 管理の表がない: {p.relative_to(d)}")
 
 # --- D) 未決事項台帳の空欄（警告）---
 oq = d / "open-questions.md"

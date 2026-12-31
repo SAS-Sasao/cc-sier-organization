@@ -17,12 +17,15 @@ OUT = {"RD": "要件定義書", "BD": "概要設計書", "BP": "GrowthNow ブル
 
 
 def _head(p):
-    s = p.read_text(encoding="utf-8").split("\n---", 1)[0]
+    raw = p.read_text(encoding="utf-8")
+    # 管理の表（「文書 ID」の行がある表）は、頁の頭にも末尾にも置ける
+    tab = re.search(r"(?m)(?:^\|.*\n)*^\| 文書 ID \|.*\n(?:^\|.*\n?)*", raw)
+    s = raw.split("\n", 1)[0] + "\n" + (tab[0] if tab else "")
     g = lambda k: (re.search(r"^\| " + k + r" \| \**([^|]*?)\** \|", s, re.M) or [0, ""])[1].strip()
     t = re.sub(r"^(インプリメント設計\s*)?\d*\s*(—\s*)?", "", s.split("\n")[0].lstrip("# "))
     i = g("文書 ID")
     return dict(id=i, stage=g("段階"), area=g("領域"), dl=re.findall(r"[A-G]-\d", g("成果物")),
-                name=SHORT.get(i) or re.sub(r"（.*?）|\s—.*", "", t).strip(), slug=str(p.relative_to(ERP))[:-3])
+                parent=g("元の文書"), name=SHORT.get(i) or re.sub(r"（.*?）|\s—.*", "", t).strip(), slug=str(p.relative_to(ERP))[:-3])
 
 
 def documents():
@@ -67,6 +70,9 @@ def doc_note(slug: str) -> str:
     docs, dl = c["docs"], c["dl"]
     me = next(d for d in docs.values() if d["slug"] == slug)
     up = "../" * slug.count("/")
+    if me["parent"]:
+        p = docs[me["parent"]]
+        return f"**この文書**: [{p['name']}]({up}{p['slug']}.md)から分けた頁。図では、元の文書を太い枠で示す。"
     name = lambda i: f"[{docs[i]['name']}]({up}{docs[i]['slug']}.md)" if i in docs else OUT[i]
     items = lambda t: "".join(f"「{x} {dl[x]}」" for x in t)
     src = [name(a) for a, b, _ in c["feeds"] if b == me["id"]]
@@ -95,6 +101,9 @@ def doc_map(slug: str) -> str:
     here = next((i for i, d in docs.items() if d["slug"] == slug), None)
     if here is None:
         raise SystemExit(f"文書が無い: {slug}")
+    # 分けた頁は箱を増やさず、元の文書の場所を示す
+    here = docs[here]["parent"] or here
+    docs = {i: d for i, d in docs.items() if not d["parent"]}
     up = "../" * slug.count("/")
     drawn = set()
     f = Fig("dm", 600, "文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書")
