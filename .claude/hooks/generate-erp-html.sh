@@ -727,8 +727,10 @@ FIT_CSS = """
 # ---- 並べ方の違う図の切り替え（この部品を使う頁にだけ入れる）----
 SWITCH_CSS = """
 /* 並べ方の切り替え。JavaScript が動かないときは 1 つ目の図だけが見える */
-.fig-switch{margin:20px 0;}
-.fig-switch>.fig{margin:0;}
+.fig-switch{position:relative;margin:20px 0;}
+.fig-switch>.fig{position:static;margin:0;}
+/* 「拡大」はボタンの段の右端に置く。図の枠の中に置くと、狭い画面で図の字を隠す */
+.fig-switch>.fig>.fig-zoom{top:0;right:0;line-height:16px;}
 .fig-switch>.fig~.fig{display:none;}
 .fig-switch>.fig.off{display:none;}
 .fig-switch>.fig.on{display:block;}
