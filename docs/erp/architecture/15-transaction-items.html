@@ -461,7 +461,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>取引を、どれだけ遅れてよいかの 4 段に左から並べた。段ごとに、区分ごとの取引と件数を置き、下に方式を示す。TR の番号は §4 の一覧の番号、図の中の「一覧」は <a href="14-entity-list.html">エンティティの一覧</a> を指す。</p>
 <!-- diagram:a-18 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 584" class="fit" data-name="14" role="img" aria-label="取引を許容する遅れで 4 段に並べた図。即時（操作の応答の中、目安 1 秒）の 7 件は在庫の照会・引当・移動・ロット、採番、与信の確認と消費（候補）、承認の受付（候補）で、同期 API。分の 4 件は伝票の連結、操作の記録（候補）、受注の確定、出荷の確定でイベント。時間の 7 件は請求・発注・受入・POS の売上・仕訳・入金と消込・経費精算でイベント（会計へは仕訳ゲートウェイの 1 経路）。日次以降の 4 件は製造の実績・所要量計算の結果・勤怠の締め・給与の確定で、定時の処理・ファイルか締めのイベント。評価は他のアプリに出ないので段に入れていない。線 1〜3 の位置は案。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 584" class="fit" data-name="14" role="img" aria-label="取引を許容する遅れで 4 段に並べた図。即時（操作の応答の中、目安 1 秒）は在庫の照会・引当・移動・ロット、採番、与信の確認と消費（候補）、承認の受付（候補）で、同期 API。分は伝票の連結、操作の記録（候補）、受注の確定、出荷の確定でイベント。時間は請求・発注・受入・POS の売上・仕訳・入金と消込・経費精算でイベント（会計へは仕訳ゲートウェイの 1 経路）。日次以降は製造の実績・所要量計算の結果・勤怠の締め・給与の確定で、定時の処理・ファイルか締めのイベント。評価は他のアプリに出ないので段に入れていない。線 1〜3 の位置は案。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aLAT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bLAT" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H255 L264 23 L255 46 H0 L9 23 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M276 0 H531 L540 23 L531 46 H276 L285 23 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -478,41 +478,41 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M404 322 L404 356" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aLAT)"/>
   <path d="M680 322 L680 356" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aLAT)"/>
   <path d="M956 322 L956 356" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aLAT)"/>
-  <text x="134" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">即時 7 件</text>
+  <text x="134" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">即時</text>
   <text x="134" y="37" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">操作の応答の中（目安 1 秒）</text>
-  <text x="410" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">分 4 件</text>
+  <text x="410" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">分</text>
   <text x="410" y="37" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">数分のうちに他で見えればよい</text>
-  <text x="686" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">時間 7 件</text>
+  <text x="686" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">時間</text>
   <text x="686" y="37" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">当日のうちに</text>
-  <text x="958" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">日次以降 4 件</text>
+  <text x="958" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">日次以降</text>
   <text x="958" y="37" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">締め・計画の単位</text>
   <text x="266" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">線 1（案）</text>
   <text x="542" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">線 2（案）</text>
   <text x="818" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">線 3（案）</text>
   <rect x="6" y="82" width="244" height="80" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
-  <text x="14" y="100" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">共通 5 件</text>
+  <text x="14" y="100" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">共通</text>
   <text x="14" y="118" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">在庫の照会・引当・移動（TR-01〜03）</text>
   <text x="14" y="135" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">ロット・シリアルの記録（TR-04）</text>
   <text x="14" y="152" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">採番（TR-71）</text>
   <rect x="6" y="170" width="244" height="98" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="14" y="188" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">共通の候補 2 件</text>
+  <text x="14" y="188" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">共通の候補</text>
   <text x="14" y="206" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">与信の確認・消費（TR-13）</text>
   <text x="14" y="223" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">　一覧では個別（P12）</text>
   <text x="14" y="240" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">承認の受付（TR-72）</text>
   <text x="14" y="257" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">　一覧では要判断（N3）</text>
   <rect x="282" y="82" width="244" height="46" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
-  <text x="290" y="100" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">共通 1 件</text>
+  <text x="290" y="100" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">共通</text>
   <text x="290" y="118" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">伝票の連結（TR-70）</text>
   <rect x="282" y="136" width="244" height="64" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="290" y="154" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">共通の候補 1 件</text>
+  <text x="290" y="154" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">共通の候補</text>
   <text x="290" y="172" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">操作の記録（TR-73）</text>
-  <text x="290" y="189" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">　一覧の 63 件に無い</text>
+  <text x="290" y="189" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">　エンティティの一覧に無い</text>
   <rect x="282" y="208" width="244" height="64" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="290" y="226" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">個別 2 件</text>
+  <text x="290" y="226" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">個別</text>
   <text x="290" y="244" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">受注の確定（TR-10）</text>
   <text x="290" y="261" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">出荷の確定（TR-11）</text>
   <rect x="558" y="82" width="244" height="132" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="566" y="100" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">個別 7 件</text>
+  <text x="566" y="100" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">個別</text>
   <text x="566" y="118" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">請求（TR-12）</text>
   <text x="566" y="135" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">発注・受入（TR-20・21）</text>
   <text x="566" y="152" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">POS の売上（TR-40）</text>
@@ -520,7 +520,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="566" y="186" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">入金・消込（TR-61）</text>
   <text x="566" y="203" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">経費精算（TR-62）</text>
   <rect x="834" y="82" width="244" height="98" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="842" y="100" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">個別 4 件</text>
+  <text x="842" y="100" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">個別</text>
   <text x="842" y="118" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">製造の実績（TR-30）</text>
   <text x="842" y="135" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">所要量計算の結果（TR-31）</text>
   <text x="842" y="152" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">勤怠の締め（TR-50）</text>
@@ -538,9 +538,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="680" y="412.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">1 経路（システム構成の規則 1）</text>
   <rect x="828" y="356" width="256" height="70" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="956" y="378.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">定時の処理・締めのイベント</text>
-  <text x="956" y="395.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">定時の処理・ファイル 2 件</text>
-  <text x="956" y="412.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">締めのイベント 2 件。件数と合計を照合</text>
-  <text x="6" y="450" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">段に入れていないのは 1 件: 評価（TR-52。他のアプリに出ない）。線の位置と各取引の置き場所は案。</text>
+  <text x="956" y="395.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">定時の処理・ファイル</text>
+  <text x="956" y="412.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">締めのイベント。件数と合計を照合</text>
+  <text x="6" y="450" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">評価（TR-52）は、他のアプリに出ないので段に入れていない。線の位置と各取引の置き場所は案。</text>
   <rect x="756.16" y="437" width="63.84" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="788.08" y="450.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N20</text>
   <text x="10" y="482" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
@@ -720,7 +720,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>上から、共通の取引ヘッダ・明細、4 つの種類、各アプリの個別の表の順に読むデータモデル図（ER 図）である。三角の付いた線は「下の表は上の表の列をすべて持つ」、鳥の足は 1 対 多を表す。</p>
 <!-- diagram:a-22 -->
 <div class="fig wide" style="--vb:1562">
-<svg viewBox="0 -28 1562 734" class="fit" data-name="14" role="img" aria-label="取引テーブルの汎化の素案の ER 図。上は汎化した取引で、取引ヘッダ（取引 ID・テナント・種類・Who・When・Where・Why・状態。直さず追記）と取引明細（What・FromWhere・ToWhere・How はお金以外の量・How much はお金）が 1 対 多。残高は取引の集計、伝票の連結は元と先の取引を結ぶ。中の段は約定・移動・金銭・記録の 4 種で、上の列を引き継ぎ固有の列を足す。下は各アプリの個別の表 18 件で、約定は受注・発注・引当・与信の消費、移動は在庫の移動・出荷・受入・製造の実績、金銭は請求・入金と消込・経費精算・給与・仕訳・POS の売上、記録は勤怠・承認・操作の記録・評価。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1562 734" class="fit" data-name="14" role="img" aria-label="取引テーブルの汎化の素案の ER 図。上は汎化した取引で、取引ヘッダ（取引 ID・テナント・種類・Who・When・Where・Why・状態。直さず追記）と取引明細（What・FromWhere・ToWhere・How はお金以外の量・How much はお金）が 1 対 多。残高は取引の集計、伝票の連結は元と先の取引を結ぶ。中の段は約定・移動・金銭・記録の 4 種で、上の列を引き継ぎ固有の列を足す。下は各アプリの個別の表で、約定は受注・発注・引当・与信の消費、移動は在庫の移動・出荷・受入・製造の実績、金銭は請求・入金と消込・経費精算・給与・仕訳・POS の売上、記録は勤怠・承認・操作の記録・評価。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aTXM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bTXM" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="0" width="1214" height="204" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
   <rect x="0" y="376" width="380" height="152" rx="4" fill="var(--bg4)" stroke="var(--border2)" stroke-width="1.2"/>
@@ -968,7 +968,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="04-data.html">データモデル</a>（元の頁） / <a href="14-entity-list.html">エンティティの一覧</a> / <a href="05-data-future.html">データの置き場所と管理</a> / <a href="12-service-hub.html">サービス HUB の作り方</a> / <a href="02-system.html">システム構成</a> / <a href="00-overview.html">アーキテクチャ全体像</a>（製品構成） / <a href="03-infrastructure.html">インフラ構成</a>（スキーマの割り当て）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:09</p>
+  <p class="updated">生成: 2027-01-01 03:29</p>
 </div>
 
 <div id="figBar">

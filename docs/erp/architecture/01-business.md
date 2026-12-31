@@ -546,11 +546,11 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 
 **工程の間の受け渡しを 10 箇所洗い出した。そのうち 7 箇所が、消すのに連携層を前提にしている**（箇所の数で、削減量の割合ではない）。連携層を後回しにすると売り文句の中身が出ない。
 
-**図 Y-05** 業務の流れと、人が受け渡す 10 箇所が GrowthNow でどう変わるか。左が 3 本の流れで、モノとカネ（受注から月次締めまで）、ヒト（入社から人件費の計上まで）、経営（締めから判断まで）。右が人手の型ごとの「いま」と「入れた後」。経営の流れは、モノとカネの流れの終わりの月次締めから始まる
+**図 Y-05** 業務の流れと、人が受け渡す 10 箇所が GrowthNow でどう変わるか。左が 3 本の流れで、モノとカネ（受注から月次締めまで）、ヒト（入社から人件費の計上まで）、経営（締めから判断まで）。右が人手の型ごとの「入れる前」と「入れた後」。経営の流れは、モノとカネの流れの終わりの月次締めから始まる
 
 <!-- diagram:y-05 -->
 
-<svg viewBox="0 -28 1684 628" class="fit" data-name="14" role="img" aria-label="業務の流れと、工程の間の 10 箇所の人手が GrowthNow でどう変わるか。左は業務の流れで、線の番号が受け渡しの箇所。右は人手の型ごとに、いまと、GrowthNow を入れた後と、変わること。いまは想定で、7 番は未確認。連携はまだ作っていない。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1684 628" class="fit" data-name="14" role="img" aria-label="業務の流れと、工程の間の 10 箇所の人手が GrowthNow でどう変わるか。左は業務の流れで、線の番号が受け渡しの箇所。右は人手の型ごとに、入れる前と、入れた後と、変わること。入れる前は想定で、7 番は未確認で、勤怠を置く群も未決（Q-39）。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aHO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bHO" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="22" y="0" width="1036" height="58" fill="var(--bg2)" stroke="var(--border)"/>
   <rect x="22" y="0" width="80" height="58" fill="var(--bg4)" stroke="var(--border)"/>
@@ -682,9 +682,9 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
   <text x="152" y="570" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">終わり</text>
   <text x="210" y="570" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">番号は人の手でつないでいると想定した箇所（7 は未確認）。右の表の番号と対になる</text>
   <text x="1080" y="18" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">人手の型</text>
-  <text x="1080" y="36" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">いま（想定）</text>
+  <text x="1080" y="36" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">入れる前（想定）</text>
   <text x="1384" y="18" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">変わること</text>
-  <text x="1384" y="36" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">GrowthNow を入れた後（連携は未実装）</text>
+  <text x="1384" y="36" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">GrowthNow を入れた後</text>
   <text x="1080" y="69" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">二重入力</text>
   <text x="1080" y="86" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">同じ内容を別のシステムへ打ち直す</text>
   <text x="1384" y="69" text-anchor="start" font-size="13" font-weight="700" fill="var(--accent)">打ち直しと転記が、</text>
@@ -738,21 +738,21 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
   <text x="1100" y="498.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">社員・所属をシステムごとに登録</text>
   <text x="1384" y="498.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">組織・従業員マスタをハブが全体へ配信</text>
   <text x="1080" y="537" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">未確認</text>
-  <text x="1080" y="554" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">いまの姿を確認できていない</text>
-  <text x="1384" y="537" text-anchor="start" font-size="13" font-weight="700" fill="var(--muted)">未確認</text>
+  <text x="1080" y="554" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">受け渡しの形を確認できていない</text>
+  <text x="1384" y="537" text-anchor="start" font-size="13" font-weight="700" fill="var(--muted)">型は聞き取りの後に書く</text>
   <circle cx="1085" cy="576" r="11" fill="var(--bg2)" stroke="var(--muted)" stroke-width="2.6"/>
   <text x="1085" y="580.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">7</text>
-  <text x="1100" y="580.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">勤怠から給与への連携の実装状況が未確認</text>
-  <text x="1384" y="580.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--muted)">確認してから書く</text>
+  <text x="1100" y="580.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">勤怠から給与への連携は未確認</text>
+  <text x="1384" y="580.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--muted)">勤怠を置く群は未決（Q-39）</text>
 </svg>
 
 <!-- /diagram:y-05 -->
 
-> **図の「いま」の欄は想定。** モジュール間の連携は未実装（D-08: 各モジュールの完成度）なので、受け渡しは人が行っていると推論した。顧客が販売・生産・会計を何で運用しているかは未確認（Q-15）で、他社の統合 ERP を使っていれば二重入力は元から無い可能性がある。
+> **図の「入れる前」の欄は想定。** アプリの間をつなぐ仕組みが無い（出来上がりは [事前整理の計画](../pre-project-plan.md) §2.4。D-08）ので、受け渡しは人が行っていると推論した。顧客が販売・生産・会計を何で運用しているかは未確認（Q-15）で、他社の統合 ERP を使っていれば二重入力は元から無い可能性がある。
 
 ### 4.1 10 箇所の内訳
 
-9 箇所は人手を想定し、1 箇所（7）は未確認である。箇所ごとの「いま」と「入れた後」は図 Y-05 の右の表にある。
+9 箇所は人手を想定し、1 箇所（7）は未確認である。箇所ごとの「入れる前」と「入れた後」は図 Y-05 の右の表にある。
 
 | # | どこからどこへ | 型 | 消すのに要る決定 |
 |---|---|---|---|
@@ -762,8 +762,8 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 | 4 | 請求・入金 → 仕訳 | 二重入力 | 連携層 + Q-39（会計などの置き場所） |
 | 5 | 仕訳 → 月次締め | 突合・確認 | 連携層 + Q-39 |
 | 6 | 入社・異動 → 各システム | マスタ個別保守 | 連携層 + Q-37（既存アプリの組み込み方） |
-| 7 | 勤怠 → 給与 | **未確認** | HCM の中の受け渡しで、連携が実装済みかを確認していない |
-| 8 | 給与 → 仕訳 | 二重入力 | 連携層 + Q-39。**最初の連携候補**（[アーキテクチャ全体像](00-overview.md) §2.1） |
+| 7 | 勤怠 → 給与 | **未確認** | Q-39（勤怠をどの群に置くか。仮置きは HCM と別の群）。連携が実装済みかも確認していないので、型は聞き取りの後に書く |
+| 8 | 給与 → 仕訳 | 二重入力 | 連携層 + Q-39。**最初の連携候補**（[事前整理の計画](../pre-project-plan.md) §2.4） |
 | 9 | 月次締め → 経営レポート | 集計・待ち | Q-32（分析基盤・DWH） |
 | 10 | 経営レポート → 意思決定 | 集計・待ち | Q-06（指標定義を誰が持つか） |
 

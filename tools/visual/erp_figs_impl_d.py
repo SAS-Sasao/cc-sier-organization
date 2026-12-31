@@ -37,7 +37,7 @@ def stack_v2() -> str:
     f.box(646, 362, 424, 56, "Vercel", "PoC 段階（D-12）・画面", icon="Vercel")
     f.text(MX, 395, "＋", NAME, 700, M, "middle")
     f.link((MX, 304), (MX, 350), label="デプロイ", at=(MX + 10, 331), anchor="start")
-    f.text(170, 445, "本番は AWS、PoC 段階は Vercel（D-12）。PoC から本番へ移す扱いと、Vercel を扱う標準は未整備", SUB, 700, WARN)
+    f.text(170, 445, "本番は AWS、PoC 段階は Vercel（D-12）。PoC から本番へ移す扱いと、Vercel を扱う標準は未決", SUB, 700, WARN)
     return f.svg()
 
 
@@ -55,7 +55,7 @@ def impl_map() -> str:
     mid = groups[1][0] + wide[1] / 2
 
     parent = f.box(mid - 220, 2, 440, 70, "システムインプリメント設計（親）",
-                   ["必要な仕組み 35 項目（L-01〜L-21・X-01〜X-14）", "現状の突き合わせ・作る順・完了判定（L-10・X-08）"], main=True)
+                   ["必要な仕組み 35 項目（L-01〜L-21・X-01〜X-14）", "仕組みの受け持ち・作る順・完了判定（L-10・X-08）"], main=True)
     for (x, _, name, desc), w in zip(groups, wide):
         f.band(x, TOP, w, RY + 3 * PITCH - TOP, BG4, _BD)
         f.text(x + 12, TOP + 24, name, NAME, 700)
@@ -87,28 +87,28 @@ def impl_map() -> str:
 
     for i, t in enumerate(["02 から 03・04 への矢印 = 02 が使う設定・基盤", "（承認と検査は 03、G3 の AWS は 04）"]):
         f.text(s04.x, s04.b + 26 + i * 18, t, SUB, 400, T)
-    f.text(0, 440, "サブ設計がまだ無い仕組み: L-15・L-17（親 §5.2）", SUB, 700, WARN)
+    f.text(0, 440, "サブ設計が無い仕組み: L-15・L-17（親 §5.2）", SUB, 700, WARN)
     f.legend(462, {"main": "この文書（親）", "solid": "親からまとまりへの分け・02 が使う先"})
     return f.svg()
 
 
 # ── E-05 ドキュメントの変換 ──
 def doc_pipeline_v2() -> str:
-    f = Fig("E05", 344, "ドキュメントの変換。原本の Markdown から、HTML は仕組みがあり、Word と PowerPoint の書き出しはまだ無い（Q-10 / Q-11）。"
+    f = Fig("E05", 344, "ドキュメントの変換。原本の Markdown から、HTML・Word・PowerPoint を書き出す。Word と PowerPoint の書き出し方は未決（Q-10 / Q-11）。"
                         "社内フォーマットを再現できるかは未検証（Q-12）。")
     md = f.box(40, 97, 300, 72, "Markdown", ["原本。Git で差分管理", "ここだけを編集する"], main=True, icon=())
     X, BW = 620, 424
-    html = f.box(X, 3, BW, 68, "HTML", ["読む用・GitHub Pages", "仕組みあり"], icon="GitHub")
-    word = f.box(X, 99, BW, 68, "Word", ["要件定義書・設計書", "無し（未実装）"], future=True, tag="未決 Q-10")
-    ppt = f.box(X, 195, BW, 68, "PowerPoint", ["企画・投資判断資料", "無し（未実装）"], future=True, tag="未決 Q-11")
+    html = f.box(X, 3, BW, 68, "HTML", ["読む用・GitHub Pages"], icon="GitHub")
+    word = f.box(X, 99, BW, 68, "Word", ["要件定義書・設計書"], future=True, tag="未決 Q-10")
+    ppt = f.box(X, 195, BW, 68, "PowerPoint", ["企画・投資判断資料"], future=True, tag="未決 Q-11")
     f.link((md.r, md.cy - 20), (480, md.cy - 20), (480, html.cy), html.left)
     f.link((md.r, word.cy), word.left, dash=True)
     f.link((md.r, md.cy + 20), (480, md.cy + 20), (480, ppt.cy), ppt.left, dash=True)
     f.text(md.cx, 194, "Office 側は直接編集しない", SUB, 700, T, "middle")
     f.text(md.cx, 211, "（原本が 2 つに割れる）", SUB, 400, M, "middle")
     f.text(40, 290, "社内フォーマットを、Markdown からの変換で再現できるかは未検証（Q-12）", SUB, 700, WARN)
-    f.legend(326, {"main": "原本", "future": "まだ無い書き出し先", "tag": "未決。番号は台帳の番号", "solid": "仕組みがある",
-                   "dash": "まだ無い"})
+    f.legend(326, {"main": "原本", "future": "書き出し方が未決の物", "tag": "未決。番号は台帳の番号", "solid": "書き出す",
+                   "dash": "書き出し方が未決"})
     return f.svg()
 
 

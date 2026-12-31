@@ -290,7 +290,7 @@
   <text x="580" y="489.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">受入（マイグレ・混在）</text>
   <text x="580" y="506.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">E2E のエビデンス + 現新比較の結果</text>
   <text x="580" y="523.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">切り替えの判断は人だけが決める</text>
-  <text x="542" y="564" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">チームの分け方・担当・データ移行の印は決定（2026-12-22）。汎用版での実装と試しはまだ無い。PJ 管理チームの構成は本書に未記載</text>
+  <text x="542" y="564" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">チームの分け方・担当・データ移行の印は決定（2026-12-22）。PJ 管理チームの構成は本書に未記載</text>
   <text x="10" y="594" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
   <path d="M50 590 L84 590" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA33)"/>
   <text x="90" y="594" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">流れ</text>

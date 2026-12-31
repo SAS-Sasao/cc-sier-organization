@@ -422,7 +422,7 @@ def env_loop_v2() -> str:
             ("GitHub", "AWS CloudFormation", "Terraform")),
           b(1, "PR と検査", ["差分と", "AI レビュー", "人が承認する"], "GitHub"),
           b(2, "反映", ["GitHub Actions", "OIDC で AWS へ", "AI に書込の", "鍵は渡さない"], ("GitHub Actions", "OpenID Connect", "AWS")),
-          b(3, "AWS の環境", ["ECS・Aurora", "検証環境から", "いまは無い", "（D-12）"], ("AWS", "Amazon ECS", "Amazon Aurora"), future=True),
+          b(3, "AWS の環境", ["ECS・Aurora", "検証環境から", "（D-12）"], ("AWS", "Amazon ECS", "Amazon Aurora"), future=True),
           b(4, "環境のデータ", ["状態・ログ・費用", "CloudWatch・", "CloudTrail", "意図・変更の記録"], ("Amazon CloudWatch", "AWS CloudTrail")),
           b(5, "AI が調べて\n案を出す", ["Claude Code", "（MCP で読む）", "AWS Ops Agent"], ("Claude", "AWS"), main=True),
           b(6, "人が判断する", ["原因の判断・", "顧客への連絡", "操作は 1 件ずつ", "承認"], glyph="user")]
@@ -433,5 +433,5 @@ def env_loop_v2() -> str:
     f.link(bs[6].bottom, (bs[6].cx, 224), (bs[0].cx, 224), bs[0].bottom, dash=True,
            label="直すのは IaC の PR で（改善の PR は人が確かめて取り込む。検査とルールを弱める変更は人だけ）", at=(W / 2, 242))
     f.text(0, 274, "全体が案。AI に任せる範囲・承認する人・費用の上限は未決（N42）。", SUB, 400, M)
-    f.legend(296, {"main": "AI が受け持つ所", "solid": "流れ", "dash": "戻りと、承認が要る操作", "future": "まだ無い"})
+    f.legend(296, {"main": "AI が受け持つ所", "solid": "流れ", "dash": "戻りと、承認が要る操作", "future": "検証環境ができてから"})
     return f.svg()

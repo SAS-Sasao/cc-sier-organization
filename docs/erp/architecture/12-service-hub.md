@@ -253,11 +253,9 @@
   <path d="M628 424 L628 444" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA16)"/>
   <text x="180" y="10" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">業務アプリ（正本は各アプリ）</text>
   <rect x="180.0" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
-  <text x="240.571" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">販売管理</text>
-  <text x="240.571" y="64" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ベータ版あり</text>
+  <text x="240.571" y="55.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">販売管理</text>
   <rect x="309.1" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
-  <text x="369.714" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">生産管理</text>
-  <text x="369.714" y="64" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">PoC</text>
+  <text x="369.714" y="55.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">生産管理</text>
   <rect x="438.3" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
   <text x="498.857" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">店舗管理</text>
   <text x="498.857" y="64" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">既存は未確認</text>
@@ -269,8 +267,7 @@
   <rect x="613.771" y="10" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="649.171" y="23.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-31</text>
   <rect x="696.6" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
-  <text x="757.143" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">HCM</text>
-  <text x="757.143" y="64" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ほぼ完成</text>
+  <text x="757.143" y="55.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">HCM</text>
   <rect x="825.7" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
   <text x="886.286" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">勤怠・経費・明細</text>
   <text x="886.286" y="64" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">群は仮</text>
@@ -417,11 +414,9 @@
   <path d="M628 392 L628 444" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aA17)"/>
   <text x="180" y="10" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">業務アプリ（正本は各アプリ）</text>
   <rect x="180.0" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
-  <text x="240.571" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">販売管理</text>
-  <text x="240.571" y="64" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ベータ版あり</text>
+  <text x="240.571" y="55.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">販売管理</text>
   <rect x="309.1" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
-  <text x="369.714" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">生産管理</text>
-  <text x="369.714" y="64" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">PoC</text>
+  <text x="369.714" y="55.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">生産管理</text>
   <rect x="438.3" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
   <text x="498.857" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">店舗管理</text>
   <text x="498.857" y="64" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">既存は未確認</text>
@@ -433,8 +428,7 @@
   <rect x="613.771" y="10" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="649.171" y="23.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-31</text>
   <rect x="696.6" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
-  <text x="757.143" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">HCM</text>
-  <text x="757.143" y="64" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ほぼ完成</text>
+  <text x="757.143" y="55.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">HCM</text>
   <rect x="825.7" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
   <text x="886.286" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">勤怠・経費・明細</text>
   <text x="886.286" y="64" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">群は仮</text>

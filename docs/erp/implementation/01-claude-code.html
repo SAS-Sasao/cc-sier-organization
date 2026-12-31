@@ -459,84 +459,62 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </ol>
 <h2 id="h0">全体の見取り図</h2>
 <p><strong>図 O-05</strong> 標準化の単位</p>
-<p>Claude Code で標準化する 12 の単位を、役割（行。本書での分け方）と現状（列）で並べた図である。右の列ほど標準が足りず、破線の箱はまだ無いので作る。数は 2026-12-07 前後の実測である。</p>
+<p>Claude Code で標準化する 12 の単位を、役割（行。本書での分け方）ごとに並べた図である。</p>
 <!-- diagram:o-05 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 420" class="fit" data-name="14" role="img" aria-label="Claude Code で標準化する 12 の単位の升目。行は役割、列は現状。標準あり 5: CLAUDE.md（201 行）、rules/（非公式。9 本）、skills/（19 種）、hooks/（26 本）、.mcp.json。一部・基準未定 4: memory（基準未定）、agents/（命名未統一）、settings.json（方針未定）、plugins/（版管理なし）。無し 3: agent-teams、keybindings、statusline 他。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 354" class="fit" data-name="14" role="img" aria-label="Claude Code で標準化する 12 の単位を、役割ごとに並べた図。指示と記憶は CLAUDE.md・rules/・memory。手順と役割は skills/・agents/・agent-teams。制御と接続は hooks/・.mcp.json・settings.json。配布と操作・表示は plugins/・keybindings・statusline 他。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aO05" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bO05" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
-  <rect x="128" y="0" width="312" height="44" rx="4" fill="var(--bg4)" stroke="none"/>
-  <rect x="448" y="0" width="312" height="44" rx="4" fill="var(--bg4)" stroke="none"/>
-  <rect x="768" y="0" width="312" height="44" rx="4" fill="var(--bg4)" stroke="none"/>
-  <rect x="0" y="52" width="1084" height="76" fill="var(--bg2)" stroke="var(--border)"/>
-  <rect x="0" y="52" width="124" height="76" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="0" y="130" width="1084" height="76" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="0" y="130" width="124" height="76" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="0" y="208" width="1084" height="76" fill="var(--bg2)" stroke="var(--border)"/>
-  <rect x="0" y="208" width="124" height="76" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="0" y="286" width="1084" height="76" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="0" y="286" width="124" height="76" fill="var(--bg4)" stroke="var(--border)"/>
-  <text x="284" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">標準あり</text>
-  <text x="284" y="36" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">5 単位</text>
-  <text x="604" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">一部・基準未定</text>
-  <text x="604" y="36" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">4 単位</text>
-  <text x="924" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">無し（作る）</text>
-  <text x="924" y="36" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">3 単位</text>
+  <rect x="0" y="28" width="1084" height="72" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="0" y="28" width="124" height="72" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="102" width="1084" height="72" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="102" width="124" height="72" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="176" width="1084" height="72" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="0" y="176" width="124" height="72" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="250" width="1084" height="72" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="250" width="124" height="72" fill="var(--bg4)" stroke="var(--border)"/>
   <g><title>Claude</title><rect x="8.0" y="0.0" width="20.0" height="20.0" rx="4.0" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(10.8,2.8) scale(0.6) translate(-0,-0)"><g fill="#D97757"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></g></g></g>
-  <text x="33" y="15" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">Claude Code</text>
-  <text x="10" y="40" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">役割＼現状</text>
-  <text x="9" y="95" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">指示と記憶</text>
-  <rect x="132" y="59" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="206" y="77.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">CLAUDE.md</text>
-  <text x="206" y="94.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">プロジェクト指示書</text>
-  <text x="206" y="111.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">201 行</text>
-  <rect x="288" y="59" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="362" y="77.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">rules/ ※非公式</text>
-  <text x="362" y="94.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">CLAUDE.md の分割</text>
-  <text x="362" y="111.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">9 本</text>
-  <rect x="452" y="59" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="526" y="77.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">memory</text>
-  <text x="526" y="94.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">持ち越す事実</text>
-  <text x="526" y="111.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">基準未定</text>
-  <text x="9" y="173" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">手順と役割</text>
-  <rect x="132" y="137" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="206" y="155.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">skills/</text>
-  <text x="206" y="172.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">工程の手順＋スラッシュ</text>
-  <text x="206" y="189.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">19 種</text>
-  <rect x="452" y="137" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="526" y="155.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">agents/</text>
-  <text x="526" y="172.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">役割（Subagent）</text>
-  <text x="526" y="189.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">命名未統一</text>
-  <rect x="772" y="137" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="846" y="164" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">agent-teams</text>
-  <text x="846" y="181" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">並列編成の定義</text>
-  <text x="9" y="251" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">制御と接続</text>
-  <rect x="132" y="215" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="206" y="233.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">hooks/</text>
-  <text x="206" y="250.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">自動実行</text>
-  <text x="206" y="267.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">26 本</text>
-  <rect x="288" y="215" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="362" y="233.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">.mcp.json</text>
-  <text x="362" y="250.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">外部接続（版を固定）</text>
-  <text x="362" y="267.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">あり</text>
-  <rect x="452" y="215" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="526" y="233.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">settings.json</text>
-  <text x="526" y="250.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">許す・許さない操作</text>
-  <text x="526" y="267.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">方針未定</text>
-  <text x="9" y="320.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">配布と</text>
-  <text x="9" y="337.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">操作・表示</text>
-  <rect x="452" y="293" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="526" y="311.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">plugins/</text>
-  <text x="526" y="328.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">配布の単位</text>
-  <text x="526" y="345.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">版管理なし</text>
-  <rect x="772" y="293" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="846" y="320" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">keybindings</text>
-  <text x="846" y="337" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">操作の割り当て</text>
-  <rect x="928" y="293" width="148" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="1002" y="320" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">statusline 他</text>
-  <text x="1002" y="337" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">表示・出力スタイル</text>
-  <text x="10" y="384" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
-  <rect x="50" y="372" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="82" y="384" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">まだ無い（作る）</text>
+  <text x="33" y="15" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">Claude Code で標準化する 12 の単位</text>
+  <text x="9" y="69" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">指示と記憶</text>
+  <rect x="132" y="37" width="309.333" height="54" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="286.667" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">CLAUDE.md</text>
+  <text x="286.667" y="77" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">プロジェクト指示書</text>
+  <rect x="449.333" y="37" width="309.333" height="54" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="604" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">rules/ ※非公式</text>
+  <text x="604" y="77" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">CLAUDE.md の分割</text>
+  <rect x="766.667" y="37" width="309.333" height="54" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="921.333" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">memory</text>
+  <text x="921.333" y="77" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">持ち越す事実（基準は未決）</text>
+  <text x="9" y="143" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">手順と役割</text>
+  <rect x="132" y="111" width="309.333" height="54" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="286.667" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">skills/</text>
+  <text x="286.667" y="151" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">工程の手順＋スラッシュ</text>
+  <rect x="449.333" y="111" width="309.333" height="54" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="604" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">agents/</text>
+  <text x="604" y="151" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">役割（Subagent）</text>
+  <rect x="766.667" y="111" width="309.333" height="54" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="921.333" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">agent-teams</text>
+  <text x="921.333" y="151" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">並列編成の定義</text>
+  <text x="9" y="217" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">制御と接続</text>
+  <rect x="132" y="185" width="309.333" height="54" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="286.667" y="208" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">hooks/</text>
+  <text x="286.667" y="225" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">自動実行</text>
+  <rect x="449.333" y="185" width="309.333" height="54" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="604" y="208" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">.mcp.json</text>
+  <text x="604" y="225" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">外部接続（版を固定）</text>
+  <rect x="766.667" y="185" width="309.333" height="54" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="921.333" y="208" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">settings.json</text>
+  <text x="921.333" y="225" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">許す・許さない操作（方針は未決）</text>
+  <text x="9" y="282.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">配布と</text>
+  <text x="9" y="299.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">操作・表示</text>
+  <rect x="132" y="259" width="309.333" height="54" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="286.667" y="282" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">plugins/</text>
+  <text x="286.667" y="299" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">配布の単位</text>
+  <rect x="449.333" y="259" width="309.333" height="54" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="604" y="282" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">keybindings</text>
+  <text x="604" y="299" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">操作の割り当て</text>
+  <rect x="766.667" y="259" width="309.333" height="54" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="921.333" y="282" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">statusline 他</text>
+  <text x="921.333" y="299" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">表示・出力スタイル</text>
 </svg>
 </div>
 <!-- /diagram:o-05 -->
@@ -555,7 +533,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <hr>
 <h2 id="h2">2. 標準化の単位</h2>
-<p>単位の一覧と現状は、冒頭の図 O-05 にある。この章は、仕組みごとに決めることを並べる。</p>
+<p>単位の一覧は、冒頭の図 O-05 にある。この章は、仕組みごとに決めることを並べる。</p>
 <h3>2.1 リポジトリ初期構成（L-01）</h3>
 <p><strong>AI 駆動開発の案件（要件定義・設計・実装のエージェントチームで回す形）のリポジトリの構成は、<a href="16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a> §2 が正本である。</strong> 要点は、リポジトリをアプリとインフラの 2 つに分ける案（未決。N46）、設計書は YAML を原本にする案、共通の Skill・Subagent は汎用版のリポジトリから写す決定（D-20: ハーネスの配り方）の 3 つである。</p>
 <div class="table-wrap"><table>
@@ -619,7 +597,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a>（この環境の上で動く生成の仕組み） / <a href="03-github.html">インプリメント設計「GitHub」</a>（PR・Actions・承認の設定）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:09</p>
+  <p class="updated">生成: 2027-01-01 03:29</p>
 </div>
 
 <div id="figBar">

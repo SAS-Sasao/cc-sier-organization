@@ -79,7 +79,7 @@ def teams_overview_v2() -> str:
     f.text(TX[0] + TW / 2, 571, "（要件定義では使わない）", SUB, 400, M, "middle")
     cat = f.box(TX[1], 514, TW, 106, "仕様のカタログ\n（近い将来）", ["S3・Glue の業務文脈・", "AWS Context", "GitHub から同期（N44）"], future=True,
                 icon=("Amazon S3", "AWS Glue", "AWS", "GitHub"))
-    ver = f.box(TX[2], 514, TW, 106, "検証環境とエビデンス", ["IaC で作った環境で E2E", "（反映の権限は OIDC）", "エビデンスは S3", "（いまは Actions の成果物）"],
+    ver = f.box(TX[2], 514, TW, 106, "検証環境とエビデンス", ["IaC で作った環境で E2E", "（反映の権限は OIDC）", "エビデンスは S3", "（できるまでは Actions）"],
                 icon=("OpenID Connect", "Amazon S3", "GitHub Actions"))
     f.link(g2.bottom, cat.top, dash=True)
     f.link(g3.bottom, ver.top)
@@ -102,7 +102,7 @@ def _team_top(f, lead, lead_sub, in_name, in_subs, frame_h):
 
 # ── 要件定義チーム（図 A-30）──
 def req_team_v2() -> str:
-    f = Fig("RT", 696, "要件定義チームの構成の案。リードが上、担当 10 人がその下、出すものと 4 観点のレビュアーがさらに下。要件の承認を通ると設計チームへ渡る。")
+    f = Fig("RT", 696, "要件定義チームの構成の案。リードが上、担当がその下、出すものと 4 観点のレビュアーがさらに下。要件の承認を通ると設計チームへ渡る。")
     bottom = _team_top(f, "リード: PM のセッション（Claude Code） + Skill req-team", "計画・割り振り・突き合わせ。問合せ一覧（INQ）をまとめ、PM が顧客に送る",
                        "入力（MCP で読む）", ["RFP（PDF・Word・", "PPT・Excel）", "議事録・チャット（M365）", "チケット（Backlog・Jira）",
                                               "議事録などは H13 で", "伏せ字にして渡す", "過去案件の型（K9）"], 292)
@@ -157,7 +157,7 @@ def req_team_v2() -> str:
 
 # ── 設計チーム（図 A-31）──
 def design_team_v2() -> str:
-    f = Fig("DT", 772, "設計チームの構成の案。リードが上、担当 9 人がその下で、番号は書く順。出すものと 3 観点のレビュアーがさらに下。設計の承認を通ると実装チームへ渡る。")
+    f = Fig("DT", 772, "設計チームの構成の案。リードが上、担当がその下で、番号は書く順。出すものと 3 観点のレビュアーがさらに下。設計の承認を通ると実装チームへ渡る。")
     bottom = _team_top(f, "リード: 設計の担当のセッション（Claude Code） + Skill design-team", "要件の版を固定して読む。割り振り、ID のつながりを検査する（Skill trace-check）",
                        "入力", ["承認済みの要件", "（タグ req/vN）", "知識（K1〜K9）", "過去案件の設計", "プロダクトの標準"], 342)
     X0, BW, BH = 216, 278, 76
