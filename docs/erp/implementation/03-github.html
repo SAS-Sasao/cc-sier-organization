@@ -455,13 +455,13 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <ol>
 <li>操作は <code>gh</code> コマンドで行い、PR には未確認事項も書く</li>
 <li>知識と生成物は、CODEOWNERS（承認者の割り当て）とルールセット（main の保護）で守る案である</li>
-<li>本リポジトリでは、その 2 つを使っていない。生成の段階 G1 で最初に試す</li>
+<li>その 2 つは、生成の段階 G1 で最初に試す</li>
 </ol>
 <h2 id="h0">全体の見取り図</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>見る所</th><th>分かること</th></tr></thead><tbody>
 <tr><td>§2 運用の標準</td><td>操作・ブランチ・PR・タスク・自動化・権限の決まり</td></tr>
-<tr><td>§3 知識と生成物を守る設定</td><td>設定ごとの中身と、本リポジトリで使ったことがあるか</td></tr>
+<tr><td>§3 知識と生成物を守る設定</td><td>設定ごとの中身</td></tr>
 <tr><td><a href="16-project-repo.html">案件のリポジトリと AWS</a> §4</td><td>案件の 2 つのリポジトリに入れる守る設定と Actions（案）</td></tr>
 </tbody></table></div>
 <p>GitHub は、GrowthNow 専用の部品を作る流れ（図 A-10）では「ソリューション」の上段に当たる。図は <a href="../architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a> §1、生成の段階 G1〜G3 は <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §6 にある。</p>
@@ -483,26 +483,21 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <blockquote><strong>CI で失敗が成功に偽装された実例がある。</strong> パイプで繋ぐと直前のコマンドの失敗が消えるためで、ログ上は緑だった。</blockquote>
 <hr>
 <h2 id="h3">3. 知識と生成物を守る設定（インプリメント設計「知識からデータモデル・アプリ構成を作る」の仕組みで使う）</h2>
-<p><strong>人が承認する仕組みの中心は CODEOWNERS とルールセットで、生成の段階 G1 で最初に試す。</strong> 本リポジトリで使っていないのは、オーナー 1 人の運用で、承認者を分ける必要がないためである。</p>
+<p><strong>人が承認する仕組みの中心は CODEOWNERS とルールセットで、生成の段階 G1 で最初に試す。</strong></p>
 <p>次の表は、<a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §4 の手順 1〜9 のうち、GitHub が受け持つところの設定である。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>設定</th><th>中身</th><th>本リポジトリでの実績</th></tr></thead><tbody>
-<tr><td>Issue テンプレート</td><td><code>case-intake</code>: 対象業務・規模・既存システム・期限・依存する未決</td><td>無し（テンプレートは未使用）</td></tr>
-<tr><td>Projects</td><td>案件ボード。手順の状態（生成中・検査中・承認待ち）</td><td><strong>あり</strong>（TODO の同期で Projects v2 を使用）</td></tr>
-<tr><td>ブランチの命名</td><td><code>{案件}/model/{日付}</code>、<code>{案件}/arch/{日付}</code></td><td>あり（本リポジトリの形は <code>{組織}/{種別}/{日付}-{概要}</code>）</td></tr>
-<tr><td><strong>CODEOWNERS</strong></td><td><code>knowledge/model/</code> → データスチュワード、<code>knowledge/arch/</code> → アーキ担当、<code>knowledge/decisions/</code> → PM</td><td><strong>無し</strong>（2026-12-15 に確認）</td></tr>
-<tr><td><strong>ルールセット（main の保護）</strong></td><td>PR 必須、検査 V1〜V8 の合格が必須、CODEOWNERS の承認が必須</td><td><strong>無し</strong>（0 件。2026-12-15 に API で確認）</td></tr>
-<tr><td>Actions <code>validate</code></td><td>V1〜V8 を PR ごとに</td><td><strong>無し</strong>（3 層レビューの 1 層目 L0 に当たる検査は、スクリプトで手元実行）</td></tr>
-<tr><td>Actions <code>review</code></td><td>Claude による PR レビュー（3 層レビューの 3 層目 L2）</td><td><strong>あり</strong>（<code>claude-code-review.yml</code>）</td></tr>
-<tr><td>Actions <code>publish</code></td><td>台帳と ER を Pages に公開</td><td>一部（表の下）</td></tr>
-<tr><td>Actions <code>sync</code>（生成の段階 G3）</td><td>Glue Data Catalog へ同期</td><td>無し</td></tr>
-<tr><td>タグ（知識の版）</td><td>生成時にどの版の知識を読んだかを PR に記録し、再現できるようにする</td><td>無し</td></tr>
+<thead><tr><th>設定</th><th>中身</th></tr></thead><tbody>
+<tr><td>Issue テンプレート</td><td><code>case-intake</code>: 対象業務・規模・既存システム・期限・依存する未決</td></tr>
+<tr><td>Projects</td><td>案件ボード。手順の状態（生成中・検査中・承認待ち）</td></tr>
+<tr><td>ブランチの命名</td><td><code>{案件}/model/{日付}</code>、<code>{案件}/arch/{日付}</code></td></tr>
+<tr><td><strong>CODEOWNERS</strong></td><td><code>knowledge/model/</code> → データスチュワード、<code>knowledge/arch/</code> → アーキ担当、<code>knowledge/decisions/</code> → PM</td></tr>
+<tr><td><strong>ルールセット（main の保護）</strong></td><td>PR 必須、検査 V1〜V8 の合格が必須、CODEOWNERS の承認が必須</td></tr>
+<tr><td>Actions <code>validate</code></td><td>V1〜V8 を PR ごとに</td></tr>
+<tr><td>Actions <code>review</code></td><td>Claude による PR レビュー（3 層レビューの 3 層目 L2）</td></tr>
+<tr><td>Actions <code>publish</code></td><td>台帳と ER を Pages に公開</td></tr>
+<tr><td>Actions <code>sync</code>（生成の段階 G3）</td><td>Glue Data Catalog へ同期</td></tr>
+<tr><td>タグ（知識の版）</td><td>生成時にどの版の知識を読んだかを PR に記録し、再現できるようにする</td></tr>
 </tbody></table></div>
-<p><code>publish</code> の実績は、次のとおり一部だけである。</p>
-<ul>
-<li>日次ダイジェスト（<code>daily-digest-automation.yml</code>）と TodoInsights（<code>daily-insights-sync.yml</code>）は、Actions で HTML を作り、main に commit して Pages で配信している</li>
-<li>ERP の HTML（<code>docs/erp/</code>）は、手元で生成して commit しており、Actions では作っていない</li>
-</ul>
 <hr>
 <h2 id="h4">この文書の管理</h2>
 <div class="table-wrap"><table>
@@ -519,7 +514,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a> / <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>（生成の流れの図 A-12） / <a href="../architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a>（図 A-10）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:09</p>
+  <p class="updated">生成: 2027-01-01 04:07</p>
 </div>
 
 <div id="figBar">

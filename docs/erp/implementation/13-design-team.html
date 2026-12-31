@@ -608,18 +608,18 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h2 id="h2">2. メンバー</h2>
 <p><strong>リードが割り振り、9 の担当が書いて攻め、<code>design-reviewer</code> が 3 つの観点で採点する。</strong></p>
 <div class="table-wrap"><table>
-<thead><tr><th>メンバー（Subagent）</th><th>やること</th><th>手元の資産</th></tr></thead><tbody>
-<tr><td>リード（設計の担当のセッション + Skill <code>design-team</code>）</td><td>要件の版を固定して読み、割り振り、設計書のつながり（§4）を検査する</td><td>無し</td></tr>
-<tr><td><code>function-designer</code></td><td>機能一覧・機能設計書（入力・処理・出力）・バッチ一覧</td><td>無し</td></tr>
-<tr><td><code>ux-designer</code></td><td>画面一覧・画面遷移図・画面設計書（レイアウト・項目・動き）・帳票・UI の標準（<a href="05-product-standards.html">インプリメント設計「プロダクトの標準」</a>）</td><td><code>frontend-developer</code> の一部</td></tr>
-<tr><td><code>interface-designer</code></td><td>外部 IF 一覧・IF 定義・API 一覧（サービス IF）・<strong>データの入出力</strong>（データフロー）</td><td>無し</td></tr>
-<tr><td><code>data-architect</code></td><td>データ設計: エンティティ一覧・定義・ER 図・CRUD マトリックス。台帳の差分（エンティティ定義の YAML）として出し、DDL は生成器が作る（§6）。<a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> の <code>model-gen</code> を使う</td><td>あり</td></tr>
-<tr><td><code>system-architect</code></td><td>アーキテクチャ: C4 のコンテキスト・コンテナ図、配置、横断的な概念（認証・ログ・テナント）、ADR、<strong>諸元</strong>（件数・データ量・性能の目標とサイジング）、<strong>技術スタックの確定</strong>（要件定義の案を設計に合わせて確定する。D-21）</td><td>あり</td></tr>
-<tr><td><code>module-designer</code></td><td><strong>モジュール構成</strong>（C4 のコンポーネント・arc42 のビルディングブロック。層・パッケージ・依存の向き）と<strong>クラス設計</strong>（集約・エンティティ・値オブジェクトなど主要なドメインのクラス）</td><td>無し</td></tr>
-<tr><td><code>spec-writer</code></td><td>AI 用の設計書: Gherkin のシナリオと詳細の YAML（BDD の担当。出典は Cucumber と O'Reilly Radar。<a href="09-bdd-loop.html">インプリメント設計「BDD のループ」</a> §3）</td><td>無し</td></tr>
-<tr><td><code>test-designer</code></td><td><strong>単体テスト仕様</strong>: 詳細の YAML から単体テストのパターンと期待値を書く（§7）</td><td><code>qa-lead</code> を直して使う</td></tr>
-<tr><td><code>spec-challenger</code></td><td>仕様の案を別の役割で攻める: 抜け・矛盾・テストできない書き方・要件 ID との対応漏れ。単体テスト仕様の抜けも攻める</td><td>無し</td></tr>
-<tr><td><code>design-reviewer</code>（観点ごとに 3 つ）</td><td>データ・セキュリティ・テストのしやすさの観点で採点する</td><td><code>/company-erp</code> の L2 と同じ形</td></tr>
+<thead><tr><th>メンバー（Subagent）</th><th>やること</th></tr></thead><tbody>
+<tr><td>リード（設計の担当のセッション + Skill <code>design-team</code>）</td><td>要件の版を固定して読み、割り振り、設計書のつながり（§4）を検査する</td></tr>
+<tr><td><code>function-designer</code></td><td>機能一覧・機能設計書（入力・処理・出力）・バッチ一覧</td></tr>
+<tr><td><code>ux-designer</code></td><td>画面一覧・画面遷移図・画面設計書（レイアウト・項目・動き）・帳票・UI の標準（<a href="05-product-standards.html">インプリメント設計「プロダクトの標準」</a>）</td></tr>
+<tr><td><code>interface-designer</code></td><td>外部 IF 一覧・IF 定義・API 一覧（サービス IF）・<strong>データの入出力</strong>（データフロー）</td></tr>
+<tr><td><code>data-architect</code></td><td>データ設計: エンティティ一覧・定義・ER 図・CRUD マトリックス。台帳の差分（エンティティ定義の YAML）として出し、DDL は生成器が作る（§6）。<a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> の <code>model-gen</code> を使う</td></tr>
+<tr><td><code>system-architect</code></td><td>アーキテクチャ: C4 のコンテキスト・コンテナ図、配置、横断的な概念（認証・ログ・テナント）、ADR、<strong>諸元</strong>（件数・データ量・性能の目標とサイジング）、<strong>技術スタックの確定</strong>（要件定義の案を設計に合わせて確定する。D-21）</td></tr>
+<tr><td><code>module-designer</code></td><td><strong>モジュール構成</strong>（C4 のコンポーネント・arc42 のビルディングブロック。層・パッケージ・依存の向き）と<strong>クラス設計</strong>（集約・エンティティ・値オブジェクトなど主要なドメインのクラス）</td></tr>
+<tr><td><code>spec-writer</code></td><td>AI 用の設計書: Gherkin のシナリオと詳細の YAML（BDD の担当。出典は Cucumber と O'Reilly Radar。<a href="09-bdd-loop.html">インプリメント設計「BDD のループ」</a> §3）</td></tr>
+<tr><td><code>test-designer</code></td><td><strong>単体テスト仕様</strong>: 詳細の YAML から単体テストのパターンと期待値を書く（§7）</td></tr>
+<tr><td><code>spec-challenger</code></td><td>仕様の案を別の役割で攻める: 抜け・矛盾・テストできない書き方・要件 ID との対応漏れ。単体テスト仕様の抜けも攻める</td></tr>
+<tr><td><code>design-reviewer</code>（観点ごとに 3 つ）</td><td>データ・セキュリティ・テストのしやすさの観点で採点する</td></tr>
 </tbody></table></div>
 <ul>
 <li><strong>クラス設計の扱い（案）</strong>: 細かいクラス図を設計書として先に書くと、AI がコードを書いた時点で食い違う。<strong>設計で決めるのはモジュールの境界・依存の向き・主要なドメインのクラス（業務の言葉と対応するもの）まで</strong>とし、細かいクラス図はコードから生成して、決まりに合っているかの検査に使う</li>
@@ -645,7 +645,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>単体テスト仕様</strong></td><td>単体テストのパターン（網羅）と入力・期待値（<code>specs/unit/</code>。§7）</td><td><code>UT-NNN</code></td><td><code>test-designer</code></td></tr>
 </tbody></table></div>
 <ul>
-<li><strong>人が読む形（HTML と M365 の Word・Excel・PowerPoint）は YAML から生成する</strong>（<a href="06-docs-generation.html">インプリメント設計「ドキュメント生成」</a>）。いまの変換は Markdown を原本にしているため、YAML からの生成は足す必要がある（確認事項一覧の AI-08-20）</li>
+<li><strong>人が読む形（HTML と M365 の Word・Excel・PowerPoint）は YAML から生成する</strong>（<a href="06-docs-generation.html">インプリメント設計「ドキュメント生成」</a>）。Markdown を原本にする変換とは別に、YAML からの生成が要る（確認事項一覧の AI-08-20）</li>
 <li>AI が実装で読む本体は Gherkin で、YAML は Gherkin に書かない細部を補う中間点である（§6）</li>
 </ul>
 <hr>
@@ -901,7 +901,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <!-- /diagram:a-35 -->
 <ul>
-<li>生成器は AI を使わないプログラムにする（<strong>まだ作っていない</strong>。確認事項一覧の AI-08-22・AI-08-23）。同じ YAML から同じ DDL が出るので、AI や人の書き間違いが DDL に入らない。AI（<code>data-architect</code>）が書くのは YAML だけである</li>
+<li>生成器は AI を使わないプログラムにする（案。確認事項一覧の AI-08-22・AI-08-23）。同じ YAML から同じ DDL が出るので、AI や人の書き間違いが DDL に入らない。AI（<code>data-architect</code>）が書くのは YAML だけである</li>
 <li><strong>本節のマイグレーションは DB のスキーマの版のことで、<a href="14-migration-team.html">インプリメント設計「マイグレーションのチーム」</a>の案件の種別（AX のマイグレーション）とは別である</strong></li>
 </ul>
 <p><strong>何を、何で書き起こすか。</strong> Gherkin は振る舞いを書き、項目や型は書かない。詳細の YAML が、画面・API・データ・ルールの 4 つを補う。</p>
@@ -946,7 +946,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>Alembic</td><td>ORM（SQLAlchemy）のモデルと DB を比べ、版を作る</td><td>入力は SQLAlchemy のモデルで、<code>db/schema.sql</code> は読めない。使うなら生成器がモデルを出す必要がある。公式ドキュメントは生成物を「候補」と呼び、人が見て直す前提（言語が Python のとき。Q-38）</td></tr>
 </tbody></table></div>
 <ul>
-<li><strong>Atlas の未確認</strong>: 機能表は破壊的な変更などの規則を無償としているが、無償版で何が動くかは試していない（確認事項一覧の AI-08-21）</li>
+<li><strong>Atlas の未確認</strong>: 機能表は破壊的な変更などの規則を無償としているが、無償版で何が動くかは未確認である（確認事項一覧の AI-08-21）</li>
 <li>RLS のポリシーを無償の道具で扱えない場合は、生成器がポリシーを別のファイルに出し、版を当てた後に毎回当て直す（何度当てても同じ結果になる書き方にする）案がある</li>
 </ul>
 <hr>
@@ -960,7 +960,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>出どころ</td><td>詳細の YAML のどこから来たパターンか（決定表の規則の番号・項目 ID・状態・エラーのコード）</td></tr>
 <tr><td>入力と期待値</td><td>パターンごとの具体の値。期待値は業務の担当が承認する</td></tr>
 </tbody></table></div>
-<p><strong>網羅したかどうかは、AI の判断ではなくプログラムで確かめる。</strong> 詳細の YAML から「要るパターン」を数え、単体テスト仕様に抜けがないかを <code>spec-check</code> が検査する（案。<strong>作っていない</strong>。確認事項一覧の AI-08-24・AI-08-25）。</p>
+<p><strong>網羅したかどうかは、AI の判断ではなくプログラムで確かめる。</strong> 詳細の YAML から「要るパターン」を数え、単体テスト仕様に抜けがないかを <code>spec-check</code> が検査する（案。確認事項一覧の AI-08-24・AI-08-25）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>出どころ（詳細の YAML）</th><th>網羅とみなす条件（案）</th></tr></thead><tbody>
 <tr><td>決定表（ルールの YAML）</td><td>規則（列）ごとに 1 パターン以上</td></tr>
@@ -1008,7 +1008,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（元の頁） / <a href="11-requirements-team.html">インプリメント設計「要件定義チーム」</a> / <a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a> / <a href="16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a> / <a href="17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:29</p>
+  <p class="updated">生成: 2027-01-01 04:07</p>
 </div>
 
 <div id="figBar">

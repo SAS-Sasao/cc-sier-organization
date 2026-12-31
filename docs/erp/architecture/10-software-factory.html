@@ -458,14 +458,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </ol>
 <h2 id="h0">全体の見取り図</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>見る所</th><th>問い</th><th>いまの案</th></tr></thead><tbody>
+<thead><tr><th>見る所</th><th>問い</th><th>案</th></tr></thead><tbody>
 <tr><td>§1</td><td>何を工場と呼ぶか</td><td>チケットを AI のループが判定基準まで回し、工場そのものも記録から直す</td></tr>
 <tr><td>§2</td><td>何で作るか</td><td>G1〜G2 は GitHub と Claude Code。G3 以降の置き場所は未決（N32）</td></tr>
 <tr><td>§3</td><td>どこで差が付くか</td><td>製品・過去の案件・開発の仕方の知識と、外側のループ</td></tr>
 <tr><td>§4</td><td>何を回すか</td><td>12 種のタスク</td></tr>
 <tr><td>§5</td><td>人はどこを見るか</td><td>会計・権限・本番環境の操作などの例外と、打鍵の結果</td></tr>
 <tr><td>§6</td><td>どの順で自動にするか</td><td>段 0〜7。信頼が先で、並列は後</td></tr>
-<tr><td>§7</td><td>出来をどう測るか</td><td>合格率・やり直し・費用など。多くは集計していない</td></tr>
+<tr><td>§7</td><td>出来をどう測るか</td><td>合格率・やり直し・費用など</td></tr>
 </tbody></table></div>
 <p><strong>この頁が扱うのは、目指す形だ。</strong> 作る役とレビューする役を分け、合格の線まで回る汎用版の形は、<a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §2 の図 A-36 にある。この頁が足すのは、トリガーでの起動・段階反映・製品の打鍵・指標の集計と、AI だけでの承認だ。確かめていないことは、確認事項一覧の AR-06-20〜31・34・36・38 にある。</p>
 <hr>
@@ -508,7 +508,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>部品の呼び名（タスク・ランナー・チケットトラッカーなど）は、Matt Pocock の用語集（skills）を紹介する Qiita・Zenn（qqpann）の記事から取った。原典は未確認だ。</p>
 <hr>
 <h2 id="h2">2. ラインの部品と、使う技術（案）</h2>
-<p>G1〜G2 は、いまある GitHub と Claude Code で組む。<a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §4 の生成の流れ（<code>model-gen</code>・<code>arch-gen</code>）は、ラインの中の工程の 1 つになる。</p>
+<p>G1〜G2 は、GitHub と Claude Code で組む。<a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §4 の生成の流れ（<code>model-gen</code>・<code>arch-gen</code>）は、ラインの中の工程の 1 つになる。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>部品</th><th>G1〜G2 で使うもの（案）</th><th>G3 以降の候補</th><th>未決・未確認</th></tr></thead><tbody>
 <tr><td>チケットソース（仕事が生まれる所）</td><td>PM の Issue（案件の入力 K7）、人が始める（グリル）、監視のアラート、定期、PR が出たこと</td><td>顧客改修の画面から起票（<a href="../implementation/07-change-intake.html">インプリメント設計「顧客からの改修受付」</a>）</td><td><span class="badge b-mute">—</span></td></tr>
@@ -520,7 +520,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>モデル</td><td>Claude（D-11 は、製品の中の AI エージェントを Claude Code に寄せる決定。開発の側にも当てはめるのは案）</td><td>同じ</td><td>経路（Bedrock 東京か API か）は未決</td></tr>
 <tr><td>ハーネス（ループを囲む決まりと仕掛け）</td><td>ルール（X-03）・Skill（X-02）・ツールと権限（X-07）・隔離・共通の型（<a href="../implementation/05-product-standards.html">インプリメント設計「プロダクトの標準」</a>）</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>検査とレビュー（工程の間のブレーキ）</td><td>機械検査 V1〜V8・型・lint・単体テスト・Playwright の E2E。L2（新しい AI に採点させる）と人の承認（CODEOWNERS・ルールセット）</td><td>観点ごとの複数の AI が承認し、例外だけ人へ（§5）。本番に近いデータでの突き合わせ（移行）</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>打鍵</td><td><span class="badge b-mute">—</span></td><td>AI が Playwright で操作し、人は結果を確認する</td><td>本リポジトリでの Playwright は文書の図の撮影（capture-visual）だけで、製品の打鍵には使っていない</td></tr>
+<tr><td>打鍵</td><td><span class="badge b-mute">—</span></td><td>AI が Playwright で操作し、人は結果を確認する</td><td>どの環境で打鍵するかは決めていない（確認事項一覧の AR-06-37）</td></tr>
 <tr><td>知識ベース（ループが読むもの）</td><td>GitHub の <code>knowledge/</code></td><td>AWS（S3・Glue Data Catalog・Aurora。<a href="09-blueprint-reading.html">2 つのブループリントの読み方</a> §2.3）</td><td>正本の置き場所は未決（N7 の範囲を広げるかも未決）</td></tr>
 <tr><td>記憶・記録・観測</td><td>Issue・PR・Actions のログ・task-log。CloudWatch・CloudTrail（検証環境ができてから）</td><td>CloudWatch（<a href="03-infrastructure.html">インフラ構成</a>）</td><td>集計の仕方は決めていない</td></tr>
 <tr><td>外側のループ（ラインを直す）</td><td>G2 から（§3）</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td></tr>
@@ -547,15 +547,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>PM・開発担当者がチェックして取り込む。<strong>検査や権限を弱める変更は人だけができる</strong></li>
 <li>承認された差分が知識と Skill に戻り、次の実行で読まれる</li>
 </ol>
-<p><strong>cc-sier に前例がある</strong>（本リポジトリの実測 2026-12-16）。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>物</th><th>数</th></tr></thead><tbody>
-<tr><td>Skill・Subagent</td><td>16 本（ランタイム 19 本）・19 種</td></tr>
-<tr><td>Actions の workflow</td><td>8 本（うち claude-code-action を使うもの 5 本）</td></tr>
-<tr><td>task-log</td><td>397 件（Git 管理分）</td></tr>
-<tr><td>Case Bank（domain-tech-collection）</td><td>397 件・失敗の型 4 件</td></tr>
-</tbody></table></div>
-<p>図は 3 層、ダイジェストは 2 層のレビューの後に自動マージし、日次の処理は cron で起動している。<strong>一方で、評価が作業の途中で走ると低い点が固定される不具合を経験している。</strong> 記録をそのまま工場の評価に使えるかは、確かめていない。</p>
+<p><strong>cc-sier に前例がある。</strong> 図は 3 層、ダイジェストは 2 層のレビューの後に自動マージし、日次の処理は cron で起動する。<strong>ただし、評価が作業の途中で走ると、低い点が固定されることがある。</strong> 記録をそのまま工場の評価に使えるかは、確かめていない。</p>
 <hr>
 <h2 id="h4">4. タスクの一覧（GrowthNow 用・案）</h2>
 <p>記事の例を GrowthNow に当てはめると、次の 12 種になる。</p>
@@ -593,26 +585,26 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>段</th><th>中身</th><th>GrowthNow でやること（案）</th><th>G</th></tr></thead><tbody>
 <tr><td>0</td><td>意図と判定基準を先に決める</td><td>Issue テンプレート（K7）に判定基準の欄</td><td>G1</td></tr>
-<tr><td>1</td><td>人が全部読む</td><td>いまの ERP 文書（すべてオーナーがマージ）</td><td>G1</td></tr>
+<tr><td>1</td><td>人が全部読む</td><td>文書の PR を、人が全部読んでからマージする</td><td>G1</td></tr>
 <tr><td>2</td><td>AI が自分で確かめる</td><td>証拠を出す検証の Skill（X-08）</td><td>G1</td></tr>
 <tr><td>3</td><td>ミスを強い層に閉じ込める</td><td>設計 &gt; 型 &gt; lint・CI &gt; テスト &gt; 文書の順に。機械検査 V1〜V8</td><td>G2（V1〜V3 は G1 から）</td></tr>
 <tr><td>4</td><td>レビューの観点を狭める</td><td>観点表 + 別の AI のレビュー（L2）</td><td>G2</td></tr>
-<tr><td>5</td><td>条件付きの自動マージ</td><td>自動で流す既定の変更だけ（§5）。cc-sier の図・ダイジェストはここまで来ている</td><td>G3</td></tr>
+<tr><td>5</td><td>条件付きの自動マージ</td><td>自動で流す既定の変更だけ（§5）。cc-sier の図・ダイジェストに前例がある</td><td>G3</td></tr>
 <tr><td>6</td><td>並列で回す</td><td>複数のランナー・worktree</td><td>G3</td></tr>
 <tr><td>7</td><td>トリガーで回る</td><td>Issue のラベル・cron・監視</td><td>G3（監視のアラートからの調査だけは、検証環境ができたときから読み取りで始める案）</td></tr>
 </tbody></table></div>
 <p>生成の段階 G3 の入り口は全部を人が見るところから始め、自動の検査で足りると分かった種類から外す。</p>
 <hr>
 <h2 id="h7">7. ラインの出来を測る</h2>
-<p>いまの記録で出せるのは合格率とやり直しの回数で、費用と漏れた欠陥は記録していない。</p>
+<p>合格率とやり直しの回数は task-log から出せる。費用と漏れた欠陥は、記録を取ることが要る。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>指標</th><th>中身</th><th>いまの記録</th></tr></thead><tbody>
+<thead><tr><th>指標</th><th>中身</th><th>何から出すか</th></tr></thead><tbody>
 <tr><td>1 回目の合格率</td><td>最初の実行で検査とレビューを通った割合</td><td>task-log の l0・l1・l2 のやり直し回数から出せる</td></tr>
 <tr><td>最終の合格率・やり直しの回数</td><td>何回で通ったか</td><td>同上</td></tr>
-<tr><td>所要時間・費用</td><td>実行の時間とトークン</td><td>記録していない（コスト管理 X-10）</td></tr>
-<tr><td>人の介入</td><td>人が直した・差し戻した回数</td><td>PR のレビューから数えられる（集計していない）</td></tr>
-<tr><td>誤合格・漏れた欠陥</td><td>マージ後に見つかった不具合</td><td>記録していない</td></tr>
-<tr><td>レビュー待ち</td><td>人の承認を待つ PR の数と時間</td><td>数えられる（集計していない）</td></tr>
+<tr><td>所要時間・費用</td><td>実行の時間とトークン</td><td>記録を取ることが要る（コスト管理 X-10）</td></tr>
+<tr><td>人の介入</td><td>人が直した・差し戻した回数</td><td>PR のレビューから数えられる</td></tr>
+<tr><td>誤合格・漏れた欠陥</td><td>マージ後に見つかった不具合</td><td>記録を取ることが要る</td></tr>
+<tr><td>レビュー待ち</td><td>人の承認を待つ PR の数と時間</td><td>PR から数えられる</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h8">8. 採らない案</h2>
@@ -637,7 +629,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a>（元の頁） / <a href="09-blueprint-reading.html">2 つのブループリントの読み方</a> / <a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> / <a href="../system-implementation-design.html">システムインプリメント設計</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:51</p>
+  <p class="updated">生成: 2027-01-01 04:07</p>
 </div>
 
 <div id="figBar">

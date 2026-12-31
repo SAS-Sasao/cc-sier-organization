@@ -5,6 +5,7 @@
 
 使い方: python3 tools/visual/test_now.py
 """
+import json
 import re
 import sys
 import unittest
@@ -112,10 +113,10 @@ class State(unittest.TestCase):
     MARK = re.compile(r"(一部)?(使っている|動いている|稼働中|運用中|実装済み|対応済み|済み|完了|未完了|未対応|未着手|着手(済み|中)|作業中|進行中)|一部|これから|まだ|[◎○△×●◯]")
     # 未確認・未決・仮・案は、決まっていないことの印で、今の状態ではない。止めない（Open が、残っていることを確かめる）
     # 今の様子の言い方。「いまは…」と「まだ…ていない」は、中身によらず今の様子になる
-    WORD = re.compile(r"[✅🔶❌🟢🟡🔴⬜]|いまは|現在[^。|、]{0,10}\d|まだ(?!決[まめ])[^。|、]{0,16}(ていない|ない|無い)|作っていない|動かしていない|未着手|未実装|実測|一部(が|だけ)動い|で動いている|動き始めた|"
+    WORD = re.compile(r"[✅🔶❌🟢🟡🔴⬜]|(いま|今)は|現在[^。|、]{0,10}\d|まだ(?!決[まめ])[^。|、]{0,16}(ていない|ない|無い)|作っていない|動かしていない|未着手|未実装|実測|(標準|手順)が(無い|ない)$|一部(が|だけ)動い|で動いている|動き始めた|"
                       r"仕組み(あり|がある)$|標準あり \d|現状の|いまの位置|いまどこまで|いま（?20\d\d|20\d\d-\d\d-\d\d ?の?(時点|様子|値|実測)|\d+ ?[%％] ?(完了|済|でき)|"
                       r"^PoC(あり)?$|PoC ?レベル|ベータ版|ほぼ完成|未整備|いま有る物|"
-                      r"(整理|開発|準備|対応|検討|調整|構築|検証|整備)中(?=$|[（）。、・])|中?（〜 ?\d+ ?月）|\d+ ?月の対象|決定 ?\d+/\d+|^\d+ ?[種行本件]$")
+                      r"(整理|開発|準備|対応|検討|調整|構築|検証|整備)中(?=$|[（）。、・])|中?（〜 ?\d+ ?月）|\d+ ?月の対象(?!外)|決定 ?\d+/\d+|^(\d{2,} ?種|\d{3,} ?[行本件])$")
     # 実績の数。案件・版・人の仕事・記録の名前の近くに「数＋単位」があるか、「数＋単位」の後が済んだ言い方。1 件・1 回と、N 回目・N 回までは決まりの言い方なので除く
     # 「1 日 2 回」「2 回回す」は、頻度と手順の決まりなので除く
     _N = r"(?<![\d.])(?<!日 )(?<!日に )(?<!週に )(?<!月に )(?:0|[2-9]|[1-9]\d+|\d+ ?万) ?(?:回|件|本|個|周|週間?)(?!目|まで|以内|以上|以下|ごと|ずつ| ?(?:回す|試す|直す|走る|走らせる|見る|行う|繰り返す))"
@@ -187,7 +188,7 @@ class State(unittest.TestCase):
                   "いまは無い", "無し（未実装）", "仕組みあり", "（いまは Actions の成果物）", "標準あり 5 / 一部 4 / 無し 3", "8 単位すべて未着手", "現状の突き合わせ",
                   "PoC", "ベータ版あり", "HCM・GW: 単体はほぼ完成", "標準は未整備", "いま有る物の一覧ではない",
                   "ベータ版（Python）", "PoC レベル", "事前整理中（〜1 月）", "段階 1（事前整理中）は GitHub に置く", "開発中", "準備中", "対応中", "1 月の対象", "19 種", "201 行", "狙う範囲（オーナー決定 12/18）",
-                  "検査を 2 回回した", "同期は 12 回"):
+                  "検査を 2 回回した", "同期は 12 回", "今は無い", "標準が無い", "手順がない"):
             self.assertTrue(self.bad(t), t)
 
     def test_止めない例(self):
@@ -199,7 +200,8 @@ class State(unittest.TestCase):
                   "できるまでは Actions の成果物", "サブ設計が無い仕組み", "書き出し方が未決", "あるべき姿の DDL",
                   "PoC 段階は Vercel", "本番は AWS・PoC", "Python（仮）",
                   "未確認", "（状況は未確認）", "状況が未確認", "言語が未確認", "言語は未確認", "有無と中身は", "有無が未確認", "既存は未確認", "連携の実装状況が未確認", "基準は未決", "未決 Q-39", "案で、未確認",
-                  "検査を 2 回回す", "同期は 1 日 2 回", "自動で 3 回試す", "データの中心", "作業中の版を消さない"):
+                  "検査を 2 回回す", "同期は 1 日 2 回", "自動で 3 回試す", "データの中心", "作業中の版を消さない",
+                  "12 件", "3 行", "1 月の対象外", "社内の標準が無い間は公的な様式を使う"):
             self.assertFalse(self.bad(t), t)
 
 
@@ -220,6 +222,52 @@ class Open(unittest.TestCase):
             t = words(block(page, did))
             with self.subTest(did):
                 self.assertEqual([w for w in names + marks if not any(w == x if w == "未確認" else w in x for x in t)], [])
+
+    MARKS = re.compile(r"未確認|未決|未定|未検証|仮(?!想|説)|(?<!提)案(?![件内])|想定|要判断|要確認|候補|(?<![A-Za-z])(?:Q-|N)\d+")
+    LIST = Path(__file__).resolve().parent / "figure_marks.json"
+
+    @classmethod
+    def marks(cls, svg: str) -> dict:
+        """図の字と代わりの文にある印と、その数。"""
+        n = {}
+        for k, ts in (("字", words(svg)), ("代わりの文", re.findall(r'aria-label="([^"]*)"', svg))):
+            for m in (m for t in ts for m in cls.MARKS.findall(t)):
+                n.setdefault(k, {}).setdefault(m, 0)
+                n[k][m] += 1
+        return n
+
+    @staticmethod
+    def figures() -> dict:
+        return {f"{p.stem}/{did}": svg for p in sorted(ERP.rglob("*.md"))
+                for did, svg in re.findall(r"<!-- diagram:(\S+) -->\n(.*?)<!-- /diagram:\1 -->", p.read_text(encoding="utf-8"), re.S) if did != "o-01"}
+
+    def test_印の数が頁と図ごとの一覧と合う(self):
+        """減ったら、決まったのか、消えただけなのかを確かめる。決まったのなら `python3 tools/visual/test_now.py --marks` で一覧を直し、決定の番号を PR に書く。"""
+        kept, now = json.loads(self.LIST.read_text(encoding="utf-8")), {d: self.marks(s) for d, s in self.figures().items()}
+        self.assertGreater(len(now), 50)
+        self.assertEqual({d: (kept.get(d), now.get(d)) for d in sorted({*kept, *now}) if kept.get(d) != now.get(d)}, {},
+                         "印の数が一覧（左）と違う。消えただけなら戻す。決まったか、図を足したのなら python3 tools/visual/test_now.py --marks")
+
+    def test_同じ図も頁ごとに数える(self):
+        """1 つの頁の写しだけから印が消えても、気づけるようにする。"""
+        self.assertEqual(len([k for k in self.figures() if k.endswith("/a-20")]),
+                         sum("<!-- diagram:a-20 -->" in p.read_text(encoding="utf-8") for p in ERP.rglob("*.md")))
+        self.assertGreater(len([k for k in self.figures() if k.endswith("/a-20")]), 1)
+
+    def test_未定と未検証も印として数える(self):
+        self.assertEqual(self.marks("<text x>時期は未定</text><text x>未検証</text>"), {"字": {"未定": 1, "未検証": 1}})
+
+    def test_どの図の印も1つ消すと一覧と合わなくなる(self):
+        kept = json.loads(self.LIST.read_text(encoding="utf-8"))
+        for did, svg in self.figures().items():
+            for t in {t for t in words(svg) if self.MARKS.search(t)}:
+                with self.subTest(did, text=t):
+                    self.assertNotEqual(self.marks(svg.replace(f">{t}</text>", "></text>", 1)), kept[did])
+
+    def test_図O05の代わりの文に未決がある(self):
+        label = re.search(r'aria-label="([^"]*)"', block("implementation/01-claude-code", "o-05"))[1]
+        for w in ("memory の基準は未決", "settings.json の方針は未決"):
+            self.assertIn(w, label)
 
     def test_勤怠と給与の受け渡しを決まった形で書かない(self):
         """勤怠をどの群に置くかは Q-39 で未決。仮置きは HCM と別の群である。"""
@@ -411,4 +459,7 @@ class Text(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    if "--marks" in sys.argv:
+        Open.LIST.write_text(json.dumps({d: Open.marks(v) for d, v in sorted(Open.figures().items())}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    else:
+        unittest.main()

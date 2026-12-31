@@ -454,7 +454,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <ol>
 <li>ハーネスは汎用版のリポジトリから案件のリポジトリへ写して配り、直しは同期の PR で届ける（D-20）</li>
 <li>hooks と権限は、案件のリポジトリの <code>settings.json</code> に置く。Subagent の定義に書くと、Actions で回す実装のループでは hooks が動かない</li>
-<li>仕様書とテストの期待値は、ループの中の AI が書き換えられないように hooks（H3）で止める案である。一覧はどれも案で、1 機能を通して要るかは試していない</li>
+<li>仕様書とテストの期待値は、ループの中の AI が書き換えられないように hooks（H3）で止める案である。一覧はどれも案で、1 機能を通して要るかは未確認である（<a href="../verification-items.html">確認事項一覧</a>の AI-08-6）</li>
 </ol>
 <h2 id="h0">全体の見取り図</h2>
 <p><strong>図 A-32</strong> ハーネスの部品と hooks（案）</p>
@@ -607,7 +607,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>案件のリポジトリ（アプリ・インフラ）</td><td>汎用版から写したもの一式（版と各ファイルのハッシュは <code>.harness/lock.yaml</code>）と、CLAUDE.md・<code>project.yaml</code>（案件の種別 <code>project_type</code>）・<code>.claude/rules/</code> の案件の固有分・<code>.mcp.json</code>・案件固有の Skill</td><td>案件の言葉・決まり・権限。写したものの実体があるので、案件の中で読める</td></tr>
 <tr><td>各人の手元（<code>~/.claude/</code>）</td><td>Agent Teams を有効にする設定・表示の好み</td><td>チームを作るのは手元の対話のセッションだけ</td></tr>
 </tbody></table></div>
-<p>同期は、手でなくコマンドで行う。本リポジトリ（cc-sier）は Skill の原本を <code>plugins/</code> に置いて手でコピーしているが、手の同期は守られていないためだ（<a href="01-claude-code.html">AI 駆動開発の環境</a> §2.3）。</p>
+<p>同期は、手でなくコマンドで行う。手のコピーを前提にする限り、原本と写しのずれが起きるためだ（<a href="01-claude-code.html">AI 駆動開発の環境</a> §2.3）。</p>
 <ul>
 <li><code>.harness/lock.yaml</code> の版を基準に、汎用版の今・案件の今と 3 方向で比べる</li>
 <li>案件で書き換えたファイルは上書きせず <code>.harness/conflicts/</code> に置き、PR で人に決めてもらう</li>
@@ -629,7 +629,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>案件の種別の書き方:</p>
 <ul>
 <li>混在は <code>migration</code> で、まとまりごとの種別は <code>scopes</code>。データ移行の印 <code>data_migration</code> も書く</li>
-<li>CLAUDE.md には作るときに <code>project.yaml</code> と同じ値を差し込み、正本の場所を書く（汎用版 0.2.0 の <code>payload/CLAUDE.md</code>）</li>
+<li>CLAUDE.md には作るときに <code>project.yaml</code> と同じ値を差し込み、正本の場所を書く</li>
 <li>マイグレのチームの定義は、汎用版から写したもの（<code>.claude/</code>）に置く案</li>
 </ul>
 <hr>
@@ -649,7 +649,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <hr>
 <h2 id="h4">4. Skill の一覧</h2>
-<p><strong>入口は <code>/pj</code> の 1 つで、チームの Skill は <code>/pj</code> から順に呼ばれる</strong>（汎用版 0.2.0 の <code>payload/.claude/skills/pj/SKILL.md</code>）。<code>/pj</code> はフェーズゲートを越えず、承認の手順を案内して止まる。</p>
+<p><strong>入口は <code>/pj</code> の 1 つで、チームの Skill は <code>/pj</code> から順に呼ばれる</strong>。<code>/pj</code> はフェーズゲートを越えず、承認の手順を案内して止まる。</p>
 <div class="table-wrap"><table>
 <thead><tr><th><code>/pj</code> の入口</th><th>呼ぶ順</th></tr></thead><tbody>
 <tr><td>初回</td><td><code>/req-team</code> →（フェーズゲート: 要件の承認 <code>req/vN</code>）→ <code>/design-team</code> →（フェーズゲート: 設計の凍結 <code>spec/vN</code>）→ <code>/env-setup</code> → <code>/build-loop</code>（feature ごと）→ インフラのリポジトリの <code>/infra-team</code>。Q&amp;A で選んだ範囲まで進む</td></tr>
@@ -657,7 +657,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>PoC</td><td><code>/poc</code></td></tr>
 <tr><td>壁打ち</td><td><code>/doc-talk</code></td></tr>
 </tbody></table></div>
-<p>2026-12-22 の決定では、種別がマイグレか混在のときだけ、<code>/pj</code> が要件定義チームの前に <code>/mig-team</code> を呼ぶ（汎用版 0.2.0 には無い）。</p>
+<p>2026-12-22 の決定では、種別がマイグレか混在のときだけ、<code>/pj</code> が要件定義チームの前に <code>/mig-team</code> を呼ぶ（汎用版への実装は未確認。確認事項一覧の AI-08-53）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Skill（案）</th><th>チーム</th><th>起動</th><th>やること</th></tr></thead><tbody>
 <tr><td><code>pj</code></td><td>共通（入口）</td><td>人</td><td>Q&amp;A でメタ情報（入口・範囲・環境・実行時間の上限・入力のパス）を聞いて実行の記録に残し、範囲のチームの Skill を順に呼ぶ（<a href="17-harness-trial.html">汎用版と試しの結果</a> §1）</td></tr>
@@ -689,7 +689,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>Skill の長さは本文 2,000 語以内に収め、ひな形は <code>references/</code> に出す</strong>（本リポジトリの Skill の決まりと同じ）。</p>
 <hr>
 <h2 id="h5">5. Subagent の一覧</h2>
-<p><strong>書いてよい場所と外部接続は、Subagent の定義ではなく、案件のリポジトリの設定と hooks で絞る。</strong> 定義のどの項目が効くかが、置き場所と動かし方で変わるためだ（公式ドキュメント。試してはいない。<a href="../verification-items.html">確認事項一覧</a>の AI-08-12）。</p>
+<p><strong>書いてよい場所と外部接続は、Subagent の定義ではなく、案件のリポジトリの設定と hooks で絞る。</strong> 定義のどの項目が効くかが、置き場所と動かし方で変わるためだ（公式ドキュメントの記述で、動作は未確認。<a href="../verification-items.html">確認事項一覧</a>の AI-08-12）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>動かし方</th><th>効かない項目</th><th>本書での扱い</th></tr></thead><tbody>
 <tr><td>Plugin で配った Subagent</td><td><code>hooks</code>・<code>mcpServers</code>・<code>permissionMode</code> は無視される</td><td>hooks は案件の <code>settings.json</code> に置く（§6。Plugin では配らない）。MCP は <code>.mcp.json</code>、権限は <code>settings.json</code> の permissions で絞る（§7）</td></tr>
@@ -793,7 +793,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（元の頁） / <a href="11-requirements-team.html">インプリメント設計「要件定義チーム」</a> / <a href="13-design-team.html">インプリメント設計「設計チーム」</a> / <a href="16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a> / <a href="17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:09</p>
+  <p class="updated">生成: 2027-01-01 04:07</p>
 </div>
 
 <div id="figBar">

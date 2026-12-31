@@ -202,7 +202,7 @@
 
 **目的**: [ERP 入門「メタデータハブ入門」](60-metadata-hub.md) を読んだ人が、エージェント向けのデータ基盤として AWS が何を発表し、GrowthNow のどこに当たるかをつかむ頁である。
 
-**背景**: re:Invent 2026 の週に出た AWS のブログ「[AWS でエージェントのデータ活用能力を最大化](https://aws.amazon.com/jp/blogs/news/aws-helps-agents-do-more-with-your-data/)」（Matt Wood、2026-12-15）を読み解いた。書いてあることは**記事の記述**で、AWS の公式ドキュメントで確かめたものではない。AWS Context の提供リージョン・料金・Glue との関係だけは、[データの意味の管理](../architecture/13-data-meaning.md) が公式で確かめた結果を引いている（[確認事項一覧](../verification-items.md) の LB-60-8・10〜16、LB-61-2）。
+**背景**: re:Invent 2026 の週に出た AWS のブログ「[AWS でエージェントのデータ活用能力を最大化](https://aws.amazon.com/jp/blogs/news/aws-helps-agents-do-more-with-your-data/)」（Matt Wood。英語の原文は 2026-12-02、読んだ日本語版は 2026-12-15）を読み解いた。書いてあることは**記事の記述**で、AWS の公式ドキュメントで確かめたものではない。AWS Context の提供リージョン・料金・Glue との関係だけは、[データの意味の管理](../architecture/13-data-meaning.md) が公式で確かめた結果を引いている（[確認事項一覧](../verification-items.md) の LB-60-8・10〜16、LB-61-2）。
 
 **伝えること**:
 
@@ -392,7 +392,7 @@ S3 Tables・Iceberg・DuckDB・オントロジーなど、図と本文の言葉�
 
 | # | 記事のポイント | GrowthNow ではどこに当たるか | 論点 |
 |---|---|---|---|
-| 10 | **AWS Context**（§3.2）: マークダウン・スキルを手で書く代わりに、文脈をグラフにして全エージェントで共有 | Claude Code に渡す知識（K1〜K11。K10・K11 は案）を Git の Markdown・YAML とスキルで持つ今の形（AI 駆動開発の将来像） | **東京リージョンでは提供されていない**（2026-12-01 の発表時点）。東京の外で扱ってよいかが決まるまで使えない（N9。提供リージョンは [データの意味の管理](../architecture/13-data-meaning.md) §5.1） |
+| 10 | **AWS Context**（§3.2）: マークダウン・スキルを手で書く代わりに、文脈をグラフにして全エージェントで共有 | Claude Code に渡す知識（K1〜K11。K10・K11 は案）を Git の Markdown・YAML とスキルで持つ形（AI 駆動開発の将来像） | **東京リージョンでは提供されていない**（2026-12-01 の発表時点）。東京の外で扱ってよいかが決まるまで使えない（N9。提供リージョンは [データの意味の管理](../architecture/13-data-meaning.md) §5.1） |
 | 11 | Aurora のデータグループ（§3.1・プレビュー） | 1 つの DB を多数のテナントで共有し、**行レベルセキュリティ（行ごとに見える範囲を分ける DB の機能）で分ける**仮置き（インフラ構成） | 「データグループ = テナント」の候補になるか。顧客 A だけ昨日の状態に戻す（Q-36）手段の候補にもなる（プレビュー） |
 | 12 | Aurora のデータベースブランチング（§3.1・プレビュー） | AI 駆動開発で、Claude Code に動いている DB の形（知識 K8「実物の形」）を見せる場面（AI 駆動開発の将来像） | マスキングを引き継いだ分離コピーなら、顧客のデータを見せずに試せる候補。顧客のデータを開発に使ってよいかは契約の論点 |
 | 13 | Aurora と S3 Tables の統合（§3.1・プレビュー） | Aurora から分析基盤への抽出（インフラ構成の線 13、**方式は未決**） | 分析用の写しを作る方式の候補。**データ HUB（唯一の正式データ）を置き換えるものではないと筆者は見ている** |
@@ -400,10 +400,10 @@ S3 Tables・Iceberg・DuckDB・オントロジーなど、図と本文の言葉�
 
 表に入りきらない理由と未確認の点は次のとおりだ。
 
-- **AWS Context（10）**: 今の形は、記事が「1 つのエージェント向けに手で書く」と呼ぶやり方に近い。ただし知識は Git で全エージェントが共有し、Actions で検査する。この点は記事の言う手書きと違う
+- **AWS Context（10）**: この形は、記事が「1 つのエージェント向けに手で書く」と呼ぶやり方に近い。ただし知識は Git で全エージェントが共有し、Actions で検査する。この点は記事の言う手書きと違う
 - **文書の取り込み（10）**: [データの意味の管理](../architecture/13-data-meaning.md) §4.1 では S3 → Bedrock ナレッジベース経由で取り込む形だ。**Git から直接つなげるかは未確認**。原本を Git に置く案（N7）と両立するかも確かめる
 - **データグループ（11）**: テナントごとの暗号鍵・復元・移動ができる候補になる。顧客 A だけ戻す要求に応えられるのは、個別に復元できる場合だ
-- **データグループの未確認（11）**: 記事は 1 クラスタに千個を超えて置けるとだけ書き、上限は書いていない。想定のテナント数との比較と、スキーマを分ける今の設計（データ HUB・販売など）との組み合わせは確かめていない
+- **データグループの未確認（11）**: 記事は 1 クラスタに千個を超えて置けるとだけ書き、上限は書いていない。想定のテナント数との比較と、スキーマを分ける設計（データ HUB・販売など）との組み合わせは確かめていない
 - **S3 Tables との統合（13）**: データ HUB の置き場所と同期の間隔（データの置き場所と管理 §1.0 の N27）とは別の話で、関わるのは分析用の写しだけだ
 
 ---
@@ -418,7 +418,7 @@ S3 Tables・Iceberg・DuckDB・オントロジーなど、図と本文の言葉�
 
 | 内容 | 出典 | 取得 |
 |---|---|---|
-| 記事（§1〜§4） | 提供リージョン・料金・Glue との関係を除く記述: [AWS でエージェントのデータ活用能力を最大化](https://aws.amazon.com/jp/blogs/news/aws-helps-agents-do-more-with-your-data/)（AWS ブログ、Matt Wood、2026-12-15） | 2026-12-16 / **curl** / 本文 7,481 字を抽出して全文を読んだ |
+| 記事（§1〜§4） | 提供リージョン・料金・Glue との関係を除く記述: [AWS でエージェントのデータ活用能力を最大化](https://aws.amazon.com/jp/blogs/news/aws-helps-agents-do-more-with-your-data/)（AWS ブログ、Matt Wood、日本語版 2026-12-15） | 2026-12-16 / **curl** / 本文 7,481 字を抽出して全文を読んだ |
 | 公式（§3） | 提供リージョン・料金・Glue が情報源であること・Bedrock 経由: [データの意味の管理](../architecture/13-data-meaning.md) の出典（[AWS Context is now generally available](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/)（2026-12-01）・[AWS Context pricing](https://aws.amazon.com/data/context/pricing/)・[AWS Glue tables and S3 tables - AWS Context](https://docs.aws.amazon.com/context/latest/userguide/glue-data-catalog-source.html)） | 本資料では読み直していない（データの意味の管理の確認結果を引用） |
 | 記事の英語の原文 | 記事末尾の「原文」リンク（[aws.amazon.com/jp/blogs/aws/…](https://aws.amazon.com/jp/blogs/aws/aws-helps-agents-do-more-with-your-data/)） | **取得していない**。訳の確認はしていない |
 | 記事が挙げた製品ページ | [AWS Context](https://aws.amazon.com/data/context) / [Amazon Athena](https://aws.amazon.com/athena/) / [Agent Toolkit for AWS](https://aws.amazon.com/products/developer-tools/agent-toolkit-for-aws/) / [re:Invent News Brief](https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates) | **取得していない**（リンクの記載のみ）。Aurora の新機能には記事内のリンクが無い |
@@ -439,6 +439,6 @@ S3 Tables・Iceberg・DuckDB・オントロジーなど、図と本文の言葉�
 | 段階 | 常設 |
 | 成果物 | — |
 | 対象 | 初学者（業務・エンジニア両方）。[ERP 入門「メタデータハブ入門」](60-metadata-hub.md) を読んだ人 |
-| 根拠 | AWS ブログ「AWS でエージェントのデータ活用能力を最大化」（2026-12-15、本文 7,481 字）を **curl で取得**。AWS の公式ドキュメントは読んでいない |
+| 根拠 | AWS ブログ「AWS でエージェントのデータ活用能力を最大化」（日本語版 2026-12-15、本文 7,481 字）を **curl で取得**。AWS の公式ドキュメントは読んでいない |
 | 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
 | 関連 | [ERP 入門「メタデータハブ入門」](60-metadata-hub.md)（元の頁） / [学習ロードマップ](00-curriculum.md) / [データの意味の管理](../architecture/13-data-meaning.md) / [データの置き場所と管理](../architecture/05-data-future.md) / [インフラ構成](../architecture/03-infrastructure.md) / [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) |

@@ -788,8 +788,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>#</th><th>記事のポイント</th><th>GrowthNow ではどこに当たるか</th><th>論点</th></tr></thead><tbody>
 <tr><td>1</td><td>フォームで項目を揃える（Finance Certification）</td><td><a href="../architecture/14-entity-list.html">エンティティの一覧</a> §2 の列を、そのままフォームの項目にする案（列と案の中身は表の下）</td><td>フォームの項目名と値の一覧を誰が決めるか。スチュワードを誰にするか（<a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> の N14）と同じ論点</td></tr>
 <tr><td>2</td><td>参照リンクで手順書を指す。本体は Git に置ける</td><td>定義の原本を GitHub に置く案。Glue へは Actions で同期（<a href="../architecture/16-aurora-glue.html">Aurora と Glue への反映</a> §3）</td><td>原本を GitHub に置くかは未決（<a href="../architecture/13-data-meaning.html">データの意味の管理</a> §3.1 の N7）。決まれば記事の形と揃う</td></tr>
-<tr><td>3</td><td>見本の SQL（Golden query）</td><td>データモデルの「照会の規則」（基準日を付けて読む等）を、見本の SQL にして参照リンクで渡す</td><td>基準日を強制する方法がまだ無い（データの置き場所と管理 §2.2）</td></tr>
-<tr><td>4</td><td><strong>間違えやすいデータにも注意書き</strong></td><td>データ HUB と各アプリに似た名前の表ができる場合は、<strong>写しの側に「正式な値はデータ HUB」と書く</strong>想定</td><td>どの写しに注意書きを付けるかの一覧が無い</td></tr>
+<tr><td>3</td><td>見本の SQL（Golden query）</td><td>データモデルの「照会の規則」（基準日を付けて読む等）を、見本の SQL にして参照リンクで渡す</td><td>基準日を強制する方法は未定（データの置き場所と管理 §2.2）</td></tr>
+<tr><td>4</td><td><strong>間違えやすいデータにも注意書き</strong></td><td>データ HUB と各アプリに似た名前の表ができる場合は、<strong>写しの側に「正式な値はデータ HUB」と書く</strong>想定</td><td>どの写しに注意書きを付けるかの一覧が要る</td></tr>
 <tr><td>5</td><td>自動検出（数分で反映、クローラ不要）</td><td>Aurora の取り込みは<strong>プレビュー</strong>（東京は対象）</td><td>一般提供を待つか、<a href="../architecture/16-aurora-glue.html">Aurora と Glue への反映</a> §3 のクローラ案で始めるかは保留（N19）。記事の「数分」は登壇者の説明で、Aurora で同じかは不明</td></tr>
 <tr><td>6</td><td>システムテーブルで「フォームの無い表」を抜く</td><td><a href="../architecture/16-aurora-glue.html">Aurora と Glue への反映</a> §4 の点検の段（スキーマ変更を反映する順番。図 A-14）と同じ使い方</td><td>記事の SQL の例で、そのまま始められそう</td></tr>
 <tr><td>7</td><td>AI の回答に根拠を添える</td><td><a href="../architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a>の「読んだ知識の版と未検証事項を残す」と同じ考え</td><td>GrowthNow の製品の中の AI にも同じ形を求めるか</td></tr>
@@ -863,7 +863,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="00-curriculum.html">学習ロードマップ</a> / <a href="61-agent-data-platform.html">ERP 入門「エージェントのためのデータ基盤」</a>（続報の記事） / <a href="../architecture/13-data-meaning.html">データの意味の管理</a> / <a href="../architecture/05-data-future.html">データの置き場所と管理</a> / <a href="../architecture/16-aurora-glue.html">Aurora と Glue への反映</a> / <a href="../architecture/04-data.html">データモデル</a> / <a href="../architecture/14-entity-list.html">エンティティの一覧</a> / <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:09</p>
+  <p class="updated">生成: 2027-01-01 04:07</p>
 </div>
 
 <div id="figBar">

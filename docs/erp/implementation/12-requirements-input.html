@@ -483,7 +483,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>チャット（Slack）</td><td>Slack MCP Server</td><td>Slack の公式。メッセージの検索・取得ができ、送信の道具も持つ。MCP のクライアントはワークスペースの管理者が承認する</td></tr>
 <tr><td>チケット（Backlog）</td><td>Backlog MCP Server（ヌーラボ）</td><td>Backlog の API を使う MCP サーバー。API キーで動く。課題の作成・更新・削除の道具も持つ（README）</td></tr>
 <tr><td>チケット（Jira・Confluence）</td><td>Atlassian MCP Server</td><td>Atlassian の公式。v2 が出ており、2027-03-01 に v1 の利用は v2 の道具に切り替わる</td></tr>
-<tr><td>チケット（GitHub Issues）</td><td>GitHub の MCP か <code>gh</code></td><td>本リポジトリで使っている</td></tr>
+<tr><td>チケット（GitHub Issues）</td><td>GitHub の MCP か <code>gh</code></td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
 <ul>
 <li><strong>コネクタの条件</strong>: 仕事用のアカウントでは、組織の管理者が接続を用意し、Microsoft Entra の全体管理者が承認する。書き込み（ファイルの作成・削除、メールの送信）は管理者が許したときだけできる。文字起こしは Microsoft が既定でアプリに読ませないため、Teams の管理者の設定が要る（Claude の公式ドキュメント）</li>
@@ -496,7 +496,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>要る期間・チャンネル・チケット・RFP を都度読む。リポジトリに原文を置かず、要望一覧・RFP 項目一覧には出典（システム・ID・URL・ページ・取得日時）だけを残す。RFP の原本は案件の SharePoint などに置く</li>
 <li>RFP は、出す時点で AI を使うことの合意を顧客と取るため伏せない。そのため、手元のファイルを読む経路が hooks H13（MCP の道具だけが対象）を通らなくても構わない</li>
 </ul>
-<p><strong>取ってくるときの守り（案。どれも作っていない。確認事項一覧の AI-08-27・AI-08-28）</strong></p>
+<p><strong>取ってくるときの守り（案。確認事項一覧の AI-08-27・AI-08-28）</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>守り</th><th>中身</th></tr></thead><tbody>
 <tr><td>読むだけ</td><td>投稿・課題の作成・更新・削除・メールの送信・ファイルの変更の道具は、案件のリポジトリの <code>settings.json</code> の deny で止める。トークンも読み取りの権限に絞る。claude.ai のコネクタは、組織の設定で道具ごとに止められる（<code>blocked</code> にすると Claude Code は道具を見せない。公式ドキュメント）</td></tr>
@@ -586,7 +586,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>状態</td><td>候補 → 確定（確定にするのは人）</td></tr>
 </tbody></table></div>
 <p><strong>置き場所（案）</strong>: アプリのリポジトリの <code>docs/01-requirements/glossary.yaml</code> を原本にし、人が読む形（HTML・Excel）は生成する（インプリメント設計「案件のリポジトリと AWS」 §2）。成果物一覧の B-6「用語集（ユビキタス言語）」にあたる。初めは共通の知識の K1（業務用語）から引き、案件で決めた用語は案件のリポジトリに置く。</p>
-<p><strong>用語の検査</strong>（案。作っていない。確認事項一覧の AI-08-37）:</p>
+<p><strong>用語の検査</strong>（案。確認事項一覧の AI-08-37）:</p>
 <ul>
 <li>要件・Gherkin・設計の YAML に「使わない言い方」「顧客の言い方」が出たら指摘する</li>
 <li>用語の「対応するもの」と、設計の YAML のエンティティ名がずれたら指摘する</li>
@@ -629,7 +629,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（元の頁） / <a href="11-requirements-team.html">インプリメント設計「要件定義チーム」</a> / <a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a> / <a href="16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a> / <a href="17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:09</p>
+  <p class="updated">生成: 2027-01-01 04:07</p>
 </div>
 
 <div id="figBar">

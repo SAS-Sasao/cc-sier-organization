@@ -656,7 +656,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>実装</td><td>G1 は手元のセッションで試し、G2 から GitHub Actions（claude-code-action・ヘッドレス）。オーケストレーターの Skill が Subagent を順に呼ぶ（G1〜G3 の段は <a href="09-bdd-loop.html">BDD のループ</a> §8）</td><td>無人で何周も回す。ヘッドレスでは Agent Teams が作れない。並列は G3 で複数のランナーに分ける</td></tr>
 </tbody></table></div>
 <p><strong>同じ Subagent の定義を、手元ではチームメイト、Actions では Subagent として使い回す。</strong> Agent Teams が使えないときも、Subagent として呼べば同じ形で動く（逃げ道として残す）。</p>
-<p>次の表は、公式ドキュメント（Agent Teams・Subagent・hooks・ヘッドレス）を 2026-12-18 に curl で取得して確かめた事実である。Agent Teams のチームを実際に作って動かしてはいない（<a href="../verification-items.html">確認事項一覧</a>の AI-08-4）。</p>
+<p>次の表は、公式ドキュメント（Agent Teams・Subagent・hooks・ヘッドレス）を 2026-12-18 に curl で取得して確かめた事実である。Agent Teams のチームを動かしたときの動きは未確認である（<a href="../verification-items.html">確認事項一覧</a>の AI-08-4）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>事実</th><th>設計への効き方</th></tr></thead><tbody>
 <tr><td>Agent Teams は<strong>実験的</strong>で、既定では無効。<code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1</code> で有効にする</td><td>リポジトリの共有の設定には入れず、要件定義・設計を行う人の手元の設定で有効にする（案）</td></tr>
@@ -821,15 +821,15 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <!-- /diagram:a-27 -->
 <div class="table-wrap"><table>
-<thead><tr><th>メンバー（Subagent）</th><th>やること</th><th>手元の資産</th></tr></thead><tbody>
-<tr><td>オーケストレーター（Skill <code>build-loop</code>）</td><td>1 周を回す。状態を読み、次の Subagent を呼び、止める条件を判定する</td><td>無し</td></tr>
-<tr><td><code>test-writer</code></td><td>ステップ定義と単体テストを<strong>先に</strong>書き、失敗することを確かめる。単体テストは単体テスト仕様（<a href="13-design-team.html">設計チーム</a> §7）の 1 パターンを 1 テストに起こす</td><td><code>test-engineer</code> を直して使う</td></tr>
-<tr><td><code>implementer</code></td><td>API・画面・移行のコードを書く。<strong>仕様書とテストの期待値は直せない</strong>（<a href="15-harness-parts.html">ハーネスの部品</a> §6 の hooks）</td><td><code>backend-developer</code>・<code>frontend-developer</code></td></tr>
-<tr><td><code>review-spec</code> / <code>review-security</code> / <code>review-quality</code></td><td>観点を分けたコードレビュー（仕様との一致・セキュリティ・保守性と規約）</td><td><code>lead-developer</code> の一部</td></tr>
-<tr><td><code>env-engineer</code></td><td>確定した技術スタックから、開発の前に環境（Dockerfile・<code>compose.yaml</code>・<code>.devcontainer/</code>）を作り、起動と疎通を確かめる（D-21。<a href="17-harness-trial.html">汎用版と試しの結果</a> §1）</td><td>無し</td></tr>
-<tr><td><code>release-engineer</code></td><td>アプリのリポジトリの Actions（段階反映。<a href="../architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a> §2.1）。IaC は下のインフラのチームが書く</td><td><code>ci-cd-engineer</code>・<code>cloud-engineer</code></td></tr>
-<tr><td><code>evidence-reporter</code></td><td>E2E の結果からエビデンスの要約・要件とシナリオの対応表を作り、PR に書く</td><td>無し</td></tr>
-<tr><td><code>ops-analyst</code></td><td>運用: AWS Ops Agent の調査の結果と CloudWatch を読み、改善を Issue にする（<a href="../architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §2）</td><td><code>sre-engineer</code></td></tr>
+<thead><tr><th>メンバー（Subagent）</th><th>やること</th></tr></thead><tbody>
+<tr><td>オーケストレーター（Skill <code>build-loop</code>）</td><td>1 周を回す。状態を読み、次の Subagent を呼び、止める条件を判定する</td></tr>
+<tr><td><code>test-writer</code></td><td>ステップ定義と単体テストを<strong>先に</strong>書き、失敗することを確かめる。単体テストは単体テスト仕様（<a href="13-design-team.html">設計チーム</a> §7）の 1 パターンを 1 テストに起こす</td></tr>
+<tr><td><code>implementer</code></td><td>API・画面・移行のコードを書く。<strong>仕様書とテストの期待値は直せない</strong>（<a href="15-harness-parts.html">ハーネスの部品</a> §6 の hooks）</td></tr>
+<tr><td><code>review-spec</code> / <code>review-security</code> / <code>review-quality</code></td><td>観点を分けたコードレビュー（仕様との一致・セキュリティ・保守性と規約）</td></tr>
+<tr><td><code>env-engineer</code></td><td>確定した技術スタックから、開発の前に環境（Dockerfile・<code>compose.yaml</code>・<code>.devcontainer/</code>）を作り、起動と疎通を確かめる（D-21。<a href="17-harness-trial.html">汎用版と試しの結果</a> §1）</td></tr>
+<tr><td><code>release-engineer</code></td><td>アプリのリポジトリの Actions（段階反映。<a href="../architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a> §2.1）。IaC は下のインフラのチームが書く</td></tr>
+<tr><td><code>evidence-reporter</code></td><td>E2E の結果からエビデンスの要約・要件とシナリオの対応表を作り、PR に書く</td></tr>
+<tr><td><code>ops-analyst</code></td><td>運用: AWS Ops Agent の調査の結果と CloudWatch を読み、改善を Issue にする（<a href="../architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §2）</td></tr>
 </tbody></table></div>
 <p><strong>インフラのリポジトリのチーム</strong>（Skill <code>infra-team</code> が編成する。<a href="17-harness-trial.html">汎用版と試しの結果</a> §1）。インフラの環境を IaC で作るのはこのチームで、アプリのリポジトリの実装チームは書かない。</p>
 <div class="table-wrap"><table>
@@ -846,7 +846,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </ul>
 <hr>
 <h2 id="h5">11. 決めること</h2>
-<p><strong>問い・効く所・決める人の案は、<a href="../open-questions.html">未決事項台帳</a> §4 にある。</strong> この表は、番号・題と、この頁の推しだけを置く。決まったのは、「決定」と書いた 2 行と、N50 のうち D-19 の分だけである。</p>
+<p><strong>問い・効く所・決める人の案は、<a href="../open-questions.html">未決事項台帳</a> §4 にある。</strong> この表は、番号・題と、この頁の推しだけを置く。決まった行には「決定」と、決定の番号を書く。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>番号</th><th>決めること</th><th>この頁の推し</th></tr></thead><tbody>
 <tr><td>N11</td><td>知識をどのリポジトリに置くか</td><td>未決のまま</td></tr>
@@ -864,7 +864,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>N51</td><td>用語集の用語を共通の知識の K1 へ戻すか、検査の強さ、顧客の承認</td><td>案件だけで始める。使わない言い方は止め、候補のままの用語は要件のタグの前に止める。顧客の承認は要件の読み合わせ（<a href="11-requirements-team.html">要件定義チーム</a> §4 の 5）で一緒に取る</td></tr>
 <tr><td>N52</td><td>業務要件を書く人・確定する人と、読み合わせを別の関門にするか</td><td><code>biz-analyst</code> が原案を書き、顧客の業務の担当が確定する。原案を当社が書くことは契約に書く（DS-120 は、業務要件定義書を発注者が作るものとする）。関門は増やさず、段 2 の終わりに読み合わせる</td></tr>
 <tr><td>N53</td><td>Word・Excel・PowerPoint の様式と、図の部品のハーネスへの移し方</td><td>試しのリポジトリでは公的な様式で始め、使ってから社内の標準を決める。図の部品は汎用版に移す</td></tr>
-<tr><td>N54</td><td>インフラのチームが、AWS の環境を人の承認なしで反映まで進めてよいか</td><td>plan まで進めて人の承認で止める（汎用版 0.2.0 の形。本番に触れる変更は人の承認とする <a href="15-harness-parts.html">ハーネスの部品</a> §3 の <code>infra.md</code> に合わせた）</td></tr>
+<tr><td>N54</td><td>インフラのチームが、AWS の環境を人の承認なしで反映まで進めてよいか</td><td>plan まで進めて人の承認で止める（汎用版の形。本番に触れる変更は人の承認とする <a href="15-harness-parts.html">ハーネスの部品</a> §3 の <code>infra.md</code> に合わせた）</td></tr>
 </tbody></table></div>
 <p>台帳の問いに書いていない選択肢は、次のとおりである。</p>
 <div class="table-wrap"><table>
@@ -934,7 +934,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="09-bdd-loop.html">インプリメント設計「BDD のループ」</a> / <a href="01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a> / <a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a>（<code>model-gen</code>・<code>arch-gen</code>・検査 V1〜V8） / <a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a> / <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> / <a href="../architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:51</p>
+  <p class="updated">生成: 2027-01-01 04:07</p>
 </div>
 
 <div id="figBar">

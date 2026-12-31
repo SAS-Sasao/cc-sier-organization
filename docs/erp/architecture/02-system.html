@@ -745,7 +745,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <!-- /diagram:a-19 -->
 <p>層ごとの置くものと技術は §4、AWS のサービスは <a href="03-infrastructure.html">インフラ構成</a>、サービス HUB とデータ HUB の詳しい形（図 A-23）は <a href="05-data-future.html">データの置き場所と管理</a> の見取り図と §1.0 にある。</p>
-<blockquote><strong>本書は「マスタはデータ HUB 方式」を前提とする。</strong> 根拠はオーナーの発言で、未決事項台帳では「全データ保有」の持ち方（Q-02）が<strong>未決</strong>（12/19）である。</blockquote>
+<blockquote><strong>本書は「マスタはデータ HUB 方式」を前提とする。</strong> 根拠はオーナーの発言で、未決事項台帳では「全データ保有」の持ち方（Q-02）が<strong>未決</strong>である。</blockquote>
 <hr>
 <h2 id="h1">1. この構成の核 — 「正本をどこに置くか」</h2>
 <p><strong>共通マスタの正本はハブ（データ HUB）、業務トランザクションの正本は各モジュール</strong>に置く。</p>
@@ -782,7 +782,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>各モジュールはハブのテーブルを直接更新しない。</strong> 公開 API とイベントだけを経由する（崩すと、モジュールの差し替えで連携が全部壊れる）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>経路</th><th>使う場面</th></tr></thead><tbody>
-<tr><td>同期 API</td><td>採番、マスタ照会、権限確認、在庫の照会・引当（共通トランザクション）</td></tr>
+<tr><td>同期 API</td><td>採番、マスタ照会、権限確認、在庫の照会・引当（共通トランザクション）。同期 API は呼ぶ口で、処理は §4 の L4（サービス HUB）が持つ。中の分け方は未決（N21）</td></tr>
 <tr><td>非同期イベント</td><td>確定した業務イベント（受注確定・出荷確定・仕訳計上）</td></tr>
 <tr><td>ファイル</td><td>標準 API を持たない相手。件数・合計の照合を必ず入れる</td></tr>
 </tbody></table></div>
@@ -825,7 +825,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>在庫（高頻度更新・引当）</td><td><strong>同じ PostgreSQL。ただし設計を変える</strong></td><td>同時の引当で起きる競合は、製品でなく設計で消す</td></tr>
 <tr><td>分析 / DWH（未決。Q-32）</td><td><strong>S3 + Iceberg（Bronze/Silver）+ Redshift Serverless（Gold）</strong></td><td>OSS 仕様で「データを引き取れる」と説明できる。監査が 1 クラウドに収まる</td></tr>
 <tr><td>検索・全文</td><td><strong>PostgreSQL 内製</strong>（<code>tsvector</code> + GIN / <code>pg_trgm</code>）</td><td>OpenSearch は必要になってから</td></tr>
-<tr><td>キュー</td><td><strong>PostgreSQL のジョブテーブル</strong>で始める</td><td>テナント別の公平性制御は SQS の標準機能では表現しにくい</td></tr>
+<tr><td>キュー</td><td><strong>PostgreSQL のジョブテーブル</strong>で始める</td><td>テナント別の順番と上限を、自分たちの決まりで書ける。SQS にも、1 つのテナントがほかを待たせる影響を抑える機能（<a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fair-queues.html">fair queues</a>）があり、比べ直しはしていない</td></tr>
 <tr><td>キャッシュ</td><td><strong>まず入れない</strong></td><td>入れると「キャッシュとマスタ履歴の時点がずれる」事故を抱える</td></tr>
 </tbody></table></div>
 <ul>
@@ -881,7 +881,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>マスタは L5 の <code>hub</code>（データ HUB）から配る。配信方式の段階 1 は §3.1</li>
 <li>ハブサービス（MDM）の実行をどの層で表すかは決めていない（N21・N26）</li>
 </ul>
-<p>サービス HUB 層を新しく置くか（在庫・引当などを共通のサービスにするか）は未決で、ハブが止まったときの引当・与信と合わせて 1/8 までに判断する（N21・N25）。<a href="12-service-hub.html">サービス HUB の作り方</a> §1・§2 で、<strong>サービス HUB 案 A（今のハブを広げる。図 A-16）</strong> と <strong>サービス HUB 案 B（サービス HUB 層を新設。図 A-17）</strong> を比べている。</p>
+<p>サービス HUB 層を新しく置くか（在庫・引当などを共通のサービスにするか）は未決で、ハブが止まったときの引当・与信と合わせて判断する（N21・N25）。<a href="12-service-hub.html">サービス HUB の作り方</a> §1・§2 で、<strong>サービス HUB 案 A（今のハブを広げる。図 A-16）</strong> と <strong>サービス HUB 案 B（サービス HUB 層を新設。図 A-17）</strong> を比べている。</p>
 <p><strong>L5 データ基盤の内訳</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>区画</th><th>置くもの</th></tr></thead><tbody>
@@ -966,7 +966,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="00-overview.html">アーキテクチャ全体像</a> / <a href="03-infrastructure.html">インフラ構成</a> / <a href="04-data.html">データモデル</a> / <a href="05-data-future.html">データの置き場所と管理</a> / <a href="12-service-hub.html">サービス HUB の作り方</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:51</p>
+  <p class="updated">生成: 2027-01-01 04:07</p>
 </div>
 
 <div id="figBar">

@@ -210,14 +210,14 @@
 
 1. 操作は `gh` コマンドで行い、PR には未確認事項も書く
 2. 知識と生成物は、CODEOWNERS（承認者の割り当て）とルールセット（main の保護）で守る案である
-3. 本リポジトリでは、その 2 つを使っていない。生成の段階 G1 で最初に試す
+3. その 2 つは、生成の段階 G1 で最初に試す
 
 ## 全体の見取り図
 
 | 見る所 | 分かること |
 |---|---|
 | §2 運用の標準 | 操作・ブランチ・PR・タスク・自動化・権限の決まり |
-| §3 知識と生成物を守る設定 | 設定ごとの中身と、本リポジトリで使ったことがあるか |
+| §3 知識と生成物を守る設定 | 設定ごとの中身 |
 | [案件のリポジトリと AWS](16-project-repo.md) §4 | 案件の 2 つのリポジトリに入れる守る設定と Actions（案） |
 
 GitHub は、GrowthNow 専用の部品を作る流れ（図 A-10）では「ソリューション」の上段に当たる。図は [2 つのブループリントの読み方](../architecture/09-blueprint-reading.md) §1、生成の段階 G1〜G3 は [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §6 にある。
@@ -249,27 +249,22 @@ GitHub は、GrowthNow 専用の部品を作る流れ（図 A-10）では「ソ�
 
 ## 3. 知識と生成物を守る設定（インプリメント設計「知識からデータモデル・アプリ構成を作る」の仕組みで使う）
 
-**人が承認する仕組みの中心は CODEOWNERS とルールセットで、生成の段階 G1 で最初に試す。** 本リポジトリで使っていないのは、オーナー 1 人の運用で、承認者を分ける必要がないためである。
+**人が承認する仕組みの中心は CODEOWNERS とルールセットで、生成の段階 G1 で最初に試す。**
 
 次の表は、[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §4 の手順 1〜9 のうち、GitHub が受け持つところの設定である。
 
-| 設定 | 中身 | 本リポジトリでの実績 |
-|---|---|---|
-| Issue テンプレート | `case-intake`: 対象業務・規模・既存システム・期限・依存する未決 | 無し（テンプレートは未使用） |
-| Projects | 案件ボード。手順の状態（生成中・検査中・承認待ち） | **あり**（TODO の同期で Projects v2 を使用） |
-| ブランチの命名 | `{案件}/model/{日付}`、`{案件}/arch/{日付}` | あり（本リポジトリの形は `{組織}/{種別}/{日付}-{概要}`） |
-| **CODEOWNERS** | `knowledge/model/` → データスチュワード、`knowledge/arch/` → アーキ担当、`knowledge/decisions/` → PM | **無し**（2026-12-15 に確認） |
-| **ルールセット（main の保護）** | PR 必須、検査 V1〜V8 の合格が必須、CODEOWNERS の承認が必須 | **無し**（0 件。2026-12-15 に API で確認） |
-| Actions `validate` | V1〜V8 を PR ごとに | **無し**（3 層レビューの 1 層目 L0 に当たる検査は、スクリプトで手元実行） |
-| Actions `review` | Claude による PR レビュー（3 層レビューの 3 層目 L2） | **あり**（`claude-code-review.yml`） |
-| Actions `publish` | 台帳と ER を Pages に公開 | 一部（表の下） |
-| Actions `sync`（生成の段階 G3） | Glue Data Catalog へ同期 | 無し |
-| タグ（知識の版） | 生成時にどの版の知識を読んだかを PR に記録し、再現できるようにする | 無し |
-
-`publish` の実績は、次のとおり一部だけである。
-
-- 日次ダイジェスト（`daily-digest-automation.yml`）と TodoInsights（`daily-insights-sync.yml`）は、Actions で HTML を作り、main に commit して Pages で配信している
-- ERP の HTML（`docs/erp/`）は、手元で生成して commit しており、Actions では作っていない
+| 設定 | 中身 |
+|---|---|
+| Issue テンプレート | `case-intake`: 対象業務・規模・既存システム・期限・依存する未決 |
+| Projects | 案件ボード。手順の状態（生成中・検査中・承認待ち） |
+| ブランチの命名 | `{案件}/model/{日付}`、`{案件}/arch/{日付}` |
+| **CODEOWNERS** | `knowledge/model/` → データスチュワード、`knowledge/arch/` → アーキ担当、`knowledge/decisions/` → PM |
+| **ルールセット（main の保護）** | PR 必須、検査 V1〜V8 の合格が必須、CODEOWNERS の承認が必須 |
+| Actions `validate` | V1〜V8 を PR ごとに |
+| Actions `review` | Claude による PR レビュー（3 層レビューの 3 層目 L2） |
+| Actions `publish` | 台帳と ER を Pages に公開 |
+| Actions `sync`（生成の段階 G3） | Glue Data Catalog へ同期 |
+| タグ（知識の版） | 生成時にどの版の知識を読んだかを PR に記録し、再現できるようにする |
 
 ---
 

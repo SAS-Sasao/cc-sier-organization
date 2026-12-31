@@ -767,7 +767,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>登録漏れの点検</td><td><strong>システムテーブルへの SQL</strong></td><td>フォームが付いていない <code>hub</code> のテーブルを一覧にする</td></tr>
 </tbody></table></div>
 <ul>
-<li><strong>テーブル名は例である。</strong> <code>hub</code> スキーマの物理設計はまだない</li>
+<li><strong>テーブル名は例である。</strong> 正式な名前を決めるには、<code>hub</code> スキーマの物理設計が要る</li>
 <li>「区分」の範囲（Q-40）と「履歴」の持ち方（Q-05）は未決で、値は<a href="14-entity-list.html">エンティティの一覧</a>の仮置きである</li>
 </ul>
 <hr>
@@ -843,8 +843,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <!-- /diagram:a-09 -->
 <div class="table-wrap"><table>
 <thead><tr><th>データ管理の段階</th><th>時期（案）</th><th>やること</th><th>前提</th></tr></thead><tbody>
-<tr><td><strong>1</strong></td><td>事前整理の間。任意の試行（事前整理の計画 3-3）</td><td><a href="14-entity-list.html">エンティティの一覧</a> の表を YAML にして GitHub に置く。PR と CODEOWNERS で承認し、Actions で検査する。Claude Code の Skill から読む</td><td><strong>N7</strong>（定義の原本を GitHub に置くか。12/26）。クラウド（D-12: 本番は AWS）の環境は要らない</td></tr>
-<tr><td><strong>2</strong></td><td>検証環境</td><td>Glue の自動検出を有効にし、Actions からフォーム・用語・参照リンクを書き込む。システムテーブルで登録漏れを点検する</td><td>AWS の検証環境（D-12 で本番は AWS と決定）、Glue の業務文脈・検索が東京で使えること（公式文書で確認。§5.1）、<strong>Aurora のスキーマ情報の一般提供</strong>（いまはプレビュー）</td></tr>
+<tr><td><strong>1</strong></td><td>事前整理の間。任意の試行（事前整理の計画 3-3）</td><td><a href="14-entity-list.html">エンティティの一覧</a> の表を YAML にして GitHub に置く。PR と CODEOWNERS で承認し、Actions で検査する。Claude Code の Skill から読む</td><td><strong>N7</strong>（定義の原本を GitHub に置くか）。クラウド（D-12: 本番は AWS）の環境は要らない</td></tr>
+<tr><td><strong>2</strong></td><td>検証環境</td><td>Glue の自動検出を有効にし、Actions からフォーム・用語・参照リンクを書き込む。システムテーブルで登録漏れを点検する</td><td>AWS の検証環境（D-12 で本番は AWS と決定）、Glue の業務文脈・検索が東京で使えること（公式文書で確認。§5.1）、<strong>Aurora のスキーマ情報の一般提供</strong>（提供の状態は §5.1）</td></tr>
 <tr><td><strong>3</strong></td><td>本番・製品機能</td><td>Entity Resolution で名寄せ候補を出す。AWS Context でエージェントに渡す。顧客向けの用語集・指標定義を製品に載せる</td><td>東京での提供、費用の試算、Q-06（「BI ツール不要」の水準と指標定義の持ち主）</td></tr>
 </tbody></table></div>
 <p><strong>データ管理の段階 1 は、AWS の環境（D-12: 本番は AWS）を待たずに始められる</strong>（定義の原本を GitHub にすると決めれば。N7）。原本が GitHub にあれば、後でどのカタログを選んでも書き込み先を変えるだけで済む。</p>
@@ -970,7 +970,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="05-data-future.html">データの置き場所と管理</a>（元の頁） / <a href="12-service-hub.html">サービス HUB の作り方</a> / <a href="04-data.html">データモデル</a> / <a href="14-entity-list.html">エンティティの一覧</a> / <a href="03-infrastructure.html">インフラ構成</a> / <a href="16-aurora-glue.html">Aurora と Glue への反映</a> / <a href="06-ai-driven-future.html">AI 駆動開発の将来像</a>（同じ知識を Claude Code の入力として使う） / <a href="../basics/60-metadata-hub.html">ERP 入門「メタデータハブ入門」</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:29</p>
+  <p class="updated">生成: 2027-01-01 04:07</p>
 </div>
 
 <div id="figBar">
