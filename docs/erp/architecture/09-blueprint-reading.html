@@ -236,13 +236,13 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </ol>
 <h2 id="h0">どこを見るか</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>知りたいこと</th><th>見る所</th></tr></thead><tbody>
-<tr><td>直近の段階ごとに、誰が何をし、どの製品を使うか</td><td>§1.1</td></tr>
-<tr><td>直近の段階ごとに、どのファイルを読み書きするか</td><td>§1.2</td></tr>
-<tr><td>近い将来の工程ごとに、AI がやることと、人に回る条件</td><td>§2.1</td></tr>
-<tr><td>近い将来に人が受け持つ仕事</td><td>§2.2</td></tr>
-<tr><td>近い将来の知識ベースを、AWS のどこに置くか</td><td>§2.3</td></tr>
-<tr><td>言葉の意味</td><td>§3</td></tr>
+<thead><tr><th>見る所</th><th>知りたいこと</th></tr></thead><tbody>
+<tr><td>§1.1</td><td>直近の段階ごとに、誰が何をし、どの製品を使うか</td></tr>
+<tr><td>§1.2</td><td>直近の段階ごとに、どのファイルを読み書きするか</td></tr>
+<tr><td>§2.1</td><td>近い将来の工程ごとに、AI がやることと、人に回る条件</td></tr>
+<tr><td>§2.2</td><td>近い将来に人が受け持つ仕事</td></tr>
+<tr><td>§2.3</td><td>近い将来の知識ベースを、AWS のどこに置くか</td></tr>
+<tr><td>§3</td><td>言葉の意味</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h1">1. 直近（A-10）の読み方</h2>
@@ -259,7 +259,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>⑦ 運用する</td><td>障害の原因を判断し、顧客へ連絡する。環境の操作を 1 件ずつ承認する</td><td><strong>AWS Ops Agent</strong> と Claude Code（AWS の MCP サーバー）が読み取りで環境のデータを読み、障害の原因・対処・予防策を出す。結果を Issue に、直しを IaC・コードの PR にする（次の ①）</td><td><strong>CloudWatch・CloudTrail・AWS Ops Agent</strong>（AWS）、<strong>Issues</strong>（GitHub）</td></tr>
 </tbody></table></div>
 <ul>
-<li><strong>図の破線の箱（AWS）は後で使う。</strong> 時期と未確認の点は <a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> §3 にある</li>
+<li><strong>図の破線の箱（AWS）は後で使う。</strong> ソリューションの段の AWS は生成の段階 G3（データ管理の段階 2〜3）、環境と運用の AWS は検証環境（まだ無い。D-12）ができてからだ。未確認の点は <a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> §3 にある</li>
 <li>Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を想定している（<a href="05-data-future.html">データの置き場所と管理</a> §0 の 7）</li>
 <li>環境（⑥）と運用（⑦）の考え方は <a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> にある</li>
 <li>設定の細目は、AI 側が <a href="../implementation/01-claude-code.html">「AI 駆動開発の環境」</a> と <a href="../implementation/02-knowledge-generation.html">「知識からデータモデル・アプリ構成を作る」</a>、GitHub が <a href="../implementation/03-github.html">「GitHub」</a> にある（いずれもインプリメント設計）</li>
@@ -295,7 +295,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>工程の間の関門は 4 つだ。作るのは Claude Code、レビューするのは作り手と別の AI で、観点表で講評する。基準を満たせば AI が承認して次へ流す</li>
 <li>打鍵を本番で行うか、検証環境で行うかは未決だ（確認事項一覧の AR-06-37）</li>
 <li>打鍵の結果の確認は、全体への反映を止めない案だ。おかしければ人が差し戻して反映を戻す（確認事項一覧の AR-06-39）</li>
-<li>直近の「人の受入」は、マージの前に置く別の関門だ（<a href="../implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> §6.4）。近い将来に AI の承認へ移すかは未決だ（N33 の候補、確認事項一覧の AR-06-39）</li>
+<li>直近の「人の受入」（Gherkin の仕様書から作り E2E まで通した物を、人がエビデンスで受け入れる）は、マージの前に置く別の関門だ（<a href="../implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> §6.4）。近い将来に AI の承認へ移すかは未決だ（N33 の候補、確認事項一覧の AR-06-39）</li>
 <li>チームの構成は <a href="../implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> にある</li>
 </ul>
 <h3>2.2 人の仕事（図の上段）</h3>
@@ -361,7 +361,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>領域</td><td>AI 駆動開発</td></tr>
 <tr><td>段階</td><td>事前整理</td></tr>
 <tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>対象</td><td>図 A-10・A-24 の段階・工程ごとの担当・道具・扱う物と、用語</td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a>（元の頁） / <a href="10-software-factory.html">ソフトウェアファクトリーの検討</a> / <a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a></td></tr>
 </tbody></table></div>
 <h3>文書の立ち位置</h3>
 <!-- diagram:o-01 -->
@@ -558,7 +560,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>この文書</strong>: <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>から分けた頁。図では、元の文書を太い枠で示す。</p>
 <!-- /diagram:o-01 -->
-  <p class="updated">生成: 2026-12-31 22:53</p>
+  <p class="updated">生成: 2026-12-31 22:59</p>
 </div>
 
 <div id="figBar">

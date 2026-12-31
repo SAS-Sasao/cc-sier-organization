@@ -227,7 +227,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   </header>
   <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">0. 先に結論</a></li><li><a href="#h2">1. 何をしたいか</a></li><li><a href="#h3">2. ブループリント（全体図）— 直近と近い将来</a></li><li><a href="#h4">3. Claude Code に渡す知識</a></li><li><a href="#h5">4. 生成の流れ</a></li><li><a href="#h6">5. インプリメント設計</a></li><li><a href="#h7">6. 段階（G1〜G3）</a></li><li><a href="#h8">7. 選択肢と、採らなかった案</a></li><li><a href="#h9">8. 注意点</a></li><li><a href="#h10">9. 詳しい頁</a></li><li><a href="#h11">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
   <p><strong>目的</strong>: オーナー・PM・開発に入る人が、Claude Code にデータモデルとアプリ構成を作らせる将来の形をつかむ（素案。<strong>決まったものではない</strong>）。</p>
-<p><strong>背景</strong>: <a href="05-data-future.html">データの置き場所と管理</a>で整理する「意味の正本」は、そのまま AI の入力になる。本書はその使い方の話だ。</p>
+<p><strong>背景</strong>: <a href="05-data-future.html">データの置き場所と管理</a>で整理する「意味の正本」は、そのまま AI の入力になる。本書はその使い方の話だ。管理と利用は同じ GitHub のリポジトリに載る。</p>
 <p><strong>伝えること</strong>:</p>
 <ol>
 <li>直近は、AI が案を Pull Request で出し、人が承認して決める</li>
@@ -238,8 +238,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>直近（生成の段階 G1〜G2）</th><th>近い将来（G3 以降）</th></tr></thead><tbody>
 <tr><td>図</td><td>AI 駆動開発のブループリント（図 A-10）</td><td>GrowthNow のソフトウェアファクトリー（図 A-24）</td></tr>
-<tr><td>流れ</td><td>人が Issue で依頼し、Claude Code が案を PR で出し、人が毎回見て承認する</td><td>AI のループが設計からテスト・リリース・打鍵・運用までを回し、レビュー・差し戻し・承認も基本は AI が行う</td></tr>
+<tr><td>流れ</td><td>人が Issue で依頼し、Claude Code が案を PR で出し、人が毎回見て承認する</td><td>AI のループが設計からテスト・リリース・打鍵（画面を操作して動きを確かめる）・運用までを回し、レビュー・差し戻し・承認も基本は AI が行う</td></tr>
 </tbody></table></div>
+<p>生成の段階 G1〜G3 は §6、ほかの言葉は <a href="09-blueprint-reading.html">2 つのブループリントの読み方</a> §3 で説明する。</p>
 <h2 id="h1">0. 先に結論</h2>
 <p>冒頭の 3 つのほかに、次の点がある。</p>
 <ol>
@@ -261,9 +262,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>確かめ方</td><td>L2 の独立レビュー</td><td>機械検査 V1〜V8 + L2 + 人の承認</td></tr>
 <tr><td>次の案件</td><td>文書を読み直す</td><td><strong>承認済みの知識をそのまま読む</strong></td></tr>
 </tbody></table></div>
-<p>人が書くと漏れる確認（例: 2 つ以上のアプリが関わるのに、理由なく個別にした行）は、区分と根拠を両向きに見る検査（V3）の (b) にする。</p>
+<p>全行を判定基準に当てる確認は、人が書くと漏れる（例: 2 つ以上のアプリが関わるのに、理由なく個別にした行。理由の表は<a href="04-data.html">データモデル</a> §3.2）。目指す形では、個別なのに複数のアプリが処理中に使う行には理由を必須にし、検査 V3 の (b) で止める（<a href="../implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> §5）。</p>
 <h3>1.2 AI に任せること・任せないこと</h3>
 <p>直近（図 A-10）では、AI に任せるのは提案まで、確定は人だ。近い将来（図 A-24）は、人へ回す例外以外を人を通さずに流してマージする案だ（<a href="10-software-factory.html">ソフトウェアファクトリーの検討</a> §5。範囲は N33）。</p>
+<p>次の表の左右の行は対応しない。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>任せる（提案まで）</th><th>任せない（人が決める）</th></tr></thead><tbody>
 <tr><td>業務とエンティティの対応づけの候補</td><td>区分（ゴールデン／個別）の<strong>確定</strong>（データスチュワード）</td></tr>
@@ -1395,7 +1397,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>渡す物</strong>: <a href="../implementation/02-knowledge-generation.html">知識からデータモデル・アプリ構成を作る</a>。<strong>この文書で受け持つ成果物</strong>: 「E-3 AI 駆動開発の方式」。</p>
 <!-- /diagram:o-01 -->
-  <p class="updated">生成: 2026-12-31 22:53</p>
+  <p class="updated">生成: 2026-12-31 22:59</p>
 </div>
 
 <div id="figBar">

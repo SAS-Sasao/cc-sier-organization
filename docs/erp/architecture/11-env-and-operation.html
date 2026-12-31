@@ -326,7 +326,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <!-- /diagram:a-25 -->
 <hr>
 <h2 id="h1">1. 環境もコードで作り、環境のデータを Claude Code に読ませる（IaC・案）</h2>
-<p>環境（AWS のネットワーク・ECS・Aurora・権限・監視）をコードで書き、PR で変え、Actions で反映する案だ。AWS 側は検証環境ができてから始める（時期は未決。確認事項一覧の AR-06-45）。最初の環境から IaC にしておけば、手で作った環境を後からコードに起こし直す手間が出ない。</p>
+<p>環境（AWS のネットワーク・ECS・Aurora・権限・監視）をコードで書き、PR で変え、Actions で反映する案だ。コードはインフラのリポジトリに置く（<a href="../implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §9.1）。AWS 側は検証環境ができてから始める（時期は未決。確認事項一覧の AR-06-45）。最初の環境から IaC にしておけば、手で作った環境を後からコードに起こし直す手間が出ない。</p>
 <h3>1.1 直近と近い将来の流れ</h3>
 <p>書き方と流れは同じにし、主に変わるのは誰が承認するかだ。</p>
 <div class="table-wrap"><table>
@@ -378,7 +378,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>変更の前</td><td>PR ごとに AWS Ops Agent がリスクを判定し、人が見る</td><td>判定を AI の承認の材料にする（使うかは N42）</td></tr>
 <tr><td>定期の点検</td><td>ドリフト・費用・構成の見直しの案を出す（Ops Agent の Well-Architected・FinOps の機能。FinOps を東京の外で扱ってよいかは N9）。採るかは人</td><td>案を次のチケットにする。採るかは人（ラインを直すループと同じ）</td></tr>
 </tbody></table></div>
-<p><strong>使うかどうか、誰が承認するか、費用の上限、顧客のデータが調査に入る範囲は未決だ</strong>（N42: 運用保守で AI に任せる範囲）。この分担は、障害の調査のタスク（同書 §4 の 8）と、監視・障害対応（L-15。いまは「無し」）を埋める案でもある。</p>
+<p><strong>使うかどうか、誰が承認するか、費用の上限、顧客のデータが調査に入る範囲は未決だ</strong>（N42: 運用保守で AI に任せる範囲）。この分担は、障害の調査のタスク（ソフトウェアファクトリーの検討 §4 の 8）と、監視・障害対応（L-15。いまは「無し」）を埋める案でもある。</p>
 <h3>2.2 何で調べるか</h3>
 <p>AWS Ops Agent を中心に置き、Claude Code を併用する案だ。</p>
 <div class="table-wrap"><table>
@@ -396,7 +396,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>環境の読み方</td><td>CloudFormation（CDK を含む）のスタックとリソースを読んで構成をつかむ。それ以外のリソースはタグと Resource Explorer で見つける。CI/CD とつなぐと、リソースを反映の工程とコードの変更に結びつける</td><td><a href="https://docs.aws.amazon.com/devopsagent/latest/userguide/about-aws-devops-agent-what-is-a-devops-agent-topology.html">トポロジーの説明</a></td></tr>
 <tr><td>権限</td><td><strong>既定は読み取りだけ。</strong> 変更の操作は既定で無効で、使うときも 1 件ごとに人が承認し、承認した人が CloudTrail に残る。削除はしない</td><td><a href="https://docs.aws.amazon.com/devopsagent/latest/userguide/aws-devops-agent-security-limiting-agent-access-in-an-aws-account.html">権限の制限</a>・<a href="https://docs.aws.amazon.com/devopsagent/latest/userguide/working-with-devops-agent-working-with-directed-actions.html">承認付きの操作</a></td></tr>
 <tr><td>つながる先</td><td>CloudWatch ほかの監視、GitHub・GitLab、Slack・Teams・ServiceNow・PagerDuty、独自の MCP サーバー。<strong>Claude Code のプラグインと MCP の口がある</strong></td><td><a href="https://docs.aws.amazon.com/devopsagent/latest/userguide/connecting-to-devops-agent-remote-servers-connecting-to-the-devops-agent-mcp-server.html">MCP での接続</a></td></tr>
-<tr><td>調査の記録</td><td>Agent Space を作ったリージョンに保存される</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>調査の記録</td><td>Agent Space を作ったリージョンに保存される</td><td>控えていない（確認事項一覧の AR-11-3）</td></tr>
 <tr><td>料金</td><td>動いた秒数で課金（調査・評価は 1 秒 0.0083 ドル。1 時間動けば約 30 ドルの計算）。変更のリスク判定は 2027-02-02 まで無料</td><td><a href="https://aws.amazon.com/devops-agent/pricing/">料金</a></td></tr>
 </tbody></table></div>
 <hr>
@@ -410,7 +410,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>領域</td><td>AI 駆動開発</td></tr>
 <tr><td>段階</td><td>事前整理</td></tr>
 <tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>対象</td><td>環境の定義をコードで持つ形と、運用保守の調査を AI に任せる範囲</td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a>（元の頁） / <a href="09-blueprint-reading.html">2 つのブループリントの読み方</a> / <a href="10-software-factory.html">ソフトウェアファクトリーの検討</a> / <a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a></td></tr>
 </tbody></table></div>
 <h3>文書の立ち位置</h3>
 <!-- diagram:o-01 -->
@@ -607,7 +609,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>この文書</strong>: <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>から分けた頁。図では、元の文書を太い枠で示す。</p>
 <!-- /diagram:o-01 -->
-  <p class="updated">生成: 2026-12-31 22:53</p>
+  <p class="updated">生成: 2026-12-31 22:59</p>
 </div>
 
 <div id="figBar">

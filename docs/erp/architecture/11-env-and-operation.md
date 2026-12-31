@@ -108,7 +108,7 @@
 
 ## 1. 環境もコードで作り、環境のデータを Claude Code に読ませる（IaC・案）
 
-環境（AWS のネットワーク・ECS・Aurora・権限・監視）をコードで書き、PR で変え、Actions で反映する案だ。AWS 側は検証環境ができてから始める（時期は未決。確認事項一覧の AR-06-45）。最初の環境から IaC にしておけば、手で作った環境を後からコードに起こし直す手間が出ない。
+環境（AWS のネットワーク・ECS・Aurora・権限・監視）をコードで書き、PR で変え、Actions で反映する案だ。コードはインフラのリポジトリに置く（[インプリメント設計「エージェントチームとハーネス」](../implementation/08-agent-teams.md) §9.1）。AWS 側は検証環境ができてから始める（時期は未決。確認事項一覧の AR-06-45）。最初の環境から IaC にしておけば、手で作った環境を後からコードに起こし直す手間が出ない。
 
 ### 1.1 直近と近い将来の流れ
 
@@ -172,7 +172,7 @@ AWS Ops Agent が調べ、Claude Code が直しを PR にし、人が判断し�
 | 変更の前 | PR ごとに AWS Ops Agent がリスクを判定し、人が見る | 判定を AI の承認の材料にする（使うかは N42） |
 | 定期の点検 | ドリフト・費用・構成の見直しの案を出す（Ops Agent の Well-Architected・FinOps の機能。FinOps を東京の外で扱ってよいかは N9）。採るかは人 | 案を次のチケットにする。採るかは人（ラインを直すループと同じ） |
 
-**使うかどうか、誰が承認するか、費用の上限、顧客のデータが調査に入る範囲は未決だ**（N42: 運用保守で AI に任せる範囲）。この分担は、障害の調査のタスク（同書 §4 の 8）と、監視・障害対応（L-15。いまは「無し」）を埋める案でもある。
+**使うかどうか、誰が承認するか、費用の上限、顧客のデータが調査に入る範囲は未決だ**（N42: 運用保守で AI に任せる範囲）。この分担は、障害の調査のタスク（ソフトウェアファクトリーの検討 §4 の 8）と、監視・障害対応（L-15。いまは「無し」）を埋める案でもある。
 
 ### 2.2 何で調べるか
 
@@ -195,7 +195,7 @@ AWS Ops Agent を中心に置き、Claude Code を併用する案だ。
 | 環境の読み方 | CloudFormation（CDK を含む）のスタックとリソースを読んで構成をつかむ。それ以外のリソースはタグと Resource Explorer で見つける。CI/CD とつなぐと、リソースを反映の工程とコードの変更に結びつける | [トポロジーの説明](https://docs.aws.amazon.com/devopsagent/latest/userguide/about-aws-devops-agent-what-is-a-devops-agent-topology.html) |
 | 権限 | **既定は読み取りだけ。** 変更の操作は既定で無効で、使うときも 1 件ごとに人が承認し、承認した人が CloudTrail に残る。削除はしない | [権限の制限](https://docs.aws.amazon.com/devopsagent/latest/userguide/aws-devops-agent-security-limiting-agent-access-in-an-aws-account.html)・[承認付きの操作](https://docs.aws.amazon.com/devopsagent/latest/userguide/working-with-devops-agent-working-with-directed-actions.html) |
 | つながる先 | CloudWatch ほかの監視、GitHub・GitLab、Slack・Teams・ServiceNow・PagerDuty、独自の MCP サーバー。**Claude Code のプラグインと MCP の口がある** | [MCP での接続](https://docs.aws.amazon.com/devopsagent/latest/userguide/connecting-to-devops-agent-remote-servers-connecting-to-the-devops-agent-mcp-server.html) |
-| 調査の記録 | Agent Space を作ったリージョンに保存される | — |
+| 調査の記録 | Agent Space を作ったリージョンに保存される | 控えていない（確認事項一覧の AR-11-3） |
 | 料金 | 動いた秒数で課金（調査・評価は 1 秒 0.0083 ドル。1 時間動けば約 30 ドルの計算）。変更のリスク判定は 2027-02-02 まで無料 | [料金](https://aws.amazon.com/devops-agent/pricing/) |
 
 ---
@@ -211,7 +211,9 @@ AWS Ops Agent を中心に置き、Claude Code を併用する案だ。
 | 領域 | AI 駆動開発 |
 | 段階 | 事前整理 |
 | 成果物 | — |
+| 対象 | 環境の定義をコードで持つ形と、運用保守の調査を AI に任せる範囲 |
 | 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
+| 関連 | [AI 駆動開発の将来像](06-ai-driven-future.md)（元の頁） / [2 つのブループリントの読み方](09-blueprint-reading.md) / [ソフトウェアファクトリーの検討](10-software-factory.md) / [インプリメント設計「クラウド」](../implementation/04-cloud.md) |
 
 ### 文書の立ち位置
 

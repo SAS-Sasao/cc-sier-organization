@@ -236,16 +236,16 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </ol>
 <h2 id="h0">全体の見取り図</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>問い</th><th>いまの案</th><th>見る所</th></tr></thead><tbody>
-<tr><td>何を工場と呼ぶか</td><td>チケットを AI のループが判定基準まで回し、工場そのものも記録から直す</td><td>§1</td></tr>
-<tr><td>何で作るか</td><td>G1〜G2 は GitHub と Claude Code。G3 以降の置き場所は未決（N32）</td><td>§2</td></tr>
-<tr><td>どこで差が付くか</td><td>製品・過去の案件・開発の仕方の知識と、外側のループ</td><td>§3</td></tr>
-<tr><td>何を回すか</td><td>12 種のタスク</td><td>§4</td></tr>
-<tr><td>人はどこを見るか</td><td>会計・権限・本番環境の操作などの例外と、打鍵の結果</td><td>§5</td></tr>
-<tr><td>どの順で自動にするか</td><td>段 0〜7。信頼が先で、並列は後</td><td>§6</td></tr>
-<tr><td>出来をどう測るか</td><td>合格率・やり直し・費用など。多くは集計していない</td><td>§7</td></tr>
+<thead><tr><th>見る所</th><th>問い</th><th>いまの案</th></tr></thead><tbody>
+<tr><td>§1</td><td>何を工場と呼ぶか</td><td>チケットを AI のループが判定基準まで回し、工場そのものも記録から直す</td></tr>
+<tr><td>§2</td><td>何で作るか</td><td>G1〜G2 は GitHub と Claude Code。G3 以降の置き場所は未決（N32）</td></tr>
+<tr><td>§3</td><td>どこで差が付くか</td><td>製品・過去の案件・開発の仕方の知識と、外側のループ</td></tr>
+<tr><td>§4</td><td>何を回すか</td><td>12 種のタスク</td></tr>
+<tr><td>§5</td><td>人はどこを見るか</td><td>会計・権限・本番環境の操作などの例外と、打鍵の結果</td></tr>
+<tr><td>§6</td><td>どの順で自動にするか</td><td>段 0〜7。信頼が先で、並列は後</td></tr>
+<tr><td>§7</td><td>出来をどう測るか</td><td>合格率・やり直し・費用など。多くは集計していない</td></tr>
 </tbody></table></div>
-<p><strong>どれも作っていない</strong>（確認事項一覧の AR-06-20〜40）。</p>
+<p><strong>どれも作っていない</strong>（確認事項一覧の AR-06-20〜31・34・36・38）。</p>
 <hr>
 <h2 id="h1">1. ソフトウェアファクトリーとは</h2>
 <p>本書では、ソフトウェアファクトリー（工場）を次の意味で使う。<strong>人やトリガーが出したチケットを、ハーネスの中の AI のループが判定基準まで回し、検査とゲートを通った差分だけを取り込む仕組み。工場そのものも、実行の記録から直す。</strong></p>
@@ -295,7 +295,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>オーケストレーター（起動・状態・ログ）</td><td>GitHub Actions（ラベル・PR・cron で起動）</td><td>AWS 上のワークフロー、ベンダーのクラウド実行</td><td>置き場所（N32 の候補）</td></tr>
 <tr><td>ランナー（1 回ごとの実行環境）</td><td>GitHub が用意する Ubuntu（使い捨て。<strong>記憶を持たない</strong>）。手元は Docker で同じ土台</td><td>AWS 上の自前ランナー（ECS など）。Docker のイメージを共通に</td><td>実行時間の上限・費用は確かめていない</td></tr>
 <tr><td>エージェント</td><td>Claude Code（claude-code-action、Agent SDK でヘッドレス）</td><td>Managed Agents（Anthropic のホスト型）</td><td>東京で使えるか・データの置き場所は未確認</td></tr>
-<tr><td>モデル</td><td>Claude（製品の中の AI エージェントの決定（D-11）を開発側にも当てはめる案）</td><td>同じ</td><td>経路（Bedrock 東京か API か）は未決</td></tr>
+<tr><td>モデル</td><td>Claude（D-11 は、製品の中の AI エージェントを Claude Code に寄せる決定。開発の側にも当てはめるのは案）</td><td>同じ</td><td>経路（Bedrock 東京か API か）は未決</td></tr>
 <tr><td>ハーネス（ループを囲む決まりと仕掛け）</td><td>ルール（X-03）・Skill（X-02）・ツールと権限（X-07）・隔離（X-06）・共通の型（<a href="../implementation/05-product-standards.html">インプリメント設計「プロダクトの標準」</a>）</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>検査とレビュー（工程の間のブレーキ）</td><td>機械検査 V1〜V8・型・lint・単体テスト・Playwright の E2E。L2（新しい AI に採点させる）と人の承認（CODEOWNERS・ルールセット）</td><td>観点ごとの複数の AI が承認し、例外だけ人へ（§5）。本番に近いデータでの突き合わせ（移行）</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>打鍵</td><td><span class="badge b-mute">—</span></td><td>AI が Playwright で操作し、人は結果を確認する</td><td>本リポジトリでの Playwright は文書の図の撮影（capture-visual）だけで、製品の打鍵には使っていない</td></tr>
@@ -305,9 +305,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>AWS への認証と秘密情報</td><td>GitHub OIDC（長期の鍵を置かない。Aurora・Glue への入口と経路（図 A-13）と同じ）。ランナーに本番の鍵を渡さない（X-06）</td><td>鍵を外に置き、代理で呼ぶ（Managed Agents の考え方）</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>IaC と運用の AI</td><td>検証環境ができてから（<a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a>）</td><td>同じ（リリースの工程でアプリと一緒に。結果は投入口へ）</td><td>何で書くか（N41）、使うか・任せる範囲（N42）は未決</td></tr>
 </tbody></table></div>
+<p>左の列のうち、チケットトラッカー・Git ホスト・ランナー・エージェントとモデル・記憶と記録は生成の段階 G1 から使う。オーケストレーターとハーネスは G1 から G2 にかけて整え、AI の承認は G3 からだ。</p>
 <hr>
 <h2 id="h3">3. 過去の案件と開発手法をメタデータにして、Skill で回す</h2>
-<p><strong>ラインの差は、ループが読む知識と、ラインを直す仕組みで付く。</strong> モデルとツールは他社も同じものを買える。</p>
+<p><strong>ラインの差は、ループが読む知識と、ラインを直す仕組みで付く。</strong> モデルとツールは他社も同じものを買える。GrowthNow が持てるのは、ERP の知識（K1〜K8）・過去の受託と SES の知識（K9）・開発の仕方の知識（K10。新しく足す案）だ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>メタデータにするもの</th><th>中身</th><th>置き場所（案）</th><th>どう回すか</th></tr></thead><tbody>
 <tr><td>製品の知識（K1〜K8）</td><td>業務・データの型・台帳・判定・アーキ・決定</td><td><code>knowledge/</code></td><td><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §3・§4 のとおり</td></tr>
@@ -410,7 +411,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>領域</td><td>AI 駆動開発</td></tr>
 <tr><td>段階</td><td>事前整理</td></tr>
 <tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>対象</td><td>近い将来のラインの定義と出典・部品と技術・知識の回し方・タスク・例外の線引き・自動にする順・測り方</td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a>（元の頁） / <a href="09-blueprint-reading.html">2 つのブループリントの読み方</a> / <a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> / <a href="../system-implementation-design.html">システムインプリメント設計</a></td></tr>
 </tbody></table></div>
 <h3>文書の立ち位置</h3>
 <!-- diagram:o-01 -->
@@ -607,7 +610,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>この文書</strong>: <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>から分けた頁。図では、元の文書を太い枠で示す。</p>
 <!-- /diagram:o-01 -->
-  <p class="updated">生成: 2026-12-31 22:53</p>
+  <p class="updated">生成: 2026-12-31 22:59</p>
 </div>
 
 <div id="figBar">
