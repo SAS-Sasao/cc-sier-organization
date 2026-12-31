@@ -220,10 +220,11 @@ def glue_future() -> str:
     cs = []
     for i, (n, s) in enumerate(cat):
         cs.append(box(772 + (i % 2) * 298, 146 + (i // 2) * 108, 288, 96, n, s, noicon="枠の頭に同じ製品の絵がある" if n == "参照リンク" else ""))
-    f.link((im.x + 60, im.y), (im.x + 60, c.b), dash=True, label="書き込む", at=(im.x + 70, 466), anchor="start")
+    f.link((im.x + 60, im.y), (im.x + 60, c.b), dash=True, label="目録に書き込む", at=(im.x + 70, 420), anchor="start")
     f.text(960, 402, "目録のほかに使う物", N, 700)
     f.target(950, 384, 420, 288, "none")
-    s3 = box(962, 410, 396, 80, "Amazon S3", ["過去の案件の資料と、AWS から引く知識の本文", "（原本は N7 が決まるまで GitHub）"], icon="Amazon S3", noicon="左と上の枠の頭に GitHub と AWS の絵がある")
+    s3 = box(962, 410, 396, 80, "Amazon S3", ["過去の案件の資料と、AWS から引く知識の本文", "（原本は、置き場所が決まるまで GitHub）"], icon="Amazon S3", noicon="左と上の枠の頭に GitHub と AWS の絵がある")
+    f.link((im.x + 162, im.y), (im.x + 162, s3.cy), s3.left, dash=True, label="本文を置く", at=(im.x + 154, 500), anchor="end")
     ib = box(962, 497, 396, 80, "Iceberg の表と Athena", ["知見を数えて、傾向を見るとき"], icon="Amazon Athena")
     au = box(962, 584, 396, 80, "Amazon Aurora", ["表の構造と、決まった値。", "構造は Glue が自分で見つける（試用版）"], icon=("Amazon Aurora", "AWS Glue"))
 
