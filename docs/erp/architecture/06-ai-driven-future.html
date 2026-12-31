@@ -8,17 +8,17 @@
 /* ---- パレット（ダーク既定 / ライト上書き）。2026-12-18 B 案「業務アプリ」: 藍の帯・データグリッド・緑と藍 ---- */
 :root{
   --bg:#0f1317; --bg2:#161b21; --bg3:#1d232b; --bg4:#252d37;
-  --text:#e2e7ee; --muted:#8f9bab; --border:#2b3440; --border2:#3d4857;
+  --text:#e2e7ee; --muted:#a1acb9; --border:#2b3440; --border2:#3d4857;
   --accent:#4cc09a; --accent2:#7fb0e6; --code:#e9c27a;
-  --ok:#4cc09a; --warn:#e8a64a; --ng:#ef6b5d; --info:#6fb0e0;
+  --ok:#4cc09a; --warn:#e8a64a; --ng:#f17c70; --info:#6fb0e0;
   --band:#13263d; --bandtext:#e7eef7; --bandmuted:#a9bbd0;
 }
 @media (prefers-color-scheme: light){
   :root{
     --bg:#eef1f4; --bg2:#ffffff; --bg3:#f5f7f9; --bg4:#e9edf2;
-    --text:#17202c; --muted:#5d6878; --border:#dfe4ea; --border2:#bcc5d0;
-    --accent:#17795a; --accent2:#22507f; --code:#8a4b08;
-    --ok:#17795a; --warn:#a9600b; --ng:#c43b2c; --info:#22679a;
+    --text:#17202c; --muted:#545e6d; --border:#dfe4ea; --border2:#bcc5d0;
+    --accent:#14694e; --accent2:#22507f; --code:#8a4b08;
+    --ok:#14694e; --warn:#894e09; --ng:#a63225; --info:#22679a;
     --band:#1b3553; --bandtext:#f2f6fb; --bandmuted:#bccbdd;
   }
 }
@@ -260,6 +260,10 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
    全体を 1 枚で見せる図（data-small。字が小さい例外）は、今までの幅のまま */
 @media screen and (max-width:1124.98px), screen and (max-height:559.98px){
   .fig.wide>svg.fit:not([data-small]){min-width:calc(var(--vb)*1px) !important;max-width:calc(var(--vb)*1px) !important;}
+}
+/* スマートフォン: どのみち横に送って見るので、全体を 1 枚で見せる図も字を縮めない */
+@media screen and (max-width:640px){
+  .fig.wide>svg.fit[data-small]{min-width:calc(var(--vb)*1px) !important;max-width:calc(var(--vb)*1px) !important;}
 }
 /* 広い画面: 広げた白い紙（STYLE の --side・--edge）を、横長の図だけが使う */
 @media screen and (min-width:1367px){
@@ -1557,7 +1561,7 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 <tr><td>関連</td><td><a href="../system-implementation-design.html">システムインプリメント設計</a>（AI 駆動開発の標準化 L-05・L-07・X-03・X-11） / <a href="../implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a>（本書の実装） / <a href="../implementation/03-github.html">インプリメント設計「GitHub」</a> / <a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> / <a href="02-system.html">システム構成</a></td></tr>
 </tbody></table></div>
 <p>図は <code>tools/visual/erp_figs_arch_d.py</code>（A-36〜A-38 は <code>erp_figs_now.py</code>）で描き、<code>tools/visual/gen-erp-diagrams.py</code> で差し込む。図の AWS のアイコンは AWS Architecture Icons（公式の配布物の 2026 年 7 月 31 日の版）、ほかの製品のアイコンは Simple Icons 16.41.0 だ。出典と使用条件は <code>tools/visual/harness/templates/icons/NOTICE.md</code> にある。Playwright のロゴは playwright.dev の物（2026-12-17 取得）で、出どころは <code>tools/visual/erp_icons.py</code> にある。その使用条件は確かめていない。</p>
-  <p class="updated">生成: 2027-01-01 03:29</p>
+  <p class="updated">生成: 2027-01-01 04:54</p>
 </div>
 
 <div id="figBar">

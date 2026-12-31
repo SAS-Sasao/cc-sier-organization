@@ -8,17 +8,17 @@
 /* ---- パレット（ダーク既定 / ライト上書き）。2026-12-18 B 案「業務アプリ」: 藍の帯・データグリッド・緑と藍 ---- */
 :root{
   --bg:#0f1317; --bg2:#161b21; --bg3:#1d232b; --bg4:#252d37;
-  --text:#e2e7ee; --muted:#8f9bab; --border:#2b3440; --border2:#3d4857;
+  --text:#e2e7ee; --muted:#a1acb9; --border:#2b3440; --border2:#3d4857;
   --accent:#4cc09a; --accent2:#7fb0e6; --code:#e9c27a;
-  --ok:#4cc09a; --warn:#e8a64a; --ng:#ef6b5d; --info:#6fb0e0;
+  --ok:#4cc09a; --warn:#e8a64a; --ng:#f17c70; --info:#6fb0e0;
   --band:#13263d; --bandtext:#e7eef7; --bandmuted:#a9bbd0;
 }
 @media (prefers-color-scheme: light){
   :root{
     --bg:#eef1f4; --bg2:#ffffff; --bg3:#f5f7f9; --bg4:#e9edf2;
-    --text:#17202c; --muted:#5d6878; --border:#dfe4ea; --border2:#bcc5d0;
-    --accent:#17795a; --accent2:#22507f; --code:#8a4b08;
-    --ok:#17795a; --warn:#a9600b; --ng:#c43b2c; --info:#22679a;
+    --text:#17202c; --muted:#545e6d; --border:#dfe4ea; --border2:#bcc5d0;
+    --accent:#14694e; --accent2:#22507f; --code:#8a4b08;
+    --ok:#14694e; --warn:#894e09; --ng:#a63225; --info:#22679a;
     --band:#1b3553; --bandtext:#f2f6fb; --bandmuted:#bccbdd;
   }
 }
@@ -236,6 +236,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
    全体を 1 枚で見せる図（data-small。字が小さい例外）は、今までの幅のまま */
 @media screen and (max-width:1124.98px), screen and (max-height:559.98px){
   .fig.wide>svg.fit:not([data-small]){min-width:calc(var(--vb)*1px) !important;max-width:calc(var(--vb)*1px) !important;}
+}
+/* スマートフォン: どのみち横に送って見るので、全体を 1 枚で見せる図も字を縮めない */
+@media screen and (max-width:640px){
+  .fig.wide>svg.fit[data-small]{min-width:calc(var(--vb)*1px) !important;max-width:calc(var(--vb)*1px) !important;}
 }
 /* 広い画面: 広げた白い紙（STYLE の --side・--edge）を、横長の図だけが使う */
 @media screen and (min-width:1367px){
@@ -577,7 +581,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="03-github.html">インプリメント設計「GitHub」</a>（変更は CI（Actions）の中で起きる） / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 04:07</p>
+  <p class="updated">生成: 2027-01-01 04:54</p>
 </div>
 
 <div id="figBar">

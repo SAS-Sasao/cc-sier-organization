@@ -49,8 +49,8 @@ def org_chart_v2() -> str:
 
 # ── O-07 開発のループ ──
 def dev_loop_v2() -> str:
-    f = Fig("O07", 414, "開発のループ。左から、決める、作る、検証する、レビューする、公開する、動かす・学ぶの 6 つの工程が並び、"
-                        "工程ごとに誰が・どこで・何を使ってを升目で示す。工程の間は依頼、成果物、合格したら、承認、配信で進む。"
+    f = Fig("O07", 434, "開発のループ。左から、決める、作る、検証する、レビューする、公開する、動かす・学ぶの 6 つの工程が並び、"
+                        "工程ごとに誰が・どこで・何を使ってを升目で示す。6 の動かす・学ぶを人と AI で分ける範囲は未決（N42）。工程の間は依頼、成果物、合格したら、承認、配信で進む。"
                         "外側の周回は 6 から 1 へ次の開発として戻り、内側の周回は 3 の検証で不合格なら 2 に戻って直す。"
                         "下に、周回ごとに更新され次の入力になる記録（未決事項台帳、task-log、Case Bank）がある。")
     X = lambda i: 76 + i * 168
@@ -66,7 +66,7 @@ def dev_loop_v2() -> str:
     f.link(steps[5].top, (CX(5), 24), (CX(0), 24), steps[0].top, dash=True,
            label="外側の周回（案件ごと）: 次の開発へ。レビューの指摘と記録が次の入力になる", at=(W / 2 + 38, 16))
 
-    for y, h, name in [(156, 56, "誰が"), (216, 36, "どこで"), (256, 56, "何を使って"), (324, 52, "記録")]:
+    for y, h, name in [(156, 56, "誰が"), (216, 56, "どこで"), (276, 56, "何を使って"), (344, 52, "記録")]:
         f.band(0, y, 72, h, BG4)
         f.text(36, y + h / 2 + 4.5, name, SUB, 700, T, "middle")
 
@@ -78,13 +78,14 @@ def dev_loop_v2() -> str:
     cell(2, 156, 56, "AI＋仕組み", ["Claude と Actions"], icon=("Claude", "GitHub Actions"))
     cell(3, 156, 56, "人", glyph="user")
     cell(4, 156, 56, "仕組み", ["自動で担う"])
-    cell(5, 156, 96, "クラウド / 記録", ["実行環境・記録", "本番は AWS", "PoC 段階は Vercel"], icon=("AWS", "Vercel"))
+    cell(5, 156, 56, "人と AI（案）", ["範囲は未決 N42"], glyph="user")
     for i, s in enumerate(["手元", "手元", "CI", "GitHub", "GitHub"]):
-        cell(i, 216, 36, s, icon={"CI": "GitHub Actions", "GitHub": "GitHub"}.get(s, ()))
+        cell(i, 216, 56, s, icon={"CI": "GitHub Actions", "GitHub": "GitHub"}.get(s, ()))
+    cell(5, 216, 56, "クラウド", ["本番 AWS", "PoC Vercel"], icon=("AWS", "Vercel"))
     for i, s in enumerate(["未決事項台帳・論点", "Skill / Memory /\nSubagent", "L0 → L1 → L2 /\nPlaywright",
                            "PR レビュー・\n受入判定", "Actions / Pages", "稼働・task-log・\nCase Bank"]):
-        cell(i, 256, 56, s, icon={1: "Claude", 2: "Playwright", 3: "GitHub", 4: ("GitHub Actions", "GitHub")}.get(i, ()))
-    f.box(X(0) + 2, 324, W - X(0) - 2, 52, "未決事項台帳 / task-log / Case Bank", ["周回ごとに更新され次の入力になる"])
+        cell(i, 276, 56, s, icon={1: "Claude", 2: "Playwright", 3: "GitHub", 4: ("GitHub Actions", "GitHub")}.get(i, ()))
+    f.box(X(0) + 2, 344, W - X(0) - 2, 52, "未決事項台帳 / task-log / Case Bank", ["周回ごとに更新され次の入力になる"])
 
-    f.legend(398, {"badge": "工程の順", "solid": "次の工程へ進む", "dash": "戻り（次の周回・やり直し）"})
+    f.legend(418, {"badge": "工程の順", "solid": "次の工程へ進む", "dash": "戻り（次の周回・やり直し）"})
     return f.svg()

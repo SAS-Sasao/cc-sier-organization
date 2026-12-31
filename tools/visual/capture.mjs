@@ -29,6 +29,8 @@ const NAME_MIN = 9;
 const SMALL_OK = JSON.parse(readFileSync(new URL('./small-ok.json', import.meta.url), 'utf8'));
 // 図の中の一番小さい字（図の座標での px）。図の道具の SUB と同じ
 const TEXT_MIN = 12;
+// 字と背景の明るさの比の下限（WCAG 2.x の AA）
+const CONTRAST_MIN = 4.5;
 // この幅（px）を超える画面では、白い紙を広げて横長の図に使う。文章と表は TEXT_WIDTH のまま
 const PAPER = 1366;
 const TEXT_WIDTH = 1114;
@@ -70,21 +72,64 @@ function probe() {
   // ページ自体が横スクロールしていたら崩れ
   const bodyOverflow = Math.max(doc.scrollWidth, document.body.scrollWidth) > vw + 1;
 
-  // 読めない文字色（背景と前景が同色）を粗く拾う
-  const sameColor = [...document.querySelectorAll('h1,h2,h3,td,th,p,li,code')].filter((el) => {
-    const cs = getComputedStyle(el);
-    return cs.color === cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)';
-  }).length;
-
   return {
     svgs,
     tables,
     bodyOverflow,
-    sameColor,
     scrollWidth: Math.max(doc.scrollWidth, document.body.scrollWidth),
     viewportWidth: vw,
     height: doc.scrollHeight,
   };
+}
+
+/** 字と背景の明るさの比（WCAG 2.x）が min を下回る字を探す。図の字は、その場所で下に重なる塗りを順に重ねた色と比べる。 */
+function faint(min) {
+  const cx = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+  const memo = {};
+  const rgba = (c) => memo[c] ??= (() => {                 // color-mix や color(srgb …) も、塗ってから読む
+    cx.clearRect(0, 0, 1, 1); cx.fillStyle = c; cx.fillRect(0, 0, 1, 1);
+    const d = cx.getImageData(0, 0, 1, 1).data;
+    return [d[0], d[1], d[2], d[3] / 255];
+  })();
+  const over = (a, b) => [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3])).concat(1);
+  const lum = (c) => {
+    const [r, g, b] = c.slice(0, 3).map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+  const under = (el) => {                                  // HTML の要素の下に見える色
+    const st = [];
+    for (let e = el; e; e = e.parentElement) { const c = rgba(getComputedStyle(e).backgroundColor); if (c[3]) st.push(c); if (c[3] === 1) break; }
+    return st.reverse().reduce((bg, c) => over(c, bg), [255, 255, 255, 1]);
+  };
+  const word = (s) => /[\p{L}\p{N}]/u.test(s);             // 絵文字だけの印は、字の色で塗られない
+  const seen = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
+  const bad = [];
+  const judge = (text, fg, bg) => { const k = ratio(over(fg, bg), bg); if (k < min) bad.push({ text: text.trim().slice(0, 24), k: Math.floor(k * 100) / 100 }); };
+
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    const t = walk.currentNode, e = t.parentElement;
+    if (word(t.data) && !e.closest('svg,script,style,noscript') && seen(e)) judge(t.data, rgba(getComputedStyle(e).color), under(e));
+  }
+  for (const s of document.querySelectorAll('.fig>svg')) {
+    const w = s.closest('.fig-switch');
+    if (w) w.querySelectorAll('.fig-tabs button')[[...w.querySelectorAll(':scope > .fig')].indexOf(s.parentElement)]?.click();
+    const paint = [];
+    for (const e of s.querySelectorAll('rect,path,polygon,circle,ellipse,text')) {      // 書いた順 = 重なる順
+      if (e.closest('defs,symbol,clipPath')) continue;
+      const cs = getComputedStyle(e);
+      if (e.tagName !== 'text') {
+        const c = cs.fill === 'none' ? null : [...rgba(cs.fill)];
+        if (c) { c[3] *= cs.fillOpacity * cs.opacity; paint.push([e, c]); }
+      } else if (word(e.textContent) && seen(e)) {
+        const r = e.getBoundingClientRect(), at = new DOMPoint(r.x + r.width / 2, r.y + r.height / 2);
+        const bg = paint.filter(([q]) => q.isPointInFill(at.matrixTransform(q.getScreenCTM().inverse()))).reduce((b, [, c]) => over(c, b), under(s.parentElement));
+        judge(e.textContent, rgba(cs.fill), bg);
+      }
+    }
+  }
+  return bad;
 }
 
 /** 並べ方の切り替え: 名前のボタンを押すと、その図だけが見え、押した状態が読み上げに伝わるか。 */
@@ -280,7 +325,8 @@ for (const file of files) {
       }
       if (!t.wrapped) findings.push(`WARN ${where} 表 #${i + 1} に .table-wrap が無い`);
     });
-    if (r.sameColor > 0) findings.push(`FAIL ${where} 前景色と背景色が同一の要素が ${r.sameColor} 件`);
+    const pale = await page.evaluate(faint, CONTRAST_MIN);
+    new Map(pale.map((f) => [f.text, f])).forEach((f) => findings.push(`FAIL ${where} 字「${f.text}」の色が背景に近い（比 ${f.k}。${CONTRAST_MIN} 以上にする）`));
     consoleErrors.forEach((e) => findings.push(`WARN ${where} console: ${e.slice(0, 120)}`));
 
     // どの図も、ノートパソコンの 1 画面に全体が入り、縮めた後も箱の名前が読めること
