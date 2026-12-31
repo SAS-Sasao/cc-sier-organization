@@ -233,7 +233,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .fig-switch>.fig>svg.fit{--used:117px;}
 }
 /* 縮めない画面（スマートフォン・低い画面・倍率を上げたとき）: 横長の図も字を小さくせず、横に送って見る。
-   全体を 1 枚で見せる図（data-small。字が小さい例外）は、今までの幅のまま */
+   全体を 1 枚で見せる図（data-small。字が小さい例外）は、幅 641 以上では本文の幅のまま */
 @media screen and (max-width:1124.98px), screen and (max-height:559.98px){
   .fig.wide>svg.fit:not([data-small]){min-width:calc(var(--vb)*1px) !important;max-width:calc(var(--vb)*1px) !important;}
 }
@@ -559,7 +559,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>§2.3 の、直近の段が動いているという文を、汎用版の形に部品を足す案という文に替えた。表と図の「AI 駆動開発のブループリント」を「専用の部品を作る流れ」にした</td><td>図 A-36 から進み具合の印が無くなり、実績の根拠としてたどれないため。図 A-10 の題に合わせるため</td></tr>
 <tr><td>2027-01-01</td><td>§2 の体制図の図 A-24 の呼び名を「ラインの素案」にした</td><td>図の題に合わせるため</td></tr>
 <tr><td>2027-01-01</td><td>本文と表から、今の状態・件数・進み具合を外した</td><td>進むたびに直す手間が出て、古いまま残るため。外した値は、未決事項台帳・事前整理の計画・確認事項一覧にある</td></tr>
-<tr><td>2027-01-01</td><td>図 O-07 の 6「動かす・学ぶ」の「誰が」を「人と AI（案）。範囲は未決 N42」にし、「どこで」のクラウドと分けた</td><td>「誰が」の段に「クラウド / 記録」とあり、受け持つ人が読めなかったため。調査は AI、判断と承認は人という案は、2 つのブループリントの読み方 §2.1 にある</td></tr>
+<tr><td>2027-01-01</td><td>図 O-07 の 6「動かす・学ぶ」の「誰が」を「人と AI（案）。範囲は未決 N42」にし、「どこで」のクラウドと分けた。「記録」は、図の下の段に書いてあるので外した</td><td>「誰が」の段に「クラウド / 記録」とあり、受け持つ人が読めなかったため。調査は AI、判断と承認は人という案は、2 つのブループリントの読み方 §2.1 にある</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="pm-02" style="scroll-margin-top:56px"></a>
 <h2 id="h3">PM-02 事前整理の計画 — 2 月の要件定義を始められる状態にする（〜2027-01-29）</h2>
@@ -1583,7 +1583,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>対象</td><td>ERP ドキュメント全件の、作成・再編・書き換えの経緯と指示</td></tr>
 <tr><td>関連</td><td><a href="open-questions.html">未決事項台帳</a> / <a href="verification-items.html">確認事項一覧</a> / <a href="requirements-deliverables.html">成果物一覧</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 04:54</p>
+  <p class="updated">生成: 2027-01-01 05:27</p>
 </div>
 
 <div id="figBar">

@@ -233,7 +233,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .fig-switch>.fig>svg.fit{--used:117px;}
 }
 /* 縮めない画面（スマートフォン・低い画面・倍率を上げたとき）: 横長の図も字を小さくせず、横に送って見る。
-   全体を 1 枚で見せる図（data-small。字が小さい例外）は、今までの幅のまま */
+   全体を 1 枚で見せる図（data-small。字が小さい例外）は、幅 641 以上では本文の幅のまま */
 @media screen and (max-width:1124.98px), screen and (max-height:559.98px){
   .fig.wide>svg.fit:not([data-small]){min-width:calc(var(--vb)*1px) !important;max-width:calc(var(--vb)*1px) !important;}
 }
@@ -878,7 +878,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing">MS Learn BC 製造</a></td><td>Manufacturing overview（Business Central）。curl で原文取得（4,707 字、英語版）</td><td><strong>機能</strong>: 実績の 4 種類、製造機能の範囲（計画・日程・実行・分析、外注、品質、原価）。<strong>用語集</strong>: 印「D」の語</td></tr>
 <tr><td><a href="https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard">ISA-95 紹介</a></td><td>ISA-95 Standard（ISA 公式）。curl で原文取得（14,765 字）。<strong>規格本文ではなく紹介ページ</strong></td><td><strong>機能</strong>: ISA-95 の階層と、レベル 3・4 の間を扱うこと。<strong>用語集</strong>: 印「I」の語</td></tr>
 <tr><td><a href="https://laws.e-gov.go.jp/law/331AC0000000120">e-Gov 取適法</a></td><td>e-Gov 法令検索: 昭和三十一年法律第百二十号。法令 API で条文を取得（11,715 字）。施行日 2026-01-01 は API の改正情報による</td><td><strong>業務</strong>: 題名・施行日・第 2〜5 条・第 7 条。<strong>機能</strong>: 第 3・4・5・7 条。<strong>フロー</strong>: 外注先への明示と、受け取りから 60 日以内の支払期日（第 3・4 条）。<strong>用語集</strong>: 印「法」の語</td></tr>
-<tr><td><a href="https://www.gen-square.com/seisan/">GEN 生産管理</a></td><td>クラウド生産管理システム GEN。curl で原文取得（5,382 字）</td><td><strong>業務</strong>: 「MRP と製番のハイブリッド」。<strong>機能</strong>: GEN の生産管理の機能。<strong>用語集</strong>: 「構成表」「製造指示」という呼び名（機能の頁で確認した内容）</td></tr>
+<tr><td><a href="https://www.gen-square.com/seisan/">GEN 生産管理</a></td><td>クラウド生産管理システム GEN。curl で原文取得（5,382 字。2027-01-01 に、世の中の ERP と GrowthNow の差別化と同じ数え方で数え直した）</td><td><strong>業務</strong>: 「MRP と製番のハイブリッド」。<strong>機能</strong>: GEN の生産管理の機能。<strong>用語集</strong>: 「構成表」「製造指示」という呼び名（機能の頁で確認した内容）</td></tr>
 </tbody></table></div>
 <p>Microsoft Learn の日本語版は機械翻訳で用語が崩れていたため（かんばんが別の語になる等）、英語版を根拠にした。</p>
 <p>この頁だけの出典と、一次情報の無い記述は次のとおりだ。</p>
@@ -903,7 +903,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="00-curriculum.html">ERP 入門「学習ロードマップ」</a> / <a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> / <a href="32-seisan-flow.html">ERP 入門「生産管理の業務フロー」</a> / <a href="33-seisan-yogo.html">ERP 入門「生産管理の用語集」</a> / <a href="02-kaikei.html">ERP 入門「会計の基本」</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 04:54</p>
+  <p class="updated">生成: 2027-01-01 05:27</p>
 </div>
 
 <div id="figBar">

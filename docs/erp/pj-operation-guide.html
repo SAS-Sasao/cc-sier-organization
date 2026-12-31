@@ -257,7 +257,7 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
   .fig-switch>.fig>svg.fit{--used:117px;}
 }
 /* 縮めない画面（スマートフォン・低い画面・倍率を上げたとき）: 横長の図も字を小さくせず、横に送って見る。
-   全体を 1 枚で見せる図（data-small。字が小さい例外）は、今までの幅のまま */
+   全体を 1 枚で見せる図（data-small。字が小さい例外）は、幅 641 以上では本文の幅のまま */
 @media screen and (max-width:1124.98px), screen and (max-height:559.98px){
   .fig.wide>svg.fit:not([data-small]){min-width:calc(var(--vb)*1px) !important;max-width:calc(var(--vb)*1px) !important;}
 }
@@ -2102,7 +2102,7 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 <p><strong>誰が・いつ・どこで・何を使って</strong>作るのかを 1 枚にした図である。左から右へ工程が進み（いつ）、下の段が誰が・どこで・何を使ってを示す。破線は戻り（次の周回と、やり直し）である。</p>
 <!-- diagram:o-07 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 462" class="fit" data-name="14" role="img" aria-label="開発のループ。左から、決める、作る、検証する、レビューする、公開する、動かす・学ぶの 6 つの工程が並び、工程ごとに誰が・どこで・何を使ってを升目で示す。6 の動かす・学ぶを人と AI で分ける範囲は未決（N42）。工程の間は依頼、成果物、合格したら、承認、配信で進む。外側の周回は 6 から 1 へ次の開発として戻り、内側の周回は 3 の検証で不合格なら 2 に戻って直す。下に、周回ごとに更新され次の入力になる記録（未決事項台帳、task-log、Case Bank）がある。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 462" class="fit" data-name="14" role="img" aria-label="開発のループ。左から、決める、作る、検証する、レビューする、公開する、動かす・学ぶの 6 つの工程が並び、工程ごとに誰が・どこで・何を使ってを升目で示す。6 の動かす・学ぶのうち、運用で AI に任せる範囲は未決（N42）。工程の間は依頼、成果物、合格したら、承認、配信で進む。外側の周回は 6 から 1 へ次の開発として戻り、内側の周回は 3 の検証で不合格なら 2 に戻って直す。下に、周回ごとに更新され次の入力になる記録（未決事項台帳、task-log、Case Bank）がある。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aO07" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bO07" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="156" width="72" height="56" rx="4" fill="var(--bg4)" stroke="none"/>
   <rect x="0" y="216" width="72" height="56" rx="4" fill="var(--bg4)" stroke="none"/>
@@ -2169,9 +2169,8 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
   <text x="832" y="180" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">仕組み</text>
   <text x="832" y="197" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">自動で担う</text>
   <rect x="918" y="156" width="164" height="56" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <g transform="translate(925.0,174.0)"><circle cx="10.00" cy="5.67" r="4.17" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.00 19.17 Q2.50 11.00 10.00 11.00 Q17.50 11.00 18.00 19.17" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="1014" y="180" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">人と AI（案）</text>
-  <text x="1014" y="197" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">範囲は未決 N42</text>
+  <text x="1000" y="180" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">人と AI（案）</text>
+  <text x="1000" y="197" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">範囲は未決 N42</text>
   <rect x="78" y="216" width="164" height="56" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="160" y="248.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">手元</text>
   <rect x="246" y="216" width="164" height="56" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -2476,7 +2475,7 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 <tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a> ・ <a href="open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="architecture/00-overview.html">アーキテクチャ全体像</a> / <a href="system-implementation-design.html">システムインプリメント設計</a> / <a href="open-questions.html">未決事項台帳</a> / <a href="requirements-deliverables.html">成果物一覧</a> / <a href="diagram-inventory.html">図の棚卸し（5W2H）</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 04:54</p>
+  <p class="updated">生成: 2027-01-01 05:27</p>
 </div>
 
 <div id="figBar">

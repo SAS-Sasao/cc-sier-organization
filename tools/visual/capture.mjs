@@ -82,7 +82,7 @@ function probe() {
   };
 }
 
-/** 字と背景の明るさの比（WCAG 2.x）が min を下回る字を探す。図の字は、その場所で下に重なる塗りを順に重ねた色と比べる。 */
+/** 字と背景の明るさの比（WCAG 2.x）が min を下回る字を探す。図の字は、左・中・右の 3 点で、下に重なる塗りを順に重ねた色と比べる。 */
 function faint(min) {
   const cx = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
   const memo = {};
@@ -104,28 +104,43 @@ function faint(min) {
   };
   const word = (s) => /[\p{L}\p{N}]/u.test(s);             // 絵文字だけの印は、字の色で塗られない
   const seen = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
+  const clear = (e) => { let k = 1; for (let p = e; p; p = p.parentElement) k *= getComputedStyle(p).opacity; return k; };      // 親の透かしも掛ける
   const bad = [];
-  const judge = (text, fg, bg) => { const k = ratio(over(fg, bg), bg); if (k < min) bad.push({ text: text.trim().slice(0, 24), k: Math.floor(k * 100) / 100 }); };
+  const judge = (text, fg, bgs) => {                       // bgs: 字の左・中・右の下の色。null は絵か色の移り変わり
+    const at = { text: text.trim().slice(0, 24) };
+    if (bgs.includes(null)) { bad.push(at); return; }
+    const k = Math.min(...bgs.map((bg) => ratio(over(fg, bg), bg)));
+    if (k < min) bad.push({ ...at, k: Math.floor(k * 100) / 100 });
+  };
+  const ink = (e, c, fill = 1) => { const f = [...rgba(c)]; f[3] *= fill * clear(e); return f; };
+  const texts = (root) => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), out = []; while (w.nextNode()) if (word(w.currentNode.data)) out.push(w.currentNode); return out; };
 
-  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  while (walk.nextNode()) {
-    const t = walk.currentNode, e = t.parentElement;
-    if (word(t.data) && !e.closest('svg,script,style,noscript') && seen(e)) judge(t.data, rgba(getComputedStyle(e).color), under(e));
+  for (const t of texts(document.body)) {
+    const e = t.parentElement;
+    if (!e.closest('svg,script,style,noscript') && seen(e)) judge(t.data, ink(e, getComputedStyle(e).color), [under(e)]);
   }
   for (const s of document.querySelectorAll('.fig>svg')) {
     const w = s.closest('.fig-switch');
     if (w) w.querySelectorAll('.fig-tabs button')[[...w.querySelectorAll(':scope > .fig')].indexOf(s.parentElement)]?.click();
-    const paint = [];
-    for (const e of s.querySelectorAll('rect,path,polygon,circle,ellipse,text')) {      // 書いた順 = 重なる順
+    const base = under(s.parentElement), paint = [];
+    for (const e of s.querySelectorAll('rect,path,polygon,circle,ellipse,image,text')) {      // 書いた順 = 重なる順
       if (e.closest('defs,symbol,clipPath')) continue;
       const cs = getComputedStyle(e);
-      if (e.tagName !== 'text') {
-        const c = cs.fill === 'none' ? null : [...rgba(cs.fill)];
-        if (c) { c[3] *= cs.fillOpacity * cs.opacity; paint.push([e, c]); }
-      } else if (word(e.textContent) && seen(e)) {
-        const r = e.getBoundingClientRect(), at = new DOMPoint(r.x + r.width / 2, r.y + r.height / 2);
-        const bg = paint.filter(([q]) => q.isPointInFill(at.matrixTransform(q.getScreenCTM().inverse()))).reduce((b, [, c]) => over(c, b), under(s.parentElement));
-        judge(e.textContent, rgba(cs.fill), bg);
+      const put = (c) => paint.push({ q: e, c, b: e.getBoundingClientRect(), m: e.getScreenCTM().inverse() });      // 枠は 1 度だけ測る（字ごとに測ると、全部の頁で 10 分を超える）
+      if (e.tagName === 'image') put(null);
+      else if (e.tagName !== 'text') { if (cs.fill !== 'none') put(cs.fill.startsWith('url(') ? null : ink(e, cs.fill, cs.fillOpacity)); }
+      else for (const t of seen(e) ? texts(e) : []) {       // tspan ごとに色が違うことがある
+        const g = document.createRange(); g.selectNodeContents(t);
+        const r = g.getBoundingClientRect(), own = getComputedStyle(t.parentElement);
+        const bgs = [0.02, 0.5, 0.98].map((k) => {
+          const x = r.x + r.width * k, y = r.y + r.height / 2;
+          return paint.reduce((bg, { q, c, b, m }) => {
+            if (x < b.left || x > b.right || y < b.top || y > b.bottom) return bg;
+            if (q.tagName !== 'image' && !q.isPointInFill(new DOMPoint(x, y).matrixTransform(m))) return bg;
+            return c === null || (bg === null && c[3] < 1) ? null : over(c, bg ?? base);
+          }, base);
+        });
+        judge(t.data, ink(t.parentElement, own.fill, own.fillOpacity), bgs);
       }
     }
   }
@@ -326,7 +341,7 @@ for (const file of files) {
       if (!t.wrapped) findings.push(`WARN ${where} 表 #${i + 1} に .table-wrap が無い`);
     });
     const pale = await page.evaluate(faint, CONTRAST_MIN);
-    new Map(pale.map((f) => [f.text, f])).forEach((f) => findings.push(`FAIL ${where} 字「${f.text}」の色が背景に近い（比 ${f.k}。${CONTRAST_MIN} 以上にする）`));
+    new Map(pale.map((f) => [f.text, f])).forEach((f) => findings.push(`FAIL ${where} 字「${f.text}」${f.k ? `の色が背景に近い（比 ${f.k}。${CONTRAST_MIN} 以上にする）` : 'の下が絵か色の移り変わりで、比を測れない'}`));
     consoleErrors.forEach((e) => findings.push(`WARN ${where} console: ${e.slice(0, 120)}`));
 
     // どの図も、ノートパソコンの 1 画面に全体が入り、縮めた後も箱の名前が読めること

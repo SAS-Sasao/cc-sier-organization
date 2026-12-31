@@ -233,7 +233,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .fig-switch>.fig>svg.fit{--used:117px;}
 }
 /* 縮めない画面（スマートフォン・低い画面・倍率を上げたとき）: 横長の図も字を小さくせず、横に送って見る。
-   全体を 1 枚で見せる図（data-small。字が小さい例外）は、今までの幅のまま */
+   全体を 1 枚で見せる図（data-small。字が小さい例外）は、幅 641 以上では本文の幅のまま */
 @media screen and (max-width:1124.98px), screen and (max-height:559.98px){
   .fig.wide>svg.fit:not([data-small]){min-width:calc(var(--vb)*1px) !important;max-width:calc(var(--vb)*1px) !important;}
 }
@@ -1007,7 +1007,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>⑦ 運用する</td><td>監視・障害対応（L-15） / IaC（L-13。直すのは IaC の PR）</td><td>「クラウド」 §3。考え方は <a href="architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §1・§2</td></tr>
 </tbody></table></div>
 <ul>
-<li>環境を IaC で作り（⑥）、運用保守を AI と分担する（⑦）のは、生成の段階 G1 から入れる案である。始める時期は §7 の表の下にある</li>
+<li>環境を IaC で作り（⑥）、運用保守を AI と分担する（⑦）のは、生成の段階 G1 から入れる案である。始める時期は §7 の表の下にある。運用で AI に任せる範囲は未決である（<a href="open-questions.html">未決事項台帳</a>の N42）</li>
 <li><strong>図 A-10 には、過去の知識（K9）を描いていない</strong></li>
 </ul>
 <h3>2.3 Claude Code に渡す知識（K1〜K9）</h3>
@@ -1308,7 +1308,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a> ・ <a href="open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="pj-operation-guide.html">PJ 運営ガイド</a> / <a href="requirements-deliverables.html">成果物一覧</a> / <a href="diagram-inventory.html">図の棚卸し（5W2H）</a> / <a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>（何を作りたいか） / <a href="architecture/00-overview.html">アーキテクチャ全体像</a>（図 A-20 に、請負・受託・SES の業務の知識が「知識と記録」に入り、Claude Code へ戻る線がある）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 04:54</p>
+  <p class="updated">生成: 2027-01-01 05:27</p>
 </div>
 
 <div id="figBar">
