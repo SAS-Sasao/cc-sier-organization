@@ -6,13 +6,21 @@
 決まり（描いた後に check() が確かめ、外れたら止める）:
 - 幅は本文の幅と同じ 1084。縮めずに表示するので、書いた字の大きさがそのまま読む大きさになる
 - 名前は 14px、補いは 12px。12px より小さい字は使わない
-- 箱は 1 種類。強調（この図の主役・現在地）だけ緑の枠にする。未決は「未決」の札で示す
+- 箱の形と塗りは汎用版の図の決まりに合わせる（画面・API・DB・保管・キュー・外部のシステムは形で、
+  作るシステムの内と外は塗りで見分ける）。使う技術はアイコンで添える。形を使った図には凡例が必ず付く
+- 強調（この図の主役・現在地）だけ太い緑の枠にする。未決は「未決」の札で示す
 - 線は同じ色と太さ。実線と破線の 2 種類だけで、使い分けた図には凡例が必ず付く
 - 線は縦と横だけ。箱の上を通さない。別の線と重ねない。字は箱からはみ出さない
 - 色は CSS 変数だけ（明るい表示と暗い表示の両方で読める）
 """
+import pathlib
 import re
+import sys
 from xml.sax.saxutils import escape
+
+# 形・アイコン・印・塗りは、汎用版の図の道具をそのまま使う（写しは harness/。更新は sync-harness.py）
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "harness" / "tools"))
+import diagrams as DG  # noqa: E402
 
 W = 1084
 T, M, BD = "var(--text)", "var(--muted)", "var(--border2)"
@@ -25,6 +33,19 @@ HEAD = 28                    # 図の上の余白。頁の「拡大」のボタ�
 def tw(s: str, size: float) -> float:
     """字の幅の見積もり（全角 1、半角 0.58）。"""
     return sum(size * (0.58 if ord(c) < 0x2000 else 1.0) for c in s)
+
+
+def flat(svg: str, uid: str) -> str:
+    """アイコンの入れ子の <svg> を <g> に直す（絵は同じ。頁を作る道具は最初の </svg> で図が終わったとみなす）。
+    アイコンの ID は図ごとに振り直す（ほかの図を足しても変わらないように）。"""
+    def g(m):
+        a = {k: float(v) for k, v in re.findall(r'(x|y|width|height)="([\d.]+)"', m[1])}
+        vx, vy, vw, vh = (float(v) for v in re.search(r'viewBox="([^"]+)"', m[1])[1].split())
+        k = min(a["width"] / vw, a["height"] / vh)
+        return f'<g transform="translate({a["x"]:g},{a["y"]:g}) scale({k:.5g}) translate({-vx:g},{-vy:g})">{m[2]}</g>'
+    svg = re.sub(r"(?s)<svg( [^>]*)>(.*?)</svg>", g, svg)
+    ids = {}
+    return re.sub(r"\bic(\d+)(?=[A-Za-z])", lambda m: f"{uid}i{ids.setdefault(m[1], len(ids))}", svg)
 
 
 class Box:
@@ -70,9 +91,52 @@ class Fig:
         self.back.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="4" '
                          f'fill="{tone}" stroke="{stroke}"{d}/>')
 
+    def frame(self, x, y, w, h, title, *, icon=None, sub=""):
+        """作る物の範囲の枠（汎用版の構成図のクラウドの枠と同じ色）。"""
+        self.back.append(f'<rect x="{x + 1:g}" y="{y:g}" width="{w - 2:g}" height="{h:g}" rx="12" '
+                         f'fill="color-mix(in srgb,{AC} 5%,{BG3})" stroke="{AC}" stroke-width="1.8"/>')
+        tx = x + 14
+        if icon:
+            self.back.append(DG.icon_svg({"name": "AWS Cloud", "file": DG.icons()["groups"][icon], "source": "aws"}, x + 10, y + 6, 22))
+            tx += 26
+        self.text(tx, y + 22, title, NAME, 700, AC)
+        if sub:
+            self.text(tx + tw(title, NAME) * 1.08 + 14, y + 22, sub, SUB, 400, M)
+
+    def chevron(self, x1, x2, y, h, name, sub="", alt=False):
+        """上の区分。左から右へ続く矢羽根（汎用版の業務の帯と同じ形）。"""
+        t, m = 9, y + h / 2
+        self.back.append(f'<path d="M{x1:g} {y:g} H{x2 - t:g} L{x2:g} {m:g} L{x2 - t:g} {y + h:g} H{x1:g} L{x1 + t:g} {m:g} Z" '
+                         f'fill="color-mix(in srgb,{AC} {9 if alt else 18}%,{BG3})" stroke="{AC}"/>')
+        cx = (x1 + x2) / 2 + 2
+        self.text(cx, m + (5 if not sub else -2), name, NAME, 700, T, "middle")
+        if sub:
+            self.text(cx, m + 14, sub, SUB, 400, M, "middle")
+
+    def lane(self, y, h, name, *, ext=False, head=94, alt=False, glyph=None, x=0):
+        """業務フローの横の帯。見出しは人の印と名前。社外は「外」の印と薄い橙の地。"""
+        fill = f"color-mix(in srgb,{WARN} 7%,{BG3})" if ext else BG4 if alt else BG2
+        self.back.append(f'<rect x="{x:g}" y="{y:g}" width="{W - x:g}" height="{h:g}" fill="{fill}" stroke="var(--border)"/>')
+        self.back.append(f'<rect x="{x:g}" y="{y:g}" width="{head:g}" height="{h:g}" fill="{BG4}" stroke="var(--border)"/>')
+        ns = name.split("\n")
+        cy = y + h / 2
+        if ext:
+            self.use("ext")
+        if glyph != "":
+            self.back.append(DG.glyph(glyph or ("user_ext" if ext else "user"), x + 6, cy - 9, 17, T))
+        for i, s in enumerate(ns):
+            self.text(x + (31 if glyph != "" else 9), cy + 5 + (i - (len(ns) - 1) / 2) * 17, s, NAME, 700)
+
+    def strip(self, y, h, s):
+        """帯のまとまりの名前（左の縦の帯）。"""
+        self.back.append(f'<rect x="0" y="{y:g}" width="22" height="{h:g}" fill="color-mix(in srgb,{T} 16%,{BG3})" stroke="var(--border)"/>')
+        for i, c in enumerate(s):
+            self.text(11, y + h / 2 + (i - (len(s) - 1) / 2) * 15 + 4.5, c, SUB, 700, T, "middle")
+
     # ── 箱 ──
     def box(self, x, y, w, h, name, subs=(), *, main=False, num=None, tag=None, future=False,
-            align="middle", size=NAME):
+            align="middle", size=NAME, shape=None, icon=(), tone=None, glyph=None):
+        """shape: 形の名前（harness の shapes.yaml）。icon: 技術の名前（icons.yaml）。tone: sys（作る物）か ext（外）。"""
         b = Box(x, y, w, h, name)
         self.boxes.append(b)
         names = name.split("\n")
@@ -82,7 +146,29 @@ class Fig:
             self.use("future")
         st = f'stroke="{AC}" stroke-width="2.4"' if main else f'stroke="{M}" stroke-width="1.2"'
         d = ' stroke-dasharray="6 4"' if future else ""
-        self.front.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="4" fill="{BG2}" {st}{d}/>')
+        fill = {None: BG2, "sys": DG.SYSF, "ext": DG.EXTF}[tone]
+        il = it = ir = ib = 0
+        if shape:
+            self.use(f"shape:{shape}")
+            line = AC if main or tone == "sys" else DG.INFO if tone == "ext" else M
+            self.front.append(DG.shape_svg(shape, x, y, w, h, stroke=line, fill=fill, sw=2.4 if main else 1.3, dash=future)
+                              + DG.shape_mark(shape, x, y, w, h))
+            il, it, ir, ib = DG.shape_inset(shape)
+        else:
+            self.front.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="4" fill="{fill}" {st}{d}/>')
+        icon = [icon] if isinstance(icon, str) else list(icon)
+        for k, nm in enumerate(icon):        # アイコンは左に縦に並べる
+            got = next((i for i in DG.icons()["icons"] if i["name"] == nm), None)
+            if got is None:
+                self.err.append(f"アイコンが無い: {nm}")
+                continue
+            self.front.append(DG.icon_svg(got, x + il + 6, y + it + (h - it - ib - len(icon) * 25 + 3) / 2 + k * 25, 22))
+        if glyph:
+            self.front.append(DG.glyph(glyph, x + il + 7, y + it + (h - it - ib - 20) / 2, 20, T))
+        if icon or glyph:
+            il += 28
+        x0, y0, w0, h0 = x, y, w, h
+        x, y, w, h = x + il, y + it, w - il - ir, h - it - ib      # 字を置く所
         subs = [subs] if isinstance(subs, str) else list(subs)
         lh, ls = size + 4, SUB + 5
         tot = lh * len(names) + ls * len(subs)
@@ -101,11 +187,18 @@ class Fig:
             yy += ls
         if tot > h - 2:
             self.err.append(f"箱の高さが足りない: {names[0]}（{tot} > {h - 2}）")
+        x, y, w, h = x0, y0, w0, h0
         if num is not None:
+            self.use("badge")
             self.badge(x + 3, y - 4, str(num))
         if tag:
             self.tag(x + w - 4, y, tag)
         return b
+
+    def mark(self, cx, cy, s, col):
+        """線の上に置く番号。輪の色は種類（凡例に言葉でも出す）。"""
+        self.front.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="11" fill="{BG2}" stroke="{col}" stroke-width="2.6"/>')
+        self.text(cx, cy + 4.3, s, SUB, 700, T, "middle")
 
     def badge(self, cx, cy, s):
         self.front.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="9.5" fill="{T}"/>')
@@ -168,20 +261,34 @@ class Fig:
             self.used.append(k)
 
     # ── 凡例。使った記号だけを、いつも同じ並びで出す ──
-    ORDER = ["start", "end", "diamond", "jump", "main", "future", "tag", "solid", "dash"]
+    ORDER = ["badge", "ext", "start", "end", "diamond", "jump", "main", "future", "tag", "solid", "dash"]
 
     def legend(self, y, words: dict, x=10):
         self.text(x, y + 4, "凡例", SUB, 700, M)
         x += 40
-        kinds = [k for k in self.ORDER if k in self.used]
+        kinds = [k for k in self.used if k.startswith("shape:") and k in words] + [k for k in self.ORDER if k in self.used]
         if "dash" not in self.used and "solid" not in words:
             kinds = [k for k in kinds if k != "solid"]
         for k in kinds:
+            if k == "badge" and k not in words:
+                continue
             if k not in words:
                 self.err.append(f"凡例の言葉が無い: {k}")
                 continue
             g = self.front
-            if k == "start":
+            if x + 40 + tw(words[k], SUB) > W:       # 幅を超えたら次の行へ
+                x, y = 50, y + 24
+            if k.startswith("shape:"):
+                kd = k[6:]
+                ext = kd == "external"
+                g.append(DG.shape_svg(kd, x, y - 10, 26, 20, fill=DG.EXTF if ext else DG.SYSF, stroke=DG.INFO if ext else AC, sw=1.2)
+                         + DG.shape_mark(kd, x, y - 10, 26, 20)); w = 32
+            elif k == "badge":
+                g.append(f'<circle cx="{x + 9}" cy="{y}" r="9.5" fill="{T}"/><text x="{x + 9}" y="{y + 4.3}" text-anchor="middle" '
+                         f'font-size="12" font-weight="700" fill="{BG2}">1</text>'); w = 24
+            elif k == "ext":
+                g.append(DG.glyph("user_ext", x, y - 9, 17, T)); w = 26
+            elif k == "start":
                 g.append(f'<circle cx="{x + 9}" cy="{y}" r="8" fill="{T}"/>'); w = 24
             elif k == "end":
                 g.append(f'<circle cx="{x + 9}" cy="{y}" r="9" fill="{BG2}" stroke="{T}" stroke-width="1.6"/>'
@@ -200,7 +307,7 @@ class Fig:
                 dd = ' stroke-dasharray="6 4"' if k == "dash" else ""
                 g.append(f'<path d="M{x} {y} L{x + 34} {y}" stroke="{M}" stroke-width="1.6" fill="none"{dd} marker-end="url(#a{self.uid})"/>'); w = 40
             self.text(x + w, y + 4, words[k], SUB, 400, T)
-            x += w + tw(words[k], SUB) + 22
+            x += w + tw(words[k], SUB) + 18
 
     # ── 検査 ──
     def check(self):
@@ -229,7 +336,8 @@ class Fig:
             for b in self.texts[i + 1:]:
                 if min(a[2], b[2]) - max(a[0], b[0]) > 2 and min(a[3], b[3]) - max(a[1], b[1]) > 2:
                     self.err.append(f"字が重なる: {a[4]} / {b[4]}")
-        if ("dash" in self.used or "tag" in self.used or "future" in self.used or "diamond" in self.used) \
+        if ("dash" in self.used or "tag" in self.used or "future" in self.used or "diamond" in self.used
+            or any(k.startswith("shape:") for k in self.used)) \
                 and not any(t[4] == "凡例" for t in self.texts):
             self.err.append("凡例が無い")
         if self.err:
@@ -242,7 +350,7 @@ class Fig:
              f'markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{M}"/></marker>'
              f'<marker id="b{u}" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" '
              f'markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="{M}"/></marker></defs>')
-        body = "\n  ".join([d] + self.back + self.lines + self.front)
+        body = flat("\n  ".join([d] + self.back + self.lines + self.front), u)
         return (f'<svg viewBox="0 {-HEAD} {W} {self.H + HEAD}" role="img" aria-label="{escape(self.label)}" '
                 f'style="width:100%;height:auto;min-width:{W}px;max-width:{W}px;display:block;margin:0 auto;'
                 f'font-family:inherit">\n  {body}\n</svg>')

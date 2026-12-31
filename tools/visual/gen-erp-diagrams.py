@@ -16,7 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from drawio2svg import drawio_svg  # noqa: E402
 from erp_icons import icon, guess  # noqa: E402
 from erp_layers import with_strip  # noqa: E402
-from erp_figs import (architecture_v2, maturity_v2, overview_v2, positioning_v2,  # noqa: E402
+from erp_docmap import doc_map  # noqa: E402
+from erp_figs import (architecture_v2, business_v2, handoff_v2, maturity_v2, overview_v2,  # noqa: E402
                       seisan_cycles_v2, seisan_flow_all)
 
 ERP = Path("docs/erp")
@@ -408,76 +409,6 @@ def _bbox(x, y, w, h, title, subs, *, col=None, dash=False, fill=None, tsize=13)
     for i, t in enumerate(subs):
         o.append(f'<text x="{x+12}" y="{y+40+i*16}" font-size="10.5" fill="{M}">{t}</text>')
     return "\n  ".join(o)
-
-
-def business_map() -> str:
-    G = OK
-    g = []
-    # 列の見出し
-    for x, w, t in [(20, 260, "顧客（どれも §2.1 の条件で絞る）"), (340, 300, "入口の事業（一回・人月の収益）"), (740, 400, "GrowthNow（月額で積み上がる収益）")]:
-        g.append(f'<text x="{x}" y="30" font-size="13.5" font-weight="700" fill="{AC2}">{t}</text>')
-    # 顧客
-    g.append(_bbox(20, 84, 260, 92, "既存: 勤怠・経費・明細の利用企業",
-                   ["現状クラウドサービスの 830 社・18 万 Lic", "と読める（Q-15: 数字の突き合わせ）", "業種・規模の内訳は未確認"]))
-    g.append(_bbox(20, 192, 260, 88, "既存: 案件で取引のある企業",
-                   ["AX・受託・SES・ERP カスタマイズの取引先", "ERP カスタマイズ・AX → 置き換え（読み）", "SES・無関係の受託 → クロスセルにも（見立て）"]))
-    g.append(_bbox(20, 292, 260, 108, "新規: DX レベル 3 以下の中小企業",
-                   ["業種: 製造（生産管理）・販売", "規模: 年商 20 億円以上（目安）", "地域: 国内（当面）", "オーナー決定 D-16"], col=AC))
-    # 入口の事業
-    entries = [(84, "AX コンサルティング", "業務と AI 活用の支援 / コンサルフィー"),
-               (164, "AX マイグレーション", "現行レガシーの移行 / 請負"),
-               (244, "受託開発・ERP カスタマイズ", "他新規開発・AI 受託開発 / 請負"),
-               (324, "SES", "要員の提供 / 人月")]
-    for y, t, sub in entries:
-        g.append(_bbox(340, y, 300, 64, t, [sub]))
-    # 顧客 → 入口（縦の母線）
-    g.append(line(280, 234, 306, 234))
-    g.append(line(280, 346, 306, 346))
-    g.append(line(306, 116, 306, 356))
-    for y in (116, 196, 276, 356):
-        g.append(f'<line x1="306" y1="{y}" x2="336" y2="{y}" stroke="{M}" stroke-width="1.5" marker-end="url(#y6a)"/>')
-    # GrowthNow
-    g.append(f'<rect x="740" y="84" width="400" height="304" rx="12" fill="color-mix(in srgb,{G} 7%,{BG2})" stroke="{G}" stroke-width="2"/>')
-    g.append(f'<text x="756" y="108" font-size="14" font-weight="700" fill="{T}">GrowthNow</text>')
-    g.append(f'<text x="1124" y="108" text-anchor="end" font-size="10.5" fill="{M}">全業務アプリ + 全データを保有</text>')
-    rows = [("ライセンスフィー（月額・継続）", "@8,000 円 / 月の想定。課金単位は Q-41"),
-            ("初期移行費用（一回）", "既存データの取り込み・名寄せ"),
-            ("受託追加開発・アドオン（一回）", "ユーザー固有アドオン環境"),
-            ("導入・活用の AX コンサル（一回）", "製品の「コンサル不要」と逆向き（§1.3）")]
-    for i, (t, sub) in enumerate(rows):
-        y = 122 + i * 64
-        g.append(_bbox(756, y, 368, 54, t, [sub], tsize=12))
-    # 入口 → GrowthNow
-    for y, lab in ((116, "導入へつなぐ"), (196, "移行先に提案")):
-        g.append(f'<line x1="640" y1="{y}" x2="736" y2="{y}" stroke="{G}" stroke-width="2.4" marker-end="url(#y6g)"/>')
-        g.append(f'<text x="688" y="{y-8}" text-anchor="middle" font-size="10" font-weight="700" fill="{G}">{lab}</text>')
-    g.append(f'<line x1="640" y1="276" x2="736" y2="276" stroke="{G}" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#y6g)"/>')
-    g.append(f'<text x="688" y="268" text-anchor="middle" font-size="10" fill="{M}">将来（素案）</text>')
-    # 既存の利用企業 → GrowthNow（アップセル。入口の事業の上を通す）
-    g.append(f'<path d="M20,234 H10 V62 H940 V80" fill="none" stroke="{G}" stroke-width="2.4" marker-end="url(#y6g)"/>')
-    g.append(f'<path d="M150,84 V62" fill="none" stroke="{G}" stroke-width="2.4"/>')
-    g.append(f'<rect x="370" y="52" width="260" height="20" rx="4" fill="{BG2}"/>')
-    g.append(f'<text x="500" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="{G}">'
-             f'既存顧客は GrowthNow へ広げる（アップセル。D-16）</text>')
-    # 土台: AI 駆動開発
-    g.append(f'<rect x="20" y="420" width="1120" height="48" rx="10" fill="{BG3}" stroke="{BD}" stroke-width="1.2"/>')
-    g.append(f'<text x="580" y="449" text-anchor="middle" font-size="12" fill="{T}">'
-             f'<tspan font-weight="700">AI 駆動開発（Claude Code）</tspan> — 自社の開発力。受託・移行・GrowthNow の開発の原価を下げる（原価の側に置いたのは執筆者の整理）</text>')
-    g.append(f'<text x="580" y="494" text-anchor="middle" font-size="10.5" fill="{M}">'
-             f'緑の実線は D-16（オーナー決定 2026-12-17）の道筋。取引先の箱の置き換え・クロスセルは読みと見立てで未決。入口の事業の売上と、GrowthNow へ移る割合は、まだ 1 つも数字が無い</text>')
-    body = "\n  ".join(g)
-    return (f'<svg viewBox="0 0 1160 510" role="img" aria-label="事業の全体と、GrowthNow への道筋。左に顧客 3 種（既存の勤怠・経費・明細の利用企業、'
-            f'既存の案件で取引のある企業、新規の DX レベル 3 以下の中小企業: 製造・販売、年商 20 億円以上の目安、国内）。'
-            f'中央に入口の事業 4 つ（AX コンサルティング、AX マイグレーション、受託開発・ERP カスタマイズ、SES）で、一回・人月の収益。'
-            f'右に GrowthNow で、ライセンスフィー（月額）・初期移行費用・受託追加開発・導入と活用の AX コンサルの 4 つの収益。顧客はどれも、国内・中小・DX レベル 3 以下・製造と販売・年商 20 億円以上の目安の条件で絞る。'
-            f'緑の実線は D-16（オーナー決定）の道筋で、AX コンサルティングと AX マイグレーションから GrowthNow へ、既存顧客（勤怠・経費・明細の利用企業と、案件で取引のある企業）から GrowthNow へ広げるアップセル。案件の取引先の売り方の目安として、ERP カスタマイズと AX の取引先は置き換え（執筆者の読み）、SES と ERP と無関係の受託の取引先はクロスセルにもなる（オーナーの見立て 2026-12-18）。'
-            f'受託開発からは将来の素案として点線。下に、原価の側の土台として AI 駆動開発。" '
-            f'style="width:100%;height:auto;min-width:900px;max-width:1160px;display:block;margin:4px auto;'
-            f'font-family:system-ui,sans-serif">\n'
-            f'  <defs><marker id="y6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
-            f'<path d="M0 0 L10 5 L0 10 z" fill="{M}"/></marker>'
-            f'<marker id="y6g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
-            f'<path d="M0 0 L10 5 L0 10 z" fill="{G}"/></marker></defs>\n  {body}\n</svg>')
 
 
 # ════════════════════════════════════════════════════════════
@@ -2218,131 +2149,6 @@ def module_maturity() -> str:
             f'残っている仕事の本体は連携層である。" '
             f'style="width:100%;height:auto;min-width:min(100%,{int(W*0.82)}px);max-width:{W}px;'
             f'display:block;margin:4px auto;font-family:system-ui,sans-serif">\n  {body}\n</svg>')
-
-
-# ════════════════════════════════════════════════════════════
-# Y-05 業務の流れと、人手が挟まっている箇所
-#   「何が減るか」を文章で並べると、どの工程の間の話かが消える。
-#   流れの上に番号を打ち、現状（上段）と GrowthNow（下段）を同じ場所に置く。
-# ════════════════════════════════════════════════════════════
-def biz_flow() -> str:
-    U = "Y5"
-    W, H = 1200, 800
-    INFO = "var(--info)"
-    PITCH, SW, SH, X0 = 186, 128, 58, 126        # 列の送り / 工程の幅・高さ / 左端
-    CW, CH = 176, 108                             # カード
-    TYPE = {"dup": ("二重入力", NG), "chk": ("突合・確認", WARN), "agg": ("集計・待ち", AC2),
-            "mst": ("マスタ個別保守", INFO), "unk": ("未確認", M)}
-    LANES = [
-        ("モノとカネ", ("受注から", "月次締めまで"), 56,
-         [("見積・受注", "販売管理", AC2), ("製造指示・在庫引当", "生産管理", AC2),
-          ("出荷", "販売管理", AC2), ("請求・入金消込", "販売管理", AC2),
-          ("仕訳計上", "会計", AC), ("月次締め", "会計", AC)],
-         [(1, "dup", ("受注内容を生産側へ", "打ち直す"), ("受注確定イベントで", "製造指示へ自動連携")),
-          (2, "chk", ("在庫と製造の進みを", "電話・Excel で確認"), ("在庫は共通基盤に 1 つ", "販売からも直接見える")),
-          (3, "dup", ("出荷実績を請求へ転記", "分納は手で按分"), ("出荷明細の ID で", "請求へそのまま連結")),
-          (4, "dup", ("売上・入金を会計へ", "CSV 取込か手入力"), ("仕訳ゲートウェイが", "自動で起票")),
-          (5, "chk", ("販売と会計の数字を", "月末に突き合わせる"), ("仕訳から元伝票まで", "ID で辿れる"))]),
-        ("ヒト", ("入社から", "人件費の計上まで"), 276,
-         [("入社・異動", "人事", OK), ("勤怠", "労務管理", OK),
-          ("給与計算", "給与管理", OK), ("仕訳計上（人件費）", "会計", AC)],
-         [(6, "mst", ("社員・所属を", "システムごとに登録"), ("組織・従業員マスタを", "ハブが全体へ配信")),
-          (7, "unk", ("HCM の中の受け渡し", "連携の実装状況が未確認"), ("確認してから記載", "")),
-          (8, "dup", ("給与結果を部門別に", "集計して会計へ入力"), ("人件費の仕訳を自動起票", "（最初の連携候補）"))]),
-        ("経営", ("締めから", "判断まで"), 496,
-         [("月次締め", "会計", AC), ("経営レポート作成", "経営企画", INFO), ("意思決定", "経営", INFO)],
-         [(9, "agg", ("各システムから抽出し", "Excel で集計"), ("データが 1 箇所に揃い", "組み込み分析で出る")),
-          (10, "agg", ("指標の定義が人で違い", "数字の説明に時間"), ("指標定義を製品が持つ", "（水準は Q-06 で未決）"))]),
-    ]
-    g = [defs(U)]
-    g.append(f'<text x="16" y="24" font-size="15" font-weight="700" fill="{T}">'
-             f'業務の流れと、工程の間の受け渡し 10 箇所（人手は想定・1 箇所は未確認）</text>')
-    g.append(f'<text x="16" y="43" font-size="11.5" fill="{M}">'
-             f'番号の箇所は、いま人が繋いでいると想定した箇所。カードの上段が現状（想定）、下段が GrowthNow での扱い</text>')
-
-    for name, sub, y0, steps, hands in LANES:
-        g.append(f'<rect x="12" y="{y0}" width="{W-24}" height="210" rx="12" fill="{BG3}" stroke="{BD}"/>')
-        g.append(f'<rect x="12" y="{y0}" width="100" height="210" rx="12" fill="{BG4}" stroke="{BD}"/>')
-        g.append(f'<text x="62" y="{y0+88}" text-anchor="middle" font-size="14" font-weight="700" '
-                 f'fill="{T}">{name}</text>')
-        for i, s in enumerate(sub):
-            g.append(f'<text x="62" y="{y0+108+i*14}" text-anchor="middle" font-size="10" fill="{M}">{s}</text>')
-        sy = y0 + 14
-        for i, (title, mod, col) in enumerate(steps):
-            x = X0 + i * PITCH
-            g.append(f'<rect x="{x}" y="{sy}" width="{SW}" height="{SH}" rx="10" fill="{BG2}" '
-                     f'stroke="{col}" stroke-width="1.8" filter="url(#sh{U})"/>')
-            g.append(f'<text x="{x+SW/2}" y="{sy+26}" text-anchor="middle" font-size="13" '
-                     f'font-weight="700" fill="{T}">{title}</text>')
-            g.append(f'<text x="{x+SW/2}" y="{sy+44}" text-anchor="middle" font-size="10.5" fill="{M}">{mod}</text>')
-            if i:
-                g.append(f'<line x1="{x-PITCH+SW+3}" y1="{sy+SH/2}" x2="{x-4}" y2="{sy+SH/2}" '
-                         f'stroke="{M}" stroke-width="1.6" marker-end="url(#ar{U})"/>')
-        for k, (no, ty, now, then) in enumerate(hands):
-            tname, tcol = TYPE[ty]
-            cx = X0 + k * PITCH + SW + (PITCH - SW) / 2
-            cy = sy + SH / 2
-            cx0, cy0 = cx - CW / 2, sy + SH + 18
-            g.append(f'<line x1="{cx}" y1="{cy+11}" x2="{cx}" y2="{cy0}" stroke="{tcol}" '
-                     f'stroke-width="1.4" stroke-dasharray="3 3"/>')
-            g.append(f'<circle cx="{cx}" cy="{cy}" r="11" fill="{tcol}" stroke="{BG3}" stroke-width="2"/>')
-            g.append(f'<text x="{cx}" y="{cy+4}" text-anchor="middle" font-size="11" font-weight="700" '
-                     f'fill="#fff">{no}</text>')
-            g.append(f'<rect x="{cx0}" y="{cy0}" width="{CW}" height="{CH}" rx="9" fill="{BG2}" '
-                     f'stroke="{tcol}" stroke-width="1.4"/>')
-            g.append(f'<path d="M{cx0+1},{cy0+56} H{cx0+CW-1}" stroke="{BD}" stroke-dasharray="3 3"/>')
-            # 上段: いま
-            g.append(f'<text x="{cx0+10}" y="{cy0+16}" font-size="10.5" font-weight="700" fill="{tcol}">いま</text>')
-            pw = len(tname) * 10 + 14
-            g.append(f'<rect x="{cx0+CW-pw-7}" y="{cy0+5}" width="{pw}" height="16" rx="8" '
-                     f'fill="color-mix(in srgb,{tcol} 16%,transparent)" stroke="{tcol}" stroke-width=".8"/>')
-            g.append(f'<text x="{cx0+CW-pw/2-7}" y="{cy0+17}" text-anchor="middle" font-size="9.5" '
-                     f'font-weight="700" fill="{tcol}">{tname}</text>')
-            for j, ln in enumerate(now):
-                g.append(f'<text x="{cx0+10}" y="{cy0+34+j*15}" font-size="11.5" fill="{T}">{ln}</text>')
-            # 下段: GrowthNow
-            lowc = OK if ty != "unk" else M
-            g.append(f'<text x="{cx0+10}" y="{cy0+72}" font-size="10.5" font-weight="700" fill="{lowc}">GrowthNow</text>')
-            for j, ln in enumerate(then):
-                g.append(f'<text x="{cx0+10}" y="{cy0+88+j*15}" font-size="11.5" fill="{T}">{ln}</text>')
-
-    # ── 削減の型（経営レーンの右の空き）──
-    lx, ly = 668, 496 + 14
-    g.append(f'<rect x="{lx}" y="{ly}" width="504" height="182" rx="10" fill="{BG2}" stroke="{BD}"/>')
-    g.append(f'<text x="{lx+16}" y="{ly+24}" font-size="12.5" font-weight="700" fill="{AC2}">'
-             f'人手の型と、当たる箇所</text>')
-    LEG = [("dup", "同じ内容を別のシステムへ打ち直す", "1 / 3 / 4 / 8"),
-           ("chk", "システム間で数字や状況を合わせる", "2 / 5"),
-           ("agg", "集めて揃えるまで見えない", "9 / 10"),
-           ("mst", "同じマスタを複数箇所で持つ", "6"),
-           ("unk", "現状を確認できていない", "7")]
-    for i, (ty, desc, nos) in enumerate(LEG):
-        tname, tcol = TYPE[ty]
-        y = ly + 50 + i * 27
-        g.append(f'<rect x="{lx+16}" y="{y-12}" width="104" height="18" rx="9" '
-                 f'fill="color-mix(in srgb,{tcol} 16%,transparent)" stroke="{tcol}" stroke-width=".9"/>')
-        g.append(f'<text x="{lx+68}" y="{y+1}" text-anchor="middle" font-size="10.5" font-weight="700" '
-                 f'fill="{tcol}">{tname}</text>')
-        g.append(f'<text x="{lx+132}" y="{y+1}" font-size="11.5" fill="{T}">{desc}</text>')
-        g.append(f'<text x="{lx+488}" y="{y+1}" text-anchor="end" font-size="11.5" font-weight="700" '
-                 f'fill="{tcol}">{nos}</text>')
-
-    # ── 提供側で減るもの ──
-    g.append(f'<rect x="12" y="718" width="{W-24}" height="42" rx="10" fill="{BG3}" '
-             f'stroke="{BD}" stroke-dasharray="6 5"/>')
-    g.append(f'<text x="28" y="744" font-size="12" fill="{T}">'
-             f'<tspan font-weight="700">提供側（自社）で減るもの</tspan>'
-             f'　個社カスタムの保守（拡張を本体の外に置けた場合。Q-01 未決。いまの保守量は未確認）</text>')
-    g.append(f'<text x="16" y="784" font-size="11" fill="{M}">'
-             f'「いま」は、モジュール間の連携が未実装（D-08）であることからの想定。顧客の実業務は未確認</text>')
-    body = "\n  ".join(g)
-    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="業務の流れと、工程の間の受け渡し 10 箇所。現状の人手は想定で、1 箇所は未確認。'
-            f'モノとカネの流れ（受注、製造指示、出荷、請求、仕訳、月次締め）、ヒトの流れ（入社、勤怠、給与、仕訳）、'
-            f'経営の流れ（締め、レポート、意思決定）の 3 本について、工程の間で人が繋いでいると想定した箇所に番号を付け、'
-            f'現状の作業と GrowthNow での扱いを対比している。型は二重入力 4、突合・確認 2、集計・待ち 2、'
-            f'マスタ個別保守 1、未確認 1。" '
-            f'style="width:100%;height:auto;min-width:min(100%,{int(W*0.82)}px);max-width:{W}px;display:block;margin:4px auto;'
-            f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
 
 
 # ════════════════════════════════════════════════════════════
@@ -4859,6 +4665,7 @@ def harness_hooks() -> str:
 
 
 if __name__ == "__main__":
+    NEW_MAP = {"architecture/01-business"}     # 立ち位置の新しい図を当てた頁。残りの頁は組ごとに足す
     targets = {
         # A-01 は 2 箇所に載せる（運営ガイド §1.2 とアーキ 00 §1.2）。A-20 は 3 箇所（アーキ 00 §1.1・運営ガイド §1.1・事前整理の計画 §2.2）。
         # 詳細（A-02 / A-03）はアーキテクチャ側だけ。
@@ -4867,9 +4674,9 @@ if __name__ == "__main__":
                                ("o-07", dev_overview()),
                                ("a-01", with_strip(architecture(), {"L1", "GW", "L3", "L4", "L5", "L6", "X"})),
                                ("a-20", drawio_svg(A20_DRAWIO, "A20", A20_LABEL))],
-        "architecture/00-overview": [("o-01", positioning_v2("architecture")), ("a-20", overview_v2()),
+        "architecture/00-overview": [("o-01", doc_map("architecture/00-overview")), ("a-20", overview_v2()),
                                      ("a-01", architecture_v2()), ("a-02", maturity_v2())],
-        "architecture/01-business": [("y-06", business_map()), ("y-08", target_map()), ("y-07", dx_level_map()), ("y-05", biz_flow()), ("y-01", revenue_path())],
+        "architecture/01-business": [("y-06", business_v2()), ("y-08", target_map()), ("y-07", dx_level_map()), ("y-05", handoff_v2()), ("y-01", revenue_path())],
         "architecture/03-infrastructure": [("e-01", with_strip(system_landscape(), {"L1", "L2", "GW", "L3", "L4", "L5", "L6", "L7", "X"})),
                                           ("a-13", drawio_svg(A13_DRAWIO, "A13", A13_LABEL)),
                                           ("a-14", drawio_svg(A14_DRAWIO, "A14", A14_LABEL))],
@@ -4932,7 +4739,7 @@ if __name__ == "__main__":
         label = re.sub(r"^\d\d\s*(—\s*)?", "", h1)            # 「01 — 」を外す
         label = re.sub(r"（.*$", "", label).split(" — ")[0].strip()  # 末尾の（…）と副題を外す
         series = "architecture" if sub_md.parent.name == "architecture" else "system-implementation-design"
-        targets.setdefault(slug, []).insert(0, ("o-01", positioning(series, sub=label)))
+        targets.setdefault(slug, []).insert(0, ("o-01", doc_map(slug) if slug in NEW_MAP else positioning(series, sub=label)))
     n = 0
     for slug, items in targets.items():
         p = ERP / f"{slug}.md"
