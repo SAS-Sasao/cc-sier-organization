@@ -4,8 +4,8 @@ from erp_parts import BG4, M, NAME, SUB, T, W, Fig, product_icon
 
 # ── 図 O-05 Claude Code で標準化すべきファイルの一覧 ──
 def standard_units_v2() -> str:
-    f = Fig("O05", 326, "Claude Code で標準化する 12 の単位を、役割ごとに並べた図。指示と記憶は CLAUDE.md・rules/・memory。"
-                        "手順と役割は skills/・agents/・agent-teams。制御と接続は hooks/・.mcp.json・settings.json。"
+    f = Fig("O05", 326, "Claude Code で標準化する 12 の単位を、役割ごとに並べた図。指示と記憶は CLAUDE.md・rules/・memory（memory の基準は未決）。"
+                        "手順と役割は skills/・agents/・agent-teams。制御と接続は hooks/・.mcp.json・settings.json（settings.json の方針は未決）。"
                         "配布と操作・表示は plugins/・keybindings・statusline 他。")
     X0 = 124
     bw = (W - X0 - 32) / 3

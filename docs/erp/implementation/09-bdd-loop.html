@@ -756,7 +756,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2</td><td>テストの仕様を読む</td><td><code>test-writer</code></td><td>凍結した単体テスト仕様（<code>specs/unit/</code>）とシナリオの層のタグを読む。仕様に穴があれば止める（§4.3）</td><td>作るテストの一覧（PR の本文）</td></tr>
 <tr><td>3</td><td>テストを先に書く</td><td><code>test-writer</code></td><td>ステップ定義と単体テストを書き、<strong>落ちることを確かめる</strong>（赤）。単体テスト仕様の 1 パターンを 1 テストにし、名前に <code>UT-NNN</code> を入れる</td><td><code>tests/steps/</code>・<code>tests/unit/</code></td></tr>
 <tr><td>4</td><td>実装する</td><td><code>implementer</code></td><td>API・画面・移行のコード。モジュールの依存の向きは設計のモジュール構成に従う</td><td><code>src/</code></td></tr>
-<tr><td>5</td><td>回す</td><td>Actions（<code>ci</code>・<code>e2e</code>）</td><td>単体 → API → E2E の順。E2E はプレビューの環境（いまは Vercel、AWS の検証環境ができたらそちら）</td><td>テストの結果</td></tr>
+<tr><td>5</td><td>回す</td><td>Actions（<code>ci</code>・<code>e2e</code>）</td><td>単体 → API → E2E の順。E2E はプレビューの環境（PoC 段階は Vercel、AWS の検証環境ができたらそちら）</td><td>テストの結果</td></tr>
 <tr><td>6</td><td>AI がレビューする</td><td><code>review-spec</code>・<code>review-security</code>・<code>review-quality</code></td><td>観点を分けたコードレビュー。指摘があれば 4 へ戻る</td><td>レビューのコメント</td></tr>
 <tr><td>7</td><td>E2E とエビデンス</td><td><code>evidence-reporter</code></td><td>凍結した版のシナリオを全部回し、エビデンスをまとめる（§6）</td><td>PR の本文・Actions の成果物</td></tr>
 <tr><td>8</td><td>人の受入</td><td>PM・業務の担当</td><td>エビデンスを確かめ、PR を承認する（CODEOWNERS）</td><td>マージ・リリース</td></tr>
@@ -956,7 +956,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（チームの構成） / <a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a>（部品の一覧） / <a href="16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a>（GitHub と AWS の扱い） / <a href="17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a>（汎用版に入れた物） / <a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a> / <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> / <a href="../architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:09</p>
+  <p class="updated">生成: 2027-01-01 04:07</p>
 </div>
 
 <div id="figBar">

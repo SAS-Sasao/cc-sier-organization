@@ -712,7 +712,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 └── .github/
     └── workflows/          差分の確認（PR ごと）・反映（マージ後。本番は人の承認）</code></pre>
 <ul>
-<li>汎用版 0.2.0 のインフラのひな形（<code>payload-infra/</code>）は、環境を <code>envs/poc/</code>（Vercel + Neon）と <code>envs/aws/</code> の 2 つに分けている。上の preview・staging・prod の分け方とは、まだ揃えていない（<a href="17-harness-trial.html">汎用版と試しの結果</a> §1）</li>
+<li>環境の分け方を、上の preview・staging・prod にするか、汎用版のインフラのひな形の <code>envs/poc/</code>（Vercel + Neon）・<code>envs/aws/</code> の 2 つに揃えるかは、決めていない</li>
 <li>取り込んだ議事録・チケット・チャットと RFP の原本は、リポジトリに置かない（D-17）。要望一覧・RFP 項目一覧の出典は、元の場所へのリンクだけにする</li>
 <li>議事録を MD ファイルなど AI が判断しやすい形で運用する場合の置き場所は、<a href="../pj-operation-guide.html">PJ 運営ガイド</a>で整理してから本書に合わせる</li>
 </ul>
@@ -729,7 +729,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <hr>
 <h2 id="h4">4. 守る設定と Actions</h2>
-<p><strong>案件の 2 つのリポジトリには、CODEOWNERS とルールセットを最初から入れる。</strong> 本リポジトリは、どちらも使っていない（<a href="03-github.html">GitHub</a> §3）。</p>
+<p><strong>案件の 2 つのリポジトリには、CODEOWNERS とルールセットを最初から入れる。</strong> 設定ごとの中身は <a href="03-github.html">GitHub</a> §3 にある。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>守る設定</th><th>中身（案）</th></tr></thead><tbody>
 <tr><td>CODEOWNERS</td><td>文書と仕様のパスごとに、承認する役割を割り当てる（次の表）</td></tr>
@@ -773,14 +773,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </ul>
 <hr>
 <h2 id="h5">5. AWS の扱い</h2>
-<p><strong>E2E・エビデンス・運用で AWS を使うのは、AWS の検証環境ができてからの案である。</strong> いまは検証環境が無い（D-12）。</p>
+<p><strong>E2E・エビデンス・運用で AWS を使うのは、AWS の検証環境ができてからの案である。</strong></p>
 <h3>5.1 直近（検証環境ができてから）</h3>
 <div class="table-wrap"><table>
-<thead><tr><th>使うところ</th><th>中身（案）</th><th>いま</th></tr></thead><tbody>
-<tr><td>E2E の実行先</td><td>PoC 段階は Vercel のプレビュー（D-12）。AWS の検証環境ができたら、IaC で作った検証環境（ECS・Aurora）に出して E2E を回す</td><td>検証環境は無い</td></tr>
-<tr><td>エビデンスの置き場</td><td>Actions の成果物（artifact）。検証環境ができたら S3 に移す</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>認証</td><td>GitHub OIDC。長期の鍵を置かず、AI に書き込みの鍵を渡さない。ロールの分け方は §1</td><td>本リポジトリでは使っていない</td></tr>
-<tr><td>環境のデータ・運用</td><td><a href="../architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §1・§2 のとおり（IaC・AWS Ops Agent は読み取りから）</td><td><span class="badge b-mute">—</span></td></tr>
+<thead><tr><th>使うところ</th><th>中身（案）</th></tr></thead><tbody>
+<tr><td>E2E の実行先</td><td>PoC 段階は Vercel のプレビュー（D-12）。AWS の検証環境ができたら、IaC で作った検証環境（ECS・Aurora）に出して E2E を回す</td></tr>
+<tr><td>エビデンスの置き場</td><td>Actions の成果物（artifact）。検証環境ができたら S3 に移す</td></tr>
+<tr><td>認証</td><td>GitHub OIDC。長期の鍵を置かず、AI に書き込みの鍵を渡さない。ロールの分け方は §1</td></tr>
+<tr><td>環境のデータ・運用</td><td><a href="../architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §1・§2 のとおり（IaC・AWS Ops Agent は読み取りから）</td></tr>
 </tbody></table></div>
 <h3>5.2 近い将来 — 仕様書を AWS のカタログで管理する</h3>
 <p><strong>版と承認は GitHub に残し、Actions が AWS へ同期する案である。</strong> 仕様書を AWS のカタログで管理したい意向があるため、<a href="../architecture/13-data-meaning.html">データの意味の管理</a> と同じ形にした。直近は GitHub に置く。</p>
@@ -817,7 +817,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（元の頁） / <a href="13-design-team.html">インプリメント設計「設計チーム」</a> / <a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a> / <a href="17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:51</p>
+  <p class="updated">生成: 2027-01-01 04:07</p>
 </div>
 
 <div id="figBar">

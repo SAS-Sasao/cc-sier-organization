@@ -210,7 +210,7 @@
 
 1. 知識を項目に分けた台帳（YAML）にし、Skill が案を PR で出し、機械が形式や区分の根拠などを検査する案である
 2. 承認するのは人で、4 者で受け持つ。台帳の差分を承認するデータスチュワードを誰にするかは未決である（N14）
-3. GrowthNow 専用の Skill・検査・リポジトリの構成は、まだ作っていない。土台にする汎用版の仕組みは、お試し案件で動いている
+3. GrowthNow 専用の Skill・検査・リポジトリの構成は、どれも案である。土台には汎用版の仕組みを使う
 
 ## 全体の見取り図
 
@@ -312,15 +312,17 @@ knowledge-repo/            ← 製品リポジトリの中か、知識専用か�
 
 **Skill が読む範囲を決めて Subagent に渡し、検査を通してから PR を出す。** アプリ構成は、データモデルが承認された後に作る。
 
-| 部品 | 役割 | 現状 |
-|---|---|---|
-| Skill `knowledge-import` | データモデルの Markdown の表を YAML 台帳に変換する（G1 で 1 度） | 無し |
-| Skill `model-gen` | 手順 1〜5 を通す。読む範囲を決め、data-architect に渡し、検査して PR を出す | 本リポジトリの `/company-erp` が近い形（3 層レビュー L0〜L2・PR） |
-| Skill `arch-gen` | データモデルの承認後に、アプリ構成と ADR を作る | 無し |
-| Subagent `data-architect` | 台帳の差分・ER・DDL 案。[インプリメント設計「設計チーム」](13-design-team.md) §6 の案を採る場合、DDL 案は台帳の YAML から生成器が作る | 本リポジトリにある（`.claude/agents/`） |
-| Subagent `system-architect` | アプリ構成・イベント・API | 本リポジトリにある |
-| Hooks（手元の検査） | PR を出す前に、手元で V1〜V8 を走らせる（Actions の `validate` と同じスクリプト） | 本リポジトリの L0（`review-erp-docs.sh` を手で実行）が近い形。Hooks にはしていない |
-| L2 レビュー | 独立した文脈で採点する | `/company-erp` の L2 と同じ形 |
+| 部品 | 役割 |
+|---|---|
+| Skill `knowledge-import` | データモデルの Markdown の表を YAML 台帳に変換する（G1 で 1 度） |
+| Skill `model-gen` | 手順 1〜5 を通す。読む範囲を決め、data-architect に渡し、検査して PR を出す |
+| Skill `arch-gen` | データモデルの承認後に、アプリ構成と ADR を作る |
+| Subagent `data-architect` | 台帳の差分・ER・DDL 案。[インプリメント設計「設計チーム」](13-design-team.md) §6 の案を採る場合、DDL 案は台帳の YAML から生成器が作る |
+| Subagent `system-architect` | アプリ構成・イベント・API |
+| Hooks（手元の検査） | PR を出す前に、手元で V1〜V8 を走らせる（Actions の `validate` と同じスクリプト） |
+| L2 レビュー | 独立した文脈で採点する |
+
+形の手本は本リポジトリにある。`model-gen` と L2 レビューは `/company-erp`（3 層レビュー L0〜L2・PR）に、手元の検査は L0（`review-erp-docs.sh`）に近い形である。
 
 ---
 
@@ -345,7 +347,7 @@ DDL を台帳の YAML から生成する案（[インプリメント設計「設
 
 ## 6. GitHub の設定
 
-Issue テンプレート・CODEOWNERS・ルールセット・Actions（validate / review / publish / sync）と、本リポジトリでの実績は、[インプリメント設計「GitHub」](03-github.md) §3 にある。
+Issue テンプレート・CODEOWNERS・ルールセット・Actions（validate / review / publish / sync）は、[インプリメント設計「GitHub」](03-github.md) §3 にある。
 
 ---
 

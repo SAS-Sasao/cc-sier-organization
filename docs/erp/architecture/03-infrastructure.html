@@ -449,7 +449,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>渡す物</strong>: 要件定義書へ「D-2 マルチテナント要件」、概要設計書へ「G-3 アーキテクチャ方針・確定版」。<strong>この文書で受け持つ成果物</strong>: 「E-2 技術スタック前提」「E-7 クラウド標準」。</p>
 <!-- /diagram:o-01 -->
 <hr>
-<p><strong>目的</strong>: インフラと設計の担当が、GrowthNow の AWS のどこで何が動き、データとファイルがどう流れるかを確かめるための頁である（仮案。1 つも動かしていない）。</p>
+<p><strong>目的</strong>: インフラと設計の担当が、GrowthNow の AWS のどこで何が動き、データとファイルがどう流れるかを確かめるための頁である（仮案）。</p>
 <p><strong>背景</strong>: <a href="00-overview.html">アーキテクチャ全体像</a> の全体図だけでは、使うサービスと外部とのつなぎ方が分からない。そこで AWS のサービス単位まで詳しく描いた。未決の点は推奨案を仮置きしている。</p>
 <p><strong>伝えること</strong>:</p>
 <ol>
@@ -960,8 +960,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>部品</th><th>動かす場所</th><th>ミドルウェア・実行環境</th><th>載せるもの</th></tr></thead><tbody>
 <tr><td>画面</td><td>S3 + CloudFront</td><td><span class="badge b-mute">—</span></td><td>画面のプログラム（TypeScript。<strong>枠組みは未決</strong>）</td></tr>
 <tr><td>API ゲートウェイ（自作）</td><td>ECS on Fargate</td><td>Python 3 系 + ASGI サーバ</td><td>認証の検証、テナント確定、監査、利用量の計測</td></tr>
-<tr><td>販売管理</td><td>ECS on Fargate</td><td>Python 3 系（<strong>既存。枠組みは未確認</strong>）</td><td>既存のベータ版</td></tr>
-<tr><td>生産管理</td><td>ECS on Fargate</td><td><strong>Java と仮置き</strong>（オーナー方針。実物は未確認）</td><td>既存の PoC</td></tr>
+<tr><td>販売管理</td><td>ECS on Fargate</td><td>Python 3 系（<strong>既存。枠組みは未確認</strong>）</td><td>既存の販売管理アプリ</td></tr>
+<tr><td>生産管理</td><td>ECS on Fargate</td><td><strong>Java と仮置き</strong>（オーナー方針。実物は未確認）</td><td>既存の生産管理アプリ</td></tr>
 <tr><td>HCM / 会計 / 店舗管理</td><td>ECS on Fargate</td><td><strong>Python か Java（既存の言語が未確認）</strong></td><td>既存または新規</td></tr>
 <tr><td>ハブサービス（MDM）・仕訳・ワーカー</td><td>ECS on Fargate</td><td>Python 3 系</td><td>ハブサービス・仕訳ゲートウェイ・各ワーカー（新規）</td></tr>
 <tr><td>AI エージェント</td><td>Claude を呼ぶ（経路は未決）</td><td><span class="badge b-mute">—</span></td><td>エージェントの定義。<strong>Claude Code と Claude に寄せる</strong>（D-11）</td></tr>
@@ -1074,7 +1074,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>本番を AWS にする理由は 4 つ。</p>
 <ol>
 <li>会計・監査証跡を持つ基幹は、法令対応機能（WORM・RLS・CloudTrail）がネイティブで揃う側に置くべき。Vercel 単独では DB・WORM ストレージ・テナント別ジョブ分離のいずれも満たせず、<strong>AWS 相当を外付けすることになって併用の利点が消える</strong></li>
-<li>本リポジトリの開発標準に <strong>Vercel の分が 0 件</strong>で、1 月のスケジュールへの影響が大きい</li>
+<li>本番でも Vercel を使うと、<strong>Vercel 向けの開発標準を新しく用意する</strong>ことになり、1 月のスケジュールへの影響が大きい</li>
 <li>Python / Java はいずれも AWS との親和性が高い</li>
 <li>Vercel にはデータウェアハウス（DWH）が無い。Vercel を選ぶと DWH は必ず外部になり、データの所在が 2 か所に割れる。問題は性能ではなく<strong>監査証跡が 2 系統になること</strong>で、分離の単位（データ / 処理 / ファイル / ログ / バックアップ / 鍵）を 2 クラウドに割ると、「誰が何をしたか」を 1 本で説明できなくなる</li>
 </ol>
@@ -1104,11 +1104,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>API Gateway を入口に</td><td>コンテナの前段としては ALB で足りる。入口を自作の薄い層 1 つに寄せたい</td><td>利用量に応じた課金や公開 API が要るとき</td></tr>
 <tr><td>イベントも PostgreSQL で</td><td><strong>比べていない。</strong> 「製品を足す前に設計で」（<a href="02-system.html">システム構成</a> §3）に沿うのはこちら。EventBridge + SQS を置いた理由は §5.1</td><td>イベント配信基盤の費用試算（Q-34）の結果で決める</td></tr>
 <tr><td>Kafka（Amazon MSK）</td><td>常時動かす基盤が増える。<strong>費用が単価に乗るか未試算</strong>（Q-34）</td><td>イベントの量が SQS で捌けなくなったとき</td></tr>
-<tr><td>Kubernetes（EKS）</td><td>運用の対象が増える。今の規模では Fargate で足りる</td><td>コンテナの数や配置の制御が Fargate で足りなくなったとき</td></tr>
+<tr><td>Kubernetes（EKS）</td><td>運用の対象が増える。コンテナの数や配置の制御が増えるまでは Fargate で足りる</td><td>コンテナの数や配置の制御が Fargate で足りなくなったとき</td></tr>
 <tr><td>キャッシュ（ElastiCache）</td><td>マスタ履歴と時点がずれる事故を抱える（<a href="02-system.html">システム構成</a> §3）</td><td>実測で DB の読み取りが詰まったとき</td></tr>
 <tr><td>全文検索（OpenSearch）</td><td>PostgreSQL の機能で始められる</td><td>検索の要件が PostgreSQL で満たせなくなったとき</td></tr>
 <tr><td>テナントごとの DB</td><td>830 社分の DB を運用することになる</td><td>「顧客 A だけ昨日に戻す」に応えると決めたとき（Q-36）</td></tr>
-<tr><td>画面だけ Vercel</td><td><strong>本番についての判断</strong>（PoC 段階は Vercel。D-12）。運用する基盤と標準が 2 つになる。本リポジトリの開発標準に Vercel の分が無い（§7）</td><td>画面の反復速度が明確に足りなくなったとき</td></tr>
+<tr><td>画面だけ Vercel</td><td><strong>本番についての判断</strong>（PoC 段階は Vercel。D-12）。運用する基盤と標準が 2 つになる。Vercel 向けの開発標準も要る（§7）</td><td>画面の反復速度が明確に足りなくなったとき</td></tr>
 <tr><td>EC2 にアプリを載せる</td><td>OS の更新が自分の仕事になる</td><td>Fargate で動かせないソフトウェアが出たとき</td></tr>
 </tbody></table></div>
 <p>画面層だけなら、Vercel に技術的には素直に載る（<a href="02-system.html">システム構成</a> §4）。</p>
@@ -1141,7 +1141,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="16-aurora-glue.html">Aurora と Glue への反映</a>（分けた頁） / <a href="00-overview.html">アーキテクチャ全体像</a> / <a href="02-system.html">システム構成</a> / <a href="01-business.html">ビジネスアーキテクチャ</a> / <a href="04-data.html">データモデル</a> / <a href="05-data-future.html">データの置き場所と管理</a> / <a href="12-service-hub.html">サービス HUB の作り方</a> / <a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> / <a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:51</p>
+  <p class="updated">生成: 2027-01-01 04:07</p>
 </div>
 
 <div id="figBar">

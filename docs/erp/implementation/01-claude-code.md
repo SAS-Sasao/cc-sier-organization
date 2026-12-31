@@ -210,7 +210,7 @@
 
 1. リポジトリの初期構成・Subagent・Skill・Memory の形を、案件ごとに揃える案である（§2）
 2. ハーネス（Skill・Subagent・hooks・ルール・検査）は Plugin では配らず、汎用版のリポジトリから写して配る（D-20）
-3. ルール体系・秘密情報管理・権限設計・コスト管理で決めることは、本書にまだ書いていない（§1）
+3. ルール体系・秘密情報管理・権限設計・コスト管理で決めることは、この頁では扱わない（§1。[確認事項一覧](../verification-items.md)の AI-01-2）
 
 ## 全体の見取り図
 
@@ -220,7 +220,7 @@ Claude Code で標準化する 12 の単位を、役割（行。本書での分�
 
 <!-- diagram:o-05 -->
 
-<svg viewBox="0 -28 1084 354" class="fit" data-name="14" role="img" aria-label="Claude Code で標準化する 12 の単位を、役割ごとに並べた図。指示と記憶は CLAUDE.md・rules/・memory。手順と役割は skills/・agents/・agent-teams。制御と接続は hooks/・.mcp.json・settings.json。配布と操作・表示は plugins/・keybindings・statusline 他。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 354" class="fit" data-name="14" role="img" aria-label="Claude Code で標準化する 12 の単位を、役割ごとに並べた図。指示と記憶は CLAUDE.md・rules/・memory（memory の基準は未決）。手順と役割は skills/・agents/・agent-teams。制御と接続は hooks/・.mcp.json・settings.json（settings.json の方針は未決）。配布と操作・表示は plugins/・keybindings・statusline 他。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aO05" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bO05" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="28" width="1084" height="72" fill="var(--bg2)" stroke="var(--border)"/>
   <rect x="0" y="28" width="124" height="72" fill="var(--bg4)" stroke="var(--border)"/>
@@ -283,7 +283,7 @@ Claude Code で標準化する 12 の単位を、役割（行。本書での分�
 
 ## 1. 扱う仕組み
 
-**本書は 9 つの仕組みを受け持ち、決めることを書いたのは 5 つである。** 番号の L は工程の仕組み、X は工程をまたぐ仕組みを指す（[システムインプリメント設計](../system-implementation-design.md) §3）。それぞれを受け持つ物は、同書 §4.2 の同じ番号の行にある。
+**本書は 9 つの仕組みを受け持ち、そのうち 5 つの決めることを並べる。** 番号の L は工程の仕組み、X は工程をまたぐ仕組みを指す（[システムインプリメント設計](../system-implementation-design.md) §3）。それぞれを受け持つ物は、同書 §4.2 の同じ番号の行にある。
 
 | 仕組み（番号） | 決めることの場所 |
 |---|---|
@@ -292,7 +292,7 @@ Claude Code で標準化する 12 の単位を、役割（行。本書での分�
 | Skill カタログ（X-02） | §2.3 |
 | Memory 運用（X-04） | §2.4 |
 | ハーネスの配布（X-05。D-20: ハーネスの配り方） | §2.5 |
-| ルール体系（X-03）・秘密情報管理（X-06）・権限設計（X-07）・コスト管理（X-10） | **まだ書いていない**（[確認事項一覧](../verification-items.md) の AI-01-2）。権限設計は、§2.1 に論点が 1 つあるだけ |
+| ルール体系（X-03）・秘密情報管理（X-06）・権限設計（X-07）・コスト管理（X-10） | この頁では扱わない（[確認事項一覧](../verification-items.md) の AI-01-2）。権限設計の論点の 1 つは §2.1 |
 
 ---
 
@@ -329,7 +329,7 @@ Claude Code で標準化する 12 の単位を、役割（行。本書での分�
 
 | 決めること | 論点 |
 |---|---|
-| 原本（真ソース）と実行用の写し（ランタイム）の同期 | **手動コピーは守られていない**（ずれの件数は [PJ 運営ガイド](../pj-operation-guide.md) §14.3）。自動化するか、二重配置をやめる |
+| 原本（真ソース）と実行用の写し（ランタイム）の同期 | **手動コピーを前提にする限り、ずれが起きる**（[PJ 運営ガイド](../pj-operation-guide.md) §14.3）。自動化するか、二重配置をやめるか（やめるかは未決。Q-07） |
 | 長さ | 長い手順書は読まれない。詳細は参照ファイルへ |
 | 対話と自動の境界 | 人が決める部分を手前に寄せ、以降は自動 |
 
@@ -346,7 +346,7 @@ Claude Code で標準化する 12 の単位を、役割（行。本書での分�
 
 ### 2.5 ハーネスの配布（X-05。D-20）
 
-**GrowthNow の案件のハーネスは、汎用版のリポジトリ（`SAS-Sasao/growthnow-harness`）から案件のリポジトリを作るときに写し、Plugin では配らない（D-20: ハーネスの配り方）。** 直しは同期のコマンドの PR で届ける。GitHub を実際に使う作成と同期は試していない。
+**GrowthNow の案件のハーネスは、汎用版のリポジトリ（`SAS-Sasao/growthnow-harness`）から案件のリポジトリを作るときに写し、Plugin では配らない（D-20: ハーネスの配り方）。** 直しは同期のコマンドの PR で届ける。GitHub を使う作成と同期は未確認である（[確認事項一覧](../verification-items.md)の AI-08-44）。
 
 | 決めること | 論点 | 汎用版で受け持つもの |
 |---|---|---|

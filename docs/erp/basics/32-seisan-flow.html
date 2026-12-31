@@ -450,7 +450,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <!-- /diagram:o-01 -->
 <hr>
 <p><strong>目的</strong>: <a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> を読んだ人が、1 つの注文がだれの手をどの順に通るかをつかむ頁である。業務の担当は、§2.4 の一覧を工程ごとに引く。</p>
-<p><strong>背景</strong>: 生産管理の業務の頁で 8 つに丸めた流れを、26 工程に開き、「だれが・いつ・何を見て・何をして・何を残すか」を並べる。中身は「注文を受けてから作る組立型の中小メーカー」を想定したモデルケースで、特定の会社の実際の流れではない。GrowthNow の顧客の業務も、既存の生産管理アプリ（PoC レベル）の画面の流れも見ていない（<a href="../verification-items.html">確認事項一覧</a> の LB-32-2・3）。</p>
+<p><strong>背景</strong>: 生産管理の業務の頁で 8 つに丸めた流れを、26 工程に開き、「だれが・いつ・何を見て・何をして・何を残すか」を並べる。中身は「注文を受けてから作る組立型の中小メーカー」を想定したモデルケースで、特定の会社の実際の流れではない。GrowthNow の顧客の業務も、既存の生産管理アプリの画面の流れも見ていない（<a href="../verification-items.html">確認事項一覧</a> の LB-32-2・3）。</p>
 <p><strong>伝えること</strong>:</p>
 <ol>
 <li>生産管理の業務は 9 つの立場の間を、26 の工程が行き来する</li>
@@ -962,8 +962,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>26 工程をモジュールに割り振ると、境目が見える。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>モジュール</th><th>工程</th><th>未決との関係</th></tr></thead><tbody>
-<tr><td>販売管理</td><td>1・3・4・6・19・20・21・22</td><td>ベータ版あり（D-08: 各モジュールはどこまでできているか）</td></tr>
-<tr><td>生産管理</td><td>1・2・5・7・8・12・13・15・16・17・25・26</td><td>PoC レベル（D-08: 各モジュールはどこまでできているか）</td></tr>
+<tr><td>販売管理</td><td>1・3・4・6・19・20・21・22</td><td>対象に入る（D-07: 対象モジュールの決定）</td></tr>
+<tr><td>生産管理</td><td>1・2・5・7・8・12・13・15・16・17・25・26</td><td>対象に入る（D-07: 対象モジュールの決定）</td></tr>
 <tr><td>購買</td><td>9・10・11・24</td><td><strong>対象かどうかが未決</strong>（Q-31）</td></tr>
 <tr><td>在庫（共有する層）</td><td>11・14・18・20・23</td><td><strong>対象かどうか</strong>（Q-31）と、<strong>どこまで上げるか</strong>（Q-40）が未決</td></tr>
 <tr><td>会計</td><td>22・24・25</td><td><strong>対象かどうかが未決</strong>（Q-39: 会計・勤怠・経費・明細をどの群に置くか、対象外か）</td></tr>
@@ -987,7 +987,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2 製造・在庫 → 出荷</td><td>18 → 19 → 20</td></tr>
 <tr><td>3 出荷 → 請求</td><td>20 → 22</td></tr>
 </tbody></table></div>
-<p><strong>連携機能はどのモジュールでも未実装</strong>（D-08: 各モジュールはどこまでできているか）なので、いまはこの 3 か所が人の手で繋がれていると想定される（確認はしていない）。</p>
+<p><strong>連携が無ければ、この 3 か所が人の手で繋がれていると想定される</strong>（確認はしていない）。</p>
 <h3>4.3 周期が、連携の方式を決める材料になる</h3>
 <p>モジュールの間でデータをどう渡すか（Q-33）は未決だ。§2.5 の周期は、その判断材料になる。</p>
 <div class="table-wrap"><table>
@@ -1020,7 +1020,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>JIS・Microsoft Learn・取適法の出典は、<a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> §6 の「フロー」の所にまとめた。この頁だけの出典と、一次情報の無い記述は次のとおりだ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>出典</th><th>対象</th></tr></thead><tbody>
-<tr><td><a href="../open-questions.html">未決事項台帳</a></td><td>D-07 / D-08 / Q-15 / Q-29 / Q-31 / Q-33 / Q-39 / Q-40</td></tr>
+<tr><td><a href="../open-questions.html">未決事項台帳</a></td><td>D-07 / Q-15 / Q-29 / Q-31 / Q-33 / Q-39 / Q-40</td></tr>
 <tr><td><a href="../requirements-deliverables.html">成果物一覧</a></td><td>成果物 B-3・C-3</td></tr>
 <tr><td>一次情報なし。モデルの知識と、こちらの整理に基づく記述</td><td><strong>§2.1 の想定、26 工程の区切り方と順序、だれが担当するか、いつ行うか（周期）、§2.4 の「機能」列の対応付け、§2.6、§2.7、§3、§4.2 のモジュールへの割り振り、§4.3、§4.5、§5 の説明</strong></td></tr>
 </tbody></table></div>
@@ -1038,7 +1038,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="00-curriculum.html">ERP 入門「学習ロードマップ」</a> / <a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> / <a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> / <a href="33-seisan-yogo.html">ERP 入門「生産管理の用語集」</a> / <a href="../architecture/01-business.html">ビジネスアーキテクチャ</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:51</p>
+  <p class="updated">生成: 2027-01-01 04:07</p>
 </div>
 
 <div id="figBar">

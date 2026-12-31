@@ -426,7 +426,7 @@
 
 **同じ Subagent の定義を、手元ではチームメイト、Actions では Subagent として使い回す。** Agent Teams が使えないときも、Subagent として呼べば同じ形で動く（逃げ道として残す）。
 
-次の表は、公式ドキュメント（Agent Teams・Subagent・hooks・ヘッドレス）を 2026-12-18 に curl で取得して確かめた事実である。Agent Teams のチームを実際に作って動かしてはいない（[確認事項一覧](../verification-items.md)の AI-08-4）。
+次の表は、公式ドキュメント（Agent Teams・Subagent・hooks・ヘッドレス）を 2026-12-18 に curl で取得して確かめた事実である。Agent Teams のチームを動かしたときの動きは未確認である（[確認事項一覧](../verification-items.md)の AI-08-4）。
 
 | 事実 | 設計への効き方 |
 |---|---|
@@ -598,16 +598,16 @@
 
 <!-- /diagram:a-27 -->
 
-| メンバー（Subagent） | やること | 手元の資産 |
-|---|---|---|
-| オーケストレーター（Skill `build-loop`） | 1 周を回す。状態を読み、次の Subagent を呼び、止める条件を判定する | 無し |
-| `test-writer` | ステップ定義と単体テストを**先に**書き、失敗することを確かめる。単体テストは単体テスト仕様（[設計チーム](13-design-team.md) §7）の 1 パターンを 1 テストに起こす | `test-engineer` を直して使う |
-| `implementer` | API・画面・移行のコードを書く。**仕様書とテストの期待値は直せない**（[ハーネスの部品](15-harness-parts.md) §6 の hooks） | `backend-developer`・`frontend-developer` |
-| `review-spec` / `review-security` / `review-quality` | 観点を分けたコードレビュー（仕様との一致・セキュリティ・保守性と規約） | `lead-developer` の一部 |
-| `env-engineer` | 確定した技術スタックから、開発の前に環境（Dockerfile・`compose.yaml`・`.devcontainer/`）を作り、起動と疎通を確かめる（D-21。[汎用版と試しの結果](17-harness-trial.md) §1） | 無し |
-| `release-engineer` | アプリのリポジトリの Actions（段階反映。[2 つのブループリントの読み方](../architecture/09-blueprint-reading.md) §2.1）。IaC は下のインフラのチームが書く | `ci-cd-engineer`・`cloud-engineer` |
-| `evidence-reporter` | E2E の結果からエビデンスの要約・要件とシナリオの対応表を作り、PR に書く | 無し |
-| `ops-analyst` | 運用: AWS Ops Agent の調査の結果と CloudWatch を読み、改善を Issue にする（[環境のコード化と、運用保守の AI との協業](../architecture/11-env-and-operation.md) §2） | `sre-engineer` |
+| メンバー（Subagent） | やること |
+|---|---|
+| オーケストレーター（Skill `build-loop`） | 1 周を回す。状態を読み、次の Subagent を呼び、止める条件を判定する |
+| `test-writer` | ステップ定義と単体テストを**先に**書き、失敗することを確かめる。単体テストは単体テスト仕様（[設計チーム](13-design-team.md) §7）の 1 パターンを 1 テストに起こす |
+| `implementer` | API・画面・移行のコードを書く。**仕様書とテストの期待値は直せない**（[ハーネスの部品](15-harness-parts.md) §6 の hooks） |
+| `review-spec` / `review-security` / `review-quality` | 観点を分けたコードレビュー（仕様との一致・セキュリティ・保守性と規約） |
+| `env-engineer` | 確定した技術スタックから、開発の前に環境（Dockerfile・`compose.yaml`・`.devcontainer/`）を作り、起動と疎通を確かめる（D-21。[汎用版と試しの結果](17-harness-trial.md) §1） |
+| `release-engineer` | アプリのリポジトリの Actions（段階反映。[2 つのブループリントの読み方](../architecture/09-blueprint-reading.md) §2.1）。IaC は下のインフラのチームが書く |
+| `evidence-reporter` | E2E の結果からエビデンスの要約・要件とシナリオの対応表を作り、PR に書く |
+| `ops-analyst` | 運用: AWS Ops Agent の調査の結果と CloudWatch を読み、改善を Issue にする（[環境のコード化と、運用保守の AI との協業](../architecture/11-env-and-operation.md) §2） |
 
 **インフラのリポジトリのチーム**（Skill `infra-team` が編成する。[汎用版と試しの結果](17-harness-trial.md) §1）。インフラの環境を IaC で作るのはこのチームで、アプリのリポジトリの実装チームは書かない。
 
@@ -627,7 +627,7 @@
 
 ## 11. 決めること
 
-**問い・効く所・決める人の案は、[未決事項台帳](../open-questions.md) §4 にある。** この表は、番号・題と、この頁の推しだけを置く。決まったのは、「決定」と書いた 2 行と、N50 のうち D-19 の分だけである。
+**問い・効く所・決める人の案は、[未決事項台帳](../open-questions.md) §4 にある。** この表は、番号・題と、この頁の推しだけを置く。決まった行には「決定」と、決定の番号を書く。
 
 | 番号 | 決めること | この頁の推し |
 |---|---|---|
@@ -646,7 +646,7 @@
 | N51 | 用語集の用語を共通の知識の K1 へ戻すか、検査の強さ、顧客の承認 | 案件だけで始める。使わない言い方は止め、候補のままの用語は要件のタグの前に止める。顧客の承認は要件の読み合わせ（[要件定義チーム](11-requirements-team.md) §4 の 5）で一緒に取る |
 | N52 | 業務要件を書く人・確定する人と、読み合わせを別の関門にするか | `biz-analyst` が原案を書き、顧客の業務の担当が確定する。原案を当社が書くことは契約に書く（DS-120 は、業務要件定義書を発注者が作るものとする）。関門は増やさず、段 2 の終わりに読み合わせる |
 | N53 | Word・Excel・PowerPoint の様式と、図の部品のハーネスへの移し方 | 試しのリポジトリでは公的な様式で始め、使ってから社内の標準を決める。図の部品は汎用版に移す |
-| N54 | インフラのチームが、AWS の環境を人の承認なしで反映まで進めてよいか | plan まで進めて人の承認で止める（汎用版 0.2.0 の形。本番に触れる変更は人の承認とする [ハーネスの部品](15-harness-parts.md) §3 の `infra.md` に合わせた） |
+| N54 | インフラのチームが、AWS の環境を人の承認なしで反映まで進めてよいか | plan まで進めて人の承認で止める（汎用版の形。本番に触れる変更は人の承認とする [ハーネスの部品](15-harness-parts.md) §3 の `infra.md` に合わせた） |
 
 台帳の問いに書いていない選択肢は、次のとおりである。
 

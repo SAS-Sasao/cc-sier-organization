@@ -251,7 +251,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <h1>インプリメント設計 06 ドキュメント生成 — 原本を 1 つに保ち、HTML と Word・Excel・PowerPoint をどう作るか</h1>
     <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: 方式設計（サブ設計・v0.1 素案）</span><span class="tag">文書 ID: AI-06</span><span class="tag">領域: AI 駆動開発</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: E-4</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. 扱う仕組み</a></li><li><a href="#h2">2. 形式ごとの現状と方式</a></li><li><a href="#h3">3. 人が読む形の表現 — 図の粒度と様式</a></li><li><a href="#h4">出典</a></li><li><a href="#h5">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. 扱う仕組み</a></li><li><a href="#h2">2. 形式ごとの方式</a></li><li><a href="#h3">3. 人が読む形の表現 — 図の粒度と様式</a></li><li><a href="#h4">出典</a></li><li><a href="#h5">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
   <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
@@ -454,12 +454,12 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>伝えること</strong>:</p>
 <ol>
 <li>直すのは原本だけで、Office 側は直接編集しない。原本は Markdown で、AI 駆動開発の案件の要件定義書・設計書は YAML を原本にする案である</li>
-<li>本リポジトリで書き出せるのは HTML と Excel で、Word と PowerPoint の書き出しは無い（2026-12-07 実測）。汎用版での書き出しは <a href="10-harness-lessons.html">インプリメント設計「ハーネスの知見集」</a> にある</li>
+<li>AI 駆動開発の案件では、HTML と Office の形を書き出す道具は汎用版が受け持つ（<a href="../system-implementation-design.html">システムインプリメント設計</a> §4.2 の L-16）。この PJ の Markdown の原本から Word と PowerPoint をどう書き出すかは未決である（Q-10・Q-11）</li>
 <li>様式は、顧客の指定があればそれを使い、無ければ仮に公的な様式（デジタル庁・IPA）を使う案である。社内の標準の様式を作るかは未決である（N53）</li>
 </ol>
 <h2 id="h0">全体の見取り図</h2>
 <p><strong>図 E-05</strong> ドキュメントの変換</p>
-<p>原本の Markdown から HTML・Word・PowerPoint への書き出しを、左から右へ読む。破線は、書き出し方が未決の物を示す。Excel は別の仕組みで作るため、図に無い（§2）。</p>
+<p>原本の Markdown から HTML・Word・PowerPoint への書き出しを、左から右へ読む。破線は、書き出し方が未決の物を示す。Excel は別の仕組みで作るため、図に無い（<a href="../pj-operation-guide.html">PJ 運営ガイド</a> §6.2）。</p>
 <!-- diagram:e-05 -->
 <div class="fig">
 <svg viewBox="0 -28 1084 372" class="fit" data-name="14" role="img" aria-label="ドキュメントの変換。原本の Markdown から、HTML・Word・PowerPoint を書き出す。Word と PowerPoint の書き出し方は未決（Q-10 / Q-11）。社内フォーマットを再現できるかは未検証（Q-12）。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
@@ -505,20 +505,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <!-- /diagram:e-05 -->
 <hr>
 <h2 id="h1">1. 扱う仕組み</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>#</th><th>仕組み</th><th>状況（2026-12-07 実測）</th><th>根拠（実測）</th></tr></thead><tbody>
-<tr><td>L-16</td><td>ドキュメント生成</td><td>🔶 <strong>Excel のみ</strong></td><td><code>/company-sheet</code>（xlsx）。<strong>Word / PowerPoint 無し</strong>、実績も xlsx 1 本</td></tr>
-</tbody></table></div>
+<p>本書が受け持つのは、ドキュメント生成（L-16）である。受け持つ物は、<a href="../system-implementation-design.html">システムインプリメント設計</a> §4.2 の同じ番号の行にある。</p>
 <hr>
-<h2 id="h2">2. 形式ごとの現状と方式</h2>
-<p><strong>本リポジトリに足りないのは、Word と PowerPoint の書き出しである（2026-12-07 実測）。</strong></p>
-<div class="table-wrap"><table>
-<thead><tr><th>形式</th><th>現状</th><th>必要なもの</th></tr></thead><tbody>
-<tr><td>HTML</td><td>✅ 仕組みあり</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>Excel</td><td>✅ <code>/company-sheet</code></td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td><strong>Word</strong></td><td>❌ <strong>無し</strong></td><td>要件定義書・設計書の書き出し</td></tr>
-<tr><td><strong>PowerPoint</strong></td><td>❌ <strong>無し</strong></td><td>企画・投資判断資料</td></tr>
-</tbody></table></div>
+<h2 id="h2">2. 形式ごとの方式</h2>
+<p><strong>この PJ の Markdown の原本で要るのは、Word と PowerPoint の書き出しである。</strong> Word では要件定義書・設計書を、PowerPoint では企画・投資判断資料を書き出す。どう実現するかは未決である（Q-10・Q-11）。汎用版での書き出し方は、<a href="10-harness-lessons.html">ハーネスの知見集</a> §3.3 にある。</p>
 <h3>2.1 方式の案</h3>
 <p><strong>原本を 1 つに保つことが要点である。</strong> Office 側を直接編集すると原本が割れる（図 E-05）。</p>
 <p>社内フォーマットが決まっている場合、Markdown からの変換では再現できない可能性がある。その場合は「中身は MD、体裁はテンプレート」の分離が要る。<strong>未検証である。</strong></p>
@@ -535,7 +525,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h2 id="h3">3. 人が読む形の表現 — 図の粒度と様式</h2>
 <p><strong>HTML はこの ERP PJ の文書の図と同じ粒度で描き、Word・Excel・PowerPoint は決まった様式に流し込む案である。</strong> AI 駆動開発の案件では、原本はどちらも YAML である（<a href="13-design-team.html">設計チーム</a> §3）。</p>
 <h3>3.1 HTML の図の粒度</h3>
-<p>本 PJ の図の実測に合わせる。実測は、<code>docs/erp</code> の MD の 69 枚（同じ図は 1 回と数えた）の SVG を、2026-12-19 に数えたものである。</p>
+<p>本 PJ の図の実測に合わせる。数え方は<a href="../verification-items.html">確認事項一覧</a>の AI-06-4 にある。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>見るところ</th><th>本 PJ の図の実測</th><th>決まり（案）</th></tr></thead><tbody>
 <tr><td>大きさ</td><td>幅の中央値 1,180（最小 668・最大 1,960）</td><td>横幅 1,180 前後で描き、画面に合わせて縮める</td></tr>
@@ -547,7 +537,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <p>生成した HTML は、本 PJ と同じくブラウザで撮って崩れ（図の潰れ・はみ出し・文字の重なり）を見る（本リポジトリの <code>capture-visual.sh</code> と同じ形）。</p>
 <h3>3.2 Word・Excel・PowerPoint の様式</h3>
-<p><strong>使う順は、顧客の指定 → 社内の標準 → 仮の公的な様式である。</strong> 顧客の指定を先にするのは、問合せ一覧の D-18 と同じ考えである。社内の標準はまだ無いので、指定が無ければ次の表の仮の様式を使う。</p>
+<p><strong>使う順は、顧客の指定 → 社内の標準 → 仮の公的な様式である。</strong> 顧客の指定を先にするのは、問合せ一覧の D-18 と同じ考えである。社内の標準の様式を作るかは未決なので（N53）、決まるまでは、指定が無ければ次の表の仮の様式を使う。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>文書</th><th>形式</th><th>仮の様式</th><th>出典と使用条件</th></tr></thead><tbody>
 <tr><td>要件定義書（業務要件・機能要件・非機能要件）</td><td>Word</td><td>デジタル庁「要件定義書標準テンプレート」</td><td><a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/9117f22a/20260715_resources_standard_guidelines_guideline_07.zip">DS-120 の各種テンプレート</a>。公共データ利用規約（PDL1.0）: 出典を書き、加工したら加工した旨と主体を書く</td></tr>
@@ -590,7 +580,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="../requirements-deliverables.html">成果物一覧</a> / <a href="13-design-team.html">インプリメント設計「設計チーム」</a> / <a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（§3 の元の頁）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:29</p>
+  <p class="updated">生成: 2027-01-01 04:07</p>
 </div>
 
 <div id="figBar">

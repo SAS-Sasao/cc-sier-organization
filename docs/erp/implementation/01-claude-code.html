@@ -455,14 +455,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <ol>
 <li>リポジトリの初期構成・Subagent・Skill・Memory の形を、案件ごとに揃える案である（§2）</li>
 <li>ハーネス（Skill・Subagent・hooks・ルール・検査）は Plugin では配らず、汎用版のリポジトリから写して配る（D-20）</li>
-<li>ルール体系・秘密情報管理・権限設計・コスト管理で決めることは、本書にまだ書いていない（§1）</li>
+<li>ルール体系・秘密情報管理・権限設計・コスト管理で決めることは、この頁では扱わない（§1。<a href="../verification-items.html">確認事項一覧</a>の AI-01-2）</li>
 </ol>
 <h2 id="h0">全体の見取り図</h2>
 <p><strong>図 O-05</strong> 標準化の単位</p>
 <p>Claude Code で標準化する 12 の単位を、役割（行。本書での分け方）ごとに並べた図である。</p>
 <!-- diagram:o-05 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 354" class="fit" data-name="14" role="img" aria-label="Claude Code で標準化する 12 の単位を、役割ごとに並べた図。指示と記憶は CLAUDE.md・rules/・memory。手順と役割は skills/・agents/・agent-teams。制御と接続は hooks/・.mcp.json・settings.json。配布と操作・表示は plugins/・keybindings・statusline 他。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 354" class="fit" data-name="14" role="img" aria-label="Claude Code で標準化する 12 の単位を、役割ごとに並べた図。指示と記憶は CLAUDE.md・rules/・memory（memory の基準は未決）。手順と役割は skills/・agents/・agent-teams。制御と接続は hooks/・.mcp.json・settings.json（settings.json の方針は未決）。配布と操作・表示は plugins/・keybindings・statusline 他。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aO05" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bO05" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="28" width="1084" height="72" fill="var(--bg2)" stroke="var(--border)"/>
   <rect x="0" y="28" width="124" height="72" fill="var(--bg4)" stroke="var(--border)"/>
@@ -521,7 +521,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><code>commands/</code>（カスタムスラッシュコマンド）は、この単位に入れない。Skills に統合済みで、公式ドキュメントの <code>/slash-commands</code> は <code>/skills</code> へリダイレクトする。</p>
 <hr>
 <h2 id="h1">1. 扱う仕組み</h2>
-<p><strong>本書は 9 つの仕組みを受け持ち、決めることを書いたのは 5 つである。</strong> 番号の L は工程の仕組み、X は工程をまたぐ仕組みを指す（<a href="../system-implementation-design.html">システムインプリメント設計</a> §3）。それぞれを受け持つ物は、同書 §4.2 の同じ番号の行にある。</p>
+<p><strong>本書は 9 つの仕組みを受け持ち、そのうち 5 つの決めることを並べる。</strong> 番号の L は工程の仕組み、X は工程をまたぐ仕組みを指す（<a href="../system-implementation-design.html">システムインプリメント設計</a> §3）。それぞれを受け持つ物は、同書 §4.2 の同じ番号の行にある。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>仕組み（番号）</th><th>決めることの場所</th></tr></thead><tbody>
 <tr><td>リポジトリ立ち上げ（L-01）</td><td>§2.1</td></tr>
@@ -529,7 +529,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>Skill カタログ（X-02）</td><td>§2.3</td></tr>
 <tr><td>Memory 運用（X-04）</td><td>§2.4</td></tr>
 <tr><td>ハーネスの配布（X-05。D-20: ハーネスの配り方）</td><td>§2.5</td></tr>
-<tr><td>ルール体系（X-03）・秘密情報管理（X-06）・権限設計（X-07）・コスト管理（X-10）</td><td><strong>まだ書いていない</strong>（<a href="../verification-items.html">確認事項一覧</a> の AI-01-2）。権限設計は、§2.1 に論点が 1 つあるだけ</td></tr>
+<tr><td>ルール体系（X-03）・秘密情報管理（X-06）・権限設計（X-07）・コスト管理（X-10）</td><td>この頁では扱わない（<a href="../verification-items.html">確認事項一覧</a> の AI-01-2）。権限設計の論点の 1 つは §2.1</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h2">2. 標準化の単位</h2>
@@ -556,7 +556,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>Skill は、工程の仕組み（L-01〜L-21）に対応させる。</strong> 足りないものは、<a href="../system-implementation-design.html">システムインプリメント設計</a> §7 の順で作る。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>決めること</th><th>論点</th></tr></thead><tbody>
-<tr><td>原本（真ソース）と実行用の写し（ランタイム）の同期</td><td><strong>手動コピーは守られていない</strong>（ずれの件数は <a href="../pj-operation-guide.html">PJ 運営ガイド</a> §14.3）。自動化するか、二重配置をやめる</td></tr>
+<tr><td>原本（真ソース）と実行用の写し（ランタイム）の同期</td><td><strong>手動コピーを前提にする限り、ずれが起きる</strong>（<a href="../pj-operation-guide.html">PJ 運営ガイド</a> §14.3）。自動化するか、二重配置をやめるか（やめるかは未決。Q-07）</td></tr>
 <tr><td>長さ</td><td>長い手順書は読まれない。詳細は参照ファイルへ</td></tr>
 <tr><td>対話と自動の境界</td><td>人が決める部分を手前に寄せ、以降は自動</td></tr>
 </tbody></table></div>
@@ -570,7 +570,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>案件を越えるか</td><td>案件固有 / 人固有 / 組織共通を分ける</td></tr>
 </tbody></table></div>
 <h3>2.5 ハーネスの配布（X-05。D-20）</h3>
-<p><strong>GrowthNow の案件のハーネスは、汎用版のリポジトリ（<code>SAS-Sasao/growthnow-harness</code>）から案件のリポジトリを作るときに写し、Plugin では配らない（D-20: ハーネスの配り方）。</strong> 直しは同期のコマンドの PR で届ける。GitHub を実際に使う作成と同期は試していない。</p>
+<p><strong>GrowthNow の案件のハーネスは、汎用版のリポジトリ（<code>SAS-Sasao/growthnow-harness</code>）から案件のリポジトリを作るときに写し、Plugin では配らない（D-20: ハーネスの配り方）。</strong> 直しは同期のコマンドの PR で届ける。GitHub を使う作成と同期は未確認である（<a href="../verification-items.html">確認事項一覧</a>の AI-08-44）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>決めること</th><th>論点</th><th>汎用版で受け持つもの</th></tr></thead><tbody>
 <tr><td>版</td><td>版を付ける。どの案件がどの版か追える</td><td><code>.harness/lock.yaml</code></td></tr>
@@ -597,7 +597,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a>（この環境の上で動く生成の仕組み） / <a href="03-github.html">インプリメント設計「GitHub」</a>（PR・Actions・承認の設定）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:51</p>
+  <p class="updated">生成: 2027-01-01 04:07</p>
 </div>
 
 <div id="figBar">

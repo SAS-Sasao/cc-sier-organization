@@ -1952,7 +1952,7 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 <li><strong>未決のまま 1 つの形で描いた所</strong>: マスタの持ち方（Q-02）と、既存の販売管理（Q-29）（<a href="../verification-items.html">確認事項一覧</a> の AR-00-1）</li>
 <li><strong>図に描いていないこと</strong>: サービス HUB の中は、案 A・B に共通する機能の並びだけを描いた。サービスの切り方・入口の位置・MDM との関係は描いていない。顧客が改修する仕組み（L2。改修できる範囲は Q-01 で未決）は図 A-20 の AX 化の段にある</li>
 </ul>
-<p>図の部品と、いま想定している技術。動かす場所と実行環境は <a href="03-infrastructure.html">インフラ構成</a> §4 にある。</p>
+<p>図の部品と、想定する技術。動かす場所と実行環境は <a href="03-infrastructure.html">インフラ構成</a> §4 にある。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>部品</th><th>使う技術（想定）</th><th>決まっていないこと</th></tr></thead><tbody>
 <tr><td>画面</td><td>TypeScript。S3 + CloudFront で配る</td><td>画面の枠組み</td></tr>
@@ -1980,7 +1980,7 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 <tr><td>AX 化</td><td>AX 化、AX コンサルティング、★AI エージェント・AI フリー開発、★BI ツール不要・コンサル不要、★キントーン化</td><td>過去のアーキテクチャと業務知識は AWS 側に持つ方針。製品の中の AI も Claude Code と Claude に寄せる（D-11）</td><td>D-01・D-02・D-11、<a href="06-ai-driven-future.html">AI 駆動開発の将来像</a>、<a href="03-infrastructure.html">インフラ構成</a> §4・§5</td><td>Claude を呼ぶ経路（Bedrock か API か）とカスタマイズの形、知識の原本を GitHub と AWS のどちらに置くか、DWH（Q-32）、「BI ツール不要」の水準（Q-06）、キントーン化の実現方式</td></tr>
 <tr><td>AX 化: アドオン</td><td>ユーザー固有アドオン環境（サードパーティ化）</td><td>本体のコードとテーブルには入れない</td><td><a href="02-system.html">システム構成</a> §4 L2・§6</td><td>顧客が改修できる範囲（Q-01）、外部向けの入口</td></tr>
 <tr><td>本体: 入口</td><td>テナント方式、ツール</td><td>画面・アドオン・外部のどれから呼んでも、API ゲートウェイを通る</td><td>システム構成 §4、インフラ構成 §4</td><td>テナント分離の水準（Q-03）、画面の枠組み、「ツール」の中身（D365 の比較の吹き出しが指す箱。図には描いていない）</td></tr>
-<tr><td>本体: 業務アプリ</td><td>ERP、会計、HCM・GW、勤怠・経費・明細</td><td>右の列の「現状クラウドサービス」は、勤怠・経費・明細の群から矢印が出ている。言語の混在は、業務アプリとサービス HUB の間の 1 本に限る</td><td>§2・§3、システム構成 §4</td><td>店舗管理・購買の扱い（Q-31）、言語（Q-38）、会計・勤怠・経費・明細の群の分け方（Q-39）、既存アプリを統合するか連携にとどめるか（Q-30・Q-37）</td></tr>
+<tr><td>本体: 業務アプリ</td><td>ERP、会計、HCM・GW、勤怠・経費・明細</td><td>右の列の「現状クラウドサービス」は、勤怠・経費・明細の群から矢印が出ている。言語の混在は、業務アプリとサービス HUB の間の 1 本に限る</td><td>§2・§3、システム構成 §4</td><td>店舗管理・購買の扱い（Q-31）、言語（Q-38）、会計・勤怠・経費・明細の群の分け方（Q-39）と状況（未確認）、既存アプリを統合するか連携にとどめるか（Q-30・Q-37）</td></tr>
 <tr><td>本体: サービス HUB</td><td>（無し）</td><td>イベントは段階を分けて入れる</td><td><a href="15-transaction-items.html">取引の仕分けと項目</a>、<a href="05-data-future.html">データの置き場所と管理</a> §1、<a href="12-service-hub.html">サービス HUB の作り方</a></td><td>方式（N21）、共通にする範囲（Q-40）、配信の方式（Q-33）、イベントの基盤（Q-34。EventBridge・SQS は仮置き）</td></tr>
 <tr><td>本体: データ HUB・分析</td><td>★全データを保有</td><td>正本と、残すものの決まりは §1.2（D-13・D-14・D-15）</td><td>データの置き場所と管理 §1.0、インフラ構成 §4.1・§5</td><td>マスタの登録の場所（N26）、データ HUB の置き場所と同期の間隔（N27）、マスタの持ち方（Q-02）、DWH（Q-32）</td></tr>
 <tr><td>本体: 横断</td><td>（無し）</td><td>段ではなく、本体の全部の段に効く</td><td>システム構成 §4</td><td>法令への対応の水準（Q-04）。S3 Object Lock で電帳法の要件を満たせるかは未確認</td></tr>
@@ -2017,7 +2017,7 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 <p><strong>どこまで HUB に上げるかが、この製品の設計そのものだ。</strong> 上げすぎると各アプリが身動きできず、上げ足りないと統合が成立しない（Q-40: MDM にどこまで上げるか）。</p>
 <hr>
 <h2 id="h4">このシリーズの頁</h2>
-<p><strong>「どう作るか」のうち、製品の構造を扱う頁の一覧である。</strong> どの頁も作成中で、07・08 は欠番である。</p>
+<p><strong>「どう作るか」のうち、製品の構造を扱う頁の一覧である。</strong> 07・08 は欠番である。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>頁</th><th>読むと分かること</th></tr></thead><tbody>
 <tr><td>00</td><td><strong>アーキテクチャ全体像</strong>（この頁）</td><td>製品の部品のつながり、設計の重心、製品構成</td></tr>
@@ -2051,7 +2051,7 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="../pj-operation-guide.html">PJ 運営ガイド</a>（全体の図 2 枚を §1 にも載せた） / <a href="../system-implementation-design.html">システムインプリメント設計</a> / <a href="../open-questions.html">未決事項台帳</a> / <a href="../diagram-inventory.html">図の棚卸し</a>。アーキテクチャの頁は、上の「このシリーズの頁」にある</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:29</p>
+  <p class="updated">生成: 2027-01-01 04:07</p>
 </div>
 
 <div id="figBar">
