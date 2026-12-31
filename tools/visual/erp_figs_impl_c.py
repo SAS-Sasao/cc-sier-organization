@@ -4,50 +4,30 @@ from erp_parts import BG4, M, NAME, SUB, T, W, Fig, product_icon
 
 # ── 図 O-05 Claude Code で標準化すべきファイルの一覧 ──
 def standard_units_v2() -> str:
-    f = Fig("O05", 392, "Claude Code で標準化する 12 の単位の升目。行は役割、列は現状。"
-                        "標準あり 5: CLAUDE.md（201 行）、rules/（非公式。9 本）、skills/（19 種）、hooks/（26 本）、.mcp.json。"
-                        "一部・基準未定 4: memory（基準未定）、agents/（命名未統一）、settings.json（方針未定）、plugins/（版管理なし）。"
-                        "無し 3: agent-teams、keybindings、statusline 他。")
+    f = Fig("O05", 326, "Claude Code で標準化する 12 の単位を、役割ごとに並べた図。指示と記憶は CLAUDE.md・rules/・memory。"
+                        "手順と役割は skills/・agents/・agent-teams。制御と接続は hooks/・.mcp.json・settings.json。"
+                        "配布と操作・表示は plugins/・keybindings・statusline 他。")
     X0 = 124
-    CW = (W - X0) / 3
-    for i, (n, s) in enumerate((("標準あり", "5 単位"), ("一部・基準未定", "4 単位"), ("無し（作る）", "3 単位"))):
-        x = X0 + i * CW
-        f.band(x + 4, 0, CW - 8, 44, BG4)
-        f.text(x + CW / 2, 19, n, NAME, 700, T, "middle")
-        f.text(x + CW / 2, 36, s, SUB, 400, M, "middle")
+    bw = (W - X0 - 32) / 3
     f.front.append(product_icon("Claude", 8, 0, 20))
-    f.text(33, 15, "Claude Code", SUB, 700, T)
-    f.text(10, 40, "役割＼現状", SUB, 700, M)
-    rows = (
-        ("指示と記憶", ([("CLAUDE.md", "プロジェクト指示書", "201 行"), ("rules/ ※非公式", "CLAUDE.md の分割", "9 本")],
-                        [("memory", "持ち越す事実", "基準未定")],
-                        [])),
-        ("手順と役割", ([("skills/", "工程の手順＋スラッシュ", "19 種")],
-                        [("agents/", "役割（Subagent）", "命名未統一")],
-                        [("agent-teams", "並列編成の定義")])),
-        ("制御と接続", ([("hooks/", "自動実行", "26 本"), (".mcp.json", "外部接続（版を固定）", "あり")],
-                        [("settings.json", "許す・許さない操作", "方針未定")],
-                        [])),
-        ("配布と\n操作・表示", ([],
-                                [("plugins/", "配布の単位", "版管理なし")],
-                                [("keybindings", "操作の割り当て"), ("statusline 他", "表示・出力スタイル")])),
-    )
-    bw = (CW - 24) / 2
-    for li, (name, cells) in enumerate(rows):
-        y = 52 + li * 78
-        f.lane(y, 76, name, head=X0, glyph="", alt=li % 2 == 1)
-        for ci, items in enumerate(cells):
-            for k, (n, *subs) in enumerate(items):
-                f.box(X0 + ci * CW + 8 + k * (bw + 8), y + 7, bw, 62, n, subs, future=ci == 2)
-    f.legend(380, {"future": "まだ無い（作る）"})
+    f.text(33, 15, "Claude Code で標準化する 12 の単位", SUB, 700, T)
+    for i, (role, units) in enumerate((
+            ("指示と記憶", [("CLAUDE.md", "プロジェクト指示書"), ("rules/ ※非公式", "CLAUDE.md の分割"), ("memory", "持ち越す事実（基準は未決）")]),
+            ("手順と役割", [("skills/", "工程の手順＋スラッシュ"), ("agents/", "役割（Subagent）"), ("agent-teams", "並列編成の定義")]),
+            ("制御と接続", [("hooks/", "自動実行"), (".mcp.json", "外部接続（版を固定）"), ("settings.json", "許す・許さない操作（方針は未決）")]),
+            ("配布と\n操作・表示", [("plugins/", "配布の単位"), ("keybindings", "操作の割り当て"), ("statusline 他", "表示・出力スタイル")]))):
+        y = 28 + i * 74
+        f.lane(y, 72, role, head=X0, glyph="", alt=i % 2 == 1)
+        for k, (name, sub) in enumerate(units):
+            f.box(X0 + 8 + k * (bw + 8), y + 9, bw, 54, name, sub)
     return f.svg()
 
 
 # ── 図 O-08 標準化の 2 軸 ──
 def std_axes_v2() -> str:
-    f = Fig("O08", 552, "開発環境の標準化とプロダクトの標準化の比べ。開発環境はいつでも直せる。12 の単位があり、変えると開発のやり方が変わる。"
-                        "走りながら直してよい。現状は標準あり 5、一部 4、無し 3。プロダクトは後から直せない。8 の単位があり、"
-                        "変えると顧客のデータが影響を受けて移行が必要になる。概要設計までに決める（1 月の対象）。8 単位すべて未着手。"
+    f = Fig("O08", 496, "開発環境の標準化とプロダクトの標準化の比べ。開発環境はいつでも直せる。12 の単位があり、変えると開発のやり方が変わる。"
+                        "走りながら直してよい。プロダクトは後から直せない。8 の単位があり、"
+                        "変えると顧客のデータが影響を受けて移行が必要になる。概要設計までに決める。"
                         "先に決めるのはプロダクトの側。")
     X0, XM = 104, 524
     lx, lw = X0 + 10, XM - X0 - 20
@@ -76,12 +56,11 @@ def std_axes_v2() -> str:
 
     for k, (name, left, right) in enumerate((
             ("変えると", ("開発のやり方が変わる",), ("顧客のデータが影響を受ける", "移行が必要になる")),
-            ("決める時期", ("走りながら直してよい",), ("概要設計までに決める", "1 月の対象")),
-            ("現状", ("標準あり 5 / 一部 4 / 無し 3", "内訳は図 O-05"), ("8 単位すべて未着手",)))):
+            ("決める時期", ("走りながら直してよい",), ("概要設計までに決める",)))):
         y = 336 + k * 56
         f.lane(y, 56, name, head=X0, glyph="", alt=k % 2 == 1)
         for x, w, (n, *s) in ((lx, lw, left), (rx, rw, right)):
             f.box(x, y + 6, w, 44, n, s)
-    f.text(X0 + 10, 524, "先に決めるのは右側。取り返しがつかないのは右側だから", NAME, 700)
-    f.legend(542, {"main": "本書が扱う側"})
+    f.text(X0 + 10, 468, "先に決めるのは右側。取り返しがつかないのは右側だから", NAME, 700)
+    f.legend(486, {"main": "本書が扱う側"})
     return f.svg()

@@ -23,11 +23,11 @@
   <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
-  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
-  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
-  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
-  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
-  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">ERP 製品</text>
   <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
   <a href="architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
   <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -53,7 +53,7 @@
   <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
   </a>
-  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">AI 駆動開発</text>
   <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
   <a href="system-implementation-design.html"><title>システムインプリメント設計を開く</title>
   <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -104,7 +104,7 @@
   <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
   </a>
-  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">入力と計画</text>
   <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
   <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
@@ -114,13 +114,13 @@
   <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
   </a>
-  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">要件定義から先の文書</text>
   <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
   <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
   <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
-  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">PJ 運営</text>
   <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
   <a href="diagram-inventory.html"><title>図の棚卸しを開く</title>
   <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -143,8 +143,8 @@
   <text x="598.911" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">改版履歴</text>
   </a>
   <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">確認事項一覧</text>
-  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">確認事項一覧</text>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">学習</text>
   <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
   <a href="basics/00-curriculum.html"><title>学習ロードマップを開く</title>
   <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -220,10 +220,10 @@
 | 文書 | 件数（確かめた物を含む） |
 |---|---|
 | [PJ 運営ガイド](#pm-01) | 15 |
-| [事前整理の計画](#pm-02) | 8 |
+| [事前整理の計画](#pm-02) | 9 |
 | [成果物一覧](#pm-03) | 7 |
 | [未決事項台帳](#pm-04) | 6 |
-| [図の棚卸し](#pm-05) | 7 |
+| [図の棚卸し](#pm-05) | 8 |
 | [改版履歴](#pm-06) | 1 |
 | [確認事項一覧](#pm-07) | 1 |
 | [図の描き方](#pm-08) | 2（ほかに [図の棚卸し](#pm-05) の節） |
@@ -298,7 +298,7 @@
 4. §12.1・§12.3 の実測値は本リポジトリのもので、GrowthNow 開発には別途計測が要る
 5. 工数・コストの実績値を持っていない。§16 は方針のみ
 6. 本ガイドは運用して検証していない（v0.1 素案）
-7. §1.2 のシステムアーキテクチャ全体図（図 A-01）は、未決事項台帳で未決の 2 点（Q-02: 全データの持ち方 / Q-29: 既存アプリの中身）を 1 つの形で描いている。Q-02 には仮置きの印があり、Q-29（販売管理の「ベータ版」）には印が無い。詳細は確認事項一覧の AR-00-1
+7. §1.2 のシステムアーキテクチャ全体図（図 A-01）は、未決事項台帳で未決の 2 点（Q-02: 全データの持ち方 / Q-29: 既存アプリの中身）を 1 つの形で描いている。Q-02 には仮置きの印があり、Q-29（販売管理。ベータ版があるという聞き取りは PM-02-9）には印が無い。詳細は確認事項一覧の AR-00-1
 8. §1.1 の全体イメージ詳細（図 A-20）は素案で、ブループリントの読み取りにオーナー未確認の解釈を含む。製品構成や方式の決定は図ではなく未決事項台帳（Q-NN）と各アーキテクチャ文書に従う。システムアーキテクチャ全体図（図 A-01）は、Q-02（全データの持ち方）と Q-03（テナントの分離水準）を 1 つの形（Aurora 1 クラスタ・RLS。RLS は行レベルセキュリティ、[インフラ構成](architecture/03-infrastructure.md) §10）で描いている。同じ図の Java は生産管理の仮置き（Q-38: 言語を Python に統一するか は未決）。詳細は確認事項一覧の AR-00-5〜AR-00-11
 9. 2026-12-17 の組み替えで置いた枠だけの章（§5.2 変更の受け付け・§7 コミュニケーション管理・§8 課題管理・§9 障害管理・§10 リスク管理・§13 品質管理・§15 セキュリティ・情報管理・§17 運用・保守への引渡し管理）は、「決めること（案）」を並べただけで、社内の既存の運営ルールと照らしていない。項目の過不足は未確認
 10. §2.3 の AI の役割と §14.1 のツールの表は、2026-12-17 時点の他文書（D-11・D-12・2 つのブループリントの読み方 §2.5）からの要約で、実際の運用で確かめていない
@@ -322,6 +322,7 @@
 6. 期限が 12/12 の未決 7 件（Q-15・Q-16・Q-24・Q-25・Q-27・Q-31・Q-39）と、柱を止める Q-13（既存顧客の移行か新規開拓か。2026-12-17 に D-16 で決定）・Q-40（MDM に上げる範囲。期限の 12/19 も過ぎて未決）が、P1〜P2 に答えを得られる見込みは確かめていない
 7. 費用試算（1-6）に必要な AWS の料金は、まだ取得していない
 8. §2.2 の全体イメージ詳細（図 A-20）は素案。描き直す条件として 2-1・2-5 を挙げたが、Q-39（会計・勤怠・経費・明細をどの群に置くか）など[アーキテクチャ全体像](architecture/00-overview.md)の未確認点（確認事項一覧の AR-00-3・AR-00-6）も図に影響する
+9. §2.4 の成熟度（ほぼ完成 / ベータ版 / PoC）はオーナーからの聞き取り（2026-12-09）で、実物のコード・画面・データを見ていない。店舗管理と、会計 / 経費 / 明細発行の状況は未確認（Q-31 / Q-39）
 
 <!-- 節の目印 --><a id="pm-03" style="scroll-margin-top:56px"></a>
 
@@ -347,7 +348,7 @@
 2. 期限はこちらで割り振った案で、関係者と合意していない。§4 の「決める人・期限」も案
 3. 「決める人」の多くがオーナーになっている。実際の決裁者は Q-25（実際の体制）が埋まるまで不明
 4. 各問いの難易度・調査工数を見積もっていない
-5. 台帳と他の文書で前提が食い違っている箇所がある。システムアーキテクチャ全体図（図 A-01。[アーキテクチャ全体像](architecture/00-overview.md) §1.2）は「マスタはデータ HUB 方式」「販売管理はベータ版がある」を 1 つの形で描いているが（仮置きの印があるのは前者だけ）、台帳では Q-02（全データの持ち方）と Q-29（既存アプリの中身）が未決。販売管理の言語（Python）は仮置きの印つきで描いている（確認事項一覧の AR-00-1）
+5. 台帳と他の文書で前提が食い違っている箇所がある。システムアーキテクチャ全体図（図 A-01。[アーキテクチャ全体像](architecture/00-overview.md) §1.2）は「マスタはデータ HUB 方式」と、既存の販売管理を使う形を 1 つの形で描いているが（仮置きの印があるのは前者だけ）、台帳では Q-02（全データの持ち方）と Q-29（既存アプリの中身）が未決。販売管理の言語（Python）は仮置きの印つきで描いている（確認事項一覧の AR-00-1）
 6. §5.1 の「効く箇所」は各文書から未決の章を移したときの記載のままで、節の番号を文書の現状と 1 件ずつ突き合わせてはいない。§5.2 の索引は本文に ID が出てくる節を機械で拾ったもので、出てくることと依存していることは同じではない
 
 <!-- 節の目印 --><a id="pm-05" style="scroll-margin-top:56px"></a>
@@ -362,7 +363,8 @@
 4. JavaScript を使う図はまだ 1 つも作っておらず、生成器での動作も未検証（SVG のみ確認済み）
 5. 印刷・PDF 書き出し時の見え方を確認していない
 6. Word / PowerPoint へ図をどう持ち込むかが未定（Q-10 / Q-11 / Q-12）
-7. 図が 1 画面に収まることは、表示域 1366×625 と 1536×785 の画面を機械で撮って確かめた。実物のノートパソコンのブラウザと、スマートフォンの実機では見ていない。図 A-20 を除く図のうち 10 枚（図 A-01・A-04・A-19・A-22・A-23・A-24・A-27・A-32・E-01・Y-05）は、1366×625 で箱の名前が 6.3〜8.9px になり、横長に組み直すまでは「拡大」で読む前提。補いの字は、この 10 枚で 5.6px まで、ほかの 8 枚（図 A-10・A-16・A-17・A-26・A-30・A-31・B-10・R-03）で 8.2〜8.97px になる
+7. 図が 1 画面に収まることは、表示域 1366×625 と 1536×785 の画面を機械で撮って確かめた。実物のノートパソコンのブラウザと、スマートフォンの実機では見ていない。縮めた後の箱の名前は、図 A-20 を除いて 1366×625 で 9px 以上。補いの字はそれより小さく、横長に並べ直した 11 枚（図 A-01・A-04・A-19・A-22・A-23・A-24・A-27・A-32・E-01・O-09・Y-05）で 7.7〜9.7px、ほかの 8 枚（図 A-10・A-16・A-17・A-26・A-30・A-31・B-10・R-03）で 8.2〜8.97px、図 A-36・A-38 で 7.9px（番号の輪の数字は 7.0px）、図 A-37 で 7.0px になる
+8. ブラウザの倍率を上げても、表示域の幅が 1125px 以上で高さが 560px 以上のうちは、図を画面に合わせて縮めたままにする。1536×785 の 125% や 1920×950 の 150% では、図の字が 100% のときとほとんど変わらない。それより倍率を上げるか、図の「拡大」で読む
 
 <!-- 節の目印 --><a id="pm-06" style="scroll-margin-top:56px"></a>
 
@@ -393,12 +395,12 @@
 
 <!-- 節の目印 --><a id="ar-00" style="scroll-margin-top:56px"></a>
 
-## AR-00 00 アーキテクチャ全体像 — 製品の部品のつながりと、いま有る物・無い物（ブループリント）
+## AR-00 00 アーキテクチャ全体像 — 製品の部品と、そのつながり（ブループリント）
 
-文書: [00 アーキテクチャ全体像 — 製品の部品のつながりと、いま有る物・無い物（ブループリント）](architecture/00-overview.md)
+文書: [00 アーキテクチャ全体像 — 製品の部品と、そのつながり（ブループリント）](architecture/00-overview.md)
 
 1. システムアーキテクチャ全体図（図 A-01）は、未決事項台帳で未決の 2 点（Q-02 マスタの持ち方 / Q-29 既存販売管理の実態）を 1 つの形で描いている。Q-02 には仮置きの印があり、Q-29 には印が無い。オーナー発言が根拠で、台帳側と揃えていない（`system-architect` の指摘）
-2. §2 の成熟度（ほぼ完成 / ベータ版 / PoC）はオーナーからの聞き取りで、実物のコード・画面・データを見ていない
+2. アプリごとの成熟度（図 A-02）は[事前整理の計画](pre-project-plan.md) §2.4 へ移した。聞き取りで実物を見ていないことは、PM-02-9 にある
 3. 店舗管理と、会計 / 経費 / 明細発行の状況は未確認（Q-31 / Q-39）
 4. §3 で HUB に上げる範囲（どの取引まで共通化するか）は線引きしていない（Q-40）
 5. 全体イメージ詳細（図 A-20）・システムアーキテクチャ全体図（図 A-01）の箱を 1 つずつ突き合わせてはいない。2 つの HUB の分け方はオーナーの言葉からの筆者の解釈を含み（[データの置き場所と管理](architecture/05-data-future.md) §1.0）、サービス HUB の方式（N21）とデータ HUB の置き場所（N27）は未決のまま描いている。全体図でデータ HUB の中に S3（原本）を置いたのは筆者の配置
@@ -653,7 +655,7 @@
 45. G1・G2 のデータモデル・構成の流れと知識の置き場所では AWS を使わない。環境（⑥）と運用（⑦）の AWS は検証環境ができたときから使う案で、検証環境をいつ作るかは決まっていない（D-12 の時点で「まだ無い」）
 46. 近い将来で「本番環境の操作は人の承認のまま」とした範囲（どの操作を本番環境の操作とみなすか、AWS Ops Agent の承認付きの操作とどう対応させるか）は設計していない（N42）
 47. awslabs の MCP サーバーを手元で動かして、東京のリージョンの API を読めるかは試していない（[環境のコード化と、運用保守の AI との協業](architecture/11-env-and-operation.md) §2 の調べる手段の比較）
-48. 生成の段階 G1〜G3 の時期（§6）は案で、合意していない。1/31 の意味の決定（D-10）に合わせて G1 を事前整理中と呼んだのは筆者の読みで、1 月という時期は変えていない。2 月からの要件定義の前半をどの段階で行うか、G1 に置いたタスク「グリル・要件」（要件の Issue を出す）を要件定義に移すかは決まっていない
+48. 生成の段階 G1〜G3 の時期（§6）は案で、合意していない。1/31 の意味の決定（D-10）に合わせて G1 を「事前整理の間」と呼んだのは筆者の読みで、月は事前整理の計画 3-3 が持つ。2 月からの要件定義の前半をどの段階で行うか、G1 に置いたタスク「グリル・要件」（要件の Issue を出す）を要件定義に移すかは決まっていない
 49. 将来の形（図 A-38）は案で、作っていない。複数の案件で同じ知識を引けるか、言葉の意味で探して役に立つ知識が出るかは試していない。いまの形との違いを、人の読み手が図だけで読み取れるかも確かめていない
 50. お試し案件の main への取り込みは所有者のアカウントで行われているが、1 件ごとに人が中身を見たかは、記録からは分からない。実装の記録 3 本には「人は手元にいない」とあり、起動と仕様の答えを人がどこまでしたかも、記録からは分からない
 51. 知識を AWS Glue へ渡す仕組み（図 A-37）は、AWS の公式文書の読み取りで描いた案で、動かしていない。登録と検索の費用、参照リンクの先を読む権限の渡し方、本文を直したときに目録とずれないか、日本語の検索がどこまで当たるかは確かめていない
@@ -779,7 +781,7 @@
 
 文書: [インプリメント設計 01 AI 駆動開発の環境（Claude Code）](implementation/01-claude-code.md)
 
-1. 標準化の単位（図 O-05）の数（Skill 19 種・hooks 26 本など）は 2026-12-07 前後の実測のままで、数え直していない（親から分けたときも中身は変えていない）
+1. 標準化の 12 の単位（図 O-05）の現状は、2026-12-07 前後の実測のままで、数え直していない。標準あり 5: CLAUDE.md（201 行）・rules/（非公式。9 本）・skills/（19 種）・hooks/（26 本）・.mcp.json。一部・基準未定 4: memory（基準未定）・agents/（命名未統一）・settings.json（方針未定）・plugins/（版管理なし）。無し 3: agent-teams・keybindings・statusline 他
 2. X-03 ルール体系・X-06 秘密情報管理・X-07 権限設計・X-10 コスト管理は、親（[システムインプリメント設計](system-implementation-design.md)）§3 で必要とした仕組みだが、本書では決めることを書いていない
 3. 社内に既存の開発標準があるかを確認していない（Q-24）。あれば本書と衝突する
 4. 標準の置き場を汎用版にした（システムインプリメント設計 §4.1）が、decision-cockpit 側の Skill 構成と中身を比べて決めたものではない

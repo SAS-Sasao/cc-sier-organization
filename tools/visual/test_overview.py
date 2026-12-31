@@ -239,6 +239,21 @@ class Switch(unittest.TestCase):
         self.assertIn("<p>後の文</p>", page)
         self.assertRegex(page, r"\.fig>svg\.fit\{[^}]*max-height:[^}]*100dvh")       # 画面の高さの上限
 
+    def test_横長の図だけ広い枠に入る(self):
+        svg = '<svg viewBox="0 -28 {0} 628" class="fit" role="img" aria-label="図" style="max-width:1084px">\n  <path d="M0 0"/>\n</svg>'
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t) / "docs" / "erp"
+            d.mkdir(parents=True)
+            shutil.copy(ROOT / "docs/index.html", d.parent / "index.html")
+            for n in ("requirements-deliverables.md", "open-questions.md"):
+                shutil.copy(ROOT / "docs/erp" / n, d / n)
+            (d / "a.md").write_text("# 試し\n\n" + svg.format(1684) + "\n\n文\n\n" + svg.format(1084) + "\n", encoding="utf-8")
+            subprocess.run(["bash", str(ROOT / ".claude/hooks/generate-erp-html.sh")], cwd=t, check=True, capture_output=True,
+                           env={**os.environ, "CLAUDE_PROJECT_DIR": t})
+            page = (d / "a.html").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r'<div class="(fig[^"]*)"([^>]*)>\s*<svg viewBox="0 -28 (\d+)', page),
+                         [("fig wide", ' style="--vb:1684"', "1684"), ("fig", "", "1084")])
+
 
 if __name__ == "__main__":
     unittest.main()

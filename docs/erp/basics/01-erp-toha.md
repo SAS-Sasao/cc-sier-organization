@@ -23,11 +23,11 @@
   <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
-  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
-  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
-  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
-  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
-  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">ERP 製品</text>
   <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
   <a href="../architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
   <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -53,7 +53,7 @@
   <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
   </a>
-  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">AI 駆動開発</text>
   <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
   <a href="../system-implementation-design.html"><title>システムインプリメント設計を開く</title>
   <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -104,7 +104,7 @@
   <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
   </a>
-  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">入力と計画</text>
   <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
   <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
@@ -114,13 +114,13 @@
   <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
   </a>
-  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">要件定義から先の文書</text>
   <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
   <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
   <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
-  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">PJ 運営</text>
   <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
   <a href="../diagram-inventory.html"><title>図の棚卸しを開く</title>
   <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -146,14 +146,14 @@
   <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">確認事項一覧</text>
   </a>
-  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">学習</text>
   <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
   <a href="../basics/00-curriculum.html"><title>学習ロードマップを開く</title>
   <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="159" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">学習ロードマップ</text>
   </a>
   <rect x="293.36" y="554" width="111.134" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="302.36" y="573" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">ERP とは何か</text>
+  <text x="302.36" y="573" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">ERP とは何か</text>
   <a href="../basics/02-kaikei.html"><title>会計の基本を開く</title>
   <rect x="412.494" y="554" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="421.494" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">会計の基本</text>
@@ -266,23 +266,23 @@
   <path d="M796 248 L820 248" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aIA1)"/>
   <rect x="10" y="104" width="260" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <g transform="translate(17.0,130.0)"><circle cx="10.00" cy="5.67" r="4.17" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.00 19.17 Q2.50 11.00 10.00 11.00 Q17.50 11.00 18.00 19.17" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="154" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">受注を 1 回だけ入力</text>
+  <text x="154" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">受注を 1 回だけ入力</text>
   <text x="154" y="153" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">入力する人も、入力する場所も 1 つ</text>
   <path d="M380.0,87.0 A135.0,7.0 0 0 1 650.0,87.0 V193.0 A135.0,7.0 0 0 1 380.0,193.0 Z" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/><path d="M380.0,87.0 A135.0,7.0 0 0 0 650.0,87.0" fill="none" stroke="var(--accent)" stroke-width="1.3"/>
-  <text x="515" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">同じ 1 件のデータ</text>
+  <text x="515" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">同じ 1 件のデータ</text>
   <text x="515" y="151" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">見え方は部門ごとに違うが、</text>
   <text x="515" y="168" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">元になっているデータは同じ</text>
   <rect x="820" y="6" width="254" height="52" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="947" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">営業</text>
+  <text x="947" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">営業</text>
   <text x="947" y="45" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">受注残として見える</text>
   <rect x="820" y="78" width="254" height="52" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="947" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">在庫</text>
+  <text x="947" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">在庫</text>
   <text x="947" y="117" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">引当がかかる</text>
   <rect x="820" y="150" width="254" height="52" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="947" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">会計</text>
+  <text x="947" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">会計</text>
   <text x="947" y="189" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">売掛金が立つ</text>
   <rect x="820" y="222" width="254" height="52" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="947" y="244" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">経営</text>
+  <text x="947" y="244" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">経営</text>
   <text x="947" y="261" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">売上見込みに反映</text>
   <text x="325" y="132" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">記録する</text>
   <text x="723" y="131" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">同じデータを見る</text>
@@ -314,7 +314,7 @@
 - **この資料の読み手が受け持つ中心**: 販売管理と生産管理で、店舗管理も対象に含む。HCM・会計・勤怠・経費・明細発行は、連携先として理解が要る
 - **ブループリントを読むときの注意**: 中心の販売管理・生産管理は図に明記されていない。**図だけを読むと範囲を取り違える**
 
-残っている仕事の本体は連携層である。その理由と、既存アプリのブラッシュアップの意味がモジュールごとに違うことは [アーキテクチャ全体像](../architecture/00-overview.md) §2、群の分け方は同書 §3 にある。モジュールの一覧はブループリント、できている度合いはオーナー確認による。
+残っている仕事の本体は連携層である。その理由と、既存アプリのブラッシュアップの意味がモジュールごとに違うことは [事前整理の計画](../pre-project-plan.md) §2.4、群の分け方は [アーキテクチャ全体像](../architecture/00-overview.md) §3 にある。モジュールの一覧はブループリント、できている度合いはオーナー確認による。
 
 ---
 
@@ -424,28 +424,28 @@ ERP で分割を選ぶ場合、**「仕訳が二重に立たない」「マス�
   <text x="104" y="23" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">仕訳の IF は「モジュール間」でなく「既存システム連携」（Q-30）</text>
   <text x="16" y="189" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">新規</text>
   <rect x="16" y="36" width="210" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="121" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">販売管理</text>
+  <text x="121" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">販売管理</text>
   <text x="121" y="73" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">売上計上</text>
   <rect x="16" y="92" width="210" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="121" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">生産管理</text>
+  <text x="121" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">生産管理</text>
   <text x="121" y="129" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">原価計上</text>
   <rect x="16" y="202" width="210" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="121" y="222" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">経費管理</text>
+  <text x="121" y="222" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">経費管理</text>
   <text x="121" y="239" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">費用計上</text>
   <rect x="16" y="258" width="210" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="121" y="278" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">勤怠 → 給与</text>
+  <text x="121" y="278" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">勤怠 → 給与</text>
   <text x="121" y="295" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">人件費</text>
   <rect x="628" y="122" width="214" height="94" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
-  <text x="735" y="156.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">会計（GL）</text>
+  <text x="735" y="156.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">会計（GL）</text>
   <text x="735" y="173.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">総勘定元帳</text>
   <text x="735" y="190.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">追記のみ・締めでロック</text>
   <text x="400" y="52" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">仕訳（既存システム連携）</text>
   <text x="400" y="218" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">仕訳</text>
   <rect x="906" y="98" width="168" height="50" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="990" y="119" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">試算表</text>
+  <text x="990" y="119" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">試算表</text>
   <text x="990" y="136" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">締めた結果</text>
   <rect x="906" y="190" width="168" height="50" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="990" y="211" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">決算書</text>
+  <text x="990" y="211" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">決算書</text>
   <text x="990" y="228" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">年度の確定</text>
   <text x="10" y="344" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
   <rect x="50" y="332" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>

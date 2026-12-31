@@ -23,11 +23,11 @@
   <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
-  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
-  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
-  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
-  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
-  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">ERP 製品</text>
   <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
   <a href="architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
   <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -53,7 +53,7 @@
   <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
   </a>
-  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">AI 駆動開発</text>
   <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
   <a href="system-implementation-design.html"><title>システムインプリメント設計を開く</title>
   <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -104,7 +104,7 @@
   <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
   </a>
-  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">入力と計画</text>
   <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
   <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
@@ -114,13 +114,13 @@
   <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
   </a>
-  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">要件定義から先の文書</text>
   <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
   <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
   <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
-  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">PJ 運営</text>
   <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
   <a href="diagram-inventory.html"><title>図の棚卸しを開く</title>
   <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -135,7 +135,7 @@
   <text x="373.62" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">PJ 運営ガイド</text>
   </a>
   <rect x="489.811" y="502" width="92.1" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="498.811" y="521" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">成果物一覧</text>
+  <text x="498.811" y="521" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">成果物一覧</text>
   <a href="revision-history.html"><title>改版履歴を開く</title>
   <rect x="589.911" y="502" width="77.68" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="598.911" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">改版履歴</text>
@@ -144,7 +144,7 @@
   <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">確認事項一覧</text>
   </a>
-  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">学習</text>
   <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
   <a href="basics/00-curriculum.html"><title>学習ロードマップを開く</title>
   <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -538,41 +538,41 @@ AI 駆動開発の将来像（`AR-06`）と、そこから分けた 3 本（`AR-
   <text x="138" y="629.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">管理ドキュメント（全フェーズで使う）</text>
   <text x="138" y="647.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">F-1 未決事項台帳 ／ PJ 運営ガイド ／ F-3 WBS・体制図</text>
   <rect x="139" y="47" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="220" y="73.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">企画書 A-1〜A-9</text>
+  <text x="220" y="73.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">企画書 A-1〜A-9</text>
   <text x="220" y="90.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">背景・市場・競合</text>
   <text x="220" y="107.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">価格・ロードマップ</text>
   <rect x="331" y="139" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="412" y="157" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">業務要件定義書</text>
+  <text x="412" y="157" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">業務要件定義書</text>
   <text x="412" y="174" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">業務一覧・業務フロー・</text>
   <text x="412" y="191" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">法令要件</text>
   <text x="412" y="208" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">B-2〜B-4 ほか</text>
   <rect x="523" y="231" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="604" y="257.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">システム要件定義書</text>
+  <text x="604" y="257.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">システム要件定義書</text>
   <text x="604" y="274.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">機能一覧・権限・非機能</text>
   <text x="604" y="291.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">C-1・C-3・D-1 ほか</text>
   <rect x="523" y="323" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="604" y="349.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概念データモデル</text>
+  <text x="604" y="349.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">概念データモデル</text>
   <text x="604" y="366.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">主要エンティティと関連</text>
   <text x="604" y="383.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">C-4</text>
   <rect x="715" y="323" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="796" y="349.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">論理データモデル</text>
+  <text x="796" y="349.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">論理データモデル</text>
   <text x="796" y="366.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">共通マスタ・テナント方式</text>
   <text x="796" y="383.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">G-1（案）</text>
   <rect x="523" y="415" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="604" y="433" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">外部 IF 一覧</text>
+  <text x="604" y="433" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">外部 IF 一覧</text>
   <text x="604" y="450" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">内部 8 / 外部 11 /</text>
   <text x="604" y="467" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">商流 3</text>
   <text x="604" y="484" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">C-5</text>
   <rect x="715" y="415" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="796" y="441.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">外部 IF 設計</text>
+  <text x="796" y="441.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">外部 IF 設計</text>
   <text x="796" y="458.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">項目・電文・エラー処理</text>
   <text x="796" y="475.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">G-2（案）</text>
   <rect x="715" y="511" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="796" y="537.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">アーキテクチャ方針</text>
+  <text x="796" y="537.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">アーキテクチャ方針</text>
   <text x="796" y="554.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">全体図 A-01 の確定版</text>
   <text x="796" y="571.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">G-3（案）</text>
   <rect x="907" y="511" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="988" y="546" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">詳細設計・実装</text>
+  <text x="988" y="546" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">詳細設計・実装</text>
   <text x="988" y="563" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ここから先</text>
   <text x="418" y="274" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">法令要件</text>
   <text x="10" y="686" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">成果物名は正式決定前の呼び名。（案）の付く ID は、概要設計の成果物の案</text>

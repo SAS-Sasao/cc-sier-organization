@@ -23,11 +23,11 @@
   <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
-  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
-  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
-  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
-  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
-  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">ERP 製品</text>
   <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
   <a href="architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
   <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -53,7 +53,7 @@
   <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
   </a>
-  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">AI 駆動開発</text>
   <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
   <a href="system-implementation-design.html"><title>システムインプリメント設計を開く</title>
   <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -104,7 +104,7 @@
   <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
   </a>
-  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">入力と計画</text>
   <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
   <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
@@ -114,20 +114,20 @@
   <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
   </a>
-  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">要件定義から先の文書</text>
   <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
   <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
   <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
-  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">PJ 運営</text>
   <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
   <a href="diagram-inventory.html"><title>図の棚卸しを開く</title>
   <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="159" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">図の棚卸し</text>
   </a>
   <rect x="250.1" y="502" width="106.52" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="259.1" y="521" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">未決事項台帳</text>
+  <text x="259.1" y="521" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">未決事項台帳</text>
   <a href="pj-operation-guide.html"><title>PJ 運営ガイドを開く</title>
   <rect x="364.62" y="502" width="117.191" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="373.62" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">PJ 運営ガイド</text>
@@ -144,7 +144,7 @@
   <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">確認事項一覧</text>
   </a>
-  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">学習</text>
   <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
   <a href="basics/00-curriculum.html"><title>学習ロードマップを開く</title>
   <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -478,10 +478,10 @@
 | Q-02 | アーキテクチャ全体像 §1.2 のシステムアーキテクチャ全体図（図 A-01）のデータ HUB の Aurora PostgreSQL | スキーマ設計が始まらない |
 | Q-32 | アーキテクチャ全体像 §1.2 のシステムアーキテクチャ全体図（図 A-01）の分析・活用「DWH・クエリ基盤」 | 分析側が組めない |
 | Q-01 | アーキテクチャ全体像 §1.3 のアドオンの段（全体イメージ詳細（図 A-20）では AX 化の段） | データモデルを固定できない |
-| Q-29 / Q-30 | アーキテクチャ全体像 §1.2 のシステムアーキテクチャ全体図（図 A-01）の成熟度バッジ | 統合か連携かで、HUB への同期の重さが変わる |
+| Q-29 / Q-30 | 事前整理の計画 §2.4 の業務アプリの成熟度（図 A-02） | 統合か連携かで、HUB への同期の重さが変わる |
 | N21 | アーキテクチャ全体像 §1.2 のシステムアーキテクチャ全体図（図 A-01）のサービス HUB（「未決 N21」の札） | 入口と共通サービスの描き方が変わる |
 | N26・N27 | アーキテクチャ全体像 §1.2 のシステムアーキテクチャ全体図（図 A-01）のデータ HUB | データ HUB の中身と同期の線が決まらない |
-| Q-31 / Q-38 / Q-39 | アーキテクチャ全体像 §1.2・§3 の業務アプリ | アプリの数と言語、仕訳を受ける側が決まらない |
+| Q-31 / Q-38 / Q-39 | アーキテクチャ全体像 §1.2・§3 の業務アプリと、事前整理の計画 §2.4 | アプリの数と言語、仕訳を受ける側が決まらない |
 | D-12 | アーキテクチャ全体像 §1.1 の全体イメージ詳細（図 A-20）の環境の段 | PoC から本番へ移す扱いと、Vercel を扱う標準は未決 |
 
 #### [Aurora と Glue への反映](architecture/16-aurora-glue.md)
@@ -609,10 +609,10 @@
 | 文書 | 出てくる未決（節） |
 |---|---|
 | [PJ 運営ガイド](pj-operation-guide.md) | Q-01（§1.3）、Q-03（§1.3）、Q-07（§14.3）、Q-10（全体の見取り図・§6.2）、Q-11（全体の見取り図・§6.2）、Q-12（§6.2）、Q-25（全体の見取り図・§2・§2.1）、Q-31（§1.3）、Q-32（§1.3）、Q-38（§1.2）、Q-39（§1.3）、N7（§2.3）、N10（§2.3）、N11（§2.3）、N13（§2.3）、N14（§2.3）、N21（§1.3）、N26（§1.3）、N27（§1.3）、N31（§2.3・§15）、N32（§2.3）、N33（§2.3）、N34（§2.3・§15）、N41（§2.3）、N42（§2.3） |
-| [事前整理の計画](pre-project-plan.md) | Q-04（§4）、Q-14（§2.1・§3・§5）、Q-15（§0・§2.1・§3）、Q-16（§2.1・§3）、Q-24（§2.3）、Q-25（§5）、Q-29（§0）、Q-33（§2.2・§5）、Q-34（§2.1）、Q-38（§2.2・§3）、Q-40（§0・§2.2・§5）、Q-41（§2.1・§3・§5）、N1（§2.2）、N6（§3）、N7（§2.3）、N10（§2.3）、N16（§2.2）、N19（§2.2）、N20（§3）、N21（§2.2・§3）、N22（§3）、N23（§2.1）、N24（§3・§4・§5）、N25（§3）、N26（§3）、N27（§2.2・§3） |
+| [事前整理の計画](pre-project-plan.md) | Q-04（§4）、Q-14（§2.1・§3・§5）、Q-15（§0・§2.1・§3）、Q-16（§2.1・§3）、Q-24（§2.3）、Q-25（§5）、Q-29（§0）、Q-31（§2.4）、Q-33（§2.2・§5）、Q-34（§2.1）、Q-38（§2.2・§2.4・§3）、Q-39（§2.4）、Q-40（§0・§2.2・§5）、Q-41（§2.1・§3・§5）、N1（§2.2）、N6（§3）、N7（§2.3）、N10（§2.3）、N16（§2.2）、N19（§2.2）、N20（§3）、N21（§2.2・§3）、N22（§3）、N23（§2.1）、N24（§3・§4・§5）、N25（§3）、N26（§3）、N27（§2.2・§3） |
 | [成果物一覧](requirements-deliverables.md) | Q-01（§2.1・§4.2）、Q-02（§4.2）、Q-04（§1・§2.1）、Q-12（§5）、Q-14（§1）、Q-40（凡例（ID・タグ・記号））、Q-41（§1）、N21（凡例（ID・タグ・記号）・§2.2）、N24（§1） |
 | [図の棚卸し](diagram-inventory.md) | Q-14（§2・§4）、Q-25（§2）、N7（§2） |
-| [アーキテクチャ全体像](architecture/00-overview.md) | Q-01（§1.2・§1.3）、Q-02（§1.2・§1.3）、Q-03（§1.2・§1.3）、Q-04（§1.3）、Q-06（§1.2・§1.3）、Q-15（§1.3）、Q-29（§1.2）、Q-30（§1.3）、Q-31（§1.1・§1.2・§1.3・§2・§3）、Q-32（§1.2・§1.3）、Q-33（§1.3）、Q-34（§1.3）、Q-37（§1.3）、Q-38（§1.2・§1.3）、Q-39（§1.2・§1.3・§2・§3）、Q-40（§1.3・§3）、Q-41（§1.3）、N1（§1.3）、N3（§1.2）、N6（§1.3）、N7（§1.2・§1.3）、N10（§1.3）、N11（§1.3）、N14（§1.3）、N21（冒頭・§1.2・§1.3）、N22（§1.2）、N26（§1.2・§1.3）、N27（冒頭・§1.2・§1.3）、N31（§1.3）、N41（§1.3） |
+| [アーキテクチャ全体像](architecture/00-overview.md) | Q-01（§1.2・§1.3）、Q-02（§1.2・§1.3）、Q-03（§1.2・§1.3）、Q-04（§1.3）、Q-06（§1.2・§1.3）、Q-15（§1.3）、Q-29（§1.2）、Q-30（§1.3）、Q-31（§1.1・§1.2・§1.3・§3）、Q-32（§1.2・§1.3）、Q-33（§1.3）、Q-34（§1.3）、Q-37（§1.3）、Q-38（§1.2・§1.3）、Q-39（§1.2・§1.3・§2・§3）、Q-40（§1.3・§3）、Q-41（§1.3）、N1（§1.3）、N3（§1.2）、N6（§1.3）、N7（§1.2・§1.3）、N10（§1.3）、N11（§1.3）、N14（§1.3）、N21（冒頭・§1.2・§1.3）、N22（§1.2）、N26（§1.2・§1.3）、N27（冒頭・§1.2・§1.3）、N31（§1.3）、N41（§1.3） |
 | [ビジネスアーキテクチャ](architecture/01-business.md) | Q-01（§1.3・§3.1・§4.3・§8）、Q-06（§1.3・§3.1・§3.2・§4.1・§4.2・§8）、Q-14（冒頭・§6・§7・この文書の管理）、Q-15（§2.2・§4・§5・§6.3・§7）、Q-32（§3.1・§3.2・§4.1・§4.2・§8）、Q-33（§4.1・§8）、Q-34（§3.3・§4.1・§8）、Q-35（§6.4）、Q-37（§4.1・§4.2・§8）、Q-39（§3.1・§3.2・§4.1・§4.2・§7・§8）、Q-40（§4.1・§4.2・§8）、Q-41（冒頭・全体の見取り図・§1.1・§3.1・§6.3・§7）、N31（§1.1・§1.2）、N36（§2.1・§2.4・§7）、N40（§2.1・§7） |
 | [システム構成](architecture/02-system.md) | Q-01（§6）、Q-02（冒頭・全体の見取り図）、Q-06（§4.1）、Q-15（§7）、Q-17（§6）、Q-29（§5）、Q-32（§3・§4）、Q-33（冒頭・§3.1）、Q-34（§3・§3.1）、Q-35（§7）、Q-37（§5）、Q-38（§4.1）、Q-40（§1・§2）、N3（§4）、N6（§2）、N21（§4）、N22（§4）、N25（§2・§4）、N26（冒頭・§1・§4）、N27（§1・§4） |
 | [インフラ構成](architecture/03-infrastructure.md) | Q-02（§0）、Q-03（冒頭・§0・§1.2・§7.2・§10）、Q-04（§3）、Q-30（§0・§1.2）、Q-32（冒頭・§0・§1.2）、Q-33（§0）、Q-34（冒頭・§0・§5.1・§9）、Q-35（§4.1）、Q-36（§0・§1.2・§7.1・§9）、Q-37（§0）、Q-38（§0）、Q-39（§0・§4.1）、Q-40（§4.1）、N18（§5）、N26（§1.1）、N27（§1.1・§4.1） |

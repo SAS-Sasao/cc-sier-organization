@@ -207,6 +207,17 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .band h1{font-size:20px;}
 }
 
+/* ---- 広い画面: 白い紙を画面に合わせて広げる。文章と表は今までの幅のまま、紙の中央に置く ----
+   紙は 1180（文章 1114 + 左右 32 + 線 2）から 1780 まで。--side は文章の左右の余白、--edge は横長の図の左右の余白。
+   図の無い頁も同じ幅にする（頁を移っても枠が動かない）。1536 より狭い画面は、図の大きさが幅で決まるので余白を詰める */
+@media screen and (min-width:1367px){
+  .wrap{--sheet:min(100vw - 96px,1780px);--edge:32px;--side:calc((var(--sheet) - 1116px)/2);max-width:var(--sheet);padding-left:var(--side);padding-right:var(--side);}
+  .topbar,.band{margin-left:calc(-1*var(--side));margin-right:calc(-1*var(--side));padding-left:var(--side);padding-right:var(--side);}
+}
+@media screen and (min-width:1367px) and (max-width:1535.98px){
+  .wrap{--sheet:calc(100vw - 40px);--edge:8px;}
+}
+
 /* ---- 印刷 ---- */
 @media print{
   body{background:#fff;}
@@ -232,7 +243,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <a href="./01-erp-toha.html" class="card k-lb">
       <div class="card-title"><span class="cid lb">LB-01</span>01 — ERP とは何か</div>
       <div class="ctags"><span class="ctag dom">学習</span><span class="ctag">常設</span></div>
-      <div class="card-meta">2026-12-08 ・ ERP 入門 ・ 4,001 字</div>
+      <div class="card-meta">2026-12-08 ・ ERP 入門 ・ 4,008 字</div>
     </a>
     <a href="./02-kaikei.html" class="card k-lb">
       <div class="card-title"><span class="cid lb">LB-02</span>02 — 会計の基本</div>
@@ -262,7 +273,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <a href="./30-seisan-gyomu.html" class="card k-lb">
       <div class="card-title"><span class="cid lb">LB-30</span>30 — 生産管理の業務</div>
       <div class="ctags"><span class="ctag dom">学習</span><span class="ctag">常設</span></div>
-      <div class="card-meta">2026-12-15 ・ ERP 入門（第 3 部 生産管理） ・ 9,650 字</div>
+      <div class="card-meta">2026-12-15 ・ ERP 入門（第 3 部 生産管理） ・ 9,649 字</div>
     </a>
     <a href="./31-seisan-kinou.html" class="card k-lb">
       <div class="card-title"><span class="cid lb">LB-31</span>31 — 生産管理システムに必要な機能</div>
@@ -290,7 +301,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
       <div class="card-meta">2027-01-01（メタデータハブ入門から分けた） ・ ERP 入門（第 6 部 横断テーマ） ・ 6,080 字</div>
     </a>
   </div>
-  <p class="updated">13 本 — 生成: 2027-01-01 03:22</p>
+  <p class="updated">13 本 — 生成: 2027-01-01 03:51</p>
 </div>
 </body>
 </html>

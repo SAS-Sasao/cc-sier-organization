@@ -207,6 +207,17 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .band h1{font-size:20px;}
 }
 
+/* ---- 広い画面: 白い紙を画面に合わせて広げる。文章と表は今までの幅のまま、紙の中央に置く ----
+   紙は 1180（文章 1114 + 左右 32 + 線 2）から 1780 まで。--side は文章の左右の余白、--edge は横長の図の左右の余白。
+   図の無い頁も同じ幅にする（頁を移っても枠が動かない）。1536 より狭い画面は、図の大きさが幅で決まるので余白を詰める */
+@media screen and (min-width:1367px){
+  .wrap{--sheet:min(100vw - 96px,1780px);--edge:32px;--side:calc((var(--sheet) - 1116px)/2);max-width:var(--sheet);padding-left:var(--side);padding-right:var(--side);}
+  .topbar,.band{margin-left:calc(-1*var(--side));margin-right:calc(-1*var(--side));padding-left:var(--side);padding-right:var(--side);}
+}
+@media screen and (min-width:1367px) and (max-width:1535.98px){
+  .wrap{--sheet:calc(100vw - 40px);--edge:8px;}
+}
+
 /* ---- 印刷 ---- */
 @media print{
   body{background:#fff;}
@@ -220,6 +231,16 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 @media screen and (min-width:1125px) and (min-height:560px){
   .fig>svg.fit{--used:89px;max-height:max(400px,calc(100vh - var(--used)));max-height:max(400px,calc(100dvh - var(--used)));}
   .fig-switch>.fig>svg.fit{--used:117px;}
+}
+/* 縮めない画面（スマートフォン・低い画面・倍率を上げたとき）: 横長の図も字を小さくせず、横に送って見る。
+   全体を 1 枚で見せる図（data-small。字が小さい例外）は、今までの幅のまま */
+@media screen and (max-width:1124.98px), screen and (max-height:559.98px){
+  .fig.wide>svg.fit:not([data-small]){min-width:calc(var(--vb)*1px) !important;max-width:calc(var(--vb)*1px) !important;}
+}
+/* 広い画面: 広げた白い紙（STYLE の --side・--edge）を、横長の図だけが使う */
+@media screen and (min-width:1367px){
+  .wrap>.fig.wide,.wrap>.fig-switch:has(>.fig.wide){margin-left:calc(var(--edge) - var(--side));margin-right:calc(var(--edge) - var(--side));}
+  .fig.wide>svg.fit{max-width:calc(var(--vb)*1px) !important;}
 }
 </style>
 </head>
@@ -252,11 +273,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
-  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
-  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
-  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
-  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
-  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">ERP 製品</text>
   <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
   <a href="architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
   <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -282,7 +303,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
   </a>
-  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">AI 駆動開発</text>
   <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
   <a href="system-implementation-design.html"><title>システムインプリメント設計を開く</title>
   <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -333,7 +354,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
   </a>
-  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">入力と計画</text>
   <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
   <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
@@ -343,16 +364,16 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
   </a>
-  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">要件定義から先の文書</text>
   <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
   <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
   <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
-  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">PJ 運営</text>
   <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
   <rect x="150" y="502" width="92.1" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="159" y="521" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">図の棚卸し</text>
+  <text x="159" y="521" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">図の棚卸し</text>
   <a href="open-questions.html"><title>未決事項台帳を開く</title>
   <rect x="250.1" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="259.1" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">未決事項台帳</text>
@@ -373,7 +394,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">確認事項一覧</text>
   </a>
-  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">学習</text>
   <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
   <a href="basics/00-curriculum.html"><title>学習ロードマップを開く</title>
   <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -476,7 +497,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>Y-02</strong></td><td><strong>価格と業務範囲のポジショニング</strong></td><td>D365 3 プラン（公式価格）と GrowthNow・現状クラウド。価格未確認の製品は置かない</td><td><a href="basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a></td><td>SVG（散布）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>Y-03</td><td>市場規模</td><td>233 万社 / 163 万社 / 7,000 万人の関係</td><td>企画書</td><td>SVG（入れ子）</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 <tr><td><strong>Y-04</strong></td><td><strong>機能カバー範囲の比較</strong></td><td>D365 BC / GEN / GrowthNow を 22 領域で比較。未確認を未確認として示す</td><td>ERP 入門「世の中の ERP と GrowthNow の差別化」</td><td>SVG（マトリクス）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>Y-05</strong></td><td><strong>業務の流れと人手が挟まっている箇所</strong></td><td>モノとカネ / ヒト / 経営の 3 本。工程の間の 10 箇所に、現状と GrowthNow での扱いを対比</td><td>ビジネスアーキテクチャ</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>Y-05</strong></td><td><strong>業務の流れと人手が挟まっている箇所</strong></td><td>モノとカネ / ヒト / 経営の 3 本。工程の間の 10 箇所を、GrowthNow を入れる前と入れた後で対比</td><td>ビジネスアーキテクチャ</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>Y-06</strong></td><td><strong>事業の全体と、GrowthNow への道筋</strong></td><td>顧客 3 種（既存の勤怠・経費・明細の利用企業 / 案件の取引先 / 新規）→ 入口の事業 4 つ（一回・人月）→ GrowthNow（月額）。道筋と売り方の目安も示す（表の下の補い）</td><td>ビジネスアーキテクチャ §1</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>Y-07</strong></td><td><strong>DX レベルの判定と入口への振り分け</strong></td><td>DX 推進指標の成熟度レベル 0〜5 と狙う範囲。設問のレベルで 4 つの入口に振り分ける案（表の下の補い）</td><td><a href="architecture/17-dx-level.html">DX レベルの判定</a></td><td>SVG（判断の流れ）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>Y-08</strong></td><td><strong>最終的なターゲット</strong></td><td>条件を入れ子の枠で絞る。一番内側の入口と訴求、どこから当たるかを示す（表の下の補い）</td><td>ビジネスアーキテクチャ §2</td><td>SVG（入れ子）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
@@ -542,7 +563,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>ID</th><th>図</th><th>伝えること</th><th>載せる文書</th><th>手段</th><th>優先</th><th>状態</th></tr></thead><tbody>
 <tr><td><strong>E-01</strong></td><td><strong>システム全体構成（AWS サービスレベル）</strong></td><td>使うサービス、入口 2 系統、データの流れ 13 本。前提 8 件を仮置き（表の下の補い）</td><td><a href="architecture/03-infrastructure.html">インフラ構成</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>E-02</td><td><strong>ドキュメント配置</strong></td><td>MD 原本 → HTML / Word / PowerPoint</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
-<tr><td><strong>E-05</strong></td><td><strong>ドキュメントの変換</strong></td><td>Markdown 原本 → HTML / Word / PowerPoint。実装状況つき</td><td><a href="implementation/06-docs-generation.html">インプリメント設計「ドキュメント生成」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>E-05</strong></td><td><strong>ドキュメントの変換</strong></td><td>Markdown 原本 → HTML / Word / PowerPoint。書き出し方の未決つき</td><td><a href="implementation/06-docs-generation.html">インプリメント設計「ドキュメント生成」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>E-03</td><td>マルチテナント分離方式の比較</td><td>完全分離 / 共有 / 中間</td><td>概要設計書</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 </tbody></table></div>
 <p>表の補い:</p>
@@ -557,11 +578,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>E-04</strong></td><td><strong>前提とする構成</strong></td><td>人 → Claude Code → GitHub → 本番 AWS・PoC Vercel（D-12）。手元の開発環境は Ubuntu と Docker（D-21）</td><td><a href="system-implementation-design.html">システムインプリメント設計</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>O-03</td><td>3 層レビュー</td><td>L0 / L1 / L2 と致命軸</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 <tr><td><strong>O-04</strong></td><td><strong>顧客改修受付の仕組み</strong></td><td>画面 → 受理 → CI → AI → 記録。安全の作りは頁の表</td><td><a href="implementation/07-change-intake.html">インプリメント設計「顧客からの改修受付」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>O-05</strong></td><td><strong>標準化の単位</strong></td><td>Claude Code の 12 の単位の標準あり／一部／無し</td><td><a href="implementation/01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>O-05</strong></td><td><strong>標準化の単位</strong></td><td>Claude Code の 12 の単位を、役割の 4 区分で並べる</td><td><a href="implementation/01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-01</strong></td><td><strong>システムアーキテクチャ全体図</strong></td><td>全体イメージ詳細（図 A-20）の「GrowthNow 本体」の段から絞った、アプリケーションの範囲の図。正本の所在と未決を示す（表の下の補い）</td><td>PJ 運営ガイド §1.2 / <a href="architecture/00-overview.html">アーキテクチャ全体像</a> §1.2</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>A-02</strong></td><td><strong>モジュールの成熟度と欠けている連携</strong></td><td>単体は進んでいるが連携は全て未実装</td><td>アーキテクチャ全体像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-02</strong></td><td><strong>モジュールの成熟度と欠けている連携</strong></td><td>計画の根拠。アプリごとの出来上がりと、ほかのアプリとの連携</td><td><a href="pre-project-plan.html">事前整理の計画</a> §2.4</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-03</strong></td><td><strong>製品構成（業務アプリと 2 つの HUB）</strong></td><td>括り方と、2 つの HUB（サービス HUB・データ HUB）が持つもの</td><td>アーキテクチャ全体像</td><td>draw.io → SVG</td><td><span class="badge b-key">★★</span></td><td>図 A-01 に統合</td></tr>
-<tr><td><strong>A-04</strong></td><td><strong>汎化したデータモデル（5 層 × 4 主題、ER 風）</strong></td><td>63 件を層 × 主題の升目にまとめ、代表の名前と件数で示す。参照の向きは線の端の形で示す（鳥の足 = 多）。ゴールデン / 共通コード / 共通トランザクション / 個別の仕分け</td><td><a href="architecture/04-data.html">データモデル</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-04</strong></td><td><strong>汎化したデータモデル（5 層 × 4 主題、ER 風）</strong></td><td>63 件を層 × 主題の升目にまとめ、代表の名前で示す。参照の向きは線の端の形で示す（鳥の足 = 多）。ゴールデン / 共通コード / 共通トランザクション / 個別の仕分け</td><td><a href="architecture/04-data.html">データモデル</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-05</strong></td><td><strong>ゴールデンマスタの共通の型</strong></td><td>ID 台帳・版・関係・共通コード・アプリの属性の関係</td><td>データモデル</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-06</strong></td><td><strong>ゴールデンか個別かの判定</strong></td><td>5 つの問いで 4 区分に振り分ける</td><td>データモデル</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-07</strong></td><td><strong>データ管理の将来像</strong></td><td>原本（GitHub）→ 反映（Actions）→ 意味の台帳（Glue Data Catalog）→ 使う側（人・Claude Code・AWS Context）と値の正本（Aurora）</td><td><a href="architecture/13-data-meaning.html">データの意味の管理</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
@@ -623,7 +644,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>上段は人の仕事（知識ベースの整理・仕様と事業・例外の判断・打鍵の結果の確認）</li>
 <li>左は知識ベース（AWS: S3・Glue Data Catalog・Aurora のアイコン）と、そこから投入口へ読む線</li>
 <li>下段は、設計・開発・テスト・リリースから実行の記録へ向かう矢印と、Actions × Claude Code の集計 → 改善案の PR → 人が取り込むループ</li>
-<li>いちばん下に、全工程で使う土台（ハーネス・GitHub・Claude Code など 10 個）を置く</li>
+<li>右の端の列に、全工程で使う土台（ハーネス・GitHub・Claude Code など 10 個）を置く</li>
 <li>知識の種類・土台の使い方・例外の一覧は <a href="architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a> §2、<a href="architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a> §2・§5</li>
 </ul></li>
 <li>図 A-26: 下にハーネス・GitHub（案件ごとにアプリとインフラの 2 つ）・AWS の帯を置く。マイグレのときに呼ぶチームは図 A-33</li>
@@ -693,7 +714,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a> ・ <a href="open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="diagram-guide.html">図の描き方</a> / <a href="pj-operation-guide.html">PJ 運営ガイド</a> / <a href="system-implementation-design.html">システムインプリメント設計</a> / <a href="open-questions.html">未決事項台帳</a> / <a href="requirements-deliverables.html">成果物一覧</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:15</p>
+  <p class="updated">生成: 2027-01-01 03:51</p>
 </div>
 
 <div id="figBar">
@@ -709,16 +730,23 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <script>
 (function(){
   var ov = document.getElementById('figOverlay'),
-      bar = document.getElementById('figBar'), z = 100,
+      bar = document.getElementById('figBar'), z = 100, vb = 1084,
       pct = document.getElementById('figPct');
-  function apply(){ ov.style.setProperty('--zw', z + '%'); if(pct) pct.textContent = z + '%'; }
+  // 100% は、幅 1084 の図を画面の幅いっぱいに出したときの字の大きさ。横長の図も同じ字の大きさで開く（はみ出す分は送って見る）。
+  // 狭い画面では図の 1 目盛りを 1.2px より小さくしない。いちばん縮めると、図の全体が画面の幅に入る
+  function apply(){
+    var room = ov.clientWidth - 40, base = vb * Math.max(room / 1084, 1.2);
+    z = Math.max(Math.min(z, 400), Math.min(40, Math.floor(100 * room / base)));
+    ov.style.setProperty('--zw', base * z / 100 + 'px'); if(pct) pct.textContent = z + '%';
+  }
   function open(svg){
-    ov.innerHTML = ''; z = 100; apply();
+    ov.innerHTML = ''; z = 100; vb = svg.viewBox.baseVal.width || 1084;
     var c = svg.cloneNode(true);
     c.removeAttribute('style');
     ov.appendChild(c);
     ov.classList.add('on'); bar.classList.add('on');
     document.body.style.overflow = 'hidden';
+    apply();
   }
   function close(){
     ov.classList.remove('on'); bar.classList.remove('on');
@@ -738,8 +766,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     var t = e.target.closest('button'); if(!t) return;
     if(t.id === 'figClose'){ close(); return; }
     var d = t.getAttribute('data-z');
-    if(d === '+') z = Math.min(z + 15, 400);
-    else if(d === '-') z = Math.max(z - 15, 40);
+    if(d === '+') z += 15;
+    else if(d === '-') z -= 15;
     else z = 100;
     apply();
   });
@@ -747,9 +775,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape') close();
     if(!ov.classList.contains('on')) return;
-    if(e.key === '+' || e.key === '='){ z = Math.min(z + 15, 400); apply(); }
-    if(e.key === '-'){ z = Math.max(z - 15, 40); apply(); }
+    if(e.key === '+' || e.key === '='){ z += 15; apply(); }
+    if(e.key === '-'){ z -= 15; apply(); }
   });
+  window.addEventListener('resize', function(){ if(ov.classList.contains('on')) apply(); });
 })();
 </script>
 

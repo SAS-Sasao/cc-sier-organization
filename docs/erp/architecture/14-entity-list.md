@@ -23,11 +23,11 @@
   <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
   <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
-  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
-  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
-  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
-  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
-  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">ERP 製品</text>
   <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
   <a href="../architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
   <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -46,12 +46,12 @@
   <text x="527" y="125" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">インフラ構成</text>
   </a>
   <rect x="518" y="138" width="222" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="527" y="157" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">データモデル</text>
+  <text x="527" y="157" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">データモデル</text>
   <a href="../architecture/05-data-future.html"><title>データの置き場所と管理を開く</title>
   <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
   </a>
-  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">AI 駆動開発</text>
   <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
   <a href="../system-implementation-design.html"><title>システムインプリメント設計を開く</title>
   <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -102,7 +102,7 @@
   <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
   </a>
-  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">入力と計画</text>
   <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
   <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
@@ -112,13 +112,13 @@
   <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
   </a>
-  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">要件定義から先の文書</text>
   <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
   <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
   <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
-  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">PJ 運営</text>
   <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
   <a href="../diagram-inventory.html"><title>図の棚卸しを開く</title>
   <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -144,7 +144,7 @@
   <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">確認事項一覧</text>
   </a>
-  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">学習</text>
   <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
   <a href="../basics/00-curriculum.html"><title>学習ロードマップを開く</title>
   <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
@@ -218,7 +218,7 @@
 
 <!-- diagram:a-15 -->
 
-<svg viewBox="0 -28 1084 660" class="fit" data-name="14" role="img" aria-label="どこで何を管理するか。置き場所ごとに区分を分けた図。製品共通には法令・標準で決まる共通コードと、標準を配って顧客が足す共通コードの標準部分。ハブ（hub スキーマ・ハブサービス）にはゴールデンマスタ 23 件、共通コード（テナント設定）、共通トランザクション 4 件（仮）。各アプリのスキーマには個別の 21 件。MDM の外は認証基盤の利用者・権限。各アプリはハブの API で書き、ハブの値は読み取り専用で読む。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 660" class="fit" data-name="14" role="img" aria-label="どこで何を管理するか。置き場所ごとに区分を分けた図。製品共通には法令・標準で決まる共通コードと、標準を配って顧客が足す共通コードの標準部分。ハブ（hub スキーマ・ハブサービス）にはゴールデンマスタ、共通コード（テナント設定）、共通トランザクション（仮）。各アプリのスキーマには、そのアプリだけが書く個別の物。MDM の外は認証基盤の利用者・権限。各アプリはハブの API で書き、ハブの値は読み取り専用で読む。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aMPL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bMPL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="0" width="216" height="420" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
   <rect x="232" y="0" width="492" height="540" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
@@ -227,14 +227,14 @@
   <path d="M826 134 L716 134" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aMPL)"/>
   <path d="M724 252 L826 252" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aMPL)"/>
   <path d="M108 310 L108 371 L240 371" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aMPL)"/>
-  <text x="10" y="19" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">製品共通</text>
+  <text x="10" y="19" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">製品共通</text>
   <text x="10" y="36" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">全テナント共通。当社が配る</text>
-  <text x="242" y="19" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">ハブ（hub スキーマ・ハブサービス）</text>
+  <text x="242" y="19" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">ハブ（hub スキーマ・ハブサービス）</text>
   <text x="242" y="36" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">全アプリが共有する 1 か所</text>
-  <text x="836" y="19" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">各アプリのスキーマ</text>
-  <text x="836" y="36" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">個別 21 件。そのアプリだけが書く</text>
+  <text x="836" y="19" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">各アプリのスキーマ</text>
+  <text x="836" y="36" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">個別。そのアプリだけが書く</text>
   <rect x="8" y="46" width="200" height="116" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="108" y="74.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">法令・標準で決まる</text>
+  <text x="108" y="74.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">法令・標準で決まる</text>
   <text x="108" y="91.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">通貨 X1</text>
   <text x="108" y="108.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">国・地域 X2</text>
   <text x="108" y="125.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">税区分・税率 X4</text>
@@ -242,7 +242,7 @@
   <rect x="93.12" y="2" width="116.88" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="151.56" y="15.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">置き場所は未決 N1</text>
   <rect x="8" y="176" width="200" height="134" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="108" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">標準を配り、顧客が足す</text>
+  <text x="108" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">標準を配り、顧客が足す</text>
   <text x="108" y="222" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">組織の種別 O2</text>
   <text x="108" y="239" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">取引先の区分 P1</text>
   <text x="108" y="256" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">締め・支払の区分 P2</text>
@@ -250,41 +250,41 @@
   <text x="108" y="290" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">勘定科目 X6</text>
   <text x="16" y="402" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">tenant_id を持たない</text>
   <rect x="8" y="440" width="200" height="60" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="108" y="466" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">MDM の外: 認証基盤</text>
+  <text x="108" y="466" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">MDM の外: 認証基盤</text>
   <text x="108" y="483" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">利用者・権限 X13</text>
-  <text x="250" y="66" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ゴールデンマスタ 23 件 — 名寄せして 1 件にする</text>
+  <text x="250" y="66" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">ゴールデンマスタ — 名寄せして 1 件にする</text>
   <rect x="248" y="74" width="226" height="118" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
-  <text x="361" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">自社組織 10 件</text>
+  <text x="361" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">自社組織</text>
   <text x="361" y="112" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">会社 O4・事業所 O5</text>
   <text x="361" y="129" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">組織 O6・階層 O12</text>
   <text x="361" y="146" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">従業員 O7・所属 O13</text>
   <text x="361" y="163" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">倉庫 O8・店舗 O9</text>
   <text x="361" y="180" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">原価センタ O10・O14</text>
   <rect x="482" y="74" width="226" height="118" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
-  <text x="595" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">取引先 7 件</text>
+  <text x="595" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">取引先</text>
   <text x="595" y="112" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">取引先 P3・拠点 P4</text>
   <text x="595" y="129" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">銀行口座 P5</text>
   <text x="595" y="146" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">役割 P7・関係 P8</text>
   <text x="595" y="163" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">取引口座 P9</text>
   <text x="595" y="180" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">取引条件 P11（付帯。推奨・N4）</text>
   <rect x="248" y="198" width="226" height="118" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
-  <text x="361" y="219" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">品目 5 件</text>
+  <text x="361" y="219" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">品目</text>
   <text x="361" y="236" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">品目 I3</text>
   <text x="361" y="253" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">品目 × 拠点 I5（仮）</text>
   <text x="361" y="270" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">代替品・後継品 I6</text>
   <text x="361" y="287" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">単位換算 I8（付帯）</text>
   <text x="361" y="304" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">在庫の管理ルール I9（付帯・仮）</text>
   <rect x="482" y="198" width="226" height="118" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
-  <text x="595" y="236" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">横断 1 件</text>
+  <text x="595" y="236" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">横断</text>
   <text x="595" y="253" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">コード対応表 X7</text>
   <text x="595" y="270" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">各アプリのコードと</text>
   <text x="595" y="287" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">全社 ID を結ぶ</text>
   <rect x="240" y="336" width="476" height="70" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="478" y="358.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">共通コード（テナント設定）4 件と稼働日</text>
+  <text x="478" y="358.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">共通コード（テナント設定）と稼働日</text>
   <text x="478" y="375.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">役職 O1・品目分類 I2・採番 X9・端数処理 X10、稼働日 X5</text>
   <text x="478" y="392.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">製品標準に顧客が足した分（O2・P1・P2・I1・X3・X6）</text>
   <rect x="240" y="420" width="476" height="108" rx="4" fill="color-mix(in srgb,var(--warn) 14%,var(--bg2))" stroke="var(--warn)" stroke-width="1.2"/>
-  <text x="478" y="444.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">共通トランザクション 4 件 — 2 つ以上のアプリが書く</text>
+  <text x="478" y="444.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">共通トランザクション — 2 つ以上のアプリが書く</text>
   <text x="478" y="461.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">在庫の移動と残高 I13（仮）・伝票の連結 X8</text>
   <text x="478" y="478.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ロット・シリアル I4（仮）・引当 I14（置き場所は未定）</text>
   <text x="478" y="495.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">正本はデータ HUB（D-13）。在庫・引当・ロットは</text>
@@ -292,7 +292,7 @@
   <rect x="653.2" y="406" width="58.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="682.6" y="419.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">仮 Q-40</text>
   <rect x="834" y="46" width="242" height="130" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="955" y="64.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">販売・購買</text>
+  <text x="955" y="64.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">販売・購買</text>
   <text x="955" y="81.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">担当者 P6・担当営業 P10・与信 P12</text>
   <text x="955" y="98.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">価格・値引 P13・価格表 I10</text>
   <text x="955" y="115.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">取引先の品番 I7</text>
@@ -300,20 +300,20 @@
   <text x="955" y="149.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">受注・出荷・請求 P15</text>
   <text x="955" y="166.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">発注・受入 P16</text>
   <rect x="834" y="184" width="242" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="955" y="202" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">生産</text>
+  <text x="955" y="202" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">生産</text>
   <text x="955" y="219" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">設備・作業区 O11・部品表・工順 I11</text>
   <text x="955" y="236" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">補充の条件 I12（店舗も）</text>
   <text x="955" y="253" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">製造指図・実績 I15</text>
   <rect x="834" y="270" width="242" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="955" y="289" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">店舗</text>
+  <text x="955" y="289" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">店舗</text>
   <text x="955" y="306" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">POS の売上 I16・店舗の売価（I10）</text>
   <rect x="834" y="324" width="242" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="955" y="342" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">HCM</text>
+  <text x="955" y="342" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">HCM</text>
   <text x="955" y="359" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">雇用区分 O3・勤務体系 O16</text>
   <text x="955" y="376" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">給与・評価の規程 O17</text>
   <text x="955" y="393" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">勤怠・給与の記録 O18</text>
   <rect x="834" y="410" width="242" height="64" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="955" y="429.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">会計</text>
+  <text x="955" y="429.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">会計</text>
   <text x="955" y="446.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕訳の決め方 X11</text>
   <text x="955" y="463.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕訳・元帳 X12（Q-39）</text>
   <text x="836" y="498" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">承認経路 O15 は各アプリが持つ</text>
