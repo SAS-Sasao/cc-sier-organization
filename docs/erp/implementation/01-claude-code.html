@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>インプリメント設計 01 AI 駆動開発の環境（Claude Code） | ERP / GrowthNow</title>
+<title>インプリメント設計 01 AI 駆動開発の環境（Claude Code） — 案件ごとに揃える部品と、決めること | ERP / GrowthNow</title>
 <style>
 /* ---- パレット（ダーク既定 / ライト上書き）。2026-12-18 B 案「業務アプリ」: 藍の帯・データグリッド・緑と藍 ---- */
 :root{
@@ -227,25 +227,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="wrap">
   <div class="topbar"><button type="button" class="toc-btn" aria-controls="toc" aria-expanded="false"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 1h16M0 6h16M0 11h16" stroke="currentColor" stroke-width="1.8"/></svg>目次</button><div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">インプリメント設計（サブ）</a></div></div>
   <header class="band">
-    <h1>インプリメント設計 01 AI 駆動開発の環境（Claude Code）</h1>
+    <h1>インプリメント設計 01 AI 駆動開発の環境（Claude Code） — 案件ごとに揃える部品と、決めること</h1>
     <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: 方式設計（サブ設計・v0.1 素案）</span><span class="tag">文書 ID: AI-01</span><span class="tag">領域: AI 駆動開発</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: E-5</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">1. 扱う仕組み</a></li><li><a href="#h1">2. 標準化の単位</a></li><li><a href="#h2">関連</a></li></ol></nav><div class="toc-shade" hidden></div>
-  <div class="table-wrap"><table>
-<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
-<tr><td>作成日</td><td>2026-12-15</td></tr>
-<tr><td>ドキュメント種別</td><td>方式設計（サブ設計・v0.1 素案）</td></tr>
-<tr><td>文書 ID</td><td><strong>AI-01</strong></td></tr>
-<tr><td>領域</td><td>AI 駆動開発</td></tr>
-<tr><td>段階</td><td>事前整理</td></tr>
-<tr><td>成果物</td><td>E-5</td></tr>
-<tr><td>対象</td><td>案件リポジトリに置く Claude Code 一式（CLAUDE.md・settings.json・Skill・Subagent・ルール・Memory・Plugin）</td></tr>
-<tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
-<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> / <a href="03-github.html">インプリメント設計「GitHub」</a></td></tr>
-</tbody></table></div>
-<hr>
-<h3>文書の立ち位置</h3>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. 扱う仕組み</a></li><li><a href="#h2">2. 標準化の単位</a></li><li><a href="#h3">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
@@ -441,26 +427,18 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>受ける物</strong>: <a href="../system-implementation-design.html">システムインプリメント設計</a>。<strong>この文書で受け持つ成果物</strong>: 「E-5 AI 駆動開発標準」。</p>
 <!-- /diagram:o-01 -->
-<p><strong>AI（Claude Code）が動く環境を、案件ごとに同じ形で用意するための設計。</strong> ここが揃っていないと、知識からの生成も GitHub での検査も案件ごとにばらつく。</p>
 <hr>
-<h2 id="h0">1. 扱う仕組み</h2>
-<p>本書が受け持つ仕組みは次の 9 つである。括弧の番号の L は工程の仕組み、X は工程をまたぐ仕組みを指す（<a href="../system-implementation-design.html">システムインプリメント設計</a> §3）。各状況の根拠（実測）は同書 §4.2 の同じ番号の行にある。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>仕組み（番号）</th><th>状況（2026-12-07 実測）</th></tr></thead><tbody>
-<tr><td>リポジトリ立ち上げ（L-01）</td><td><span class="badge b-warn">🔶 一部</span></td></tr>
-<tr><td>Subagent カタログ（X-01）</td><td><span class="badge b-ng">❌ 不整合</span></td></tr>
-<tr><td>Skill カタログ（X-02）</td><td><span class="badge b-warn">🔶 一部</span></td></tr>
-<tr><td>ルール体系（X-03）</td><td><span class="badge b-ok">✅ あり</span></td></tr>
-<tr><td>Memory 運用（X-04）</td><td><span class="badge b-warn">🔶 一部</span></td></tr>
-<tr><td>ハーネスの配布（X-05。D-20: ハーネスの配り方）</td><td><span class="badge b-warn">🔶 一部</span></td></tr>
-<tr><td>秘密情報管理（X-06）</td><td><span class="badge b-warn">🔶 一部</span></td></tr>
-<tr><td>権限設計（X-07）</td><td><span class="badge b-ng">❌ 無し</span></td></tr>
-<tr><td>コスト管理（X-10）</td><td><span class="badge b-warn">🔶 一部</span></td></tr>
-</tbody></table></div>
-<p><strong>ルール体系（X-03）・秘密情報管理（X-06）・権限設計（X-07）・コスト管理（X-10）は、本書では「決めること」をまだ書いていない</strong>（<a href="../verification-items.html">確認事項一覧</a> の AI-01-2）。</p>
-<hr>
-<h2 id="h1">2. 標準化の単位</h2>
-<p>Claude Code で標準化する 12 の単位を、役割（行。本書での分け方）と現状（列）で並べた図である。右の列ほど標準が足りず、破線の箱はまだ無いので作る。</p>
+<p><strong>目的</strong>: 開発の仕組みを作る担当が、AI（Claude Code）の動く環境を案件ごとに同じ形で用意するために、揃える部品と決めることを引く頁である（素案）。</p>
+<p><strong>背景</strong>: 環境が揃っていないと、知識からの生成も GitHub での検査も、案件ごとにばらつく。</p>
+<p><strong>伝えること</strong>:</p>
+<ol>
+<li>リポジトリの初期構成・Subagent・Skill・Memory の形を、案件ごとに揃える案である（§2）</li>
+<li>ハーネス（Skill・Subagent・hooks・ルール・検査）は Plugin では配らず、汎用版のリポジトリから写して配る（D-20）</li>
+<li>ルール体系・秘密情報管理・権限設計・コスト管理で決めることは、本書にまだ書いていない（§1）</li>
+</ol>
+<h2 id="h0">全体の見取り図</h2>
+<p><strong>図 O-05</strong> 標準化の単位</p>
+<p>Claude Code で標準化する 12 の単位を、役割（行。本書での分け方）と現状（列）で並べた図である。右の列ほど標準が足りず、破線の箱はまだ無いので作る。数は 2026-12-07 前後の実測である。</p>
 <!-- diagram:o-05 -->
 <div class="fig">
 <svg viewBox="0 -28 1084 420" class="fit" data-name="14" role="img" aria-label="Claude Code で標準化する 12 の単位の升目。行は役割、列は現状。標準あり 5: CLAUDE.md（201 行）、rules/（非公式。9 本）、skills/（19 種）、hooks/（26 本）、.mcp.json。一部・基準未定 4: memory（基準未定）、agents/（命名未統一）、settings.json（方針未定）、plugins/（版管理なし）。無し 3: agent-teams、keybindings、statusline 他。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
@@ -542,33 +520,31 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <!-- /diagram:o-05 -->
 <p><code>commands/</code>（カスタムスラッシュコマンド）は、この単位に入れない。Skills に統合済みで、公式ドキュメントの <code>/slash-commands</code> は <code>/skills</code> へリダイレクトする。</p>
+<hr>
+<h2 id="h1">1. 扱う仕組み</h2>
+<p><strong>本書は 9 つの仕組みを受け持ち、決めることを書いたのは 5 つである。</strong> 番号の L は工程の仕組み、X は工程をまたぐ仕組みを指す（<a href="../system-implementation-design.html">システムインプリメント設計</a> §3）。それぞれの状況と根拠（実測）は、同書 §4.2 の同じ番号の行にある。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>仕組み（番号）</th><th>決めることの場所</th></tr></thead><tbody>
+<tr><td>リポジトリ立ち上げ（L-01）</td><td>§2.1</td></tr>
+<tr><td>Subagent カタログ（X-01）</td><td>§2.2</td></tr>
+<tr><td>Skill カタログ（X-02）</td><td>§2.3</td></tr>
+<tr><td>Memory 運用（X-04）</td><td>§2.4</td></tr>
+<tr><td>ハーネスの配布（X-05。D-20: ハーネスの配り方）</td><td>§2.5</td></tr>
+<tr><td>ルール体系（X-03）・秘密情報管理（X-06）・権限設計（X-07）・コスト管理（X-10）</td><td><strong>まだ書いていない</strong>（<a href="../verification-items.html">確認事項一覧</a> の AI-01-2）。権限設計は、§2.1 に論点が 1 つあるだけ</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h2">2. 標準化の単位</h2>
+<p>単位の一覧と現状は、冒頭の図 O-05 にある。この章は、仕組みごとに決めることを並べる。</p>
 <h3>2.1 リポジトリ初期構成（L-01）</h3>
-<p>案件リポジトリに最初から入れるもの。<strong>AI 駆動開発の案件（要件定義・設計・実装のエージェントチームで回す形）のリポジトリの構成は、<a href="16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a> §2 が正本</strong>である。下の構成はその前に置いた素案だ。</p>
-<p>正本の構成の要点は次のとおり。</p>
-<ul>
-<li>リポジトリはアプリとインフラの 2 つ</li>
-<li>設計書は YAML が原本</li>
-<li>共通の Skill・Subagent は汎用版のリポジトリから写す（D-20: ハーネスの配り方）</li>
-</ul>
-<pre><code>{repo}/
-├── CLAUDE.md              規約（AI が常時読む）
-├── .claude/
-│   ├── agents/            役割定義
-│   ├── skills/            工程手順
-│   ├── rules/             詳細ルール
-│   └── settings.json      許可・禁止操作
-├── .mcp.json              外部接続（**版を固定する**）
-├── .github/workflows/     CI/CD
-└── docs/
-    ├── design/            設計書（MD 原本）
-    └── decisions/         決定記録</code></pre>
+<p><strong>AI 駆動開発の案件（要件定義・設計・実装のエージェントチームで回す形）のリポジトリの構成は、<a href="16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a> §2 が正本である。</strong> 要点は、リポジトリをアプリとインフラの 2 つに分ける案（未決。N46）、設計書は YAML を原本にする案、共通の Skill・Subagent は汎用版のリポジトリから写す決定（D-20: ハーネスの配り方）の 3 つである。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>決めること</th><th>論点</th></tr></thead><tbody>
-<tr><td>CLAUDE.md の構成</td><td>何を書き、何を <code>rules/</code> に外出しするか</td></tr>
-<tr><td><code>settings.json</code></td><td><strong>AI に許さない操作</strong>をどう表現するか（権限設計。X-07）</td></tr>
-<tr><td><code>.mcp.json</code></td><td>版を固定する（固定していなかったため再現不能になった実例あり）</td></tr>
+<tr><td>CLAUDE.md（規約。AI が常時読む）の構成</td><td>何を書き、何を <code>rules/</code> に外出しするか</td></tr>
+<tr><td><code>settings.json</code>（許可・禁止操作）</td><td><strong>AI に許さない操作</strong>をどう表現するか（権限設計。X-07）</td></tr>
+<tr><td><code>.mcp.json</code>（外部接続）</td><td>版を固定する（固定していなかったため再現不能になった実例あり）</td></tr>
 </tbody></table></div>
 <h3>2.2 Subagent カタログ（X-01）</h3>
+<p><strong>レビューは観点を分けたほうが効く。</strong> 同じ指示の複数実行は同じ見落としをするが、観点が違えば別の穴を見つける。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>決めること</th><th>案</th></tr></thead><tbody>
 <tr><td>命名</td><td>役割名で統一（<code>-engineer</code> / <code>-developer</code> のどちらかに寄せる）</td></tr>
@@ -576,17 +552,17 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>権限</td><td>役割ごとに使える操作を制限する</td></tr>
 <tr><td>レビュー系</td><td><strong>観点ごとに分ける</strong>（decision-cockpit の 3 観点レビュアーが参考）</td></tr>
 </tbody></table></div>
-<blockquote><strong>レビューは観点を分けたほうが効く。</strong> 同じ指示の複数実行は同じ見落としをするが、観点が違えば別の穴を見つける。</blockquote>
-<p>要件定義・設計・実装の 3 チームで要る Subagent と Skill の一覧（約 30 と約 20。マイグレのチームの分を含む）は <a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a>に置く。本節は作り方の決まりだけを持つ。</p>
+<p>この節は作り方の決まりだけを持つ。要件定義・設計・実装の 3 チームで要る Subagent と Skill の一覧（約 30 と約 20。マイグレのチームの分を含む）は、<a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a> §4・§5 にある。</p>
 <h3>2.3 Skill カタログ（X-02）</h3>
-<p>工程の仕組み（L-01〜L-21）に対応させる。足りないものは<a href="../system-implementation-design.html">システムインプリメント設計</a> §7（作る順）で作る。</p>
+<p><strong>Skill は、工程の仕組み（L-01〜L-21）に対応させる。</strong> 足りないものは、<a href="../system-implementation-design.html">システムインプリメント設計</a> §7 の順で作る。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>決めること</th><th>論点</th></tr></thead><tbody>
-<tr><td>原本（真ソース）と実行用の写し（ランタイム）の同期</td><td><strong>手動コピーは守られていない</strong>（3 件ずれ）。自動化するか、二重配置をやめる</td></tr>
+<tr><td>原本（真ソース）と実行用の写し（ランタイム）の同期</td><td><strong>手動コピーは守られていない</strong>（ずれの件数は同書 §4.2 の X-02 の行）。自動化するか、二重配置をやめる</td></tr>
 <tr><td>長さ</td><td>長い手順書は読まれない。詳細は参照ファイルへ</td></tr>
 <tr><td>対話と自動の境界</td><td>人が決める部分を手前に寄せ、以降は自動</td></tr>
 </tbody></table></div>
 <h3>2.4 Memory 運用（X-04）</h3>
+<p><strong>Memory には、確かめた事実と人からの指示だけを置く案である。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>決めること</th><th>案</th></tr></thead><tbody>
 <tr><td>何を置くか</td><td><strong>検証済みの事実</strong>と<strong>人からの指示</strong>。推測は置かない</td></tr>
@@ -595,32 +571,34 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>案件を越えるか</td><td>案件固有 / 人固有 / 組織共通を分ける</td></tr>
 </tbody></table></div>
 <h3>2.5 ハーネスの配布（X-05。D-20）</h3>
-<p><strong>GrowthNow の案件のハーネス（Skill・Subagent・hooks・ルール・検査）は Plugin では配らない</strong>（D-20: ハーネスの配り方。<a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a> §1・<a href="17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a> §1）。</p>
-<ul>
-<li>汎用版のリポジトリ（<code>SAS-Sasao/growthnow-harness</code>）から案件のリポジトリを作るときに写す</li>
-<li>直しは同期のコマンドの PR で届ける</li>
-<li>GitHub を実際に使う作成と同期は試していない</li>
-<li>Plugin で入れるのは、Anthropic の公式の Plugin（<code>frontend-design</code> など）のようにハーネスの外のものだけだ</li>
-</ul>
-<p>下の表は、決めることの論点と、汎用版で受け持つものである。</p>
+<p><strong>GrowthNow の案件のハーネスは、汎用版のリポジトリ（<code>SAS-Sasao/growthnow-harness</code>）から案件のリポジトリを作るときに写し、Plugin では配らない（D-20: ハーネスの配り方）。</strong> 直しは同期のコマンドの PR で届ける。GitHub を実際に使う作成と同期は試していない。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>決めること</th><th>論点</th><th>汎用版で受け持つもの</th></tr></thead><tbody>
 <tr><td>版</td><td>版を付ける。どの案件がどの版か追える</td><td><code>.harness/lock.yaml</code></td></tr>
 <tr><td>配布</td><td>他メンバーが入れられる手順</td><td><code>/new-project</code></td></tr>
-<tr><td>更新</td><td>案件側で改変されたものを本体へ戻す道筋</td><td>下の 2 つ</td></tr>
+<tr><td>更新</td><td>案件側で改変されたものを本体へ戻す道筋</td><td>汎用版から案件へは <code>/sync-projects</code>。案件から汎用版へは、案件の <code>docs/00-project/harness-feedback.yaml</code> を汎用版の <code>bin/collect_feedback.py</code> で集める</td></tr>
 </tbody></table></div>
 <ul>
-<li>汎用版から案件への更新は <code>/sync-projects</code></li>
-<li>案件から汎用版へ戻す道筋は、案件の <code>docs/00-project/harness-feedback.yaml</code> を汎用版の <code>bin/collect_feedback.py</code> で集めることだ</li>
+<li>置き場所と同期の比べ方は <a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a> §1、汎用版の中身は <a href="17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a> §1 にある</li>
+<li>Plugin で入れるのは、Anthropic の公式の Plugin（<code>frontend-design</code> など）のように、ハーネスの外のものだけだ</li>
 </ul>
 <hr>
-<h2 id="h2">関連</h2>
-<ul>
-<li><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></li>
-<li><a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> — この環境の上で動く生成の仕組み</li>
-<li><a href="03-github.html">インプリメント設計「GitHub」</a> — PR・Actions・承認の設定</li>
-</ul>
-  <p class="updated">生成: 2027-01-01 01:08</p>
+<h2 id="h3">この文書の管理</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-15</td></tr>
+<tr><td>更新日</td><td>2027-01-01</td></tr>
+<tr><td>ドキュメント種別</td><td>方式設計（サブ設計・v0.1 素案）</td></tr>
+<tr><td>文書 ID</td><td><strong>AI-01</strong></td></tr>
+<tr><td>領域</td><td>AI 駆動開発</td></tr>
+<tr><td>段階</td><td>事前整理</td></tr>
+<tr><td>成果物</td><td>E-5</td></tr>
+<tr><td>対象</td><td>案件リポジトリに置く Claude Code 一式（CLAUDE.md・settings.json・Skill・Subagent・ルール・Memory・Plugin）</td></tr>
+<tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a>（この環境の上で動く生成の仕組み） / <a href="03-github.html">インプリメント設計「GitHub」</a>（PR・Actions・承認の設定）</td></tr>
+</tbody></table></div>
+  <p class="updated">生成: 2027-01-01 01:57</p>
 </div>
 
 <div id="figBar">

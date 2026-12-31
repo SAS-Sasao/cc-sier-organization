@@ -65,8 +65,8 @@ def doc_name(doc_id, h1):
     """H1 から本文で使う正式名称を作る（例: 「04 — データモデル（…）」→「データモデル」）。"""
     t = re.sub(r"^\d\d(?: —)? ", "", h1)
     t = re.sub(r"^インプリメント設計 \d\d ", "", t)
-    t = re.sub(r"（[^（）]*）$", "", t).strip()
     t = t.split(" — ")[-1] if t.startswith("ERP 入門 — ") else t.split(" — ")[0]
+    t = re.sub(r"（[^（）]*）$", "", t).strip()
     if doc_id.startswith("LB"):
         return f"ERP 入門「{t}」"
     if doc_id.startswith("AI") and doc_id != "AI-00":

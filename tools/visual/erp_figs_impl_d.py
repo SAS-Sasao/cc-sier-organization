@@ -68,7 +68,7 @@ def impl_map() -> str:
 
     sub(0, 0, "01 環境（Claude Code）", "CLAUDE.md・Skill・Subagent・Plugin ほか", "L-01 / X-01〜X-07 / X-10", icon="Claude")
     s02 = sub(0, 1, "02 知識からの生成", "台帳・検査 V1〜V8・再現テスト", "L-05 / L-07 / X-13 / X-14")
-    sub(0, 2, "08 エージェントチームとハーネス", "3 チームと hooks（詳しくは 11〜17 の 7 頁）", "L-02〜L-04 / L-06 / X-09")
+    sub(0, 2, "08 エージェントチームとハーネス", "3 チームと hooks（詳しくは 11〜17 の 7 頁）", "L-02〜L-04 / L-06 / L-13（IaC）/ X-09")
     sub(0, 3, "09 BDD のループ", "Gherkin の仕様書 → テスト → E2E → エビデンス", "L-08 / L-09 / L-10")
     sub(0, 4, "10 ハーネスの知見集", "汎用版と試しの案件で分かったこと", "知見集（仕組みは持たない）")
     s03 = sub(1, 0, "03 GitHub", "Issue・PR・Actions・\nCODEOWNERS・ルールセット", "L-11 / L-12", icon=("GitHub", "GitHub Actions"))
@@ -124,7 +124,7 @@ def card_review_v2() -> str:
     s = f.start(132, card.cy)
     f.link(s.right, card.left)
     f.link(card.bottom, (card.cx, acc.cy), acc.left, label="識別子のみ", at=(card.cx + 7, 118), anchor="start")
-    f.link(acc.right, ci.left, label="受理シーケンス", at=((acc.r + ci.x) / 2, acc.cy - 8))
+    f.link(acc.right, ci.left, label="受け付けて記録", at=((acc.r + ci.x) / 2, acc.cy - 8))
     f.link(ci.bottom, (ci.cx, ai.cy), ai.left, label="起動", at=(ci.cx - 7, 228), anchor="end")
     f.link(ai.right, (rec.cx, ai.cy), rec.bottom, label="結果を書き戻す", at=(rec.cx - 6, ai.cy + 20), anchor="middle")
     f.link(rec.top, (rec.cx, card.cy), card.right, dash=True,
