@@ -24,6 +24,7 @@ from xml.sax.saxutils import escape
 # 形・アイコン・印・塗りは、汎用版の図の道具をそのまま使う（写しは harness/。更新は sync-harness.py）
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "harness" / "tools"))
 import diagrams as DG  # noqa: E402
+from erp_icons import ICONS  # noqa: E402
 
 W = 1084
 T, M, BD = "var(--text)", "var(--muted)", "var(--border2)"
@@ -37,6 +38,49 @@ HEAD = 28                    # 図の上の余白。頁の「拡大」のボタ�
 def tw(s: str, size: float) -> float:
     """字の幅の見積もり（全角 1、半角 0.58）。"""
     return sum(size * (0.58 if ord(c) < 0x2000 else 1.0) for c in s)
+
+
+# 汎用版の一覧に無い製品は、前の版のアイコン（erp_icons.py）から取る。出どころは同ファイルの頭にある
+MORE_ICONS = {"Java": "openjdk", "Amazon Redshift": "redshift"}
+
+
+def product_icon(name: str, x: float, y: float, size: float = 22):
+    """製品のアイコン。どちらの一覧の絵も、同じ白い板の上に置く。無ければ None。"""
+    got = next((i for i in DG.icons()["icons"] if i["name"] == name), None)
+    if got:
+        return DG.icon_svg(got, x, y, size)
+    if name not in MORE_ICONS:
+        return None
+    ic = ICONS[MORE_ICONS[name]]
+    vx, vy, vw, vh = (float(v) for v in ic["vb"].split())
+    pad = size * .14
+    k = (size - 2 * pad) / max(vw, vh)
+    rule = ' fill-rule="evenodd"' if ic["evenodd"] else ""
+    body = "".join(f'<path d="{d}" fill="{c}"/>' for c, d in ic["paths"])
+    return (f'<g><title>{escape(name)}</title><rect x="{x:.1f}" y="{y:.1f}" width="{size:.1f}" height="{size:.1f}" rx="{size * .2:.1f}" '
+            f'fill="#ffffff" stroke="{BD}" stroke-width="1"/>'
+            f'<g transform="translate({x + pad:.2f},{y + pad:.2f}) scale({k:.5g}) translate({-vx:g},{-vy:g})"{rule}>{body}</g></g>')
+
+
+# 製品の名前 → 付けるアイコン。名前が箱にあるのにアイコンが無ければ、検査で止める。
+# アイコンを持っていない製品（Google Drive・BigQuery・Microsoft 365 など）は入れていない
+PRODUCTS = [(re.compile(p), n) for p, n in (
+    (r"GitHub Actions|\bActions\b", "GitHub Actions"), (r"GitHub(?! Actions)", "GitHub"), (r"Claude", "Claude"),
+    (r"Bedrock", "Amazon Bedrock"), (r"Lambda", "AWS Lambda"), (r"Step Functions", "AWS Step Functions"),
+    (r"Cognito", "Amazon Cognito"), (r"OIDC|OpenID", "OpenID Connect"), (r"CloudFront", "Amazon CloudFront"),
+    (r"API Gateway", "Amazon API Gateway"), (r"(?<![A-Za-z0-9])S3(?![A-Za-z0-9])", "Amazon S3"),
+    (r"EventBridge", "Amazon EventBridge"), (r"SQS", "Amazon SQS"), (r"Aurora", "Amazon Aurora"),
+    (r"PostgreSQL", "PostgreSQL"), (r"Redshift", "Amazon Redshift"), (r"Glue(?! ?Data)", "AWS Glue"), (r"Athena", "Amazon Athena"),
+    (r"CloudWatch", "Amazon CloudWatch"), (r"(?<![A-Za-z])ECS(?![A-Za-z])", "Amazon ECS"), (r"(?<![A-Za-z])ECR(?![A-Za-z])", "Amazon ECR"),
+    (r"Secrets Manager", "AWS Secrets Manager"), (r"AWS Transfer", "AWS Transfer Family"), (r"(?<![A-Za-z])AWS(?![A-Za-z]| (?:Lambda|Glue|WAF|KMS|IAM|Step|Secrets|Transfer))", "AWS"),
+    (r"Vercel", "Vercel"), (r"Docker", "Docker"), (r"Ubuntu", "Ubuntu"), (r"Python", "Python"), (r"Java(?!Script)", "Java"),
+    (r"TypeScript", "TypeScript"), (r"Next\.js", "Next.js"), (r"FastAPI", "FastAPI"), (r"Terraform", "Terraform"))]
+
+
+def missing_icons(name: str, subs, icons) -> list:
+    """箱の字に出る製品のうち、アイコンが付いていない物。"""
+    t = "\n".join([name, *subs])
+    return [n for p, n in PRODUCTS if p.search(t) and n not in icons]
 
 
 def flat(svg: str, uid: str) -> str:
@@ -79,6 +123,8 @@ class Fig:
         self.marks = []         # 札・番号・小さな印の場所（重なりの検査に使う）
         self.used = []          # 凡例に出す記号（使った順）
         self.err = []
+        self.noicon = []        # アイコンを付けない箱と理由 (箱の名前, 製品, 理由)
+        self.heads = []         # 太字（箱の外の見出しの検査に使う）
 
     # ── 字 ──
     def text(self, x, y, s, size=NAME, weight=400, col=T, anchor="start", bg=False, layer=None, line=None):
@@ -92,6 +138,8 @@ class Fig:
         if x0 < -1 or x0 + w > W + 1:
             self.err.append(f"字が図の外: {s}")
         self.texts.append((x0, y - size * .82, x0 + w, y + size * .18, s, line))
+        if weight >= 700:
+            self.heads.append(s)
         halo = f' paint-order="stroke" stroke="{BG3}" stroke-width="5" stroke-linejoin="round"' if bg else ""
         (self.front if layer is None else layer).append(
             f'<text x="{x:g}" y="{y:g}" text-anchor="{anchor}" font-size="{size:g}" '
@@ -152,14 +200,32 @@ class Fig:
         b = min(got, key=lambda v: abs(v - (p[1] if vert else p[0])))
         return (p[0], b) if vert else (b, p[1])
 
-    def frame(self, x, y, w, h, title, *, icon=None, sub=""):
-        """作る物の範囲の枠（汎用版の構成図のクラウドの枠と同じ色）。"""
+    def head_icon(self, x, y, name, icon, noicon):
+        """枠・帯の見出しに付ける製品のアイコン（製品の名前があるのに無ければ止める）。付けたら True。"""
+        lack = missing_icons(name, (), [icon])
+        if lack and noicon:
+            self.noicon += [(name.split("\n")[0], n, noicon) for n in lack]
+        elif lack:
+            self.err.append(f"製品の名前がある見出しにアイコンが無い: {name!r}（{'・'.join(lack)}）")
+        elif noicon:
+            self.err.append(f"要らない noicon: {name!r}")
+        got = icon and product_icon(icon, x, y, 20)
+        if icon and not got:
+            self.err.append(f"アイコンが無い: {icon}")
+        if got:
+            self.back.append(got)
+        return bool(got)
+
+    def frame(self, x, y, w, h, title, *, icon=None, sub="", product="", noicon=""):
+        """作る物の範囲の枠（汎用版の構成図のクラウドの枠と同じ色）。icon: AWS の囲みの印。product: 製品のアイコン。"""
         self.edge(x + 1, y, w - 2, h)
         self.back.append(f'<rect x="{x + 1:g}" y="{y:g}" width="{w - 2:g}" height="{h:g}" rx="12" '
                          f'fill="color-mix(in srgb,{AC} 5%,{BG3})" stroke="{AC}" stroke-width="1.8"/>')
         tx = x + 14
         if icon:
             self.back.append(DG.icon_svg({"name": "AWS Cloud", "file": DG.icons()["groups"][icon], "source": "aws"}, x + 10, y + 6, 22))
+            tx += 26
+        if self.head_icon(x + 10, y + 7, title, product or ("AWS" if icon else ""), noicon) and not icon:
             tx += 26
         self.text(tx, y + 22, title, NAME, 700, AC)
         # sub は 1 つの文か、線を避けて置くための (横の位置, 文) の並び
@@ -198,8 +264,9 @@ class Fig:
 
     # ── 箱 ──
     def box(self, x, y, w, h, name, subs=(), *, main=False, num=None, tag=None, future=False,
-            align="middle", size=NAME, shape=None, icon=(), tone=None, glyph=None):
-        """shape: 形の名前（harness の shapes.yaml）。icon: 技術の名前（icons.yaml）。tone: sys（作る物）か ext（外）。"""
+            align="middle", size=NAME, shape=None, icon=(), tone=None, glyph=None, noicon=""):
+        """shape: 形の名前（harness の shapes.yaml）。icon: 技術の名前（icons.yaml）。tone: sys（作る物）か ext（外）。
+        noicon: 製品の名前があるのにアイコンを付けない理由（箱が小さい・隣に同じ製品が並ぶ、など）。"""
         b = Box(x, y, w, h, name)
         self.boxes.append(b)
         self.edge(x, y, w, h, shape or "rect")
@@ -223,12 +290,19 @@ class Fig:
         else:
             self.front.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="4" fill="{fill}" {st}{d}/>')
         icon = [icon] if isinstance(icon, str) else list(icon)
+        lack = missing_icons(name, [subs] if isinstance(subs, str) else subs, icon)
+        if lack and noicon:
+            self.noicon += [(names[0], n, noicon) for n in lack]
+        elif lack:
+            self.err.append(f"製品の名前がある箱にアイコンが無い: {names[0]}（{'・'.join(lack)}）")
+        elif noicon:
+            self.err.append(f"要らない noicon: {names[0]}")
         for k, nm in enumerate(icon):        # アイコンは左に縦に並べる
-            got = next((i for i in DG.icons()["icons"] if i["name"] == nm), None)
+            got = product_icon(nm, x + il + 6, y + it + (h - it - ib - len(icon) * 25 + 3) / 2 + k * 25)
             if got is None:
                 self.err.append(f"アイコンが無い: {nm}")
                 continue
-            self.front.append(DG.icon_svg(got, x + il + 6, y + it + (h - it - ib - len(icon) * 25 + 3) / 2 + k * 25, 22))
+            self.front.append(got)
         if glyph:
             self.front.append(DG.glyph(glyph, x + il + 7, y + it + (h - it - ib - 20) / 2, 20, T))
         if icon or glyph:
@@ -396,9 +470,21 @@ class Fig:
             self.text(x + w, y + 4, words[k], SUB, 400, T)
             x += w + tw(words[k], SUB) + 18
 
+    def skip_icon(self, product, why):
+        """箱の外の太字に製品の名前があるのに、図にそのアイコンを置かない理由を残す。"""
+        self.noicon.append(("", product, why))
+
     # ── 検査 ──
     def check(self):
         bs = self.boxes
+        # 箱の外の太字に出る製品は、図のどこかにそのアイコンがあること
+        have = set(re.findall(r"<title>([^<]*)</title>", "".join(self.back + self.lines + self.front)))
+        have |= {"AWS"} if "AWS Cloud" in have else set()
+        have |= {p for _, p, _ in self.noicon}
+        for t in dict.fromkeys(self.heads):
+            lack = [n for n in missing_icons(t, (), have)]
+            if lack:
+                self.err.append(f"製品の名前がある太字の、アイコンが図に無い: {t}（{'・'.join(lack)}）")
         for i, a in enumerate(bs):
             if a.x < 0 or a.r > W or a.b > self.H:
                 self.err.append(f"箱が図の外: {a.name}")
