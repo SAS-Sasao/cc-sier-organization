@@ -431,7 +431,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <!-- /diagram:o-01 -->
 <hr>
 <p><strong>目的</strong>: 開発の仕組みを作る担当が、AI 駆動開発で案件を実装するのに要る仕組みと、受け持つ物、作る順を引くための頁である（素案）。</p>
-<p><strong>背景</strong>: 案件を実装するには、要件定義から運用までの仕組みが要る。そこで、既存の仕組みを正解と置かずに、目指す姿から要る仕組みを挙げた。要件から実装までの仕組みは、案件によらず使う汎用版（<a href="https://github.com/SAS-Sasao/growthnow-harness">growthnow-harness</a>）に置く。実装の詳細と今の状態は、<a href="https://sas-sasao.github.io/growthnow-harness/">汎用版のリポジトリの文書</a>にある。</p>
+<p><strong>背景</strong>: 案件を実装するには、要件定義から運用までの仕組みが要る。そこで、既存の仕組みを正解と置かずに、目指す姿から要る仕組みを挙げた。要件から実装までの仕組みは、案件によらず使う汎用版（<a href="https://github.com/SAS-Sasao/growthnow-harness">growthnow-harness</a>）に置く。実装の詳細は、<a href="https://sas-sasao.github.io/growthnow-harness/">汎用版のリポジトリの文書</a>にある。</p>
 <p><strong>伝えること</strong>:</p>
 <ol>
 <li>要る仕組みは 35 項目で、工程の 21 と、工程をまたぐ横断の 14 に分かれる（§3）</li>
@@ -1062,8 +1062,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>要件から実装までは汎用版が受け持ち、案件へ配る。製品の決まりとデータの連携は製品の側が、GrowthNow の知識は専用の部品が受け持つ。</strong></p>
 <h3>4.1 標準の置き場</h3>
 <p><strong>担当と Skill の標準は、汎用版に 1 つだけ置く。</strong> リポジトリごとに担当と Skill を作ると、同じ役割に違う名前が付き、直した物がほかへ届かない。案件へは汎用版から写し、直しは汎用版で行って同期する（図 A-36 の外の輪）。</p>
+<p><strong>採らなかった案</strong>: decision-cockpit の Skill 構成（基本設計・詳細設計・設計レビューなど）を、標準の出発点にする。標準を汎用版に置き、案件へは写して配ると決めた（D-20）ためである。</p>
 <h3>4.2 仕組みごとの受け持ち</h3>
-<p>動くかどうかは、<a href="https://sas-sasao.github.io/growthnow-harness/">汎用版のリポジトリの文書</a>で見る。</p>
+<p>実装の詳細は、<a href="https://sas-sasao.github.io/growthnow-harness/">汎用版のリポジトリの文書</a>にある。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>仕組み</th><th>受け持つ物</th><th>置く所</th></tr></thead><tbody>
 <tr><td>L-01</td><td>リポジトリ立ち上げ</td><td><code>/new-project</code>（案件のリポジトリを作る）</td><td>汎用版</td></tr>
@@ -1213,7 +1214,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>まとまり</th><th>サブ設計</th><th>分けた理由</th></tr></thead><tbody>
 <tr><td><strong>AI 駆動開発</strong></td><td>AI 駆動開発の環境 / 知識からデータモデル・アプリ構成を作る / エージェントチームとハーネス / BDD のループ / ハーネスの知見集</td><td>Claude Code に何を置き、何を読ませて何を作らせるか。要件定義・設計・実装のチームと、仕様書から E2E まで回すループ。<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>の実装に当たる。知見集は、エージェントチームとハーネスを使って分かったことなので、ここに置く</td></tr>
-<tr><td><strong>ソリューション</strong></td><td>GitHub / クラウド</td><td>置く・つなぐ・守る場所。AI 駆動開発のブループリント（図 A-10）の「ソリューション」の行と同じ切り方</td></tr>
+<tr><td><strong>ソリューション</strong></td><td>GitHub / クラウド</td><td>置く・つなぐ・守る場所。GrowthNow 専用の部品を作る流れ（図 A-10）の「ソリューション」の行と同じ切り方</td></tr>
 <tr><td><strong>プロダクトと周辺</strong></td><td>プロダクトの標準 / ドキュメント生成 / 顧客からの改修受付</td><td>製品そのものの決まりと、成果物・顧客との接点</td></tr>
 </tbody></table></div>
 <p>採らなかった分け方:</p>
@@ -1277,7 +1278,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a> ・ <a href="open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="pj-operation-guide.html">PJ 運営ガイド</a> / <a href="requirements-deliverables.html">成果物一覧</a> / <a href="diagram-inventory.html">図の棚卸し（5W2H）</a> / <a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>（何を作りたいか） / <a href="architecture/00-overview.html">アーキテクチャ全体像</a>（図 A-20 に、請負・受託・SES の業務の知識が「知識と記録」に入り、Claude Code へ戻る線がある）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 02:38</p>
+  <p class="updated">生成: 2027-01-01 02:54</p>
 </div>
 
 <div id="figBar">

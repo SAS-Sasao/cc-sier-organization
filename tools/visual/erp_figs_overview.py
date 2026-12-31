@@ -199,7 +199,7 @@ def overview_yoko() -> str:
     dh = f.target(X, yd, dw, hd, BG3)
     f.text(X + 10, yd + 19, "データ HUB: 唯一の正式データ", N, 700)
     f.tag(X + dw - 6, yd, "未決 N27")
-    md = f.box(X + 6, yd + 44, 127, 126, "ハブサービス\n（MDM）", ["ゴールデン 23", "共通コード", "マスタを配る"], glyph="gear", tag="未決 N26")
+    md = f.box(X + 6, yd + 44, 127, 126, "ハブサービス\n（MDM）", ["ゴールデン", "共通コード", "マスタを配る"], glyph="gear", tag="未決 N26")
     au = f.box(X + 145, yd + 28, dw - 151, 161, "Amazon Aurora\nPostgreSQL", ["共通マスタ・", "確定した取引", "伝票の連結", "1 クラスタと仮置き", "RLS で会社を", "分ける（案）"],
                shape="db", icon=("Amazon Aurora", "PostgreSQL"), tone="sys")
     f.link(md.right, (au.x, md.cy))
@@ -378,7 +378,7 @@ def overview_tate() -> str:
     dh = f.target(sh.r + 78, yc, 381, hc, BG3)
     f.text(dh.x + 10, yc + 19, "データ HUB: 唯一の正式データ", N, 700)
     f.tag(dh.r - 6, yc, "未決 N27")
-    md = f.box(dh.x + 8, yc + 44, 127, 95, "ハブサービス\n（MDM）", ["ゴールデン 23", "共通コード", "マスタを配る"], glyph="gear", tag="未決 N26")
+    md = f.box(dh.x + 8, yc + 44, 127, 95, "ハブサービス\n（MDM）", ["ゴールデン", "共通コード", "マスタを配る"], glyph="gear", tag="未決 N26")
     au = f.box(md.r + 22, yc + 27, dh.r - 8 - md.r - 22, hc - 33, "Amazon Aurora\nPostgreSQL",
                ["共通マスタ・確定した取引", "伝票の連結・1 クラスタと仮置き", "RLS で会社を分ける（案）"], shape="db", icon=("Amazon Aurora", "PostgreSQL"), tone="sys")
     f.link(md.right, (au.x, md.cy))

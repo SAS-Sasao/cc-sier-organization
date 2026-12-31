@@ -108,13 +108,18 @@ class Figures(unittest.TestCase):
 
 class State(unittest.TestCase):
     """実績の数と、進み具合の印を書かない。書くと、進むたびに直す手間が出る。今の状態は、汎用版のリポジトリの文書が持つ。"""
-    MARK = re.compile(r"使っている|一部|これから|まだ|済み|未着手|動いている")                 # 字の全部がこれなら、印
-    WORD = re.compile(r"[✅🔶❌]|まだ(作っていない|無い|動かし)|作っていない|動かしていない|未着手|実測|一部が動い|"
-                      r"で動いている|動き始めた|未実装|仕組み(あり|がある)$|いまは(無い| Actions|$)|（いまは|標準あり \d|現状の|いまの位置|の時点|いまどこまで|いまは?（?20\d\d|（20\d\d-\d\d-\d\d の値|"
+    # 字の全部がこれなら、進み具合の印
+    MARK = re.compile(r"(一部)?(使っている|動いている|稼働中|運用中|実装済み|対応済み|済み|完了|未完了|未対応|未着手|着手(済み|中)|作業中|進行中)|一部|これから|まだ|[◎○△×●◯]")
+    # 今の様子の言い方。「いまは…」と「まだ…ていない」は、中身によらず今の様子になる
+    WORD = re.compile(r"[✅🔶❌🟢🟡🔴⬜]|いまは|まだ[^。|、]{0,16}(ていない|ない|無い)|作っていない|動かしていない|未着手|未実装|実測|一部(が|だけ)動い|で動いている|動き始めた|"
+                      r"仕組み(あり|がある)$|標準あり \d|現状の|いまの位置|いまどこまで|いま（?20\d\d|20\d\d-\d\d-\d\d ?の?(時点|様子|値|実測)|\d+ ?[%％] ?(完了|済|でき)|"
                       r"^(PoC|ベータ版)(あり)?$|ほぼ完成|未整備|(状況|言語|既存)は未確認|有無(が|と中身)|いま有る物")
-    COUNT = re.compile(r"これまで ?\d|\b0 [回件]|(起動|成功|実績|確定|同期|記録)[はがを]? ?\d+ ?[回件]|\d+ ?回(届い|起動|動い|同期|確定)|\d+ ?周(した|目)|"
-                       r"\d+ ?[件本個]のうち|\d+ ?万件|全 ?\d+ ?件|(決定|気づき|知見集|方法|知見|台帳|マスタ|トランザクション)(（| )?\d+ ?件|"
-                       r"^(Skill|担当|hooks) \d+$|(?<![\d.])\d+\.\d+\.\d+(?![\d.])")
+    # 実績の数。案件・版・人の仕事・記録の名前の近くに「数＋単位」があるか、「数＋単位」の後が済んだ言い方。1 件・1 回と、N 回目・N 回までは決まりの言い方なので除く
+    _N = r"(?<![\d.])(?:0|[2-9]|[1-9]\d+|\d+ ?万) ?(?:回|件|本|個|周|週間?|種|人)(?!目|まで|以内|以上|以下|ごと|ずつ)"
+    _WHO = r"お試し|試しの|案件|汎用版|これまで|オーナー|起動|成功|失敗|不合格|実績|確定|同期|記録|自動|マージ|main|PR|Issue|決定|気づき|知見集?|方法|教訓|台帳|一覧|マスタ|トランザクション|検査|試験|Skill|担当|hooks"
+    COUNT = re.compile(rf"(?:{_WHO})[^。|、・]{{0,14}}?{_N}|{_N}(?:のうち|[^。|、・]{{0,8}}(?:した|届いた|届い|動いた|動い|入った|回った|できた|終えた))|\d+ ?つの[^。|、]{{0,10}}(?:入った|動いた|できた|届いた)|"
+                       r"お試し[^。|、]{0,14}\d+ ?[回件周週本]|(?<![\d.])[1-9]\d* ?回(届い|動い|起動した|回った)|全 ?\d+ ?件|(?:ゴールデン|共通コード)(?:マスタ)? ?\d|約 ?\d+ ?万|^(Skill|担当|hooks) \d+$|"
+                       r"harness[^。|]{0,4}\d+\.\d+\.\d+|(?<![A-Za-z] )(?<![\d.v])\d+\.\d+\.\d+(?![\d.])")
 
     @classmethod
     def bad(cls, t: str) -> bool:
@@ -163,6 +168,9 @@ class State(unittest.TestCase):
         for t in ("使っている", "**一部**", "これから", "✅", "10 本のうち 6 本が起動した", "確定は 3 回", "自動は 0 回", "これまで 3 周", "お試し案件へ 10 回届いた", "決定 201 件・実行の記録",
                   "知見集 44 件・方法 119 件", "約 2 万件。案件での設定はまだ", "Skill 24", "担当 35", "まだ作っていない", "いま（2027-01-01）", "2026-12-07 の実測", "汎用版 0.4.3 で検査にした",
                   "お試し案件で動いている", "ゴールデンマスタ（23 件）", "全 63 件の抜粋", "3 周した", "起動は 0 回",
+                  "お試し案件へ 10 回", "2 章の図。お試し案件へ 10 回。", "試しの案件で 3 周", "お試し案件へ 1 回", "2027-01-01 時点の様子", "いまは使っていない", "3 つの機能が main に入った", "知見は 44 件",
+                  "実装済み", "稼働中", "完了", "未対応", "60% 完了", "◎", "○", "△", "🟢", "🟡 確認中", "K1〜K6 は、いまは Markdown の文章だ", "一部だけ動いている（2027-01-01）",
+                  "トリガーでの起動（0 回）", "汎用版を 5 週で 12 本直した", "growthnow-harness 0.4.3", "まだ誰も試していない", "ゴールデン 23",
                   "いまは無い", "無し（未実装）", "仕組みあり", "（いまは Actions の成果物）", "標準あり 5 / 一部 4 / 無し 3", "8 単位すべて未着手", "現状の突き合わせ",
                   "PoC", "ベータ版あり", "HCM・GW: 単体はほぼ完成", "（状況は未確認）", "有無が未確認", "標準は未整備", "いま有る物の一覧ではない"):
             self.assertTrue(self.bad(t), t)
@@ -170,6 +178,8 @@ class State(unittest.TestCase):
     def test_止めない例(self):
         for t in ("自動の直しは 1 回まで", "3 つの輪が回る", "要る仕組みは 35 項目", "7 段階", "1 回の実行は人を待たずに終わる", "全体の一部を直す", "これから足す人が読む", "機能を 1 つずつ main へ入れる",
                   "2027-01-01 に AWS の公式文書で確かめた", "合格の線（0.85）", "案件で使っている言葉をそろえる", "案件 1 件を、9 手順で通す", "1 件 1 ファイル", "決定（D-12）", "未決（N7）", "いまの形",
+                  "1 周目で不合格なら 2 周目へ", "台帳 1 件", "決定 1 件ごとに番号を付ける", "起動 1 回につき 1 機能", "Python 3.12.1", "Simple Icons 16.41.0", "自動の直しは 3 回まで",
+                  "不合格が 2 回目なら人へ", "決めていないことは 6 章にある", "日付は 2027-01-01", "いまの形から変わる所", "○ と △ の意味は次のとおり",
                   "できるまでは Actions の成果物", "サブ設計が無い仕組み", "書き出し方が未決", "あるべき姿の DDL",
                   "PoC 段階は Vercel", "本番は AWS・PoC", "Python（仮）"):
             self.assertFalse(self.bad(t), t)
@@ -217,6 +227,36 @@ class Page(unittest.TestCase):
         self.assertIn("変わらない所", two)
         self.assertIn("担当が、言葉が違っても意味の近い知識を探す", two)
 
+    def test_未決を変わらない所に書かない(self):
+        """人へ回す範囲（N33）は未決なので、「人が承認する」を変わらない所と言い切らない。"""
+        line = next(x for x in prose(Figures.AI) if x.startswith("**変わらない所**"))
+        self.assertIn("検査と承認を通してから main に入れること", line)
+        self.assertIn("どこまでを人が見るかは未決（N33）", line)
+        self.assertNotIn("人が承認してから", line)
+
+    def test_S3の役割が1つにそろっている(self):
+        """2 章・§3.4・読み方の頁・図 A-37 と A-38 が、同じ物を置くと書く。"""
+        role = "過去の案件の資料と、AWS から引く知識の本文"
+        ai = [x for x in prose(Figures.AI) if x.startswith("|") and "S3" in x]
+        self.assertEqual([x[:60] for x in ai if role not in x and "本文として残す物" not in x], [])
+        self.assertEqual(len([x for x in ai if role in x]), 2)
+        self.assertEqual([x[:60] for x in prose(Figures.READ) if x.startswith("| Amazon S3") and role not in x], [])
+        for did in ("a-36", "a-37"):
+            self.assertIn(role, "".join(words(block(Figures.AI, did))), did)          # 箱の幅で 2 行に分かれることがある
+        self.assertEqual([x[:80] for x in prose(Figures.AI) + words(block(Figures.AI, "a-37")) if "本文の写し" in x or "要れば S3" in x], [])
+
+    def test_汎用版の文書に無い物まであると言わない(self):
+        self.assertEqual([f"{p}: {x[:60]}" for p in (Figures.AI, Figures.IMPL) for x in prose(p) if "growthnow-harness/)" in x and re.search("今の状態|動くかどうか", x)], [])
+
+    def test_図A36を実績の根拠に引かない(self):
+        self.assertEqual([f"{p.relative_to(ERP)}: {x[:70]}" for p in sorted(ERP.rglob("*.md")) if p.name not in ("revision-history.md", "verification-items.md", "diagram-inventory.md")     # 履歴・確認事項・図の棚卸し（作図の済みを持つ）は状態を持つ文書
+                          for x in prose(str(p.relative_to(ERP))[:-3]) if re.search("A-3[68]", x) and State.bad(x)], [])
+
+    def test_部品の流れを古い名前で呼ばない(self):
+        """図 A-10 は「専用の部品を作る流れ」。ブループリントは、2 章の形（A-36・A-38）の名前。"""
+        self.assertEqual([f"{p.relative_to(ERP)}: {n}" for p in sorted(ERP.rglob("*.md")) if p.name != "revision-history.md"
+                          for n in re.findall(r"AI 駆動開発のブループリント（?。?(?:図 A-10|直近)", p.read_text(encoding="utf-8"))], [])
+
     def test_頁の頭から2章の図へ飛べる(self):
         """見出しの id は並び順で決まる。章を足して番号がずれたら止める。"""
         to = re.search(r"\[2 章の図\]\(#(h\d+)\)", "\n".join(prose(Figures.AI)))
@@ -231,6 +271,18 @@ class Page(unittest.TestCase):
             if re.search(r'<svg viewBox="0 0 [^"]*" class="fit"', out):
                 with self.subTest(p.name):
                     self.assertRegex(s, r'max-width:1124px\)\{[^}]*\{padding-top:44px')
+
+    def test_JavaScriptが無いときと印刷で2枚とも出る(self):
+        """いまの形と将来の形は中身が違う。2 枚目を隠してよいのは、ボタンが動くときだけ。"""
+        s = (ERP / f"{Figures.AI}.html").read_text(encoding="utf-8")
+        css = s.split("</style>")[0]
+        screen, paper = css[css.index(".fig-switch{position:relative"):].split("@media print{", 1)
+        self.assertEqual([x for x in re.findall(r"([^{}]*)\{display:none;\}", screen) if ".js" not in x and ".off" not in x], [])
+        self.assertIn(".js .fig-switch>.fig~.fig{display:none;}", screen)
+        self.assertIn("<script>document.documentElement.classList.add('js')</script>", s.split("<body>")[0])
+        paper = paper.split("\n}")[0]
+        self.assertIn(".fig-switch>.fig{display:block !important;}", paper)
+        self.assertNotIn(".fig~.fig{display:none", paper)
 
     def test_切り替えのボタンの名前が並べ方に限らない(self):
         """読み上げで「図の並べ方」と読まれると、いまと将来の切り替えだと分からない。"""
