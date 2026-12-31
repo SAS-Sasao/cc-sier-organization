@@ -716,9 +716,10 @@ ZOOM_JS = """
 
 # ---- 低い画面では図の全体が入るまで縮める（図に class="fit" があるとき。この部品を使う頁にだけ入れる）----
 # 画面の高さから引く物: 上の帯 49 + 枠 30 + 上下のすき間 10。切り替えのボタンが付く図は、さらに 28。
-# 縮めすぎると読めないので 400px で止める。狭い画面（横に送って見る）・印刷・拡大の画面では効かせない
+# 縮めすぎると読めないので 400px で止める。狭い画面（横に送って見る）・低い画面・印刷・拡大の画面では効かせない。
+# ブラウザの倍率を上げると表示域がその分狭く低くなる。縮めたままだと字が大きくならないので、幅 1125・高さ 560 を切ったら縮めるのをやめる
 FIT_CSS = """
-@media screen and (min-width:721px){
+@media screen and (min-width:1125px) and (min-height:560px){
   .fig>svg.fit{--used:89px;max-height:max(400px,calc(100vh - var(--used)));max-height:max(400px,calc(100dvh - var(--used)));}
   .fig-switch>.fig>svg.fit{--used:117px;}
 }

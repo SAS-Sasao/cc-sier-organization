@@ -216,6 +216,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .fig{overflow:visible;} .fig>svg{min-width:0 !important;}
   h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
 }
+
+@media screen and (min-width:1125px) and (min-height:560px){
+  .fig>svg.fit{--used:89px;max-height:max(400px,calc(100vh - var(--used)));max-height:max(400px,calc(100dvh - var(--used)));}
+  .fig-switch>.fig>svg.fit{--used:117px;}
+}
 </style>
 </head>
 <body>
@@ -244,7 +249,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -462,7 +467,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>図 B-10</strong> 生産管理の業務フロー。左から右へ時間が進み、横の帯が立場、箱が工程を表す。</p>
 <!-- diagram:b-10 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 740" role="img" aria-label="生産管理の業務フロー。9 つの立場の横の帯に、計画から月の締めまでの 26 工程を左から右へ並べた図。完成品検査に合格すれば製品入庫へ、不合格なら製造指図の追加へ戻る。進捗が遅れたら現場への指示を見直す。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 740" class="fit" data-name="14" role="img" aria-label="生産管理の業務フロー。9 つの立場の横の帯に、計画から月の締めまでの 26 工程を左から右へ並べた図。完成品検査に合格すれば製品入庫へ、不合格なら製造指図の追加へ戻る。進捗が遅れたら現場への指示を見直す。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aSF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bSF" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="52" width="1084" height="62" fill="color-mix(in srgb,var(--warn) 7%,var(--bg3))" stroke="var(--border)"/>
   <rect x="0" y="52" width="94" height="62" fill="var(--bg4)" stroke="var(--border)"/>
@@ -771,7 +776,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>図 B-12</strong> 26 工程の周期（1 か月の例）。随時の行は、箱の位置が日付を表さない。</p>
 <!-- diagram:b-12 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 358" role="img" aria-label="26 工程を、月次・週次・日次・随時の 4 つの周期に分けた図。横は 1 か月の時間。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 358" class="fit" data-name="13" role="img" aria-label="26 工程を、月次・週次・日次・随時の 4 つの周期に分けた図。横は 1 か月の時間。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aSC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bSC" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="152" y="4" width="227" height="28" rx="4" fill="var(--bg2)" stroke="var(--border2)"/>
   <rect x="383" y="4" width="227" height="28" rx="4" fill="var(--bg2)" stroke="var(--border2)"/>
@@ -999,7 +1004,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>一次情報なし</td><td><strong>§2.1 の想定、26 工程の区切り方と順序、だれが担当するか、いつ行うか（周期）、§2.4 の「機能」列の対応付け、§2.6、§2.7、§3、§4.2 のモジュールへの割り振り、§4.3、§4.5、§5 の説明</strong></td><td>モデルの知識と、こちらの整理に基づく記述</td></tr>
 </tbody></table></div>
 <p>出典の原文は <a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a>・<a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> と同じだ。</p>
-  <p class="updated">生成: 2026-12-31 19:22</p>
+  <p class="updated">生成: 2027-01-01 01:08</p>
 </div>
 
 <div id="figBar">

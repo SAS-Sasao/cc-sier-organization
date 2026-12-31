@@ -7,7 +7,7 @@
 // 図が文字列として出る不具合があった。HTML の文字列検査では気づけたが、
 // 「図が潰れている」「表が画面からはみ出す」はレンダリングしないと分からない。
 import { chromium } from 'playwright';
-import { readdirSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve, basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -20,8 +20,16 @@ const VIEWS = [
   { name: 'mobile-light', width: 390, height: 844, scheme: 'light' },
 ];
 
-// 小さいノートパソコン（1366×768）で、ブラウザの枠を除いた表示域
-const LOW = { width: 1366, height: 625 };
+// ノートパソコン（1366×768 と 1536×960）で、ブラウザの枠を除いた表示域。どの図も、この中に全体が入ること
+const NOTES = [{ width: 1366, height: 625 }, { width: 1536, height: 785 }];
+// 縮めた後の箱の名前の下限（px）。これより小さくなる図は横長に組み直す
+const NAME_MIN = 9;
+// 下限の例外の一覧（uid → [下限の px, 理由]）。図の道具（erp_parts.py）と同じ物を読む。図に書いてある数は信じない
+const SMALL_OK = JSON.parse(readFileSync(new URL('./small-ok.json', import.meta.url), 'utf8'));
+// 図の中の一番小さい字（図の座標での px）。図の道具の SUB と同じ
+const TEXT_MIN = 12;
+// ブラウザの倍率。この倍率に上げたら、図の字も縮めない大きさ × 倍率になること
+const SCALES = [1.5, 2];
 
 // 図の「拡大」のボタンが図の字に重ならないかを見る幅。1100px 未満では、図は横に送って見る
 const ZOOM_WIDTHS = [390, 1024, 1366, 1536];
@@ -81,20 +89,33 @@ function pressSwitch([n, k]) {
   return { count: figs.length, ok: only(seen) && only(pressed) };
 }
 
-/** 見えている図と、切り替えで隠れている図を 1 枚ずつ出して、上の帯と足した高さを測る。入らない物を返す。 */
-function lowScreen() {
+/** 図を 1 枚ずつ（切り替えで隠れている図は出してから）、上の帯・ボタン・枠を含めた高さと、表示の箱の名前の大きさを測る。 */
+function oneScreen() {
   const bar = document.querySelector('.topbar')?.getBoundingClientRect().height ?? 0;
-  const bad = [];
-  const check = (el, name) => {
-    const h = bar + el.getBoundingClientRect().height;
-    if (h > innerHeight) bad.push(`${name}: ${Math.round(h)}px`);
-  };
-  document.querySelectorAll('.fig>svg.fit').forEach((s) => {
+  return [...document.querySelectorAll('.fig>svg')].map((s) => {
     const w = s.closest('.fig-switch');
     if (w) w.querySelectorAll('.fig-tabs button')[[...w.querySelectorAll(':scope > .fig')].indexOf(s.parentElement)]?.click();
-    check(w ?? s.parentElement, (s.getAttribute('aria-label') ?? '').slice(0, 20));
+    const r = s.getBoundingClientRect();
+    const k = Math.min(r.width / s.viewBox.baseVal.width, r.height / s.viewBox.baseVal.height);
+    return {
+      label: (s.getAttribute('aria-label') ?? '').slice(0, 20),
+      height: Math.round(bar + (w ?? s.parentElement).getBoundingClientRect().height),
+      k,
+      full: parseFloat(getComputedStyle(s).maxWidth) / s.viewBox.baseVal.width,      // 縮めないときの倍率
+      name: Number(s.dataset.name),              // 図の道具が書いた、一番小さい箱の名前の大きさ
+      bold: [...s.querySelectorAll('text[font-weight="700"]')].map((t) => parseFloat(getComputedStyle(t).fontSize)),
+      // アイコンの中の 1 文字の印（社外の人の「外」）は、読む字でなく記号なので除く
+      least: Math.min(...[...s.querySelectorAll('text')].filter((t) => !(t.closest('g') && t.textContent.length === 1)).map((t) => parseFloat(getComputedStyle(t).fontSize))),
+      small: s.dataset.small ?? null,
+      own: !!s.dataset.small && !!s.querySelector(`#a${CSS.escape(s.dataset.small)}`),      // 図の中の矢じりの id が、名乗った uid と合うか
+    };
   });
-  return bad;
+}
+
+/** 図の枠（.fig）の外にある図。枠の外だと、大きさも「拡大」のボタンも確かめられない。 */
+function outside() {
+  return [...document.querySelectorAll('svg[role="img"]')].filter((s) => !s.matches('.fig>svg'))
+    .map((s) => (s.getAttribute('aria-label') ?? '').slice(0, 20));
 }
 
 /** 図を 1 枚ずつ（切り替えで隠れている図は出してから）、「拡大」のボタンと重なる字を探す。 */
@@ -218,16 +239,35 @@ for (const file of files) {
     if (r.sameColor > 0) findings.push(`FAIL ${where} 前景色と背景色が同一の要素が ${r.sameColor} 件`);
     consoleErrors.forEach((e) => findings.push(`WARN ${where} console: ${e.slice(0, 120)}`));
 
+    // どの図も、ノートパソコンの 1 画面に全体が入り、縮めた後も箱の名前が読めること
+    for (const note of v.name === 'desktop-light' ? NOTES : []) {
+      await page.setViewportSize(note);
+      for (const f of await page.evaluate(oneScreen)) {
+        const at = `${file} [${note.width}×${note.height}] 図「${f.label}」`;
+        const px = Math.round(f.name * f.k * 10) / 10;
+        const min = f.small && f.own && SMALL_OK[f.small]?.[0];
+        if (f.small && !min) findings.push(`FAIL ${at}は下限の例外を名乗るが、例外の一覧（small-ok.json）に無い（${f.small}）`);
+        if (f.name && !f.bold.includes(f.name)) findings.push(`FAIL ${at}の data-name=${f.name} の太字が図に無い。図は tools/visual の道具で作る`);
+        if (f.least < TEXT_MIN) findings.push(`FAIL ${at}に ${TEXT_MIN}px より小さい字がある（${f.least}px）`);
+        if (f.height > note.height) findings.push(`FAIL ${at}が 1 画面に入らない（上の帯を含めて ${f.height}px）`);
+        if (!f.name) findings.push(`FAIL ${at}に箱の名前の大きさ（data-name）が無い。図は tools/visual の道具で作る`);
+        else if (px < (min || NAME_MIN)) findings.push(`FAIL ${at}の箱の名前が ${px}px（下限 ${min || NAME_MIN}px）。横長に組み直す`);
+        else if (px < NAME_MIN) findings.push(`WARN ${at}の箱の名前が ${px}px（下限の例外）`);
+      }
+      // 倍率を上げると、表示域はその分狭く低くなる
+      for (const z of SCALES) {
+        await page.setViewportSize({ width: Math.floor(note.width / z), height: Math.floor(note.height / z) });
+        for (const f of await page.evaluate(oneScreen)) {
+          if (f.k < f.full * 0.99) findings.push(`FAIL ${file} [${note.width}×${note.height}・倍率 ${z * 100}%] 図「${f.label}」の字が大きくならない（14px の字が ${(14 * f.k * z).toFixed(1)}px。縮めなければ ${(14 * f.full * z).toFixed(1)}px）`);
+        }
+      }
+    }
+    if (v.name === 'desktop-light') (await page.evaluate(outside)).forEach((n) => findings.push(`FAIL ${file} 図「${n}」が図の枠（.fig）の外にある`));
+
     // 「拡大」のボタンは、どの幅でも図の字を隠さないこと
     for (const width of v.name === 'desktop-light' ? ZOOM_WIDTHS : []) {
       await page.setViewportSize({ width, height: v.height });
       for (const n of await page.evaluate(underZoom)) findings.push(`FAIL ${where} 幅 ${width}px で「拡大」のボタンが図の字に重なる（${n}）`);
-    }
-
-    // 高さの上限の付いた図（svg.fit）は、低い画面でも、上の帯・ボタン・枠と一緒に全体が見えること
-    if (v.name === 'desktop-light' && (await page.locator('svg.fit').count())) {
-      await page.setViewportSize(LOW);
-      for (const n of await page.evaluate(lowScreen)) findings.push(`FAIL ${where} 高さ ${LOW.height}px の画面に図が入らない（${n}）`);
     }
 
     await ctx.close();

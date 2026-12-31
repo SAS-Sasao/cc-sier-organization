@@ -216,6 +216,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .fig{overflow:visible;} .fig>svg{min-width:0 !important;}
   h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
 }
+
+@media screen and (min-width:1125px) and (min-height:560px){
+  .fig>svg.fit{--used:89px;max-height:max(400px,calc(100vh - var(--used)));max-height:max(400px,calc(100dvh - var(--used)));}
+  .fig-switch>.fig>svg.fit{--used:117px;}
+}
 </style>
 </head>
 <body>
@@ -245,7 +250,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -481,7 +486,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>下の図は、カタログを中央に置き、上にデータのある場所、下に使う側を並べた。番号の ①〜④ は §3.2〜§3.5 の 4 つのステップだ。</p>
 <!-- diagram:b-13 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 614" role="img" aria-label="メタデータハブの全体像。管理者がデータのある場所（S3・Redshift・MSK・DynamoDB・SageMaker AI などの AWS のサービスと、Snowflake・Databricks の外部カタログ）をつなぎ、自動検出と定期同期で AWS Glue Data Catalog に情報が集まる。データスチュワードが業務の意味を足し、人の分析担当と AI エージェントが同じカタログから探す。AI エージェント（Claude Code）は見本の SQL を Athena で実行して答える。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 614" class="fit" data-name="14" role="img" aria-label="メタデータハブの全体像。管理者がデータのある場所（S3・Redshift・MSK・DynamoDB・SageMaker AI などの AWS のサービスと、Snowflake・Databricks の外部カタログ）をつなぎ、自動検出と定期同期で AWS Glue Data Catalog に情報が集まる。データスチュワードが業務の意味を足し、人の分析担当と AI エージェントが同じカタログから探す。AI エージェント（Claude Code）は見本の SQL を Athena で実行して答える。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aB13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bB13" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="0" width="1084" height="132" rx="4" fill="var(--bg4)" stroke="none"/>
   <rect x="0" y="462" width="1084" height="90" rx="4" fill="var(--bg4)" stroke="none"/>
@@ -617,7 +622,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>下の図は、担当ごとの横の帯にデモの流れを番号順で並べた。太い枠は、認定で表を選ぶところと、根拠を添えて答えるところだ。</p>
 <!-- diagram:b-14 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 452" role="img" aria-label="デモ: Claude Code が先四半期の純売上高を地域別に答えるまで。質問を受け、カタログの使い方を書いたスキルを読み、AWS CLI で Glue Data Catalog を検索して候補 4 つから財務部門が認定した表を選び、詳細と参照リンクの見本の SQL を読み、Athena で集計して、根拠を添えて答える。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 452" class="fit" data-name="14" role="img" aria-label="デモ: Claude Code が先四半期の純売上高を地域別に答えるまで。質問を受け、カタログの使い方を書いたスキルを読み、AWS CLI で Glue Data Catalog を検索して候補 4 つから財務部門が認定した表を選び、詳細と参照リンクの見本の SQL を読み、Athena で集計して、根拠を添えて答える。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aB14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bB14" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="2" width="1084" height="100" fill="var(--bg2)" stroke="var(--border)"/>
   <rect x="0" y="2" width="140" height="100" fill="var(--bg4)" stroke="var(--border)"/>
@@ -756,7 +761,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>図は 3 つの分野を列に並べた。太い枠は一般提供、細い枠はプレビュー、破線は予定だ。下の段は、GrowthNow で当たる場所（筆者の考え）で、詳しくは下の表と §4 にある。</p>
 <!-- diagram:b-15 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 626" role="img" aria-label="エージェントのためのデータ基盤（AWS ブログ 2026-12-15）。データベース、分析、ビジネスの文脈の 3 分野の機能と状態（一般提供・プレビュー・予定）と、GrowthNow で当たる場所（筆者の考え）。Aurora（PostgreSQL・MySQL）、S3 Tables、Glue、Athena、DuckDB、EMR、Redshift、AWS Context が出る。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 626" class="fit" data-name="14" role="img" aria-label="エージェントのためのデータ基盤（AWS ブログ 2026-12-15）。データベース、分析、ビジネスの文脈の 3 分野の機能と状態（一般提供・プレビュー・予定）と、GrowthNow で当たる場所（筆者の考え）。Aurora（PostgreSQL・MySQL）、S3 Tables、Glue、Athena、DuckDB、EMR、Redshift、AWS Context が出る。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aB15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bB15" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="448" width="1084" height="90" rx="4" fill="var(--bg4)" stroke="none"/>
   <path d="M307 54 L307 80" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aB15)"/>
@@ -973,7 +978,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>§3.8 が挙げた製品ページ</td><td><a href="https://aws.amazon.com/data/context">AWS Context</a> / <a href="https://aws.amazon.com/athena/">Amazon Athena</a> / <a href="https://aws.amazon.com/products/developer-tools/agent-toolkit-for-aws/">Agent Toolkit for AWS</a> / <a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates">re:Invent News Brief</a></td><td><strong>取得していない</strong>（リンクの記載のみ）。Aurora の新機能には記事内のリンクが無い</td></tr>
 <tr><td>図のアイコン</td><td>AWS のアイコンは <a href="https://aws.amazon.com/architecture/icons/">AWS Architecture Icons</a>（2026-07-31 の版）。Claude のロゴは <a href="https://simpleicons.org/">Simple Icons</a>（v16.41.0、CC0-1.0）。人は自作</td><td>2026-12-19</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 01:28</p>
+  <p class="updated">生成: 2027-01-01 01:31</p>
 </div>
 
 <div id="figBar">

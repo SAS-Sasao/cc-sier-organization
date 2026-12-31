@@ -24,7 +24,7 @@
 
 <!-- diagram:o-01 -->
 
-<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -278,7 +278,7 @@
 
 <!-- diagram:b-13 -->
 
-<svg viewBox="0 -28 1084 614" role="img" aria-label="メタデータハブの全体像。管理者がデータのある場所（S3・Redshift・MSK・DynamoDB・SageMaker AI などの AWS のサービスと、Snowflake・Databricks の外部カタログ）をつなぎ、自動検出と定期同期で AWS Glue Data Catalog に情報が集まる。データスチュワードが業務の意味を足し、人の分析担当と AI エージェントが同じカタログから探す。AI エージェント（Claude Code）は見本の SQL を Athena で実行して答える。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 614" class="fit" data-name="14" role="img" aria-label="メタデータハブの全体像。管理者がデータのある場所（S3・Redshift・MSK・DynamoDB・SageMaker AI などの AWS のサービスと、Snowflake・Databricks の外部カタログ）をつなぎ、自動検出と定期同期で AWS Glue Data Catalog に情報が集まる。データスチュワードが業務の意味を足し、人の分析担当と AI エージェントが同じカタログから探す。AI エージェント（Claude Code）は見本の SQL を Athena で実行して答える。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aB13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bB13" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="0" width="1084" height="132" rx="4" fill="var(--bg4)" stroke="none"/>
   <rect x="0" y="462" width="1084" height="90" rx="4" fill="var(--bg4)" stroke="none"/>
@@ -426,7 +426,7 @@
 
 <!-- diagram:b-14 -->
 
-<svg viewBox="0 -28 1084 452" role="img" aria-label="デモ: Claude Code が先四半期の純売上高を地域別に答えるまで。質問を受け、カタログの使い方を書いたスキルを読み、AWS CLI で Glue Data Catalog を検索して候補 4 つから財務部門が認定した表を選び、詳細と参照リンクの見本の SQL を読み、Athena で集計して、根拠を添えて答える。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 452" class="fit" data-name="14" role="img" aria-label="デモ: Claude Code が先四半期の純売上高を地域別に答えるまで。質問を受け、カタログの使い方を書いたスキルを読み、AWS CLI で Glue Data Catalog を検索して候補 4 つから財務部門が認定した表を選び、詳細と参照リンクの見本の SQL を読み、Athena で集計して、根拠を添えて答える。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aB14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bB14" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="2" width="1084" height="100" fill="var(--bg2)" stroke="var(--border)"/>
   <rect x="0" y="2" width="140" height="100" fill="var(--bg4)" stroke="var(--border)"/>
@@ -574,7 +574,7 @@ re:Invent 2026 の週に、AWS のブログに「[AWS でエージェントの�
 
 <!-- diagram:b-15 -->
 
-<svg viewBox="0 -28 1084 626" role="img" aria-label="エージェントのためのデータ基盤（AWS ブログ 2026-12-15）。データベース、分析、ビジネスの文脈の 3 分野の機能と状態（一般提供・プレビュー・予定）と、GrowthNow で当たる場所（筆者の考え）。Aurora（PostgreSQL・MySQL）、S3 Tables、Glue、Athena、DuckDB、EMR、Redshift、AWS Context が出る。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 626" class="fit" data-name="14" role="img" aria-label="エージェントのためのデータ基盤（AWS ブログ 2026-12-15）。データベース、分析、ビジネスの文脈の 3 分野の機能と状態（一般提供・プレビュー・予定）と、GrowthNow で当たる場所（筆者の考え）。Aurora（PostgreSQL・MySQL）、S3 Tables、Glue、Athena、DuckDB、EMR、Redshift、AWS Context が出る。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aB15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bB15" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="448" width="1084" height="90" rx="4" fill="var(--bg4)" stroke="none"/>
   <path d="M307 54 L307 80" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aB15)"/>

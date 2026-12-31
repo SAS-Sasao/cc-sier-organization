@@ -7,7 +7,7 @@
 import unittest
 
 from erp_docmap import doc_map, documents
-from erp_parts import PRODUCTS, Fig, product_icon
+from erp_parts import PRODUCTS, SMALL_OK, Fig, product_icon
 
 
 def errors(draw) -> str:
@@ -64,6 +64,66 @@ class ProductIcon(unittest.TestCase):
 
     def test_似た字では止まらない(self):
         self.assertEqual("", errors(lambda f: f.box(0, 0, 200, 60, "JavaScript", "ecsite と reactions")))
+
+
+class OneScreen(unittest.TestCase):
+    """どの図も 1 画面に入る高さまで縮み、縮めた後も箱の名前が 9px 以上で読める。"""
+
+    def head(self, **kw):
+        f = Fig("T", 200, "試し", **kw)
+        f.box(0, 0, 200, 60, "受注")
+        f.box(0, 80, 200, 60, "出荷", size=13)
+        return f.svg().split(">")[0]
+
+    def test_何も書かなくても縮む印が付く(self):
+        self.assertIn(' class="fit"', self.head())
+
+    def test_一番小さい箱の名前の大きさを図に書く(self):
+        self.assertIn(' data-name="13"', self.head())
+
+    def test_低い画面で名前が9pxを下回る高さで止まる(self):
+        def tall(h):
+            f = Fig("T", h, "試し")
+            f.box(0, 0, 200, 60, "受注")
+            try:
+                f.check()
+            except SystemExit as e:
+                return str(e)
+            return ""
+        self.assertEqual("", tall(805))
+        self.assertIn("9px を下回る", tall(806))
+
+    # 9px を下回ってよい図と、その下限。ここは増やさない・下げない（減らすのと上げるのはよい）
+    LIMIT = {"OV": 7.5, "OT": 7.5, "AR": 6.5, "A19": 7.0, "E01": 6.2, "HO": 8.2, "TXM": 8.3, "A23": 8.3, "DMX": 8.7, "A27": 8.8, "A32": 8.8, "A24": 8.9}
+
+    def test_例外は増やせず下限も下げられない(self):
+        self.assertEqual(set(), set(SMALL_OK) - set(self.LIMIT))
+        for uid, (px, _) in SMALL_OK.items():
+            self.assertGreaterEqual(px, self.LIMIT[uid], uid)
+
+    def test_一番小さい箱の名前で下限を見る(self):
+        f = Fig("T", 740, "試し")                      # 14px なら 9.8px に見えて入るが、12px は 8.4px になる
+        f.box(0, 0, 200, 60, "受注")
+        f.box(0, 80, 200, 60, "出荷", size=12)
+        with self.assertRaises(SystemExit) as e:
+            f.check()
+        self.assertIn("9px を下回る: 8.4px", str(e.exception))
+
+    def test_例外の図には一覧と照らす印を書く(self):
+        f = Fig("OV", 200, "試し")
+        f.box(0, 0, 200, 60, "受注")
+        self.assertIn(' data-small="OV"', f.svg().split(">")[0])
+        self.assertNotIn("data-small", self.head())
+
+    def test_例外は決めた大きさまでしか小さくできない(self):
+        for uid, (px, why) in SMALL_OK.items():
+            with self.subTest(uid):
+                self.assertTrue(4 < px < 9 and why)
+        uid, (px, _) = next(iter(SMALL_OK.items()))
+        f = Fig(uid, int(536 * 14 / px) + 40, "試し")
+        f.box(0, 0, 200, 60, "受注")
+        with self.assertRaises(SystemExit):
+            f.check()
 
 
 class DocMap(unittest.TestCase):
