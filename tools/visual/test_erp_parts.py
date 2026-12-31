@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""erp_parts.py の「製品の名前があるのにアイコンが無い」の検査が、落ちる例で止まるかを確かめる。
+
+使い方: python3 tools/visual/test_erp_parts.py
+"""
+import unittest
+
+from erp_parts import Fig
+
+
+def errors(draw) -> str:
+    f = Fig("T", 200, "試し")
+    draw(f)
+    try:
+        f.check()
+    except SystemExit as e:
+        return str(e)
+    return ""
+
+
+class ProductIcon(unittest.TestCase):
+    def test_名前の製品にアイコンが無いと止まる(self):
+        self.assertIn("アイコンが無い: GitHub（GitHub）", errors(lambda f: f.box(0, 0, 200, 60, "GitHub")))
+
+    def test_補いの字の製品も見る(self):
+        self.assertIn("Amazon Aurora", errors(lambda f: f.box(0, 0, 200, 60, "データ", "Aurora に置く")))
+
+    def test_二つのうち一つだけでも止まる(self):
+        got = errors(lambda f: f.box(0, 0, 260, 60, "Aurora PostgreSQL", icon="PostgreSQL"))
+        self.assertIn("（Amazon Aurora）", got)
+
+    def test_アイコンがあれば通る(self):
+        self.assertEqual("", errors(lambda f: f.box(0, 0, 200, 60, "GitHub", icon="GitHub")))
+
+    def test_理由を書けば外せて記録に残る(self):
+        f = Fig("T", 200, "試し")
+        f.box(0, 0, 200, 60, "GitHub", noicon="隣に同じ製品が並ぶ")
+        f.check()
+        self.assertEqual([("GitHub", "GitHub", "隣に同じ製品が並ぶ")], f.noicon)
+
+    def test_要らない理由は残さない(self):
+        self.assertIn("要らない noicon", errors(lambda f: f.box(0, 0, 200, 60, "受注", noicon="小さい")))
+
+    def test_箱の外の太字(self):
+        self.assertIn("太字", errors(lambda f: f.text(10, 40, "Claude Code", 14, 700)))
+
+    def test_似た字では止まらない(self):
+        self.assertEqual("", errors(lambda f: f.box(0, 0, 200, 60, "JavaScript", "ecsite と reactions")))
+
+
+if __name__ == "__main__":
+    unittest.main()
