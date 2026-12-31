@@ -1,7 +1,7 @@
 """エージェントチームとハーネス（implementation/08）と BDD のループ（09）の図。共通の部品（erp_parts.py）で描く。1 つの関数が 1 枚。"""
 from erp_figs_arch_a import _area, _icon
 from erp_figs_arch_b import keys, rel, table
-from erp_parts import BD, BG2, BG4, M, NAME, SUB, T, W, Fig
+from erp_parts import BD, BG2, BG4, M, NAME, SUB, T, W, Fig, product_icon
 
 
 def _notes(f, y, lines):
@@ -21,13 +21,18 @@ def bdd_loop_v2() -> str:
     ys, y = [], 34
     for i, (n, h, g) in enumerate(lanes):
         f.lane(y, h, n, head=HEAD_W, alt=i % 2 == 1, glyph=g)
+        # 見出しの印: Actions で回す帯と、Claude Code の担当（Skill・Subagent）の帯
+        if i == 0:
+            f.front += [product_icon("GitHub Actions", 9, y + 12), product_icon("Claude", 35, y + 12)]
+        elif not g:
+            f.front.append(product_icon("Claude", HEAD_W - 21, y + h / 2 - 9, 18))
         ys.append(y)
         y += h
 
     def n(col, lane, name, subs):
         top = ys[lane] + (34 if lane == 0 else 6)
         return f.box(X0 + (col - 1) * STEP, top, BW, BH, name, subs, num=col)
-    b1 = n(1, 0, "読む", ["凍結した仕様と", "知識を読む"])
+    b1 = n(1, 0, "読む", ["凍結した仕様書と", "設計の YAML・", "知識を読む"])
     b2 = n(2, 1, "テストの\n仕様を読む", ["穴があれば", "止めて設計へ"])
     b3 = n(3, 1, "テストを\n先に書く", ["落ちるのを", "確かめる（赤）"])
     b4 = n(4, 2, "実装する", ["仕様書と期待値", "は直せない"])
@@ -63,7 +68,7 @@ def bdd_loop_v2() -> str:
     f.box(728, y, 356, 156, "残すもの",
           ["エビデンス: 結果・スクリーンショット・動画・", "trace・ログ・版・費用・対応表", "Actions の成果物 → S3（AWS ができたら）",
            "実行の記録: 周回の数・費用・人の介入", "状態はランナーの外（Issue と PR）に置く", "不安定なテストは隔離して Issue にする"],
-          align="start")
+          align="start", icon=("GitHub Actions", "Amazon S3", "AWS"))
     _notes(f, y + 176, ["全体が案。周回の上限の数・費用の上限の額・E2E の道具（N43）は未決。合格の条件（仕様書と期待値）は、ループの中の AI が変えられない場所に置く"])
     f.legend(y + 200, {"badge": "段の順番", "start": "始まり", "end": "終わり", "main": "合格の条件を守る所",
                        "solid": "次の段へ", "dash": "戻り"})
@@ -77,14 +82,14 @@ def repos_aws_v2() -> str:
                         "左は案件をまたぐ共通のハーネスと知識、案件ボードの Projects。右は AWS の検証環境、エビデンスの置き場所、"
                         "仕様のカタログ、ループを回すランナー。アプリの workflow がアプリの反映を、インフラのリポジトリが環境を受け持つ。")
     f.text(0, 16, "共通（案件のメンバーは触らない）", SUB, 700, M)
-    hn = f.box(0, 40, 196, 112, "ハーネス（汎用版）", ["3 チームの Skill・Subagent", "hooks のスクリプト・検査",
-                                                       "マイグレのチーム（/mig-team）", "写して配り、同期は PR"], align="start")
-    kn = f.box(0, 168, 196, 128, "知識", ["K1〜K10（業務・データの型・", "台帳・判定・アーキ・決定・", "過去案件）",
+    hn = f.box(0, 34, 196, 124, "ハーネス（汎用版）", ["3 チームの Skill・", "Subagent", "hooks のスクリプト・検査",
+                                                       "マイグレのチーム", "（/mig-team）", "写して配り、同期は PR"], align="start", icon=("GitHub", "Claude"))
+    kn = f.box(0, 172, 196, 128, "知識", ["K1〜K10（業務・データの型・", "台帳・判定・アーキ・決定・", "過去案件）",
                                           "読むだけ。持ち主ごとに承認", "置き場所は未決（N11）"], align="start")
-    f.text(95, 316, "版を指定して読む", SUB, 400, M, "middle")
-    f.text(95, 333, "（どの版の知識で作ったかを残す）", SUB, 400, M, "middle")
+    f.text(95, 320, "版を指定して読む", SUB, 400, M, "middle")
+    f.text(95, 337, "（どの版の知識で作ったかを残す）", SUB, 400, M, "middle")
     f.box(0, 372, 196, 142, "Projects\n（案件ボード 1 枚）", ["アプリとインフラの", "Issue・PR を 1 枚に", "自動で載せる workflow は",
-                                                          "リポジトリごと（Free は", "1 つまで）"], align="start")
+                                                          "リポジトリごと（Free は", "1 つまで）"], align="start", icon="GitHub")
 
     _area(f, 224, 0, 496, 316, fill=BG2)
     _icon(f, "GitHub", 234, 8, 20)
@@ -102,25 +107,29 @@ def repos_aws_v2() -> str:
         f.back.append(f'<line x1="234" y1="{yy - 16}" x2="710" y2="{yy - 16}" stroke="{BD}" stroke-width="1"/>')
         for k, (x, s) in enumerate(zip(cols, row)):
             f.text(x, yy, s, SUB, 700 if k == 0 else 400, T)
-    wf = f.box(232, 214, 480, 92, ".github/workflows/",
+    wf = f.box(232, 214, 480, 92, ".github/workflows/（GitHub Actions）",
                ["spec-check・ci・review・build-loop（loop:run）・e2e", "release: アプリとスキーマの反映だけ（環境は変えない）",
-                "ルールセット: PR 必須・検査の合格・CODEOWNERS・force push 禁止"], align="start")
+                "ルールセット: PR 必須・検査の合格・CODEOWNERS・force push 禁止"], align="start", icon="GitHub Actions")
     _area(f, 224, 378, 496, 136, fill=BG2)
     _icon(f, "GitHub", 234, 386, 20)
     f.text(262, 401, "{案件}-infra — インフラの担当と IaC を書く担当だけ", NAME, 700)
-    for i, t in enumerate(["IaC: 環境ごと（プレビュー・検証・本番）。何で書くかは N41",
-                           "workflows: 差分の確認（PR ごと）・反映（マージ後。本番は人の承認）",
+    for i, t in enumerate(["IaC: 環境ごと（プレビュー・検証・本番）。Terraform を仮置き（未決 N41）",
+                           "Actions: 差分の確認（PR ごと）・反映（マージ後。本番は人の承認）",
                            "環境（ネットワーク・DB の設定・IAM）を変える権限はここだけ", "Issue は立てない。PR はアプリの Issue を指す",
                            "環境の変更はインフラの PR を先にマージする"]):
-        f.text(234, 424 + i * 19, t, SUB, 400, T)
-    f.frame(808, 0, 276, 444, "AWS", icon="aws_cloud")
-    ve = f.box(818, 36, 256, 96, "直近: 検証環境（ECS・Aurora）", ["インフラのリポジトリが IaC で作る", "E2E の実行先（いまは",
-                                                              "Vercel のプレビュー）", "AI に書き込みの鍵は渡さない（OIDC）"], future=True)
-    s3 = f.box(818, 144, 256, 84, "直近: エビデンスの置き場所（S3）", ["いまは Actions の成果物", "（保存の期間は未確認）",
-                                                                  "現新比較の結果もここへ"], shape="storage", future=True)
-    cat = f.box(818, 240, 256, 116, "近い将来: 仕様のカタログ", ["ファイル: S3（GitHub から同期）", "項目の対応: Glue Data Catalog の",
-                                                          "業務文脈", "AI へ: AWS Context か Bedrock KB"], future=True)
-    f.box(818, 372, 256, 58, "G3: ループを回すランナー", "ECS など", future=True)
+        f.text(262, 424 + i * 19, t, SUB, 400, T)
+    f.front += [product_icon("Terraform", 235, 411, 18), product_icon("GitHub Actions", 235, 430.5, 18)]
+    f.frame(808, 0, 276, 474, "AWS", icon="aws_cloud")
+    ve = f.box(818, 36, 256, 112, "直近: 検証環境（ECS・Aurora）", ["インフラのリポジトリが IaC で作る", "E2E の実行先（いまは",
+                                                               "Vercel のプレビュー）", "AI に書き込みの鍵は渡さない", "（OIDC）"], future=True,
+               icon=("Amazon ECS", "Amazon Aurora", "Vercel", "OpenID Connect"))
+    s3 = f.box(818, 156, 256, 100, "直近: エビデンスの\n置き場所（S3）", ["いまは Actions の成果物", "（保存の期間は未確認）",
+                                                                  "現新比較の結果もここへ"], shape="storage", future=True,
+               icon=("Amazon S3", "GitHub Actions"))
+    cat = f.box(818, 264, 256, 134, "近い将来: 仕様のカタログ", ["ファイル: S3（GitHub から同期）", "項目の対応: Glue Data Catalog の",
+                                                          "業務文脈", "AI へ: AWS Context か", "Bedrock KB"], future=True,
+                icon=("Amazon S3", "GitHub", "AWS Glue", "AWS", "Amazon Bedrock"))
+    f.box(818, 406, 256, 58, "G3: ループを回すランナー", "ECS など", future=True, icon="Amazon ECS")
 
     f.link(hn.right, (224, hn.cy), label="導入", at=(210, hn.cy - 8))
     f.link(kn.right, (224, kn.cy), label="読む", at=(210, kn.cy - 8))
@@ -192,13 +201,13 @@ def harness_parts_v2() -> str:
     f.box(0, 0, 356, 166, "汎用版のリポジトリ（写して同期する）",
           ["Skill: req-team・design-team・build-loop", "req-extract・estimate・design-docs", "trace-check・spec-gen・test-plan",
            "e2e-evidence・review・status ほか", "Subagent 約 30・マイグレのチーム（/mig-team）", "hooks のスクリプト（H1〜H13）",
-           "検査のスクリプト・テンプレート"], align="start")
+           "検査のスクリプト・テンプレート"], align="start", icon=("GitHub", "Claude"))
     f.box(364, 0, 356, 166, "アプリのリポジトリ（案件ごと）",
           ["CLAUDE.md（200 行未満）。中身はチームと", "触ってよい場所・人の関門・やってはいけない", "こと・完了の言い方",
            ".claude/rules/（対象パスつき）: requirements・", "design・spec-writing・testing・coding・infra・", "security",
-           ".claude/settings.json・.mcp.json（版を固定）"], align="start")
+           ".claude/settings.json・.mcp.json（版を固定）"], align="start", icon=("GitHub", "Claude"))
     f.box(728, 0, 356, 166, "各人の手元（~/.claude/）",
-          ["Agent Teams を有効にする設定", "（実験的。要件定義と設計の人だけ）", "表示の好み"], align="start")
+          ["Agent Teams を有効にする設定", "（実験的。要件定義と設計の人だけ）", "表示の好み"], align="start", icon="Claude")
 
     f.text(30, 192, "hooks が効く時点（上から下へ、1 セッションの流れ）", NAME, 700)
     lanes = [("SessionStart", [("H1 状態を読む", "")]),
@@ -326,24 +335,27 @@ def compare_flow_v2() -> str:
 
 # ── 図 A-35 DB の設計から DDL とスキーマのマイグレーションまで ──
 def ddl_flow_v2() -> str:
-    f = Fig("A35", 500, "DB の設計から DDL とスキーマのマイグレーションまで（案）。AI はエンティティ定義の YAML だけを書き、生成器が DDL を作り、"
+    f = Fig("A35", 510, "DB の設計から DDL とスキーマのマイグレーションまで（案）。AI はエンティティ定義の YAML だけを書き、生成器が DDL を作り、"
                         "Actions の db-migrate が次の版のマイグレーションを PR に足して検査する。人が承認してから deploy-db で当てる。"
                         "下に、差分から作れないもの。")
-    X0, STEP, BW, BH = 130, 133, 120, 80
+    X0, STEP, BW, BH = 128, 131, 120, 90
     f.lane(0, 92, "AI", head=92, glyph="")
-    f.lane(92, 92, "生成器と\nActions", head=92, alt=True, glyph="")
-    f.lane(184, 92, "人", head=92, glyph="user")
+    f.lane(92, 102, "生成器と\nActions", head=92, alt=True, glyph="")
+    f.lane(194, 92, "人", head=92, glyph="user")
+    f.front += [product_icon("Claude", 34, 35), product_icon("GitHub Actions", 72, 142, 18)]
 
     def n(col, y, name, subs, **kw):
-        return f.box(X0 + (col - 1) * STEP, y, BW, BH, name, subs, **kw)
-    y1 = n(1, 6, "エンティティ\n定義の YAML", ["台帳 K3 の差分", "data-architect"])
+        kw = {"w": BW, "h": BH, **kw}
+        return f.box(X0 + (col - 1) * STEP, y, kw.pop("w"), kw.pop("h"), name, subs, **kw)
+    y1 = n(1, 6, "エンティティ\n定義の YAML", ["台帳 K3 の差分", "data-architect"], h=80)
     gen = n(2, 98, "生成器", ["AI を使わない", "RLS の対象は未決"], tag="未決 N1・N16")
     sql = n(3, 98, "db/\nschema.sql", ["あるべき姿の DDL", "生成物。直さない"])
-    mig = n(4, 98, "Actions\ndb-migrate", ["差分で次の版を", "PR に足す"])
+    mig = n(4, 98, "Actions\ndb-migrate", ["差分で次の版を", "PR に足す"], icon="GitHub Actions")
     ver = n(5, 98, "db/\nmigrations", ["版つきの SQL", "マージ後は直さない"])
     chk = n(6, 98, "検査", ["破壊的な変更など", "同じ workflow で"])
-    apv = n(6, 190, "人の承認", ["データスチュワード", "が承認する"])
-    dep = n(7, 98, "反映", ["release の前に", "deploy-db で", "Aurora に当てる"])
+    apv = n(6, 200, "人の承認", ["データスチュワード", "が承認する"], h=80)
+    dep = n(7, 98, "反映", ["release の前に", "deploy-db で", "ECS の 1 回実行", "→ Aurora"], w=142,
+            icon=("GitHub Actions", "Amazon ECS", "Amazon Aurora"))
     f.text(y1.r + 26, 34, "AI（data-architect）は YAML を書く・直すだけ。", NAME, 700)
     f.text(y1.r + 26, 56, "DDL とマイグレーションは書かない（hooks H3）", SUB, 400, M)
 
@@ -354,15 +366,15 @@ def ddl_flow_v2() -> str:
         f.link(p.right, q.left)
     f.link(chk.bottom, apv.top)
     f.link(apv.right, (dep.cx, apv.cy), dep.bottom)
-    e = f.end(1068, dep.cy)
+    e = f.end(1074, dep.cy)
     f.link(dep.right, e.left)
 
-    f.text(0, 304, "差分から作れないもの（変え方の意図は差分に出ない）", NAME, 700)
-    f.box(0, 316, 356, 86, "名前の変更（表・列）", ["差分では削除と追加に見え、データが消える", "YAML の renamed_from から生成器が出す"])
-    f.box(364, 316, 356, 86, "データの移し替え", ["空の列を埋める・表を分ける", "db/data/ に人が書き、版と順番を合わせる"])
-    f.box(728, 316, 356, 86, "道具が扱えないもの", ["RLS のポリシーは Atlas では有償版", "道具は N15 で決める"], tag="未決 N15")
-    _notes(f, 428, ["全体が案。生成器と db-migrate は作っていない。差分を取る道具の候補は Atlas・sqldef・Alembic（N15 で未決）",
+    f.text(0, 314, "差分から作れないもの（変え方の意図は差分に出ない）", NAME, 700)
+    f.box(0, 326, 356, 86, "名前の変更（表・列）", ["差分では削除と追加に見え、データが消える", "YAML の renamed_from から生成器が出す"])
+    f.box(364, 326, 356, 86, "データの移し替え", ["空の列を埋める・表を分ける", "db/data/ に人が書き、版と順番を合わせる"])
+    f.box(728, 326, 356, 86, "道具が扱えないもの", ["RLS のポリシーは Atlas では有償版", "道具は N15 で決める"], tag="未決 N15")
+    _notes(f, 438, ["全体が案。生成器と db-migrate は作っていない。差分を取る道具の候補は Atlas・sqldef・Alembic（N15 で未決）",
                     "台帳を正本にし DDL を台帳から作る方針（AI 駆動開発の将来像 §7.3）を、実装の手順まで下ろしたもの"])
-    f.legend(478, {"start": "始まり", "end": "終わり", "tag": "未決の項目", "solid": "流れ"})
-    f.H = 492
+    f.legend(488, {"start": "始まり", "end": "終わり", "tag": "未決の項目", "solid": "流れ"})
+    f.H = 502
     return f.svg()

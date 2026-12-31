@@ -2,7 +2,7 @@
 
 3 枚は同じ並び方にそろえる: リードが上、担当がその下、出すものが下、人の関門はひし形。
 """
-from erp_parts import BG2, BG4, M, NAME, SUB, T, W, Fig
+from erp_parts import BG2, BG4, M, NAME, SUB, T, W, Fig, product_icon
 
 
 def _gate(f, cx, cy, title, lines, next_name, next_sub):
@@ -19,7 +19,7 @@ def _gate(f, cx, cy, title, lines, next_name, next_sub):
 
 # ── 3 つのチームと、人の関門（図 A-26）──
 def teams_overview_v2() -> str:
-    f = Fig("TM", 658, "3 つのエージェントチームと人の関門の案。顧客との接点を要件定義チームが読み、要件の承認を経て設計チーム、設計の承認を経て実装チームへ渡る。"
+    f = Fig("TM", 696, "3 つのエージェントチームと人の関門の案。顧客との接点を要件定義チームが読み、要件の承認を経て設計チーム、設計の承認を経て実装チームへ渡る。"
                        "実装の後に人がエビデンスを確かめる受入がある。下はハーネスと、GitHub と AWS の置き場所。")
     TX, TW = (208, 534, 860), 224
     GY = 130
@@ -38,14 +38,17 @@ def teams_overview_v2() -> str:
         f.band(x, 0, TW, 270, BG4, M)
         f.text(x + TW / 2, 20, name, NAME, 700, T, "middle")
         f.text(x + TW / 2, 38, place, SUB, 400, M, "middle")
+        f.front.append(product_icon("Claude", x + 10, 13))
+        if "Actions" in place:
+            f.front.append(product_icon("GitHub Actions", x + TW - 32, 13))
         f.box(x + 6, 48, TW - 12, 48, lead, skill)
         f.box(x + 6, 104, TW - 12, 98, "担当の受け持ち", members)
         f.box(x + 6, 210, TW - 12, 50, "出すもの", out)
 
     # 入力 → 要件定義 → 承認 → 設計 → 承認 → 実装
-    f.box(0, 48, 176, 164, "顧客との接点", ["RFP・議事録・チャット", "チケット（Backlog・Jira・", "GitHub Issues）",
-                                            "→ MCP で読む（読むだけ）", "既存資料", "過去案件の知識（K9）"])
-    f.link((176, GY), (TX[0], GY))
+    f.box(0, 48, 180, 164, "顧客との接点", ["RFP・議事録・チャット", "チケット（Backlog・", "Jira・GitHub Issues）",
+                                            "→ MCP で読む", "（読むだけ）", "既存資料", "過去案件の知識（K9）"], icon="GitHub")
+    f.link((180, GY), (TX[0], GY))
     for i, (title, tag) in enumerate([("要件の承認", "タグ req/vN"), ("設計の承認", "タグ spec/vN")]):
         cx = (TX[i] + TW + TX[i + 1]) / 2
         dm = f.diamond(cx, GY, 60, 42, "承認")
@@ -61,10 +64,10 @@ def teams_overview_v2() -> str:
 
     # ハーネス
     f.box(0, 348, W, 52, "ハーネス — 汎用版から案件へ写し、直しは同期の PR で届けて 3 チームを囲む",
-          "CLAUDE.md（200 行未満）・ルール（対象パスつき）・Skill・Subagent・hooks H1〜H13（案件の設定に置く）・settings.json（権限）・.mcp.json（版を固定）")
+          "CLAUDE.md（200 行未満）・ルール（対象パスつき）・Skill・Subagent・hooks H1〜H13（案件の設定に置く）・settings.json（権限）・.mcp.json（版を固定）", icon="Claude")
 
     # GitHub
-    f.box(0, 414, 176, 76, "GitHub（正本）", ["案件ごとに 2 つ: アプリ", "とインフラ。版はタグ", "承認は CODEOWNERS"])
+    f.box(0, 416, 180, 76, "GitHub（正本）", ["案件ごとに 2 つ: アプリ", "とインフラ。版はタグ", "承認は CODEOWNERS"], icon="GitHub")
     g1 = f.box(TX[0], 420, TW, 68, "docs/01-requirements/", ["要件定義書一式（YAML が原本）", "タグ req/vN（要件の承認）"])
     g2 = f.box(TX[1], 420, TW, 68, "docs/02-design/・specs/", ["設計書・Gherkin・詳細の YAML", "タグ spec/vN（仕様書の凍結）"])
     g3 = f.box(TX[2], 420, TW, 68, "src/・tests/ と IaC", ["IaC はインフラのリポジトリ", "タグ vX.Y.Z（リリース）"])
@@ -72,22 +75,24 @@ def teams_overview_v2() -> str:
     f.link(g2.right, g3.left, label="読む", at=((g2.r + g3.x) / 2, g2.cy - 8))
 
     # AWS
-    f.box(0, 514, 176, 68, "AWS", "直近と近い将来")
-    f.text(TX[0] + TW / 2, 553, "（要件定義では使わない）", SUB, 400, M, "middle")
-    cat = f.box(TX[1], 514, TW, 68, "仕様のカタログ（近い将来）", ["S3・Glue の業務文脈・AWS Context", "GitHub から同期（N44）"], future=True)
-    ver = f.box(TX[2], 514, TW, 68, "検証環境とエビデンス", ["IaC で作った環境で E2E（OIDC）", "エビデンスは S3（いまは artifact）"])
+    f.box(0, 514, 180, 106, "AWS", "直近と近い将来", icon="AWS")
+    f.text(TX[0] + TW / 2, 571, "（要件定義では使わない）", SUB, 400, M, "middle")
+    cat = f.box(TX[1], 514, TW, 106, "仕様のカタログ\n（近い将来）", ["S3・Glue の業務文脈・", "AWS Context", "GitHub から同期（N44）"], future=True,
+                icon=("Amazon S3", "AWS Glue", "AWS", "GitHub"))
+    ver = f.box(TX[2], 514, TW, 106, "検証環境とエビデンス", ["IaC で作った環境で E2E", "（反映の権限は OIDC）", "エビデンスは S3", "（いまは Actions の成果物）"],
+                icon=("OpenID Connect", "Amazon S3", "GitHub Actions"))
     f.link(g2.bottom, cat.top, dash=True)
     f.link(g3.bottom, ver.top)
 
-    f.text(0, 600, "全体が案。チーム間はファイルとタグで渡し、会話では渡さない。環境は、インフラのリポジトリのチーム（infra-team）が IaC で作る", SUB, 400, T)
-    f.text(0, 618, "種別がマイグレか混在の案件は、要件定義の前にマイグレのチームも呼ぶ（§7 の図「案件の種別とチーム」）", SUB, 400, T)
-    f.legend(644, {"diamond": "人の関門", "future": "近い将来に作る", "solid": "渡す・読む", "dash": "近い将来の同期"})
+    f.text(0, 640, "全体が案。3 チームは Claude Code で動く。チーム間はファイルとタグで渡し、会話では渡さない。環境は、インフラのリポジトリのチーム（infra-team）が IaC で作る", SUB, 400, T)
+    f.text(0, 658, "種別がマイグレか混在の案件は、要件定義の前にマイグレのチームも呼ぶ（§7 の図「案件の種別とチーム」）", SUB, 400, T)
+    f.legend(684, {"diamond": "人の関門", "future": "近い将来に作る", "solid": "渡す・読む", "dash": "近い将来の同期"})
     return f.svg()
 
 
 def _team_top(f, lead, lead_sub, in_name, in_subs, frame_h):
     """リード・担当の枠・入力。戻り値は担当の枠の下の端。"""
-    ld = f.box(208, 0, W - 208, 56, lead, lead_sub)
+    ld = f.box(208, 0, W - 208, 56, lead, lead_sub, icon="Claude")
     f.band(208, 80, W - 208, frame_h, BG4, M)
     f.link(ld.bottom, (ld.cx, 80))
     f.box(0, 80, 180, frame_h, in_name, in_subs)
@@ -98,7 +103,7 @@ def _team_top(f, lead, lead_sub, in_name, in_subs, frame_h):
 # ── 要件定義チーム（図 A-30）──
 def req_team_v2() -> str:
     f = Fig("RT", 696, "要件定義チームの構成の案。リードが上、担当 10 人がその下、出すものと 4 観点のレビュアーがさらに下。要件の承認を通ると設計チームへ渡る。")
-    bottom = _team_top(f, "リード: PM のセッション + Skill req-team", "計画・割り振り・突き合わせ。問合せ一覧（INQ）をまとめ、PM が顧客に送る",
+    bottom = _team_top(f, "リード: PM のセッション（Claude Code） + Skill req-team", "計画・割り振り・突き合わせ。問合せ一覧（INQ）をまとめ、PM が顧客に送る",
                        "入力（MCP で読む）", ["RFP（PDF・Word・", "PPT・Excel）", "議事録・チャット（M365）", "チケット（Backlog・Jira）",
                                               "議事録などは H13 で", "伏せ字にして渡す", "過去案件の型（K9）"], 280)
     X0, IW, BH = 216, 860, 80
@@ -152,7 +157,7 @@ def req_team_v2() -> str:
 # ── 設計チーム（図 A-31）──
 def design_team_v2() -> str:
     f = Fig("DT", 772, "設計チームの構成の案。リードが上、担当 9 人がその下で、番号は書く順。出すものと 3 観点のレビュアーがさらに下。設計の承認を通ると実装チームへ渡る。")
-    bottom = _team_top(f, "リード: 設計の担当 + Skill design-team", "要件の版を固定して読む。割り振り、ID のつながりを検査する（Skill trace-check）",
+    bottom = _team_top(f, "リード: 設計の担当のセッション（Claude Code） + Skill design-team", "要件の版を固定して読む。割り振り、ID のつながりを検査する（Skill trace-check）",
                        "入力", ["承認済みの要件", "（タグ req/vN）", "知識（K1〜K9）", "過去案件の設計", "プロダクトの標準"], 342)
     X0, BW, BH = 216, 278, 76
     rows = [

@@ -561,12 +561,12 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>A-17</strong></td><td><strong>サービス HUB 案 B（共通ごとにサービスに分け、入口を置く）</strong></td><td>アプリと外部 → API の入口 → 共通サービス 5〜6 → イベントの通り道 → サービスごとのスキーマ。サービス HUB 案 A（図 A-16）と同じ骨格</td><td>データの置き場所と管理</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-18</strong></td><td><strong>取引の時間の線引き</strong></td><td>取引 23 件のうち 22 件を、許容する遅れ 4 段（即時・分・時間・日次以降）に並べる。方式（同期 API・イベント・定時）を対応づけ、線の位置は案（表の下の補い）</td><td>データモデル</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-19</strong></td><td><strong>システム構成のレイヤー</strong></td><td>7 層 + 入口バー + 横断 3 帯。同期は入口を通る・アプリは自分のスキーマだけ・仕訳はゲートウェイ 1 経路を線で示す</td><td><a href="architecture/02-system.html">システム構成</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>A-20</strong></td><td><strong>GrowthNow 全体イメージ詳細（素案）</strong></td><td>ブループリントの配置のまま、6 段と右列の数字を 1 枚にする。細かい中身はアーキテクチャ全体像 §1.3 の表（表の下の補い）</td><td>アーキテクチャ全体像 §1.1・PJ 運営ガイド §1.1・事前整理の計画 §2.2</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-20</strong></td><td><strong>GrowthNow 全体イメージ詳細（素案）</strong></td><td>誰に・何を・どう作り・何で稼ぐかを、6 段と右列の数字で 1 枚にする。技術のアイコンとつながりを付けた。図は目指す構成（表の下の補い）</td><td>アーキテクチャ全体像 §1.1・PJ 運営ガイド §1.1・事前整理の計画 §2.2</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-21</strong></td><td><strong>同期 API の技術（候補）</strong></td><td>呼ぶ側 → 呼び方 → 認証 → 入口 → 業務アプリ → アプリからハブ → DB の 7 段に、推し・仮置き・候補を並べる。どの技術でも決める API の約束 6 点は名前だけを載せ、中身は <a href="architecture/05-data-future.html">データの置き場所と管理</a> §1.6 の表</td><td>データの置き場所と管理</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-22</strong></td><td><strong>取引テーブルの汎化（素案）</strong></td><td>上ほど汎化（取引ヘッダ・明細を 7W2H の列で）、中は 4 種（約定・移動・金銭・記録）、下は各アプリの個別テーブル 18 件。受注に 7W2H を当てた例は図の下の表</td><td>データモデル</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-23</strong></td><td><strong>サービス HUB とデータ HUB</strong></td><td>オーナーのイメージ。アプリ同士は直接つながずサービス HUB（SCM と取引の共通・中継）を通し、確定した取引とマスタは時間・日次でデータ HUB（唯一の正式データ）へ。P2P 21 本とハブ 7 本の比較つき</td><td>データの置き場所と管理</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-24</strong></td><td><strong>GrowthNow のソフトウェアファクトリー（近い将来・素案）</strong></td><td>AI の自動ループを、両端を楕円の弧でつないだトラック型で描く。本番環境の操作は人へ回す例外（表の下の補い）</td><td>AI 駆動開発の将来像（§2.2。AI 駆動開発のブループリント〈図 A-10〉と並べる）</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>A-25</strong></td><td><strong>環境のデータが回る流れ（直近の形。案）</strong></td><td>作る流れ（IaC のコード → PR と検査 → Actions の反映 → AWS の環境）と、読む流れ（環境のデータ → Claude Code・AWS Ops Agent が読み取りで調べて案を出す → 人が判断）。直すのは IaC の PR、復旧の操作は人が承認したものだけ</td><td><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §9.10</td><td>SVG（フロー）</td><td><span class="badge b-info">★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-25</strong></td><td><strong>環境のデータが回る流れ（直近の形。案）</strong></td><td>作る流れ（IaC のコード → PR と検査 → Actions の反映 → AWS の環境）と、読む流れ（環境のデータ → Claude Code・AWS Ops Agent が読み取りで調べて案を出す → 人が判断）。直すのは IaC の PR、復旧の操作は人が承認したものだけ</td><td><a href="architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §1</td><td>SVG（フロー）</td><td><span class="badge b-info">★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-26</strong></td><td><strong>3 つのエージェントチームと人の関門（案）</strong></td><td>要件定義・設計・実装のチームと、間の関門 3 つ（要件の承認・設計の承認・受入）。チーム間はファイルとタグで渡す（表の下の補い）</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-27</strong></td><td><strong>BDD のループ（案）</strong></td><td>読む → テストの仕様（設計で決めた単体テスト仕様）を読む → テストを先に書く → 実装 → 回す → AI のレビュー → E2E とエビデンス → 人の受入。落ちたら戻る・人を呼んで止める・ループの外で守る</td><td><a href="implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a>・インプリメント設計「エージェントチームとハーネス」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-28</strong></td><td><strong>GitHub のリポジトリと AWS の置き場所（案）</strong></td><td>案件ごとのアプリとインフラの 2 つのリポジトリ、共通のハーネスと知識、Projects、AWS の置き場所（表の下の補い）</td><td>インプリメント設計「エージェントチームとハーネス」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
@@ -590,11 +590,12 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <ul>
 <li>IaC は、③ で書き、④ で差分を見て、⑥ で AWS の環境へ反映する</li>
 <li>⑦ 運用するでは、AWS Ops Agent と Claude Code が読み取りで調べる。人が判断・承認し、Issue と改善の PR が次の依頼になる</li>
-<li>最下段に各段階で扱うものを 1 語ずつ置く（細目は <a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §2.4 の表）</li>
+<li>最下段に各段階で扱うものを 1 語ずつ置く（細目は <a href="architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a> §1 の表）</li>
 <li>人と製品（Claude Code・GitHub・Actions・AWS）のアイコンを付ける</li>
 </ul></li>
 <li>図 A-18: 取引のうち TR-52 は、他のアプリに出ないため注記にする</li>
 <li>図 A-20 の 6 段: ユーザー企業・AX 化・本体（業務アプリ・サービス HUB・データ HUB・分析・横断）・作り方（データモデルと AI 駆動開発）・環境・請負・受託</li>
+<li>図 A-20 の作り方の段には、データモデルの 5 段 × 4 列の表と AI 駆動開発の輪がある。右の列の収益源には、出どころの段の番号を付けた。図の補いと未決は<a href="architecture/00-overview.html">アーキテクチャ全体像</a> §1.3 の表</li>
 <li>図 A-24（ソフトウェアファクトリー）
 <ul>
 <li>ループの順: 投入口 → 設計 → 開発 → テスト → リリース → 段階反映 → 打鍵 → 運用 → 投入口。工程の間は AI が承認する</li>
@@ -603,7 +604,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>上段は人の仕事（知識ベースの整理・仕様と事業・例外の判断・打鍵の結果の確認）</li>
 <li>左は知識ベース（AWS: S3・Glue Data Catalog・Aurora のアイコン）と、そこから投入口へ読む線</li>
 <li>下段は、設計・開発・テスト・リリースから実行の記録へ向かう矢印と、Actions × Claude Code の集計 → 改善案の PR → 人が取り込むループ</li>
-<li>知識の種類・土台・例外の一覧は <a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §2.5</li>
+<li>いちばん下に、全工程で使う土台（ハーネス・GitHub・Claude Code など 10 個）を置く</li>
+<li>知識の種類・土台の使い方・例外の一覧は <a href="architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a> §2、<a href="architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a> §2・§5</li>
 </ul></li>
 <li>図 A-26: 下にハーネス・GitHub（案件ごとにアプリとインフラの 2 つ）・AWS の帯を置く。マイグレのときに呼ぶチームは図 A-33</li>
 <li>図 A-28
@@ -723,7 +725,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-31 20:24</p>
+  <p class="updated">生成: 2026-12-31 22:53</p>
 </div>
 
 <div id="figBar">
