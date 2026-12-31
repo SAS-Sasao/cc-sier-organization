@@ -127,6 +127,13 @@ class OneScreen(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("12px より小さい字", out)
 
+    def test_アイコンの中の1文字の印は小さくてよい(self):
+        icon = '<g><rect width="10" height="10"/><text x="20" y="80" font-size="7">外</text></g>'       # 社外の人の印。意味は凡例にある
+        code, out = run(fig(400, 'class="fit" data-name="14"', inner=icon))
+        self.assertEqual(code, 0, out)
+        code, out = run(fig(400, 'class="fit" data-name="14"', inner=icon.replace("外", "外の人")))
+        self.assertEqual(code, 1, out)
+
     def test_枠の外に置いた図は止まる(self):
         code, out = run('<figure><svg viewBox="0 0 300 1500" role="img" aria-label="枠の無い図" style="width:300px"></svg></figure>')
         self.assertEqual(code, 1, out)
