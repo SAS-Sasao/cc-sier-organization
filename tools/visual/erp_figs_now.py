@@ -147,7 +147,7 @@ def _loops(next_: bool) -> str:
         f.back.append(f'<rect x="440" y="660" width="1190" height="108" rx="4" fill="none" stroke="{IN}" stroke-width="4"/>')
         icon("AWS", 450, 666)
         f.text(476, 682, "知識の置き場所 = AWS の知識ベース", 18, 700); f.text(806, 682, "どの案件からも引ける 1 つの場所", SUB, 400, M)
-        f.line(448, 1622, 696, 64, [("Glue Data Catalog", ["意味で探せる目録"], 1, dict(icon="AWS Glue")), ("Amazon S3", ["過去の案件の資料と、知識の本文"], 1, dict(icon="Amazon S3")),
+        f.line(448, 1622, 696, 64, [("Glue Data Catalog", ["意味で探せる目録"], 1, dict(icon="AWS Glue")), ("Amazon S3", ["過去の案件の資料と、", "AWS から引く知識の本文"], 1, dict(icon="Amazon S3", noicon="枠の頭に AWS の絵がある")),
             ("Amazon Aurora", ["表の構造と、決まった値"], 1, dict(icon="Amazon Aurora")), ("置く知識", ["決定・気づき・教訓・構成・用語"], 0, dict(glyph="doc"))])
         f.link((800, kb.y), (800, F.b)); f.text(810, 653, "担当が、言葉の意味で探す", SUB, 700, IN)
         f.back.append(f'<rect x="236" y="782" width="1450" height="90" rx="4" fill="{BG3}" stroke="{IN}" stroke-width="2"/>')
@@ -180,7 +180,7 @@ def glue_future() -> str:
     """図 A-37。知識を AWS Glue へ渡す仕組み。将来の形で、案。"""
     HH = 854
     f = Now("AM", HH, "知識を AWS Glue へ渡す仕組みの将来の形で、案。案件のリポジトリの知識を、自動の検査を通し、人が PR で承認し、GitHub Actions が鍵を置かずに AWS へ入り、変換して Glue Data Catalog に登録する。"
-                      "本文は GitHub に残し、カタログには名前・説明・用語・参照リンクを載せる。次の案件の Claude Code と担当が意味で検索し、参照リンクから本文を読む。使った結果は知識を直す PR として戻る。")
+                      "原本は GitHub に残し、AWS から引く本文は S3 に置き、カタログには名前・説明・用語・参照リンクを載せる。次の案件の Claude Code と担当が意味で検索し、参照リンクから本文を読む。使った結果は知識を直す PR として戻る。")
     icon = lambda n, x, y, s=20: f.back.append(product_icon(n, x, y, s))
     box = lambda *a, **k: f.box(*a, future=True, **k)
     def frame(x, y, w, h, ic, name, sub):
@@ -192,7 +192,7 @@ def glue_future() -> str:
 
     # 1 GitHub
     G = (1, 44, 700, 640)
-    frame(*G, "GitHub", "1 GitHub: 知識の原本", "本文は、版と承認の記録ごと、ここに残す")
+    frame(*G, "GitHub", "1 GitHub: 知識の原本", "版と承認の記録ごと、ここに残す")
     f.text(16, 126, "渡す知識", N, 700)
     ks = [box(16, 138 + i * 132, 236, 112, n, s, glyph=g) for i, (n, s, g) in enumerate([
         ("過去の案件の知見", ["うまくいった型、", "失敗と打った対策"], "doc"),
@@ -221,11 +221,11 @@ def glue_future() -> str:
     for i, (n, s) in enumerate(cat):
         cs.append(box(772 + (i % 2) * 298, 146 + (i // 2) * 108, 288, 96, n, s, noicon="枠の頭に同じ製品の絵がある" if n == "参照リンク" else ""))
     f.link((im.x + 60, im.y), (im.x + 60, c.b), dash=True, label="書き込む", at=(im.x + 70, 466), anchor="start")
-    f.text(960, 402, "要るときに足す", N, 700)
+    f.text(960, 402, "目録のほかに使う物", N, 700)
     f.target(950, 384, 420, 288, "none")
-    s3 = box(962, 414, 396, 72, "Amazon S3", ["本文の写し。原本を読めない相手に渡すとき"], icon="Amazon S3")
-    ib = box(962, 500, 396, 72, "Iceberg の表と Athena", ["知見を数えて、傾向を見るとき"], icon="Amazon Athena")
-    au = box(962, 586, 396, 72, "Amazon Aurora", ["製品の表。構造は Glue が自分で見つける（試用版）"], icon=("Amazon Aurora", "AWS Glue"))
+    s3 = box(962, 410, 396, 80, "Amazon S3", ["過去の案件の資料と、AWS から引く知識の本文", "（原本は N7 が決まるまで GitHub）"], icon="Amazon S3", noicon="左と上の枠の頭に GitHub と AWS の絵がある")
+    ib = box(962, 497, 396, 80, "Iceberg の表と Athena", ["知見を数えて、傾向を見るとき"], icon="Amazon Athena")
+    au = box(962, 584, 396, 80, "Amazon Aurora", ["表の構造と、決まった値。", "構造は Glue が自分で見つける（試用版）"], icon=("Amazon Aurora", "AWS Glue"))
 
     # 3 次の案件
     P = (1429, 44, 436, 640)

@@ -217,14 +217,15 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
 }
 
-/* 並べ方の切り替え。JavaScript が動かないときは 1 つ目の図だけが見える */
+/* 図の切り替え。ボタンが動くとき（.js）だけ、2 つ目からを隠す。JavaScript が無いときと印刷では、縦に並べて全部を見せる */
 .fig-switch{position:relative;margin:20px 0;}
 .fig-switch>.fig{position:static;margin:0;}
 /* 「拡大」はボタンの段の右端に置く。図の枠の中に置くと、狭い画面で図の字を隠す */
 .fig-switch>.fig>.fig-zoom{top:0;right:0;line-height:16px;}
-.fig-switch>.fig~.fig{display:none;}
+.js .fig-switch>.fig~.fig{display:none;}
+html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 .fig-switch>.fig.off{display:none;}
-.fig-switch>.fig.on{display:block;}
+.js .fig-switch>.fig.on{display:block;}
 .fig-tabs{display:flex;margin-bottom:4px;}
 .fig-tabs button{
   cursor:pointer;font-family:inherit;font-size:11.5px;font-weight:700;line-height:16px;padding:3px 12px;
@@ -237,14 +238,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 .fig-tabs button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 14%,var(--bg2));color:var(--accent);}
 @media print{
   .fig-tabs{display:none;}
-  .fig-switch>.fig{display:block !important;} .fig-switch>.fig~.fig{display:none !important;}
+  .fig-switch>.fig{display:block !important;} .fig-switch>.fig~.fig{margin-top:20px;}
 }
 
 @media screen and (min-width:1125px) and (min-height:560px){
   .fig>svg.fit{--used:89px;max-height:max(400px,calc(100vh - var(--used)));max-height:max(400px,calc(100dvh - var(--used)));}
   .fig-switch>.fig>svg.fit{--used:117px;}
 }
-</style>
+</style><script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <div class="wrap">
@@ -794,7 +795,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <g transform="translate(340.0,702.0)"><circle cx="10.00" cy="10.00" r="5.67" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.00" cy="10.00" r="2.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.00,10.00 L19.00,10.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.00,10.00 L1.00,10.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.00,16.00 L10.00,19.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.00,4.00 L10.00,1.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.24,14.24 L16.36,16.36" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.76,14.24 L3.64,16.36" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.24,5.76 L16.36,3.64" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.76,5.76 L3.64,3.64" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
   <text x="410.5" y="682.5" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">ハブサービス</text>
   <text x="410.5" y="702" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">（MDM）</text>
-  <text x="410.5" y="720.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン 23</text>
+  <text x="410.5" y="720.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン</text>
   <text x="410.5" y="737.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">共通コード</text>
   <text x="410.5" y="754.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">マスタを配る</text>
   <rect x="392.16" y="631" width="63.84" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
@@ -1396,7 +1397,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <g transform="translate(842.0,553.5)"><circle cx="10.00" cy="10.00" r="5.67" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.00" cy="10.00" r="2.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.00,10.00 L19.00,10.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.00,10.00 L1.00,10.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.00,16.00 L10.00,19.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.00,4.00 L10.00,1.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.24,14.24 L16.36,16.36" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.76,14.24 L3.64,16.36" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.24,5.76 L16.36,3.64" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.76,5.76 L3.64,3.64" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
   <text x="912.5" y="534" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">ハブサービス</text>
   <text x="912.5" y="553.5" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">（MDM）</text>
-  <text x="912.5" y="572" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン 23</text>
+  <text x="912.5" y="572" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン</text>
   <text x="912.5" y="589" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">共通コード</text>
   <text x="912.5" y="606" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">マスタを配る</text>
   <rect x="894.16" y="498" width="63.84" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
@@ -1937,7 +1938,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a> ・ <a href="open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="requirements-deliverables.html">成果物一覧</a> / <a href="open-questions.html">未決事項台帳</a> / <a href="architecture/00-overview.html">アーキテクチャ 全体像</a> / <a href="architecture/05-data-future.html">データの置き場所と管理</a> / <a href="system-implementation-design.html">システムインプリメント設計</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 02:35</p>
+  <p class="updated">生成: 2027-01-01 02:54</p>
 </div>
 
 <div id="figBar">

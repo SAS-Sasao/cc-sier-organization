@@ -1007,7 +1007,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>知識ベースは AWS に置く案だ（オーナー方針）。置くのは製品・過去の案件・開発の仕方・環境の知識で、中身は <a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §3.1 の K1〜K11 だ（K10・K11 は案）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>AWS のサービス</th><th>置くもの（案）</th><th>根拠・未確認</th></tr></thead><tbody>
-<tr><td>Amazon S3</td><td>過去案件の資料・知識のファイル（YAML・文書）</td><td>置き方は設計していない</td></tr>
+<tr><td>Amazon S3</td><td>過去の案件の資料と、AWS から引く知識の本文（YAML・文書。原本は N7 が決まるまで GitHub）</td><td>置き方は設計していない</td></tr>
 <tr><td>AWS Glue</td><td>Data Catalog にメタデータ（用語・台帳・業務文脈）</td><td>データ管理の段階 2〜3。業務文脈の機能は東京で使える（<a href="13-data-meaning.html">データの意味の管理</a> §5.1）</td></tr>
 <tr><td>Amazon Aurora</td><td>実物のスキーマ・リファレンス値</td><td><a href="16-aurora-glue.html">Aurora と Glue への反映</a> §1・§2</td></tr>
 </tbody></table></div>
@@ -1036,11 +1036,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>用語</th><th>意味</th></tr></thead><tbody>
 <tr><td><strong>RLS</strong></td><td>Row Level Security（行レベルセキュリティ）。PostgreSQL の機能。表ごとに「この利用者が読める・書ける行」の条件（ポリシー）を DB に置き、SQL に条件（WHERE）を書き忘れても、条件に合わない行は返さず、書き込ませない。本製品では全テーブルに <code>tenant_id</code> を持たせ、ほかのテナント（顧客企業）の行を見せない使い方を想定している（方式は Q-03: マルチテナントの分離水準）。表の所有者は既定で RLS を素通りするので、<code>FORCE ROW LEVEL SECURITY</code> を付ける（<a href="03-infrastructure.html">インフラ構成</a> §10、<a href="16-aurora-glue.html">Aurora と Glue への反映</a> §2）</td></tr>
-<tr><td>ブループリント</td><td>人・AI（Claude Code）・ソリューション（GitHub・AWS）の役割を段階ごとに並べた全体の型（GrowthNow 専用の部品を作る流れ。図 A-10）</td></tr>
+<tr><td>ブループリント</td><td>作る仕組みの全体の型。いまの形と将来の形は<a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §2（図 A-36・A-38）、専用の部品を作る流れとラインの素案は本書（図 A-10・A-24）</td></tr>
 <tr><td>知識（knowledge/）</td><td>Claude Code に渡す、業務・データ・アーキ・判断の構造化された情報</td></tr>
 <tr><td>メタモデル</td><td>知識どうしのつながり（何が何を指すか）の型。知識のメタモデル（図 A-11）</td></tr>
 <tr><td>提案</td><td>Claude Code が作り、PR で出す差分。承認されるまでは正本ではない</td></tr>
-<tr><td>直近／近い将来</td><td>直近は、専用の部品を作る流れ（§1。生成の段階 G1〜G2）。近い将来は、ラインの素案（§2。G3 以降）</td></tr>
+<tr><td>直近／近い将来</td><td>図 A-10・A-24 の段の呼び名。直近は、専用の部品を作る流れ（§1。生成の段階 G1〜G2）。近い将来は、ラインの素案（§2。G3 以降）。汎用版のいまの形（図 A-36）と将来の形（図 A-38）とは別の区切り</td></tr>
 <tr><td>還流</td><td>承認された差分が知識に戻り、次の案件の入力になること</td></tr>
 <tr><td>再現テスト</td><td>仕分け結果を伏せて知識から作り直させ、手で書いたものと比べる確かめ方</td></tr>
 <tr><td>ソフトウェアファクトリー</td><td>工場とも。定義は <a href="10-software-factory.html">ソフトウェアファクトリーの検討</a> §1</td></tr>
@@ -1074,7 +1074,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a>（元の頁） / <a href="10-software-factory.html">ソフトウェアファクトリーの検討</a> / <a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 02:35</p>
+  <p class="updated">生成: 2027-01-01 02:54</p>
 </div>
 
 <div id="figBar">

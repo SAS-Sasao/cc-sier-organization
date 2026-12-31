@@ -570,7 +570,7 @@ def build_page(r, crumb):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(r['title'])} | ERP / GrowthNow</title>
-<style>{STYLE}{SWITCH_CSS if sw else ""}{FIT_CSS if fit else ""}{ROOM_CSS if room else ""}</style>
+<style>{STYLE}{SWITCH_CSS if sw else ""}{FIT_CSS if fit else ""}{ROOM_CSS if room else ""}</style>{SWITCH_ON if sw else ""}
 </head>
 <body>
 <div class="wrap">
@@ -735,14 +735,15 @@ ROOM_CSS = """
 
 # ---- 並べ方の違う図の切り替え（この部品を使う頁にだけ入れる）----
 SWITCH_CSS = """
-/* 並べ方の切り替え。JavaScript が動かないときは 1 つ目の図だけが見える */
+/* 図の切り替え。ボタンが動くとき（.js）だけ、2 つ目からを隠す。JavaScript が無いときと印刷では、縦に並べて全部を見せる */
 .fig-switch{position:relative;margin:20px 0;}
 .fig-switch>.fig{position:static;margin:0;}
 /* 「拡大」はボタンの段の右端に置く。図の枠の中に置くと、狭い画面で図の字を隠す */
 .fig-switch>.fig>.fig-zoom{top:0;right:0;line-height:16px;}
-.fig-switch>.fig~.fig{display:none;}
+.js .fig-switch>.fig~.fig{display:none;}
+html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 .fig-switch>.fig.off{display:none;}
-.fig-switch>.fig.on{display:block;}
+.js .fig-switch>.fig.on{display:block;}
 .fig-tabs{display:flex;margin-bottom:4px;}
 .fig-tabs button{
   cursor:pointer;font-family:inherit;font-size:11.5px;font-weight:700;line-height:16px;padding:3px 12px;
@@ -755,9 +756,10 @@ SWITCH_CSS = """
 .fig-tabs button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 14%,var(--bg2));color:var(--accent);}
 @media print{
   .fig-tabs{display:none;}
-  .fig-switch>.fig{display:block !important;} .fig-switch>.fig~.fig{display:none !important;}
+  .fig-switch>.fig{display:block !important;} .fig-switch>.fig~.fig{margin-top:20px;}
 }
 """
+SWITCH_ON = "<script>document.documentElement.classList.add('js')</script>"        # 頭で印を付け、開いた直後に 2 枚が見えるちらつきを防ぐ
 SWITCH_JS = """
 <script>
 (function(){
