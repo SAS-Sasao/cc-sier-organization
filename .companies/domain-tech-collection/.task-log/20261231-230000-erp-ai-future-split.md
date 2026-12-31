@@ -8,7 +8,7 @@ started: "2026-12-31T20:40:00"
 completed: "2026-12-31T22:59:55"
 request: "AI 駆動開発の将来像の頁を、目的・背景・伝えることが 1 画面で分かる形に書き直す"
 issue_number: 1186
-pr_number: null
+pr_number: 1187
 subagents: [general-purpose, general-purpose, general-purpose]
 l0_gate: pass
 l0_retries: 0
