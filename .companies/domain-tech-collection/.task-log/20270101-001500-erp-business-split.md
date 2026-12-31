@@ -4,7 +4,7 @@ org: "domain-tech-collection"
 operator: "SAS-Sasao"
 status: in-progress
 mode: "subagent"
-started: "2027-01-01T00:15:00"
+started: "2026-12-31T23:55:00"
 completed: ""
 request: "アーキテクチャ全体像とビジネスアーキテクチャの頁を、目的・背景・伝えることが 1 画面で分かる形に書き直す"
 issue_number: null
