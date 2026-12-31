@@ -13,6 +13,7 @@
 - 線は縦と横だけ。箱の上を通さない。別の線と重ねない。字は箱からはみ出さない
 - 字の上を線が通らない。札・番号・小さな印は、互いにも、字にも、矢印の先にも重ねない
 - 「・」や閉じかっこを行の頭に置かない
+- 線の両端は、箱か枠の辺（または合流する別の線）に触れている。相手が段の全体のときは target() で枠を引いて、その辺に付ける
 - 色は CSS 変数だけ（明るい表示と暗い表示の両方で読める）
 """
 import pathlib
@@ -71,6 +72,8 @@ class Fig:
         self.uid, self.H, self.label = uid, height, label
         self.back, self.lines, self.front = [], [], []
         self.boxes, self.segs, self.texts = [], [], []
+        self.ends = []          # 線の端 (点, 1 つ手前の点, 線の番号)
+        self.edges = []         # 線を付けてよい輪郭 (形, x, y, 幅, 高さ)
         self.tips = []          # 矢印の先の場所 (x, y, 縦か)
         self.rings = []         # 線の上の番号の場所
         self.marks = []         # 札・番号・小さな印の場所（重なりの検査に使う）
@@ -97,11 +100,61 @@ class Fig:
     # ── 帯（段・レーン）。中に箱を置く地 ──
     def band(self, x, y, w, h, tone=BG4, stroke="none", dash=False):
         d = ' stroke-dasharray="6 4"' if dash else ""
+        if stroke != "none":
+            self.edge(x, y, w, h)
         self.back.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="4" '
                          f'fill="{tone}" stroke="{stroke}"{d}/>')
 
+    def edge(self, x, y, w, h, kind="rect"):
+        """線を付けてよい輪郭を覚える（部品を使わずに描いた枠は、これで知らせる）。"""
+        self.edges.append((kind, x, y, w, h))
+
+    def target(self, x, y, w, h, fill="none", stroke=M):
+        """線の相手が箱 1 つでなく、中の箱の全部のときに、それを囲む細い枠。"""
+        self.use("target")
+        self.edge(x, y, w, h)
+        self.back.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="4" fill="{fill}" stroke="{stroke}" stroke-width="1.2"/>')
+        return Box(x, y, w, h, "枠")
+
+    @staticmethod
+    def _off(e, px, py, vert):
+        """外接の四角の辺から、形の輪郭までの奥行き（円柱の丸みなど）。"""
+        kind, x, y, w, h = e
+        if kind == "db" and vert:
+            v = min(7, h / 5)
+            return v - v * max(0.0, 1 - ((px - x - w / 2) / (w / 2)) ** 2) ** .5
+        if kind == "queue" and not vert:
+            v = min(8, w / 6)
+            return v - v * max(0.0, 1 - ((py - y - h / 2) / (h / 2)) ** 2) ** .5
+        if kind == "storage" and vert and py < y + h / 2 and px > x + w * .36:
+            return min(6, h / 5)
+        if kind == "decision":
+            return h * abs(px - x - w / 2) / w if vert else w * abs(py - y - h / 2) / h
+        if kind == "circle":
+            return w / 2 - ((w / 2) ** 2 - min(w / 2, abs(px - x - w / 2) if vert else abs(py - y - h / 2)) ** 2) ** .5
+        return 0.0
+
+    def _sides(self, px, py, vert):
+        """(px, py) を通る縦（vert）か横の線が、輪郭に当たる点の並び。"""
+        for e in self.edges:
+            _, x, y, w, h = e
+            if vert and x - .6 <= px <= x + w + .6:
+                yield from ((py, y + self._off(e, px, y, True)), (py, y + h - self._off(e, px, y + h, True)))
+            if not vert and y - .6 <= py <= y + h + .6:
+                yield from ((px, x + self._off(e, x, py, False)), (px, x + w - self._off(e, x + w, py, False)))
+
+    def _snap(self, p, q):
+        """線の端 p を、丸みのある形の輪郭まで伸ばす（9px まで。q は 1 つ手前の点）。"""
+        vert = abs(p[0] - q[0]) < .6
+        got = [b for a, b in self._sides(*p, vert) if abs(a - b) <= 9]
+        if not got:
+            return p
+        b = min(got, key=lambda v: abs(v - (p[1] if vert else p[0])))
+        return (p[0], b) if vert else (b, p[1])
+
     def frame(self, x, y, w, h, title, *, icon=None, sub=""):
         """作る物の範囲の枠（汎用版の構成図のクラウドの枠と同じ色）。"""
+        self.edge(x + 1, y, w - 2, h)
         self.back.append(f'<rect x="{x + 1:g}" y="{y:g}" width="{w - 2:g}" height="{h:g}" rx="12" '
                          f'fill="color-mix(in srgb,{AC} 5%,{BG3})" stroke="{AC}" stroke-width="1.8"/>')
         tx = x + 14
@@ -149,6 +202,7 @@ class Fig:
         """shape: 形の名前（harness の shapes.yaml）。icon: 技術の名前（icons.yaml）。tone: sys（作る物）か ext（外）。"""
         b = Box(x, y, w, h, name)
         self.boxes.append(b)
+        self.edge(x, y, w, h, shape or "rect")
         names = name.split("\n")
         if main:
             self.use("main")
@@ -234,18 +288,21 @@ class Fig:
     def start(self, cx, cy):
         self.use("start")
         self.front.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="8" fill="{T}"/>')
+        self.edge(cx - 8, cy - 8, 16, 16, "circle")
         return Box(cx - 8, cy - 8, 16, 16, "始まり")
 
     def end(self, cx, cy):
         self.use("end")
         self.front.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="9" fill="{BG2}" stroke="{T}" stroke-width="1.6"/>'
                           f'<circle cx="{cx:g}" cy="{cy:g}" r="5" fill="{T}"/>')
+        self.edge(cx - 9, cy - 9, 18, 18, "circle")
         return Box(cx - 9, cy - 9, 18, 18, "終わり")
 
     def diamond(self, cx, cy, w, h, s):
         self.use("diamond")
         b = Box(cx - w / 2, cy - h / 2, w, h, s)
         self.boxes.append(b)
+        self.edge(b.x, b.y, w, h, "decision")
         self.front.append(f'<path d="M{cx:g} {b.y:g} L{b.r:g} {cy:g} L{cx:g} {b.b:g} L{b.x:g} {cy:g} Z" '
                           f'fill="{BG2}" stroke="{M}" stroke-width="1.2"/>')
         self.text(cx, cy + 4.5, s, 13, 700, T, "middle")
@@ -256,11 +313,15 @@ class Fig:
         self.use("jump")
         self.front.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="11" fill="{BG2}" stroke="{T}" stroke-width="1.4"/>')
         self.text(cx, cy + 4.3, s, SUB, 700, T, "middle")
+        self.edge(cx - 11, cy - 11, 22, 22, "circle")
         return Box(cx - 11, cy - 11, 22, 22, s)
 
     # ── 線 ──
     def link(self, *pts, dash=False, label=None, at=None, anchor="middle", both=False, head=True, join=False):
         """pts は角の点。縦と横だけ。join=True は、別の線に合流する線（重なりの検査から外す）。"""
+        pts = list(pts)
+        pts[0], pts[-1] = self._snap(pts[0], pts[1]), self._snap(pts[-1], pts[-2])
+        self.ends += [(pts[0], pts[1], len(self.lines)), (pts[-1], pts[-2], len(self.lines))]
         for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
             if abs(x1 - x2) > .6 and abs(y1 - y2) > .6:
                 self.err.append(f"斜めの線: {pts}")
@@ -282,7 +343,7 @@ class Fig:
             self.used.append(k)
 
     # ── 凡例。使った記号だけを、いつも同じ並びで出す ──
-    ORDER = ["badge", "ext", "start", "end", "diamond", "jump", "main", "future", "tag", "solid", "dash"]
+    ORDER = ["badge", "ext", "start", "end", "diamond", "jump", "main", "future", "tag", "target", "solid", "dash"]
 
     def legend(self, y, words: dict, x=10):
         self.text(x, y + 4, "凡例", SUB, 700, M)
@@ -321,6 +382,9 @@ class Fig:
             elif k in ("main", "future"):
                 st = f'stroke="{AC}" stroke-width="2.4"' if k == "main" else f'stroke="{M}" stroke-width="1.2" stroke-dasharray="6 4"'
                 g.append(f'<rect x="{x}" y="{y - 8}" width="26" height="16" rx="3" fill="{BG2}" {st}/>'); w = 32
+            elif k == "target":
+                g.append(f'<rect x="{x + 18}" y="{y - 9}" width="22" height="18" rx="3" fill="none" stroke="{M}" stroke-width="1.2"/>'
+                         f'<path d="M{x} {y} L{x + 18} {y}" stroke="{M}" stroke-width="1.6" fill="none" marker-end="url(#a{self.uid})"/>'); w = 46
             elif k == "tag":
                 g.append(f'<rect x="{x}" y="{y - 9}" width="36" height="18" rx="9" fill="{BG2}" stroke="{WARN}" stroke-width="1.4"/>')
                 g.append(f'<text x="{x + 18}" y="{y + 4.3}" text-anchor="middle" font-size="12" font-weight="700" fill="{WARN}">未決</text>'); w = 42
@@ -357,6 +421,23 @@ class Fig:
             for b in self.texts[i + 1:]:
                 if min(a[2], b[2]) - max(a[0], b[0]) > 2 and min(a[3], b[3]) - max(a[1], b[1]) > 2:
                     self.err.append(f"字が重なる: {a[4]} / {b[4]}")
+        # 線の端が、箱か枠の輪郭か、合流する別の線に触れているか
+        for p, q, no in self.ends:
+            vert = abs(p[0] - q[0]) < .6
+            on = any(abs(a - b) <= .6 for a, b in self._sides(*p, vert))
+            # 輪郭の角だけに触れる線も、横から当たっていなければ付いたとはみなさない
+            meet = any(n != no and min(a, c) - .6 <= p[0] <= max(a, c) + .6 and min(b, d) - .6 <= p[1] <= max(b, d) + .6
+                       for a, b, c, d, n, _ in self.segs)
+            if not on and not meet:
+                self.err.append(f"線の端がどこにも付いていない: ({p[0]:g},{p[1]:g})")
+        # 枠の辺が字の上を通っていないか
+        for e in self.edges:
+            if e[0] == "rect":
+                _, x, y, w, h = e
+                for x0, y0, x1, y1, t, _ in self.texts:
+                    if (any(y0 + 1 < v < y1 - 1 for v in (y, y + h)) and x1 > x and x0 < x + w) \
+                            or (any(x0 + 1 < v < x1 - 1 for v in (x, x + w)) and y1 > y and y0 < y + h):
+                        self.err.append(f"枠の辺が字に重なる: {t}")
         # 字の上を通る線
         for x0, y0, x1, y1, t, own in self.texts:
             for a, b, c, d, no, _ in self.segs:
@@ -385,7 +466,7 @@ class Fig:
                 tip = (x2 - 4.5, y2 - 9, x2 + 4.5, y2 + 9) if vert else (x2 - 9, y2 - 4.5, x2 + 9, y2 + 4.5)
                 if hit(a, tip, 2):
                     self.err.append(f"矢印の先が印か札に隠れる: {a[4]} ({x2:g},{y2:g})")
-        if ("dash" in self.used or "tag" in self.used or "future" in self.used or "diamond" in self.used
+        if ("dash" in self.used or "tag" in self.used or "future" in self.used or "diamond" in self.used or "target" in self.used
             or any(k.startswith("shape:") for k in self.used)) \
                 and not any(t[4] == "凡例" for t in self.texts):
             self.err.append("凡例が無い")

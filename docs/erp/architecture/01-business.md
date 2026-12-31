@@ -729,10 +729,10 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
   <path d="M242 411 L256 411" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
   <path d="M1054 23 L1063 23" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
   <path d="M700 268 L717 268" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
-  <path d="M524 566 L546 566" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
-  <path d="M524 664 L546 664" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
-  <path d="M524 734 L546 734" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
-  <path d="M524 795 L546 795" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M522 566 L548 566" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M522 664 L548 664" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M522 734 L548 734" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M522 795 L548 795" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
   <text x="31" y="28" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">経営</text>
   <text x="31" y="76" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">経営企画</text>
   <text x="31" y="126" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">販売管理</text>

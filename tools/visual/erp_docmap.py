@@ -108,6 +108,7 @@ def doc_map(slug: str) -> str:
             f.use("main")
         b = Box(x, y, w, h, n)
         f.boxes.append(b)
+        f.edge(x, y, w, h)
         k = len(f.front)
         fill = f"color-mix(in srgb,{AC} 16%,{BG2})" if on else BG2
         f.front.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="3" fill="{fill}" '
@@ -147,6 +148,7 @@ def doc_map(slug: str) -> str:
     ha = 30 + RH + 24 + half(len(subs)) * RH + 6
     hb = 34 + hp + 10 + ha + 10
     big = Box(XB, y0, WB, hb, "設計の文書")
+    f.edge(XB, y0, WB, hb)
     f.back.append(f'<rect x="{XB}" y="{y0}" width="{WB}" height="{hb}" rx="6" fill="{BG2}" stroke="{M}" stroke-width="1.4"/>')
     f.text(XB + 12, y0 + 22, "事前整理で作る設計の文書", NAME, 700)
 
