@@ -230,13 +230,13 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>背景</strong>: 正本と連携の作りがアプリごとに違うと、どの値が真か分からなくなり、会計では二重の仕訳が起きる。置き場所・規則・層の分け方を先にそろえる。</p>
 <p><strong>伝えること</strong>:</p>
 <ol>
-<li>共通マスタの正本はハブ（データ HUB）、取引の正本は発生元のアプリに置く（D-14）。マスタを登録する場所は未決である（N26）</li>
+<li>取引の正本は発生元のアプリに置く（D-14）。共通マスタの正本はハブ（データ HUB）に置く前提で（Q-02 は未決）、登録する場所も未決である（N26）</li>
 <li>アプリはハブの表を直接更新しない。会計へ書く経路は仕訳ゲートウェイの 1 本だけにし、連携は 5 つの規則で守る</li>
 <li>マスタの配信は 3 段階の案で、段階 1 は各アプリが <code>hub</code> を直接読む。配信方式は未決である（Q-33）</li>
 </ol>
 <h2 id="h0">全体の見取り図</h2>
 <p><strong>図 A-19</strong> システム構成のレイヤー</p>
-<p>上の段から下の段へ層が並び、線は層の間の呼び出しとデータの動きである。実線はすぐに呼ぶ・読み書きする経路、破線は同期・配信・コピーを示す。L1〜L6 はすべて L7 の上で動く。L2 の AI は Claude である（D-11: 製品の中の AI も Claude に寄せる）。</p>
+<p>上の段から下の段へ層が並び、線は層の間の呼び出しとデータの動きである。実線はすぐに呼ぶ・読み書きする経路、破線はイベント・同期・配信・コピーを示す。L1〜L6 はすべて L7 の上で動く。L2 の AI は Claude である（D-11: 製品の中の AI も Claude に寄せる）。</p>
 <!-- diagram:a-19 -->
 <div class="fig">
 <svg viewBox="0 -28 1084 1066" role="img" aria-label="システム構成のレイヤー。上から利用者、拡張・自動化、入口、業務アプリ、サービス HUB、データ基盤、分析、実行基盤の順で、下に横断の 3 帯。同期は入口を通り、業務アプリは自分のスキーマだけを読み書きし、会計への書き込みは仕訳ゲートウェイの 1 経路。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
@@ -652,6 +652,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><strong>利用者・拡張からの同期は入口バーを通る</strong>。L1 の画面も L2 の拡張も、業務アプリを直接呼ばない。業務アプリ → サービス HUB は、案 A・折衷案では入口を通らず、案 B では 2 つ目の入口を通る（N21: サービス HUB の形）</li>
 <li><strong>各アプリが読み書きするのは自分のスキーマだけ</strong>。共通マスタは <code>hub</code> を読むだけで、会計 <code>accounting</code> に書けるのは仕訳ゲートウェイだけ（§2.1 規則 1・2）</li>
 <li><strong>横断 3 帯は層ではなく、複数の層に実装点を持つ</strong>。たとえばテナントは L1・入口・L5 の 3 か所で効く</li>
+<li><strong>業務アプリからイベントへの線は、基盤へ直接送る意味ではない</strong>。確定した事実は、業務の更新と同じトランザクションで Outbox に書き、中継が送る（§2 の 2）</li>
 </ol>
 <p><strong>L4 サービス HUB の内訳</strong></p>
 <ul>
@@ -942,7 +943,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>渡す物</strong>: 概要設計書へ「G-3 アーキテクチャ方針・確定版」。<strong>この文書で受け持つ成果物</strong>: 「E-1 アーキテクチャ方針」「E-2 技術スタック前提」。</p>
 <!-- /diagram:o-01 -->
-  <p class="updated">生成: 2026-12-31 23:42</p>
+  <p class="updated">生成: 2027-01-01 00:01</p>
 </div>
 
 <div id="figBar">
