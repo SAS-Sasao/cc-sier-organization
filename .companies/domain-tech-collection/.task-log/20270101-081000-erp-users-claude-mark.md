@@ -7,7 +7,7 @@ mode: "subagent"
 started: "2027-01-01T08:10:00"
 completed: "2027-01-01T08:38:55"
 request: "ERP の頁で、利用者の 2 つの箱がどの会社の人かを書き、Claude のロゴを中立の絵と名前の字に替え、BDD のループと生成の段階の G2・G3 の食い違いを直す"
-issue_number: null
+issue_number: 1225
 pr_number: null
 subagents: [general-purpose]
 l0_gate: pass
