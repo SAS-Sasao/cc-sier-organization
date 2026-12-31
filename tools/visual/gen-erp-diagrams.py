@@ -81,8 +81,8 @@ if __name__ == "__main__":
         "architecture/06-ai-driven-future": [("a-10", ARCH_D.ai_blueprint()),
                                              ("a-11", ARCH_D.knowledge_model_v2()),
                                              ("a-12", ARCH_D.ai_steps()),
-                                             ("a-24", ARCH_D.software_factory()),
-                                             ("a-25", ARCH_D.env_loop_v2())],
+                                             ("a-24", ARCH_D.software_factory())],
+        "architecture/11-env-and-operation": [("a-25", ARCH_D.env_loop_v2())],
         "system-implementation-design": [
             ("a-10", ARCH_D.ai_blueprint()),
             ("e-04", IMPL_D.stack_v2()),

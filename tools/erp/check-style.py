@@ -6,7 +6,7 @@
 
 除外: 図のブロック（<!-- diagram:x --> 〜 <!-- /diagram:x -->）、行頭が < の行（SVG 等）、
 コードフェンス、インラインコード、「」で囲んだ引用、リンクの URL、確認事項一覧・改版履歴の「## {文書 ID} 」の目印、
-メタ表の「文書 ID」行、外部の原文の引用（直前の行に <!-- 引用 --> を置いた > の行）。
+メタ表の「文書 ID」「元の文書」の行、外部の原文の引用（直前の行に <!-- 引用 --> を置いた > の行）。
 
 使い方:
   python3 tools/erp/check-style.py [file.md ...]   # 省略時は docs/erp/**/*.md
@@ -64,7 +64,7 @@ def check(path):
     out = []
     text = path.read_text(encoding="utf-8")
     for i, raw in body_lines(text):
-        if "| 文書 ID |" in raw:
+        if "| 文書 ID |" in raw or raw.startswith("| 元の文書 |"):
             continue
         ln = clean(raw)
         for m in POLITE.finditer(ln):
