@@ -96,17 +96,20 @@ def repos_aws_v2() -> str:
     _area(f, 224, 0, 496, 316, fill=BG2)
     _icon(f, "GitHub", 234, 8, 20)
     f.text(262, 23, "{案件}-app — 案件のメンバーが毎日触る", NAME, 700)
-    cols = (234, 399, 564, 622)
+    cols = (232, 393, 537, 604)
     for x, s in zip(cols, ["置き場所", "中身", "タグ", "承認"]):
         f.text(x, 50, s, SUB, 700, M)
     rows = [("docs/01-requirements/", "要件定義書一式", "req/vN", "PM"), ("docs/02-design/", "基本設計書一式", "—", "設計の担当"),
-            ("specs/features/", "Gherkin（受け入れの条件）", "spec/vN", "PM・業務の担当"),
+            ("specs/features/", "Gherkin（受け入れ条件）", "spec/vN", "PM・業務の担当"),
             ("specs/design/", "詳細の YAML・対応表", "spec/vN", "PM・業務の担当"),
-            ("src/・tests/", "コードとテスト（golden）", "vX.Y.Z", "開発の担当"),
+            ("design/…/entities/", "エンティティ定義", "spec/vN", "データスチュワード"),
+            ("specs/unit/", "単体テストの仕様", "spec/vN", "設計・業務の担当"),
+            ("db/", "DDL・スキーマの版", "—", "データスチュワード"),
+            ("src/・tests/", "コードとテスト（※）", "vX.Y.Z", "開発の担当"),
             (".claude/・CLAUDE.md", "案件の設定・種別・hooks", "—", "ハーネスの担当")]
     for i, row in enumerate(rows):
-        yy = 74 + i * 24
-        f.back.append(f'<line x1="234" y1="{yy - 16}" x2="710" y2="{yy - 16}" stroke="{BD}" stroke-width="1"/>')
+        yy = 68 + i * 16.5
+        f.back.append(f'<line x1="234" y1="{yy - 12.8:g}" x2="712" y2="{yy - 12.8:g}" stroke="{BD}" stroke-width="1"/>')
         for k, (x, s) in enumerate(zip(cols, row)):
             f.text(x, yy, s, SUB, 700 if k == 0 else 400, T)
     wf = f.box(232, 214, 480, 92, ".github/workflows/（GitHub Actions）",
@@ -135,7 +138,7 @@ def repos_aws_v2() -> str:
 
     f.link(hn.right, (224, hn.cy), label="導入", at=(210, hn.cy - 8))
     f.link(kn.right, (224, kn.cy), label="読む", at=(210, kn.cy - 8))
-    f.link((470, 378), (470, 316), dash=True, label="接続先などは AWS 側から読む（二重に持たない）", at=(478, 352), anchor="start")
+    f.link((470, 378), (470, 316), dash=True, label="接続先などの値を渡す（AWS 側に置く。二重に持たない）", at=(478, 352), anchor="start")
     f.link((wf.r, 232), (730, 232), (730, 100), (ve.x, 100), label="アプリ", at=(736, 94), anchor="start")
     f.link((wf.r, 260), (752, 260), (752, 190), (s3.x, 190))
     f.link((wf.r, 290), (774, 290), (774, 300), (cat.x, 300), dash=True)
@@ -179,6 +182,8 @@ def design_trace_v2() -> str:
     f.text(830, sc.cy + 17, "= 属性", SUB, 400, T, "middle")
     rel(f, (xif.r, xif.cy), (840, xif.cy), (840, 90), (en.x, 90), b="many", dash=True,
         label="項目の行き先", at=(848, xif.cy + 18), anchor="start")
+    rel(f, (api.r, api.cy), (840, api.cy), b=None, dash=True, join=True)
+    f.text(780, api.cy + 18, "項目", SUB, 400, T)
     rel(f, (ft.cx, ft.y), (ft.cx, fn.b))
     rel(f, (ft.x, ft.cy), (10, ft.cy), (10, rq.cy), (rq.x, rq.cy))
     rel(f, (ts.x, ts.cy), (ft.r, ts.cy))
@@ -208,7 +213,7 @@ def harness_parts_v2() -> str:
            "検査のスクリプト・テンプレート"], align="start", icon=("GitHub", "Claude"))
     f.box(364, 0, 356, 166, "アプリのリポジトリ（案件ごと）",
           ["CLAUDE.md（200 行未満）。中身はチームと", "触ってよい場所・人の関門・やってはいけない", "こと・完了の言い方",
-           ".claude/rules/（対象パスつき）: requirements・", "design・spec-writing・testing・coding・infra・", "security",
+           ".claude/rules/（対象パスつき）: requirements・", "design・spec-writing・testing・coding・infra・", "security・migration・presentation",
            ".claude/settings.json・.mcp.json（版を固定）"], align="start", icon=("GitHub", "Claude"))
     f.box(728, 0, 356, 166, "各人の手元（~/.claude/）",
           ["Agent Teams を有効にする設定", "（実験的。要件定義と設計の人だけ）", "表示の好み"], align="start", icon="Claude")
@@ -331,7 +336,7 @@ def compare_flow_v2() -> str:
           "現新比較の結果は E2E のエビデンスと一緒に PR に付ける", main=True, tag="未決 N47")
     _notes(f, 412, ["全体が案。golden master は現行の動きを記録するだけで、正しさは示さない（characterization test）。現行の不具合を引き継ぐか直すかは人が決める",
                     "許容する差の範囲と合格の条件を誰が決めるかは N47（未決）",
-                    "件数・合計・キー・値の照合はデータ移行の共通の作業。処理の結果と期間の処理の比較はマイグレのチーム（§7.4 の表）"])
+                    "件数・合計・キー・値の照合はデータ移行の共通の作業。処理の結果と期間の処理の比較はマイグレのチーム（§4 の表）"])
     f.legend(478, {"start": "始まり", "main": "人の受入に出す物", "tag": "未決の項目", "solid": "流れ"})
     f.H = 492
     return f.svg()

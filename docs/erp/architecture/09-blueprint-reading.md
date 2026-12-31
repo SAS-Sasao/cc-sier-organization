@@ -252,7 +252,7 @@
 |---|---|
 | ① 依頼する | Issue（ラベル `ai:model-gen`）、Issue テンプレート `case-intake` |
 | ② 知識を読む | `knowledge/` の `business/*.yaml`（業務の知識 K1）・`model/entities/*.yaml`（エンティティ台帳 K3）・`rules/` `arch/` `decisions/`（判定ルール・アーキ標準・決定と未決の K4〜K6）、`CLAUDE.md`・`.claude/`。読んだファイルの一覧は PR 本文に載せる |
-| ③ 作る | `proposals/{案件}/` の `entities-diff.yaml`（台帳の差分と判定の根拠）・ER 図・**DDL 案**（表・列・制約・RLS。[インプリメント設計「エージェントチームとハーネス」](../implementation/08-agent-teams.md) §5.6 の案を採る場合は、台帳の YAML から生成器が作る）、`arch.md`・`adr.md`（別の PR）、**IaC のコード**（インフラのリポジトリ。書き方は N41） |
+| ③ 作る | `proposals/{案件}/` の `entities-diff.yaml`（台帳の差分と判定の根拠）・ER 図・**DDL 案**（表・列・制約・RLS。[インプリメント設計「設計チーム」](../implementation/13-design-team.md) §6 の案を採る場合は、台帳の YAML から生成器が作る）、`arch.md`・`adr.md`（別の PR）、**IaC のコード**（インフラのリポジトリ。書き方は N41） |
 | ④ 確かめる | 検査のプログラム `tools/validate/`（V1〜V8）、`schemas/`（JSON Schema）、チェック結果、L2 の講評、IaC の差分（反映の前に何が変わるか） |
 | ⑤ 決める | `CODEOWNERS`、PR のレビュー（承認の記録） |
 | ⑥ 反映・還流 | `knowledge/` とタグ、**`db/migrations/`**（版番号つきの SQL）・`db/reference/`（リファレンス値。どちらも [Aurora と Glue への反映](16-aurora-glue.md) §1・§2）、台帳と ER の HTML、task-log・Memory、環境（IaC で反映した状態） |
