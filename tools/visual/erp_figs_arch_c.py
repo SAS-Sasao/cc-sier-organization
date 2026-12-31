@@ -45,7 +45,7 @@ def two_hubs() -> str:
     f.text(CX, 96, "それぞれ自分のデータを持つ（正本はアプリ。D-14）。アプリどうしは直接つながない", NAME, 700)
     wa = (876 - CX - 6 * 8) / 7
     apps = [("販売管理", ["Python", "（仮置き）"], None), ("生産管理", ["Java", "（仮置き）"], None), ("店舗管理", [], "未決 Q-31"),
-            ("購買", [], "未決 Q-31"), ("HCM", ["既存"], None), ("勤怠・経費・\n明細", ["群は仮"], "未決 Q-39"),
+            ("購買", [], "未決 Q-31"), ("HCM", [], None), ("勤怠・経費・\n明細", ["群は仮"], "未決 Q-39"),
             ("会計", ["イベントで", "受ける"], "未決 Q-39")]
     ic = {"販売管理": "Python", "生産管理": "Java"}
     ab = [f.box(CX + i * (wa + 8), 114, wa, 74, n, s, tag=t, shape="app", tone="sys", icon=ic.get(n, ()))
@@ -157,7 +157,7 @@ def _hub_plan(uid: str, b: bool, label: str) -> str:
     cx = lambda i: X0 + i * (w + GAP)
     span = lambda i, j: (cx(i), cx(j) + w - cx(i))          # 列 i から j まで（x, 幅）
     f.text(X0, 10, "業務アプリ（正本は各アプリ）", SUB, 700, M)
-    apps = [("販売管理", [], None), ("生産管理", [], None), ("店舗管理", [], "未決 Q-31"),
+    apps = [("販売管理", [], None), ("生産管理", [], None), ("店舗管理", ["既存は未確認"], "未決 Q-31"),
             ("購買", ["対象か未決"], "未決 Q-31"), ("HCM", [], None),
             ("勤怠・経費・明細", ["群は仮"], "未決 Q-39"), ("会計", ["どこに入るか"], "未決 Q-39")]
     ab = [f.box(cx(i), 22, w, 58, n, s, tag=t, shape="app", tone="sys") for i, (n, s, t) in enumerate(apps)]
@@ -457,12 +457,12 @@ def catalog_asset_v2() -> str:
 
 # ── 図 A-09 データ管理の段階 ──
 def future_stages_v2() -> str:
-    f = Fig("A09", 424, "データ管理の段階。段階 1（事前整理中）は GitHub に用語集と約束ごとの YAML を置き、Actions で検査し、Claude Code の Skill で読む。"
+    f = Fig("A09", 424, "データ管理の段階。段階 1（事前整理の間）は GitHub に用語集と約束ごとの YAML を置き、Actions で検査し、Claude Code の Skill で読む。"
                         "AWS は使わない。段階 2（検証環境）は Actions から Glue へ書き込み、自動検出と業務文脈、システムテーブルでの点検を使い、"
                         "Skill で Glue の検索 API を呼ぶ。段階 3（本番・製品機能）は条件つきで、申請の受付、名寄せ、AWS Context、補助のエージェント、顧客向けの用語・指標を足す。")
     X0 = 124
     CW = (W - X0) / 3
-    for i, (n, s) in enumerate([("データ管理の段階 1", "事前整理中（〜1 月）"), ("データ管理の段階 2", "検証環境（AWS の環境ができてから。D-12）"),
+    for i, (n, s) in enumerate([("データ管理の段階 1", "事前整理の間"), ("データ管理の段階 2", "検証環境（AWS の環境ができてから。D-12）"),
                                 ("データ管理の段階 3", "本番・製品機能")]):
         f.chevron(X0 + i * CW, X0 + (i + 1) * CW - 2, 0, 44, n, s, alt=i % 2 == 1)
     f.text(10, 27, "足す物", NAME, 700, M)

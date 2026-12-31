@@ -116,7 +116,7 @@ def dx_level_map_v2() -> str:
     f.legend(554, {"main": "狙う範囲（レベル 3 以下。D-16）", "future": "入れるかは未決", "start": "始まり",
                    "diamond": "分かれ道", "solid": "振り分けの流れ（案）", "dash": "未決の側"})
     f.text(0, 596, "レベルの定義は「DX推進指標」のガイダンス（経済産業省・IPA、2026 年 8 月）PDF の p.18。", SUB, 400, M)
-    f.text(0, 614, "設問の絞り込み・群の分け方・振り分けは案。群のレベルを決めるしきい値は未決（N40）。", SUB, 400, M)
+    f.text(0, 614, "設問の絞り込み・群の分け方・振り分けは案で、未確認。群のレベルを決めるしきい値は未決（N40）。", SUB, 400, M)
     return f.svg()
 
 
@@ -201,7 +201,7 @@ def system_layers() -> str:
     # L3
     layer(222, 100, "L3 業務アプリ", "業務アプリ\n（取引の正本）", whole=True)
     apps = [("販売管理", ["Python（仮）"], None), ("生産管理", ["Java と仮置き"], None),
-            ("店舗管理・購買", [], "未決 Q-31"), ("HCM", [], None),
+            ("店舗管理・購買", ["有無と中身は", "未確認"], "未決 Q-31"), ("HCM", [], None),
             ("勤怠・経費・明細", ["群の分けは仮"], "未決 Q-39"), ("会計", ["群の分けは未決"], "未決 Q-39")]
     ic = {"販売管理": "Python", "生産管理": "Java"}
     ab = [f.box(col(i), 244, w6, 68, n, s, tag=t, shape="app", tone="sys", icon=ic.get(n, ())) for i, (n, s, t) in enumerate(apps)]
@@ -321,9 +321,9 @@ def system_landscape_v2() -> str:
     _icon(f, "Amazon ECS", 592, 128)
     node(362, 170, 121, 58, "販売管理", "Python（仮）", "pri", shape="app", icon="Python")
     node(493, 170, 121, 58, "生産管理", "Java と仮置き", "pri", shape="app", icon="Java")
-    node(362, 240, 121, 70, "HCM", [], "pri", shape="app")
+    node(362, 240, 121, 70, "HCM", "言語は未確認", "pri", shape="app")
     acc = node(493, 240, 121, 70, "会計・勤怠\nほか", "経費・明細も", "pri", shape="app", future=True, tag="未決 Q-39")
-    node(362, 322, 121, 70, "店舗管理\n購買", [], "pri", shape="app", future=True, tag="未決 Q-31")
+    node(362, 322, 121, 70, "店舗管理\n購買", "有無が未確認", "pri", shape="app", future=True, tag="未決 Q-31")
     extai = node(493, 322, 121, 70, "拡張・AI", ["顧客改修・", "Claude"], "pri", shape="app", icon="Claude")
     lam = node(460, 416, 188, 60, "Lambda", ["拡張の実行。", "Claude は経路未決"], "out", icon=("AWS Lambda", "Claude"))
 
@@ -422,7 +422,7 @@ def system_landscape_v2() -> str:
     # 凡例（記号は部品、置き場所の点と番号の輪の色はこの図だけ）
     f.legend(886, {"shape:api": "受け口・API", "shape:app": "アプリ・処理", "shape:queue": "イベント", "shape:db": "DB",
                    "shape:storage": "ファイル", "shape:batch": "バッチ", "shape:external": "外のシステム",
-                   "future": "未決", "tag": "未決", "target": "枠に着く線 = 中の全部が相手",
+                   "future": "未確認・未決", "tag": "未決", "target": "枠に着く線 = 中の全部が相手",
                    "solid": "呼び出し・読み書き・ファイル", "dash": "非同期イベント・分析への抽出"})
     y = 936
     f.text(10, y + 4, "左上の点 = 置き場所", SUB, 700, M)

@@ -172,9 +172,9 @@ def overview_yoko() -> str:
 
     f.group(ax0, ar - ax0, ya + 7, "ERP（請負の分で増える。解釈）", "app")
     f.cells(ya + 45, 59, [("販売管理", ["Python（仮）"], dict(icon="Python", tag="未決 Q-38")), ("生産管理", ["Java（仮）"], dict(icon="Java", tag="未決 Q-38")),
-                        ("店舗管理", [], dict(glyph="store", tag="未決 Q-31")), ("購買", ["対象か未決"], dict(glyph="goods", tag="未決 Q-31"))], 8, ax0, ar)
+                        ("店舗管理", ["未確認"], dict(glyph="store", tag="未決 Q-31")), ("購買", ["対象か未決"], dict(glyph="goods", tag="未決 Q-31"))], 8, ax0, ar)
     f.group(R - 8 - acw, acw, ya + 7, "会計", "paper")
-    ac = f.box(R - 8 - acw, ya + 45, acw, 196, "会計", ["仕訳の確定", "書けるのは", "仕訳ゲートウェイ", "だけ"], tag="未決 Q-39")
+    ac = f.box(R - 8 - acw, ya + 45, acw, 196, "会計", ["仕訳の確定", "書けるのは", "仕訳ゲートウェイ", "だけ", "（状況は未確認）"], tag="未決 Q-39")
     tw_ = 118
     hr, yh = ar - tw_ - 16, ya + 113
     f.group(ax0, hr - ax0, yh, "HCM・GW", "user")
@@ -362,8 +362,8 @@ def overview_tate() -> str:
         f.group(x, w, ya + 7, name, g)
         x += w + 16
     f.cells(yb, 59, [("販売管理", ["Python（仮）"], dict(icon="Python", tag="未決 Q-38")), ("生産管理", ["Java（仮）"], dict(icon="Java", tag="未決 Q-38")),
-                     ("店舗管理", [], dict(glyph="store", tag="未決 Q-31")), ("購買", ["対象か未決"], dict(glyph="goods", tag="未決 Q-31"))], 8, *G["erp"])
-    ac = f.box(G["acc"][0], yb, 346, 59, "会計", ["仕訳の確定・書けるのは仕訳ゲートウェイだけ"], tag="未決 Q-39")
+                     ("店舗管理", ["未確認"], dict(glyph="store", tag="未決 Q-31")), ("購買", ["対象か未決"], dict(glyph="goods", tag="未決 Q-31"))], 8, *G["erp"])
+    ac = f.box(G["acc"][0], yb, 346, 59, "会計", ["仕訳の確定・書けるのは仕訳ゲートウェイだけ", "（状況は未確認）"], tag="未決 Q-39")
     f.cells(yb, 59, [("人事・労務", (), {}), ("評価制度", (), {}), ("給与計算", (), {}), ("タレント", ["マネジメント"], {})], 8, *G["hcm"])
     f.cells(yb, 59, [("勤怠管理", (), dict(tag="未決 Q-39")), ("経費管理", (), {}), ("明細発行", (), {})], 8, *G["att"])
     # サービス HUB

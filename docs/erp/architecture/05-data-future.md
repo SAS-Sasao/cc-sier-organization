@@ -311,8 +311,7 @@
   <rect x="486.629" y="102" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="522.029" y="115.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-31</text>
   <rect x="569.4" y="114.0" width="96.9" height="74.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
-  <text x="617.857" y="147" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">HCM</text>
-  <text x="617.857" y="164" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">既存</text>
+  <text x="617.857" y="155.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">HCM</text>
   <rect x="674.3" y="114.0" width="96.9" height="74.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
   <text x="722.714" y="138" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">勤怠・経費・</text>
   <text x="722.714" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">明細</text>

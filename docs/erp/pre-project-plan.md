@@ -484,7 +484,8 @@
   <text x="539.4" y="235.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-38</text>
   <rect x="586.8" y="240" width="110.1" height="59" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <g transform="translate(593.8,259.5)"><path d="M1.67 7.33 L3.67 2.00 H16.33 L18.33 7.33 Q16.67 9.67 14.67 7.33 Q12.67 9.67 10.00 7.33 Q7.33 9.67 5.33 7.33 Q3.33 9.67 1.67 7.33 M3.33 9.33 V18.33 H16.67 V9.33 M8.00 18.33 V12.67 H12.00 V18.33" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="655.85" y="275.25" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">店舗管理</text>
+  <text x="655.85" y="266.75" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">店舗管理</text>
+  <text x="655.85" y="285.25" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">未確認</text>
   <rect x="622.1" y="222" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="657.5" y="235.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-31</text>
   <rect x="704.9" y="240" width="108.1" height="59" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -496,11 +497,12 @@
   <g transform="translate(829.0,202.0)"><path d="M2.33 0.93 H8.87 L12.13 4.20 V13.07 H2.33 Z M8.87 0.93 V4.20 H12.13 M4.43 7.00 H10.03 M4.43 9.80 H10.03" fill="none" stroke="var(--muted)" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"/></g>
   <text x="847" y="214" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">会計</text>
   <rect x="829" y="240" width="116" height="196" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="887" y="309.75" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">会計</text>
-  <text x="887" y="328.25" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕訳の確定</text>
-  <text x="887" y="345.25" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">書けるのは</text>
-  <text x="887" y="362.25" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕訳ゲートウェイ</text>
-  <text x="887" y="379.25" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">だけ</text>
+  <text x="887" y="301.25" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">会計</text>
+  <text x="887" y="319.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕訳の確定</text>
+  <text x="887" y="336.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">書けるのは</text>
+  <text x="887" y="353.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕訳ゲートウェイ</text>
+  <text x="887" y="370.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">だけ</text>
+  <text x="887" y="387.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">（状況は未確認）</text>
   <rect x="870.2" y="222" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="905.6" y="235.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-39</text>
   <g transform="translate(335.0,308.0)"><circle cx="7.00" cy="3.97" r="2.92" fill="none" stroke="var(--muted)" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.40 13.42 Q1.75 7.70 7.00 7.70 Q12.25 7.70 12.60 13.42" fill="none" stroke="var(--muted)" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"/></g>
@@ -1090,7 +1092,8 @@
   <text x="352.4" y="378.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-38</text>
   <rect x="399.8" y="383" width="107.1" height="59" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <g transform="translate(406.8,402.5)"><path d="M1.67 7.33 L3.67 2.00 H16.33 L18.33 7.33 Q16.67 9.67 14.67 7.33 Q12.67 9.67 10.00 7.33 Q7.33 9.67 5.33 7.33 Q3.33 9.67 1.67 7.33 M3.33 9.33 V18.33 H16.67 V9.33 M8.00 18.33 V12.67 H12.00 V18.33" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="467.35" y="418.25" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">店舗管理</text>
+  <text x="467.35" y="409.75" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">店舗管理</text>
+  <text x="467.35" y="428.25" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">未確認</text>
   <rect x="432.1" y="365" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="467.5" y="378.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-31</text>
   <rect x="514.9" y="383" width="105.1" height="59" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -1100,8 +1103,9 @@
   <rect x="545.2" y="365" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="580.6" y="378.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-31</text>
   <rect x="636" y="383" width="346" height="59" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="809" y="409.75" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">会計</text>
-  <text x="809" y="428.25" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕訳の確定・書けるのは仕訳ゲートウェイだけ</text>
+  <text x="809" y="401.25" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">会計</text>
+  <text x="809" y="419.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕訳の確定・書けるのは仕訳ゲートウェイだけ</text>
+  <text x="809" y="436.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">（状況は未確認）</text>
   <rect x="907.2" y="365" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="942.6" y="378.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-39</text>
   <rect x="998" y="383" width="97.9" height="59" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -1534,7 +1538,7 @@
 | # | 読み取り | 計画への効き方 |
 |---|---|---|
 | 1 | **残っている仕事の本体は連携層**（図 A-01 の中央、2 つの HUB）で、モジュールの作り込みではない | 柱 2 は、サービス HUB とデータ HUB の方式（2-1）から始める。要件定義・概要設計も、連携層に重心を置く |
-| 2 | HCM が先行している | **最初の連携は HCM ↔ 会計（人件費の仕訳）が現実的**である。相手が無いと検証できない |
+| 2 | HCM が先行している | **最初につなぐ組の案は HCM ↔ 会計（人件費の仕訳）**である。相手が無いと検証できないので、会計の状況と置く群（Q-39）を確かめてから確定する |
 | 3 | 生産管理が PoC レベルである | **ここだけ要件定義のやり方が違う**（As-Is が薄く、To-Be を書く比重が高い） |
 | 4 | 「既存アプリのブラッシュアップ」の意味が、モジュールごとに違う | HCM は仕上げ、販売管理は改良、生産管理は実質これから作る。同じ扱いで工数を見積もると外す |
 

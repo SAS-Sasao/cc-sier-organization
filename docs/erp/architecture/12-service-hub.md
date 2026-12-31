@@ -257,7 +257,8 @@
   <rect x="309.1" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
   <text x="369.714" y="55.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">生産管理</text>
   <rect x="438.3" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
-  <text x="498.857" y="55.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">店舗管理</text>
+  <text x="498.857" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">店舗管理</text>
+  <text x="498.857" y="64" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">既存は未確認</text>
   <rect x="484.629" y="10" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="520.029" y="23.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-31</text>
   <rect x="567.4" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
@@ -417,7 +418,8 @@
   <rect x="309.1" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
   <text x="369.714" y="55.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">生産管理</text>
   <rect x="438.3" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
-  <text x="498.857" y="55.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">店舗管理</text>
+  <text x="498.857" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">店舗管理</text>
+  <text x="498.857" y="64" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">既存は未確認</text>
   <rect x="484.629" y="10" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="520.029" y="23.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-31</text>
   <rect x="567.4" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>

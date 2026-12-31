@@ -312,7 +312,7 @@
   <path d="M782.72 554 L816.72 554" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aY07)"/>
   <text x="822.72" y="558" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">未決の側</text>
   <text x="0" y="596" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">レベルの定義は「DX推進指標」のガイダンス（経済産業省・IPA、2026 年 8 月）PDF の p.18。</text>
-  <text x="0" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">設問の絞り込み・群の分け方・振り分けは案。群のレベルを決めるしきい値は未決（N40）。</text>
+  <text x="0" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">設問の絞り込み・群の分け方・振り分けは案で、未確認。群のレベルを決めるしきい値は未決（N40）。</text>
 </svg>
 
 <!-- /diagram:y-07 -->

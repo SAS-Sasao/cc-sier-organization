@@ -241,7 +241,7 @@ Claude Code で標準化する 12 の単位を、役割（行。本書での分�
   <text x="604" y="77" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">CLAUDE.md の分割</text>
   <rect x="766.667" y="37" width="309.333" height="54" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="921.333" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">memory</text>
-  <text x="921.333" y="77" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">持ち越す事実</text>
+  <text x="921.333" y="77" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">持ち越す事実（基準は未決）</text>
   <text x="9" y="143" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">手順と役割</text>
   <rect x="132" y="111" width="309.333" height="54" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="286.667" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">skills/</text>
@@ -261,7 +261,7 @@ Claude Code で標準化する 12 の単位を、役割（行。本書での分�
   <text x="604" y="225" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">外部接続（版を固定）</text>
   <rect x="766.667" y="185" width="309.333" height="54" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="921.333" y="208" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">settings.json</text>
-  <text x="921.333" y="225" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">許す・許さない操作</text>
+  <text x="921.333" y="225" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">許す・許さない操作（方針は未決）</text>
   <text x="9" y="282.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">配布と</text>
   <text x="9" y="299.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">操作・表示</text>
   <rect x="132" y="259" width="309.333" height="54" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>

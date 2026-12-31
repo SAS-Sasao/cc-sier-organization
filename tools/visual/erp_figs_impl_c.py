@@ -12,9 +12,9 @@ def standard_units_v2() -> str:
     f.front.append(product_icon("Claude", 8, 0, 20))
     f.text(33, 15, "Claude Code で標準化する 12 の単位", SUB, 700, T)
     for i, (role, units) in enumerate((
-            ("指示と記憶", [("CLAUDE.md", "プロジェクト指示書"), ("rules/ ※非公式", "CLAUDE.md の分割"), ("memory", "持ち越す事実")]),
+            ("指示と記憶", [("CLAUDE.md", "プロジェクト指示書"), ("rules/ ※非公式", "CLAUDE.md の分割"), ("memory", "持ち越す事実（基準は未決）")]),
             ("手順と役割", [("skills/", "工程の手順＋スラッシュ"), ("agents/", "役割（Subagent）"), ("agent-teams", "並列編成の定義")]),
-            ("制御と接続", [("hooks/", "自動実行"), (".mcp.json", "外部接続（版を固定）"), ("settings.json", "許す・許さない操作")]),
+            ("制御と接続", [("hooks/", "自動実行"), (".mcp.json", "外部接続（版を固定）"), ("settings.json", "許す・許さない操作（方針は未決）")]),
             ("配布と\n操作・表示", [("plugins/", "配布の単位"), ("keybindings", "操作の割り当て"), ("statusline 他", "表示・出力スタイル")]))):
         y = 28 + i * 74
         f.lane(y, 72, role, head=X0, glyph="", alt=i % 2 == 1)
@@ -27,7 +27,7 @@ def standard_units_v2() -> str:
 def std_axes_v2() -> str:
     f = Fig("O08", 496, "開発環境の標準化とプロダクトの標準化の比べ。開発環境はいつでも直せる。12 の単位があり、変えると開発のやり方が変わる。"
                         "走りながら直してよい。プロダクトは後から直せない。8 の単位があり、"
-                        "変えると顧客のデータが影響を受けて移行が必要になる。概要設計までに決める（1 月の対象）。"
+                        "変えると顧客のデータが影響を受けて移行が必要になる。概要設計までに決める。"
                         "先に決めるのはプロダクトの側。")
     X0, XM = 104, 524
     lx, lw = X0 + 10, XM - X0 - 20
@@ -56,7 +56,7 @@ def std_axes_v2() -> str:
 
     for k, (name, left, right) in enumerate((
             ("変えると", ("開発のやり方が変わる",), ("顧客のデータが影響を受ける", "移行が必要になる")),
-            ("決める時期", ("走りながら直してよい",), ("概要設計までに決める", "1 月の対象")))):
+            ("決める時期", ("走りながら直してよい",), ("概要設計までに決める",)))):
         y = 336 + k * 56
         f.lane(y, 56, name, head=X0, glyph="", alt=k % 2 == 1)
         for x, w, (n, *s) in ((lx, lw, left), (rx, rw, right)):

@@ -304,7 +304,9 @@
   <text x="388.5" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">生産管理</text>
   <text x="388.5" y="291" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Java と仮置き</text>
   <rect x="456.0" y="244.0" width="143.0" height="68.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
-  <text x="527.5" y="282.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">店舗管理・購買</text>
+  <text x="527.5" y="265.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">店舗管理・購買</text>
+  <text x="527.5" y="282.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">有無と中身は</text>
+  <text x="527.5" y="299.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">未確認</text>
   <rect x="524.2" y="232" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="559.6" y="245.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-31</text>
   <rect x="609.0" y="244.0" width="143.0" height="68.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>

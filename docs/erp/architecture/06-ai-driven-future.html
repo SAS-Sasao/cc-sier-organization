@@ -1458,7 +1458,7 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 <p>G1 はデータ管理の段階 1 と同じ作業で、台帳の YAML は管理にも生成にも使う。ただし生成の段階 G1〜G3 と、データ管理の段階 1〜3（<a href="13-data-meaning.html">データの意味の管理</a> §3）は別の数え方だ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>生成の段階</th><th>時期（案）</th><th>やること</th><th>前提</th><th>データ管理の段階との対応</th></tr></thead><tbody>
-<tr><td><strong>G1</strong></td><td>事前整理中（〜1 月）。1 月は任意の試行（事前整理の計画 3-3）</td><td>データモデルの表を YAML 台帳にする（<code>knowledge-import</code>）。機械検査 V1〜V3 を Actions で動かす。CODEOWNERS とルールセットを仮の承認者で試す（正式な承認者は N14）</td><td><strong>N7</strong>（定義の原本を GitHub に置くか）、N10（知識の形式）、N11（知識のリポジトリ）</td><td>段階 1 と同じ作業（台帳の YAML 化・CODEOWNERS・Actions の検査）</td></tr>
+<tr><td><strong>G1</strong></td><td>事前整理の間。任意の試行（事前整理の計画 3-3）</td><td>データモデルの表を YAML 台帳にする（<code>knowledge-import</code>）。機械検査 V1〜V3 を Actions で動かす。CODEOWNERS とルールセットを仮の承認者で試す（正式な承認者は N14）</td><td><strong>N7</strong>（定義の原本を GitHub に置くか）、N10（知識の形式）、N11（知識のリポジトリ）</td><td>段階 1 と同じ作業（台帳の YAML 化・CODEOWNERS・Actions の検査）</td></tr>
 <tr><td><strong>G2</strong></td><td>要件定義の後半〜概要設計</td><td><code>model-gen</code> を作り、再現テスト（<a href="../implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> §8）。L2 を Actions で。検査 V4〜V8</td><td>G1、N13（再現テストの合格基準）、N14（データスチュワード）</td><td>時期は段階 1 の後。知識の置き場所に AWS を使わない点は段階 1 と同じ（環境（IaC）と運用の AWS は検証環境ができたときから）</td></tr>
 <tr><td><strong>G3</strong></td><td>概要設計以降</td><td>他の案件・顧客の導入へ（ハーネスは汎用版のリポジトリから案件のリポジトリを作って配る。D-20）。DDL の適用、Glue Data Catalog への同期</td><td>AWS の検証環境（D-12 で本番 AWS と決定。データ管理の段階 2 の前提）、N12（顧客ごとの知識の置き方）</td><td>段階 2〜3（Glue Data Catalog。AWS Context は東京に無く、使うかは N9（メタデータや照会を東京の外で扱ってよいか）次第）</td></tr>
 </tbody></table></div>
@@ -1536,7 +1536,7 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 <tr><td>関連</td><td><a href="../system-implementation-design.html">システムインプリメント設計</a>（AI 駆動開発の標準化 L-05・L-07・X-03・X-11） / <a href="../implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a>（本書の実装） / <a href="../implementation/03-github.html">インプリメント設計「GitHub」</a> / <a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> / <a href="02-system.html">システム構成</a></td></tr>
 </tbody></table></div>
 <p>図は <code>tools/visual/erp_figs_arch_d.py</code>（A-36〜A-38 は <code>erp_figs_now.py</code>）で描き、<code>tools/visual/gen-erp-diagrams.py</code> で差し込む。図の AWS のアイコンは AWS Architecture Icons（公式の配布物の 2026 年 7 月 31 日の版）、ほかの製品のアイコンは Simple Icons 16.41.0 だ。出典と使用条件は <code>tools/visual/harness/templates/icons/NOTICE.md</code> にある。Playwright のロゴは playwright.dev の物（2026-12-17 取得）で、出どころは <code>tools/visual/erp_icons.py</code> にある。その使用条件は確かめていない。</p>
-  <p class="updated">生成: 2027-01-01 03:05</p>
+  <p class="updated">生成: 2027-01-01 03:25</p>
 </div>
 
 <div id="figBar">
