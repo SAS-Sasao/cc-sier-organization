@@ -595,7 +595,7 @@ kintone / Microsoft Power Platform など。**ERP ではない。**
   <text x="10" y="514" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
   <circle cx="62" cy="510" r="10" fill="color-mix(in srgb,var(--ok) 16%,var(--bg2))" stroke="var(--ok)" stroke-width="1.4"/>
   <text x="62" y="514.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">✓</text>
-  <text x="78" y="514" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">公式に記載あり</text>
+  <text x="78" y="514" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">記載あり</text>
   <circle cx="192" cy="510" r="10" fill="color-mix(in srgb,var(--ok) 16%,var(--bg2))" stroke="var(--ok)" stroke-width="1.4"/>
   <text x="192" y="514.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">P</text>
   <text x="208" y="514" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">上位プランのみ（BC は Premium）</text>
@@ -609,7 +609,7 @@ kintone / Microsoft Power Platform など。**ERP ではない。**
   <text x="928" y="514.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ng)">—</text>
   <text x="944" y="514" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">記載なし</text>
   <rect x="52" y="529" width="26" height="18" rx="5" fill="none" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="84" y="542" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">太い枠は、D365 BC に記載が無い勤怠と給与計算</text>
+  <text x="84" y="542" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">太い枠は、D365 BC に記載が無い勤怠と給与計算。✓ の出どころは、列の見出しの下（GrowthNow はブループリントと想定で、公式の資料ではない）</text>
 </svg>
 
 <!-- /diagram:y-04 -->
@@ -651,7 +651,7 @@ GrowthNow はブループリントと想定しか根拠がないため、?（未
 
 <!-- diagram:y-02 -->
 
-<svg viewBox="0 -28 1084 496" class="fit" data-name="14" role="img" aria-label="価格と業務範囲の位置。縦軸が月額、横軸がカバーする業務範囲。D365 Business Central の 3 プランは公式の価格、現状クラウドサービスと GrowthNow の目標はブループリントの値。GrowthNow の目標は Premium の約 2 分の 1。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 515" class="fit" data-name="14" role="img" aria-label="価格と業務範囲の位置。縦軸が月額、横軸がカバーする業務範囲。D365 Business Central の 3 プランは公式の価格、現状クラウドサービスと GrowthNow の目標はブループリントの値。GrowthNow の目標は Premium の約 2 分の 1。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aIA4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bIA4" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <line x1="90" y1="336" x2="1044" y2="336" stroke="var(--border2)"/>
   <line x1="90" y1="269.333" x2="1044" y2="269.333" stroke="var(--border2)" stroke-dasharray="3 5"/>
@@ -689,13 +689,14 @@ GrowthNow はブループリントと想定しか根拠がないため、?（未
   <text x="10" y="388" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">D365 の 3 点: Microsoft 公式（日本）の価格ページ。年払い・税別。2026-12-08 取得</text>
   <text x="10" y="407" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">現状クラウド / GrowthNow の 2 点: ブループリント（画像 PDF の目視読み取り）。数値は目標値（D-03）。現状の数字は Q-15 で要確認</text>
   <text x="10" y="426" text-anchor="start" font-size="12" font-weight="700" fill="var(--warn)">SAP / Oracle / 国産統合型 / 業務特化クラウド / kintone は価格を確認していないため非表示。推測で点を置かない</text>
-  <text x="10" y="456" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
-  <circle cx="62" cy="452" r="9" fill="var(--info,#4f6fa8)"/>
-  <text x="84" y="456" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">公式の価格ページの値</text>
-  <circle cx="250" cy="452" r="8" fill="var(--bg2)" stroke="var(--muted)" stroke-width="2.4" stroke-dasharray="4 3"/>
-  <text x="272" y="456" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">ブループリントの値（現状）</text>
-  <circle cx="466" cy="452" r="9" fill="var(--accent)"/><circle cx="466" cy="452" r="15" fill="none" stroke="var(--accent)" stroke-width="2"/>
-  <text x="488" y="456" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">GrowthNow の目標（ブループリントの値）</text>
+  <text x="10" y="445" text-anchor="start" font-size="12" font-weight="700" fill="var(--warn)">GrowthNow の課金単位は未決（Q-41）。利用者あたりと仮に置いて並べた</text>
+  <text x="10" y="475" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
+  <circle cx="62" cy="471" r="9" fill="var(--info,#4f6fa8)"/>
+  <text x="84" y="475" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">公式の価格ページの値</text>
+  <circle cx="250" cy="471" r="8" fill="var(--bg2)" stroke="var(--muted)" stroke-width="2.4" stroke-dasharray="4 3"/>
+  <text x="272" y="475" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">ブループリントの値（現状）</text>
+  <circle cx="466" cy="471" r="9" fill="var(--accent)"/><circle cx="466" cy="471" r="15" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="488" y="475" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">GrowthNow の目標（ブループリントの値）</text>
 </svg>
 
 <!-- /diagram:y-02 -->
@@ -804,7 +805,7 @@ GrowthNow にとっては、次のどれかが起きると、上の差が弱ま�
 |---|---|---|
 | M365 | Microsoft 365（Office / Teams / Power Platform） | **ERP ではない** |
 | D365 | Dynamics 365（ERP / CRM） | ブループリントの比較対象 |
-| Business Central（BC） | D365 の中堅企業向け ERP | 製造は Premium のみ |
+| Business Central（BC） | D365 の中小企業向け ERP | 製造は Premium のみ |
 | ノーコード基盤 | 顧客が自分でアプリを作る土台 | kintone / Power Platform |
 | 統合型 ERP | 全業務を 1 製品で覆う形 | A・B が該当 |
 | GEN（ジェン） | GEN株式会社のクラウド ERP | **販売・在庫・生産が中核。担当領域と重なる** |

@@ -72,7 +72,7 @@ def tax_credit() -> str:
 
 # ── 価格と業務範囲の位置（図 Y-02）──
 def price_position() -> str:
-    f = Fig("IA4", 468, "価格と業務範囲の位置。縦軸が月額、横軸がカバーする業務範囲。D365 Business Central の 3 プランは公式の価格、"
+    f = Fig("IA4", 487, "価格と業務範囲の位置。縦軸が月額、横軸がカバーする業務範囲。D365 Business Central の 3 プランは公式の価格、"
                         "現状クラウドサービスと GrowthNow の目標はブループリントの値。GrowthNow の目標は Premium の約 2 分の 1。")
     PL, PW, PT, PH, YMAX = 90, 954, 36, 300, 18000
     px = lambda r: PL + r * PW
@@ -115,13 +115,14 @@ def price_position() -> str:
     for i, s in enumerate([
             "D365 の 3 点: Microsoft 公式（日本）の価格ページ。年払い・税別。2026-12-08 取得",
             "現状クラウド / GrowthNow の 2 点: ブループリント（画像 PDF の目視読み取り）。数値は目標値（D-03）。現状の数字は Q-15 で要確認",
-            "SAP / Oracle / 国産統合型 / 業務特化クラウド / kintone は価格を確認していないため非表示。推測で点を置かない"]):
-        f.text(10, 388 + i * 19, s, SUB, 700 if i == 2 else 400, WARN if i == 2 else T)
-    f.text(10, 456, "凡例", SUB, 700, M)
+            "SAP / Oracle / 国産統合型 / 業務特化クラウド / kintone は価格を確認していないため非表示。推測で点を置かない",
+            "GrowthNow の課金単位は未決（Q-41）。利用者あたりと仮に置いて並べた"]):
+        f.text(10, 388 + i * 19, s, SUB, 700 if i >= 2 else 400, WARN if i >= 2 else T)
+    f.text(10, 475, "凡例", SUB, 700, M)
     for x, kind, s in [(62, "official", "公式の価格ページの値"), (250, "blueprint", "ブループリントの値（現状）"),
                        (466, "target", "GrowthNow の目標（ブループリントの値）")]:
-        dot(x, 452, kind)
-        f.text(x + 22, 456, s, SUB, 400, T)
+        dot(x, 471, kind)
+        f.text(x + 22, 475, s, SUB, 400, T)
     return f.svg()
 
 
@@ -179,13 +180,13 @@ def feature_matrix_v2() -> str:
     f.text(10, 480, "GEN も人事まわりは公式サイトで確認できなかった。GrowthNow の ? が多いのは、まだ決めていないということ。", SUB, 400, T)
     f.text(10, 514, "凡例", SUB, 700, M)
     x = 62
-    for v, s in [("o", "公式に記載あり"), ("p", "上位プランのみ（BC は Premium）"), ("h", "別製品で可（Power Platform）"),
+    for v, s in [("o", "記載あり"), ("p", "上位プランのみ（BC は Premium）"), ("h", "別製品で可（Power Platform）"),
                  ("q", "確認できていない（無いという意味ではない）"), ("x", "記載なし")]:
         mark(x, 510, v)
         f.text(x + 16, 514, s, SUB, 400, T)
         x += {"o": 130, "p": 230, "h": 214, "q": 292, "x": 0}[v]
     f.front.append(f'<rect x="52" y="529" width="26" height="18" rx="5" fill="none" stroke="{AC}" stroke-width="2.6"/>')
-    f.text(84, 542, "太い枠は、D365 BC に記載が無い勤怠と給与計算", SUB, 400, T)
+    f.text(84, 542, "太い枠は、D365 BC に記載が無い勤怠と給与計算。✓ の出どころは、列の見出しの下（GrowthNow はブループリントと想定で、公式の資料ではない）", SUB, 400, T)
     return f.svg()
 
 

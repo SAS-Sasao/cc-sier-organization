@@ -230,21 +230,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <h1>02 — 会計の基本</h1>
     <div class="metabar"><span class="tag">作成日: 2026-12-08</span><span class="tag">ドキュメント種別: ERP 入門</span><span class="tag">文書 ID: LB-02</span><span class="tag">領域: 学習</span><span class="tag">段階: 常設</span><span class="tag">成果物: —</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li></ol></nav><div class="toc-shade" hidden></div>
-  <div class="table-wrap"><table>
-<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
-<tr><td>作成日</td><td>2026-12-08</td></tr>
-<tr><td>ドキュメント種別</td><td>ERP 入門</td></tr>
-<tr><td>文書 ID</td><td><strong>LB-02</strong></td></tr>
-<tr><td>領域</td><td>学習</td></tr>
-<tr><td>段階</td><td>常設</td></tr>
-<tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>対象</td><td>初学者（業務・エンジニア両方）</td></tr>
-<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="01-erp-toha.html">ERP とは何か</a></td></tr>
-</tbody></table></div>
-<hr>
-<h3>文書の立ち位置</h3>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. ひとことで</a></li><li><a href="#h2">2. 業務の視点</a></li><li><a href="#h3">3. エンジニアの視点</a></li><li><a href="#h4">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h5">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h6">6. 出典</a></li><li><a href="#h7">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
@@ -441,11 +428,28 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>受ける物・渡す物</strong>: 決まった相手は無い。どの段階でも読む。</p>
 <!-- /diagram:o-01 -->
 <hr>
-<h2 id="h0">1. ひとことで</h2>
-<p><strong>会社のお金の動きを、誰が後から見ても同じ結論になる形で記録する決まりごと</strong>。</p>
-<p>ERP の中で会計が特別なのは、<strong>他のモジュールの出来事が最終的にすべて会計に落ちる</strong>ためだ。 販売しても、給与を払っても、経費を精算しても、最後は仕訳になる。会計は ERP の背骨である。</p>
+<p><strong>目的</strong>: ERP を初めて扱う人が、仕訳・締め・監査証跡とは何か、それが設計に何を求めるかをつかむ頁である。</p>
+<p><strong>背景</strong>: 売上計上・原価計上の意味が分からないまま、販売管理の要件は書けない。会計の一般論は、一次情報と突き合わせていない（<a href="../verification-items.html">確認事項一覧</a> の LB-02-1）。</p>
+<p><strong>伝えること</strong>:</p>
+<ol>
+<li>会計は、会社のお金の動きを、誰が後から見ても同じ結論になる形で記録する決まりごとである</li>
+<li>仕訳は消さず、書き換えず、足していく。誰が・いつ・何を変えたかも残す（監査証跡）</li>
+<li>締めは顧客ごとに行う。そのため、テナントの分け方（Q-03。未決）に条件が付く</li>
+</ol>
+<h2 id="h0">全体の見取り図</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>見る所</th><th>分かること</th></tr></thead><tbody>
+<tr><td>§2.1〜§2.3</td><td>仕訳の例、会計の主な言葉、月次締めから決算まで</td></tr>
+<tr><td>§2.4</td><td>受注から入金まで（O2C）と、発注から支払まで（P2P）が、会計のどこに落ちるか</td></tr>
+<tr><td>§3</td><td>追記だけの記録、守る条件 4 つ、監査証跡と職務分離、金額の扱い</td></tr>
+<tr><td>§4</td><td>GrowthNow で決めること。会計の正しさの担保（Q-18）、データが消えないことの代償、締めと分離の水準（Q-03）</td></tr>
+<tr><td>§5</td><td>業務の言葉と技術の言葉の対応</td></tr>
+</tbody></table></div>
 <hr>
-<h2 id="h1">2. 業務の視点</h2>
+<h2 id="h1">1. ひとことで</h2>
+<p><strong>会計は ERP の背骨である。</strong> 特別なのは、<strong>他のモジュールの出来事が最終的にすべて会計に落ちる</strong>ためだ。 販売しても、給与を払っても、経費を精算しても、最後は仕訳になる。</p>
+<hr>
+<h2 id="h2">2. 業務の視点</h2>
 <h3>2.1 仕訳と複式簿記</h3>
 <p>お金が動いたら、<strong>必ず 2 面から記録する</strong>。これが複式簿記だ。</p>
 <blockquote>例: 100 万円の商品を掛け（後払い）で売った</blockquote>
@@ -481,7 +485,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <p>GrowthNow では、O2C を販売管理（既存アプリ）が担う。 購買を対象に含めるかは未確認である（店舗管理・購買・在庫の扱い。Q-31）。 そのため <strong>P2P が外部システムから来るのか自社で持つのかは未確定</strong>である（<a href="../verification-items.html">確認事項一覧</a> の LB-01-1）。</p>
 <hr>
-<h2 id="h2">3. エンジニアの視点</h2>
+<h2 id="h3">3. エンジニアの視点</h2>
 <h3>3.1 仕訳は「追記のみ」</h3>
 <p><strong>仕訳レコードを UPDATE / DELETE しない</strong>のが原則である。</p>
 <div class="table-wrap"><table>
@@ -514,7 +518,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>通貨</td><td>複数通貨を扱うなら、金額と通貨コードを常にセットで持つ</td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h3">4. データドリブンな ERP を作る立場からの論点</h2>
+<h2 id="h4">4. データドリブンな ERP を作る立場からの論点</h2>
 <h3>4.1 「AI で速く作る」が最も効きにくい領域</h3>
 <p>会計は、<strong>速く書けても正しさが担保されない</strong>典型だ。</p>
 <div class="table-wrap"><table>
@@ -538,7 +542,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>月次締めは<strong>顧客ごと</strong>に行われる。顧客 A が締めている最中に顧客 B の処理が走る。</p>
 <p>→ マルチテナントの分離水準（<strong>Q-03</strong>）を決めるとき、 <strong>「締め処理が他テナントに影響しないこと」</strong>を条件に入れる必要がある （<a href="05-data-tenant.html">ERP 入門「全データ保有とマルチテナント」</a>）。</p>
 <hr>
-<h2 id="h4">5. 用語（業務用語 ↔ 技術用語）</h2>
+<h2 id="h5">5. 用語（業務用語 ↔ 技術用語）</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>業務用語</th><th>技術的には</th><th>注意</th></tr></thead><tbody>
 <tr><td>仕訳</td><td>追記専用の取引レコード（借方・貸方の組）</td><td>UPDATE しない</td></tr>
@@ -551,14 +555,29 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>監査証跡</td><td>変更履歴（誰が・いつ・何を）</td><td>ログとは別。業務データとして保持する</td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h5">6. 出典</h2>
+<h2 id="h6">6. 出典</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>内容</th><th>出典</th></tr></thead><tbody>
 <tr><td>会計の一般論</td><td>複式簿記・締め・監査証跡。<strong>外部の一次情報を取得していない</strong>。モデルの知識に基づく記述</td></tr>
 <tr><td>GrowthNow での論点</td><td>分離水準（Q-03）と会計の正しさの担保（Q-18）。<a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>「消せない」の法令側の根拠</td><td><a href="04-invoice-denchoho.html">ERP 入門「インボイス制度と電子帳簿保存法」</a>（国税庁の原文を取得済み）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 01:08</p>
+<hr>
+<h2 id="h7">この文書の管理</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-08</td></tr>
+<tr><td>更新日</td><td>2027-01-01</td></tr>
+<tr><td>ドキュメント種別</td><td>ERP 入門</td></tr>
+<tr><td>文書 ID</td><td><strong>LB-02</strong></td></tr>
+<tr><td>領域</td><td>学習</td></tr>
+<tr><td>段階</td><td>常設</td></tr>
+<tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>対象</td><td>初学者（業務・エンジニア両方）</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="01-erp-toha.html">ERP とは何か</a></td></tr>
+</tbody></table></div>
+  <p class="updated">生成: 2027-01-01 02:40</p>
 </div>
 
 <div id="figBar">

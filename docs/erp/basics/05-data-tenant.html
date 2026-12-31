@@ -230,21 +230,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <h1>05 — 全データ保有とマルチテナント</h1>
     <div class="metabar"><span class="tag">作成日: 2026-12-08</span><span class="tag">ドキュメント種別: ERP 入門</span><span class="tag">文書 ID: LB-05</span><span class="tag">領域: 学習</span><span class="tag">段階: 常設</span><span class="tag">成果物: D-2・G-4</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li></ol></nav><div class="toc-shade" hidden></div>
-  <div class="table-wrap"><table>
-<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
-<tr><td>作成日</td><td>2026-12-08</td></tr>
-<tr><td>ドキュメント種別</td><td>ERP 入門</td></tr>
-<tr><td>文書 ID</td><td><strong>LB-05</strong></td></tr>
-<tr><td>領域</td><td>学習</td></tr>
-<tr><td>段階</td><td>常設</td></tr>
-<tr><td>成果物</td><td>D-2・G-4</td></tr>
-<tr><td>対象</td><td>初学者（業務・エンジニア両方）</td></tr>
-<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="03-master-rireki.html">マスタと履歴</a></td></tr>
-</tbody></table></div>
-<hr>
-<h3>文書の立ち位置</h3>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. ひとことで</a></li><li><a href="#h2">2. 業務の視点</a></li><li><a href="#h3">3. エンジニアの視点</a></li><li><a href="#h4">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h5">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h6">6. 出典</a></li><li><a href="#h7">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
@@ -441,11 +428,29 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>渡す物</strong>: 要件定義書へ「D-2 マルチテナント要件」、概要設計書へ「G-4 テナント分離方式」。</p>
 <!-- /diagram:o-01 -->
 <hr>
-<h2 id="h0">1. ひとことで</h2>
-<p><strong>「全顧客のデータを 1 つの仕組みで持つ」と「顧客ごとに完全に分ける」は、同時には満たせない。</strong></p>
-<p>GrowthNow の中核主張である「全業務アプリ＋全データを保有」は、 どこかで必ずこのトレードオフにぶつかる。ここが概要設計の最初の山である。</p>
+<p><strong>目的</strong>: ERP を初めて扱う人が、多くの顧客のデータを分ける 3 つの方式と、後から変えにくい理由をつかむ頁である。</p>
+<p><strong>背景</strong>: 分け方は、インフラ・データモデル・価格のすべてに波及する。方式の説明は一次情報と突き合わせておらず、GrowthNow の今の方式も確認していない（<a href="../verification-items.html">確認事項一覧</a> の LB-05-2・4）。</p>
+<p><strong>伝えること</strong>:</p>
+<ol>
+<li>「全顧客のデータを 1 つの仕組みで持つ」と「顧客ごとに完全に分ける」は、同時には満たせない</li>
+<li>分け方は、サイロ（顧客ごと）・ブリッジ（中間）・プール（まとめる）の 3 つである</li>
+<li>分け方（Q-03）もデータの持ち方（Q-02）も未決で、片方だけでは決められない</li>
+</ol>
+<h2 id="h0">全体の見取り図</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>見る所</th><th>分かること</th></tr></thead><tbody>
+<tr><td>§2</td><td>顧客が求めることと、提供側が求めることの衝突</td></tr>
+<tr><td>§3.1・§3.2</td><td>3 つの方式の違いと、プール方式で他社のデータを見せない手段</td></tr>
+<tr><td>§3.3・§3.4</td><td>後から変えると何が起きるか。DB のほかに分ける層</td></tr>
+<tr><td>§4.1・§4.2</td><td>分け方と横断分析の関係。「全データ保有」の 2 つの読み方</td></tr>
+<tr><td>§4.3・§4.4</td><td>アドオンで許す範囲（Q-01）と、締め処理から付く条件</td></tr>
+<tr><td>§5</td><td>業務の言葉と技術の言葉の対応</td></tr>
+</tbody></table></div>
 <hr>
-<h2 id="h1">2. 業務の視点</h2>
+<h2 id="h1">1. ひとことで</h2>
+<p><strong>まとめるか分けるかが、概要設計の最初の山である。</strong> GrowthNow の中核主張である「全業務アプリ＋全データを保有」は、どこかで必ずこのトレードオフにぶつかる。</p>
+<hr>
+<h2 id="h2">2. 業務の視点</h2>
 <h3>2.1 顧客が求めること</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>顧客の要求</th><th>背景</th></tr></thead><tbody>
@@ -466,7 +471,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <blockquote>顧客は<strong>分けてほしい</strong>。提供側は<strong>まとめたい</strong>。</blockquote>
 <p>@8,000 円/月という価格（ブループリント）は、<strong>まとめる前提</strong>でなければ成立しない可能性がある。 顧客ごとに環境を立てると、運用コストが価格を超えかねない。</p>
 <hr>
-<h2 id="h2">3. エンジニアの視点</h2>
+<h2 id="h3">3. エンジニアの視点</h2>
 <h3>3.1 マルチテナントの 3 方式</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>方式</th><th>データの置き方</th><th>分離</th><th>コスト</th><th>一斉更新</th></tr></thead><tbody>
@@ -478,7 +483,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><code>tenant_id</code> で分ける場合、<strong>1 箇所でも WHERE 句を書き忘れたら他社のデータが見える。</strong> アプリ層の規律だけで守るのは現実的ではない。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>手段</th><th>内容</th></tr></thead><tbody>
-<tr><td>行レベルセキュリティ（RLS）</td><td>DB 側でテナント条件を強制する</td></tr>
+<tr><td>行レベルセキュリティ（RLS）</td><td>DB 側でテナント条件を強制する。効き方と注意は <a href="../architecture/03-infrastructure.html">インフラ構成</a> §10</td></tr>
 <tr><td>接続単位でのテナント設定</td><td>セッション変数にテナントを入れ、DB が判定する</td></tr>
 <tr><td>共通データアクセス層</td><td>生 SQL を書かせず、必ず層を通す</td></tr>
 <tr><td>テストで検査</td><td>他テナントのデータが取れないことを自動検査する</td></tr>
@@ -503,7 +508,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <blockquote><strong>バックアップ / 復元の単位は見落とされがちだ。</strong> 「顧客 A だけ昨日の状態に戻したい」に 答えられるかは、方式を選ぶ時点で決まる。</blockquote>
 <hr>
-<h2 id="h3">4. データドリブンな ERP を作る立場からの論点</h2>
+<h2 id="h4">4. データドリブンな ERP を作る立場からの論点</h2>
 <h3>4.1 Q-02 と Q-03 は対で決める</h3>
 <blockquote><strong>「全データを保有」はどう持つか</strong>（Q-02） / <strong>マルチテナントの分離水準</strong>（Q-03） — ともに 12/19</blockquote>
 <p>この 2 つは独立に決められない。</p>
@@ -537,7 +542,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><a href="02-kaikei.html">ERP 入門「会計の基本」</a> §4.3 で触れたとおり、月次締めは顧客ごとに走る。 分離の水準（Q-03）を決めるときは、<strong>「ある顧客の締め処理が他の顧客を待たせないこと」</strong>を条件に含めること。</p>
 <p>プール方式では、これは<strong>処理層の分離</strong>（キュー・同時実行制御）で担保する話になる。 データの分離だけ考えていると見落とす。</p>
 <hr>
-<h2 id="h4">5. 用語（業務用語 ↔ 技術用語）</h2>
+<h2 id="h5">5. 用語（業務用語 ↔ 技術用語）</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>業務用語</th><th>技術的には</th><th>注意</th></tr></thead><tbody>
 <tr><td>テナント</td><td>顧客企業を表す識別単位</td><td>1 社 = 1 テナントとは限らない（グループ会社）</td></tr>
@@ -548,7 +553,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>ロックイン</td><td>他社製品へ移れない状態</td><td>顧客が最も警戒する</td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h5">6. 出典</h2>
+<h2 id="h6">6. 出典</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>内容</th><th>出典</th></tr></thead><tbody>
 <tr><td>3 方式</td><td>サイロ / プール / ブリッジ。<strong>外部の一次情報を取得していない</strong>。モデルの知識に基づく記述</td></tr>
@@ -556,7 +561,22 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>改修の線引き（Q-01）/ データの持ち方（Q-02）/ 分離水準（Q-03）</td><td><a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>衝突の指摘</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画 §3.1</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 01:08</p>
+<hr>
+<h2 id="h7">この文書の管理</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-08</td></tr>
+<tr><td>更新日</td><td>2027-01-01</td></tr>
+<tr><td>ドキュメント種別</td><td>ERP 入門</td></tr>
+<tr><td>文書 ID</td><td><strong>LB-05</strong></td></tr>
+<tr><td>領域</td><td>学習</td></tr>
+<tr><td>段階</td><td>常設</td></tr>
+<tr><td>成果物</td><td>D-2・G-4</td></tr>
+<tr><td>対象</td><td>初学者（業務・エンジニア両方）</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="03-master-rireki.html">マスタと履歴</a></td></tr>
+</tbody></table></div>
+  <p class="updated">生成: 2027-01-01 02:40</p>
 </div>
 
 <div id="figBar">
