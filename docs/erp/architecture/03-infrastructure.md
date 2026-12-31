@@ -89,7 +89,7 @@
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-04 未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 19</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 21</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -131,7 +131,7 @@
 | イベント配信 | Outbox + EventBridge + SQS | Q-33 / Q-34 | サービス HUB の作りが変わる |
 | 分析基盤 | S3（Iceberg）+ Redshift Serverless | Q-32 | 右下の破線枠が丸ごと変わる |
 | 言語 | 販売管理・新規は Python、生産管理は Java | Q-38 | コンテナの中身が変わる。構成は変わらない |
-| コンテナの土台 | Ubuntu（オーナー方針）。開発環境は Docker | 台帳なし | イメージの更新手順・サイズが変わる。構成は変わらない |
+| コンテナの土台 | Ubuntu（オーナー方針）。開発環境は Docker | D-21（開発は Ubuntu と Docker）。本番のイメージの土台は台帳なし | イメージの更新手順・サイズが変わる。構成は変わらない |
 | 会計 | GrowthNow の中にある | Q-39 | 仕訳ゲートウェイの相手が外部になる |
 | 既存アプリの載せ方 | 販売管理・生産管理・HCM を同じ実行基盤・同じ DB に載せた**移行後の形** | Q-30 / Q-37 / Q-02 | 連携だけにとどめるなら、既存アプリは図の外に出て、間にアダプタが入る |
 
@@ -614,7 +614,7 @@
 | 統合 | Amazon EventBridge | イベントの配り先を決める | VPC の外 | 検証 |
 | 統合 | Amazon SQS | イベントの受け手ごとのキュー、失敗の退避（**ジョブには使わない**） | VPC の外 | 検証 |
 | 統合 | Amazon EventBridge Scheduler | 定期ジョブの起動 | VPC の外 | 検証 |
-| 分析 | AWS Glue | データレイクの目録と変換 | VPC の外 | 本番 |
+| 分析 | AWS Glue | データレイクの目録と変換 | VPC の外 | 検証（目録。§8.1 の ③）、変換は本番 |
 | 分析 | Amazon Redshift Serverless | 集計済みデータの照会 | プライベートサブネット | 本番 |
 | 通信 | NAT Gateway | 外部 API を呼ぶ出口 | 公開サブネット | 検証 |
 | 通信 | VPC エンドポイント | S3 などへ外に出ずにつなぐ | プライベートサブネット | 検証 |

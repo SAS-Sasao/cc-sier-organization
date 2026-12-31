@@ -313,7 +313,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-04 未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 19</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 21</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -352,7 +352,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>イベント配信</td><td>Outbox + EventBridge + SQS</td><td>Q-33 / Q-34</td><td>サービス HUB の作りが変わる</td></tr>
 <tr><td>分析基盤</td><td>S3（Iceberg）+ Redshift Serverless</td><td>Q-32</td><td>右下の破線枠が丸ごと変わる</td></tr>
 <tr><td>言語</td><td>販売管理・新規は Python、生産管理は Java</td><td>Q-38</td><td>コンテナの中身が変わる。構成は変わらない</td></tr>
-<tr><td>コンテナの土台</td><td>Ubuntu（オーナー方針）。開発環境は Docker</td><td>台帳なし</td><td>イメージの更新手順・サイズが変わる。構成は変わらない</td></tr>
+<tr><td>コンテナの土台</td><td>Ubuntu（オーナー方針）。開発環境は Docker</td><td>D-21（開発は Ubuntu と Docker）。本番のイメージの土台は台帳なし</td><td>イメージの更新手順・サイズが変わる。構成は変わらない</td></tr>
 <tr><td>会計</td><td>GrowthNow の中にある</td><td>Q-39</td><td>仕訳ゲートウェイの相手が外部になる</td></tr>
 <tr><td>既存アプリの載せ方</td><td>販売管理・生産管理・HCM を同じ実行基盤・同じ DB に載せた<strong>移行後の形</strong></td><td>Q-30 / Q-37 / Q-02</td><td>連携だけにとどめるなら、既存アプリは図の外に出て、間にアダプタが入る</td></tr>
 </tbody></table></div>
@@ -801,7 +801,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>統合</td><td>Amazon EventBridge</td><td>イベントの配り先を決める</td><td>VPC の外</td><td>検証</td></tr>
 <tr><td>統合</td><td>Amazon SQS</td><td>イベントの受け手ごとのキュー、失敗の退避（<strong>ジョブには使わない</strong>）</td><td>VPC の外</td><td>検証</td></tr>
 <tr><td>統合</td><td>Amazon EventBridge Scheduler</td><td>定期ジョブの起動</td><td>VPC の外</td><td>検証</td></tr>
-<tr><td>分析</td><td>AWS Glue</td><td>データレイクの目録と変換</td><td>VPC の外</td><td>本番</td></tr>
+<tr><td>分析</td><td>AWS Glue</td><td>データレイクの目録と変換</td><td>VPC の外</td><td>検証（目録。§8.1 の ③）、変換は本番</td></tr>
 <tr><td>分析</td><td>Amazon Redshift Serverless</td><td>集計済みデータの照会</td><td>プライベートサブネット</td><td>本番</td></tr>
 <tr><td>通信</td><td>NAT Gateway</td><td>外部 API を呼ぶ出口</td><td>公開サブネット</td><td>検証</td></tr>
 <tr><td>通信</td><td>VPC エンドポイント</td><td>S3 などへ外に出ずにつなぐ</td><td>プライベートサブネット</td><td>検証</td></tr>
@@ -1142,7 +1142,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a></li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-21 03:53</p>
+  <p class="updated">生成: 2026-12-31 16:16</p>
 </div>
 
 <div id="figBar">
