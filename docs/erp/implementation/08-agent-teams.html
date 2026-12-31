@@ -806,7 +806,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><code>implementer</code></td><td>API・画面・移行のコードを書く。<strong>仕様書とテストの期待値は直せない</strong>（<a href="15-harness-parts.html">ハーネスの部品</a> §6 の hooks）</td><td><code>backend-developer</code>・<code>frontend-developer</code></td></tr>
 <tr><td><code>review-spec</code> / <code>review-security</code> / <code>review-quality</code></td><td>観点を分けたコードレビュー（仕様との一致・セキュリティ・保守性と規約）</td><td><code>lead-developer</code> の一部</td></tr>
 <tr><td><code>env-engineer</code></td><td>確定した技術スタックから、開発の前に環境（Dockerfile・<code>compose.yaml</code>・<code>.devcontainer/</code>）を作り、起動と疎通を確かめる（D-21。<a href="17-harness-trial.html">汎用版と試しの結果</a> §1）</td><td>無し</td></tr>
-<tr><td><code>release-engineer</code></td><td>アプリのリポジトリの Actions（段階反映。<a href="04-cloud.html">クラウド</a>）。IaC は下のインフラのチームが書く</td><td><code>ci-cd-engineer</code>・<code>cloud-engineer</code></td></tr>
+<tr><td><code>release-engineer</code></td><td>アプリのリポジトリの Actions（段階反映。<a href="../architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a> §2.1）。IaC は下のインフラのチームが書く</td><td><code>ci-cd-engineer</code>・<code>cloud-engineer</code></td></tr>
 <tr><td><code>evidence-reporter</code></td><td>E2E の結果からエビデンスの要約・要件とシナリオの対応表を作り、PR に書く</td><td>無し</td></tr>
 <tr><td><code>ops-analyst</code></td><td>運用: AWS Ops Agent の調査の結果と CloudWatch を読み、改善を Issue にする（<a href="../architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §2）</td><td><code>sre-engineer</code></td></tr>
 </tbody></table></div>
@@ -913,7 +913,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="09-bdd-loop.html">インプリメント設計「BDD のループ」</a> / <a href="01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a> / <a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a>（<code>model-gen</code>・<code>arch-gen</code>・検査 V1〜V8） / <a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a> / <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> / <a href="../architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 01:57</p>
+  <p class="updated">生成: 2027-01-01 03:15</p>
 </div>
 
 <div id="figBar">

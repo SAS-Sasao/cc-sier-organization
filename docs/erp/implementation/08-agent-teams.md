@@ -605,7 +605,7 @@
 | `implementer` | API・画面・移行のコードを書く。**仕様書とテストの期待値は直せない**（[ハーネスの部品](15-harness-parts.md) §6 の hooks） | `backend-developer`・`frontend-developer` |
 | `review-spec` / `review-security` / `review-quality` | 観点を分けたコードレビュー（仕様との一致・セキュリティ・保守性と規約） | `lead-developer` の一部 |
 | `env-engineer` | 確定した技術スタックから、開発の前に環境（Dockerfile・`compose.yaml`・`.devcontainer/`）を作り、起動と疎通を確かめる（D-21。[汎用版と試しの結果](17-harness-trial.md) §1） | 無し |
-| `release-engineer` | アプリのリポジトリの Actions（段階反映。[クラウド](04-cloud.md)）。IaC は下のインフラのチームが書く | `ci-cd-engineer`・`cloud-engineer` |
+| `release-engineer` | アプリのリポジトリの Actions（段階反映。[2 つのブループリントの読み方](../architecture/09-blueprint-reading.md) §2.1）。IaC は下のインフラのチームが書く | `ci-cd-engineer`・`cloud-engineer` |
 | `evidence-reporter` | E2E の結果からエビデンスの要約・要件とシナリオの対応表を作り、PR に書く | 無し |
 | `ops-analyst` | 運用: AWS Ops Agent の調査の結果と CloudWatch を読み、改善を Issue にする（[環境のコード化と、運用保守の AI との協業](../architecture/11-env-and-operation.md) §2） | `sre-engineer` |
 
