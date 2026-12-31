@@ -15,6 +15,208 @@
 
 ---
 
+### 文書の立ち位置
+
+左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。
+
+<!-- diagram:o-01 -->
+
+<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
+  <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
+  <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M936 0 H1075 L1084 15 L1075 30 H936 L945 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
+  <rect x="206" y="42" width="554" height="438" rx="6" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.4"/>
+  <rect x="216" y="76" width="534" height="132" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="216" y="218" width="534" height="252" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="143" width="170" height="236" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="796" y="199" width="288" height="124" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="494" width="1084" height="44" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="546" width="1084" height="108" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <path d="M85 223 L85 253" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M85 287 L85 317" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
+  <a href="../architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
+  <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="125" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">アーキテクチャ全体像</text>
+  </a>
+  <a href="../architecture/01-business.html"><title>ビジネスアーキテクチャを開く</title>
+  <rect x="226" y="138" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="157" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ビジネスアーキテクチャ</text>
+  </a>
+  <a href="../architecture/02-system.html"><title>システム構成を開く</title>
+  <rect x="226" y="170" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">システム構成</text>
+  </a>
+  <a href="../architecture/03-infrastructure.html"><title>インフラ構成を開く</title>
+  <rect x="518" y="106" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="125" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">インフラ構成</text>
+  </a>
+  <a href="../architecture/04-data.html"><title>データモデルを開く</title>
+  <rect x="518" y="138" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="157" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データモデル</text>
+  </a>
+  <a href="../architecture/05-data-future.html"><title>データの置き場所と管理を開く</title>
+  <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
+  </a>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
+  <a href="../system-implementation-design.html"><title>システムインプリメント設計を開く</title>
+  <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="267" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">システムインプリメント設計</text>
+  </a>
+  <a href="../architecture/06-ai-driven-future.html"><title>AI 駆動開発の将来像を開く</title>
+  <rect x="518" y="248" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="267" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">AI 駆動開発の将来像</text>
+  </a>
+  <text x="228" y="294" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">システムインプリメント設計のサブ 10 本</text>
+  <a href="../implementation/01-claude-code.html"><title>AI 駆動開発の環境を開く</title>
+  <rect x="226" y="304" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="323" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">AI 駆動開発の環境</text>
+  </a>
+  <a href="../implementation/02-knowledge-generation.html"><title>知識からデータモデル・アプリ構成を作るを開く</title>
+  <rect x="226" y="336" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="355" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">知識からデータモデル・アプリ構成を作る</text>
+  </a>
+  <a href="../implementation/03-github.html"><title>GitHubを開く</title>
+  <rect x="226" y="368" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="387" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GitHub</text>
+  </a>
+  <a href="../implementation/04-cloud.html"><title>クラウドを開く</title>
+  <rect x="226" y="400" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="419" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">クラウド</text>
+  </a>
+  <a href="../implementation/05-product-standards.html"><title>プロダクトの標準を開く</title>
+  <rect x="226" y="432" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">プロダクトの標準</text>
+  </a>
+  <a href="../implementation/06-docs-generation.html"><title>ドキュメント生成を開く</title>
+  <rect x="518" y="304" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="323" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ドキュメント生成</text>
+  </a>
+  <a href="../implementation/07-change-intake.html"><title>顧客からの改修受付を開く</title>
+  <rect x="518" y="336" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="355" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">顧客からの改修受付</text>
+  </a>
+  <a href="../implementation/08-agent-teams.html"><title>エージェントチームとハーネスを開く</title>
+  <rect x="518" y="368" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="387" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">エージェントチームとハーネス</text>
+  </a>
+  <a href="../implementation/09-bdd-loop.html"><title>BDD のループを開く</title>
+  <rect x="518" y="400" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="419" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">BDD のループ</text>
+  </a>
+  <a href="../implementation/10-harness-lessons.html"><title>ハーネスの知見集を開く</title>
+  <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
+  </a>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
+  <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
+  <rect x="10" y="253" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="275" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">プログラム計画</text>
+  <a href="../pre-project-plan.html"><title>事前整理の計画を開く</title>
+  <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
+  </a>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
+  <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
+  <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
+  <a href="../diagram-inventory.html"><title>図の棚卸しを開く</title>
+  <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">図の棚卸し</text>
+  </a>
+  <a href="../open-questions.html"><title>未決事項台帳を開く</title>
+  <rect x="250.1" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="259.1" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">未決事項台帳</text>
+  </a>
+  <a href="../pj-operation-guide.html"><title>PJ 運営ガイドを開く</title>
+  <rect x="364.62" y="502" width="117.191" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="373.62" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">PJ 運営ガイド</text>
+  </a>
+  <a href="../requirements-deliverables.html"><title>成果物一覧を開く</title>
+  <rect x="489.811" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="498.811" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">成果物一覧</text>
+  </a>
+  <a href="../revision-history.html"><title>改版履歴を開く</title>
+  <rect x="589.911" y="502" width="77.68" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="598.911" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">改版履歴</text>
+  </a>
+  <a href="../verification-items.html"><title>確認事項一覧を開く</title>
+  <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">確認事項一覧</text>
+  </a>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
+  <a href="../basics/00-curriculum.html"><title>学習ロードマップを開く</title>
+  <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">学習ロードマップ</text>
+  </a>
+  <a href="../basics/01-erp-toha.html"><title>ERP とは何かを開く</title>
+  <rect x="293.36" y="554" width="111.134" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="302.36" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ERP とは何か</text>
+  </a>
+  <a href="../basics/02-kaikei.html"><title>会計の基本を開く</title>
+  <rect x="412.494" y="554" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="421.494" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">会計の基本</text>
+  </a>
+  <a href="../basics/03-master-rireki.html"><title>マスタと履歴を開く</title>
+  <rect x="512.594" y="554" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="521.594" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">マスタと履歴</text>
+  </a>
+  <rect x="627.114" y="554" width="236.3" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="636.114" y="573" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">インボイス制度と電子帳簿保存法</text>
+  <a href="../basics/05-data-tenant.html"><title>全データ保有とマルチテナントを開く</title>
+  <rect x="150" y="586" width="221.88" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">全データ保有とマルチテナント</text>
+  </a>
+  <a href="../basics/06-erp-landscape.html"><title>世の中の ERP と GrowthNow の差別化を開く</title>
+  <rect x="379.88" y="586" width="283.598" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="388.88" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">世の中の ERP と GrowthNow の差別化</text>
+  </a>
+  <a href="../basics/30-seisan-gyomu.html"><title>生産管理の業務を開く</title>
+  <rect x="671.478" y="586" width="120.94" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="680.478" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の業務</text>
+  </a>
+  <a href="../basics/31-seisan-kinou.html"><title>生産管理システムに必要な機能を開く</title>
+  <rect x="800.418" y="586" width="221.88" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="809.418" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理システムに必要な機能</text>
+  </a>
+  <a href="../basics/32-seisan-flow.html"><title>生産管理の業務フローを開く</title>
+  <rect x="150" y="618" width="164.2" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の業務フロー</text>
+  </a>
+  <a href="../basics/33-seisan-yogo.html"><title>生産管理の用語集を開く</title>
+  <rect x="322.2" y="618" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="331.2" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の用語集</text>
+  </a>
+  <a href="../basics/60-metadata-hub.html"><title>メタデータハブ入門を開く</title>
+  <rect x="465.56" y="618" width="149.78" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="474.56" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">メタデータハブ入門</text>
+  </a>
+</svg>
+
+**渡す物**: 要件定義書へ「B-4 法令要件一覧」。
+
+<!-- /diagram:o-01 -->
+
+---
+
 ## 1. ひとことで
 
 **税の控除を受けるには「決まった項目が書かれた書類」を「決まった方法で保存」する必要があり、
@@ -36,57 +238,58 @@
 > 納めていただけるように、消費税の金額等を書いた請求書・領収書等（インボイス）を基に
 > 計算する仕組みです。
 
-消費税の納付額は次で計算される。
+消費税の納付額は次で計算される。図は左から右へ引き算で、下の書類は支払った分を差し引くための条件である。
 
 <!-- diagram:b-03 -->
 
-<svg viewBox="0 0 840 206" role="img" aria-label="消費税の計算。売上時に受け取った消費税から仕入等で支払った消費税を差し引いた残りが納付する税額で、この差し引きが仕入税額控除。控除にはインボイスの保存が必要。" style="width:100%;height:auto;min-width:min(100%,688px);max-width:840px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
-  <defs>
-  <marker id="arB3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
-  <marker id="arAB3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
-  <marker id="arWB3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
-  <marker id="arNB3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
-  <filter id="shB3" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
-  <filter id="shlB3" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
-  <linearGradient id="gAB3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
-  </defs>
-  <text x="24" y="28" font-size="11.5" font-weight="700" fill="var(--accent2)">納付する消費税額の計算</text>
-  <rect x="24" y="42" width="230" height="72" rx="12" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="2" filter="url(#shB3)"/>
-  <text x="139.0" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">売上時に受け取った消費税</text>
-  <text x="139.0" y="93" text-anchor="middle" font-size="10" fill="var(--muted)">売った分</text>
-  <text x="276" y="86" text-anchor="middle" font-size="26" font-weight="700" fill="var(--muted)">−</text>
-  <rect x="300" y="42" width="230" height="72" rx="12" fill="var(--bg2)" stroke="var(--ok)" stroke-width="2" filter="url(#shB3)"/>
-  <text x="415.0" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">仕入等で支払った消費税</text>
-  <text x="415.0" y="93" text-anchor="middle" font-size="10" fill="var(--muted)">買った分</text>
-  <text x="552" y="86" text-anchor="middle" font-size="22" font-weight="700" fill="var(--muted)">＝</text>
-  <rect x="578" y="42" width="238" height="72" rx="12" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2" filter="url(#shB3)"/>
-  <text x="697.0" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">納付する税額</text>
-  <text x="697.0" y="93" text-anchor="middle" font-size="10" fill="var(--muted)">差し引いた残り</text>
-  <rect x="300" y="126" width="230" height="26" rx="13" fill="color-mix(in srgb,var(--warn) 16%,transparent)" stroke="var(--warn)" stroke-width="1.6"/>
-  <text x="415" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warn)">これが「仕入税額控除」</text>
-  <line x1="415" y1="114" x2="415" y2="124" stroke="var(--warn)" stroke-width="1.6"/>
-  <rect x="24" y="164" width="792" height="32" rx="10" fill="var(--bg3)" stroke="var(--warn)" stroke-dasharray="6 5"/>
-  <text x="40" y="184" font-size="10.5" fill="var(--text)">仕入税額控除を受けるには<tspan font-weight="700">インボイスの保存が必要</tspan>。インボイスが無い仕入れ・経費は原則として控除できない（国税庁）</text>
+<svg viewBox="0 -28 1084 252" role="img" aria-label="納付する消費税額の計算。売上時に受け取った消費税から、仕入等で支払った消費税を差し引いた残りを納める。この差し引きが仕入税額控除で、受けるにはインボイスの保存が必要。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
+  <defs><marker id="aIA3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bIA3" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
+  <path d="M517 126 L517 82" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aIA3)"/>
+  <rect x="10" y="10" width="280" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="150" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">売上時に受け取った消費税</text>
+  <text x="150" y="59" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">売った分</text>
+  <rect x="354" y="10" width="326" height="72" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="517" y="33.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">仕入等で支払った消費税</text>
+  <text x="517" y="50.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">買った分。これを差し引くのが</text>
+  <text x="517" y="67.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">「仕入税額控除」</text>
+  <rect x="744" y="10" width="330" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="909" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">納付する税額</text>
+  <text x="909" y="59" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">差し引いた残り</text>
+  <text x="322" y="54" text-anchor="middle" font-size="26" font-weight="700" fill="var(--muted)">−</text>
+  <text x="712" y="54" text-anchor="middle" font-size="22" font-weight="700" fill="var(--muted)">＝</text>
+  <path d="M404.0,126.0 H630.0 V176.0 C573.5,164.0 517.0,188.0 460.5,176.0 S404.0,176.0 404.0,176.0 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="517" y="145.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">インボイスの保存</text>
+  <text x="517" y="162.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">控除を受ける条件</text>
+  <text x="527" y="108" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">保存が必要</text>
+  <text x="660" y="150" text-anchor="start" font-size="12" font-weight="700" fill="var(--warn)">インボイスが無い仕入れ・経費は、</text>
+  <text x="660" y="169" text-anchor="start" font-size="12" font-weight="700" fill="var(--warn)">原則として控除できない（国税庁）</text>
+  <text x="10" y="212" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
+  <path d="M50.0,198.0 H76.0 V214.7 C69.5,208.0 63.0,221.3 56.5,214.7 S50.0,214.7 50.0,214.7 Z" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="82" y="212" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">書類</text>
+  <rect x="124.0" y="200" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="156" y="212" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">控除される分</text>
+  <path d="M246.0 208 L280.0 208" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aIA3)"/>
+  <text x="286" y="212" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">控除の条件</text>
 </svg>
 
 <!-- /diagram:b-03 -->
 
-**仕入税額控除を受けるには、インボイスの保存が必要だ。**
 国税庁は「インボイスがない仕入れや経費については、原則として、仕入税額控除ができません」と
 明記している。
 
 ### 2.2 インボイスに必要な記載事項（6 項目）
 
 国税庁の記載をそのまま引く。**これがそのままデータ項目の要件になる。**
+右の 2 列は、設計に落としたときの本資料の解釈である。
 
-| # | 記載事項 |
-|---|---|
-| ① | インボイスの交付先である相手方の氏名または名称 |
-| ② | 売手(自社)の氏名又は名称及び **登録番号** |
-| ③ | 取引年月日 |
-| ④ | 取引内容(軽減税率の対象品目である旨) |
-| ⑤ | 10％・8％それぞれの対象となる対価の総額及び **適用税率** |
-| ⑥ | 10％・8％それぞれの **消費税額等** |
+| # | 記載事項 | 必要なデータ | 設計上の注意 |
+|---|---|---|---|
+| ① | インボイスの交付先である相手方の氏名または名称 | 取引先マスタ参照 + **発行時点のスナップショット** | 社名変更で過去の請求書が変わってはいけない（[マスタと履歴](03-master-rireki.md)） |
+| ② | 売手(自社)の氏名又は名称及び **登録番号** | 自社の登録番号 | テナントごとに異なる。**テナント属性として持つ** |
+| ③ | 取引年月日 | 取引日 | 発行日・計上日と別物 |
+| ④ | 取引内容(軽減税率の対象品目である旨) | 明細行 + 軽減税率フラグ | 明細ごとに税率が違いうる |
+| ⑤ | 10％・8％それぞれの対象となる対価の総額及び **適用税率** | **税率ごとの集計** | 明細から集計する。保存もする |
+| ⑥ | 10％・8％それぞれの **消費税額等** | 税率ごとの税額 | **端数処理の方法を決める**（[会計の基本](02-kaikei.md) §3.4） |
 
 > 国税庁は②の登録番号・⑤の適用税率・⑥の消費税額等を「特に注意する項目」としている。
 > また **書類の名称は問わない**（請求書に限らず領収書・納品書でもよい）としている。
@@ -147,16 +350,7 @@
 
 ### 3.1 データモデルに落ちる要件
 
-§2.2 の 6 項目は、そのままテーブル設計の制約になる。
-
-| 記載事項 | 必要なデータ | 設計上の注意 |
-|---|---|---|
-| ① 相手方 | 取引先マスタ参照 + **発行時点のスナップショット** | 社名変更で過去の請求書が変わってはいけない（[マスタと履歴](03-master-rireki.md)） |
-| ② 登録番号 | 自社の登録番号 | テナントごとに異なる。**テナント属性として持つ** |
-| ③ 取引年月日 | 取引日 | 発行日・計上日と別物 |
-| ④ 取引内容 + 軽減対象の別 | 明細行 + 軽減税率フラグ | 明細ごとに税率が違いうる |
-| ⑤ 税率別の対価合計 + 適用税率 | **税率ごとの集計** | 明細から集計する。保存もする |
-| ⑥ 税率別の消費税額 | 税率ごとの税額 | **端数処理の方法を決める**（[会計の基本](02-kaikei.md) §3.4） |
+§2.2 の 6 項目は、そのままテーブル設計の制約になる。項目ごとの必要なデータと注意は、§2.2 の表の右の 2 列にある。
 
 > **⑤⑥が「税率ごと」である点が設計の肝だ。** 1 枚の請求書に 10% と 8% が混在し、
 > それぞれで合計と税額を出す必要がある。合計 1 本だけ持つ設計では要件を満たせない。
@@ -165,10 +359,10 @@
 
 | 要素 | 何が要るか |
 |---|---|
-| 交付した写しの保存（売手） | 発行した PDF / データそのものを保存する。**再生成では不可の可能性**（確認事項一覧の LB-04-4） |
+| 交付した写しの保存（売手） | 発行した PDF / データそのものを保存する。**再生成では不可の可能性**がある（未確認。§6） |
 | 受領分の保存（買手） | 受け取ったデータを原本として保存する |
 | 電子取引データの保存 | やり取りしたデータの保存義務。**メール添付も対象になりうる** |
-| 検索 | 保存したものを後から探せる必要がある（確認事項一覧の LB-04-1） |
+| 検索 | 保存したものを後から探せる必要がある（具体の要件は未確認。§6） |
 
 ### 3.3 「消せない」が法令側からも来る
 
@@ -185,7 +379,7 @@
 
 ### 4.1 Q-04 はここで決める
 
-> **Q-04 電子帳簿保存法・インボイス制度への対応水準は** — 期限 12/19
+> **電子帳簿保存法・インボイス制度への対応水準は**（Q-04） — 期限 12/19
 
 「対応する / しない」の二択ではない。決めるべきは**水準**だ。
 
@@ -195,8 +389,7 @@
 | 標準 | ＋ 受領側の保存・検索に対応 | 買手側の業務が回る |
 | 優良 | ＋「優良な電子帳簿」の要件を満たす | 顧客側に税制上の利点 |
 
-**どの水準を謳うかは営業上の主張にもなる。** ただし各水準の具体要件は確認していない
-（確認事項一覧の LB-04-1・LB-04-2）。
+**どの水準を掲げるかは営業上の主張にもなる。** ただし各水準の具体要件は未確認である（§6）。
 
 ### 4.2 テナントごとに登録番号が違う
 
@@ -259,5 +452,11 @@ GrowthNow の「全データを保有」という主張は、法令側の要請�
 §2 の引用（開始日・仕入税額控除・6 記載事項・簡易インボイス・売手買手の義務・経過措置・
 電帳法の 3 区分・電子取引の注意喚起）は、**上記ページの本文に基づく**。
 
-§3 以降の設計上の含意は、**本資料の解釈**であり国税庁の記述ではない。
+§2.2 の表の右の 2 列と、§3 以降の設計上の含意は、**本資料の解釈**であり国税庁の記述ではない。
+
+本文で「未確認」とした点は、[確認事項一覧](../verification-items.md) の次の番号で追う。
+
+- 保存の要件の具体（検索要件など）: LB-04-1
+- 「優良な電子帳簿」の具体要件: LB-04-2
+- 交付した写しが再生成では不可かどうか: LB-04-4
 

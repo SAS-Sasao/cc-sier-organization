@@ -238,6 +238,203 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>関連</td><td><a href="open-questions.html">未決事項台帳</a> / <a href="revision-history.html">改版履歴</a> / <a href="verification-items.html">確認事項一覧</a> / <a href="requirements-deliverables.html">成果物一覧</a></td></tr>
 </tbody></table></div>
 <hr>
+<h3>文書の立ち位置</h3>
+<p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
+<!-- diagram:o-01 -->
+<div class="fig">
+<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
+  <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
+  <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M936 0 H1075 L1084 15 L1075 30 H936 L945 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
+  <rect x="206" y="42" width="554" height="438" rx="6" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.4"/>
+  <rect x="216" y="76" width="534" height="132" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="216" y="218" width="534" height="252" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="143" width="170" height="236" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="796" y="199" width="288" height="124" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="494" width="1084" height="44" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="546" width="1084" height="108" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <path d="M85 223 L85 253" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M85 287 L85 317" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
+  <a href="architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
+  <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="125" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">アーキテクチャ全体像</text>
+  </a>
+  <a href="architecture/01-business.html"><title>ビジネスアーキテクチャを開く</title>
+  <rect x="226" y="138" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="157" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ビジネスアーキテクチャ</text>
+  </a>
+  <a href="architecture/02-system.html"><title>システム構成を開く</title>
+  <rect x="226" y="170" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">システム構成</text>
+  </a>
+  <a href="architecture/03-infrastructure.html"><title>インフラ構成を開く</title>
+  <rect x="518" y="106" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="125" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">インフラ構成</text>
+  </a>
+  <a href="architecture/04-data.html"><title>データモデルを開く</title>
+  <rect x="518" y="138" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="157" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データモデル</text>
+  </a>
+  <a href="architecture/05-data-future.html"><title>データの置き場所と管理を開く</title>
+  <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
+  </a>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
+  <a href="system-implementation-design.html"><title>システムインプリメント設計を開く</title>
+  <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="267" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">システムインプリメント設計</text>
+  </a>
+  <a href="architecture/06-ai-driven-future.html"><title>AI 駆動開発の将来像を開く</title>
+  <rect x="518" y="248" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="267" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">AI 駆動開発の将来像</text>
+  </a>
+  <text x="228" y="294" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">システムインプリメント設計のサブ 10 本</text>
+  <a href="implementation/01-claude-code.html"><title>AI 駆動開発の環境を開く</title>
+  <rect x="226" y="304" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="323" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">AI 駆動開発の環境</text>
+  </a>
+  <a href="implementation/02-knowledge-generation.html"><title>知識からデータモデル・アプリ構成を作るを開く</title>
+  <rect x="226" y="336" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="355" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">知識からデータモデル・アプリ構成を作る</text>
+  </a>
+  <a href="implementation/03-github.html"><title>GitHubを開く</title>
+  <rect x="226" y="368" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="387" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GitHub</text>
+  </a>
+  <a href="implementation/04-cloud.html"><title>クラウドを開く</title>
+  <rect x="226" y="400" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="419" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">クラウド</text>
+  </a>
+  <a href="implementation/05-product-standards.html"><title>プロダクトの標準を開く</title>
+  <rect x="226" y="432" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">プロダクトの標準</text>
+  </a>
+  <a href="implementation/06-docs-generation.html"><title>ドキュメント生成を開く</title>
+  <rect x="518" y="304" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="323" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ドキュメント生成</text>
+  </a>
+  <a href="implementation/07-change-intake.html"><title>顧客からの改修受付を開く</title>
+  <rect x="518" y="336" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="355" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">顧客からの改修受付</text>
+  </a>
+  <a href="implementation/08-agent-teams.html"><title>エージェントチームとハーネスを開く</title>
+  <rect x="518" y="368" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="387" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">エージェントチームとハーネス</text>
+  </a>
+  <a href="implementation/09-bdd-loop.html"><title>BDD のループを開く</title>
+  <rect x="518" y="400" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="419" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">BDD のループ</text>
+  </a>
+  <a href="implementation/10-harness-lessons.html"><title>ハーネスの知見集を開く</title>
+  <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
+  </a>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
+  <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
+  <rect x="10" y="253" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="275" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">プログラム計画</text>
+  <a href="pre-project-plan.html"><title>事前整理の計画を開く</title>
+  <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
+  </a>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
+  <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
+  <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
+  <a href="diagram-inventory.html"><title>図の棚卸しを開く</title>
+  <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">図の棚卸し</text>
+  </a>
+  <a href="open-questions.html"><title>未決事項台帳を開く</title>
+  <rect x="250.1" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="259.1" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">未決事項台帳</text>
+  </a>
+  <a href="pj-operation-guide.html"><title>PJ 運営ガイドを開く</title>
+  <rect x="364.62" y="502" width="117.191" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="373.62" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">PJ 運営ガイド</text>
+  </a>
+  <a href="requirements-deliverables.html"><title>成果物一覧を開く</title>
+  <rect x="489.811" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="498.811" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">成果物一覧</text>
+  </a>
+  <a href="revision-history.html"><title>改版履歴を開く</title>
+  <rect x="589.911" y="502" width="77.68" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="598.911" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">改版履歴</text>
+  </a>
+  <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">確認事項一覧</text>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
+  <a href="basics/00-curriculum.html"><title>学習ロードマップを開く</title>
+  <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">学習ロードマップ</text>
+  </a>
+  <a href="basics/01-erp-toha.html"><title>ERP とは何かを開く</title>
+  <rect x="293.36" y="554" width="111.134" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="302.36" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ERP とは何か</text>
+  </a>
+  <a href="basics/02-kaikei.html"><title>会計の基本を開く</title>
+  <rect x="412.494" y="554" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="421.494" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">会計の基本</text>
+  </a>
+  <a href="basics/03-master-rireki.html"><title>マスタと履歴を開く</title>
+  <rect x="512.594" y="554" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="521.594" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">マスタと履歴</text>
+  </a>
+  <a href="basics/04-invoice-denchoho.html"><title>インボイス制度と電子帳簿保存法を開く</title>
+  <rect x="627.114" y="554" width="236.3" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="636.114" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">インボイス制度と電子帳簿保存法</text>
+  </a>
+  <a href="basics/05-data-tenant.html"><title>全データ保有とマルチテナントを開く</title>
+  <rect x="150" y="586" width="221.88" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">全データ保有とマルチテナント</text>
+  </a>
+  <a href="basics/06-erp-landscape.html"><title>世の中の ERP と GrowthNow の差別化を開く</title>
+  <rect x="379.88" y="586" width="283.598" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="388.88" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">世の中の ERP と GrowthNow の差別化</text>
+  </a>
+  <a href="basics/30-seisan-gyomu.html"><title>生産管理の業務を開く</title>
+  <rect x="671.478" y="586" width="120.94" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="680.478" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の業務</text>
+  </a>
+  <a href="basics/31-seisan-kinou.html"><title>生産管理システムに必要な機能を開く</title>
+  <rect x="800.418" y="586" width="221.88" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="809.418" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理システムに必要な機能</text>
+  </a>
+  <a href="basics/32-seisan-flow.html"><title>生産管理の業務フローを開く</title>
+  <rect x="150" y="618" width="164.2" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の業務フロー</text>
+  </a>
+  <a href="basics/33-seisan-yogo.html"><title>生産管理の用語集を開く</title>
+  <rect x="322.2" y="618" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="331.2" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の用語集</text>
+  </a>
+  <a href="basics/60-metadata-hub.html"><title>メタデータハブ入門を開く</title>
+  <rect x="465.56" y="618" width="149.78" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="474.56" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">メタデータハブ入門</text>
+  </a>
+</svg>
+</div>
+<p><strong>受ける物・渡す物</strong>: 決まった相手は無い。どの段階でも開いて使う。</p>
+<!-- /diagram:o-01 -->
+<hr>
 <h2 id="h0">0. この一覧の使い方</h2>
 <ul>
 <li><strong>確認していないことを、文書の本体ではなくここに書く</strong>。本体には成果物として書くべき内容だけを置く</li>
@@ -255,7 +452,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>工数・コストの実績値を持っていない。§16 は方針のみ</li>
 <li>本ガイドは運用して検証していない（v0.1 素案）</li>
 <li>§1.2 のシステムアーキテクチャ全体図（図 A-01）は、未決事項台帳で未決の 2 点（Q-02: 全データの持ち方 / Q-29: 既存アプリの中身）を確定として描いている。詳細は確認事項一覧の AR-00-1</li>
-<li>§1.1 の全体イメージ詳細（図 A-20）は素案で、ブループリントの読み取りにオーナー未確認の解釈を含む。製品構成や方式の決定は図ではなく未決事項台帳（Q-NN）と各アーキテクチャ文書に従う。Q-02（全データの持ち方）を確定の形で描き、Q-03（テナントの分離水準）も 1 つの形（Aurora 1 クラスタ・RLS。RLS は行レベルセキュリティ、<a href="architecture/03-infrastructure.html">インフラ構成</a> §10）で描いている。業務アプリ欄の Java は生産管理の仮置き（Q-38: 言語を Python に統一するか は未決）。詳細は確認事項一覧の AR-00-5〜AR-00-11</li>
+<li>§1.1 の全体イメージ詳細（図 A-20）は素案で、ブループリントの読み取りにオーナー未確認の解釈を含む。製品構成や方式の決定は図ではなく未決事項台帳（Q-NN）と各アーキテクチャ文書に従う。システムアーキテクチャ全体図（図 A-01）は、Q-02（全データの持ち方）と Q-03（テナントの分離水準）を 1 つの形（Aurora 1 クラスタ・RLS。RLS は行レベルセキュリティ、<a href="architecture/03-infrastructure.html">インフラ構成</a> §10）で描いている。同じ図の Java は生産管理の仮置き（Q-38: 言語を Python に統一するか は未決）。詳細は確認事項一覧の AR-00-5〜AR-00-11</li>
 <li>2026-12-17 の組み替えで置いた枠だけの章（§5.2 変更の受け付け・§7 コミュニケーション管理・§8 課題管理・§9 障害管理・§10 リスク管理・§13 品質管理・§15 セキュリティ・情報管理・§17 運用・保守への引渡し管理）は、「決めること（案）」を並べただけで、社内の既存の運営ルールと照らしていない。項目の過不足は未確認</li>
 <li>§2.3 の AI の役割と §14.1 のツールの表は、2026-12-17 時点の他文書（D-11・D-12・AI 駆動開発の将来像 §2.3）からの要約で、実際の運用で確かめていない</li>
 <li>§13 品質管理と §12 レビュー管理の境界（テストの確認をどちらで扱うか）は仮の線引きで、オーナー未確認</li>
@@ -324,22 +521,22 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>§2 の成熟度（ほぼ完成 / ベータ版 / PoC）はオーナーからの聞き取りで、実物のコード・画面・データを見ていない</li>
 <li>店舗管理と、会計 / 経費 / 明細発行の状況は未確認（Q-31 / Q-39）</li>
 <li>§3 で HUB に上げる範囲（どの取引まで共通化するか）は線引きしていない（Q-40）</li>
-<li>全体イメージ詳細（図 A-20）・システムアーキテクチャ全体図（図 A-01）・製品構成（図 A-03）の箱を 1 つずつ突き合わせてはいない。2 つの HUB の分け方はオーナーの言葉からの筆者の解釈を含み（<a href="architecture/05-data-future.html">データの置き場所と管理</a> §1.0）、サービス HUB の方式（N21）とデータ HUB の置き場所（N27）は未決のまま描いている。全体図でデータ HUB の中に S3（原本）を置いたのは筆者の配置</li>
+<li>全体イメージ詳細（図 A-20）・システムアーキテクチャ全体図（図 A-01）の箱を 1 つずつ突き合わせてはいない。2 つの HUB の分け方はオーナーの言葉からの筆者の解釈を含み（<a href="architecture/05-data-future.html">データの置き場所と管理</a> §1.0）、サービス HUB の方式（N21）とデータ HUB の置き場所（N27）は未決のまま描いている。全体図でデータ HUB の中に S3（原本）を置いたのは筆者の配置</li>
 <li>ブループリントの読み取りは目視で、作成者の意図は確かめていない。とくに原本の「勤怠管理・経費管理・明細発行」の列から「現状クラウドサービス 6 億」への矢印の意味（今の 6 億の事業が勤怠・経費・明細の製品か。Q-39: 会計・勤怠・経費・明細をどの群に置くか の手がかり）と、比較の吹き出し（D365・SAS）が「ツール」と製品全体のどちらを指すか</li>
 <li>「AI」の雲が何を指すかは解釈していない。「ツール」の箱の中身も未確認。キントーン化の実現方式は決まっていない</li>
 <li>AI 受託開発を「請負・受託」の段に置いたのは筆者の解釈（AI フリー開発が開発手法か製品機能かとは別の論点）</li>
 <li>「現状クラウドサービス 6 億」が年額かどうかは確かめていない。原本は「6億（@400円/月）」で、18 万 Lic × 400 円 × 12 か月 = 8.64 億と合わない（<a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §5）。費用の検算は同書に譲り、本書ではしていない</li>
 <li>生産管理の Java はオーナーの見込みによる仮置きで、実物を見ていない（Q-29: 既存アプリの中身）。図の Java の箱は Simple Icons に Java のロゴが無いため OpenJDK のアイコンを使った。実装が OpenJDK 系かは確かめていない</li>
-<li>全体イメージ詳細（図 A-20）の中身は既存の文書とオーナーの方針からの転記で、本書で新しく決めたことは無い。データモデル欄は 63 件からの抜粋で、代表の選び方は筆者の判断。公開 API・Webhook の箱は「サードパーティ化」から筆者が補ったもので、どの文書でも設計していない</li>
+<li>全体イメージ詳細（図 A-20）の中身は既存の文書とオーナーの方針からの転記で、本書で新しく決めたことは無い。公開 API・Webhook の箱は「サードパーティ化」から筆者が補ったもので、どの文書でも設計していない</li>
 <li>Claude を呼ぶ経路（<a href="architecture/03-infrastructure.html">インフラ構成</a> §4・§5 の Amazon Bedrock か Anthropic の API か）、「チャット形式のカスタマイズ」が何を指すか、製品の中で Claude Code を動かす形（Agent SDK・ヘッドレス実行など）とマルチテナントの SaaS に組み込むときの利用条件は確かめていない（製品の中の AI を Claude に寄せる決定 D-11 の先）。過去のアーキテクチャ・業務知識を AWS 側に持つときの原本の置き場所も未決（N7 はデータ定義の原本の問いで、知識全体に広げるかは別に決める）</li>
 <li>Vercel を PoC 段階で使う（D-12）ときの構成と、PoC から本番へ移す扱いは決まっていない。インフラ構成の PoC 段階の構成は AWS のまま書いてある</li>
 <li>請負・受託から本体・AX 化への線はイメージだけで、移す対象・時期・方法は設計していない（受託で作ったものをアドオン環境〈Q-01: 顧客改修の線引き〉に載せるのか、顧客を GrowthNow のテナントに移すのか）</li>
 <li>過去の受託開発・SES の業務知識を Claude Code に読ませてよい範囲は確かめていない（N31）。顧客との契約（秘密保持）で、顧客名・設計書・業務の決まりのどこまでを社内の知識にしてよいかは案件ごとに違うはずで、棚卸しもしていない</li>
 <li>Ubuntu は「使うと思う」というオーナーの言葉からの仮置き。Docker を開発環境でどう使うか（Dev Container か、手元の Compose か）は決めていない</li>
 <li>本書の大部分は PJ 運営ガイドから移設した内容で、移設のときに再検証はしていない</li>
-<li>全体イメージ詳細（図 A-20）は未決事項台帳で未決の Q-02（全データの持ち方）・Q-03（テナントの分離水準）を 1 つの形（Aurora 1 クラスタ・RLS）で描いている。RLS は行レベルセキュリティ（インフラ構成 §10）。方式の決定は図ではなく台帳と各文書に従う</li>
-<li>システムアーキテクチャ全体図（図 A-01）・全体イメージ詳細（図 A-20）のデータ HUB の箱の中身（ハブサービス（MDM）と Aurora）はインフラ構成の仮置きで、データ HUB の置き場所（N27）次第で変わる</li>
-<li>共通トランザクションの数は、<a href="architecture/04-data.html">データモデル</a> §3.4 ではエンティティとして 4 件、§5.5 では共通 6 件 + 候補 3 件で、数え方が 2 通りある。全体イメージ詳細（図 A-20）はデータモデル §5.5 を、システムアーキテクチャ全体図（図 A-01）は同 §3.4 を出典にしている。どちらに揃えるかは決めていない</li>
+<li>システムアーキテクチャ全体図（図 A-01）は未決事項台帳で未決の Q-02（全データの持ち方）・Q-03（テナントの分離水準）を 1 つの形（Aurora 1 クラスタ・RLS）で描いている。RLS は行レベルセキュリティ（インフラ構成 §10）。方式の決定は図ではなく台帳と各文書に従う</li>
+<li>システムアーキテクチャ全体図（図 A-01）のデータ HUB の箱の中身（ハブサービス（MDM）と Aurora）はインフラ構成の仮置きで、データ HUB の置き場所（N27）次第で変わる</li>
+<li>共通トランザクションの数は、<a href="architecture/04-data.html">データモデル</a> §3.4 ではエンティティとして 4 件、§5.5 では共通 6 件 + 候補 3 件で、数え方が 2 通りある。システムアーキテクチャ全体図（図 A-01）はデータモデル §3.4 を出典にしている。どちらに揃えるかは決めていない</li>
 <li>店舗管理・購買・経費・明細のスキーマは割り当てていない（<a href="architecture/03-infrastructure.html">インフラ構成</a> §4.1）。勤怠は今のところ <code>hcm</code> スキーマに入っている</li>
 <li>業務アプリの 4 群（ERP / 会計 / HCM / 勤怠・経費・明細）は、オーナーの回答（2026-12-17）でブループリント原本の配置に合わせた仮置き。インフラ構成 §4.1 の <code>hcm</code>（勤怠を含む）やデータモデルの O18・TR-50（勤怠を HCM に置く）との整理は済んでいない（Q-39: 会計・勤怠・経費・明細をどの群に置くか）</li>
 <li>アーキテクチャの各図の下端の、システム構成のレイヤー（図 A-19）での位置を示す帯は、どの層を点けるかを筆者が図ごとに判断した。オーナーには確かめていない</li>
@@ -868,14 +1065,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>Glue Data Catalog の機能（§1〜§3.7）の料金を確かめていない</li>
 <li>デモの数字（地域別の純売上高）はデモ用の架空の値</li>
 <li>§4 の GrowthNow への当てはめは筆者の考えで、試していない</li>
-<li>メタデータハブの全体像（図 B-13）の「サービスのアイコン」は AWS のロゴで代表させており、個々のサービス（S3・MSK など）の公式アイコンではない</li>
+<li>メタデータハブの全体像（図 B-13）の「AWS のサービス」の箱は AWS のロゴで代表させており、個々のサービス（S3・MSK など）の公式アイコンではない</li>
 <li>AWS Context（§3.8）と Glue Data Catalog（§1〜§3.7）の関係の全体像は確かめていない。記事は両者の関係を書いておらず、データの置き場所と管理で公式文書から分かっているのは「Glue のテーブルが情報源の 1 つ」という点だけ</li>
 <li>§3.8 の機能の状態（一般提供・プレビュー・予定）と数値（最大 2 倍・最大 50%・40%・54%→89%→97%・900 万ノード）はすべて記事の記述で、公式ドキュメントで確かめていない。BBVA の数値は顧客の発言の引用</li>
 <li>§3.8 のプレビュー・予定の機能（Aurora の新機能・DuckDB の Athena など）が東京リージョンで使えるか、その料金は確かめていない。AWS Context 本体の提供リージョン（東京なし）と料金は、データの置き場所と管理が公式で確認した結果を引いている（本資料では公式を読み直していない）</li>
 <li>§3.8 は日本語訳の記事で、英語の原文と照らしていない</li>
 <li>§4 の表の AWS Context・データグループ・ブランチング・S3 Tables 統合・DuckDB の Athena の 5 行の当てはめは筆者の考え。とくにデータグループを「テナントの単位」にできるか（行レベルセキュリティとの関係・上限）は試していない</li>
 <li>AWS Context が、行レベルセキュリティで分けたテナントの境界を守るかは確かめていない（データの置き場所と管理 §9.2 と、同書の確認事項と同じ）。§3.8 の「利用者が見られないデータは見えない」は IAM の権限の話</li>
-<li>メタデータハブ入門の図（B-13〜B-15）に足した製品のアイコン（AWS・Claude Code・DuckDB）の利用条件を各社の規定で確かめていない</li>
+<li>メタデータハブ入門の図（B-13〜B-15）に足した製品のアイコン（AWS・Claude Code）の利用条件を各社の規定で確かめていない</li>
 </ol>
 <hr>
 <h2 id="h38">関連</h2>
@@ -884,7 +1081,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="revision-history.html">改版履歴</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-31 16:55</p>
+  <p class="updated">生成: 2026-12-31 18:30</p>
 </div>
 
 <div id="figBar">

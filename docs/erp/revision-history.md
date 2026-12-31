@@ -13,6 +13,208 @@
 
 ---
 
+### 文書の立ち位置
+
+左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。
+
+<!-- diagram:o-01 -->
+
+<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
+  <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
+  <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M936 0 H1075 L1084 15 L1075 30 H936 L945 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
+  <rect x="206" y="42" width="554" height="438" rx="6" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.4"/>
+  <rect x="216" y="76" width="534" height="132" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="216" y="218" width="534" height="252" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="143" width="170" height="236" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="796" y="199" width="288" height="124" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="494" width="1084" height="44" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="546" width="1084" height="108" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <path d="M85 223 L85 253" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M85 287 L85 317" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
+  <a href="architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
+  <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="125" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">アーキテクチャ全体像</text>
+  </a>
+  <a href="architecture/01-business.html"><title>ビジネスアーキテクチャを開く</title>
+  <rect x="226" y="138" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="157" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ビジネスアーキテクチャ</text>
+  </a>
+  <a href="architecture/02-system.html"><title>システム構成を開く</title>
+  <rect x="226" y="170" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">システム構成</text>
+  </a>
+  <a href="architecture/03-infrastructure.html"><title>インフラ構成を開く</title>
+  <rect x="518" y="106" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="125" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">インフラ構成</text>
+  </a>
+  <a href="architecture/04-data.html"><title>データモデルを開く</title>
+  <rect x="518" y="138" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="157" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データモデル</text>
+  </a>
+  <a href="architecture/05-data-future.html"><title>データの置き場所と管理を開く</title>
+  <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
+  </a>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
+  <a href="system-implementation-design.html"><title>システムインプリメント設計を開く</title>
+  <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="267" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">システムインプリメント設計</text>
+  </a>
+  <a href="architecture/06-ai-driven-future.html"><title>AI 駆動開発の将来像を開く</title>
+  <rect x="518" y="248" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="267" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">AI 駆動開発の将来像</text>
+  </a>
+  <text x="228" y="294" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">システムインプリメント設計のサブ 10 本</text>
+  <a href="implementation/01-claude-code.html"><title>AI 駆動開発の環境を開く</title>
+  <rect x="226" y="304" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="323" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">AI 駆動開発の環境</text>
+  </a>
+  <a href="implementation/02-knowledge-generation.html"><title>知識からデータモデル・アプリ構成を作るを開く</title>
+  <rect x="226" y="336" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="355" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">知識からデータモデル・アプリ構成を作る</text>
+  </a>
+  <a href="implementation/03-github.html"><title>GitHubを開く</title>
+  <rect x="226" y="368" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="387" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GitHub</text>
+  </a>
+  <a href="implementation/04-cloud.html"><title>クラウドを開く</title>
+  <rect x="226" y="400" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="419" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">クラウド</text>
+  </a>
+  <a href="implementation/05-product-standards.html"><title>プロダクトの標準を開く</title>
+  <rect x="226" y="432" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">プロダクトの標準</text>
+  </a>
+  <a href="implementation/06-docs-generation.html"><title>ドキュメント生成を開く</title>
+  <rect x="518" y="304" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="323" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ドキュメント生成</text>
+  </a>
+  <a href="implementation/07-change-intake.html"><title>顧客からの改修受付を開く</title>
+  <rect x="518" y="336" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="355" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">顧客からの改修受付</text>
+  </a>
+  <a href="implementation/08-agent-teams.html"><title>エージェントチームとハーネスを開く</title>
+  <rect x="518" y="368" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="387" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">エージェントチームとハーネス</text>
+  </a>
+  <a href="implementation/09-bdd-loop.html"><title>BDD のループを開く</title>
+  <rect x="518" y="400" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="419" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">BDD のループ</text>
+  </a>
+  <a href="implementation/10-harness-lessons.html"><title>ハーネスの知見集を開く</title>
+  <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
+  </a>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
+  <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
+  <rect x="10" y="253" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="275" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">プログラム計画</text>
+  <a href="pre-project-plan.html"><title>事前整理の計画を開く</title>
+  <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
+  </a>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
+  <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
+  <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
+  <a href="diagram-inventory.html"><title>図の棚卸しを開く</title>
+  <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">図の棚卸し</text>
+  </a>
+  <a href="open-questions.html"><title>未決事項台帳を開く</title>
+  <rect x="250.1" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="259.1" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">未決事項台帳</text>
+  </a>
+  <a href="pj-operation-guide.html"><title>PJ 運営ガイドを開く</title>
+  <rect x="364.62" y="502" width="117.191" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="373.62" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">PJ 運営ガイド</text>
+  </a>
+  <a href="requirements-deliverables.html"><title>成果物一覧を開く</title>
+  <rect x="489.811" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="498.811" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">成果物一覧</text>
+  </a>
+  <rect x="589.911" y="502" width="77.68" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="598.911" y="521" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">改版履歴</text>
+  <a href="verification-items.html"><title>確認事項一覧を開く</title>
+  <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">確認事項一覧</text>
+  </a>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
+  <a href="basics/00-curriculum.html"><title>学習ロードマップを開く</title>
+  <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">学習ロードマップ</text>
+  </a>
+  <a href="basics/01-erp-toha.html"><title>ERP とは何かを開く</title>
+  <rect x="293.36" y="554" width="111.134" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="302.36" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ERP とは何か</text>
+  </a>
+  <a href="basics/02-kaikei.html"><title>会計の基本を開く</title>
+  <rect x="412.494" y="554" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="421.494" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">会計の基本</text>
+  </a>
+  <a href="basics/03-master-rireki.html"><title>マスタと履歴を開く</title>
+  <rect x="512.594" y="554" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="521.594" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">マスタと履歴</text>
+  </a>
+  <a href="basics/04-invoice-denchoho.html"><title>インボイス制度と電子帳簿保存法を開く</title>
+  <rect x="627.114" y="554" width="236.3" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="636.114" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">インボイス制度と電子帳簿保存法</text>
+  </a>
+  <a href="basics/05-data-tenant.html"><title>全データ保有とマルチテナントを開く</title>
+  <rect x="150" y="586" width="221.88" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">全データ保有とマルチテナント</text>
+  </a>
+  <a href="basics/06-erp-landscape.html"><title>世の中の ERP と GrowthNow の差別化を開く</title>
+  <rect x="379.88" y="586" width="283.598" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="388.88" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">世の中の ERP と GrowthNow の差別化</text>
+  </a>
+  <a href="basics/30-seisan-gyomu.html"><title>生産管理の業務を開く</title>
+  <rect x="671.478" y="586" width="120.94" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="680.478" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の業務</text>
+  </a>
+  <a href="basics/31-seisan-kinou.html"><title>生産管理システムに必要な機能を開く</title>
+  <rect x="800.418" y="586" width="221.88" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="809.418" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理システムに必要な機能</text>
+  </a>
+  <a href="basics/32-seisan-flow.html"><title>生産管理の業務フローを開く</title>
+  <rect x="150" y="618" width="164.2" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の業務フロー</text>
+  </a>
+  <a href="basics/33-seisan-yogo.html"><title>生産管理の用語集を開く</title>
+  <rect x="322.2" y="618" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="331.2" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の用語集</text>
+  </a>
+  <a href="basics/60-metadata-hub.html"><title>メタデータハブ入門を開く</title>
+  <rect x="465.56" y="618" width="149.78" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="474.56" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">メタデータハブ入門</text>
+  </a>
+</svg>
+
+**受ける物・渡す物**: 決まった相手は無い。どの段階でも開いて使う。
+
+<!-- /diagram:o-01 -->
+
+---
+
 ## 0. この履歴の使い方
 
 - **書くまでの流れ（いつ・誰の指示で・何を変えたか）は、文書の本体ではなくここに書く**
@@ -37,6 +239,7 @@
 | 2026-12-18 | §0 の「変わる 3 つ」を書き直した。本ガイドを、人が読む運営ガイドであり、中身は AI 駆動開発の将来像 §2 の直近（AI 駆動開発のブループリント）と近い将来（ソフトウェアファクトリー）の形（システムインプリメント設計が仕組みに割り当てたもの）に合わせた PJ 運営の決めごとと位置づけ、2 段の比較表と「どちらの段もまだ作っていない」の注記を置いた。3 つを「人と AI の分担が段で変わる」「完了を証拠で判定する」「開発の形が進めば運営も改める」に改めた | オーナー指示（2026-12-18「人間向けのPJ運営ガイドラインではあるが、AI駆動でPJを進めるための決めごとをまとめたのはこのガイドラインだと思っている」「skillとかsub agentというより、AI駆動開発のインプリメント設計（直近と近い将来）の形に合わせたPJ運営ガイドラインだよね」） |
 | 2026-12-21 | §14.3 の資産の表の「Plugin（版を付けて配布）」を、ハーネスを汎用版のリポジトリから写して配る形（D-20）にした | 独立レビュー 2 回目の指摘 |
 | 2026-12-31 | 開発環境（メタ表と §14.1）を、決定（D-21: 開発は Ubuntu と Docker）に合わせた | 決定・台帳・同じ頁の別の所との照合で見つけた誤りの直し |
+| 2026-12-31 | §1 の全体図 2 枚（図 A-20・図 A-01）と、その説明を、アーキテクチャ全体像と同じ新しい図に替えた | 同じ番号の図を、どの頁でも同じにするため |
 
 ## PM-02 事前整理の計画 — 2 月の要件定義を始められる状態にする（〜2027-01-29）
 
@@ -57,6 +260,7 @@
 | 2026-12-18 | 事前整理の作業 3-1・3-2 の「サブ 7 本」を 9 本にした（インプリメント設計「エージェントチームとハーネス」「BDD のループ」の追加に合わせた） | サブ設計の追加に伴う整合 |
 | 2026-12-31 | §0 の期限を過ぎた未決の件数を 12/31 時点の 32 件（台帳 §3 の期限別の合計）に直し、§2 の「食い違い 5 点の反映」に 1 点が解消済みであることを足した | 決定・台帳・同じ頁の別の所との照合で見つけた誤りの直し |
 | 2026-12-31 | 週の表と週次スケジュール（図 N-01）の「期限を過ぎた未決 7 件」を「期限が 12/12 の未決 7 件」に直した | 12/31 時点の期限を過ぎた件数（32 件）と読み違えないため |
+| 2026-12-31 | 全体図と製品構成の図を指す所を、描き直した図に合わせた | 全体図（図 A-20・図 A-01）を描き直し、製品構成（図 A-03）を図 A-01 に統合したため |
 
 ## PM-03 成果物一覧 — 要件定義までと要件定義から
 
@@ -82,6 +286,7 @@
 | 2026-12-21 | AI 駆動開発標準の章 9 を「Plugin 配布標準」から「ハーネスの配布標準（D-20）」にした | 独立レビュー 2 回目の指摘 |
 | 2026-12-22 | D-5・G-5 の材料の節の説明を、インプリメント設計「エージェントチームとハーネス」§7 の新しい中身に合わせた | §7 の決定の影響 |
 | 2026-12-31 | E-2 技術スタック前提の「Next.js」を、インフラ構成 §4 に合わせて「画面は TypeScript（枠組みは未決）」に直した | 決定・台帳・同じ頁の別の所との照合で見つけた誤りの直し |
+| 2026-12-31 | N24 の件数を、台帳の集計（12/31 時点で 32 件）に合わせた | 台帳 §3 の期限別の合計と件数が違っていた。期限は変えていない |
 
 ## PM-04 未決事項台帳
 
@@ -118,6 +323,8 @@
 | 2026-12-21 | D-20・D-21 にオーナーの言葉の原文を足した（D-20 では、Plugin を採らないのは筆者の読みと書いた）。D-21 の AWS の扱いをインプリメント設計「エージェントチームとハーネス」 §8.9 に揃え（AWS は plan まで進めて人の承認で止める）、オーナーの言葉（AWS も自律でデプロイまで）との差を未確認と書いた。§5.1 の D-20 の残りに試しのリポジトリの同期の経路を書き、D-20・D-21 の参照先を足した | 独立レビューの指摘 |
 | 2026-12-21 | 起票前の候補 N54（AWS を人の承認なしで反映まで進めるか）を足した。候補は 49 件。D-21 の決定の欄から AWS を plan で止める記述を外して残り（N54・確認事項一覧 AI-08-52）に移し、PoC は承認の環境を置かず PR のマージで反映すると書いた。D-20 の理由の「直せる」を、案件の中で読める（直したものは同期で衝突として PR に出る）にした。§5.1 に N54 を足し、§5.2 の索引を書き出し直した | 独立レビュー 2 回目の指摘 |
 | 2026-12-21 | 起票前の候補 N55（案件のリポジトリと Pages の公開範囲）を足した。候補は 50 件。D-17 の効く箇所にハーネスの知見集を足した | ハーネスの知見集の L2 レビューの指摘（公開範囲が台帳に無いまま本文で推していた） |
+| 2026-12-31 | N24 の件数を、§3 の集計（12/31 時点で 32 件）に合わせた | 同じ台帳の中で件数が違っていた。期限は変えていない |
+| 2026-12-31 | 全体図と製品構成の図を指す所を、描き直した図に合わせた | 全体図（図 A-20・図 A-01）を描き直し、製品構成（図 A-03）を図 A-01 に統合したため |
 
 ## PM-05 図の棚卸し（5W2H）
 
@@ -159,6 +366,7 @@
 | 2026-12-21 | A-32 の説明の置き場所を「Plugin」から「汎用版のリポジトリ（写して同期する）」にした | 独立レビューの指摘 |
 | 2026-12-22 | 図 A-33 を「案件の種別とチーム」に改め、図 A-26 の説明を合わせた | インプリメント設計「エージェントチームとハーネス」§7 の決定の影響 |
 | 2026-12-31 | 未決の期限分布（図 N-02）の件数を台帳 §3 に、ドキュメント立ち位置（図 O-01）の文書数を 23 とサブ文書 01〜10 に合わせ、§4 の作る順で実装済みの 5 枚（システム全体構成・顧客改修受付の仕組み・標準化の単位・目標 120 億への道筋・価格と業務範囲のポジショニング）に ✅ を付けた。図 O-01 の決定の件数（19 → 21）は、台帳 §3 の集計から読む形にした | 決定・台帳・同じ頁の別の所との照合で見つけた誤りの直し |
+| 2026-12-31 | ドキュメント立ち位置（図 O-01）を全部の文書（37 本）に載せる形に描き直し、図 B-16 を足した | 描き方と書き方を全部の頁でそろえるため。決定・未決・数値・日付は変えていない |
 
 ## PM-06 改版履歴
 
@@ -190,6 +398,7 @@
 | 2026-12-21 | AI 駆動開発の将来像の節の 5 を、他の案件へ配る運用を汎用版のリポジトリの形（D-20）にして書き直した。エージェントチームとハーネスの節の 19 を汎用版のリポジトリで型を配る形に書き直し、44 に試しのリポジトリへの同期の経路、50 を直しの効きだけにし、51（費用を累計と読んだ根拠）・52（D-21 の AWS の扱いをオーナーに確かめていない）を足した | 独立レビューの指摘 |
 | 2026-12-21 | エージェントチームとハーネスの節の 6 の Skill の数を約 20（§8.4 の表で 24）にした。44〜48 の節の指しを本文で扱っている節に直した。52 に N54 と PoC の分を足した | 独立レビュー 2 回目の指摘 |
 | 2026-12-31 | システム構成の項目の Kafka の言い切りを外し、6 項目の参照先を Q-35 に直した。開発環境の項目を D-21 に、事前整理の計画の期限の項目を 12/31 時点に合わせた | 決定・台帳・同じ頁の別の所との照合で見つけた誤りの直し |
+| 2026-12-31 | 全体図と製品構成の図を指す所を、描き直した図に合わせた | 全体図（図 A-20・図 A-01）を描き直し、製品構成（図 A-03）を図 A-01 に統合したため |
 
 ## AR-00 00 — アーキテクチャ全体像（ブループリント）
 
@@ -211,6 +420,7 @@
 | 2026-12-17 | §1.1 を名称で始める形に書き換え、ブループリントの読み取りの断り書き（Simple Icons の帰属文を含む）と §1.4（名前が揃っていない箇所）を削除。§1.4 にあった事実のうち、共通トランザクションの数え方とスキーマの未割り当ては確認事項一覧の AR-00-20・21 へ移した。§2・§3 の業務アプリをブループリント原本の 4 群に組み替え（会計の群から経費・明細発行を勤怠・経費・明細の群へ。仮で Q-39）。システムアーキテクチャ全体図（図 A-01）に AWS・PostgreSQL・言語のアイコンを付けた。全体イメージ詳細（図 A-20）の Aurora PostgreSQL の文字の重なりを直した | オーナー指示 |
 | 2026-12-17 | §1.3 の段ごとの対応の業務アプリの行で、旧称「統合」を「サービス HUB」に直した（言語の混在は業務アプリとサービス HUB の間の 1 本に限る）。製品構成（図 A-03）の共通マスタの例を「勘定科目・税区分」から「共通コード・コード対応表」に、全体イメージ詳細（図 A-20）のハブサービス（MDM）から採番を外した（採番はサービス HUB）。図の下端に、システム構成のレイヤー（図 A-19）での位置を示す札の帯を付け、製品の箱に AWS・PostgreSQL・Claude Code・GitHub などのアイコンを付けた | オーナー指示（アーキテクチャ図の記載の矛盾を最新に合わせる） |
 | 2026-12-31 | 「1 月の要件定義・概要設計」を、1/31 の意味の決定（D-10）に合わせて「要件定義・概要設計」に改めた。開発環境を決定（D-21）、本番の OS・ミドルを仮置きと分けて書いた | 決定・台帳・同じ頁の別の所との照合で見つけた誤りの直し |
+| 2026-12-31 | GrowthNow 全体イメージ詳細（図 A-20）・システムアーキテクチャ全体図（図 A-01）・データベースの成熟度（図 A-02）を描き直した | 描き方と書き方を全部の頁でそろえるため。決定・未決・数値・日付は変えていない |
 
 ## AR-01 01 — ビジネスアーキテクチャ（事業の全体・顧客・訴求点と、業務の流れ）
 
@@ -233,6 +443,7 @@
 | 2026-12-18 | レベル 2〜3 をターゲットにすることを「オーナーの意向」から「オーナー決定」に改めた（§0・§2.1・§2.5.4・図 Y-07） | オーナー確認（レベル 2〜3 のターゲットを D-16 に決定として記録してよい） |
 | 2026-12-18 | L2 の軽微な指摘を反映。D-16 の「アップセル」の意味を執筆者の読みと明記。守秘義務の懸念で、営業での利用が N31 の問いに入っていないことを書いた | L2 レビュー |
 | 2026-12-18 | 全体を簡潔にした（図を除く本文 約 2.4 万字 → 約 1.8 万字）。節番号は変えていない。最終的なターゲット（図 Y-08）を §2 の冒頭に追加。本文中の指示の経緯と発言の原文を外し、§0 に表記（決定番号・「（案）」・「（見立て）」）を置いた。§1.2 の道筋とアップセル・置き換え・クロスセルの 2 表を 1 表に、§2.5.1 の指標の構成と §2.5.3 の採らなかった設問を折りたたみに、§2.5.2 のレベル 6 行を 3 段に、§4.1 の「支える構造」の列を表の下の 1 文にまとめた。§8 の「文書なし」を 3 行に数え直した（原価の行が漏れていた） | オーナー指示（2026-12-18「明日記載内容を簡潔にまとめられそうな箇所をまとめる。※最終的なターゲットは絵も使用して分かりやすく表現したいかな」）。本文から外した §3 の守りと攻めの指示の原文は 2026-12-18「訴求としてどこが減るか？だけではなくデータに基づいた経営判断など攻めにできる部分も入れたいかな」 |
+| 2026-12-31 | 業務の流れと人手の箇所（図 Y-05）と、事業の全体（図 Y-06）を描き直した | 描き方と書き方を全部の頁でそろえるため。決定・未決・数値・日付は変えていない |
 
 ## AR-02 02 — システム構成（正本・連携・データベース・レイヤー）
 
@@ -310,6 +521,7 @@
 | 2026-12-17 | 冒頭（メタ表の後）に「文書の立ち位置」（ドキュメント立ち位置の図。O-01）を置いた。シリーズの箱を現在地にし、左上に「この文書」を示す | オーナー指示（サブ系の文書の冒頭にも文書の立ち位置の図） |
 | 2026-12-31 | §2.4 の前文を同じ節の表に合わせ、相手の文書をシステム構成・インフラ構成に、揃っていない点を 1〜4 の 4 点（5 は解消済み）に直した | 決定・台帳・同じ頁の別の所との照合で見つけた誤りの直し |
 | 2026-12-31 | データ管理の段階 1 の時期を「要件定義中（〜1 月）」から「事前整理中（〜1 月）」に直した（§8 の表と、データ管理の段階の図 A-09） | 1/31 は 2 月に要件定義を始められる状態にする期限と決まっている（D-10）ため。1 月の時期は変えず、呼び名を合わせた（筆者の読み） |
+| 2026-12-31 | 全体図と製品構成の図を指す所を、描き直した図に合わせた | 全体図（図 A-20・図 A-01）を描き直し、製品構成（図 A-03）を図 A-01 に統合したため |
 
 ## AR-06 06 AI 駆動開発の将来像 — 業務とデータの知識から、データモデルとアプリ構成を作る
 
@@ -529,6 +741,7 @@
 | 2026-12-17 | である調・体言止めに統一。文書と図を名称で指す形に書き換え（番号・ID・略称だけの参照をなくす）。Q / N / D に要旨を添え、呼び名（データ HUB・ハブサービス（MDM）・種類付きの段階・業務アプリの 4 群）を揃えた | オーナー指示（成果物全体の文体と名称の統一） |
 | 2026-12-18 | §4 の「用語が分からなくなったら §5 に戻ること」を、各トピックの §5（用語）と書いた（本書に §5 は無い） | 横断の検査の初回の実行（2026-12-18 オーナー指示の仕組み） |
 | 2026-12-31 | 想定本数の合計を、表の足し算に合わせて 29〜34 本に直した | 決定・台帳・同じ頁の別の所との照合で見つけた誤りの直し |
+| 2026-12-31 | 期限の表に問いの名前を添え、重点の部の 2 つの表を 1 つにまとめた | 描き方と書き方を全部の頁でそろえるため。決定・未決・数値・日付は変えていない |
 
 ## LB-01 01 — ERP とは何か
 
@@ -541,6 +754,7 @@
 | 2026-12-09 | §2.3 の各モジュールの成熟度（HCM ほぼ完成 / 販売管理ベータ / 生産管理 PoC / 連携は全て未実装）を記載。未確認事項 1 を一部解消 | オーナー確認 |
 | 2026-12-17 | 「7. 未確認事項」を確認事項一覧へ移した（6 章構成）。経緯の語り（【更新】・判明の経緯）を外し、§2.3 の表の 1 列目を短くした。冒頭メタ表に「履歴・確認事項」行を追加 | オーナー指示 2026-12-17（成果物本体には成果物の内容だけを書く） |
 | 2026-12-17 | である調・体言止めに統一。文書と図を名称で指す形に書き換え（番号・ID・略称だけの参照をなくす）。Q / N / D に要旨を添え、呼び名（データ HUB・ハブサービス（MDM）・種類付きの段階・業務アプリの 4 群）を揃えた | オーナー指示（成果物全体の文体と名称の統一） |
+| 2026-12-31 | 図 2 枚（ERP が解くこと・会計への仕訳の出どころ）を描き直し、モジュールの表を対象と成熟度だけにした | 描き方と書き方を全部の頁でそろえるため。決定・未決・数値・日付は変えていない |
 
 ## LB-02 02 — 会計の基本
 
@@ -551,6 +765,7 @@
 | 2026-12-08 | 作成 | — |
 | 2026-12-17 | 「7. 未確認事項」を確認事項一覧へ移した（6 章構成）。§2.4 の「販売・購買モジュールを持たない可能性」を、[ERP 入門「ERP とは何か」](basics/01-erp-toha.md)に合わせて「O2C は販売管理（既存アプリ）、P2P は購買が対象か未確認（Q-31）」に直した。表の 1 列目を短くした。冒頭メタ表に「履歴・確認事項」行を追加 | オーナー指示 2026-12-17（成果物本体には成果物の内容だけを書く） |
 | 2026-12-17 | である調・体言止めに統一。文書と図を名称で指す形に書き換え（番号・ID・略称だけの参照をなくす）。Q / N / D に要旨を添え、呼び名（データ HUB・ハブサービス（MDM）・種類付きの段階・業務アプリの 4 群）を揃えた | オーナー指示（成果物全体の文体と名称の統一） |
+| 2026-12-31 | 不変条件の表を、業務の言葉を先に書く形にした | 描き方と書き方を全部の頁でそろえるため。決定・未決・数値・日付は変えていない |
 
 ## LB-03 03 — マスタと履歴
 
@@ -562,6 +777,8 @@
 | 2026-12-17 | 「7. 未確認事項」を確認事項一覧へ移した（6 章構成）。表の 1 列目を短くした。冒頭メタ表に「履歴・確認事項」行を追加 | オーナー指示 2026-12-17（成果物本体には成果物の内容だけを書く） |
 | 2026-12-17 | である調・体言止めに統一。文書と図を名称で指す形に書き換え（番号・ID・略称だけの参照をなくす）。Q / N / D に要旨を添え、呼び名（データ HUB・ハブサービス（MDM）・種類付きの段階・業務アプリの 4 群）を揃えた | オーナー指示（成果物全体の文体と名称の統一） |
 | 2026-12-31 | 履歴の終了日の説明を、照会の例（終了日を含まない）に合わせて「次の発令日（この日は含まない）」に直した | 決定・台帳・同じ頁の別の所との照合で見つけた誤りの直し |
+| 2026-12-31 | 所属の履歴と基準日の図（図 B-16）を足し、照会の SQL を折りたたんだ | 描き方と書き方を全部の頁でそろえるため。決定・未決・数値・日付は変えていない |
+| 2026-12-31 | 基準日で所属を引く SQL を、終了日が空（無期限）の行も返る形に直した | 同じ節の列の説明「無ければ無期限」と合っていなかった |
 
 ## LB-04 04 — インボイス制度と電子帳簿保存法
 
@@ -572,6 +789,7 @@
 | 2026-12-08 | 作成。国税庁のページ 2 件を curl で取得して記述 | — |
 | 2026-12-17 | 「7. 未確認事項」を確認事項一覧へ移した（6 章構成）。本文の「§7」参照を確認事項一覧の番号に置き換え、表の 1 列目を短くした。冒頭メタ表に「履歴・確認事項」行を追加 | オーナー指示 2026-12-17（成果物本体には成果物の内容だけを書く） |
 | 2026-12-17 | である調・体言止めに統一。文書と図を名称で指す形に書き換え（番号・ID・略称だけの参照をなくす）。Q / N / D に要旨を添え、呼び名（データ HUB・ハブサービス（MDM）・種類付きの段階・業務アプリの 4 群）を揃えた | オーナー指示（成果物全体の文体と名称の統一） |
+| 2026-12-31 | 消費税と仕入税額控除の図（図 B-03）を描き直し、記載事項 6 項目の 2 つの表を 1 つにまとめた | 描き方と書き方を全部の頁でそろえるため。決定・未決・数値・日付は変えていない |
 
 ## LB-05 05 — 全データ保有とマルチテナント
 
@@ -583,6 +801,7 @@
 | 2026-12-17 | 「7. 未確認事項」を確認事項一覧へ移した（6 章構成）。表の 1 列目を短くした。冒頭メタ表に「履歴・確認事項」行を追加 | オーナー指示 2026-12-17（成果物本体には成果物の内容だけを書く） |
 | 2026-12-17 | である調・体言止めに統一。文書と図を名称で指す形に書き換え（番号・ID・略称だけの参照をなくす）。Q / N / D に要旨を添え、呼び名（データ HUB・ハブサービス（MDM）・種類付きの段階・業務アプリの 4 群）を揃えた | オーナー指示（成果物全体の文体と名称の統一） |
 | 2026-12-31 | 出典の表の D-03 を、決定済み（目標値）の書き方に直した | 決定・台帳・同じ頁の別の所との照合で見つけた誤りの直し |
+| 2026-12-31 | 問いと決定の番号の前に、中身の言葉を置いた | 描き方と書き方を全部の頁でそろえるため。決定・未決・数値・日付は変えていない |
 
 ## LB-06 06 — 世の中の ERP と GrowthNow の差別化
 
@@ -598,6 +817,7 @@
 | 2026-12-17 | である調・体言止めに統一。文書と図を名称で指す形に書き換え（番号・ID・略称だけの参照をなくす）。Q / N / D に要旨を添え、呼び名（データ HUB・ハブサービス（MDM）・種類付きの段階・業務アプリの 4 群）を揃えた | オーナー指示（成果物全体の文体と名称の統一） |
 | 2026-12-17 | 既存 830 社が移らないリスクの行で、Q-13 の参照を D-16（既存顧客をアップセルで移す）に書き換えた | オーナー決定（D-16: ターゲットと道筋、旧 Q-13） |
 | 2026-12-31 | 価格と業務範囲のポジショニング（図 Y-02）の注記の D-03 を、決定済み（目標値）の書き方に直した | 決定・台帳・同じ頁の別の所との照合で見つけた誤りの直し |
+| 2026-12-31 | 図 2 枚（価格と業務範囲・機能の比較）を描き直し、差別化の結論を箇条にまとめた | 描き方と書き方を全部の頁でそろえるため。決定・未決・数値・日付は変えていない |
 
 ## LB-30 30 — 生産管理の業務
 
@@ -608,6 +828,7 @@
 | 2026-12-15 | 作成。§4.2 の起票候補 2 件（対象の生産形態、既存 830 社の内訳）を、未決事項台帳の「確認していないこと」に候補として書き添えた（起票はしていない） | — |
 | 2026-12-17 | 「7. 未確認事項」を確認事項一覧へ、§4.2 の起票候補の表を未決事項台帳へ移した。冒頭メタ表に「履歴・確認事項」行を追加。表の 1 列目を短くし（§2.1・§2.7・§4.6・§6）、全体を簡潔にした | オーナー指示 2026-12-17（成果物本体には成果物の内容だけを書く） |
 | 2026-12-17 | である調・体言止めに統一。文書と図を名称で指す形に書き換え（番号・ID・略称だけの参照をなくす）。Q / N / D に要旨を添え、呼び名（データ HUB・ハブサービス（MDM）・種類付きの段階・業務アプリの 4 群）を揃えた | オーナー指示（成果物全体の文体と名称の統一） |
+| 2026-12-31 | 図 2 枚（業務の流れ・生産形態）を描き直し、図と重なる表の列を外した | 描き方と書き方を全部の頁でそろえるため。決定・未決・数値・日付は変えていない |
 
 ## LB-31 31 — 生産管理システムに必要な機能
 
@@ -618,6 +839,7 @@
 | 2026-12-15 | 作成 | — |
 | 2026-12-17 | 「7. 未確認事項」を確認事項一覧へ、§4.8 の起票候補の表を未決事項台帳へ移した。冒頭メタ表に「履歴・確認事項」行を追加。表の 1 列目を短くし（§2.3・§3.1・§3.4・§4.1・§6）、全体を簡潔にした | オーナー指示 2026-12-17（成果物本体には成果物の内容だけを書く） |
 | 2026-12-17 | である調・体言止めに統一。文書と図を名称で指す形に書き換え（番号・ID・略称だけの参照をなくす）。Q / N / D に要旨を添え、呼び名（データ HUB・ハブサービス（MDM）・種類付きの段階・業務アプリの 4 群）を揃えた | オーナー指示（成果物全体の文体と名称の統一） |
+| 2026-12-31 | 図 4 枚（機能の全体・所要量計算・指図の状態・原価の流れ）を描き直し、長い表のセルを割った | 描き方と書き方を全部の頁でそろえるため。決定・未決・数値・日付は変えていない |
 
 ## LB-32 32 — 生産管理の業務フロー（だれが・いつ・何を）
 
@@ -629,6 +851,7 @@
 | 2026-12-17 | 「7. 未確認事項」を確認事項一覧へ移した。冒頭メタ表に「履歴・確認事項」行を追加。表の 1 列目を短くし（§3.4・§4.3・§6）、全体を簡潔にした | オーナー指示 2026-12-17（成果物本体には成果物の内容だけを書く） |
 | 2026-12-17 | である調・体言止めに統一。文書と図を名称で指す形に書き換え（番号・ID・略称だけの参照をなくす）。Q / N / D に要旨を添え、呼び名（データ HUB・ハブサービス（MDM）・種類付きの段階・業務アプリの 4 群）を揃えた | オーナー指示（成果物全体の文体と名称の統一） |
 | 2026-12-17 | ビジネスアーキテクチャへの参照を §1.1 から §4.1 に直した | オーナー指示（ビジネスアーキテクチャを事業の全体・収益・顧客・訴求点から整理） |
+| 2026-12-31 | 業務フローを 1 枚（図 B-10）にまとめ、周期の図（図 B-12）を描き直した。後半だけの図（図 B-11）は B-10 に含めた | 描き方と書き方を全部の頁でそろえるため。決定・未決・数値・日付は変えていない |
 
 ## LB-33 33 — 生産管理の用語集
 
@@ -640,6 +863,7 @@
 | 2026-12-17 | 「7. 未確認事項」を確認事項一覧へ移した。冒頭メタ表に「履歴・確認事項」行を追加。表の 1 列目を短くし（§5.1・§6）、全体を簡潔にした | オーナー指示 2026-12-17（成果物本体には成果物の内容だけを書く） |
 | 2026-12-17 | である調・体言止めに統一。文書と図を名称で指す形に書き換え（番号・ID・略称だけの参照をなくす）。Q / N / D に要旨を添え、呼び名（データ HUB・ハブサービス（MDM）・種類付きの段階・業務アプリの 4 群）を揃えた | オーナー指示（成果物全体の文体と名称の統一） |
 | 2026-12-31 | §4.1 の別名から、同じ用語集の §2.4 で別の意味に使っている「手配」（発注の別名）と「外製」（外注の別名）を外した | 同じ頁の言葉と混同しないため |
+| 2026-12-31 | 外注の法律の行を短くし、対象の決まり方を表の下へ移した | 描き方と書き方を全部の頁でそろえるため。決定・未決・数値・日付は変えていない |
 
 ## LB-60 60 — メタデータハブ入門（AWS Glue Data Catalog・re:Invent 2026 ANT313・AWS Context を読む）
 
@@ -653,6 +877,7 @@
 | 2026-12-17 | である調・体言止めに統一。文書と図を名称で指す形に書き換え（番号・ID・略称だけの参照をなくす）。Q / N / D に要旨を添え、呼び名（データ HUB・ハブサービス（MDM）・種類付きの段階・業務アプリの 4 群）を揃えた | オーナー指示（成果物全体の文体と名称の統一） |
 | 2026-12-17 | メタデータハブ入門の図（B-13〜B-15）の製品の箱に、AWS・Claude Code などのアイコンを付けた | オーナー指示（アーキテクチャ図の記載の矛盾を最新に合わせる） |
 | 2026-12-31 | 確認事項の範囲を LB-60-1〜LB-60-16 に直した | 決定・台帳・同じ頁の別の所との照合で見つけた誤りの直し |
+| 2026-12-31 | 図 3 枚（全体像・デモの流れ・データ基盤）を描き直し、機能ごとの説明を表と箇条へ移した | 描き方と書き方を全部の頁でそろえるため。決定・未決・数値・日付は変えていない |
 
 ---
 
