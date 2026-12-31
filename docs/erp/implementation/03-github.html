@@ -439,10 +439,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>GitHub は、AI と人が同じ経路で触る場所である。</strong> 画面操作に頼らず <code>gh</code> コマンドで扱えるため、Claude Code も人も同じ Issue・PR・Actions を使う。<a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> の AI 駆動開発のブループリント（直近）（図 A-10）では「ソリューション」の上段に当たる。</p>
 <hr>
 <h2 id="h0">1. 扱う仕組み</h2>
+<p>本書が受け持つのは、次の 2 つの工程の仕組みである（番号の L は<a href="../system-implementation-design.html">システムインプリメント設計</a> §3）。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>#</th><th>仕組み</th><th>状況（2026-12-07 実測）</th><th>根拠（実測）</th></tr></thead><tbody>
-<tr><td>L-11</td><td>コードレビュー</td><td><span class="badge b-warn">🔶 一部</span></td><td>3 層レビューは<strong>成果物（図・文書）向け</strong>。コード向けでない</td></tr>
-<tr><td>L-12</td><td>CI/CD</td><td><span class="badge b-warn">🔶 一部</span></td><td>Actions は 8 本あるが運営自動化。案件用テンプレ無し</td></tr>
+<thead><tr><th>仕組み（番号）</th><th>状況（2026-12-07 実測）</th><th>根拠（実測）</th></tr></thead><tbody>
+<tr><td>コードレビュー（L-11）</td><td><span class="badge b-warn">🔶 一部</span></td><td>3 層レビューは<strong>成果物（図・文書）向け</strong>。コード向けでない</td></tr>
+<tr><td>CI/CD（L-12）</td><td><span class="badge b-warn">🔶 一部</span></td><td>Actions は 8 本あるが運営自動化。案件用テンプレ無し</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h1">2. 運用の標準</h2>
@@ -458,21 +459,32 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <blockquote><strong>CI で失敗が成功に偽装された実例がある。</strong> パイプで繋ぐと直前のコマンドの失敗が消えるためで、ログ上は緑だった。</blockquote>
 <hr>
 <h2 id="h2">3. 知識と生成物を守る設定（インプリメント設計「知識からデータモデル・アプリ構成を作る」の仕組みで使う）</h2>
-<p><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> の手順 1〜9 のうち、GitHub が受け持つところの設定である。</p>
+<p><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> の手順 1〜9 のうち、GitHub が受け持つところの設定である。右の列は本リポジトリでの実績で、中身は表の下の箇条にある。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>設定</th><th>中身</th><th>本リポジトリでの実績</th></tr></thead><tbody>
-<tr><td>Issue テンプレート</td><td><code>case-intake</code>: 対象業務・規模・既存システム・期限・依存する未決</td><td>無し（テンプレートは未使用）</td></tr>
-<tr><td>Projects</td><td>案件ボード。手順の状態（生成中・検査中・承認待ち）</td><td><strong>あり</strong>（TODO の同期で Projects v2 を使用）</td></tr>
-<tr><td>ブランチの命名</td><td><code>{案件}/model/{日付}</code>、<code>{案件}/arch/{日付}</code></td><td>あり（<code>{組織}/{種別}/{日付}-{概要}</code>）</td></tr>
-<tr><td><strong>CODEOWNERS</strong></td><td><code>knowledge/model/</code> → データスチュワード、<code>knowledge/arch/</code> → アーキ担当、<code>knowledge/decisions/</code> → PM</td><td><strong>無し</strong>（2026-12-15 確認）</td></tr>
-<tr><td><strong>ルールセット（main の保護）</strong></td><td>PR 必須、検査 V1〜V8 の合格が必須、CODEOWNERS の承認が必須</td><td><strong>無し</strong>（ルールセット 0 件。2026-12-15 に API で確認）</td></tr>
-<tr><td>Actions <code>validate</code></td><td>V1〜V8 を PR ごとに</td><td><strong>無し</strong>（L0 に当たる検査はスクリプトで手元実行。Actions では動かしていない）</td></tr>
-<tr><td>Actions <code>review</code></td><td>Claude による PR レビュー（L2）</td><td><strong>あり</strong>（<code>claude-code-review.yml</code>）</td></tr>
-<tr><td>Actions <code>publish</code></td><td>台帳と ER を Pages に公開</td><td>一部（日次ダイジェスト <code>daily-digest-automation.yml</code> と TodoInsights <code>daily-insights-sync.yml</code> は Actions で HTML を作り main に commit して Pages で配信。ERP の HTML（<code>docs/erp/</code>）は手元で生成して commit しており、Actions では作っていない）</td></tr>
-<tr><td>Actions <code>sync</code>（G3）</td><td>Glue Data Catalog へ同期</td><td>無し</td></tr>
+<tr><td>Issue テンプレート</td><td><code>case-intake</code>: 対象業務・規模・既存システム・期限・依存する未決</td><td>無し</td></tr>
+<tr><td>Projects</td><td>案件ボード。手順の状態（生成中・検査中・承認待ち）</td><td><strong>あり</strong></td></tr>
+<tr><td>ブランチの命名</td><td><code>{案件}/model/{日付}</code>、<code>{案件}/arch/{日付}</code></td><td>あり</td></tr>
+<tr><td><strong>CODEOWNERS</strong></td><td><code>knowledge/model/</code> → データスチュワード、<code>knowledge/arch/</code> → アーキ担当、<code>knowledge/decisions/</code> → PM</td><td><strong>無し</strong></td></tr>
+<tr><td><strong>ルールセット（main の保護）</strong></td><td>PR 必須、検査 V1〜V8 の合格が必須、CODEOWNERS の承認が必須</td><td><strong>無し</strong></td></tr>
+<tr><td>Actions <code>validate</code></td><td>V1〜V8 を PR ごとに</td><td><strong>無し</strong></td></tr>
+<tr><td>Actions <code>review</code></td><td>Claude による PR レビュー（3 層レビューの 3 層目 L2）</td><td><strong>あり</strong></td></tr>
+<tr><td>Actions <code>publish</code></td><td>台帳と ER を Pages に公開</td><td>一部</td></tr>
+<tr><td>Actions <code>sync</code>（生成の段階 G3）</td><td>Glue Data Catalog へ同期</td><td>無し</td></tr>
 <tr><td>タグ（知識の版）</td><td>生成時にどの版の知識を読んだかを PR に記録し、再現できるようにする</td><td>無し</td></tr>
 </tbody></table></div>
-<p><strong>CODEOWNERS とルールセットは本リポジトリで使っていない</strong>（オーナー 1 人の運用で、承認者を分ける必要がない）。人が承認する仕組みの中心なので、G1 で最初に試す。</p>
+<p>本リポジトリでの実績の中身は次のとおり。</p>
+<ul>
+<li><strong>Issue テンプレート</strong>: テンプレートは未使用</li>
+<li><strong>Projects</strong>: TODO の同期で Projects v2 を使用</li>
+<li><strong>ブランチの命名</strong>: 本リポジトリの形は <code>{組織}/{種別}/{日付}-{概要}</code></li>
+<li><strong>CODEOWNERS</strong>: 無いことを 2026-12-15 に確認</li>
+<li><strong>ルールセット</strong>: 0 件（2026-12-15 に API で確認）</li>
+<li><strong>Actions <code>validate</code></strong>: 3 層レビューの 1 層目（L0）に当たる検査はスクリプトで手元実行。Actions では動かしていない</li>
+<li><strong>Actions <code>review</code></strong>: <code>claude-code-review.yml</code></li>
+<li><strong>Actions <code>publish</code></strong>: 日次ダイジェスト（<code>daily-digest-automation.yml</code>）と TodoInsights（<code>daily-insights-sync.yml</code>）は、Actions で HTML を作り main に commit して Pages で配信。ERP の HTML（<code>docs/erp/</code>）は手元で生成して commit しており、Actions では作っていない</li>
+</ul>
+<p><strong>CODEOWNERS とルールセットは本リポジトリで使っていない</strong>（オーナー 1 人の運用で、承認者を分ける必要がない）。人が承認する仕組みの中心なので、生成の段階 G1 で最初に試す。</p>
 <hr>
 <h2 id="h3">関連</h2>
 <ul>
@@ -480,7 +492,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a></li>
 <li><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — AI 駆動開発のブループリント（直近）（図 A-10）/ 生成の流れ（図 A-12）</li>
 </ul>
-  <p class="updated">生成: 2026-12-31 19:22</p>
+  <p class="updated">生成: 2026-12-31 19:55</p>
 </div>
 
 <div id="figBar">

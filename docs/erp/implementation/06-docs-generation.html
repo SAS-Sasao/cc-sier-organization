@@ -443,6 +443,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <hr>
 <h2 id="h1">2. 形式ごとの現状と方式</h2>
+<p>いま書き出せるのは HTML と Excel で、Word と PowerPoint の書き出しは無い。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>形式</th><th>現状</th><th>必要なもの</th></tr></thead><tbody>
 <tr><td>HTML</td><td>✅ 仕組みあり</td><td><span class="badge b-mute">—</span></td></tr>
@@ -451,44 +452,49 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>PowerPoint</strong></td><td>❌ <strong>無し</strong></td><td>企画・投資判断資料</td></tr>
 </tbody></table></div>
 <h3>2.1 方式の案</h3>
+<p>次の図は、原本の Markdown から HTML・Word・PowerPoint への書き出しである（Excel は上の表のとおり別の仕組みで作る）。左の原本から右へ読む。破線はまだ無い書き出しを示す。</p>
 <!-- diagram:e-05 -->
 <div class="fig">
-<svg viewBox="0 0 840 292" role="img" aria-label="ドキュメントの変換。Markdown を原本として HTML・Word・PowerPoint を生成する。HTML は実装済み、Word と PowerPoint は未実装。" style="width:100%;height:auto;min-width:min(100%,688px);max-width:840px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
-  <defs>
-  <marker id="arE5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
-  <marker id="arAE5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
-  <marker id="arWE5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
-  <marker id="arNE5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
-  <filter id="shE5" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
-  <filter id="shlE5" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
-  <linearGradient id="gAE5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
-  </defs>
-  <rect x="24" y="78" width="250" height="84" rx="13" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6" filter="url(#shlE5)"/>
-  <circle cx="60" cy="120" r="19" fill="color-mix(in srgb,var(--accent) 16%,transparent)" stroke="var(--accent)" stroke-width="1.6"/><g fill="none" stroke="var(--accent)" stroke-width="2.12" stroke-linejoin="round"><path d="M53.8744,110.576 h8.0104 l4.240799999999999,4.240799999999999 v14.607199999999999 h-12.251199999999999 Z"/><path d="M56.7016,120.4712 h6.5968"/><path d="M56.7016,124.2408 h6.5968"/></g>
-  <text x="90" y="112" font-size="15" font-weight="700" fill="var(--text)">Markdown</text>
-  <text x="90" y="131" font-size="10.5" fill="var(--muted)">原本。Git で差分管理</text>
-  <text x="90" y="148" font-size="10" fill="var(--accent)">ここだけを編集する</text>
-  <path d="M282,120 C340,120 340,50 396,50" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arE5)"/>
-  <rect x="404" y="24" width="300" height="52" rx="11" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.8" filter="url(#shE5)"/>
-  <text x="424" y="47" font-size="13.5" font-weight="700" fill="var(--text)">HTML</text>
-  <text x="424" y="64" font-size="10" fill="var(--muted)">読む用・GitHub Pages</text>
-  <rect x="642" y="40" width="54" height="20" rx="10" fill="color-mix(in srgb,var(--ok) 15%,transparent)" stroke="var(--ok)"/>
-  <text x="669" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ok)">あり</text>
-  <path d="M282,120 C340,120 340,122 396,122" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arE5)"/>
-  <rect x="404" y="96" width="300" height="52" rx="11" fill="var(--bg2)" stroke="var(--ng)" stroke-width="1.8" filter="url(#shE5)"/>
-  <text x="424" y="119" font-size="13.5" font-weight="700" fill="var(--text)">Word</text>
-  <text x="424" y="136" font-size="10" fill="var(--muted)">要件定義書・設計書</text>
-  <rect x="642" y="112" width="54" height="20" rx="10" fill="color-mix(in srgb,var(--ng) 15%,transparent)" stroke="var(--ng)"/>
-  <text x="669" y="126" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ng)">無し</text>
-  <path d="M282,120 C340,120 340,194 396,194" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#arE5)"/>
-  <rect x="404" y="168" width="300" height="52" rx="11" fill="var(--bg2)" stroke="var(--ng)" stroke-width="1.8" filter="url(#shE5)"/>
-  <text x="424" y="191" font-size="13.5" font-weight="700" fill="var(--text)">PowerPoint</text>
-  <text x="424" y="208" font-size="10" fill="var(--muted)">企画・投資判断資料</text>
-  <rect x="642" y="184" width="54" height="20" rx="10" fill="color-mix(in srgb,var(--ng) 15%,transparent)" stroke="var(--ng)"/>
-  <text x="669" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ng)">無し</text>
-  <rect x="24" y="234" width="792" height="44" rx="10" fill="var(--bg3)" stroke="var(--warn)" stroke-dasharray="6 5"/>
-  <text x="40" y="254" font-size="10.5" font-weight="700" fill="var(--text)">Office 側を直接編集しないこと。原本が 2 つに割れる</text>
-  <text x="40" y="270" font-size="10" fill="var(--muted)">Word / PowerPoint の生成は未実装（Q-10 / Q-11）。社内フォーマットを再現できるかも未検証（Q-12）</text>
+<svg viewBox="0 -28 1084 372" role="img" aria-label="ドキュメントの変換。原本の Markdown から、HTML は仕組みがあり、Word と PowerPoint の書き出しはまだ無い（Q-10 / Q-11）。社内フォーマットを再現できるかは未検証（Q-12）。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+  <defs><marker id="aE05" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bE05" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
+  <path d="M340 113 L480 113 L480 37 L620 37" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aE05)"/>
+  <path d="M340 133 L620 133" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aE05)"/>
+  <path d="M340 153 L480 153 L480 229 L620 229" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aE05)"/>
+  <rect x="40" y="97" width="300" height="72" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="190" y="120.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">Markdown</text>
+  <text x="190" y="137.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">原本。Git で差分管理</text>
+  <text x="190" y="154.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ここだけを編集する</text>
+  <rect x="620" y="3" width="424" height="68" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="832" y="24.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">HTML</text>
+  <text x="832" y="41.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">読む用・GitHub Pages</text>
+  <text x="832" y="58.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕組みあり</text>
+  <rect x="620" y="99" width="424" height="68" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="832" y="120.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">Word</text>
+  <text x="832" y="137.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">要件定義書・設計書</text>
+  <text x="832" y="154.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">無し（未実装）</text>
+  <rect x="969.2" y="87" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="1004.6" y="100.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-10</text>
+  <rect x="620" y="195" width="424" height="68" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="832" y="216.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">PowerPoint</text>
+  <text x="832" y="233.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">企画・投資判断資料</text>
+  <text x="832" y="250.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">無し（未実装）</text>
+  <rect x="969.2" y="183" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="1004.6" y="196.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-11</text>
+  <text x="190" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Office 側は直接編集しない</text>
+  <text x="190" y="211" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">（原本が 2 つに割れる）</text>
+  <text x="40" y="290" text-anchor="start" font-size="12" font-weight="700" fill="var(--warn)">社内フォーマットを、Markdown からの変換で再現できるかは未検証（Q-12）</text>
+  <text x="10" y="330" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
+  <rect x="50" y="318" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="82" y="330" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">原本</text>
+  <rect x="124.0" y="318" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="156" y="330" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">まだ無い書き出し先</text>
+  <rect x="282.0" y="317" width="36" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="300.0" y="330.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決</text>
+  <text x="324" y="330" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">未決。番号は台帳の番号</text>
+  <path d="M474.0 326 L508.0 326" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aE05)"/>
+  <text x="514" y="330" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">仕組みがある</text>
+  <path d="M604.0 326 L638.0 326" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aE05)"/>
+  <text x="644" y="330" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">まだ無い</text>
 </svg>
 </div>
 <!-- /diagram:e-05 -->
@@ -500,8 +506,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2</td><td>変換で再現できるか。できないなら、どこまでを変換に任せるか</td></tr>
 <tr><td>3</td><td>承認後の版をどこに置くか（SharePoint か Git か）</td></tr>
 <tr><td>4</td><td>図をどう埋め込むか</td></tr>
-<tr><td>5</td><td>AI 駆動開発の案件の文書（要件定義書・設計書）は YAML を原本にする案（<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §5.3）。YAML から HTML と M365（Word・Excel・PowerPoint）を生成する変換をどう作るか。様式への流し込みは<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §8.8</td></tr>
+<tr><td>5</td><td>YAML を原本にする案の文書（AI 駆動開発の案件の要件定義書・設計書）の変換をどう作るか</td></tr>
 </tbody></table></div>
+<p>論点 5 の補足:</p>
+<ul>
+<li>要件定義書・設計書は、YAML を原本にする案である（<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §5.3）</li>
+<li>YAML から HTML と M365（Word・Excel・PowerPoint）を生成する</li>
+<li>様式への流し込みは、<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §8.8 にある</li>
+</ul>
 <blockquote><strong>社内フォーマットが決まっている場合、Markdown からの変換では再現できない可能性がある。</strong> その場合は「中身は MD、体裁はテンプレート」の分離が要る。<strong>未検証。</strong></blockquote>
 <hr>
 <h2 id="h2">関連</h2>
@@ -509,7 +521,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></li>
 <li><a href="../requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-31 19:22</p>
+  <p class="updated">生成: 2026-12-31 20:01</p>
 </div>
 
 <div id="figBar">
