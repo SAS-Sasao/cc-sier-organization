@@ -504,7 +504,7 @@
 
 <!-- diagram:a-10 -->
 
-<svg viewBox="0 -28 1084 730" class="fit" data-name="14" role="img" aria-label="GrowthNow 専用の部品を作る流れ（案）。上に 1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流、7 運用するの 7 段階、横の帯に人、AI（Claude Code）、ソリューション（GitHub・AWS）と扱うもの。PM が Issue に書き、Skill model-gen が Issue を読み、knowledge/ を読む範囲を決め、Subagent が台帳差分・ER・DDL と構成・ADR・IaC を作って PR を出す。手元の検査と Actions の L2 の結果を人が読み、承認か差し戻し。差し戻しは AI が直して push する。main にマージした差分は knowledge/ に還流し、次の案件で読まれる。AWS の環境への反映（Aurora の DDL、Glue Data Catalog の同期）と運用（CloudWatch・CloudTrail）は後で使う。運用では AWS Ops Agent と Claude Code が読み取りで調べ、人へ結果を返し、Issue と改善の PR を出す。プログラムを作る流れは、図 A-36 の輪が受け持つ。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 730" class="fit" data-name="14" role="img" aria-label="GrowthNow 専用の部品を作る流れ（案）。上に 1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流、7 運用するの 7 段階、横の帯に人、AI（Claude Code）、ソリューション（GitHub・AWS）と扱うもの。PM が Issue に書き、Skill model-gen が Issue を読み、knowledge/ を読む範囲を決め、Subagent が台帳差分・ER・DDL と構成・ADR・IaC を作って PR を出す。手元の検査と Actions の L2 の結果を人が読み、承認か差し戻し。差し戻しは AI が直して push する。main にマージした差分は knowledge/ に還流し、次の案件で読まれる。AWS の環境への反映（Aurora の DDL、Glue Data Catalog の同期）と運用（CloudWatch・CloudTrail）は後で使う。運用では AWS Ops Agent と Claude Code が読み取りで調べ、人へ結果を返し、Issue と改善の PR を出す。運用で AI に任せる範囲は未決（N42）。プログラムを作る流れは、図 A-36 の輪が受け持つ。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA10" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M96 0 H227 L236 17 L227 34 H96 L105 17 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M237 0 H368 L377 17 L368 34 H237 L246 17 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -719,6 +719,8 @@
   <text x="1018.5" y="519.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">CloudTrail</text>
   <text x="1018.5" y="536.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">AWS Ops</text>
   <text x="1018.5" y="553.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Agent</text>
+  <rect x="1003.16" y="454" width="63.84" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="1035.08" y="467.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N42</text>
   <text x="106" y="294" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">起票</text>
   <text x="173" y="294" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">読む</text>
   <text x="297" y="294" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">読む</text>
@@ -755,10 +757,13 @@
   <text x="10" y="682" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
   <rect x="50" y="670" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
   <text x="82" y="682" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">後で使う（AWS）・別の図</text>
-  <path d="M240.88 678 L274.88 678" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA10)"/>
-  <text x="280.88" y="682" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">流れ</text>
-  <path d="M322.88 678 L356.88 678" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aA10)"/>
-  <text x="362.88" y="682" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">差し戻しと、後で使う流れ</text>
+  <rect x="240.88" y="669" width="36" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="258.88" y="682.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決</text>
+  <text x="282.88" y="682" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">未決</text>
+  <path d="M324.88 678 L358.88 678" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA10)"/>
+  <text x="364.88" y="682" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">流れ</text>
+  <path d="M406.88 678 L440.88 678" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aA10)"/>
+  <text x="446.88" y="682" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">差し戻しと、後で使う流れ</text>
 </svg>
 
 <!-- /diagram:a-10 -->
@@ -773,7 +778,7 @@
 | ⑥ 反映・還流 | 知識の正本（X-13） / IaC（L-13） / 記録と学習（X-09） | 「知識からデータモデル・アプリ構成を作る」、[「クラウド」](implementation/04-cloud.md) §3 |
 | ⑦ 運用する | 監視・障害対応（L-15） / IaC（L-13。直すのは IaC の PR） | 「クラウド」 §3。考え方は [環境のコード化と、運用保守の AI との協業](architecture/11-env-and-operation.md) §1・§2 |
 
-- 環境を IaC で作り（⑥）、運用保守を AI と分担する（⑦）のは、生成の段階 G1 から入れる案である。始める時期は §7 の表の下にある
+- 環境を IaC で作り（⑥）、運用保守を AI と分担する（⑦）のは、生成の段階 G1 から入れる案である。始める時期は §7 の表の下にある。運用で AI に任せる範囲は未決である（[未決事項台帳](open-questions.md)の N42）
 - **図 A-10 には、過去の知識（K9）を描いていない**
 
 ### 2.3 Claude Code に渡す知識（K1〜K9）

@@ -733,7 +733,7 @@ GrowthNow の生産管理は、ほかのアプリと要件定義の進め方が�
 | [MS Learn BC 製造](https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing) | Manufacturing overview（Business Central）。curl で原文取得（4,707 字、英語版） | **機能**: 実績の 4 種類、製造機能の範囲（計画・日程・実行・分析、外注、品質、原価）。**用語集**: 印「D」の語 |
 | [ISA-95 紹介](https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard) | ISA-95 Standard（ISA 公式）。curl で原文取得（14,765 字）。**規格本文ではなく紹介ページ** | **機能**: ISA-95 の階層と、レベル 3・4 の間を扱うこと。**用語集**: 印「I」の語 |
 | [e-Gov 取適法](https://laws.e-gov.go.jp/law/331AC0000000120) | e-Gov 法令検索: 昭和三十一年法律第百二十号。法令 API で条文を取得（11,715 字）。施行日 2026-01-01 は API の改正情報による | **業務**: 題名・施行日・第 2〜5 条・第 7 条。**機能**: 第 3・4・5・7 条。**フロー**: 外注先への明示と、受け取りから 60 日以内の支払期日（第 3・4 条）。**用語集**: 印「法」の語 |
-| [GEN 生産管理](https://www.gen-square.com/seisan/) | クラウド生産管理システム GEN。curl で原文取得（5,665 字） | **業務**: 「MRP と製番のハイブリッド」。**機能**: GEN の生産管理の機能。**用語集**: 「構成表」「製造指示」という呼び名（機能の頁で確認した内容） |
+| [GEN 生産管理](https://www.gen-square.com/seisan/) | クラウド生産管理システム GEN。curl で原文取得（5,382 字。2027-01-01 に、世の中の ERP と GrowthNow の差別化と同じ数え方で数え直した） | **業務**: 「MRP と製番のハイブリッド」。**機能**: GEN の生産管理の機能。**用語集**: 「構成表」「製造指示」という呼び名（機能の頁で確認した内容） |
 
 Microsoft Learn の日本語版は機械翻訳で用語が崩れていたため（かんばんが別の語になる等）、英語版を根拠にした。
 

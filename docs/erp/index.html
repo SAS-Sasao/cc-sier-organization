@@ -8,17 +8,17 @@
 /* ---- パレット（ダーク既定 / ライト上書き）。2026-12-18 B 案「業務アプリ」: 藍の帯・データグリッド・緑と藍 ---- */
 :root{
   --bg:#0f1317; --bg2:#161b21; --bg3:#1d232b; --bg4:#252d37;
-  --text:#e2e7ee; --muted:#8f9bab; --border:#2b3440; --border2:#3d4857;
+  --text:#e2e7ee; --muted:#a1acb9; --border:#2b3440; --border2:#3d4857;
   --accent:#4cc09a; --accent2:#7fb0e6; --code:#e9c27a;
-  --ok:#4cc09a; --warn:#e8a64a; --ng:#ef6b5d; --info:#6fb0e0;
+  --ok:#4cc09a; --warn:#e8a64a; --ng:#f17c70; --info:#6fb0e0;
   --band:#13263d; --bandtext:#e7eef7; --bandmuted:#a9bbd0;
 }
 @media (prefers-color-scheme: light){
   :root{
     --bg:#eef1f4; --bg2:#ffffff; --bg3:#f5f7f9; --bg4:#e9edf2;
-    --text:#17202c; --muted:#5d6878; --border:#dfe4ea; --border2:#bcc5d0;
-    --accent:#17795a; --accent2:#22507f; --code:#8a4b08;
-    --ok:#17795a; --warn:#a9600b; --ng:#c43b2c; --info:#22679a;
+    --text:#17202c; --muted:#545e6d; --border:#dfe4ea; --border2:#bcc5d0;
+    --accent:#14694e; --accent2:#22507f; --code:#8a4b08;
+    --ok:#14694e; --warn:#894e09; --ng:#a63225; --info:#22679a;
     --band:#1b3553; --bandtext:#f2f6fb; --bandmuted:#bccbdd;
   }
 }
@@ -276,7 +276,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <a href="./open-questions.html" class="card k-pm">
       <div class="card-title"><span class="cid pm">PM-04</span>未決事項台帳</div>
       <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">常設</span><span class="ctag del">成果物 F-1</span></div>
-      <div class="card-meta">2026-12-07 ・ 未決事項台帳（随時更新） ・ 32,583 字</div>
+      <div class="card-meta">2026-12-07 ・ 未決事項台帳（随時更新） ・ 32,593 字</div>
     </a>
     <a href="./diagram-inventory.html" class="card k-pm">
       <div class="card-title"><span class="cid pm">PM-05</span>図の棚卸し（5W2H）</div>
@@ -286,7 +286,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <a href="./revision-history.html" class="card k-pm">
       <div class="card-title"><span class="cid pm">PM-06</span>改版履歴</div>
       <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">常設</span></div>
-      <div class="card-meta">2026-12-17 ・ 改版履歴（随時更新） ・ 91,810 字</div>
+      <div class="card-meta">2026-12-17 ・ 改版履歴（随時更新） ・ 92,272 字</div>
     </a>
     <a href="./verification-items.html" class="card k-pm">
       <div class="card-title"><span class="cid pm">PM-07</span>確認事項一覧</div>
@@ -296,7 +296,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <a href="./diagram-guide.html" class="card k-pm">
       <div class="card-title"><span class="cid pm">PM-08</span>図の描き方 — 手段の選び方と、形・色・書き方の決まり</div>
       <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">常設</span></div>
-      <div class="card-meta">2027-01-01（図の棚卸しから分けた） ・ 手順（随時更新） ・ 1,647 字</div>
+      <div class="card-meta">2027-01-01（図の棚卸しから分けた） ・ 手順（随時更新） ・ 1,699 字</div>
     </a>
   </div>
   <h2 class="sec-h">アーキテクチャ</h2>
@@ -391,7 +391,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <a href="./system-implementation-design.html" class="card k-ai">
       <div class="card-title"><span class="cid ai">AI-00</span>システムインプリメント設計（AI 駆動開発の標準化） — 要る仕組み 35 項目と、作る順</div>
       <div class="ctags"><span class="ctag dom">AI 駆動開発</span><span class="ctag">事前整理</span><span class="ctag del">成果物 E-3・E-5</span></div>
-      <div class="card-meta">2026-12-07 ・ 方式設計（親・v0.2 素案）。詳細は サブ設計 10 本と、08 を分けた 7 頁 ・ 9,080 字</div>
+      <div class="card-meta">2026-12-07 ・ 方式設計（親・v0.2 素案）。詳細は サブ設計 10 本と、08 を分けた 7 頁 ・ 9,110 字</div>
     </a>
     <a href="./implementation/01-claude-code.html" class="card k-ai">
       <div class="card-title"><span class="cid ai">AI-01</span>インプリメント設計 01 AI 駆動開発の環境（Claude Code） — 案件ごとに揃える部品と、決めること</div>
@@ -607,7 +607,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
       <div class="card-meta">初学者向け。GrowthNow を作る立場から必要な範囲に絞った ERP の学習資料。</div>
     </a>
   </div>
-  <p class="updated">9 件 + シリーズ 46 本 — 生成: 2027-01-01 04:17</p>
+  <p class="updated">9 件 + シリーズ 46 本 — 生成: 2027-01-01 05:27</p>
 </div>
 </body>
 </html>

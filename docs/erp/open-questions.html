@@ -8,17 +8,17 @@
 /* ---- パレット（ダーク既定 / ライト上書き）。2026-12-18 B 案「業務アプリ」: 藍の帯・データグリッド・緑と藍 ---- */
 :root{
   --bg:#0f1317; --bg2:#161b21; --bg3:#1d232b; --bg4:#252d37;
-  --text:#e2e7ee; --muted:#8f9bab; --border:#2b3440; --border2:#3d4857;
+  --text:#e2e7ee; --muted:#a1acb9; --border:#2b3440; --border2:#3d4857;
   --accent:#4cc09a; --accent2:#7fb0e6; --code:#e9c27a;
-  --ok:#4cc09a; --warn:#e8a64a; --ng:#ef6b5d; --info:#6fb0e0;
+  --ok:#4cc09a; --warn:#e8a64a; --ng:#f17c70; --info:#6fb0e0;
   --band:#13263d; --bandtext:#e7eef7; --bandmuted:#a9bbd0;
 }
 @media (prefers-color-scheme: light){
   :root{
     --bg:#eef1f4; --bg2:#ffffff; --bg3:#f5f7f9; --bg4:#e9edf2;
-    --text:#17202c; --muted:#5d6878; --border:#dfe4ea; --border2:#bcc5d0;
-    --accent:#17795a; --accent2:#22507f; --code:#8a4b08;
-    --ok:#17795a; --warn:#a9600b; --ng:#c43b2c; --info:#22679a;
+    --text:#17202c; --muted:#545e6d; --border:#dfe4ea; --border2:#bcc5d0;
+    --accent:#14694e; --accent2:#22507f; --code:#8a4b08;
+    --ok:#14694e; --warn:#894e09; --ng:#a63225; --info:#22679a;
     --band:#1b3553; --bandtext:#f2f6fb; --bandmuted:#bccbdd;
   }
 }
@@ -233,9 +233,13 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .fig-switch>.fig>svg.fit{--used:117px;}
 }
 /* 縮めない画面（スマートフォン・低い画面・倍率を上げたとき）: 横長の図も字を小さくせず、横に送って見る。
-   全体を 1 枚で見せる図（data-small。字が小さい例外）は、今までの幅のまま */
+   全体を 1 枚で見せる図（data-small。字が小さい例外）は、幅 641 以上では本文の幅のまま */
 @media screen and (max-width:1124.98px), screen and (max-height:559.98px){
   .fig.wide>svg.fit:not([data-small]){min-width:calc(var(--vb)*1px) !important;max-width:calc(var(--vb)*1px) !important;}
+}
+/* スマートフォン: どのみち横に送って見るので、全体を 1 枚で見せる図も字を縮めない */
+@media screen and (max-width:640px){
+  .fig.wide>svg.fit[data-small]{min-width:calc(var(--vb)*1px) !important;max-width:calc(var(--vb)*1px) !important;}
 }
 /* 広い画面: 広げた白い紙（STYLE の --side・--edge）を、横長の図だけが使う */
 @media screen and (min-width:1367px){
@@ -825,7 +829,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="architecture/15-transaction-items.html">取引の仕分けと項目</a></td><td>Q-31（§4）、Q-33（§4.2）、Q-39（§4・§4.2）、N3（冒頭・§4.2・§5・この文書の管理）、N5（§4.2）、N20（冒頭・§3・この文書の管理）、N22（冒頭・§5・この文書の管理）、N27（§1）</td></tr>
 <tr><td><a href="architecture/16-aurora-glue.html">Aurora と Glue への反映</a></td><td>Q-03（全体の見取り図）、Q-38（§2）、N1（§1・§2）、N7（冒頭・全体の見取り図・§1）、N15（冒頭・全体の見取り図・§2）、N16（全体の見取り図・§1・§2）、N17（冒頭・全体の見取り図・§4）、N18（全体の見取り図・§3）、N19（全体の見取り図・§3）</td></tr>
 <tr><td><a href="architecture/17-dx-level.html">DX レベルの判定</a></td><td>N40（冒頭・§2・§3・この文書の管理）</td></tr>
-<tr><td><a href="system-implementation-design.html">システムインプリメント設計</a></td><td>Q-29（§4.2）、Q-30（§4.2）、Q-34（§4.2）、N31（§2.1・§2.3・§2.4・§4.2・§5.2・§7）、N33（§2）</td></tr>
+<tr><td><a href="system-implementation-design.html">システムインプリメント設計</a></td><td>Q-29（§4.2）、Q-30（§4.2）、Q-34（§4.2）、N31（§2.1・§2.3・§2.4・§4.2・§5.2・§7）、N33（§2）、N42（§2.2）</td></tr>
 <tr><td><a href="implementation/01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a></td><td>Q-07（§2.3）、N46（§2.1）</td></tr>
 <tr><td><a href="implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a></td><td>Q-03（§5）、Q-05（§5）、Q-31（§8）、Q-39（§8）、Q-40（§3）、N11（§2）、N13（§8）、N14（冒頭・§7）、N31（§1・§2）</td></tr>
 <tr><td><a href="implementation/04-cloud.html">インプリメント設計「クラウド」</a></td><td>N9（§3）、N41（§2.2・§3）、N42（§3）</td></tr>
@@ -873,7 +877,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>方針</td><td><strong>未決がはみ出すことは許容する。ただし台帳に載っていないものは「決まった」ものとして扱われる</strong></td></tr>
 <tr><td>関連</td><td><a href="pj-operation-guide.html">PJ 運営ガイド</a> / <a href="system-implementation-design.html">システムインプリメント設計</a> / <a href="requirements-deliverables.html">成果物一覧</a> / <a href="diagram-inventory.html">図の棚卸し（5W2H）</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 04:07</p>
+  <p class="updated">生成: 2027-01-01 05:27</p>
 </div>
 
 <div id="figBar">

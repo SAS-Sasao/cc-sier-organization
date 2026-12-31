@@ -8,17 +8,17 @@
 /* ---- パレット（ダーク既定 / ライト上書き）。2026-12-18 B 案「業務アプリ」: 藍の帯・データグリッド・緑と藍 ---- */
 :root{
   --bg:#0f1317; --bg2:#161b21; --bg3:#1d232b; --bg4:#252d37;
-  --text:#e2e7ee; --muted:#8f9bab; --border:#2b3440; --border2:#3d4857;
+  --text:#e2e7ee; --muted:#a1acb9; --border:#2b3440; --border2:#3d4857;
   --accent:#4cc09a; --accent2:#7fb0e6; --code:#e9c27a;
-  --ok:#4cc09a; --warn:#e8a64a; --ng:#ef6b5d; --info:#6fb0e0;
+  --ok:#4cc09a; --warn:#e8a64a; --ng:#f17c70; --info:#6fb0e0;
   --band:#13263d; --bandtext:#e7eef7; --bandmuted:#a9bbd0;
 }
 @media (prefers-color-scheme: light){
   :root{
     --bg:#eef1f4; --bg2:#ffffff; --bg3:#f5f7f9; --bg4:#e9edf2;
-    --text:#17202c; --muted:#5d6878; --border:#dfe4ea; --border2:#bcc5d0;
-    --accent:#17795a; --accent2:#22507f; --code:#8a4b08;
-    --ok:#17795a; --warn:#a9600b; --ng:#c43b2c; --info:#22679a;
+    --text:#17202c; --muted:#545e6d; --border:#dfe4ea; --border2:#bcc5d0;
+    --accent:#14694e; --accent2:#22507f; --code:#8a4b08;
+    --ok:#14694e; --warn:#894e09; --ng:#a63225; --info:#22679a;
     --band:#1b3553; --bandtext:#f2f6fb; --bandmuted:#bccbdd;
   }
 }
@@ -233,9 +233,13 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .fig-switch>.fig>svg.fit{--used:117px;}
 }
 /* 縮めない画面（スマートフォン・低い画面・倍率を上げたとき）: 横長の図も字を小さくせず、横に送って見る。
-   全体を 1 枚で見せる図（data-small。字が小さい例外）は、今までの幅のまま */
+   全体を 1 枚で見せる図（data-small。字が小さい例外）は、幅 641 以上では本文の幅のまま */
 @media screen and (max-width:1124.98px), screen and (max-height:559.98px){
   .fig.wide>svg.fit:not([data-small]){min-width:calc(var(--vb)*1px) !important;max-width:calc(var(--vb)*1px) !important;}
+}
+/* スマートフォン: どのみち横に送って見るので、全体を 1 枚で見せる図も字を縮めない */
+@media screen and (max-width:640px){
+  .fig.wide>svg.fit[data-small]{min-width:calc(var(--vb)*1px) !important;max-width:calc(var(--vb)*1px) !important;}
 }
 /* 広い画面: 広げた白い紙（STYLE の --side・--edge）を、横長の図だけが使う */
 @media screen and (min-width:1367px){
@@ -729,7 +733,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>横が 7 つの段階、縦が人・AI・ソリューションと、各段階で扱うものである。段階ごとの担当・道具と、扱うもののファイルの名前は、<a href="architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a> §1 の表にある。</p>
 <!-- diagram:a-10 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 730" class="fit" data-name="14" role="img" aria-label="GrowthNow 専用の部品を作る流れ（案）。上に 1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流、7 運用するの 7 段階、横の帯に人、AI（Claude Code）、ソリューション（GitHub・AWS）と扱うもの。PM が Issue に書き、Skill model-gen が Issue を読み、knowledge/ を読む範囲を決め、Subagent が台帳差分・ER・DDL と構成・ADR・IaC を作って PR を出す。手元の検査と Actions の L2 の結果を人が読み、承認か差し戻し。差し戻しは AI が直して push する。main にマージした差分は knowledge/ に還流し、次の案件で読まれる。AWS の環境への反映（Aurora の DDL、Glue Data Catalog の同期）と運用（CloudWatch・CloudTrail）は後で使う。運用では AWS Ops Agent と Claude Code が読み取りで調べ、人へ結果を返し、Issue と改善の PR を出す。プログラムを作る流れは、図 A-36 の輪が受け持つ。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 730" class="fit" data-name="14" role="img" aria-label="GrowthNow 専用の部品を作る流れ（案）。上に 1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流、7 運用するの 7 段階、横の帯に人、AI（Claude Code）、ソリューション（GitHub・AWS）と扱うもの。PM が Issue に書き、Skill model-gen が Issue を読み、knowledge/ を読む範囲を決め、Subagent が台帳差分・ER・DDL と構成・ADR・IaC を作って PR を出す。手元の検査と Actions の L2 の結果を人が読み、承認か差し戻し。差し戻しは AI が直して push する。main にマージした差分は knowledge/ に還流し、次の案件で読まれる。AWS の環境への反映（Aurora の DDL、Glue Data Catalog の同期）と運用（CloudWatch・CloudTrail）は後で使う。運用では AWS Ops Agent と Claude Code が読み取りで調べ、人へ結果を返し、Issue と改善の PR を出す。運用で AI に任せる範囲は未決（N42）。プログラムを作る流れは、図 A-36 の輪が受け持つ。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA10" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M96 0 H227 L236 17 L227 34 H96 L105 17 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M237 0 H368 L377 17 L368 34 H237 L246 17 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -944,6 +948,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="1018.5" y="519.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">CloudTrail</text>
   <text x="1018.5" y="536.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">AWS Ops</text>
   <text x="1018.5" y="553.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Agent</text>
+  <rect x="1003.16" y="454" width="63.84" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="1035.08" y="467.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N42</text>
   <text x="106" y="294" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">起票</text>
   <text x="173" y="294" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">読む</text>
   <text x="297" y="294" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">読む</text>
@@ -980,10 +986,13 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="10" y="682" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
   <rect x="50" y="670" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
   <text x="82" y="682" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">後で使う（AWS）・別の図</text>
-  <path d="M240.88 678 L274.88 678" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA10)"/>
-  <text x="280.88" y="682" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">流れ</text>
-  <path d="M322.88 678 L356.88 678" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aA10)"/>
-  <text x="362.88" y="682" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">差し戻しと、後で使う流れ</text>
+  <rect x="240.88" y="669" width="36" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="258.88" y="682.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決</text>
+  <text x="282.88" y="682" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">未決</text>
+  <path d="M324.88 678 L358.88 678" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA10)"/>
+  <text x="364.88" y="682" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">流れ</text>
+  <path d="M406.88 678 L440.88 678" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aA10)"/>
+  <text x="446.88" y="682" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">差し戻しと、後で使う流れ</text>
 </svg>
 </div>
 <!-- /diagram:a-10 -->
@@ -998,7 +1007,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>⑦ 運用する</td><td>監視・障害対応（L-15） / IaC（L-13。直すのは IaC の PR）</td><td>「クラウド」 §3。考え方は <a href="architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §1・§2</td></tr>
 </tbody></table></div>
 <ul>
-<li>環境を IaC で作り（⑥）、運用保守を AI と分担する（⑦）のは、生成の段階 G1 から入れる案である。始める時期は §7 の表の下にある</li>
+<li>環境を IaC で作り（⑥）、運用保守を AI と分担する（⑦）のは、生成の段階 G1 から入れる案である。始める時期は §7 の表の下にある。運用で AI に任せる範囲は未決である（<a href="open-questions.html">未決事項台帳</a>の N42）</li>
 <li><strong>図 A-10 には、過去の知識（K9）を描いていない</strong></li>
 </ul>
 <h3>2.3 Claude Code に渡す知識（K1〜K9）</h3>
@@ -1299,7 +1308,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a> ・ <a href="open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="pj-operation-guide.html">PJ 運営ガイド</a> / <a href="requirements-deliverables.html">成果物一覧</a> / <a href="diagram-inventory.html">図の棚卸し（5W2H）</a> / <a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>（何を作りたいか） / <a href="architecture/00-overview.html">アーキテクチャ全体像</a>（図 A-20 に、請負・受託・SES の業務の知識が「知識と記録」に入り、Claude Code へ戻る線がある）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:29</p>
+  <p class="updated">生成: 2027-01-01 05:27</p>
 </div>
 
 <div id="figBar">

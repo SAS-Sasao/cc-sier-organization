@@ -604,6 +604,7 @@ class Fig:
         body = flat("\n  ".join([d] + self.back + self.lines + self.front), u)
         # 社外の人の印に付く「外」は、読む字でなく記号。撮影の検査が小さい字と数えないように印を付ける
         body = re.sub(r'<text (?=[^>]*font-size="(?:\d|1[01])(?:\.\d+)?")([^>]*)>外</text>', r'<text \1 class="mk">外</text>', body)
+        body = re.sub(r'(<text [^>]*)fill="#fff"([^>]*class="mk">)', r'\1fill="var(--bg2)"\2', body)      # 白のままだと、暗い表示で丸の色に沈む
         # 箱の部品を使わずに名前を書く図（ER 図など）にも、箱の名前の印を付ける
         if ' class="nm"' not in body:
             body = re.sub(rf'<text ((?=[^>]*font-size="{min(self.sizes):g}")(?=[^>]*font-weight="700")[^>]*)>', r'<text \1 class="nm">', body)

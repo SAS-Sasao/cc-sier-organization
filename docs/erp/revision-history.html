@@ -8,17 +8,17 @@
 /* ---- パレット（ダーク既定 / ライト上書き）。2026-12-18 B 案「業務アプリ」: 藍の帯・データグリッド・緑と藍 ---- */
 :root{
   --bg:#0f1317; --bg2:#161b21; --bg3:#1d232b; --bg4:#252d37;
-  --text:#e2e7ee; --muted:#8f9bab; --border:#2b3440; --border2:#3d4857;
+  --text:#e2e7ee; --muted:#a1acb9; --border:#2b3440; --border2:#3d4857;
   --accent:#4cc09a; --accent2:#7fb0e6; --code:#e9c27a;
-  --ok:#4cc09a; --warn:#e8a64a; --ng:#ef6b5d; --info:#6fb0e0;
+  --ok:#4cc09a; --warn:#e8a64a; --ng:#f17c70; --info:#6fb0e0;
   --band:#13263d; --bandtext:#e7eef7; --bandmuted:#a9bbd0;
 }
 @media (prefers-color-scheme: light){
   :root{
     --bg:#eef1f4; --bg2:#ffffff; --bg3:#f5f7f9; --bg4:#e9edf2;
-    --text:#17202c; --muted:#5d6878; --border:#dfe4ea; --border2:#bcc5d0;
-    --accent:#17795a; --accent2:#22507f; --code:#8a4b08;
-    --ok:#17795a; --warn:#a9600b; --ng:#c43b2c; --info:#22679a;
+    --text:#17202c; --muted:#545e6d; --border:#dfe4ea; --border2:#bcc5d0;
+    --accent:#14694e; --accent2:#22507f; --code:#8a4b08;
+    --ok:#14694e; --warn:#894e09; --ng:#a63225; --info:#22679a;
     --band:#1b3553; --bandtext:#f2f6fb; --bandmuted:#bccbdd;
   }
 }
@@ -233,9 +233,13 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .fig-switch>.fig>svg.fit{--used:117px;}
 }
 /* 縮めない画面（スマートフォン・低い画面・倍率を上げたとき）: 横長の図も字を小さくせず、横に送って見る。
-   全体を 1 枚で見せる図（data-small。字が小さい例外）は、今までの幅のまま */
+   全体を 1 枚で見せる図（data-small。字が小さい例外）は、幅 641 以上では本文の幅のまま */
 @media screen and (max-width:1124.98px), screen and (max-height:559.98px){
   .fig.wide>svg.fit:not([data-small]){min-width:calc(var(--vb)*1px) !important;max-width:calc(var(--vb)*1px) !important;}
+}
+/* スマートフォン: どのみち横に送って見るので、全体を 1 枚で見せる図も字を縮めない */
+@media screen and (max-width:640px){
+  .fig.wide>svg.fit[data-small]{min-width:calc(var(--vb)*1px) !important;max-width:calc(var(--vb)*1px) !important;}
 }
 /* 広い画面: 広げた白い紙（STYLE の --side・--edge）を、横長の図だけが使う */
 @media screen and (min-width:1367px){
@@ -462,14 +466,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <!-- history:index -->
 <div class="table-wrap"><table>
 <thead><tr><th>文書</th><th>最後の変更</th><th>件数</th></tr></thead><tbody>
-<tr><td><a href="#pm-01">PJ 運営ガイド</a></td><td>2027-01-01</td><td>23</td></tr>
+<tr><td><a href="#pm-01">PJ 運営ガイド</a></td><td>2027-01-01</td><td>24</td></tr>
 <tr><td><a href="#pm-02">事前整理の計画</a></td><td>2027-01-01</td><td>22</td></tr>
 <tr><td><a href="#pm-03">成果物一覧</a></td><td>2027-01-01</td><td>30</td></tr>
 <tr><td><a href="#pm-04">未決事項台帳</a></td><td>2027-01-01</td><td>43</td></tr>
 <tr><td><a href="#pm-05">図の棚卸し</a></td><td>2027-01-01</td><td>57</td></tr>
 <tr><td><a href="#pm-06">改版履歴</a></td><td>2027-01-01</td><td>9</td></tr>
 <tr><td><a href="#pm-07">確認事項一覧</a></td><td>2027-01-01</td><td>35</td></tr>
-<tr><td><a href="#pm-08">図の描き方</a></td><td>2027-01-01</td><td>1</td></tr>
+<tr><td><a href="#pm-08">図の描き方</a></td><td>2027-01-01</td><td>2</td></tr>
 <tr><td><a href="#ar-00">アーキテクチャ全体像</a></td><td>2027-01-01</td><td>26</td></tr>
 <tr><td><a href="#ar-01">ビジネスアーキテクチャ</a></td><td>2027-01-01</td><td>24</td></tr>
 <tr><td><a href="#ar-02">システム構成</a></td><td>2027-01-01</td><td>17</td></tr>
@@ -477,7 +481,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="#ar-04">データモデル</a></td><td>2027-01-01</td><td>17</td></tr>
 <tr><td><a href="#ar-05">データの置き場所と管理</a></td><td>2027-01-01</td><td>23</td></tr>
 <tr><td><a href="#ar-06">AI 駆動開発の将来像</a></td><td>2027-01-01</td><td>29</td></tr>
-<tr><td><a href="#ar-09">2 つのブループリントの読み方</a></td><td>2027-01-01</td><td>6</td></tr>
+<tr><td><a href="#ar-09">2 つのブループリントの読み方</a></td><td>2027-01-01</td><td>7</td></tr>
 <tr><td><a href="#ar-10">ソフトウェアファクトリーの検討</a></td><td>2027-01-01</td><td>8</td></tr>
 <tr><td><a href="#ar-11">環境のコード化と、運用保守の AI との協業</a></td><td>2027-01-01</td><td>5</td></tr>
 <tr><td><a href="#ar-12">サービス HUB の作り方</a></td><td>2027-01-01</td><td>5</td></tr>
@@ -486,7 +490,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="#ar-15">取引の仕分けと項目</a></td><td>2027-01-01</td><td>5</td></tr>
 <tr><td><a href="#ar-16">Aurora と Glue への反映</a></td><td>2027-01-01</td><td>6</td></tr>
 <tr><td><a href="#ar-17">DX レベルの判定</a></td><td>2027-01-01</td><td>4</td></tr>
-<tr><td><a href="#ai-00">システムインプリメント設計</a></td><td>2027-01-01</td><td>37</td></tr>
+<tr><td><a href="#ai-00">システムインプリメント設計</a></td><td>2027-01-01</td><td>38</td></tr>
 <tr><td><a href="#ai-01">インプリメント設計「AI 駆動開発の環境」</a></td><td>2027-01-01</td><td>18</td></tr>
 <tr><td><a href="#ai-02">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a></td><td>2027-01-01</td><td>11</td></tr>
 <tr><td><a href="#ai-03">インプリメント設計「GitHub」</a></td><td>2027-01-01</td><td>7</td></tr>
@@ -511,7 +515,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="#lb-04">ERP 入門「インボイス制度と電子帳簿保存法」</a></td><td>2027-01-01</td><td>6</td></tr>
 <tr><td><a href="#lb-05">ERP 入門「全データ保有とマルチテナント」</a></td><td>2027-01-01</td><td>7</td></tr>
 <tr><td><a href="#lb-06">ERP 入門「世の中の ERP と GrowthNow の差別化」</a></td><td>2027-01-01</td><td>12</td></tr>
-<tr><td><a href="#lb-30">ERP 入門「生産管理の業務」</a></td><td>2027-01-01</td><td>6</td></tr>
+<tr><td><a href="#lb-30">ERP 入門「生産管理の業務」</a></td><td>2027-01-01</td><td>7</td></tr>
 <tr><td><a href="#lb-31">ERP 入門「生産管理システムに必要な機能」</a></td><td>2027-01-01</td><td>7</td></tr>
 <tr><td><a href="#lb-32">ERP 入門「生産管理の業務フロー」</a></td><td>2027-01-01</td><td>8</td></tr>
 <tr><td><a href="#lb-33">ERP 入門「生産管理の用語集」</a></td><td>2027-01-01</td><td>9</td></tr>
@@ -555,6 +559,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>§2.3 の、直近の段が動いているという文を、汎用版の形に部品を足す案という文に替えた。表と図の「AI 駆動開発のブループリント」を「専用の部品を作る流れ」にした</td><td>図 A-36 から進み具合の印が無くなり、実績の根拠としてたどれないため。図 A-10 の題に合わせるため</td></tr>
 <tr><td>2027-01-01</td><td>§2 の体制図の図 A-24 の呼び名を「ラインの素案」にした</td><td>図の題に合わせるため</td></tr>
 <tr><td>2027-01-01</td><td>本文と表から、今の状態・件数・進み具合を外した</td><td>進むたびに直す手間が出て、古いまま残るため。外した値は、未決事項台帳・事前整理の計画・確認事項一覧にある</td></tr>
+<tr><td>2027-01-01</td><td>図 O-07 の 6「動かす・学ぶ」の「誰が」を「人と AI（案）。範囲は未決 N42」にし、「どこで」のクラウドと分けた。「記録」は、図の下の段に書いてあるので外した</td><td>「誰が」の段に「クラウド / 記録」とあり、受け持つ人が読めなかったため。調査は AI、判断と承認は人という案は、2 つのブループリントの読み方 §2.1 にある</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="pm-02" style="scroll-margin-top:56px"></a>
 <h2 id="h3">PM-02 事前整理の計画 — 2 月の要件定義を始められる状態にする（〜2027-01-29）</h2>
@@ -794,6 +799,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
 <tr><td>2027-01-01</td><td><a href="diagram-inventory.html">図の棚卸し</a>から分けて作成。中身の前の履歴は、図の棚卸しの節にある</td><td>一覧と手順を、別の頁で引けるようにするため</td></tr>
+<tr><td>2027-01-01</td><td>§5 の 4 に、字と背景の明るさの比の下限（4.5）を足した</td><td>明るい表示で、小さい札などの字が薄かったため。頁の色も同じ基準で濃くした</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ar-00" style="scroll-margin-top:56px"></a>
 <h2 id="h10">AR-00 00 アーキテクチャ全体像 — 製品の部品と、そのつながり（ブループリント）</h2>
@@ -1006,6 +1012,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>「どちらもまだ作っていない」と、東京で使えるかの行を直した</td><td>いまの汎用版の事実と食い違っていたため</td></tr>
 <tr><td>2027-01-01</td><td><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §2 から、図 A-10・A-24 と比べ表（§2.5）を移した。図の題を「GrowthNow 専用の部品を作る流れ（案）」「ラインの素案（元の図）」にした。図 A-10 の GitHub の札を「いま使える」から「G1 から」に、図 A-24 の知識ベースの札から N7 を外した（N7 は定義の分だけのため）</td><td>いまの工場の形と取り違えないようにするため</td></tr>
 <tr><td>2027-01-01</td><td>用語の「ブループリント」と「直近／近い将来」を、<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §2 の形（図 A-36・A-38）と区別できるように直した。S3 に置く物の書き方を同 §2・§3.4 にそろえた</td><td>同じ言葉が、違う図を指していたため</td></tr>
+<tr><td>2027-01-01</td><td>図 A-10 の「運用の AWS」に、未決 N42 の札を足した</td><td>運用で AI に任せる範囲が決まったように読めたため。同じ未決を、図 A-24 は書いている</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ar-10" style="scroll-margin-top:56px"></a>
 <h2 id="h18">AR-10 10 ソフトウェアファクトリーの検討 — 近い将来のラインの根拠・部品・例外の線引き</h2>
@@ -1140,6 +1147,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>§2 の頭に、いまの汎用版の形（図 A-36）を置いた。§4 を、2026-12-07 の実測との突き合わせ（✅ 3 / 🔶 12 / ❌ 20）から、仕組みごとの受け持ちの表に替えた。§2.2 の「いま」の列、§4.1 の資産の数、§6・§7 の件数、§7 の「第 1 と第 2 を 12 月中に終えないと 1 月が回らない」（過ぎた期限）を外した。decision-cockpit の Skill 構成を標準の出発点に置く案は、標準を汎用版に置くと決めた（D-20）ので、§4.1 に採らなかった案として 1 行で残した。仕組みの番号と作る順は変えていない</td><td>今の状態を頁に書くと、進むたびに直す手間が出るため。頁は形だけを持ち、実装の詳細は汎用版のリポジトリの文書が持つ</td></tr>
 <tr><td>2027-01-01</td><td>図 O-09 の親の箱を「仕組みの受け持ち」に合わせた</td><td>今の状態を図に書くと、進むたびに直す手間が出るため。箱のつながりと決定は変えていない</td></tr>
 <tr><td>2027-01-01</td><td>図 E-04 の「未整備」を「未決」にした</td><td>今の状態を図に書くと、進むたびに直す手間が出るため</td></tr>
+<tr><td>2027-01-01</td><td>図 A-10 の「運用の AWS」に、未決 N42 の札を足した</td><td>運用で AI に任せる範囲が決まったように読めたため。同じ未決を、図 A-24 は書いている</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ai-01" style="scroll-margin-top:56px"></a>
 <h2 id="h27">AI-01 インプリメント設計 01 AI 駆動開発の環境（Claude Code） — 案件ごとに揃える部品と、決めること</h2>
@@ -1491,6 +1499,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2026-12-31</td><td>図 2 枚（業務の流れ・生産形態）を描き直し、図と重なる表の列を外した</td><td>描き方と書き方を全部の頁でそろえるため。決定・未決・数値・日付は変えていない</td></tr>
 <tr><td>2027-01-01</td><td>頁の頭を目的・背景・伝えることと見取り図にした。§5 の用語の表を生産管理の用語集へ移し、§6 を 4 つの頁の出典の置き場所にした。決定・未決・数字は変えていない</td><td>頁の頭から要点がつかみにくく、用語と出典の説明が 4 つの頁で重なっていたため</td></tr>
 <tr><td>2027-01-01</td><td>本文と表から、今の状態・件数・進み具合を外した</td><td>進むたびに直す手間が出て、古いまま残るため。外した値は、未決事項台帳・事前整理の計画・確認事項一覧にある</td></tr>
+<tr><td>2027-01-01</td><td>出典の GEN の取得字数を 5,665 から 5,382 に直した</td><td>取り直して数え、世の中の ERP と GrowthNow の差別化の出典の値と同じになったため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="lb-31" style="scroll-margin-top:56px"></a>
 <h2 id="h52">LB-31 31 — 生産管理システムに必要な機能</h2>
@@ -1574,7 +1583,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>対象</td><td>ERP ドキュメント全件の、作成・再編・書き換えの経緯と指示</td></tr>
 <tr><td>関連</td><td><a href="open-questions.html">未決事項台帳</a> / <a href="verification-items.html">確認事項一覧</a> / <a href="requirements-deliverables.html">成果物一覧</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 04:17</p>
+  <p class="updated">生成: 2027-01-01 05:27</p>
 </div>
 
 <div id="figBar">

@@ -45,7 +45,7 @@ def ai_blueprint() -> str:
                         "構成・ADR・IaC を作って PR を出す。手元の検査と Actions の L2 の結果を人が読み、承認か差し戻し。"
                         "差し戻しは AI が直して push する。main にマージした差分は knowledge/ に還流し、次の案件で読まれる。"
                         "AWS の環境への反映（Aurora の DDL、Glue Data Catalog の同期）と運用（CloudWatch・CloudTrail）は後で使う。運用では AWS Ops Agent と Claude Code が読み取りで調べ、"
-                        "人へ結果を返し、Issue と改善の PR を出す。プログラムを作る流れは、図 A-36 の輪が受け持つ。")
+                        "人へ結果を返し、Issue と改善の PR を出す。運用で AI に任せる範囲は未決（N42）。プログラムを作る流れは、図 A-36 の輪が受け持つ。")
     X = lambda i: 96 + i * 141
     for i, s in enumerate(["① 依頼する", "② 知識を読む", "③ 作る", "④ 確かめる", "⑤ 決める", "⑥ 反映・還流", "⑦ 運用する"]):
         f.chevron(X(i), X(i) + 140, 0, 34, s, alt=i % 2 == 1)
@@ -96,6 +96,7 @@ def ai_blueprint() -> str:
                icon=("AWS", "Amazon Aurora", "AWS Glue"), future=True)
     w7 = f.box(X(6), wy, 125, wh, "運用の AWS", ["CloudWatch・", "CloudTrail", "AWS Ops", "Agent"],
                icon=("AWS", "Amazon CloudWatch", "AWS CloudTrail"), future=True)
+    f.tag(w7.r, w7.y - 5, "未決 N42")          # 名前に掛からないよう、箱の上の辺に載せる
 
     # 線
     f.link((X(0) + 6, h1.b), (X(0) + 6, g1.y), label="起票", at=(X(0) + 10, 294), anchor="start")
@@ -128,7 +129,7 @@ def ai_blueprint() -> str:
     for i, s in enumerate(["Issue", "知識の YAML", "差分・DDL・IaC", "検査と講評", "承認の記録", "知識・SQL・環境", "環境のデータ"]):
         f.box(X(i) + 2, 585, 136, 28, s)
     f.box(X(2) + 2, 619, 136, 28, "汎用版の輪が作る", future=True)
-    f.legend(678, {"solid": "流れ", "dash": "差し戻しと、後で使う流れ", "future": "後で使う（AWS）・別の図"})
+    f.legend(678, {"solid": "流れ", "dash": "差し戻しと、後で使う流れ", "future": "後で使う（AWS）・別の図", "tag": "未決"})
     return f.svg()
 
 

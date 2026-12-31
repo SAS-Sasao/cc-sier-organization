@@ -283,7 +283,7 @@
 1. `<svg viewBox="...">` を**行頭から**書く（生成器が素通しする条件）
 2. `role="img"` と `aria-label` を付ける
 3. `style="width:100%;height:auto;max-width:NNNpx"` で横はみ出しを防ぐ
-4. 色は `var(--text)` `var(--muted)` `var(--border)` `var(--bg2)` `var(--bg3)` `var(--accent)` を使う
+4. 色は `var(--text)` `var(--muted)` `var(--border)` `var(--bg2)` `var(--bg3)` `var(--accent)` を使う。字と背景の明るさの比は、明暗どちらの表示でも 4.5 以上にする（WCAG 2.x の AA。撮影の検査が測る）
 5. 強調だけ固定色を使ってよい（締切の赤、未決の橙）
 
 ---
