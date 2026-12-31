@@ -231,7 +231,7 @@
 
 ## 0. このガイドの立ち位置
 
-**人が読む運営ガイドだが、中身は AI 駆動開発の形に合わせて PJ を進めるための決めごとである。** 開発の形は、直近と近い将来の 2 段で置く（[AI 駆動開発の将来像](architecture/06-ai-driven-future.md) §2。要約は §2.3）。2 段をどの仕組みで作るかは、[システムインプリメント設計](system-implementation-design.md)にある。
+**人が読む運営ガイドだが、中身は AI 駆動開発の形に合わせて PJ を進めるための決めごとである。** 開発の形は、直近と近い将来の 2 段で置く（[2 つのブループリントの読み方](architecture/09-blueprint-reading.md)。要約は §2.3）。2 段をどの仕組みで作るかは、[システムインプリメント設計](system-implementation-design.md)にある。
 
 この形に合わせるため、従来のガイドから、人と AI の分担（§2.2・§2.3）と、完了の判定（何を証拠とし、どの変更を人が見るか。§12）が変わる。
 
@@ -518,7 +518,7 @@
   <g transform="translate(340.0,702.0)"><circle cx="10.00" cy="10.00" r="5.67" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.00" cy="10.00" r="2.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.00,10.00 L19.00,10.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.00,10.00 L1.00,10.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.00,16.00 L10.00,19.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.00,4.00 L10.00,1.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.24,14.24 L16.36,16.36" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.76,14.24 L3.64,16.36" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.24,5.76 L16.36,3.64" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.76,5.76 L3.64,3.64" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
   <text x="410.5" y="682.5" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">ハブサービス</text>
   <text x="410.5" y="702" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">（MDM）</text>
-  <text x="410.5" y="720.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン 23</text>
+  <text x="410.5" y="720.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン</text>
   <text x="410.5" y="737.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">共通コード</text>
   <text x="410.5" y="754.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">マスタを配る</text>
   <rect x="392.16" y="631" width="63.84" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
@@ -618,7 +618,7 @@
   <text x="1319.75" y="211.8" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">受注・請求</text>
   <text x="1454.25" y="211.8" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">在庫・残高 ◆</text>
   <text x="1588.75" y="211.8" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">伝票の連結 ◆</text>
-  <text x="1022" y="234" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">● ゴールデンマスタ（23 件）　◆ 共通トランザクション（4 件）　無印は共通コードか個別。全 63 件の抜粋</text>
+  <text x="1022" y="234" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">● ゴールデンマスタ　◆ 共通トランザクション　無印は共通コードか個別。一覧からの抜粋</text>
   <text x="1022" y="259" text-anchor="start" font-size="15.5" font-weight="700" fill="var(--text)">AI 駆動開発の輪（目指す構成）:</text>
   <text x="1656" y="259" text-anchor="end" font-size="12" font-weight="700" fill="var(--text)">人が決め、Claude Code が作り、GitHub で確かめて AWS に反映する</text>
   <text x="1022" y="277" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">行き来する物: Issue・knowledge/ の YAML・台帳の差分・ER 図・DDL 案・</text>
@@ -661,8 +661,8 @@
   <text x="1309" y="514.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">task-log・Memory</text>
   <text x="1309" y="531.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">将来は AWS Glue Data Catalog</text>
   <text x="1309" y="548.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">にも同期する</text>
-  <rect x="1380.45" y="443" width="56.88" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
-  <text x="1408.89" y="456.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N7</text>
+  <rect x="1368.45" y="443" width="68.88" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="1402.89" y="456.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">定義は N7</text>
   <text x="1133.33" y="360.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">依頼</text>
   <text x="1133.33" y="493.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">直す</text>
   <text x="1223.67" y="321" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">承認（main に入れるのは人）</text>
@@ -844,8 +844,8 @@
   <text x="1043.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">支える・渡す</text>
   <path d="M1133.8 16 L1167.8 16" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aOV)"/>
   <text x="1173.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">後から写す・移す</text>
-  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成。2 つの HUB とアプリどうしの連携は</text>
-  <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">まだ作っていない。AI 駆動開発の輪は、一部が動いている</text>
+  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成で、いま有る物の一覧ではない。</text>
+  <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">AI 駆動開発の輪の詳しい形は、図 A-36</text>
 </svg>
 
 <svg viewBox="0 0 1866 1000" class="fit" data-name="15.5" data-small="OT" role="img" aria-label="GrowthNow の全体。上から下へ 6 段。1 ユーザー企業、2 AX 化、3 GrowthNow 本体（入口・業務アプリ・サービス HUB・データ HUB・分析・横断）、4 作り方（データモデルと AI 駆動開発の輪）、5 環境、6 請負・受託。右の列は事業の数字。本体が AX 化を支え、ユーザー企業へ届く。AI 駆動開発は、人の依頼から Claude Code、GitHub、GitHub Actions の検査、AWS への反映と進み、知識と記録が Claude Code へ戻る。請負・受託・SES の業務の知識もここに入る。事業の数字は市場・比較・目標・現状・収益源で、収益源には出どころの段の番号を付けた。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
@@ -1119,7 +1119,7 @@
   <g transform="translate(842.0,553.5)"><circle cx="10.00" cy="10.00" r="5.67" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.00" cy="10.00" r="2.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.00,10.00 L19.00,10.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.00,10.00 L1.00,10.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.00,16.00 L10.00,19.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.00,4.00 L10.00,1.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.24,14.24 L16.36,16.36" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.76,14.24 L3.64,16.36" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.24,5.76 L16.36,3.64" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.76,5.76 L3.64,3.64" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
   <text x="912.5" y="534" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">ハブサービス</text>
   <text x="912.5" y="553.5" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">（MDM）</text>
-  <text x="912.5" y="572" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン 23</text>
+  <text x="912.5" y="572" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン</text>
   <text x="912.5" y="589" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">共通コード</text>
   <text x="912.5" y="606" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">マスタを配る</text>
   <rect x="894.16" y="498" width="63.84" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
@@ -1193,7 +1193,7 @@
   <text x="428.75" y="820.3" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">受注・請求</text>
   <text x="553.25" y="820.3" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">在庫・残高 ◆</text>
   <text x="677.75" y="820.3" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">伝票の連結 ◆</text>
-  <text x="146" y="849" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">● ゴールデンマスタ（23 件）　◆ 共通トランザクション（4 件）　無印は共通コードか個別。全 63 件の抜粋</text>
+  <text x="146" y="849" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">● ゴールデンマスタ　◆ 共通トランザクション　無印は共通コードか個別。一覧からの抜粋</text>
   <text x="768" y="665" text-anchor="start" font-size="15.5" font-weight="700" fill="var(--text)">AI 駆動開発の輪（目指す構成）:</text>
   <text x="1021.18" y="665" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">人が決め、Claude Code が作り、GitHub で確かめて AWS に反映する</text>
   <text x="768" y="682" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">行き来する物: Issue・knowledge/ の YAML・台帳の差分・ER 図・DDL 案・構成案と ADR・検査の記録・Pages の文書</text>
@@ -1232,8 +1232,8 @@
   <text x="1171.5" y="814.25" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">知識と記録</text>
   <text x="1171.5" y="832.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">knowledge/ とタグ（GitHub）・task-log・Memory</text>
   <text x="1171.5" y="849.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">将来は AWS Glue Data Catalog にも同期する</text>
-  <rect x="1318.12" y="778" width="56.88" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
-  <text x="1346.56" y="791.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N7</text>
+  <rect x="1306.12" y="778" width="68.88" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="1340.56" y="791.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">定義は N7</text>
   <text x="912" y="726.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">依頼</text>
   <text x="912" y="812.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">直す</text>
   <text x="1038.5" y="703" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">承認（main に入れるのは人）</text>
@@ -1397,8 +1397,8 @@
   <text x="1043.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">支える・渡す</text>
   <path d="M1133.8 16 L1167.8 16" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aOT)"/>
   <text x="1173.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">後から写す・移す</text>
-  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成。2 つの HUB とアプリどうしの連携は</text>
-  <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">まだ作っていない。AI 駆動開発の輪は、一部が動いている</text>
+  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成で、いま有る物の一覧ではない。</text>
+  <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">AI 駆動開発の輪の詳しい形は、図 A-36</text>
 </svg>
 
 <!-- /fig-switch -->
@@ -1783,7 +1783,7 @@
   <rect x="0" y="410" width="1084" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <g><title>Claude</title><rect x="6.0" y="435.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(9.1,438.1) scale(0.65833) translate(-0,-0)"><g fill="#D97757"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></g></g></g>
   <text x="556" y="433.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">AI（開発は Claude Code。製品の中の AI は Claude Code と Claude、D-11）</text>
-  <text x="556" y="450.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">各チームの「作る」を受け持つ。直近は案まで作り人が承認する（AI 駆動開発のブループリント。図 A-10）</text>
+  <text x="556" y="450.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">各チームの「作る」を受け持つ。直近は案まで作り人が承認する（専用の部品を作る流れ。図 A-10）</text>
   <text x="556" y="467.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">近い将来は、人へ回す例外以外を自動で流す素案（GrowthNow のソフトウェアファクトリー。図 A-24。例外の範囲は N33）</text>
   <rect x="0" y="318" width="200" height="70" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="100" y="349" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">業務・要件</text>
@@ -1846,16 +1846,16 @@
 | 製品の中の AI | Claude Code と Claude（チャット形式のものをカスタマイズして使う）に寄せる。呼ぶ経路とカスタマイズの形は未決 | D-11 |
 | AI の役割の実体 | Subagent 定義・Skill・ルール（§2.5） | [システムインプリメント設計](system-implementation-design.md) |
 
-知識からデータモデルを作る流れで AI がどこまでやるかは、直近と近い将来で変わる。次の表は、運営に効く 4 行だけの要約である（全部の行は[AI 駆動開発の将来像](architecture/06-ai-driven-future.md) §2.3）。
+知識からデータモデルを作る流れで AI がどこまでやるかは、直近と近い将来で変わる。次の表は、運営に効く 4 行だけの要約である（全部の行は[2 つのブループリントの読み方](architecture/09-blueprint-reading.md) §2.5）。
 
-| | 直近（AI 駆動開発のブループリント。図 A-10・G1〜G2） | 近い将来（GrowthNow のソフトウェアファクトリー。図 A-24・G3 以降。**素案**） |
+| | 直近（GrowthNow 専用の部品を作る流れ。図 A-10・G1〜G2。**案**） | 近い将来（ラインの素案。図 A-24・G3 以降。**素案**） |
 |---|---|---|
 | AI がやる範囲 | データモデルと構成の**案**まで | 設計 → 開発 → テスト → リリース → 打鍵 → 運用を AI のループで回す案 |
 | 人の主な仕事 | 依頼を書く・案を読む・承認する（毎回） | 知識ベースの整理、次のアプリの仕様と事業、打鍵の結果の確認、例外の判断 |
 | 人が見るところ | すべての PR | ループが止めて呼んだ例外、打鍵の結果、仕様、ラインを直す改善案の PR、移行の突き合わせの結果 |
 | 前提・未決 | 定義の原本（N7）・知識の形式（N10）・知識のリポジトリ（N11）・再現テストの合格基準（N13）・データスチュワード（N14）・IaC の書き方（N41）・運用で AI に任せる範囲（N42） | 直近に加えて、過去案件の知識を読ませる範囲（N31）・ラインの置き場所（N32）・人へ回す例外の範囲（N33）・知識と記録の共有（N34） |
 
-**直近の段の骨組みは、架空の会社のお試し案件で動いている**（AI 駆動開発の将来像の図 A-36）。要件・設計・実装を AI が作り、PR と検査を通して取り込む所までだ。GrowthNow のデータモデルを作る部品と、近い将来の段は、まだ無い。
+**直近の段は、汎用版の形に、GrowthNow のデータモデルを作る部品を足す案だ。** 汎用版の形（要件・設計・実装を AI が作り、検査と PR を通して取り込む）は、AI 駆動開発の将来像 §2 の図 A-36 にある。
 
 - **任せないこと（直近）**: 区分（ゴールデン／個別）の確定、未決事項の決定、main へのマージ、知識の削除（AI 駆動開発の将来像 §1.2）
 - **近い将来へは一度に移らない。** 全部の変更を人が見るところから始め、自動の検査で足りると分かった種類から人の確認を外す（[ソフトウェアファクトリーの検討](architecture/10-software-factory.md) §6）
