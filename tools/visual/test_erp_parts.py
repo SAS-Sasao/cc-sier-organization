@@ -5,7 +5,7 @@
 """
 import unittest
 
-from erp_parts import PRODUCTS, Fig, product_icon
+from erp_parts import PRODUCTS, SMALL_OK, Fig, product_icon
 
 
 def errors(draw) -> str:
@@ -62,6 +62,44 @@ class ProductIcon(unittest.TestCase):
 
     def test_似た字では止まらない(self):
         self.assertEqual("", errors(lambda f: f.box(0, 0, 200, 60, "JavaScript", "ecsite と reactions")))
+
+
+class OneScreen(unittest.TestCase):
+    """どの図も 1 画面に入る高さまで縮み、縮めた後も箱の名前が 9px 以上で読める。"""
+
+    def head(self, **kw):
+        f = Fig("T", 200, "試し", **kw)
+        f.box(0, 0, 200, 60, "受注")
+        f.box(0, 80, 200, 60, "出荷", size=13)
+        return f.svg().split(">")[0]
+
+    def test_何も書かなくても縮む印が付く(self):
+        self.assertIn(' class="fit"', self.head())
+
+    def test_一番小さい箱の名前の大きさを図に書く(self):
+        self.assertIn(' data-name="13"', self.head())
+
+    def test_低い画面で名前が9pxを下回る高さで止まる(self):
+        def tall(h):
+            f = Fig("T", h, "試し")
+            f.box(0, 0, 200, 60, "受注")
+            try:
+                f.check()
+            except SystemExit as e:
+                return str(e)
+            return ""
+        self.assertEqual("", tall(805))
+        self.assertIn("9px を下回る", tall(806))
+
+    def test_例外は決めた大きさまでしか小さくできない(self):
+        for uid, (px, why) in SMALL_OK.items():
+            with self.subTest(uid):
+                self.assertTrue(4 < px < 9 and why)
+        uid, (px, _) = next(iter(SMALL_OK.items()))
+        f = Fig(uid, int(536 * 14 / px) + 40, "試し")
+        f.box(0, 0, 200, 60, "受注")
+        with self.assertRaises(SystemExit):
+            f.check()
 
 
 if __name__ == "__main__":
