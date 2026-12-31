@@ -1,5 +1,5 @@
 """ERP 入門（01・03・04・06）の図。共通の部品（erp_parts.py）で描く。1 つの関数が 1 枚。"""
-from erp_parts import AC, BG2, BG3, BG4, DG, M, NAME, SUB, T, W, WARN, Fig
+from erp_parts import AC, BG2, BG3, BG4, DG, M, NAME, SUB, T, W, WARN, Fig, tw
 
 
 # ── ERP が解くこと（図 B-01）──
@@ -25,13 +25,14 @@ def erp_solves() -> str:
 
 # ── 会計への仕訳の出どころ（図 B-02）──
 def journal_sources() -> str:
-    f = Fig("IA2", 356, "会計への仕訳の出どころ。既存アプリの販売管理の売上と生産管理の原価、新規の経費管理の費用と勤怠・給与の人件費が、"
-                        "会計の総勘定元帳へ集まり、試算表と決算書になる。既存アプリからの仕訳は既存システム連携になる。")
+    f = Fig("IA2", 356, "会計への仕訳の出どころ。既存アプリの販売管理の売上と生産管理の原価、既存のサービスを使う経費管理の費用と、勤怠・給与の人件費が、"
+                        "会計の総勘定元帳へ集まり、試算表と決算書になる。経費・勤怠は既存のサービスとの連携で、販売・生産と給与が統合か連携かは未決（Q-30）。")
     f.band(0, 0, 560, 150, BG4)
     f.band(0, 166, 560, 150, BG4)
     f.text(16, 23, "既存アプリ", NAME, 700)
-    f.text(104, 23, "仕訳の IF は「モジュール間」でなく「既存システム連携」（Q-30）", SUB, 400, T)
-    f.text(16, 189, "新規", NAME, 700)
+    f.text(104, 23, "統合か連携かは未決（Q-30）。連携なら「既存システム連携」", SUB, 400, T)
+    f.text(16, 189, "既存のサービスと HCM", NAME, 700)
+    f.text(16 + tw("既存のサービスと HCM", NAME) + 14, 189, "経費・勤怠は既存のサービス（D-27）、給与は HCM（Q-30）", SUB, 400, T)
     src = [f.box(16, y, 210, 48, n, s) for y, n, s in [
         (36, "販売管理", "売上計上"), (92, "生産管理", "原価計上"), (202, "経費管理", "費用計上"), (258, "勤怠 → 給与", "人件費")]]
     gl = f.box(628, 122, 214, 94, "会計（GL）", ["総勘定元帳", "追記のみ・締めでロック"], main=True)
@@ -40,8 +41,8 @@ def journal_sources() -> str:
         f.link(b.right, (bus, b.cy), head=False)
     f.link((bus, src[0].cy), (bus, src[3].cy), head=False, join=True)
     f.link((bus, gl.cy), gl.left, join=True)
-    f.text(400, src[0].cy - 8, "仕訳（既存システム連携）", SUB, 400, T, "middle")
-    f.text(400, src[2].cy - 8, "仕訳", SUB, 400, T, "middle")
+    f.text(400, src[0].cy - 8, "仕訳", SUB, 400, T, "middle")
+    f.text(400, src[2].cy - 8, "仕訳（経費・勤怠は連携）", SUB, 400, T, "middle")
     out = [f.box(906, y, 168, 50, n, s) for y, n, s in [(98, "試算表", "締めた結果"), (190, "決算書", "年度の確定")]]
     b2 = 874
     f.link(gl.right, (b2, gl.cy), head=False)

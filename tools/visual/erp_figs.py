@@ -134,7 +134,7 @@ def architecture_v2() -> str:
         return [f.box(CX + i * (w + gap), y, w, h, it[0], it[1], **{**kw, **it[2]}) for i, it in enumerate(items)]
     # 利用者（枠の外）
     f.text(16, 20, "L1 利用者接点", SUB, 400, M); f.text(16, 40, "利用者", NAME, 700)
-    us = cells(4, 48, [("社員・店舗スタッフ", "画面から使う", dict(glyph="user")), ("顧客企業の利用者", "自社の ID で入る", dict(glyph="user")),
+    us = cells(4, 48, [("社員・店舗スタッフ", "画面から使う", dict(glyph="user")), ("顧客企業の利用者", "左とは別の人。自社の ID で入る", dict(glyph="user")),
                        ("外部システム・取引先", "API で受け渡す", dict(shape="external", tone="ext"))], gap=30)
     f.frame(0, 78, SR + 10, 654, "GrowthNow 本体", icon="aws_cloud", sub=[(302, "全業務アプリと全データを持つ"), (616, "本番は AWS（D-12）・テナント方式")])
     layer(110, 78, "L1・入口バー", "入口")
@@ -142,14 +142,14 @@ def architecture_v2() -> str:
                          ("企業 SSO", ["Amazon Cognito", "SAML / OIDC"], dict(shape="auth", icon=("Amazon Cognito", "OpenID Connect"))),
                          ("API ゲートウェイ", ["ただ 1 つの入口。認証・テナント", "確定・監査・課金計測（自作・仮）"], dict(shape="api", tag="未決 Q-03"))], gap=30, tone="sys")
     layer(218, 134, "L3 業務アプリ", "業務アプリ\n（取引の正本）", whole=True)
-    ab = cells(262, 80, [("販売管理", ["Python（仮）"], dict(icon="Python", tag="未決 Q-38")), ("生産管理", ["Java と仮置き"], dict(tag="未決 Q-38", icon="Java")),
+    ab = cells(262, 80, [("販売管理", ["Python"], dict(icon="Python")), ("生産管理", ["Java と仮置き"], dict(tag="未決 Q-38", icon="Java")),
                          ("店舗管理・購買", ["有無と中身は", "未確認"], dict(tag="未決 Q-31")), ("会計", ["仕訳を受ける側", "未確認"], dict(tag="未決 Q-39")),
-                         ("人事・労務・評価\n給与・タレント", [], {}), ("勤怠・経費・明細", ["未確認"], dict(tag="未決 Q-39"))], shape="app", tone="sys")
+                         ("人事・労務・評価\n給与・タレント", [], {}), ("勤怠・経費・明細", ["勤怠・経費は", "既存（D-27）"], dict(tag="未決 Q-39"))], shape="app", tone="sys")
     for i, j, g in [(0, 2, "ERP"), (3, 3, "会計"), (4, 4, "HCM"), (5, 5, "勤怠・経費・明細")]:
         f.text(ab[i].x + 2, 238, g, SUB, 700, M)
         f.back.append(f'<line x1="{ab[i].x:g}" y1="244" x2="{ab[j].r:g}" y2="244" stroke="{M}" stroke-width="1.6"/>')
     layer(412, 104, "L4 サービス HUB", "すぐに要る\n共通の処理")
-    f.tag(96, 494, "未決 N21")
+    f.text(16, 494, "1 つで始める", SUB, 400, M); f.text(16, 510, "（D-22）", SUB, 400, M)
     sv = cells(424, 80, [("同期 API", ["REST + JSON・OpenAPI", "認証は Cognito の JWT"], dict(shape="api", icon="Amazon Cognito")),
                          ("共通トランザクション", ["採番・二重の防止・", "引当・与信の残り"], dict(shape="app")),
                          ("イベント", ["Outbox から送る", "EventBridge・SQS（仮）"], dict(shape="queue", icon=("Amazon EventBridge", "Amazon SQS"))),
@@ -232,7 +232,7 @@ def maturity_v2() -> str:
         f.text(10, y + 25, n, NAME, 700)
         if n == "販売管理":                  # 使っている技術
             f.front.append(product_icon("Python", 78, y + 10, 20) + product_icon("PostgreSQL", 102, y + 10, 20))
-            f.text(128, y + 25, "Python（仮）/ PostgreSQL", SUB, 400, M)
+            f.text(128, y + 25, "Python / PostgreSQL", SUB, 400, M)
         f.back.append(f'<line x1="{X0 + SW / 2}" y1="{y + 20}" x2="{X0 + 3.5 * SW}" y2="{y + 20}" stroke="{M}" stroke-width="1.6"/>')
         for i in range(4):
             cx = X0 + (i + .5) * SW

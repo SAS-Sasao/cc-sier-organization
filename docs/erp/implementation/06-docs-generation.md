@@ -210,7 +210,7 @@
 
 1. 直すのは原本だけで、Office 側は直接編集しない。原本は Markdown で、AI 駆動開発の案件の要件定義書・設計書は YAML を原本にする案である
 2. AI 駆動開発の案件では、HTML と Office の形を書き出す道具は汎用版が受け持つ（[システムインプリメント設計](../system-implementation-design.md) §4.2 の L-16）。この PJ の Markdown の原本から Word と PowerPoint をどう書き出すかは未決である（Q-10・Q-11）
-3. 様式は、顧客の指定があればそれを使い、無ければ仮に公的な様式（デジタル庁・IPA）を使う案である。社内の標準の様式を作るかは未決である（N53）
+3. 様式は、顧客の指定があればそれを使い、無ければ自前の様式（文書は PowerPoint）で作る。公的な様式（デジタル庁・IPA）は補足に使う（D-29）
 
 ## 全体の見取り図
 
@@ -235,12 +235,12 @@
   <text x="846" y="50" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">読む用・GitHub Pages</text>
   <rect x="620" y="99" width="424" height="68" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
   <text x="832" y="129" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">Word</text>
-  <text x="832" y="146" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">要件定義書・設計書</text>
+  <text x="832" y="146" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">顧客の指定があるとき</text>
   <rect x="969.2" y="87" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="1004.6" y="100.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-10</text>
   <rect x="620" y="195" width="424" height="68" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
   <text x="832" y="225" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">PowerPoint</text>
-  <text x="832" y="242" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">企画・投資判断資料</text>
+  <text x="832" y="242" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">要件定義書・設計書（D-29）、企画・投資判断資料</text>
   <rect x="969.2" y="183" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="1004.6" y="196.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-11</text>
   <text x="190" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Office 側は直接編集しない</text>
@@ -272,7 +272,7 @@
 
 ## 2. 形式ごとの方式
 
-**この PJ の Markdown の原本で要るのは、Word と PowerPoint の書き出しである。** Word では要件定義書・設計書を、PowerPoint では企画・投資判断資料を書き出す。どう実現するかは未決である（Q-10・Q-11）。汎用版での書き出し方は、[ハーネスの知見集](10-harness-lessons.md) §3.3 にある。
+**この PJ の Markdown の原本で要るのは、PowerPoint の書き出しである。** 要件定義書・設計書と、企画・投資判断資料を書き出す（D-29）。Word は、顧客の指定があるときに要る。どう実現するかは未決である（Q-10・Q-11）。汎用版での書き出し方は、[ハーネスの知見集](10-harness-lessons.md) §3.3 にある。
 
 ### 2.1 方式の案
 
@@ -284,7 +284,7 @@
 
 | # | 論点 |
 |---|---|
-| 1 | 社内フォーマット（表紙・改訂履歴・承認欄）の有無。仮の様式（デジタル庁・IPA）と Skill `doc-render` の案は §3（N53） |
+| 1 | 社内フォーマット（表紙・改訂履歴・承認欄）の有無。様式を使う順（D-29）と Skill `doc-render` の案は §3 |
 | 2 | 変換で再現できるか。できないなら、どこまでを変換に任せるか |
 | 3 | 承認後の版をどこに置くか（SharePoint か Git か） |
 | 4 | 図をどう埋め込むか |
@@ -313,9 +313,9 @@
 
 ### 3.2 Word・Excel・PowerPoint の様式
 
-**使う順は、顧客の指定 → 社内の標準 → 仮の公的な様式である。** 顧客の指定を先にするのは、問合せ一覧の D-18 と同じ考えである。社内の標準の様式を作るかは未決なので（N53）、決まるまでは、指定が無ければ次の表の仮の様式を使う。
+**使う順は、顧客の指定 → 自前の様式である（D-29）。** 顧客の指定を先にするのは、問合せ一覧の D-18 と同じ考えである。自前の様式の文書は PowerPoint で、実体は汎用版にある（[ハーネスの知見集](10-harness-lessons.md) §3.3）。公的な様式は、項目の抜けを確かめるときや顧客が求めるときの補足に使う。次の表は、補足に使う公的な様式である。
 
-| 文書 | 形式 | 仮の様式 | 出典と使用条件 |
+| 文書 | 公的な様式の形式 | 補足に使う公的な様式 | 出典と使用条件 |
 |---|---|---|---|
 | 要件定義書（業務要件・機能要件・非機能要件） | Word | デジタル庁「要件定義書標準テンプレート」 | [DS-120 の各種テンプレート](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/9117f22a/20260715_resources_standard_guidelines_guideline_07.zip)。公共データ利用規約（PDL1.0）: 出典を書き、加工したら加工した旨と主体を書く |
 | 非機能要件の詳細 | Excel | IPA「非機能要求グレード 2018」の活用シート | [IPA](https://www.ipa.go.jp/archive/digital/iot-en-ci/jyouryuu/hikinou/ent03-b.html)。Excel 形式は改変・再配布を許す。使用条件を添え、著作権表示を書く |
@@ -328,9 +328,9 @@
 | 説明の資料 | PowerPoint | 公的な説明資料の様式は見つけていない。DS-120 の ZIP に PowerPoint のファイルはあるが、様式として使えるかは確かめていない | — |
 
 - デジタル庁の様式は政府の情報システムの調達向けで、ISMAP など政府向けの項目を含む。民間の案件では、その項目を削るか置き換えて使う（加工した旨を書く）
-- 様式の置き場所（案）は、共通・仮の物が汎用版の文書の目録（`docs/documents.yaml`）と `templates/`、顧客の指定の物が案件のリポジトリの `docs/templates/` である
+- 様式の置き場所（案）は、自前の様式と補足の様式が汎用版の文書の目録（`docs/documents.yaml`）と `templates/`、顧客の指定の物が案件のリポジトリの `docs/templates/` である
 - 書き出し方（案）は、Skill `doc-render` が YAML の原本を様式に流し込み、Anthropic の公式の Plugin `document-skills`（docx・xlsx・pptx）で書き出す。体裁をテンプレートに任せるかは §2 と合わせる
-- 社内の標準の様式を作るか、図の部品をどう汎用版に移すかは未決である（N53）。様式で確かめた範囲は、[確認事項一覧](../verification-items.md)の AI-08-41〜43 にある
+- 自前の様式を社内の標準として認めるか、図の部品をどう汎用版に移すかは未決である（N53）。様式で確かめた範囲は、[確認事項一覧](../verification-items.md)の AI-08-41〜43 にある
 
 ---
 

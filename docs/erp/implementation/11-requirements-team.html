@@ -458,7 +458,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <ol>
 <li>担当の顔ぶれは PMBOK 第 8 版の領域（二次情報で確かめた）に合わせ、PMBOK に無い業務要件・システム要件・構成の担当を足した</li>
 <li>要件は、誰の業務をどう変えるかの業務要件と、それを実現するシステム要件に分け、システム要件の 1 行ずつに根拠の業務要件を持たせる</li>
-<li>承認と金額は人が決める。設計を止める問合せが未回答なら、要件のタグを打たない（PM が仮置きにした分を除く）</li>
+<li>承認と金額は人が決める。要件のタグを止めるのは、答えが無いと要件が決まらない問合せの未回答だけである（D-24。PM が仮置きにした分を除く）</li>
 </ol>
 <h2 id="h0">全体の見取り図</h2>
 <p><strong>図 A-30</strong> 要件定義チームの構成（案）</p>
@@ -562,7 +562,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M782 578 L822 600 L782 622 L742 600 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="782" y="604.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">承認</text>
   <text x="730" y="588" text-anchor="end" font-size="14" font-weight="700" fill="var(--text)">要件の承認（人の関門）</text>
-  <text x="730" y="606" text-anchor="end" font-size="12" font-weight="400" fill="var(--muted)">顧客と読み合わせ・設計を止める問合せは回答済み</text>
+  <text x="730" y="606" text-anchor="end" font-size="12" font-weight="400" fill="var(--muted)">顧客と読み合わせ・段が「要件」の問合せは回答済み</text>
   <text x="730" y="623" text-anchor="end" font-size="12" font-weight="400" fill="var(--muted)">金額は人が決める → タグ req/vN</text>
   <rect x="928" y="574" width="156" height="52" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="1006" y="596" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">設計チームへ</text>
@@ -671,7 +671,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><code>req-elicitor</code> が RFP と入力を MCP で読み、RFP 項目一覧・整理表・要望一覧を作る。<strong>議事録・チャット・チケットの顧客名・個人の名前は hooks H13 で伏せてから読む</strong>（読ませる範囲は未決事項台帳の D-17、RFP を伏せないのは D-19、伏せ方は未決で N50）</li>
 <li>リードが段階ごとにチームメイトを 3〜5 人立てる（案）。メンバーは互いの出したものを読み、食い違いをメッセージで指摘する（段は下の表）</li>
 <li><code>req-reviewer</code> が 4 観点で採点する。0.85 未満なら 1 回だけ直す（本リポジトリの L2 と同じ決まり）。<strong>要件の段ごとに、リードが問合せ一覧をまとめ、PM が顧客に送る</strong></li>
-<li>PM が顧客と読み合わせ、承認したら要件のタグ（<code>req/v1</code> など）を打つ。<strong>設計できない粒度の問合せ（止まるものが設計）が未回答のままなら打たない</strong>（PM が仮置きにした分を除く。インプリメント設計「要件定義の入力・問合せ・用語集」 §2）。<strong>承認していない版を設計チームは読まない</strong></li>
+<li>PM が顧客と読み合わせ、承認したら要件のタグ（<code>req/v1</code> など）を打つ。<strong>答えが無いと要件が決まらない問合せ（問合せ一覧の「止まるもの」の段が「要件」）が未回答のままなら打たない</strong>（PM が仮置きにした分を除く）。段が「設計」「見積もり」の問合せは、未回答でも承認を止めず、問合せ一覧で追う（D-24。インプリメント設計「要件定義の入力・問合せ・用語集」 §2）。<strong>承認していない版を設計チームは読まない</strong></li>
 </ol>
 <div class="table-wrap"><table>
 <thead><tr><th>段（3 の中）</th><th>決めること</th><th>立てるチームメイト</th></tr></thead><tbody>
@@ -759,7 +759,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（元の頁） / <a href="12-requirements-input.html">インプリメント設計「要件定義の入力・問合せ・用語集」</a> / <a href="13-design-team.html">インプリメント設計「設計チーム」</a> / <a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 05:27</p>
+  <p class="updated">生成: 2027-01-01 07:01</p>
 </div>
 
 <div id="figBar">

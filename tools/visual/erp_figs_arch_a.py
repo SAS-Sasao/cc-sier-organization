@@ -191,7 +191,7 @@ def system_layers() -> str:
     # L1・L2・入口
     layer(0, 62, "L1 利用者接点", "利用者")
     u1 = f.box(150, 8, 280, 46, "社員・店舗スタッフ", "画面は TypeScript（枠組みは未決）", icon="TypeScript", num=1)
-    u2 = f.box(454, 8, 280, 46, "顧客企業の利用者", "企業 SSO（SAML / OIDC）で入る", icon="OpenID Connect")
+    u2 = f.box(454, 8, 280, 46, "顧客企業の利用者", "左とは別の人。企業 SSO で入る", icon="OpenID Connect")
     for u in (u1, u2):                   # 人の印は右に置く（左は製品のアイコン）
         f.front.append(DG.glyph("user", u.r - 28, u.cy - 10, 20, T))
     u3 = f.box(758, 8, 300, 46, "外部システム・取引先", "API・ファイル連携", shape="external", tone="ext")
@@ -210,16 +210,16 @@ def system_layers() -> str:
 
     # L3
     layer(222, 100, "L3 業務アプリ", "業務アプリ\n（取引の正本）", whole=True)
-    apps = [("販売管理", ["Python（仮）"], None), ("生産管理", ["Java と仮置き"], None),
+    apps = [("販売管理", ["Python"], None), ("生産管理", ["Java と仮置き"], None),
             ("店舗管理・購買", ["有無と中身は", "未確認"], "未決 Q-31"), ("HCM", [], None),
-            ("勤怠・経費・明細", ["群の分けは仮"], "未決 Q-39"), ("会計", ["群の分けは未決"], "未決 Q-39")]
+            ("勤怠・経費・明細", ["勤怠・経費は", "既存（D-27）"], "未決 Q-39"), ("会計", ["群の分けは未決"], "未決 Q-39")]
     ic = {"販売管理": "Python", "生産管理": "Java"}
     ab = [f.box(col(i), 244, w6, 68, n, s, tag=t, shape="app", tone="sys", icon=ic.get(n, ())) for i, (n, s, t) in enumerate(apps)]
     f.link(gw.bottom, (gw.cx, 222))
 
     # L4
     layer(350, 96, "L4 サービス HUB", "すぐに要る\n共通の処理")
-    f.tag(96, 428, "未決 N21")
+    f.text(16, 424, "1 つで始める", SUB, 400, M); f.text(16, 440, "（D-22）", SUB, 400, M)
     api = f.box(210, 366, 122, 66, "同期 API", ["照会・引当", "採番"], shape="api", tone="sys")
     ctx = f.box(356, 366, 214, 66, "共通トランザクション", ["在庫の照会・引当・移動・ロット", "採番。与信・承認は候補（N22・N3）"],
                 shape="app", tone="sys")
@@ -331,18 +331,18 @@ def system_landscape_v2() -> str:
     f.text(362, 159, "コンテナの土台は Ubuntu（仮）", SUB, 400, M)
     _icon(f, "Amazon ECS", apps.r - 32, 128)
     ax = [MX + 10 + i * 148 for i in range(3)]
-    node(ax[0], 170, 138, 64, "販売管理", "Python（仮）", "pri", shape="app", icon="Python")
+    node(ax[0], 170, 138, 64, "販売管理", "Python", "pri", shape="app", icon="Python")
     node(ax[1], 170, 138, 64, "生産管理", "Java と仮置き", "pri", shape="app", icon="Java")
     node(ax[2], 170, 138, 64, "HCM", "言語は未確認", "pri", shape="app")
     node(ax[0], 248, 138, 64, "店舗管理\n購買", "有無が未確認", "pri", shape="app", future=True, tag="未決 Q-31")
     extai = node(ax[1], 248, 138, 64, "拡張・AI", ["顧客改修・", "Claude"], "pri", shape="app", icon="Claude")
-    acc = node(ax[2], 248, 138, 64, "会計・勤怠\nほか", "経費・明細も", "pri", shape="app", future=True, tag="未決 Q-39")
+    acc = node(ax[2], 248, 138, 64, "会計・勤怠ほか", ["勤怠・経費は既存。", "置き場所は未決"], "pri", shape="app", future=True, tag="未決 Q-39")
     lam = node(extai.cx - 110, 344, 220, 60, "Lambda", ["拡張の実行。", "Claude は経路未決"], "out", icon=("AWS Lambda", "Claude"))
 
     # サービス HUB。左が業務アプリとやり取りする側、右がイベントの側
     _area(f, HX, 122, GX - HX, 200)
     f.text(HX + 10, 142, "サービス HUB（SoE）", NAME, 700)
-    f.text(HX + 10, 159, "方式は未決（N21）", SUB, 400, M)
+    f.text(HX + 10, 159, "1 つにまとめて始める（D-22）", SUB, 400, M)
     mdm = node(HX + 8, 170, 176, 64, "ハブサービス（MDM）", ["動くのはここ。", "データはデータ HUB"], "pri", shape="app")
     jgw = node(HX + 8, 248, 176, 64, "仕訳ゲートウェイ", "仕訳の唯一の経路", "pri", shape="api")
     eb = node(HX + 216, 170, 176, 64, "EventBridge\n→SQS", "購読ごとのキュー", "out", shape="queue",

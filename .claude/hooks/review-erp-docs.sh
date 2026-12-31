@@ -215,7 +215,7 @@ if con.exists():
 # 図の検査（製品の名前があるのにアイコンが無い、など）が、落ちる例で本当に止まるか。
 # 2 つの頁に載る図 A-36 の写しが、作図の元とずれていないかも見る（test_now.py）。
 # 本文に今の状態を書くと止まる検査の言葉は、test_check_style.py が確かめる。
-for fig in (Path("tools/visual/test_erp_parts.py"), Path("tools/visual/test_now.py"), Path("tools/erp/test_check_style.py")):
+for fig in (Path("tools/visual/test_erp_parts.py"), Path("tools/visual/test_now.py"), Path("tools/erp/test_check_style.py"), Path("tools/erp/test_facts_forbidden.py")):
     if not fig.exists():
         continue
     r = subprocess.run([sys.executable, "-B", str(fig)], capture_output=True, text=True)

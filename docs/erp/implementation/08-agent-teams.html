@@ -657,7 +657,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>チーム</th><th>動かし方（案）</th><th>理由</th></tr></thead><tbody>
 <tr><td>要件定義</td><td>手元。PM が話すセッションをリードにし、<a href="11-requirements-team.html">要件定義チーム</a> §2 のメンバーをチームメイトにする</td><td>顧客の言葉の解釈に人の判断が要る。観点の違う担当が互いの抜けを指摘し合う場面が多い</td></tr>
 <tr><td>設計</td><td>手元。設計の担当が話すセッションをリードにし、<a href="13-design-team.html">設計チーム</a> §2 のメンバーをチームメイトにする</td><td>IF・データ・画面が互いに食い違いやすく、担当どうしの突き合わせが要る</td></tr>
-<tr><td>実装</td><td>G1 は手元のセッションで試し、G2 から GitHub Actions（claude-code-action・ヘッドレス）。オーケストレーターの Skill が Subagent を順に呼ぶ（G1〜G3 の段は <a href="09-bdd-loop.html">BDD のループ</a> §8）</td><td>無人で何周も回す。ヘッドレスでは Agent Teams が作れない。並列は G3 で複数のランナーに分ける</td></tr>
+<tr><td>実装</td><td>通しの試しは手元のセッションで回し、G2 から GitHub Actions（claude-code-action・ヘッドレス）。オーケストレーターの Skill が Subagent を順に呼ぶ（通しの試し・G2・G3 の段は <a href="09-bdd-loop.html">BDD のループ</a> §8）</td><td>無人で何周も回す。ヘッドレスでは Agent Teams が作れない。並列は G3 で複数のランナーに分ける</td></tr>
 </tbody></table></div>
 <p><strong>同じ Subagent の定義を、手元ではチームメイト、Actions では Subagent として使い回す。</strong> Agent Teams が使えないときも、Subagent として呼べば同じ形で動く（逃げ道として残す）。</p>
 <p>次の表は、公式ドキュメント（Agent Teams・Subagent・hooks・ヘッドレス）を 2026-12-18 に curl で取得して確かめた事実である。Agent Teams のチームを動かしたときの動きは未確認である（<a href="../verification-items.html">確認事項一覧</a>の AI-08-4）。</p>
@@ -856,7 +856,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>N11</td><td>知識をどのリポジトリに置くか</td><td>未決のまま</td></tr>
 <tr><td>N15</td><td>移行ツール（差分を取る道具）</td><td>差分から次の版を作れて、RLS のポリシーを扱えるもの（<a href="13-design-team.html">設計チーム</a> §6）</td></tr>
 <tr><td>N31</td><td>過去の受託・SES の知識を、Claude Code に読ませてよい範囲</td><td>未決のまま。決まるまで <code>estimator</code> は過去案件の型（K9）を引けない</td></tr>
-<tr><td>N32 の候補</td><td>オーケストレーターの置き場所</td><td>G1〜G2 は Actions</td></tr>
+<tr><td>N32 の候補</td><td>オーケストレーターの置き場所</td><td>通しの試しは手元（D-23）、G1 の検査と G2 は Actions。G3 以降は未決</td></tr>
 <tr><td>N43</td><td>BDD の実行の道具</td><td>playwright-bdd（<a href="09-bdd-loop.html">BDD のループ</a> §6.1）</td></tr>
 <tr><td>N44</td><td>仕様書の正本を AWS のカタログへ移す時期</td><td>GitHub を正本にし、同期だけ（<a href="16-project-repo.html">案件のリポジトリと AWS</a> §5.2）</td></tr>
 <tr><td>N45</td><td>要件定義チームに顧客の RFP・議事録・チャット・チケットを読ませてよい範囲</td><td><strong>決定（D-17）</strong>: MCP で都度読み、原文を置かない。議事録の運用の形は、PJ 運営ガイドで整理してから合わせる</td></tr>
@@ -867,7 +867,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>N50</td><td>議事録・チャット・チケットの伏せ方</td><td>同じ人を同じ記号にする案（<a href="12-requirements-input.html">要件定義の入力・問合せ・用語集</a> §1）。RFP と取り込みの経路は D-19 で決めた（RFP は伏せない。API は置かず、MCP か公式の Plugin・Skill）</td></tr>
 <tr><td>N51</td><td>用語集の用語を共通の知識の K1 へ戻すか、検査の強さ、顧客の承認</td><td>案件だけで始める。使わない言い方は止め、候補のままの用語は要件のタグの前に止める。顧客の承認は要件の読み合わせ（<a href="11-requirements-team.html">要件定義チーム</a> §4 の 5）で一緒に取る</td></tr>
 <tr><td>N52</td><td>業務要件を書く人・確定する人と、読み合わせを別の関門にするか</td><td><code>biz-analyst</code> が原案を書き、顧客の業務の担当が確定する。原案を当社が書くことは契約に書く（DS-120 は、業務要件定義書を発注者が作るものとする）。関門は増やさず、段 2 の終わりに読み合わせる</td></tr>
-<tr><td>N53</td><td>Word・Excel・PowerPoint の様式と、図の部品のハーネスへの移し方</td><td>試しのリポジトリでは公的な様式で始め、使ってから社内の標準を決める。図の部品は汎用版に移す</td></tr>
+<tr><td>N53</td><td>Word・Excel・PowerPoint の様式と、図の部品のハーネスへの移し方</td><td><strong>様式は決定（D-29）</strong>: 顧客の指定が無ければ自前の様式（文書は PowerPoint）で作り、公的な様式は補足に使う。図の部品は汎用版に移す（推し）</td></tr>
 <tr><td>N54</td><td>インフラのチームが、AWS の環境を人の承認なしで反映まで進めてよいか</td><td>plan まで進めて人の承認で止める（汎用版の形。本番に触れる変更は人の承認とする <a href="15-harness-parts.html">ハーネスの部品</a> §3 の <code>infra.md</code> に合わせた）</td></tr>
 </tbody></table></div>
 <p>台帳の問いに書いていない選択肢は、次のとおりである。</p>
@@ -880,9 +880,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>N53</td><td>図の部品は、そのまま移す / 案件ごとに写す</td></tr>
 </tbody></table></div>
 <ul>
-<li>N43〜N54 は、台帳の起票前の候補である。決まった N45・N49 は台帳の D-17・D-18 に移し、上の行は経緯として残した</li>
+<li>N43〜N54 は、台帳の起票前の候補である。決まった N45・N49 と、N53 のうち使う様式は、台帳の D-17・D-18・D-29 に移し、上の行は経緯として残した</li>
 <li>ハーネスの配り方は D-20、技術選定の既定と段の分け方は D-21 で決定済みである。IaC を何で書くか（N41）は未決のままで、汎用版は Terraform を仮置きにした（<a href="17-harness-trial.html">汎用版と試しの結果</a> §1）</li>
-<li>作る順（G1 で 1 機能を通す）は <a href="09-bdd-loop.html">BDD のループ</a> §8 にある</li>
+<li>作る順（通しの試しで 1 機能を通す）は <a href="09-bdd-loop.html">BDD のループ</a> §8 にある</li>
 </ul>
 <hr>
 <h2 id="h6">12. 採らなかった案</h2>
@@ -938,7 +938,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="09-bdd-loop.html">インプリメント設計「BDD のループ」</a> / <a href="01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a> / <a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a>（<code>model-gen</code>・<code>arch-gen</code>・検査 V1〜V8） / <a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a> / <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> / <a href="../architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 05:27</p>
+  <p class="updated">生成: 2027-01-01 06:43</p>
 </div>
 
 <div id="figBar">

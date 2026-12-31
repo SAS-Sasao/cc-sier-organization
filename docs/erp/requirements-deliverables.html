@@ -505,7 +505,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>ID</th><th>意味</th><th>例</th></tr></thead><tbody>
 <tr><td>Q-NN</td><td>未決事項（<a href="open-questions.html">未決事項台帳</a>）</td><td>Q-40</td></tr>
 <tr><td>D-NN</td><td>決定事項（未決事項台帳 §2）</td><td>D-10</td></tr>
-<tr><td>N + 番号</td><td>文書の中で挙げた、未決事項台帳に未起票の論点（ハイフンなし）</td><td>N21</td></tr>
+<tr><td>N + 番号</td><td>文書の中で挙げた、未決事項台帳に未起票の論点（ハイフンなし）</td><td>N27</td></tr>
 <tr><td>図 ID</td><td>図の棚卸しの ID。<strong>2 桁で書く</strong>（A-01、O-01）</td><td>A-16</td></tr>
 </tbody></table></div>
 <blockquote><strong>図の A-01 と成果物の A-1 は別物である。</strong> 図はアーキテクチャ図（A-01〜）、成果物は企画（A-1〜）。図 ID は 2 桁、成果物 ID は 1 桁で区別する。</blockquote>
@@ -643,7 +643,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>ID</th><th>成果物</th><th>目的</th><th>読み手</th><th>段階</th><th>材料・受け持つ文書</th><th>状態</th><th>旧必須度</th></tr></thead><tbody>
 <tr><td>G-1</td><td>論理データモデル（案）</td><td>C-4 を受けた共通マスタ・テナント方式</td><td>開</td><td>概要設計</td><td><a href="architecture/04-data.html">データモデル</a>（<code>AR-04</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>G-2</td><td>外部 IF 設計（案）</td><td>C-5 を受けた項目・電文・エラー処理</td><td>開</td><td>概要設計</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>G-3</td><td>アーキテクチャ方針・確定版（案）</td><td>E-1・E-8 の確定。サービス HUB の方式（未決 N21。比較は<a href="architecture/12-service-hub.html">サービス HUB の作り方</a>）を含む</td><td>開</td><td>概要設計</td><td><a href="architecture/00-overview.html">アーキテクチャ全体像</a>（<code>AR-00</code>）・<a href="architecture/02-system.html">システム構成</a>（<code>AR-02</code>）・<a href="architecture/03-infrastructure.html">インフラ構成</a>（<code>AR-03</code>）・<a href="architecture/05-data-future.html">データの置き場所と管理</a>（<code>AR-05</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>G-3</td><td>アーキテクチャ方針・確定版（案）</td><td>E-1・E-8 の確定。サービス HUB の方式（D-22。比較は<a href="architecture/12-service-hub.html">サービス HUB の作り方</a>）の確定を含む</td><td>開</td><td>概要設計</td><td><a href="architecture/00-overview.html">アーキテクチャ全体像</a>（<code>AR-00</code>）・<a href="architecture/02-system.html">システム構成</a>（<code>AR-02</code>）・<a href="architecture/03-infrastructure.html">インフラ構成</a>（<code>AR-03</code>）・<a href="architecture/05-data-future.html">データの置き場所と管理</a>（<code>AR-05</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>G-4</td><td>テナント分離方式（案）</td><td>D-2 を受けた分離の実装方式</td><td>開</td><td>概要設計</td><td><a href="basics/05-data-tenant.html">ERP 入門「全データ保有とマルチテナント」</a>（<code>LB-05</code>）・データモデル（<code>AR-04</code>）・<a href="implementation/05-product-standards.html">インプリメント設計「プロダクトの標準」</a>（<code>AI-05</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>G-5</td><td>移行方式（案）</td><td>D-5 を受けた移行の手順と順番</td><td>開</td><td>概要設計</td><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（<code>AI-08</code>。分けた頁: <a href="implementation/14-migration-team.html">インプリメント設計「マイグレーションのチーム」</a>）（移行の方式・対応表・現新比較）</td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
@@ -786,8 +786,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>文書群</th><th>含む成果物</th><th>読み手</th><th>形式</th></tr></thead><tbody>
 <tr><td>① 企画・投資判断</td><td>A-1〜A-9</td><td>合意・投資判断</td><td>MS365（PowerPoint）</td></tr>
-<tr><td>② 要件定義書（複数）</td><td>B-1〜B-6 / C-1〜C-7 / D-1〜D-6 / F-2</td><td>合意・開発</td><td>MD 原本 → Word</td></tr>
-<tr><td>③ 概要設計書（複数）</td><td>G-1〜G-5（案）。②を受けて作成</td><td>開発</td><td>MD 原本 → Word</td></tr>
+<tr><td>② 要件定義書（複数）</td><td>B-1〜B-6 / C-1〜C-7 / D-1〜D-6 / F-2</td><td>合意・開発</td><td>MD 原本 → PowerPoint（D-29）</td></tr>
+<tr><td>③ 概要設計書（複数）</td><td>G-1〜G-5（案）。②を受けて作成</td><td>開発</td><td>MD 原本 → PowerPoint（D-29）</td></tr>
 <tr><td>④ 方式・標準</td><td>E 群（アーキテクチャ文書とインプリメント設計が受け持つ）</td><td>開発</td><td>HTML（Git 管理）</td></tr>
 <tr><td>⑤ 未決事項台帳</td><td>F-1</td><td>全員</td><td>HTML（随時更新）</td></tr>
 <tr><td>⑥ PJ 運営ガイド</td><td>F-3 / F-4</td><td>合意</td><td>HTML（Git 管理）</td></tr>
@@ -831,7 +831,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a> ・ <a href="open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="open-questions.html">未決事項台帳</a> / <a href="system-implementation-design.html">システムインプリメント設計</a> / <a href="diagram-inventory.html">図の棚卸し（5W2H）</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 05:27</p>
+  <p class="updated">生成: 2027-01-01 07:01</p>
 </div>
 
 <div id="figBar">

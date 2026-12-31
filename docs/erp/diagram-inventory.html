@@ -531,7 +531,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>図</th><th>伝えること</th><th>載せる文書</th><th>手段</th><th>優先</th><th>状態</th></tr></thead><tbody>
 <tr><td><strong>B-01</strong></td><td><strong>ERP が解くこと</strong></td><td>1 回入力 → 各部門が同じデータを見る</td><td><a href="basics/01-erp-toha.html">ERP 入門「ERP とは何か」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>B-02</strong></td><td><strong>会計への仕訳の出どころ</strong></td><td>販売・生産・経費・給与 → GL。既存／新規の別つき</td><td>ERP 入門「ERP とは何か」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>B-02</strong></td><td><strong>会計への仕訳の出どころ</strong></td><td>販売・生産・経費・給与 → GL。既存アプリと、既存のサービス・HCM の別つき</td><td>ERP 入門「ERP とは何か」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>B-03</strong></td><td><strong>消費税と仕入税額控除</strong></td><td>受け取った税 − 払った税 = 納付額</td><td><a href="basics/04-invoice-denchoho.html">ERP 入門「インボイス制度と電子帳簿保存法」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>B-04</strong></td><td><strong>生産管理の業務の流れ</strong></td><td>部門別に、需要 → 計画 → 手配 → 製造 → 検査 → 出荷 → 原価。ずれを計画へ戻す</td><td><a href="basics/30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>B-05</strong></td><td><strong>生産形態と注文の位置</strong></td><td>見込・受注・受注仕様組立・個別受注設計で、注文を受けてから作り始める位置が違う</td><td>ERP 入門「生産管理の業務」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
@@ -565,7 +565,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h3>Where — どこに</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>図</th><th>伝えること</th><th>載せる文書</th><th>手段</th><th>優先</th><th>状態</th></tr></thead><tbody>
-<tr><td><strong>E-01</strong></td><td><strong>システム全体構成（AWS サービスレベル）</strong></td><td>使うサービス、入口 2 系統、データの流れ 13 本。前提 8 件を仮置き（表の下の補い）</td><td><a href="architecture/03-infrastructure.html">インフラ構成</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>E-01</strong></td><td><strong>システム全体構成（AWS サービスレベル）</strong></td><td>使うサービス、入口 2 系統、データの流れ 13 本。前提 10 件を仮置き（表の下の補い）</td><td><a href="architecture/03-infrastructure.html">インフラ構成</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>E-02</td><td><strong>ドキュメント配置</strong></td><td>MD 原本 → HTML / Word / PowerPoint</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 <tr><td><strong>E-05</strong></td><td><strong>ドキュメントの変換</strong></td><td>Markdown 原本 → HTML / Word / PowerPoint。書き出し方の未決つき</td><td><a href="implementation/06-docs-generation.html">インプリメント設計「ドキュメント生成」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>E-03</td><td>マルチテナント分離方式の比較</td><td>完全分離 / 共有 / 中間</td><td>概要設計書</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
@@ -615,7 +615,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>A-30</strong></td><td><strong>要件定義チーム（案）</strong></td><td>PMBOK 第 8 版の領域から引いた 6 担当と、SIer の要件定義に固有の 4 担当（業務要件・システム要件の機能・非機能・構成）。入力（RFP と議事録などを MCP で読む）・出すもの 12 種と RFP 項目一覧・入力の整理表・問合せ一覧・要件の承認</td><td>インプリメント設計「要件定義チーム」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-31</strong></td><td><strong>設計チーム（案）</strong></td><td>特許庁の設計書関連図・C4 モデル・arc42 から引いた 6 担当と BDD の 2 担当・単体テスト仕様の担当（test-designer）、ID のつながりの検査。書く順・出すもの・設計の承認</td><td>インプリメント設計「設計チーム」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-32</strong></td><td><strong>ハーネスの部品と hooks（案）</strong></td><td>汎用版のリポジトリ（写して同期する）・アプリのリポジトリ・各人の手元に置くものと、hooks H1〜H13 がセッションのどの時点で効くか</td><td>インプリメント設計「ハーネスの部品」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>A-33</strong></td><td><strong>案件の種別とチーム</strong></td><td>PJ 管理チームが種別を確定し、マイグレか混在のときだけマイグレのチーム（現行の解析・非互換と変換の材料の 2 担当）を呼ぶ。データ移行は別の印で決め、移行手順書は全種別で作る。主と副の決め方と受入</td><td>インプリメント設計「マイグレーションのチーム」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-33</strong></td><td><strong>案件の種別とチーム</strong></td><td>PM が種別を確定し（D-26）、マイグレか混在のときだけマイグレのチーム（現行の解析・非互換と変換の材料の 2 担当）を呼ぶ。データ移行は別の印で決め、移行手順書は全種別で作る。主と副の決め方と受入</td><td>インプリメント設計「マイグレーションのチーム」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-34</strong></td><td><strong>現新比較（案）</strong></td><td>同じ入力を現行と新に流し、揺れる値を伏せて 8 観点で比べ、差を一致・許容・意図・不一致に分ける。golden master は AI が直せない</td><td>インプリメント設計「マイグレーションのチーム」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-35</strong></td><td><strong>DB の設計から DDL とマイグレーションまで（案）</strong></td><td>エンティティ定義の YAML → 生成器 → あるべき姿の DDL → Actions が次の版のマイグレーションを PR に足す → 検査・人の承認・反映。差分から作れないもの</td><td>インプリメント設計「設計チーム」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-36</strong></td><td><strong>いまの汎用版の形</strong></td><td>実装のループ・1 機能の周り・工場を良くする周りの 3 つの輪と、設備・知識・人の関わり方（表の下の補い）</td><td>AI 駆動開発の将来像 §2・システムインプリメント設計 §2</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
@@ -718,7 +718,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a> ・ <a href="open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="diagram-guide.html">図の描き方</a> / <a href="pj-operation-guide.html">PJ 運営ガイド</a> / <a href="system-implementation-design.html">システムインプリメント設計</a> / <a href="open-questions.html">未決事項台帳</a> / <a href="requirements-deliverables.html">成果物一覧</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 05:27</p>
+  <p class="updated">生成: 2027-01-01 07:01</p>
 </div>
 
 <div id="figBar">

@@ -458,7 +458,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>伝えること</strong>:</p>
 <ol>
 <li>ハーネスの実体は汎用版のリポジトリ <code>SAS-Sasao/growthnow-harness</code> にあり、案件のリポジトリへ写して配る（D-20）</li>
-<li>要件の承認は、人の作業（問合せの回答・用語の確定）が終わるまで通らない。レビューの 4 観点では、設計できる粒度が一番低く出た（§1.3）</li>
+<li>要件の承認は、人の作業（段が「要件」の問合せの回答〈D-24〉・用語の確定）が終わるまで通らない。レビューの 4 観点では、設計できる粒度が一番低く出た（§1.3）</li>
 <li>試しで分かった 10 点は、直し方と組にして並べた（§1.4）。直しが効いたかは未確認である（<a href="../verification-items.html">確認事項一覧</a>の AI-08-50）</li>
 </ol>
 <h2 id="h0">全体の見取り図</h2>
@@ -517,7 +517,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>4</td><td>用語集が空から始まり、「確定した用語だけで書く」を最初は守れない。候補の警告が 1 語 1 行で並ぶ</td><td>候補の警告を件数の 1 行にまとめる（承認のときは 1 件ずつエラー）。避ける語と「発注元」の言い方の衝突を直す</td></tr>
 <tr><td>5</td><td>RFP の言葉を写した箇所にも、曖昧な言葉の警告（A2）が掛かる</td><td>「」で囲んだ引用は A2 の対象外にする</td></tr>
 <tr><td>6</td><td>YAML の形の決まりに穴がある（入力の整理・状態の遷移・計画の WBS 以外の欄・リスクの出典・<code>question</code> の形）</td><td>形の定義に足す</td></tr>
-<tr><td>7</td><td>役割の曖昧さ（WBS をどの担当が書くか）。設計で止まる問合せまで要件の承認を止める</td><td>WBS は <code>pm-planner</code> が持つ。要件の承認を止めるのは stage が「要件」の問合せだけにする</td></tr>
+<tr><td>7</td><td>役割の曖昧さ（WBS をどの担当が書くか）。設計で止まる問合せまで要件の承認を止める</td><td>WBS は <code>pm-planner</code> が持つ。要件の承認を止めるのは stage（問合せ一覧の「止まるもの」の段）が「要件」の問合せだけにする（D-24）</td></tr>
 <tr><td>8</td><td>起動時の hooks の問合せの数が実際と違った</td><td>YAML を読んで数える</td></tr>
 <tr><td>9</td><td>生成した文書の見出しが YAML のキー名のまま。入れ子の表が 1 つのセルにまとまる</td><td>見出しを日本語にし、入れ子は小さな表で出す</td></tr>
 <tr><td>10</td><td>一時のスクリプトの置き場所・上限の時間・BR-000 の扱いが担当に伝わっていない</td><td>置き場所を <code>.claude/state/tmp/</code> に決める。上限は Q&amp;A で聞く。BR-000 をレビューの観点に書く</td></tr>
@@ -543,7 +543,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（元の頁） / <a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a> / <a href="16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 05:27</p>
+  <p class="updated">生成: 2027-01-01 07:01</p>
 </div>
 
 <div id="figBar">
