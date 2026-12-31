@@ -163,7 +163,7 @@ class Pages(unittest.TestCase):
     def test_どの索引の飛び先も頁にある(self):
         for name in ("revision-history.md", "verification-items.md"):
             t = (ERP / name).read_text(encoding="utf-8")
-            links = re.findall(r"\]\(#([a-z]{2}-\d{2})\)", t)
+            links = re.findall(r"^\| \[[^\]]+\]\(#([a-z]{2}-\d{2})\) \|", t, re.M)
             heads = [i.lower() for i in re.findall(r"^## ([A-Z]{2}-\d{2}) ", t, re.M)]
             with self.subTest(name):
                 self.assertEqual(links, heads)
