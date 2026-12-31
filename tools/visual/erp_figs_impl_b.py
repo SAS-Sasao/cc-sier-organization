@@ -65,7 +65,7 @@ def bdd_loop_v2() -> str:
            "費用の上限に達した（額は未決）", "ほかの条件は、BDD のループ §4.3", " "], align="start")
     f.box(364, y, 356, 156, "ループの外で守る（AI が変えられない）",
           ["hooks H3: 仕様書と期待値の書き換えを止める", "（features・design・unit）", "hooks H6: 速い検査が通るまで終わらせない",
-           "CODEOWNERS: specs/ は PM と業務の担当", "ルールセット: main は PR と検査の合格が必須", " "], align="start", main=True)
+           "CODEOWNERS: specs/ は PM・業務・設計の担当", "ルールセット: main は PR と検査の合格が必須", " "], align="start", main=True)
     f.box(728, y, 356, 156, "残すもの",
           ["エビデンス: 結果・スクリーンショット・動画・", "trace・ログ・版・費用・対応表", "Actions の成果物 → S3（AWS ができたら）",
            "実行の記録: 周回の数・費用・人の介入", "状態はランナーの外（Issue と PR）に置く", "不安定なテストは隔離して Issue にする"],

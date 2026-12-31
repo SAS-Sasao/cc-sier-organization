@@ -1,19 +1,4 @@
-# インプリメント設計 04 クラウド（AWS / Vercel）
-
-| 項目 | 内容 |
-|---|---|
-| 作成日 | 2026-12-15 |
-| ドキュメント種別 | 方式設計（サブ設計・v0.1 素案） |
-| 文書 ID | **AI-04** |
-| 領域 | AI 駆動開発 |
-| 段階 | 事前整理 |
-| 成果物 | E-7 |
-| 対象 | 製品と AI 駆動開発の仕組みを載せる実行環境（AWS / Vercel）の選び方と、AWS を使う箇所 |
-| 親 | [システムインプリメント設計（親）](../system-implementation-design.md) |
-| 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
-| 関連 | [インフラ構成](../architecture/03-infrastructure.md) / [インプリメント設計「GitHub」](03-github.md) / [未決事項台帳](../open-questions.md) |
-
----
+# インプリメント設計 04 クラウド（AWS / Vercel） — AWS と Vercel の選び方と、開発の仕組みで AWS を使う所
 
 ### 文書の立ち位置
 
@@ -215,18 +200,35 @@
 
 <!-- /diagram:o-01 -->
 
-**製品そのものの配置（どのサービスに何を置くか）は [インフラ構成](../architecture/03-infrastructure.md) にある。** 本書は、開発の仕組みとしてクラウドをどう選び、AI 駆動開発のどこで使うかを扱う。
+---
+
+**目的**: 開発の仕組みを作る担当が、AWS と Vercel の選び方と、AI 駆動開発で AWS を使う所を言えるようになるための頁である（素案）。
+
+**背景**: ERP は会計データと監査証跡を扱うため、画面と基幹を別のクラウドに分けると、データの所在が 2 か所に割れる。
+
+**伝えること**:
+
+1. GrowthNow は、本番は AWS、Vercel は PoC 段階で使う（D-12）
+2. 開発の仕組みで AWS を使うのは限った所だけで、検証環境ができてからの案である。検証環境はまだ無い
+3. Vercel を扱う標準は 1 件も無い
+
+## 全体の見取り図
+
+| 使うクラウド | 場面（見る所） |
+|---|---|
+| AWS（決定 D-12） | 製品の本番（§2） |
+| Vercel（決定 D-12） | 製品の PoC 段階（§2） |
+| 使わない | 知識からデータモデルと構成を作る。生成の段階 G1・G2 は、GitHub と Claude Code だけで動く（§3） |
+| AWS（案） | 知識をカタログで引く・承認した DDL を当てる。生成の段階 G3 から（§3） |
+| AWS（案） | 環境を作る・運用する。検証環境ができてから（§3） |
+
+生成の段階 G1〜G3 の意味は [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §6、**製品そのものの配置（どのサービスに何を置くか）は [インフラ構成](../architecture/03-infrastructure.md)** にある。
 
 ---
 
 ## 1. 扱う仕組み
 
-本書が受け持つのは、次の 2 つの工程の仕組みである（番号の L は[システムインプリメント設計](../system-implementation-design.md) §3）。
-
-| 仕組み（番号） | 状況（2026-12-07 実測） | 根拠（実測） |
-|---|---|---|
-| IaC（L-13） | 🔶 一部 | AWS 用 MCP はあるが標準手順が無い |
-| リリース（L-14） | ❌ **無し** | 「デプロイ」Skill **0 件**、Vercel 関連 **0 件** |
+本書が受け持つのは、IaC（L-13）とリリース（L-14）の 2 つの工程の仕組みである。**どちらも標準の手順はまだ無い**（2026-12-07 実測）。仕組みごとの状況は [システムインプリメント設計](../system-implementation-design.md) §4.2 にある。
 
 ---
 
@@ -234,19 +236,18 @@
 
 ### 2.1 選択基準（案）
 
+**GrowthNow は、本番は AWS、Vercel は PoC 段階と決定済みである**（D-12）。本番を AWS にする理由は [インフラ構成](../architecture/03-infrastructure.md) §7 にある。次の表は一般論である。
+
 | 寄せる先 | 条件 |
 |---|---|
 | **Vercel** | 画面主体、素早く出す、小〜中規模 |
 | **AWS** | 基幹データ、長時間処理、バッチ、既存連携 |
 | **AWS** | 顧客のデータ所在・監査要件が厳しい |
-| 両方 | 画面 Vercel + データ・処理 AWS |
-
-> **GrowthNow は、本番は AWS、Vercel は PoC 段階と決定済み**（D-12: AWS と Vercel の使い分け）。上の表は一般論だ。
->
-> - ERP は会計データと監査証跡を扱うため、画面と基幹を分けると**データの所在が 2 箇所に割れる**
-> - 分けるときは §2.2 を先に決める
+| 両方 | 画面は Vercel、データと処理は AWS。先に §2.2 を決める |
 
 ### 2.2 決めること
+
+**次の 5 つは、まだ決めていない。**
 
 | # | 論点 |
 |---|---|
@@ -256,36 +257,40 @@
 | 4 | 環境（開発 / 検証 / 本番）の分け方 |
 | 5 | 顧客ごとの分離をインフラ層でやるか、アプリ層でやるか |
 
-**現状、Vercel を扱う標準は 1 件もない。**
+論点 3 は、環境のデータを Claude Code に読ませる考え方（[環境のコード化と、運用保守の AI との協業](../architecture/11-env-and-operation.md) §1）と組で決める。IaC の書き方と、環境のデータを AI に読ませる範囲は、未決の候補である（N41）。
 
-論点 3（IaC を何で書くか）は、環境のデータを Claude Code に読ませる考え方（[環境のコード化と、運用保守の AI との協業](../architecture/11-env-and-operation.md) §1）と組で決める。IaC の書き方と、環境のデータを AI に読ませる範囲は、未決の候補である（N41）。
+ほかに、PoC から本番へ移すときの扱いと、Vercel を扱う標準（いまは 0 件）が未決である（D-12 の残り）。
 
 ---
 
 ## 3. AI 駆動開発で AWS を使うところ
 
-[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) の AI 駆動開発のブループリント（直近）（図 A-10）では「ソリューション」の下段、破線の箱にあたる。**生成の段階 G1・G2 のデータモデル・構成の流れは、GitHub と Claude Code だけで動く。**
+**AWS を使うのは、知識の置き場所と DDL の適用が G3 から、環境と運用が AWS の検証環境ができたときからの案である。** 検証環境はまだ無い（D-12）。[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) のブループリント（直近。図 A-10）では、「ソリューション」の下段、破線の箱にあたる。
 
-AWS は次の順で使う案だ（検証環境はまだ無い。D-12: AWS と Vercel の使い分け）。
+| 図 A-10 の段階 | 時期 | AWS のサービスと、すること | 前提と、確認の状況 |
+|---|---|---|---|
+| ② 知識を読む | G3 | **AWS Glue Data Catalog**。Skill から検索 API を呼び、業務文脈つきのカタログを引く | 業務文脈の機能が東京で使えるかは**未確認** |
+| ⑥ 反映 | G3 | **Amazon Aurora**。承認された DDL を、Actions から ECS の 1 回実行タスクで適用する（[Aurora と Glue への反映](../architecture/16-aurora-glue.md) §2） | 検証環境の用意が前提 |
+| ⑥ 反映 | G3 | **AWS Glue Data Catalog**。承認された台帳を、Actions の `sync` でカタログへ同期する | Aurora のテーブルの中身の取り込みはプレビュー |
+| ⑥ 反映 | 検証環境ができてから | **AWS の環境**（ネットワーク・ECS・Aurora・権限・監視）。承認された IaC を Actions が反映する。最初の検証環境から IaC で作る案（[環境のコード化と、運用保守の AI との協業](../architecture/11-env-and-operation.md) §1） | IaC の書き方は未決（N41） |
+| ⑦ 運用する | 検証環境ができてから | **CloudWatch・CloudTrail・AWS Ops Agent**。Ops Agent と Claude Code が読み取りで障害を調べ、原因・予防策を出す。環境の操作は人が 1 件ずつ承認する（同 §2） | 機能は公式情報で確認（2026-12-18）、触っていない（確認事項一覧の AI-04-5）。AI に任せる範囲は未決（N42） |
 
-- 知識の置き場所（Glue Data Catalog）と Aurora への DDL の適用は、G3 から
-- 環境（IaC）と運用は、AWS の検証環境ができたときから
-
-| ブループリントの段階（図 A-10） | 時期 | AWS のサービス | 何をするか | 前提・確認していること |
-|---|---|---|---|---|
-| ② 知識を読む | G3 | AWS Glue Data Catalog | Skill から検索 API を呼び、業務文脈つきのカタログを引く | 業務文脈の機能が東京で使えるかは**未確認**（[データの意味の管理](../architecture/13-data-meaning.md) §5.1） |
-| ⑥ 反映 | G3 | Amazon Aurora | 承認された DDL を適用する（Actions から ECS の 1 回実行タスク経由。[Aurora と Glue への反映](../architecture/16-aurora-glue.md) §2） | クラウドは本番 AWS（D-12: AWS と Vercel の使い分け）。検証環境の用意が前提 |
-| ⑥ 反映 | G3 | AWS Glue Data Catalog | 承認された台帳をカタログへ同期する（Actions `sync`） | Aurora のテーブルの中身の取り込みはプレビュー（[データの意味の管理](../architecture/13-data-meaning.md) §5.1） |
-| ⑥ 反映 | 検証環境ができてから | AWS の環境（ネットワーク・ECS・Aurora・権限・監視） | 承認された IaC を Actions が反映する。最初の AWS の検証環境から IaC で作る案（[環境のコード化と、運用保守の AI との協業](../architecture/11-env-and-operation.md) §1） | IaC の書き方は未決（N41）。検証環境はまだ無い（D-12） |
-| ⑦ 運用する | 検証環境ができてから | CloudWatch・CloudTrail・AWS Ops Agent | Ops Agent と Claude Code が読み取りで障害を調べ、原因・予防策を出す。環境の操作は人が 1 件ずつ承認する（[環境のコード化と、運用保守の AI との協業](../architecture/11-env-and-operation.md) §2） | 機能は公式情報で確認（2026-12-18）、触っていない（確認事項一覧の AI-04-5）。運用で AI に任せる範囲は未決（N42） |
-
-**MCP でつなぐ AWS Context は東京に提供されていない**（[データの意味の管理](../architecture/13-data-meaning.md) §5.1）。使うかどうかは、メタデータを東京の外で扱ってよいか（同書の N9）次第だ。
+**MCP でつなぐ AWS Context は、東京に提供されていない**（2026-12-01 時点）。使うかどうかは、メタデータを東京の外で扱ってよいか（N9）次第である。Glue と AWS Context のリージョンの調べは [データの意味の管理](../architecture/13-data-meaning.md) §5.1 にある。
 
 ---
 
-## 関連
+## この文書の管理
 
-- [システムインプリメント設計（親）](../system-implementation-design.md)
-- [インフラ構成](../architecture/03-infrastructure.md)
-- [データの意味の管理](../architecture/13-data-meaning.md) — Glue Data Catalog の調査
-- [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) — 生成の段階 G3
+| 項目 | 内容 |
+|---|---|
+| 作成日 | 2026-12-15 |
+| 更新日 | 2027-01-01 |
+| ドキュメント種別 | 方式設計（サブ設計・v0.1 素案） |
+| 文書 ID | **AI-04** |
+| 領域 | AI 駆動開発 |
+| 段階 | 事前整理 |
+| 成果物 | E-7 |
+| 対象 | 製品と AI 駆動開発の仕組みを載せる実行環境（AWS / Vercel）の選び方と、AWS を使う箇所 |
+| 親 | [システムインプリメント設計（親）](../system-implementation-design.md) |
+| 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
+| 関連 | [インフラ構成](../architecture/03-infrastructure.md) / [インプリメント設計「GitHub」](03-github.md) / [データの意味の管理](../architecture/13-data-meaning.md)（Glue Data Catalog の調査） / [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md)（生成の段階 G3） / [未決事項台帳](../open-questions.md) |

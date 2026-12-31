@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>インプリメント設計 04 クラウド（AWS / Vercel） | ERP / GrowthNow</title>
+<title>インプリメント設計 04 クラウド（AWS / Vercel） — AWS と Vercel の選び方と、開発の仕組みで AWS を使う所 | ERP / GrowthNow</title>
 <style>
 /* ---- パレット（ダーク既定 / ライト上書き）。2026-12-18 B 案「業務アプリ」: 藍の帯・データグリッド・緑と藍 ---- */
 :root{
@@ -222,25 +222,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="wrap">
   <div class="topbar"><button type="button" class="toc-btn" aria-controls="toc" aria-expanded="false"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 1h16M0 6h16M0 11h16" stroke="currentColor" stroke-width="1.8"/></svg>目次</button><div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">インプリメント設計（サブ）</a></div></div>
   <header class="band">
-    <h1>インプリメント設計 04 クラウド（AWS / Vercel）</h1>
+    <h1>インプリメント設計 04 クラウド（AWS / Vercel） — AWS と Vercel の選び方と、開発の仕組みで AWS を使う所</h1>
     <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: 方式設計（サブ設計・v0.1 素案）</span><span class="tag">文書 ID: AI-04</span><span class="tag">領域: AI 駆動開発</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: E-7</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">1. 扱う仕組み</a></li><li><a href="#h1">2. AWS と Vercel の選び方</a></li><li><a href="#h2">3. AI 駆動開発で AWS を使うところ</a></li><li><a href="#h3">関連</a></li></ol></nav><div class="toc-shade" hidden></div>
-  <div class="table-wrap"><table>
-<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
-<tr><td>作成日</td><td>2026-12-15</td></tr>
-<tr><td>ドキュメント種別</td><td>方式設計（サブ設計・v0.1 素案）</td></tr>
-<tr><td>文書 ID</td><td><strong>AI-04</strong></td></tr>
-<tr><td>領域</td><td>AI 駆動開発</td></tr>
-<tr><td>段階</td><td>事前整理</td></tr>
-<tr><td>成果物</td><td>E-7</td></tr>
-<tr><td>対象</td><td>製品と AI 駆動開発の仕組みを載せる実行環境（AWS / Vercel）の選び方と、AWS を使う箇所</td></tr>
-<tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
-<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="../architecture/03-infrastructure.html">インフラ構成</a> / <a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
-</tbody></table></div>
-<hr>
-<h3>文書の立ち位置</h3>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. 扱う仕組み</a></li><li><a href="#h2">2. AWS と Vercel の選び方</a></li><li><a href="#h3">3. AI 駆動開発で AWS を使うところ</a></li><li><a href="#h4">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
@@ -436,27 +422,41 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>受ける物</strong>: <a href="../system-implementation-design.html">システムインプリメント設計</a>。<strong>この文書で受け持つ成果物</strong>: 「E-7 クラウド標準」。</p>
 <!-- /diagram:o-01 -->
-<p><strong>製品そのものの配置（どのサービスに何を置くか）は <a href="../architecture/03-infrastructure.html">インフラ構成</a> にある。</strong> 本書は、開発の仕組みとしてクラウドをどう選び、AI 駆動開発のどこで使うかを扱う。</p>
 <hr>
-<h2 id="h0">1. 扱う仕組み</h2>
-<p>本書が受け持つのは、次の 2 つの工程の仕組みである（番号の L は<a href="../system-implementation-design.html">システムインプリメント設計</a> §3）。</p>
+<p><strong>目的</strong>: 開発の仕組みを作る担当が、AWS と Vercel の選び方と、AI 駆動開発で AWS を使う所を言えるようになるための頁である（素案）。</p>
+<p><strong>背景</strong>: ERP は会計データと監査証跡を扱うため、画面と基幹を別のクラウドに分けると、データの所在が 2 か所に割れる。</p>
+<p><strong>伝えること</strong>:</p>
+<ol>
+<li>GrowthNow は、本番は AWS、Vercel は PoC 段階で使う（D-12）</li>
+<li>開発の仕組みで AWS を使うのは限った所だけで、検証環境ができてからの案である。検証環境はまだ無い</li>
+<li>Vercel を扱う標準は 1 件も無い</li>
+</ol>
+<h2 id="h0">全体の見取り図</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>仕組み（番号）</th><th>状況（2026-12-07 実測）</th><th>根拠（実測）</th></tr></thead><tbody>
-<tr><td>IaC（L-13）</td><td><span class="badge b-warn">🔶 一部</span></td><td>AWS 用 MCP はあるが標準手順が無い</td></tr>
-<tr><td>リリース（L-14）</td><td>❌ <strong>無し</strong></td><td>「デプロイ」Skill <strong>0 件</strong>、Vercel 関連 <strong>0 件</strong></td></tr>
+<thead><tr><th>使うクラウド</th><th>場面（見る所）</th></tr></thead><tbody>
+<tr><td>AWS（決定 D-12）</td><td>製品の本番（§2）</td></tr>
+<tr><td>Vercel（決定 D-12）</td><td>製品の PoC 段階（§2）</td></tr>
+<tr><td>使わない</td><td>知識からデータモデルと構成を作る。生成の段階 G1・G2 は、GitHub と Claude Code だけで動く（§3）</td></tr>
+<tr><td>AWS（案）</td><td>知識をカタログで引く・承認した DDL を当てる。生成の段階 G3 から（§3）</td></tr>
+<tr><td>AWS（案）</td><td>環境を作る・運用する。検証環境ができてから（§3）</td></tr>
 </tbody></table></div>
+<p>生成の段階 G1〜G3 の意味は <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §6、<strong>製品そのものの配置（どのサービスに何を置くか）は <a href="../architecture/03-infrastructure.html">インフラ構成</a></strong> にある。</p>
 <hr>
-<h2 id="h1">2. AWS と Vercel の選び方</h2>
+<h2 id="h1">1. 扱う仕組み</h2>
+<p>本書が受け持つのは、IaC（L-13）とリリース（L-14）の 2 つの工程の仕組みである。<strong>どちらも標準の手順はまだ無い</strong>（2026-12-07 実測）。仕組みごとの状況は <a href="../system-implementation-design.html">システムインプリメント設計</a> §4.2 にある。</p>
+<hr>
+<h2 id="h2">2. AWS と Vercel の選び方</h2>
 <h3>2.1 選択基準（案）</h3>
+<p><strong>GrowthNow は、本番は AWS、Vercel は PoC 段階と決定済みである</strong>（D-12）。本番を AWS にする理由は <a href="../architecture/03-infrastructure.html">インフラ構成</a> §7 にある。次の表は一般論である。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>寄せる先</th><th>条件</th></tr></thead><tbody>
 <tr><td><strong>Vercel</strong></td><td>画面主体、素早く出す、小〜中規模</td></tr>
 <tr><td><strong>AWS</strong></td><td>基幹データ、長時間処理、バッチ、既存連携</td></tr>
 <tr><td><strong>AWS</strong></td><td>顧客のデータ所在・監査要件が厳しい</td></tr>
-<tr><td>両方</td><td>画面 Vercel + データ・処理 AWS</td></tr>
+<tr><td>両方</td><td>画面は Vercel、データと処理は AWS。先に §2.2 を決める</td></tr>
 </tbody></table></div>
-<blockquote><strong>GrowthNow は、本番は AWS、Vercel は PoC 段階と決定済み</strong>（D-12: AWS と Vercel の使い分け）。上の表は一般論だ。  - ERP は会計データと監査証跡を扱うため、画面と基幹を分けると<strong>データの所在が 2 箇所に割れる</strong> - 分けるときは §2.2 を先に決める</blockquote>
 <h3>2.2 決めること</h3>
+<p><strong>次の 5 つは、まだ決めていない。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>論点</th></tr></thead><tbody>
 <tr><td>1</td><td>データの所在をどちらに置くか。両方に置かない</td></tr>
@@ -465,34 +465,37 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>4</td><td>環境（開発 / 検証 / 本番）の分け方</td></tr>
 <tr><td>5</td><td>顧客ごとの分離をインフラ層でやるか、アプリ層でやるか</td></tr>
 </tbody></table></div>
-<p><strong>現状、Vercel を扱う標準は 1 件もない。</strong></p>
-<p>論点 3（IaC を何で書くか）は、環境のデータを Claude Code に読ませる考え方（<a href="../architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §1）と組で決める。IaC の書き方と、環境のデータを AI に読ませる範囲は、未決の候補である（N41）。</p>
+<p>論点 3 は、環境のデータを Claude Code に読ませる考え方（<a href="../architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §1）と組で決める。IaC の書き方と、環境のデータを AI に読ませる範囲は、未決の候補である（N41）。</p>
+<p>ほかに、PoC から本番へ移すときの扱いと、Vercel を扱う標準（いまは 0 件）が未決である（D-12 の残り）。</p>
 <hr>
-<h2 id="h2">3. AI 駆動開発で AWS を使うところ</h2>
-<p><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> の AI 駆動開発のブループリント（直近）（図 A-10）では「ソリューション」の下段、破線の箱にあたる。<strong>生成の段階 G1・G2 のデータモデル・構成の流れは、GitHub と Claude Code だけで動く。</strong></p>
-<p>AWS は次の順で使う案だ（検証環境はまだ無い。D-12: AWS と Vercel の使い分け）。</p>
-<ul>
-<li>知識の置き場所（Glue Data Catalog）と Aurora への DDL の適用は、G3 から</li>
-<li>環境（IaC）と運用は、AWS の検証環境ができたときから</li>
-</ul>
+<h2 id="h3">3. AI 駆動開発で AWS を使うところ</h2>
+<p><strong>AWS を使うのは、知識の置き場所と DDL の適用が G3 から、環境と運用が AWS の検証環境ができたときからの案である。</strong> 検証環境はまだ無い（D-12）。<a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> のブループリント（直近。図 A-10）では、「ソリューション」の下段、破線の箱にあたる。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>ブループリントの段階（図 A-10）</th><th>時期</th><th>AWS のサービス</th><th>何をするか</th><th>前提・確認していること</th></tr></thead><tbody>
-<tr><td>② 知識を読む</td><td>G3</td><td>AWS Glue Data Catalog</td><td>Skill から検索 API を呼び、業務文脈つきのカタログを引く</td><td>業務文脈の機能が東京で使えるかは<strong>未確認</strong>（<a href="../architecture/13-data-meaning.html">データの意味の管理</a> §5.1）</td></tr>
-<tr><td>⑥ 反映</td><td>G3</td><td>Amazon Aurora</td><td>承認された DDL を適用する（Actions から ECS の 1 回実行タスク経由。<a href="../architecture/16-aurora-glue.html">Aurora と Glue への反映</a> §2）</td><td>クラウドは本番 AWS（D-12: AWS と Vercel の使い分け）。検証環境の用意が前提</td></tr>
-<tr><td>⑥ 反映</td><td>G3</td><td>AWS Glue Data Catalog</td><td>承認された台帳をカタログへ同期する（Actions <code>sync</code>）</td><td>Aurora のテーブルの中身の取り込みはプレビュー（<a href="../architecture/13-data-meaning.html">データの意味の管理</a> §5.1）</td></tr>
-<tr><td>⑥ 反映</td><td>検証環境ができてから</td><td>AWS の環境（ネットワーク・ECS・Aurora・権限・監視）</td><td>承認された IaC を Actions が反映する。最初の AWS の検証環境から IaC で作る案（<a href="../architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §1）</td><td>IaC の書き方は未決（N41）。検証環境はまだ無い（D-12）</td></tr>
-<tr><td>⑦ 運用する</td><td>検証環境ができてから</td><td>CloudWatch・CloudTrail・AWS Ops Agent</td><td>Ops Agent と Claude Code が読み取りで障害を調べ、原因・予防策を出す。環境の操作は人が 1 件ずつ承認する（<a href="../architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §2）</td><td>機能は公式情報で確認（2026-12-18）、触っていない（確認事項一覧の AI-04-5）。運用で AI に任せる範囲は未決（N42）</td></tr>
+<thead><tr><th>図 A-10 の段階</th><th>時期</th><th>AWS のサービスと、すること</th><th>前提と、確認の状況</th></tr></thead><tbody>
+<tr><td>② 知識を読む</td><td>G3</td><td><strong>AWS Glue Data Catalog</strong>。Skill から検索 API を呼び、業務文脈つきのカタログを引く</td><td>業務文脈の機能が東京で使えるかは<strong>未確認</strong></td></tr>
+<tr><td>⑥ 反映</td><td>G3</td><td><strong>Amazon Aurora</strong>。承認された DDL を、Actions から ECS の 1 回実行タスクで適用する（<a href="../architecture/16-aurora-glue.html">Aurora と Glue への反映</a> §2）</td><td>検証環境の用意が前提</td></tr>
+<tr><td>⑥ 反映</td><td>G3</td><td><strong>AWS Glue Data Catalog</strong>。承認された台帳を、Actions の <code>sync</code> でカタログへ同期する</td><td>Aurora のテーブルの中身の取り込みはプレビュー</td></tr>
+<tr><td>⑥ 反映</td><td>検証環境ができてから</td><td><strong>AWS の環境</strong>（ネットワーク・ECS・Aurora・権限・監視）。承認された IaC を Actions が反映する。最初の検証環境から IaC で作る案（<a href="../architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §1）</td><td>IaC の書き方は未決（N41）</td></tr>
+<tr><td>⑦ 運用する</td><td>検証環境ができてから</td><td><strong>CloudWatch・CloudTrail・AWS Ops Agent</strong>。Ops Agent と Claude Code が読み取りで障害を調べ、原因・予防策を出す。環境の操作は人が 1 件ずつ承認する（同 §2）</td><td>機能は公式情報で確認（2026-12-18）、触っていない（確認事項一覧の AI-04-5）。AI に任せる範囲は未決（N42）</td></tr>
 </tbody></table></div>
-<p><strong>MCP でつなぐ AWS Context は東京に提供されていない</strong>（<a href="../architecture/13-data-meaning.html">データの意味の管理</a> §5.1）。使うかどうかは、メタデータを東京の外で扱ってよいか（同書の N9）次第だ。</p>
+<p><strong>MCP でつなぐ AWS Context は、東京に提供されていない</strong>（2026-12-01 時点）。使うかどうかは、メタデータを東京の外で扱ってよいか（N9）次第である。Glue と AWS Context のリージョンの調べは <a href="../architecture/13-data-meaning.html">データの意味の管理</a> §5.1 にある。</p>
 <hr>
-<h2 id="h3">関連</h2>
-<ul>
-<li><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></li>
-<li><a href="../architecture/03-infrastructure.html">インフラ構成</a></li>
-<li><a href="../architecture/13-data-meaning.html">データの意味の管理</a> — Glue Data Catalog の調査</li>
-<li><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — 生成の段階 G3</li>
-</ul>
-  <p class="updated">生成: 2026-12-31 23:42</p>
+<h2 id="h4">この文書の管理</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-15</td></tr>
+<tr><td>更新日</td><td>2027-01-01</td></tr>
+<tr><td>ドキュメント種別</td><td>方式設計（サブ設計・v0.1 素案）</td></tr>
+<tr><td>文書 ID</td><td><strong>AI-04</strong></td></tr>
+<tr><td>領域</td><td>AI 駆動開発</td></tr>
+<tr><td>段階</td><td>事前整理</td></tr>
+<tr><td>成果物</td><td>E-7</td></tr>
+<tr><td>対象</td><td>製品と AI 駆動開発の仕組みを載せる実行環境（AWS / Vercel）の選び方と、AWS を使う箇所</td></tr>
+<tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="../architecture/03-infrastructure.html">インフラ構成</a> / <a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="../architecture/13-data-meaning.html">データの意味の管理</a>（Glue Data Catalog の調査） / <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>（生成の段階 G3） / <a href="../open-questions.html">未決事項台帳</a></td></tr>
+</tbody></table></div>
+  <p class="updated">生成: 2027-01-01 01:07</p>
 </div>
 
 <div id="figBar">
