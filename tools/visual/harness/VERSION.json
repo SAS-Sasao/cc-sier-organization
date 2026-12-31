@@ -75,7 +75,6 @@
   "templates/icons/icons.yaml": "f5ed79b94df2888dd631017148df9caf3c72b792e30b07f4932f11e425c11b26",
   "templates/icons/shapes.yaml": "be40760a6460dc1f8b9fdf021e157582f788e645d2081985ba732f197d801d55",
   "templates/icons/simple/auth0.svg": "cad263a6fac5f35ed2eab436051c09ea48254994bdd708fce5f87500bd29f09b",
-  "templates/icons/simple/claude.svg": "2d6fda79eb18ddccca35b799eeb3cece0dfabc22520ce3b10abd25668df9fa93",
   "templates/icons/simple/docker.svg": "e91474e8e2ee0af54cb42104a0616625f678479a91c4a2bcbd2284352d78b57d",
   "templates/icons/simple/fastapi.svg": "af0bdd5fd3f16a49e341089049418af7b02a04eefdc088b2e26c4524fa8b75d1",
   "templates/icons/simple/github.svg": "3bf8cceead820aec50d4ee825a3fd02c5a1cd6665cc9cf4cbf3d9c8861a204bb",

@@ -5,7 +5,7 @@ _BD = "var(--border)"
 
 
 def _icon(f, name, x, y, size=22):
-    f.front.append(DG.icon_svg(next(i for i in DG.icons()["icons"] if i["name"] == name), x, y, size))
+    f.front.append(product_icon(name, x, y, size))
 
 
 def _area(f, x, y, w, h, title="", *, fill=BG4, stroke=M, dash=False):
@@ -191,7 +191,7 @@ def system_layers() -> str:
     # L1・L2・入口
     layer(0, 62, "L1 利用者接点", "利用者")
     u1 = f.box(150, 8, 280, 46, "社員・店舗スタッフ", "画面は TypeScript（枠組みは未決）", icon="TypeScript", num=1)
-    u2 = f.box(454, 8, 280, 46, "顧客企業の利用者", "左とは別の人。企業 SSO で入る", icon="OpenID Connect")
+    u2 = f.box(454, 8, 280, 46, "顧客企業の利用者", "契約した会社の人。企業 SSO", icon="OpenID Connect")
     for u in (u1, u2):                   # 人の印は右に置く（左は製品のアイコン）
         f.front.append(DG.glyph("user", u.r - 28, u.cy - 10, 20, T))
     u3 = f.box(758, 8, 300, 46, "外部システム・取引先", "API・ファイル連携", shape="external", tone="ext")

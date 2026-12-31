@@ -134,7 +134,7 @@ def architecture_v2() -> str:
         return [f.box(CX + i * (w + gap), y, w, h, it[0], it[1], **{**kw, **it[2]}) for i, it in enumerate(items)]
     # 利用者（枠の外）
     f.text(16, 20, "L1 利用者接点", SUB, 400, M); f.text(16, 40, "利用者", NAME, 700)
-    us = cells(4, 48, [("社員・店舗スタッフ", "画面から使う", dict(glyph="user")), ("顧客企業の利用者", "左とは別の人。自社の ID で入る", dict(glyph="user")),
+    us = cells(4, 48, [("社員・店舗スタッフ", "自社（作る側）の人。画面から使う", dict(glyph="user")), ("顧客企業の利用者", "契約した会社の ID で入る", dict(glyph="user")),
                        ("外部システム・取引先", "API で受け渡す", dict(shape="external", tone="ext"))], gap=30)
     f.frame(0, 78, SR + 10, 654, "GrowthNow 本体", icon="aws_cloud", sub=[(302, "全業務アプリと全データを持つ"), (616, "本番は AWS（D-12）・テナント方式")])
     layer(110, 78, "L1・入口バー", "入口")

@@ -72,7 +72,7 @@ def bdd_loop_v2() -> str:
            "実行の記録: 周回の数・費用・人の介入", "状態はランナーの外（Issue と PR）に置く", "不安定なテストは隔離して Issue にする"],
           align="start", icon=("GitHub Actions", "Amazon S3", "AWS"))
     _notes(f, y + 20, ["全体が案。周回の上限の数・費用の上限の額・E2E の道具（N43）は未決。合格の条件（仕様書と期待値）は、ループの中の AI が変えられない場所に置く"])
-    f.legend(y + 44, {"badge": "段の順番", "start": "始まり", "end": "終わり", "main": "合格の条件を守る所",
+    f.legend(y + 44, {"claude": "Claude Code", "badge": "段の順番", "start": "始まり", "end": "終わり", "main": "合格の条件を守る所",
                        "solid": "次の段へ", "dash": "戻り"})
     f.H = y + 58
     return f.svg()
@@ -134,7 +134,7 @@ def repos_aws_v2() -> str:
     cat = f.box(818, 264, 256, 134, "近い将来: 仕様のカタログ", ["ファイル: S3（GitHub から同期）", "項目の対応: Glue Data Catalog の",
                                                           "業務文脈", "AI へ: AWS Context か", "Bedrock KB"], future=True,
                 icon=("Amazon S3", "GitHub", "AWS Glue", "AWS", "Amazon Bedrock"))
-    f.box(818, 406, 256, 58, "G3: ループを回すランナー", "ECS など", future=True, icon="Amazon ECS")
+    f.box(818, 406, 256, 58, "並行の段: ループのランナー", "ECS など", future=True, icon="Amazon ECS")
 
     f.link(hn.right, (224, hn.cy), label="導入", at=(210, hn.cy - 8))
     f.link(kn.right, (224, kn.cy), label="読む", at=(210, kn.cy - 8))
@@ -145,7 +145,7 @@ def repos_aws_v2() -> str:
     f.link((720, 436), (796, 436), (796, 116), (ve.x, 116), label="環境", at=(724, 430), anchor="start")
     _notes(f, 536, ["全体が案。仕様書の正本はアプリのリポジトリに残し、AWS のカタログへは同期だけ（正本を移すかは N44）。2 つに分けるかは N46",
                     "AWS Context は東京で提供されていない"])
-    f.legend(578, {"shape:storage": "ファイルの置き場", "future": "後で作る（直近・近い将来・G3）", "solid": "導入・読む・反映",
+    f.legend(578, {"claude": "Claude Code", "shape:storage": "ファイルの置き場", "future": "後で作る（直近・近い将来・並行して回す段）", "solid": "導入・読む・反映",
                    "dash": "参照・後で同期"})
     return f.svg()
 
@@ -247,7 +247,7 @@ def harness_parts_v2() -> str:
                                                     "→ 案件の設定（settings.json）に置く"], align="start")
     _notes(f, y + 20, ["全体が案。取り方は D-17・D-19（MCP で都度読み、原文を置かない。RFP は伏せない）。議事録などの伏せ字の範囲は N50（未決）",
                         "Skill と Subagent の数は、試しに 1 機能を通してから見直す"])
-    f.legend(y + 62, {"start": "始まり（セッション）", "end": "終わり", "main": "要の hook（合格の条件を守る）", "solid": "時間の順"})
+    f.legend(y + 62, {"claude": "Claude Code", "start": "始まり（セッション）", "end": "終わり", "main": "要の hook（合格の条件を守る）", "solid": "時間の順"})
     f.H = y + 74
     return f.svg()
 
@@ -384,6 +384,6 @@ def ddl_flow_v2() -> str:
     f.box(728, 326, 356, 86, "道具が扱えないもの", ["RLS のポリシーは Atlas では有償版", "道具は N15 で決める"], tag="未決 N15")
     _notes(f, 438, ["全体が案。差分を取る道具の候補は Atlas・sqldef・Alembic（N15 で未決）",
                     "台帳を正本にし DDL を台帳から作る方針（AI 駆動開発の将来像 §7.3）を、実装の手順まで下ろしたもの"])
-    f.legend(488, {"start": "始まり", "end": "終わり", "tag": "未決の項目", "solid": "流れ"})
+    f.legend(488, {"claude": "Claude Code", "start": "始まり", "end": "終わり", "tag": "未決の項目", "solid": "流れ"})
     f.H = 502
     return f.svg()

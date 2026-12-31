@@ -6,11 +6,11 @@ from erp_parts import AC, BD, BG2, BG3, BG4, DG, M, NAME, SUB, T, W, WARN, Box, 
 
 
 def _icon(f, name, x, y, size=22):
-    got = next((i for i in DG.icons()["icons"] if i["name"] == name), None)
+    got = product_icon(name, x, y, size)
     if got is None:
         f.err.append(f"アイコンが無い: {name}")
         return
-    f.front.append(DG.icon_svg(got, x, y, size))
+    f.front.append(got)
 
 
 def _band(f, y, h, key, name, *, x2=W - 16, whole=True):

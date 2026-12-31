@@ -73,7 +73,7 @@ def _loops(next_: bool) -> str:
     s0 = f.target(236, 36, 1394, 106, BG4)
     icon("GitHub", 246, 42)
     f.text(272, 57, "設備 = 汎用版のリポジトリ", 18, 700); f.text(516, 57, "輪を回す道具を 1 か所で持ち、直し、案件へ配る", SUB, 400, M)
-    f.line(244, 1622, 70, 64, [("Skill", ["要件・設計・実装の手順"], 0, dict(glyph="doc")), ("担当", ["役割ごとのエージェント"], 0, dict(icon="Claude")),
+    f.line(244, 1622, 70, 64, [("Skill", ["要件・設計・実装の手順"], 0, dict(glyph="doc")), ("担当", ["役割ごとの Claude Code"], 0, dict(icon="Claude")),
         ("hooks", ["危ない操作を止める"], 0, dict(glyph="key")), ("機械の検査", ["ID・古さ・見た目・赤と緑"], 0, dict(glyph="gear")),
         ("文書の様式と道具", ["原本から文書を書き出す"], 0, dict(glyph="paper")), ("GitHub Actions", ["起動・検査・公開"], 0, dict(icon="GitHub Actions"))])
     # ── 案件 ──
