@@ -94,7 +94,7 @@ class OneScreen(unittest.TestCase):
         self.assertIn("9px を下回る", tall(806))
 
     # 9px を下回ってよい図と、その下限。ここは増やさない・下げない（減らすのと上げるのはよい）
-    LIMIT = {"OV": 7.5, "OT": 7.5, "AR": 6.5, "A19": 7.0, "E01": 6.2, "HO": 8.2, "TXM": 8.3, "A23": 8.3, "DMX": 8.7, "A27": 8.8, "A32": 8.8, "A24": 8.9}
+    LIMIT = {"OV": 7.5, "OT": 7.5}
 
     def test_例外は増やせず下限も下げられない(self):
         self.assertEqual(set(), set(SMALL_OK) - set(self.LIMIT))
