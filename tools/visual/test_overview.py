@@ -34,7 +34,7 @@ def parts(svg: str) -> dict:
 def gaps(svg: str) -> list:
     """字と、すぐ上にある札の下の端・箱の上の線との間（表示の px）。(間, 字, 相手) の並び。
 
-    字の上の端は、頁の書体（BIZ UDPゴシック）の漢字の高さ 0.86 で見積もる。"""
+    字の上の端は、頁の書体（BIZ UDPゴシック）の漢字の高さ 0.88 で見積もる（ブラウザで描いた字の実測に合わせた）。"""
     k = WIDE / float(re.search(r'viewBox="0 0 (\S+) ', svg)[1])
     num = lambda tag, name: float(re.search(rf' {name}="([-\d.]+)"', tag)[1])
     rect = lambda t: (num(t, "x"), num(t, "y"), num(t, "width"), num(t, "height"))
@@ -42,11 +42,13 @@ def gaps(svg: str) -> list:
     boxes = [rect(t) for t in re.findall(r'<rect [^>]*rx="4" fill="var\(--bg2\)"[^>]*>', svg)]
     out = []
     for head, body in re.findall(r"<text ([^>]*)>([^<]*)</text>", svg):
+        if 'fill="var(--bg2)"' in head:                              # 丸い番号の中の字。箱の角に載せる物
+            continue
         head, t = " " + head, unescape(body)
         size, x, y = num(head, "font-size"), num(head, "x"), num(head, "y")
         w = sum(size * (.64 if ord(c) < 0x2000 else 1) for c in t)
         x0 = x - {"start": 0, "middle": w / 2, "end": w}[re.search(r'text-anchor="(\w+)"', head)[1]]
-        top, bottom = y - size * .86, y + size * .12
+        top, bottom = y - size * .88, y + size * .12
         for a, b, c, d in tags:                                     # 札の中の字は除く。横に離れていれば見ない
             if x0 < a + c + 2 / k and x0 + w > a - 2 / k and not (b < y < b + d):
                 out.append((k * max(top - (b + d + .7), b - .7 - bottom), t, "札"))
