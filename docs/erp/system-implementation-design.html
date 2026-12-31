@@ -523,7 +523,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>AI に任せるのは提案まで</strong>だ。区分の確定、未決の決定、main へのマージ、知識の削除は人が持つ（AI 駆動開発の将来像 §1.2）。</p>
 <h3>2.2 ブループリント — 7 段階と、本書の仕組み</h3>
 <p><strong>図 A-10</strong> AI 駆動開発のブループリント（AI 駆動開発の将来像 §2 と同じ図）</p>
-<p>横が 7 つの段階、縦が人・AI・ソリューションと、各段階で扱うもの。扱うもののファイルの名前は、<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §2.4 の表にある。</p>
+<p>横が 7 つの段階、縦が人・AI・ソリューションと、各段階で扱うもの。扱うもののファイルの名前は、<a href="architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a> §1 の表にある。</p>
 <!-- diagram:a-10 -->
 <div class="fig">
 <svg viewBox="0 -28 1084 730" role="img" aria-label="AI 駆動開発のブループリント（直近）。上に 1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流、7 運用するの 7 段階、横の帯に人、AI（Claude Code）、ソリューション（GitHub・AWS）と扱うもの。PM が Issue に書き、Skill model-gen が Issue を読み、knowledge/ を読む範囲を決め、Subagent が台帳差分・ER・DDL と構成・ADR・IaC を作って PR を出す。手元の検査と Actions の L2 の結果を人が読み、承認か差し戻し。差し戻しは AI が直して push する。main にマージした差分は knowledge/ に還流し、次の案件で読まれる。AWS の環境への反映（Aurora の DDL、Glue Data Catalog の同期）と運用（CloudWatch・CloudTrail）は後で使う。運用では AWS Ops Agent と Claude Code が読み取りで調べ、人へ結果を返し、Issue と改善の PR を出す。プログラムを作る流れは未設計。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
@@ -792,12 +792,12 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>④ 確かめる</td><td>GitHub Actions</td><td>設計レビュー（L-07） / コードレビュー（L-11。検査 V1〜V8）</td><td>「知識からデータモデル・アプリ構成を作る」 §5、<a href="implementation/03-github.html">「GitHub」</a></td><td><span class="badge b-ng">❌</span></td></tr>
 <tr><td>⑤ 決める</td><td>人</td><td>権限設計（X-07） / 完了判定（X-08）</td><td>「GitHub」 §3、本書 §6</td><td><span class="badge b-ng">❌</span></td></tr>
 <tr><td>⑥ 反映・還流</td><td>GitHub・Actions</td><td>知識の正本（X-13） / IaC（L-13） / 記録と学習（X-09）</td><td>「知識からデータモデル・アプリ構成を作る」、<a href="implementation/04-cloud.html">「クラウド」</a> §3</td><td><span class="badge b-ng">❌</span></td></tr>
-<tr><td>⑦ 運用する</td><td>人・AWS Ops Agent・Claude Code</td><td>監視・障害対応（L-15） / IaC（L-13。直すのは IaC の PR）</td><td><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §9.10・§9.11、「クラウド」 §3</td><td><span class="badge b-ng">❌</span></td></tr>
+<tr><td>⑦ 運用する</td><td>人・AWS Ops Agent・Claude Code</td><td>監視・障害対応（L-15） / IaC（L-13。直すのは IaC の PR）</td><td><a href="architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §1・§2、「クラウド」 §3</td><td><span class="badge b-ng">❌</span></td></tr>
 </tbody></table></div>
 <ul>
 <li>「いま」の印は、その段階の仕組みがすべて揃っているかで付けている（§4.2 の判定）。① は要求ヒアリング（L-02）が 🔶 で、他の段階は ❌ を含む</li>
 <li>⑥ の IaC（L-13）: 環境は AWS の検証環境から IaC で作る案。DDL の適用は G3</li>
-<li>⑦ 運用する（IaC と運用保守を直近から入れる案）は、AI 駆動開発の将来像 §9.10・§9.11</li>
+<li>⑦ 運用する（IaC と運用保守を直近から入れる案）は、<a href="architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §1・§2</li>
 <li><strong>AI 駆動開発のブループリント（図 A-10）には、過去の知識（K9）を描いていない。</strong></li>
 </ul>
 <h3>2.3 Claude Code に渡す知識（K1〜K9）</h3>
@@ -828,7 +828,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>G3</strong>（概要設計以降）</td><td>汎用版のリポジトリから他案件へ（D-20）。DDL の適用、Glue Data Catalog への同期</td><td>第 5（ハーネスの配布 X-05）・第 6（リリース L-14、IaC L-13、監視・障害対応 L-15。IaC と監視の始まりは表の下）</td></tr>
 <tr><td>（生成の段階なし）</td><td>過去の受託・SES の知識の取り込み</td><td>第 3 の後（<strong>X-14</strong>。N31 が決まってから）</td></tr>
 </tbody></table></div>
-<p>IaC（L-13）と監視・障害対応（L-15）は、IaC のコードを G1 から書く。環境への反映と運用は、AWS の検証環境ができたときから始める（AI 駆動開発の将来像 §9.10・§9.11）。</p>
+<p>IaC（L-13）と監視・障害対応（L-15）は、IaC のコードを G1 から書く。環境への反映と運用は、AWS の検証環境ができたときから始める（<a href="architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §1・§2）。</p>
 <hr>
 <h2 id="h3">3. AI 駆動開発に必要な仕組み（網羅）</h2>
 <p>工程順に、<strong>何が必要か</strong>を先に列挙する。</p>
@@ -1047,7 +1047,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>サブ設計どうしの参照も文書名で書く</strong>（例: 「知識からデータモデル・アプリ構成を作る」の承認の設定は インプリメント設計「GitHub」 §3）。親の §3 の ID（L-NN / X-NN）は全サブで共通だ。</p>
 <h3>5.2 まだサブ設計が無い仕組み</h3>
 <ul>
-<li>監視・障害対応（L-15）と図の生成（L-17）には、まだサブ設計がない。監視・障害対応の考え方は <a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §9.11 にある</li>
+<li>監視・障害対応（L-15）と図の生成（L-17）には、まだサブ設計がない。監視・障害対応の考え方は <a href="architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §2 にある</li>
 <li>完了判定の規律（X-08）は §6 に置く</li>
 <li>受入判定（L-10）の仕組み（E2E のエビデンスと人の確認）は、インプリメント設計「BDD のループ」に置く</li>
 <li><strong>§7 の作る順の第 1 にある要件定義（L-03）は、インプリメント設計「エージェントチームとハーネス」 §4 の要件定義チームとして作る。</strong></li>
@@ -1091,7 +1091,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — 何を作りたいか（本書 §2 に要約）。実装は<a href="implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a></li>
 <li><a href="architecture/00-overview.html">アーキテクチャ全体像</a> — GrowthNow 全体イメージ詳細（図 A-20。請負・受託・SES の業務の知識が「知識と記録」に入り、そこから Claude Code へ戻る線）</li>
 </ul>
-  <p class="updated">生成: 2026-12-31 22:24</p>
+  <p class="updated">生成: 2026-12-31 22:53</p>
 </div>
 
 <div id="figBar">

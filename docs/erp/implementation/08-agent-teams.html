@@ -804,7 +804,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>問合せの回答を要件に反映する</li>
 <li><strong>顧客の言葉を用語集に当て、無い言葉・割れる言葉を出典つきで用語集の候補に足す</strong>（§4.7）</li>
 </ul>
-<p><code>estimator</code> が引ける過去の知識の範囲は未決（N31）。似た文の検索はしない（<a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §9.3）。</p>
+<p><code>estimator</code> が引ける過去の知識の範囲は未決（N31）。似た文の検索はしない（<a href="../architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a> §3・§8）。</p>
 <p><code>req-reviewer</code> の 4 つの観点:</p>
 <ul>
 <li>網羅: RFP の項目と要望が要件のどこに入ったか</li>
@@ -1691,7 +1691,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><code>env-engineer</code></td><td>確定した技術スタックから、開発の前に環境（Dockerfile・<code>compose.yaml</code>・<code>.devcontainer/</code>）を作り、起動と疎通を確かめる（D-21。§8.9）</td><td>無し</td></tr>
 <tr><td><code>release-engineer</code></td><td>アプリのリポジトリの Actions（段階反映。<a href="04-cloud.html">インプリメント設計「クラウド」</a>）。IaC は下のインフラのチームが書く（§8.9）</td><td><code>ci-cd-engineer</code>・<code>cloud-engineer</code></td></tr>
 <tr><td><code>evidence-reporter</code></td><td>E2E の結果からエビデンスの要約・要件とシナリオの対応表を作り、PR に書く</td><td>無し</td></tr>
-<tr><td><code>ops-analyst</code></td><td>運用: AWS Ops Agent の調査の結果と CloudWatch を読み、改善を Issue にする（<a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §9.11）</td><td><code>sre-engineer</code></td></tr>
+<tr><td><code>ops-analyst</code></td><td>運用: AWS Ops Agent の調査の結果と CloudWatch を読み、改善を Issue にする（<a href="../architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §2）</td><td><code>sre-engineer</code></td></tr>
 </tbody></table></div>
 <p><strong>インフラのリポジトリのチーム</strong>（Skill <code>infra-team</code> が編成する。§8.9）。インフラの環境を IaC で作るのはこのチームで、アプリのリポジトリの実装チームは書かない。反映の止め方は次のとおりだ。</p>
 <ul>
@@ -2267,7 +2267,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>チケット（Backlog・Jira）・チャット（Slack）</td><td>要件定義</td><td>読み取り。プロジェクト・チャンネルを限る</td><td>公式の MCP サーバーがある（§4.5）</td></tr>
 <tr><td>Microsoft 365（SharePoint・OneDrive・Outlook・Teams）</td><td>要件定義</td><td>読み取り。書き込みの道具は組織の設定で止める</td><td><strong><code>.mcp.json</code> には書かない。</strong> claude.ai のコネクタとして claude.ai の組織の設定で管理し、版は案件の側で固定できない（§4.5）。手元のファイルは Plugin <code>document-skills</code></td></tr>
 <tr><td>Playwright</td><td>実装（E2E の調査）</td><td>検証環境だけ</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>AWS（IaC の MCP・AWS MCP Server）</td><td>設計・実装</td><td>読み取り（AWS MCP Server は read-only mode がある）</td><td><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §9.10</td></tr>
+<tr><td>AWS（IaC の MCP・AWS MCP Server）</td><td>設計・実装</td><td>読み取り（AWS MCP Server は read-only mode がある）</td><td><a href="../architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §1</td></tr>
 </tbody></table></div>
 <p><strong><code>.mcp.json</code> に書く MCP サーバーは版を固定する</strong>（固定していなかったため再現できなくなった実例がある）。claude.ai のコネクタは版を固定できないため、道具の名前と出力の形が変わっても H13 が効くかを、実行の記録で見る。コネクタが Agent Teams のチームメイトのセッションでも使えるかは確かめていない（確認事項一覧の AI-08-32）。</p>
 <h3>8.8 人が読む形の表現 — 図の粒度と様式</h3>
@@ -2655,7 +2655,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>E2E の実行先</td><td>PoC 段階は Vercel のプレビュー（D-12）。AWS の検証環境ができたら、IaC で作った検証環境（ECS・Aurora）に出して E2E を回す</td><td>検証環境は無い（D-12）</td></tr>
 <tr><td>エビデンスの置き場</td><td>Actions の成果物（artifact）。検証環境ができたら S3 に移す</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>認証</td><td>GitHub OIDC。長期の鍵を置かず、AI に書き込みの鍵を渡さない。環境を変えるロールはインフラのリポジトリだけ、アプリのリポジトリはアプリとスキーマの反映だけ（§9.1）</td><td>本リポジトリでは使っていない</td></tr>
-<tr><td>環境のデータ・運用</td><td><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §9.10・§9.11 のとおり（IaC・AWS Ops Agent は読み取りから）</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>環境のデータ・運用</td><td><a href="../architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §1・§2 のとおり（IaC・AWS Ops Agent は読み取りから）</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
 <h3>10.2 近い将来 — 仕様書を AWS のカタログで管理する</h3>
 <p>仕様書を AWS のカタログで管理したい意向があり、直近は GitHub に置く案だ。<a href="../architecture/05-data-future.html">データの置き場所と管理</a> と同じく、<strong>版と承認は GitHub に残し、Actions が AWS へ同期する</strong>形を案にする。</p>
@@ -2668,7 +2668,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <p><strong>正本を AWS へ移すかは決めていない</strong>（§11 の N44）。移すなら、承認（CODEOWNERS）と版（タグ）を AWS 側でどう持つかを先に決める必要がある。</p>
 <h3>10.3 ループを回す場所</h3>
-<p>GitHub が用意する使い捨ての Ubuntu から始め、回数が増えたら AWS 上の自前のランナー（ECS など）に移す案だ（<a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §9.7。N32 の候補: オーケストレーターの置き場所）。実行の時間の上限と費用は未確認（確認事項一覧の AI-08-10）。</p>
+<p>GitHub が用意する使い捨ての Ubuntu から始め、回数が増えたら AWS 上の自前のランナー（ECS など）に移す案だ（<a href="../architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a> §2。N32 の候補: オーケストレーターの置き場所）。実行の時間の上限と費用は未確認（確認事項一覧の AI-08-10）。</p>
 <hr>
 <h2 id="h11">11. 決めること</h2>
 <div class="table-wrap"><table>
@@ -2759,9 +2759,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a> — Subagent・Skill の作り方の決まり</li>
 <li><a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> — <code>model-gen</code>・<code>arch-gen</code>・検査 V1〜V8</li>
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a></li>
-<li><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — ソフトウェアファクトリー（§9）</li>
+<li><a href="../architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a> — ソフトウェアファクトリー</li>
 </ul>
-  <p class="updated">生成: 2026-12-31 22:24</p>
+  <p class="updated">生成: 2026-12-31 22:59</p>
 </div>
 
 <div id="figBar">

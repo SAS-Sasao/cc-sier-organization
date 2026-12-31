@@ -606,7 +606,7 @@ PMBOK ガイド第 8 版（2025）は、**6 つの原則と 7 つのパフォー
 - 問合せの回答を要件に反映する
 - **顧客の言葉を用語集に当て、無い言葉・割れる言葉を出典つきで用語集の候補に足す**（§4.7）
 
-`estimator` が引ける過去の知識の範囲は未決（N31）。似た文の検索はしない（[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §9.3）。
+`estimator` が引ける過去の知識の範囲は未決（N31）。似た文の検索はしない（[ソフトウェアファクトリーの検討](../architecture/10-software-factory.md) §3・§8）。
 
 `req-reviewer` の 4 つの観点:
 
@@ -1548,7 +1548,7 @@ RLS のポリシーを無償の道具で扱えない場合は、生成器がポ�
 | `env-engineer` | 確定した技術スタックから、開発の前に環境（Dockerfile・`compose.yaml`・`.devcontainer/`）を作り、起動と疎通を確かめる（D-21。§8.9） | 無し |
 | `release-engineer` | アプリのリポジトリの Actions（段階反映。[インプリメント設計「クラウド」](04-cloud.md)）。IaC は下のインフラのチームが書く（§8.9） | `ci-cd-engineer`・`cloud-engineer` |
 | `evidence-reporter` | E2E の結果からエビデンスの要約・要件とシナリオの対応表を作り、PR に書く | 無し |
-| `ops-analyst` | 運用: AWS Ops Agent の調査の結果と CloudWatch を読み、改善を Issue にする（[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §9.11） | `sre-engineer` |
+| `ops-analyst` | 運用: AWS Ops Agent の調査の結果と CloudWatch を読み、改善を Issue にする（[環境のコード化と、運用保守の AI との協業](../architecture/11-env-and-operation.md) §2） | `sre-engineer` |
 
 **インフラのリポジトリのチーム**（Skill `infra-team` が編成する。§8.9）。インフラの環境を IaC で作るのはこのチームで、アプリのリポジトリの実装チームは書かない。反映の止め方は次のとおりだ。
 
@@ -2169,7 +2169,7 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
 | チケット（Backlog・Jira）・チャット（Slack） | 要件定義 | 読み取り。プロジェクト・チャンネルを限る | 公式の MCP サーバーがある（§4.5） |
 | Microsoft 365（SharePoint・OneDrive・Outlook・Teams） | 要件定義 | 読み取り。書き込みの道具は組織の設定で止める | **`.mcp.json` には書かない。** claude.ai のコネクタとして claude.ai の組織の設定で管理し、版は案件の側で固定できない（§4.5）。手元のファイルは Plugin `document-skills` |
 | Playwright | 実装（E2E の調査） | 検証環境だけ | — |
-| AWS（IaC の MCP・AWS MCP Server） | 設計・実装 | 読み取り（AWS MCP Server は read-only mode がある） | [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §9.10 |
+| AWS（IaC の MCP・AWS MCP Server） | 設計・実装 | 読み取り（AWS MCP Server は read-only mode がある） | [環境のコード化と、運用保守の AI との協業](../architecture/11-env-and-operation.md) §1 |
 
 **`.mcp.json` に書く MCP サーバーは版を固定する**（固定していなかったため再現できなくなった実例がある）。claude.ai のコネクタは版を固定できないため、道具の名前と出力の形が変わっても H13 が効くかを、実行の記録で見る。コネクタが Agent Teams のチームメイトのセッションでも使えるかは確かめていない（確認事項一覧の AI-08-32）。
 
@@ -2601,7 +2601,7 @@ CODEOWNERS の割り当て（案）:
 | E2E の実行先 | PoC 段階は Vercel のプレビュー（D-12）。AWS の検証環境ができたら、IaC で作った検証環境（ECS・Aurora）に出して E2E を回す | 検証環境は無い（D-12） |
 | エビデンスの置き場 | Actions の成果物（artifact）。検証環境ができたら S3 に移す | — |
 | 認証 | GitHub OIDC。長期の鍵を置かず、AI に書き込みの鍵を渡さない。環境を変えるロールはインフラのリポジトリだけ、アプリのリポジトリはアプリとスキーマの反映だけ（§9.1） | 本リポジトリでは使っていない |
-| 環境のデータ・運用 | [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §9.10・§9.11 のとおり（IaC・AWS Ops Agent は読み取りから） | — |
+| 環境のデータ・運用 | [環境のコード化と、運用保守の AI との協業](../architecture/11-env-and-operation.md) §1・§2 のとおり（IaC・AWS Ops Agent は読み取りから） | — |
 
 ### 10.2 近い将来 — 仕様書を AWS のカタログで管理する
 
@@ -2618,7 +2618,7 @@ CODEOWNERS の割り当て（案）:
 
 ### 10.3 ループを回す場所
 
-GitHub が用意する使い捨ての Ubuntu から始め、回数が増えたら AWS 上の自前のランナー（ECS など）に移す案だ（[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §9.7。N32 の候補: オーケストレーターの置き場所）。実行の時間の上限と費用は未確認（確認事項一覧の AI-08-10）。
+GitHub が用意する使い捨ての Ubuntu から始め、回数が増えたら AWS 上の自前のランナー（ECS など）に移す案だ（[ソフトウェアファクトリーの検討](../architecture/10-software-factory.md) §2。N32 の候補: オーケストレーターの置き場所）。実行の時間の上限と費用は未確認（確認事項一覧の AI-08-10）。
 
 ---
 
@@ -2719,4 +2719,4 @@ N43〜N54 は[未決事項台帳](../open-questions.md)の起票前の候補だ�
 - [インプリメント設計「AI 駆動開発の環境」](01-claude-code.md) — Subagent・Skill の作り方の決まり
 - [インプリメント設計「知識からデータモデル・アプリ構成を作る」](02-knowledge-generation.md) — `model-gen`・`arch-gen`・検査 V1〜V8
 - [インプリメント設計「GitHub」](03-github.md) / [インプリメント設計「クラウド」](04-cloud.md)
-- [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) — ソフトウェアファクトリー（§9）
+- [ソフトウェアファクトリーの検討](../architecture/10-software-factory.md) — ソフトウェアファクトリー

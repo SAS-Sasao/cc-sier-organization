@@ -297,7 +297,9 @@ def parse_report(path, slugs):
     body = raw[title_m.end():] if title_m else raw
 
     meta = {}
-    for k, v in re.findall(r'^\|\s*([^|]+?)\s*\|\s*(.+?)\s*\|$', body, re.M):
+    # 管理の表（「文書 ID」の行がある表）は、頁の頭にも末尾にも置ける
+    tab = re.search(r'(?m)(?:^\|.*\n)*^\| 文書 ID \|.*\n(?:^\|.*\n?)*', body)
+    for k, v in re.findall(r'^\|\s*([^|]+?)\s*\|\s*(.+?)\s*\|$', tab[0] if tab else body, re.M):
         key = k.strip()
         if key in ('ドキュメント種別', '作成日', '作成者', 'ステータス', '対象期間', '母数', '精読', '対象', '依頼', '目的',
                    '文書 ID', '領域', '段階', '成果物'):
@@ -310,7 +312,8 @@ def parse_report(path, slugs):
         'meta': meta,
         'content': content,
         'headings': headings,
-        'chars': len(raw),
+        # 読む字だけを数える（図の中身・コメント・リンクの行き先・記法を除く）
+        'chars': len(re.sub(r'(?s)<svg.*?</svg>|<!--.*?-->|\]\([^)]*\)|[\s*`|\-\[\]#]', '', raw)),
     }
 
 STYLE = """
@@ -840,8 +843,8 @@ LEGEND = """  <details class="legend" open>
   <thead><tr><th>ID</th><th>意味</th><th>範囲</th></tr></thead>
   <tbody>
   <tr><td><span class="cid pm">PM</span></td><td>PJ 運営（Project Management）。計画・台帳・一覧</td><td>PM-01 運営ガイド / PM-02 事前整理の計画 / PM-03 成果物一覧 / PM-04 未決事項台帳 / PM-05 図の棚卸し / PM-06 改版履歴 / PM-07 確認事項一覧</td></tr>
-  <tr><td><span class="cid ar">AR</span></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-06（07・08 は欠番）。AR-06 は置き場所はアーキだが領域は AI 駆動開発</td></tr>
-  <tr><td><span class="cid ai">AI</span></td><td>AI 駆動開発。開発の仕組み（インプリメント設計）</td><td>AI-00 親 / AI-01〜AI-07 サブ</td></tr>
+  <tr><td><span class="cid ar">AR</span></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-06・AR-09〜AR-11（07・08 は欠番）。AR-06 と AR-09〜AR-11 は置き場所はアーキだが領域は AI 駆動開発</td></tr>
+  <tr><td><span class="cid ai">AI</span></td><td>AI 駆動開発。開発の仕組み（インプリメント設計）</td><td>AI-00 親 / AI-01〜AI-10 サブ</td></tr>
   <tr><td><span class="cid lb">LB</span></td><td>学習（ERP 入門。Learning Basics）。番号はファイル名と同じ</td><td>LB-00〜LB-60</td></tr>
   <tr><td><span class="cid dl">A-1</span></td><td>成果物（成果物一覧の ID）。A 企画 / B 業務 / C 機能 / D 非機能 / E 方式 / F 管理 / G 概要設計（案）</td><td>A-1〜G-5。<strong>図の ID（A-01 など 2 桁）とは別物</strong></td></tr>
   </tbody>
