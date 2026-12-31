@@ -639,7 +639,7 @@ GrowthNow の全体像を 2 枚の図で示す。§1.1 の全体イメージ詳�
 | 本体: 横断 | （無し） | A 認証・テナント、B 監査・法令、C 運用 | システム構成 §4 | — |
 | データモデル | （無し） | 縦 5 段 × 横 4 列とテナントの軸。番号つきの抜粋 | データモデル §1・§3.3 | データモデルの未決（N1〜N6） |
 | AI 駆動開発 | （無し） | 人 → Claude Code → GitHub → Actions → AWS と、行き来する札 8 種。過去の受託開発・SES の業務知識を Claude Code が読む | AI 駆動開発の将来像 §2・§4、[システムインプリメント設計](../system-implementation-design.md) §2 | プログラムの作り方、過去の知識を使ってよい範囲（N31） |
-| 開発 / インフラ環境 | インフラ環境（AWS、Vercel、GitHub） | 本番は AWS、Vercel は PoC 段階で使う（D-12）。OS・ミドルは Ubuntu、開発環境は Docker（ともに仮置き）。Claude Code・PostgreSQL・言語（Python・Java）を足した | D-01・D-12、インフラ構成 §4・§5・§9 | PoC から本番へ移す扱い、Docker の使い方 |
+| 開発 / インフラ環境 | インフラ環境（AWS、Vercel、GitHub） | 本番は AWS、Vercel は PoC 段階で使う（D-12）。開発環境は Ubuntu と Docker（D-21）、本番の OS・ミドルの Ubuntu は仮置き。Claude Code・PostgreSQL・言語（Python・Java）を足した | D-01・D-12、インフラ構成 §4・§5・§9 | PoC から本番へ移す扱い、Docker の使い方 |
 | 請負・受託・SES | ERP カスタマイズ、現行レガシー AX マイグレーション、他新規開発、AI 受託開発 | 4 つに SES を足した。業務知識を AI 駆動開発へ渡す線と、本体・AX 化への線（将来の移行）を描いた | ブループリント、オーナー方針 | 製品とどう線を引くか（Q-01）、何をいつどう移すか |
 
 ---

@@ -848,7 +848,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>本体: 横断</td><td>（無し）</td><td>A 認証・テナント、B 監査・法令、C 運用</td><td>システム構成 §4</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>データモデル</td><td>（無し）</td><td>縦 5 段 × 横 4 列とテナントの軸。番号つきの抜粋</td><td>データモデル §1・§3.3</td><td>データモデルの未決（N1〜N6）</td></tr>
 <tr><td>AI 駆動開発</td><td>（無し）</td><td>人 → Claude Code → GitHub → Actions → AWS と、行き来する札 8 種。過去の受託開発・SES の業務知識を Claude Code が読む</td><td>AI 駆動開発の将来像 §2・§4、<a href="../system-implementation-design.html">システムインプリメント設計</a> §2</td><td>プログラムの作り方、過去の知識を使ってよい範囲（N31）</td></tr>
-<tr><td>開発 / インフラ環境</td><td>インフラ環境（AWS、Vercel、GitHub）</td><td>本番は AWS、Vercel は PoC 段階で使う（D-12）。OS・ミドルは Ubuntu、開発環境は Docker（ともに仮置き）。Claude Code・PostgreSQL・言語（Python・Java）を足した</td><td>D-01・D-12、インフラ構成 §4・§5・§9</td><td>PoC から本番へ移す扱い、Docker の使い方</td></tr>
+<tr><td>開発 / インフラ環境</td><td>インフラ環境（AWS、Vercel、GitHub）</td><td>本番は AWS、Vercel は PoC 段階で使う（D-12）。開発環境は Ubuntu と Docker（D-21）、本番の OS・ミドルの Ubuntu は仮置き。Claude Code・PostgreSQL・言語（Python・Java）を足した</td><td>D-01・D-12、インフラ構成 §4・§5・§9</td><td>PoC から本番へ移す扱い、Docker の使い方</td></tr>
 <tr><td>請負・受託・SES</td><td>ERP カスタマイズ、現行レガシー AX マイグレーション、他新規開発、AI 受託開発</td><td>4 つに SES を足した。業務知識を AI 駆動開発へ渡す線と、本体・AX 化への線（将来の移行）を描いた</td><td>ブループリント、オーナー方針</td><td>製品とどう線を引くか（Q-01）、何をいつどう移すか</td></tr>
 </tbody></table></div>
 <hr>
@@ -1053,7 +1053,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 <li><a href="../diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-31 16:16</p>
+  <p class="updated">生成: 2026-12-31 16:39</p>
 </div>
 
 <div id="figBar">

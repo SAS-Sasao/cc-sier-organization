@@ -732,7 +732,7 @@ def stack() -> str:
              f'stroke="{BD}" stroke-width="1.6" stroke-dasharray="7 5"/>')
     g.append(iconbadge(52, 52, 16, AC2, ic_laptop))
     g.append(f'<text x="76" y="51" font-size="12.5" font-weight="700" fill="{T}">手元（ローカル端末）</text>')
-    g.append(f'<text x="76" y="67" font-size="10.5" fill="{M}">オーナーの PC。ここで対話し、ここで AI が動く。開発環境は Docker（土台は Ubuntu と仮置き）</text>')
+    g.append(f'<text x="76" y="67" font-size="10.5" fill="{M}">オーナーの PC。ここで対話し、ここで AI が動く。開発環境は Ubuntu と Docker（D-21）</text>')
 
     g.append(card(44, 90, 230, 112, "オーナー", "人 — 決める・確かめる", AC2, ic_person, big=True))
     g.append(f'<text x="68" y="174" font-size="10.5" fill="{M}">範囲 / 優先順位 / 受入判定</text>')
@@ -792,7 +792,7 @@ def stack() -> str:
     body = "\n  ".join(g)
     return (f'<svg viewBox="0 0 {W} 610" role="img" aria-label="前提とする構成。'
             f'手元のローカル端末でオーナーが決め Claude Code が作り、'
-            f'クラウドの GitHub で回し、本番は AWS、PoC 段階は Vercel の実行環境に載せる（D-12）。手元の開発環境は Docker（土台は Ubuntu と仮置き）。" '
+            f'クラウドの GitHub で回し、本番は AWS、PoC 段階は Vercel の実行環境に載せる（D-12）。手元の開発環境は Ubuntu と Docker（D-21）。" '
             f'style="width:100%;height:auto;min-width:min(100%,{int(W*0.82)}px);max-width:{W}px;display:block;margin:4px auto;'
             f'font-family:system-ui,sans-serif">\n  {body}\n</svg>')
 
@@ -1539,7 +1539,7 @@ def positioning_price() -> str:
              f'年払い・税別。2026-12-08 取得</text>')
     g.append(f'<text x="40" y="{ly+38}" font-size="10.5" fill="{T}">'
              f'<tspan font-weight="700">現状クラウド / GrowthNow の 2 点</tspan>: ブループリント（画像 PDF の目視読み取り）。'
-             f'<tspan fill="{WARN}">数値は Q-15 / D-03 で要確認</tspan></text>')
+             f'<tspan fill="{WARN}">数値は目標値（D-03）。現状の数字は Q-15 で要確認</tspan></text>')
     g.append(f'<text x="40" y="{ly+56}" font-size="10" fill="{WARN}">'
              f'SAP / Oracle / 国産統合型 / 業務特化クラウド / kintone は'
              f'<tspan font-weight="700">価格を確認していないため非表示</tspan>。推測で点を置かない</text>')

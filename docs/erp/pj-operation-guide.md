@@ -9,7 +9,7 @@
 | 段階 | 常設 |
 | 成果物 | E-4・F-3 |
 | 対象 | GrowthNow 開発、および今後の AI 駆動開発案件 |
-| 前提 | Claude Code × GitHub（`gh` コマンド操作） / 本番は AWS、PoC 段階は Vercel（D-12） / 開発環境は Docker（土台は Ubuntu と仮置き） |
+| 前提 | Claude Code × GitHub（`gh` コマンド操作） / 本番は AWS、PoC 段階は Vercel（D-12） / 開発環境は Ubuntu と Docker（D-21） |
 | 履歴・確認事項 | [改版履歴](revision-history.md) ・ [確認事項一覧](verification-items.md) ・ [未決事項台帳](open-questions.md) |
 | 関連 | [アーキテクチャ全体像](architecture/00-overview.md) / [システムインプリメント設計](system-implementation-design.md) / [未決事項台帳](open-questions.md) |
 
@@ -1115,7 +1115,7 @@ AI に任せる範囲は、直近と近い将来で変わる（[AI 駆動開発�
 | AI | Claude Code（開発）/ Claude Code と Claude（製品の中の AI、D-11） | 開発で使用中 |
 | ソース・タスク | GitHub（`gh` コマンド・Issue・Projects・Actions） | 使用中 |
 | クラウド | 本番は AWS、PoC 段階は Vercel（D-12） | 選び方は[インプリメント設計「クラウド」](implementation/04-cloud.md) |
-| 開発環境 | Docker（土台は Ubuntu と仮置き） | 仮置き |
+| 開発環境 | Ubuntu と Docker | 決定（D-21） |
 | 文書の承認・社外提示 | MS365（Word / PowerPoint / Excel） | 生成は Excel のみ（§6.2） |
 
 ツールの追加・版の固定・利用者の権限・契約（ライセンス）の管理は、2/1 以降に書く。
