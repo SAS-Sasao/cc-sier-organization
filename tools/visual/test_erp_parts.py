@@ -90,6 +90,14 @@ class OneScreen(unittest.TestCase):
         self.assertEqual(["受注", "取引先"], re.findall(r'<text [^>]*class="nm"[^>]*>([^<]*)<', svg))
         self.assertEqual(["外"], re.findall(r'<text [^>]*class="mk"[^>]*>([^<]*)<', svg))
 
+    def test_箱の部品を使わない図も名前に印を付ける(self):
+        """ER 図のように、名前を字の部品で書く図。印が無いと、撮影の検査が一番小さい名前を見つけられない。"""
+        f = Fig("T", 200, "試し")
+        f.text(20, 40, "受注", 14, 700)
+        f.text(20, 60, "1 件の注文", 12)
+        f.text(20, 90, "凡例", 12, 700)
+        self.assertEqual(["受注"], re.findall(r'<text [^>]*class="nm"[^>]*>([^<]*)<', f.svg()))
+
     def test_低い画面で名前が9pxを下回る高さで止まる(self):
         def tall(h):
             f = Fig("T", h, "試し")

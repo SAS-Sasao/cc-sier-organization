@@ -27,8 +27,7 @@ PAGE = """<!doctype html><html lang="ja"><meta charset="utf-8"><title>試し</ti
 def fig(height: int, attrs: str, label: str = "試し", inner: str = "", size: float = 14, width: int = 1084) -> str:
     frame = '"fig"' if width == 1084 else f'"fig wide" style="--vb:{width}"'
     return (f'<div class={frame}><svg viewBox="0 0 {width} {height}" {attrs} role="img" aria-label="{label}" '
-            f'style="width:100%;min-width:1084px;max-width:1084px;height:auto"><text x="20" y="40" font-size="{size}" font-weight="700">受注</text>{inner}</svg>'
-            '<button class="fig-zoom">拡大</button></div>')
+            f'style="width:100%;min-width:1084px;max-width:1084px;height:auto"><text x="20" y="40" font-size="{size}" font-weight="700" class="nm">受注</text>{inner}</svg></div>')
 
 
 def switch(*figs) -> str:
@@ -37,7 +36,7 @@ def switch(*figs) -> str:
 
 def run(body: str, fit: str = FIT) -> tuple:
     page = PAGE
-    for k, v in (("@STYLE@", part("STYLE")), ("@FIT@", fit), ("@SWITCH@", part("SWITCH_CSS")), ("@BODY@", body), ("@JS@", part("SWITCH_JS"))):
+    for k, v in (("@STYLE@", part("STYLE")), ("@FIT@", fit), ("@SWITCH@", part("SWITCH_CSS")), ("@BODY@", body), ("@JS@", part("ZOOM_JS") + part("SWITCH_JS"))):
         page = page.replace(k, v)
     with tempfile.TemporaryDirectory() as t:
         (Path(t) / "a.html").write_text(page, encoding="utf-8")
@@ -176,6 +175,48 @@ class OneScreen(unittest.TestCase):
         code, out = run(fig(700, 'class="fit" data-name="14"', width=1600), FIT + "@media (min-width:1367px){.wrap{padding-left:32px;padding-right:32px}}")
         self.assertEqual(code, 1, out)
         self.assertIn("[1536×785] 文章の幅が", out)
+
+    def test_拡大の初めの字は前の幅の図より小さくならない(self):
+        """幅 1084 の図を画面の幅いっぱいに出した大きさが、横長に組み直す前の初めの大きさ。スマートフォンでも、頁の中より大きく出る。"""
+        for width in (1084, 1684):
+            with self.subTest(width):
+                code, out = run(fig(700, 'class="fit" data-name="14"', width=width))
+                self.assertEqual(code, 0, out)
+
+    def test_拡大の初めと最大の字が小さいと止まる(self):
+        one = fig(700, 'class="fit" data-name="14"', width=1684)
+        code, out = run(one, FIT + "#figOverlay svg{width:100% !important}")                         # 図の幅を見ずに、画面の幅に合わせる
+        self.assertEqual(code, 1, out)
+        for at in ("1366×625", "1536×785", "390×844"):
+            self.assertIn(f"[{at}] 図「試し」の「拡大」の初めの字が小さい", out)
+        code, out = run(one, FIT + "#figOverlay svg{max-width:2600px !important}")                   # 初めは足りるが、それ以上はほとんど大きくならない
+        self.assertEqual(code, 1, out)
+        self.assertNotIn("初めの字が小さい", out)
+        self.assertIn("[1366×625] 図「試し」の「拡大」の最大の字が小さい", out)
+
+    def test_縮小しても図の全体が見えないと止まる(self):
+        code, out = run(fig(700, 'class="fit" data-name="14"', width=1684), FIT + "#figOverlay svg{min-width:500px !important}")
+        self.assertEqual(code, 1, out)
+        self.assertIn("[390×844] 図「試し」が「縮小」を押し切っても画面の幅に入らない", out)
+
+    def test_図の無い頁も白い紙の幅がそろう(self):
+        code, out = run("", "")
+        self.assertEqual(code, 0, out)
+        code, out = run("", "@media (min-width:1367px){.wrap{max-width:1180px}}")
+        self.assertEqual(code, 1, out)
+        self.assertIn("[1536×785] 白い紙の幅が 1180px（ほかの頁は 1440px）", out)
+
+    def test_幅1440の画面では紙の左右の余白を狭くする(self):
+        """1366 と 1536 の間は、高さに余りがあって図の大きさが幅で決まる。余白が広いと、横長の図の字が前より小さくなる。"""
+        code, out = run(fig(700, 'class="fit" data-name="14"', width=1600), FIT + "@media (min-width:1367px){.wrap{--sheet:min(100vw - 96px,1780px)}}")
+        self.assertEqual(code, 1, out)
+        self.assertIn("[1440×813] 白い紙の幅が 1344px（ほかの頁は 1400px）", out)
+
+    def test_箱の名前の印が無い図は止まる(self):
+        """印が無いと、一番小さい名前を見つけられない。"""
+        code, out = run(fig(400, 'class="fit" data-name="14"').replace(' class="nm"', ""))
+        self.assertEqual(code, 1, out)
+        self.assertIn('図「試し」に箱の名前の印（class="nm"）が無い', out)
 
     def test_枠の外に置いた図は止まる(self):
         code, out = run('<figure><svg viewBox="0 0 300 1500" role="img" aria-label="枠の無い図" style="width:300px"></svg></figure>')
