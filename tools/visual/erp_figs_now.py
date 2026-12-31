@@ -40,7 +40,7 @@ class Form(Now):
 
     def __init__(self, uid, height, label):
         super().__init__(uid, height, label)
-        self.sub = SUB_L
+        self.sub, self.name, self.sizes = SUB_L, NM, [NM]
 
     def b(self, x, y, w, h, n, subs, new=False, **k):
         return self.box(x, y, w, h, n, subs, tone="sys" if new else None, size=k.pop("size", NM), **k)

@@ -276,7 +276,7 @@ AI に任せるのは提案までで、確定は人だ。ラインの素案（[2
 
 <!-- fig-switch: いまの形 | 将来の形 -->
 
-<svg viewBox="0 0 1866 772" class="fit" data-name="15.5" role="img" aria-label="いまの汎用版の形。内の輪は、シナリオの赤、単体の赤、実装の緑、別の担当のレビューと進み、不合格なら指摘を試験にして戻る。中の輪は、機能を 1 つずつ main へ入れる。外の輪は、案件の教訓で汎用版を直し、案件へ同期する。知識は GitHub に置く。人は仕様の確定・承認・例外で、輪の外から関わる。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 0 1866 772" class="fit" data-name="16.4" role="img" aria-label="いまの汎用版の形。内の輪は、シナリオの赤、単体の赤、実装の緑、別の担当のレビューと進み、不合格なら指摘を試験にして戻る。中の輪は、機能を 1 つずつ main へ入れる。外の輪は、案件の教訓で汎用版を直し、案件へ同期する。知識は GitHub に置く。人は仕様の確定・承認・例外で、輪の外から関わる。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aAL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bAL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M233 92 A155 311.5 0 0 0 233 715 H1633 A155 311.5 0 0 0 1633 92 Z" fill="none" stroke="color-mix(in srgb,var(--accent) 30%,var(--bg4))" stroke-width="24" stroke-linejoin="round"/>
   <path transform="translate(113.5,205.0) rotate(112.364)" d="M-13 -11.05 L14.95 0 L-13 11.05 L-5.85 0 Z" fill="var(--accent)"/>
@@ -456,7 +456,7 @@ AI に任せるのは提案までで、確定は人だ。ラインの素案（[2
   <text x="1110" y="653" text-anchor="start" font-size="13.6" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">記録・気づき・教訓を残す</text>
 </svg>
 
-<svg viewBox="0 0 1866 874" class="fit" data-name="15.5" role="img" aria-label="将来の形（案）。いまの形と同じ配置・同じ 3 つの輪のまま、知識の置き場所を AWS の知識ベース（Glue Data Catalog・S3・Aurora）へ寄せる。複数の案件が同じ知識を言葉の意味で探し、結果を返す。渡す前に自動の検査と、人の PR の承認を通す。版と承認は GitHub に残す。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 0 1866 874" class="fit" data-name="16.4" role="img" aria-label="将来の形（案）。いまの形と同じ配置・同じ 3 つの輪のまま、知識の置き場所を AWS の知識ベース（Glue Data Catalog・S3・Aurora）へ寄せる。複数の案件が同じ知識を言葉の意味で探し、結果を返す。渡す前に自動の検査と、人の PR の承認を通す。版と承認は GitHub に残す。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aAN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bAN" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="1" y="5" width="30" height="20" rx="4" fill="color-mix(in srgb,var(--info) 16%,var(--bg2))" stroke="var(--info)" stroke-width="2.2"/>
   <path d="M233 92 A155 311.5 0 0 0 233 715 H1633 A155 311.5 0 0 0 1633 92 Z" fill="none" stroke="color-mix(in srgb,var(--accent) 30%,var(--bg4))" stroke-width="24" stroke-linejoin="round"/>
