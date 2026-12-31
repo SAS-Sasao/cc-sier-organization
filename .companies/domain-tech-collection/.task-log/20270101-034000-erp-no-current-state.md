@@ -7,7 +7,7 @@ mode: "subagent"
 started: "2027-01-01T03:40:00"
 completed: "2027-01-01T04:18:47"
 request: "ERP の頁の文と表から今の状態を外し、外した事実を台帳と計画に残す"
-issue_number: null
+issue_number: 1219
 pr_number: null
 subagents: [general-purpose]
 l0_gate: pass
