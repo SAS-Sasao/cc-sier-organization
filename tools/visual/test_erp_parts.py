@@ -5,7 +5,7 @@
 """
 import unittest
 
-from erp_parts import Fig
+from erp_parts import PRODUCTS, Fig, product_icon
 
 
 def errors(draw) -> str:
@@ -47,6 +47,18 @@ class ProductIcon(unittest.TestCase):
     def test_名前の途中の改行はつないで読む(self):
         self.assertEqual("", errors(lambda f: f.box(0, 0, 200, 70, "GitHub\nActions", icon="GitHub Actions")))
         self.assertIn("（GitHub Actions）", errors(lambda f: f.box(0, 0, 200, 70, "GitHub\nActions", icon="GitHub")))
+
+    def test_横断のサービスと道具も見る(self):
+        for t, n in (("CloudTrail", "AWS CloudTrail"), ("KMS", "AWS KMS"), ("前段は ALB", "Elastic Load Balancing"), ("IAM ロール", "AWS IAM"),
+                     ("AWS WAF", "AWS WAF"), ("GuardDuty", "Amazon GuardDuty"), ("Playwright", "Playwright"), ("DuckDB", "DuckDB"),
+                     ("CloudFormation", "AWS CloudFormation"), ("DynamoDB", "Amazon DynamoDB"), ("Aurora MySQL", "MySQL"),
+                     ("Entity Resolution", "AWS Entity Resolution"), ("Fargate", "AWS Fargate")):
+            self.assertIn(n, errors(lambda f: f.box(0, 0, 300, 60, t)), t)
+        self.assertEqual("", errors(lambda f: f.box(0, 0, 300, 60, "SES・受託", "要員の提供")))
+
+    def test_一覧の製品は全部アイコンを持つ(self):
+        for _, n in PRODUCTS:
+            self.assertIsNotNone(product_icon(n, 0, 0), n)
 
     def test_似た字では止まらない(self):
         self.assertEqual("", errors(lambda f: f.box(0, 0, 200, 60, "JavaScript", "ecsite と reactions")))
