@@ -118,8 +118,11 @@ class Box:
 
 
 class Fig:
-    def __init__(self, uid: str, height: int, label: str):
+    def __init__(self, uid: str, height: int, label: str, *, width: int = W, name: float = NAME, head: int = HEAD, tag_up: int = 3, fit: bool = False):
+        """width: 図の中の幅。本文の幅（W）より広くすると、頁では W に縮めて表示する（全体を 1 画面で見せる図だけに使う。
+        細かい字は頁の拡大で読む）。tag_up: 札を箱の上の辺からどれだけ上げるか（低い箱で名前に掛けない）。fit: 低い画面では、図の全体が入るまで頁の側で縮める（generate-erp-html.sh の svg.fit）。name: 箱の名前の大きさ。縮めた後も 9px を下回らないことを検査で確かめる。"""
         self.uid, self.H, self.label = uid, height, label
+        self.W, self.name, self.head, self.tag_up, self.fit = width, name, head, tag_up, fit
         self.back, self.lines, self.front = [], [], []
         self.boxes, self.segs, self.texts = [], [], []
         self.ends = []          # 線の端 (点, 1 つ手前の点, 線の番号)
@@ -141,7 +144,7 @@ class Fig:
             self.err.append(f"字が {size}px: {s}")
         w = tw(s, size)
         x0 = {"start": x, "middle": x - w / 2, "end": x - w}[anchor]
-        if x0 < -1 or x0 + w > W + 1:
+        if x0 < -1 or x0 + w > self.W + 1:
             self.err.append(f"字が図の外: {s}")
         self.texts.append((x0, y - size * .82, x0 + w, y + size * .18, s, line))
         if weight >= 700:
@@ -270,9 +273,10 @@ class Fig:
 
     # ── 箱 ──
     def box(self, x, y, w, h, name, subs=(), *, main=False, num=None, tag=None, future=False,
-            align="middle", size=NAME, shape=None, icon=(), tone=None, glyph=None, noicon=""):
+            align="middle", size=None, shape=None, icon=(), tone=None, glyph=None, noicon=""):
         """shape: 形の名前（harness の shapes.yaml）。icon: 技術の名前（icons.yaml）。tone: sys（作る物）か ext（外）。
         noicon: 製品の名前があるのにアイコンを付けない理由（箱が小さい・隣に同じ製品が並ぶ、など）。"""
+        size = size or self.name
         b = Box(x, y, w, h, name)
         self.boxes.append(b)
         self.edge(x, y, w, h, shape or "rect")
@@ -319,7 +323,7 @@ class Fig:
         subs = [subs] if isinstance(subs, str) else list(subs)
         lh, ls = size + 4, SUB + 5
         tot = lh * len(names) + ls * len(subs)
-        yy = y + (h - tot) / 2 + size - 0.5
+        yy = y + (h - tot) / 2 + size - (0.5 if self.W == W else 0)      # 縮めて出す図は、箱の上の線と字の間が狭いので少し下げる
         tx = x + w / 2 if align == "middle" else x + 10
         nh = len(self.heads)
         for s in names:
@@ -345,7 +349,7 @@ class Fig:
             self.use("badge")
             self.badge(x + 6, y - 4, str(num))
         if tag:
-            self.tag(x + w - (24 if mark else 4), y - 3, tag)     # 印のある形では、札を印の左へ寄せる
+            self.tag(x + w - (24 if mark else 4), y - self.tag_up, tag)     # 印のある形では、札を印の左へ寄せる
         return b
 
     def mark(self, cx, cy, s, col):
@@ -443,7 +447,7 @@ class Fig:
                 self.err.append(f"凡例の言葉が無い: {k}")
                 continue
             g = self.front
-            if x + 40 + tw(words[k], SUB) > W:       # 幅を超えたら次の行へ
+            if x + 40 + tw(words[k], SUB) > self.W:       # 幅を超えたら次の行へ
                 x, y = 50, y + 24
             if k.startswith("shape:"):
                 kd = k[6:]
@@ -486,6 +490,8 @@ class Fig:
     # ── 検査 ──
     def check(self):
         bs = self.boxes
+        if self.name * W / self.W < 9:
+            self.err.append(f"縮めた後の箱の名前が 9px を下回る: {self.name * W / self.W:.1f}px")
         # 箱の外の太字に出る製品は、図のどこかにそのアイコンがあること
         have = set(re.findall(r"<title>([^<]*)</title>", "".join(self.back + self.lines + self.front)))
         have |= {"AWS"} if "AWS Cloud" in have else set()
@@ -495,7 +501,7 @@ class Fig:
             if lack:
                 self.err.append(f"製品の名前がある太字の、アイコンが図に無い: {t}（{'・'.join(lack)}）")
         for i, a in enumerate(bs):
-            if a.x < 0 or a.r > W or a.b > self.H:
+            if a.x < 0 or a.r > self.W or a.b > self.H:
                 self.err.append(f"箱が図の外: {a.name}")
             for b in bs[i + 1:]:
                 if min(a.r, b.r) - max(a.x, b.x) > 1 and min(a.b, b.b) - max(a.y, b.y) > 1:
@@ -580,6 +586,18 @@ class Fig:
              f'<marker id="b{u}" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" '
              f'markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="{M}"/></marker></defs>')
         body = flat("\n  ".join([d] + self.back + self.lines + self.front), u)
-        return (f'<svg viewBox="0 {-HEAD} {W} {self.H + HEAD}" role="img" aria-label="{escape(self.label)}" '
+        fit = ' class="fit"' if self.fit else ""
+        return (f'<svg viewBox="0 {-self.head} {self.W} {self.H + self.head}"{fit} role="img" aria-label="{escape(self.label)}" '
                 f'style="width:100%;height:auto;min-width:{W}px;max-width:{W}px;display:block;margin:0 auto;overflow:visible;'
                 f'font-family:inherit">\n  {body}\n</svg>')
+
+
+def switch(*figs) -> str:
+    """1 つの図の置き場所に、並べ方の違う図を入れて、頁の中で切り替えられるようにする。figs は (ボタンの名前, svg) の並び。
+
+    頁を作る道具（generate-erp-html.sh）が、この囲みをボタンの付いた枠に直す。初めに見えるのは 1 つ目で、
+    JavaScript が動かないときと印刷のときも 1 つ目だけが出る。図の uid は 1 枚ごとに変える（id がぶつかるため）。"""
+    ids = [set(re.findall(r'\bid="([^"]+)"', s)) for _, s in figs]
+    if len(set().union(*ids)) < sum(map(len, ids)):
+        raise SystemExit("切り替える図の id がぶつかる。Fig の uid を変える: " + "・".join(n for n, _ in figs))
+    return "\n\n".join([f"<!-- fig-switch: {' | '.join(n for n, _ in figs)} -->", *(s for _, s in figs), "<!-- /fig-switch -->"])
