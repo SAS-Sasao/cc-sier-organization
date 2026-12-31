@@ -231,7 +231,7 @@
   <path d="M822 600 L928 600" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aRT)"/>
   <path d="M782 552 L782 578" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aRT)"/>
   <rect x="208" y="0" width="876" height="56" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <g><title>Claude</title><rect x="214.0" y="17.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border2)" stroke-width="1"/><g transform="translate(217.08,20.08) scale(0.66) translate(-0,-0)"><path d="M12 6.2V3.4M4.6 6.8H19.4Q21 6.8 21 8.4V18.4Q21 20 19.4 20H4.6Q3 20 3 18.4V8.4Q3 6.8 4.6 6.8ZM9 16.4H15" fill="none" stroke="#3b4754" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.2 1.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0ZM7 11.8a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0ZM13.8 11.8a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0Z" fill="#3b4754"/></g></g>
+  <g><title>Claude</title><rect x="214.0" y="17.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border2)" stroke-width="1"/><g transform="translate(217.08,20.08) scale(0.66) translate(-0,-0)"><path d="M3.5 5.5L11 12L3.5 18.5M13 19H21" fill="none" stroke="#3b4754" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
   <text x="660" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">リード: PM のセッション（Claude Code） + Skill req-team</text>
   <text x="660" y="41" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">計画・割り振り・突き合わせ。問合せ一覧（INQ）をまとめ、PM が顧客に送る</text>
   <rect x="0" y="80" width="180" height="292" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>

@@ -3,7 +3,7 @@
 #
 # facts:     pattern の 1 つ目のグループが expect（または computed の値）と一致すること
 #   computed: diagram_total（図の棚卸しの合計）/ diagram_done（実装済みの件数）/ candidate_open（台帳 §4 の未決の候補の数）
-# forbidden: 書いてはいけない書き方（古い名前など）
+# forbidden: 書いてはいけない書き方（古い名前など）。files を書くと、その頁だけを見る
 #
 # 足すとき: 2 つ以上の文書に同じ数字・同じ名前を書いていて、片方だけ直す事故が起き得るものを足す。
 # 1 文書の中にしか出ないものは足さない（その文書の L2 で見る）。
@@ -38,10 +38,11 @@ forbidden:
     pattern: 'BDD のループ(?:の|を) ?G1|G1 の 1 機能|G1 で 1 機能'
     why: 生成の段階 G1 は、台帳をデータの形にして検査できるまでを指す（D-23）。1 機能を通す試しは「通しの試し」と呼ぶ
   - name: BDD のループの段を G2・G3 と呼ぶ
-    pattern: 'BDD のループ(?:の|を) ?G[23]|G2 (?:で Actions に載せ|からは? (?:Issue|GitHub Actions))|G3 で並行'
-    why: G1〜G3 は AI 駆動開発の将来像 §6 の生成の段階だけを指す。実装のループは「Actions で回す段」「並行して回す段」と呼ぶ（BDD のループ §8）
+    files: [implementation/08-agent-teams.md, implementation/09-bdd-loop.md, implementation/15-harness-parts.md, implementation/16-project-repo.md]
+    pattern: '^(?!.*生成の段階).*\bG[23]\b'
+    why: 行に「生成の段階」と書いていない G2・G3 を止める。G1〜G3 は AI 駆動開発の将来像 §6 の生成の段階だけを指す。実装のループは「Actions で回す段」「並行して回す段」と呼ぶ（BDD のループ §8）
   - name: 利用者の会社を未確認と書く・だれの会社かが読めない（D-28）
-    pattern: '自社の ID で入る|それぞれがどの会社の(?:人|、何をする人)か(?:は|が)未確認'
+    pattern: '(?:顧客企業の利用者|後者|別の人)[^|]{0,20}自社の ID|それぞれがどの会社の(?:人|、何をする人)か(?:は|が)未確認'
     why: 社員・店舗スタッフは GrowthNow を作る側（自社）の人、顧客企業の利用者は契約した会社の人（D-28）。「契約した会社の ID で入る」と書く
   - name: 設計の問合せが要件の承認を止める（D-24）
     pattern: '設計を止める問合せ|止まるものが設計の問合せ|設計できない粒度の問合せ（止まるものが設計）'

@@ -279,7 +279,7 @@
   <text x="636" y="97.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">ノーコード設定</text>
   <text x="636" y="114.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">顧客が足す項目（ext）</text>
   <rect x="806.0" y="76.0" width="252.0" height="50.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
-  <g><title>Claude</title><rect x="812.0" y="90.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border2)" stroke-width="1"/><g transform="translate(815.08,93.08) scale(0.66) translate(-0,-0)"><path d="M12 6.2V3.4M4.6 6.8H19.4Q21 6.8 21 8.4V18.4Q21 20 19.4 20H4.6Q3 20 3 18.4V8.4Q3 6.8 4.6 6.8ZM9 16.4H15" fill="none" stroke="#3b4754" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.2 1.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0ZM7 11.8a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0ZM13.8 11.8a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0Z" fill="#3b4754"/></g></g>
+  <g><title>Claude</title><rect x="812.0" y="90.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border2)" stroke-width="1"/><g transform="translate(815.08,93.08) scale(0.66) translate(-0,-0)"><path d="M3.5 5.5L11 12L3.5 18.5M13 19H21" fill="none" stroke="#3b4754" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
   <text x="946" y="97.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">AI エージェント</text>
   <text x="946" y="114.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Claude（D-11）。経路は未決</text>
   <text x="16" y="166" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">層ではなくバー</text>
@@ -658,7 +658,7 @@
 
 横断帯: **A 認証・認可・テナント** / **B 監査・記録・法令対応** / **C 運用（ジョブ・監視・課金・リリース）**
 
-**図 A-19 から読み取ってほしいこと**（L1 の「社員・店舗スタッフ」は GrowthNow を作る側〈自社〉の人、「顧客企業の利用者」は GrowthNow を契約した会社の人である。D-28）
+**図 A-19 から読み取ってほしいこと**（L1 の「社員・店舗スタッフ」は GrowthNow を作る側〈自社〉の人、「顧客企業の利用者」は GrowthNow を契約した会社の人である〈D-28〉。自社の人が何の ID で入り、何をするかは、[確認事項一覧](../verification-items.md) の AR-00-27）
 
 1. **利用者・拡張からの同期は入口バーを通る**。L1 の画面も L2 の拡張も、業務アプリを直接呼ばない。業務アプリ → サービス HUB は入口を通らない（D-22 で進める形）。後でサービスに切り出すと、2 つ目の入口を通る（案 B）
 2. **各アプリが読み書きするのは自分のスキーマだけ**。共通マスタは `hub` を読むだけで、会計 `accounting` に書けるのは仕訳ゲートウェイだけ（§2.1 規則 1・2）

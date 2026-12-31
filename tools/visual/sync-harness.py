@@ -15,7 +15,7 @@ TOOLS = ("business_overview case_type cloud_figure data_model design_figs diagra
 
 DATA = ["templates/style.yaml", "templates/standards/naming.yaml"]   # 読み込みのときに開く決まり
 
-SKIP = {"templates/icons/simple/claude.svg"}   # 写さない物。Claude はロゴを使わず、erp_parts.py の自作の絵で示す
+SKIP = {"templates/icons/simple/claude.svg"}   # 写さない物。Claude はロゴを使わず、erp_parts.py の自作の絵で示す（icons.yaml の行は写しに残る）
 
 
 def git(repo, *a):

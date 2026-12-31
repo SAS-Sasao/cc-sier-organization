@@ -120,8 +120,8 @@ class ClaudeMark(unittest.TestCase):
         files = [p for d in ("docs/erp", "tools/visual") for p in (root / d).rglob("*")
                  if p.suffix in (".md", ".html", ".svg", ".py", ".json", ".yaml") and "node_modules" not in p.parts and p.name != pathlib.Path(__file__).name]
         self.assertGreater(len(files), 100)
-        # icons.yaml は汎用版の写しで、色の値だけを持つ。絵は写さない（sync-harness.py の SKIP）
-        got = {str(p.relative_to(root)): x for p in files if (x := self.logos(p.read_text(encoding="utf-8"))) and p.name != "icons.yaml"}
+        # icons.yaml は汎用版の写しで、色の値とファイルの名前だけを持つ。絵は写さない（sync-harness.py の SKIP）
+        got = {str(p.relative_to(root)): x for p in files if (x := self.logos(p.read_text(encoding="utf-8"))) and p.name not in ("icons.yaml", "sync-harness.py")}
         self.assertEqual({}, got)
 
 

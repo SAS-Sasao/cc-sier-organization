@@ -134,7 +134,7 @@ def repos_aws_v2() -> str:
     cat = f.box(818, 264, 256, 134, "近い将来: 仕様のカタログ", ["ファイル: S3（GitHub から同期）", "項目の対応: Glue Data Catalog の",
                                                           "業務文脈", "AI へ: AWS Context か", "Bedrock KB"], future=True,
                 icon=("Amazon S3", "GitHub", "AWS Glue", "AWS", "Amazon Bedrock"))
-    f.box(818, 406, 256, 58, "並行の段: ループのランナー", "ECS など", future=True, icon="Amazon ECS")
+    f.box(818, 406, 256, 58, "並行して回す段のランナー", "ECS など", future=True, icon="Amazon ECS")
 
     f.link(hn.right, (224, hn.cy), label="導入", at=(210, hn.cy - 8))
     f.link(kn.right, (224, kn.cy), label="読む", at=(210, kn.cy - 8))

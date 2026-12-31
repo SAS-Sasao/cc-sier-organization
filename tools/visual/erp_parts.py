@@ -52,11 +52,8 @@ def tw(s: str, size: float) -> float:
 # 汎用版の一覧に無い製品は、前の版のアイコン（erp_icons.py）から取る。出どころは同ファイルの頭にある
 MORE_ICONS = {"Java": "openjdk", "Amazon Redshift": "redshift", "AWS Entity Resolution": "entityresolution", "DuckDB": "duckdb",
               "Playwright": "playwright"}
-# Claude だけは会社のロゴを使わず、自作の中立の絵（ロボットの顔）で示す。名前は字で書く（check が見る）。viewBox は 24 × 24
-CLAUDE = ('<path d="M12 6.2V3.4M4.6 6.8H19.4Q21 6.8 21 8.4V18.4Q21 20 19.4 20H4.6Q3 20 3 18.4V8.4Q3 6.8 4.6 6.8Z'
-          'M9 16.4H15" fill="none" stroke="#3b4754" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-          '<path d="M10.2 1.9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0ZM7 11.8a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0Z'
-          'M13.8 11.8a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0Z" fill="#3b4754"/>')
+# Claude だけは会社のロゴを使わず、自作の中立の絵（端末の入力待ちの印 >_）で示す。名前は字で書く（check が見る）。viewBox は 24 × 24
+CLAUDE = '<path d="M3.5 5.5L11 12L3.5 18.5M13 19H21" fill="none" stroke="#3b4754" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
 
 
 def plate(name: str, x: float, y: float, size: float, vb: str, body: str, rule: str = "") -> str:
