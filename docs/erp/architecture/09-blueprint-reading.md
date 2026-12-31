@@ -40,7 +40,7 @@
 | ⑦ 運用する | 障害の原因を判断し、顧客へ連絡する。環境の操作を 1 件ずつ承認する | **AWS Ops Agent** と Claude Code（AWS の MCP サーバー）が読み取りで環境のデータを読み、障害の原因・対処・予防策を出す。結果を Issue に、直しを IaC・コードの PR にする（次の ①） | **CloudWatch・CloudTrail・AWS Ops Agent**（AWS）、**Issues**（GitHub） |
 
 - **図の破線の箱（AWS）は後で使う。** ソリューションの段の AWS は生成の段階 G3（データ管理の段階 2〜3）、環境と運用の AWS は検証環境（まだ無い。D-12）ができてからだ。未確認の点は [インプリメント設計「クラウド」](../implementation/04-cloud.md) §3 にある
-- Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を想定している（[データの置き場所と管理](05-data-future.md) §0 の 7）
+- Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を想定している（[データの意味の管理](13-data-meaning.md) §4.3）
 - 環境（⑥）と運用（⑦）の考え方は [環境のコード化と、運用保守の AI との協業](11-env-and-operation.md) にある
 - 設定の細目は、AI 側が [「AI 駆動開発の環境」](../implementation/01-claude-code.md) と [「知識からデータモデル・アプリ構成を作る」](../implementation/02-knowledge-generation.md)、GitHub が [「GitHub」](../implementation/03-github.md) にある（いずれもインプリメント設計）
 
@@ -104,7 +104,7 @@
 | AWS のサービス | 置くもの（案） | 根拠・未確認 |
 |---|---|---|
 | Amazon S3 | 過去案件の資料・知識のファイル（YAML・文書） | 置き方は設計していない |
-| AWS Glue | Data Catalog にメタデータ（用語・台帳・業務文脈） | データ管理の段階 2〜3。業務文脈の機能が東京で使えるかは未確認（[データの置き場所と管理](05-data-future.md) §9.1） |
+| AWS Glue | Data Catalog にメタデータ（用語・台帳・業務文脈） | データ管理の段階 2〜3。業務文脈の機能が東京で使えるかは未確認（[データの意味の管理](13-data-meaning.md) §5.1） |
 | Amazon Aurora | 実物のスキーマ・リファレンス値 | [インフラ構成](03-infrastructure.md) §8 |
 
 - 図の知識ベースから投入口への線は、ループの各工程が、ハーネス（Skill・ルール）を通して要る知識だけを読むことを表す

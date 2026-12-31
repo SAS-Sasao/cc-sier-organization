@@ -1,4 +1,4 @@
-"""データの置き場所と管理の頁（architecture/05-data-future）の図。共通の部品（erp_parts.py）で描く。1 つの関数が 1 枚。"""
+"""データの置き場所と管理の頁（architecture/05-data-future）と、そこから分けた 2 頁（12-service-hub・13-data-meaning）の図。共通の部品（erp_parts.py）で描く。1 つの関数が 1 枚。"""
 import math
 
 from erp_figs_arch_b import layers
@@ -27,7 +27,7 @@ def two_hubs() -> str:
                         "業務アプリは自分のデータを持ち（取引の正本はアプリ。D-14）、アプリどうしは直接つながず、同期 API でサービス HUB を通す。"
                         "サービス HUB には在庫の照会・引当・移動・ロット、与信（候補）・採番・承認の受付（候補）、同期 API の受け口、イベントの中継、仕訳ゲートウェイ、取込がある。"
                         "仕訳は仕訳ゲートウェイから会計へ渡す。アプリの確定した取引とサービス HUB の結果は、時間または日次でデータ HUB へ同期し、"
-                        "データ HUB はマスタと取引の正式なデータを 1 つだけ持つ。マスタは業務アプリへ配信し（読むだけ）、分析・AI・BI はデータ HUB を読む。"
+                        "データ HUB はマスタと取引の正式なデータを 1 つだけ持つ。マスタは業務アプリ（読むだけ）とサービス HUB へ配信する案で、分析・AI・BI はデータ HUB を読む。"
                         "右上は 7 アプリをつなぐ線の数の比べで、直接つなぐと 21 本、サービス HUB を通すと 7 本。持つ場所は 3 区分（中身は案）。")
     CX = 150
     # L1 利用者
@@ -100,7 +100,8 @@ def two_hubs() -> str:
         f.box(CX + i * (wd + 10), 590, wd, 80, n, s, shape="db", tone="sys", tag=t)
     f.text(CX, 688, "置き場所（同じ Aurora の別スキーマか別の DB か）は未決（N27）。L5 のほかの区画は図 A-19", SUB, 400, M)
     f.link(sy.bottom, (sy.cx, 558), dash=True, label="時間・日次で同期", at=(sy.cx + 8, 553), anchor="start")
-    f.link((136, 558), (136, 198), dash=True, label="マスタを配信（読むだけ）", at=(143, 514), anchor="start")
+    f.link((136, 558), (136, 198), dash=True, label="アプリへ配信（読むだけ）", at=(143, 504), anchor="start")
+    f.link((122, 558), (122, 452), dash=True, label="サービス HUB へ配信（案）", at=(143, 522), anchor="start")
 
     # 右の列: 線の数の比べと、2 つの系
     RX, RW = 908, 174
@@ -140,7 +141,7 @@ def two_hubs() -> str:
     for i, (n, s) in enumerate([("サービス HUB だけ", "L5 のサービス HUB のデータ"), ("両方", "いまの値は L4、正式は L5 の hub"),
                                 ("データ HUB だけ", "L5 の hub")]):
         f.box(CX + i * (wk + 12), 708, wk, 46, n, s)
-    f.text(RX, 728, "各区分の中身は下の表", SUB, 400, M)
+    f.text(RX, 728, "各区分の中身は §1.0 の表", SUB, 400, M)
     layers(f, 772, {"L4", "L5"})
     f.legend(834, {"shape:external": "外のシステム", "shape:app": "アプリ・処理", "shape:api": "API", "shape:queue": "イベント",
                    "shape:db": "DB（データ）", "tag": "未決", "target": "枠に着く線 = 枠の中の全部が相手",
@@ -155,14 +156,15 @@ def _hub_plan(uid: str, b: bool, label: str) -> str:
     w = (1076 - X0 - 6 * GAP) / 7
     cx = lambda i: X0 + i * (w + GAP)
     span = lambda i, j: (cx(i), cx(j) + w - cx(i))          # 列 i から j まで（x, 幅）
-    f.text(X0, 12, "業務アプリ（正本は各アプリ）", SUB, 700, M)
-    apps = [("販売管理", ["ベータ版あり"], None), ("生産管理", ["PoC"], None), ("店舗管理", ["既存は未確認"], None),
+    f.text(X0, 10, "業務アプリ（正本は各アプリ）", SUB, 700, M)
+    apps = [("販売管理", ["ベータ版あり"], None), ("生産管理", ["PoC"], None), ("店舗管理", ["既存は未確認"], "未決 Q-31"),
             ("購買", ["対象か未決"], "未決 Q-31"), ("HCM", ["ほぼ完成"], None),
             ("勤怠・経費・明細", ["群は仮"], "未決 Q-39"), ("会計", ["どこに入るか"], "未決 Q-39")]
     ab = [f.box(cx(i), 22, w, 58, n, s, tag=t, shape="app", tone="sys") for i, (n, s, t) in enumerate(apps)]
-    usr = f.box(0, 22, 150, 58, "利用者", "社員・店舗・倉庫", glyph="user")
-    f.link(usr.right, ab[0].left)
-    f.text(165, 44, "画面", SUB, 400, T, "middle")
+    usr = f.box(0, 22, 138, 58, "利用者", "社員・店舗・倉庫", glyph="user")
+    f.target(174, 16, 908, 70)                                    # 利用者の相手は 7 つのアプリの全部
+    f.link(usr.right, (174, usr.cy))
+    f.text(155, 44, "画面", SUB, 400, T, "middle")
     ext = f.box(0, 138, 150, 62, "外部", ["顧客のアドオン・", "他社のシステム"], shape="external", tone="ext")
     f.text(75, 218, "外部向けも同じ入口で" if b else "外部向けの入口は未整理", SUB, 400, T, "middle")
     f.box(0, 268, 150, 124, "同期 API の技術",
@@ -238,7 +240,8 @@ def _hub_plan(uid: str, b: bool, label: str) -> str:
     f.text(X0, 570, "名前・API・サービスの切り方は案。仕訳はイベントで受けて会計へ渡す（システム構成の規則 1）", SUB, 400, M)
     layers(f, 584, {"GW", "L3", "L4", "L5"} if b else {"L3", "L4", "L5"})
     f.legend(646, {"shape:external": "外のシステム", "shape:app": "アプリ・処理", "shape:api": "API（入口）", "shape:queue": "イベント",
-                   "shape:db": "DB", "main": "案 A と案 B で違う所", "tag": "未決", "solid": "呼び出し（同期 API など）",
+                   "shape:db": "DB", "main": "案 A と案 B で違う所", "tag": "未決", "target": "枠に着く線 = 枠の中の全部が相手",
+                   "solid": "呼び出し（同期 API など）",
                    "dash": "イベント" if b else "イベント・未整理の経路"})
     return f.svg()
 
@@ -262,9 +265,9 @@ def hub_plan_b() -> str:
 
 # ── 図 A-21 同期 API の技術（候補）──
 def sync_api() -> str:
-    f = Fig("A21", 636, "同期 API の技術の候補を、呼ぶ側・呼び方・認証・入口・業務アプリ・アプリからハブ・データベースの 7 段に並べた図。"
+    f = Fig("A21", 650, "同期 API の技術の候補を、呼ぶ側・呼び方・認証・入口・業務アプリ・アプリからハブ・データベースの 7 段に並べた図。"
                         "太い枠が推しか仮置きの経路で、画面、HTTPS と JSON（REST。推し）、利用者の JWT（推し）、自前の API ゲートウェイ（仮置き）、"
-                        "Python と ASGI（仮置き。生産管理は Java の仮置き）、案 A のハブを直接呼ぶ形（推し）、Aurora PostgreSQL（推し）。破線の枠は候補。"
+                        "Python と ASGI（仮置き。生産管理は Java の仮置き）、案 A のハブを直接呼ぶ形（推し）、Aurora PostgreSQL（推し）。破線の枠は候補。呼ぶ側の「外部」と「定時の処理」は候補でなく、画面と別の呼ぶ相手（細い実線の枠）。"
                         "どの技術でも決める API の約束は 6 点。")
     steps = ["呼ぶ側", "呼び方", "認証", "入口", "業務アプリ", "アプリ → ハブ", "データベース"]
     P, BW = 155, 143
@@ -284,7 +287,7 @@ def sync_api() -> str:
     tb = [f.box(X(i), 46, BW, 146, n, s, main=True, icon=ti.get(i, ())) for i, (n, s) in enumerate(top)]
     for i in range(6):
         f.link((tb[i].r, 70), (tb[i + 1].x, 70))
-    mid = {0: ("外部", ["顧客のアドオン・他社", "外部向けの入口は", "分ける（§1.4）"]),
+    mid = {0: ("外部", ["顧客のアドオン・他社", "外部向けの入口は", "分ける（§3）"]),
            1: ("gRPC", ["内部だけの候補", "型は厳密", "ブラウザからは", "使いにくい"]),
            2: ("OAuth 2.0", ["サービス間の候補", "client", "credentials", "Cognito で発行"]),
            3: ("Amazon\nAPI Gateway", ["HTTP API", "インフラ構成 §9", "で一度不採用。", "見直す条件:", "従量課金・", "公開 API"]),
@@ -293,7 +296,7 @@ def sync_api() -> str:
            6: ("RDS Proxy", ["接続をまとめる", "（候補）", "RLS との相性は", "未確認", "（インフラ構成）"])}
     for i, (n, s) in mid.items():
         mi = {2: "Amazon Cognito", 3: "Amazon API Gateway", 4: "Java", 6: "Amazon RDS"}
-        f.box(X(i), 200, BW, 142, n, s, future=i != 4, main=i == 4, tag="未決 Q-38" if i == 4 else None, icon=mi.get(i, ()))
+        f.box(X(i), 200, BW, 142, n, s, future=i not in (0, 4), main=i == 4, tag="未決 Q-38" if i == 4 else None, icon=mi.get(i, ()))
     low = {0: ("定時の処理", ["利用者のいない呼び出し", "サービス間の認証が要る"]),
            1: ("GraphQL", ["画面の集約の候補", "権限・キャッシュが", "複雑になる"]),
            2: ("IAM 署名", ["サービス間の候補", "SigV4", "API Gateway を", "使う場合の候補"]),
@@ -302,16 +305,17 @@ def sync_api() -> str:
     for i, (n, s) in low.items():
         li = {2: ("AWS IAM", "Amazon API Gateway"), 3: ("Elastic Load Balancing", "OpenID Connect"),
               5: ("Amazon ECS", "Elastic Load Balancing")}
-        f.box(X(i), 350, BW, 100, n, s, future=True, icon=li.get(i, ()))
+        f.box(X(i), 350, BW, 100, n, s, future=i != 0, icon=li.get(i, ()))
     f.band(0, 462, W, 76, BG4)
     f.text(10, 482, "どの技術を採っても決めておく API の約束 6 点（中身は下の表）", NAME, 700)
     wr = (W - 20 - 5 * 8) / 6
     for i, s in enumerate(["版", "冪等キー", "時間切れと再試行", "基準日", "相関 ID", "エラーの形"]):
         f.box(10 + i * (wr + 8), 494, wr, 34, s)
-    f.text(0, 556, "AWS の各機能の仕様と費用は公式で確かめていない（未確認）。アプリ → ハブは、画面からの呼び出しを受けた業務アプリが共通を呼ぶ段",
+    f.text(0, 552, "呼ぶ側の細い実線の枠（外部・定時の処理）は、候補ではなく、画面と別の呼ぶ相手", SUB, 400, M)
+    f.text(0, 570, "AWS の各機能の仕様と費用は公式で確かめていない（未確認）。アプリ → ハブは、画面からの呼び出しを受けた業務アプリが共通を呼ぶ段",
            SUB, 400, M)
-    layers(f, 572, {"L1", "GW", "L3", "L4", "L5"})
-    f.legend(624, {"main": "推し・仮置き（太い枠の上の段は、案 A で始める場合の経路）", "future": "候補（どれを採るかは未決）",
+    layers(f, 586, {"L1", "GW", "L3", "L4", "L5"})
+    f.legend(638, {"main": "推し・仮置き（太い枠の上の段は、案 A で始める場合の経路）", "future": "候補（どれを採るかは未決）",
                    "tag": "未決", "solid": "推し・仮置きの経路"})
     return f.svg()
 
@@ -434,7 +438,7 @@ def catalog_asset_v2() -> str:
 
     f.text(RX, 424, "参照リンク（AI エージェントが読む）", NAME, 700, AC)
     a1 = left(432, 46, "判定の理由（§3.2・§4）", "本文")
-    a2 = left(486, 40, "照会の規則（§2.2）", "基準日を付ける")
+    a2 = left(486, 40, "照会の規則（データの置き場所と管理 §2.2）", "基準日を付ける")
     r1 = f.box(RX, 432, 696, 46, "GitHub の docs/erp/architecture/04-data.md", "§3.2 判定の理由・§4.1 属性の割り振り", icon="GitHub")
     r2 = f.box(RX, 486, 696, 40, "基準日を付けて版を引く見本の SQL")
     f.link(a1.right, r1.left)

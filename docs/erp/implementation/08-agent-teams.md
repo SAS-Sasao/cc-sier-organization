@@ -1182,7 +1182,7 @@ AI が実装で読む本体は Gherkin で、YAML は Gherkin に書かない細
 
 ### 5.6 DB の設計から DDL とスキーマのマイグレーションを作る
 
-**詳細の YAML が補うのは、画面・API・データ・ルールの 4 つだ。** Gherkin は振る舞いを書き、項目や型は書かない。API は OpenAPI（YAML で書く。[データの置き場所と管理](../architecture/05-data-future.md) §1.6）、データはエンティティ台帳（K3）の YAML、画面とルールは本書で決める形の YAML で書く。
+**詳細の YAML が補うのは、画面・API・データ・ルールの 4 つだ。** Gherkin は振る舞いを書き、項目や型は書かない。API は OpenAPI（YAML で書く。[サービス HUB の作り方](../architecture/12-service-hub.md) §4）、データはエンティティ台帳（K3）の YAML、画面とルールは本書で決める形の YAML で書く。
 
 詳細の YAML から DDL とスキーマのマイグレーションができて、DB に反映されるまでの流れを示す。誰が何を書き、どこで人が承認するかを読む。
 
@@ -2605,13 +2605,13 @@ CODEOWNERS の割り当て（案）:
 
 ### 10.2 近い将来 — 仕様書を AWS のカタログで管理する
 
-仕様書を AWS のカタログで管理したい意向があり、直近は GitHub に置く案だ。[データの置き場所と管理](../architecture/05-data-future.md) と同じく、**版と承認は GitHub に残し、Actions が AWS へ同期する**形を案にする。
+仕様書を AWS のカタログで管理したい意向があり、直近は GitHub に置く案だ。[データの意味の管理](../architecture/13-data-meaning.md) と同じく、**版と承認は GitHub に残し、Actions が AWS へ同期する**形を案にする。
 
 | 置くもの | AWS の置き場所（案） | 理由・未確認 |
 |---|---|---|
 | 仕様書のファイル（Gherkin・YAML・設計書の書き出し） | S3 | 文書の置き場所 |
-| 仕様の項目（要件・機能・シナリオ・エンティティの対応） | Glue Data Catalog の業務文脈 | Glue Data Catalog はデータのメタデータの置き場所で、**文書そのものを置く所ではない**。項目の対応だけを載せる案。東京で使えるかは未確認（[データの置き場所と管理](../architecture/05-data-future.md) §9.1、確認事項一覧の AI-08-9） |
-| エージェントへの渡し方 | AWS Context（MCP）か、Bedrock のナレッジベース | AWS Context は東京で提供されていない（[データの置き場所と管理](../architecture/05-data-future.md)） |
+| 仕様の項目（要件・機能・シナリオ・エンティティの対応） | Glue Data Catalog の業務文脈 | Glue Data Catalog はデータのメタデータの置き場所で、**文書そのものを置く所ではない**。項目の対応だけを載せる案。東京で使えるかは未確認（[データの意味の管理](../architecture/13-data-meaning.md) §5.1、確認事項一覧の AI-08-9） |
+| エージェントへの渡し方 | AWS Context（MCP）か、Bedrock のナレッジベース | AWS Context は東京で提供されていない（[データの意味の管理](../architecture/13-data-meaning.md) §5.1） |
 | エビデンス | S3（保存の期間は契約と監査で決める） | — |
 
 **正本を AWS へ移すかは決めていない**（§11 の N44）。移すなら、承認（CODEOWNERS）と版（タグ）を AWS 側でどう持つかを先に決める必要がある。

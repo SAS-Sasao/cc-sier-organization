@@ -11,10 +11,10 @@
 | 対象 | 初学者（業務・エンジニア両方）。データカタログを初めて聞く人 |
 | 根拠 | クラスメソッド DevelopersIO のセッションレポート（本文 13,451 字）と AWS ブログ「AWS でエージェントのデータ活用能力を最大化」（2026-12-15、本文 7,481 字・§3.8）を **curl で取得**。AWS の公式ドキュメントと動画は読んでいない |
 | 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
-| 関連 | [学習ロードマップ](00-curriculum.md) / [データの置き場所と管理](../architecture/05-data-future.md) / [インフラ構成](../architecture/03-infrastructure.md) §8 / [データモデル](../architecture/04-data.md) / [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) |
+| 関連 | [学習ロードマップ](00-curriculum.md) / [データの意味の管理](../architecture/13-data-meaning.md) / [データの置き場所と管理](../architecture/05-data-future.md) / [インフラ構成](../architecture/03-infrastructure.md) §8 / [データモデル](../architecture/04-data.md) / [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) |
 
 > **この資料は、記事 2 本を初学者向けに読み解いたもの。** 1 本目（§1〜§3.7）は AWS re:Invent 2026 のセッション「ANT313: Architect your metadata hub with AWS Glue Data Catalog」のレポート、2 本目（§3.8）は re:Invent と同じ週の AWS ブログ「AWS でエージェントのデータ活用能力を最大化」。
-> 書いてあることは**記事の記述**で、AWS の公式ドキュメントで確かめたものではない。ただし §3.8 の AWS Context の提供リージョン・料金・Glue との関係は、[データの置き場所と管理](../architecture/05-data-future.md) が公式で確かめた結果を引いている。確かめていないことは[確認事項一覧](../verification-items.md)にまとめた（LB-60-1〜LB-60-16）。
+> 書いてあることは**記事の記述**で、AWS の公式ドキュメントで確かめたものではない。ただし §3.8 の AWS Context の提供リージョン・料金・Glue との関係は、[データの意味の管理](../architecture/13-data-meaning.md) が公式で確かめた結果を引いている。確かめていないことは[確認事項一覧](../verification-items.md)にまとめた（LB-60-1〜LB-60-16）。
 
 ---
 
@@ -713,29 +713,29 @@ AWS Context を除く機能は、東京リージョンでの提供と料金を�
 - **使うほど賢くなる**: どの情報源・ルール・関係が正しい答えにつながったかを追跡し、組織全体で共有する。専門家が間違いを直すと、他のエージェントは最初から正しい答えを得る
 - **権限と監査**: エージェントは利用者の IAM の権限を引き継ぎ、利用者が見られないデータは見えない。結果は情報源まで辿れる
 - **費用**: Aurora・RDS・DynamoDB・Athena・Redshift・S3 Tables で、**コンテキストグラフの作成と保存を無償**にした（記事の記述）。問い合わせなど他の費用は記事に書かれていない
-- **提供リージョンと料金（[データの置き場所と管理](../architecture/05-data-future.md) §9.1・§9.3 で公式から確認済み）**: 一般提供は 2026-12-01、提供は **us-east-1 / us-west-2 / eu-west-1 だけで東京は無い**（2026-12-01 の発表時点）。料金は **1 agent-unit あたり 0.04 USD**（AWS のデータから作るグラフの作成・保存は無料、最初の 30 日に無料枠あり）
+- **提供リージョンと料金（[データの意味の管理](../architecture/13-data-meaning.md) §5.1・§5.3 で公式から確認済み）**: 一般提供は 2026-12-01、提供は **us-east-1 / us-west-2 / eu-west-1 だけで東京は無い**（2026-12-01 の発表時点）。料金は **1 agent-unit あたり 0.04 USD**（AWS のデータから作るグラフの作成・保存は無料、最初の 30 日に無料枠あり）
 - **実績として挙げた数字**（どれも記事の値）: Amazon の社内版は 1 年以上運用し、900 万超のノード・100 万超のダッシュボードとデータセット、1 日数百万件の問い合わせ。社内テストで適切なダッシュボードを見つける頻度が 40% 向上。BBVA のローン審査の試験では、生データだけのとき正答率 54% が、導入初期で 89%、修正後に最大 97%
 
-**§1〜§3.7 の Glue Data Catalog との関係は、この記事には書かれていない。** ただし [データの置き場所と管理](../architecture/05-data-future.md) が出典に挙げた公式文書（AWS Glue tables and S3 tables - AWS Context）では、**Glue のテーブルが AWS Context の情報源の 1 つ**になっている。
-また、AWS Context のプレビュー機能（Snowflake・Databricks のカタログ、メタデータとリネージの自動検出）は、§3.2 の Glue Data Catalog の機能（一般提供）と名前が重なる。AWS Context が Glue の上に乗る形なのか、機能が重なる別のものなのか、全体像は確かめていない（[確認事項一覧](../verification-items.md) の LB-60-10）。文書（Markdown など）は Bedrock ナレッジベース（S3）を経由して取り込む形だ（データの置き場所と管理 §6.1）。
+**§1〜§3.7 の Glue Data Catalog との関係は、この記事には書かれていない。** ただし [データの意味の管理](../architecture/13-data-meaning.md) が出典に挙げた公式文書（AWS Glue tables and S3 tables - AWS Context）では、**Glue のテーブルが AWS Context の情報源の 1 つ**になっている。
+また、AWS Context のプレビュー機能（Snowflake・Databricks のカタログ、メタデータとリネージの自動検出）は、§3.2 の Glue Data Catalog の機能（一般提供）と名前が重なる。AWS Context が Glue の上に乗る形なのか、機能が重なる別のものなのか、全体像は確かめていない（[確認事項一覧](../verification-items.md) の LB-60-10）。文書（Markdown など）は Bedrock ナレッジベース（S3）を経由して取り込む形だ（[データの意味の管理](../architecture/13-data-meaning.md) §4.1）。
 
 ---
 
 ## 4. データドリブンな ERP を作る立場からの論点
 
-GrowthNow のアーキテクチャ文書（インフラ構成・データモデル・データの置き場所と管理・AI 駆動開発の将来像）と照らし合わせる。**ここに書く当てはめは筆者の考えで、試していない。**
+GrowthNow のアーキテクチャ文書（インフラ構成・データモデル・データの置き場所と管理・データの意味の管理・AI 駆動開発の将来像）と照らし合わせる。**ここに書く当てはめは筆者の考えで、試していない。**
 
 | # | 記事のポイント | GrowthNow ではどこに当たるか | 論点 |
 |---|---|---|---|
 | 1 | フォームで項目を揃える（Finance Certification） | [データモデル](../architecture/04-data.md) §3.3 の列を、そのままフォームの項目にする案（列と案の中身は表の下） | フォームの項目名と値の一覧を誰が決めるか。スチュワードを誰にするか（[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) の N14）と同じ論点 |
-| 2 | 参照リンクで手順書を指す。本体は Git に置ける | 定義の原本を GitHub に置く案。Glue へは Actions で同期（[インフラ構成](../architecture/03-infrastructure.md) §8.3） | 原本を GitHub に置くかは未決（データの置き場所と管理 §8.1 の N7）。決まれば記事の形と揃う |
+| 2 | 参照リンクで手順書を指す。本体は Git に置ける | 定義の原本を GitHub に置く案。Glue へは Actions で同期（[インフラ構成](../architecture/03-infrastructure.md) §8.3） | 原本を GitHub に置くかは未決（[データの意味の管理](../architecture/13-data-meaning.md) §3.1 の N7）。決まれば記事の形と揃う |
 | 3 | 見本の SQL（Golden query） | データモデルの「照会の規則」（基準日を付けて読む等）を、見本の SQL にして参照リンクで渡す | 基準日を強制する方法がまだ無い（データの置き場所と管理 §2.2） |
 | 4 | **間違えやすいデータにも注意書き** | データ HUB と各アプリに似た名前の表ができる場合は、**写しの側に「正式な値はデータ HUB」と書く**想定 | どの写しに注意書きを付けるかの一覧が無い |
 | 5 | 自動検出（数分で反映、クローラ不要） | Aurora の取り込みは**プレビュー**（東京は対象） | 一般提供を待つか、インフラ構成 §8.3 のクローラ案で始めるかは保留（N19）。記事の「数分」は登壇者の説明で、Aurora で同じかは不明 |
 | 6 | システムテーブルで「フォームの無い表」を抜く | インフラ構成 §8.4 の点検の段（スキーマ変更を反映する順番。図 A-14）と同じ使い方 | 記事の SQL の例で、そのまま始められそう |
 | 7 | AI の回答に根拠を添える | AI 駆動開発の将来像の「読んだ知識の版と未検証事項を残す」と同じ考え | GrowthNow の製品の中の AI にも同じ形を求めるか |
 | 8 | 3 つの役割 | 管理者 = アーキテクチャ担当・運用、利用者 = 開発者と Claude Code。スチュワードは**未決**（AI 駆動開発の将来像の N14） | スチュワードが決まらないと Enrich が回らない |
-| 9 | カタログはアカウント × リージョン単位 | GrowthNow は 1 つの DB を多数のテナントで共有する。**顧客ごとの用語・指標は製品の中に別に持つ**想定（データの置き場所と管理 §0 の 10） | 記事は「社内の分析」の話で、マルチテナントの製品の話ではない |
+| 9 | カタログはアカウント × リージョン単位 | GrowthNow は 1 つの DB を多数のテナントで共有する。**顧客ごとの用語・指標は製品の中に別に持つ**想定（[データの意味の管理](../architecture/13-data-meaning.md) §5.2） | 記事は「社内の分析」の話で、マルチテナントの製品の話ではない |
 | 10 | **AWS Context**（§3.8）: マークダウン・スキルを手で書く代わりに、文脈をグラフにして全エージェントで共有 | 知識（K1〜K8）を Git の Markdown・YAML とスキルで持つ今の形（AI 駆動開発の将来像） | **東京リージョンでは提供されていない**（2026-12-01 の発表時点）。東京の外で扱ってよいかが決まるまで使えない（N9） |
 | 11 | Aurora のデータグループ（§3.8・プレビュー） | 1 つの DB を多数のテナントで共有し、**行レベルセキュリティで分ける**仮置き（インフラ構成） | 「データグループ = テナント」の候補になるか。顧客 A だけ昨日の状態に戻す（Q-36）手段の候補にもなる（プレビュー） |
 | 12 | Aurora のデータベースブランチング（§3.8・プレビュー） | AI 駆動開発で、Claude Code に動いている DB の形（知識 K8「実物の形」）を見せる場面（AI 駆動開発の将来像） | マスキングを引き継いだ分離コピーなら、顧客のデータを見せずに試せる候補。顧客のデータを開発に使ってよいかは契約の論点 |
@@ -744,11 +744,11 @@ GrowthNow のアーキテクチャ文書（インフラ構成・データモデ�
 
 表に入りきらない理由と未確認の点は次のとおりだ。
 
-- **フォームの項目（1）**: 列は置き場所・区分・決める人・履歴・範囲だ。案は [データの置き場所と管理](../architecture/05-data-future.md) §7 の図 A-08（データモデルの 1 行がカタログでどう見えるか）
+- **フォームの項目（1）**: 列は置き場所・区分・決める人・履歴・範囲だ。案は [データの意味の管理](../architecture/13-data-meaning.md) §2 の図 A-08（データモデルの 1 行がカタログでどう見えるか）
 - **注意書き（4）**: 似た名前の表ができるのは、次の 2 つの場合だ。各アプリにマスタのローカルコピーを持たせる場合（データの置き場所と管理 §2.4 の N6、**未決**）。配信方式の段階 2（[システム構成](../architecture/02-system.md) §3）で別の DB に写す場合
 - **AWS Context（10）**: 今の形は、記事が「1 つのエージェント向けに手で書く」と呼ぶやり方に近い。ただし知識は Git で全エージェントが共有し、Actions で検査する。この点は記事の言う手書きと違う
-- **東京の外で扱うか（10）**: メタデータや照会を東京の外で扱ってよいかは、まだ決まっていない（N9）。提供リージョンは [データの置き場所と管理](../architecture/05-data-future.md) §9.1
-- **文書の取り込み（10）**: [データの置き場所と管理](../architecture/05-data-future.md) §6.1 では S3 → Bedrock ナレッジベース経由で取り込む形だ。**Git から直接つなげるかは未確認**。原本を Git に置く案（N7）と両立するかも確かめる
+- **東京の外で扱うか（10）**: メタデータや照会を東京の外で扱ってよいかは、まだ決まっていない（N9）。提供リージョンは [データの意味の管理](../architecture/13-data-meaning.md) §5.1
+- **文書の取り込み（10）**: [データの意味の管理](../architecture/13-data-meaning.md) §4.1 では S3 → Bedrock ナレッジベース経由で取り込む形だ。**Git から直接つなげるかは未確認**。原本を Git に置く案（N7）と両立するかも確かめる
 - **データグループ（11）**: テナントごとの暗号鍵・復元・移動ができる候補になる。顧客 A だけ戻す要求に応えられるのは、個別に復元できる場合だ
 - **データグループの未確認（11）**: 記事は 1 クラスタに千個を超えて置けるとだけ書き、上限は書いていない。想定のテナント数との比較と、スキーマを分ける今の設計（データ HUB・販売など）との組み合わせは確かめていない
 - **S3 Tables との統合（13）**: データ HUB の置き場所と同期の間隔（データの置き場所と管理 §1.0 の N27）とは別の話で、関わるのは分析用の写しだけだ
@@ -801,7 +801,7 @@ GrowthNow のアーキテクチャ文書（インフラ構成・データモデ�
 | 記事が挙げた公式ドキュメント | [自動検出](https://docs.aws.amazon.com/glue/latest/dg/catalog-auto-discovery.html) / [業務文脈](https://docs.aws.amazon.com/glue/latest/dg/catalog-business-context.html) / [セマンティック検索](https://docs.aws.amazon.com/glue/latest/dg/catalog-semantic-search.html) / [システムテーブル](https://docs.aws.amazon.com/glue/latest/dg/catalog-system-tables.html) / [参照リンク](https://docs.aws.amazon.com/glue/latest/dg/catalog-reference-links.html) | **今回は取得していない**（リンクの記載のみ） |
 | 一般提供の発表 | [自動取り込み・注釈・セマンティック検索](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-semantic-search/) / [Snowflake・Databricks との連携](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-data-catalog-third-party-catalog-integrations/) | **今回は取得していない** |
 | §3.8（記事） | 提供リージョン・料金・Glue との関係を除く記述: [AWS でエージェントのデータ活用能力を最大化](https://aws.amazon.com/jp/blogs/news/aws-helps-agents-do-more-with-your-data/)（AWS ブログ、Matt Wood、2026-12-15） | 2026-12-16 / **curl** / 本文 7,481 字を抽出して全文を読んだ |
-| §3.8（公式） | 提供リージョン・料金・Glue が情報源であること・Bedrock 経由: [データの置き場所と管理](../architecture/05-data-future.md) の出典（[AWS Context is now generally available](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/)（2026-12-01）・[AWS Context pricing](https://aws.amazon.com/data/context/pricing/)・[AWS Glue tables and S3 tables - AWS Context](https://docs.aws.amazon.com/context/latest/userguide/glue-data-catalog-source.html)） | 本資料では読み直していない（データの置き場所と管理の確認結果を引用） |
+| §3.8（公式） | 提供リージョン・料金・Glue が情報源であること・Bedrock 経由: [データの意味の管理](../architecture/13-data-meaning.md) の出典（[AWS Context is now generally available](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/)（2026-12-01）・[AWS Context pricing](https://aws.amazon.com/data/context/pricing/)・[AWS Glue tables and S3 tables - AWS Context](https://docs.aws.amazon.com/context/latest/userguide/glue-data-catalog-source.html)） | 本資料では読み直していない（データの意味の管理の確認結果を引用） |
 | §3.8 の英語の原文 | 記事末尾の「原文」リンク（[aws.amazon.com/jp/blogs/aws/…](https://aws.amazon.com/jp/blogs/aws/aws-helps-agents-do-more-with-your-data/)） | **取得していない**。訳の確認はしていない |
 | §3.8 が挙げた製品ページ | [AWS Context](https://aws.amazon.com/data/context) / [Amazon Athena](https://aws.amazon.com/athena/) / [Agent Toolkit for AWS](https://aws.amazon.com/products/developer-tools/agent-toolkit-for-aws/) / [re:Invent News Brief](https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates) | **取得していない**（リンクの記載のみ）。Aurora の新機能には記事内のリンクが無い |
 | 図のアイコン | AWS のアイコンは [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)（2026-07-31 の版）。Claude のロゴは [Simple Icons](https://simpleicons.org/)（v16.41.0、CC0-1.0）。人は自作 | 2026-12-19 |
