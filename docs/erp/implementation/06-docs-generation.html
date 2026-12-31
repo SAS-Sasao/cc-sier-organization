@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>インプリメント設計 06 ドキュメント生成 | ERP / GrowthNow</title>
+<title>インプリメント設計 06 ドキュメント生成 — 原本を 1 つに保ち、HTML と Word・Excel・PowerPoint をどう作るか | ERP / GrowthNow</title>
 <style>
 /* ---- パレット（ダーク既定 / ライト上書き）。2026-12-18 B 案「業務アプリ」: 藍の帯・データグリッド・緑と藍 ---- */
 :root{
@@ -222,25 +222,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="wrap">
   <div class="topbar"><button type="button" class="toc-btn" aria-controls="toc" aria-expanded="false"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 1h16M0 6h16M0 11h16" stroke="currentColor" stroke-width="1.8"/></svg>目次</button><div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">インプリメント設計（サブ）</a></div></div>
   <header class="band">
-    <h1>インプリメント設計 06 ドキュメント生成</h1>
+    <h1>インプリメント設計 06 ドキュメント生成 — 原本を 1 つに保ち、HTML と Word・Excel・PowerPoint をどう作るか</h1>
     <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: 方式設計（サブ設計・v0.1 素案）</span><span class="tag">文書 ID: AI-06</span><span class="tag">領域: AI 駆動開発</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: E-4</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">1. 扱う仕組み</a></li><li><a href="#h1">2. 形式ごとの現状と方式</a></li><li><a href="#h2">関連</a></li></ol></nav><div class="toc-shade" hidden></div>
-  <div class="table-wrap"><table>
-<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
-<tr><td>作成日</td><td>2026-12-15</td></tr>
-<tr><td>ドキュメント種別</td><td>方式設計（サブ設計・v0.1 素案）</td></tr>
-<tr><td>文書 ID</td><td><strong>AI-06</strong></td></tr>
-<tr><td>領域</td><td>AI 駆動開発</td></tr>
-<tr><td>段階</td><td>事前整理</td></tr>
-<tr><td>成果物</td><td>E-4</td></tr>
-<tr><td>対象</td><td>Markdown を原本にした HTML / Word / Excel / PowerPoint の書き出し</td></tr>
-<tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
-<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="../requirements-deliverables.html">成果物一覧</a></td></tr>
-</tbody></table></div>
-<hr>
-<h3>文書の立ち位置</h3>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. 扱う仕組み</a></li><li><a href="#h2">2. 形式ごとの現状と方式</a></li><li><a href="#h3">3. 人が読む形の表現 — 図の粒度と様式</a></li><li><a href="#h4">出典</a></li><li><a href="#h5">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
@@ -436,23 +422,18 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>受ける物</strong>: <a href="../system-implementation-design.html">システムインプリメント設計</a>。<strong>この文書で受け持つ成果物</strong>: 「E-4 ドキュメント運用ルール」。</p>
 <!-- /diagram:o-01 -->
-<h2 id="h0">1. 扱う仕組み</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>#</th><th>仕組み</th><th>状況（2026-12-07 実測）</th><th>根拠（実測）</th></tr></thead><tbody>
-<tr><td>L-16</td><td>ドキュメント生成</td><td>🔶 <strong>Excel のみ</strong></td><td><code>/company-sheet</code>（xlsx）。<strong>Word / PowerPoint 無し</strong>、実績も xlsx 1 本</td></tr>
-</tbody></table></div>
 <hr>
-<h2 id="h1">2. 形式ごとの現状と方式</h2>
-<p>いま書き出せるのは HTML と Excel で、Word と PowerPoint の書き出しは無い。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>形式</th><th>現状</th><th>必要なもの</th></tr></thead><tbody>
-<tr><td>HTML</td><td>✅ 仕組みあり</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>Excel</td><td>✅ <code>/company-sheet</code></td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td><strong>Word</strong></td><td>❌ <strong>無し</strong></td><td>要件定義書・設計書の書き出し</td></tr>
-<tr><td><strong>PowerPoint</strong></td><td>❌ <strong>無し</strong></td><td>企画・投資判断資料</td></tr>
-</tbody></table></div>
-<h3>2.1 方式の案</h3>
-<p>次の図は、原本の Markdown から HTML・Word・PowerPoint への書き出しである（Excel は上の表のとおり別の仕組みで作る）。左の原本から右へ読む。破線はまだ無い書き出しを示す。</p>
+<p><strong>目的</strong>: 文書を作る担当が、原本から HTML と Word・Excel・PowerPoint を作る流れと、人が読む形の図の粒度・様式を決めるための頁である（素案）。</p>
+<p><strong>背景</strong>: 顧客や社内に渡す形ごとに原本を持つと、どれが正しいか分からなくなる。そこで原本は 1 つにし、人が読む形はそこから作る。</p>
+<p><strong>伝えること</strong>:</p>
+<ol>
+<li>直すのは原本だけで、Office 側は直接編集しない。原本は Markdown で、AI 駆動開発の案件の要件定義書・設計書は YAML を原本にする案である</li>
+<li>いま書き出せるのは HTML と Excel で、Word と PowerPoint の書き出しは無い</li>
+<li>様式は、顧客の指定があればそれを使い、無ければ仮に公的な様式（デジタル庁・IPA）を使う案である。社内の標準の様式を作るかは未決である（N53）</li>
+</ol>
+<h2 id="h0">全体の見取り図</h2>
+<p><strong>図 E-05</strong> ドキュメントの変換</p>
+<p>原本の Markdown から HTML・Word・PowerPoint への書き出しを、左から右へ読む。破線はまだ無い書き出しを示す。Excel は別の仕組みで作るため、図に無い（§2）。</p>
 <!-- diagram:e-05 -->
 <div class="fig">
 <svg viewBox="0 -28 1084 372" role="img" aria-label="ドキュメントの変換。原本の Markdown から、HTML は仕組みがあり、Word と PowerPoint の書き出しはまだ無い（Q-10 / Q-11）。社内フォーマットを再現できるかは未検証（Q-12）。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
@@ -499,30 +480,94 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </svg>
 </div>
 <!-- /diagram:e-05 -->
-<p><strong>原本を 1 つに保つことが要点である。</strong> Office 側を直接編集すると原本が割れる。</p>
+<hr>
+<h2 id="h1">1. 扱う仕組み</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>仕組み</th><th>状況（2026-12-07 実測）</th><th>根拠（実測）</th></tr></thead><tbody>
+<tr><td>L-16</td><td>ドキュメント生成</td><td>🔶 <strong>Excel のみ</strong></td><td><code>/company-sheet</code>（xlsx）。<strong>Word / PowerPoint 無し</strong>、実績も xlsx 1 本</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h2">2. 形式ごとの現状と方式</h2>
+<p><strong>足りないのは、Word と PowerPoint の書き出しである。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>形式</th><th>現状</th><th>必要なもの</th></tr></thead><tbody>
+<tr><td>HTML</td><td>✅ 仕組みあり</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>Excel</td><td>✅ <code>/company-sheet</code></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td><strong>Word</strong></td><td>❌ <strong>無し</strong></td><td>要件定義書・設計書の書き出し</td></tr>
+<tr><td><strong>PowerPoint</strong></td><td>❌ <strong>無し</strong></td><td>企画・投資判断資料</td></tr>
+</tbody></table></div>
+<h3>2.1 方式の案</h3>
+<p><strong>原本を 1 つに保つことが要点である。</strong> Office 側を直接編集すると原本が割れる（図 E-05）。</p>
+<p>社内フォーマットが決まっている場合、Markdown からの変換では再現できない可能性がある。その場合は「中身は MD、体裁はテンプレート」の分離が要る。<strong>未検証である。</strong></p>
 <h3>2.2 決めること</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>論点</th></tr></thead><tbody>
-<tr><td>1</td><td>社内フォーマット（表紙・改訂履歴・承認欄）の有無。仮の様式（デジタル庁・IPA）と Skill <code>doc-render</code> の案は <a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §8.8（N53）</td></tr>
+<tr><td>1</td><td>社内フォーマット（表紙・改訂履歴・承認欄）の有無。仮の様式（デジタル庁・IPA）と Skill <code>doc-render</code> の案は §3（N53）</td></tr>
 <tr><td>2</td><td>変換で再現できるか。できないなら、どこまでを変換に任せるか</td></tr>
 <tr><td>3</td><td>承認後の版をどこに置くか（SharePoint か Git か）</td></tr>
 <tr><td>4</td><td>図をどう埋め込むか</td></tr>
-<tr><td>5</td><td>YAML を原本にする案の文書（AI 駆動開発の案件の要件定義書・設計書）の変換をどう作るか</td></tr>
+<tr><td>5</td><td>YAML を原本にする案の文書（AI 駆動開発の案件の要件定義書・設計書。<a href="13-design-team.html">設計チーム</a> §3）から、HTML と M365（Word・Excel・PowerPoint）への変換をどう作るか。様式への流し込みは §3</td></tr>
 </tbody></table></div>
-<p>論点 5 の補足:</p>
-<ul>
-<li>要件定義書・設計書は、YAML を原本にする案である（<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §5.3）</li>
-<li>YAML から HTML と M365（Word・Excel・PowerPoint）を生成する</li>
-<li>様式への流し込みは、<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §8.8 にある</li>
-</ul>
-<blockquote><strong>社内フォーマットが決まっている場合、Markdown からの変換では再現できない可能性がある。</strong> その場合は「中身は MD、体裁はテンプレート」の分離が要る。<strong>未検証。</strong></blockquote>
 <hr>
-<h2 id="h2">関連</h2>
+<h2 id="h3">3. 人が読む形の表現 — 図の粒度と様式</h2>
+<p><strong>HTML はこの ERP PJ の文書の図と同じ粒度で描き、Word・Excel・PowerPoint は決まった様式に流し込む案である。</strong> AI 駆動開発の案件では、原本はどちらも YAML である（<a href="13-design-team.html">設計チーム</a> §3）。</p>
+<h3>3.1 HTML の図の粒度</h3>
+<p>本 PJ の図の実測に合わせる。実測は、<code>docs/erp</code> の MD の 69 枚（同じ図は 1 回と数えた）の SVG を、2026-12-19 に数えたものである。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>見るところ</th><th>本 PJ の図の実測</th><th>決まり（案）</th></tr></thead><tbody>
+<tr><td>大きさ</td><td>幅の中央値 1,180（最小 668・最大 1,960）</td><td>横幅 1,180 前後で描き、画面に合わせて縮める</td></tr>
+<tr><td>箱の数</td><td>長方形の数の中央値 19（9 割が 49 以下）</td><td>1 枚で 1 つの問いに答える（図の棚卸しの 5W2H のどれか）。描き込みすぎたら図を分ける</td></tr>
+<tr><td>文字</td><td>大きさは 10.5 がいちばん多く、次が 10・9.5（おおむね 9〜12）。1 行の字数の中央値 9</td><td>箱の中は短い語句で書き、説明は本文と図の説明文（<code>aria-label</code>）に回す</td></tr>
+<tr><td>題・凡例</td><td>上端に言い切りの題、下端に凡例と「案」「未確認」の注記</td><td>同じ</td></tr>
+<tr><td>色</td><td>テーマ（明るい・暗い）に追従する変数の色。強調だけ固定色</td><td>同じ</td></tr>
+<tr><td>作り方</td><td>生成のスクリプト（<code>tools/visual/gen-erp-diagrams.py</code> の箱・メンバー・矢印・関門の部品）か、配置が込み入るものは draw.io を原本にして SVG に変換する。文字で図を描かない</td><td>同じ部品を汎用版のリポジトリに移し、案件のリポジトリの生成で使う（移し方は N53）</td></tr>
+</tbody></table></div>
+<p>生成した HTML は、本 PJ と同じくブラウザで撮って崩れ（図の潰れ・はみ出し・文字の重なり）を見る（本リポジトリの <code>capture-visual.sh</code> と同じ形）。</p>
+<h3>3.2 Word・Excel・PowerPoint の様式</h3>
+<p><strong>使う順は、顧客の指定 → 社内の標準 → 仮の公的な様式である。</strong> 顧客の指定を先にするのは、問合せ一覧の D-18 と同じ考えである。社内の標準はまだ無いので、指定が無ければ次の表の仮の様式を使う。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>文書</th><th>形式</th><th>仮の様式</th><th>出典と使用条件</th></tr></thead><tbody>
+<tr><td>要件定義書（業務要件・機能要件・非機能要件）</td><td>Word</td><td>デジタル庁「要件定義書標準テンプレート」</td><td><a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/9117f22a/20260715_resources_standard_guidelines_guideline_07.zip">DS-120 の各種テンプレート</a>。公共データ利用規約（PDL1.0）: 出典を書き、加工したら加工した旨と主体を書く</td></tr>
+<tr><td>非機能要件の詳細</td><td>Excel</td><td>IPA「非機能要求グレード 2018」の活用シート</td><td><a href="https://www.ipa.go.jp/archive/digital/iot-en-ci/jyouryuu/hikinou/ent03-b.html">IPA</a>。Excel 形式は改変・再配布を許す。使用条件を添え、著作権表示を書く</td></tr>
+<tr><td>WBS・スケジュール</td><td>Excel</td><td>デジタル庁「WBS例」</td><td>DS-120 の各種テンプレート（PDL1.0）</td></tr>
+<tr><td>課題・リスク管理表</td><td>Excel</td><td>デジタル庁「課題管理の書式例」。リスクは「リスク分析の検討事項」を観点として使う（リスク管理表そのものの公的な様式は見つけていない）</td><td>同上</td></tr>
+<tr><td>PJ 計画書</td><td>Word</td><td>デジタル庁「プロジェクト計画書テンプレート例」</td><td>同上</td></tr>
+<tr><td>現状分析（As-Is の業務）</td><td>Word</td><td>デジタル庁「現状分析結果報告書テンプレート例」</td><td>同上</td></tr>
+<tr><td>受入テスト計画書</td><td>Word</td><td>デジタル庁「受入テスト計画書テンプレート例」</td><td>同上</td></tr>
+<tr><td>問合せ一覧</td><td>Excel</td><td>公的な様式は見つけていない。<a href="12-requirements-input.html">要件定義の入力・問合せ・用語集</a> §2 の列で作る</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>説明の資料</td><td>PowerPoint</td><td>公的な説明資料の様式は見つけていない。DS-120 の ZIP に PowerPoint のファイルはあるが、様式として使えるかは確かめていない</td><td><span class="badge b-mute">—</span></td></tr>
+</tbody></table></div>
 <ul>
-<li><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></li>
-<li><a href="../requirements-deliverables.html">成果物一覧</a></li>
+<li>デジタル庁の様式は政府の情報システムの調達向けで、ISMAP など政府向けの項目を含む。民間の案件では、その項目を削るか置き換えて使う（加工した旨を書く）</li>
+<li>様式の置き場所（案）は、共通・仮の物が汎用版の文書の目録（<code>docs/documents.yaml</code>）と <code>templates/</code>、顧客の指定の物が案件のリポジトリの <code>docs/templates/</code> である</li>
+<li>書き出し方（案）は、Skill <code>doc-render</code> が YAML の原本を様式に流し込み、Anthropic の公式の Plugin <code>document-skills</code>（docx・xlsx・pptx）で書き出す。体裁をテンプレートに任せるかは §2 と合わせる</li>
+<li>社内の標準の様式を作るか、図の部品をどう汎用版に移すかは未決である（N53）。様式で確かめた範囲は、<a href="../verification-items.html">確認事項一覧</a>の AI-08-41〜43 にある</li>
 </ul>
-  <p class="updated">生成: 2026-12-31 22:24</p>
+<hr>
+<h2 id="h4">出典</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>出典</th><th>取得</th><th>使ったところ</th></tr></thead><tbody>
+<tr><td><a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/9117f22a/20260715_resources_standard_guidelines_guideline_07.zip">DS-120 の各種テンプレート（ZIP、2026-07-15 更新）</a></td><td>curl（7,963,827 バイト）。中のファイル名と、要件定義書標準テンプレート（docx）の見出しを抜き出して読んだ。中身の本文は読んでいない。使用条件はデジタル庁のサイトの利用規約（公共データ利用規約 PDL1.0）</td><td>§3・<a href="11-requirements-team.html">要件定義チーム</a> §5</td></tr>
+<tr><td><a href="https://www.ipa.go.jp/archive/digital/iot-en-ci/jyouryuu/hikinou/ent03-b.html">非機能要求グレード（IPA）</a></td><td>curl でページと一括ダウンロードの ZIP（10,081,446 バイト）を取得し、ファイル名と使用条件のページを読んだ。活用シート（xls）の中身は開いていない</td><td>§3</td></tr>
+<tr><td><a href="https://github.com/anthropics/skills">anthropics/skills（GitHub の README）</a></td><td>curl（5,547 字）</td><td>§3・<a href="12-requirements-input.html">要件定義の入力・問合せ・用語集</a> §1</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h5">この文書の管理</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-15</td></tr>
+<tr><td>更新日</td><td>2027-01-01</td></tr>
+<tr><td>ドキュメント種別</td><td>方式設計（サブ設計・v0.1 素案）</td></tr>
+<tr><td>文書 ID</td><td><strong>AI-06</strong></td></tr>
+<tr><td>領域</td><td>AI 駆動開発</td></tr>
+<tr><td>段階</td><td>事前整理</td></tr>
+<tr><td>成果物</td><td>E-4</td></tr>
+<tr><td>対象</td><td>Markdown を原本にした HTML / Word / Excel / PowerPoint の書き出しと、人が読む形の図の粒度・様式</td></tr>
+<tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="../requirements-deliverables.html">成果物一覧</a> / <a href="13-design-team.html">インプリメント設計「設計チーム」</a> / <a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（§3 の元の頁）</td></tr>
+</tbody></table></div>
+  <p class="updated">生成: 2027-01-01 00:43</p>
 </div>
 
 <div id="figBar">

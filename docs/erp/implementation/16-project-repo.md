@@ -2,8 +2,6 @@
 
 ### 文書の立ち位置
 
-左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。ほかの文書は名前を押すと開く。
-
 <!-- diagram:o-01 -->
 
 <svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">

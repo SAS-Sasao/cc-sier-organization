@@ -3,24 +3,16 @@
 | 項目 | 内容 |
 |---|---|
 | 作成日 | 2026-12-07 |
-| ドキュメント種別 | 方式設計（親・v0.2 素案）。詳細は [サブ設計 10 本](implementation/index.html) |
+| ドキュメント種別 | 方式設計（親・v0.2 素案）。詳細は [サブ設計 10 本と、08 を分けた 7 頁](implementation/index.html) |
 | 文書 ID | **AI-00** |
 | 領域 | AI 駆動開発 |
 | 段階 | 事前整理 |
 | 成果物 | E-3・E-5 |
-| 更新日 | 2026-12-31 |
+| 更新日 | 2027-01-01 |
 | 対象 | AI 駆動開発で案件を実装するための仕組み一式 |
 | 前提 | Claude Code × GitHub（`gh` 操作） / 本番は AWS、PoC 段階は Vercel（D-12） / 開発環境は Ubuntu と Docker（D-21） |
 | 履歴・確認事項 | [改版履歴](revision-history.md) ・ [確認事項一覧](verification-items.md) ・ [未決事項台帳](open-questions.md) |
 | 関連 | [PJ 運営ガイド](pj-operation-guide.md) / [未決事項台帳](open-questions.md) |
-
----
-
-## 0. このドキュメントの方針
-
-**既存の仕組みを正解と置かずに書く。** 手元の Skill 群は組織運営（日次配信・ダッシュボード・レポート）に寄っており、**案件を実装する工程はほとんど埋まっていない**。そこで、**目指す姿**（§2）→ **必要な仕組み**（§3）→ **実測での突き合わせ**（§4）→ **作る順**（§7）の順に書く。
-
-**本書は親だ。** 目指す姿・必要な仕組み・現状・作る順・完了判定だけを持ち、ツール（Claude Code・GitHub・AWS）や内容（製品の標準・文書の書き出し・改修受付）ごとの設計は [サブ設計](implementation/index.html)（§5）に置く。
 
 ---
 
@@ -227,6 +219,14 @@
 
 **基準文書は「どう進めるか / どう作るか / 何を出すか」の 3 つの問いで割れている。**
 本書は「どう作るか」にあたる。必要な図の一覧は[図の棚卸し](diagram-inventory.md)を参照すること。
+
+---
+
+## 0. このドキュメントの方針
+
+**既存の仕組みを正解と置かずに書く。** 手元の Skill 群は組織運営（日次配信・ダッシュボード・レポート）に寄っており、**案件を実装する工程はほとんど埋まっていない**。そこで、**目指す姿**（§2）→ **必要な仕組み**（§3）→ **実測での突き合わせ**（§4）→ **作る順**（§7）の順に書く。
+
+**本書は親だ。** 目指す姿・必要な仕組み・現状・作る順・完了判定だけを持ち、ツール（Claude Code・GitHub・AWS）や内容（製品の標準・文書の書き出し・改修受付）ごとの設計は [サブ設計](implementation/index.html)（§5）に置く。
 
 ---
 
@@ -791,7 +791,7 @@ IaC（L-13）と監視・障害対応（L-15）は、IaC のコードを G1 か�
   <text x="170" y="310.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">L-05 / L-07 / X-13 / X-14</text>
   <rect x="8" y="334" width="324" height="74" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="170" y="358.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">08 エージェントチームとハーネス</text>
-  <text x="170" y="375.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">要件定義・設計・実装の 3 チーム・hooks</text>
+  <text x="170" y="375.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">3 チームと hooks（詳しくは 11〜17 の 7 頁）</text>
   <text x="170" y="392.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">L-02〜L-04 / L-06 / X-09</text>
   <rect x="8" y="416" width="324" height="74" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="170" y="440.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">09 BDD のループ</text>
@@ -929,7 +929,7 @@ IaC（L-13）のコードは G1 から書く。環境への反映（L-13）と�
 
 ## 関連
 
-- [サブ設計（10 本）](implementation/index.html) — AI 駆動開発の環境 / 知識からデータモデル・アプリ構成を作る / GitHub / クラウド / プロダクトの標準 / ドキュメント生成 / 顧客からの改修受付 / エージェントチームとハーネス / BDD のループ / ハーネスの知見集
+- [サブ設計（10 本と、08 を分けた 7 頁）](implementation/index.html) — AI 駆動開発の環境 / 知識からデータモデル・アプリ構成を作る / GitHub / クラウド / プロダクトの標準 / ドキュメント生成 / 顧客からの改修受付 / エージェントチームとハーネス / BDD のループ / ハーネスの知見集
 - [PJ 運営ガイド](pj-operation-guide.md)
 - [未決事項台帳](open-questions.md)
 - [成果物一覧](requirements-deliverables.md)

@@ -210,7 +210,7 @@ def harness_parts_v2() -> str:
            "検査のスクリプト・テンプレート"], align="start", icon=("GitHub", "Claude"))
     f.box(364, 0, 356, 166, "アプリのリポジトリ（案件ごと）",
           ["CLAUDE.md（200 行未満）。中身はチームと", "触ってよい場所・人の関門・やってはいけない", "こと・完了の言い方",
-           ".claude/rules/（対象パスつき）: requirements・", "design・spec-writing・testing・coding・infra・", "security",
+           ".claude/rules/（対象パスつき）: requirements・", "design・spec-writing・testing・coding・infra・", "security・migration・presentation",
            ".claude/settings.json・.mcp.json（版を固定）"], align="start", icon=("GitHub", "Claude"))
     f.box(728, 0, 356, 166, "各人の手元（~/.claude/）",
           ["Agent Teams を有効にする設定", "（実験的。要件定義と設計の人だけ）", "表示の好み"], align="start", icon="Claude")

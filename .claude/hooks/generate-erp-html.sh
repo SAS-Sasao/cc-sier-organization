@@ -200,6 +200,13 @@ def md_to_html(body, slugs):
                     out.append('</div>')
                 raw_buf, in_raw, raw_end = [], False, None
             continue
+        # 並べ方の違う図の切り替え（tools/visual/erp_parts.py の switch が書く囲み）。ボタンは頁の JavaScript が付ける
+        sw = None if in_code else re.match(r'^<!-- (?:fig-switch: (.+?)|(/fig-switch)) -->$', stripped)
+        if sw:
+            flush()
+            names = '|'.join(n.strip() for n in (sw[1] or '').split('|'))
+            out.append('</div>' if sw[2] else f'<div class="fig-switch" data-labels="{esc(names)}">')
+            continue
         if not in_code and stripped.startswith(PASS_LINE):
             flush()
             out.append(line)
@@ -544,6 +551,8 @@ SERIES = {
 
 
 def build_page(r, crumb):
+    sw = 'class="fig-switch"' in r['content']
+    fit = re.search(r'<svg\b[^>]* class="fit"', r['content'])
     toc = ''
     if len(r['headings']) >= 3:
         items = ''.join(f'<li><a href="#{a}">{t}</a></li>' for a, t in r['headings'])
@@ -559,7 +568,7 @@ def build_page(r, crumb):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(r['title'])} | ERP / GrowthNow</title>
-<style>{STYLE}</style>
+<style>{STYLE}{SWITCH_CSS if sw else ""}{FIT_CSS if fit else ""}</style>
 </head>
 <body>
 <div class="wrap">
@@ -572,7 +581,7 @@ def build_page(r, crumb):
   {r['content']}
   <p class="updated">生成: {now}</p>
 </div>
-{ZOOM_JS}
+{ZOOM_JS}{SWITCH_JS if sw else ''}
 {TOC_JS if toc else ''}
 </body>
 </html>
@@ -700,6 +709,67 @@ ZOOM_JS = """
     if(!ov.classList.contains('on')) return;
     if(e.key === '+' || e.key === '='){ z = Math.min(z + 15, 400); apply(); }
     if(e.key === '-'){ z = Math.max(z - 15, 40); apply(); }
+  });
+})();
+</script>
+"""
+
+# ---- 低い画面では図の全体が入るまで縮める（図に class="fit" があるとき。この部品を使う頁にだけ入れる）----
+# 画面の高さから引く物: 上の帯 49 + 枠 30 + 上下のすき間 10。切り替えのボタンが付く図は、さらに 28。
+# 縮めすぎると読めないので 400px で止める。狭い画面（横に送って見る）・印刷・拡大の画面では効かせない
+FIT_CSS = """
+@media screen and (min-width:721px){
+  .fig>svg.fit{--used:89px;max-height:max(400px,calc(100vh - var(--used)));max-height:max(400px,calc(100dvh - var(--used)));}
+  .fig-switch>.fig>svg.fit{--used:117px;}
+}
+"""
+
+# ---- 並べ方の違う図の切り替え（この部品を使う頁にだけ入れる）----
+SWITCH_CSS = """
+/* 並べ方の切り替え。JavaScript が動かないときは 1 つ目の図だけが見える */
+.fig-switch{position:relative;margin:20px 0;}
+.fig-switch>.fig{position:static;margin:0;}
+/* 「拡大」はボタンの段の右端に置く。図の枠の中に置くと、狭い画面で図の字を隠す */
+.fig-switch>.fig>.fig-zoom{top:0;right:0;line-height:16px;}
+.fig-switch>.fig~.fig{display:none;}
+.fig-switch>.fig.off{display:none;}
+.fig-switch>.fig.on{display:block;}
+.fig-tabs{display:flex;margin-bottom:4px;}
+.fig-tabs button{
+  cursor:pointer;font-family:inherit;font-size:11.5px;font-weight:700;line-height:16px;padding:3px 12px;
+  background:var(--bg2);border:1px solid var(--border2);color:var(--muted);
+}
+.fig-tabs button:first-child{border-radius:4px 0 0 4px;}
+.fig-tabs button:last-child{border-radius:0 4px 4px 0;}
+.fig-tabs button+button{border-left:0;}
+.fig-tabs button:hover{color:var(--accent);}
+.fig-tabs button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 14%,var(--bg2));color:var(--accent);}
+@media print{
+  .fig-tabs{display:none;}
+  .fig-switch>.fig{display:block !important;} .fig-switch>.fig~.fig{display:none !important;}
+}
+"""
+SWITCH_JS = """
+<script>
+(function(){
+  // 並べ方の切り替え。見えている図の拡大ボタンだけが押せるので、拡大はいま見えている方を開く
+  document.querySelectorAll('.fig-switch').forEach(function(w){
+    var figs = [].slice.call(w.children).filter(function(c){ return c.classList.contains('fig'); }),
+        tabs = document.createElement('div');
+    tabs.className = 'fig-tabs';
+    tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', '図の並べ方');
+    function show(k){
+      figs.forEach(function(f, i){ f.classList.toggle('on', i === k); f.classList.toggle('off', i !== k); });
+      [].forEach.call(tabs.children, function(b, i){ b.setAttribute('aria-pressed', i === k ? 'true' : 'false'); });
+    }
+    w.getAttribute('data-labels').split('|').forEach(function(name, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = name;
+      b.addEventListener('click', function(){ show(i); });
+      tabs.appendChild(b);
+    });
+    w.insertBefore(tabs, w.firstChild);
+    show(0);
   });
 })();
 </script>
