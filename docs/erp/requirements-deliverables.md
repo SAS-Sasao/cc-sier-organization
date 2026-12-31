@@ -246,7 +246,12 @@ AI 駆動開発の将来像（`AR-06`）は、置き場所はアーキテクチ�
 |---|---|---|
 | 領域 | ERP 製品 / AI 駆動開発 / PJ 運営 / 学習 | 何についての文書か |
 | 段階 | 事前整理 / 要件定義 / 概要設計 / 常設 | いつ作る・使うか。常設は段階を問わず使い続けるもの（台帳・運営・学習） |
-| 成果物 | A-1〜G-5 | 本書の成果物のうち、その文書が受け持つ（材料になる）もの。**本書 §1・§2 の「材料・受け持つ文書」列が正本**で、各文書のタグはそこから逆に書き出す（L0 の検査 I で突き合わせる）。**学習（LB）の文書に付くタグは材料の意味で、その文書が成果物そのものではない** |
+| 成果物 | A-1〜G-5 | その文書が受け持つ（材料になる）成果物。本書の成果物の ID で書く |
+
+成果物タグの補い:
+
+- **本書 §1・§2 の「材料・受け持つ文書」列が正本**で、各文書のタグはそこから逆に書き出す
+- **学習（LB）の文書に付くタグは材料の意味で、その文書が成果物そのものではない**
 
 **成果物 ID**: A 企画・投資判断 / B 業務要件 / C 機能要件 / D 非機能要件 / E 方式・前提 / F 管理 / G 概要設計（案）
 
@@ -309,13 +314,17 @@ AI 駆動開発の将来像（`AR-06`）は、置き場所はアーキテクチ�
 | E-4 | ドキュメント運用ルール | HTML と MS365 の使い分け | 合 開 | 素案 | [PJ 運営ガイド](pj-operation-guide.md)（`PM-01`）§6・本書（`PM-03`）§5・[インプリメント設計「ドキュメント生成」](implementation/06-docs-generation.md)（`AI-06`） | 🟡 | ◎ |
 | E-5 | **AI 駆動開発標準** | 使うツールと機能の標準化。Skill / Subagent / Memory / Plugin の作り方と置き場所 | 開 | 素案（章 3・4・6・7） | システムインプリメント設計（`AI-00`）・[インプリメント設計「AI 駆動開発の環境」](implementation/01-claude-code.md)（`AI-01`）・インプリメント設計「エージェントチームとハーネス」（`AI-08`） | 🟡 | ◎ |
 | E-8 | **アーキテクチャ全体図（ブループリント）** | 正本の所在・連携方式・ゾーン構成 | 合 開 | ブループリント | アーキテクチャ全体像（`AR-00`） | 🟡 | ◎ |
-| F-1 | **未決事項台帳** | 何が決まっていないか | 合 開 投 | 期限の引き直し（N24: 期限を過ぎた 32 件〔2026-12-31 時点〕の期限を引き直すか） | [未決事項台帳](open-questions.md)（`PM-04`） | 🟡 | ◎ |
+| F-1 | **未決事項台帳** | 何が決まっていないか | 合 開 投 | 期限の引き直しは保留（N24。期限を過ぎた 32 件〔2026-12-31 時点〕の期限は変えていない） | [未決事項台帳](open-questions.md)（`PM-04`） | 🟡 | ◎ |
 | F-2 | 前提・制約一覧 | 要件が成立する条件 | 合 開 | 素案 | — | ⚪ | ○ |
 <!-- /deliverables:pre -->
 
-> **B-4 法令要件は §2 に置いた。** 電子帳簿保存法・インボイスは「後から足せない」ため旧必須度は ◎ だが、事前整理では**対応水準の論点（Q-04）を未決事項台帳に残すところまで**とし、中身は 2 月の業務要件で書く。
+> **法令要件（B-4）は §2 に置いた。** 電子帳簿保存法・インボイスは「後から足せない」ため、旧必須度は ◎ である。
+> ただし事前整理では**対応水準の論点（Q-04）を未決事項台帳に残すところまで**とし、中身は 2 月の業務要件で書く。
 
-> **E-3 と E-5 の違い**: E-3 は開発の仕組み全体の**方式**（どこで何を AI に任せるか。システムインプリメント設計が親）、E-5 は使うツールの**標準**（Skill・Subagent などの作り方と置き場所。インプリメント設計「AI 駆動開発の環境」）。
+**E-3 と E-5 の違い**
+
+- AI 駆動開発の方式（E-3）は、開発の仕組み全体の**方式**（どこで何を AI に任せるか。システムインプリメント設計が親）
+- AI 駆動開発標準（E-5）は、使うツールの**標準**（Skill・Subagent などの作り方と置き場所。インプリメント設計「AI 駆動開発の環境」）
 
 <details>
 <summary>E-5 AI 駆動開発標準 — 章立て（◎）</summary>
@@ -371,7 +380,9 @@ AI 駆動開発の将来像（`AR-06`）は、置き場所はアーキテクチ�
 | F-4 | 変更管理ルール | 要件が動いたときの手続き | 合 | 要件定義 | — | ⚪ | △ |
 <!-- /deliverables:rd -->
 
-> **E-6・E-7 は 2 月以降に書く**が、材料（インプリメント設計「GitHub」「クラウド」）は事前整理の間にある。E-6 は章 1・2（ブランチ運用 / コミット・PR 規約）から、E-7 は Q-20（インフラ）が D-12（本番 AWS・PoC は Vercel）で決まったため、章 1〜3 を書ける。E-5 は §1（事前整理で素案）。
+> **GitHub 運用標準（E-6）とクラウド標準（E-7）は 2 月以降に書く。** ただし材料（インプリメント設計「GitHub」「クラウド」）は事前整理の間にある。
+> E-6 は章 1・2（ブランチ運用 / コミット・PR 規約）から書ける。E-7 は、インフラの問い（Q-20）が D-12（本番 AWS・PoC は Vercel）で決まったため、章 1〜3 を書ける。
+> AI 駆動開発標準（E-5）は §1（事前整理で素案）にある。
 
 <details>
 <summary>E-6 GitHub 運用標準 — 章立て（○）</summary>
@@ -387,7 +398,7 @@ AI 駆動開発の将来像（`AR-06`）は、置き場所はアーキテクチ�
 | 6 | 権限とシークレット管理 |
 | 7 | GitHub Pages 配信ルール |
 
-章 1・2 が実質 ◎、章 5〜7 は 2 月以降でも可。本リポジトリの `.claude/rules/git-workflow.md` から流用できる。
+章 1・2 が実質 ◎、章 5〜7 は 2 月以降でも可。本リポジトリの Git の運用ルール（`.claude/rules/git-workflow.md`）から流用できる。
 
 </details>
 
@@ -405,13 +416,16 @@ AI 駆動開発の将来像（`AR-06`）は、置き場所はアーキテクチ�
 | 6 | セキュリティ・監査要件への対応 |
 
 章 0〜3 が実質 ◎、章 4〜6 は △。
-**章 1 は Q-20 そのもの**（D-12 で決定: 本番 AWS・PoC は Vercel）で、[システム構成](architecture/02-system.md) §3 に「データ層は AWS 一本を推奨」という材料がある。
+**章 1 は AWS と Vercel の使い分けの問い（Q-20）そのもの**（D-12 で決定: 本番 AWS・PoC は Vercel）で、[システム構成](architecture/02-system.md) §3 に「データ層は AWS 一本を推奨」という材料がある。
 
 </details>
 
 ### 2.2 概要設計で作る（案）
 
-要件定義を受けて方式を決める文書。G-1〜G-3 はフェーズ × 成果物（図 R-03）の概要設計の列（論理データモデル・外部 IF 設計・アーキテクチャ方針）、G-4・G-5 は概要設計書のテナントと移行の章に対応する。名前と範囲は案で、2 月の PJ 計画で見直す。
+要件定義を受けて方式を決める文書。名前と範囲は案で、2 月の PJ 計画で見直す。
+
+- G-1〜G-3 は、フェーズ × 成果物の図（図 R-03）の概要設計の列（論理データモデル・外部 IF 設計・アーキテクチャ方針）にあたる
+- テナント分離方式（G-4）と移行方式（G-5）は、概要設計書のテナントと移行の章に対応する
 
 <!-- deliverables:bd -->
 | ID | 成果物 | 目的 | 読み手 | 段階 | 材料・受け持つ文書 | 状態 | 旧必須度 |
@@ -427,7 +441,7 @@ AI 駆動開発の将来像（`AR-06`）は、置き場所はアーキテクチ�
 
 ## 3. 集計
 
-表から数えた値（生成時に数えている）。
+§1・§2 の表から数えた値。
 
 <!-- deliverables:summary -->
 | 段階 | 件数 | ✅ 済 | 🟡 叩き台・材料あり | ⚪ 未着手 |
@@ -454,115 +468,110 @@ AI 駆動開発の将来像（`AR-06`）は、置き場所はアーキテクチ�
 
 | 1 冊扱いにすると | 実際に困ること |
 |---|---|
-| 全章が揃うまで設計に進めない | **期間（2 月以降。F-3 で決める）を全部直列に使ってしまう** |
+| 全章が揃うまで設計に進めない | **期間（2 月以降。WBS・体制図〈F-3〉で決める）を全部直列に使ってしまう** |
 | 版が 1 つしか切れない | どの章が確定済みかを区別できない |
 
 **固まった章から順に設計へ送る**のが前提である。全章を同時に確定させるのは現実的ではない。
 
 ### 4.2 フェーズ × 成果物
 
-**どのフェーズで作るか**と**何に依存するか**を 1 枚で示す。
+**どのフェーズで作るか**と**何に依存するか**を示す図。横がフェーズ、縦が成果物の系統で、矢印は「これが決まらないと次が書けない」向きを指す。成果物名は正式決定前の呼び名である。
 
 <!-- diagram:r-03 -->
 
-<svg viewBox="0 0 1182 776" role="img" aria-label="フェーズと成果物の対応図。横軸が企画・業務要件・システム要件・概要設計・詳細設計の 5 フェーズ、縦軸が企画・業務・システム・データ・外部 IF・方式標準・管理の 7 系統。矢印は依存の向きを示し、標準ドキュメントと管理ドキュメントは全フェーズにまたがる帯で表している。" style="width:100%;height:auto;min-width:min(100%,969px);max-width:1182px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
-  <defs><marker id="arER3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs>
-  <defs>
-  <marker id="arR3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
-  <marker id="arAR3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
-  <marker id="arWR3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--warn)"/></marker>
-  <marker id="arNR3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ng)"/></marker>
-  <filter id="shR3" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
-  <filter id="shlR3" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-opacity="0.16"/></filter>
-  <linearGradient id="gAR3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bg4)"/><stop offset="1" stop-color="var(--bg3)"/></linearGradient>
-  </defs>
-  <text x="20" y="26" font-size="14" font-weight="700" fill="var(--text)">フェーズ × 成果物</text>
-  <text x="20" y="44" font-size="10" fill="var(--muted)">矢印は「これが決まらないと次が書けない」向き。成果物名は正式決定前の呼び名</text>
-  <rect x="176" y="56" width="190" height="30" rx="8" fill="var(--bg4)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="271.0" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">企画</text>
-  <rect x="374" y="56" width="190" height="30" rx="8" fill="var(--bg4)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="469.0" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">業務要件</text>
-  <line x1="370" y1="90" x2="370" y2="672" stroke="var(--border2)" stroke-dasharray="2 6" opacity=".7"/>
-  <rect x="572" y="56" width="190" height="30" rx="8" fill="var(--bg4)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="667.0" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">システム要件</text>
-  <line x1="568" y1="90" x2="568" y2="672" stroke="var(--border2)" stroke-dasharray="2 6" opacity=".7"/>
-  <rect x="770" y="56" width="190" height="30" rx="8" fill="var(--bg4)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="865.0" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">概要設計（基本設計）</text>
-  <line x1="766" y1="90" x2="766" y2="672" stroke="var(--border2)" stroke-dasharray="2 6" opacity=".7"/>
-  <rect x="968" y="56" width="190" height="30" rx="8" fill="color-mix(in srgb,var(--accent2) 14%,transparent)" stroke="var(--accent2)" stroke-width="1.6"/>
-  <text x="1063.0" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">詳細設計へ</text>
-  <line x1="964" y1="90" x2="964" y2="672" stroke="var(--border2)" stroke-dasharray="2 6" opacity=".7"/>
-  <text x="96.0" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent2)" letter-spacing="1">成果物の系統 ↓</text>
-  <rect x="20" y="100" width="142" height="64" rx="9" fill="var(--bg4)" stroke="var(--accent2)" stroke-width="1.6"/>
-  <rect x="20" y="100" width="5" height="64" rx="2.5" fill="var(--accent2)"/>
-  <text x="38" y="138.0" font-size="12" font-weight="700" fill="var(--text)">企画・投資判断</text>
-  <rect x="20" y="184" width="142" height="64" rx="9" fill="var(--bg4)" stroke="var(--accent)" stroke-width="1.6"/>
-  <rect x="20" y="184" width="5" height="64" rx="2.5" fill="var(--accent)"/>
-  <text x="38" y="222.0" font-size="12" font-weight="700" fill="var(--text)">業務</text>
-  <rect x="20" y="268" width="142" height="64" rx="9" fill="var(--bg4)" stroke="var(--accent)" stroke-width="1.6"/>
-  <rect x="20" y="268" width="5" height="64" rx="2.5" fill="var(--accent)"/>
-  <text x="38" y="306.0" font-size="12" font-weight="700" fill="var(--text)">システム</text>
-  <rect x="20" y="352" width="142" height="64" rx="9" fill="var(--bg4)" stroke="var(--accent)" stroke-width="1.6"/>
-  <rect x="20" y="352" width="5" height="64" rx="2.5" fill="var(--accent)"/>
-  <text x="38" y="390.0" font-size="12" font-weight="700" fill="var(--text)">データ</text>
-  <rect x="20" y="436" width="142" height="64" rx="9" fill="var(--bg4)" stroke="var(--accent)" stroke-width="1.6"/>
-  <rect x="20" y="436" width="5" height="64" rx="2.5" fill="var(--accent)"/>
-  <text x="38" y="474.0" font-size="12" font-weight="700" fill="var(--text)">外部 IF</text>
-  <rect x="20" y="520" width="142" height="64" rx="9" fill="var(--bg4)" stroke="var(--ok)" stroke-width="1.6"/>
-  <rect x="20" y="520" width="5" height="64" rx="2.5" fill="var(--ok)"/>
-  <text x="38" y="558.0" font-size="12" font-weight="700" fill="var(--text)">方式・標準</text>
-  <rect x="20" y="604" width="142" height="64" rx="9" fill="var(--bg4)" stroke="var(--warn)" stroke-width="1.6"/>
-  <rect x="20" y="604" width="5" height="64" rx="2.5" fill="var(--warn)"/>
-  <text x="38" y="642.0" font-size="12" font-weight="700" fill="var(--text)">管理</text>
-  <rect x="182" y="526" width="966" height="50" rx="10" fill="color-mix(in srgb,var(--ok) 8%,var(--bg3))" stroke="var(--ok)" stroke-dasharray="6 5"/>
-  <text x="196" y="548" font-size="11.5" font-weight="700" fill="var(--text)">標準ドキュメント</text>
-  <text x="196" y="564" font-size="10" fill="var(--muted)">AI 駆動開発標準 ／ GitHub 運用標準 ／ クラウド標準</text>
-  <text x="752" y="556" text-anchor="end" font-size="9.5" fill="var(--ok)">全フェーズで使う</text>
-  <rect x="182" y="610" width="966" height="50" rx="10" fill="color-mix(in srgb,var(--warn) 8%,var(--bg3))" stroke="var(--warn)" stroke-dasharray="6 5"/>
-  <text x="196" y="632" font-size="11.5" font-weight="700" fill="var(--text)">管理ドキュメント</text>
-  <text x="196" y="648" font-size="10" fill="var(--muted)">未決事項台帳 ／ PJ 運営ガイド ／ WBS・体制図</text>
-  <text x="752" y="640" text-anchor="end" font-size="9.5" fill="var(--warn)">全フェーズで使う</text>
-  <path d="M342,134.0 C369.0,134.0 369.0,218.0 396,218.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
-  <path d="M540,218.0 C567.0,218.0 567.0,302.0 594,302.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
-  <path d="M540,218.0 C567.0,218.0 567.0,386.0 594,386.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
-  <text x="567.0" y="297.0" text-anchor="middle" font-size="8.5" fill="var(--muted)">法令要件</text>
-  <path d="M738,302.0 C666.0,302.0 666.0,386.0 594,386.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
-  <path d="M738,302.0 C666.0,302.0 666.0,470.0 594,470.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
-  <path d="M738,386.0 C765.0,386.0 765.0,386.0 792,386.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
-  <path d="M738,470.0 C765.0,470.0 765.0,470.0 792,470.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
-  <path d="M936,386.0 C864.0,386.0 864.0,554.0 792,554.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
-  <path d="M936,470.0 C864.0,470.0 864.0,554.0 792,554.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
-  <path d="M936,554.0 C963.0,554.0 963.0,554.0 990,554.0" fill="none" stroke="var(--muted)" stroke-width="1.6" opacity=".85" marker-end="url(#arER3)"/>
-  <rect x="198" y="106" width="146" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="1.8" filter="url(#shR3)"/>
-  <text x="271.0" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">企画書</text>
-  <text x="271.0" y="145" text-anchor="middle" font-size="9" fill="var(--muted)">背景・市場・競合・価格・ロードマップ</text>
-  <rect x="396" y="190" width="146" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shR3)"/>
-  <text x="469.0" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">業務要件定義書</text>
-  <text x="469.0" y="229" text-anchor="middle" font-size="9" fill="var(--muted)">業務一覧・業務フロー・法令要件</text>
-  <rect x="594" y="274" width="146" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shR3)"/>
-  <text x="667.0" y="297" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">システム要件定義書</text>
-  <text x="667.0" y="313" text-anchor="middle" font-size="9" fill="var(--muted)">機能一覧・権限・非機能</text>
-  <rect x="594" y="358" width="146" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shR3)"/>
-  <text x="667.0" y="381" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">概念データモデル</text>
-  <text x="667.0" y="397" text-anchor="middle" font-size="9" fill="var(--muted)">主要エンティティと関連</text>
-  <rect x="792" y="358" width="146" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shR3)"/>
-  <text x="865.0" y="381" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">論理データモデル</text>
-  <text x="865.0" y="397" text-anchor="middle" font-size="9" fill="var(--muted)">共通マスタ・テナント方式</text>
-  <rect x="594" y="442" width="146" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shR3)"/>
-  <text x="667.0" y="465" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">外部 IF 一覧</text>
-  <text x="667.0" y="481" text-anchor="middle" font-size="9" fill="var(--muted)">内部 8 / 外部 11 / 商流 3</text>
-  <rect x="792" y="442" width="146" height="50" rx="10" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.8" filter="url(#shR3)"/>
-  <text x="865.0" y="465" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">外部 IF 設計</text>
-  <text x="865.0" y="481" text-anchor="middle" font-size="9" fill="var(--muted)">項目・電文・エラー処理</text>
-  <rect x="792" y="526" width="146" height="50" rx="10" fill="var(--bg2)" stroke="var(--ok)" stroke-width="1.8" filter="url(#shR3)"/>
-  <text x="865.0" y="549" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">アーキテクチャ方針</text>
-  <text x="865.0" y="565" text-anchor="middle" font-size="9" fill="var(--muted)">全体図 A-01 の確定版</text>
-  <rect x="990" y="526" width="146" height="50" rx="10" fill="var(--bg2)" stroke="var(--ok)" stroke-width="2.4" filter="url(#shR3)"/>
-  <text x="1063.0" y="549" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">詳細設計・実装</text>
-  <text x="1063.0" y="565" text-anchor="middle" font-size="9" fill="var(--muted)">ここから先</text>
-  <rect x="20" y="694" width="1142" height="58" rx="11" fill="var(--bg3)" stroke="var(--accent2)" stroke-dasharray="6 5"/>
-  <text x="36" y="716" font-size="11" font-weight="700" fill="var(--text)">読み取り: 業務要件が決まらないと、システム要件もデータモデルも書けない。概念データモデルは 2 つのフェーズにまたがる</text>
-  <text x="36" y="736" font-size="10" fill="var(--muted)">標準ドキュメントと管理ドキュメントは特定フェーズの成果物ではなく、全フェーズで参照・更新し続ける。だから帯で描いている</text>
+<svg viewBox="0 -28 1084 762" role="img" aria-label="フェーズと成果物の対応。横は企画、業務要件、システム要件、概要設計（基本設計）、詳細設計へ。縦は企画・投資判断、業務、システム、データ、外部 IF、方式・標準、管理の 7 系統。矢印は「これが決まらないと次が書けない」向きで、企画書から業務要件定義書、そこからシステム要件定義書と概念データモデル、システム要件定義書から概念データモデルと外部 IF 一覧、概念データモデルから論理データモデル、外部 IF 一覧から外部 IF 設計、論理データモデルと外部 IF 設計からアーキテクチャ方針、そこから詳細設計・実装へ進む。標準ドキュメントと管理ドキュメントは全フェーズで使う。成果物名は正式決定前の呼び名。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+  <defs><marker id="aR03" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bR03" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
+  <path d="M124 0 H306 L315 17 L306 34 H124 L133 17 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M316 0 H498 L507 17 L498 34 H316 L325 17 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M508 0 H690 L699 17 L690 34 H508 L517 17 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M700 0 H882 L891 17 L882 34 H700 L709 17 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M892 0 H1074 L1083 17 L1074 34 H892 L901 17 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
+  <rect x="0" y="40" width="1084" height="92" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="0" y="40" width="116" height="92" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="132" width="1084" height="92" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="132" width="116" height="92" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="224" width="1084" height="92" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="0" y="224" width="116" height="92" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="316" width="1084" height="92" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="316" width="116" height="92" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="408" width="1084" height="92" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="0" y="408" width="116" height="92" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="500" width="1084" height="100" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="500" width="116" height="100" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="600" width="1084" height="66" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="0" y="600" width="116" height="66" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="124" y="505" width="954" height="90" rx="4" fill="color-mix(in srgb,var(--accent) 10%,var(--bg2))" stroke="none"/>
+  <rect x="124" y="605" width="954" height="56" rx="4" fill="color-mix(in srgb,var(--accent) 10%,var(--bg2))" stroke="none"/>
+  <path d="M301 86 L412 86 L412 139" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aR03)"/>
+  <path d="M493 178 L604 178 L604 231" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aR03)"/>
+  <path d="M412 217 L412 362 L523 362" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aR03)"/>
+  <path d="M604 309 L604 323" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aR03)"/>
+  <path d="M523 270 L503 270 L503 454 L523 454" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aR03)"/>
+  <path d="M685 362 L715 362" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aR03)"/>
+  <path d="M685 454 L715 454" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aR03)"/>
+  <path d="M877 362 L892 362 L892 536 L877 536" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aR03)"/>
+  <path d="M796 493 L796 511" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aR03)"/>
+  <path d="M877 564 L907 564" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aR03)"/>
+  <text x="221.5" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">企画</text>
+  <text x="413.5" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">業務要件</text>
+  <text x="605.5" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">システム要件</text>
+  <text x="797.5" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計（基本設計）</text>
+  <text x="989.5" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">詳細設計へ</text>
+  <text x="8" y="22" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">成果物の系統</text>
+  <text x="9" y="91" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">企画・投資判断</text>
+  <text x="9" y="183" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">業務</text>
+  <text x="9" y="275" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">システム</text>
+  <text x="9" y="367" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">データ</text>
+  <text x="9" y="459" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">外部 IF</text>
+  <text x="9" y="555" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">方式・標準</text>
+  <text x="9" y="638" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">管理</text>
+  <text x="138" y="538" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">標準ドキュメント（全フェーズで使う）</text>
+  <text x="138" y="556" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">E-5 AI 駆動開発標準 ／ E-6 GitHub 運用標準 ／</text>
+  <text x="138" y="574" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">E-7 クラウド標準</text>
+  <text x="138" y="629.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">管理ドキュメント（全フェーズで使う）</text>
+  <text x="138" y="647.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">F-1 未決事項台帳 ／ PJ 運営ガイド ／ F-3 WBS・体制図</text>
+  <rect x="139" y="47" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="220" y="73.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">企画書 A-1〜A-9</text>
+  <text x="220" y="90.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">背景・市場・競合</text>
+  <text x="220" y="107.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">価格・ロードマップ</text>
+  <rect x="331" y="139" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="412" y="157" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">業務要件定義書</text>
+  <text x="412" y="174" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">業務一覧・業務フロー・</text>
+  <text x="412" y="191" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">法令要件</text>
+  <text x="412" y="208" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">B-2〜B-4 ほか</text>
+  <rect x="523" y="231" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="604" y="257.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">システム要件定義書</text>
+  <text x="604" y="274.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">機能一覧・権限・非機能</text>
+  <text x="604" y="291.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">C-1・C-3・D-1 ほか</text>
+  <rect x="523" y="323" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="604" y="349.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概念データモデル</text>
+  <text x="604" y="366.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">主要エンティティと関連</text>
+  <text x="604" y="383.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">C-4</text>
+  <rect x="715" y="323" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="796" y="349.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">論理データモデル</text>
+  <text x="796" y="366.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">共通マスタ・テナント方式</text>
+  <text x="796" y="383.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">G-1（案）</text>
+  <rect x="523" y="415" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="604" y="433" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">外部 IF 一覧</text>
+  <text x="604" y="450" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">内部 8 / 外部 11 /</text>
+  <text x="604" y="467" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">商流 3</text>
+  <text x="604" y="484" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">C-5</text>
+  <rect x="715" y="415" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="796" y="441.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">外部 IF 設計</text>
+  <text x="796" y="458.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">項目・電文・エラー処理</text>
+  <text x="796" y="475.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">G-2（案）</text>
+  <rect x="715" y="511" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="796" y="537.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">アーキテクチャ方針</text>
+  <text x="796" y="554.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">全体図 A-01 の確定版</text>
+  <text x="796" y="571.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">G-3（案）</text>
+  <rect x="907" y="511" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="988" y="546" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">詳細設計・実装</text>
+  <text x="988" y="563" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ここから先</text>
+  <text x="418" y="274" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">法令要件</text>
+  <text x="10" y="686" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">成果物名は正式決定前の呼び名。（案）の付く ID は、概要設計の成果物の案</text>
+  <text x="10" y="716" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
+  <path d="M50 712 L84 712" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aR03)"/>
+  <text x="90" y="716" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">これが決まらないと次が書けない</text>
 </svg>
 
 <!-- /diagram:r-03 -->
@@ -571,7 +580,7 @@ AI 駆動開発の将来像（`AR-06`）は、置き場所はアーキテクチ�
 |---|---|
 | 1 | **業務要件が決まらないと、システム要件もデータモデルも書けない。** ここが最上流 |
 | 2 | **概念データモデルは 2 フェーズにまたがる。** システム要件で輪郭を決め、概要設計で論理モデルにする |
-| 3 | **標準ドキュメントと管理ドキュメントは特定フェーズの成果物ではない。** 全フェーズで参照・更新し続ける |
+| 3 | **標準ドキュメントと管理ドキュメントは特定フェーズの成果物ではない。** 全フェーズで参照・更新し続けるため、図では帯で描く |
 
 <details>
 <summary>詳細: 文書群への束ね方と読み手・形式</summary>
@@ -596,7 +605,7 @@ AI 駆動開発の将来像（`AR-06`）は、置き場所はアーキテクチ�
 |---|---|
 | **C-4 ⟷ C-6** | 概念データモデルとアプリ改修機構。顧客が自由に項目を足せるほど、統一されたデータモデルは成立しない |
 
-**片方だけ先に決めると、もう片方で破綻する。** 未決事項台帳の **Q-01（改修の線引き）と Q-02（データの持ち方）は対で決める**。
+**片方だけ先に決めると、もう片方で破綻する。** 未決事項台帳の**改修の線引き（Q-01）とデータの持ち方（Q-02）は対で決める**。
 
 </details>
 
@@ -622,7 +631,8 @@ AI 駆動開発の将来像（`AR-06`）は、置き場所はアーキテクチ�
 
 **方針案**: 原本は Markdown で Git に置き、HTML を自動生成する。MS365 が要る文書は、**その Markdown から書き出す**（手で二重管理しない）。
 
-> **Markdown → Word/PowerPoint の自動変換は未検証**（Q-12: 社内フォーマットを変換で再現できるか）。社内フォーマット（表紙・改訂履歴・承認欄）が決まっていれば、変換は現実的でない可能性がある。
+> **Markdown → Word/PowerPoint の自動変換は未検証**（Q-12: 社内フォーマットを変換で再現できるか）。
+> 社内フォーマット（表紙・改訂履歴・承認欄）が決まっていれば、変換は現実的でない可能性がある。
 
 ---
 
