@@ -610,7 +610,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>見る所</th><th>分かること</th></tr></thead><tbody>
 <tr><td>この頁の §2・§3・§6</td><td>チームの間の受け渡し、チームの動かし方、実装チームとインフラのチームのメンバー</td></tr>
-<tr><td>この頁の §11・§12</td><td>決めることと本書の推し、採らなかった案</td></tr>
+<tr><td>この頁の §11・§12</td><td>決めることと推し、採らなかった案</td></tr>
 <tr><td><a href="11-requirements-team.html">要件定義チーム</a></td><td>メンバー・出すもの・流れ、業務要件とシステム要件の分け方。構成は PMBOK 第 8 版の 7 つのパフォーマンス領域から引いた</td></tr>
 <tr><td><a href="12-requirements-input.html">要件定義の入力・問合せ・用語集</a></td><td>顧客の RFP・議事録・チャット・チケットの読み方と伏せ方、問合せ一覧、用語集</td></tr>
 <tr><td><a href="13-design-team.html">設計チーム</a></td><td>メンバー・出すもの・流れ、設計書のつながり、DB のスキーマの作り方、単体テスト仕様。構成は特許庁の設計書関連図と C4 モデル・arc42 から引いた</td></tr>
@@ -622,7 +622,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>実装チームのループの中身は <a href="09-bdd-loop.html">BDD のループ</a>、人が読む文書の図の粒度と様式は <a href="06-docs-generation.html">ドキュメント生成</a> §3 にある。</p>
 <hr>
 <h2 id="h1">1. 扱う仕組み</h2>
-<p><a href="../system-implementation-design.html">システムインプリメント設計（親）</a> §3 の仕組みのうち、次の物を本書と、本書から分けた 7 頁で受け持つ。実装の工程（L-08 実装・L-09 テスト・L-10 受入判定）は <a href="09-bdd-loop.html">BDD のループ</a> に置く。</p>
+<p><a href="../system-implementation-design.html">システムインプリメント設計（親）</a> §3 の仕組みのうち、次の物をこの頁と、この頁から分けた 7 頁で受け持つ。実装の工程（L-08 実装・L-09 テスト・L-10 受入判定）は <a href="09-bdd-loop.html">BDD のループ</a> に置く。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>仕組み</th><th>書いてある所</th><th>ほかのサブ設計との分担</th></tr></thead><tbody>
 <tr><td>L-02</td><td>要求ヒアリング</td><td><a href="12-requirements-input.html">要件定義の入力・問合せ・用語集</a> §1・§2</td><td><span class="badge b-mute">—</span></td></tr>
@@ -827,7 +827,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><code>implementer</code></td><td>API・画面・移行のコードを書く。<strong>仕様書とテストの期待値は直せない</strong>（<a href="15-harness-parts.html">ハーネスの部品</a> §6 の hooks）</td><td><code>backend-developer</code>・<code>frontend-developer</code></td></tr>
 <tr><td><code>review-spec</code> / <code>review-security</code> / <code>review-quality</code></td><td>観点を分けたコードレビュー（仕様との一致・セキュリティ・保守性と規約）</td><td><code>lead-developer</code> の一部</td></tr>
 <tr><td><code>env-engineer</code></td><td>確定した技術スタックから、開発の前に環境（Dockerfile・<code>compose.yaml</code>・<code>.devcontainer/</code>）を作り、起動と疎通を確かめる（D-21。<a href="17-harness-trial.html">汎用版と試しの結果</a> §1）</td><td>無し</td></tr>
-<tr><td><code>release-engineer</code></td><td>アプリのリポジトリの Actions（段階反映。<a href="04-cloud.html">クラウド</a>）。IaC は下のインフラのチームが書く</td><td><code>ci-cd-engineer</code>・<code>cloud-engineer</code></td></tr>
+<tr><td><code>release-engineer</code></td><td>アプリのリポジトリの Actions（段階反映。<a href="../architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a> §2.1）。IaC は下のインフラのチームが書く</td><td><code>ci-cd-engineer</code>・<code>cloud-engineer</code></td></tr>
 <tr><td><code>evidence-reporter</code></td><td>E2E の結果からエビデンスの要約・要件とシナリオの対応表を作り、PR に書く</td><td>無し</td></tr>
 <tr><td><code>ops-analyst</code></td><td>運用: AWS Ops Agent の調査の結果と CloudWatch を読み、改善を Issue にする（<a href="../architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §2）</td><td><code>sre-engineer</code></td></tr>
 </tbody></table></div>
@@ -846,9 +846,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </ul>
 <hr>
 <h2 id="h5">11. 決めること</h2>
-<p><strong>問い・効く所・決める人の案は、<a href="../open-questions.html">未決事項台帳</a> §4 にある。</strong> この表は、番号・題と、本書の推しだけを置く。決まったのは、「決定」と書いた 2 行と、N50 のうち D-19 の分だけである。</p>
+<p><strong>問い・効く所・決める人の案は、<a href="../open-questions.html">未決事項台帳</a> §4 にある。</strong> この表は、番号・題と、この頁の推しだけを置く。決まったのは、「決定」と書いた 2 行と、N50 のうち D-19 の分だけである。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>番号</th><th>決めること</th><th>本書の推し</th></tr></thead><tbody>
+<thead><tr><th>番号</th><th>決めること</th><th>この頁の推し</th></tr></thead><tbody>
 <tr><td>N11</td><td>知識をどのリポジトリに置くか</td><td>未決のまま</td></tr>
 <tr><td>N15</td><td>移行ツール（差分を取る道具）</td><td>差分から次の版を作れて、RLS のポリシーを扱えるもの（<a href="13-design-team.html">設計チーム</a> §6）</td></tr>
 <tr><td>N31</td><td>過去の受託・SES の知識を、Claude Code に読ませてよい範囲</td><td>未決のまま。決まるまで <code>estimator</code> は過去案件の型（K9）を引けない</td></tr>
@@ -934,7 +934,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="09-bdd-loop.html">インプリメント設計「BDD のループ」</a> / <a href="01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a> / <a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a>（<code>model-gen</code>・<code>arch-gen</code>・検査 V1〜V8） / <a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a> / <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> / <a href="../architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:29</p>
+  <p class="updated">生成: 2027-01-01 03:51</p>
 </div>
 
 <div id="figBar">

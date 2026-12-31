@@ -470,7 +470,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>この頁が扱うのは、目指す形だ。</strong> 作る役とレビューする役を分け、合格の線まで回る汎用版の形は、<a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §2 の図 A-36 にある。この頁が足すのは、トリガーでの起動・段階反映・製品の打鍵・指標の集計と、AI だけでの承認だ。確かめていないことは、確認事項一覧の AR-06-20〜31・34・36・38 にある。</p>
 <hr>
 <h2 id="h1">1. ソフトウェアファクトリーとは</h2>
-<p>本書では、ソフトウェアファクトリー（工場）を次の意味で使う。<strong>人やトリガーが出したチケットを、ハーネスの中の AI のループが判定基準まで回し、検査とゲートを通った差分だけを取り込む仕組み。工場そのものも、実行の記録から直す。</strong></p>
+<p>この頁では、ソフトウェアファクトリー（工場）を次の意味で使う。<strong>人やトリガーが出したチケットを、ハーネスの中の AI のループが判定基準まで回し、検査とゲートを通った差分だけを取り込む仕組み。工場そのものも、実行の記録から直す。</strong></p>
 <h3>1.1 記事が共通して言うことと、食い違うところ</h3>
 <p>ベンダーと論者の記事は、次の 5 つで重なる。</p>
 <div class="table-wrap"><table>
@@ -492,7 +492,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h3>1.2 出典</h3>
 <p>次の 14 本だ（2026-12-16 に curl で取得）。ベンダー・論者の 11 本は、原文の全文ではなく引用つきの要点で読んでいる（確認事項一覧の AR-06-30）。各社の数は自己申告だ。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>出典</th><th>言っていること（要点）</th><th>本書で使うところ</th></tr></thead><tbody>
+<thead><tr><th>出典</th><th>言っていること（要点）</th><th>この頁で使うところ</th></tr></thead><tbody>
 <tr><td>Matt Pocock「<a href="https://www.aihero.dev/ai-coding-dictionary/software-factory">Software factory</a>」（AI Coding Dictionary）</td><td>セッションを始めるのが<strong>人ではなくトリガー</strong>。人を外すのは「始める」ところだけでよい。cron 1 本で、レビューできる PR を 1 本出すだけでも工場</td><td>トリガーの考え方。小さく始める</td></tr>
 <tr><td>Addy Osmani「<a href="https://addyosmani.com/blog/software-factories/">Software Factories, Light and Dark</a>」（2026-07-20）</td><td>ループ → ハーネス → ファクトリーの 3 層。高くつくのは<strong>レビューゲート</strong>だけ。人のいないダークは<strong>理解負債</strong>をためる。任せるのは安く確実に確かめられる分まで（<strong>バックプレッシャー</strong>）。認証・課金・公開 API の契約は人が見る側に残す</td><td>ライト／ダーク（§5）、外側のループ</td></tr>
 <tr><td>OpenAI「<a href="https://openai.com/index/harness-engineering/">Harness engineering</a>」（2026-02-11）</td><td>約 5 か月、手書きのコード 0 行で社内製品を作った（PR 約 1,500 本、当初 3 人）。失敗したら、欠けている能力をエージェントが読めて守れる形にする。AGENTS.md は約 100 行の<strong>目次</strong>、docs/ が正本。レビューの指摘は docs や lint に<strong>昇格</strong>させる</td><td>知識を目次 + 正本で渡す。ルールを強い層に閉じ込める</td></tr>
@@ -518,7 +518,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>ランナー（1 回ごとの実行環境）</td><td>GitHub が用意する Ubuntu（使い捨て。<strong>記憶を持たない</strong>）。手元は Docker で同じ土台</td><td>AWS 上の自前ランナー（ECS など）。Docker のイメージを共通に</td><td>実行時間の上限・費用は確かめていない</td></tr>
 <tr><td>エージェント</td><td>Claude Code（claude-code-action、Agent SDK でヘッドレス）</td><td>Managed Agents（Anthropic のホスト型）</td><td>東京で使えるか・データの置き場所は未確認</td></tr>
 <tr><td>モデル</td><td>Claude（D-11 は、製品の中の AI エージェントを Claude Code に寄せる決定。開発の側にも当てはめるのは案）</td><td>同じ</td><td>経路（Bedrock 東京か API か）は未決</td></tr>
-<tr><td>ハーネス（ループを囲む決まりと仕掛け）</td><td>ルール（X-03）・Skill（X-02）・ツールと権限（X-07）・隔離（X-06）・共通の型（<a href="../implementation/05-product-standards.html">インプリメント設計「プロダクトの標準」</a>）</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>ハーネス（ループを囲む決まりと仕掛け）</td><td>ルール（X-03）・Skill（X-02）・ツールと権限（X-07）・隔離・共通の型（<a href="../implementation/05-product-standards.html">インプリメント設計「プロダクトの標準」</a>）</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>検査とレビュー（工程の間のブレーキ）</td><td>機械検査 V1〜V8・型・lint・単体テスト・Playwright の E2E。L2（新しい AI に採点させる）と人の承認（CODEOWNERS・ルールセット）</td><td>観点ごとの複数の AI が承認し、例外だけ人へ（§5）。本番に近いデータでの突き合わせ（移行）</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>打鍵</td><td><span class="badge b-mute">—</span></td><td>AI が Playwright で操作し、人は結果を確認する</td><td>本リポジトリでの Playwright は文書の図の撮影（capture-visual）だけで、製品の打鍵には使っていない</td></tr>
 <tr><td>知識ベース（ループが読むもの）</td><td>GitHub の <code>knowledge/</code></td><td>AWS（S3・Glue Data Catalog・Aurora。<a href="09-blueprint-reading.html">2 つのブループリントの読み方</a> §2.3）</td><td>正本の置き場所は未決（N7 の範囲を広げるかも未決）</td></tr>
@@ -637,7 +637,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a>（元の頁） / <a href="09-blueprint-reading.html">2 つのブループリントの読み方</a> / <a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> / <a href="../system-implementation-design.html">システムインプリメント設計</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 03:09</p>
+  <p class="updated">生成: 2027-01-01 03:51</p>
 </div>
 
 <div id="figBar">

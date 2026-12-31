@@ -244,7 +244,7 @@ bash .claude/hooks/review-erp-docs.sh docs/erp
 | G | SVG に aria-label と max-width があるか | |
 | H | リンクの書き方 | |
 | I | 成果物タグと成果物一覧の突き合わせ | ★ |
-| J | 未決事項台帳 §2・§5.2、改版履歴、確認事項一覧の索引が最新か。この 3 頁か未決の ID を直したら `tools/erp/build-ledger-index.py` を回す | ★ |
+| J | 未決事項台帳 §2・§5.2、改版履歴、確認事項一覧の索引と、頁の「更新日」が改版履歴の最後の日と同じか。この 3 頁か未決の ID を直したら `tools/erp/build-ledger-index.py` を回す | ★ |
 | K | である調か・文書と図を番号や ID だけで指していないか（`tools/erp/check-style.py`） | ★ |
 | M | 文書をまたいだ整合: 節の番号の参照・確認事項の番号・ID の実在・L-NN の状態・件数と決まった事実（`tools/erp/check-consistency.py`、正本は `tools/erp/facts.yaml`）。引用の照合と台帳の節の主張は警告だが、main の時点に無く今回の変更が関わるものは致命に上がる（誤検知は `facts.yaml` の `ignore` に理由つきで書く） | ★ |
 | O | 文書の立ち位置の見出しと図があり、目的とほかの最初の章より前にあるか | ★ |

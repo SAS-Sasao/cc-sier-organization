@@ -9,6 +9,7 @@ import io
 import os
 import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -115,6 +116,26 @@ class Index(unittest.TestCase):
         with self.assertRaises(SystemExit):
             L.items_index(ITEMS.replace("上の「データモデル」の節の", "上の「無い頁」の節の"))
 
+    def test_頁の更新日を改版履歴の最後の日にそろえる(self):
+        page = "| 作成日 | 2026-12-08 |\n| 更新日 | 2026-12-10 |\n"
+        self.assertEqual(L.updated(page, "2027-01-01"), "| 作成日 | 2026-12-08 |\n| 更新日 | 2027-01-01 |\n")
+        self.assertEqual(L.updated("| 作成日 | 2026-12-08 |\n", "2027-01-01"), "| 作成日 | 2026-12-08 |\n")
+        self.assertEqual(L.updated(page, "—"), page)
+        two = "| 更新日 | 例 |\n\n## この文書の管理\n\n" + page
+        self.assertEqual(L.updated(two, "2027-01-01"), two.replace("2026-12-10", "2027-01-01"))
+
+    def test_更新日が読めないか履歴より新しければ止まる(self):
+        """履歴の行の書き忘れを、日付を戻して隠さない。"""
+        for v in ("2027-01-05", "2026-12-10（図だけ）", "**2026-12-10**", "2026/12/10", ""):
+            with self.assertRaises(SystemExit, msg=v):
+                L.updated(f"| 更新日 | {v} |\n", "2027-01-01")
+        with self.assertRaises(SystemExit):
+            L.updated("| **更新日** | 2026-12-10 |\n", "2027-01-01")
+
+    def test_先の日付が履歴にあれば止まる(self):
+        with self.assertRaises(SystemExit):
+            L.history_index(HISTORY.replace("| 2026-12-10 |", "| 2072-12-10 |"))
+
     def test_決定は番号の順に題だけを出す(self):
         t = L.decided_index(DECIDED)
         self.assertEqual(t.splitlines(), ["- D-06: 残したまま出してよいか", "- D-10: 1/31 の期限は何の期限か"])
@@ -137,6 +158,32 @@ class Index(unittest.TestCase):
             L.fill(HISTORY * 2, "history:index", "中身")
 
 
+class Dates(unittest.TestCase):
+    def run_dates(self, page="| 文書 ID | **PM-01** |\n| 更新日 | 2026-12-01 |\n", name="a.md", extra=None):
+        with tempfile.TemporaryDirectory() as d:
+            erp = Path(d)
+            (erp / "h.md").write_text(f"## PM-01 頁\n\n文書: [頁]({name})\n\n| 日付 | 変更 |\n|---|---|\n| 2026-12-10 | 直した |\n", encoding="utf-8")
+            (erp / "a.md").write_text(page, encoding="utf-8")
+            if extra:
+                (erp / "b.md").write_text(extra, encoding="utf-8")
+            with mock.patch.multiple(L, ERP=erp, HISTORY=erp / "h.md"):
+                return {p.name: new for p, (_, new) in L.with_dates({}).items()}
+
+    def test_古い頁だけを直す(self):
+        self.assertIn("| 更新日 | 2026-12-10 |", self.run_dates()["a.md"])
+        self.assertEqual(self.run_dates("| 文書 ID | **PM-01** |\n| 更新日 | 2026-12-10 |\n"), {})
+
+    def test_頁と履歴の節が対にならなければ止まる(self):
+        for kw in (dict(name="無い.md"), dict(page="| 文書 ID | **PM-02** |\n"), dict(extra="| 文書 ID | **PM-03** |\n")):
+            with self.assertRaises(SystemExit, msg=str(kw)):
+                self.run_dates(**kw)
+
+    def test_書き出しは更新日も通る(self):
+        with mock.patch.object(L, "with_dates", side_effect=RuntimeError("通った")), self.assertRaisesRegex(RuntimeError, "通った"):
+            os.chdir(ERP.parents[1])
+            L.build()
+
+
 class Pages(unittest.TestCase):
     def setUp(self):
         self.cwd = os.getcwd()
@@ -145,9 +192,19 @@ class Pages(unittest.TestCase):
 
     def test_頁の索引が書き出したものと同じ(self):
         out = L.build()
-        self.assertEqual(sorted(p.name for p in out), ["open-questions.md", "revision-history.md", "verification-items.md"])
+        self.assertLessEqual({"open-questions.md", "revision-history.md", "verification-items.md"}, {p.name for p in out})
         for p, (old, new) in out.items():
             self.assertTrue(old == new, f"{p.name} の索引が古い")
+
+    def test_更新日の行がある頁は改版履歴の最後の日と同じ(self):
+        n = 0
+        for _, _, body in L.sections((ERP / "revision-history.md").read_text(encoding="utf-8")):
+            t = (ERP / re.search(r"文書: \[[^\n]*\]\(([^)]+)\)", body)[1]).read_text(encoding="utf-8")
+            m = re.search(r"^\| 更新日 \| (\S+)", t, re.M)
+            if m:
+                n += 1
+                self.assertEqual(m[1], max(re.findall(r"^\| (\d{4}-\d{2}-\d{2})", body, re.M)), t.splitlines()[0])
+        self.assertGreater(n, 20)
 
     def test_決定の一覧の件数が表と同じ(self):
         t = (ERP / "open-questions.md").read_text(encoding="utf-8")
