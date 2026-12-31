@@ -74,21 +74,26 @@ class ProductIcon(unittest.TestCase):
 class ClaudeMark(unittest.TestCase):
     """Claude だけは会社のロゴを使わず、自作の絵と「Claude Code」（モデルの話なら「Claude」）の字で示す。"""
 
-    # 会社のロゴ（Claude・Anthropic。Simple Icons 16.41.0）の線の書き出しと、塗りの色。空白・コンマ・大文字小文字の違いは無視して比べる
+    # 会社のロゴ（Claude・Anthropic。Simple Icons 16.41.0）の線の書き出しと、塗りの色。空白・コンマ・大文字小文字の違いは無視して比べる。
+    # 起こりやすい戻り方（前の部品・前の頁・汎用版の写し・画像の参照）を止める物で、桁を丸めた線や拡大した座標、中身が画像の PNG までは見つけない
     LOGOS = ("m4.7144 15.9555", "m17.3041 3.541", "#d97757")
+    IMAGE = re.compile(r"simpleicons\.org/(?:claude|anthropic)\w*|[\w./-]*(?:claude|anthropic)[\w-]*\.(?:svg|png|webp|ico)", re.I)
 
     def logos(self, text: str) -> list:
         """text の中にあるロゴ。画像として埋め込んだ物（data URI）は中を開いて見る。"""
         text += "".join(base64.b64decode(m + "=" * (-len(m) % 4)).decode("utf-8", "ignore")
                         for m in re.findall(r"data:image/svg\+xml[^,\"']*;base64,([A-Za-z0-9+/]+)", text))
         flat = re.sub(r"[\s,]+", "", urllib.parse.unquote(text)).lower()
-        return [x for x in self.LOGOS if re.sub(r"[\s,]+", "", x) in flat]
+        return [x for x in self.LOGOS if re.sub(r"[\s,]+", "", x) in flat] + self.IMAGE.findall(text)
 
     def test_ロゴを見つける(self):
         svg = '<svg><path d="M 17.3041,3.541 h-3.67"/></svg>'
         for t in (svg, "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode(), "data:image/svg+xml," + urllib.parse.quote(svg)):
             self.assertEqual(["m17.3041 3.541"], self.logos(t), t)
         self.assertEqual([], self.logos('<path d="M4 5 H20"/>'))
+        for t in ('<img src="https://cdn.simpleicons.org/claude">', '<image href="img/claude-logo.png"/>', "![x](anthropic.svg)"):
+            self.assertTrue(self.logos(t), t)
+        self.assertEqual([], self.logos('<a href="implementation/01-claude-code.html">Claude Code</a> <a href="https://code.claude.com/docs">'))
 
     def test_絵は自作でロゴを使わない(self):
         svg = product_icon("Claude", 0, 0)
