@@ -110,12 +110,15 @@ class State(unittest.TestCase):
     """実績の数と、進み具合の印を書かない。書くと、進むたびに直す手間が出る。今の状態は、汎用版のリポジトリの文書が持つ。"""
     # 字の全部がこれなら、進み具合の印
     MARK = re.compile(r"(一部)?(使っている|動いている|稼働中|運用中|実装済み|対応済み|済み|完了|未完了|未対応|未着手|着手(済み|中)|作業中|進行中)|一部|これから|まだ|[◎○△×●◯]")
+    # 未確認・未決・仮・案は、決まっていないことの印で、今の状態ではない。止めない（Open が、残っていることを確かめる）
     # 今の様子の言い方。「いまは…」と「まだ…ていない」は、中身によらず今の様子になる
     WORD = re.compile(r"[✅🔶❌🟢🟡🔴⬜]|いまは|現在[^。|、]{0,10}\d|まだ(?!決[まめ])[^。|、]{0,16}(ていない|ない|無い)|作っていない|動かしていない|未着手|未実装|実測|一部(が|だけ)動い|で動いている|動き始めた|"
                       r"仕組み(あり|がある)$|標準あり \d|現状の|いまの位置|いまどこまで|いま（?20\d\d|20\d\d-\d\d-\d\d ?の?(時点|様子|値|実測)|\d+ ?[%％] ?(完了|済|でき)|"
-                      r"^(PoC|ベータ版)(あり)?$|ほぼ完成|未整備|(状況|言語|既存)は未確認|有無(が|と中身)|いま有る物")
+                      r"^PoC(あり)?$|PoC ?レベル|ベータ版|ほぼ完成|未整備|いま有る物|"
+                      r"(整理|開発|準備|対応|検討|調整|構築|検証|整備)中(?=$|[（）。、・])|中?（〜 ?\d+ ?月）|\d+ ?月の対象|決定 ?\d+/\d+|^\d+ ?[種行本件]$")
     # 実績の数。案件・版・人の仕事・記録の名前の近くに「数＋単位」があるか、「数＋単位」の後が済んだ言い方。1 件・1 回と、N 回目・N 回までは決まりの言い方なので除く
-    _N = r"(?<![\d.])(?:0|[2-9]|[1-9]\d+|\d+ ?万) ?(?:回|件|本|個|周|週間?)(?!目|まで|以内|以上|以下|ごと|ずつ)"
+    # 「1 日 2 回」「2 回回す」は、頻度と手順の決まりなので除く
+    _N = r"(?<![\d.])(?<!日 )(?<!日に )(?<!週に )(?<!月に )(?:0|[2-9]|[1-9]\d+|\d+ ?万) ?(?:回|件|本|個|周|週間?)(?!目|まで|以内|以上|以下|ごと|ずつ| ?(?:回す|試す|直す|走る|走らせる|見る|行う|繰り返す))"
     _WHO = r"お試し|試しの|案件|汎用版|これまで|オーナー|起動|成功|失敗|不合格|実績|確定|同期|記録|自動|マージ|main|PR|Issue|決定|気づき|知見集?|方法|教訓|台帳|一覧|マスタ|トランザクション|検査|試験|テスト|Skill|担当|hooks"
     COUNT = re.compile(rf"(?:{_WHO})[^。|、・]{{0,14}}?{_N}|{_N}(?:のうち|[^。|、・]{{0,8}}(?:した|届いた|届い|動いた|動い|入った|回った|できた|終えた|済んだ|終わった))|\d+ ?つの[^。|、]{{0,10}}(?:入った|動いた|できた|届いた)|"
                        r"お試し[^。|、]{0,14}\d+ ?[回件周週本]|(?<![\d.])[1-9]\d* ?回(届い|動い|起動した|回った)|全 ?\d+ ?件|(?:ゴールデン|共通コード)(?:マスタ)? ?\d|約 ?\d+ ?万|^(Skill|担当|hooks) \d+$|"
@@ -127,21 +130,29 @@ class State(unittest.TestCase):
         t = t.replace("**", "").strip()
         return bool(cls.MARK.fullmatch(t) or cls.WORD.search(t) or cls.COUNT.search(t))
 
-    # 当てはめない図と、その理由
-    EXEMPT = {"a-02": "計画の根拠として、アプリごとの出来上がりを表す図。事前整理の計画だけに置く",
-              "y-07": "「未着手」は DX 推進指標のレベル 0 の正式な名前", "y-04": "他社の製品との比べで、△ は比べの記号",
-              "y-02": "価格の比べ。数字はブループリントの書き起こし", "b-09": "棚卸資産の説明で、「まだ」は製品の業務の状態"}
+    # 図ごとに許す言葉と、その理由。外すのは言葉だけで、同じ図でもほかの言葉は止める
+    ALLOW = {"a-02": (r"ほぼ完成|ベータ版|PoC ?レベル|PoC|未着手|未実装", "計画の根拠として、アプリごとの出来上がりを表す図。事前整理の計画だけに置く"),
+             "y-07": (r"未着手", "DX 推進指標のレベル 0 の正式な名前"), "y-04": (r"^[◎○△×]$", "他社の製品との比べの記号"),
+             "y-02": (r"現状の数字は Q-15 で要確認", "未確認の断り"),
+             "b-09": (r"まだ(売れ|完成し|作り終え)ていない", "棚卸資産の説明で、製品の業務の状態")}
+
+    @classmethod
+    def left(cls, did: str, svg: str) -> list:
+        """図の字と代わりの文のうち、今の状態を書いている物。許した言葉は、除いてから見る。"""
+        ok = cls.ALLOW.get(did, ("(?!)",))[0]
+        return [t for t in words(svg) + re.findall(r'aria-label="([^"]*)"', svg) if cls.bad(re.sub(ok, "", t.strip()))]
 
     def test_図(self):
         """頁にある図の全部。新しい図も、足した時から見る。"""
         seen = set()
         for p in sorted(ERP.rglob("*.md")):
             for did, svg in re.findall(r"<!-- diagram:(\S+) -->\n(.*?)<!-- /diagram:\1 -->", p.read_text(encoding="utf-8"), re.S):
-                if did in seen or did in self.EXEMPT:
+                if did in seen:
                     continue
                 seen.add(did)
                 with self.subTest(did, page=p.name):
-                    self.assertEqual([t for t in words(svg) + re.findall(r'aria-label="([^"]*)"', svg) if self.bad(t)], [])
+                    self.assertEqual(self.left(did, svg), [])
+                    self.assertNotEqual(self.left(did, svg + "<text >連携は未実装。お試し案件へ 10 回</text>") if did != "a-02" else ["計画の図"], [])
         self.assertGreater(len(seen), 50)
 
     def test_DXレベルの図に自社の位置と判断の日付を書かない(self):
@@ -174,7 +185,9 @@ class State(unittest.TestCase):
                   "実装済み", "稼働中", "完了", "未対応", "60% 完了", "◎", "○", "△", "🟢", "🟡 確認中", "K1〜K6 は、いまは Markdown の文章だ", "一部だけ動いている（2027-01-01）",
                   "トリガーでの起動（0 回）", "汎用版を 5 週で 12 本直した", "growthnow-harness 0.4.3", "まだ誰も試していない", "ゴールデン 23", "現在 44 件", "テスト 83 件", "10 回の同期が済んだ",
                   "いまは無い", "無し（未実装）", "仕組みあり", "（いまは Actions の成果物）", "標準あり 5 / 一部 4 / 無し 3", "8 単位すべて未着手", "現状の突き合わせ",
-                  "PoC", "ベータ版あり", "HCM・GW: 単体はほぼ完成", "（状況は未確認）", "有無が未確認", "標準は未整備", "いま有る物の一覧ではない"):
+                  "PoC", "ベータ版あり", "HCM・GW: 単体はほぼ完成", "標準は未整備", "いま有る物の一覧ではない",
+                  "ベータ版（Python）", "PoC レベル", "事前整理中（〜1 月）", "段階 1（事前整理中）は GitHub に置く", "開発中", "準備中", "対応中", "1 月の対象", "19 種", "201 行", "狙う範囲（オーナー決定 12/18）",
+                  "検査を 2 回回した", "同期は 12 回"):
             self.assertTrue(self.bad(t), t)
 
     def test_止めない例(self):
@@ -184,8 +197,54 @@ class State(unittest.TestCase):
                   "不合格が 2 回目なら人へ", "決めていないことは 6 章にある", "日付は 2027-01-01", "いまの形から変わる所", "○ と △ の意味は次のとおり",
                   "担当 3 人が別々にレビューする", "検査は 8 種類で、PR ごとに走る", "決定の一覧は 3 種類に分ける", "まだ決まっていない所は N7",
                   "できるまでは Actions の成果物", "サブ設計が無い仕組み", "書き出し方が未決", "あるべき姿の DDL",
-                  "PoC 段階は Vercel", "本番は AWS・PoC", "Python（仮）"):
+                  "PoC 段階は Vercel", "本番は AWS・PoC", "Python（仮）",
+                  "未確認", "（状況は未確認）", "状況が未確認", "言語が未確認", "言語は未確認", "有無と中身は", "有無が未確認", "既存は未確認", "連携の実装状況が未確認", "基準は未決", "未決 Q-39", "案で、未確認",
+                  "検査を 2 回回す", "同期は 1 日 2 回", "自動で 3 回試す", "データの中心", "作業中の版を消さない"):
             self.assertFalse(self.bad(t), t)
+
+
+class Open(unittest.TestCase):
+    """未確認・未決・仮・案は、決まっていないことの印。状態の言葉と一緒に外すと、決まった形に読める。"""
+    KEEP = {("architecture/01-business", "y-05"): (("7", "未確認"), ("置く群は未決（Q-39）", "給与への連携は未確認", "（7 は未確認）")),
+            ("architecture/00-overview", "a-01"): (("店舗管理・購買", "未決 Q-31"), ("有無と中身は", "未確認", "未決 Q-39", "Python（仮）", "Java と仮置き")),
+            ("architecture/00-overview", "a-20"): (("会計", "未決 Q-39"), ("（状況は未確認）", "未確認", "Python（仮）", "Java（仮）")),
+            ("architecture/02-system", "a-19"): (("店舗管理・購買",), ("有無と中身は", "未確認")),
+            ("architecture/12-service-hub", "a-16"): (("店舗管理",), ("既存は未確認", "未決 Q-31")),
+            ("architecture/12-service-hub", "a-17"): (("店舗管理",), ("既存は未確認", "未決 Q-31")),
+            ("architecture/03-infrastructure", "e-01"): (("HCM",), ("言語は未確認", "有無が未確認", "未確認・未決")),
+            ("architecture/17-dx-level", "y-07"): (("D-16",), ("案で、未確認", "N40")),
+            ("implementation/01-claude-code", "o-05"): (("memory", "settings.json"), ("基準は未決", "方針は未決"))}
+
+    def test_図に印が残っている(self):
+        for (page, did), (names, marks) in self.KEEP.items():
+            t = words(block(page, did))
+            with self.subTest(did):
+                self.assertEqual([w for w in names + marks if not any(w == x if w == "未確認" else w in x for x in t)], [])
+
+    def test_勤怠と給与の受け渡しを決まった形で書かない(self):
+        """勤怠をどの群に置くかは Q-39 で未決。仮置きは HCM と別の群である。"""
+        fig = block("architecture/01-business", "y-05")
+        self.assertEqual([t for t in words(fig) if re.search("HCM の中|同じ群|受け渡しのまま", t)], [])
+        s = "\n".join(prose("architecture/01-business"))
+        self.assertNotIn("HCM の中", s)
+        self.assertRegex(s, r"(?m)^\| 7 \| 勤怠 → 給与 \| \*\*未確認\*\* \|.*Q-39")
+
+    def test_つなぐ順は案で会計を確かめてから決める(self):
+        for page, head in (("architecture/00-overview", r"2\. "), ("pre-project-plan", r"2\.4 ")):
+            ln = [x for x in Maturity.part(page, head).splitlines() if "HCM ↔ 会計" in x]
+            with self.subTest(page):
+                self.assertTrue(ln)
+                self.assertTrue(all("案" in x and "Q-39" in x and "確定する" in x for x in ln), ln)
+
+    def test_破線の説明が図E05の凡例と合う(self):
+        self.assertIn("破線は、書き出し方が未決の物", "\n".join(prose("implementation/06-docs-generation")))
+
+    def test_段階の表に月を書かない(self):
+        for page in ("architecture/13-data-meaning", Figures.AI):
+            self.assertEqual([x[:60] for x in prose(page) if re.search("事前整理中|（〜 ?\\d+ ?月）", x)], [])
+
+    def test_図A23はアプリの状態を書かない(self):
+        self.assertNotIn("既存", words(block("architecture/05-data-future", "a-23")))
 
 
 class Maturity(unittest.TestCase):
