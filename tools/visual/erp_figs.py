@@ -238,7 +238,7 @@ def overview_v2() -> str:
     cc = f.box(280, yA, 160, bh, "Claude Code", ["知識を読み、", "データモデル・構成の", "案を作る"], icon="Claude")
     gh = f.box(484, yA, 132, bh, "GitHub", ["Issue・PR", "版と承認の記録"], icon="GitHub")
     ga = f.box(660, yA, 176, bh, "GitHub Actions", ["検査 V1〜V8", "別の AI の講評"], icon="GitHub Actions")
-    aw = f.box(660, yB, 176, bh, "AWS へ反映", ["ECS の 1 回実行で", "Aurora に DDL を反映"], icon=("Amazon ECS", "Amazon Aurora"), future=True)
+    aw = f.box(660, yB, 176, bh, "AWS へ反映", ["ECS の 1 回実行で", "Aurora に DDL を反映"], icon=("AWS", "Amazon ECS", "Amazon Aurora"), future=True)
     kn = f.box(280, yB, 336, bh, "知識と記録", ["knowledge/ とタグ（GitHub）・task-log・Memory", "将来は AWS Glue Data Catalog にも同期する"],
                icon=("GitHub", "AWS Glue"), tag="未決 N7")
     f.back.append(f'<rect x="{cc.cx:g}" y="{cc.cy:g}" width="{ga.cx - cc.cx:g}" height="{kn.cy - cc.cy:g}" rx="8" fill="none" stroke="{SOFT}" stroke-width="16"/>')
@@ -339,7 +339,7 @@ def architecture_v2() -> str:
                          ("企業 SSO", ["Amazon Cognito", "SAML / OIDC"], dict(shape="auth", icon=("Amazon Cognito", "OpenID Connect"))),
                          ("API ゲートウェイ", ["ただ 1 つの入口。認証・テナント", "確定・監査・課金計測（自作・仮）"], dict(shape="api", tag="未決 Q-03"))], gap=30, tone="sys")
     layer(236, 134, "L3 業務アプリ", "業務アプリ\n（取引の正本）", whole=True)
-    ab = cells(280, 80, [("販売管理", ["ベータ版", "Python"], dict(icon="Python")), ("生産管理", ["PoC", "Java と仮置き"], dict(tag="未決 Q-38", icon="Java")),
+    ab = cells(280, 80, [("販売管理", ["ベータ版", "Python（仮）"], dict(icon="Python")), ("生産管理", ["PoC", "Java と仮置き"], dict(tag="未決 Q-38", icon="Java")),
                          ("店舗管理・購買", ["有無と中身は", "未確認"], dict(tag="未決 Q-31")), ("会計", ["仕訳を受ける側", "未確認"], dict(tag="未決 Q-39")),
                          ("人事・労務・評価\n給与・タレント", ["ほぼ完成"], {}), ("勤怠・経費・明細", ["未確認"], dict(tag="未決 Q-39"))], shape="app", tone="sys")
     for i, j, g in [(0, 2, "ERP"), (3, 3, "会計"), (4, 4, "HCM"), (5, 5, "勤怠・経費・明細")]:

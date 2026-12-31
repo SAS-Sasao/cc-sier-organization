@@ -346,7 +346,7 @@ def data_flow_future() -> str:
         ("用語集", ["Markdown", "（純売上・ゴールデンマスタ…）"]), ("データの約束ごと", ["YAML（データモデルの", "区分・決める人・正本）"]),
         ("スキーマの定義", ["マイグレーション"])])]
     f.box(8, 242, 210, 46, "PR で承認", "CODEOWNERS = スチュワード")
-    act = f.box(248, 116, 148, 54, "GitHub Actions", "検査して反映する", icon="GitHub Actions")
+    act = f.box(248, 110, 142, 66, "GitHub\nActions", "検査して反映する", icon="GitHub Actions")
     f.link(src[1].right, (act.x, src[1].cy))
     f.link(src[0].right, (240, src[0].cy), (240, src[1].cy), head=False, join=True)
     f.link(src[2].right, (240, src[2].cy), (240, src[1].cy), head=False, join=True)

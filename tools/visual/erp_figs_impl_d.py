@@ -1,11 +1,7 @@
 """ERP の図（システムインプリメント設計と、サブの 06・07）。共通の部品（erp_parts.py）で描く。1 つの関数が 1 枚。"""
-from erp_parts import BG4, DG, M, NAME, SUB, T, W, WARN, Fig
+from erp_parts import BG4, M, NAME, SUB, T, W, WARN, Fig, product_icon
 
 _BD = "var(--border)"
-
-
-def _icon(f, name, x, y, size=22):
-    f.front.append(DG.icon_svg(next(i for i in DG.icons()["icons"] if i["name"] == name), x, y, size))
 
 
 def _head(f, y, names, subs=()):
@@ -18,68 +14,65 @@ def _head(f, y, names, subs=()):
 
 # ── E-04 前提とする構成 ──
 def stack_v2() -> str:
-    f = Fig("E04", 444, "前提とする構成。手元のローカル端末でオーナーが決め、Claude Code が作る。gh コマンドで GitHub へ送り、"
+    f = Fig("E04", 460, "前提とする構成。手元のローカル端末でオーナーが決め、Claude Code が作る。gh コマンドで GitHub へ送り、"
                         "本番は AWS、PoC 段階は Vercel の実行環境へデプロイする（D-12）。手元の開発環境は Ubuntu と Docker（D-21）。")
     MX = 618                       # 段をまたぐ矢印の位置（AWS と Vercel の間）
 
-    f.band(0, 0, W, 150, BG4, _BD)
+    f.band(0, 0, W, 166, BG4, _BD)
     _head(f, 0, ["手元"], ["ローカル端末", "オーナーの PC。", "ここで対話し、", "ここで AI が動く"])
     owner = f.box(170, 14, 236, 72, "オーナー", ["人 — 決める・確かめる", "範囲 / 優先順位 / 受入判定"], glyph="user")
     cc = f.box(478, 14, 592, 72, "Claude Code", ["AI — 作る（調査・設計・実装・文書・図）", "Skill・Subagent・Rules・Memory・MCP"],
                icon="Claude")
     f.link(owner.right, cc.left, label="依頼", at=(442, cc.cy - 8))
-    env = f.box(478, 96, 592, 40, "開発環境は Ubuntu と Docker（D-21）")
-    _icon(f, "Docker", env.x + 10, env.y + 9)
-    _icon(f, "Ubuntu", env.x + 40, env.y + 9)
+    f.box(478, 96, 592, 58, "開発環境は Ubuntu と Docker（D-21）", icon=("Ubuntu", "Docker"))
 
-    f.band(0, 196, W, 92, BG4, _BD)
-    _head(f, 196, ["ソース管理と", "自動実行"], ["クラウド"])
-    f.box(170, 208, 900, 68, "GitHub", ["Issue・PR・Actions", "画面操作に依存しない。AI も同じ経路で触れる"], icon="GitHub")
-    f.link((MX, 150), (MX, 196), label="gh コマンドで送る", at=(MX + 10, 177), anchor="start")
+    f.band(0, 212, W, 92, BG4, _BD)
+    _head(f, 212, ["ソース管理と", "自動実行"], ["クラウド"])
+    f.box(170, 224, 900, 68, "GitHub", ["Issue・PR・Actions", "画面操作に依存しない。AI も同じ経路で触れる"], icon=("GitHub", "GitHub Actions"))
+    f.link((MX, 166), (MX, 212), label="gh コマンドで送る", at=(MX + 10, 193), anchor="start")
 
-    f.band(0, 334, W, 110, BG4, _BD)
-    _head(f, 334, ["実行環境"], ["クラウド"])
-    f.box(170, 346, 420, 56, "AWS", "本番（D-12）・基幹データ", icon="AWS")
-    f.box(646, 346, 424, 56, "Vercel", "PoC 段階（D-12）・画面", icon="Vercel")
-    f.text(MX, 379, "＋", NAME, 700, M, "middle")
-    f.link((MX, 288), (MX, 334), label="デプロイ", at=(MX + 10, 315), anchor="start")
-    f.text(170, 429, "本番は AWS、PoC 段階は Vercel（D-12）。PoC から本番へ移す扱いと、Vercel を扱う標準は未整備", SUB, 700, WARN)
+    f.band(0, 350, W, 110, BG4, _BD)
+    _head(f, 350, ["実行環境"], ["クラウド"])
+    f.box(170, 362, 420, 56, "AWS", "本番（D-12）・基幹データ", icon="AWS")
+    f.box(646, 362, 424, 56, "Vercel", "PoC 段階（D-12）・画面", icon="Vercel")
+    f.text(MX, 395, "＋", NAME, 700, M, "middle")
+    f.link((MX, 304), (MX, 350), label="デプロイ", at=(MX + 10, 331), anchor="start")
+    f.text(170, 445, "本番は AWS、PoC 段階は Vercel（D-12）。PoC から本番へ移す扱いと、Vercel を扱う標準は未整備", SUB, 700, WARN)
     return f.svg()
 
 
 # ── O-09 インプリメント設計の親とサブ ──
 def impl_map() -> str:
-    f = Fig("O09", 624, "インプリメント設計の構成。親のシステムインプリメント設計の下に、サブ 10 本が AI 駆動開発、ソリューション、"
+    f = Fig("O09", 658, "インプリメント設計の構成。親のシステムインプリメント設計の下に、サブ 10 本が AI 駆動開発、ソリューション、"
                         "プロダクトと周辺の 3 つのまとまりで並ぶ。各サブは扱う仕組みの ID を持つ。02 は承認と検査に 03 を、G3 の AWS に 04 を使う。")
     CW, GAP = 340, 32
     cx = [i * (CW + GAP) for i in range(3)]
-    TOP, RY, RH, PITCH = 112, 170, 66, 76
+    TOP, RY, RH, PITCH = 112, 170, 74, 82
 
     parent = f.box(322, 2, 440, 70, "システムインプリメント設計（親）",
                    ["必要な仕組み 35 項目（L-01〜L-21・X-01〜X-14）", "現状の突き合わせ・作る順・完了判定（L-10・X-08）"], main=True)
     for x, name, desc in zip(cx, ["AI 駆動開発", "ソリューション", "プロダクトと周辺"],
                              ["Claude Code に何を置き、何を読ませて作らせるか", "置く・つなぐ・守る（ブループリントの同名の段）",
                               "製品の決まりと、成果物・顧客との接点"]):
-        f.band(x, TOP, CW, 436, BG4, _BD)
+        f.band(x, TOP, CW, 470, BG4, _BD)
         f.text(x + 12, TOP + 24, name, NAME, 700)
         f.text(x + 12, TOP + 43, desc, SUB, 400, M)
+    f.front.append(product_icon("Claude", cx[0] + CW - 30, TOP + 8))
     mid = cx[1] + CW / 2
     f.link(parent.bottom, (mid, TOP))
     for x in (cx[0], cx[2]):
         f.link(parent.bottom, (mid, 92), (x + CW / 2, 92), (x + CW / 2, TOP), join=True)
 
     def sub(col, row, name, what, ids, **kw):
-        return f.box(cx[col] + 8, RY + row * PITCH, CW - 16, RH, name, [what, ids], **kw)
+        return f.box(cx[col] + 8, RY + row * PITCH, CW - 16, RH, name, [*what.split("\n"), ids], **kw)
 
-    s01 = sub(0, 0, "01 環境（Claude Code）", "CLAUDE.md・Skill・Subagent・Plugin ほか", "L-01 / X-01〜X-07 / X-10")
+    sub(0, 0, "01 環境（Claude Code）", "CLAUDE.md・Skill・Subagent・Plugin ほか", "L-01 / X-01〜X-07 / X-10", icon="Claude")
     s02 = sub(0, 1, "02 知識からの生成", "台帳・検査 V1〜V8・再現テスト", "L-05 / L-07 / X-13 / X-14")
     sub(0, 2, "08 エージェントチームとハーネス", "要件定義・設計・実装の 3 チーム・hooks", "L-02〜L-04 / L-06 / X-09")
     sub(0, 3, "09 BDD のループ", "Gherkin の仕様書 → テスト → E2E → エビデンス", "L-08 / L-09 / L-10")
     sub(0, 4, "10 ハーネスの知見集", "汎用版と試しの案件で分かったこと", "知見集（仕組みは持たない）")
-    s03 = sub(1, 0, "03 GitHub", "Issue・PR・Actions・CODEOWNERS・ルールセット", "L-11 / L-12")
-    _icon(f, "Claude", s01.x + 8, s01.y + 5, 20)       # アイコンは名前の行の左（補いの行に掛けない）
-    _icon(f, "GitHub", s03.x + 8, s03.y + 5, 20)
-    s04 = sub(1, 1, "04 クラウド（AWS / Vercel）", "選び方・G3 で AWS を使うところ", "L-13 / L-14")
+    s03 = sub(1, 0, "03 GitHub", "Issue・PR・Actions・\nCODEOWNERS・ルールセット", "L-11 / L-12", icon=("GitHub", "GitHub Actions"))
+    s04 = sub(1, 1, "04 クラウド（AWS / Vercel）", "選び方・G3 で AWS を使うところ", "L-13 / L-14", icon=("AWS", "Vercel"))
     sub(2, 0, "05 プロダクトの標準", "共通マスタ・API・イベント・テナント・監査", "X-11 / X-12 / L-19〜L-21")
     sub(2, 1, "06 ドキュメント生成", "MD 原本 → HTML・Word・PowerPoint", "L-16")
     sub(2, 2, "07 顧客からの改修受付", "画面 → CI → AI → 記録", "L-18")
@@ -90,8 +83,8 @@ def impl_map() -> str:
 
     for i, t in enumerate(["02 から 03・04 への矢印 = 02 が使う設定・基盤", "（承認と検査は 03、G3 の AWS は 04）"]):
         f.text(s04.x, s04.b + 26 + i * 18, t, SUB, 400, T)
-    f.text(0, 572, "サブ設計がまだ無い仕組み: L-15・L-17（親 §5.2）", SUB, 700, WARN)
-    f.legend(604, {"main": "この文書（親）", "solid": "親からまとまりへの分け・02 が使う先"})
+    f.text(0, 606, "サブ設計がまだ無い仕組み: L-15・L-17（親 §5.2）", SUB, 700, WARN)
+    f.legend(638, {"main": "この文書（親）", "solid": "親からまとまりへの分け・02 が使う先"})
     return f.svg()
 
 
@@ -101,7 +94,7 @@ def doc_pipeline_v2() -> str:
                         "社内フォーマットを再現できるかは未検証（Q-12）。")
     md = f.box(40, 97, 300, 72, "Markdown", ["原本。Git で差分管理", "ここだけを編集する"], main=True, icon=())
     X, BW = 620, 424
-    html = f.box(X, 3, BW, 68, "HTML", ["読む用・GitHub Pages", "仕組みあり"])
+    html = f.box(X, 3, BW, 68, "HTML", ["読む用・GitHub Pages", "仕組みあり"], icon="GitHub")
     word = f.box(X, 99, BW, 68, "Word", ["要件定義書・設計書", "無し（未実装）"], future=True, tag="未決 Q-10")
     ppt = f.box(X, 195, BW, 68, "PowerPoint", ["企画・投資判断資料", "無し（未実装）"], future=True, tag="未決 Q-11")
     f.link((md.r, md.cy - 20), (480, md.cy - 20), (480, html.cy), html.left)
@@ -125,7 +118,7 @@ def card_review_v2() -> str:
     BW, BH = 160, 60
     card = f.box(160, 20, BW, BH, "画面のカード", "利用者が押す", num=1)
     acc = f.box(346, 125, BW, BH, "受理", "サーバ側で引き当て", num=2)
-    ci = f.box(610, 125, BW, BH, "CI を起動", "workflow_dispatch", num=3)
+    ci = f.box(610, 125, BW, BH, "CI を起動", ["GitHub Actions の", "workflow_dispatch"], num=3, icon="GitHub Actions")
     ai = f.box(736, 230, BW, BH, "AI が実行", "CI の中で動く", num=4)
     rec = f.box(910, 125, BW, BH, "結果を記録", "画面が取りに来る", num=5)
     s = f.start(132, card.cy)

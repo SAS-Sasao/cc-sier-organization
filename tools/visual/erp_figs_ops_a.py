@@ -14,9 +14,9 @@ def org_chart_v2() -> str:
                         "CI・レビュー・記録の仕組みの帯がある。")
     f.text(0, 14, "仮置き。役割の箱だけで、人の割り当て・兼務・決裁の経路は未定（Q-25: 実際の体制 / Q-26: 投資判断の決裁）", SUB, 700, WARN)
 
-    def role(x, y, w, name, sub):
-        b = f.box(x, y, w, 70, name, [sub])
-        f.text(b.cx, y + 64, "担当: 未定", SUB, 700, WARN, "middle")
+    def role(x, y, w, name, sub, icon=()):
+        b = f.box(x, y, w, 70, name, [sub], icon=icon)
+        f.text(b.cx + (14 if icon else 0), y + 64, "担当: 未定", SUB, 700, WARN, "middle")
         return b
 
     top = role(402, 30, 280, "決裁者", "投資判断・顧客合意")
@@ -34,7 +34,7 @@ def org_chart_v2() -> str:
     roles = [("業務・要件", "業務とデータの知識"), ("アーキテクチャ", "方式・データモデル"), ("開発", "AI への指示と確認"),
              ("品質・レビュー", "受け入れ・人が見る変更"), ("インフラ・運用", "AWS・引渡し")]
     for i, (name, sub) in enumerate(roles):
-        b = role(i * 221, 318, 200, name, sub)
+        b = role(i * 221, 318, 200, name, sub, "AWS" if "AWS" in sub else ())
         if i == 2:
             f.link(pm.bottom, b.top, head=False)
         else:
@@ -74,16 +74,16 @@ def dev_loop_v2() -> str:
         return f.box(X(i) + 2, y, 164, h, name, sub, **kw)
 
     cell(0, 156, 56, "人", glyph="user")
-    cell(1, 156, 56, "AI", icon="Claude")
-    cell(2, 156, 56, "AI＋仕組み")
+    cell(1, 156, 56, "AI", ["Claude Code"], icon="Claude")
+    cell(2, 156, 56, "AI＋仕組み", ["Claude と Actions"], icon=("Claude", "GitHub Actions"))
     cell(3, 156, 56, "人", glyph="user")
     cell(4, 156, 56, "仕組み", ["自動で担う"])
-    cell(5, 156, 96, "クラウド / 記録", ["実行環境・記録"])
+    cell(5, 156, 96, "クラウド / 記録", ["実行環境・記録", "本番は AWS", "PoC 段階は Vercel"], icon=("AWS", "Vercel"))
     for i, s in enumerate(["手元", "手元", "CI", "GitHub", "GitHub"]):
-        cell(i, 216, 36, s)
-    for i, s in enumerate(["未決事項台帳・論点", "Skill / Subagent /\nMemory", "L0 → L1 → L2 /\nPlaywright",
-                           "PR レビュー・受入判定", "Actions / Pages", "稼働・task-log・\nCase Bank"]):
-        cell(i, 256, 56, s)
+        cell(i, 216, 36, s, icon={"CI": "GitHub Actions", "GitHub": "GitHub"}.get(s, ()))
+    for i, s in enumerate(["未決事項台帳・論点", "Skill / Memory /\nSubagent", "L0 → L1 → L2 /\nPlaywright",
+                           "PR レビュー・\n受入判定", "Actions / Pages", "稼働・task-log・\nCase Bank"]):
+        cell(i, 256, 56, s, icon={1: "Claude", 3: "GitHub", 4: ("GitHub Actions", "GitHub")}.get(i, ()))
     f.box(X(0) + 2, 324, W - X(0) - 2, 52, "未決事項台帳 / task-log / Case Bank", ["周回ごとに更新され次の入力になる"])
 
     f.legend(398, {"badge": "工程の順", "solid": "次の工程へ進む", "dash": "戻り（次の周回・やり直し）"})

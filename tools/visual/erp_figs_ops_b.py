@@ -1,5 +1,5 @@
 """PJ 運営の頁の図（週次スケジュール N-01・フェーズ × 成果物 R-03）。"""
-from erp_parts import AC, BG2, BG3, BG4, DG, M, NAME, SUB, T, W, Fig
+from erp_parts import AC, BG2, BG3, BG4, DG, M, NAME, SUB, T, W, Fig, product_icon, tw
 
 
 # ── N-01 事前整理の週次計画 ──
@@ -23,14 +23,17 @@ def week_plan_v2() -> str:
         f.chevron(x1, x2, 0, 48, name, sub, alt=i % 2 == 1)
 
     # 横の帯（企画・オーナーの判断・アーキ・インプリ）
-    def lane(y, h, names, subs, fill, person=False):
+    def lane(y, h, names, subs, fill, person=False, product=""):
         f.back.append(f'<rect x="0" y="{y:g}" width="1000" height="{h:g}" fill="{fill}" stroke="var(--border)"/>')
         f.back.append(f'<rect x="0" y="{y:g}" width="104" height="{h:g}" fill="{BG4}" stroke="var(--border)"/>')
-        tot = 18 * len(names) + 17 * len(subs) + (22 if person else 0)
+        tot = 18 * len(names) + 17 * len(subs) + (22 if person else 26 if product else 0)
         yy = y + (h - tot) / 2
         if person:
             f.back.append(DG.glyph("user", 8, yy, 18, T))
             yy += 22
+        if product:
+            f.back.append(product_icon(product, 6, yy, 22))
+            yy += 26
         yy += 14
         for s in names:
             f.text(6, yy, s, NAME, 700)
@@ -41,8 +44,8 @@ def week_plan_v2() -> str:
 
     lane(54, 92, ["柱 1 企画"], ["費用・", "ターゲット・", "ブランド・マーケ"], BG2)
     lane(150, 124, ["オーナー", "の判断"], ["その週に", "決めていただく"], BG3, person=True)
-    lane(278, 102, ["柱 2 アーキ"], ["ブループリント"], BG2)
-    lane(384, 108, ["柱 3 インプリ"], ["インプリメント", "設計の素案"], BG2)
+    lane(278, 102, ["柱 2 アーキ"], ["ブループリント"], BG2, product="AWS")
+    lane(384, 108, ["柱 3 インプリ"], ["インプリメント", "設計の素案"], BG2, product="Claude")
 
     # 年末年始（休み）の列
     f.back.append(f'<rect x="396" y="0" width="50" height="492" fill="{BG4}" stroke="var(--border2)"/>')
@@ -77,7 +80,7 @@ def week_plan_v2() -> str:
          box("P5", by, bh, "整合の確認"),
          box("P6", by, bh, "通し読み", ["ブループリント"])]
     cy, ch = 399, 78
-    c = [box("P2", cy, ch, "位置づけの案", ["システムインプリメント", "設計・サブ設計 7 本・", "AI 駆動開発の将来像"]),
+    c = [box("P2", cy, ch, "位置づけの案", ["システムインプリメント", "設計・サブ設計 10 本", "AI 駆動開発の将来像"]),
          box("P3", cy, ch, "穴の明示", ["2 月に決めること"]),
          box("P4", cy, ch, "小さな試行", ["（任意）"], future=True),
          box("P5", cy, ch, "素案の確定"),
@@ -131,17 +134,19 @@ def phase_deliverables_v2() -> str:
         f.lane(ys[i], hs[i], name, head=116, alt=i % 2 == 1, glyph="")
 
     # 全フェーズで使う帯
-    def band(row, title, lines):
+    def band(row, title, lines, icons=()):
         y, h = ys[row], hs[row]
         f.band(col(0), y + 5, W - col(0) - 6, h - 10, f"color-mix(in srgb,{AC} 10%,{BG2})")
         yy = y + (h - 18 - 17 * len(lines)) / 2 + 14
         f.text(col(0) + 14, yy, title, NAME, 700)
+        for k, p in enumerate(icons):
+            f.front.append(product_icon(p, col(0) + 22 + tw(title, NAME) * .94 + k * 24, yy - 16, 20))
         for s in lines:
             yy += 18
             f.text(col(0) + 14, yy, s, SUB, 400, M)
 
     band(5, "標準ドキュメント（全フェーズで使う）",
-         ["E-5 AI 駆動開発標準 ／ E-6 GitHub 運用標準 ／", "E-7 クラウド標準"])
+         ["E-5 AI 駆動開発標準 ／ E-6 GitHub 運用標準 ／", "E-7 クラウド標準（AWS / Vercel）"], ("GitHub", "AWS", "Vercel"))
     band(6, "管理ドキュメント（全フェーズで使う）", ["F-1 未決事項台帳 ／ PJ 運営ガイド ／ F-3 WBS・体制図"])
 
     def node(row, c, name, subs):
