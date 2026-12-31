@@ -1,0 +1,545 @@
+"""ERP のアーキテクチャの頁（01〜03）の図。共通の部品（erp_parts.py）で描く。1 つの関数が 1 枚。"""
+from erp_parts import AC, BG2, BG3, BG4, DG, M, NAME, SUB, T, W, WARN, Fig, tw
+
+_BD = "var(--border)"
+
+
+def _icon(f, name, x, y, size=22):
+    f.front.append(DG.icon_svg(next(i for i in DG.icons()["icons"] if i["name"] == name), x, y, size))
+
+
+def _area(f, x, y, w, h, title="", *, fill=BG4, stroke=M, dash=False):
+    """名前つきの枠（線を付けない地）。題は左上。"""
+    d = ' stroke-dasharray="6 4"' if dash else ""
+    f.edge(x, y, w, h)
+    f.back.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="8" fill="{fill}" stroke="{stroke}"{d}/>')
+    if title:
+        f.text(x + 10, y + 20, title, NAME, 700)
+
+
+def _layers(f, y, on):
+    """システム構成のレイヤー（図 A-19）のどこを描いた図か。太い枠がこの図の層。"""
+    f.text(W - 6, y + 4, "システム構成のレイヤー（図 A-19）での位置。太い枠がこの図の層", SUB, 400, M, "end")
+    chips = [("L1", "L1 利用者接点"), ("GW", "入口バー"), ("L2", "L2 拡張・自動化"), ("L3", "L3 業務アプリ"),
+             ("L4", "L4 サービス HUB"), ("L5", "L5 データ基盤"), ("L6", "L6 分析・活用"), ("L7", "L7 実行基盤"),
+             ("X", "横断 3 帯")]
+    ws = [tw(t, SUB) + 16 for _, t in chips]
+    x = W - 6 - sum(ws) - 4 * (len(ws) - 1)
+    for (k, t), w in zip(chips, ws):
+        hit = k in on
+        st = f'fill="{DG.SYSF}" stroke="{AC}" stroke-width="2.4"' if hit else f'fill="{BG2}" stroke="{_BD}" stroke-width="1"'
+        f.front.append(f'<rect x="{x:g}" y="{y + 13:g}" width="{w:g}" height="22" rx="11" {st}/>')
+        f.text(x + w / 2, y + 28.3, t, SUB, 700 if hit else 400, T if hit else M, "middle")
+        x += w + 4
+
+
+# ── Y-01 目標 120 億への道筋 ──
+def revenue_path_v2() -> str:
+    f = Fig("Y01", 348, "目標 120 億への道筋。現状はブループリントの記載で 6 億、18 万ライセンス × 400 円 × 12 か月の計算では 8.64 億。"
+                        "月額 8,000 円で既存 18 万ライセンスの 30% が移行すると 51.8 億、50% で 86.4 億、69%（12.5 万ライセンス）で 120 億、全数で 172.8 億。")
+    X0, K, Y0, P = 320, 3.6, 34, 44
+    rows = [("現状（ブループリントの記載）", "6 億", 6.0, "base", ""),
+            ("現状（18 万 Lic × @400 円 × 12 か月）", "8.64 億", 8.64, "base", "記載と 1.44 倍ずれる（Q-15）"),
+            ("@8,000 円で 30% が移行（5.4 万 Lic）", "51.8 億", 51.84, "", ""),
+            ("@8,000 円で 50% が移行（9 万 Lic）", "86.4 億", 86.4, "", ""),
+            ("@8,000 円で 69% が移行（12.5 万 Lic）", "120 億", 120.0, "hit", "ここで目標に届く"),
+            ("@8,000 円で全数が移行（18 万 Lic）", "172.8 億", 172.8, "", "")]
+    col = {"base": M, "": AC, "hit": DG.OK}
+    tx = X0 + 120 * K
+    for i, (lab, val, v, kind, note) in enumerate(rows):
+        y = Y0 + i * P
+        c = col[kind]
+        if i % 2 == 0:
+            f.back.append(f'<rect x="0" y="{y - 6}" width="{W}" height="{P}" fill="{BG4}"/>')
+        f.text(10, y + 21, lab, NAME, 700 if kind == "hit" else 400)
+        bw = v * K
+        f.back.append(f'<rect x="{X0}" y="{y + 3}" width="{bw:.1f}" height="26" rx="3" '
+                      f'fill="color-mix(in srgb,{c} {60 if kind == "hit" else 34}%,{BG2})" stroke="{c}" stroke-width="1.4"/>')
+        f.text(X0 + bw + 8, y + 21, val, NAME, 700)
+        if note:
+            f.text(X0 + bw + 8 + (66 if kind == "hit" else 78), y + 21, note, SUB, 700, DG.OK if kind == "hit" else WARN)
+    end = Y0 + len(rows) * P - 6
+    f.front.append(f'<path d="M{tx:g} 22 V{end}" fill="none" stroke="{T}" stroke-width="2.4"/>')
+    f.text(tx, 16, "目標 120 億", NAME, 700, T, "middle")
+    f.text(10, end + 22, "ライセンス数 × 月額 × 12 か月。含めていないもの: 新規顧客の獲得・初期移行費用・受託追加開発・AX コンサルフィー", SUB, 400, M)
+    f.text(10, end + 40, "確認できていないこと: 120 億が年額か 5 年累計か ／ 18 万 Lic が何を数えた数字か（Q-15）", SUB, 400, M)
+    f.H = end + 48
+    return f.svg()
+
+
+# ── Y-07 DX レベルの判定と入口への振り分け（案）──
+def dx_level_map_v2() -> str:
+    f = Fig("Y07", 626, "DX レベルの判定と入口への振り分けの案。上は成熟度レベル 0〜5 の段で、レベル 3 以下が狙う範囲、"
+                        "4 と 5 を入れるかは未決。下は判断の流れで、戦略・体制と IT システムの 2 群のレベルで 4 つの入口に分ける。")
+    f.text(0, 16, "成熟度レベル（全設問に共通の考え方）と、狙う範囲", NAME, 700)
+    lv = [("未着手", 0), ("一部の部門で散発的", 1), ("全社戦略・一部の部門", 2),
+          ("全社戦略・各部門", 3), ("不断の見直し・部門横断", 4), ("社会価値を創出", 5)]
+    BW, STEP, BASE = 172, 182.4, 134
+    for i, (s, n) in enumerate(lv):
+        h = 50 + i * 10
+        f.box(i * STEP, BASE - h, BW, h, f"レベル {n}", s, main=i <= 3, future=i > 3)
+    for a, b, tone, label, dash in [(0, 1, f"color-mix(in srgb,{WARN} 16%,{BG3})", "DX が進んでいない", False),
+                                    (2, 3, f"color-mix(in srgb,{DG.OK} 16%,{BG3})", "既存システムの移行の対象（オーナー決定 12/18）", False),
+                                    (4, 5, BG4, "狙う範囲に入れるかは未決（N40）", True)]:
+        x, w = a * STEP, (b - a) * STEP + BW
+        f.back.append(f'<rect x="{x:g}" y="140" width="{w:g}" height="26" rx="4" fill="{tone}" stroke="{M}"'
+                      f'{" stroke-dasharray=" + chr(34) + "6 4" + chr(34) if dash else ""}/>')
+        f.text(x + w / 2, 158, label, NAME, 700, T, "middle")
+
+    f.text(0, 204, "2 群のレベルで、入口へ振り分ける（群への当て方と振り分けは案）", NAME, 700)
+    O_X, O_W, O_H = 748, W - 748, 62
+    oy = [222, 296, 388, 462]
+    outs = [("AX コンサル → AX マイグレーション", ["経営の DX が未着手で、システムも足かせ", "業務の見直しから入る"]),
+            ("AX マイグレーション（道筋 1）", ["全社戦略はあるが、システムが足かせ", "移行先として GrowthNow"]),
+            ("AX コンサルティング（道筋 2）", ["IT の方針はあるが、DX 戦略が不明確", "業務の見直しから GrowthNow へ"]),
+            ("既存システムの移行", ["戦略もシステムもあるが部門ごとの寄せ集め", "GrowthNow へ移す（オーナー決定 12/18）"])]
+    o = [f.box(O_X, y, O_W, O_H, n, s, tone="sys") for y, (n, s) in zip(oy, outs)]
+    cy = (oy[0] + oy[3] + O_H) / 2
+    st = f.start(10, cy)
+    ask = f.box(34, cy - 40, 176, 80, "2 群のレベルを\n聞き取る", ["戦略・体制: 4・10・17", "IT: 23・24・25"])
+    d1 = f.diamond(308, cy, 150, 62, "2 群とも 3 以下")
+    d2 = f.diamond(490, cy, 120, 56, "IT が 0〜1")
+    ya, yb = (o[0].cy + o[1].cy) / 2, (o[2].cy + o[3].cy) / 2
+    d3 = f.diamond(624, ya, 120, 56, "戦略が 0〜1")
+    d4 = f.diamond(624, yb, 120, 56, "戦略が 0〜1")
+    no = f.box(208, 462, 200, 62, "狙う範囲に\n入れるかは未決", "どちらかが 4 以上。N40", future=True)
+    f.link(st.right, ask.left)
+    f.link(ask.right, d1.left)
+    f.link(d1.right, d2.left, label="はい", at=((d1.r + d2.x) / 2, cy - 7))
+    f.link(d1.bottom, no.top, dash=True, label="いいえ", at=(d1.cx + 8, (d1.b + no.y) / 2 + 4), anchor="start")
+    f.link(d2.top, (d2.cx, d3.cy), d3.left, label="はい", at=(d2.cx + 8, d3.cy - 7), anchor="start")
+    f.link(d2.bottom, (d2.cx, d4.cy), d4.left, label="いいえ", at=(d2.cx + 8, d4.cy - 7), anchor="start")
+    for d, a, b in ((d3, o[0], o[1]), (d4, o[2], o[3])):
+        gx = d.r + 14
+        f.link(d.right, (gx, d.cy), (gx, a.cy), a.left, label="はい", at=(gx + 8, a.cy - 7), anchor="start")
+        f.link(d.right, (gx, d.cy), (gx, b.cy), b.left, label="いいえ", at=(gx + 8, b.cy + 16), anchor="start", join=True)
+    f.legend(554, {"main": "狙う範囲（レベル 3 以下。D-16）", "future": "入れるかは未決", "start": "始まり",
+                   "diamond": "分かれ道", "solid": "振り分けの流れ（案）", "dash": "未決の側"})
+    f.text(0, 596, "レベルの定義は「DX推進指標」のガイダンス（経済産業省・IPA、2026 年 8 月）PDF の p.18。", SUB, 400, M)
+    f.text(0, 614, "設問の絞り込み・群の分け方・振り分けは案で、オーナー未確認。群のレベルを決めるしきい値は未決（N40）。", SUB, 400, M)
+    return f.svg()
+
+
+# ── Y-08 最終的なターゲット ──
+def target_map_v2() -> str:
+    f = Fig("Y08", 508, "最終的なターゲット。左は条件を入れ子の枠で絞った図で、法人 233 万社・企業 163 万社、中小企業・年商 20 億円以上、"
+                        "製造と販売が主、DX レベル 3 以下の順に内側へ。一番内側をレベル 0〜1 と 2〜3 に分ける。右はどこから当たるか。")
+    frames = [(0, 0, 730, 462, "法人 233 万社・企業 163 万社", "ブループリントの数字（関係と国内かは未確認）"),
+              (14, 40, 702, 410, "中小企業・年商 20 億円以上（目安）", "社数は未確認"),
+              (28, 80, 674, 358, "製造（生産管理）・販売が主", "社数は未確認")]
+    for i, (x, y, w, h, t, note) in enumerate(frames):
+        _area(f, x, y, w, h, t, fill=BG4 if i % 2 == 0 else BG2)
+        f.text(x + w - 12, y + 20, note, SUB, 400, M, "end")
+    f.use("main")
+    x, y, w, h = 42, 120, 646, 306
+    f.edge(x, y, w, h)
+    f.back.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{DG.SYSF}" stroke="{AC}" stroke-width="2.6"/>')
+    f.text(x + 12, y + 24, "DX レベル 3 以下 — 狙う顧客（D-16）", NAME, 700)
+    f.text(x + w - 12, y + 24, "レベル 4〜5 は未決（N40）", SUB, 400, M, "end")
+    f.box(56, 160, 302, 252, "レベル 0〜1\nDX が進んでいない",
+          ["入口: AX コンサルティング・", "AX マイグレーション（道筋 1・2）", "訴求: 守り。二重入力と突合を",
+           "減らす（案）", "業務の見直しとシステムの", "入れ替えの両方が要る（案）"])
+    f.box(372, 160, 302, 252, "レベル 2〜3\n既存システムの移行の対象",
+          ["入口: AX マイグレーション、", "または直接の導入（未確認）", "訴求: 攻め。1 つに持った", "データで経営を決める（案）",
+           "部門ごとのシステムの寄せ集めを", "1 つにまとめる（案）"])
+
+    f.text(780, 14, "どこから当たるか", NAME, 700)
+    kw = dict(shape="external", tone="ext")
+    c1 = f.box(780, 26, 304, 140, "既存: 勤怠・経費・\n明細の利用企業",
+               ["830 社・18 万 Lic と読める（Q-15）", "アップセル（道筋 3。D-16）", "勤怠・経費・明細 → HCM・会計",
+                "→ ERP（案）。条件に合わない", "企業は HCM・会計まで（案）"], **kw)
+    c2 = f.box(780, 178, 304, 138, "既存: 案件で取引の\nある企業",
+               ["ERP カスタマイズ・AX は置き換え（案）", "SES・ERP と無関係の受託は", "クロスセルにもなる（見立て）",
+                "数と内訳は未確認"], **kw)
+    c3 = f.box(780, 328, 304, 108, "新規", ["入口の事業から（道筋 1・2。D-16）", "AX マイグレーション・AX コンサル",
+                                          "届け方はマーケティング素案（A-9）"], **kw)
+    f.link(c1.left, (716, c1.cy))
+    f.link(c2.left, (688, c2.cy), dash=True)
+    f.link(c3.left, (688, c3.cy))
+    f.legend(486, {"shape:external": "当たり始める先", "main": "狙う顧客", "solid": "決定（D-16）の当たり方",
+                   "dash": "売り方が案・見立てで未決"})
+    return f.svg()
+
+
+# ── A-19 システム構成のレイヤー ──
+def system_layers() -> str:
+    """層の名前・並び・色・形は図 A-01（erp_figs.architecture_v2）とそろえる。言うのは層の決まりだけ。"""
+    f = Fig("A19", 942, "システム構成のレイヤー。上から利用者、拡張・自動化、入口、業務アプリ、サービス HUB、"
+                        "データ基盤、分析、実行基盤の順で、下に横断の 3 帯。同期は入口を通り、業務アプリは自分のスキーマだけを読み書きし、"
+                        "会計への書き込みは仕訳ゲートウェイの 1 経路。")
+    CX, R = 150, 1058
+
+    def layer(y, h, key, name, whole=False):
+        (f.target if whole else f.band)(8, y, W - 16, h, BG4)
+        f.text(16, y + 20, key, SUB, 400, M)
+        for i, s in enumerate(name.split("\n")):
+            f.text(16, y + 40 + i * 18, s, NAME, 700)
+
+    w6 = (R - CX - 50) / 6
+    col = lambda i: CX + i * (w6 + 10)
+
+    # L1・L2・入口
+    layer(0, 62, "L1 利用者接点", "利用者")
+    u1 = f.box(150, 8, 280, 46, "社員・店舗スタッフ", "画面から使う（枠組みは未決）", glyph="user", num=1)
+    u2 = f.box(454, 8, 280, 46, "顧客企業の利用者", "企業 SSO で入る", glyph="user")
+    u3 = f.box(758, 8, 300, 46, "外部システム・取引先", "API・ファイル連携", shape="external", tone="ext")
+    layer(68, 66, "L2 本体の外側", "拡張・自動化")
+    x1 = f.box(230, 76, 236, 50, "顧客改修機構", "線引きは未決（Q-01）", shape="app", tone="sys")
+    x2 = f.box(518, 76, 236, 50, "ノーコード設定", "顧客が足す項目（ext）", shape="app", tone="sys")
+    x3 = f.box(806, 76, 252, 50, "AI エージェント", "Claude（D-11）。経路は未決", shape="app", tone="sys")
+    layer(146, 60, "層ではなくバー", "入口")
+    gw = f.box(CX, 152, R - CX, 48, "API ゲートウェイ（同期の単一入口）", "認証・監査・課金計測を必ず通す。自作の薄い層（仮置き）",
+               shape="api", tone="sys", num=2)
+    for u, x in ((u1, 190), (u2, 490), (u3, 780)):
+        f.link((x, u.b), (x, gw.y))
+    for b in (x1, x2, x3):
+        f.link(b.bottom, (b.cx, gw.y))
+
+    # L3
+    layer(222, 100, "L3 業務アプリ", "業務アプリ\n（取引の正本）", whole=True)
+    apps = [("販売管理", ["ベータ版"], None), ("生産管理", ["PoC", "言語は仮置き"], None),
+            ("店舗管理・購買", ["有無と中身は", "未確認"], "未決 Q-31"), ("HCM", ["ほぼ完成"], None),
+            ("勤怠・経費・明細", ["群の分けは仮"], "未決 Q-39"), ("会計", ["群の分けは未決"], "未決 Q-39")]
+    ab = [f.box(col(i), 244, w6, 68, n, s, tag=t, shape="app", tone="sys") for i, (n, s, t) in enumerate(apps)]
+    f.link(gw.bottom, (gw.cx, 222))
+
+    # L4
+    layer(350, 96, "L4 サービス HUB", "すぐに要る\n共通の処理")
+    f.tag(96, 428, "未決 N21")
+    api = f.box(210, 366, 122, 66, "同期 API", ["照会・引当", "採番"], shape="api", tone="sys")
+    ctx = f.box(356, 366, 214, 66, "共通トランザクション", ["在庫の照会・引当・移動・ロット", "採番。与信・承認は候補（N22・N3）"],
+                shape="app", tone="sys")
+    f.box(580, 366, 96, 66, "取込", ["ファイル・", "SFTP"], shape="app", tone="sys")
+    evt = f.box(704, 366, 122, 66, "イベント", ["Outbox 中継", "仮置き Q-34"], shape="queue", tone="sys")
+    jgw = f.box(846, 366, 110, 66, "仕訳\nゲートウェイ", "仕訳の経路", shape="app", tone="sys")
+    f.link((318, ab[1].b), (318, api.y), label="同期 API", at=(310, 340), anchor="end")
+    f.link(api.right, ctx.left)
+    f.link(evt.right, jgw.left)
+
+    # L5
+    layer(474, 196, "L5 データ基盤", "データ HUB\n（唯一の\n正式データ）")
+    f.text(16, 580, "DB は 1 クラスタ", SUB, 400, M)
+    f.text(16, 597, "（仮置き。N27）", SUB, 400, M)
+    f.badge(122, 490, "3")
+    sc = {i: f.box(col(i), 490, w6, 56, n, s, shape="db", tone="sys")
+          for i, n, s in ((0, "sales", "販売"), (1, "production", "生産"), (3, "hcm", "HCM"), (5, "accounting", "書くのは仕訳 GW"))}
+    for i, s in enumerate(["店舗・購買・勤怠・", "経費・明細のスキーマは", "未割り当て"]):
+        f.text(col(4) + w6 / 2, 506 + i * 16, s, SUB, 400, M, "middle")
+    hub = f.box(150, 574, 280, 88, "hub = データ HUB（SoR）",
+                ["ゴールデンマスタ（登録の場所は N26）", "両方の正本（D-13）", "アプリの業務ロジックの結果（D-15）"], shape="db", tone="sys")
+    itg = f.box(460, 574, 300, 88, "サービス HUB のデータ", ["integration（Outbox・ジョブ・取込）", "在庫のいまの値・採番の連番・冪等キー",
+                                                        "置き場所は未決（N27）"], shape="db", tone="sys")
+    f.box(784, 574, 274, 88, "ext", ["顧客が足した項目", "（拡張機構の持ち物）"], shape="db", tone="sys")
+    # 自分のスキーマだけを読み書き
+    for i, x in ((0, 196), (1, 346), (3, 690), (5, 1008)):
+        f.link((x, ab[i].b), (x, sc[i].y), both=True)
+    f.link(jgw.bottom, (jgw.cx, 460), (966, 460), (966, sc[5].y), label="仕訳はここだけ", at=(894, 456))
+    f.link((540, ctx.b), (540, itg.y), label="すぐに更新", at=(548, 564), anchor="start")
+    f.link((250, sc[0].b), (250, hub.y), dash=True, label="確定した分を同期（D-14。線は販売の例）", at=(258, 565), anchor="start")
+    f.link(itg.left, hub.right, dash=True)
+    f.link(hub.left, (138, hub.cy), (138, 322), dash=True)
+    f.text(132, 336, "hub のマスタは", SUB, 400, T, "end")
+    f.text(132, 350, "読むだけ", SUB, 400, T, "end")
+
+    # L6・L7・横断
+    layer(686, 68, "L6 分析・活用", "分析\n（将来）")
+    lake = f.box(150, 694, 270, 52, "データレイク", "分析用の写し", shape="storage", tone="sys", future=True)
+    f.box(444, 694, 260, 52, "意味の目録", "原本は GitHub（N7）", shape="app", tone="sys", future=True)
+    f.box(728, 694, 330, 52, "DWH・組み込み BI（C-7）", "集計して画面に出す", shape="db", tone="sys", tag="未決 Q-32", future=True)
+    f.link((236, hub.b), (236, lake.y), dash=True, label="分析へコピー", at=(244, 682), anchor="start")
+    layer(760, 56, "L7 実行基盤", "実行基盤")
+    f.box(150, 766, 556, 44, "本番は AWS（D-12）", "アプリ・拡張・イベント・保存と鍵を載せる")
+    f.box(730, 766, 328, 44, "PoC 段階は Vercel", "D-12")
+    layer(822, 66, "横断 3 帯", "全部に効く")
+    f.box(150, 828, 370, 54, "A 認証・認可・テナント", ["1 L1 で識別 → 2 入口で確定", "→ 3 L5 で行の権限（RLS）"], align="start", shape="auth")
+    f.box(532, 828, 262, 54, "B 監査・記録・法令", ["操作の記録（TR-73 は候補）", "訂正・削除の履歴（電帳法）・保存"], align="start", shape="app")
+    f.box(806, 828, 252, 54, "C 運用", "ジョブ・監視・課金・リリース", align="start", shape="monitor")
+    f.legend(904, {"badge": "テナントを効かせる 3 か所", "shape:external": "外のシステム", "shape:app": "アプリ・処理", "shape:api": "API",
+                   "shape:queue": "イベント", "shape:db": "DB", "shape:storage": "ファイル", "shape:auth": "認証", "shape:monitor": "運用",
+                   "future": "将来作る", "tag": "未決", "target": "枠に着く線 = 中の全部が相手",
+                   "solid": "すぐに呼ぶ・読み書き", "dash": "同期・配信・コピー"})
+    return f.svg()
+
+
+# ── E-01 システム全体構成（仮案）──
+_PLACE = {"pub": WARN, "pri": AC, "iso": DG.NG, "out": M}
+
+
+def _dot(f, x, y, kind):
+    f.marks.append((x - 5, y - 5, x + 5, y + 5, f"置き場所 {x:g},{y:g}"))
+    f.front.append(f'<circle cx="{x:g}" cy="{y:g}" r="5" fill="{BG2 if kind == "out" else _PLACE[kind]}" '
+                   f'stroke="{_PLACE[kind]}" stroke-width="1.6"/>')
+
+
+def system_landscape_v2() -> str:
+    f = Fig("E01", 974, "システム全体構成の仮案。左に利用者と外のシステム、AWS の中に入口、業務アプリ、サービス HUB、データ、ワーカー、"
+                        "保存・横断・分析を置き、データの流れを 13 の番号で示す。下は開発とリリースの流れ。")
+    f.frame(160, 0, 924, 778, "AWS（本番。D-12）", icon="aws_cloud",
+            sub="東京リージョンを想定・単一リージョン。PoC 段階の Vercel はこの図の外")
+
+    def node(x, y, w, h, name, subs=(), place=None, **kw):
+        b = f.box(x, y, w, h, name, subs, **{"tone": "sys", **kw})
+        if place:
+            _dot(f, x + 5, y + 1, place)
+        return b
+    ext = dict(shape="external", tone="ext")
+    user = f.box(0, 40, 140, 56, "利用者", "ブラウザ", glyph="user")
+    idp = f.box(0, 112, 140, 56, "顧客の\nID 基盤", "SAML / OIDC", **ext)
+    api_ex = f.box(0, 184, 140, 148, "API で\nつなぐ相手", ["決済代行", "電子インボイス", "（Peppol）", "行政の電子申請",
+                                                       "（将来）", "銀行 API（将来）"], **ext)
+    file_ex = f.box(0, 530, 140, 238, "ファイルで\nつなぐ相手", ["顧客の現行システム", "（移行）", "銀行（振込・", "入金明細）",
+                                                          "行政（e-Tax・", "eLTAX・e-Gov）", "会計事務所（仕訳）", "取引先（EDI）"], **ext)
+    # 入口（VPC の外。NAT だけ公開サブネット）
+    cf = node(172, 40, 148, 56, "CloudFront\n+ AWS WAF", "画面の配信・防御", "out", icon="Amazon CloudFront", shape="api")
+    cog = node(172, 112, 148, 56, "Amazon\nCognito", "認証・企業 SSO", "out", icon="Amazon Cognito")
+    nat = node(172, 230, 148, 56, "NAT Gateway", ["出力ワーカーの", "外向きの出口"], "pub")
+    tr = node(172, 560, 148, 62, "AWS Transfer\nFamily", "SFTP の受け口", "out", icon="AWS Transfer Family", shape="api")
+    s3in = node(172, 642, 148, 62, "S3 取込\nバケット", "原本を置く", "out", icon="Amazon S3", shape="storage")
+    s3out = node(172, 714, 148, 56, "S3 出力\nバケット", [], "out", icon="Amazon S3", shape="storage")
+    alb = node(352, 40, 88, 56, "ALB", "負荷分散", "pub")
+    agw = node(464, 40, 396, 56, "API ゲートウェイ（自作の薄い層）", "認証の検証・テナント確定・監査・計測", "pri", shape="api")
+
+    # 業務アプリ
+    apps = f.target(352, 122, 272, 278, BG4)
+    f.text(362, 142, "業務アプリ（ECS on Fargate）", NAME, 700)
+    f.text(362, 159, "コンテナの土台は Ubuntu（仮）", SUB, 400, M)
+    node(362, 170, 121, 58, "販売管理", ["Python", "ベータ版"], "pri", shape="app")
+    node(493, 170, 121, 58, "生産管理", ["PoC", "Java と仮置き"], "pri", shape="app")
+    node(362, 240, 121, 70, "HCM", ["ほぼ完成", "言語は未確認"], "pri", shape="app")
+    acc = node(493, 240, 121, 70, "会計・勤怠\nほか", "経費・明細も", "pri", shape="app", future=True, tag="未決 Q-39")
+    node(362, 322, 121, 70, "店舗管理\n購買", "有無が未確認", "pri", shape="app", future=True, tag="未決 Q-31")
+    extai = node(493, 322, 121, 70, "拡張・AI", ["顧客改修・Claude"], "pri", shape="app")
+    lam = node(493, 416, 121, 60, "Lambda", ["拡張の実行。", "Claude は経路未決"], "out")
+
+    # サービス HUB
+    _area(f, 652, 122, 208, 348)
+    f.text(662, 142, "サービス HUB（SoE）", NAME, 700)
+    f.text(662, 159, "方式は未決（N21）", SUB, 400, M)
+    mdm = node(660, 170, 192, 58, "ハブサービス（MDM）", ["動くのはここ。", "データはデータ HUB"], "pri", shape="app")
+    jgw = node(660, 246, 192, 58, "仕訳ゲートウェイ", "仕訳の唯一の経路", "pri", shape="api")
+    eb = node(660, 328, 192, 56, "EventBridge→SQS", "購読ごとのキュー", "out", shape="queue", icon="Amazon EventBridge")
+    obx = node(660, 406, 192, 52, "Outbox リレー", "未送信を取り出して送る", "pri", shape="app")
+
+    # データ
+    X, Y, DW, DH = 352, 500, 508, 112
+    f.use("shape:db")
+    f.edge(X, Y, DW, DH, "db")
+    f.back.append(DG.shape_svg("db", X, Y, DW, DH, stroke=AC, fill=DG.SYSF, sw=2))
+    _icon(f, "Amazon Aurora", X + 14, Y + 14)
+    f.text(X + 44, Y + 30, "Amazon Aurora PostgreSQL", NAME, 700)
+    f.text(X + DW - 14, Y + 30, "隔離サブネット", SUB, 400, M, "end")
+    f.text(X + 14, Y + 50, "書き込み 1 + 読み取り 1（複数 AZ）。行レベルセキュリティでテナントを分離", SUB, 400, M)
+    f.text(X + 14, Y + 68, "hub = データ HUB（SoR）、ほかは各アプリなど（N27）。スキーマ 7 つ（仮）", SUB, 400, M)
+    sx = X + 14
+    for nm, w in (("hub", 44), ("sales", 52), ("production", 82), ("hcm", 46), ("accounting", 84), ("integration", 86), ("ext", 40)):
+        f.box(sx, Y + 78, w, 24, nm, size=SUB)
+        sx += w + 7
+    _dot(f, X + 5, Y + 1, "iso")
+
+    # ワーカー
+    f.text(352, 728, "ワーカー（ECS on Fargate）", SUB, 700, M)
+    imp = node(352, 640, 152, 62, "取込ワーカー", ["件数・合計を", "照合して登録"], "pri", shape="app")
+    job = node(524, 640, 152, 62, "ジョブワーカー", ["締め・集計などの", "非同期の処理"], "pri", shape="batch")
+    outw = node(696, 640, 164, 72, "出力・外部連携\nワーカー", ["ファイル生成と", "外部 API 呼び出し"], "pri", shape="app")
+
+    # 保存・横断・分析
+    s3ev = node(886, 40, 190, 58, "S3 証憑・帳票", "バケット（Object Lock）", "out", icon="Amazon S3", shape="storage")
+    f.box(886, 122, 190, 212, "横断（全体に効く）",
+          ["CloudTrail: 操作の記録", "CloudWatch: 監視・ログ", "KMS: 暗号鍵", "Secrets Manager: 接続情報", "Backup: 復元は全テナント単位",
+           "GuardDuty: 脅威の検知", "EventBridge Scheduler:", "定期ジョブの起動", "SES: メール送信"])
+    _area(f, 878, 428, 206, 318, "分析基盤", fill=BG2, dash=True)
+    f.text(1074, 448, "未決 Q-32", SUB, 700, WARN, "end")
+    lake = node(896, 516, 180, 66, "S3 データレイク", ["Iceberg + AWS Glue"], "out", shape="storage", future=True, icon="Amazon S3")
+    red = node(896, 604, 180, 70, "Amazon Redshift\nServerless", "集計済みのデータ", "pri", shape="db", future=True)
+    for i, s in enumerate(["組み込み分析の画面は", "API ゲートウェイ経由で", "照会する。BI ツールを", "別に持たない前提"]):
+        f.text(981, 690 + i * 15, s, SUB, 400, T, "middle")
+
+    # 流れ
+    num = lambda x, y, n, c=AC: f.mark(x, y, str(n), c)
+    f.link(user.right, cf.left); num(156, user.cy, 1)
+    f.link(idp.right, cog.left, both=True); num(156, cog.cy, 2)
+    f.link(cf.right, alb.left); num(336, cf.cy, 3)
+    f.link(alb.right, agw.left)
+    f.link((548, agw.b), (548, apps.y))
+    f.link((614, mdm.cy), mdm.left, both=True); num(638, mdm.cy, 4)
+    f.link((420, apps.b), (420, Y)); num(420, 448, 5)
+    f.link((756, Y), obx.bottom, dash=True); num(756, 480, 6)
+    f.link(obx.top, eb.bottom, dash=True)
+    f.link(eb.top, (eb.cx, jgw.b), dash=True)
+    f.link(jgw.left, (acc.r, jgw.cy)); num(638, jgw.cy, 7)
+    f.link(extai.bottom, lam.top)
+    f.link(file_ex.r and (file_ex.r, tr.cy), tr.left); num(156, tr.cy, 8, WARN)
+    f.link((200, tr.b), (200, s3in.y))
+    f.link((s3in.r, imp.cy), imp.left); num(336, imp.cy, 9, WARN)
+    f.link((imp.cx, imp.y), (imp.cx, Y + DH))
+    f.link((job.cx, job.y), (job.cx, Y + DH), both=True)
+    f.link((790, Y + DH), (790, outw.y))
+    f.link((730, outw.b), (730, s3out.cy), s3out.right); num(520, s3out.cy, 10, WARN)
+    f.link(s3out.left, (file_ex.r, s3out.cy)); num(156, s3out.cy, 10, WARN)
+    f.link((api_ex.r, nat.cy), nat.left, both=True); num(156, nat.cy, 11)
+    f.link(agw.right, (s3ev.x, agw.cy)); num(873, agw.cy, 12)
+    f.link((X + DW, lake.cy), lake.left, dash=True); num(869, lake.cy, 13)
+    f.link(lake.bottom, red.top, dash=True)
+
+    # 開発・リリース
+    f.text(0, 808, "開発・リリース", NAME, 700)
+    f.text(0, 826, "IaC は未決", SUB, 400, WARN)
+    dev = [("Docker", "開発環境・Ubuntu", "Docker"), ("GitHub", "原本", "GitHub"),
+           ("GitHub Actions", "OIDC で AWS に入る", "GitHub Actions"), ("Amazon ECR", "コンテナイメージ", "Amazon ECR"),
+           ("ECS on Fargate", "へ配置", "Amazon ECS")]
+    prev = None
+    for i, (n, s, ic) in enumerate(dev):
+        b = f.box(128 + i * 193, 790, 172, 48, n, s, icon=ic)
+        if prev:
+            f.link(prev.right, b.left)
+        prev = b
+
+    # 凡例（記号は部品、置き場所の点と番号の輪の色はこの図だけ）
+    f.legend(862, {"shape:api": "受け口・API", "shape:app": "アプリ・処理", "shape:queue": "イベント", "shape:db": "DB",
+                   "shape:storage": "ファイル", "shape:batch": "バッチ", "shape:external": "外のシステム",
+                   "future": "未確認・未着手・未決", "tag": "未決", "target": "枠に着く線 = 中の全部が相手",
+                   "solid": "呼び出し・読み書き・ファイル", "dash": "非同期イベント・分析への抽出"})
+    y = 912
+    f.text(10, y + 4, "左上の点 = 置き場所", SUB, 700, M)
+    x = 150
+    for k, s in (("pub", "公開サブネット"), ("pri", "プライベートサブネット"), ("iso", "隔離サブネット"), ("out", "VPC の外")):
+        _dot(f, x, y, k)
+        f.text(x + 10, y + 4, s, SUB, 400, T)
+        x += 30 + len(s) * 12
+    x += 30
+    f.text(x, y + 4, "番号 = 下の表の流れ。輪の色:", SUB, 700, M)
+    x += 190
+    for c, s in ((AC, "ファイル以外"), (WARN, "ファイル")):
+        f.front.append(f'<circle cx="{x}" cy="{y}" r="9" fill="{BG2}" stroke="{c}" stroke-width="2.6"/>')
+        f.text(x + 14, y + 4, s, SUB, 400, T)
+        x += 34 + len(s) * 12
+    _layers(f, 934, {"L1", "L2", "GW", "L3", "L4", "L5", "L6", "L7", "X"})
+    return f.svg()
+
+
+# ── A-13 Aurora と Glue への入口と経路 ──
+def catalog_entry() -> str:
+    f = Fig("A13", 640, "Aurora と Glue Data Catalog への入口は 5 つ。定義の 3 つは GitHub の PR と Actions を通り、"
+                        "業務の値と初期移行は GitHub を通らずに製品の入口から Aurora に入る。")
+    f.text(0, 16, "入口（何を入れるか）", NAME, 700)
+    _area(f, 208, 0, 296, 332, "GitHub（定義の原本と承認）", fill=BG4)
+    f.frame(520, 0, 564, 556, "AWS（環境ごとのアカウント: 開発・検証・本番）", icon="aws_cloud")
+    s1 = f.box(0, 40, 184, 72, "① 構造", ["db/migrations/", "版番号つき SQL", "表・列・制約・RLS・権限"])
+    s2 = f.box(0, 120, 184, 72, "② リファレンス値", ["db/reference/*.yaml", "区分・コード体系・税率"])
+    s3 = f.box(0, 198, 184, 72, "③ 意味（カタログ）", ["catalog/*.yaml", "用語集・フォーム・参照リンク"])
+    pr = f.box(216, 40, 160, 226, "Pull Request", ["①②③ を同じ PR で", "審査する", "Actions validate:", "使い捨て PostgreSQL",
+                                                  "に当てて検査", "V1〜V8・SQL の", "静的検査", "CODEOWNERS が", "承認"])
+    dd = f.box(388, 60, 108, 66, "deploy-db", ["マージ後", "①②"])
+    sc = f.box(388, 180, 108, 66, "sync-catalog", ["deploy-db の", "後。③"])
+    iam = f.box(700, 34, 220, 66, "IAM ロール", ["GitHub の OIDC で引き受ける", "環境ごとに別ロール"], tone="sys")
+
+    _area(f, 532, 150, 352, 324, fill=BG2, dash=True)
+    f.text(544, 170, "VPC（環境ごと）", NAME, 700)
+    f.text(544, 190, "プライベートサブネット", SUB, 700, M)
+    f.text(722, 190, "隔離（外と通信しない）", SUB, 700, M)
+    mig = f.box(544, 204, 154, 90, "マイグレーション\n用タスク", ["ECS Fargate・1 回だけ", "接続情報は", "Secrets Manager"], tone="sys")
+    app = f.box(544, 328, 154, 64, "業務アプリ・\nハブサービス", "ECS（§1 の図）", tone="sys")
+    ing = f.box(544, 404, 154, 62, "取込ワーカー", ["件数と合計を", "照合して登録"], tone="sys")
+    aur = f.box(722, 204, 152, 262, "Amazon\nAurora", ["PostgreSQL", "hub / sales", "production / hcm", "accounting",
+                                                    "integration / ext", "ロール: 所有者・", "アプリ・読み取り"], shape="db", tone="sys")
+    _icon(f, "Amazon Aurora", 786, 222)
+    glue = f.box(902, 204, 174, 236, "AWS Glue\nData Catalog", ["VPC の外（API で書く）", "技術メタ: 自動検出", "（取り込みはプレビュー）",
+                                                            "業務文脈: 用語集・", "フォーム・参照リンク", "（③ で書く）",
+                                                            "アカウント ×", "リージョンに 1 つ"], tone="sys")
+    s3b = f.box(544, 488, 154, 56, "S3 取込バケット", "VPC エンドポイント経由", shape="storage", tone="sys")
+
+    for i, t in enumerate(["検証・本番は GitHub Environments の", "承認後に動く。OIDC のトークンに", "環境名が入り、ロールを環境ごとに絞る"]):
+        f.text(218, 290 + i * 17, t, SUB, 400, M)
+    s4 = f.box(0, 325, 184, 70, "④ 業務の値", ["取引先・品目・従業員・伝票", "利用者・外部システム"], tone="ext")
+    s5 = f.box(0, 486, 184, 60, "⑤ 初期移行", ["既存アプリ・顧客の旧システム", "一括のファイル"], tone="ext")
+    f.text(216, 444, "④⑤ は GitHub を通さない。", NAME, 700, T)
+    f.text(216, 463, "顧客の値を GitHub に置かない（§6.2）", SUB, 400, M)
+    f.text(216, 482, "④ は §2 の流れ 3〜5、⑤ は流れ 9 と同じ経路", SUB, 400, M)
+
+    for s in (s1, s2, s3):
+        f.link(s.right, (pr.x, s.cy))
+    f.link((pr.r, dd.cy), dd.left)
+    f.link((pr.r, sc.cy), sc.left)
+    f.link(dd.right, (508, dd.cy), (508, 50), (iam.x, 50), label="OIDC で引き受け", at=(604, 44))
+    f.link(sc.right, (516, sc.cy), (516, 84), (iam.x, 84))
+    f.link((750, iam.b), (750, 130), (680, 130), (680, mig.y), label="ecs:RunTask", at=(688, 145), anchor="start")
+    f.link((iam.r, 74), (986, 74), (986, glue.y), label="③ API", at=(992, 150), anchor="start")
+    f.link(mig.right, (aur.x, mig.cy))
+    f.link((s4.r, app.cy), app.left, label="画面・API（CloudFront → ALB）", at=(360, app.cy - 8))
+    f.link(app.right, (aur.x, app.cy))
+    f.link(s5.right, (s3b.x, s5.cy), label="ファイル（一括）", at=(360, s5.cy - 8))
+    f.link((570, s3b.y), (570, ing.b))
+    f.link(ing.right, (aur.x, ing.cy))
+    f.link((aur.r, app.cy), (glue.x, app.cy), dash=True)
+    f.text(712, 500, "①② はこのタスクが Aurora に当てる: ①DDL → ②upsert", SUB, 400, M)
+    f.text(712, 517, "破線 = Glue が Aurora から自動検出（プレビュー）", SUB, 400, M)
+    f.legend(574, {"shape:db": "DB", "shape:storage": "ファイルの置き場", "solid": "流し込む経路", "dash": "自動検出（プレビュー・未確認）"})
+    _layers(f, 598, {"L5", "L6"})
+    return f.svg()
+
+
+# ── A-14 スキーマ変更を反映する順番 ──
+def schema_release() -> str:
+    f = Fig("A14", 556, "スキーマ変更を反映する順番。同じ版を開発、検証、本番の順に当て、DB が成功してからカタログを同期する。"
+                        "人は PR と環境ごとの承認を受け持つ。本番は全テナントに同時に効く。下は表の変え方の 3 回のリリース。")
+    X0, SW = 158, 184
+    for i, s in enumerate(["PR", "開発", "検証", "本番", "点検"]):
+        f.chevron(X0 + i * SW, X0 + (i + 1) * SW + 4, 0, 30, s, alt=i % 2 == 1)
+    lanes = [("人", 76, None), ("GitHub\nActions", 88, "GitHub Actions"), ("Aurora", 76, "Amazon Aurora"),
+             ("Glue Data\nCatalog", 72, "AWS Glue")]
+    y, top = 38, []
+    for i, (n, h, ic) in enumerate(lanes):
+        f.lane(y, h, n, head=150, alt=i % 2 == 1, glyph="" if ic else None)
+        if ic:
+            _icon(f, ic, 118, y + h / 2 - 11)
+        top.append((y, h))
+        y += h
+    bx = lambda c: X0 + c * SW + 12
+    BW = 162
+
+    def n(c, lane, name, subs=(), **kw):
+        y0, h = top[lane]
+        return f.box(bx(c), y0 + 7, BW, h - 14, name, subs, **kw)
+    h0 = n(0, 0, "アーキ担当・\nスチュワード", "CODEOWNERS で承認")
+    h2 = n(2, 0, "検証の承認者", "Environments で承認")
+    h3 = n(3, 0, "本番の承認者", "作業の時間帯を決めて承認")
+    h4 = n(4, 0, "スチュワード", "登録漏れを直す")
+    a0 = n(0, 1, "validate", ["使い捨て PostgreSQL に", "全版を当て直す・V1〜V8"])
+    a1 = n(1, 1, "deploy-db（開発）", "main へのマージで自動")
+    a2 = n(2, 1, "deploy-db（検証）", "開発で成功した版だけ")
+    a3 = n(3, 1, "deploy-db（本番）", "適用前にスナップショット")
+    d1 = n(1, 2, "開発の DB", shape="db", tone="sys")
+    d2 = n(2, 2, "検証の DB", shape="db", tone="sys")
+    d3 = n(3, 2, "本番の DB", "全テナントに同時に効く", shape="db", tone="sys", main=True)
+    k1 = n(1, 3, "sync（開発）")
+    k2 = n(2, 3, "sync（検証）")
+    k3 = n(3, 3, "sync（本番）")
+    k4 = n(4, 3, "システムテーブル\nで点検", "フォームの無い表を抜く")
+    for h, a in ((h0, a0), (h2, a2), (h3, a3)):
+        f.link(h.bottom, (h.cx, a.y))
+    for p, q in ((a0, a1), (a1, a2), (a2, a3)):
+        f.link(p.right, q.left)
+    for a, d, k in ((a1, d1, k1), (a2, d2, k2), (a3, d3, k3)):
+        f.link(a.bottom, (a.cx, d.y))
+        f.link((a.cx, d.b), (a.cx, k.y))
+    f.link(k3.right, k4.left)
+    f.link(k4.top, (k4.cx, h4.b), dash=True)
+
+    y += 14
+    f.band(0, y, W, 150, BG4)
+    f.text(10, y + 22, "表の変え方", NAME, 700)
+    f.text(106, y + 22, "1 回のリリースで列を消さない。どの環境でも同じ順で当てる", SUB, 400, M)
+    xs = [f.box(10 + i * 268, y + 34, 236, 66, n, s) for i, (n, s) in enumerate([
+        ("1 拡張", ["列・表を足す。古い列は残す", "アプリは新旧の両方に書く"]),
+        ("2 移行", ["既存の行を小分けに埋め戻す", "読む先を新しい列へ切り替える"]),
+        ("3 縮約", ["古い列を消す。全アプリが", "新しい列だけを使ってから"])])]
+    for p, q in zip(xs, xs[1:]):
+        f.link(p.right, q.left)
+    f.text(820, y + 52, "本番で「戻す版」は流さない。", SUB, 400, T)
+    f.text(820, y + 68, "誤りは次の版で直す", SUB, 400, T)
+    f.text(820, y + 90, "RLS のポリシーは表を作る版に書く", SUB, 400, T)
+    f.text(820, y + 112, "1 つの版に 1 つの目的", SUB, 400, T)
+    f.H = y + 232
+    f.legend(y + 170, {"main": "全テナントに効く所", "shape:db": "DB", "solid": "反映の順", "dash": "点検の結果を人へ返す"})
+    _layers(f, y + 192, {"L5", "L6"})
+    return f.svg()

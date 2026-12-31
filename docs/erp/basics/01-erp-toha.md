@@ -20,7 +20,7 @@
 
 <!-- diagram:o-01 -->
 
-<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
+<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -247,7 +247,7 @@ ERP は Enterprise Resource Planning の略だが、**名前から意味を読�
 
 <!-- diagram:b-01 -->
 
-<svg viewBox="0 -28 1084 380" role="img" aria-label="ERP が解くこと。受注を 1 回だけ入力して 1 件のデータにすると、営業・在庫・会計・経営がそれぞれの見方で同じデータを見る。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
+<svg viewBox="0 -28 1084 380" role="img" aria-label="ERP が解くこと。受注を 1 回だけ入力して 1 件のデータにすると、営業・在庫・会計・経営がそれぞれの見方で同じデータを見る。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aIA1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bIA1" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="10" y="292" width="1064" height="30" rx="4" fill="color-mix(in srgb,var(--warn) 9%,var(--bg3))" stroke="none"/>
   <path d="M270 140 L380 140" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aIA1)"/>
@@ -262,9 +262,9 @@ ERP は Enterprise Resource Planning の略だが、**名前から意味を読�
   <text x="154" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">受注を 1 回だけ入力</text>
   <text x="154" y="153" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">入力する人も、入力する場所も 1 つ</text>
   <path d="M380.0,87.0 A135.0,7.0 0 0 1 650.0,87.0 V193.0 A135.0,7.0 0 0 1 380.0,193.0 Z" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/><path d="M380.0,87.0 A135.0,7.0 0 0 0 650.0,87.0" fill="none" stroke="var(--accent)" stroke-width="1.3"/>
-  <text x="515" y="129.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">同じ 1 件のデータ</text>
-  <text x="515" y="146.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">見え方は部門ごとに違うが、</text>
-  <text x="515" y="163.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">元になっているデータは同じ</text>
+  <text x="515" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">同じ 1 件のデータ</text>
+  <text x="515" y="151" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">見え方は部門ごとに違うが、</text>
+  <text x="515" y="168" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">元になっているデータは同じ</text>
   <rect x="820" y="6" width="254" height="52" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="947" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">営業</text>
   <text x="947" y="45" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">受注残として見える</text>
@@ -414,7 +414,7 @@ ERP で分割を選ぶ場合、**「仕訳が二重に立たない」「マス�
 
 <!-- diagram:b-02 -->
 
-<svg viewBox="0 -28 1084 384" role="img" aria-label="会計への仕訳の出どころ。既存アプリの販売管理の売上と生産管理の原価、新規の経費管理の費用と勤怠・給与の人件費が、会計の総勘定元帳へ集まり、試算表と決算書になる。既存アプリからの仕訳は既存システム連携になる。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
+<svg viewBox="0 -28 1084 384" role="img" aria-label="会計への仕訳の出どころ。既存アプリの販売管理の売上と生産管理の原価、新規の経費管理の費用と勤怠・給与の人件費が、会計の総勘定元帳へ集まり、試算表と決算書になる。既存アプリからの仕訳は既存システム連携になる。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aIA2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bIA2" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="0" width="560" height="150" rx="4" fill="var(--bg4)" stroke="none"/>
   <rect x="0" y="166" width="560" height="150" rx="4" fill="var(--bg4)" stroke="none"/>

@@ -218,6 +218,8 @@ class Fig:
             self.front.append(DG.shape_svg(shape, x, y, w, h, stroke=line, fill=fill, sw=2.4 if main else 1.3, dash=future)
                               + DG.shape_mark(shape, x, y, w, h))
             il, it, ir, ib = DG.shape_inset(shape)
+            if shape == "db":                # 円柱の上のふちに、名前が掛からないようにする
+                it, ib = 2 * min(7, h / 5), 1
         else:
             self.front.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="4" fill="{fill}" {st}{d}/>')
         icon = [icon] if isinstance(icon, str) else list(icon)
@@ -260,7 +262,7 @@ class Fig:
             self.use("badge")
             self.badge(x + 6, y - 4, str(num))
         if tag:
-            self.tag(x + w - (24 if mark else 4), y, tag)     # 印のある形では、札を印の左へ寄せる
+            self.tag(x + w - (24 if mark else 4), y - 3, tag)     # 印のある形では、札を印の左へ寄せる
         return b
 
     def mark(self, cx, cy, s, col):
@@ -484,5 +486,5 @@ class Fig:
              f'markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="{M}"/></marker></defs>')
         body = flat("\n  ".join([d] + self.back + self.lines + self.front), u)
         return (f'<svg viewBox="0 {-HEAD} {W} {self.H + HEAD}" role="img" aria-label="{escape(self.label)}" '
-                f'style="width:100%;height:auto;min-width:{W}px;max-width:{W}px;display:block;margin:0 auto;'
+                f'style="width:100%;height:auto;min-width:{W}px;max-width:{W}px;display:block;margin:0 auto;overflow:visible;'
                 f'font-family:inherit">\n  {body}\n</svg>')
