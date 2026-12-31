@@ -268,24 +268,6 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>関連</td><td><a href="architecture/00-overview.html">アーキテクチャ全体像</a> / <a href="system-implementation-design.html">システムインプリメント設計</a> / <a href="open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h0">0. このガイドの立ち位置</h2>
-<p><strong>案件が決まっていない段階のガイドである。</strong> 特定案件の運営手順ではなく、<strong>案件が来たときにそのまま持ち込める運営の型</strong>を定める。</p>
-<p>従来の PJ 運営ガイドと決定的に違うのは、<strong>作業者の多くが AI になる</strong>ことだ。<strong>本ガイドは人が読む運営ガイドだが、中身は AI 駆動開発の形に合わせて PJ を進めるための決めごとである。</strong></p>
-<p>開発の形は、直近と近い将来の 2 段で置く（<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §2）。2 段をどの仕組みで作るかは、<a href="system-implementation-design.html">システムインプリメント設計</a>にある。本ガイドはこの 2 段に合わせて運営を決める（要約は §2.3）。</p>
-<div class="table-wrap"><table>
-<thead><tr><th></th><th>直近 — AI 駆動開発のブループリント（G1〜G2）</th><th>近い将来 — GrowthNow のソフトウェアファクトリー（G3 以降。素案）</th></tr></thead><tbody>
-<tr><td>AI がやる範囲</td><td>データモデルと構成の<strong>案</strong>までとする</td><td>設計からリリース・運用までを AI のループで回す案</td></tr>
-<tr><td>人が見るところ</td><td>すべての PR</td><td>ループが止めて呼んだ例外、打鍵の結果、仕様、ラインを直す改善案の PR など（§2.3）</td></tr>
-</tbody></table></div>
-<p><strong>どちらの段もまだ作っていない</strong>（AI 駆動開発の将来像 §2）。表は目指す形で、いまの運営は表の直近より手前にある。</p>
-<p>この形に合わせるため、従来のガイドから次の 3 つが変わる。</p>
-<ol>
-<li><strong>人と AI の分担が段で変わる</strong> — 誰が決め、誰が作り、誰が確かめるかを、直近と近い将来のそれぞれで決める（§2.2・§2.3）</li>
-<li><strong>「完了」を証拠で判定する</strong> — AI の「できました」は主張であって事実ではない。何を証拠とし、どの変更を人が見るかを決める（§12）</li>
-<li><strong>開発の形が進めば運営も改める</strong> — インプリメント設計が直近から近い将来へ進むとき、本ガイドも合わせて改める。一度には移らず、自動の検査で足りると分かった種類から人の確認を外す（§2.3）</li>
-</ol>
-<p>§2 以降は管理の領域ごとの章だ。<strong>枠だけの章（§5.2・§7〜§10・§13・§15・§17）は、2/1 以降に中身を書く。</strong> 体制図（§2.1）も役割の箱だけの仮置きだ。</p>
-<hr>
 <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
@@ -483,6 +465,24 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>この文書で受け持つ成果物</strong>: 「E-4 ドキュメント運用ルール」「F-3 WBS・体制図」。</p>
 <!-- /diagram:o-01 -->
 <p>本書は「どう進めるか」にあたる。図の一覧は<a href="diagram-inventory.html">図の棚卸し</a>にある。</p>
+<hr>
+<h2 id="h0">0. このガイドの立ち位置</h2>
+<p><strong>案件が決まっていない段階のガイドである。</strong> 特定案件の運営手順ではなく、<strong>案件が来たときにそのまま持ち込める運営の型</strong>を定める。</p>
+<p>従来の PJ 運営ガイドと決定的に違うのは、<strong>作業者の多くが AI になる</strong>ことだ。<strong>本ガイドは人が読む運営ガイドだが、中身は AI 駆動開発の形に合わせて PJ を進めるための決めごとである。</strong></p>
+<p>開発の形は、直近と近い将来の 2 段で置く（<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §2）。2 段をどの仕組みで作るかは、<a href="system-implementation-design.html">システムインプリメント設計</a>にある。本ガイドはこの 2 段に合わせて運営を決める（要約は §2.3）。</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>直近 — AI 駆動開発のブループリント（G1〜G2）</th><th>近い将来 — GrowthNow のソフトウェアファクトリー（G3 以降。素案）</th></tr></thead><tbody>
+<tr><td>AI がやる範囲</td><td>データモデルと構成の<strong>案</strong>までとする</td><td>設計からリリース・運用までを AI のループで回す案</td></tr>
+<tr><td>人が見るところ</td><td>すべての PR</td><td>ループが止めて呼んだ例外、打鍵の結果、仕様、ラインを直す改善案の PR など（§2.3）</td></tr>
+</tbody></table></div>
+<p><strong>どちらの段もまだ作っていない</strong>（AI 駆動開発の将来像 §2）。表は目指す形で、いまの運営は表の直近より手前にある。</p>
+<p>この形に合わせるため、従来のガイドから次の 3 つが変わる。</p>
+<ol>
+<li><strong>人と AI の分担が段で変わる</strong> — 誰が決め、誰が作り、誰が確かめるかを、直近と近い将来のそれぞれで決める（§2.2・§2.3）</li>
+<li><strong>「完了」を証拠で判定する</strong> — AI の「できました」は主張であって事実ではない。何を証拠とし、どの変更を人が見るかを決める（§12）</li>
+<li><strong>開発の形が進めば運営も改める</strong> — インプリメント設計が直近から近い将来へ進むとき、本ガイドも合わせて改める。一度には移らず、自動の検査で足りると分かった種類から人の確認を外す（§2.3）</li>
+</ol>
+<p>§2 以降は管理の領域ごとの章だ。<strong>枠だけの章（§5.2・§7〜§10・§13・§15・§17）は、2/1 以降に中身を書く。</strong> 体制図（§2.1）も役割の箱だけの仮置きだ。</p>
 <hr>
 <h2 id="h1">1. アーキテクチャ全体図（ブループリント）</h2>
 <p>GrowthNow の全体像を 2 枚の図で示す。<strong>§1.1 の全体イメージ詳細（図 A-20）が一番大きな概要</strong>、<strong>§1.2 のシステムアーキテクチャ全体図（図 A-01）が「何をどこに置き、どこが何の正本になるか」</strong>の構成図だ。以降の体制・ゲート・未決管理は、すべて「これを作る」前提だ。</p>
@@ -2468,7 +2468,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2027-01-01 00:29</p>
+  <p class="updated">生成: 2027-01-01 00:35</p>
 </div>
 
 <div id="figBar">
