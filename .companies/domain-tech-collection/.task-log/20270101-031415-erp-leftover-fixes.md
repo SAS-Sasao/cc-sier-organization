@@ -7,7 +7,7 @@ mode: "subagent"
 started: "2027-01-01T03:14:15"
 completed: "2027-01-01T03:23:15"
 request: "ERP の頁に残っている誤りのうち、事実や決定を変えずに直せる物を直す"
-issue_number: null
+issue_number: 1217
 pr_number: null
 subagents: [general-purpose]
 l0_gate: pass
