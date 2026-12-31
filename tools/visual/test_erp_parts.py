@@ -44,6 +44,10 @@ class ProductIcon(unittest.TestCase):
     def test_箱の外の太字(self):
         self.assertIn("太字", errors(lambda f: f.text(10, 40, "Claude Code", 14, 700)))
 
+    def test_名前の途中の改行はつないで読む(self):
+        self.assertEqual("", errors(lambda f: f.box(0, 0, 200, 70, "GitHub\nActions", icon="GitHub Actions")))
+        self.assertIn("（GitHub Actions）", errors(lambda f: f.box(0, 0, 200, 70, "GitHub\nActions", icon="GitHub")))
+
     def test_似た字では止まらない(self):
         self.assertEqual("", errors(lambda f: f.box(0, 0, 200, 60, "JavaScript", "ecsite と reactions")))
 
