@@ -80,6 +80,8 @@ class Figures(unittest.TestCase):
             size = min(float(x) for x in re.findall(r'font-size="([\d.]+)" font-weight="700" fill="var\(--text\)"', svg) if float(x) >= 15)
             self.assertGreaterEqual(size * WIDE / w, 9)
             self.assertRegex(svg.split(">")[0], r' class="fit"')
+            name = re.search(r'data-name="([\d.]+)"', svg)[1]             # 撮影の検査が、この大きさの太字を探して測る
+            self.assertIn(f'font-size="{name}" font-weight="700"', svg)
 
     def test_3つの輪が見える(self):
         for svg in (self.now, self.next):
@@ -168,6 +170,15 @@ class Page(unittest.TestCase):
         to = re.search(r"\[2 章の図\]\(#(h\d+)\)", "\n".join(prose(Figures.AI)))
         self.assertTrue(to)
         self.assertRegex((ERP / f"{Figures.AI}.html").read_text(encoding="utf-8"), rf'<h2 id="{to[1]}">2\. ')
+
+    def test_狭い画面で拡大のボタンが図の字に重ならない(self):
+        """切り替えの図がある頁でも、切り替えの外の図には、ボタンの段を空ける決まりが要る。"""
+        for p in sorted(ERP.rglob("*.html")):
+            s = p.read_text(encoding="utf-8")
+            out = re.sub(r'<div class="fig-switch".*?</div>\s*</div>', "", s, flags=re.S)
+            if re.search(r'<svg viewBox="0 0 [^"]*" class="fit"', out):
+                with self.subTest(p.name):
+                    self.assertRegex(s, r'max-width:1124px\)\{[^}]*\{padding-top:44px')
 
     def test_切り替えのボタンの名前が並べ方に限らない(self):
         """読み上げで「図の並べ方」と読まれると、いまと将来の切り替えだと分からない。"""
