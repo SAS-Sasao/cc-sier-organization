@@ -104,7 +104,8 @@ function oneScreen() {
       full: parseFloat(getComputedStyle(s).maxWidth) / s.viewBox.baseVal.width,      // 縮めないときの倍率
       name: Number(s.dataset.name),              // 図の道具が書いた、一番小さい箱の名前の大きさ
       bold: [...s.querySelectorAll('text[font-weight="700"]')].map((t) => parseFloat(getComputedStyle(t).fontSize)),
-      least: Math.min(...[...s.querySelectorAll('text')].map((t) => parseFloat(getComputedStyle(t).fontSize))),
+      // アイコンの中の 1 文字の印（社外の人の「外」）は、読む字でなく記号なので除く
+      least: Math.min(...[...s.querySelectorAll('text')].filter((t) => !(t.closest('g') && t.textContent.length === 1)).map((t) => parseFloat(getComputedStyle(t).fontSize))),
       small: s.dataset.small ?? null,
       own: !!s.dataset.small && !!s.querySelector(`#a${CSS.escape(s.dataset.small)}`),      // 図の中の矢じりの id が、名乗った uid と合うか
     };
