@@ -115,6 +115,12 @@ class Index(unittest.TestCase):
         with self.assertRaises(SystemExit):
             L.items_index(ITEMS.replace("上の「データモデル」の節の", "上の「無い頁」の節の"))
 
+    def test_頁の更新日を改版履歴の最後の日にそろえる(self):
+        page = "| 作成日 | 2026-12-08 |\n| 更新日 | 2026-12-10 |\n"
+        self.assertEqual(L.updated(page, "2027-01-01"), "| 作成日 | 2026-12-08 |\n| 更新日 | 2027-01-01 |\n")
+        self.assertEqual(L.updated("| 作成日 | 2026-12-08 |\n", "2027-01-01"), "| 作成日 | 2026-12-08 |\n")
+        self.assertEqual(L.updated(page, "—"), page)
+
     def test_決定は番号の順に題だけを出す(self):
         t = L.decided_index(DECIDED)
         self.assertEqual(t.splitlines(), ["- D-06: 残したまま出してよいか", "- D-10: 1/31 の期限は何の期限か"])
@@ -145,9 +151,19 @@ class Pages(unittest.TestCase):
 
     def test_頁の索引が書き出したものと同じ(self):
         out = L.build()
-        self.assertEqual(sorted(p.name for p in out), ["open-questions.md", "revision-history.md", "verification-items.md"])
+        self.assertLessEqual({"open-questions.md", "revision-history.md", "verification-items.md"}, {p.name for p in out})
         for p, (old, new) in out.items():
             self.assertTrue(old == new, f"{p.name} の索引が古い")
+
+    def test_更新日の行がある頁は改版履歴の最後の日と同じ(self):
+        n = 0
+        for _, _, body in L.sections((ERP / "revision-history.md").read_text(encoding="utf-8")):
+            t = (ERP / re.search(r"文書: \[[^\n]*\]\(([^)]+)\)", body)[1]).read_text(encoding="utf-8")
+            m = re.search(r"^\| 更新日 \| (\S+)", t, re.M)
+            if m:
+                n += 1
+                self.assertEqual(m[1], max(re.findall(r"^\| (\d{4}-\d{2}-\d{2})", body, re.M)), t.splitlines()[0])
+        self.assertGreater(n, 20)
 
     def test_決定の一覧の件数が表と同じ(self):
         t = (ERP / "open-questions.md").read_text(encoding="utf-8")
