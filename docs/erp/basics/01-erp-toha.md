@@ -310,7 +310,7 @@
 **GrowthNow の業務アプリは、できている度合いがモジュールごとに違う**（D-08: 各モジュールはどこまでできているか）。
 
 - **HCM・GW が指す範囲**: 人事・労務・評価・給与・タレントマネジメント（D-09: 製品の括り方）
-- **まだ分からないこと**: 店舗管理に既存アプリがあるか、購買・在庫を対象にするか（Q-31）。会計・勤怠・経費・明細発行をどの群に置くか、それとも対象外か（Q-39）
+- **まだ分からないこと**: 店舗管理に既存アプリがあるか、購買・在庫を対象にするか（Q-31）。会計・勤怠・経費・明細発行をどの群に置くか、会計と明細発行は対象外か（Q-39）。勤怠と経費は、既存のサービスを使う（D-27）
 - **この資料の読み手が受け持つ中心**: 販売管理と生産管理で、店舗管理も対象に含む。HCM・会計・勤怠・経費・明細発行は、連携先として理解が要る
 - **ブループリントを読むときの注意**: 中心の販売管理・生産管理は図に明記されていない。**図だけを読むと範囲を取り違える**
 
@@ -400,13 +400,13 @@ ERP で分割を選ぶ場合、**「仕訳が二重に立たない」「マス�
 
 ### 4.4 会計への仕訳はどこから来るか
 
-販売管理・生産管理を持つなら、**売上と原価の仕訳はそこから流れてくる**。
+販売管理・生産管理を持つなら、**売上と原価の仕訳はそこから流れてくる**。費用と人件費の仕訳は、既存のサービスを使う経費・勤怠（D-27）と、HCM の給与から来る。
 
-**図 B-02** 会計への仕訳の出どころ。左の出どころから仕訳が会計に集まり、試算表と決算書になる流れを、既存アプリと新規に分けて示す。
+**図 B-02** 会計への仕訳の出どころ。左の出どころから仕訳が会計に集まり、試算表と決算書になる流れを示す。どの出どころも既存の物で、販売・生産の既存アプリと、勤怠・経費の既存のサービス（D-27）などに分けた。
 
 <!-- diagram:b-02 -->
 
-<svg viewBox="0 -28 1084 384" class="fit" data-name="14" role="img" aria-label="会計への仕訳の出どころ。既存アプリの販売管理の売上と生産管理の原価、新規の経費管理の費用と勤怠・給与の人件費が、会計の総勘定元帳へ集まり、試算表と決算書になる。既存アプリからの仕訳は既存システム連携になる。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 384" class="fit" data-name="14" role="img" aria-label="会計への仕訳の出どころ。既存アプリの販売管理の売上と生産管理の原価、既存のサービスを使う経費管理の費用と、勤怠・給与の人件費が、会計の総勘定元帳へ集まり、試算表と決算書になる。どれも既存システム連携になる。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aIA2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bIA2" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="0" width="560" height="150" rx="4" fill="var(--bg4)" stroke="none"/>
   <rect x="0" y="166" width="560" height="150" rx="4" fill="var(--bg4)" stroke="none"/>
@@ -422,7 +422,8 @@ ERP で分割を選ぶ場合、**「仕訳が二重に立たない」「マス�
   <path d="M874 215 L906 215" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aIA2)"/>
   <text x="16" y="23" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">既存アプリ</text>
   <text x="104" y="23" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">仕訳の IF は「モジュール間」でなく「既存システム連携」（Q-30）</text>
-  <text x="16" y="189" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">新規</text>
+  <text x="16" y="189" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">既存のサービスと HCM</text>
+  <text x="174.48" y="189" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">経費・勤怠は既存のサービス（D-27）、給与は HCM</text>
   <rect x="16" y="36" width="210" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="121" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">販売管理</text>
   <text x="121" y="73" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">売上計上</text>
@@ -440,7 +441,7 @@ ERP で分割を選ぶ場合、**「仕訳が二重に立たない」「マス�
   <text x="735" y="173.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">総勘定元帳</text>
   <text x="735" y="190.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">追記のみ・締めでロック</text>
   <text x="400" y="52" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">仕訳（既存システム連携）</text>
-  <text x="400" y="218" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">仕訳</text>
+  <text x="400" y="218" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">仕訳（既存システム連携）</text>
   <rect x="906" y="98" width="168" height="50" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="990" y="119" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">試算表</text>
   <text x="990" y="136" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">締めた結果</text>
@@ -456,7 +457,7 @@ ERP で分割を選ぶ場合、**「仕訳が二重に立たない」「マス�
 
 <!-- /diagram:b-02 -->
 
-既存アプリから仕訳を受け取る場合、**会計へ渡す連携は、内部のモジュール間（外部 IF 一覧の A 系）ではなく、既存システムとの連携**になる。
+既存アプリや既存のサービスから仕訳を受け取る場合、**会計へ渡す連携は、内部のモジュール間（外部 IF 一覧の A 系）ではなく、既存システムとの連携**になる。
 外部 IF 一覧の見直しが必要だ。
 
 ---

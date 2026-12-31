@@ -263,7 +263,7 @@
   <rect x="454" y="8" width="280" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <g><title>OpenID Connect</title><rect x="460.0" y="20.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(463.1,23.1) scale(0.65833) translate(-0,-0)"><g fill="#F78C40"><path d="M14.54.889l-3.63 1.773v18.17c-4.15-.52-7.27-2.78-7.27-5.5 0-2.58 2.8-4.75 6.63-5.41v-2.31C4.42 8.322 0 11.502 0 15.332c0 3.96 4.74 7.24 10.91 7.78l3.63-1.71V.888m.64 6.724v2.31c1.43.25 2.71.7 3.76 1.31l-1.97 1.11 7.03 1.53-.5-5.21-1.87 1.06c-1.74-1.06-3.96-1.81-6.45-2.11z"/></g></g></g>
   <text x="608" y="27.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">顧客企業の利用者</text>
-  <text x="608" y="44.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">企業 SSO（SAML / OIDC）で入る</text>
+  <text x="608" y="44.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">左とは別の人。企業 SSO で入る</text>
   <g transform="translate(402.0,21.0)"><circle cx="10.00" cy="5.67" r="4.17" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.00 19.17 Q2.50 11.00 10.00 11.00 Q17.50 11.00 18.00 19.17" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
   <g transform="translate(706.0,21.0)"><circle cx="10.00" cy="5.67" r="4.17" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.00 19.17 Q2.50 11.00 10.00 11.00 Q17.50 11.00 18.00 19.17" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
   <rect x="758.0" y="8.0" width="300.0" height="46.0" rx="2" fill="color-mix(in srgb,var(--info,#4f6fa8) 13%,var(--bg2))" stroke="var(--info,#4f6fa8)" stroke-width="1.3"/><path d="M764.0,8.0 V54.0 M1052.0,8.0 V54.0" fill="none" stroke="var(--info,#4f6fa8)" stroke-width="1.3"/>
@@ -298,7 +298,7 @@
   <rect x="150.0" y="244.0" width="143.0" height="68.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
   <g><title>Python</title><rect x="156.0" y="267.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(159.1,270.1) scale(0.65833) translate(-0,-0)"><g fill="#3776AB"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></g></g></g>
   <text x="235.5" y="274.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">販売管理</text>
-  <text x="235.5" y="291.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Python（仮）</text>
+  <text x="235.5" y="291.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Python</text>
   <rect x="303.0" y="244.0" width="143.0" height="68.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
   <g><title>Java</title><rect x="309.0" y="267.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border2)" stroke-width="1"/><g transform="translate(312.08,270.08) scale(0.66) translate(-0,-0)"><path d="M11.915 0 11.7.215C9.515 2.4 7.47 6.39 6.046 10.483c-1.064 1.024-3.633 2.81-3.711 3.551-.093.87 1.746 2.611 1.55 3.235-.198.625-1.304 1.408-1.014 1.939.1.188.823.011 1.277-.491a13.389 13.389 0 0 0-.017 2.14c.076.906.27 1.668.643 2.232.372.563.956.911 1.667.911.397 0 .727-.114 1.024-.264.298-.149.571-.33.91-.5.68-.34 1.634-.666 3.53-.604 1.903.062 2.872.39 3.559.704.687.314 1.15.664 1.925.664.767 0 1.395-.336 1.807-.9.412-.563.631-1.33.72-2.24.06-.623.055-1.32 0-2.066.454.45 1.117.604 1.213.424.29-.53-.816-1.314-1.013-1.937-.198-.624 1.642-2.366 1.549-3.236-.08-.748-2.707-2.568-3.748-3.586C16.428 6.374 14.308 2.394 12.13.215zm.175 6.038a2.95 2.95 0 0 1 2.943 2.942 2.95 2.95 0 0 1-2.943 2.943A2.95 2.95 0 0 1 9.148 8.98a2.95 2.95 0 0 1 2.942-2.942zM8.685 7.983a3.515 3.515 0 0 0-.145.997c0 1.951 1.6 3.55 3.55 3.55 1.95 0 3.55-1.598 3.55-3.55 0-.329-.046-.648-.132-.951.334.095.64.208.915.336a42.699 42.699 0 0 1 2.042 5.829c.678 2.545 1.01 4.92.846 6.607-.082.844-.29 1.51-.606 1.94-.315.431-.713.651-1.315.651-.593 0-.932-.27-1.673-.61-.741-.338-1.825-.694-3.792-.758-1.974-.064-3.073.293-3.821.669-.375.188-.659.373-.911.5s-.466.2-.752.2c-.53 0-.876-.209-1.16-.64-.285-.43-.474-1.101-.545-1.948-.141-1.693.176-4.069.823-6.614a43.155 43.155 0 0 1 1.934-5.783c.348-.167.749-.31 1.192-.425zm-3.382 4.362a.216.216 0 0 1 .13.031c-.166.56-.323 1.116-.463 1.665a33.849 33.849 0 0 0-.547 2.555 3.9 3.9 0 0 0-.2-.39c-.58-1.012-.914-1.642-1.16-2.08.315-.24 1.679-1.755 2.24-1.781zm13.394.01c.562.027 1.926 1.543 2.24 1.783-.246.438-.58 1.068-1.16 2.08a4.428 4.428 0 0 0-.163.309 32.354 32.354 0 0 0-.562-2.49 40.579 40.579 0 0 0-.482-1.652.216.216 0 0 1 .127-.03z" fill="#000000"/></g></g>
   <text x="388.5" y="274.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">生産管理</text>
@@ -312,8 +312,9 @@
   <rect x="609.0" y="244.0" width="143.0" height="68.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
   <text x="680.5" y="283" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">HCM</text>
   <rect x="762.0" y="244.0" width="143.0" height="68.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
-  <text x="833.5" y="274.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">勤怠・経費・明細</text>
-  <text x="833.5" y="291.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">群の分けは仮</text>
+  <text x="833.5" y="266" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">勤怠・経費・明細</text>
+  <text x="833.5" y="283" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">勤怠・経費は</text>
+  <text x="833.5" y="300" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">既存（D-27）</text>
   <rect x="830.2" y="232" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="865.6" y="245.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-39</text>
   <rect x="915.0" y="244.0" width="143.0" height="68.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
@@ -324,8 +325,8 @@
   <text x="16" y="370" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">L4 サービス HUB</text>
   <text x="16" y="390" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">すぐに要る</text>
   <text x="16" y="408" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">共通の処理</text>
-  <rect x="32.16" y="419" width="63.84" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
-  <text x="64.08" y="432.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N21</text>
+  <text x="16" y="424" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">1 つで始める</text>
+  <text x="16" y="440" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">（D-22）</text>
   <rect x="214.0" y="366.0" width="114.0" height="66.0" rx="3" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/><rect x="210.0" y="394.5" width="5" height="9.0" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/><rect x="327.0" y="394.5" width="5" height="9.0" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
   <text x="271" y="387" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">同期 API</text>
   <text x="271" y="404" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">照会・引当</text>
@@ -552,7 +553,7 @@
 
 | 経路 | 使う場面 |
 |---|---|
-| 同期 API | 採番、マスタ照会、権限確認、在庫の照会・引当（共通トランザクション）。同期 API は呼ぶ口で、処理は §4 の L4（サービス HUB）が持つ。中の分け方は未決（N21） |
+| 同期 API | 採番、マスタ照会、権限確認、在庫の照会・引当（共通トランザクション）。同期 API は呼ぶ口で、処理は §4 の L4（サービス HUB）が持つ。中は、1 つのサービスの中のモジュールに分ける（D-22） |
 | 非同期イベント | 確定した業務イベント（受注確定・出荷確定・仕訳計上） |
 | ファイル | 標準 API を持たない相手。件数・合計の照合を必ず入れる |
 
@@ -650,16 +651,16 @@
 | **L2** | **拡張・自動化（ノーコード / AI）** | **本体の外側**に置く |
 | **＝** | **API ゲートウェイ（同期の単一入口）** | 層ではなく**層間のバー** |
 | L3 | 業務アプリケーション［既存 ｜ 新規］ | **Python / Java はここだけ** |
-| L4 | **サービス HUB**（SoE）。すぐに要る共通の処理（内訳は表の下） | 契約は**言語非依存**（HTTP/JSON + イベントスキーマ）。方式は未決（サービス HUB の形。N21） |
+| L4 | **サービス HUB**（SoE）。すぐに要る共通の処理（内訳は表の下） | 契約は**言語非依存**（HTTP/JSON + イベントスキーマ）。1 つにまとめて始め、後で切り出せる形にする（D-22） |
 | L5 | データ基盤。各アプリのスキーマ・サービス HUB のデータ・`hub`（データ HUB）の 3 区画（内訳は表の下） | PostgreSQL（1 クラスタは仮置き〈N27〉） |
 | L6 | 分析・活用 | DWH（何にするかは未決 Q-32） |
 | L7 | 実行基盤 | 本番は AWS、PoC 段階は Vercel（D-12）。コンテナの土台は Ubuntu と仮置き（オーナー方針） |
 
 横断帯: **A 認証・認可・テナント** / **B 監査・記録・法令対応** / **C 運用（ジョブ・監視・課金・リリース）**
 
-**図 A-19 から読み取ってほしいこと**
+**図 A-19 から読み取ってほしいこと**（L1 の「社員・店舗スタッフ」と「顧客企業の利用者」は別の人である。D-28）
 
-1. **利用者・拡張からの同期は入口バーを通る**。L1 の画面も L2 の拡張も、業務アプリを直接呼ばない。業務アプリ → サービス HUB は、案 A・折衷案では入口を通らず、案 B では 2 つ目の入口を通る（N21: サービス HUB の形）
+1. **利用者・拡張からの同期は入口バーを通る**。L1 の画面も L2 の拡張も、業務アプリを直接呼ばない。業務アプリ → サービス HUB は入口を通らない（D-22 の形）。後でサービスに切り出すと、2 つ目の入口を通る（案 B）
 2. **各アプリが読み書きするのは自分のスキーマだけ**。共通マスタは `hub` を読むだけで、会計 `accounting` に書けるのは仕訳ゲートウェイだけ（§2.1 規則 1・2）
 3. **横断 3 帯は層ではなく、複数の層に実装点を持つ**。たとえばテナントは L1・入口・L5 の 3 か所で効く
 4. **業務アプリからイベントへの線は、基盤へ直接送る意味ではない**。確定した事実は、業務の更新と同じトランザクションで Outbox に書き、中継が送る（§2 の 2）
@@ -670,9 +671,9 @@
 - 与信・承認は共通トランザクションの候補である（与信と操作の記録を共通にするか N22、承認経路を共通にするか N3）
 - アプリどうしは直接つながず、この層を通す
 - マスタは L5 の `hub`（データ HUB）から配る。配信方式の段階 1 は §3.1
-- ハブサービス（MDM）の実行をどの層で表すかは決めていない（N21・N26）
+- ハブサービス（MDM）の実行をどの層で表すかは決めていない（N26 と合わせて決める）
 
-サービス HUB 層を新しく置くか（在庫・引当などを共通のサービスにするか）は未決で、ハブが止まったときの引当・与信と合わせて判断する（N21・N25）。[サービス HUB の作り方](12-service-hub.md) §1・§2 で、**サービス HUB 案 A（今のハブを広げる。図 A-16）** と **サービス HUB 案 B（サービス HUB 層を新設。図 A-17）** を比べている。
+サービス HUB は、今のハブを広げて 1 つにまとめて始め、在庫・引当などを後でサービスに切り出せる形にする（D-22）。ハブが止まったときの引当・与信の扱いは未決である（N25）。[サービス HUB の作り方](12-service-hub.md) §1・§2 で、**サービス HUB 案 A（今のハブを広げる。図 A-16）** と **サービス HUB 案 B（サービス HUB 層を新設。図 A-17）** を比べている。
 
 **L5 データ基盤の内訳**
 
@@ -695,7 +696,7 @@
 | **入口を層にしない** | L1 からも L2 からも通る単一入口にしないと、**認証・監査・課金計測を取りこぼす** |
 | **横断を層にしない** | テナント分離は「L1 で識別 → 入口バーで確定 → **L5 で RLS 強制**」の 3 点が揃って成立する。1 層に押し込むと実装点の抜けに気づけない |
 
-**言語は「販売管理・新規は Python、生産管理は Java」と仮置き**する（オーナー方針）。生産管理は Java である可能性が高いためで、実物は未確認である。Python に統一するか併存するかは未決である（Q-38）。
+**言語は、販売管理が Python で、新規の Python と生産管理の Java は仮置き**である（オーナー方針）。生産管理は Java である可能性が高いためで、実物は未確認である。Python に統一するか併存するかは未決である（Q-38）。
 
 - **Python への統一**は、生産管理を作り直さない限り成り立たない。そこで**混在を前提に、言語の境界を L3 と L4 の間の 1 本に限り**、L4 の契約（HTTP/JSON とイベントスキーマ）を言語に依存させない
 - **Java への統一**は、既存の販売管理と別の言語になり担当が分断されるため捨てる

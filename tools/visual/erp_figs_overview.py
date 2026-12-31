@@ -171,7 +171,7 @@ def overview_yoko() -> str:
     ar = R - 8 - acw - 16                                   # ERP と HCM・勤怠の右の端
 
     f.group(ax0, ar - ax0, ya + 7, "ERP（請負の分で増える。解釈）", "app")
-    f.cells(ya + 45, 59, [("販売管理", ["Python（仮）"], dict(icon="Python", tag="未決 Q-38")), ("生産管理", ["Java（仮）"], dict(icon="Java", tag="未決 Q-38")),
+    f.cells(ya + 45, 59, [("販売管理", ["Python"], dict(icon="Python")), ("生産管理", ["Java（仮）"], dict(icon="Java", tag="未決 Q-38")),
                         ("店舗管理", ["未確認"], dict(glyph="store", tag="未決 Q-31")), ("購買", ["対象か未決"], dict(glyph="goods", tag="未決 Q-31"))], 8, ax0, ar)
     f.group(R - 8 - acw, acw, ya + 7, "会計", "paper")
     ac = f.box(R - 8 - acw, ya + 45, acw, 196, "会計", ["仕訳の確定", "書けるのは", "仕訳ゲートウェイ", "だけ", "（状況は未確認）"], tag="未決 Q-39")
@@ -182,13 +182,12 @@ def overview_yoko() -> str:
     for i, (n, s) in enumerate([("人事・労務", ()), ("評価制度", ()), ("給与計算", ()), ("タレント", ["マネジメント"])]):
         f.box(ax0 + i % 2 * (hw + 8), yh + 39 + i // 2 * 47, hw, 42, n, s)
     f.group(ar - tw_, tw_, yh, "勤怠・経費・明細", "clock")
-    for i, n in enumerate(["勤怠管理", "経費管理", "明細発行"]):
+    for i, n in enumerate(["勤怠（既存）", "経費（既存）", "明細発行"]):
         f.box(ar - tw_, yh + 39 + i * 32, tw_, 25, n, tag="未決 Q-39" if i == 0 else None)
     # サービス HUB
     ys = ap.b + 28
     sh = f.target(X, ys, R - X, 108, BG3)
-    f.text(X + 10, ys + 19, "サービス HUB: アプリどうしは直接つながず、ここを通す", N, 700)
-    f.tag(R - 130, ys, "未決 N21")
+    f.text(X + 10, ys + 19, "サービス HUB: 1 つで始める（D-22）。アプリどうしは、ここを通す", N, 700)
     sv = f.cells(ys + 26, 78, [("同期 API", ["在庫の照会・採番", "REST + JSON"], dict(glyph="net")),
                              ("共通\nトランザクション", ["在庫・引当・ロット", "（案）"], dict(glyph="data")),
                              ("イベント", ["Outbox から送る", "EventBridge・SQS", "（仮。未決 Q-34）"], dict(icon=("Amazon EventBridge", "Amazon SQS"))),
@@ -273,7 +272,7 @@ def overview_yoko() -> str:
     f.cells(y5 + 31, 42, [("AWS", ["本番（東京を想定）"], dict(icon="AWS")), ("Vercel", ["PoC 段階"], dict(icon="Vercel")), ("GitHub", ["版の管理・公開"], dict(icon="GitHub")),
                         ("Docker", ["開発環境"], dict(icon="Docker")), ("Ubuntu", ["開発。本番は仮"], dict(icon="Ubuntu"))], 6, P, Q)
     f.cells(y5 + 79, 59, [("Claude Code", ["AI 駆動開発の", "作業場"], dict(icon="Claude")), ("PostgreSQL", ["本体の DB", "（想定）"], dict(icon="PostgreSQL")),
-                        ("Python", ["販売・", "新規(仮)"], dict(icon="Python")), ("Java", ["生産", "（仮）"], dict(icon="Java")), ("TypeScript", ["画面"], dict(icon="TypeScript"))], 6, P, Q)
+                        ("Python", ["販売。", "新規は仮"], dict(icon="Python")), ("Java", ["生産", "（仮）"], dict(icon="Java")), ("TypeScript", ["画面"], dict(icon="TypeScript"))], 6, P, Q)
     y6 = s5.b + 10
     s6 = f.stage(6, C, y6, CW, YE - y6, "請負・受託", "SES を含む")
     h6 = 78
@@ -361,15 +360,14 @@ def overview_tate() -> str:
         G[key] = (x, x + w)
         f.group(x, w, ya + 7, name, g)
         x += w + 16
-    f.cells(yb, 59, [("販売管理", ["Python（仮）"], dict(icon="Python", tag="未決 Q-38")), ("生産管理", ["Java（仮）"], dict(icon="Java", tag="未決 Q-38")),
+    f.cells(yb, 59, [("販売管理", ["Python"], dict(icon="Python")), ("生産管理", ["Java（仮）"], dict(icon="Java", tag="未決 Q-38")),
                      ("店舗管理", ["未確認"], dict(glyph="store", tag="未決 Q-31")), ("購買", ["対象か未決"], dict(glyph="goods", tag="未決 Q-31"))], 8, *G["erp"])
     ac = f.box(G["acc"][0], yb, 346, 59, "会計", ["仕訳の確定・書けるのは仕訳ゲートウェイだけ", "（状況は未確認）"], tag="未決 Q-39")
     f.cells(yb, 59, [("人事・労務", (), {}), ("評価制度", (), {}), ("給与計算", (), {}), ("タレント", ["マネジメント"], {})], 8, *G["hcm"])
-    f.cells(yb, 59, [("勤怠管理", (), dict(tag="未決 Q-39")), ("経費管理", (), {}), ("明細発行", (), {})], 8, *G["att"])
+    f.cells(yb, 59, [("勤怠\n（既存）", (), dict(tag="未決 Q-39")), ("経費\n（既存）", (), {}), ("明細発行", (), {})], 8, *G["att"])
     # サービス HUB
     sh = f.target(X, yc, 603, hc, BG3)
-    f.text(X + 10, yc + 19, "サービス HUB: アプリどうしは直接つながず、ここを通す", N, 700)
-    f.tag(X + 501, yc, "未決 N21")
+    f.text(X + 10, yc + 19, "サービス HUB: 1 つで始める（D-22）。アプリどうしは、ここを通す", N, 700)
     sv = f.cells(yc + 34, hc - 42, [("同期 API", ["在庫の照会・採番", "REST + JSON"], dict(glyph="net")),
                                     ("共通\nトランザクション", ["在庫・引当・ロット", "（案）"], dict(glyph="data")),
                                     ("イベント", ["Outbox から送る", "EventBridge・SQS", "（仮。未決 Q-34）"], dict(icon=("Amazon EventBridge", "Amazon SQS"))),
@@ -443,7 +441,7 @@ def overview_tate() -> str:
     s5 = f.stage(5, 1, s4.b + 22, S - 1, 54, "環境", "開発・本番", side=True)
     f.cells(s5.y + 6, 42, [("AWS", ["本番（東京を想定）"], dict(icon="AWS")), ("Vercel", ["PoC 段階"], dict(icon="Vercel")), ("GitHub", ["版の管理・公開"], dict(icon="GitHub")),
                            ("Docker", ["開発環境"], dict(icon="Docker")), ("Ubuntu", ["開発。本番は仮"], dict(icon="Ubuntu")), ("Claude Code", ["AI 駆動開発の作業場"], dict(icon="Claude")),
-                           ("PostgreSQL", ["本体の DB（想定）"], dict(icon="PostgreSQL")), ("Python", ["販売・新規(仮)"], dict(icon="Python")), ("Java", ["生産（仮）"], dict(icon="Java")),
+                           ("PostgreSQL", ["本体の DB（想定）"], dict(icon="PostgreSQL")), ("Python", ["販売。新規は仮"], dict(icon="Python")), ("Java", ["生産（仮）"], dict(icon="Java")),
                            ("TypeScript", ["画面"], dict(icon="TypeScript"))], 7, X, R)
     s6 = f.stage(6, 1, s5.b + 8, S - 1, 54, "請負・受託", "SES を含む", side=True)
     jb = f.cells(s6.y + 6, 42, [("ERP カスタマイズ", ["→ アドオン環境（案）"], dict(glyph="gear")), ("現行レガシーの AX 移行", ["→ 初期移行費用（収益源）"], dict(glyph="data")),

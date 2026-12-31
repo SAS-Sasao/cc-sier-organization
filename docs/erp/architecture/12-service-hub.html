@@ -253,9 +253,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <div class="topbar"><button type="button" class="toc-btn" aria-controls="toc" aria-expanded="false"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 1h16M0 6h16M0 11h16" stroke="currentColor" stroke-width="1.8"/></svg>目次</button><div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">アーキテクチャ</a></div></div>
   <header class="band">
     <h1>12 サービス HUB の作り方 — 1 つにまとめるか、サービスに分けるかと、同期 API の技術</h1>
-    <div class="metabar"><span class="tag">作成日: 2026-12-31（データの置き場所と管理から分けた）</span><span class="tag">ドキュメント種別: 理解する頁（比較の素案。方式は未決）</span><span class="tag">文書 ID: AR-12</span><span class="tag">領域: ERP 製品</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: —</span></div>
+    <div class="metabar"><span class="tag">作成日: 2026-12-31（データの置き場所と管理から分けた）</span><span class="tag">ドキュメント種別: 理解する頁（方式は D-22。同期 API の技術は候補）</span><span class="tag">文書 ID: AR-12</span><span class="tag">領域: ERP 製品</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: —</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. 2 つの案</a></li><li><a href="#h2">2. 比べる</a></li><li><a href="#h3">3. 折衷案（推し）— A で始め、B に切り出せる形にしておく</a></li><li><a href="#h4">4. 同期 API の技術（候補）</a></li><li><a href="#h5">5. 用語</a></li><li><a href="#h6">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. 2 つの案</a></li><li><a href="#h2">2. 比べる</a></li><li><a href="#h3">3. 折衷案（D-22）— A で始め、B に切り出せる形にしておく</a></li><li><a href="#h4">4. 同期 API の技術（候補）</a></li><li><a href="#h5">5. 用語</a></li><li><a href="#h6">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
   <h3>文書の立ち位置</h3>
 <!-- diagram:o-01 -->
 <p><strong>この文書</strong>: <a href="../architecture/05-data-future.html">データの置き場所と管理</a>から分けた頁。図では、元の文書を太い枠で示す。</p>
@@ -452,12 +452,12 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <!-- /diagram:o-01 -->
 <hr>
-<p><strong>目的</strong>: サービス HUB の形を決める人が、1 つのサービスにまとめるか、共通の処理ごとにサービスに分けるかを比べるための頁である（素案。<strong>決まったものではない</strong>）。</p>
+<p><strong>目的</strong>: 設計の担当が、サービス HUB を 1 つのサービスにまとめて始める形（D-22）の中身と、選んだ理由、共通の処理ごとにサービスに分ける形との違いを確かめるための頁である。</p>
 <p><strong>背景</strong>: サービス HUB は、在庫・引当・与信など、複数のアプリが即時に使う共通の処理を受ける（<a href="05-data-future.html">データの置き場所と管理</a> §1.0）。どちらの形を選ぶかで、運用費・止まったときの影響・外部公開のしやすさが変わる。</p>
 <p><strong>伝えること</strong>:</p>
 <ol>
-<li>推すのは、1 つにまとめて始め、後でサービスに切り出せる形にしておく折衷案である</li>
-<li>費用は試算していない。形（N21）は、費用の試算の後にオーナーが決める</li>
+<li>サービス HUB は、1 つにまとめて始め、後でサービスに切り出せる形（折衷案）で進める（D-22）</li>
+<li>形の確定は、費用の試算の後にする。費用の差が小さければ、分ける案の評価が上がる（§3）</li>
 <li>同期 API は、HTTPS + JSON と利用者の JWT（ログインした人を示す、署名つきの認証情報）を推す。入口の製品と実装の枠組みは未決である</li>
 </ol>
 <h2 id="h0">全体の見取り図</h2>
@@ -471,7 +471,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>折衷案は、案 A で始め、B に切り出せる境界を先に引いておく形である（§3）。</p>
 <hr>
 <h2 id="h1">1. 2 つの案</h2>
-<p>違いは、共通の機能を 1 つのサービスにまとめるか、分けて手前に入口を置くかである。どちらにするかは未決である（N21）。2 枚の図は同じ並びで描き、太い枠が互いに違う所である。</p>
+<p>違いは、共通の機能を 1 つのサービスにまとめるか、分けて手前に入口を置くかである。案 A で始め、案 B に切り出せるようにしておく（D-22。§3）。2 枚の図は同じ並びで描き、太い枠が互いに違う所である。</p>
 <p>どのサービスが引当を行うか（N5）も未決である。候補は、案 A ではハブサービス、案 B では引当サービスになる。</p>
 <h3>1.1 案 A — 今のハブを広げる</h3>
 <p><strong>図 A-16</strong> サービス HUB 案 A（今のハブを広げる）</p>
@@ -511,7 +511,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="757.143" y="55.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">HCM</text>
   <rect x="825.7" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
   <text x="886.286" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">勤怠・経費・明細</text>
-  <text x="886.286" y="64" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">群は仮</text>
+  <text x="886.286" y="64" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">勤怠・経費は既存</text>
   <rect x="872.057" y="10" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="907.457" y="23.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-39</text>
   <rect x="954.9" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
@@ -668,7 +668,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="757.143" y="55.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">HCM</text>
   <rect x="825.7" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
   <text x="886.286" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">勤怠・経費・明細</text>
-  <text x="886.286" y="64" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">群は仮</text>
+  <text x="886.286" y="64" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">勤怠・経費は既存</text>
   <rect x="872.057" y="10" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="907.457" y="23.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-39</text>
   <rect x="954.9" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
@@ -806,10 +806,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>止まったときの影響（案 A）: 配信方式の段階 1（<a href="02-system.html">システム構成</a> §3）で照会が続くのは、<code>hub</code> スキーマを読み取り専用で直接読むためである（<a href="05-data-future.html">データの置き場所と管理</a> §2.4 の 3）</li>
 </ul>
 <p><strong>どちらの案でも、ハブ（入口）が止まると、引当・与信を使う受注が止まる。</strong> <a href="02-system.html">システム構成</a> §2 の 1 は、ハブが止まっても既存取引先の受注は続けられるようにするとしている。どう両立させるかは、まだ決めていない（N25）。</p>
-<p>観点の重みは<a href="../pre-project-plan.html">事前整理の計画</a>の P1 で合わせ、サービス HUB の形（N21）は費用の試算（同 P3）の後に決める。</p>
+<p>観点の重みは<a href="../pre-project-plan.html">事前整理の計画</a>の P1 で合わせ、サービス HUB の形（D-22）は費用の試算（同 P3）の後に確定する。</p>
 <hr>
-<h2 id="h3">3. 折衷案（推し）— A で始め、B に切り出せる形にしておく</h2>
-<p>1 つのサービスで始め、後で分けるための境界を最初から引いておく。形（N21）はまだ決まっていない。</p>
+<h2 id="h3">3. 折衷案（D-22）— A で始め、B に切り出せる形にしておく</h2>
+<p>1 つのサービスで始め、後で分けるための境界を最初から引いておく（D-22）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>やること</th><th>中身</th><th>何のためか</th></tr></thead><tbody>
 <tr><td>モジュールに分ける</td><td>ハブサービスは 1 つのまま、中を<strong>モジュール</strong>（マスタ・在庫・与信・承認・連結・採番）に分け、<strong>スキーマもモジュールごと</strong>にする</td><td>後で 1 つだけ外に出すとき、データの持ち主がはっきりしているように</td></tr>
@@ -818,7 +818,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>またぐ更新を限る</td><td>モジュールをまたぐ更新は、<strong>同じ DB のトランザクションの中だけ</strong>で許す</td><td>切り出すモジュールは、その時点で補償の処理に作り直す。どれがまたいでいるかを一覧にしておく</td></tr>
 <tr><td>切り出す条件</td><td><strong>切り出す条件を先に決めておく</strong>（例: 1 モジュールの負荷が全体の半分を超える、外部に単独で出す）</td><td>「いつか分ける」で終わらせない</td></tr>
 </tbody></table></div>
-<p><strong>推す理由</strong>: @8,000 円で運用対象の数を抑えることは、<strong>決め方（<a href="02-system.html">システム構成</a> §3）の中心</strong>である。</p>
+<p><strong>選んだ理由</strong>: @8,000 円で運用対象の数を抑えることは、<strong>決め方（<a href="02-system.html">システム構成</a> §3）の中心</strong>である。</p>
 <ul>
 <li>在庫まわり（移動・引当・ロット・与信）を 1 つのトランザクションで扱える</li>
 <li>イベント配信基盤に何を使うか（Q-34）を後回しにできる</li>
@@ -826,14 +826,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>監査は、外部からの呼び出しについては取れる。内部の呼び出しはハブ側で記録することになり、B ほど一か所にはまとまらない</li>
 <li>止まったときの影響を分ける利点は取れない。ただし<strong>分けるべき負荷や障害が実際に見えてから切り出す</strong>ほうが、先にサービスを分けて運用費を払い続けるより安いと考える</li>
 </ul>
-<blockquote><strong>この推しは費用を試算する前の比較である。</strong> 費用の差が小さければ B の評価が上がる（試算は<a href="../pre-project-plan.html">事前整理の計画</a> 1-6）。</blockquote>
+<blockquote><strong>この比較は、費用を試算する前のものである。</strong> 費用の差が小さければ B の評価が上がるため、形の確定は試算の後にする（D-22。試算は<a href="../pre-project-plan.html">事前整理の計画</a> 1-6）。</blockquote>
 <hr>
 <h2 id="h4">4. 同期 API の技術（候補）</h2>
 <p><strong>図 A-21</strong> 同期 API の技術（候補）</p>
-<p>HTTPS + JSON（契約は OpenAPI）と、利用者の JWT を推す。図は、利用者の画面から入口・業務アプリを経て、業務アプリが共通（ハブ）を呼び、データベースに届くまでを 7 段に分け、段ごとに候補を並べた。「呼ぶ側」は図だけにあり、下の表は残りの 6 段である。<strong>太い枠が推しか仮置き（<a href="03-infrastructure.html">インフラ構成</a> §4。どちらかは箱の中に書いた）、破線の枠が候補</strong>である。</p>
+<p>HTTPS + JSON（契約は OpenAPI）と、利用者の JWT を推す。図は、利用者の画面から入口・業務アプリを経て、業務アプリが共通（ハブ）を呼び、データベースに届くまでを 7 段に分け、段ごとに候補を並べた。「呼ぶ側」は図だけにあり、下の表は残りの 6 段である。<strong>太い枠が推しか仮置き（<a href="03-infrastructure.html">インフラ構成</a> §4）か決まった形（D-22）で、どれかは箱の中に書いた。破線の枠が候補</strong>である。</p>
 <!-- diagram:a-21 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 678" class="fit" data-name="14" role="img" aria-label="同期 API の技術の候補を、呼ぶ側・呼び方・認証・入口・業務アプリ・アプリからハブ・データベースの 7 段に並べた図。太い枠が推しか仮置きの経路で、画面、HTTPS と JSON（REST。推し）、利用者の JWT（推し）、自前の API ゲートウェイ（仮置き）、Python と ASGI（仮置き。生産管理は Java の仮置き）、案 A のハブを直接呼ぶ形（推し）、Aurora PostgreSQL（推し）。破線の枠は候補。呼ぶ側の「外部」と「定時の処理」は候補でなく、画面と別の呼ぶ相手（細い実線の枠）。どの技術でも決める API の約束は 6 点。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 678" class="fit" data-name="14" role="img" aria-label="同期 API の技術の候補を、呼ぶ側・呼び方・認証・入口・業務アプリ・アプリからハブ・データベースの 7 段に並べた図。太い枠が推しか仮置きか決まった形の経路で、画面、HTTPS と JSON（REST。推し）、利用者の JWT（推し）、自前の API ゲートウェイ（仮置き）、Python と ASGI（仮置き。生産管理は Java の仮置き）、案 A のハブを直接呼ぶ形（D-22 で決まった形）、Aurora PostgreSQL（推し）。破線の枠は候補。呼ぶ側の「外部」と「定時の処理」は候補でなく、画面と別の呼ぶ相手（細い実線の枠）。どの技術でも決める API の約束は 6 点。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA21" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA21" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H144 L153 18 L144 36 H0 L9 18 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M155 0 H299 L308 18 L299 36 H155 L164 18 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -908,7 +908,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <rect x="778" y="46" width="143" height="146" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
   <text x="849.5" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">案 A: ハブを</text>
   <text x="849.5" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">直接呼ぶ</text>
-  <text x="849.5" y="107" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">推し</text>
+  <text x="849.5" y="107" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">決まった形（D-22）</text>
   <text x="849.5" y="124" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">入口を通らない</text>
   <text x="849.5" y="141" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">（図 A-16）</text>
   <text x="849.5" y="158" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ハブの中は</text>
@@ -1043,14 +1043,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="1041.56" y="614.3" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">横断 3 帯</text>
   <text x="10" y="642" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
   <rect x="50" y="630" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
-  <text x="82" y="642" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">推し・仮置き（太い枠の上の段は、案 A で始める場合の経路）</text>
-  <rect x="444.88" y="630" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="476.88" y="642" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">候補（どれを採るかは未決）</text>
-  <rect x="650.88" y="629" width="36" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
-  <text x="668.88" y="642.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決</text>
-  <text x="692.88" y="642" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">未決</text>
-  <path d="M734.88 638 L768.88 638" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA21)"/>
-  <text x="774.88" y="642" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">推し・仮置きの経路</text>
+  <text x="82" y="642" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">推し・仮置き・決まった形（太い枠の上の段は、案 A で始める経路）</text>
+  <rect x="480.88" y="630" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="512.88" y="642" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">候補（どれを採るかは未決）</text>
+  <rect x="686.88" y="629" width="36" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="704.88" y="642.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決</text>
+  <text x="728.88" y="642" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">未決</text>
+  <path d="M770.88 638 L804.88 638" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA21)"/>
+  <text x="810.88" y="642" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">推し・仮置きの経路</text>
 </svg>
 </div>
 <!-- /diagram:a-21 -->
@@ -1103,18 +1103,18 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-31（データの置き場所と管理から分けた）</td></tr>
-<tr><td>ドキュメント種別</td><td>理解する頁（比較の素案。<strong>方式は未決</strong>）</td></tr>
+<tr><td>ドキュメント種別</td><td>理解する頁（方式は D-22。同期 API の技術は候補）</td></tr>
 <tr><td>文書 ID</td><td><strong>AR-12</strong></td></tr>
 <tr><td>元の文書</td><td><strong>AR-05</strong></td></tr>
 <tr><td>領域</td><td>ERP 製品</td></tr>
 <tr><td>段階</td><td>事前整理</td></tr>
 <tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>対象</td><td>サービス HUB を 1 つにまとめる案・サービスに分ける案・折衷案の比較と、同期 API の技術の候補</td></tr>
-<tr><td>決めたいこと</td><td>サービス HUB の方式（N21）の判断材料。<strong>決定ではない</strong></td></tr>
+<tr><td>決めたいこと</td><td>同期 API の技術（§4 の候補）と、費用の試算の後の、サービス HUB の方式（D-22）の確定の材料</td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="05-data-future.html">データの置き場所と管理</a>（元の頁） / <a href="13-data-meaning.html">データの意味の管理</a> / <a href="02-system.html">システム構成</a> / <a href="03-infrastructure.html">インフラ構成</a> / <a href="04-data.html">データモデル</a> / <a href="15-transaction-items.html">取引の仕分けと項目</a> / <a href="../pre-project-plan.html">事前整理の計画</a>（柱 2 の 2-1）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 05:27</p>
+  <p class="updated">生成: 2027-01-01 06:30</p>
 </div>
 
 <div id="figBar">

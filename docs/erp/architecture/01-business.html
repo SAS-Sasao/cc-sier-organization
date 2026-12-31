@@ -753,7 +753,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>データが 1 つに揃う（守り）までは攻めは出せない。AX コンサルティングで攻めの姿を先に描き、守りの移行の範囲を決める当て方が考えられる（案）</li>
 </ul>
 <h3>3.3 競合に対して言える条件</h3>
-<p><strong>「全データ保有」「データドリブン」という言葉だけでは、競合も同じことを言っているため訴求にならない。</strong> 言える条件は次の 3 つ（<a href="../basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a> §4.6 の提案で、決定ではない）。</p>
+<p><strong>「全データ保有」「データドリブン」という言葉だけでは、競合も同じことを言っているため訴求にならない。</strong> 企画書で前に出す強みは、次の 3 つに決めた（D-25）。根拠は <a href="../basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a> §4.6 にある。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>条件</th><th>売上のどこに効くか</th></tr></thead><tbody>
 <tr><td>1</td><td>既存 830 社に届くこと（すでに取引がある）</td><td>§5 の移行率そのもの</td></tr>
@@ -974,7 +974,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>4</td><td>請求・入金 → 仕訳</td><td>二重入力</td><td>連携層 + Q-39（会計などの置き場所）</td></tr>
 <tr><td>5</td><td>仕訳 → 月次締め</td><td>突合・確認</td><td>連携層 + Q-39</td></tr>
 <tr><td>6</td><td>入社・異動 → 各システム</td><td>マスタ個別保守</td><td>連携層 + Q-37（既存アプリの組み込み方）</td></tr>
-<tr><td>7</td><td>勤怠 → 給与</td><td><strong>未確認</strong></td><td>Q-39（勤怠をどの群に置くか。仮置きは HCM と別の群）。連携が実装済みかも確認していないので、型は聞き取りの後に書く</td></tr>
+<tr><td>7</td><td>勤怠 → 給与</td><td><strong>未確認</strong></td><td>勤怠は既存のサービスを使う（D-27）。置く群は未決（Q-39。仮置きは HCM と別の群）。連携が実装済みかも確認していないので、型は聞き取りの後に書く</td></tr>
 <tr><td>8</td><td>給与 → 仕訳</td><td>二重入力</td><td>連携層 + Q-39。<strong>最初の連携候補</strong>（<a href="../pre-project-plan.html">事前整理の計画</a> §2.4）</td></tr>
 <tr><td>9</td><td>月次締め → 経営レポート</td><td>集計・待ち</td><td>Q-32（分析基盤・DWH）</td></tr>
 <tr><td>10</td><td>経営レポート → 意思決定</td><td>集計・待ち</td><td>Q-06（指標定義を誰が持つか）</td></tr>
@@ -1098,7 +1098,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>A-3 競合比較表</td><td>（参考）§3</td><td>国産クラウド ERP の価格と機能</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>A-4 価格・収益モデルと根拠</td><td>§1.1、§6</td><td>課金単位、入口の事業の単価</td><td>価格を正当化する価値（Q-14）、課金の単位（Q-41）</td></tr>
 <tr><td>A-5 目標と達成シナリオ</td><td>§1.2、§5</td><td>入口の事業の件数と移る割合、120 億が年額か累計か</td><td>現状サービスの正体（Q-15）。前提は D-16</td></tr>
-<tr><td>A-7 プロダクトロードマップ</td><td>（参考）§1.2 の、勤怠・経費・明細から広げる順</td><td>最初に出す範囲（MVP）</td><td>会計・勤怠・経費・明細の置き場所と、対象に入れるか（Q-39）</td></tr>
+<tr><td>A-7 プロダクトロードマップ</td><td>（参考）§1.2 の、勤怠・経費・明細から広げる順</td><td>最初に出す範囲（MVP）</td><td>会計・勤怠・経費・明細の置き場所と、会計・明細を対象に入れるか（Q-39。勤怠と経費は既存のサービスを使う。D-27）</td></tr>
 <tr><td>A-8 ブランディング素案</td><td>（参考）§3 の守りと攻め</td><td>名前・トーン、訴求点の顧客への確認</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>A-9 マーケティング素案</td><td>§2・§3、DX レベルの判定 §2 の設問（ヒアリングシートの素案）</td><td>届け方、道筋の各段の数字</td><td>DX レベルのしきい値（N40）</td></tr>
 </tbody></table></div>
@@ -1134,7 +1134,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="17-dx-level.html">DX レベルの判定</a>（分けた頁） / <a href="00-overview.html">アーキテクチャ全体像</a> / <a href="02-system.html">システム構成</a> / <a href="03-infrastructure.html">インフラ構成</a> / <a href="../basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 05:27</p>
+  <p class="updated">生成: 2027-01-01 06:30</p>
 </div>
 
 <div id="figBar">

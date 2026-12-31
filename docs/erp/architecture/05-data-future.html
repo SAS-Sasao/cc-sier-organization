@@ -459,7 +459,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <ol>
 <li>サービス HUB は、即時に読み書きするいまの値を持つ。データ HUB は、全社で 1 つの正式データを持つ。マスタは、読むのは直接、書くのは API 経由だけにする案である</li>
 <li>両方の HUB で持つデータの正本はデータ HUB（D-13）、個別の取引の正本は発生元のアプリである（D-14）</li>
-<li>サービス HUB の作り方（N21）、マスタを登録する場所（N26）、データ HUB の置き場所（N27）は未決である</li>
+<li>サービス HUB は 1 つにまとめて始め、後で切り出せる形にする（D-22）。マスタを登録する場所（N26）、データ HUB の置き場所（N27）は未決である</li>
 </ol>
 <h2 id="h0">全体の見取り図</h2>
 <p><strong>図 A-23</strong> サービス HUB とデータ HUB</p>
@@ -540,9 +540,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="150" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">それぞれ自分のデータを持つ（正本はアプリ。D-14）。アプリどうしは直接つながない</text>
   <rect x="150.0" y="114.0" width="146.6" height="74.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
   <g><title>Python</title><rect x="156.0" y="140.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(159.1,143.1) scale(0.65833) translate(-0,-0)"><g fill="#3776AB"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></g></g></g>
-  <text x="237.286" y="139" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">販売管理</text>
-  <text x="237.286" y="156" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Python</text>
-  <text x="237.286" y="173" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">（仮置き）</text>
+  <text x="237.286" y="147.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">販売管理</text>
+  <text x="237.286" y="164.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Python</text>
   <rect x="304.6" y="114.0" width="146.6" height="74.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
   <g><title>Java</title><rect x="310.6" y="140.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border2)" stroke-width="1"/><g transform="translate(313.65,143.08) scale(0.66) translate(-0,-0)"><path d="M11.915 0 11.7.215C9.515 2.4 7.47 6.39 6.046 10.483c-1.064 1.024-3.633 2.81-3.711 3.551-.093.87 1.746 2.611 1.55 3.235-.198.625-1.304 1.408-1.014 1.939.1.188.823.011 1.277-.491a13.389 13.389 0 0 0-.017 2.14c.076.906.27 1.668.643 2.232.372.563.956.911 1.667.911.397 0 .727-.114 1.024-.264.298-.149.571-.33.91-.5.68-.34 1.634-.666 3.53-.604 1.903.062 2.872.39 3.559.704.687.314 1.15.664 1.925.664.767 0 1.395-.336 1.807-.9.412-.563.631-1.33.72-2.24.06-.623.055-1.32 0-2.066.454.45 1.117.604 1.213.424.29-.53-.816-1.314-1.013-1.937-.198-.624 1.642-2.366 1.549-3.236-.08-.748-2.707-2.568-3.748-3.586C16.428 6.374 14.308 2.394 12.13.215zm.175 6.038a2.95 2.95 0 0 1 2.943 2.942 2.95 2.95 0 0 1-2.943 2.943A2.95 2.95 0 0 1 9.148 8.98a2.95 2.95 0 0 1 2.942-2.942zM8.685 7.983a3.515 3.515 0 0 0-.145.997c0 1.951 1.6 3.55 3.55 3.55 1.95 0 3.55-1.598 3.55-3.55 0-.329-.046-.648-.132-.951.334.095.64.208.915.336a42.699 42.699 0 0 1 2.042 5.829c.678 2.545 1.01 4.92.846 6.607-.082.844-.29 1.51-.606 1.94-.315.431-.713.651-1.315.651-.593 0-.932-.27-1.673-.61-.741-.338-1.825-.694-3.792-.758-1.974-.064-3.073.293-3.821.669-.375.188-.659.373-.911.5s-.466.2-.752.2c-.53 0-.876-.209-1.16-.64-.285-.43-.474-1.101-.545-1.948-.141-1.693.176-4.069.823-6.614a43.155 43.155 0 0 1 1.934-5.783c.348-.167.749-.31 1.192-.425zm-3.382 4.362a.216.216 0 0 1 .13.031c-.166.56-.323 1.116-.463 1.665a33.849 33.849 0 0 0-.547 2.555 3.9 3.9 0 0 0-.2-.39c-.58-1.012-.914-1.642-1.16-2.08.315-.24 1.679-1.755 2.24-1.781zm13.394.01c.562.027 1.926 1.543 2.24 1.783-.246.438-.58 1.068-1.16 2.08a4.428 4.428 0 0 0-.163.309 32.354 32.354 0 0 0-.562-2.49 40.579 40.579 0 0 0-.482-1.652.216.216 0 0 1 .127-.03z" fill="#000000"/></g></g>
   <text x="391.857" y="139" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">生産管理</text>
@@ -561,7 +560,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <rect x="922.9" y="114.0" width="146.6" height="74.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
   <text x="996.143" y="138.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">勤怠・経費・</text>
   <text x="996.143" y="156.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">明細</text>
-  <text x="996.143" y="173.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">群は仮</text>
+  <text x="996.143" y="173.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">勤怠・経費は既存</text>
   <rect x="994.629" y="102" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="1030.03" y="115.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-39</text>
   <rect x="1077.4" y="114.0" width="146.6" height="74.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
@@ -574,8 +573,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="16" y="264" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">すぐに要る</text>
   <text x="16" y="282" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">共通の処理</text>
   <text x="16" y="302" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">SoE 側・整理と中継</text>
-  <rect x="32.16" y="319" width="63.84" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
-  <text x="64.08" y="332.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N21</text>
+  <text x="16" y="324" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">1 つで始める</text>
+  <text x="16" y="340" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">（D-22）</text>
   <text x="150" y="244" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">複数のアプリが使い、アプリごとに持つと項目が増えて絡まる共通を整理する</text>
   <text x="158" y="271" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">SoE・SCM の共通（在庫まわり。当てはめは案）</text>
   <rect x="158.0" y="280.0" width="116.0" height="42.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
@@ -796,10 +795,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </ul>
 <p><code>hub</code> には、マスタ（本節ではデータ HUB）と、在庫の移動・残高（本節では両方）が同居している。2 つの HUB にどう分けるかは未決である（N27）。<a href="02-system.html">システム構成</a> の「マスタはデータ HUB 方式」と、同 §4 の L5 のデータ HUB（<code>hub</code>）は、本節のデータ HUB に当たると読んでいる（未確認）。</p>
 <h3>1.5 決めること</h3>
-<p>正本の 2 つ（D-13・D-14）と、データ HUB に残すもの（D-15）は決まった。残る論点は次の 6 つで、選択肢は <a href="../open-questions.html">未決事項台帳</a> にある。</p>
+<p>正本の 2 つ（D-13・D-14）と、データ HUB に残すもの（D-15）、サービス HUB の方式（D-22。<a href="12-service-hub.html">サービス HUB の作り方</a> §3）は決まった。残る論点は次の 5 つで、選択肢は <a href="../open-questions.html">未決事項台帳</a> にある。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>決めること</th><th>番号</th><th>判断材料がある所</th></tr></thead><tbody>
-<tr><td>サービス HUB の方式</td><td>N21</td><td><a href="12-service-hub.html">サービス HUB の作り方</a> §2・§3</td></tr>
 <tr><td>リアルタイムの線をどこに引くか</td><td>N20</td><td><a href="15-transaction-items.html">取引の仕分けと項目</a> §3</td></tr>
 <tr><td>与信・操作の記録を共通にするか</td><td>N22</td><td><a href="15-transaction-items.html">取引の仕分けと項目</a> §5</td></tr>
 <tr><td>ハブが止まったときの受注の扱い</td><td>N25</td><td><a href="12-service-hub.html">サービス HUB の作り方</a> §2</td></tr>
@@ -881,7 +879,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>逆に言えば、<strong>分析で横断して見たいだけのデータは、MDM に上げなくても分析基盤で結べる。</strong> <a href="04-data.html">データモデル</a> §3.2 の判定で、分析だけで使うものを数えないのはこのためである。</p>
 <hr>
 <h2 id="h3">3. 全体のブループリントへの影響</h2>
-<p>サービス HUB の形（N21）が決まると、次の文書と図を直す。</p>
+<p>サービス HUB の形（D-22）が費用の試算の後に確定したら、次の文書と図を直す。確定するまでは、案 A・折衷案の列で読む。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>文書・図</th><th>案 A・折衷案で変わること</th><th>案 B で変わること</th></tr></thead><tbody>
 <tr><td><a href="00-overview.html">アーキテクチャ全体像</a> のシステムアーキテクチャ全体図（図 A-01）</td><td>ハブの中に「共通トランザクションの API」と「外部向けの入口」（折衷案）を書き足す</td><td>ハブのところを、<strong>入口と共通サービス群</strong>（サービス HUB をサービスに分けた形）に描き替える。MDM はその後ろの 1 サービスになる</td></tr>
@@ -892,8 +890,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <ul>
 <li><strong>取引の正本は、どの案でも各アプリのままである</strong>（<a href="02-system.html">システム構成</a> §1 のとおり。D-14）。変わるのは、ハブが持つ取引の範囲である。システム構成の §1・§5 は、確定した取引の結果の写し（正規化コピー）をハブに持たせており、業務ロジックの結果だけを残す決定（D-15）と考え方は同じだが、対象が全アプリの確定した取引に広がる</li>
-<li><strong>システムアーキテクチャ全体図（図 A-01）</strong>（<a href="00-overview.html">アーキテクチャ全体像</a> §1.2）は、サービス HUB に「未決 N21」の札を付け、両案に共通する機能（同期 API・共通トランザクション・イベント・仕訳ゲートウェイ）だけを並べている。サービスの切り方・入口の位置・MDM と同じサービスか別かは、N21 の後に描き足す</li>
-<li><a href="03-infrastructure.html">インフラ構成</a> は、N21 とデータ HUB の置き場所（N27）が決まってから直す</li>
+<li><strong>システムアーキテクチャ全体図（図 A-01）</strong>（<a href="00-overview.html">アーキテクチャ全体像</a> §1.2）は、サービス HUB に「1 つで始める（D-22）」と書き、両案に共通する機能（同期 API・共通トランザクション・イベント・仕訳ゲートウェイ）だけを並べている。モジュールの切り方・外部向けの入口の位置・MDM と同じサービスか別かは、D-22 の確定の後に描き足す</li>
+<li><a href="03-infrastructure.html">インフラ構成</a> は、D-22 の確定とデータ HUB の置き場所（N27）の決定の後に直す</li>
 </ul>
 <hr>
 <h2 id="h4">この文書の管理</h2>
@@ -912,7 +910,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>関連</td><td><a href="12-service-hub.html">サービス HUB の作り方</a> / <a href="13-data-meaning.html">データの意味の管理</a> / <a href="04-data.html">データモデル</a> / <a href="14-entity-list.html">エンティティの一覧</a> / <a href="15-transaction-items.html">取引の仕分けと項目</a> / <a href="00-overview.html">アーキテクチャ全体像</a> / <a href="02-system.html">システム構成</a> / <a href="03-infrastructure.html">インフラ構成</a> / <a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> / <a href="../pre-project-plan.html">事前整理の計画</a>（柱 2 の 2-1）</td></tr>
 </tbody></table></div>
 <p>§1 の節の番号が飛ぶのは、2026-12-31 に頁を分けたためである（旧 §1.1〜§1.4・§1.6 はサービス HUB の作り方へ、旧 §4〜§11 はデータの意味の管理へ移した）。</p>
-  <p class="updated">生成: 2027-01-01 05:27</p>
+  <p class="updated">生成: 2027-01-01 06:30</p>
 </div>
 
 <div id="figBar">

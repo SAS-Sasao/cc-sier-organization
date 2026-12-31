@@ -1036,7 +1036,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>生成の段階 G1〜G3 は、本書の作る順（§7）の第 3 から第 6 に当たると見ている。</strong> 段階ごとの時期・やること・前提は、AI 駆動開発の将来像 §6 にある。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>生成の段階</th><th>本書の作る順（§7）</th></tr></thead><tbody>
-<tr><td><strong>G1</strong>（データモデルの表を YAML 台帳にし、検査 V1〜V3 を動かす）</td><td>第 3（基本設計 L-05・設計レビュー L-07・<strong>知識の正本 X-13</strong>）</td></tr>
+<tr><td><strong>G1</strong>（データモデルの表を YAML 台帳にし、検査 V1〜V3 を動かせるまで。D-23）</td><td>第 3（基本設計 L-05・設計レビュー L-07・<strong>知識の正本 X-13</strong>）</td></tr>
 <tr><td><strong>G2</strong>（<code>model-gen</code> と再現テスト、検査 V4〜V8）</td><td>第 3〜第 4（受入判定 L-10・完了判定 X-08）。<strong>この対応は筆者の当てはめ</strong>（確認事項一覧の AI-00-11）</td></tr>
 <tr><td><strong>G3</strong>（汎用版のリポジトリから他案件へ（D-20）。DDL の適用、Glue Data Catalog への同期）</td><td>第 5（ハーネスの配布 X-05）・第 6（リリース L-14、IaC L-13、監視・障害対応 L-15。IaC と監視の始まりは §7 の表の下）</td></tr>
 <tr><td>（生成の段階なし）過去の受託・SES の知識の取り込み</td><td>第 3 の後（<strong>X-14</strong>。N31 が決まってから）</td></tr>
@@ -1283,7 +1283,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>第 2</strong></td><td>Subagent カタログ（X-01） / Skill カタログ整理（X-02）</td><td>以降すべての土台</td></tr>
 <tr><td><strong>第 3</strong></td><td>基本設計（L-05） / 設計レビュー（L-07） / <strong>知識の正本（X-13）</strong></td><td>概要設計に直結。知識の正本は、AI 駆動開発の将来像の G1（データモデルの表の YAML 化）と同じ作業</td></tr>
 <tr><td><strong>第 3 の後</strong></td><td><strong>過去の知識の取り込み（X-14）</strong></td><td>N31（使ってよい範囲）が決まってから。決まる前に取り込まない</td></tr>
-<tr><td><strong>第 4</strong></td><td>受入判定（L-10） / 完了判定（X-08）</td><td><strong>緑なのに使えない</strong>を止める。BDD のループの G1（1 機能を E2E まで通す）で作る</td></tr>
+<tr><td><strong>第 4</strong></td><td>受入判定（L-10） / 完了判定（X-08）</td><td><strong>緑なのに使えない</strong>を止める。BDD のループの通しの試し（1 機能を E2E まで通す。<a href="implementation/09-bdd-loop.html">BDD のループ</a> §8）で作る</td></tr>
 <tr><td><strong>第 5</strong></td><td>リポジトリ立ち上げ（L-01） / ハーネスの配布（X-05。D-20）</td><td>横展開</td></tr>
 <tr><td><strong>第 6</strong></td><td>CI/CD（L-12） / IaC（L-13） / リリース（L-14） / 監視・障害対応（L-15）</td><td>実装フェーズまでに。IaC の例外は表の下</td></tr>
 <tr><td><strong>第 7</strong></td><td>顧客改修受付（L-18）</td><td>製品機能。要件が固まってから</td></tr>
@@ -1308,7 +1308,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a> ・ <a href="open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="pj-operation-guide.html">PJ 運営ガイド</a> / <a href="requirements-deliverables.html">成果物一覧</a> / <a href="diagram-inventory.html">図の棚卸し（5W2H）</a> / <a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>（何を作りたいか） / <a href="architecture/00-overview.html">アーキテクチャ全体像</a>（図 A-20 に、請負・受託・SES の業務の知識が「知識と記録」に入り、Claude Code へ戻る線がある）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 05:27</p>
+  <p class="updated">生成: 2027-01-01 06:30</p>
 </div>
 
 <div id="figBar">

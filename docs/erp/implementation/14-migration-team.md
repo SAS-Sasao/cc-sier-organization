@@ -218,7 +218,7 @@
 
 <!-- diagram:a-33 -->
 
-<svg viewBox="0 -28 1084 630" class="fit" data-name="14" role="img" aria-label="案件の種別とチーム（2026-12-22 の決定）。PJ 管理チームが種別を確定し、マイグレか混在のときだけマイグレのチーム /mig-team を呼ぶ。マイグレのチームは現行の側の材料を要件定義に渡す。要件定義、設計、実装のチームはどの種別でも回す。データ移行は種別とは別の印 data_migration で決め、移行手順書は全種別で作る。下に共同の成果物の主と副、受入。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 630" class="fit" data-name="14" role="img" aria-label="案件の種別とチーム（2026-12-22 の決定）。PM が種別を確定し（D-26）、マイグレか混在のときだけマイグレのチーム /mig-team を呼ぶ。マイグレのチームは現行の側の材料を要件定義に渡す。要件定義、設計、実装のチームはどの種別でも回す。データ移行は種別とは別の印 data_migration で決め、移行手順書は全種別で作る。下に共同の成果物の主と副、受入。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA33" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA33" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="472" y="0" width="612" height="148" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-dasharray="6 4"/>
   <rect x="0" y="296" width="1084" height="154" rx="4" fill="var(--bg4)" stroke="none"/>
@@ -228,8 +228,8 @@
   <path d="M500 242 L570 242" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA33)"/>
   <path d="M800 242 L870 242" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA33)"/>
   <rect x="0" y="0" width="250" height="148" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="125" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">PJ 管理チーム</text>
-  <text x="125" y="53" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">案件の種別を確定する</text>
+  <text x="125" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">PM</text>
+  <text x="125" y="53" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">案件の種別を確定する（D-26）</text>
   <text x="125" y="70" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">スクラッチ・マイグレ・混在・未定</text>
   <text x="125" y="87" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">人が選び、AI は RFP と</text>
   <text x="125" y="104" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">食い違えば警告する</text>
@@ -290,7 +290,7 @@
   <text x="580" y="489.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">受入（マイグレ・混在）</text>
   <text x="580" y="506.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">E2E のエビデンス + 現新比較の結果</text>
   <text x="580" y="523.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">切り替えの判断は人だけが決める</text>
-  <text x="542" y="564" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">チームの分け方・担当・データ移行の印は決定（2026-12-22）。PJ 管理チームの構成は本書に未記載</text>
+  <text x="542" y="564" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">チームの分け方・担当・データ移行の印は決定（2026-12-22）。種別を PM が確定するのは D-26</text>
   <text x="10" y="594" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
   <path d="M50 590 L84 590" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA33)"/>
   <text x="90" y="594" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">流れ</text>
@@ -302,14 +302,14 @@
 
 別のチームにした理由は §1、受け持ちと担当は §2、期待値は §3、現新比較の観点は §4、人の確認は §5 にある。汎用版（[インプリメント設計「汎用版と試しの結果」](17-harness-trial.md) §1）での実装と試しは未確認である（確認事項一覧の AI-08-53）。
 
-**案件の種別は PJ 管理チームが確定し、`/mig-team` を呼ぶかを決める。** 人が種別を選び、AI は選んだ種別を前提に RFP を読んで、食い違う記述があれば警告する。
+**案件の種別は PM が確定し（D-26）、`/mig-team` を呼ぶかを決める。** PM が種別を選び、AI は選んだ種別を前提に RFP を読んで、食い違う記述があれば警告する。
 
 | 種別 | `/mig-team` | `project.yaml` の `project_type` |
 |---|---|---|
 | スクラッチ | 呼ばない | `standard` |
 | マイグレ | 呼ぶ | `migration` |
 | 混在 | 呼ぶ。現行を引き継ぐまとまりだけを回す | `migration`（まとまりごとの種別は `scopes`） |
-| 未定 | AI が RFP から判定し、人が確定してから上の 3 つに従う | 確定した値 |
+| 未定 | AI が RFP から判定し、PM が確定してから上の 3 つに従う | 確定した値 |
 
 改修・保守は種別を足さず、スクラッチの扱いで小さく回す（[インプリメント設計「顧客からの改修受付」](07-change-intake.md)）。
 

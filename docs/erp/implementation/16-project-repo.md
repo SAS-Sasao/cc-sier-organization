@@ -526,7 +526,7 @@
 | Actions（案） | いつ | すること |
 |---|---|---|
 | `spec-check` | PR ごと | Gherkin・ID のつながり・単体テスト仕様の網羅などを検査し、生成した HTML のプレビューを付ける（下） |
-| `req-release` | PM が起動する | 要件の検査（RFP の行き先・未回答の問合せ・業務要件のつながり・候補のままの用語。用語で止めるかは N51）を通したら、要件のタグ（`req/vN`）を打つ。タグはこの workflow だけが打てる（タグのルールセット。[要件定義の入力・問合せ・用語集](12-requirements-input.md) §2） |
+| `req-release` | PM が起動する | 要件の検査（RFP の行き先・段が「要件」の未回答の問合せ〈D-24〉・業務要件のつながり・候補のままの用語。用語で止めるかは N51）を通したら、要件のタグ（`req/vN`）を打つ。タグはこの workflow だけが打てる（タグのルールセット。[要件定義の入力・問合せ・用語集](12-requirements-input.md) §2） |
 | `build-loop` | ラベル `loop:run` | claude-code-action でループを回す（[BDD のループ](09-bdd-loop.md) §4） |
 | `db-migrate` | エンティティ定義の YAML が変わった PR ごと | DDL を生成し、スキーマの次の版を PR に足し、同じ workflow の中で検査する（[設計チーム](13-design-team.md) §6） |
 | `ci` | — | 型・lint・単体テスト・API のテスト。単体テストと単体テスト仕様の対応（`UT-NNN`）を検査する（[設計チーム](13-design-team.md) §7） |

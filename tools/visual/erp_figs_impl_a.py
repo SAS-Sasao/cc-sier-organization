@@ -145,7 +145,7 @@ def req_team_v2() -> str:
     f.link(((OX + W) / 2, bottom), ((OX + W) / 2, OY))
 
     GY = OY + OH + 48
-    dm = _gate(f, (OX + W) / 2, GY, "要件の承認（人の関門）", ["顧客と読み合わせ・設計を止める問合せは回答済み", "金額は人が決める → タグ req/vN"],
+    dm = _gate(f, (OX + W) / 2, GY, "要件の承認（人の関門）", ["顧客と読み合わせ・段が「要件」の問合せは回答済み", "金額は人が決める → タグ req/vN"],
                "設計チームへ", "req/vN を読む")
     f.link((dm.cx, OY + OH), dm.top)
     f.text(0, GY + 56, "全体が案。メンバーどうしは直接メッセージで食い違いを指摘し合う（Agent Teams）", SUB, 400, T)

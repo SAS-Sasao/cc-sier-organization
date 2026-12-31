@@ -267,7 +267,7 @@ AI 駆動開発の将来像（`AR-06`）と、そこから分けた 3 本（`AR-
 |---|---|---|
 | Q-NN | 未決事項（[未決事項台帳](open-questions.md)） | Q-40 |
 | D-NN | 決定事項（未決事項台帳 §2） | D-10 |
-| N + 番号 | 文書の中で挙げた、未決事項台帳に未起票の論点（ハイフンなし） | N21 |
+| N + 番号 | 文書の中で挙げた、未決事項台帳に未起票の論点（ハイフンなし） | N27 |
 | 図 ID | 図の棚卸しの ID。**2 桁で書く**（A-01、O-01） | A-16 |
 
 > **図の A-01 と成果物の A-1 は別物である。** 図はアーキテクチャ図（A-01〜）、成果物は企画（A-1〜）。図 ID は 2 桁、成果物 ID は 1 桁で区別する。
@@ -438,7 +438,7 @@ AI 駆動開発の将来像（`AR-06`）と、そこから分けた 3 本（`AR-
 |---|---|---|---|---|---|---|---|
 | G-1 | 論理データモデル（案） | C-4 を受けた共通マスタ・テナント方式 | 開 | 概要設計 | [データモデル](architecture/04-data.md)（`AR-04`） | 🟡 | — |
 | G-2 | 外部 IF 設計（案） | C-5 を受けた項目・電文・エラー処理 | 開 | 概要設計 | — | ⚪ | — |
-| G-3 | アーキテクチャ方針・確定版（案） | E-1・E-8 の確定。サービス HUB の方式（未決 N21。比較は[サービス HUB の作り方](architecture/12-service-hub.md)）を含む | 開 | 概要設計 | [アーキテクチャ全体像](architecture/00-overview.md)（`AR-00`）・[システム構成](architecture/02-system.md)（`AR-02`）・[インフラ構成](architecture/03-infrastructure.md)（`AR-03`）・[データの置き場所と管理](architecture/05-data-future.md)（`AR-05`） | 🟡 | — |
+| G-3 | アーキテクチャ方針・確定版（案） | E-1・E-8 の確定。サービス HUB の方式（D-22。比較は[サービス HUB の作り方](architecture/12-service-hub.md)）の確定を含む | 開 | 概要設計 | [アーキテクチャ全体像](architecture/00-overview.md)（`AR-00`）・[システム構成](architecture/02-system.md)（`AR-02`）・[インフラ構成](architecture/03-infrastructure.md)（`AR-03`）・[データの置き場所と管理](architecture/05-data-future.md)（`AR-05`） | 🟡 | — |
 | G-4 | テナント分離方式（案） | D-2 を受けた分離の実装方式 | 開 | 概要設計 | [ERP 入門「全データ保有とマルチテナント」](basics/05-data-tenant.md)（`LB-05`）・データモデル（`AR-04`）・[インプリメント設計「プロダクトの標準」](implementation/05-product-standards.md)（`AI-05`） | 🟡 | — |
 | G-5 | 移行方式（案） | D-5 を受けた移行の手順と順番 | 開 | 概要設計 | [インプリメント設計「エージェントチームとハーネス」](implementation/08-agent-teams.md)（`AI-08`。分けた頁: [インプリメント設計「マイグレーションのチーム」](implementation/14-migration-team.md)）（移行の方式・対応表・現新比較） | ⚪ | — |
 <!-- /deliverables:bd -->

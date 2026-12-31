@@ -622,7 +622,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <div class="table-wrap"><table>
 <thead><tr><th>決まっていないこと</th><th>本書の推し</th></tr></thead><tbody>
-<tr><td>E2E の道具（N43）</td><td>playwright-bdd。G1 を始める前に決める（§6.1）</td></tr>
+<tr><td>E2E の道具（N43）</td><td>playwright-bdd。通しの試し（§8）を始める前に決める（§6.1）</td></tr>
 <tr><td>仕様書の正本を AWS のカタログへ移すか（N44）</td><td>正本は GitHub に置き、近い将来は同期だけにする（§7）</td></tr>
 <tr><td>やり直しの上限と、費用の上限の額</td><td>上限は 5 周の案で、根拠は無い。額は決めていない（§4.3）</td></tr>
 </tbody></table></div>
@@ -789,7 +789,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>凍結した版にない振る舞いが要る</td><td>仕様の追加（設計チームへ）</td></tr>
 <tr><td>単体テスト仕様に無いパターンが要る・仕様の期待値が誤っていそう</td><td>単体テスト仕様の版を上げるか（設計チームへ。テストを黙って足さない）</td></tr>
 </tbody></table></div>
-<p>上限の 5 周に根拠は無い。最初の 1 機能を通す段階（§8 の G1）で測って決める（確認事項一覧の AI-09-3）。</p>
+<p>上限の 5 周に根拠は無い。最初の 1 機能を通す段階（§8 の通しの試し）で測って決める（確認事項一覧の AI-09-3）。</p>
 <h3>4.4 合格の条件を守る</h3>
 <p><strong>対策は、AI の近道をループの外から塞ぐことである。</strong> aq.dev の記事は、期待値を固定の値で返す、落ちるテストを書き換えたり消したりする、検査の仕掛けを触る、などの近道を挙げている。悪意ではなく、「検査を通せと言われて最短の道を選んだ」結果だという。</p>
 <div class="table-wrap"><table>
@@ -896,7 +896,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>打鍵</td><td>段階反映のあと</td><td>人の確認は反映を止めない案</td></tr>
 <tr><td>本書の人の受入（段 8）</td><td>マージの前</td><td>人が承認するまで止める</td></tr>
 </tbody></table></div>
-<p>直近（G1〜G2）は、マージの前で人が受け入れる。近い将来に受入を AI の承認へ移すか、人へ回す範囲をどこまでにするかは未決である（例外として人へ回す範囲の候補 N33。確認事項一覧の AR-06-39）。</p>
+<p>直近（通しの試しと G2）は、マージの前で人が受け入れる。近い将来に受入を AI の承認へ移すか、人へ回す範囲をどこまでにするかは未決である（例外として人へ回す範囲の候補 N33。確認事項一覧の AR-06-39）。</p>
 <hr>
 <h2 id="h7">7. 仕様書の置き場所</h2>
 <p><strong>直近の正本は GitHub のアプリのリポジトリ（<code>specs/</code>）に置き、AWS は使わない。</strong> 仕様・コード・テストを同じ PR で変え、承認（CODEOWNERS）と版（タグ）を GitHub で持つためである。</p>
@@ -906,17 +906,17 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </ul>
 <hr>
 <h2 id="h8">8. 作る順</h2>
-<p><strong>G1 で 1 機能を手元で通し、G2 で Actions に載せ、G3 で並行して回す案である。</strong> 段階は <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §6 の生成の段階に合わせる。</p>
+<p><strong>通しの試しで 1 機能を手元で通し、G2 で Actions に載せ、G3 で並行して回す案である。</strong> 通しの試しは生成の段階 G1 とは別に数える。G1 は、台帳をデータの形にして検査できるまでを指す（D-23）。G2・G3 は <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §6 の生成の段階に合わせる。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>段階</th><th>やること</th><th>終わったと言える条件（案）</th></tr></thead><tbody>
-<tr><td><strong>G1</strong></td><td>GrowthNow の 1 機能（候補は決めていない）で、シナリオ 5〜10 本を書き、ループを手元のセッションで回す。hooks H3・H6 と CODEOWNERS を入れる</td><td>1 機能が E2E まで通り、人がエビデンスで受け入れた。周回の数と費用を測った</td></tr>
+<tr><td><strong>通しの試し</strong></td><td>GrowthNow の 1 機能（候補は決めていない）で、シナリオ 5〜10 本を書き、ループを手元のセッションで回す。hooks H3・H6 と CODEOWNERS を入れる</td><td>1 機能が E2E まで通り、人がエビデンスで受け入れた。周回の数と費用を測った</td></tr>
 <tr><td>G2</td><td>Actions の <code>build-loop</code> で回す。<code>spec-check</code>・対応表・エビデンスを自動にする。例のマッピングを顧客と 1 回行う</td><td>人がループを起動するだけで、受入の手前まで進む</td></tr>
 <tr><td>G3</td><td>複数の機能を並行して回す（ランナーを AWS に移す）。仕様のカタログへ同期する</td><td>同時に 3 機能以上が回り、費用の上限の中に収まる</td></tr>
 </tbody></table></div>
 <ul>
-<li>G1 の 1 機能は、<a href="11-requirements-team.html">要件定義チーム</a> と <a href="13-design-team.html">設計チーム</a> の試しも兼ねる</li>
-<li>BDD のループは、実装フェーズまでに G1 を終える案である。2 月から要件定義を始めるため、急ぐのは要件定義チームで、<a href="../system-implementation-design.html">システムインプリメント設計（親）</a> §7 の第 1 に置いている。1/31 は、要件定義を始められる状態にする期限である（D-10）</li>
-<li>E2E の道具（N43）は G1 を始める前に決める</li>
+<li>通しの試しの 1 機能は、<a href="11-requirements-team.html">要件定義チーム</a> と <a href="13-design-team.html">設計チーム</a> の試しも兼ねる</li>
+<li>BDD のループは、実装フェーズまでに通しの試しを終える案である。2 月から要件定義を始めるため、急ぐのは要件定義チームで、<a href="../system-implementation-design.html">システムインプリメント設計（親）</a> §7 の第 1 に置いている。1/31 は、要件定義を始められる状態にする期限である（D-10）</li>
+<li>E2E の道具（N43）は通しの試しを始める前に決める</li>
 </ul>
 <hr>
 <h2 id="h9">9. 採らなかった案</h2>
@@ -960,7 +960,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（チームの構成） / <a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a>（部品の一覧） / <a href="16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a>（GitHub と AWS の扱い） / <a href="17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a>（汎用版に入れた物） / <a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a> / <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> / <a href="../architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 05:27</p>
+  <p class="updated">生成: 2027-01-01 06:30</p>
 </div>
 
 <div id="figBar">

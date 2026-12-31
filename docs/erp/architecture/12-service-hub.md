@@ -200,14 +200,14 @@
 
 ---
 
-**目的**: サービス HUB の形を決める人が、1 つのサービスにまとめるか、共通の処理ごとにサービスに分けるかを比べるための頁である（素案。**決まったものではない**）。
+**目的**: 設計の担当が、サービス HUB を 1 つのサービスにまとめて始める形（D-22）の中身と、選んだ理由、共通の処理ごとにサービスに分ける形との違いを確かめるための頁である。
 
 **背景**: サービス HUB は、在庫・引当・与信など、複数のアプリが即時に使う共通の処理を受ける（[データの置き場所と管理](05-data-future.md) §1.0）。どちらの形を選ぶかで、運用費・止まったときの影響・外部公開のしやすさが変わる。
 
 **伝えること**:
 
-1. 推すのは、1 つにまとめて始め、後でサービスに切り出せる形にしておく折衷案である
-2. 費用は試算していない。形（N21）は、費用の試算の後にオーナーが決める
+1. サービス HUB は、1 つにまとめて始め、後でサービスに切り出せる形（折衷案）で進める（D-22）
+2. 形の確定は、費用の試算の後にする。費用の差が小さければ、分ける案の評価が上がる（§3）
 3. 同期 API は、HTTPS + JSON と利用者の JWT（ログインした人を示す、署名つきの認証情報）を推す。入口の製品と実装の枠組みは未決である
 
 ## 全体の見取り図
@@ -225,7 +225,7 @@
 
 ## 1. 2 つの案
 
-違いは、共通の機能を 1 つのサービスにまとめるか、分けて手前に入口を置くかである。どちらにするかは未決である（N21）。2 枚の図は同じ並びで描き、太い枠が互いに違う所である。
+違いは、共通の機能を 1 つのサービスにまとめるか、分けて手前に入口を置くかである。案 A で始め、案 B に切り出せるようにしておく（D-22。§3）。2 枚の図は同じ並びで描き、太い枠が互いに違う所である。
 
 どのサービスが引当を行うか（N5）も未決である。候補は、案 A ではハブサービス、案 B では引当サービスになる。
 
@@ -270,7 +270,7 @@
   <text x="757.143" y="55.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">HCM</text>
   <rect x="825.7" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
   <text x="886.286" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">勤怠・経費・明細</text>
-  <text x="886.286" y="64" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">群は仮</text>
+  <text x="886.286" y="64" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">勤怠・経費は既存</text>
   <rect x="872.057" y="10" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="907.457" y="23.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-39</text>
   <rect x="954.9" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
@@ -431,7 +431,7 @@
   <text x="757.143" y="55.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">HCM</text>
   <rect x="825.7" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
   <text x="886.286" y="47" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">勤怠・経費・明細</text>
-  <text x="886.286" y="64" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">群は仮</text>
+  <text x="886.286" y="64" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">勤怠・経費は既存</text>
   <rect x="872.057" y="10" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="907.457" y="23.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-39</text>
   <rect x="954.9" y="22.0" width="121.1" height="58.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
@@ -574,13 +574,13 @@
 
 **どちらの案でも、ハブ（入口）が止まると、引当・与信を使う受注が止まる。** [システム構成](02-system.md) §2 の 1 は、ハブが止まっても既存取引先の受注は続けられるようにするとしている。どう両立させるかは、まだ決めていない（N25）。
 
-観点の重みは[事前整理の計画](../pre-project-plan.md)の P1 で合わせ、サービス HUB の形（N21）は費用の試算（同 P3）の後に決める。
+観点の重みは[事前整理の計画](../pre-project-plan.md)の P1 で合わせ、サービス HUB の形（D-22）は費用の試算（同 P3）の後に確定する。
 
 ---
 
-## 3. 折衷案（推し）— A で始め、B に切り出せる形にしておく
+## 3. 折衷案（D-22）— A で始め、B に切り出せる形にしておく
 
-1 つのサービスで始め、後で分けるための境界を最初から引いておく。形（N21）はまだ決まっていない。
+1 つのサービスで始め、後で分けるための境界を最初から引いておく（D-22）。
 
 | やること | 中身 | 何のためか |
 |---|---|---|
@@ -590,7 +590,7 @@
 | またぐ更新を限る | モジュールをまたぐ更新は、**同じ DB のトランザクションの中だけ**で許す | 切り出すモジュールは、その時点で補償の処理に作り直す。どれがまたいでいるかを一覧にしておく |
 | 切り出す条件 | **切り出す条件を先に決めておく**（例: 1 モジュールの負荷が全体の半分を超える、外部に単独で出す） | 「いつか分ける」で終わらせない |
 
-**推す理由**: @8,000 円で運用対象の数を抑えることは、**決め方（[システム構成](02-system.md) §3）の中心**である。
+**選んだ理由**: @8,000 円で運用対象の数を抑えることは、**決め方（[システム構成](02-system.md) §3）の中心**である。
 
 - 在庫まわり（移動・引当・ロット・与信）を 1 つのトランザクションで扱える
 - イベント配信基盤に何を使うか（Q-34）を後回しにできる
@@ -598,7 +598,7 @@
 - 監査は、外部からの呼び出しについては取れる。内部の呼び出しはハブ側で記録することになり、B ほど一か所にはまとまらない
 - 止まったときの影響を分ける利点は取れない。ただし**分けるべき負荷や障害が実際に見えてから切り出す**ほうが、先にサービスを分けて運用費を払い続けるより安いと考える
 
-> **この推しは費用を試算する前の比較である。** 費用の差が小さければ B の評価が上がる（試算は[事前整理の計画](../pre-project-plan.md) 1-6）。
+> **この比較は、費用を試算する前のものである。** 費用の差が小さければ B の評価が上がるため、形の確定は試算の後にする（D-22。試算は[事前整理の計画](../pre-project-plan.md) 1-6）。
 
 ---
 
@@ -606,11 +606,11 @@
 
 **図 A-21** 同期 API の技術（候補）
 
-HTTPS + JSON（契約は OpenAPI）と、利用者の JWT を推す。図は、利用者の画面から入口・業務アプリを経て、業務アプリが共通（ハブ）を呼び、データベースに届くまでを 7 段に分け、段ごとに候補を並べた。「呼ぶ側」は図だけにあり、下の表は残りの 6 段である。**太い枠が推しか仮置き（[インフラ構成](03-infrastructure.md) §4。どちらかは箱の中に書いた）、破線の枠が候補**である。
+HTTPS + JSON（契約は OpenAPI）と、利用者の JWT を推す。図は、利用者の画面から入口・業務アプリを経て、業務アプリが共通（ハブ）を呼び、データベースに届くまでを 7 段に分け、段ごとに候補を並べた。「呼ぶ側」は図だけにあり、下の表は残りの 6 段である。**太い枠が推しか仮置き（[インフラ構成](03-infrastructure.md) §4）か決まった形（D-22）で、どれかは箱の中に書いた。破線の枠が候補**である。
 
 <!-- diagram:a-21 -->
 
-<svg viewBox="0 -28 1084 678" class="fit" data-name="14" role="img" aria-label="同期 API の技術の候補を、呼ぶ側・呼び方・認証・入口・業務アプリ・アプリからハブ・データベースの 7 段に並べた図。太い枠が推しか仮置きの経路で、画面、HTTPS と JSON（REST。推し）、利用者の JWT（推し）、自前の API ゲートウェイ（仮置き）、Python と ASGI（仮置き。生産管理は Java の仮置き）、案 A のハブを直接呼ぶ形（推し）、Aurora PostgreSQL（推し）。破線の枠は候補。呼ぶ側の「外部」と「定時の処理」は候補でなく、画面と別の呼ぶ相手（細い実線の枠）。どの技術でも決める API の約束は 6 点。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 678" class="fit" data-name="14" role="img" aria-label="同期 API の技術の候補を、呼ぶ側・呼び方・認証・入口・業務アプリ・アプリからハブ・データベースの 7 段に並べた図。太い枠が推しか仮置きか決まった形の経路で、画面、HTTPS と JSON（REST。推し）、利用者の JWT（推し）、自前の API ゲートウェイ（仮置き）、Python と ASGI（仮置き。生産管理は Java の仮置き）、案 A のハブを直接呼ぶ形（D-22 で決まった形）、Aurora PostgreSQL（推し）。破線の枠は候補。呼ぶ側の「外部」と「定時の処理」は候補でなく、画面と別の呼ぶ相手（細い実線の枠）。どの技術でも決める API の約束は 6 点。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA21" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA21" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H144 L153 18 L144 36 H0 L9 18 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M155 0 H299 L308 18 L299 36 H155 L164 18 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -685,7 +685,7 @@ HTTPS + JSON（契約は OpenAPI）と、利用者の JWT を推す。図は、�
   <rect x="778" y="46" width="143" height="146" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
   <text x="849.5" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">案 A: ハブを</text>
   <text x="849.5" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">直接呼ぶ</text>
-  <text x="849.5" y="107" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">推し</text>
+  <text x="849.5" y="107" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">決まった形（D-22）</text>
   <text x="849.5" y="124" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">入口を通らない</text>
   <text x="849.5" y="141" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">（図 A-16）</text>
   <text x="849.5" y="158" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ハブの中は</text>
@@ -820,14 +820,14 @@ HTTPS + JSON（契約は OpenAPI）と、利用者の JWT を推す。図は、�
   <text x="1041.56" y="614.3" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">横断 3 帯</text>
   <text x="10" y="642" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
   <rect x="50" y="630" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
-  <text x="82" y="642" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">推し・仮置き（太い枠の上の段は、案 A で始める場合の経路）</text>
-  <rect x="444.88" y="630" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="476.88" y="642" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">候補（どれを採るかは未決）</text>
-  <rect x="650.88" y="629" width="36" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
-  <text x="668.88" y="642.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決</text>
-  <text x="692.88" y="642" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">未決</text>
-  <path d="M734.88 638 L768.88 638" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA21)"/>
-  <text x="774.88" y="642" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">推し・仮置きの経路</text>
+  <text x="82" y="642" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">推し・仮置き・決まった形（太い枠の上の段は、案 A で始める経路）</text>
+  <rect x="480.88" y="630" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="512.88" y="642" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">候補（どれを採るかは未決）</text>
+  <rect x="686.88" y="629" width="36" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="704.88" y="642.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決</text>
+  <text x="728.88" y="642" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">未決</text>
+  <path d="M770.88 638 L804.88 638" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA21)"/>
+  <text x="810.88" y="642" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">推し・仮置きの経路</text>
 </svg>
 
 <!-- /diagram:a-21 -->
@@ -889,13 +889,13 @@ RLS（行レベルセキュリティ）の意味と注意は [インフラ構成
 | 項目 | 内容 |
 |---|---|
 | 作成日 | 2026-12-31（データの置き場所と管理から分けた） |
-| ドキュメント種別 | 理解する頁（比較の素案。**方式は未決**） |
+| ドキュメント種別 | 理解する頁（方式は D-22。同期 API の技術は候補） |
 | 文書 ID | **AR-12** |
 | 元の文書 | **AR-05** |
 | 領域 | ERP 製品 |
 | 段階 | 事前整理 |
 | 成果物 | — |
 | 対象 | サービス HUB を 1 つにまとめる案・サービスに分ける案・折衷案の比較と、同期 API の技術の候補 |
-| 決めたいこと | サービス HUB の方式（N21）の判断材料。**決定ではない** |
+| 決めたいこと | 同期 API の技術（§4 の候補）と、費用の試算の後の、サービス HUB の方式（D-22）の確定の材料 |
 | 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
 | 関連 | [データの置き場所と管理](05-data-future.md)（元の頁） / [データの意味の管理](13-data-meaning.md) / [システム構成](02-system.md) / [インフラ構成](03-infrastructure.md) / [データモデル](04-data.md) / [取引の仕分けと項目](15-transaction-items.md) / [事前整理の計画](../pre-project-plan.md)（柱 2 の 2-1） |
