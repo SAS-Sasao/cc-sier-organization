@@ -877,11 +877,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <p>表に入りきらない理由と未確認の点は次のとおりだ。</p>
 <ul>
-<li><strong>フォームの項目（1）</strong>: 列は置き場所・区分・決める人・履歴・範囲だ。案は <a href="../architecture/05-data-future.html">データの置き場所と管理</a> §7「データモデルの 1 行がカタログでどう見えるか」（図 A-08）</li>
+<li><strong>フォームの項目（1）</strong>: 列は置き場所・区分・決める人・履歴・範囲だ。案は <a href="../architecture/05-data-future.html">データの置き場所と管理</a> §7 の図 A-08（データモデルの 1 行がカタログでどう見えるか）</li>
 <li><strong>注意書き（4）</strong>: 似た名前の表ができるのは、次の 2 つの場合だ。各アプリにマスタのローカルコピーを持たせる場合（データの置き場所と管理 §2.4 の N6、<strong>未決</strong>）。配信方式の段階 2（<a href="../architecture/02-system.html">システム構成</a> §3）で別の DB に写す場合</li>
 <li><strong>AWS Context（10）</strong>: 今の形は、記事が「1 つのエージェント向けに手で書く」と呼ぶやり方に近い。ただし知識は Git で全エージェントが共有し、Actions で検査する。この点は記事の言う手書きと違う</li>
-<li><strong>東京の外で扱うか（10）</strong>: メタデータや照会を東京の外で扱ってよいかは、データの置き場所と管理の未決だ（N9。提供リージョンは同書 §9.1）</li>
-<li><strong>文書の取り込み（10）</strong>: 同書 §6.1 では S3 → Bedrock ナレッジベース経由で取り込む形だ。<strong>Git から直接つなげるかは未確認</strong>。原本を Git に置く案（N7）と両立するかも確かめる</li>
+<li><strong>東京の外で扱うか（10）</strong>: メタデータや照会を東京の外で扱ってよいかは、まだ決まっていない（N9）。提供リージョンは <a href="../architecture/05-data-future.html">データの置き場所と管理</a> §9.1</li>
+<li><strong>文書の取り込み（10）</strong>: <a href="../architecture/05-data-future.html">データの置き場所と管理</a> §6.1 では S3 → Bedrock ナレッジベース経由で取り込む形だ。<strong>Git から直接つなげるかは未確認</strong>。原本を Git に置く案（N7）と両立するかも確かめる</li>
 <li><strong>データグループ（11）</strong>: テナントごとの暗号鍵・復元・移動ができる候補になる。顧客 A だけ戻す要求に応えられるのは、個別に復元できる場合だ</li>
 <li><strong>データグループの未確認（11）</strong>: 記事は 1 クラスタに千個を超えて置けるとだけ書き、上限は書いていない。想定のテナント数との比較と、スキーマを分ける今の設計（データ HUB・販売など）との組み合わせは確かめていない</li>
 <li><strong>S3 Tables との統合（13）</strong>: データ HUB の置き場所と同期の間隔（データの置き場所と管理 §1.0 の N27）とは別の話で、関わるのは分析用の写しだけだ</li>
@@ -934,7 +934,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>§3.8 が挙げた製品ページ</td><td><a href="https://aws.amazon.com/data/context">AWS Context</a> / <a href="https://aws.amazon.com/athena/">Amazon Athena</a> / <a href="https://aws.amazon.com/products/developer-tools/agent-toolkit-for-aws/">Agent Toolkit for AWS</a> / <a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates">re:Invent News Brief</a></td><td><strong>取得していない</strong>（リンクの記載のみ）。Aurora の新機能には記事内のリンクが無い</td></tr>
 <tr><td>図のアイコン</td><td>AWS のアイコンは <a href="https://aws.amazon.com/architecture/icons/">AWS Architecture Icons</a>（2026-07-31 の版）。Claude のロゴは <a href="https://simpleicons.org/">Simple Icons</a>（v16.41.0、CC0-1.0）。人は自作</td><td>2026-12-19</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2026-12-31 18:18</p>
+  <p class="updated">生成: 2026-12-31 18:19</p>
 </div>
 
 <div id="figBar">
