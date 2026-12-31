@@ -8,7 +8,7 @@ started: "2027-01-01T03:14:15"
 completed: "2027-01-01T03:23:15"
 request: "ERP の頁に残っている誤りのうち、事実や決定を変えずに直せる物を直す"
 issue_number: 1217
-pr_number: null
+pr_number: 1218
 subagents: [general-purpose]
 l0_gate: pass
 l0_retries: 0
