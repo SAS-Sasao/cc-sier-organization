@@ -11,7 +11,7 @@
 | 対象 | 初学者（業務・エンジニア両方）。データカタログを初めて聞く人 |
 | 根拠 | クラスメソッド DevelopersIO のセッションレポート（本文 13,451 字）と AWS ブログ「AWS でエージェントのデータ活用能力を最大化」（2026-12-15、本文 7,481 字・§3.8）を **curl で取得**。AWS の公式ドキュメントと動画は読んでいない |
 | 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
-| 関連 | [学習ロードマップ](00-curriculum.md) / [データの意味の管理](../architecture/13-data-meaning.md) / [データの置き場所と管理](../architecture/05-data-future.md) / [インフラ構成](../architecture/03-infrastructure.md) §8 / [データモデル](../architecture/04-data.md) / [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) |
+| 関連 | [学習ロードマップ](00-curriculum.md) / [データの意味の管理](../architecture/13-data-meaning.md) / [データの置き場所と管理](../architecture/05-data-future.md) / [インフラ構成](../architecture/03-infrastructure.md) / [Aurora と Glue への反映](../architecture/16-aurora-glue.md) / [データモデル](../architecture/04-data.md) / [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) |
 
 > **この資料は、記事 2 本を初学者向けに読み解いたもの。** 1 本目（§1〜§3.7）は AWS re:Invent 2026 のセッション「ANT313: Architect your metadata hub with AWS Glue Data Catalog」のレポート、2 本目（§3.8）は re:Invent と同じ週の AWS ブログ「AWS でエージェントのデータ活用能力を最大化」。
 > 書いてあることは**記事の記述**で、AWS の公式ドキュメントで確かめたものではない。ただし §3.8 の AWS Context の提供リージョン・料金・Glue との関係は、[データの意味の管理](../architecture/13-data-meaning.md) が公式で確かめた結果を引いている。確かめていないことは[確認事項一覧](../verification-items.md)にまとめた（LB-60-1〜LB-60-16）。
@@ -723,16 +723,16 @@ AWS Context を除く機能は、東京リージョンでの提供と料金を�
 
 ## 4. データドリブンな ERP を作る立場からの論点
 
-GrowthNow のアーキテクチャ文書（インフラ構成・データモデル・データの置き場所と管理・データの意味の管理・AI 駆動開発の将来像）と照らし合わせる。**ここに書く当てはめは筆者の考えで、試していない。**
+GrowthNow のアーキテクチャ文書（インフラ構成・Aurora と Glue への反映・データモデル・データの置き場所と管理・データの意味の管理・AI 駆動開発の将来像）と照らし合わせる。**ここに書く当てはめは筆者の考えで、試していない。**
 
 | # | 記事のポイント | GrowthNow ではどこに当たるか | 論点 |
 |---|---|---|---|
 | 1 | フォームで項目を揃える（Finance Certification） | [データモデル](../architecture/04-data.md) §3.3 の列を、そのままフォームの項目にする案（列と案の中身は表の下） | フォームの項目名と値の一覧を誰が決めるか。スチュワードを誰にするか（[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) の N14）と同じ論点 |
-| 2 | 参照リンクで手順書を指す。本体は Git に置ける | 定義の原本を GitHub に置く案。Glue へは Actions で同期（[インフラ構成](../architecture/03-infrastructure.md) §8.3） | 原本を GitHub に置くかは未決（[データの意味の管理](../architecture/13-data-meaning.md) §3.1 の N7）。決まれば記事の形と揃う |
+| 2 | 参照リンクで手順書を指す。本体は Git に置ける | 定義の原本を GitHub に置く案。Glue へは Actions で同期（[Aurora と Glue への反映](../architecture/16-aurora-glue.md) §3） | 原本を GitHub に置くかは未決（[データの意味の管理](../architecture/13-data-meaning.md) §3.1 の N7）。決まれば記事の形と揃う |
 | 3 | 見本の SQL（Golden query） | データモデルの「照会の規則」（基準日を付けて読む等）を、見本の SQL にして参照リンクで渡す | 基準日を強制する方法がまだ無い（データの置き場所と管理 §2.2） |
 | 4 | **間違えやすいデータにも注意書き** | データ HUB と各アプリに似た名前の表ができる場合は、**写しの側に「正式な値はデータ HUB」と書く**想定 | どの写しに注意書きを付けるかの一覧が無い |
-| 5 | 自動検出（数分で反映、クローラ不要） | Aurora の取り込みは**プレビュー**（東京は対象） | 一般提供を待つか、インフラ構成 §8.3 のクローラ案で始めるかは保留（N19）。記事の「数分」は登壇者の説明で、Aurora で同じかは不明 |
-| 6 | システムテーブルで「フォームの無い表」を抜く | インフラ構成 §8.4 の点検の段（スキーマ変更を反映する順番。図 A-14）と同じ使い方 | 記事の SQL の例で、そのまま始められそう |
+| 5 | 自動検出（数分で反映、クローラ不要） | Aurora の取り込みは**プレビュー**（東京は対象） | 一般提供を待つか、[Aurora と Glue への反映](../architecture/16-aurora-glue.md) §3 のクローラ案で始めるかは保留（N19）。記事の「数分」は登壇者の説明で、Aurora で同じかは不明 |
+| 6 | システムテーブルで「フォームの無い表」を抜く | [Aurora と Glue への反映](../architecture/16-aurora-glue.md) §4 の点検の段（スキーマ変更を反映する順番。図 A-14）と同じ使い方 | 記事の SQL の例で、そのまま始められそう |
 | 7 | AI の回答に根拠を添える | AI 駆動開発の将来像の「読んだ知識の版と未検証事項を残す」と同じ考え | GrowthNow の製品の中の AI にも同じ形を求めるか |
 | 8 | 3 つの役割 | 管理者 = アーキテクチャ担当・運用、利用者 = 開発者と Claude Code。スチュワードは**未決**（AI 駆動開発の将来像の N14） | スチュワードが決まらないと Enrich が回らない |
 | 9 | カタログはアカウント × リージョン単位 | GrowthNow は 1 つの DB を多数のテナントで共有する。**顧客ごとの用語・指標は製品の中に別に持つ**想定（[データの意味の管理](../architecture/13-data-meaning.md) §5.2） | 記事は「社内の分析」の話で、マルチテナントの製品の話ではない |

@@ -233,6 +233,7 @@
 | 11 | [環境のコード化と、運用保守の AI との協業](11-env-and-operation.md) | 環境を IaC で持ち、運用を AI と分担する案 | 作成中 |
 | 12 | [サービス HUB の作り方](12-service-hub.md) | サービス HUB を 1 つにまとめるか分けるかの比較と、同期 API の技術 | 作成中 |
 | 13 | [データの意味の管理](13-data-meaning.md) | 意味（メタデータ）の原本の置き場所と、使う製品の候補 | 作成中 |
+| 16 | [Aurora と Glue への反映](16-aurora-glue.md) | スキーマと用語の定義を入れる経路と、承認の順番（素案） | 作成中 |
 
 全体イメージ詳細とシステムアーキテクチャ全体図は [PJ 運営ガイド](../pj-operation-guide.md) §1 にも載せた。詳細は本シリーズに書く。
 
@@ -1315,7 +1316,7 @@ GrowthNow の全体像を 2 枚の図で示す。
 
 - [ビジネスアーキテクチャ](01-business.md)
 - [システム構成](02-system.md)
-- [インフラ構成](03-infrastructure.md)
+- [インフラ構成](03-infrastructure.md)（分けた頁: [Aurora と Glue への反映](16-aurora-glue.md)）
 - [データモデル](04-data.md)
 - [データの置き場所と管理](05-data-future.md)（分けた頁: [サービス HUB の作り方](12-service-hub.md)・[データの意味の管理](13-data-meaning.md)）
 - [AI 駆動開発の将来像](06-ai-driven-future.md)

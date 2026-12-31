@@ -431,7 +431,7 @@ def system_landscape_v2() -> str:
         f.text(x + 10, y + 4, s, SUB, 400, T)
         x += 30 + len(s) * 12
     x += 30
-    f.text(x, y + 4, "番号 = 下の表の流れ。輪の色:", SUB, 700, M)
+    f.text(x, y + 4, "番号 = §2 の表の流れ。輪の色:", SUB, 700, M)
     x += 190
     for c, s in ((AC, "ファイル以外"), (WARN, "ファイル")):
         f.front.append(f'<circle cx="{x}" cy="{y}" r="9" fill="{BG2}" stroke="{c}" stroke-width="2.6"/>')
@@ -465,7 +465,7 @@ def catalog_entry() -> str:
     f.text(722, 190, "隔離（外と通信しない）", SUB, 700, M)
     mig = f.box(544, 204, 154, 110, "マイグレーション\n用タスク", ["ECS Fargate・", "1 回だけ", "接続情報は", "Secrets Manager"],
                 tone="sys", icon=("Amazon ECS", "AWS Secrets Manager"))
-    app = f.box(544, 328, 154, 64, "業務アプリ・\nハブサービス", "ECS（§1 の図）", tone="sys", icon="Amazon ECS")
+    app = f.box(544, 328, 154, 64, "業務アプリ・\nハブサービス", "ECS（図 E-01）", tone="sys", icon="Amazon ECS")
     ing = f.box(544, 404, 154, 62, "取込ワーカー", ["件数と合計を", "照合して登録"], tone="sys")
     aur = f.box(722, 204, 156, 262, "Amazon\nAurora", ["PostgreSQL", "hub / sales", "production / hcm", "accounting",
                                                     "integration / ext", "ロール: 所有者・", "アプリ・読み取り"], shape="db", tone="sys",
@@ -480,8 +480,8 @@ def catalog_entry() -> str:
     s4 = f.box(0, 325, 184, 70, "④ 業務の値", ["取引先・品目・従業員・伝票", "利用者・外部システム"], tone="ext")
     s5 = f.box(0, 486, 184, 60, "⑤ 初期移行", ["既存アプリ・顧客の旧システム", "一括のファイル"], tone="ext")
     f.text(216, 444, "④⑤ は GitHub を通さない。", NAME, 700, T)
-    f.text(216, 463, "顧客の値を GitHub に置かない（§6.2）", SUB, 400, M)
-    f.text(216, 482, "④ は §2 の流れ 3〜5、⑤ は流れ 9 と同じ経路", SUB, 400, M)
+    f.text(216, 463, "（インフラ構成 §6.2: 顧客の値を置かない）", SUB, 400, M)
+    f.text(216, 482, "④ は流れ 3〜5、⑤ は流れ 9（インフラ構成 §2）", SUB, 400, M)
 
     for s in (s1, s2, s3):
         f.link(s.right, (pr.x, s.cy))
