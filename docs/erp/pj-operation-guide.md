@@ -9,7 +9,7 @@
 | 段階 | 常設 |
 | 成果物 | E-4・F-3 |
 | 対象 | GrowthNow 開発、および今後の AI 駆動開発案件 |
-| 前提 | Claude Code × GitHub（`gh` コマンド操作） / 本番は AWS、PoC 段階は Vercel（D-12） / 開発環境は Docker（土台は Ubuntu と仮置き） |
+| 前提 | Claude Code × GitHub（`gh` コマンド操作） / 本番は AWS、PoC 段階は Vercel（D-12） / 開発環境は Ubuntu と Docker（D-21） |
 | 履歴・確認事項 | [改版履歴](revision-history.md) ・ [確認事項一覧](verification-items.md) ・ [未決事項台帳](open-questions.md) |
 | 関連 | [アーキテクチャ全体像](architecture/00-overview.md) / [システムインプリメント設計](system-implementation-design.md) / [未決事項台帳](open-questions.md) |
 
@@ -110,7 +110,7 @@
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-04 未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 19</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 21</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -1115,7 +1115,7 @@ AI に任せる範囲は、直近と近い将来で変わる（[AI 駆動開発�
 | AI | Claude Code（開発）/ Claude Code と Claude（製品の中の AI、D-11） | 開発で使用中 |
 | ソース・タスク | GitHub（`gh` コマンド・Issue・Projects・Actions） | 使用中 |
 | クラウド | 本番は AWS、PoC 段階は Vercel（D-12） | 選び方は[インプリメント設計「クラウド」](implementation/04-cloud.md) |
-| 開発環境 | Docker（土台は Ubuntu と仮置き） | 仮置き |
+| 開発環境 | Ubuntu と Docker | 決定（D-21） |
 | 文書の承認・社外提示 | MS365（Word / PowerPoint / Excel） | 生成は Excel のみ（§6.2） |
 
 ツールの追加・版の固定・利用者の権限・契約（ライセンス）の管理は、2/1 以降に書く。

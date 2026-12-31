@@ -89,7 +89,7 @@
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-04 未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 19</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 21</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -639,7 +639,7 @@ GrowthNow の全体像を 2 枚の図で示す。§1.1 の全体イメージ詳�
 | 本体: 横断 | （無し） | A 認証・テナント、B 監査・法令、C 運用 | システム構成 §4 | — |
 | データモデル | （無し） | 縦 5 段 × 横 4 列とテナントの軸。番号つきの抜粋 | データモデル §1・§3.3 | データモデルの未決（N1〜N6） |
 | AI 駆動開発 | （無し） | 人 → Claude Code → GitHub → Actions → AWS と、行き来する札 8 種。過去の受託開発・SES の業務知識を Claude Code が読む | AI 駆動開発の将来像 §2・§4、[システムインプリメント設計](../system-implementation-design.md) §2 | プログラムの作り方、過去の知識を使ってよい範囲（N31） |
-| 開発 / インフラ環境 | インフラ環境（AWS、Vercel、GitHub） | 本番は AWS、Vercel は PoC 段階で使う（D-12）。OS・ミドルは Ubuntu、開発環境は Docker（ともに仮置き）。Claude Code・PostgreSQL・言語（Python・Java）を足した | D-01・D-12、インフラ構成 §4・§5・§9 | PoC から本番へ移す扱い、Docker の使い方 |
+| 開発 / インフラ環境 | インフラ環境（AWS、Vercel、GitHub） | 本番は AWS、Vercel は PoC 段階で使う（D-12）。開発環境は Ubuntu と Docker（D-21）、本番の OS・ミドルの Ubuntu は仮置き。Claude Code・PostgreSQL・言語（Python・Java）を足した | D-01・D-12、インフラ構成 §4・§5・§9 | PoC から本番へ移す扱い、Docker の使い方 |
 | 請負・受託・SES | ERP カスタマイズ、現行レガシー AX マイグレーション、他新規開発、AI 受託開発 | 4 つに SES を足した。業務知識を AI 駆動開発へ渡す線と、本体・AX 化への線（将来の移行）を描いた | ブループリント、オーナー方針 | 製品とどう線を引くか（Q-01）、何をいつどう移すか |
 
 ---
@@ -746,7 +746,7 @@ GrowthNow の全体像を 2 枚の図で示す。§1.1 の全体イメージ詳�
 | # | 読み取り |
 |---|---|
 | 1 | **残っている仕事の本体は連携層**（§1.2 のシステムアーキテクチャ全体図の中央、2 つの HUB）。モジュールの作り込みではない |
-| 2 | 1 月の要件定義・概要設計は、**連携層の設計に重心を置くべき** |
+| 2 | 要件定義・概要設計は、**連携層の設計に重心を置くべき** |
 | 3 | HCM が先行しているので、**最初の連携は HCM ↔ 会計（人件費の仕訳）が現実的**。相手が無いと検証できない |
 | 4 | 生産管理が PoC レベルなので、**ここだけ要件定義のやり方が違う**（As-Is が薄く、To-Be を書く比重が高い） |
 

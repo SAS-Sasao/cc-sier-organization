@@ -318,7 +318,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-04 未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 19</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 21</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -413,7 +413,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>図</th><th>伝えること</th><th>載せる文書</th><th>手段</th><th>優先</th><th>状態</th></tr></thead><tbody>
 <tr><td><strong>N-01</strong></td><td><strong>週次スケジュール（事前整理）</strong></td><td>12/16〜1/29 を P1〜P6 の矢羽に分け、3 本の柱（企画・アーキ・インプリ）とオーナーの判断を週ごとに。柱の中の流れ・柱をまたぐ依存・判断の効き先を矢印で結ぶ。2 月の PJ 開始へ（D-10）</td><td>事前整理の計画</td><td>SVG（原本は draw.io）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td>N-02</td><td>未決の期限分布</td><td>12/12 に 5 件、12/19 に 12 件</td><td>未決事項台帳</td><td>SVG（棒）</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
+<tr><td>N-02</td><td>未決の期限分布</td><td>12/12 に 7 件、12/19 に 19 件、12/26 に 6 件</td><td>未決事項台帳</td><td>SVG（棒）</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 <tr><td>N-03</td><td>プロダクトロードマップ</td><td>MVP から先の順序</td><td>企画書</td><td>SVG</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 </tbody></table></div>
 <h3>Where — どこに</h3>
@@ -427,7 +427,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h3>How — どうやって</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>図</th><th>伝えること</th><th>載せる文書</th><th>手段</th><th>優先</th><th>状態</th></tr></thead><tbody>
-<tr><td><strong>O-01</strong></td><td><strong>ドキュメント立ち位置</strong></td><td>本書 §1。文書 ID、事前整理の計画、1/31 の意味（D-10: 2 月に要件定義を始められる状態にする期限）を含む。サブ文書（アーキテクチャ 01〜06・インプリメント設計 01〜09）では左上に「この文書」を示し、シリーズの箱を現在地にする</td><td>22 文書</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>O-01</strong></td><td><strong>ドキュメント立ち位置</strong></td><td>本書 §1。文書 ID、事前整理の計画、1/31 の意味（D-10: 2 月に要件定義を始められる状態にする期限）を含む。サブ文書（アーキテクチャ 01〜06・インプリメント設計 01〜10）では左上に「この文書」を示し、シリーズの箱を現在地にする</td><td>23 文書</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>O-02</td><td>開発プロセスとゲート</td><td>7 フェーズと抜ける条件</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 <tr><td><strong>E-04</strong></td><td><strong>前提とする構成</strong></td><td>人 → Claude Code → GitHub → 本番 AWS・PoC Vercel（D-12）。手元の開発環境は Docker</td><td><a href="system-implementation-design.html">システムインプリメント設計</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>O-03</td><td>3 層レビュー</td><td>L0 / L1 / L2 と致命軸</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
@@ -502,8 +502,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>順</th><th>図</th><th>理由</th></tr></thead><tbody>
 <tr><td>第 1</td><td>ドキュメント立ち位置（図 O-01）✅ / <strong>製品全体像（図 T-01）</strong> / <strong>人と AI の分担（図 H-01）</strong></td><td>読み手が迷わないための土台。製品全体像は、唯一の全体像が目視書き起こしのため</td></tr>
 <tr><td>第 2</td><td><strong>外部 IF 関連図（図 T-03）</strong> / ERP モジュール間のデータの流れ（図 T-04） / <strong>ドキュメント配置（図 E-02）</strong> / 開発プロセスとゲート（図 O-02）</td><td>要件定義の本体に要る</td></tr>
-<tr><td>第 3</td><td>「全データ保有」と「アドオン拡張」の対立（図 T-06） / システム全体構成（図 E-01） / マルチテナント分離方式の比較（図 E-03） / 顧客改修受付の仕組み（図 O-04） / 標準化の単位（図 O-05）</td><td>概要設計に要る</td></tr>
-<tr><td>第 4</td><td>目標 120 億への道筋（図 Y-01） / 価格と業務範囲のポジショニング（図 Y-02） / 価格比較（図 M-01）</td><td>投資判断資料。未決の Q-14（@8,000 円を正当化する価値）が決まってから（旧 Q-13 は D-16 で決定）</td></tr>
+<tr><td>第 3</td><td>「全データ保有」と「アドオン拡張」の対立（図 T-06） / システム全体構成（図 E-01）✅ / マルチテナント分離方式の比較（図 E-03） / 顧客改修受付の仕組み（図 O-04）✅ / 標準化の単位（図 O-05）✅</td><td>概要設計に要る</td></tr>
+<tr><td>第 4</td><td>目標 120 億への道筋（図 Y-01）✅ / 価格と業務範囲のポジショニング（図 Y-02）✅ / 価格比較（図 M-01）</td><td>投資判断資料。未決の Q-14（@8,000 円を正当化する価値）が決まってから（旧 Q-13 は D-16 で決定）</td></tr>
 <tr><td>第 5</td><td>残り</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
 <hr>
@@ -574,7 +574,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-22 21:41</p>
+  <p class="updated">生成: 2026-12-31 16:16</p>
 </div>
 
 <div id="figBar">

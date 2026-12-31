@@ -311,7 +311,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-04 未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 19</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 21</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -347,7 +347,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <ol>
 <li><strong>1/31 は「2 月の PJ 開始時に要件定義を始められる状態にする期限」</strong>（D-10）。PJ のスケジュールは 2 月に決まる</li>
 <li><strong>事前整理は 3 本の柱。</strong> ① 企画の素案（費用・ターゲット・ブランディング・マーケティング）、② アーキテクチャのブループリント、③ インプリメント設計の素案。<strong>どれも「完成」ではなく、判断が要る箇所が明示された素案</strong>を目標にする</li>
-<li><strong>最初の詰まりは未決だ。</strong> 期限を過ぎたものが <strong>7 件</strong>（12/12 期限: Q-15・Q-16・Q-24・Q-25・Q-27・Q-31・Q-39）、今週末 12/19 に期限を迎えるものが 19 件ある（🔴 未決のみ。🟡 確認中の Q-29（既存アプリの中身）を含めると 20 件）。期限を過ぎたもののうち <strong>Q-15（現状サービスの数字が合わない）</strong> は企画の柱が止まる。期限前だが、<strong>旧 Q-13（既存 830 社は移行か新規か）は 2026-12-17 に D-16 で決定</strong>。<strong>Q-40（MDM にどこまで上げるか。12/19）</strong> はアーキの柱を止める</li>
+<li><strong>最初の詰まりは未決だ。</strong> 2026-12-31 の時点で、期限を過ぎたものが <strong>32 件</strong>ある（12/12 期限が 7 件: Q-15・Q-16・Q-24・Q-25・Q-27・Q-31・Q-39、12/19 期限が 19 件、12/26 期限が 6 件。🔴 未決のみ。🟡 確認中の Q-29（既存アプリの中身。12/19 期限）を含めると 33 件）。期限を過ぎたもののうち <strong>Q-15（現状サービスの数字が合わない）</strong> は企画の柱が止まる。<strong>旧 Q-13（既存 830 社は移行か新規か）は 2026-12-17 に D-16 で決定</strong>。<strong>Q-40（MDM にどこまで上げるか。12/19）</strong> はアーキの柱を止める</li>
 <li><strong>実働は約 27 日</strong>（12/29〜1/4 と 1/11 を休みと仮定。オーナーがこの整理に使える時間は<strong>未確認</strong>）</li>
 <li><strong>2 月の入口で揃っていてほしいもの</strong>（入場条件）は §5。そこから逆算して週の計画（§3）を組んでいる</li>
 </ol>
@@ -382,7 +382,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2-1</td><td><strong>共通トランザクションの整理とサービス HUB の方式</strong></td><td>E-8・C-4</td><td><strong>Q-40・Q-33</strong></td><td>取引を洗い出し（7W2H は取引テーブルの項目の整理に使う）、サービス HUB とデータ HUB の分け方を決め、共通化するもの・個別のものを分ける。リアルタイムが要るものを API で扱う構成を 2 案で比べて選ぶ（取引は <a href="architecture/04-data.html">データモデル</a> §5、HUB は <a href="architecture/05-data-future.html">データの置き場所と管理</a> §1）</td></tr>
 <tr><td>2-2</td><td>全体図の更新</td><td>E-8</td><td>2-1</td><td>2-1 の決定をシステムアーキテクチャ全体図（図 A-01）・製品構成（図 A-03）・全体イメージ詳細（図 A-20）に反映する。全体イメージ詳細（<a href="architecture/00-overview.html">アーキテクチャ全体像</a> §1.1）は素案で、サービス HUB・データ HUB（D-13〜D-15）を描き込み済み。サービス HUB の方式（N21）とデータ HUB の置き場所（N27）が決まったら描き直す</td></tr>
 <tr><td>2-3</td><td><strong>MDM・メタデータの追加・修正・削除の入口</strong></td><td>C-4・C-6</td><td>N16</td><td>画面・一括更新・名寄せバッチ・API・初期移行。削除と無効化の扱い</td></tr>
-<tr><td>2-4</td><td>アーキの論点の起票</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td><td>データモデル・データの置き場所と管理・AI 駆動開発の将来像・インフラ構成 §8 の候補 N1〜N19 を台帳に起票するか。<a href="architecture/05-data-future.html">データの置き場所と管理</a> §2.4 で見つけた、システム構成・インフラ構成との食い違い 5 点の反映</td></tr>
+<tr><td>2-4</td><td>アーキの論点の起票</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td><td>データモデル・データの置き場所と管理・AI 駆動開発の将来像・インフラ構成 §8 の候補 N1〜N19 を台帳に起票するか。<a href="architecture/05-data-future.html">データの置き場所と管理</a> §2.4 で見つけた、システム構成・インフラ構成との食い違い 5 点（うち 1 点は解消済み）の反映</td></tr>
 <tr><td>2-5</td><td>技術スタックの前提</td><td>E-2</td><td>Q-38</td><td>クラウド（D-12 で決定: 本番 AWS・PoC は Vercel）と言語。1-6 の費用試算の前提にもなる</td></tr>
 </tbody></table></div>
 <p><strong>図 A-20</strong> GrowthNow 全体イメージ詳細 — 柱 2 の出発点</p>
@@ -738,7 +738,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>7</td><td><strong>2 月以降に誰が何を決めるか</strong>が分かる</td><td>Q-25（体制）が決まり、未決台帳の「決める人」が埋まっている</td></tr>
 <tr><td>8</td><td>未決台帳の期限が引き直されている</td><td>期限を過ぎた未決が 0 件か、新しい期限が付いている</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2026-12-21 03:53</p>
+  <p class="updated">生成: 2026-12-31 16:16</p>
 </div>
 
 <div id="figBar">

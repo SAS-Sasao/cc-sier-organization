@@ -472,7 +472,7 @@ GrowthNow はブループリントと想定しか根拠がないため、?（未
   <text x="781" y="241" text-anchor="end" font-size="9.5" fill="var(--accent2)">¥8,000／全業務アプリ＋全データ</text>
   <rect x="24" y="384" width="832" height="68" rx="11" fill="var(--bg3)" stroke="var(--border2)" stroke-dasharray="6 5"/>
   <text x="40" y="404" font-size="10.5" fill="var(--text)"><tspan font-weight="700">D365 の 3 点</tspan>: Microsoft 公式（日本）の価格ページ。年払い・税別。2026-12-08 取得</text>
-  <text x="40" y="422" font-size="10.5" fill="var(--text)"><tspan font-weight="700">現状クラウド / GrowthNow の 2 点</tspan>: ブループリント（画像 PDF の目視読み取り）。<tspan fill="var(--warn)">数値は Q-15 / D-03 で要確認</tspan></text>
+  <text x="40" y="422" font-size="10.5" fill="var(--text)"><tspan font-weight="700">現状クラウド / GrowthNow の 2 点</tspan>: ブループリント（画像 PDF の目視読み取り）。<tspan fill="var(--warn)">数値は目標値（D-03）。現状の数字は Q-15 で要確認</tspan></text>
   <text x="40" y="440" font-size="10" fill="var(--warn)">SAP / Oracle / 国産統合型 / 業務特化クラウド / kintone は<tspan font-weight="700">価格を確認していないため非表示</tspan>。推測で点を置かない</text>
 </svg>
 
