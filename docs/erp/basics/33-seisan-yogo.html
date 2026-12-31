@@ -230,22 +230,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <h1>33 — 生産管理の用語集</h1>
     <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: ERP 入門（第 3 部 生産管理）</span><span class="tag">文書 ID: LB-33</span><span class="tag">領域: 学習</span><span class="tag">段階: 常設</span><span class="tag">成果物: B-6</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点 — 現場で使う言葉</a></li><li><a href="#h2">3. エンジニアの視点 — システムとデータの言葉</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語</a></li><li><a href="#h5">6. 出典</a></li></ol></nav><div class="toc-shade" hidden></div>
-  <div class="table-wrap"><table>
-<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
-<tr><td>作成日</td><td>2026-12-15</td></tr>
-<tr><td>ドキュメント種別</td><td>ERP 入門（第 3 部 生産管理）</td></tr>
-<tr><td>文書 ID</td><td><strong>LB-33</strong></td></tr>
-<tr><td>領域</td><td>学習</td></tr>
-<tr><td>段階</td><td>常設</td></tr>
-<tr><td>成果物</td><td>B-6</td></tr>
-<tr><td>対象</td><td>初学者（業務・エンジニア両方）。製造業の現場を知らない人</td></tr>
-<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="00-curriculum.html">ERP 入門「学習ロードマップ」</a> / <a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> / <a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> / <a href="32-seisan-flow.html">ERP 入門「生産管理の業務フロー」</a> / <a href="../requirements-deliverables.html">成果物一覧</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
-</tbody></table></div>
-<blockquote><strong>これは一般的な用語の解説だ。</strong> GrowthNow の画面やデータの項目名を決めた用語集（成果物 B-6）ではない（§4.4）。 説明は初学者向けに言い換えている。規格や法律の文言そのものではない。</blockquote>
-<hr>
-<h3>文書の立ち位置</h3>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図 — 引き方</a></li><li><a href="#h1">1. ひとことで</a></li><li><a href="#h2">2. 業務の視点 — 現場で使う言葉</a></li><li><a href="#h3">3. エンジニアの視点 — システムとデータの言葉</a></li><li><a href="#h4">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h5">5. 用語</a></li><li><a href="#h6">6. 出典</a></li><li><a href="#h7">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
@@ -442,9 +428,35 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>渡す物</strong>: 要件定義書へ「B-6 用語集」。</p>
 <!-- /diagram:o-01 -->
 <hr>
-<h2 id="h0">1. ひとことで</h2>
-<p><strong>生産管理の言葉を 159 語、場面ごとに並べた。分からない言葉に出会ったら §5.2 の索引から引く。</strong></p>
-<p>説明には、次の机を例として使う。</p>
+<p><strong>目的</strong>: 生産管理の話をする人が、知らない言葉を引く頁である。製造業の現場を知らない人でも読めるように書いた。</p>
+<p><strong>背景</strong>: 生産管理の言葉は、会社・業界・製品によって呼び名が違う（§4.1）。同じ言葉を別の意味で使ったまま話すと、要件がずれる（§4.2）。</p>
+<p><strong>伝えること</strong>:</p>
+<ol>
+<li>生産管理の言葉を 159 語、場面ごとに並べた。説明は初学者向けの言い換えで、規格や法律の文言そのものではない</li>
+<li>言葉が分かっていれば索引から、分からなければ場面から引く（下の「引き方」）</li>
+<li>これは一般的な用語の解説で、GrowthNow の画面やデータの項目名を決めた用語集（成果物 B-6）ではない（§4.4）</li>
+</ol>
+<h2 id="h0">全体の見取り図 — 引き方</h2>
+<p><strong>索引から</strong>: 言葉が分かっているときは、<a href="#s5-2">§5.2</a> の五十音順の索引で探し、節の番号を押す。略語の元の言葉は <a href="#s3-5">§3.5</a>、似た言葉の違いは <a href="#s5-1">§5.1</a> にある。</p>
+<p><strong>場面から</strong>: 言葉が分からないときは、話に出た場面の節を開く。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>節</th><th>場面</th><th>載っている言葉の例</th></tr></thead><tbody>
+<tr><td><a href="#s2-1">§2.1</a></td><td>生産管理の全体の話</td><td>納期、リードタイム、仕掛品</td></tr>
+<tr><td><a href="#s2-2">§2.2</a></td><td>作り方の違い</td><td>見込生産、受注生産、製番、ロット</td></tr>
+<tr><td><a href="#s2-3">§2.3</a></td><td>計画を立てる</td><td>内示、基準生産計画、負荷、段取り</td></tr>
+<tr><td><a href="#s2-4">§2.4</a></td><td>手配する・買う・外に頼む</td><td>外注、支給、受入、検収、取適法</td></tr>
+<tr><td><a href="#s2-5">§2.5</a></td><td>現場で作る・記録する</td><td>製造指図、作業票、実績、進捗管理</td></tr>
+<tr><td><a href="#s2-6">§2.6</a></td><td>在庫を数える</td><td>引当、有効在庫、棚卸し</td></tr>
+<tr><td><a href="#s2-7">§2.7</a></td><td>品質を確かめる</td><td>不良、仕損、歩留り</td></tr>
+<tr><td><a href="#s2-8">§2.8</a></td><td>原価を出す</td><td>労務費、間接費、配賦、標準原価</td></tr>
+<tr><td><a href="#s3-1">§3.1</a></td><td>システムに登録するデータ</td><td>部品表、員数、工順</td></tr>
+<tr><td><a href="#s3-2">§3.2</a></td><td>所要量の計算</td><td>独立需要、正味所要量、計画オーダ</td></tr>
+<tr><td><a href="#s3-3">§3.3</a></td><td>指図の状態と実績</td><td>リリース、完了報告、締め</td></tr>
+<tr><td><a href="#s3-4">§3.4</a></td><td>システムの名前</td><td>ERP、MES、EDI</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h1">1. ひとことで</h2>
+<p><strong>例には、次の机を使う。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>例に使う製品</th><th>中身</th></tr></thead><tbody>
 <tr><td><strong>机 1 台</strong></td><td>天板 1 枚・脚 4 本・ねじ 16 本を組み立てて作る</td></tr>
@@ -466,14 +478,16 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>法</td><td>法律の条文に基づく</td></tr>
 <tr><td><span class="badge b-mute">—</span></td><td><strong>外部の一次情報で確かめていない</strong>。モデルの知識による説明</td></tr>
 </tbody></table></div>
+<p><strong>印は、語の出どころを示す。</strong> 行に添えた使い方の注意と、データとしての説明は、J・D・I の印が付いた語でも、一次情報で確かめていない（§6）。</p>
 <hr>
-<h2 id="h1">2. 業務の視点 — 現場で使う言葉</h2>
+<h2 id="h2">2. 業務の視点 — 現場で使う言葉</h2>
+<!-- 節の目印 --><a id="s2-1" style="scroll-margin-top:56px"></a>
 <h3>2.1 基本の言葉</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>用語</th><th>読み・英語</th><th>意味と例</th><th>出典</th></tr></thead><tbody>
 <tr><td><strong>生産管理</strong></td><td>せいさんかんり</td><td>決めた品質・費用・期日で物を作れるように、計画を立て、指示を出し、ずれを直す仕事の全体。「机を 100 台、月末までに、決めた費用で、不良なく作る」ための段取りすべて</td><td>J</td></tr>
-<tr><td><strong>QCD</strong></td><td>キューシーディー</td><td>品質（Quality）・原価（Cost）・納期（Delivery）の頭文字。生産管理の 3 つの目標。急げば費用が増える、安くすれば品質が落ちやすい、というように互いに引っ張り合う</td><td>J</td></tr>
-<tr><td><strong>納期</strong></td><td>のうき</td><td>顧客に「この日に納める」と約束した日。顧客が希望した日と、こちらが回答した日は別物なので、どちらの話かを確かめる</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td><strong>QCD</strong></td><td>キューシーディー</td><td>品質（Quality）・原価（Cost）・納期（Delivery）の頭文字。生産管理の 3 つの目標。急げば費用が増える、安くすれば品質が落ちやすい、というように互いに引っ張り合う。評価の指標も、この 3 つに分ける</td><td>J</td></tr>
+<tr><td><strong>納期</strong></td><td>のうき</td><td>顧客に「この日に納める」と約束した日。顧客が希望した日と、こちらが回答した日は別物なので、どちらの話かを確かめる（<a href="32-seisan-flow.html">ERP 入門「生産管理の業務フロー」</a> §5 の「納期の回答」）</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>リードタイム</strong></td><td>LT</td><td>始めてから終わるまでにかかる期間。作る物なら着手から完成まで、買う物なら注文してから届くまで。脚が届くのに 2 週間かかるなら、机を作る 2 週間以上前に注文が要る</td><td>J</td></tr>
 <tr><td><strong>工程</strong></td><td>こうてい</td><td>物を作る作業のひと区切り。「切る → 削る → 塗る → 組み立てる」の 1 つずつが工程</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>品目</strong></td><td>ひんもく</td><td>システムで管理する物の単位。製品も部品も材料も、すべて品目。机・脚・ねじは、それぞれ 1 つの品目</td><td><span class="badge b-mute">—</span></td></tr>
@@ -481,13 +495,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>部品</strong></td><td>ぶひん</td><td>製品に組み込む物。脚、ねじ</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>半製品</strong></td><td>はんせいひん</td><td>途中まで作って、いったん倉庫に置いてある物。塗装を終えて組み立てを待つ脚</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>製品</strong></td><td>せいひん</td><td>売れる状態になった完成品</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td><strong>仕掛品</strong></td><td>しかかりひん / WIP</td><td>作り始めたが、まだ完成していない物。脚を 2 本だけ付けた机。現場で作業の途中にある点が半製品と違う</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td><strong>仕掛品</strong></td><td>しかかりひん / WIP</td><td>作り始めたが、まだ完成していない物。脚を 2 本だけ付けた机。現場で作業の途中にある点が半製品と違う。数えにくい在庫で、月末には金額の評価が要る（原価計算の要）</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
+<!-- 節の目印 --><a id="s2-2" style="scroll-margin-top:56px"></a>
 <h3>2.2 作り方の種類</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>用語</th><th>読み・英語</th><th>意味と例</th><th>出典</th></tr></thead><tbody>
 <tr><td><strong>見込生産</strong></td><td>みこみせいさん / MTS</td><td>注文が来る前に、売れそうな数を予想して作っておく作り方。定番の机を倉庫に置き、注文が来たらすぐ出す。すぐ納められるが、売れ残る危険がある</td><td>J</td></tr>
-<tr><td><strong>受注生産</strong></td><td>じゅちゅうせいさん / MTO</td><td>注文を受けてから作る作り方。売れ残らないが、顧客を待たせる</td><td>J</td></tr>
+<tr><td><strong>受注生産</strong></td><td>じゅちゅうせいさん / MTO</td><td>注文を受けてから作る作り方。売れ残らないが、顧客を待たせる。見込生産とは需要の起点が違い（予測か受注か）、1 社の中に両方あることが多い</td><td>J</td></tr>
 <tr><td><strong>受注仕様組立</strong></td><td>CTO。ATO とも</td><td>部品までは先に作っておき、注文を受けてから組み合わせる作り方。天板の色と脚の形を選んでもらい、注文後に組む</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>個別受注設計</strong></td><td>ETO</td><td>注文ごとに設計から始める作り方。会議室の寸法に合わせた特注の机</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>個別生産</strong></td><td>こべつせいさん</td><td>注文ごとに、1 回かぎりで作る形</td><td>J</td></tr>
@@ -499,7 +514,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>プロセス型</strong></td><td></td><td>材料を混ぜる・反応させる・加熱して作る製造業。塗料、食品、薬品。元の材料には戻せず、1 回の製造で複数の物ができることがある</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>MRP 方式</strong></td><td>エムアールピー</td><td>品目ごとに「全部でいくつ足りないか」をまとめて計算し、手配するやり方。どの注文のための脚かは区別しない</td><td>J</td></tr>
 <tr><td><strong>製番管理方式</strong></td><td>せいばんかんりほうしき</td><td>注文や製造 1 回ごとに番号（製番）を付け、材料も作業もその番号にひもづけて管理するやり方。「製番 1234 の机のための脚」と区別する</td><td>J</td></tr>
-<tr><td><strong>製番</strong></td><td>せいばん</td><td>製造番号の略。上の方式で使う番号</td><td>J</td></tr>
+<tr><td><strong>製番</strong></td><td>せいばん</td><td>製造番号の略。上の方式で使う番号。データとしては、注文にひもづく手配一式のキーになる</td><td>J</td></tr>
 <tr><td><strong>押出し方式</strong></td><td>プッシュ</td><td>計画に従って前の工程から作り、後ろへ送っていくやり方</td><td>J</td></tr>
 <tr><td><strong>引取り方式</strong></td><td>ひきとり / プル</td><td>後ろの工程が使った分だけ、前の工程が作って補うやり方</td><td>J</td></tr>
 <tr><td><strong>かんばん方式</strong></td><td></td><td>引取り方式を実現する仕組み。「かんばん」と呼ぶ札を使って、作る指示・運ぶ指示を出す</td><td>J</td></tr>
@@ -508,11 +523,12 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>ライン生産</strong></td><td>流れ作業とも</td><td>作業の場所を順番に並べ、物がそこを移動するにつれて加工が進む作り方</td><td>J</td></tr>
 <tr><td><strong>多能工</strong></td><td>たのうこう</td><td>複数の種類の作業を 1 人でこなせる人</td><td>J</td></tr>
 </tbody></table></div>
+<!-- 節の目印 --><a id="s2-3" style="scroll-margin-top:56px"></a>
 <h3>2.3 計画する</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>用語</th><th>読み・英語</th><th>意味と例</th><th>出典</th></tr></thead><tbody>
 <tr><td><strong>需要予測</strong></td><td>じゅようよそく</td><td>過去の売れ方や商談の状況から、これから売れる数を見積もること</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td><strong>内示</strong></td><td>ないじ</td><td>顧客が正式な注文の前に知らせてくる、おおよその数量と時期。「来月は 100 台くらい頼む予定」。確定のときに数が変わることがある。JIS では、こちらが仕入先へ出す側（内示発注）として出てくる</td><td>J</td></tr>
+<tr><td><strong>内示</strong></td><td>ないじ</td><td>顧客が正式な注文の前に知らせてくる、おおよその数量と時期。「来月は 100 台くらい頼む予定」。確定のときに数が変わることがある。予測と受注の中間にあたり、<strong>受注と同じ扱いにしない</strong>。JIS では、こちらが仕入先へ出す側（内示発注）として出てくる</td><td>J</td></tr>
 <tr><td><strong>生産計画</strong></td><td>せいさんけいかく</td><td>何を、いくつ、いつまでに作るかを決めた計画</td><td>J</td></tr>
 <tr><td><strong>大日程計画</strong></td><td>だいにっていけいかく</td><td>いちばん粗い計画。月ごとの生産量を決める</td><td>J</td></tr>
 <tr><td><strong>中日程計画</strong></td><td>ちゅうにっていけいかく</td><td>大日程をもとに、部門ごとの予定を決める計画</td><td>J</td></tr>
@@ -524,38 +540,40 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>能力</strong></td><td>のうりょく</td><td>その人や機械がこなせる仕事の量。1 日 8 時間動く機械の能力は 8 時間</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>余力</strong></td><td>よりょく</td><td>能力から負荷を引いた残り。プラスなら余裕があり、マイナスなら足りない</td><td>J</td></tr>
 <tr><td><strong>負荷計画</strong></td><td>ふかけいかく</td><td>職場ごとに仕事の量を計算して、期間に割り付けること</td><td>J</td></tr>
-<tr><td><strong>山積み</strong></td><td>やまづみ</td><td>期間ごとに負荷を積み上げて、能力と比べること。棒グラフにすると山に見える</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td><strong>山積み</strong></td><td>やまづみ</td><td>期間ごとに負荷を積み上げて、能力と比べること。棒グラフにすると山に見える。山崩しと並ぶ、負荷計画の作業</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>山崩し</strong></td><td>やまくずし</td><td>能力を超えた分の仕事を、前後の期間へ移してならすこと</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>ボトルネック</strong></td><td>あい路（あいろ）とも</td><td>仕事の量が能力を超えて、詰まっている工程。全体の速さはここで決まる</td><td>J</td></tr>
 <tr><td><strong>標準時間</strong></td><td>ひょうじゅんじかん</td><td>慣れた人が、普通の速さで作業したときにかかる時間。休憩などに要る余裕の時間も含める。計画と原価の基準になる</td><td>J</td></tr>
 <tr><td><strong>段取り</strong></td><td>だんどり</td><td>作り始める前の準備。型の交換、材料や図面の用意、試し加工。<strong>作る数に関係なくかかる</strong>ので、少しずつ何度も作ると段取りばかり増える</td><td>J</td></tr>
 <tr><td><strong>スケジューリング</strong></td><td></td><td>どの作業を、どの設備で、いつやるかを決めること</td><td>J</td></tr>
 </tbody></table></div>
+<!-- 節の目印 --><a id="s2-4" style="scroll-margin-top:56px"></a>
 <h3>2.4 手配する・買う・外に頼む</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>用語</th><th>読み・英語</th><th>意味と例</th><th>出典</th></tr></thead><tbody>
-<tr><td><strong>手配</strong></td><td>てはい</td><td>必要な物を「作る」「買う」「外に頼む」のどれにするか決めて、指示や注文を出すこと</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td><strong>手配</strong></td><td>てはい</td><td>必要な物を「作る」「買う」「外に頼む」のどれにするか決めて、指示や注文を出すこと。システムでは、計画オーダ（§3.2）を確定して、指図や発注にすること</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>所要量</strong></td><td>しょようりょう</td><td>必要な数量。机 100 台に対する脚の所要量は 400 本</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>内製</strong></td><td>ないせい</td><td>自社で作ること。反対は外製（外から買う・外に頼む）。どちらにするかの区分を内外製区分という</td><td>J</td></tr>
 <tr><td><strong>購買</strong></td><td>こうばい</td><td>材料や部品を買う仕事。仕入先を選ぶ、値段と納期を決める、注文する、までを含む</td><td>J</td></tr>
 <tr><td><strong>仕入先</strong></td><td>しいれさき</td><td>材料や部品を買う相手の会社</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>発注</strong></td><td>はっちゅう</td><td>仕入先や外注先へ注文を出すこと</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td><strong>発注残</strong></td><td>はっちゅうざん。注文残とも</td><td>注文したが、まだ届いていない数量。脚を 300 本注文して 100 本届いたら、発注残は 200 本</td><td>J</td></tr>
-<tr><td><strong>外注</strong></td><td>がいちゅう</td><td>自社が決めた設計・仕様・納期で、加工や組立を外の会社に頼むこと。脚の塗装だけを塗装会社に頼む。物を買う購買とは違い、「作業」を頼む</td><td>J</td></tr>
+<tr><td><strong>発注残</strong></td><td>はっちゅうざん。注文残とも</td><td>注文したが、まだ届いていない数量。脚を 300 本注文して 100 本届いたら、発注残は 200 本。有効在庫（§2.6）に含める</td><td>J</td></tr>
+<tr><td><strong>外注</strong></td><td>がいちゅう</td><td>自社が決めた設計・仕様・納期で、加工や組立を外の会社に頼むこと。脚の塗装だけを塗装会社に頼む。物を買う購買とは違い、「作業」を頼む。発注の一種で、取適法の対象になりうる</td><td>J</td></tr>
 <tr><td><strong>支給</strong></td><td>しきゅう</td><td>外注先に、加工に使う材料をこちらから渡すこと。代金を取らない無償支給と、材料に値段を付けて売り渡す有償支給がある。有償支給では、加工後の品の代金と差し引きして精算することが多い</td><td>J</td></tr>
 <tr><td><strong>納入</strong></td><td>のうにゅう</td><td>仕入先・外注先が物を届けること</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>分納</strong></td><td>ぶんのう</td><td>注文した数を、何回かに分けて納めること</td><td>J</td></tr>
-<tr><td><strong>受入</strong></td><td>うけいれ</td><td>届いた物を受け取り、品目と数を注文と照らし合わせること。まだ検査の前</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td><strong>受入</strong></td><td>うけいれ</td><td>届いた物を受け取り、品目と数を注文と照らし合わせること。まだ検査の前で、使える在庫ではない</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>受入検査</strong></td><td>うけいれけんさ</td><td>届いた物が基準を満たしているかを調べる検査</td><td>J</td></tr>
-<tr><td><strong>検収</strong></td><td>けんしゅう</td><td>届いた物が注文どおりだと認めること。多くの会社が支払の起点にする。ただし取適法の対象になる取引では、支払期日は検収ではなく受け取った日から数える</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td><strong>検収</strong></td><td>けんしゅう</td><td>届いた物が注文どおりだと認めること。納入とは別の時点で、多くの会社が支払や売上計上の起点にする。ただし取適法の対象になる取引では、支払期日は検収ではなく受け取った日から数える</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>取適法</strong></td><td>とりてきほう</td><td>外注などで、頼む側が守る法律（2026 年 1 月施行）。内容・金額・支払期日の明示や、受け取った日から 60 日以内の支払を定める</td><td>法</td></tr>
 </tbody></table></div>
 <p>取適法の正式名称は「製造委託等に係る中小受託事業者に対する代金の支払の遅延等の防止に関する法律」だ。 対象になるかは、頼む側と頼まれる側の資本金や従業員の数で決まる。詳しくは <a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> §2.6。</p>
+<!-- 節の目印 --><a id="s2-5" style="scroll-margin-top:56px"></a>
 <h3>2.5 製造の現場</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>用語</th><th>読み・英語</th><th>意味と例</th><th>出典</th></tr></thead><tbody>
-<tr><td><strong>製造指図</strong></td><td>せいぞうさしず。製造指示・製造オーダとも</td><td>「この品目を、いくつ、いつまでに作る」という社内の指示。机 100 台を 12 月 20 日までに、の 1 件が 1 つの指図</td><td>D</td></tr>
-<tr><td><strong>作業票</strong></td><td>さぎょうひょう</td><td>現場へ出す、作業の内容を指示する伝票</td><td>J</td></tr>
+<tr><td><strong>製造指図</strong></td><td>せいぞうさしず。製造指示・製造オーダとも</td><td>「この品目を、いくつ、いつまでに作る」という社内の指示。机 100 台を 12 月 20 日までに、の 1 件が 1 つの指図。確定した指示で、状態（§3.3）を持つ</td><td>D</td></tr>
+<tr><td><strong>作業票</strong></td><td>さぎょうひょう</td><td>現場へ出す、作業の内容を指示する伝票。指図をリリースした結果として出る。紙でも画面でも役割は同じ</td><td>J</td></tr>
 <tr><td><strong>現品票</strong></td><td>げんぴんひょう</td><td>作りかけの物に付けて、物と一緒に動かす札。品名・数量・次の工程などを書く。現場で「これは何か」が分かるようにする</td><td>J</td></tr>
 <tr><td><strong>差立て</strong></td><td>さしたて</td><td>ある機械で 1 つの仕事が終わったとき、次にどの仕事をするかを決めて指示すること</td><td>J</td></tr>
 <tr><td><strong>着手</strong></td><td>ちゃくしゅ</td><td>作り始めること</td><td>D</td></tr>
@@ -571,6 +589,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>稼働率</strong></td><td>かどうりつ</td><td>人や機械が使える時間のうち、実際に生産に役立っていた時間の割合。8 時間のうち 6 時間動いていれば 75%</td><td>J</td></tr>
 <tr><td><strong>特急</strong></td><td>とっきゅう。飛び込みとも</td><td>予定に無かった急ぎの注文や作業。ほかの予定を押しのけることになる</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
+<!-- 節の目印 --><a id="s2-6" style="scroll-margin-top:56px"></a>
 <h3>2.6 在庫</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>用語</th><th>読み・英語</th><th>意味と例</th><th>出典</th></tr></thead><tbody>
@@ -590,6 +609,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>先入れ先出し</strong></td><td>さきいれさきだし / FIFO</td><td>先に入れた物から先に使うこと。古い物が残らないようにする</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>ロケーション</strong></td><td></td><td>倉庫の中の置き場所に付けた番地。「A 棚の 3 段目」</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
+<!-- 節の目印 --><a id="s2-7" style="scroll-margin-top:56px"></a>
 <h3>2.7 品質</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>用語</th><th>読み・英語</th><th>意味と例</th><th>出典</th></tr></thead><tbody>
@@ -597,10 +617,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>不良</strong></td><td>ふりょう。不適合とも</td><td>基準を満たさない物</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>手直し</strong></td><td>てなおし</td><td>不良を直して合格にすること。塗りむらを塗り直す</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>仕損</strong></td><td>しそんじ</td><td>作り損なって、直せず使えなくなった物</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td><strong>歩留り</strong></td><td>ぶどまり</td><td>投入した材料のうち、製品になった割合。板 100 kg から製品 90 kg ができれば 90%。100% にはならない前提で材料を用意する</td><td>J</td></tr>
+<tr><td><strong>歩留り</strong></td><td>ぶどまり</td><td>投入した材料のうち、製品になった割合。板 100 kg から製品 90 kg ができれば 90%。式は「産出量 ÷ 投入した主原材料の量」。100% にはならない前提で材料を用意する</td><td>J</td></tr>
 <tr><td><strong>直行率</strong></td><td>ちょっこうりつ</td><td>手直しなしで、一度で合格した割合</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>トレーサビリティ</strong></td><td>追跡可能性</td><td>あとからたどれること。「この机はどのロットの脚で、いつ、だれが作ったか」と「このロットの脚はどの机に使われたか」の両方向</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
+<!-- 節の目印 --><a id="s2-8" style="scroll-margin-top:56px"></a>
 <h3>2.8 原価</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>用語</th><th>読み・英語</th><th>意味と例</th><th>出典</th></tr></thead><tbody>
@@ -611,24 +632,25 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>直接費</strong></td><td>ちょくせつひ</td><td>どの製品のためにかかったかが分かる費用。机に使った天板の代金</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>間接費</strong></td><td>かんせつひ</td><td>どの製品のためかを直接言えず、複数の製品で分け合う費用。工場の家賃、電気代、監督者の給料</td><td>D</td></tr>
 <tr><td><strong>配賦</strong></td><td>はいふ</td><td>間接費を、決めた基準（作業時間など）に従って各製品へ割り振ること。基準の選び方で、製品ごとの儲けの見え方が変わる</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td><strong>加工費</strong></td><td>かこうひ</td><td>材料費以外（労務費と間接費）をまとめて呼ぶことが多い</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td><strong>加工費</strong></td><td>かこうひ</td><td>材料費以外（労務費と間接費）をまとめて呼ぶことが多い。労務費と同じ意味で使わない</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>標準原価</strong></td><td>ひょうじゅんげんか</td><td>事前に決めておく「このくらいで作れるはず」の原価</td><td>D</td></tr>
 <tr><td><strong>実際原価</strong></td><td>じっさいげんか</td><td>実際にかかった原価</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>原価差異</strong></td><td>げんかさい</td><td>標準原価と実際原価の差。なぜずれたかを調べる</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>売上原価</strong></td><td>うりあげげんか</td><td>売れた製品の原価。作っただけでは費用にならず在庫（資産）として残り、売れたときに費用になる</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h2">3. エンジニアの視点 — システムとデータの言葉</h2>
+<h2 id="h3">3. エンジニアの視点 — システムとデータの言葉</h2>
+<!-- 節の目印 --><a id="s3-1" style="scroll-margin-top:56px"></a>
 <h3>3.1 定義するデータ（マスタ）</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>用語</th><th>読み・英語</th><th>意味と例</th><th>出典</th></tr></thead><tbody>
 <tr><td><strong>マスタ</strong></td><td></td><td>何度も使う、あまり変わらない基本のデータ。品目、部品表、工順、取引先</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>トランザクション</strong></td><td></td><td>日々発生する記録。受注、指図、実績、在庫の移動</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td><strong>部品表</strong></td><td>BOM。部品構成表・構成表とも</td><td>製品 1 つを作るのに、どの部品がいくつ要るかを書いた表。料理のレシピでいう「材料」の欄。机 ＝ 天板 1・脚 4・ねじ 16</td><td>J</td></tr>
+<tr><td><strong>部品表</strong></td><td>BOM。部品構成表・構成表とも</td><td>製品 1 つを作るのに、どの部品がいくつ要るかを書いた表。料理のレシピでいう「材料」の欄。机 ＝ 天板 1・脚 4・ねじ 16。データとしては、親子と員数を持つ自己参照の構造になる</td><td>J</td></tr>
 <tr><td><strong>親品目・子品目</strong></td><td></td><td>部品表の上と下。机が親、脚が子。脚を親と見れば、パイプとキャップが子</td><td>J</td></tr>
-<tr><td><strong>員数</strong></td><td>いんずう</td><td>親 1 つに対して、子がいくつ要るか。机に対する脚の員数は 4</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td><strong>員数</strong></td><td>いんずう</td><td>親 1 つに対して、子がいくつ要るか。机に対する脚の員数は 4。単位（個・kg・m）に注意する</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>多段階の部品表</strong></td><td></td><td>子がさらに子を持つ、何段にもなった部品表。机 → 脚 → パイプ</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td><strong>E-BOM / M-BOM</strong></td><td>設計部品表 / 製造部品表</td><td>同じ製品を、設計の都合（機能ごと）でまとめた表と、作る都合（組む順）でまとめた表</td><td>D</td></tr>
+<tr><td><strong>E-BOM / M-BOM</strong></td><td>設計部品表 / 製造部品表</td><td>同じ製品を、設計の都合（機能ごと）でまとめた表と、作る都合（組む順）でまとめた表。単純な製品なら、1 つで兼ねられることがある</td><td>D</td></tr>
 <tr><td><strong>版・有効期間</strong></td><td>はん</td><td>部品表や工順が「いつからいつまで有効か」の区切り。設計が変わると版が増える</td><td>D</td></tr>
 <tr><td><strong>ファントム</strong></td><td></td><td>部品表の上では 1 つのまとまりだが、在庫として持たず、指図も作らない中間の品目</td><td>D</td></tr>
 <tr><td><strong>配合表</strong></td><td>フォーミュラ</td><td>プロセス型の部品表。個数ではなく割合や重さで書く</td><td>D</td></tr>
@@ -637,47 +659,51 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>作業区</strong></td><td>さぎょうく。ワークセンター・資源とも</td><td>作業をする場所・設備・人のまとまり。1 日に何時間使えるかという能力を持つ</td><td>D</td></tr>
 <tr><td><strong>稼働カレンダー</strong></td><td></td><td>働く日と時間の定義。休日には日程を組まない</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
+<!-- 節の目印 --><a id="s3-2" style="scroll-margin-top:56px"></a>
 <h3>3.2 計算と手配</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>用語</th><th>読み・英語</th><th>意味と例</th><th>出典</th></tr></thead><tbody>
-<tr><td><strong>所要量計算</strong></td><td>MRP（資材所要量計画）</td><td>生産計画・部品表・在庫から「何が、いつ、いくつ足りないか」を計算する仕組み</td><td>J</td></tr>
+<tr><td><strong>所要量計算</strong></td><td>MRP（資材所要量計画）</td><td>生産計画・部品表・在庫から「何が、いつ、いくつ足りないか」を計算する仕組み。まとめて回す計算（バッチ）で、設備や人の能力は見ない</td><td>J</td></tr>
 <tr><td><strong>部品展開</strong></td><td>ぶひんてんかい</td><td>製品の数から、部品表をたどって必要な部品の数を出すこと。机 100 台 → 脚 400 本 → パイプ 400 本</td><td>J</td></tr>
 <tr><td><strong>独立需要</strong></td><td>どくりつじゅよう</td><td>顧客の注文や予測で決まる需要。机が何台要るか</td><td>J</td></tr>
 <tr><td><strong>従属需要</strong></td><td>じゅうぞくじゅよう</td><td>親の必要数から、計算で決まる需要。脚が何本要るかは机の台数で決まる</td><td>J</td></tr>
 <tr><td><strong>総所要量</strong></td><td>そうしょようりょう</td><td>部品展開で出た、必要な数の合計</td><td>J</td></tr>
-<tr><td><strong>正味所要量</strong></td><td>しょうみしょようりょう</td><td>総所要量から有効在庫を引いた、本当に足りない数。脚が 400 本要り、有効在庫が 150 本なら 250 本</td><td>J</td></tr>
+<tr><td><strong>正味所要量</strong></td><td>しょうみしょようりょう</td><td>総所要量から有効在庫を引いた、本当に足りない数。脚が 400 本要り、有効在庫が 150 本なら 250 本。手配するのは、総所要量でなくこちら</td><td>J</td></tr>
 <tr><td><strong>ロットまとめ</strong></td><td>ロットサイジング</td><td>足りない数を、手配しやすい単位にまとめること。250 本足りないが 100 本単位でしか買えなければ 300 本</td><td>J</td></tr>
 <tr><td><strong>先行</strong></td><td>リードタイムのさかのぼり</td><td>必要な日から、リードタイムの分だけ前にずらして、着手日や注文日を決めること</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>タイムバケット</strong></td><td></td><td>計画を区切る期間の単位。日や週</td><td>J</td></tr>
-<tr><td><strong>計画オーダ</strong></td><td></td><td>計算が出した「これを作る・買うとよい」という案。人が確定するまでは、再計算のたびに変わる</td><td>D</td></tr>
+<tr><td><strong>計画オーダ</strong></td><td></td><td>計算が出した「これを作る・買うとよい」という案。人が確定するまでは、再計算のたびに消えたり変わったりする</td><td>D</td></tr>
 <tr><td><strong>確定</strong></td><td>ファーム</td><td>案を人が認めて、指図や注文にすること。以後は計算で勝手に変わらない</td><td>D</td></tr>
-<tr><td><strong>ペギング</strong></td><td></td><td>ある部品の必要数が、どの製品・どの注文のためのものかをたどること</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td><strong>ペギング</strong></td><td></td><td>ある部品の必要数が、どの製品・どの注文のためのものかをたどること。製番管理なら、最初からひもづいている</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>能力所要量計画</strong></td><td>CRP</td><td>指図を予定どおり実行するのに、どれだけの能力が要るかを計算すること</td><td>J</td></tr>
 <tr><td><strong>有限能力</strong></td><td></td><td>能力の上限を超えないように日程を組むこと。上限を考えずに組むのは無限能力</td><td>D</td></tr>
 </tbody></table></div>
+<!-- 節の目印 --><a id="s3-3" style="scroll-margin-top:56px"></a>
 <h3>3.3 指図と実績</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>用語</th><th>読み・英語</th><th>意味と例</th><th>出典</th></tr></thead><tbody>
 <tr><td><strong>状態</strong></td><td>ステータス</td><td>指図が、いまどの段階にあるか。Dynamics 365 では 作成 → 見積 → 日程確定 → リリース → 着手 → 完了報告 → 終了</td><td>D</td></tr>
-<tr><td><strong>リリース</strong></td><td></td><td>指図を現場へ出すこと。この時点で作業の指示が出る</td><td>D</td></tr>
+<tr><td><strong>リリース</strong></td><td></td><td>指図を現場へ出すこと。この時点で作業の指示が出る。これ以降は、人による見直しも原則しない</td><td>D</td></tr>
 <tr><td><strong>完了報告</strong></td><td>完成報告とも</td><td>できた数をシステムに報告すること。製品の在庫が増える</td><td>D</td></tr>
 <tr><td><strong>バックフラッシュ</strong></td><td>後引き</td><td>完成を報告したときに「部品表どおりに材料を使ったはず」として、材料の在庫を自動で減らす方法。入力は楽だが、実際に使った数は記録に残らない</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>在庫移動</strong></td><td>受払（うけはらい）とも</td><td>在庫が増えた・減った 1 件ずつの記録。入庫・出庫・移動・調整</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>残高</strong></td><td>ざんだか</td><td>いまの数量や金額。在庫移動を全部足すと残高になる</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td><strong>締め</strong></td><td>しめ</td><td>その月の数字を確定させて、以後は動かさないこと</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td><strong>締め</strong></td><td>しめ</td><td>その月の数字を確定させて、以後は原則として動かさないこと</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>ロット番号</strong></td><td></td><td>ロットごとに付ける番号。トレーサビリティの手がかり</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>シリアル番号</strong></td><td></td><td>製品 1 個ずつに付ける番号</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
+<!-- 節の目印 --><a id="s3-4" style="scroll-margin-top:56px"></a>
 <h3>3.4 システムの名前</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>用語</th><th>読み・英語</th><th>意味と例</th><th>出典</th></tr></thead><tbody>
 <tr><td><strong>ERP</strong></td><td>イーアールピー</td><td>販売・生産・購買・会計・人事などの業務を、1 つにつないだシステム</td><td>J</td></tr>
-<tr><td><strong>MES</strong></td><td>メス。製造実行システム</td><td>現場で、作業の指示・実績の収集・設備の監視を行うシステム。ERP が「何を、いつまでに」を扱い、MES が「いま、どの機械で」を扱う</td><td>I</td></tr>
+<tr><td><strong>MES</strong></td><td>メス。製造実行システム</td><td>現場で、作業の指示・実績の収集・設備の監視を行うシステム。ERP が「何を、いつまでに」を扱い、MES が「いま、どの機械で」を扱う。ERP の外に置くことが多い</td><td>I</td></tr>
 <tr><td><strong>ISA-95</strong></td><td></td><td>工場のシステムを階層（レベル 0〜4）で整理した国際規格。ERP はレベル 4、MES はレベル 3</td><td>I</td></tr>
 <tr><td><strong>APS</strong></td><td></td><td>能力や材料の制約を考えながら、日程を組むシステム</td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td><strong>SCM</strong></td><td></td><td>材料の調達から販売までの流れ全体を、会社をまたいで管理する考え方</td><td>J</td></tr>
 <tr><td><strong>EDI</strong></td><td></td><td>注文や納品のデータを、会社の間で電子的にやり取りする仕組み</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
+<!-- 節の目印 --><a id="s3-5" style="scroll-margin-top:56px"></a>
 <h3>3.5 略語の早見表</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>略語</th><th>元の言葉</th><th>日本語</th></tr></thead><tbody>
@@ -700,9 +726,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>WIP</td><td>Work In Process</td><td>仕掛品</td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h3">4. データドリブンな ERP を作る立場からの論点</h2>
+<h2 id="h4">4. データドリブンな ERP を作る立場からの論点</h2>
 <h3>4.1 同じ物に、呼び名がいくつもある</h3>
-<p>生産管理の言葉は、会社・業界・製品によって呼び名が違う。</p>
+<p>次の 8 つは、呼び名が 2 つ以上ある。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>この資料の呼び名</th><th>ほかの呼び名</th></tr></thead><tbody>
 <tr><td>製造指図</td><td>製造指示、製造オーダ、作業指示</td></tr>
@@ -735,12 +761,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <p>これは指標の定義が決まっていない問題（Q-06）と同じ根だ。上の表は<strong>想定</strong>で、既存モジュールの項目定義を見て確かめたものではない。</p>
 <h3>4.4 これは成果物の用語集（B-6）ではない</h3>
-<p>要件定義の成果物「用語集（ユビキタス言語）」（B-6）は、GrowthNow の全モジュールの言葉を対象に、画面・データ項目の名前を 1 対 1 で決める。呼び名が複数あれば 1 つを選び、ほかは使わないと決める。 本トピックは初学者向けに言葉の意味を並べて紹介するもので、B-6 の下敷きにはなるが、<strong>どの言葉を選ぶかは決めていない</strong>。</p>
+<p>成果物の「用語集（ユビキタス言語）」（B-6）は、GrowthNow の全モジュールの言葉を対象に、画面・データ項目の名前を 1 対 1 で決める。呼び名が複数あれば 1 つを選び、ほかは使わないと決める。 この頁はその下敷きにはなるが、<strong>どの言葉を選ぶかは決めていない</strong>。</p>
 <hr>
-<h2 id="h4">5. 用語</h2>
+<h2 id="h5">5. 用語</h2>
+<!-- 節の目印 --><a id="s5-1" style="scroll-margin-top:56px"></a>
 <h3>5.1 まぎらわしい言葉の見分け</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>まぎらわしい言葉</th><th>違い</th></tr></thead><tbody>
+<tr><td>在庫 / 現品</td><td>帳簿上の数 / 実際にそこにある物。両者が一致していることを確かめる作業が棚卸し</td></tr>
 <tr><td>仕掛品 / 半製品</td><td>仕掛品は現場で作業の途中にある物。半製品は途中まで作って倉庫に置いてある物</td></tr>
 <tr><td>納入・受入・検収・入庫</td><td>届ける（仕入先）→ 受け取って数を確かめる → 注文どおりと認める → 倉庫に入れる。別々の時点</td></tr>
 <tr><td>手持在庫 / 有効在庫</td><td>いま倉庫にある数 / そこから予約済みを引き、届く予定を足した数</td></tr>
@@ -758,34 +786,49 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>MRP / MES / ERP</td><td>足りない物を計算する仕組み / 現場で指示と実績を扱うシステム / 業務全体をつなぐシステム</td></tr>
 <tr><td>独立需要 / 従属需要</td><td>顧客が決める（机）/ 親の数から計算で決まる（脚）</td></tr>
 </tbody></table></div>
+<!-- 節の目印 --><a id="s5-2" style="scroll-margin-top:56px"></a>
 <h3>5.2 索引（五十音順）</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>行</th><th>用語（載っている節）</th></tr></thead><tbody>
-<tr><td>あ</td><td>安全在庫（2.6）、員数（3.1）、受入（2.4）、受入検査（2.4）、売上原価（2.8）、押出し方式（2.2）、親品目・子品目（3.1）</td></tr>
-<tr><td>か</td><td>外注（2.4）、確定（3.2）、加工費（2.8）、稼働カレンダー（3.1）、稼働率（2.5）、完成（2.5）、間接費（2.8）、完了報告（3.3）、かんばん方式（2.2）、基準生産計画（2.3）、組立型（2.2）、計画オーダ（3.2）、欠品（2.6）、原価（2.8）、原価差異（2.8）、原材料（2.1）、検査（2.7）、検収（2.4）、現品管理（2.5）、現品票（2.5）、工数（2.3）、工順（3.1）、工程（2.1）、購買（2.4）、個別受注設計（2.2）、個別生産（2.2）</td></tr>
-<tr><td>さ</td><td>在庫（2.6）、在庫移動（3.3）、在庫回転率（2.6）、材料費（2.8）、先入れ先出し（2.6）、作業区（3.1）、作業日報（2.5）、作業票（2.5）、差立て（2.5）、残高（3.3）、仕入先（2.4）、仕掛品（2.1）、支給（2.4）、仕損（2.7）、死蔵在庫（2.6）、実際原価（2.8）、実績（2.5）、締め（3.3）、ジャストインタイム（2.2）、従属需要（3.2）、需要予測（2.3）、受注仕様組立（2.2）、受注生産（2.2）、出庫（2.5）、小日程計画（2.3）、正味所要量（3.2）、状態（3.3）、所要量（2.4）、所要量計算（3.2）、シリアル番号（3.3）、進捗管理（2.5）、スケジューリング（2.3）、製造指図（2.5）、生産管理（2.1）、生産計画（2.3）、生産統制（2.5）、製番（2.2）、製番管理方式（2.2）、製品（2.1）、先行（3.2）、総所要量（3.2）</td></tr>
-<tr><td>た</td><td>大日程計画（2.3）、タイムバケット（3.2）、多段階の部品表（3.1）、棚卸し（2.6）、多能工（2.2）、段取り（2.3）、着手（2.5）、中日程計画（2.3）、直接費（2.8）、直行率（2.7）、賃率（2.8）、定期発注方式（2.6）、定量発注方式（2.6）、手順計画（2.3）、手直し（2.7）、手配（2.4）、手持在庫（2.6）、特急（2.5）、独立需要（3.2）、トランザクション（3.1）、取適法（2.4）、トレーサビリティ（2.7）</td></tr>
-<tr><td>な</td><td>内示（2.3）、内製（2.4）、入庫（2.6）、納期（2.1）、納入（2.4）、能力（2.3）、能力所要量計画（3.2）</td></tr>
-<tr><td>は</td><td>配合表（3.1）、配賦（2.8）、バックフラッシュ（3.3）、発注（2.4）、発注残（2.4）、発注点（2.6）、版・有効期間（3.1）、半製品（2.1）、引当（2.6）、引取り方式（2.2）、ピッキング（2.5）、標準原価（2.8）、標準時間（2.3）、品目（2.1）、ファントム（3.1）、負荷（2.3）、負荷計画（2.3）、歩留り（2.7）、部品（2.1）、部品展開（3.2）、部品表（3.1）、不良（2.7）、プロセス型（2.2）、分納（2.4）、平準化（2.2）、ペギング（3.2）、ボトルネック（2.3）</td></tr>
-<tr><td>ま</td><td>マスタ（3.1）、見込生産（2.2）</td></tr>
-<tr><td>や</td><td>山崩し（2.3）、山積み（2.3）、有限能力（3.2）、有効在庫（2.6）、余力（2.3）、余力管理（2.5）</td></tr>
-<tr><td>ら</td><td>ライン生産（2.2）、リードタイム（2.1）、リリース（3.3）、連産品（3.1）、連続生産（2.2）、労務費（2.8）、ロケーション（2.6）、ロット（2.2）、ロットサイズ（2.2）、ロット生産（2.2）、ロット番号（3.3）、ロットまとめ（3.2）</td></tr>
-<tr><td>英字</td><td>APS（3.4）、E-BOM / M-BOM（3.1）、EDI（3.4）、ERP（3.4）、ISA-95（3.4）、MES（3.4）、MRP 方式（2.2）、QCD（2.1）、SCM（3.4）。ほかの略語は §3.5</td></tr>
+<tr><td>あ</td><td>安全在庫（<a href="#s2-6">2.6</a>）、員数（<a href="#s3-1">3.1</a>）、受入（<a href="#s2-4">2.4</a>）、受入検査（<a href="#s2-4">2.4</a>）、売上原価（<a href="#s2-8">2.8</a>）、押出し方式（<a href="#s2-2">2.2</a>）、親品目・子品目（<a href="#s3-1">3.1</a>）</td></tr>
+<tr><td>か</td><td>外注（<a href="#s2-4">2.4</a>）、確定（<a href="#s3-2">3.2</a>）、加工費（<a href="#s2-8">2.8</a>）、稼働カレンダー（<a href="#s3-1">3.1</a>）、稼働率（<a href="#s2-5">2.5</a>）、完成（<a href="#s2-5">2.5</a>）、間接費（<a href="#s2-8">2.8</a>）、完了報告（<a href="#s3-3">3.3</a>）、かんばん方式（<a href="#s2-2">2.2</a>）、基準生産計画（<a href="#s2-3">2.3</a>）、組立型（<a href="#s2-2">2.2</a>）、計画オーダ（<a href="#s3-2">3.2</a>）、欠品（<a href="#s2-6">2.6</a>）、原価（<a href="#s2-8">2.8</a>）、原価差異（<a href="#s2-8">2.8</a>）、原材料（<a href="#s2-1">2.1</a>）、検査（<a href="#s2-7">2.7</a>）、検収（<a href="#s2-4">2.4</a>）、現品管理（<a href="#s2-5">2.5</a>）、現品票（<a href="#s2-5">2.5</a>）、工数（<a href="#s2-3">2.3</a>）、工順（<a href="#s3-1">3.1</a>）、工程（<a href="#s2-1">2.1</a>）、購買（<a href="#s2-4">2.4</a>）、個別受注設計（<a href="#s2-2">2.2</a>）、個別生産（<a href="#s2-2">2.2</a>）</td></tr>
+<tr><td>さ</td><td>在庫（<a href="#s2-6">2.6</a>）、在庫移動（<a href="#s3-3">3.3</a>）、在庫回転率（<a href="#s2-6">2.6</a>）、材料費（<a href="#s2-8">2.8</a>）、先入れ先出し（<a href="#s2-6">2.6</a>）、作業区（<a href="#s3-1">3.1</a>）、作業日報（<a href="#s2-5">2.5</a>）、作業票（<a href="#s2-5">2.5</a>）、差立て（<a href="#s2-5">2.5</a>）、残高（<a href="#s3-3">3.3</a>）、仕入先（<a href="#s2-4">2.4</a>）、仕掛品（<a href="#s2-1">2.1</a>）、支給（<a href="#s2-4">2.4</a>）、仕損（<a href="#s2-7">2.7</a>）、死蔵在庫（<a href="#s2-6">2.6</a>）、実際原価（<a href="#s2-8">2.8</a>）、実績（<a href="#s2-5">2.5</a>）、締め（<a href="#s3-3">3.3</a>）、ジャストインタイム（<a href="#s2-2">2.2</a>）、従属需要（<a href="#s3-2">3.2</a>）、需要予測（<a href="#s2-3">2.3</a>）、受注仕様組立（<a href="#s2-2">2.2</a>）、受注生産（<a href="#s2-2">2.2</a>）、出庫（<a href="#s2-5">2.5</a>）、小日程計画（<a href="#s2-3">2.3</a>）、正味所要量（<a href="#s3-2">3.2</a>）、状態（<a href="#s3-3">3.3</a>）、所要量（<a href="#s2-4">2.4</a>）、所要量計算（<a href="#s3-2">3.2</a>）、シリアル番号（<a href="#s3-3">3.3</a>）、進捗管理（<a href="#s2-5">2.5</a>）、スケジューリング（<a href="#s2-3">2.3</a>）、製造指図（<a href="#s2-5">2.5</a>）、生産管理（<a href="#s2-1">2.1</a>）、生産計画（<a href="#s2-3">2.3</a>）、生産統制（<a href="#s2-5">2.5</a>）、製番（<a href="#s2-2">2.2</a>）、製番管理方式（<a href="#s2-2">2.2</a>）、製品（<a href="#s2-1">2.1</a>）、先行（<a href="#s3-2">3.2</a>）、総所要量（<a href="#s3-2">3.2</a>）</td></tr>
+<tr><td>た</td><td>大日程計画（<a href="#s2-3">2.3</a>）、タイムバケット（<a href="#s3-2">3.2</a>）、多段階の部品表（<a href="#s3-1">3.1</a>）、棚卸し（<a href="#s2-6">2.6</a>）、多能工（<a href="#s2-2">2.2</a>）、段取り（<a href="#s2-3">2.3</a>）、着手（<a href="#s2-5">2.5</a>）、中日程計画（<a href="#s2-3">2.3</a>）、直接費（<a href="#s2-8">2.8</a>）、直行率（<a href="#s2-7">2.7</a>）、賃率（<a href="#s2-8">2.8</a>）、定期発注方式（<a href="#s2-6">2.6</a>）、定量発注方式（<a href="#s2-6">2.6</a>）、手順計画（<a href="#s2-3">2.3</a>）、手直し（<a href="#s2-7">2.7</a>）、手配（<a href="#s2-4">2.4</a>）、手持在庫（<a href="#s2-6">2.6</a>）、特急（<a href="#s2-5">2.5</a>）、独立需要（<a href="#s3-2">3.2</a>）、トランザクション（<a href="#s3-1">3.1</a>）、取適法（<a href="#s2-4">2.4</a>）、トレーサビリティ（<a href="#s2-7">2.7</a>）</td></tr>
+<tr><td>な</td><td>内示（<a href="#s2-3">2.3</a>）、内製（<a href="#s2-4">2.4</a>）、入庫（<a href="#s2-6">2.6</a>）、納期（<a href="#s2-1">2.1</a>）、納入（<a href="#s2-4">2.4</a>）、能力（<a href="#s2-3">2.3</a>）、能力所要量計画（<a href="#s3-2">3.2</a>）</td></tr>
+<tr><td>は</td><td>配合表（<a href="#s3-1">3.1</a>）、配賦（<a href="#s2-8">2.8</a>）、バックフラッシュ（<a href="#s3-3">3.3</a>）、発注（<a href="#s2-4">2.4</a>）、発注残（<a href="#s2-4">2.4</a>）、発注点（<a href="#s2-6">2.6</a>）、版・有効期間（<a href="#s3-1">3.1</a>）、半製品（<a href="#s2-1">2.1</a>）、引当（<a href="#s2-6">2.6</a>）、引取り方式（<a href="#s2-2">2.2</a>）、ピッキング（<a href="#s2-5">2.5</a>）、標準原価（<a href="#s2-8">2.8</a>）、標準時間（<a href="#s2-3">2.3</a>）、品目（<a href="#s2-1">2.1</a>）、ファントム（<a href="#s3-1">3.1</a>）、負荷（<a href="#s2-3">2.3</a>）、負荷計画（<a href="#s2-3">2.3</a>）、歩留り（<a href="#s2-7">2.7</a>）、部品（<a href="#s2-1">2.1</a>）、部品展開（<a href="#s3-2">3.2</a>）、部品表（<a href="#s3-1">3.1</a>）、不良（<a href="#s2-7">2.7</a>）、プロセス型（<a href="#s2-2">2.2</a>）、分納（<a href="#s2-4">2.4</a>）、平準化（<a href="#s2-2">2.2</a>）、ペギング（<a href="#s3-2">3.2</a>）、ボトルネック（<a href="#s2-3">2.3</a>）</td></tr>
+<tr><td>ま</td><td>マスタ（<a href="#s3-1">3.1</a>）、見込生産（<a href="#s2-2">2.2</a>）</td></tr>
+<tr><td>や</td><td>山崩し（<a href="#s2-3">2.3</a>）、山積み（<a href="#s2-3">2.3</a>）、有限能力（<a href="#s3-2">3.2</a>）、有効在庫（<a href="#s2-6">2.6</a>）、余力（<a href="#s2-3">2.3</a>）、余力管理（<a href="#s2-5">2.5</a>）</td></tr>
+<tr><td>ら</td><td>ライン生産（<a href="#s2-2">2.2</a>）、リードタイム（<a href="#s2-1">2.1</a>）、リリース（<a href="#s3-3">3.3</a>）、連産品（<a href="#s3-1">3.1</a>）、連続生産（<a href="#s2-2">2.2</a>）、労務費（<a href="#s2-8">2.8</a>）、ロケーション（<a href="#s2-6">2.6</a>）、ロット（<a href="#s2-2">2.2</a>）、ロットサイズ（<a href="#s2-2">2.2</a>）、ロット生産（<a href="#s2-2">2.2</a>）、ロット番号（<a href="#s3-3">3.3</a>）、ロットまとめ（<a href="#s3-2">3.2</a>）</td></tr>
+<tr><td>英字</td><td>APS（<a href="#s3-4">3.4</a>）、E-BOM / M-BOM（<a href="#s3-1">3.1</a>）、EDI（<a href="#s3-4">3.4</a>）、ERP（<a href="#s3-4">3.4</a>）、ISA-95（<a href="#s3-4">3.4</a>）、MES（<a href="#s3-4">3.4</a>）、MRP 方式（<a href="#s2-2">2.2</a>）、QCD（<a href="#s2-1">2.1</a>）、SCM（<a href="#s3-4">3.4</a>）。ほかの略語は <a href="#s3-5">§3.5</a></td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h5">6. 出典</h2>
+<h2 id="h6">6. 出典</h2>
+<p>原文のリンク・版・取得方法は、<a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> §6 の「用語集」の所にまとめた。印と出典の対応は次のとおりだ。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>内容</th><th>出典</th><th>取得方法</th></tr></thead><tbody>
-<tr><td>印「J」の語</td><td>JIS Z 8141:2001 生産管理用語。<a href="https://kikakurui.com/z8/Z8141-2001-01.html">kikakurui.com の転載</a></td><td>curl で原文取得（46,227 字）。<strong>旧版</strong></td></tr>
-<tr><td>印「D」の語</td><td>Microsoft Learn（英語版）。<a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/production-process-overview">Production process overview</a> / <a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/bill-of-material-bom">Bills of materials and formulas</a> / <a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/production-control/routes-operations">Routes and operations</a> / <a href="https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/cost-management-home-page">Cost management</a> / <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/production-manage-manufacturing">Business Central: Manufacturing</a></td><td>curl で原文取得</td></tr>
-<tr><td>印「I」の語</td><td><a href="https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard">ISA: ISA-95 Standard</a></td><td>curl で原文取得（14,765 字）</td></tr>
-<tr><td>印「法」の語</td><td><a href="https://laws.e-gov.go.jp/law/331AC0000000120">e-Gov 法令検索: 昭和三十一年法律第百二十号</a></td><td>法令 API で条文を取得（11,715 字）</td></tr>
-<tr><td>GEN の用語（§4.1）</td><td><a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> §4.1 で確認した内容</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>B-6・Q-06・Q-29</td><td><a href="../requirements-deliverables.html">成果物一覧</a> / <a href="../open-questions.html">未決事項台帳</a></td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>印「—」の語ほか</td><td><strong>外部の一次情報を取得していない</strong>。モデルの知識と、こちらの整理に基づく記述。対象: 印「—」の語（60 語）、すべての語の言い換えと机の例、§3.5 の日本語訳、§4.2、§4.3、§5.1</td><td><span class="badge b-mute">—</span></td></tr>
+<thead><tr><th>内容</th><th>出典</th></tr></thead><tbody>
+<tr><td>印「J」の語</td><td>JIS Z 8141:2001 生産管理用語（転載。<strong>旧版</strong>）</td></tr>
+<tr><td>印「D」の語</td><td>Microsoft Learn（英語版）の 5 つの資料。製造の概要・部品表・工順・原価管理・Business Central の製造</td></tr>
+<tr><td>印「I」の語</td><td>ISA の ISA-95 の紹介ページ</td></tr>
+<tr><td>印「法」の語</td><td>e-Gov 法令検索の取適法の条文</td></tr>
+<tr><td>GEN の用語（§4.1）</td><td><a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> §4.1 で確認した内容</td></tr>
+<tr><td>B-6・Q-06・Q-29</td><td><a href="../requirements-deliverables.html">成果物一覧</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>印「—」の語ほか</td><td><strong>外部の一次情報を取得していない</strong>。モデルの知識と、こちらの整理に基づく記述。対象: 印「—」の語（60 語）、すべての語の言い換えと机の例、印のある語に添えたデータとしての説明と使い方の注意、§3.5 の日本語訳、§4.2、§4.3、§5.1</td></tr>
 </tbody></table></div>
-<p>出典の原文は <a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a>・<a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> と同じだ。</p>
-  <p class="updated">生成: 2027-01-01 01:08</p>
+<hr>
+<h2 id="h7">この文書の管理</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-15</td></tr>
+<tr><td>ドキュメント種別</td><td>ERP 入門（第 3 部 生産管理）</td></tr>
+<tr><td>文書 ID</td><td><strong>LB-33</strong></td></tr>
+<tr><td>領域</td><td>学習</td></tr>
+<tr><td>段階</td><td>常設</td></tr>
+<tr><td>成果物</td><td>B-6</td></tr>
+<tr><td>対象</td><td>初学者（業務・エンジニア両方）。製造業の現場を知らない人</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="00-curriculum.html">ERP 入門「学習ロードマップ」</a> / <a href="30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> / <a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> / <a href="32-seisan-flow.html">ERP 入門「生産管理の業務フロー」</a> / <a href="../requirements-deliverables.html">成果物一覧</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
+</tbody></table></div>
+  <p class="updated">生成: 2027-01-01 02:25</p>
 </div>
 
 <div id="figBar">
