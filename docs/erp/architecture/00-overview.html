@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>00 アーキテクチャ全体像 — 製品の部品のつながりと、いま有る物・無い物（ブループリント） | ERP / GrowthNow</title>
+<title>00 アーキテクチャ全体像 — 製品の部品と、そのつながり（ブループリント） | ERP / GrowthNow</title>
 <style>
 /* ---- パレット（ダーク既定 / ライト上書き）。2026-12-18 B 案「業務アプリ」: 藍の帯・データグリッド・緑と藍 ---- */
 :root{
@@ -251,10 +251,10 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 <div class="wrap">
   <div class="topbar"><button type="button" class="toc-btn" aria-controls="toc" aria-expanded="false"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 1h16M0 6h16M0 11h16" stroke="currentColor" stroke-width="1.8"/></svg>目次</button><div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">アーキテクチャ</a></div></div>
   <header class="band">
-    <h1>00 アーキテクチャ全体像 — 製品の部品のつながりと、いま有る物・無い物（ブループリント）</h1>
+    <h1>00 アーキテクチャ全体像 — 製品の部品と、そのつながり（ブループリント）</h1>
     <div class="metabar"><span class="tag">作成日: 2026-12-10</span><span class="tag">ドキュメント種別: アーキテクチャ</span><span class="tag">文書 ID: AR-00</span><span class="tag">領域: ERP 製品</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: B-1・E-1・E-8・G-3</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. アーキテクチャ全体図</a></li><li><a href="#h2">2. いま何がどこまでできているか</a></li><li><a href="#h3">3. 製品構成 — 業務アプリと 2 つの HUB</a></li><li><a href="#h4">このシリーズの頁</a></li><li><a href="#h5">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. アーキテクチャ全体図</a></li><li><a href="#h2">2. 設計の重心 — アプリの間をつなぐ連携層</a></li><li><a href="#h3">3. 製品構成 — 業務アプリと 2 つの HUB</a></li><li><a href="#h4">このシリーズの頁</a></li><li><a href="#h5">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
   <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
@@ -452,12 +452,12 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 <p><strong>受ける物</strong>: <a href="../pre-project-plan.html">事前整理の計画</a>。<strong>渡す物</strong>: 要件定義書へ「B-1 スコープ定義」、概要設計書へ「G-3 アーキテクチャ方針・確定版」。<strong>この文書で受け持つ成果物</strong>: 「E-1 アーキテクチャ方針」「E-8 アーキテクチャ全体図」。</p>
 <!-- /diagram:o-01 -->
 <hr>
-<p><strong>目的</strong>: 初めて開く人が、GrowthNow の製品の部品と、いま有る物・無い物をつかみ、詳しい頁へ進むための頁である。</p>
+<p><strong>目的</strong>: 初めて開く人が、GrowthNow の製品の部品と、そのつながりをつかみ、詳しい頁へ進むための頁である。</p>
 <p><strong>背景</strong>: GrowthNow が目指す「全業務アプリ＋全データを保有」は、アプリを 1 つずつ完成させても、つなぐ仕組みが無ければ成立しない。</p>
 <p><strong>伝えること</strong>:</p>
 <ol>
 <li>製品は、業務アプリの群、2 つの HUB（すぐに要る処理を受けるサービス HUB と、正式なデータを持つデータ HUB）、分析でできている。アプリどうしは直接つながず、HUB を通す</li>
-<li>図は目指す構成である。単体の出来上がりはアプリごとに違い、アプリの間の連携はどれも未実装である</li>
+<li>図は目指す構成である。設計の重心は、アプリの間をつなぐ連携層に置く（§2）</li>
 <li>サービス HUB の方式（N21）や、データ HUB の置き場所（N27）などは未決である。決まっていないことは、§1.2 と §1.3 にある</li>
 </ol>
 <h2 id="h0">全体の見取り図</h2>
@@ -466,7 +466,7 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 <tr><td>§1.1 全体イメージ詳細（図 A-20）</td><td>事業・製品・開発・請負が、どう支え合うか</td></tr>
 <tr><td>§1.2 システムアーキテクチャ全体図（図 A-01）</td><td>製品の中で、何をどこに置き、どこが何の正本になるか</td></tr>
 <tr><td>§1.3 段ごとの対応</td><td>図に書いていない補いと、決まっていないこと</td></tr>
-<tr><td>§2 業務アプリの成熟度（図 A-02）</td><td>単体の機能と連携が、どこまでできているか</td></tr>
+<tr><td>§2 設計の重心</td><td>なぜ、アプリの間をつなぐ連携層に重心を置くか</td></tr>
 <tr><td>§3 製品構成</td><td>どの群に、どのアプリが入るか</td></tr>
 <tr><td>終わりの「このシリーズの頁」</td><td>詳しい話が、どの頁にあるか</td></tr>
 </tbody></table></div>
@@ -477,7 +477,7 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 <h3>1.1 全体イメージ詳細（図 A-20）</h3>
 <p>全体イメージ詳細は、誰に・何を・どう作り・何で稼ぐかを 1 枚にした図だ。段の順と言葉は GrowthNow のブループリント（全体イメージの原本）に合わせ、置き方は 1 画面に収まるように組み直した。<strong>GrowthNow 本体が AX 化を支え、ユーザー企業へ届く。</strong></p>
 <ul>
-<li><strong>図は目指す構成で、いま有る物の一覧ではない</strong>（いま有る物は §2）。AI 駆動開発の輪の詳しい形は、<a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §2 の図 A-36 にある。技術の名前は、決定（D-01・D-11・D-12・D-21）にある物を除き、案か仮置き。本体の DB を Aurora PostgreSQL にするのは想定</li>
+<li><strong>図は目指す構成</strong>である。AI 駆動開発の輪の詳しい形は、<a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §2 の図 A-36 にある。技術の名前は、決定（D-01・D-11・D-12・D-21）にある物を除き、案か仮置き。本体の DB を Aurora PostgreSQL にするのは想定</li>
 <li>図の上のボタンで、横に並べる版と縦に並べる版を切り替える。中身は同じ。小さい字は「拡大」で読む</li>
 <li>段は 6 つ。番号の順に、横の版は左から右へ、縦の版は上から下へ読む</li>
 <li>右の列は事業の数字。収益源の番号は、その収益が出る段を指す</li>
@@ -662,22 +662,19 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
   <text x="353" y="214" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">ERP（請負の分で増える。解釈）</text>
   <rect x="335" y="240" width="124.9" height="59" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <g><title>Python</title><rect x="341.0" y="258.5" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(344.1,261.6) scale(0.65833) translate(-0,-0)"><g fill="#3776AB"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></g></g></g>
-  <text x="411.45" y="258.25" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">販売管理</text>
-  <text x="411.45" y="276.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ベータ版</text>
-  <text x="411.45" y="293.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Python（仮）</text>
+  <text x="411.45" y="266.75" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">販売管理</text>
+  <text x="411.45" y="285.25" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Python（仮）</text>
   <rect x="385.1" y="222" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="420.5" y="235.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-38</text>
   <rect x="467.9" y="240" width="110.9" height="59" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <g><title>Java</title><rect x="473.9" y="258.5" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border2)" stroke-width="1"/><g transform="translate(476.98,261.58) scale(0.66) translate(-0,-0)"><path d="M11.915 0 11.7.215C9.515 2.4 7.47 6.39 6.046 10.483c-1.064 1.024-3.633 2.81-3.711 3.551-.093.87 1.746 2.611 1.55 3.235-.198.625-1.304 1.408-1.014 1.939.1.188.823.011 1.277-.491a13.389 13.389 0 0 0-.017 2.14c.076.906.27 1.668.643 2.232.372.563.956.911 1.667.911.397 0 .727-.114 1.024-.264.298-.149.571-.33.91-.5.68-.34 1.634-.666 3.53-.604 1.903.062 2.872.39 3.559.704.687.314 1.15.664 1.925.664.767 0 1.395-.336 1.807-.9.412-.563.631-1.33.72-2.24.06-.623.055-1.32 0-2.066.454.45 1.117.604 1.213.424.29-.53-.816-1.314-1.013-1.937-.198-.624 1.642-2.366 1.549-3.236-.08-.748-2.707-2.568-3.748-3.586C16.428 6.374 14.308 2.394 12.13.215zm.175 6.038a2.95 2.95 0 0 1 2.943 2.942 2.95 2.95 0 0 1-2.943 2.943A2.95 2.95 0 0 1 9.148 8.98a2.95 2.95 0 0 1 2.942-2.942zM8.685 7.983a3.515 3.515 0 0 0-.145.997c0 1.951 1.6 3.55 3.55 3.55 1.95 0 3.55-1.598 3.55-3.55 0-.329-.046-.648-.132-.951.334.095.64.208.915.336a42.699 42.699 0 0 1 2.042 5.829c.678 2.545 1.01 4.92.846 6.607-.082.844-.29 1.51-.606 1.94-.315.431-.713.651-1.315.651-.593 0-.932-.27-1.673-.61-.741-.338-1.825-.694-3.792-.758-1.974-.064-3.073.293-3.821.669-.375.188-.659.373-.911.5s-.466.2-.752.2c-.53 0-.876-.209-1.16-.64-.285-.43-.474-1.101-.545-1.948-.141-1.693.176-4.069.823-6.614a43.155 43.155 0 0 1 1.934-5.783c.348-.167.749-.31 1.192-.425zm-3.382 4.362a.216.216 0 0 1 .13.031c-.166.56-.323 1.116-.463 1.665a33.849 33.849 0 0 0-.547 2.555 3.9 3.9 0 0 0-.2-.39c-.58-1.012-.914-1.642-1.16-2.08.315-.24 1.679-1.755 2.24-1.781zm13.394.01c.562.027 1.926 1.543 2.24 1.783-.246.438-.58 1.068-1.16 2.08a4.428 4.428 0 0 0-.163.309 32.354 32.354 0 0 0-.562-2.49 40.579 40.579 0 0 0-.482-1.652.216.216 0 0 1 .127-.03z" fill="#000000"/></g></g>
-  <text x="537.35" y="258.25" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">生産管理</text>
-  <text x="537.35" y="276.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">PoC</text>
-  <text x="537.35" y="293.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Java（仮）</text>
+  <text x="537.35" y="266.75" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">生産管理</text>
+  <text x="537.35" y="285.25" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Java（仮）</text>
   <rect x="504" y="222" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="539.4" y="235.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-38</text>
   <rect x="586.8" y="240" width="110.1" height="59" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <g transform="translate(593.8,259.5)"><path d="M1.67 7.33 L3.67 2.00 H16.33 L18.33 7.33 Q16.67 9.67 14.67 7.33 Q12.67 9.67 10.00 7.33 Q7.33 9.67 5.33 7.33 Q3.33 9.67 1.67 7.33 M3.33 9.33 V18.33 H16.67 V9.33 M8.00 18.33 V12.67 H12.00 V18.33" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="655.85" y="266.75" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">店舗管理</text>
-  <text x="655.85" y="285.25" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">未確認</text>
+  <text x="655.85" y="275.25" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">店舗管理</text>
   <rect x="622.1" y="222" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="657.5" y="235.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-31</text>
   <rect x="704.9" y="240" width="108.1" height="59" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -689,16 +686,15 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
   <g transform="translate(829.0,202.0)"><path d="M2.33 0.93 H8.87 L12.13 4.20 V13.07 H2.33 Z M8.87 0.93 V4.20 H12.13 M4.43 7.00 H10.03 M4.43 9.80 H10.03" fill="none" stroke="var(--muted)" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"/></g>
   <text x="847" y="214" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">会計</text>
   <rect x="829" y="240" width="116" height="196" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="887" y="301.25" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">会計</text>
-  <text x="887" y="319.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕訳の確定</text>
-  <text x="887" y="336.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">書けるのは</text>
-  <text x="887" y="353.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕訳ゲートウェイ</text>
-  <text x="887" y="370.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">だけ</text>
-  <text x="887" y="387.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">（状況は未確認）</text>
+  <text x="887" y="309.75" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">会計</text>
+  <text x="887" y="328.25" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕訳の確定</text>
+  <text x="887" y="345.25" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">書けるのは</text>
+  <text x="887" y="362.25" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕訳ゲートウェイ</text>
+  <text x="887" y="379.25" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">だけ</text>
   <rect x="870.2" y="222" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="905.6" y="235.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-39</text>
   <g transform="translate(335.0,308.0)"><circle cx="7.00" cy="3.97" r="2.92" fill="none" stroke="var(--muted)" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.40 13.42 Q1.75 7.70 7.00 7.70 Q12.25 7.70 12.60 13.42" fill="none" stroke="var(--muted)" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="353" y="320" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">HCM・GW: 単体はほぼ完成</text>
+  <text x="353" y="320" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">HCM・GW</text>
   <rect x="335" y="347" width="168" height="42" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="419" y="373.75" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">人事・労務</text>
   <rect x="511" y="347" width="168" height="42" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -1078,7 +1074,7 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
   <text x="1043.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">支える・渡す</text>
   <path d="M1133.8 16 L1167.8 16" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aOV)"/>
   <text x="1173.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">後から写す・移す</text>
-  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成で、いま有る物の一覧ではない。</text>
+  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成である。</text>
   <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">AI 駆動開発の輪の詳しい形は、図 A-36</text>
 </svg>
 </div>
@@ -1268,27 +1264,24 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
   <g transform="translate(636.0,345.0)"><path d="M2.33 0.93 H8.87 L12.13 4.20 V13.07 H2.33 Z M8.87 0.93 V4.20 H12.13 M4.43 7.00 H10.03 M4.43 9.80 H10.03" fill="none" stroke="var(--muted)" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"/></g>
   <text x="654" y="357" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">会計</text>
   <g transform="translate(998.0,345.0)"><circle cx="7.00" cy="3.97" r="2.92" fill="none" stroke="var(--muted)" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"/><path d="M1.40 13.42 Q1.75 7.70 7.00 7.70 Q12.25 7.70 12.60 13.42" fill="none" stroke="var(--muted)" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="1016" y="357" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">HCM・GW: 単体はほぼ完成</text>
+  <text x="1016" y="357" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">HCM・GW</text>
   <g transform="translate(1402.0,345.0)"><circle cx="7.00" cy="7.00" r="5.83" fill="none" stroke="var(--muted)" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.00 3.50 V7.00 L9.92 8.75" fill="none" stroke="var(--muted)" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"/></g>
   <text x="1420" y="357" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">勤怠・経費・明細</text>
   <rect x="154" y="383" width="121.9" height="59" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <g><title>Python</title><rect x="160.0" y="401.5" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(163.1,404.6) scale(0.65833) translate(-0,-0)"><g fill="#3776AB"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></g></g></g>
-  <text x="228.95" y="401.25" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">販売管理</text>
-  <text x="228.95" y="419.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ベータ版</text>
-  <text x="228.95" y="436.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Python（仮）</text>
+  <text x="228.95" y="409.75" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">販売管理</text>
+  <text x="228.95" y="428.25" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Python（仮）</text>
   <rect x="201.1" y="365" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="236.5" y="378.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-38</text>
   <rect x="283.9" y="383" width="107.9" height="59" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <g><title>Java</title><rect x="289.9" y="401.5" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border2)" stroke-width="1"/><g transform="translate(292.98,404.58) scale(0.66) translate(-0,-0)"><path d="M11.915 0 11.7.215C9.515 2.4 7.47 6.39 6.046 10.483c-1.064 1.024-3.633 2.81-3.711 3.551-.093.87 1.746 2.611 1.55 3.235-.198.625-1.304 1.408-1.014 1.939.1.188.823.011 1.277-.491a13.389 13.389 0 0 0-.017 2.14c.076.906.27 1.668.643 2.232.372.563.956.911 1.667.911.397 0 .727-.114 1.024-.264.298-.149.571-.33.91-.5.68-.34 1.634-.666 3.53-.604 1.903.062 2.872.39 3.559.704.687.314 1.15.664 1.925.664.767 0 1.395-.336 1.807-.9.412-.563.631-1.33.72-2.24.06-.623.055-1.32 0-2.066.454.45 1.117.604 1.213.424.29-.53-.816-1.314-1.013-1.937-.198-.624 1.642-2.366 1.549-3.236-.08-.748-2.707-2.568-3.748-3.586C16.428 6.374 14.308 2.394 12.13.215zm.175 6.038a2.95 2.95 0 0 1 2.943 2.942 2.95 2.95 0 0 1-2.943 2.943A2.95 2.95 0 0 1 9.148 8.98a2.95 2.95 0 0 1 2.942-2.942zM8.685 7.983a3.515 3.515 0 0 0-.145.997c0 1.951 1.6 3.55 3.55 3.55 1.95 0 3.55-1.598 3.55-3.55 0-.329-.046-.648-.132-.951.334.095.64.208.915.336a42.699 42.699 0 0 1 2.042 5.829c.678 2.545 1.01 4.92.846 6.607-.082.844-.29 1.51-.606 1.94-.315.431-.713.651-1.315.651-.593 0-.932-.27-1.673-.61-.741-.338-1.825-.694-3.792-.758-1.974-.064-3.073.293-3.821.669-.375.188-.659.373-.911.5s-.466.2-.752.2c-.53 0-.876-.209-1.16-.64-.285-.43-.474-1.101-.545-1.948-.141-1.693.176-4.069.823-6.614a43.155 43.155 0 0 1 1.934-5.783c.348-.167.749-.31 1.192-.425zm-3.382 4.362a.216.216 0 0 1 .13.031c-.166.56-.323 1.116-.463 1.665a33.849 33.849 0 0 0-.547 2.555 3.9 3.9 0 0 0-.2-.39c-.58-1.012-.914-1.642-1.16-2.08.315-.24 1.679-1.755 2.24-1.781zm13.394.01c.562.027 1.926 1.543 2.24 1.783-.246.438-.58 1.068-1.16 2.08a4.428 4.428 0 0 0-.163.309 32.354 32.354 0 0 0-.562-2.49 40.579 40.579 0 0 0-.482-1.652.216.216 0 0 1 .127-.03z" fill="#000000"/></g></g>
-  <text x="351.85" y="401.25" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">生産管理</text>
-  <text x="351.85" y="419.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">PoC</text>
-  <text x="351.85" y="436.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Java（仮）</text>
+  <text x="351.85" y="409.75" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">生産管理</text>
+  <text x="351.85" y="428.25" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Java（仮）</text>
   <rect x="317" y="365" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="352.4" y="378.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-38</text>
   <rect x="399.8" y="383" width="107.1" height="59" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <g transform="translate(406.8,402.5)"><path d="M1.67 7.33 L3.67 2.00 H16.33 L18.33 7.33 Q16.67 9.67 14.67 7.33 Q12.67 9.67 10.00 7.33 Q7.33 9.67 5.33 7.33 Q3.33 9.67 1.67 7.33 M3.33 9.33 V18.33 H16.67 V9.33 M8.00 18.33 V12.67 H12.00 V18.33" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="467.35" y="409.75" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">店舗管理</text>
-  <text x="467.35" y="428.25" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">未確認</text>
+  <text x="467.35" y="418.25" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">店舗管理</text>
   <rect x="432.1" y="365" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="467.5" y="378.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-31</text>
   <rect x="514.9" y="383" width="105.1" height="59" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -1298,9 +1291,8 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
   <rect x="545.2" y="365" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="580.6" y="378.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-31</text>
   <rect x="636" y="383" width="346" height="59" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="809" y="401.25" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">会計</text>
-  <text x="809" y="419.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕訳の確定・書けるのは仕訳ゲートウェイだけ</text>
-  <text x="809" y="436.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">（状況は未確認）</text>
+  <text x="809" y="409.75" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">会計</text>
+  <text x="809" y="428.25" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕訳の確定・書けるのは仕訳ゲートウェイだけ</text>
   <rect x="907.2" y="365" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="942.6" y="378.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-39</text>
   <rect x="998" y="383" width="97.9" height="59" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -1632,7 +1624,7 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
   <text x="1043.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">支える・渡す</text>
   <path d="M1133.8 16 L1167.8 16" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aOT)"/>
   <text x="1173.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">後から写す・移す</text>
-  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成で、いま有る物の一覧ではない。</text>
+  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成である。</text>
   <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">AI 駆動開発の輪の詳しい形は、図 A-36</text>
 </svg>
 </div>
@@ -1719,37 +1711,30 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
   <text x="16" y="294" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">（取引の正本）</text>
   <rect x="150.0" y="280.0" width="141.3" height="80.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
   <g><title>Python</title><rect x="156.0" y="309.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(159.1,312.1) scale(0.65833) translate(-0,-0)"><g fill="#3776AB"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></g></g></g>
-  <text x="234.667" y="307.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">販売管理</text>
-  <text x="234.667" y="324.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ベータ版</text>
-  <text x="234.667" y="341.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Python（仮）</text>
+  <text x="234.667" y="316" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">販売管理</text>
+  <text x="234.667" y="333" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Python（仮）</text>
   <rect x="216.533" y="268" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="251.933" y="281.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-38</text>
   <rect x="303.3" y="280.0" width="141.3" height="80.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
   <g><title>Java</title><rect x="309.3" y="309.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border2)" stroke-width="1"/><g transform="translate(312.41,312.08) scale(0.66) translate(-0,-0)"><path d="M11.915 0 11.7.215C9.515 2.4 7.47 6.39 6.046 10.483c-1.064 1.024-3.633 2.81-3.711 3.551-.093.87 1.746 2.611 1.55 3.235-.198.625-1.304 1.408-1.014 1.939.1.188.823.011 1.277-.491a13.389 13.389 0 0 0-.017 2.14c.076.906.27 1.668.643 2.232.372.563.956.911 1.667.911.397 0 .727-.114 1.024-.264.298-.149.571-.33.91-.5.68-.34 1.634-.666 3.53-.604 1.903.062 2.872.39 3.559.704.687.314 1.15.664 1.925.664.767 0 1.395-.336 1.807-.9.412-.563.631-1.33.72-2.24.06-.623.055-1.32 0-2.066.454.45 1.117.604 1.213.424.29-.53-.816-1.314-1.013-1.937-.198-.624 1.642-2.366 1.549-3.236-.08-.748-2.707-2.568-3.748-3.586C16.428 6.374 14.308 2.394 12.13.215zm.175 6.038a2.95 2.95 0 0 1 2.943 2.942 2.95 2.95 0 0 1-2.943 2.943A2.95 2.95 0 0 1 9.148 8.98a2.95 2.95 0 0 1 2.942-2.942zM8.685 7.983a3.515 3.515 0 0 0-.145.997c0 1.951 1.6 3.55 3.55 3.55 1.95 0 3.55-1.598 3.55-3.55 0-.329-.046-.648-.132-.951.334.095.64.208.915.336a42.699 42.699 0 0 1 2.042 5.829c.678 2.545 1.01 4.92.846 6.607-.082.844-.29 1.51-.606 1.94-.315.431-.713.651-1.315.651-.593 0-.932-.27-1.673-.61-.741-.338-1.825-.694-3.792-.758-1.974-.064-3.073.293-3.821.669-.375.188-.659.373-.911.5s-.466.2-.752.2c-.53 0-.876-.209-1.16-.64-.285-.43-.474-1.101-.545-1.948-.141-1.693.176-4.069.823-6.614a43.155 43.155 0 0 1 1.934-5.783c.348-.167.749-.31 1.192-.425zm-3.382 4.362a.216.216 0 0 1 .13.031c-.166.56-.323 1.116-.463 1.665a33.849 33.849 0 0 0-.547 2.555 3.9 3.9 0 0 0-.2-.39c-.58-1.012-.914-1.642-1.16-2.08.315-.24 1.679-1.755 2.24-1.781zm13.394.01c.562.027 1.926 1.543 2.24 1.783-.246.438-.58 1.068-1.16 2.08a4.428 4.428 0 0 0-.163.309 32.354 32.354 0 0 0-.562-2.49 40.579 40.579 0 0 0-.482-1.652.216.216 0 0 1 .127-.03z" fill="#000000"/></g></g>
-  <text x="388" y="307.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">生産管理</text>
-  <text x="388" y="324.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">PoC</text>
-  <text x="388" y="341.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Java と仮置き</text>
+  <text x="388" y="316" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">生産管理</text>
+  <text x="388" y="333" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Java と仮置き</text>
   <rect x="369.867" y="268" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="405.267" y="281.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-38</text>
   <rect x="456.7" y="280.0" width="141.3" height="80.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
-  <text x="527.333" y="307.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">店舗管理・購買</text>
-  <text x="527.333" y="324.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">有無と中身は</text>
-  <text x="527.333" y="341.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">未確認</text>
+  <text x="527.333" y="324.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">店舗管理・購買</text>
   <rect x="523.2" y="268" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="558.6" y="281.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-31</text>
   <rect x="610.0" y="280.0" width="141.3" height="80.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
-  <text x="680.667" y="307.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">会計</text>
-  <text x="680.667" y="324.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕訳を受ける側</text>
-  <text x="680.667" y="341.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">未確認</text>
+  <text x="680.667" y="316" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">会計</text>
+  <text x="680.667" y="333" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕訳を受ける側</text>
   <rect x="676.533" y="268" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="711.933" y="281.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-39</text>
   <rect x="763.3" y="280.0" width="141.3" height="80.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
-  <text x="834" y="307" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">人事・労務・評価</text>
-  <text x="834" y="325" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">給与・タレント</text>
-  <text x="834" y="342" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ほぼ完成</text>
+  <text x="834" y="315.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">人事・労務・評価</text>
+  <text x="834" y="333.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">給与・タレント</text>
   <rect x="916.7" y="280.0" width="141.3" height="80.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
-  <text x="987.333" y="316" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">勤怠・経費・明細</text>
-  <text x="987.333" y="333" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">未確認</text>
+  <text x="987.333" y="324.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">勤怠・経費・明細</text>
   <rect x="983.2" y="268" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="1018.6" y="281.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-39</text>
   <text x="152" y="256" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">ERP</text>
@@ -1935,7 +1920,7 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 <ul>
 <li><strong>2 つの HUB</strong>: サービス HUB はいまの値、データ HUB は正式なデータを持つ。分け方は <a href="05-data-future.html">データの置き場所と管理</a> §1.0 にある</li>
 <li><strong>正本</strong>: 2 つの HUB の両方で持つデータはデータ HUB（D-13）、個別の取引は発生元のアプリ（D-14）。データ HUB には業務ロジックの結果だけを残す（D-15）。マスタもデータ HUB に置くのは、同 §1.0 の解釈</li>
-<li><strong>図は目指す構成</strong>で、連携機能はどのアプリでも未実装である（§2）</li>
+<li><strong>図は目指す構成</strong>である</li>
 <li><strong>未決のまま 1 つの形で描いた所</strong>: マスタの持ち方（Q-02）と、既存の販売管理（Q-29）（<a href="../verification-items.html">確認事項一覧</a> の AR-00-1）</li>
 <li><strong>図に描いていないこと</strong>: サービス HUB の中は、案 A・B に共通する機能の並びだけを描いた。サービスの切り方・入口の位置・MDM との関係は描いていない。顧客が改修する仕組み（L2。改修できる範囲は Q-01 で未決）は図 A-20 の AX 化の段にある</li>
 </ul>
@@ -1967,7 +1952,7 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 <tr><td>AX 化</td><td>AX 化、AX コンサルティング、★AI エージェント・AI フリー開発、★BI ツール不要・コンサル不要、★キントーン化</td><td>過去のアーキテクチャと業務知識は AWS 側に持つ方針。製品の中の AI も Claude Code と Claude に寄せる（D-11）</td><td>D-01・D-02・D-11、<a href="06-ai-driven-future.html">AI 駆動開発の将来像</a>、<a href="03-infrastructure.html">インフラ構成</a> §4・§5</td><td>Claude を呼ぶ経路（Bedrock か API か）とカスタマイズの形、知識の原本を GitHub と AWS のどちらに置くか、DWH（Q-32）、「BI ツール不要」の水準（Q-06）、キントーン化の実現方式</td></tr>
 <tr><td>AX 化: アドオン</td><td>ユーザー固有アドオン環境（サードパーティ化）</td><td>本体のコードとテーブルには入れない</td><td><a href="02-system.html">システム構成</a> §4 L2・§6</td><td>顧客が改修できる範囲（Q-01）、外部向けの入口</td></tr>
 <tr><td>本体: 入口</td><td>テナント方式、ツール</td><td>画面・アドオン・外部のどれから呼んでも、API ゲートウェイを通る</td><td>システム構成 §4、インフラ構成 §4</td><td>テナント分離の水準（Q-03）、画面の枠組み、「ツール」の中身（D365 の比較の吹き出しが指す箱。図には描いていない）</td></tr>
-<tr><td>本体: 業務アプリ</td><td>ERP、会計、HCM・GW、勤怠・経費・明細</td><td>右の列の「現状クラウドサービス」は、勤怠・経費・明細の群から矢印が出ている。言語の混在は、業務アプリとサービス HUB の間の 1 本に限る</td><td>§2・§3、システム構成 §4</td><td>店舗管理・購買の扱い（Q-31）、言語（Q-38）、会計・勤怠・経費・明細の群の分け方（Q-39）といまの状況（未確認）、既存アプリを統合するか連携にとどめるか（Q-30・Q-37）</td></tr>
+<tr><td>本体: 業務アプリ</td><td>ERP、会計、HCM・GW、勤怠・経費・明細</td><td>右の列の「現状クラウドサービス」は、勤怠・経費・明細の群から矢印が出ている。言語の混在は、業務アプリとサービス HUB の間の 1 本に限る</td><td>§2・§3、システム構成 §4</td><td>店舗管理・購買の扱い（Q-31）、言語（Q-38）、会計・勤怠・経費・明細の群の分け方（Q-39）、既存アプリを統合するか連携にとどめるか（Q-30・Q-37）</td></tr>
 <tr><td>本体: サービス HUB</td><td>（無し）</td><td>イベントは段階を分けて入れる</td><td><a href="15-transaction-items.html">取引の仕分けと項目</a>、<a href="05-data-future.html">データの置き場所と管理</a> §1、<a href="12-service-hub.html">サービス HUB の作り方</a></td><td>方式（N21）、共通にする範囲（Q-40）、配信の方式（Q-33）、イベントの基盤（Q-34。EventBridge・SQS は仮置き）</td></tr>
 <tr><td>本体: データ HUB・分析</td><td>★全データを保有</td><td>正本と、残すものの決まりは §1.2（D-13・D-14・D-15）</td><td>データの置き場所と管理 §1.0、インフラ構成 §4.1・§5</td><td>マスタの登録の場所（N26）、データ HUB の置き場所と同期の間隔（N27）、マスタの持ち方（Q-02）、DWH（Q-32）</td></tr>
 <tr><td>本体: 横断</td><td>（無し）</td><td>段ではなく、本体の全部の段に効く</td><td>システム構成 §4</td><td>法令への対応の水準（Q-04）。S3 Object Lock で電帳法の要件を満たせるかは未確認</td></tr>
@@ -1979,86 +1964,14 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 </tbody></table></div>
 <p>出どころが 2 つある収益の内訳は、<a href="01-business.html">ビジネスアーキテクチャ</a> §1.1 の表にある。<strong>同じ仕事を、請負の売上とこの収益源の両方に数えない。</strong> どちらで受けるかは確かめていない（<a href="../verification-items.html">確認事項一覧</a> の AR-01-36）。</p>
 <hr>
-<h2 id="h2">2. いま何がどこまでできているか</h2>
-<p><strong>単体の機能は HCM がほぼ完成しているが、アプリの間の連携はどれも未実装である。</strong> オーナーからの聞き取りで、実物は見ていない（<a href="../verification-items.html">確認事項一覧</a> の AR-00-2）。</p>
-<p><strong>図 A-02</strong> 業務アプリの成熟度</p>
-<!-- diagram:a-02 -->
-<div class="fig">
-<svg viewBox="0 -28 1084 380" class="fit" data-name="14" role="img" aria-label="業務アプリごとの出来上がりの段階と、ほかのアプリとの連携。連携はどのアプリでも未実装。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
-  <defs><marker id="aMT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bMT" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
-  <rect x="0" y="52" width="1084" height="40" rx="4" fill="var(--bg4)" stroke="none"/>
-  <line x1="305.0" y1="72" x2="755.0" y2="72" stroke="var(--muted)" stroke-width="1.6"/>
-  <circle cx="305.0" cy="72" r="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.6"/>
-  <circle cx="455.0" cy="72" r="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.6"/>
-  <circle cx="605.0" cy="72" r="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.6"/>
-  <circle cx="755.0" cy="72" r="9" fill="var(--text)" stroke="var(--text)" stroke-width="1.6"/>
-  <rect x="0" y="96" width="1084" height="40" rx="4" fill="var(--bg2)" stroke="none"/>
-  <line x1="305.0" y1="116" x2="755.0" y2="116" stroke="var(--muted)" stroke-width="1.6"/>
-  <circle cx="305.0" cy="116" r="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.6"/>
-  <circle cx="455.0" cy="116" r="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.6"/>
-  <circle cx="605.0" cy="116" r="9" fill="var(--text)" stroke="var(--text)" stroke-width="1.6"/>
-  <circle cx="755.0" cy="116" r="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.6"/>
-  <rect x="0" y="140" width="1084" height="40" rx="4" fill="var(--bg4)" stroke="none"/>
-  <line x1="305.0" y1="160" x2="755.0" y2="160" stroke="var(--muted)" stroke-width="1.6"/>
-  <circle cx="305.0" cy="160" r="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.6"/>
-  <circle cx="455.0" cy="160" r="9" fill="var(--text)" stroke="var(--text)" stroke-width="1.6"/>
-  <circle cx="605.0" cy="160" r="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.6"/>
-  <circle cx="755.0" cy="160" r="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.6"/>
-  <rect x="0" y="184" width="1084" height="40" rx="4" fill="var(--bg2)" stroke="none"/>
-  <line x1="305.0" y1="204" x2="755.0" y2="204" stroke="var(--muted)" stroke-width="1.6"/>
-  <circle cx="305.0" cy="204" r="9" fill="var(--text)" stroke="var(--text)" stroke-width="1.6"/>
-  <circle cx="455.0" cy="204" r="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.6"/>
-  <circle cx="605.0" cy="204" r="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.6"/>
-  <circle cx="755.0" cy="204" r="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.6"/>
-  <rect x="0" y="228" width="1084" height="40" rx="4" fill="var(--bg4)" stroke="none"/>
-  <line x1="305.0" y1="248" x2="755.0" y2="248" stroke="var(--muted)" stroke-width="1.6"/>
-  <circle cx="305.0" cy="248" r="9" fill="var(--text)" stroke="var(--text)" stroke-width="1.6"/>
-  <circle cx="455.0" cy="248" r="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.6"/>
-  <circle cx="605.0" cy="248" r="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.6"/>
-  <circle cx="755.0" cy="248" r="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.6"/>
-  <rect x="0" y="272" width="1084" height="40" rx="4" fill="var(--bg2)" stroke="none"/>
-  <line x1="305.0" y1="292" x2="755.0" y2="292" stroke="var(--muted)" stroke-width="1.6"/>
-  <circle cx="305.0" cy="292" r="9" fill="var(--text)" stroke="var(--text)" stroke-width="1.6"/>
-  <circle cx="455.0" cy="292" r="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.6"/>
-  <circle cx="605.0" cy="292" r="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.6"/>
-  <circle cx="755.0" cy="292" r="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.6"/>
-  <text x="530" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">アプリ単体の出来上がり</text>
-  <text x="960" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">ほかのアプリとの連携</text>
-  <text x="305" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">未確認・未着手</text>
-  <text x="455" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">PoC</text>
-  <text x="605" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">ベータ版</text>
-  <text x="755" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">ほぼ完成</text>
-  <text x="10" y="77" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">人事・労務・評価・給与・タレント</text>
-  <text x="960" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">未実装</text>
-  <text x="10" y="121" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">販売管理</text>
-  <g><title>Python</title><rect x="78.0" y="106.0" width="20.0" height="20.0" rx="4.0" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(80.8,108.8) scale(0.6) translate(-0,-0)"><g fill="#3776AB"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></g></g></g><g><title>PostgreSQL</title><rect x="102.0" y="106.0" width="20.0" height="20.0" rx="4.0" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(104.8,108.8) scale(0.6) translate(-0,-0)"><g fill="#4169E1"><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></g></g></g>
-  <text x="128" y="121" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">Python（仮）/ PostgreSQL</text>
-  <text x="960" y="121" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">未実装</text>
-  <text x="10" y="165" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">生産管理</text>
-  <text x="960" y="165" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">未実装</text>
-  <text x="10" y="209" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">店舗管理・購買</text>
-  <text x="960" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">未実装</text>
-  <text x="10" y="253" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">会計</text>
-  <text x="960" y="253" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">未実装</text>
-  <text x="10" y="297" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">勤怠・経費・明細</text>
-  <text x="960" y="297" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">未実装</text>
-  <text x="10" y="340" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">大きい丸が、いまの段階。オーナーからの聞き取り（2026-12-09）</text>
-</svg>
-</div>
-<!-- /diagram:a-02 -->
+<h2 id="h2">2. 設計の重心 — アプリの間をつなぐ連携層</h2>
+<p><strong>この製品の設計の重心は、アプリの間をつなぐ連携層に置く。</strong> 連携層は、図 A-01 の中央にある 2 つの HUB（サービス HUB とデータ HUB）を指す。</p>
 <ul>
-<li>店舗管理・購買の扱い（Q-31）と、会計・勤怠・経費・明細をどの群に置くか（Q-39）は未決で、いまの状況も未確認である</li>
 <li>モジュールを個別に完成させても、つなぐ仕組みが無ければ「全業務アプリ＋全データを保有」は成立しない</li>
+<li>要件定義・概要設計は、連携層の設計に重心を置く</li>
+<li>連携は、相手のアプリが無いと検証できない。つなぐ順は、相手がそろう組から決める</li>
 </ul>
-<h3>2.1 これが示すこと</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>#</th><th>読み取り</th></tr></thead><tbody>
-<tr><td>1</td><td><strong>残っている仕事の本体は連携層</strong>（図 A-01 の中央、2 つの HUB）。モジュールの作り込みではない</td></tr>
-<tr><td>2</td><td>要件定義・概要設計は、<strong>連携層の設計に重心を置くべき</strong></td></tr>
-<tr><td>3</td><td>HCM が先行しているので、<strong>最初の連携は HCM ↔ 会計（人件費の仕訳）が現実的</strong>。相手が無いと検証できない</td></tr>
-<tr><td>4</td><td>生産管理が PoC レベルなので、<strong>ここだけ要件定義のやり方が違う</strong>（As-Is が薄く、To-Be を書く比重が高い）</td></tr>
-</tbody></table></div>
-<p>「既存アプリのブラッシュアップ」の意味は、モジュールごとに違う。HCM は仕上げ、販売管理は改良、生産管理は実質これから作る。同じ扱いで工数を見積もると外す。</p>
+<p>根拠にしたアプリごとの出来上がり（図 A-02）と、どの連携から始めるかは、<a href="../pre-project-plan.html">事前整理の計画</a> §2.4 にある。</p>
 <hr>
 <h2 id="h3">3. 製品構成 — 業務アプリと 2 つの HUB</h2>
 <p>業務アプリを 4 つの群に分け、どの群も 2 つの HUB を使う。会計と、勤怠・経費・明細の群の分け方は仮である（Q-39: 会計・勤怠・経費・明細をどの群に置くか）。</p>
@@ -2078,7 +1991,7 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 <p><strong>「どう作るか」のうち、製品の構造を扱う頁の一覧である。</strong> どの頁も作成中で、07・08 は欠番である。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>頁</th><th>読むと分かること</th></tr></thead><tbody>
-<tr><td>00</td><td><strong>アーキテクチャ全体像</strong>（この頁）</td><td>製品の部品のつながり、既存アプリの成熟度、製品構成</td></tr>
+<tr><td>00</td><td><strong>アーキテクチャ全体像</strong>（この頁）</td><td>製品の部品のつながり、設計の重心、製品構成</td></tr>
 <tr><td>01</td><td><a href="01-business.html">ビジネスアーキテクチャ</a></td><td>誰に何を売り、業務の何が減り、何が売上になるか</td></tr>
 <tr><td>02</td><td><a href="02-system.html">システム構成</a></td><td>正本・連携・データベース・レイヤーの切り方</td></tr>
 <tr><td>03</td><td><a href="03-infrastructure.html">インフラ構成</a></td><td>使う技術とサービス、データの流れ</td></tr>
@@ -2109,7 +2022,7 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="../pj-operation-guide.html">PJ 運営ガイド</a>（全体の図 2 枚を §1 にも載せた） / <a href="../system-implementation-design.html">システムインプリメント設計</a> / <a href="../open-questions.html">未決事項台帳</a> / <a href="../diagram-inventory.html">図の棚卸し</a>。アーキテクチャの頁は、上の「このシリーズの頁」にある</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 02:54</p>
+  <p class="updated">生成: 2027-01-01 03:01</p>
 </div>
 
 <div id="figBar">

@@ -287,7 +287,7 @@
   <text x="872" y="403" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">PoC 段階（D-12）・画面</text>
   <text x="618" y="395" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)">＋</text>
   <text x="628" y="331" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">デプロイ</text>
-  <text x="170" y="445" text-anchor="start" font-size="12" font-weight="700" fill="var(--warn)">本番は AWS、PoC 段階は Vercel（D-12）。PoC から本番へ移す扱いと、Vercel を扱う標準は未整備</text>
+  <text x="170" y="445" text-anchor="start" font-size="12" font-weight="700" fill="var(--warn)">本番は AWS、PoC 段階は Vercel（D-12）。PoC から本番へ移す扱いと、Vercel を扱う標準は未決</text>
 </svg>
 
 <!-- /diagram:e-04 -->

@@ -468,7 +468,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>Y-02</strong></td><td><strong>価格と業務範囲のポジショニング</strong></td><td>D365 3 プラン（公式価格）と GrowthNow・現状クラウド。価格未確認の製品は置かない</td><td><a href="basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a></td><td>SVG（散布）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>Y-03</td><td>市場規模</td><td>233 万社 / 163 万社 / 7,000 万人の関係</td><td>企画書</td><td>SVG（入れ子）</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 <tr><td><strong>Y-04</strong></td><td><strong>機能カバー範囲の比較</strong></td><td>D365 BC / GEN / GrowthNow を 22 領域で比較。未確認を未確認として示す</td><td>ERP 入門「世の中の ERP と GrowthNow の差別化」</td><td>SVG（マトリクス）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>Y-05</strong></td><td><strong>業務の流れと人手が挟まっている箇所</strong></td><td>モノとカネ / ヒト / 経営の 3 本。工程の間の 10 箇所に、現状と GrowthNow での扱いを対比</td><td>ビジネスアーキテクチャ</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>Y-05</strong></td><td><strong>業務の流れと人手が挟まっている箇所</strong></td><td>モノとカネ / ヒト / 経営の 3 本。工程の間の 10 箇所を、GrowthNow を入れる前と入れた後で対比</td><td>ビジネスアーキテクチャ</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>Y-06</strong></td><td><strong>事業の全体と、GrowthNow への道筋</strong></td><td>顧客 3 種（既存の勤怠・経費・明細の利用企業 / 案件の取引先 / 新規）→ 入口の事業 4 つ（一回・人月）→ GrowthNow（月額）。道筋と売り方の目安も示す（表の下の補い）</td><td>ビジネスアーキテクチャ §1</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>Y-07</strong></td><td><strong>DX レベルの判定と入口への振り分け</strong></td><td>DX 推進指標の成熟度レベル 0〜5 と狙う範囲。設問のレベルで 4 つの入口に振り分ける案（表の下の補い）</td><td><a href="architecture/17-dx-level.html">DX レベルの判定</a></td><td>SVG（判断の流れ）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>Y-08</strong></td><td><strong>最終的なターゲット</strong></td><td>条件を入れ子の枠で絞る。一番内側の入口と訴求、どこから当たるかを示す（表の下の補い）</td><td>ビジネスアーキテクチャ §2</td><td>SVG（入れ子）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
@@ -549,11 +549,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>E-04</strong></td><td><strong>前提とする構成</strong></td><td>人 → Claude Code → GitHub → 本番 AWS・PoC Vercel（D-12）。手元の開発環境は Ubuntu と Docker（D-21）</td><td><a href="system-implementation-design.html">システムインプリメント設計</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>O-03</td><td>3 層レビュー</td><td>L0 / L1 / L2 と致命軸</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 <tr><td><strong>O-04</strong></td><td><strong>顧客改修受付の仕組み</strong></td><td>画面 → 受理 → CI → AI → 記録。安全の作りは頁の表</td><td><a href="implementation/07-change-intake.html">インプリメント設計「顧客からの改修受付」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>O-05</strong></td><td><strong>標準化の単位</strong></td><td>Claude Code の 12 の単位の標準あり／一部／無し</td><td><a href="implementation/01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>O-05</strong></td><td><strong>標準化の単位</strong></td><td>Claude Code の 12 の単位を、役割の 4 区分で並べる</td><td><a href="implementation/01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-01</strong></td><td><strong>システムアーキテクチャ全体図</strong></td><td>全体イメージ詳細（図 A-20）の「GrowthNow 本体」の段から絞った、アプリケーションの範囲の図。正本の所在と未決を示す（表の下の補い）</td><td>PJ 運営ガイド §1.2 / <a href="architecture/00-overview.html">アーキテクチャ全体像</a> §1.2</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>A-02</strong></td><td><strong>モジュールの成熟度と欠けている連携</strong></td><td>単体は進んでいるが連携は全て未実装</td><td>アーキテクチャ全体像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-02</strong></td><td><strong>モジュールの成熟度と欠けている連携</strong></td><td>計画の根拠。アプリごとの出来上がりと、ほかのアプリとの連携</td><td><a href="pre-project-plan.html">事前整理の計画</a> §2.4</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-03</strong></td><td><strong>製品構成（業務アプリと 2 つの HUB）</strong></td><td>括り方と、2 つの HUB（サービス HUB・データ HUB）が持つもの</td><td>アーキテクチャ全体像</td><td>draw.io → SVG</td><td><span class="badge b-key">★★</span></td><td>図 A-01 に統合</td></tr>
-<tr><td><strong>A-04</strong></td><td><strong>汎化したデータモデル（5 層 × 4 主題、ER 風）</strong></td><td>63 件を層 × 主題の升目にまとめ、代表の名前と件数で示す。参照の向きは線の端の形で示す（鳥の足 = 多）。ゴールデン / 共通コード / 共通トランザクション / 個別の仕分け</td><td><a href="architecture/04-data.html">データモデル</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-04</strong></td><td><strong>汎化したデータモデル（5 層 × 4 主題、ER 風）</strong></td><td>63 件を層 × 主題の升目にまとめ、代表の名前で示す。参照の向きは線の端の形で示す（鳥の足 = 多）。ゴールデン / 共通コード / 共通トランザクション / 個別の仕分け</td><td><a href="architecture/04-data.html">データモデル</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-05</strong></td><td><strong>ゴールデンマスタの共通の型</strong></td><td>ID 台帳・版・関係・共通コード・アプリの属性の関係</td><td>データモデル</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-06</strong></td><td><strong>ゴールデンか個別かの判定</strong></td><td>5 つの問いで 4 区分に振り分ける</td><td>データモデル</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-07</strong></td><td><strong>データ管理の将来像</strong></td><td>原本（GitHub）→ 反映（Actions）→ 意味の台帳（Glue Data Catalog）→ 使う側（人・Claude Code・AWS Context）と値の正本（Aurora）</td><td><a href="architecture/13-data-meaning.html">データの意味の管理</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
@@ -738,7 +738,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2027-01-01 02:58</p>
+  <p class="updated">生成: 2027-01-01 03:01</p>
 </div>
 
 <div id="figBar">

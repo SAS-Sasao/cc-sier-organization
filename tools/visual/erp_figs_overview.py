@@ -122,7 +122,7 @@ class Overview(Fig):
         """上の帯: 凡例と断り。頁の「拡大」のボタンは、図の外（切り替えのボタンの段の右端）に出る。"""
         self.legend(16, {"shape:db": "DB", "badge": "段の番号", "main": "★ ブループリントの黄色の網掛け（1 月の主な対象）", "future": "将来作る", "tag": "未決。番号は台帳の番号",
                          "target": "枠の中の全部が相手", "solid": "支える・渡す", "dash": "後から写す・移す"}, x=1)
-        self.text(1330, 13, "この図は目指す構成で、いま有る物の一覧ではない。", SUB, 700, T)
+        self.text(1330, 13, "この図は目指す構成である。", SUB, 700, T)
         self.text(1330, 29, "AI 駆動開発の輪の詳しい形は、図 A-36", SUB, 700, T)
 
 
@@ -171,13 +171,13 @@ def overview_yoko() -> str:
     ar = R - 8 - acw - 16                                   # ERP と HCM・勤怠の右の端
 
     f.group(ax0, ar - ax0, ya + 7, "ERP（請負の分で増える。解釈）", "app")
-    f.cells(ya + 45, 59, [("販売管理", ["ベータ版", "Python（仮）"], dict(icon="Python", tag="未決 Q-38")), ("生産管理", ["PoC", "Java（仮）"], dict(icon="Java", tag="未決 Q-38")),
-                        ("店舗管理", ["未確認"], dict(glyph="store", tag="未決 Q-31")), ("購買", ["対象か未決"], dict(glyph="goods", tag="未決 Q-31"))], 8, ax0, ar)
+    f.cells(ya + 45, 59, [("販売管理", ["Python（仮）"], dict(icon="Python", tag="未決 Q-38")), ("生産管理", ["Java（仮）"], dict(icon="Java", tag="未決 Q-38")),
+                        ("店舗管理", [], dict(glyph="store", tag="未決 Q-31")), ("購買", ["対象か未決"], dict(glyph="goods", tag="未決 Q-31"))], 8, ax0, ar)
     f.group(R - 8 - acw, acw, ya + 7, "会計", "paper")
-    ac = f.box(R - 8 - acw, ya + 45, acw, 196, "会計", ["仕訳の確定", "書けるのは", "仕訳ゲートウェイ", "だけ", "（状況は未確認）"], tag="未決 Q-39")
+    ac = f.box(R - 8 - acw, ya + 45, acw, 196, "会計", ["仕訳の確定", "書けるのは", "仕訳ゲートウェイ", "だけ"], tag="未決 Q-39")
     tw_ = 118
     hr, yh = ar - tw_ - 16, ya + 113
-    f.group(ax0, hr - ax0, yh, "HCM・GW: 単体はほぼ完成", "user")
+    f.group(ax0, hr - ax0, yh, "HCM・GW", "user")
     hw = (hr - ax0 - 8) / 2
     for i, (n, s) in enumerate([("人事・労務", ()), ("評価制度", ()), ("給与計算", ()), ("タレント", ["マネジメント"])]):
         f.box(ax0 + i % 2 * (hw + 8), yh + 39 + i // 2 * 47, hw, 42, n, s)
@@ -357,13 +357,13 @@ def overview_tate() -> str:
     x, yb = X + 8, ya + 45
     G = {}
     for key, w, name, g in [("erp", 466, "ERP（請負の分で増える。解釈）", "app"), ("acc", 346, "会計", "paper"),
-                            ("hcm", 388, "HCM・GW: 単体はほぼ完成", "user"), ("att", 235, "勤怠・経費・明細", "clock")]:
+                            ("hcm", 388, "HCM・GW", "user"), ("att", 235, "勤怠・経費・明細", "clock")]:
         G[key] = (x, x + w)
         f.group(x, w, ya + 7, name, g)
         x += w + 16
-    f.cells(yb, 59, [("販売管理", ["ベータ版", "Python（仮）"], dict(icon="Python", tag="未決 Q-38")), ("生産管理", ["PoC", "Java（仮）"], dict(icon="Java", tag="未決 Q-38")),
-                     ("店舗管理", ["未確認"], dict(glyph="store", tag="未決 Q-31")), ("購買", ["対象か未決"], dict(glyph="goods", tag="未決 Q-31"))], 8, *G["erp"])
-    ac = f.box(G["acc"][0], yb, 346, 59, "会計", ["仕訳の確定・書けるのは仕訳ゲートウェイだけ", "（状況は未確認）"], tag="未決 Q-39")
+    f.cells(yb, 59, [("販売管理", ["Python（仮）"], dict(icon="Python", tag="未決 Q-38")), ("生産管理", ["Java（仮）"], dict(icon="Java", tag="未決 Q-38")),
+                     ("店舗管理", [], dict(glyph="store", tag="未決 Q-31")), ("購買", ["対象か未決"], dict(glyph="goods", tag="未決 Q-31"))], 8, *G["erp"])
+    ac = f.box(G["acc"][0], yb, 346, 59, "会計", ["仕訳の確定・書けるのは仕訳ゲートウェイだけ"], tag="未決 Q-39")
     f.cells(yb, 59, [("人事・労務", (), {}), ("評価制度", (), {}), ("給与計算", (), {}), ("タレント", ["マネジメント"], {})], 8, *G["hcm"])
     f.cells(yb, 59, [("勤怠管理", (), dict(tag="未決 Q-39")), ("経費管理", (), {}), ("明細発行", (), {})], 8, *G["att"])
     # サービス HUB

@@ -37,7 +37,7 @@ def stack_v2() -> str:
     f.box(646, 362, 424, 56, "Vercel", "PoC 段階（D-12）・画面", icon="Vercel")
     f.text(MX, 395, "＋", NAME, 700, M, "middle")
     f.link((MX, 304), (MX, 350), label="デプロイ", at=(MX + 10, 331), anchor="start")
-    f.text(170, 445, "本番は AWS、PoC 段階は Vercel（D-12）。PoC から本番へ移す扱いと、Vercel を扱う標準は未整備", SUB, 700, WARN)
+    f.text(170, 445, "本番は AWS、PoC 段階は Vercel（D-12）。PoC から本番へ移す扱いと、Vercel を扱う標準は未決", SUB, 700, WARN)
     return f.svg()
 
 

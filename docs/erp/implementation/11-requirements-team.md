@@ -218,7 +218,7 @@
 
 <!-- diagram:a-30 -->
 
-<svg viewBox="0 -28 1084 740" class="fit" data-name="14" role="img" aria-label="要件定義チームの構成の案。リードが上、担当 10 人がその下、出すものと 4 観点のレビュアーがさらに下。要件の承認を通ると設計チームへ渡る。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 740" class="fit" data-name="14" role="img" aria-label="要件定義チームの構成の案。リードが上、担当がその下、出すものと 4 観点のレビュアーがさらに下。要件の承認を通ると設計チームへ渡る。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aRT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bRT" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="208" y="80" width="876" height="292" rx="4" fill="var(--bg4)" stroke="var(--muted)"/>
   <rect x="480" y="400" width="604" height="152" rx="4" fill="var(--bg2)" stroke="var(--muted)"/>

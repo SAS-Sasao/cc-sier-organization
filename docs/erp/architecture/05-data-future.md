@@ -393,8 +393,8 @@
   <text x="150" y="575" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">マスタも取引も、時間または日次で同期した「正式なデータ」を 1 つだけ持つ</text>
   <path d="M150.0,597.0 A87.0,7.0 0 0 1 324.0,597.0 V663.0 A87.0,7.0 0 0 1 150.0,663.0 Z" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/><path d="M150.0,597.0 A87.0,7.0 0 0 0 324.0,597.0" fill="none" stroke="var(--accent)" stroke-width="1.3"/>
   <text x="237" y="624" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">マスタ（MDM）</text>
-  <text x="237" y="641" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン 23・</text>
-  <text x="237" y="658" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">共通コード 14</text>
+  <text x="237" y="641" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデンマスタ・</text>
+  <text x="237" y="658" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">共通コード</text>
   <rect x="256.16" y="578" width="63.84" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="288.08" y="591.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N26</text>
   <path d="M334.0,597.0 A87.0,7.0 0 0 1 508.0,597.0 V663.0 A87.0,7.0 0 0 1 334.0,663.0 Z" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/><path d="M334.0,597.0 A87.0,7.0 0 0 0 508.0,597.0" fill="none" stroke="var(--accent)" stroke-width="1.3"/>
