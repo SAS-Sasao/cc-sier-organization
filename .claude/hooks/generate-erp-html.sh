@@ -553,7 +553,8 @@ SERIES = {
 def build_page(r, crumb):
     sw = 'class="fig-switch"' in r['content']
     fit = re.search(r'<svg\b[^>]* class="fit"', r['content'])
-    room = not sw and re.search(r'<svg viewBox="0 0 [^"]*" class="fit"', r['content'])
+    alone = re.sub(r'<div class="fig-switch".*?</div>\s*</div>', '', r['content'], flags=re.S)      # 切り替えの図は、ボタンの段に「拡大」が出る
+    room = re.search(r'<svg viewBox="0 0 [^"]*" class="fit"', alone)
     toc = ''
     if len(r['headings']) >= 3:
         items = ''.join(f'<li><a href="#{a}">{t}</a></li>' for a, t in r['headings'])
@@ -729,7 +730,7 @@ FIT_CSS = """
 # ---- 上に余白の無い図（viewBox が 0 から始まる）では、狭い画面のときだけ「拡大」のボタンの段を空ける ----
 # 横に送って見るので、図の上の端の字がボタンの下に来る。広い画面では右の端を空けて描いてあるので要らない
 ROOM_CSS = """
-@media screen and (max-width:1124px){.fig:has(>svg.fit[viewBox^="0 0 "]){padding-top:44px;}}
+@media screen and (max-width:1124px){.fig:not(.fig-switch>.fig):has(>svg.fit[viewBox^="0 0 "]){padding-top:44px;}}
 """
 
 # ---- 並べ方の違う図の切り替え（この部品を使う頁にだけ入れる）----
