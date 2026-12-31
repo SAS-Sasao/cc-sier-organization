@@ -1,240 +1,29 @@
-# 01 — ビジネスアーキテクチャ（事業の全体・顧客・訴求点と、業務の流れ）
+# 01 ビジネスアーキテクチャ — 誰に何を売り、120 億に何が要るか（素案）
 
-| 項目 | 内容 |
-|---|---|
-| 作成日 | 2026-12-10 |
-| ドキュメント種別 | アーキテクチャ（v0.1 素案） |
-| 文書 ID | **AR-01** |
-| 領域 | ERP 製品 |
-| 段階 | 事前整理 |
-| 成果物 | A-2・A-4・A-5・A-9・B-2・B-3 |
-| 対象 | GrowthNow の事業の全体（入口の事業と GrowthNow）でどこから収益を取るか、誰に何を訴えるか、業務のどこが減るか |
-| 答える問い | 旧 Q-13「既存の 830 社・18 万 Lic は移行対象か、新規開拓か」（D-16 で決定）・**Q-14**「@8,000 円（現状比 20 倍）を正当化する価値は何か」 |
-| 数字の出どころ | [プログラム計画](../../../.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md) §1.1（ブループリントの目視書き起こし）。ターゲットと道筋は D-16（2026-12-17 オーナー決定）。DX のレベルは経済産業省・IPA「DX推進指標」のガイダンス（2026 年 8 月） |
-| 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
-| 関連 | [アーキテクチャ全体像](00-overview.md) / [システム構成](02-system.md) / [ERP 入門「世の中の ERP と GrowthNow の差別化」](../basics/06-erp-landscape.md) / [未決事項台帳](../open-questions.md) |
+**目的**: 企画・営業の担当とオーナーが、GrowthNow を誰に・何を訴えて売り、目標の 120 億に何が要るかを、決定と案に分けてつかむ頁である。
 
----
+**背景**: ブループリントの目標の 120 億は、いまの 6 億を 20 倍にする計算である。1 ライセンスの月額を @400 円から @8,000 円に上げるのを正当化する価値（Q-14）は、決まっていない。
 
-### 文書の立ち位置
+**伝えること**:
 
-左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。
+1. 相手は国内の中小企業で、製造・販売が主、年商 20 億円以上が目安、DX レベル 3 以下である。既存顧客は GrowthNow へ広げ、新規顧客は一回・人月の入口の事業（AX マイグレーション・AX コンサルティング）から、月額の GrowthNow へつなげる（D-16）
+2. 訴えるのは、守り（二重入力と突合を減らす）と攻め（1 つに持ったデータで決める）である。どれも案で、顧客の実業務はまだ 1 社も見ていない
+3. 一律 @8,000 円なら、ライセンスフィーだけで年 120 億に 12.5 万ライセンスが要る。課金の単位は未決である（Q-41）
 
-<!-- diagram:o-01 -->
-
-<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
-  <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
-  <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
-  <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
-  <path d="M936 0 H1075 L1084 15 L1075 30 H936 L945 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
-  <rect x="206" y="42" width="554" height="438" rx="6" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.4"/>
-  <rect x="216" y="76" width="534" height="132" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
-  <rect x="216" y="218" width="534" height="252" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
-  <rect x="0" y="143" width="170" height="236" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
-  <rect x="796" y="199" width="288" height="124" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
-  <rect x="0" y="494" width="1084" height="44" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
-  <rect x="0" y="546" width="1084" height="108" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
-  <path d="M85 223 L85 253" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
-  <path d="M85 287 L85 317" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
-  <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
-  <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
-  <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
-  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
-  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
-  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
-  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
-  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
-  <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
-  <a href="../architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
-  <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="235" y="125" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">アーキテクチャ全体像</text>
-  </a>
-  <rect x="226" y="138" width="284" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="235" y="157" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">ビジネスアーキテクチャ</text>
-  <a href="../architecture/02-system.html"><title>システム構成を開く</title>
-  <rect x="226" y="170" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="235" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">システム構成</text>
-  </a>
-  <a href="../architecture/03-infrastructure.html"><title>インフラ構成を開く</title>
-  <rect x="518" y="106" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="527" y="125" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">インフラ構成</text>
-  </a>
-  <a href="../architecture/04-data.html"><title>データモデルを開く</title>
-  <rect x="518" y="138" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="527" y="157" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データモデル</text>
-  </a>
-  <a href="../architecture/05-data-future.html"><title>データの置き場所と管理を開く</title>
-  <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
-  </a>
-  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
-  <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
-  <a href="../system-implementation-design.html"><title>システムインプリメント設計を開く</title>
-  <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="235" y="267" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">システムインプリメント設計</text>
-  </a>
-  <a href="../architecture/06-ai-driven-future.html"><title>AI 駆動開発の将来像を開く</title>
-  <rect x="518" y="248" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="527" y="267" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">AI 駆動開発の将来像</text>
-  </a>
-  <text x="228" y="294" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">システムインプリメント設計のサブ 10 本</text>
-  <a href="../implementation/01-claude-code.html"><title>AI 駆動開発の環境を開く</title>
-  <rect x="226" y="304" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="235" y="323" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">AI 駆動開発の環境</text>
-  </a>
-  <a href="../implementation/02-knowledge-generation.html"><title>知識からデータモデル・アプリ構成を作るを開く</title>
-  <rect x="226" y="336" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="235" y="355" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">知識からデータモデル・アプリ構成を作る</text>
-  </a>
-  <a href="../implementation/03-github.html"><title>GitHubを開く</title>
-  <rect x="226" y="368" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="235" y="387" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GitHub</text>
-  </a>
-  <a href="../implementation/04-cloud.html"><title>クラウドを開く</title>
-  <rect x="226" y="400" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="235" y="419" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">クラウド</text>
-  </a>
-  <a href="../implementation/05-product-standards.html"><title>プロダクトの標準を開く</title>
-  <rect x="226" y="432" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="235" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">プロダクトの標準</text>
-  </a>
-  <a href="../implementation/06-docs-generation.html"><title>ドキュメント生成を開く</title>
-  <rect x="518" y="304" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="527" y="323" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ドキュメント生成</text>
-  </a>
-  <a href="../implementation/07-change-intake.html"><title>顧客からの改修受付を開く</title>
-  <rect x="518" y="336" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="527" y="355" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">顧客からの改修受付</text>
-  </a>
-  <a href="../implementation/08-agent-teams.html"><title>エージェントチームとハーネスを開く</title>
-  <rect x="518" y="368" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="527" y="387" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">エージェントチームとハーネス</text>
-  </a>
-  <a href="../implementation/09-bdd-loop.html"><title>BDD のループを開く</title>
-  <rect x="518" y="400" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="527" y="419" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">BDD のループ</text>
-  </a>
-  <a href="../implementation/10-harness-lessons.html"><title>ハーネスの知見集を開く</title>
-  <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
-  </a>
-  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
-  <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
-  <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
-  <rect x="10" y="253" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="19" y="275" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">プログラム計画</text>
-  <a href="../pre-project-plan.html"><title>事前整理の計画を開く</title>
-  <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
-  </a>
-  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
-  <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
-  <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
-  <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
-  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
-  <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
-  <a href="../diagram-inventory.html"><title>図の棚卸しを開く</title>
-  <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="159" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">図の棚卸し</text>
-  </a>
-  <a href="../open-questions.html"><title>未決事項台帳を開く</title>
-  <rect x="250.1" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="259.1" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">未決事項台帳</text>
-  </a>
-  <a href="../pj-operation-guide.html"><title>PJ 運営ガイドを開く</title>
-  <rect x="364.62" y="502" width="117.191" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="373.62" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">PJ 運営ガイド</text>
-  </a>
-  <a href="../requirements-deliverables.html"><title>成果物一覧を開く</title>
-  <rect x="489.811" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="498.811" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">成果物一覧</text>
-  </a>
-  <a href="../revision-history.html"><title>改版履歴を開く</title>
-  <rect x="589.911" y="502" width="77.68" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="598.911" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">改版履歴</text>
-  </a>
-  <a href="../verification-items.html"><title>確認事項一覧を開く</title>
-  <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">確認事項一覧</text>
-  </a>
-  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
-  <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
-  <a href="../basics/00-curriculum.html"><title>学習ロードマップを開く</title>
-  <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="159" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">学習ロードマップ</text>
-  </a>
-  <a href="../basics/01-erp-toha.html"><title>ERP とは何かを開く</title>
-  <rect x="293.36" y="554" width="111.134" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="302.36" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ERP とは何か</text>
-  </a>
-  <a href="../basics/02-kaikei.html"><title>会計の基本を開く</title>
-  <rect x="412.494" y="554" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="421.494" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">会計の基本</text>
-  </a>
-  <a href="../basics/03-master-rireki.html"><title>マスタと履歴を開く</title>
-  <rect x="512.594" y="554" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="521.594" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">マスタと履歴</text>
-  </a>
-  <a href="../basics/04-invoice-denchoho.html"><title>インボイス制度と電子帳簿保存法を開く</title>
-  <rect x="627.114" y="554" width="236.3" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="636.114" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">インボイス制度と電子帳簿保存法</text>
-  </a>
-  <a href="../basics/05-data-tenant.html"><title>全データ保有とマルチテナントを開く</title>
-  <rect x="150" y="586" width="221.88" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="159" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">全データ保有とマルチテナント</text>
-  </a>
-  <a href="../basics/06-erp-landscape.html"><title>世の中の ERP と GrowthNow の差別化を開く</title>
-  <rect x="379.88" y="586" width="283.598" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="388.88" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">世の中の ERP と GrowthNow の差別化</text>
-  </a>
-  <a href="../basics/30-seisan-gyomu.html"><title>生産管理の業務を開く</title>
-  <rect x="671.478" y="586" width="120.94" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="680.478" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の業務</text>
-  </a>
-  <a href="../basics/31-seisan-kinou.html"><title>生産管理システムに必要な機能を開く</title>
-  <rect x="800.418" y="586" width="221.88" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="809.418" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理システムに必要な機能</text>
-  </a>
-  <a href="../basics/32-seisan-flow.html"><title>生産管理の業務フローを開く</title>
-  <rect x="150" y="618" width="164.2" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="159" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の業務フロー</text>
-  </a>
-  <a href="../basics/33-seisan-yogo.html"><title>生産管理の用語集を開く</title>
-  <rect x="322.2" y="618" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="331.2" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の用語集</text>
-  </a>
-  <a href="../basics/60-metadata-hub.html"><title>メタデータハブ入門を開く</title>
-  <rect x="465.56" y="618" width="149.78" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
-  <text x="474.56" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">メタデータハブ入門</text>
-  </a>
-</svg>
-
-**渡す物**: 要件定義書へ「B-2 業務一覧」「B-3 To-Be 業務フロー」。**この文書で受け持つ成果物**: 「A-2 ターゲット市場・顧客像」「A-4 価格・収益モデルと根拠」「A-5 目標と達成シナリオ」「A-9 マーケティング素案」。
-
-<!-- /diagram:o-01 -->
-
-## 0. 先に結論
+## 全体の見取り図
 
 | 問い | いま言えること | 言えないこと |
 |---|---|---|
-| **どこで収益を取るか** | 入口の事業は一回・人月の収益、GrowthNow は月額で積み上がる収益である | 入口の事業の単価・件数と、GrowthNow へ移る割合 |
-| **誰に売るか** | **国内の中小企業で、製造・販売が主、DX レベル 3 以下**（D-16） | 条件に合う企業が何社あるか。既存 830 社のうち何社が合うか |
-| **何を訴えるか** | **守り**は二重入力と突合を減らすこと、**攻め**は 1 つに持ったデータで決めること（案） | どれも連携層・課金単位・分析基盤の未決に依存する |
-| **どこが減るか** | 工程の間の受け渡しを **10 箇所**洗い出した。連携層だけで消せるのは 2 箇所 | **顧客の実業務は 1 社も見ていない。削減時間は 1 件も測っていない** |
-| **120 億に届くか** | 一律 @8,000 円なら、既存 18 万ライセンスの **69%（12.5 万）が移れば年 120 億**（ライセンスフィーだけ） | 何割が移るか。120 億が年額か累計か |
-| **@8,000 円は見合うか** | 1 社あたり**年 約 1,979 万円**増える（置き換わる他製品の費用は引いていない） | 課金の単位（Q-41） |
+| §1 どこで収益を取るか | 入口の事業は一回・人月の収益、GrowthNow は月額で積み上がる収益 | 入口の事業の単価・件数と、GrowthNow へ移る割合 |
+| §2 誰に売るか | **国内の中小企業で、製造・販売が主、DX レベル 3 以下**（D-16） | 条件に合う企業が何社あるか。既存 830 社のうち何社が合うか |
+| §3 何を訴えるか | **守り**は二重入力と突合を減らすこと、**攻め**は 1 つに持ったデータで決めること（案） | どれも連携層・課金単位・分析基盤の未決に依存する |
+| §4 どこが減るか | 工程の間の受け渡しを **10 箇所**洗い出した。連携層だけで消せるのは 2 箇所 | **顧客の実業務は 1 社も見ていない。削減時間は 1 件も測っていない** |
+| §5 120 億に届くか | 一律 @8,000 円なら、既存 18 万ライセンスの **69%（12.5 万）が移れば年 120 億**（ライセンスフィーだけ） | 何割が移るか。120 億が年額か累計か |
+| §6 @8,000 円は見合うか | 顧客の負担は、1 社の平均で**年 約 1,979 万円**増える（置き換わる他製品の費用は引いていない） | 課金の単位（Q-41） |
 
-- **収益**: 入口の事業は AX コンサルティング・AX マイグレーション・受託開発・SES である。**既存顧客は GrowthNow へ広げ、新規顧客は AX マイグレーション・AX コンサルティングから GrowthNow へつなげる**（D-16）
-- **相手**: 年商 20 億円以上が目安である。既存の勤怠・経費・明細の利用企業と、案件で取引のある企業から当たる（最終的なターゲットは図 Y-08）
-- **訴求の守り**: 業務を 1 つにして二重入力と突合を減らす。大手 ERP より安い。自社で直せる
-- **訴求の攻め**: 受注ごとの人件費込みの利益や資金の見通しを月次を待たずに出し、値決めや人の配置を決められる（案。§3.2）
-- **受け渡し**: 10 箇所のうち 9 箇所は人手を想定し、1 箇所は未確認である
-- **価格**: 差額を埋めるには、全従業員の工数の 1〜2% の削減か、売上の約 1.0% の利益の改善が要る
+企画の成果物へ渡す物は §7、製品の構造への要求は §8 にある。顧客の DX レベルをヒアリングで判定する手順は、[DX レベルの判定](17-dx-level.md) に分けた。
 
-**表記**: 決定には決定番号（D-16 等）を付ける。「（案）」と「素案」は執筆者の案でオーナー未確認、「（見立て）」はオーナーの見立てで決定ではない。経緯は[改版履歴](../revision-history.md)、D-16 の原文は[未決事項台帳](../open-questions.md)、確かめていないことは[確認事項一覧](../verification-items.md)にある。
+**表記**: 決定には決定番号（D-16 等）を付ける。「（案）」と「素案」は執筆者の案でオーナー未確認、「（見立て）」はオーナーの見立てで決定ではない。
 
 ---
 
@@ -242,7 +31,7 @@
 
 GrowthNow はアプリケーションだけの事業ではない。**顧客と最初に関係を作る入口の事業**と、**月額で積み上がる GrowthNow** の 2 層で整理する。全体イメージ詳細（図 A-20。[アーキテクチャ全体像](00-overview.md) §1.1）の AX 化・請負・受託・SES の段もここに入る。
 
-**図 Y-06** 事業の全体と、GrowthNow への道筋。左が顧客、右の枠の中が自社の事業。収益の一覧は §1.1、道筋 1〜3 の中身は §1.2 の表
+**図 Y-06** 事業の全体と、GrowthNow への道筋。左が顧客、右の枠の中が自社の事業。道筋 1〜3 の中身は §1.2 の表
 
 <!-- diagram:y-06 -->
 
@@ -334,31 +123,30 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 
 ### 1.1 事業ごとの収益の取り方
 
+**下の表で継続の収益は GrowthNow のライセンスだけで、ほかは一回か人月の収益である。** 単価・件数・粗利は、どの事業も手元に無い（ブループリントの 6 億・830 社・18 万 Lic は、現状クラウドサービスの数字）。
+
 | 事業 | 何を売るか | 収益の形 | GrowthNow とのつながり |
 |---|---|---|---|
 | **GrowthNow ライセンス** | 全業務アプリ + 全データの保有 | **月額・継続**（@8,000 円 / 月の想定。Q-41: 課金単位） | 本体 |
-| 初期移行費用 | 現行システムからの取り込み・名寄せ | 一回 | 導入のたびに発生。請負の AX マイグレーションからも発生する（表の下） |
-| 受託追加開発 | 個社向けのアドオン | 一回 | 導入後の拡張。請負の他新規開発からも発生する（表の下） |
+| 初期移行費用 | 現行システムからの取り込み・名寄せ | 一回 | 導入のたびに発生。**請負の AX マイグレーションからも発生する** |
+| 受託追加開発 | 個社向けのアドオン | 一回 | 導入後の拡張。**請負の他新規開発からも発生する** |
 | GrowthNow 導入・活用の AX コンサル | 導入と活用の支援 | 一回 | 導入後。入口の AX コンサルティングとの分け方は §1.3（案） |
 | **AX コンサルティング** | 業務と AI 活用の支援 | 一回（コンサルフィー） | **入口**。GrowthNow の導入につなげる（D-16） |
 | **AX マイグレーション** | 現行レガシーの移行 | 一回（請負） | **入口**。移行先として GrowthNow を提案する（D-16） |
 | 受託開発・ERP カスタマイズ | 他新規開発・AI 受託開発・ERP のカスタマイズ | 一回（請負） | 将来の移行先として GrowthNow（素案） |
 | SES | 要員の提供 | 人月 | 業務知識の蓄積（使ってよい範囲は N31: 過去案件の知識を読ませる範囲） |
 
-- 出どころが 2 つある収益は、同じ仕事を、請負の行（AX マイグレーション・受託開発）と収益源の行の両方に足して数えない（[確認事項一覧](../verification-items.md) の AR-01-36。出どころの表は[アーキテクチャ全体像](00-overview.md) §1.3）
-  - 初期移行費用は、本体の導入と請負の AX マイグレーションのどちらからも発生する。AX マイグレーションを請負の契約で受けるか、初期移行費用として受けるかは確かめていない
-  - 受託追加開発は、導入後のアドオンと請負の他新規開発のどちらからも発生する。他新規開発を請負の契約で受けるか、受託追加開発として受けるかは確かめていない
+- 出どころが 2 つある収益（初期移行費用・受託追加開発）は、同じ仕事を、請負の行と収益源の行の両方に足して数えない。AX マイグレーションと他新規開発を、請負の契約で受けるか、収益源の側（初期移行費用・受託追加開発）で受けるかは確かめていない（[確認事項一覧](../verification-items.md) の AR-01-36）
 - 出どころはブループリントと全体イメージ詳細。導入・活用の AX コンサルを入口と導入後に分けたのは執筆者
 - AI 駆動開発は収益源ではなく、受託・移行・GrowthNow の開発を安く速くする**原価の側**に置いた（案。外販にするかは未確認）
-- **単価・件数・粗利は、どの事業も手元に無い。** ブループリントの数字（6 億・830 社・18 万 Lic）は現状クラウドサービスのもの
 
 ### 1.2 GrowthNow へつなげる道筋
 
-道筋は 3 本（D-16）。売り方の言葉は、**アップセル** = いま買っている自社製品の上位・拡張を売る、**置き換え** = 他社製品やレガシーの代わりに入れる、**クロスセル** = 別の製品を合わせて売る、の意味で使う（分け方は案）。
+**既存顧客は GrowthNow へ広げ、新規顧客は AX マイグレーション・AX コンサルティングからつなげる**（D-16）。道筋は 3 本ある。
 
 | # | 道筋 | 対象 | 売り方 | 取る収益 |
 |---|---|---|---|---|
-| 1 | **AX マイグレーション → GrowthNow** | DX レベル 3 以下の企業（§2.5）、案件の取引先 | 移行先として提案する | 移行の請負 → ライセンス + 初期移行費用（移行の受け方は未確認。§1.1） |
+| 1 | **AX マイグレーション → GrowthNow** | DX レベル 3 以下の企業（§2.1）、案件の取引先 | 移行先として提案する | 移行の請負 → ライセンス + 初期移行費用（移行の受け方は未確認。§1.1） |
 | 2 | **AX コンサルティング → GrowthNow** | 同上 | 業務の見直しの結果として導入する | コンサルフィー → ライセンス |
 | 3 | **既存顧客 → GrowthNow** | 勤怠・経費・明細の利用企業 | **アップセル**。勤怠・経費・明細 → HCM・会計 → ERP と段階的に広げる（案） | 単価の引き上げ（@400 → @8,000 円）+ 初期移行費用 |
 | 3 | 同上 | 案件で取引のある企業 | ERP カスタマイズ・AX の取引先は**置き換え**（案）。SES・ERP と無関係の受託の取引先は**クロスセル**にもなる（見立て） | ライセンス + 初期移行費用 |
@@ -369,25 +157,29 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 - 830 社の全部が §2.1 の条件に合うわけではない。合う企業には ERP まで、合わない企業には HCM・会計までを提案する分け方が考えられる（案）
 - 受託開発・ERP カスタマイズからの移行（図 Y-06 の破線）は、全体イメージ詳細の「将来の移行」の矢印を写した素案
 
-**気をつけること**（案。顧客には確かめていない）
+**売り方の意味と、気をつけること**（分け方も案。顧客には確かめていない）
 
-| 売り方 | 気をつけること |
-|---|---|
-| アップセル | 単価が一度に 20 倍になると移りにくい。段階的に広げるのはこのため。課金をモジュール別にする素案（§6.3）と合う |
-| 置き換え | 改修を請けている ERP を置き換えると、その改修の売上は減る |
-| クロスセル | SES・受託の窓口は情報システム部門や開発の担当であることが多く、ERP を決める部門とは別。**客先で知った業務やシステムの情報を営業に使うと、契約の守秘義務に触れるおそれがある**（契約は確かめていない。営業での利用は N31: 過去案件の知識を読ませる範囲 の問いに入っておらず、扱いは未決。確認事項一覧の AR-01-39） |
+| 売り方 | 意味 | 気をつけること |
+|---|---|---|
+| アップセル | いま買っている自社製品の上位・拡張を売る | 単価が一度に 20 倍になると移りにくい。段階的に広げるのはこのため。課金をモジュール別にする素案（§6.3）と合う |
+| 置き換え | 他社製品やレガシーの代わりに入れる | 改修を請けている ERP を置き換えると、その改修の売上は減る |
+| クロスセル | 別の製品を合わせて売る | SES・受託の窓口は情報システム部門や開発の担当であることが多く、ERP を決める部門とは別。**客先で知った業務やシステムの情報を営業に使うと、契約の守秘義務に触れるおそれがある**（契約は確かめていない。営業での利用は N31: 過去案件の知識を読ませる範囲 の問いに入っておらず、扱いは未決。確認事項一覧の AR-01-39） |
 
 ### 1.3 収益の性質と、ぶつかるところ
 
-- **事業の規模（120 億）はライセンスの側で作る**と読める。入口の事業の売上を含むかは未確認（§5）
-- 製品の売り文句と収益が逆を向く。「顧客が自分で改修できる」「コンサル不要」を進めるほど、受託追加開発と AX コンサルフィーは減る。どちらを主にするかは経営判断（Q-01: 顧客が改修できる範囲 / Q-06: 「BI 不要」の水準）
+製品の売り文句と収益が逆を向く。
+
+- 「顧客が自分で改修できる」「コンサル不要」を進めるほど、受託追加開発と AX コンサルフィーは減る。どちらを主にするかは経営判断（Q-01: 顧客が改修できる範囲 / Q-06: 「BI 不要」の水準）
 - 入口の AX コンサルティング（導入前の業務の見直し）と、製品が目指す「コンサル不要」（導入後の分析・活用）は対象の時期が違う、という読み方はできる（案）
+- **事業の規模（120 億）はライセンスの側で作る**と読める。入口の事業の売上を含むかは未確認（§5）
 
 ---
 
 ## 2. 誰に売るか — 最終的なターゲット
 
-**図 Y-08** 最終的なターゲット。左は条件を入れ子の枠で絞った図で、内側ほど対象が狭い。右は当たり始める 3 つの先で、実線は決定（D-16）の当たり方、破線は売り方が案・見立てで未決であることを示す。どの層も社数は未確認で、実際の振り分けは戦略・体制と IT システムの 2 群の組み合わせで決める（§2.5.4）。
+**狙うのは、国内の中小企業で、製造・販売が主、DX レベル 3 以下の企業である**（D-16）。条件で絞った社数は、まだ無い。
+
+**図 Y-08** 最終的なターゲット。左は条件を入れ子の枠で絞った図で、内側ほど対象が狭い。右は当たり始める 3 つの先で、実線は決定（D-16）の当たり方、破線は売り方が案・見立てで未決であることを示す。実際の振り分けは、戦略・体制と IT システムの 2 群の組み合わせで決める（[DX レベルの判定](17-dx-level.md) §3）。
 
 <!-- diagram:y-08 -->
 
@@ -463,227 +255,49 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 
 ### 2.1 狙う顧客層
 
-条件は D-16。DX の進み具合は §2.5 で判定する。
+条件は D-16 で決まり、確かめることが残る。
 
 | 軸 | 条件 | 確かめること |
 |---|---|---|
 | 地域 | **国内**（当面） | — |
 | 規模 | **中小企業**、**年商 20 億円以上**が目安 | 中小企業基本法（第 2 条）の定義は資本金と従業員数で、年商では決まっていない。どちらの物差しで絞るかは未確認 |
 | 業種 | **製造（生産管理）・販売**が主 | GrowthNow の ERP 群（販売管理・生産管理・店舗管理。D-09）と合う。製造業の社数と生産の形態は未確認（N36） |
-| DX の進み具合 | **DX 推進指標のレベル 3 以下**。0〜1 は DX が進んでいない企業、2〜3 は既存システムの移行の対象 | レベル 4 以上を入れるかと、DX レベルのしきい値は未決（N40） |
+| DX の進み具合 | **DX 推進指標のレベル 3 以下**。0〜1 は DX が進んでいない企業、2〜3 は既存システムの移行の対象。判定の手順は [DX レベルの判定](17-dx-level.md) | レベル 4 以上を入れるかと、DX レベルのしきい値は未決（N40） |
 
 ### 2.2 既存顧客への当て方
 
-| 既存顧客 | 当て方 | 確かめること |
-|---|---|---|
-| **勤怠・経費・明細の利用企業**（現状クラウドサービスの 830 社・18 万 Lic と読める） | 道筋 3 のアップセル（§1.2） | 現状クラウドサービスの正体（Q-15）。830 社のうち §2.1 の条件に合う社数。いま販売・生産・会計を何で運用しているか |
-| **案件で取引のある企業**（AX・受託・SES・ERP カスタマイズの取引先。数は未確認） | 置き換え・クロスセル（§1.2）。レガシーを抱えていれば道筋 1・2 の入口から入る（案） | 取引先の数と内訳 |
+既存顧客は 2 種類で、どちらも道筋 3（§1.2）で広げる。
+
+- **勤怠・経費・明細の利用企業**（現状クラウドサービスの 830 社・18 万 Lic と読める）: アップセル。現状クラウドサービスの正体（Q-15）と、いま販売・生産・会計を何で運用しているかは未確認
+- **案件で取引のある企業**（AX・受託・SES・ERP カスタマイズの取引先）: 置き換え（案）・クロスセル（見立て）。レガシーを抱えていれば道筋 1・2 の入口から入る（案）。取引先の数と内訳は未確認
 
 ### 2.3 新規顧客の獲得
 
 - 入口は道筋 1・2。DX レベル 0〜1 の企業には、いきなり ERP を入れ替えるのではなく、レガシーの移行や業務の見直しを先に請けて関係を作る（案）
 - 届け方（直販・販売パートナー・展示会・Web など）は、企画の成果物「マーケティング素案」（A-9）で決める
-- 市場の大きさはブループリントの法人 233 万社・企業 163 万社まで。**§2.1 の条件で絞った社数は無い**
 
 ### 2.4 まだ数字が無いもの
+
+市場の大きさは、ブループリントの法人 233 万社・企業 163 万社までしか無い。
 
 | 要るもの | 何に使うか | 取り方 |
 |---|---|---|
 | §2.1 の条件に合う国内の企業数 | 市場の大きさ（企画の成果物「ターゲット市場・顧客像」） | 公的統計（経済センサス等）や企業データベース。**どれを使えるかは未確認** |
-| 既存 830 社の業種・規模の内訳 | 道筋 3 の対象の数 | 現状クラウドサービスの契約データ（§2.1 の製造業の内訳と同じ。N36） |
+| 既存 830 社の業種・規模の内訳と、条件に合う社数 | 道筋 3 の対象の数 | 現状クラウドサービスの契約データ（製造業の内訳は N36） |
 | 案件の取引先の数と内訳 | 道筋 1・2、置き換え・クロスセルの対象の数 | 社内の案件の記録 |
 | 入口の事業の単価・件数と、GrowthNow へ移る割合 | 120 億の道筋を入口の側から組む（企画の成果物「目標と達成シナリオ」） | 過去の案件の実績、または仮置き |
-| 顧客ごとの DX レベル | 入口の振り分け（§2.5） | ヒアリング。既存顧客は案件の担当から聞く（案） |
-
-### 2.5 DX レベルの判定 — DX 推進指標で測る
-
-物差しは、経済産業省と情報処理推進機構（IPA）の「DX 推進指標」（2026 年 2 月改訂）。**顧客の成熟度レベルをヒアリングで聞き取り、そのレベルで判定する。** 出典は [「DX推進指標」のガイダンス](https://www.meti.go.jp/policy/it_policy/investment/dx-suishin-guidance.pdf)（2026 年 8 月、84 ページ。以下「ガイダンス」）。本節のページ番号は PDF のページ番号（下端に印刷されたページ番号より 1 大きい）。
-
-**図 Y-07** DX レベルの判定と入口への振り分け（案）。上の段が成熟度レベル 0〜5 で、レベル 3 以下が狙う範囲である。下の流れは、戦略・体制と IT システムの 2 群のレベルで 4 つの入口に分ける。データと人材の設問の使い方は §2.5.3 の表にある。
-
-<!-- diagram:y-07 -->
-
-<svg viewBox="0 -28 1084 654" class="fit" data-name="14" role="img" aria-label="DX レベルの判定と入口への振り分けの案。上は成熟度レベル 0〜5 の段で、レベル 3 以下が狙う範囲、4 と 5 を入れるかは未決。下は判断の流れで、戦略・体制と IT システムの 2 群のレベルで 4 つの入口に分ける。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
-  <defs><marker id="aY07" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bY07" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
-  <rect x="0" y="140" width="354.4" height="26" rx="4" fill="color-mix(in srgb,var(--warn) 16%,var(--bg3))" stroke="var(--muted)"/>
-  <rect x="364.8" y="140" width="354.4" height="26" rx="4" fill="color-mix(in srgb,var(--ok,#3b7d56) 16%,var(--bg3))" stroke="var(--muted)"/>
-  <rect x="729.6" y="140" width="354.4" height="26" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-dasharray="6 4"/>
-  <path d="M18 373 L34 373" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aY07)"/>
-  <path d="M210 373 L233 373" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aY07)"/>
-  <path d="M383 373 L430 373" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aY07)"/>
-  <path d="M308 404 L308 462" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aY07)"/>
-  <path d="M490 345 L490 290 L564 290" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aY07)"/>
-  <path d="M490 401 L490 456 L564 456" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aY07)"/>
-  <path d="M684 290 L698 290 L698 253 L748 253" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aY07)"/>
-  <path d="M684 290 L698 290 L698 327 L748 327" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aY07)"/>
-  <path d="M684 456 L698 456 L698 419 L748 419" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aY07)"/>
-  <path d="M684 456 L698 456 L698 493 L748 493" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aY07)"/>
-  <text x="0" y="16" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">成熟度レベル（全設問に共通の考え方）と、狙う範囲</text>
-  <rect x="0" y="84" width="172" height="50" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
-  <text x="86" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">レベル 0</text>
-  <text x="86" y="122" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">未着手</text>
-  <rect x="182.4" y="74" width="172" height="60" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
-  <text x="268.4" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">レベル 1</text>
-  <text x="268.4" y="117" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">一部の部門で散発的</text>
-  <rect x="364.8" y="64" width="172" height="70" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
-  <text x="450.8" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">レベル 2</text>
-  <text x="450.8" y="112" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">全社戦略・一部の部門</text>
-  <rect x="547.2" y="54" width="172" height="80" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
-  <text x="633.2" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">レベル 3</text>
-  <text x="633.2" y="107" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">全社戦略・各部門</text>
-  <rect x="729.6" y="44" width="172" height="90" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="815.6" y="85" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">レベル 4</text>
-  <text x="815.6" y="102" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">不断の見直し・部門横断</text>
-  <rect x="912" y="34" width="172" height="100" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="998" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">レベル 5</text>
-  <text x="998" y="97" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">社会価値を創出</text>
-  <text x="177.2" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">DX が進んでいない</text>
-  <text x="542" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">既存システムの移行の対象（オーナー決定 12/18）</text>
-  <text x="906.8" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">狙う範囲に入れるかは未決（N40）</text>
-  <text x="0" y="204" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">2 群のレベルで、入口へ振り分ける（群への当て方と振り分けは案）</text>
-  <rect x="748" y="222" width="336" height="62" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="916" y="240.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">AX コンサル → AX マイグレーション</text>
-  <text x="916" y="257.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">経営の DX が未着手で、システムも足かせ</text>
-  <text x="916" y="274.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">業務の見直しから入る</text>
-  <rect x="748" y="296" width="336" height="62" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="916" y="314.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">AX マイグレーション（道筋 1）</text>
-  <text x="916" y="331.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">全社戦略はあるが、システムが足かせ</text>
-  <text x="916" y="348.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">移行先として GrowthNow</text>
-  <rect x="748" y="388" width="336" height="62" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="916" y="406.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">AX コンサルティング（道筋 2）</text>
-  <text x="916" y="423.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">IT の方針はあるが、DX 戦略が不明確</text>
-  <text x="916" y="440.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">業務の見直しから GrowthNow へ</text>
-  <rect x="748" y="462" width="336" height="62" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="916" y="480.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">既存システムの移行</text>
-  <text x="916" y="497.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">戦略もシステムもあるが部門ごとの寄せ集め</text>
-  <text x="916" y="514.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">GrowthNow へ移す（オーナー決定 12/18）</text>
-  <circle cx="10" cy="373" r="8" fill="var(--text)"/>
-  <rect x="34" y="333" width="176" height="80" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="122" y="351.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">2 群のレベルを</text>
-  <text x="122" y="369.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">聞き取る</text>
-  <text x="122" y="386.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">戦略・体制: 4・10・17</text>
-  <text x="122" y="403.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">IT: 23・24・25</text>
-  <path d="M308 342 L383 373 L308 404 L233 373 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="308" y="377.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">2 群とも 3 以下</text>
-  <path d="M490 345 L550 373 L490 401 L430 373 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="490" y="377.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">IT が 0〜1</text>
-  <path d="M624 262 L684 290 L624 318 L564 290 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="624" y="294.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">戦略が 0〜1</text>
-  <path d="M624 428 L684 456 L624 484 L564 456 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="624" y="460.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">戦略が 0〜1</text>
-  <rect x="208" y="462" width="200" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="308" y="480" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">狙う範囲に</text>
-  <text x="308" y="498" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">入れるかは未決</text>
-  <text x="308" y="515" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">どちらかが 4 以上。N40</text>
-  <text x="406.5" y="366" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">はい</text>
-  <text x="316" y="437" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">いいえ</text>
-  <text x="498" y="283" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">はい</text>
-  <text x="498" y="449" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">いいえ</text>
-  <text x="706" y="246" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">はい</text>
-  <text x="706" y="343" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">いいえ</text>
-  <text x="706" y="412" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">はい</text>
-  <text x="706" y="509" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">いいえ</text>
-  <text x="10" y="558" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
-  <circle cx="59" cy="554" r="8" fill="var(--text)"/>
-  <text x="74" y="558" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">始まり</text>
-  <path d="M142.0 545 L156.0 554 L142.0 563 L128.0 554 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="162" y="558" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">分かれ道</text>
-  <rect x="228.0" y="546" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
-  <text x="260" y="558" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">狙う範囲（レベル 3 以下。D-16）</text>
-  <rect x="470.72" y="546" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="502.72" y="558" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">入れるかは未決</text>
-  <path d="M604.72 554 L638.72 554" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aY07)"/>
-  <text x="644.72" y="558" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">振り分けの流れ（案）</text>
-  <path d="M782.72 554 L816.72 554" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aY07)"/>
-  <text x="822.72" y="558" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">未決の側</text>
-  <text x="0" y="596" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">レベルの定義は「DX推進指標」のガイダンス（経済産業省・IPA、2026 年 8 月）PDF の p.18。</text>
-  <text x="0" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">設問の絞り込み・群の分け方・振り分けは案で、オーナー未確認。群のレベルを決めるしきい値は未決（N40）。</text>
-</svg>
-
-<!-- /diagram:y-07 -->
-
-#### 2.5.1 DX 推進指標の作り
-
-経営者と社内の関係者が DX の現状と課題を共有するための**自己診断の指標**で、規模・業種を問わず全事業者が対象（p.4・p.6・p.9）。デジタルガバナンス・コード 3.0 の 5 つの柱ごとに設問があり、「望ましい方向性」に基づく **35 問**（設問 1〜35）を**成熟度レベル 0〜5 で答える**（p.13・p.17。35 問は p.24〜p.79 で数えた）。
-
-<details>
-<summary>指標の構成・提出の利点の詳細</summary>
-
-| 項目 | 中身（ガイダンスの記載） |
-|---|---|
-| 5 つの柱 | 1 経営ビジョン・ビジネスモデル / 2 DX 戦略 / 3 DX 戦略の推進（3-1 組織づくり・3-2 デジタル人材・3-3 IT システム・サイバーセキュリティ）/ 4 成果指標と見直し / 5 ステークホルダーとの対話（p.13） |
-| 設問の種類 | 定性指標が 2 種類。「認定基準」に基づく設問（している／していない。DX 認定を取っていない事業者は回答必須）と、「望ましい方向性」に基づく設問（レベル 0〜5）。ほかに定量指標（任意）（p.13・p.16・p.17・p.19） |
-| 提出すると | IPA に提出すると、全国や業界内での位置づけが分かるベンチマークレポートを受け取れる。提出した中小企業者は、設備投資等の資金について日本政策金融公庫から基準利率より 0.2% 低い利率で融資を受けられる（p.8・p.9） |
-
-</details>
-
-#### 2.5.2 成熟度レベル
-
-全設問に共通の考え方（p.18）を、全社戦略の有無と広がりで 3 段にまとめる（**まとめ方は案**。段の文言は p.18 から取った）。
-
-| レベル | 考え方（p.18） | GrowthNow から見た読み（案） |
-|---|---|---|
-| 0 未着手 / 1 一部の部門での散発的実施 | 全社戦略が無いか明確でない（段のまとめは案） | **DX が進んでいない**。業務の見直しとシステムの入れ替えの両方が要る |
-| 2 全社戦略に基づく一部の部門での戦略的実施 / 3 全社戦略に基づく各部門での実施 | 全社戦略はあるが、各部門の取組をまとめたもの | 部門ごとのシステムの寄せ集めが残りやすく、**既存システムを GrowthNow へ移す**余地がある（訴求点 1 の「1 つにまとめる」が効く） |
-| 4 全社戦略に基づく不断の見直し・部門横断的な実施 / 5 個社の取組を超え、社会価値を創出している | 全社戦略が浸透し、不断に見直し、部門横断で実施。5 は個社を超えた取組 | 全社最適がすでに進んでいる |
-
-回答の決まり（p.20・p.21）: 要件を**全て**満たすレベルを選ぶ。部門が無い中堅・中小企業は「部門」を役割・チームに読み替えてよい。
-
-#### 2.5.3 ヒアリングで聞く設問（案）
-
-35 問を全部聞くのは商談の場では多いため、GrowthNow と道筋の判断に効く 9 問に絞る（**絞り込みは案**）。設問の文はガイダンス p.24〜p.79 の要旨。
-
-| 群 | 設問 | 要旨 | 何に使うか |
-|---|---|---|---|
-| 戦略・体制 | 4 / 10 / 17 | 経営者自らが DX 戦略を構築しているか / 全社を巻き込む推進体制があるか / 推進の責任者が組織上に位置づけられ任命されているか | 道筋 2（AX コンサルティング）の要否。商談で誰と話すか |
-| IT システム | 23 / 24 / 25 | 情報資産の現状を分析・評価しているか / 技術的負債を生まない全社戦略と対策があるか / 既存の IT システムとデータが新しい技術と短期間に連携できているか | 道筋 1（AX マイグレーション）の要否。GrowthNow の連携・AI の訴求 |
-| データ | 5 / 6 | データマネジメントの全社戦略があるか / 経営陣がデータを資産と認識し活用しているか | §3 の訴求点の選び方（守りか攻めか） |
-| 人材 | 22 | DX を推進する人材のスキルと量が明確で、確保しているか | 伴走（§3.1 の訴求点 7）の重み |
-
-定量指標（任意）のうち、データ鮮度・決算処理スピード・業務プロセスのデジタル化率は、§4 の削減と §3 の訴求点の根拠に使える（p.19）。
-
-<details>
-<summary>採らなかった設問と理由（案）</summary>
-
-| 設問 | 中身 | 採らなかった理由 |
-|---|---|---|
-| 1〜3・8・9 | 企業間連携、社会課題、ビジネスモデルの変革 | 経営ビジョン・事業の変革の設問で、入口の振り分けに直接は効かない |
-| 7 | サプライチェーン内の取引先とのデータ連携 | ERP に効くが、法令・ガイドラインに基づく方針の有無を問う設問。入れるかは N40 で決める |
-| 11〜16・18・19 | 外部リソース、役割と権限、投資・予算、マインドセット等 | 体制は 10・17 で代表させた。15（DX の予算を IT の保守予算と別に管理しているか）は投資の余力に効く可能性があり、入れるかは N40 で決める |
-| 20・21 | スキルの明確化、リテラシー教育 | 人材は 22 で代表させた |
-| 26〜29 | サイバーセキュリティ | 入口の振り分けには使わない |
-| 30・31 | 成果指標の設定と評価、取締役会のモニタリング | 導入後の評価に効く。31 は取締役会設置会社が前提 |
-| 32〜35 | 対外発信・開示 | 中小企業の商談では聞きにくいと考える（未確認） |
-
-</details>
-
-#### 2.5.4 判定と、入口への振り分け
-
-**レベル 3 以下を狙う範囲とし、レベル 2〜3 も既存システムの移行の対象とする**（D-16）。群に当てはめ、**戦略・体制と IT システムの 2 つの群がどちらもレベル 3 以下の企業を狙う範囲とする**（群への当て方と振り分けは案）。
-
-| 戦略・体制（4・10・17） | IT システム（23・24・25） | 読み | 入口 |
-|---|---|---|---|
-| 0〜1 | 0〜1 | 経営の DX が始まっておらず、システムも足かせ | AX コンサルティング → AX マイグレーション |
-| 2〜3 | 0〜1 | 全社戦略はあるが、システムが足かせ | AX マイグレーション（道筋 1） |
-| 0〜1 | 2〜3 | IT の方針はあるが、DX 戦略・推進体制が明確でない | AX コンサルティング（道筋 2） |
-| 2〜3 | 2〜3 | 戦略もシステムもあるが、部門ごとの寄せ集め | **既存システムの移行**で GrowthNow へ（D-16）。道筋 1 に含めて請けるか、直接の導入として受けるかは未確認 |
-| どちらかが 4 以上 | — | 少なくとも片方の群で全社最適が進んでいる | 狙う範囲に入れるかは未決（N40） |
-
-- 既存顧客にも同じヒアリングを当て、売り方の順と入口の事業を挟むかの判断に使う（案）
-- 聞くのは**顧客の自己申告**で、IPA への提出とは別。提出済みなら結果とベンチマークレポートを見せてもらう（案）
-- AX コンサルティングの中で自己診断と提出を支援すれば、顧客はベンチマークと融資の金利の優遇を受けられる可能性がある。訴求に使える（案。融資の条件は公庫の側で確かめていない）
-- **しきい値（群の何問がそのレベルなら群のレベルとするか）、群の分け方、レベル 4 以上の扱い、ヒアリングの担い手は未決**（N40）
+| 顧客ごとの DX レベル | 入口の振り分け（[DX レベルの判定](17-dx-level.md) §3） | ヒアリング。既存顧客は案件の担当から聞く（案） |
 
 ---
 
 ## 3. 何を訴えるか — アプリケーションの訴求点
 
-§2 の顧客（DX レベル 3 以下の、製造・販売の中小企業）に向けた訴求点の素案。**どれも裏付けの途中**で、表の右の列が埋まるまでは言い切れない。訴求点は守りと攻めに分ける。
+§2 の顧客に向けた訴求点を、守りと攻めに分ける。どれも素案で、**裏付けの途中**である。§3.1・§3.2 の表の右の列が埋まるまでは言い切れない。
 
 | | 守り — 減らす | 攻め — データで決める |
 |---|---|---|
 | 言うこと | 二重入力・突合・費用が減る | 経営と現場の判断が、数字に基づいて早くできる |
-| 効く顧客（案） | DX レベル 0〜1。まず手作業を減らしたい企業 | DX レベル 2〜3。部門ごとの数字をつないで使いたい企業（設問 6: データ活用） |
+| 効く顧客（案） | DX レベル 0〜1。まず手作業を減らしたい企業 | DX レベル 2〜3。部門ごとの数字をつないで使いたい企業（[DX レベルの判定](17-dx-level.md) §2 の設問 6: データ活用） |
 | 測り方 | 削減時間・削減費用（§4・§6） | 判断の速さと利益の改善（金額に直していない） |
 
 ### 3.1 守り — 減らす
@@ -692,7 +306,7 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 |---|---|---|---|
 | 1 | **販売・生産から勤怠・給与・会計までを 1 つにする**。二重入力と突合が減る | 業務ごとに別のシステムや表計算を使う企業 | §4 の 10 箇所のうち 7 箇所が連携層を前提にし、連携層は未実装。会計を中に持つかは Q-39 |
 | 2 | **いまの勤怠・経費・明細のデータをそのまま引き継げる** | 既存の利用企業 | 移行機能の設計が無い。範囲は未決 |
-| 3 | **大手の ERP より安い**（@8,000 円 / 月。ブループリントは D365 BC を @20,000 円と記載） | ERP の費用で導入をあきらめていた企業 | 課金単位が未決（Q-41）で、比べる単位が揃っていない（§6.3。[ERP 入門「世の中の ERP と GrowthNow の差別化」](../basics/06-erp-landscape.md)） |
+| 3 | **大手の ERP より安い**（@8,000 円 / 月。ブループリントは D365 BC を @20,000 円と記載） | ERP の費用で導入をあきらめていた企業 | 課金単位が未決（Q-41）で、比べる単位が揃っていない（§6.3） |
 | 4 | **自社で画面や項目を直せる**（キントーン化。D-02） | 業務の変化が速い企業 | 直せる範囲が未決（Q-01） |
 | 5 | **BI ツールやコンサルなしで経営の数字が見える** | 月次の集計を手でまとめている企業 | 指標定義を誰が持つか（Q-06）、分析基盤（Q-32）が未決 |
 | 6 | **AI を業務の中で使える**（製品の中の AI は Claude Code と Claude に寄せる。D-11） | 人手が足りない企業 | 呼ぶ経路とカスタマイズの形は未決 |
@@ -700,7 +314,7 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 
 ### 3.2 攻め — データで経営を決める
 
-「データドリブン」を言葉で言うのではなく、**販売・生産と勤怠・給与・会計を 1 つに持つから決められること**を挙げる（どれも案）。
+**販売・生産と勤怠・給与・会計を 1 つに持つから決められること**を挙げる（どれも案）。
 
 | # | 決められること | 使うデータ | 前提（未決・未確認） |
 |---|---|---|---|
@@ -711,13 +325,12 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 | A5 | **AI による気づきと試算** → 粗利率の急な低下に早く気づく、「単価を上げたら」の試算 | 上の全部 | 製品の中の AI の呼び方とカスタマイズの形は未決 |
 
 - **A1 が一番 GrowthNow らしい**（案）。販売・生産の ERP と勤怠・給与が別の製品だと、人件費は部門ごとの按分になりやすく、受注ごとには出しにくい
-- 金額に直すなら利益の改善で見る。§6.1 の差額（1 社あたり年 約 1,979 万円）を攻めだけで埋めるには、年商 20 億円の企業で**利益を売上の約 1.0% 改善する必要がある**
-- この 1.0% は損益分岐の目安で、効果の見込みではない。217 Lic（ブループリントの 1 社平均）と年商 20 億円を同じ 1 社に当てた仮定である
+- 金額に直すなら利益の改善で見る。§6.1 の差額（1 社あたり年 約 1,979 万円）を攻めだけで埋めるには、年商 20 億円の企業で**利益を売上の約 1.0% 改善する必要がある**。損益分岐の目安で、効果の見込みではない（217 Lic と年商 20 億円を同じ 1 社に当てた仮定）
 - データが 1 つに揃う（守り）までは攻めは出せない。AX コンサルティングで攻めの姿を先に描き、守りの移行の範囲を決める当て方が考えられる（案）
 
 ### 3.3 競合に対して言える条件
 
-**「全データ保有」「データドリブン」という言葉だけでは、競合も同じことを言っているため訴求にならない。** 言える条件は次の 3 つ（ERP 入門「世の中の ERP と GrowthNow の差別化」§4.6 の提案で、決定ではない）。
+**「全データ保有」「データドリブン」という言葉だけでは、競合も同じことを言っているため訴求にならない。** 言える条件は次の 3 つ（[ERP 入門「世の中の ERP と GrowthNow の差別化」](../basics/06-erp-landscape.md) §4.6 の提案で、決定ではない）。
 
 | # | 条件 | 売上のどこに効くか |
 |---|---|---|
@@ -729,9 +342,9 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 
 ## 4. 業務の流れと、人手が挟まっていると想定した箇所
 
-**3 本の流れを追い、工程の間で人が繋いでいると想定した箇所に番号を打った。** 3 本は、モノとカネ（受注から月次締めまで）、ヒト（入社から人件費の計上まで）、経営（締めから判断まで）。経営の流れは、モノとカネの流れの終わりの月次締めから始まる。
+**工程の間の受け渡しを 10 箇所洗い出した。そのうち 7 箇所が、消すのに連携層を前提にしている**（箇所の数で、削減量の割合ではない）。連携層を後回しにすると売り文句の中身が出ない。
 
-**図 Y-05** 業務の流れと、人が受け渡す 10 箇所が GrowthNow でどう変わるか。上が業務の流れ、下が人手の型ごとの「いま」と「入れた後」。消すのに要る決定は §4.1 の表
+**図 Y-05** 業務の流れと、人が受け渡す 10 箇所が GrowthNow でどう変わるか。上が 3 本の流れで、モノとカネ（受注から月次締めまで）、ヒト（入社から人件費の計上まで）、経営（締めから判断まで）。下が人手の型ごとの「いま」と「入れた後」。経営の流れは、モノとカネの流れの終わりの月次締めから始まる
 
 <!-- diagram:y-05 -->
 
@@ -933,35 +546,37 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 
 <!-- /diagram:y-05 -->
 
-> **「いま」の欄は想定。** モジュール間の連携は未実装（D-08: 各モジュールの完成度）なので、受け渡しは人が行っていると推論した。顧客が販売・生産・会計を何で運用しているかは未確認（Q-15）で、他社の統合 ERP を使っていれば二重入力は元から無い可能性がある。
+> **図の「いま」の欄は想定。** モジュール間の連携は未実装（D-08: 各モジュールの完成度）なので、受け渡しは人が行っていると推論した。顧客が販売・生産・会計を何で運用しているかは未確認（Q-15）で、他社の統合 ERP を使っていれば二重入力は元から無い可能性がある。
 
 ### 4.1 10 箇所の内訳
 
-| # | どこからどこへ | 型 | いま（想定） | GrowthNow での扱い | 消すのに要る決定 |
-|---|---|---|---|---|---|
-| 1 | 受注 → 製造指示 | 二重入力 | 受注内容を生産側へ打ち直す | 受注確定イベントで製造指示へ自動連携 | 連携の方式（Q-33 / Q-34） |
-| 2 | 製造・在庫 → 出荷 | 突合・確認 | 在庫と製造の進みを電話・Excel で確認する | 在庫を共通基盤に 1 つ持ち、販売からも直接見る | 連携層 + Q-40（MDM にどこまで上げるか） |
-| 3 | 出荷 → 請求 | 二重入力 | 出荷実績を請求へ転記する。分納は手で按分する | 出荷明細の ID で請求へ連結 | 連携の方式（Q-33 / Q-34） |
-| 4 | 請求・入金 → 仕訳 | 二重入力 | 売上・入金を会計へ CSV で取り込むか、手で入力する | 仕訳ゲートウェイが自動起票 | 連携層 + Q-39（会計などの置き場所） |
-| 5 | 仕訳 → 月次締め | 突合・確認 | 販売と会計の数字を月末に突き合わせる | 仕訳から元伝票まで ID で辿れる | 連携層 + Q-39 |
-| 6 | 入社・異動 → 各システム | マスタ個別保守 | 社員・所属をシステムごとに登録する | 組織・従業員マスタをハブが配信 | 連携層 + Q-37（既存アプリの組み込み方） |
-| 7 | 勤怠 → 給与 | **未確認** | HCM の中の受け渡し。連携の実装状況が未確認 | — | HCM の中の連携が実装済みかを確認していない |
-| 8 | 給与 → 仕訳 | 二重入力 | 給与結果を部門別に集計して会計へ入力する | 人件費の仕訳を自動起票。**最初の連携候補** | 連携層 + Q-39 |
-| 9 | 月次締め → 経営レポート | 集計・待ち | 各システムから抽出し、Excel で集計する | データが 1 箇所に揃い、組み込みの分析で出す | Q-32（分析基盤） |
-| 10 | 経営レポート → 意思決定 | 集計・待ち | 指標の定義が人で違い、数字の説明に時間がかかる | 指標の定義を製品が持つ（水準は Q-06 で未決） | Q-06（指標定義を誰が持つか） |
+9 箇所は人手を想定し、1 箇所（7）は未確認である。箇所ごとの「いま」と「入れた後」は図 Y-05 の下の段にある。
 
-支える構造（非同期イベント・伝票の連結・仕訳は 1 経路のみ・共通マスタの正本はハブ）は[システム構成](02-system.md) §1・§2、最初の連携候補は[アーキテクチャ全体像](00-overview.md) §2.1。
+| # | どこからどこへ | 型 | 消すのに要る決定 |
+|---|---|---|---|
+| 1 | 受注 → 製造指示 | 二重入力 | 連携の方式（Q-33: 配信方式 / Q-34: イベント配信基盤） |
+| 2 | 製造・在庫 → 出荷 | 突合・確認 | 連携層 + Q-40（MDM にどこまで上げるか） |
+| 3 | 出荷 → 請求 | 二重入力 | 連携の方式（Q-33 / Q-34） |
+| 4 | 請求・入金 → 仕訳 | 二重入力 | 連携層 + Q-39（会計などの置き場所） |
+| 5 | 仕訳 → 月次締め | 突合・確認 | 連携層 + Q-39 |
+| 6 | 入社・異動 → 各システム | マスタ個別保守 | 連携層 + Q-37（既存アプリの組み込み方） |
+| 7 | 勤怠 → 給与 | **未確認** | HCM の中の受け渡しで、連携が実装済みかを確認していない |
+| 8 | 給与 → 仕訳 | 二重入力 | 連携層 + Q-39。**最初の連携候補**（[アーキテクチャ全体像](00-overview.md) §2.1） |
+| 9 | 月次締め → 経営レポート | 集計・待ち | Q-32（分析基盤・DWH） |
+| 10 | 経営レポート → 意思決定 | 集計・待ち | Q-06（指標定義を誰が持つか） |
+
+支える構造（非同期イベント・伝票の連結・仕訳は 1 経路のみ・共通マスタの正本はハブ）は [システム構成](02-system.md) §1・§2 にある。
 
 ### 4.2 消すのに要る決定で分けると
 
-| 区分 | 箇所 | 数 | 消すのに要る決定 |
-|---|---|---|---|
-| 連携層だけで消せる | 1 / 3 | **2** | 連携の方式（Q-33: 配信方式 / Q-34: イベント配信基盤） |
-| 業務側の未決も要る | 2 / 4 / 5 / 6 / 8 | **5** | 連携層 + Q-37 / Q-39 / Q-40 |
-| 分析側の未決が要る | 9 / 10 | 2 | Q-32（DWH）/ Q-06（指標定義） |
-| 現状が未確認 | 7 | 1 | — |
+連携層だけで消せるのは 2 箇所で、5 箇所は業務側の未決も要る。
 
-**10 箇所のうち 7 箇所が連携層を前提にしている**（箇所の数で、削減量の割合ではない）。連携層を後回しにすると売り文句の中身が出ない。
+| 区分 | 箇所 | 数 |
+|---|---|---|
+| 連携層だけで消せる | 1 / 3 | **2** |
+| 業務側の未決も要る（Q-37・Q-39・Q-40） | 2 / 4 / 5 / 6 / 8 | **5** |
+| 分析側の未決が要る（Q-32・Q-06） | 9 / 10 | 2 |
+| 現状が未確認 | 7 | 1 |
 
 ### 4.3 減らないもの、増えるもの
 
@@ -978,7 +593,9 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 
 ## 5. 売上の計算 — 目標 120 億への道筋
 
-**図 Y-01** 既存の 18 万ライセンスの何割が移れば、年 120 億か。横の棒はライセンス数 × 月額 × 12 か月で出した収入（ライセンス収入だけを数えている）で、縦の線が目標の 120 億である。69% が移った棒で線に届く。
+**@8,000 円で年 120 億に届くには、12.5 万ライセンスが要る**（120 億 ÷ @8,000 円 ÷ 12 か月）。
+
+**図 Y-01** 既存の 18 万ライセンスの何割が移れば、年 120 億か。横の棒はライセンス数 × 月額 × 12 か月の収入、縦の線が目標の 120 億である。
 
 <!-- diagram:y-01 -->
 
@@ -1015,21 +632,21 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 
 <!-- /diagram:y-01 -->
 
-**ブループリントの「6 億 × 20 倍 = 120 億」は、土台の 6 億をどう読むかで意味が変わる。**
+ブループリントの「6 億 × 20 倍 = 120 億」は、土台の 6 億をどう読むかで意味が変わる。
 
 | 読み方 | 現状 | @8,000 円で 120 億に届く条件 |
 |---|---|---|
 | ブループリントの記載どおり | 6 億 | **全数が移行**（6 億 × 20） |
 | ライセンス数 × 単価で計算 | 8.64 億 | **69% が移行**（12.5 万 Lic）。全数なら 172.8 億 |
 
-- **どちらの読み方でも、要るのは 12.5 万ライセンス**（120 億 ÷ @8,000 円 ÷ 12 か月）。違うのは、それが全数か 18 万の 69% かだけである。どちらかは、現状サービスの正体（Q-15）が決まるまで分からない
+- どちらの読み方でも 12.5 万ライセンスは同じで、違うのは、それが全数か 18 万の 69% かだけである。どちらかは、現状サービスの正体（Q-15）が決まるまで分からない
 - **この計算はライセンスフィーだけ。** 入口の事業の売上と、初期移行費用・受託追加開発は入っていない。ブループリントの 120 億がこれらを含むかは未確認
 
 ---
 
 ## 6. @8,000 円は見合うか — 1 社あたりで見る
 
-@8,000 円を正当化する価値（Q-14）に答えるための枠組みである。**数字はブループリントの平均値を割っただけ**で、実在の顧客のものではない。
+**1 社あたりの負担は年 約 1,979 万円増える。** @8,000 円を正当化する価値（Q-14）に答えるための枠組みで、**数字はブループリントの平均値を割っただけ**である。実在の顧客のものではない。
 
 ### 6.1 負担の増え方
 
@@ -1044,7 +661,7 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 
 ### 6.2 何が見合えばよいか
 
-差額はライセンスあたり月 7,600 円。業務の削減だけで埋めるなら次の水準になる。
+差額はライセンスあたり月 7,600 円。業務の削減だけで埋めるなら、**全従業員の 1〜2% の工数**という桁になる。
 
 | 見方 | 仮定 | 必要な削減 |
 |---|---|---|
@@ -1052,11 +669,11 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 | 1 社あたり（217 Lic） | 人件費 年 600 万円 / 人 | **3.3 人分** |
 | 割合 | 同上 | **全員の人件費の約 1.5%** |
 
-時給と年収は仮定（時給 2,500 円なら月 3.0 時間、4,000 円なら月 1.9 時間）。見るべきは **「全従業員の 1〜2% の工数」という桁**。攻め（§3.2）の利益の改善で埋めるなら、売上の約 1.0%。
+時給と年収は仮定（時給 2,500 円なら月 3.0 時間、4,000 円なら月 1.9 時間）。攻めの利益の改善で埋めるなら、売上の約 1.0%（§3.2）。
 
 ### 6.3 ここで前提が割れる
 
-上の計算は **「ライセンス＝全従業員」** と置いている（1 社 217 ライセンスが、打刻や給与明細の閲覧のように全員に配るものを数えているように見えるため）。
+上の計算は **「ライセンス＝全従業員」** と置いている（1 社 217 ライセンスが、打刻や給与明細の閲覧のように全員に配るものを数えているように見えるため）。課金の単位（Q-41）が変わると、計算も変わる。
 
 | 課金の単位 | 何が起きるか |
 |---|---|
@@ -1066,7 +683,7 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 
 - **素案は「モジュール別」**。全従業員一律では打刻だけの人の分を削減で埋められず、利用者だけでは §5 が崩れるため（根拠は上の表の消去法だけ）
 - D365 BC の公式価格は業務を行う利用者ごとのプラン別（ERP 入門「世の中の ERP と GrowthNow の差別化」§4.2）。ブループリントの @20,000 円が何を指すかは未確認（確認事項一覧の AR-01-14・LB-06-2）で、数え方が揃わないと「@20,000 円より安い」という比較自体が成立しない
-- → 課金の単位（Q-41）は、現状サービスの正体（Q-15）と組で決まる
+- 課金の単位（Q-41）は、現状サービスの正体（Q-15）と組で決まる
 
 ### 6.4 削減を金額に直すために要るもの
 
@@ -1082,24 +699,26 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 
 ## 7. 企画フェーズの成果物へ渡すもの
 
-本書の整理は、成果物一覧の企画（A 群）へ渡す。成果物一覧で本書を材料に挙げているのは A-2・A-4・A-5・A-9 で、ほかの行は参考である。
+成果物一覧の企画（A 群）のうち、本書を材料に挙げているのは A-2・A-4・A-5・A-9 で、ほかの行は参考である。
 
-| 成果物 | 本書から渡すもの | まだ要る入力 | 関わる未決 |
+| 渡す先の成果物 | 本書から渡すもの | まだ要る入力 | 関わる未決 |
 |---|---|---|---|
-| A-1 事業背景・目的 | （参考）§1 事業の全体像 | ブループリントの意図 | — |
-| A-2 ターゲット市場・顧客像 | §2 最終的なターゲット（図 Y-08）、§2.5 DX レベルの判定 | §2.4 の社数、顧客ごとの DX レベル | 製造業の内訳（N36）、DX レベルのしきい値（N40）。前提は D-16 |
-| A-3 競合比較表 | （参考）§3 訴求点と競合に対して言える条件 | 国産クラウド ERP の価格と機能 | — |
-| A-4 価格・収益モデルと根拠 | §1.1 収益の取り方、§6 @8,000 円の見合い | 課金単位、入口の事業の単価 | 価格を正当化する価値（Q-14）、課金の単位（Q-41） |
-| A-5 目標と達成シナリオ | §1.2 道筋、§5 売上の計算 | 入口の事業の件数と移る割合、120 億が年額か累計か | 現状サービスの正体（Q-15）。前提は D-16 |
-| A-7 プロダクトロードマップ | （参考）§1.2 勤怠・経費・明細から広げる順 | 最初に出す範囲（MVP） | 会計・勤怠・経費・明細の置き場所と、対象に入れるか（Q-39） |
-| A-8 ブランディング素案 | （参考）§3 訴求点（守りと攻め） | 名前・トーン、訴求点の顧客への確認 | — |
-| A-9 マーケティング素案 | §2 誰に・§3 何を、§2.5.3 ヒアリングで聞く設問（ヒアリングシートの素案） | 届け方、道筋の各段の数字 | DX レベルのしきい値（N40） |
+| A-1 事業背景・目的 | （参考）§1 | ブループリントの意図 | — |
+| A-2 ターゲット市場・顧客像 | §2、[DX レベルの判定](17-dx-level.md) | §2.4 の社数、顧客ごとの DX レベル | 製造業の内訳（N36）、DX レベルのしきい値（N40）。前提は D-16 |
+| A-3 競合比較表 | （参考）§3 | 国産クラウド ERP の価格と機能 | — |
+| A-4 価格・収益モデルと根拠 | §1.1、§6 | 課金単位、入口の事業の単価 | 価格を正当化する価値（Q-14）、課金の単位（Q-41） |
+| A-5 目標と達成シナリオ | §1.2、§5 | 入口の事業の件数と移る割合、120 億が年額か累計か | 現状サービスの正体（Q-15）。前提は D-16 |
+| A-7 プロダクトロードマップ | （参考）§1.2 の、勤怠・経費・明細から広げる順 | 最初に出す範囲（MVP） | 会計・勤怠・経費・明細の置き場所と、対象に入れるか（Q-39） |
+| A-8 ブランディング素案 | （参考）§3 の守りと攻め | 名前・トーン、訴求点の顧客への確認 | — |
+| A-9 マーケティング素案 | §2・§3、DX レベルの判定 §2 の設問（ヒアリングシートの素案） | 届け方、道筋の各段の数字 | DX レベルのしきい値（N40） |
 
 A-6（開発費・要員・期間の概算）は本書の範囲外。
 
 ---
 
 ## 8. ビジネスからアーキテクチャへの要求
+
+**「文書なし」の 3 行（原価・指標定義・移行）は、売上と削減の両方に直結するのに、設計がまだ無い。**
 
 | ビジネス上の狙い | 必要な構造 | 書いてある場所 | 状態 |
 |---|---|---|---|
@@ -1113,15 +732,220 @@ A-6（開発費・要員・期間の概算）は本書の範囲外。
 | @8,000 円で利益を出す | 運用対象を増やさない構成 | [システム構成](02-system.md) §3 / [インフラ構成](03-infrastructure.md) | **未試算** |
 | 個社対応を本体に入れない | 拡張機構を本体の外に置く | [システム構成](02-system.md) §6 | 顧客が改修できる範囲が未決（Q-01） |
 
-**「文書なし」の 3 行（原価・指標定義・移行）は、売上と削減の両方に直結するのに、設計がまだ無い。**
-
 ---
 
-## 関連
+## この文書の管理
 
-- [アーキテクチャ全体像](00-overview.md)
-- [システム構成](02-system.md)
-- [インフラ構成](03-infrastructure.md)
-- [ERP 入門「世の中の ERP と GrowthNow の差別化」](../basics/06-erp-landscape.md)
-- [未決事項台帳](../open-questions.md)
-- [プログラム計画](../../../.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md)
+| 項目 | 内容 |
+|---|---|
+| 作成日 | 2026-12-10 |
+| ドキュメント種別 | アーキテクチャ（v0.1 素案） |
+| 文書 ID | **AR-01** |
+| 領域 | ERP 製品 |
+| 段階 | 事前整理 |
+| 成果物 | A-2・A-4・A-5・A-9・B-2・B-3 |
+| 対象 | GrowthNow の事業の全体（入口の事業と GrowthNow）でどこから収益を取るか、誰に何を訴えるか、業務のどこが減るか。DX レベルを判定する手順は、分けた頁（[DX レベルの判定](17-dx-level.md)）にある |
+| 答える問い | 旧 Q-13「既存の 830 社・18 万 Lic は移行対象か、新規開拓か」（D-16 で決定）・**Q-14**「@8,000 円（現状比 20 倍）を正当化する価値は何か」 |
+| 数字の出どころ | [プログラム計画](../../../.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md) §1.1（ブループリントの目視書き起こし）。ターゲットと道筋は D-16（2026-12-17 オーナー決定。原文は[未決事項台帳](../open-questions.md)） |
+| 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
+| 関連 | [DX レベルの判定](17-dx-level.md)（分けた頁） / [アーキテクチャ全体像](00-overview.md) / [システム構成](02-system.md) / [インフラ構成](03-infrastructure.md) / [ERP 入門「世の中の ERP と GrowthNow の差別化」](../basics/06-erp-landscape.md) / [未決事項台帳](../open-questions.md) |
+
+### 文書の立ち位置
+
+左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。
+
+<!-- diagram:o-01 -->
+
+<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+  <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
+  <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M936 0 H1075 L1084 15 L1075 30 H936 L945 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
+  <rect x="206" y="42" width="554" height="438" rx="6" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.4"/>
+  <rect x="216" y="76" width="534" height="132" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="216" y="218" width="534" height="252" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="143" width="170" height="236" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="796" y="199" width="288" height="124" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="494" width="1084" height="44" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="546" width="1084" height="108" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <path d="M85 223 L85 253" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M85 287 L85 317" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
+  <a href="../architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
+  <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="125" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">アーキテクチャ全体像</text>
+  </a>
+  <rect x="226" y="138" width="284" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="235" y="157" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">ビジネスアーキテクチャ</text>
+  <a href="../architecture/02-system.html"><title>システム構成を開く</title>
+  <rect x="226" y="170" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">システム構成</text>
+  </a>
+  <a href="../architecture/03-infrastructure.html"><title>インフラ構成を開く</title>
+  <rect x="518" y="106" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="125" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">インフラ構成</text>
+  </a>
+  <a href="../architecture/04-data.html"><title>データモデルを開く</title>
+  <rect x="518" y="138" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="157" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データモデル</text>
+  </a>
+  <a href="../architecture/05-data-future.html"><title>データの置き場所と管理を開く</title>
+  <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
+  </a>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
+  <a href="../system-implementation-design.html"><title>システムインプリメント設計を開く</title>
+  <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="267" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">システムインプリメント設計</text>
+  </a>
+  <a href="../architecture/06-ai-driven-future.html"><title>AI 駆動開発の将来像を開く</title>
+  <rect x="518" y="248" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="267" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">AI 駆動開発の将来像</text>
+  </a>
+  <text x="228" y="294" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">システムインプリメント設計のサブ 10 本</text>
+  <a href="../implementation/01-claude-code.html"><title>AI 駆動開発の環境を開く</title>
+  <rect x="226" y="304" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="323" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">AI 駆動開発の環境</text>
+  </a>
+  <a href="../implementation/02-knowledge-generation.html"><title>知識からデータモデル・アプリ構成を作るを開く</title>
+  <rect x="226" y="336" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="355" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">知識からデータモデル・アプリ構成を作る</text>
+  </a>
+  <a href="../implementation/03-github.html"><title>GitHubを開く</title>
+  <rect x="226" y="368" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="387" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GitHub</text>
+  </a>
+  <a href="../implementation/04-cloud.html"><title>クラウドを開く</title>
+  <rect x="226" y="400" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="419" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">クラウド</text>
+  </a>
+  <a href="../implementation/05-product-standards.html"><title>プロダクトの標準を開く</title>
+  <rect x="226" y="432" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">プロダクトの標準</text>
+  </a>
+  <a href="../implementation/06-docs-generation.html"><title>ドキュメント生成を開く</title>
+  <rect x="518" y="304" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="323" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ドキュメント生成</text>
+  </a>
+  <a href="../implementation/07-change-intake.html"><title>顧客からの改修受付を開く</title>
+  <rect x="518" y="336" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="355" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">顧客からの改修受付</text>
+  </a>
+  <a href="../implementation/08-agent-teams.html"><title>エージェントチームとハーネスを開く</title>
+  <rect x="518" y="368" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="387" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">エージェントチームとハーネス</text>
+  </a>
+  <a href="../implementation/09-bdd-loop.html"><title>BDD のループを開く</title>
+  <rect x="518" y="400" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="419" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">BDD のループ</text>
+  </a>
+  <a href="../implementation/10-harness-lessons.html"><title>ハーネスの知見集を開く</title>
+  <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
+  </a>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
+  <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
+  <rect x="10" y="253" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="275" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">プログラム計画</text>
+  <a href="../pre-project-plan.html"><title>事前整理の計画を開く</title>
+  <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
+  </a>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
+  <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
+  <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
+  <a href="../diagram-inventory.html"><title>図の棚卸しを開く</title>
+  <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">図の棚卸し</text>
+  </a>
+  <a href="../open-questions.html"><title>未決事項台帳を開く</title>
+  <rect x="250.1" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="259.1" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">未決事項台帳</text>
+  </a>
+  <a href="../pj-operation-guide.html"><title>PJ 運営ガイドを開く</title>
+  <rect x="364.62" y="502" width="117.191" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="373.62" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">PJ 運営ガイド</text>
+  </a>
+  <a href="../requirements-deliverables.html"><title>成果物一覧を開く</title>
+  <rect x="489.811" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="498.811" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">成果物一覧</text>
+  </a>
+  <a href="../revision-history.html"><title>改版履歴を開く</title>
+  <rect x="589.911" y="502" width="77.68" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="598.911" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">改版履歴</text>
+  </a>
+  <a href="../verification-items.html"><title>確認事項一覧を開く</title>
+  <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">確認事項一覧</text>
+  </a>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
+  <a href="../basics/00-curriculum.html"><title>学習ロードマップを開く</title>
+  <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">学習ロードマップ</text>
+  </a>
+  <a href="../basics/01-erp-toha.html"><title>ERP とは何かを開く</title>
+  <rect x="293.36" y="554" width="111.134" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="302.36" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ERP とは何か</text>
+  </a>
+  <a href="../basics/02-kaikei.html"><title>会計の基本を開く</title>
+  <rect x="412.494" y="554" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="421.494" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">会計の基本</text>
+  </a>
+  <a href="../basics/03-master-rireki.html"><title>マスタと履歴を開く</title>
+  <rect x="512.594" y="554" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="521.594" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">マスタと履歴</text>
+  </a>
+  <a href="../basics/04-invoice-denchoho.html"><title>インボイス制度と電子帳簿保存法を開く</title>
+  <rect x="627.114" y="554" width="236.3" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="636.114" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">インボイス制度と電子帳簿保存法</text>
+  </a>
+  <a href="../basics/05-data-tenant.html"><title>全データ保有とマルチテナントを開く</title>
+  <rect x="150" y="586" width="221.88" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">全データ保有とマルチテナント</text>
+  </a>
+  <a href="../basics/06-erp-landscape.html"><title>世の中の ERP と GrowthNow の差別化を開く</title>
+  <rect x="379.88" y="586" width="283.598" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="388.88" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">世の中の ERP と GrowthNow の差別化</text>
+  </a>
+  <a href="../basics/30-seisan-gyomu.html"><title>生産管理の業務を開く</title>
+  <rect x="671.478" y="586" width="120.94" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="680.478" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の業務</text>
+  </a>
+  <a href="../basics/31-seisan-kinou.html"><title>生産管理システムに必要な機能を開く</title>
+  <rect x="800.418" y="586" width="221.88" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="809.418" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理システムに必要な機能</text>
+  </a>
+  <a href="../basics/32-seisan-flow.html"><title>生産管理の業務フローを開く</title>
+  <rect x="150" y="618" width="164.2" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の業務フロー</text>
+  </a>
+  <a href="../basics/33-seisan-yogo.html"><title>生産管理の用語集を開く</title>
+  <rect x="322.2" y="618" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="331.2" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の用語集</text>
+  </a>
+  <a href="../basics/60-metadata-hub.html"><title>メタデータハブ入門を開く</title>
+  <rect x="465.56" y="618" width="149.78" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="474.56" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">メタデータハブ入門</text>
+  </a>
+</svg>
+
+**渡す物**: 要件定義書へ「B-2 業務一覧」「B-3 To-Be 業務フロー」。**この文書で受け持つ成果物**: 「A-2 ターゲット市場・顧客像」「A-4 価格・収益モデルと根拠」「A-5 目標と達成シナリオ」「A-9 マーケティング素案」。
+
+<!-- /diagram:o-01 -->

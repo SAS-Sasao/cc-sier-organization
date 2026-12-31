@@ -25,6 +25,9 @@ const NOTES = [{ width: 1366, height: 625 }, { width: 1536, height: 785 }];
 // 縮めた後の箱の名前の下限（px）。これより小さくなる図は横長に組み直す
 const NAME_MIN = 9;
 
+// 図の「拡大」のボタンが図の字に重ならないかを見る幅。1100px 未満では、図は横に送って見る
+const ZOOM_WIDTHS = [390, 1024, 1366, 1536];
+
 /** ページ内で測る。レンダリングしないと分からないものだけを見る。 */
 function probe() {
   const doc = document.documentElement;
@@ -95,6 +98,24 @@ function oneScreen() {
       min: s.dataset.min ? Number(s.dataset.min) : null,
     };
   });
+}
+
+/** 図を 1 枚ずつ（切り替えで隠れている図は出してから）、「拡大」のボタンと重なる字を探す。 */
+function underZoom() {
+  const bad = [];
+  document.querySelectorAll('.fig>svg').forEach((s) => {
+    const w = s.closest('.fig-switch');
+    if (w) w.querySelectorAll('.fig-tabs button')[[...w.querySelectorAll(':scope > .fig')].indexOf(s.parentElement)]?.click();
+    const b = s.parentElement.querySelector('.fig-zoom')?.getBoundingClientRect();
+    const name = (s.getAttribute('aria-label') ?? '').slice(0, 20);
+    if (!b?.width) { bad.push(`${name}: ボタンが見えない`); return; }
+    const hit = [...s.querySelectorAll('text'), ...(w?.querySelectorAll('.fig-tabs button') ?? [])].filter((t) => {
+      const r = t.getBoundingClientRect();
+      return r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top;
+    });
+    if (hit.length) bad.push(`${name}: ${hit.map((t) => t.textContent.slice(0, 24)).join(' / ')}`);
+  });
+  return bad;
 }
 
 // 1 階層下のシリーズ（docs/erp/basics 等）も撮る。
@@ -211,6 +232,12 @@ for (const file of files) {
         else if (px < (f.min ?? NAME_MIN)) findings.push(`FAIL ${at}の箱の名前が ${px}px（下限 ${f.min ?? NAME_MIN}px）。横長に組み直す`);
         else if (px < NAME_MIN) findings.push(`WARN ${at}の箱の名前が ${px}px（下限の例外）`);
       }
+    }
+
+    // 「拡大」のボタンは、どの幅でも図の字を隠さないこと
+    for (const width of v.name === 'desktop-light' ? ZOOM_WIDTHS : []) {
+      await page.setViewportSize({ width, height: v.height });
+      for (const n of await page.evaluate(underZoom)) findings.push(`FAIL ${where} 幅 ${width}px で「拡大」のボタンが図の字に重なる（${n}）`);
     }
 
     await ctx.close();

@@ -1472,7 +1472,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2</td><td>Actions <code>db-migrate</code>（PR ごと）</td><td>生成器が、共通の知識の台帳（K3。版をタグで固定する。置き場所は N11）とアプリのリポジトリの差分を合わせて、<code>db/schema.sql</code>（あるべき姿の全体の DDL）を作る。差分を取る道具が、既存の版を当てた状態と <code>db/schema.sql</code> を比べ、次の版を作って PR に足す</td></tr>
 <tr><td>3</td><td>同じ workflow</td><td>足した版を、<strong>同じ workflow の中で</strong>検査まで終え、結果を PR に書く（下）</td></tr>
 <tr><td>4</td><td>人</td><td>データスチュワードが、生成した HTML と DDL・版を見て承認する（CODEOWNERS で <code>specs/design/{業務}/entities/</code> と <code>db/</code> をデータスチュワードに割り当てる）。検査が破壊的な変更を見つけたら PR にラベル <code>db:destructive</code> を付け、戻し方を書かせてから承認する</td></tr>
-<tr><td>5</td><td>Actions <code>release</code>（アプリのリポジトリ）</td><td>アプリを出す前に <code>deploy-db</code> で当てる（<a href="../architecture/03-infrastructure.html">インフラ構成</a> §8.2 の ECS の 1 回実行タスク。権限は §9.1）</td></tr>
+<tr><td>5</td><td>Actions <code>release</code>（アプリのリポジトリ）</td><td>アプリを出す前に <code>deploy-db</code> で当てる（<a href="../architecture/16-aurora-glue.html">Aurora と Glue への反映</a> §2 の ECS の 1 回実行タスク。権限は §9.1）</td></tr>
 </tbody></table></div>
 <p>段 3 の検査:</p>
 <ul>
@@ -1491,7 +1491,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>もの</th><th>なぜ作れないか</th><th>扱い（案）</th></tr></thead><tbody>
 <tr><td>名前の変更（表・列）</td><td>差分では削除と追加に見え、データが消える。Alembic の公式ドキュメントも、表と列の名前の変更は検出できず、追加と削除の組になると書く</td><td>YAML に変更前の名前（<code>renamed_from</code>）を書き、生成器が道具の注釈（sqldef なら <code>-- @renamed from=</code>）に変換するか、名前の変更の SQL を出す</td></tr>
-<tr><td>データの移し替え（空の列を埋める・表を分ける・コードを付け替える）</td><td>構造ではなくデータの操作</td><td><code>db/data/</code> に人が書いてレビューし、版と順番を合わせる（当てる順は<a href="../architecture/03-infrastructure.html">インフラ構成</a> §8.2）</td></tr>
+<tr><td>データの移し替え（空の列を埋める・表を分ける・コードを付け替える）</td><td>構造ではなくデータの操作</td><td><code>db/data/</code> に人が書いてレビューし、版と順番を合わせる（当てる順は<a href="../architecture/16-aurora-glue.html">Aurora と Glue への反映</a> §2）</td></tr>
 <tr><td>道具が扱えないもの</td><td>道具によって扱える範囲が違う</td><td>次の表。どの道具にするかは未決（N15）</td></tr>
 </tbody></table></div>
 <p><strong>差分を取る道具は、移行ツールの未決事項（N15）で決める。</strong> 生成した <code>db/schema.sql</code>（SQL）を入力にできることが条件になる。 候補と、2026-12-19 に公式ドキュメントで確かめたこと:</p>
@@ -2575,7 +2575,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 ├── db/
 │   ├── schema.sql          あるべき姿の DDL（YAML から生成。手で直さない）
 │   ├── migrations/         スキーマの版（SQL。Actions が PR に足す）
-│   ├── reference/          リファレンス値（インフラ構成 §8.2 の ②）
+│   ├── reference/          リファレンス値（Aurora と Glue への反映 §2 の ②）
 │   └── data/               データの移し替え（人が書く）
 ├── src/
 ├── poc/                    PoC（凍結していない仕様で一部の機能だけ。poc-builder が作る。§8.9）
@@ -2767,7 +2767,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a></li>
 <li><a href="../architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a> — ソフトウェアファクトリー</li>
 </ul>
-  <p class="updated">生成: 2027-01-01 00:18</p>
+  <p class="updated">生成: 2027-01-01 00:32</p>
 </div>
 
 <div id="figBar">

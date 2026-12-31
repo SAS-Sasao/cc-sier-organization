@@ -575,7 +575,7 @@ AWS Context の記事（§6 の記事 1）は、**顧客 40 件・注文 551 件
 | 対象 | データの**意味（メタデータ）をどう管理し、人と AI エージェントが同じ定義で使えるようにするか**。定義の原本の置き場所、使う段階、AWS・GitHub・Claude の製品の候補 |
 | 決めたいこと | 定義の原本の置き場所（N7）の判断材料と、どの製品・サービスを、いつから使う候補にするか。**決定ではない** |
 | 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
-| 関連 | [データの置き場所と管理](05-data-future.md)（元の頁） / [サービス HUB の作り方](12-service-hub.md) / [データモデル](04-data.md) / [エンティティの一覧](14-entity-list.md) / [インフラ構成](03-infrastructure.md) §8（Glue への反映） / [AI 駆動開発の将来像](06-ai-driven-future.md)（同じ知識を Claude Code の入力として使う） / [ERP 入門「メタデータハブ入門」](../basics/60-metadata-hub.md) |
+| 関連 | [データの置き場所と管理](05-data-future.md)（元の頁） / [サービス HUB の作り方](12-service-hub.md) / [データモデル](04-data.md) / [エンティティの一覧](14-entity-list.md) / [インフラ構成](03-infrastructure.md) / [Aurora と Glue への反映](16-aurora-glue.md) / [AI 駆動開発の将来像](06-ai-driven-future.md)（同じ知識を Claude Code の入力として使う） / [ERP 入門「メタデータハブ入門」](../basics/60-metadata-hub.md) |
 
 ### 文書の立ち位置
 

@@ -55,7 +55,7 @@
 | ③ 作る | `proposals/{案件}/` の `entities-diff.yaml`（台帳の差分と判定の根拠）・ER 図・**DDL 案**（表・列・制約・RLS。[インプリメント設計「エージェントチームとハーネス」](../implementation/08-agent-teams.md) §5.6 の案を採る場合は、台帳の YAML から生成器が作る）、`arch.md`・`adr.md`（別の PR）、**IaC のコード**（インフラのリポジトリ。書き方は N41） |
 | ④ 確かめる | 検査のプログラム `tools/validate/`（V1〜V8）、`schemas/`（JSON Schema）、チェック結果、L2 の講評、IaC の差分（反映の前に何が変わるか） |
 | ⑤ 決める | `CODEOWNERS`、PR のレビュー（承認の記録） |
-| ⑥ 反映・還流 | `knowledge/` とタグ、**`db/migrations/`**（版番号つきの SQL）・`db/reference/`（リファレンス値。どちらも [インフラ構成](03-infrastructure.md) §8）、台帳と ER の HTML、task-log・Memory、環境（IaC で反映した状態） |
+| ⑥ 反映・還流 | `knowledge/` とタグ、**`db/migrations/`**（版番号つきの SQL）・`db/reference/`（リファレンス値。どちらも [Aurora と Glue への反映](16-aurora-glue.md) §1・§2）、台帳と ER の HTML、task-log・Memory、環境（IaC で反映した状態） |
 | ⑦ 運用する | 環境のデータ（状態・ログ・CloudTrail・費用）、調査の記録（原因・対処・予防策）、Issue（障害・改善） |
 
 **図の「プログラムは未設計」は、製品のプログラム（API・画面・テスト）を指す。** 直近の流れが作るのはデータモデルと構成の案までだ。プログラムを作る流れは [インプリメント設計「BDD のループ」](../implementation/09-bdd-loop.md) に素案だけがある。③ の DDL 案を ⑥ の `db/migrations/` へ移す手順も未定だ（確認事項一覧の AR-06-17）。
@@ -105,7 +105,7 @@
 |---|---|---|
 | Amazon S3 | 過去案件の資料・知識のファイル（YAML・文書） | 置き方は設計していない |
 | AWS Glue | Data Catalog にメタデータ（用語・台帳・業務文脈） | データ管理の段階 2〜3。業務文脈の機能が東京で使えるかは未確認（[データの意味の管理](13-data-meaning.md) §5.1） |
-| Amazon Aurora | 実物のスキーマ・リファレンス値 | [インフラ構成](03-infrastructure.md) §8 |
+| Amazon Aurora | 実物のスキーマ・リファレンス値 | [Aurora と Glue への反映](16-aurora-glue.md) §1・§2 |
 
 - 図の知識ベースから投入口への線は、ループの各工程が、ハーネス（Skill・ルール）を通して要る知識だけを読むことを表す
 - 版と承認は GitHub で持ち、Actions で AWS へ同期する。**知識の正本を AWS 側に移すかは決めていない**（定義の原本を GitHub に置くか（N7）の範囲を知識ベース全体に広げるかも未決。確認事項一覧の AR-06-36）
@@ -122,7 +122,7 @@
 
 | 用語 | 意味 |
 |---|---|
-| **RLS** | Row Level Security（行レベルセキュリティ）。PostgreSQL の機能。表ごとに「この利用者が読める・書ける行」の条件（ポリシー）を DB に置き、SQL に条件（WHERE）を書き忘れても、条件に合わない行は返さず、書き込ませない。本製品では全テーブルに `tenant_id` を持たせ、ほかのテナント（顧客企業）の行を見せない使い方を想定している（方式は Q-03: マルチテナントの分離水準）。表の所有者は既定で RLS を素通りするので、`FORCE ROW LEVEL SECURITY` を付ける（[インフラ構成](03-infrastructure.md) §8.2・§10） |
+| **RLS** | Row Level Security（行レベルセキュリティ）。PostgreSQL の機能。表ごとに「この利用者が読める・書ける行」の条件（ポリシー）を DB に置き、SQL に条件（WHERE）を書き忘れても、条件に合わない行は返さず、書き込ませない。本製品では全テーブルに `tenant_id` を持たせ、ほかのテナント（顧客企業）の行を見せない使い方を想定している（方式は Q-03: マルチテナントの分離水準）。表の所有者は既定で RLS を素通りするので、`FORCE ROW LEVEL SECURITY` を付ける（[インフラ構成](03-infrastructure.md) §10、[Aurora と Glue への反映](16-aurora-glue.md) §2） |
 | ブループリント | 人・AI（Claude Code）・ソリューション（GitHub・AWS）の役割を段階ごとに並べた全体の型（AI 駆動開発のブループリント。図 A-10） |
 | 知識（knowledge/） | Claude Code に渡す、業務・データ・アーキ・判断の構造化された情報 |
 | メタモデル | 知識どうしのつながり（何が何を指すか）の型。知識のメタモデル（図 A-11） |
