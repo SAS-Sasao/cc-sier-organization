@@ -11,6 +11,8 @@
 - 強調（この図の主役・現在地）だけ太い緑の枠にする。未決は「未決」の札で示す
 - 線は同じ色と太さ。実線と破線の 2 種類だけで、使い分けた図には凡例が必ず付く
 - 線は縦と横だけ。箱の上を通さない。別の線と重ねない。字は箱からはみ出さない
+- 字の上を線が通らない。札・番号・小さな印は、互いにも、字にも、矢印の先にも重ねない
+- 「・」や閉じかっこを行の頭に置かない
 - 色は CSS 変数だけ（明るい表示と暗い表示の両方で読める）
 """
 import pathlib
@@ -27,6 +29,7 @@ T, M, BD = "var(--text)", "var(--muted)", "var(--border2)"
 BG2, BG3, BG4 = "var(--bg2)", "var(--bg3)", "var(--bg4)"
 AC, WARN = "var(--accent)", "var(--warn)"
 NAME, SUB = 14, 12
+NO_HEAD = "・、。，．）」』】〉？！ー々ぁぃぅぇぉっゃゅょァィゥェォッャュョ%"      # 行の頭に置かない字
 HEAD = 28                    # 図の上の余白。頁の「拡大」のボタンが図に掛からないようにする
 
 
@@ -68,18 +71,23 @@ class Fig:
         self.uid, self.H, self.label = uid, height, label
         self.back, self.lines, self.front = [], [], []
         self.boxes, self.segs, self.texts = [], [], []
+        self.tips = []          # 矢印の先の場所 (x, y, 縦か)
+        self.marks = []         # 札・番号・小さな印の場所（重なりの検査に使う）
         self.used = []          # 凡例に出す記号（使った順）
         self.err = []
 
     # ── 字 ──
-    def text(self, x, y, s, size=NAME, weight=400, col=T, anchor="start", bg=False, layer=None):
+    def text(self, x, y, s, size=NAME, weight=400, col=T, anchor="start", bg=False, layer=None, line=None):
+        """line: この字が付いている線の番号（自分の線との重なりは見ない）。"""
+        if s[:1] in NO_HEAD:
+            self.err.append(f"行の頭に置かない字で始まる: {s}")
         if size < SUB:
             self.err.append(f"字が {size}px: {s}")
         w = tw(s, size)
         x0 = {"start": x, "middle": x - w / 2, "end": x - w}[anchor]
         if x0 < -1 or x0 + w > W + 1:
             self.err.append(f"字が図の外: {s}")
-        self.texts.append((x0, y - size * .82, x0 + w, y + size * .18, s))
+        self.texts.append((x0, y - size * .82, x0 + w, y + size * .18, s, line))
         halo = f' paint-order="stroke" stroke="{BG3}" stroke-width="5" stroke-linejoin="round"' if bg else ""
         (self.front if layer is None else layer).append(
             f'<text x="{x:g}" y="{y:g}" text-anchor="{anchor}" font-size="{size:g}" '
@@ -100,8 +108,9 @@ class Fig:
             self.back.append(DG.icon_svg({"name": "AWS Cloud", "file": DG.icons()["groups"][icon], "source": "aws"}, x + 10, y + 6, 22))
             tx += 26
         self.text(tx, y + 22, title, NAME, 700, AC)
-        if sub:
-            self.text(tx + tw(title, NAME) * 1.08 + 14, y + 22, sub, SUB, 400, M)
+        # sub は 1 つの文か、線を避けて置くための (横の位置, 文) の並び
+        for sx, t in ([(tx + tw(title, NAME) * 1.08 + 14, sub)] if isinstance(sub, str) and sub else sub or []):
+            self.text(sx, y + 22, t, SUB, 400, M)
 
     def chevron(self, x1, x2, y, h, name, sub="", alt=False):
         """上の区分。左から右へ続く矢羽根（汎用版の業務の帯と同じ形）。"""
@@ -188,20 +197,25 @@ class Fig:
         if tot > h - 2:
             self.err.append(f"箱の高さが足りない: {names[0]}（{tot} > {h - 2}）")
         x, y, w, h = x0, y0, w0, h0
+        mark = bool(shape and DG.shape_mark(shape, x, y, w, h))
+        if mark:                             # harness の shape_mark と同じ場所
+            z = min(12, h - 6)
+            self.marks.append((x + w - z - 4, y + 3, x + w - 4, y + 3 + z, f"{names[0]} の印"))
         if num is not None:
             self.use("badge")
-            self.badge(x + 3, y - 4, str(num))
+            self.badge(x + 6, y - 4, str(num))
         if tag:
-            self.tag(x + w - 4, y, tag)
+            self.tag(x + w - (24 if mark else 4), y, tag)     # 印のある形では、札を印の左へ寄せる
         return b
 
     def mark(self, cx, cy, s, col):
         """線の上に置く番号。輪の色は種類（凡例に言葉でも出す）。"""
         self.front.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="11" fill="{BG2}" stroke="{col}" stroke-width="2.6"/>')
-        self.text(cx, cy + 4.3, s, SUB, 700, T, "middle")
+        self.text(cx, cy + 4.3, s, SUB, 700, T, "middle", line=-1)      # 線の上に置く物なので、線との重なりは見ない
 
     def badge(self, cx, cy, s):
-        self.front.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="9.5" fill="{T}"/>')
+        self.marks.append((cx - 9, cy - 9, cx + 9, cy + 9, f"番号 {s}"))
+        self.front.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="9" fill="{T}"/>')
         self.front.append(f'<text x="{cx:g}" y="{cy + 4.3:g}" text-anchor="middle" font-size="12" '
                           f'font-weight="700" fill="{BG2}">{escape(s)}</text>')
 
@@ -209,6 +223,7 @@ class Fig:
         """未決などの札。箱の右上の角に載せる。"""
         w = tw(s, SUB) + 12
         self.use("tag")
+        self.marks.append((right - w, cy - 9, right, cy + 9, f"札 {s}"))
         self.front.append(f'<rect x="{right - w:g}" y="{cy - 9:g}" width="{w:g}" height="18" rx="9" '
                           f'fill="{BG2}" stroke="{WARN}" stroke-width="1.4"/>')
         self.text(right - w / 2, cy + 4.3, s, SUB, 700, WARN, "middle")
@@ -248,13 +263,17 @@ class Fig:
             if abs(x1 - x2) > .6 and abs(y1 - y2) > .6:
                 self.err.append(f"斜めの線: {pts}")
             self.segs.append((x1, y1, x2, y2, len(self.lines), join))
+        if head:
+            self.tips.append((*pts[-1], abs(pts[-1][0] - pts[-2][0]) < .6))
+        if both:
+            self.tips.append((*pts[0], abs(pts[0][0] - pts[1][0]) < .6))
         self.use("dash" if dash else "solid")
         d = "M" + " L".join(f"{x:g} {y:g}" for x, y in pts)
         mk = (f' marker-end="url(#a{self.uid})"' if head else "") + (f' marker-start="url(#b{self.uid})"' if both else "")
         self.lines.append(f'<path d="{d}" fill="none" stroke="{M}" stroke-width="1.6"'
                           f'{" stroke-dasharray=" + chr(34) + "6 4" + chr(34) if dash else ""}{mk}/>')
         if label:
-            self.text(at[0], at[1], label, SUB, 400, T, anchor, bg=True)
+            self.text(at[0], at[1], label, SUB, 400, T, anchor, bg=True, line=len(self.lines) - 1)
 
     def use(self, k):
         if k not in self.used:
@@ -336,6 +355,27 @@ class Fig:
             for b in self.texts[i + 1:]:
                 if min(a[2], b[2]) - max(a[0], b[0]) > 2 and min(a[3], b[3]) - max(a[1], b[1]) > 2:
                     self.err.append(f"字が重なる: {a[4]} / {b[4]}")
+        # 字の上を通る線
+        for x0, y0, x1, y1, t, own in self.texts:
+            for a, b, c, d, no, _ in self.segs:
+                if own not in (no, -1) and max(a, c) > x0 - 1 and min(a, c) < x1 + 1 and max(b, d) > y0 + 1 and min(b, d) < y1 - 1:
+                    self.err.append(f"線が字の上を通る: {t} ({a:g},{b:g})-({c:g},{d:g})")
+        # 札・番号・印どうし、字、線（矢印の先を含む。先は幅 9 なので 4 広げて見る）
+        hit = lambda p, q, m=0.0: min(p[2], q[2]) - max(p[0], q[0]) > -m and min(p[3], q[3]) - max(p[1], q[1]) > -m
+        for i, a in enumerate(self.marks):
+            for b in self.marks[i + 1:]:
+                if hit(a, b):
+                    self.err.append(f"印と札が重なる: {a[4]} / {b[4]}")
+            for t in self.texts:
+                if hit(a, t, -2) and not a[4].endswith(" " + t[4]):
+                    self.err.append(f"印か札が字に重なる: {a[4]} / {t[4]}")
+            for x1, y1, x2, y2, no, _ in self.segs:
+                if hit(a, (min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2)), 3):
+                    self.err.append(f"線が印か札に近すぎる: {a[4]} ({x1:g},{y1:g})-({x2:g},{y2:g})")
+            for x2, y2, vert in self.tips:
+                tip = (x2 - 4.5, y2 - 9, x2 + 4.5, y2 + 9) if vert else (x2 - 9, y2 - 4.5, x2 + 9, y2 + 4.5)
+                if hit(a, tip, 2):
+                    self.err.append(f"矢印の先が印か札に隠れる: {a[4]} ({x2:g},{y2:g})")
         if ("dash" in self.used or "tag" in self.used or "future" in self.used or "diamond" in self.used
             or any(k.startswith("shape:") for k in self.used)) \
                 and not any(t[4] == "凡例" for t in self.texts):

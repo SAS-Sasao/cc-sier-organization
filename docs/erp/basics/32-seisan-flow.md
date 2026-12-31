@@ -146,119 +146,119 @@
   <rect x="122" y="122" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="153" y="140.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">販売</text>
   <text x="153" y="158.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">見込み</text>
-  <circle cx="125" cy="118" r="9.5" fill="var(--text)"/>
-  <text x="125" y="122.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">1</text>
+  <circle cx="128" cy="118" r="9" fill="var(--text)"/>
+  <text x="128" y="122.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">1</text>
   <rect x="122" y="184" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="153" y="211.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">生産計画</text>
-  <circle cx="125" cy="180" r="9.5" fill="var(--text)"/>
-  <text x="125" y="184.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">2</text>
+  <circle cx="128" cy="180" r="9" fill="var(--text)"/>
+  <text x="128" y="184.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">2</text>
   <rect x="199.5" y="60" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="230.5" y="78.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">注文・</text>
   <text x="230.5" y="96.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">内示</text>
-  <circle cx="202.5" cy="56" r="9.5" fill="var(--text)"/>
-  <text x="202.5" y="60.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">3</text>
+  <circle cx="205.5" cy="56" r="9" fill="var(--text)"/>
+  <text x="205.5" y="60.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">3</text>
   <rect x="199.5" y="122" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="230.5" y="149.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">受注登録</text>
-  <circle cx="202.5" cy="118" r="9.5" fill="var(--text)"/>
-  <text x="202.5" y="122.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">4</text>
+  <circle cx="205.5" cy="118" r="9" fill="var(--text)"/>
+  <text x="205.5" y="122.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">4</text>
   <rect x="199.5" y="184" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="230.5" y="211.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">納期見積</text>
-  <circle cx="202.5" cy="180" r="9.5" fill="var(--text)"/>
-  <text x="202.5" y="184.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">5</text>
+  <circle cx="205.5" cy="180" r="9" fill="var(--text)"/>
+  <text x="205.5" y="184.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">5</text>
   <rect x="277" y="122" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="308" y="149.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">納期回答</text>
-  <circle cx="280" cy="118" r="9.5" fill="var(--text)"/>
-  <text x="280" y="122.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">6</text>
+  <circle cx="283" cy="118" r="9" fill="var(--text)"/>
+  <text x="283" y="122.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">6</text>
   <rect x="354.5" y="184" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="385.5" y="202.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">所要量</text>
   <text x="385.5" y="220.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">計算</text>
-  <circle cx="357.5" cy="180" r="9.5" fill="var(--text)"/>
-  <text x="357.5" y="184.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">7</text>
+  <circle cx="360.5" cy="180" r="9" fill="var(--text)"/>
+  <text x="360.5" y="184.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">7</text>
   <rect x="432" y="184" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="463" y="202.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">製造指図</text>
   <text x="463" y="220.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">確定</text>
-  <circle cx="435" cy="180" r="9.5" fill="var(--text)"/>
-  <text x="435" y="184.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">8</text>
+  <circle cx="438" cy="180" r="9" fill="var(--text)"/>
+  <text x="438" y="184.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">8</text>
   <rect x="432" y="246" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="463" y="264.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">購買・</text>
   <text x="463" y="282.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">外注注文</text>
-  <circle cx="435" cy="242" r="9.5" fill="var(--text)"/>
-  <text x="435" y="246.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">9</text>
+  <circle cx="438" cy="242" r="9" fill="var(--text)"/>
+  <text x="438" y="246.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">9</text>
   <rect x="432" y="308" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="463" y="335.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">納入</text>
-  <circle cx="435" cy="304" r="9.5" fill="var(--text)"/>
-  <text x="435" y="308.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">10</text>
+  <circle cx="438" cy="304" r="9" fill="var(--text)"/>
+  <text x="438" y="308.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">10</text>
   <rect x="432" y="370" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="463" y="397.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">受入</text>
-  <circle cx="435" cy="366" r="9.5" fill="var(--text)"/>
-  <text x="435" y="370.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">11</text>
+  <circle cx="438" cy="366" r="9" fill="var(--text)"/>
+  <text x="438" y="370.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">11</text>
   <rect x="432" y="432" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="463" y="459.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">受入検査</text>
-  <circle cx="435" cy="428" r="9.5" fill="var(--text)"/>
-  <text x="435" y="432.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">12</text>
+  <circle cx="438" cy="428" r="9" fill="var(--text)"/>
+  <text x="438" y="432.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">12</text>
   <rect x="509.5" y="184" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="540.5" y="202.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">現場への</text>
   <text x="540.5" y="220.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">指示</text>
-  <circle cx="512.5" cy="180" r="9.5" fill="var(--text)"/>
-  <text x="512.5" y="184.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">13</text>
+  <circle cx="515.5" cy="180" r="9" fill="var(--text)"/>
+  <text x="515.5" y="184.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">13</text>
   <rect x="509.5" y="370" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="540.5" y="397.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">材料出庫</text>
-  <circle cx="512.5" cy="366" r="9.5" fill="var(--text)"/>
-  <text x="512.5" y="370.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">14</text>
+  <circle cx="515.5" cy="366" r="9" fill="var(--text)"/>
+  <text x="515.5" y="370.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">14</text>
   <rect x="509.5" y="494" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="540.5" y="512.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">製造・</text>
   <text x="540.5" y="530.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">実績記録</text>
-  <circle cx="512.5" cy="490" r="9.5" fill="var(--text)"/>
-  <text x="512.5" y="494.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">15</text>
+  <circle cx="515.5" cy="490" r="9" fill="var(--text)"/>
+  <text x="515.5" y="494.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">15</text>
   <rect x="587" y="184" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="618" y="211.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">進捗確認</text>
-  <circle cx="590" cy="180" r="9.5" fill="var(--text)"/>
-  <text x="590" y="184.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">16</text>
+  <circle cx="593" cy="180" r="9" fill="var(--text)"/>
+  <text x="593" y="184.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">16</text>
   <rect x="587" y="432" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="618" y="450.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">完成品</text>
   <text x="618" y="468.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">検査</text>
-  <circle cx="590" cy="428" r="9.5" fill="var(--text)"/>
-  <text x="590" y="432.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">17</text>
+  <circle cx="593" cy="428" r="9" fill="var(--text)"/>
+  <text x="593" y="432.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">17</text>
   <rect x="664.5" y="370" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="695.5" y="397.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">製品入庫</text>
-  <circle cx="667.5" cy="366" r="9.5" fill="var(--text)"/>
-  <text x="667.5" y="370.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">18</text>
+  <circle cx="670.5" cy="366" r="9" fill="var(--text)"/>
+  <text x="670.5" y="370.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">18</text>
   <path d="M695.5 431 L726.5 455 L695.5 479 L664.5 455 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="695.5" y="459.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">合格か</text>
   <rect x="742" y="122" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="773" y="149.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">出荷指示</text>
-  <circle cx="745" cy="118" r="9.5" fill="var(--text)"/>
-  <text x="745" y="122.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">19</text>
+  <circle cx="748" cy="118" r="9" fill="var(--text)"/>
+  <text x="748" y="122.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">19</text>
   <rect x="819.5" y="370" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="850.5" y="397.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">出荷</text>
-  <circle cx="822.5" cy="366" r="9.5" fill="var(--text)"/>
-  <text x="822.5" y="370.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">20</text>
+  <circle cx="825.5" cy="366" r="9" fill="var(--text)"/>
+  <text x="825.5" y="370.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">20</text>
   <rect x="819.5" y="60" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="850.5" y="87.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">検収</text>
-  <circle cx="822.5" cy="56" r="9.5" fill="var(--text)"/>
-  <text x="822.5" y="60.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">21</text>
+  <circle cx="825.5" cy="56" r="9" fill="var(--text)"/>
+  <text x="825.5" y="60.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">21</text>
   <rect x="819.5" y="589" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="850.5" y="607.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">売上計上</text>
-  <text x="850.5" y="625.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">・請求</text>
-  <circle cx="822.5" cy="585" r="9.5" fill="var(--text)"/>
-  <text x="822.5" y="589.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">22</text>
+  <text x="850.5" y="625.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">と請求</text>
+  <circle cx="825.5" cy="585" r="9" fill="var(--text)"/>
+  <text x="825.5" y="589.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">22</text>
   <rect x="897" y="370" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="928" y="397.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">棚卸</text>
-  <circle cx="900" cy="366" r="9.5" fill="var(--text)"/>
-  <text x="900" y="370.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">23</text>
+  <circle cx="903" cy="366" r="9" fill="var(--text)"/>
+  <text x="903" y="370.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">23</text>
   <rect x="897" y="589" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="928" y="616.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">支払</text>
-  <circle cx="900" cy="585" r="9.5" fill="var(--text)"/>
-  <text x="900" y="589.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">24</text>
+  <circle cx="903" cy="585" r="9" fill="var(--text)"/>
+  <text x="903" y="589.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">24</text>
   <rect x="974.5" y="589" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="1005.5" y="607.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">原価計算</text>
-  <text x="1005.5" y="625.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">・月締め</text>
-  <circle cx="977.5" cy="585" r="9.5" fill="var(--text)"/>
-  <text x="977.5" y="589.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">25</text>
+  <text x="1005.5" y="625.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">と月締め</text>
+  <circle cx="980.5" cy="585" r="9" fill="var(--text)"/>
+  <text x="980.5" y="589.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">25</text>
   <rect x="974.5" y="184" width="62" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="1005.5" y="211.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">振り返り</text>
-  <circle cx="977.5" cy="180" r="9.5" fill="var(--text)"/>
-  <text x="977.5" y="184.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">26</text>
+  <circle cx="980.5" cy="180" r="9" fill="var(--text)"/>
+  <text x="980.5" y="184.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">26</text>
   <circle cx="105" cy="145" r="8" fill="var(--text)"/>
   <circle cx="162" cy="83" r="8" fill="var(--text)"/>
   <text x="583.25" y="161" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">遅れたら見直す</text>

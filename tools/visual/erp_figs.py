@@ -33,9 +33,9 @@ def seisan_flow_all() -> str:
     b18 = n(18, 8, 5, "製品入庫")
     dm = f.diamond(x(8) + BW / 2, b17.cy, BW, 48, "合格か")
     b19, b20 = n(19, 9, 1, "出荷指示"), n(20, 10, 5, "出荷")
-    b21, b22 = n(21, 10, 0, "検収"), n(22, 10, 8, "売上計上\n・請求")
+    b21, b22 = n(21, 10, 0, "検収"), n(22, 10, 8, "売上計上\nと請求")
     b23, b24 = n(23, 11, 5, "棚卸"), n(24, 11, 8, "支払")
-    b25, b26 = n(25, 12, 8, "原価計算\n・月締め"), n(26, 12, 2, "振り返り")
+    b25, b26 = n(25, 12, 8, "原価計算\nと月締め"), n(26, 12, 2, "振り返り")
 
     def g(a, b, dx=8):      # 列の間を通って、次の箱の左へ入る
         gx = b.x - dx
@@ -176,7 +176,7 @@ def architecture_v2() -> str:
     f.text(16, 20, "L1 利用者接点", SUB, 400, M); f.text(16, 40, "利用者", NAME, 700)
     us = cells(4, 48, [("社員・店舗スタッフ", "画面から使う", dict(glyph="user")), ("顧客企業の利用者", "自社の ID で入る", dict(glyph="user")),
                        ("外部システム・取引先", "API で受け渡す", dict(shape="external", tone="ext"))], gap=30)
-    f.frame(0, 84, W, 888, "GrowthNow 本体", icon="aws_cloud", sub="全業務アプリと全データを持つ。本番は AWS（D-12）・テナント方式")
+    f.frame(0, 84, W, 888, "GrowthNow 本体", icon="aws_cloud", sub=[(302, "全業務アプリと全データを持つ"), (616, "本番は AWS（D-12）・テナント方式")])
     layer(120, 82, "入口バー", "入口")
     en = cells(130, 62, [("画面", "TypeScript（枠組みは未決）", dict(shape="screen", icon="TypeScript")),
                          ("企業 SSO", ["Amazon Cognito", "SAML / OIDC"], dict(shape="auth", icon="Amazon Cognito")),
@@ -191,7 +191,7 @@ def architecture_v2() -> str:
     layer(430, 112, "L4 サービス HUB", "すぐに要る\n共通の処理")
     f.tag(96, 516, "未決 N21")
     sv = cells(446, 80, [("同期 API", ["REST + JSON・OpenAPI", "認証は Cognito の JWT"], dict(shape="api")),
-                         ("共通トランザクション", ["採番・二重の防止・引当", "・与信の残り"], dict(shape="app")),
+                         ("共通トランザクション", ["採番・二重の防止・", "引当・与信の残り"], dict(shape="app")),
                          ("イベント", ["Outbox から送る", "EventBridge・SQS（仮）"], dict(shape="queue", icon=("Amazon EventBridge", "Amazon SQS"))),
                          ("仕訳ゲートウェイ", ["業務の結果を仕訳にする", "会計への道は 1 本だけ"], dict(shape="app"))], gap=26, tone="sys")
     layer(602, 150, "L5 データ基盤", "データ HUB\n（唯一の\n正式データ）")
@@ -216,7 +216,7 @@ def architecture_v2() -> str:
                          ("組み込み BI", ["「BI 不要」の実体"], dict(shape="screen")), ("非構造データ処理", ["OCR・文字起こし"], dict(shape="batch"))], future=True)
     layer(908, 56, "横断 3 帯", "全部に効く")
     cells(915, 42, [("A 認証・認可・テナント", "Aurora の行の権限（RLS）", dict(shape="auth", tag="未決 Q-03")),
-                    ("B 監査・記録・法令", "操作記録・電帳法・S3 Object Lock", dict(shape="app")), ("C 運用", "締めと夜間のジョブ・監視・リリース", dict(shape="monitor"))])
+                    ("B 監査・記録・法令", "操作記録・電帳法・S3 Object Lock", dict(shape="app")), ("C 運用", "締めと夜間のジョブ・監視・リリース", dict(shape="monitor"))], align="start")
     # 線
     for u, e in zip(us, en):
         f.link(u.bottom, e.top)
@@ -232,7 +232,7 @@ def architecture_v2() -> str:
         f.link(sv[i].right, sv[i + 1].left)
     f.link(sv[1].bottom, (sv[1].cx, 572), (da[1].cx, 572), (da[1].cx, YY), dash=True, label="確定した分を同期", at=(da[1].cx + 8, 592), anchor="start")
     f.link((1069, B3), (1069, 572), (da[2].cx, 572), (da[2].cx, YY), dash=True, label="アプリの確定した取引を同期", at=(da[2].cx + 8, 592), anchor="start")
-    f.link((md.cx, md.y), (md.cx, 572), (140, 572), (140, B3), dash=True, label="マスタを配信", at=(md.cx + 8, 592), anchor="start")
+    f.link((md.x + 40, md.y), (md.x + 40, 572), (140, 572), (140, B3), dash=True, label="マスタを配信", at=(md.x + 48, 592), anchor="start")
     f.link(md.right, (X, md.cy))
     f.link((da[1].cx, YY + DH), (da[1].cx, 796), dash=True, label="写しを送る", at=(da[1].cx + 8, 778), anchor="start")
     f.legend(990, {"shape:screen": "画面", "shape:auth": "認証", "shape:api": "API", "shape:app": "アプリ・処理", "shape:queue": "イベント（キュー）",
