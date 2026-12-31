@@ -471,7 +471,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>段階</th><th>扱うもの</th></tr></thead><tbody>
 <tr><td>① 依頼する</td><td>Issue（ラベル <code>ai:model-gen</code>）、Issue テンプレート <code>case-intake</code></td></tr>
 <tr><td>② 知識を読む</td><td><code>knowledge/</code> の <code>business/*.yaml</code>（業務の知識 K1）・<code>model/entities/*.yaml</code>（エンティティ台帳 K3）・<code>rules/</code> <code>arch/</code> <code>decisions/</code>（判定ルール・アーキ標準・決定と未決の K4〜K6）、<code>CLAUDE.md</code>・<code>.claude/</code>。読んだファイルの一覧は PR 本文に載せる</td></tr>
-<tr><td>③ 作る</td><td><code>proposals/{案件}/</code> の <code>entities-diff.yaml</code>（台帳の差分と判定の根拠）・ER 図・<strong>DDL 案</strong>（表・列・制約・RLS。<a href="../implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §5.6 の案を採る場合は、台帳の YAML から生成器が作る）、<code>arch.md</code>・<code>adr.md</code>（別の PR）、<strong>IaC のコード</strong>（インフラのリポジトリ。書き方は N41）</td></tr>
+<tr><td>③ 作る</td><td><code>proposals/{案件}/</code> の <code>entities-diff.yaml</code>（台帳の差分と判定の根拠）・ER 図・<strong>DDL 案</strong>（表・列・制約・RLS。<a href="../implementation/13-design-team.html">インプリメント設計「設計チーム」</a> §6 の案を採る場合は、台帳の YAML から生成器が作る）、<code>arch.md</code>・<code>adr.md</code>（別の PR）、<strong>IaC のコード</strong>（インフラのリポジトリ。書き方は N41）</td></tr>
 <tr><td>④ 確かめる</td><td>検査のプログラム <code>tools/validate/</code>（V1〜V8）、<code>schemas/</code>（JSON Schema）、チェック結果、L2 の講評、IaC の差分（反映の前に何が変わるか）</td></tr>
 <tr><td>⑤ 決める</td><td><code>CODEOWNERS</code>、PR のレビュー（承認の記録）</td></tr>
 <tr><td>⑥ 反映・還流</td><td><code>knowledge/</code> とタグ、<strong><code>db/migrations/</code></strong>（版番号つきの SQL）・<code>db/reference/</code>（リファレンス値。どちらも <a href="16-aurora-glue.html">Aurora と Glue への反映</a> §1・§2）、台帳と ER の HTML、task-log・Memory、環境（IaC で反映した状態）</td></tr>
@@ -566,7 +566,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a>（元の頁） / <a href="10-software-factory.html">ソフトウェアファクトリーの検討</a> / <a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 00:51</p>
+  <p class="updated">生成: 2027-01-01 01:08</p>
 </div>
 
 <div id="figBar">

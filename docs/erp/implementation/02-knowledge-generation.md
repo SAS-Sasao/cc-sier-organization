@@ -319,7 +319,7 @@ knowledge-repo/            ← 製品リポジトリの中か、知識専用か�
 | Hooks（手元の検査） | PR を出す前に、手元で V1〜V8 を走らせる（Actions の `validate` と同じスクリプト） | 本リポジトリの L0（`review-erp-docs.sh` を手で実行）が近い形。Hooks にはしていない |
 | L2 レビュー | 独立した文脈で採点する | `/company-erp` の L2 と同じ形 |
 
-- `data-architect` の DDL 案は、[インプリメント設計「エージェントチームとハーネス」](08-agent-teams.md) §5.6 の案を採る場合、台帳の YAML から生成器が作る
+- `data-architect` の DDL 案は、[インプリメント設計「設計チーム」](13-design-team.md) §6 の案を採る場合、台帳の YAML から生成器が作る
 
 ---
 
@@ -344,7 +344,7 @@ knowledge-repo/            ← 製品リポジトリの中か、知識専用か�
 | V4〜V6 | 生成の段階 G2。DDL が要る |
 | V7・V8 | 用語集と決定の YAML ができてから |
 
-DDL を台帳の YAML から生成する案（[インプリメント設計「エージェントチームとハーネス」](08-agent-teams.md) §5.6）を採れば、V4〜V6 は生成した DDL を読む。
+DDL を台帳の YAML から生成する案（[インプリメント設計「設計チーム」](13-design-team.md) §6）を採れば、V4〜V6 は生成した DDL を読む。
 
 ---
 

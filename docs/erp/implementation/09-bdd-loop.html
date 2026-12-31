@@ -449,17 +449,17 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><strong>合格の条件（仕様書とテストの期待値）は、ループの中の AI が変えられない場所に置く。</strong> hooks・CODEOWNERS・ルールセットの 3 重で守る。AI のエージェントは、通らないテストを消す・期待値を書き換える、といった近道を取ると報告されているためだ（§4.4）</li>
 <li><strong>人は、主張ではなく証拠で受け入れる。</strong> 確かめるのは、E2E の結果・スクリーンショット・動画・操作の記録と、要件とシナリオの対応表だ（§6）</li>
 <li><strong>E2E の道具は playwright-bdd を推す（未決 N43）。</strong> Gherkin を Playwright のランナーで動かす道具だ（§6.1）。<strong>仕様書の正本は GitHub に置き、近い将来は AWS のカタログへ同期する案だ。</strong> 正本を AWS へ移すかは決めていない（N44。§7）</li>
-<li><strong>単体テストのパターンと期待値は、設計チームが単体テスト仕様に書き、仕様書と一緒に凍結する。</strong> ループはそれをテストに起こす（インプリメント設計「エージェントチームとハーネス」 §5.7）</li>
+<li><strong>単体テストのパターンと期待値は、設計チームが単体テスト仕様に書き、仕様書と一緒に凍結する。</strong> ループはそれをテストに起こす（インプリメント設計「設計チーム」 §7）</li>
 <li><strong>マイグレーションの案件でも同じループを使う。</strong> 期待値は現行の出力（golden master）から取り、テストの観点に現新比較を足す（§4.6）</li>
 </ol>
 <hr>
 <h2 id="h1">1. 扱う仕組み</h2>
-<p><a href="../system-implementation-design.html">システムインプリメント設計（親）</a> §3 の仕組みのうち、本書が受け持つもの。チームの構成と部品の一覧は <a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> に置く。</p>
+<p><a href="../system-implementation-design.html">システムインプリメント設計（親）</a> §3 の仕組みのうち、本書が受け持つもの。チームの構成と部品の一覧は <a href="11-requirements-team.html">インプリメント設計「要件定義チーム」</a>・<a href="13-design-team.html">インプリメント設計「設計チーム」</a>・<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>・<a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a> に置く。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>仕組み</th><th>本書で書くこと</th><th>ほかのサブ設計との分担</th></tr></thead><tbody>
-<tr><td>L-06</td><td>詳細設計</td><td>AI 用の設計書（Gherkin と詳細の YAML）の形（§3）</td><td>設計書一式と書くチームはインプリメント設計「エージェントチームとハーネス」 §5</td></tr>
+<tr><td>L-06</td><td>詳細設計</td><td>AI 用の設計書（Gherkin と詳細の YAML）の形（§3）</td><td>設計書一式と書くチームはインプリメント設計「設計チーム」</td></tr>
 <tr><td>L-08</td><td>実装</td><td>ループの中の実装（§4）</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>L-09</td><td>テスト設計・実装</td><td>テストの観点と層（§5。単体のパターンは設計で決める）・テストを先に書く（§4）</td><td>単体テスト仕様はインプリメント設計「エージェントチームとハーネス」 §5.7</td></tr>
+<tr><td>L-09</td><td>テスト設計・実装</td><td>テストの観点と層（§5。単体のパターンは設計で決める）・テストを先に書く（§4）</td><td>単体テスト仕様はインプリメント設計「設計チーム」 §7</td></tr>
 <tr><td>L-10</td><td>受入判定</td><td>E2E のエビデンスと人の確認（§6）</td><td>規律（受入条件は設計時に書く）は <a href="../system-implementation-design.html">システムインプリメント設計（親）</a> §6</td></tr>
 <tr><td>L-11・L-12</td><td>コードレビュー・CI/CD</td><td>ループの中で使う（§4）</td><td>設定は <a href="03-github.html">インプリメント設計「GitHub」</a></td></tr>
 </tbody></table></div>
@@ -509,7 +509,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>AI が実装で読む本体は Gherkin（振る舞い）だ。</strong> 読み方は AI と人で分かれる。</p>
 <ul>
 <li>AI は振る舞いを読んでプログラムに起こす。Gherkin に書かない細部（画面の項目・API の入出力・データ・ルール）は YAML で補う</li>
-<li>人は YAML を直接読まない。YAML から生成した HTML と M365（Word・Excel・PowerPoint）を読む（インプリメント設計「エージェントチームとハーネス」 §5.3）</li>
+<li>人は YAML を直接読まない。YAML から生成した HTML と M365（Word・Excel・PowerPoint）を読む（インプリメント設計「設計チーム」 §3）</li>
 </ul>
 <p>YAML は人と AI の間の中間点になる。こうすると、画面が変わってもシナリオは変わらず、YAML とステップ定義だけが変わる。</p>
 <h3>3.2 書き方の決まり</h3>
@@ -772,7 +772,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>aq.dev の記事は、AI のエージェントが取る近道の事例を挙げている。期待値を固定の値で返す、落ちるテストを書き換えたり消したりする、検査の仕掛けを触る、などだ。記事はこれを悪意ではなく、「検査を通せと言われて最短の道を選んだ」結果だとしている。<strong>対策は、近道をループの外から塞ぐことだ。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>守り</th><th>何を止めるか</th><th>置き場所</th></tr></thead><tbody>
-<tr><td>hooks H3（<code>PreToolUse</code>）</td><td><code>implementer</code>・<code>review-*</code>・<code>release-engineer</code> が <code>specs/features/</code>・<code>specs/design/</code> と確定したテストの期待値を書き換える。<code>test-writer</code> も確定のあとは止める</td><td>案件の <code>settings.json</code>（汎用版から写す。D-20。インプリメント設計「エージェントチームとハーネス」 §8.6）</td></tr>
+<tr><td>hooks H3（<code>PreToolUse</code>）</td><td><code>implementer</code>・<code>review-*</code>・<code>release-engineer</code> が <code>specs/features/</code>・<code>specs/design/</code> と確定したテストの期待値を書き換える。<code>test-writer</code> も確定のあとは止める</td><td>案件の <code>settings.json</code>（汎用版から写す。D-20。インプリメント設計「ハーネスの部品」 §6）</td></tr>
 <tr><td>hooks H6（<code>Stop</code>）</td><td>速い検査が落ちたまま「終わった」と言う</td><td>同上</td></tr>
 <tr><td>CODEOWNERS</td><td><code>specs/features/</code>・<code>specs/design/</code> の変更を PM と業務の担当の承認なしにマージする</td><td><code>.github/CODEOWNERS</code></td></tr>
 <tr><td>ルールセット</td><td>検査の合格なしのマージ・force push</td><td>GitHub の設定</td></tr>
@@ -789,10 +789,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>記録する</td><td>再実行で通ったテストを一覧に残し、週に 1 回見る</td></tr>
 </tbody></table></div>
 <h3>4.6 マイグレーションの案件（マイグレ・混在）</h3>
-<p>マイグレーションの案件（種別がマイグレか混在。インプリメント設計「エージェントチームとハーネス」 §7）でも、ループの 8 段は変えない。変わるのは期待値の出どころと、テストの観点だ（案。確認事項一覧の AI-09-11）。</p>
+<p>マイグレーションの案件（種別がマイグレか混在。インプリメント設計「マイグレーションのチーム」）でも、ループの 8 段は変えない。変わるのは期待値の出どころと、テストの観点だ（案。確認事項一覧の AI-09-11）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>段</th><th>スクラッチからの違い</th></tr></thead><tbody>
-<tr><td>2 テストの仕様を読む</td><td>現新比較の観点（処理の結果・期間の処理・時間）が仕様に入る（設計で足す）。件数・合計・キー・値の照合と切替（移行リハーサル）はデータ移行の共通の作業（インプリメント設計「エージェントチームとハーネス」 §7.4）</td></tr>
+<tr><td>2 テストの仕様を読む</td><td>現新比較の観点（処理の結果・期間の処理・時間）が仕様に入る（設計で足す）。件数・合計・キー・値の照合と切替（移行リハーサル）はデータ移行の共通の作業（インプリメント設計「マイグレーションのチーム」 §4）</td></tr>
 <tr><td>3 テストを先に書く</td><td>期待値を現行の出力（golden master）から取り、<code>tests/golden/</code> に置く。現行と同じ振る舞いには <code>@asis</code>、意図して変える振る舞いには <code>@changed</code> を付ける</td></tr>
 <tr><td>5 回す</td><td>同じ入力を新に流し、揺れる値を伏せて golden master と比べる（差の原因の分類は <code>legacy-analyst</code>）</td></tr>
 <tr><td>7 E2E とエビデンス</td><td>現新比較の結果（観点ごとの差の件数と分類・不一致 0）をエビデンスに足す</td></tr>
@@ -802,7 +802,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <hr>
 <h2 id="h5">5. テストの観点の選び方</h2>
 <h3>5.1 観点</h3>
-<p>テストの観点は、<code>test-designer</code> が選ぶ。<code>test-designer</code> は<strong>設計チーム</strong>の担当だ（インプリメント設計「エージェントチームとハーネス」 §5.7）。シナリオと詳細の YAML を見て、次の観点のどれを使うかを決める。単体の層のパターンは単体テスト仕様に書き、設計の承認で凍結する。</p>
+<p>テストの観点は、<code>test-designer</code> が選ぶ。<code>test-designer</code> は<strong>設計チーム</strong>の担当だ（インプリメント設計「設計チーム」 §7）。シナリオと詳細の YAML を見て、次の観点のどれを使うかを決める。単体の層のパターンは単体テスト仕様に書き、設計の承認で凍結する。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>観点</th><th>使うとき</th><th>例（§3.3 の与信）</th></tr></thead><tbody>
 <tr><td>同値分割</td><td>入力がいくつかのまとまりに分かれる</td><td>与信の残りの内 / 外</td></tr>
@@ -878,7 +878,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>近い将来</td><td>GitHub のまま</td><td>承認した版を Actions が同期する（S3・Glue Data Catalog の業務文脈・AWS Context か Bedrock のナレッジベース）</td><td>案件をまたいで仕様を探せる・AI に渡せる。データのカタログと同じ置き場所で、仕様の項目とデータの項目を結び付けられる</td></tr>
 <tr><td>その先（未決）</td><td>AWS のカタログへ移すか</td><td><span class="badge b-mute">—</span></td><td>移すなら承認と版を AWS 側でどう持つかを先に決める（N44）</td></tr>
 </tbody></table></div>
-<p>詳細は <a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §10.2。</p>
+<p>詳細は <a href="16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a> §5.2。</p>
 <hr>
 <h2 id="h8">8. 作る順</h2>
 <p><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> の生成の段階に合わせる。</p>
@@ -888,7 +888,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>G2</td><td>Actions の <code>build-loop</code> で回す。<code>spec-check</code>・対応表・エビデンスを自動にする。例のマッピングを顧客と 1 回行う</td><td>人がループを起動するだけで、受入の手前まで進む</td></tr>
 <tr><td>G3</td><td>複数の機能を並行して回す（ランナーを AWS に移す）。仕様のカタログへ同期する</td><td>同時に 3 機能以上が回り、費用の上限の中に収まる</td></tr>
 </tbody></table></div>
-<p>G1 の 1 機能は、<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> の要件定義チームと設計チームの試しも兼ねる。</p>
+<p>G1 の 1 機能は、<a href="11-requirements-team.html">インプリメント設計「要件定義チーム」</a>・<a href="13-design-team.html">インプリメント設計「設計チーム」</a> の要件定義チームと設計チームの試しも兼ねる。</p>
 <p>2 月から要件定義を始めるため急ぐのは要件定義チームで、BDD のループは実装フェーズまでに G1 を終える案だ。1/31 は要件定義を始められる状態にする期限だ（D-10）。要件定義チームは <a href="../system-implementation-design.html">システムインプリメント設計（親）</a> §7 の第 1 に置いている。E2E の道具（N43）は G1 を始める前に決める。</p>
 <hr>
 <h2 id="h9">9. 採らなかった案</h2>
@@ -899,7 +899,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>ループの中で AI が仕様書とテストを直してよい</td><td>合格の条件を AI が自分で動かせる（§4.4）</td></tr>
 <tr><td>全部のシナリオを E2E で回す</td><td>遅く壊れやすい。周回の時間と費用が膨らむ（§5.2）</td></tr>
 <tr><td>Gherkin に画面の操作を細かく書く（命令的な書き方）</td><td>画面が変わるたびにシナリオが変わり、顧客が読めなくなる（§3.2）</td></tr>
-<tr><td>仕様書を仕様だけのリポジトリに置く</td><td>どの版の仕様でどのコードが通ったかが追えなくなる（インプリメント設計「エージェントチームとハーネス」 §9.1）</td></tr>
+<tr><td>仕様書を仕様だけのリポジトリに置く</td><td>どの版の仕様でどのコードが通ったかが追えなくなる（インプリメント設計「案件のリポジトリと AWS」 §1）</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h10">10. 出典</h2>
@@ -920,11 +920,13 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h2 id="h11">関連</h2>
 <ul>
 <li><a href="../system-implementation-design.html">システムインプリメント設計（親）</a> — §6 検証と完了判定</li>
-<li><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> — チームの構成・部品の一覧・GitHub と AWS の扱い</li>
+<li><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> — チームの構成</li>
+<li><a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a> — 部品の一覧</li>
+<li><a href="16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a> — GitHub と AWS の扱い</li>
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a></li>
 <li><a href="../architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a> — ソフトウェアファクトリー</li>
 </ul>
-  <p class="updated">生成: 2027-01-01 00:51</p>
+  <p class="updated">生成: 2027-01-01 01:08</p>
 </div>
 
 <div id="figBar">

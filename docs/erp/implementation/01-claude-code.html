@@ -543,7 +543,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <!-- /diagram:o-05 -->
 <p><code>commands/</code>（カスタムスラッシュコマンド）は、この単位に入れない。Skills に統合済みで、公式ドキュメントの <code>/slash-commands</code> は <code>/skills</code> へリダイレクトする。</p>
 <h3>2.1 リポジトリ初期構成（L-01）</h3>
-<p>案件リポジトリに最初から入れるもの。<strong>AI 駆動開発の案件（要件定義・設計・実装のエージェントチームで回す形）のリポジトリの構成は、<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §9.2 が正本</strong>である。下の構成はその前に置いた素案だ。</p>
+<p>案件リポジトリに最初から入れるもの。<strong>AI 駆動開発の案件（要件定義・設計・実装のエージェントチームで回す形）のリポジトリの構成は、<a href="16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a> §2 が正本</strong>である。下の構成はその前に置いた素案だ。</p>
 <p>正本の構成の要点は次のとおり。</p>
 <ul>
 <li>リポジトリはアプリとインフラの 2 つ</li>
@@ -577,7 +577,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>レビュー系</td><td><strong>観点ごとに分ける</strong>（decision-cockpit の 3 観点レビュアーが参考）</td></tr>
 </tbody></table></div>
 <blockquote><strong>レビューは観点を分けたほうが効く。</strong> 同じ指示の複数実行は同じ見落としをするが、観点が違えば別の穴を見つける。</blockquote>
-<p>要件定義・設計・実装の 3 チームで要る Subagent と Skill の一覧（約 30 と約 20。マイグレのチームの分を含む）は <a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §8 に置く。本節は作り方の決まりだけを持つ。</p>
+<p>要件定義・設計・実装の 3 チームで要る Subagent と Skill の一覧（約 30 と約 20。マイグレのチームの分を含む）は <a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a>に置く。本節は作り方の決まりだけを持つ。</p>
 <h3>2.3 Skill カタログ（X-02）</h3>
 <p>工程の仕組み（L-01〜L-21）に対応させる。足りないものは<a href="../system-implementation-design.html">システムインプリメント設計</a> §7（作る順）で作る。</p>
 <div class="table-wrap"><table>
@@ -595,7 +595,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>案件を越えるか</td><td>案件固有 / 人固有 / 組織共通を分ける</td></tr>
 </tbody></table></div>
 <h3>2.5 ハーネスの配布（X-05。D-20）</h3>
-<p><strong>GrowthNow の案件のハーネス（Skill・Subagent・hooks・ルール・検査）は Plugin では配らない</strong>（D-20: ハーネスの配り方。<a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §8.1・§8.9）。</p>
+<p><strong>GrowthNow の案件のハーネス（Skill・Subagent・hooks・ルール・検査）は Plugin では配らない</strong>（D-20: ハーネスの配り方。<a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a> §1・<a href="17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a> §1）。</p>
 <ul>
 <li>汎用版のリポジトリ（<code>SAS-Sasao/growthnow-harness</code>）から案件のリポジトリを作るときに写す</li>
 <li>直しは同期のコマンドの PR で届ける</li>
@@ -620,7 +620,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> — この環境の上で動く生成の仕組み</li>
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> — PR・Actions・承認の設定</li>
 </ul>
-  <p class="updated">生成: 2027-01-01 00:51</p>
+  <p class="updated">生成: 2027-01-01 01:08</p>
 </div>
 
 <div id="figBar">

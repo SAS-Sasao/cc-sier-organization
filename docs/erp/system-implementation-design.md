@@ -3,12 +3,12 @@
 | 項目 | 内容 |
 |---|---|
 | 作成日 | 2026-12-07 |
-| ドキュメント種別 | 方式設計（親・v0.2 素案）。詳細は [サブ設計 10 本](implementation/index.html) |
+| ドキュメント種別 | 方式設計（親・v0.2 素案）。詳細は [サブ設計 10 本と、08 を分けた 7 頁](implementation/index.html) |
 | 文書 ID | **AI-00** |
 | 領域 | AI 駆動開発 |
 | 段階 | 事前整理 |
 | 成果物 | E-3・E-5 |
-| 更新日 | 2026-12-31 |
+| 更新日 | 2027-01-01 |
 | 対象 | AI 駆動開発で案件を実装するための仕組み一式 |
 | 前提 | Claude Code × GitHub（`gh` 操作） / 本番は AWS、PoC 段階は Vercel（D-12） / 開発環境は Ubuntu と Docker（D-21） |
 | 履歴・確認事項 | [改版履歴](revision-history.md) ・ [確認事項一覧](verification-items.md) ・ [未決事項台帳](open-questions.md) |
@@ -791,7 +791,7 @@ IaC（L-13）と監視・障害対応（L-15）は、IaC のコードを G1 か�
   <text x="170" y="310.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">L-05 / L-07 / X-13 / X-14</text>
   <rect x="8" y="334" width="324" height="74" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="170" y="358.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">08 エージェントチームとハーネス</text>
-  <text x="170" y="375.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">要件定義・設計・実装の 3 チーム・hooks</text>
+  <text x="170" y="375.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">3 チームと hooks（詳しくは 11〜17 の 7 頁）</text>
   <text x="170" y="392.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">L-02〜L-04 / L-06 / X-09</text>
   <rect x="8" y="416" width="324" height="74" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="170" y="440.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">09 BDD のループ</text>
@@ -852,6 +852,15 @@ IaC（L-13）と監視・障害対応（L-15）は、IaC のコードを G1 か�
 | 08 | [エージェントチームとハーネス](implementation/08-agent-teams.md) | L-02 / L-03 / L-04 / L-06 / L-13（IaC のリポジトリ）/ X-09（X-01〜X-03・X-07 の 3 チームの一覧）。マイグレーションは別のチーム（種別がマイグレか混在のときだけ呼ぶ） |
 | 09 | [BDD のループ](implementation/09-bdd-loop.md) | L-08 / L-09 / L-10（AI 用の設計書は L-06） |
 | 10 | [ハーネスの知見集](implementation/10-harness-lessons.md) | —（仕組みを持たない。エージェントチームとハーネスを汎用版と試しの案件（要件定義チームまで）で使って分かったこと） |
+| 11 | [要件定義チーム](implementation/11-requirements-team.md) | L-02 / L-03 / L-04 |
+| 12 | [要件定義の入力・問合せ・用語集](implementation/12-requirements-input.md) | L-02 |
+| 13 | [設計チーム](implementation/13-design-team.md) | L-06 |
+| 14 | [マイグレーションのチーム](implementation/14-migration-team.md) | —（親に項目なし） |
+| 15 | [ハーネスの部品](implementation/15-harness-parts.md) | X-09（X-01〜X-03・X-07 の 3 チームの一覧） |
+| 16 | [案件のリポジトリと AWS](implementation/16-project-repo.md) | L-13（IaC のリポジトリ） |
+| 17 | [汎用版と試しの結果](implementation/17-harness-trial.md) | —（仕組みを持たない） |
+
+11〜17 は、エージェントチームとハーネスの頁が長いため節の単位で分けた頁で、まとまりは元の頁と同じ（AI 駆動開発）だ。
 
 ### 5.1 分け方
 
@@ -877,7 +886,7 @@ IaC（L-13）と監視・障害対応（L-15）は、IaC のコードを G1 か�
 - 監視・障害対応（L-15）と図の生成（L-17）には、まだサブ設計がない。監視・障害対応の考え方は [環境のコード化と、運用保守の AI との協業](architecture/11-env-and-operation.md) §2 にある
 - 完了判定の規律（X-08）は §6 に置く
 - 受入判定（L-10）の仕組み（E2E のエビデンスと人の確認）は、インプリメント設計「BDD のループ」に置く
-- **§7 の作る順の第 1 にある要件定義（L-03）は、インプリメント設計「エージェントチームとハーネス」 §4 の要件定義チームとして作る。**
+- **§7 の作る順の第 1 にある要件定義（L-03）は、インプリメント設計「要件定義チーム」の要件定義チームとして作る。**
 - 過去の知識の取り込み（X-14）は、インプリメント設計「知識からデータモデル・アプリ構成を作る」に置く。使ってよい範囲（N31）が決まるまで中身は書かない
 
 ---
@@ -920,7 +929,7 @@ IaC（L-13）のコードは G1 から書く。環境への反映（L-13）と�
 
 ## 関連
 
-- [サブ設計（10 本）](implementation/index.html) — AI 駆動開発の環境 / 知識からデータモデル・アプリ構成を作る / GitHub / クラウド / プロダクトの標準 / ドキュメント生成 / 顧客からの改修受付 / エージェントチームとハーネス / BDD のループ / ハーネスの知見集
+- [サブ設計（10 本と、08 を分けた 7 頁）](implementation/index.html) — AI 駆動開発の環境 / 知識からデータモデル・アプリ構成を作る / GitHub / クラウド / プロダクトの標準 / ドキュメント生成 / 顧客からの改修受付 / エージェントチームとハーネス / BDD のループ / ハーネスの知見集
 - [PJ 運営ガイド](pj-operation-guide.md)
 - [未決事項台帳](open-questions.md)
 - [成果物一覧](requirements-deliverables.md)
