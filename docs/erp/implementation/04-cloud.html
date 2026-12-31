@@ -448,7 +448,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>生成の段階 G1〜G3 の意味は <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §6、<strong>製品そのものの配置（どのサービスに何を置くか）は <a href="../architecture/03-infrastructure.html">インフラ構成</a></strong> にある。</p>
 <hr>
 <h2 id="h1">1. 扱う仕組み</h2>
-<p>本書が受け持つのは、IaC（L-13）とリリース（L-14）の 2 つの工程の仕組みである。<strong>どちらも標準の手順はまだ無い</strong>（2026-12-07 実測）。仕組みごとの状況は <a href="../system-implementation-design.html">システムインプリメント設計</a> §4.2 にある。</p>
+<p>本書が受け持つのは、IaC（L-13）とリリース（L-14）の 2 つの工程の仕組みである。<strong>どちらも標準の手順はまだ無い</strong>（2026-12-07 実測）。仕組みごとの受け持ちは <a href="../system-implementation-design.html">システムインプリメント設計</a> §4.2 にある。</p>
 <hr>
 <h2 id="h2">2. AWS と Vercel の選び方</h2>
 <h3>2.1 選択基準（案）</h3>
@@ -474,7 +474,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>ほかに、PoC から本番へ移すときの扱いと、Vercel を扱う標準（いまは 0 件）が未決である（D-12 の残り）。</p>
 <hr>
 <h2 id="h3">3. AI 駆動開発で AWS を使うところ</h2>
-<p><strong>AWS を使うのは、知識の置き場所と DDL の適用が G3 から、環境と運用が AWS の検証環境ができたときからの案である。</strong> 検証環境はまだ無い（D-12）。<a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> のブループリント（直近。図 A-10）では、「ソリューション」の下段、破線の箱にあたる。</p>
+<p><strong>AWS を使うのは、知識の置き場所と DDL の適用が G3 から、環境と運用が AWS の検証環境ができたときからの案である。</strong> 検証環境はまだ無い（D-12）。<a href="../architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a> §1 の図 A-10 では、「ソリューション」の下段、破線の箱にあたる。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>図 A-10 の段階</th><th>時期</th><th>AWS のサービスと、すること</th><th>前提と、確認の状況</th></tr></thead><tbody>
 <tr><td>② 知識を読む</td><td>G3</td><td><strong>AWS Glue Data Catalog</strong>。Skill から検索 API を呼び、業務文脈つきのカタログを引く</td><td>業務文脈の機能が東京で使えるかは<strong>未確認</strong></td></tr>
@@ -500,7 +500,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="../architecture/03-infrastructure.html">インフラ構成</a> / <a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="../architecture/13-data-meaning.html">データの意味の管理</a>（Glue Data Catalog の調査） / <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>（生成の段階 G3） / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 01:57</p>
+  <p class="updated">生成: 2027-01-01 02:35</p>
 </div>
 
 <div id="figBar">

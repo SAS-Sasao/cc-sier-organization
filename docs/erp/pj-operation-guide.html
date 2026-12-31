@@ -474,7 +474,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>本書は「どう進めるか」を受け持つ。「どう作るか」は<a href="system-implementation-design.html">システムインプリメント設計</a>、「何を出すか」は<a href="requirements-deliverables.html">成果物一覧</a>、図の一覧は<a href="diagram-inventory.html">図の棚卸し</a>にある。</p>
 <hr>
 <h2 id="h1">0. このガイドの立ち位置</h2>
-<p><strong>人が読む運営ガイドだが、中身は AI 駆動開発の形に合わせて PJ を進めるための決めごとである。</strong> 開発の形は、直近と近い将来の 2 段で置く（<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §2。要約は §2.3）。2 段をどの仕組みで作るかは、<a href="system-implementation-design.html">システムインプリメント設計</a>にある。</p>
+<p><strong>人が読む運営ガイドだが、中身は AI 駆動開発の形に合わせて PJ を進めるための決めごとである。</strong> 開発の形は、直近と近い将来の 2 段で置く（<a href="architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a>。要約は §2.3）。2 段をどの仕組みで作るかは、<a href="system-implementation-design.html">システムインプリメント設計</a>にある。</p>
 <p>この形に合わせるため、従来のガイドから、人と AI の分担（§2.2・§2.3）と、完了の判定（何を証拠とし、どの変更を人が見るか。§12）が変わる。</p>
 <p><strong>開発の形が進めば、運営も改める。</strong> インプリメント設計が直近から近い将来へ進むとき、本ガイドも合わせて改める。一度には移らない（§2.3）。</p>
 <hr>
@@ -851,7 +851,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="1319.75" y="211.8" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">受注・請求</text>
   <text x="1454.25" y="211.8" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">在庫・残高 ◆</text>
   <text x="1588.75" y="211.8" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">伝票の連結 ◆</text>
-  <text x="1022" y="234" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">● ゴールデンマスタ（23 件）　◆ 共通トランザクション（4 件）　無印は共通コードか個別。全 63 件の抜粋</text>
+  <text x="1022" y="234" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">● ゴールデンマスタ　◆ 共通トランザクション　無印は共通コードか個別。一覧からの抜粋</text>
   <text x="1022" y="259" text-anchor="start" font-size="15.5" font-weight="700" fill="var(--text)">AI 駆動開発の輪（目指す構成）:</text>
   <text x="1656" y="259" text-anchor="end" font-size="12" font-weight="700" fill="var(--text)">人が決め、Claude Code が作り、GitHub で確かめて AWS に反映する</text>
   <text x="1022" y="277" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">行き来する物: Issue・knowledge/ の YAML・台帳の差分・ER 図・DDL 案・</text>
@@ -894,8 +894,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="1309" y="514.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">task-log・Memory</text>
   <text x="1309" y="531.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">将来は AWS Glue Data Catalog</text>
   <text x="1309" y="548.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">にも同期する</text>
-  <rect x="1380.45" y="443" width="56.88" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
-  <text x="1408.89" y="456.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N7</text>
+  <rect x="1368.45" y="443" width="68.88" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="1402.89" y="456.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">定義は N7</text>
   <text x="1133.33" y="360.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">依頼</text>
   <text x="1133.33" y="493.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">直す</text>
   <text x="1223.67" y="321" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">承認（main に入れるのは人）</text>
@@ -1077,8 +1077,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="1043.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">支える・渡す</text>
   <path d="M1133.8 16 L1167.8 16" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aOV)"/>
   <text x="1173.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">後から写す・移す</text>
-  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成。2 つの HUB とアプリどうしの連携は</text>
-  <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">まだ作っていない。AI 駆動開発の輪は、一部が動いている</text>
+  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成で、いま有る物の一覧ではない。</text>
+  <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">AI 駆動開発の輪の詳しい形は、図 A-36</text>
 </svg>
 </div>
 <div class="fig">
@@ -1427,7 +1427,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="428.75" y="820.3" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">受注・請求</text>
   <text x="553.25" y="820.3" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">在庫・残高 ◆</text>
   <text x="677.75" y="820.3" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">伝票の連結 ◆</text>
-  <text x="146" y="849" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">● ゴールデンマスタ（23 件）　◆ 共通トランザクション（4 件）　無印は共通コードか個別。全 63 件の抜粋</text>
+  <text x="146" y="849" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">● ゴールデンマスタ　◆ 共通トランザクション　無印は共通コードか個別。一覧からの抜粋</text>
   <text x="768" y="665" text-anchor="start" font-size="15.5" font-weight="700" fill="var(--text)">AI 駆動開発の輪（目指す構成）:</text>
   <text x="1021.18" y="665" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">人が決め、Claude Code が作り、GitHub で確かめて AWS に反映する</text>
   <text x="768" y="682" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">行き来する物: Issue・knowledge/ の YAML・台帳の差分・ER 図・DDL 案・構成案と ADR・検査の記録・Pages の文書</text>
@@ -1466,8 +1466,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="1171.5" y="814.25" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)">知識と記録</text>
   <text x="1171.5" y="832.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">knowledge/ とタグ（GitHub）・task-log・Memory</text>
   <text x="1171.5" y="849.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">将来は AWS Glue Data Catalog にも同期する</text>
-  <rect x="1318.12" y="778" width="56.88" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
-  <text x="1346.56" y="791.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N7</text>
+  <rect x="1306.12" y="778" width="68.88" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="1340.56" y="791.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">定義は N7</text>
   <text x="912" y="726.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">依頼</text>
   <text x="912" y="812.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">直す</text>
   <text x="1038.5" y="703" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">承認（main に入れるのは人）</text>
@@ -1631,8 +1631,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="1043.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">支える・渡す</text>
   <path d="M1133.8 16 L1167.8 16" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aOT)"/>
   <text x="1173.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">後から写す・移す</text>
-  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成。2 つの HUB とアプリどうしの連携は</text>
-  <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">まだ作っていない。AI 駆動開発の輪は、一部が動いている</text>
+  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成で、いま有る物の一覧ではない。</text>
+  <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">AI 駆動開発の輪の詳しい形は、図 A-36</text>
 </svg>
 </div>
 </div>
@@ -2060,7 +2060,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>製品の中の AI</td><td>Claude Code と Claude（チャット形式のものをカスタマイズして使う）に寄せる。呼ぶ経路とカスタマイズの形は未決</td><td>D-11</td></tr>
 <tr><td>AI の役割の実体</td><td>Subagent 定義・Skill・ルール（§2.5）</td><td><a href="system-implementation-design.html">システムインプリメント設計</a></td></tr>
 </tbody></table></div>
-<p>知識からデータモデルを作る流れで AI がどこまでやるかは、直近と近い将来で変わる。次の表は、運営に効く 4 行だけの要約である（全部の行は<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §2.3）。</p>
+<p>知識からデータモデルを作る流れで AI がどこまでやるかは、直近と近い将来で変わる。次の表は、運営に効く 4 行だけの要約である（全部の行は<a href="architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a> §2.5）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>直近（AI 駆動開発のブループリント。図 A-10・G1〜G2）</th><th>近い将来（GrowthNow のソフトウェアファクトリー。図 A-24・G3 以降。<strong>素案</strong>）</th></tr></thead><tbody>
 <tr><td>AI がやる範囲</td><td>データモデルと構成の<strong>案</strong>まで</td><td>設計 → 開発 → テスト → リリース → 打鍵 → 運用を AI のループで回す案</td></tr>
@@ -2456,7 +2456,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a> ・ <a href="open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="architecture/00-overview.html">アーキテクチャ全体像</a> / <a href="system-implementation-design.html">システムインプリメント設計</a> / <a href="open-questions.html">未決事項台帳</a> / <a href="requirements-deliverables.html">成果物一覧</a> / <a href="diagram-inventory.html">図の棚卸し（5W2H）</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 02:17</p>
+  <p class="updated">生成: 2027-01-01 02:35</p>
 </div>
 
 <div id="figBar">
@@ -2523,7 +2523,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     var figs = [].slice.call(w.children).filter(function(c){ return c.classList.contains('fig'); }),
         tabs = document.createElement('div');
     tabs.className = 'fig-tabs';
-    tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', '図の並べ方');
+    tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', '図の切り替え');
     function show(k){
       figs.forEach(function(f, i){ f.classList.toggle('on', i === k); f.classList.toggle('off', i !== k); });
       [].forEach.call(tabs.children, function(b, i){ b.setAttribute('aria-pressed', i === k ? 'true' : 'false'); });

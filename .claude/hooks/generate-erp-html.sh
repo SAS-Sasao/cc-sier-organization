@@ -765,7 +765,7 @@ SWITCH_JS = """
     var figs = [].slice.call(w.children).filter(function(c){ return c.classList.contains('fig'); }),
         tabs = document.createElement('div');
     tabs.className = 'fig-tabs';
-    tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', '図の並べ方');
+    tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', '図の切り替え');
     function show(k){
       figs.forEach(function(f, i){ f.classList.toggle('on', i === k); f.classList.toggle('off', i !== k); });
       [].forEach.call(tabs.children, function(b, i){ b.setAttribute('aria-pressed', i === k ? 'true' : 'false'); });
