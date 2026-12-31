@@ -428,7 +428,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <ol>
 <li>マスタデータ管理（MDM）は値の正本、メタデータ管理は意味の正本を扱う。2 つは別の仕事である</li>
 <li>製品共通の定義は、原本を GitHub に置いて PR で承認し、AWS のデータの台帳（Glue Data Catalog）へ反映する案である（未決。N7）。顧客ごとの用語は別に決める（N8）</li>
-<li>意味を AI エージェントに渡す製品の AWS Context は、東京に無い（2026-12-01 時点）。顧客のデータを東京に限るなら、当面の候補は Glue の検索である（東京で使えるかは未確認）</li>
+<li>意味を AI エージェントに渡す製品の AWS Context は、東京に無い（2026-12-01 時点）。顧客のデータを東京に限るなら、当面の候補は Glue の検索である（東京で使える。§5.1）</li>
 </ol>
 <h2 id="h0">全体の見取り図</h2>
 <p><strong>図 A-07</strong> データ管理の将来像</p>
@@ -818,7 +818,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>データ管理の段階</th><th>時期（案）</th><th>やること</th><th>前提</th></tr></thead><tbody>
 <tr><td><strong>1</strong></td><td>事前整理中（〜1 月）。1 月は任意の試行（事前整理の計画 3-3）</td><td><a href="14-entity-list.html">エンティティの一覧</a> の表を YAML にして GitHub に置く。PR と CODEOWNERS で承認し、Actions で検査する。Claude Code の Skill から読む</td><td><strong>N7</strong>（定義の原本を GitHub に置くか。12/26）。クラウド（D-12: 本番は AWS）の環境は要らない</td></tr>
-<tr><td><strong>2</strong></td><td>検証環境</td><td>Glue の自動検出を有効にし、Actions からフォーム・用語・参照リンクを書き込む。システムテーブルで登録漏れを点検する</td><td>AWS の検証環境（D-12 で本番は AWS と決定）、Glue の業務文脈・検索が東京で使えること（未確認）、<strong>Aurora のスキーマ情報の一般提供</strong>（いまはプレビュー）</td></tr>
+<tr><td><strong>2</strong></td><td>検証環境</td><td>Glue の自動検出を有効にし、Actions からフォーム・用語・参照リンクを書き込む。システムテーブルで登録漏れを点検する</td><td>AWS の検証環境（D-12 で本番は AWS と決定）、Glue の業務文脈・検索が東京で使えること（公式文書で確認。§5.1）、<strong>Aurora のスキーマ情報の一般提供</strong>（いまはプレビュー）</td></tr>
 <tr><td><strong>3</strong></td><td>本番・製品機能</td><td>Entity Resolution で名寄せ候補を出す。AWS Context でエージェントに渡す。顧客向けの用語集・指標定義を製品に載せる</td><td>東京での提供、費用の試算、Q-06（「BI ツール不要」の水準と指標定義の持ち主）</td></tr>
 </tbody></table></div>
 <p><strong>データ管理の段階 1 は、AWS の環境（D-12: 本番は AWS）を待たずに始められる</strong>（定義の原本を GitHub にすると決めれば。N7）。原本が GitHub にあれば、後でどのカタログを選んでも書き込み先を変えるだけで済む。</p>
@@ -867,7 +867,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>Issues / Projects</strong></td><td>依頼と進み具合を管理する</td><td>マスタの追加・変更の申請を受け付ける（<a href="04-data.html">データモデル</a> の「申請 → 承認」）。<strong>製品の画面で受けるかと比べる必要がある</strong></td><td><span class="badge b-mute">△</span></td><td>保留</td></tr>
 </tbody></table></div>
 <h3>4.3 Claude</h3>
-<p>AI エージェントへの橋渡しは 2 通りある。Claude Code が Skill から Glue の検索 API を直接呼ぶ形（re:Invent のデモの形）と、AWS Context を MCP でつなぐ形である。<strong>顧客のデータの置き場所を東京に限るなら、当面の候補は前者</strong>である。ただし、Glue の検索 API が東京で使えることが前提になる（未確認。<a href="../verification-items.html">確認事項一覧</a> の AR-05-2）。</p>
+<p>AI エージェントへの橋渡しは 2 通りある。Claude Code が Skill から Glue の検索 API を直接呼ぶ形（re:Invent のデモの形）と、AWS Context を MCP でつなぐ形である。<strong>顧客のデータの置き場所を東京に限るなら、当面の候補は前者</strong>である。Glue の検索 API は東京で使えると公式文書にあるが、呼んで試してはいない（<a href="../verification-items.html">確認事項一覧</a> の AR-05-2）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>機能</th><th>何をするか</th><th>GrowthNow での使い道</th><th>確認</th><th>判断（案）</th></tr></thead><tbody>
 <tr><td><strong>Claude Code + Skills</strong></td><td>手順を書いたファイルを読み込ませ、その手順で道具を使わせる</td><td>「カタログの引き方」を Skill にする（re:Invent のデモと同じ形）</td><td>○（記事 2）</td><td><strong>試す</strong>（データ管理の段階 1 から）</td></tr>
@@ -879,10 +879,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <hr>
 <h2 id="h5">5. 注意点</h2>
 <h3>5.1 リージョンとデータの置き場所</h3>
-<p>AWS Context は東京に無く、Glue の業務文脈も東京で使えるかを確かめていない。</p>
+<p>AWS Context は東京に無い。Glue の業務文脈・自動検出・検索は東京で使える（<a href="https://docs.aws.amazon.com/glue/latest/dg/catalog-supported-regions.html">公式文書</a>を 2027-01-01 に確認）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>製品</th><th>提供リージョン</th><th>確認</th></tr></thead><tbody>
-<tr><td>Glue 業務文脈など</td><td>商用 32 リージョン（業務文脈・自動検出・セマンティック検索）</td><td>発表で確認。<strong>東京が含まれるかは一覧を見ていない</strong></td></tr>
+<tr><td>Glue 業務文脈など</td><td>商用 32 リージョン（業務文脈・自動検出・セマンティック検索）</td><td>発表と、<a href="https://docs.aws.amazon.com/glue/latest/dg/catalog-supported-regions.html">対応する地域の表</a>で確認（2027-01-01）。<strong>東京を含む</strong></td></tr>
 <tr><td>Glue の Aurora 情報</td><td>Aurora PostgreSQL のスキーマ情報（テーブル・列など）は<strong>プレビュー</strong>。米国東部 2・米国西部（オレゴン）・アジア太平洋 4（<strong>東京を含む</strong>）・欧州 2 の 9 リージョン</td><td>公式ドキュメント（Asset types for AWS services）で確認。一般提供の時期は未確認</td></tr>
 <tr><td>Glue の外部連携</td><td>Snowflake・Databricks との連携は、Glue Data Catalog のある全リージョン</td><td>発表で確認</td></tr>
 <tr><td>AWS Context</td><td><strong>us-east-1 / us-west-2 / eu-west-1</strong>（2026-12-01 時点）</td><td>発表で確認。<strong>東京なし</strong></td></tr>
@@ -944,7 +944,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="05-data-future.html">データの置き場所と管理</a>（元の頁） / <a href="12-service-hub.html">サービス HUB の作り方</a> / <a href="04-data.html">データモデル</a> / <a href="14-entity-list.html">エンティティの一覧</a> / <a href="03-infrastructure.html">インフラ構成</a> / <a href="16-aurora-glue.html">Aurora と Glue への反映</a> / <a href="06-ai-driven-future.html">AI 駆動開発の将来像</a>（同じ知識を Claude Code の入力として使う） / <a href="../basics/60-metadata-hub.html">ERP 入門「メタデータハブ入門」</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 00:46</p>
+  <p class="updated">生成: 2027-01-01 01:10</p>
 </div>
 
 <div id="figBar">

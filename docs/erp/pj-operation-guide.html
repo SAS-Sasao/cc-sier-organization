@@ -475,7 +475,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>AI がやる範囲</td><td>データモデルと構成の<strong>案</strong>までとする</td><td>設計からリリース・運用までを AI のループで回す案</td></tr>
 <tr><td>人が見るところ</td><td>すべての PR</td><td>ループが止めて呼んだ例外、打鍵の結果、仕様、ラインを直す改善案の PR など（§2.3）</td></tr>
 </tbody></table></div>
-<p><strong>どちらの段もまだ作っていない</strong>（AI 駆動開発の将来像 §2）。表は目指す形で、いまの運営は表の直近より手前にある。</p>
+<p><strong>直近の段の骨組みは、架空の会社のお試し案件で動いている</strong>（AI 駆動開発の将来像の図 A-36）。要件・設計・実装を AI が作り、PR と検査を通して取り込む所までだ。GrowthNow のデータモデルを作る部品と、近い将来の段は、まだ無い。</p>
 <p>この形に合わせるため、従来のガイドから次の 3 つが変わる。</p>
 <ol>
 <li><strong>人と AI の分担が段で変わる</strong> — 誰が決め、誰が作り、誰が確かめるかを、直近と近い将来のそれぞれで決める（§2.2・§2.3）</li>
@@ -1083,8 +1083,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="1043.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">支える・渡す</text>
   <path d="M1133.8 16 L1167.8 16" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aOV)"/>
   <text x="1173.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">後から写す・移す</text>
-  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成。2 つの HUB・アプリどうしの連携・</text>
-  <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">AI 駆動開発の輪は、まだ作っていない</text>
+  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成。2 つの HUB とアプリどうしの連携は</text>
+  <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">まだ作っていない。AI 駆動開発の輪は、一部が動いている</text>
 </svg>
 </div>
 <div class="fig">
@@ -1637,8 +1637,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="1043.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">支える・渡す</text>
   <path d="M1133.8 16 L1167.8 16" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aOT)"/>
   <text x="1173.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">後から写す・移す</text>
-  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成。2 つの HUB・アプリどうしの連携・</text>
-  <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">AI 駆動開発の輪は、まだ作っていない</text>
+  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成。2 つの HUB とアプリどうしの連携は</text>
+  <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">まだ作っていない。AI 駆動開発の輪は、一部が動いている</text>
 </svg>
 </div>
 </div>
@@ -2077,7 +2077,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <p>AI に任せる範囲は、直近と近い将来で変わる（<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §2.3）。</p>
 <div class="table-wrap"><table>
-<thead><tr><th></th><th>直近（AI 駆動開発のブループリント。図 A-10・G1〜G2）</th><th>近い将来（GrowthNow のソフトウェアファクトリー。図 A-24・G3 以降。<strong>素案</strong>で、まだ作っていない）</th></tr></thead><tbody>
+<thead><tr><th></th><th>直近（AI 駆動開発のブループリント。図 A-10・G1〜G2）</th><th>近い将来（GrowthNow のソフトウェアファクトリー。図 A-24・G3 以降。<strong>素案</strong>）</th></tr></thead><tbody>
 <tr><td>AI がやる範囲</td><td>データモデルと構成の<strong>案</strong>まで</td><td>設計 → 開発 → テスト → リリース → 打鍵 → 運用を AI のループで回す案</td></tr>
 <tr><td>人の主な仕事</td><td>依頼を書く・案を読む・承認する（毎回）</td><td>知識ベースの整理、次のアプリの仕様と事業、打鍵の結果の確認、例外の判断</td></tr>
 <tr><td>人が見るところ</td><td>すべての PR</td><td>ループが止めて呼んだ例外、打鍵の結果、仕様、ラインを直す改善案の PR</td></tr>
@@ -2468,7 +2468,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2027-01-01 00:35</p>
+  <p class="updated">生成: 2027-01-01 01:10</p>
 </div>
 
 <div id="figBar">

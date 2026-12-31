@@ -428,7 +428,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <ol>
 <li>直近の図は 7 段階で、どの段階も人・AI・ソリューションの 3 つで読む</li>
 <li>近い将来の図は AI のループの工程で、人に回る条件と一緒に読む（素案）</li>
-<li>どちらもまだ作っていない。表は部品が揃ったときの姿だ</li>
+<li>表は部品が揃ったときの姿だ。いま動いているのは一部で、<a href="06-ai-driven-future.html">AI 駆動開発の将来像</a>の図 A-36 にある</li>
 </ol>
 <h2 id="h0">どこを見るか</h2>
 <div class="table-wrap"><table>
@@ -442,7 +442,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <hr>
 <h2 id="h1">1. 直近（A-10）の読み方</h2>
-<p>人が依頼し、AI が案を作り、人が決める。すべての部品が揃う生成の段階 G2 以降の姿で、いまはどれも作っていない（確認事項一覧の AR-06-1）。</p>
+<p>人が依頼し、AI が案を作り、人が決める。すべての部品が揃う生成の段階 G2 以降の姿だ。同じ骨組み（依頼 → 案 → 検査 → PR → main）は汎用版で動いているが、表に出る <code>model-gen</code>・<code>knowledge/</code>・検査 V1〜V8 と AWS への反映は、まだ無い（確認事項一覧の AR-06-1）。</p>
 <h3>1.1 段階ごとの担当と道具</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>段階</th><th>人（決める・承認する）</th><th>AI＝Claude Code（読む・作る・確かめる）</th><th>ソリューション（置く・つなぐ・守る）</th></tr></thead><tbody>
@@ -466,13 +466,13 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>段階</th><th>扱うもの</th></tr></thead><tbody>
 <tr><td>① 依頼する</td><td>Issue（ラベル <code>ai:model-gen</code>）、Issue テンプレート <code>case-intake</code></td></tr>
 <tr><td>② 知識を読む</td><td><code>knowledge/</code> の <code>business/*.yaml</code>（業務の知識 K1）・<code>model/entities/*.yaml</code>（エンティティ台帳 K3）・<code>rules/</code> <code>arch/</code> <code>decisions/</code>（判定ルール・アーキ標準・決定と未決の K4〜K6）、<code>CLAUDE.md</code>・<code>.claude/</code>。読んだファイルの一覧は PR 本文に載せる</td></tr>
-<tr><td>③ 作る</td><td><code>proposals/{案件}/</code> の <code>entities-diff.yaml</code>（台帳の差分と判定の根拠）・ER 図・<strong>DDL 案</strong>（表・列・制約・RLS。<a href="../implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §5.6 の案を採る場合は、台帳の YAML から生成器が作る）、<code>arch.md</code>・<code>adr.md</code>（別の PR）、<strong>IaC のコード</strong>（インフラのリポジトリ。書き方は N41）</td></tr>
+<tr><td>③ 作る</td><td><code>proposals/{案件}/</code> の <code>entities-diff.yaml</code>（台帳の差分と判定の根拠）・ER 図・<strong>DDL 案</strong>（表・列・制約・RLS。<a href="../implementation/13-design-team.html">インプリメント設計「設計チーム」</a> §6 の案を採る場合は、台帳の YAML から生成器が作る）、<code>arch.md</code>・<code>adr.md</code>（別の PR）、<strong>IaC のコード</strong>（インフラのリポジトリ。書き方は N41）</td></tr>
 <tr><td>④ 確かめる</td><td>検査のプログラム <code>tools/validate/</code>（V1〜V8）、<code>schemas/</code>（JSON Schema）、チェック結果、L2 の講評、IaC の差分（反映の前に何が変わるか）</td></tr>
 <tr><td>⑤ 決める</td><td><code>CODEOWNERS</code>、PR のレビュー（承認の記録）</td></tr>
 <tr><td>⑥ 反映・還流</td><td><code>knowledge/</code> とタグ、<strong><code>db/migrations/</code></strong>（版番号つきの SQL）・<code>db/reference/</code>（リファレンス値。どちらも <a href="16-aurora-glue.html">Aurora と Glue への反映</a> §1・§2）、台帳と ER の HTML、task-log・Memory、環境（IaC で反映した状態）</td></tr>
 <tr><td>⑦ 運用する</td><td>環境のデータ（状態・ログ・CloudTrail・費用）、調査の記録（原因・対処・予防策）、Issue（障害・改善）</td></tr>
 </tbody></table></div>
-<p><strong>図の「プログラムは未設計」は、製品のプログラム（API・画面・テスト）を指す。</strong> 直近の流れが作るのはデータモデルと構成の案までだ。プログラムを作る流れは <a href="../implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> に素案だけがある。③ の DDL 案を ⑥ の <code>db/migrations/</code> へ移す手順も未定だ（確認事項一覧の AR-06-17）。</p>
+<p><strong>図の「プログラムは A-36」は、製品のプログラム（API・画面・テスト）を指す。</strong> 直近の流れが作るのはデータモデルと構成の案までだ。プログラムを作る流れは、汎用版の実装のループ（図 A-36）が受け持ち、設計は <a href="../implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> にがある。③ の DDL 案を ⑥ の <code>db/migrations/</code> へ移す手順も未定だ（確認事項一覧の AR-06-17）。</p>
 <hr>
 <h2 id="h2">2. 近い将来（A-24）の読み方</h2>
 <p>中央の輪は、投入口から運用・監視まで回り、見つかった異常と改善の候補を次のチケットとして投入口へ戻す。<strong>レビュー・差し戻し・承認も基本は AI が行い、直らないときと例外に当たるときだけ止めて人を呼ぶ</strong>（素案）。工程の切り方と検査の置き方は案だ。</p>
@@ -509,7 +509,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>AWS のサービス</th><th>置くもの（案）</th><th>根拠・未確認</th></tr></thead><tbody>
 <tr><td>Amazon S3</td><td>過去案件の資料・知識のファイル（YAML・文書）</td><td>置き方は設計していない</td></tr>
-<tr><td>AWS Glue</td><td>Data Catalog にメタデータ（用語・台帳・業務文脈）</td><td>データ管理の段階 2〜3。業務文脈の機能が東京で使えるかは未確認（<a href="13-data-meaning.html">データの意味の管理</a> §5.1）</td></tr>
+<tr><td>AWS Glue</td><td>Data Catalog にメタデータ（用語・台帳・業務文脈）</td><td>データ管理の段階 2〜3。業務文脈の機能は東京で使える（<a href="13-data-meaning.html">データの意味の管理</a> §5.1）</td></tr>
 <tr><td>Amazon Aurora</td><td>実物のスキーマ・リファレンス値</td><td><a href="16-aurora-glue.html">Aurora と Glue への反映</a> §1・§2</td></tr>
 </tbody></table></div>
 <ul>
@@ -561,7 +561,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a>（元の頁） / <a href="10-software-factory.html">ソフトウェアファクトリーの検討</a> / <a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 00:46</p>
+  <p class="updated">生成: 2027-01-01 01:10</p>
 </div>
 
 <div id="figBar">
