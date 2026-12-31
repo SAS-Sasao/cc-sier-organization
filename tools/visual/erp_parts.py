@@ -41,7 +41,8 @@ def tw(s: str, size: float) -> float:
 
 
 # 汎用版の一覧に無い製品は、前の版のアイコン（erp_icons.py）から取る。出どころは同ファイルの頭にある
-MORE_ICONS = {"Java": "openjdk", "Amazon Redshift": "redshift"}
+MORE_ICONS = {"Java": "openjdk", "Amazon Redshift": "redshift", "AWS Entity Resolution": "entityresolution", "DuckDB": "duckdb",
+              "Playwright": "playwright"}
 
 
 def product_icon(name: str, x: float, y: float, size: float = 22):
@@ -72,9 +73,14 @@ PRODUCTS = [(re.compile(p), n) for p, n in (
     (r"EventBridge", "Amazon EventBridge"), (r"SQS", "Amazon SQS"), (r"Aurora", "Amazon Aurora"),
     (r"PostgreSQL", "PostgreSQL"), (r"Redshift", "Amazon Redshift"), (r"Glue(?! ?Data)", "AWS Glue"), (r"Athena", "Amazon Athena"),
     (r"CloudWatch", "Amazon CloudWatch"), (r"(?<![A-Za-z])ECS(?![A-Za-z])", "Amazon ECS"), (r"(?<![A-Za-z])ECR(?![A-Za-z])", "Amazon ECR"),
-    (r"Secrets Manager", "AWS Secrets Manager"), (r"AWS Transfer", "AWS Transfer Family"), (r"(?<![A-Za-z])AWS(?![A-Za-z]| (?:Lambda|Glue|WAF|KMS|IAM|Step|Secrets|Transfer))", "AWS"),
+    (r"Secrets Manager", "AWS Secrets Manager"), (r"AWS Transfer", "AWS Transfer Family"), (r"(?<![A-Za-z])AWS(?![A-Za-z]| (?:Lambda|Glue|WAF|KMS|IAM|Step|Secrets|Transfer|Backup|Fargate|CloudTrail|CloudFormation|Entity))", "AWS"),
     (r"Vercel", "Vercel"), (r"Docker", "Docker"), (r"Ubuntu", "Ubuntu"), (r"Python", "Python"), (r"Java(?!Script)", "Java"),
-    (r"TypeScript", "TypeScript"), (r"Next\.js", "Next.js"), (r"FastAPI", "FastAPI"), (r"Terraform", "Terraform"))]
+    (r"TypeScript", "TypeScript"), (r"Next\.js", "Next.js"), (r"FastAPI", "FastAPI"), (r"Terraform", "Terraform"),
+    (r"CloudTrail", "AWS CloudTrail"), (r"CloudFormation", "AWS CloudFormation"), (r"(?<![A-Za-z])KMS(?![A-Za-z])", "AWS KMS"),
+    (r"(?<![A-Za-z])IAM(?![A-Za-z])", "AWS IAM"), (r"(?<![A-Za-z])WAF(?![A-Za-z])", "AWS WAF"), (r"GuardDuty", "Amazon GuardDuty"),
+    (r"AWS Backup", "AWS Backup"), (r"(?<![A-Za-z])ALB(?![A-Za-z])", "Elastic Load Balancing"), (r"DynamoDB", "Amazon DynamoDB"),
+    (r"(?<!ECS )(?<!ECS on )Fargate", "AWS Fargate"),          # ECS と並ぶときは ECS の絵で足りる
+    (r"Entity Resolution", "AWS Entity Resolution"), (r"MySQL", "MySQL"), (r"DuckDB", "DuckDB"), (r"Playwright", "Playwright"))]
 
 
 def missing_icons(name: str, subs, icons) -> list:
@@ -297,8 +303,9 @@ class Fig:
             self.err.append(f"製品の名前がある箱にアイコンが無い: {names[0]}（{'・'.join(lack)}）")
         elif noicon:
             self.err.append(f"要らない noicon: {names[0]}")
-        for k, nm in enumerate(icon):        # アイコンは左に縦に並べる
-            got = product_icon(nm, x + il + 6, y + it + (h - it - ib - len(icon) * 25 + 3) / 2 + k * 25)
+        rows = max(1, min(len(icon), int((h - it - ib + 3) // 25)))       # アイコンは左に縦に並べ、入らない分は次の列へ
+        for k, nm in enumerate(icon):
+            got = product_icon(nm, x + il + 6 + k // rows * 25, y + it + (h - it - ib - rows * 25 + 3) / 2 + k % rows * 25)
             if got is None:
                 self.err.append(f"アイコンが無い: {nm}")
                 continue
@@ -306,7 +313,7 @@ class Fig:
         if glyph:
             self.front.append(DG.glyph(glyph, x + il + 7, y + it + (h - it - ib - 20) / 2, 20, T))
         if icon or glyph:
-            il += 28
+            il += 28 + (max(len(icon), 1) - 1) // rows * 25
         x0, y0, w0, h0 = x, y, w, h
         x, y, w, h = x + il, y + it, w - il - ir, h - it - ib      # 字を置く所
         subs = [subs] if isinstance(subs, str) else list(subs)

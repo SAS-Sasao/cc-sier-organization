@@ -4,7 +4,7 @@
 #   対象: docs/erp/*.md
 #   呼び出し元: /company-erp Phase 3
 #
-# 検査項目のうち A / B / E / I / J / K / M は致命（1 つでも落ちれば exit 1）。
+# 検査項目のうち A / B / E / I / J / K / M / N は致命（1 つでも落ちれば exit 1）。
 #
 # A（確認事項一覧に文書ごとの節があるか）が致命なのは、本組織の最大の弱点が
 # 「確認していないことを書かない」ことだから。
@@ -208,6 +208,14 @@ if con.exists():
             warn.append(f"M {ln.strip()}")
     if r.returncode != 0 and not any(x.startswith("M ") for x in fatal):
         fatal.append(f"M {r.stderr.strip() or (lines[-1] if lines else '実行に失敗')}")
+
+# --- N) 図の部品の試験（致命）---
+# 図の検査（製品の名前があるのにアイコンが無い、など）が、落ちる例で本当に止まるか。
+fig = Path("tools/visual/test_erp_parts.py")
+if fig.exists():
+    r = subprocess.run([sys.executable, "-B", str(fig)], capture_output=True, text=True)
+    if r.returncode != 0:
+        fatal.append(f"N 図の部品の試験: {r.stderr.strip().splitlines()[-1] if r.stderr.strip() else '実行に失敗'}（python3 {fig} で確認する）")
 
 # --- 出力 ---
 print(f"L0 ERP ドキュメントレビュー — 対象 {len(mds)} 件")

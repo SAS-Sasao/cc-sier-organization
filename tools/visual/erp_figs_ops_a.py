@@ -83,7 +83,7 @@ def dev_loop_v2() -> str:
         cell(i, 216, 36, s, icon={"CI": "GitHub Actions", "GitHub": "GitHub"}.get(s, ()))
     for i, s in enumerate(["未決事項台帳・論点", "Skill / Memory /\nSubagent", "L0 → L1 → L2 /\nPlaywright",
                            "PR レビュー・\n受入判定", "Actions / Pages", "稼働・task-log・\nCase Bank"]):
-        cell(i, 256, 56, s, icon={1: "Claude", 3: "GitHub", 4: ("GitHub Actions", "GitHub")}.get(i, ()))
+        cell(i, 256, 56, s, icon={1: "Claude", 2: "Playwright", 3: "GitHub", 4: ("GitHub Actions", "GitHub")}.get(i, ()))
     f.box(X(0) + 2, 324, W - X(0) - 2, 52, "未決事項台帳 / task-log / Case Bank", ["周回ごとに更新され次の入力になる"])
 
     f.legend(398, {"badge": "工程の順", "solid": "次の工程へ進む", "dash": "戻り（次の周回・やり直し）"})

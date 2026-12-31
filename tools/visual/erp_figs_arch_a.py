@@ -192,7 +192,7 @@ def system_layers() -> str:
     layer(146, 60, "層ではなくバー", "入口")
     gw = f.box(CX, 150, R - CX, 52, "API ゲートウェイ（同期の単一入口）",
                "認証・監査・課金計測を必ず通す自作の薄い層（仮置き）。前段は CloudFront・ALB、認証は Cognito",
-               shape="api", tone="sys", num=2, icon=("Amazon CloudFront", "Amazon Cognito"))
+               shape="api", tone="sys", num=2, icon=("Amazon CloudFront", "Elastic Load Balancing", "Amazon Cognito"))
     for u, x in ((u1, 190), (u2, 490), (u3, 780)):
         f.link((x, u.b), (x, gw.y))
     for b in (x1, x2, x3):
@@ -213,7 +213,7 @@ def system_layers() -> str:
     api = f.box(210, 366, 122, 66, "同期 API", ["照会・引当", "採番"], shape="api", tone="sys")
     ctx = f.box(356, 366, 214, 66, "共通トランザクション", ["在庫の照会・引当・移動・ロット", "採番。与信・承認は候補（N22・N3）"],
                 shape="app", tone="sys")
-    f.box(580, 366, 108, 66, "取込", ["ファイル・", "SFTP"], shape="app", tone="sys", icon="AWS Transfer Family")
+    f.box(580, 366, 100, 66, "取込", ["ファイル・", "SFTP"], shape="app", tone="sys", icon="AWS Transfer Family")
     evt = f.box(698, 366, 182, 66, "イベント", ["Outbox 中継", "EventBridge・SQS"], shape="queue", tone="sys", tag="未決 Q-34",
                 icon=("Amazon EventBridge", "Amazon SQS"))
     jgw = f.box(892, 366, 104, 66, "仕訳\nゲートウェイ", "仕訳の経路", shape="app", tone="sys")
@@ -261,12 +261,12 @@ def system_layers() -> str:
     f.box(150, 818, 250, 64, "ECS on Fargate", ["アプリとサービス HUB", "土台は Ubuntu（仮）"], icon=("Amazon ECS", "Ubuntu"))
     f.box(412, 818, 130, 64, "Lambda", "改修機構", icon="AWS Lambda")
     f.box(554, 818, 200, 64, "EventBridge・SQS", "イベント（仮置き Q-34）", icon=("Amazon EventBridge", "Amazon SQS"))
-    f.box(766, 818, 292, 64, "S3・Secrets Manager・KMS", "保存と鍵", icon=("Amazon S3", "AWS Secrets Manager"))
+    f.box(766, 818, 292, 64, "S3・Secrets Manager・KMS", "保存と鍵", icon=("Amazon S3", "AWS Secrets Manager", "AWS KMS"))
     layer(894, 90, "横断 3 帯", "全部に効く")
     f.box(150, 900, 332, 78, "A 認証・認可・テナント", ["1 L1 で識別 → 2 入口で確定", "→ 3 L5 で行の権限（RLS）"], align="start", shape="auth")
     f.box(492, 900, 316, 78, "B 監査・記録・法令", ["操作の記録（CloudTrail・TR-73 は候補）", "訂正・削除の履歴（電帳法）", "保存は S3 Object Lock"],
           align="start", shape="app", icon=("AWS CloudTrail", "Amazon S3"))
-    f.box(818, 900, 240, 78, "C 運用", ["ジョブ・監視・課金・リリース", "ジョブは PostgreSQL の表から", "監視は CloudWatch・Actions"],
+    f.box(818, 900, 240, 78, "C 運用", ["ジョブは PostgreSQL の表から", "監視は CloudWatch。課金も計測", "リリースは Actions"],
           align="start", shape="monitor", icon=("PostgreSQL", "Amazon CloudWatch", "GitHub Actions"))
     f.legend(1000, {"badge": "テナントを効かせる 3 か所", "shape:external": "外のシステム", "shape:app": "アプリ・処理", "shape:api": "API",
                    "shape:queue": "イベント", "shape:db": "DB", "shape:storage": "ファイル", "shape:auth": "認証", "shape:monitor": "運用",
@@ -453,11 +453,11 @@ def catalog_entry() -> str:
     s2 = f.box(0, 120, 184, 72, "② リファレンス値", ["db/reference/*.yaml", "区分・コード体系・税率"])
     s3 = f.box(0, 198, 184, 72, "③ 意味（カタログ）", ["catalog/*.yaml", "用語集・フォーム・参照リンク"])
     pr = f.box(216, 40, 160, 226, "Pull Request", ["①②③ を同じ PR で", "審査する", "Actions validate:", "使い捨ての",
-                                                  "PostgreSQL に当てて", "検査", "V1〜V8・SQL の", "静的検査", "CODEOWNERS が", "承認"], icon=("GitHub Actions", "PostgreSQL"))
+                                                  "PostgreSQL に", "当てて検査", "V1〜V8・SQL の", "静的検査", "CODEOWNERS が", "承認"], icon=("GitHub Actions", "PostgreSQL"))
     dd = f.box(388, 60, 108, 66, "deploy-db", ["マージ後", "①②"])
     sc = f.box(388, 180, 108, 66, "sync-catalog", ["deploy-db の", "後。③"])
-    iam = f.box(700, 34, 220, 66, "IAM ロール", ["GitHub の OIDC で引き受ける", "環境ごとに別ロール"], tone="sys",
-                icon=("GitHub", "OpenID Connect"))
+    iam = f.box(700, 34, 220, 66, "IAM ロール", ["GitHub の OIDC で引受", "環境ごとに別ロール"], tone="sys",
+                icon=("AWS IAM", "GitHub", "OpenID Connect"))
 
     _area(f, 532, 150, 352, 324, fill=BG2, dash=True)
     f.text(544, 170, "VPC（環境ごと）", NAME, 700)
@@ -534,7 +534,7 @@ def schema_release() -> str:
     h2 = n(2, 0, "検証の承認者", "Environments で承認")
     h3 = n(3, 0, "本番の承認者", "作業の時間帯を決めて承認")
     h4 = n(4, 0, "スチュワード", "登録漏れを直す")
-    a0 = n(0, 1, "validate", ["使い捨ての", "PostgreSQL に全版を", "当て直す・V1〜V8"], icon="PostgreSQL")
+    a0 = n(0, 1, "validate", ["使い捨ての DB に", "全版を当て直す", "V1〜V8 も見る"], icon="PostgreSQL")
     a1 = n(1, 1, "deploy-db（開発）", "main へのマージで自動")
     a2 = n(2, 1, "deploy-db（検証）", "開発で成功した版だけ")
     a3 = n(3, 1, "deploy-db（本番）", "適用前にスナップショット")

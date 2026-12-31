@@ -1,10 +1,8 @@
 """データの置き場所と管理の頁（architecture/05-data-future）の図。共通の部品（erp_parts.py）で描く。1 つの関数が 1 枚。"""
 import math
-from html import escape
 
 from erp_figs_arch_b import layers
-from erp_icons import ICONS
-from erp_parts import AC, BD, BG2, BG3, BG4, DG, M, NAME, SUB, T, W, WARN, Box, Fig, tw
+from erp_parts import AC, BD, BG2, BG3, BG4, DG, M, NAME, SUB, T, W, WARN, Box, Fig, product_icon, tw
 
 
 def _icon(f, name, x, y, size=22):
@@ -13,19 +11,6 @@ def _icon(f, name, x, y, size=22):
         f.err.append(f"アイコンが無い: {name}")
         return
     f.front.append(DG.icon_svg(got, x, y, size))
-
-
-def old_icon(f, key, name, x, y, size=22):
-    """部品の一覧に無い製品の印。前の版の絵（erp_icons.py）を、ほかの製品と同じ白い板に置く。"""
-    ic = ICONS[key]
-    vx, vy, vw, vh = (float(v) for v in ic["vb"].split())
-    pad = size * .14
-    k = (size - 2 * pad) / max(vw, vh)
-    rule = ' fill-rule="evenodd"' if ic["evenodd"] else ""
-    body = "".join(f'<path d="{d}" fill="{c}"/>' for c, d in ic["paths"])
-    f.front.append(f'<g><title>{escape(name)}</title><rect x="{x:.1f}" y="{y:.1f}" width="{size:.1f}" height="{size:.1f}" '
-                   f'rx="{size * .2:.1f}" fill="#ffffff" stroke="{BD}" stroke-width="1"/>'
-                   f'<g transform="translate({x + pad:.2f},{y + pad:.2f}) scale({k:.5g}) translate({-vx:g},{-vy:g})"{rule}>{body}</g></g>')
 
 
 def _band(f, y, h, key, name, *, x2=W - 16, whole=True):
@@ -379,8 +364,7 @@ def data_flow_future() -> str:
     f.band(0, 320, W, 128, BG4)
     f.text(10, 340, "データ — 値の正本（AWS・東京を想定）", NAME, 700)
     _icon(f, "AWS", 10 + tw("データ — 値の正本（AWS・東京を想定）", NAME) * .97 + 8, 324)
-    er = f.box(8, 352, 216, 88, "Entity Resolution", ["　名寄せの候補を出す", "　承認してからハブへ", "　（東京は未確認）"], future=True)
-    old_icon(f, "entityresolution", "AWS Entity Resolution", 14, 385)
+    er = f.box(8, 352, 216, 88, "Entity Resolution", ["名寄せの候補を出す", "承認してからハブへ", "（東京は未確認）"], future=True, icon="AWS Entity Resolution")
     au = f.box(254, 352, 262, 88, "Aurora PostgreSQL", ["hub / sales / production", "/ hcm / ext", "データモデルの仕分けどおり"],
                shape="db", tone="sys", icon=("Amazon Aurora", "PostgreSQL"))
     s3 = f.box(546, 352, 260, 88, "S3・Iceberg・Redshift", ["分析基盤（Q-32）", "Lake Formation で権限", "Data Quality で検査"],
@@ -498,10 +482,8 @@ def future_stages_v2() -> str:
             for k, t in enumerate(items):
                 n, *sub = t.split("／")
                 ic = [p for key, p in (("Actions", "GitHub Actions"), ("Glue", "AWS Glue"), ("AWS Context", "AWS"),
-                                       ("Claude Code", "Claude")) if key in t]
-                b = f.box(x, y + 7 + k * 46, CW - 12, 50 if len(ic) > 1 else 40, n, sub, future=si == 2, icon=ic)
-                if "Entity Resolution" in t:
-                    old_icon(f, "entityresolution", "AWS Entity Resolution", b.x + 6, b.cy - 11)
+                                       ("Claude Code", "Claude"), ("Entity Resolution", "AWS Entity Resolution")) if key in t]
+                f.box(x, y + 7 + k * 46, CW - 12, 50 if len(ic) > 1 else 40, n, sub, future=si == 2, icon=ic)
     f.text(X0 + CW / 2, 56 + 104 + 55, "使わない", SUB, 400, M, "middle")
     f.text(0, 388, "段階 1 は GitHub と Claude Code だけで始められる。AWS の製品は段階 2 から", NAME, 700)
     f.legend(410, {"future": "条件つき（東京での提供・費用の試算・Q-06 などが先）。段階の時期はすべて案で、合意していない"})

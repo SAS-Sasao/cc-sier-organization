@@ -1,5 +1,4 @@
 """ERP 入門（生産管理・メタデータハブ）の図。共通の部品（erp_parts.py）で描く。1 つの関数が 1 枚。"""
-from erp_figs_arch_c import old_icon
 from erp_parts import AC, BG2, BG3, BG4, M, NAME, SUB, T, W, WARN, Fig, product_icon
 
 _BD = "var(--border)"
@@ -328,14 +327,14 @@ def agent_foundation() -> str:
     XS, BW = [156, 466, 776], 302
     f.box(156, 2, 922, 52, "記事の問題意識: エージェントは人と違う使い方をする",
           "マシンの速さで DB を作りスキーマを変える・1 つの質問が数百のクエリになり得る・データの意味を知る必要がある")
-    heads = [("データベース", "Aurora をエージェント対応に", "Amazon Aurora"), ("分析", "DuckDB で速く・安く", "Amazon Athena"),
+    heads = [("データベース", "Aurora をエージェント対応に", "Amazon Aurora"), ("分析", "DuckDB で速く・安く", ("Amazon Athena", "DuckDB")),
              ("ビジネスの文脈", "AWS Context で意味を共有", "AWS")]
     PG = ("Amazon Aurora", "PostgreSQL")
     # 機能・状態・補い・アイコン
     cols = [[("データベースのブランチング", "プレビュー", "（Aurora PostgreSQL）", PG), ("データグループ", "プレビュー", "（Aurora PostgreSQL）", PG),
              ("データベースクラスターグループ", "プレビュー", "（Aurora MySQL）", ("Amazon Aurora", "MySQL")),
              ("S3 Tables との統合", "プレビュー", "。Iceberg へ継続して複製\nGlue データカタログで見つかる", ("Amazon S3", "AWS Glue"))],
-            [("DuckDB を搭載した Athena", "プレビュー", "", "Amazon Athena"), ("DuckDB Scales", "プレビュー", "", ()),
+            [("DuckDB を搭載した Athena", "プレビュー", "", ("Amazon Athena", "DuckDB")), ("DuckDB Scales", "プレビュー", "", "DuckDB"),
              ("EMR・Redshift への組み込み", "予定", "", "Amazon Redshift")],
             [("AWS Context", "一般提供", "（東京には無い）", "AWS"), ("使うほど賢くなる", "一般提供", "", ()),
              ("IAM の継承・根拠の追跡", "一般提供", "", "AWS IAM"),
@@ -344,10 +343,8 @@ def agent_foundation() -> str:
         h = f.box(x, 80, BW, 52, name, sub, icon=ic, tone="sys")
         f.link((h.cx, 54), h.top)
         for i, (n, state, more, ics) in enumerate(items):
-            b = f.box(x, 144 + i * 60, BW, 54, n, (state + more).split("\n"), icon=ics,
+            f.box(x, 144 + i * 60, BW, 54, n, (state + more).split("\n"), icon=ics,
                       main=state == "一般提供", future=state == "予定")
-            if n.startswith("DuckDB"):          # Athena のアイコンがあるときは、その右に並べる
-                old_icon(f, "duckdb", "DuckDB", b.x + (32 if ics else 6), b.cy - 11)
     f.text(8, 162, "機能と状態", NAME, 700)
     f.text(8, 474, "GrowthNow で", NAME, 700)
     f.text(8, 494, "当たる場所", NAME, 700)

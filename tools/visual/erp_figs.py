@@ -166,7 +166,7 @@ def overview_v2() -> str:
         f.text(x + 18, 537, name, SUB, 700, M)
         f.back.append(f'<line x1="{x:g}" y1="543" x2="{x + w:g}" y2="543" stroke="{M}" stroke-width="1.6"/>')
     ex, ew = G["erp"]
-    cells(y1, 72, [("販売管理", ["ベータ版", "Python（仮）"], dict(icon="Python")), ("生産管理", ["PoC", "Java（仮）"], dict(icon="Java", tag="未決 Q-38"))], 8, ex, ex + ew)
+    cells(y1, 72, [("販売管理", ["ベータ版", "Python（仮）"], dict(icon="Python", tag="未決 Q-38")), ("生産管理", ["PoC", "Java（仮）"], dict(icon="Java", tag="未決 Q-38"))], 8, ex, ex + ew)
     cells(y2, 72, [("店舗管理", ["未確認"], dict(glyph="store", tag="未決 Q-31")), ("購買", ["対象か未決"], dict(glyph="goods", tag="未決 Q-31"))], 8, ex, ex + ew)
     ac = f.box(G["acc"][0], y1, 110, 162, "会計", ["仕訳の確定", "書けるのは", "仕訳ゲートウェイ", "だけ", "（状況は未確認）"], tag="未決 Q-39")
     hx, hw = G["hcm"]
@@ -339,7 +339,7 @@ def architecture_v2() -> str:
                          ("企業 SSO", ["Amazon Cognito", "SAML / OIDC"], dict(shape="auth", icon=("Amazon Cognito", "OpenID Connect"))),
                          ("API ゲートウェイ", ["ただ 1 つの入口。認証・テナント", "確定・監査・課金計測（自作・仮）"], dict(shape="api", tag="未決 Q-03"))], gap=30, tone="sys")
     layer(236, 134, "L3 業務アプリ", "業務アプリ\n（取引の正本）", whole=True)
-    ab = cells(280, 80, [("販売管理", ["ベータ版", "Python（仮）"], dict(icon="Python")), ("生産管理", ["PoC", "Java と仮置き"], dict(tag="未決 Q-38", icon="Java")),
+    ab = cells(280, 80, [("販売管理", ["ベータ版", "Python（仮）"], dict(icon="Python", tag="未決 Q-38")), ("生産管理", ["PoC", "Java と仮置き"], dict(tag="未決 Q-38", icon="Java")),
                          ("店舗管理・購買", ["有無と中身は", "未確認"], dict(tag="未決 Q-31")), ("会計", ["仕訳を受ける側", "未確認"], dict(tag="未決 Q-39")),
                          ("人事・労務・評価\n給与・タレント", ["ほぼ完成"], {}), ("勤怠・経費・明細", ["未確認"], dict(tag="未決 Q-39"))], shape="app", tone="sys")
     for i, j, g in [(0, 2, "ERP"), (3, 3, "会計"), (4, 4, "HCM"), (5, 5, "勤怠・経費・明細")]:
@@ -428,7 +428,7 @@ def maturity_v2() -> str:
         f.text(10, y + 25, n, NAME, 700)
         if n == "販売管理":                  # 使っている技術
             f.front.append(product_icon("Python", 78, y + 10, 20) + product_icon("PostgreSQL", 102, y + 10, 20))
-            f.text(128, y + 25, "Python / PostgreSQL", SUB, 400, M)
+            f.text(128, y + 25, "Python（仮）/ PostgreSQL", SUB, 400, M)
         f.back.append(f'<line x1="{X0 + SW / 2}" y1="{y + 20}" x2="{X0 + 3.5 * SW}" y2="{y + 20}" stroke="{M}" stroke-width="1.6"/>')
         for i in range(4):
             cx = X0 + (i + .5) * SW
