@@ -24,6 +24,7 @@ from xml.sax.saxutils import escape
 # 形・アイコン・印・塗りは、汎用版の図の道具をそのまま使う（写しは harness/。更新は sync-harness.py）
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "harness" / "tools"))
 import diagrams as DG  # noqa: E402
+from erp_icons import ICONS  # noqa: E402
 
 W = 1084
 T, M, BD = "var(--text)", "var(--muted)", "var(--border2)"
@@ -37,6 +38,28 @@ HEAD = 28                    # 図の上の余白。頁の「拡大」のボタ�
 def tw(s: str, size: float) -> float:
     """字の幅の見積もり（全角 1、半角 0.58）。"""
     return sum(size * (0.58 if ord(c) < 0x2000 else 1.0) for c in s)
+
+
+# 汎用版の一覧に無い製品は、前の版のアイコン（erp_icons.py）から取る。出どころは同ファイルの頭にある
+MORE_ICONS = {"Java": "openjdk", "Amazon Redshift": "redshift"}
+
+
+def product_icon(name: str, x: float, y: float, size: float = 22):
+    """製品のアイコン。どちらの一覧の絵も、同じ白い板の上に置く。無ければ None。"""
+    got = next((i for i in DG.icons()["icons"] if i["name"] == name), None)
+    if got:
+        return DG.icon_svg(got, x, y, size)
+    if name not in MORE_ICONS:
+        return None
+    ic = ICONS[MORE_ICONS[name]]
+    vx, vy, vw, vh = (float(v) for v in ic["vb"].split())
+    pad = size * .14
+    k = (size - 2 * pad) / max(vw, vh)
+    rule = ' fill-rule="evenodd"' if ic["evenodd"] else ""
+    body = "".join(f'<path d="{d}" fill="{c}"/>' for c, d in ic["paths"])
+    return (f'<g><title>{escape(name)}</title><rect x="{x:.1f}" y="{y:.1f}" width="{size:.1f}" height="{size:.1f}" rx="{size * .2:.1f}" '
+            f'fill="#ffffff" stroke="{BD}" stroke-width="1"/>'
+            f'<g transform="translate({x + pad:.2f},{y + pad:.2f}) scale({k:.5g}) translate({-vx:g},{-vy:g})"{rule}>{body}</g></g>')
 
 
 def flat(svg: str, uid: str) -> str:
@@ -224,11 +247,11 @@ class Fig:
             self.front.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="4" fill="{fill}" {st}{d}/>')
         icon = [icon] if isinstance(icon, str) else list(icon)
         for k, nm in enumerate(icon):        # アイコンは左に縦に並べる
-            got = next((i for i in DG.icons()["icons"] if i["name"] == nm), None)
+            got = product_icon(nm, x + il + 6, y + it + (h - it - ib - len(icon) * 25 + 3) / 2 + k * 25)
             if got is None:
                 self.err.append(f"アイコンが無い: {nm}")
                 continue
-            self.front.append(DG.icon_svg(got, x + il + 6, y + it + (h - it - ib - len(icon) * 25 + 3) / 2 + k * 25, 22))
+            self.front.append(got)
         if glyph:
             self.front.append(DG.glyph(glyph, x + il + 7, y + it + (h - it - ib - 20) / 2, 20, T))
         if icon or glyph:
