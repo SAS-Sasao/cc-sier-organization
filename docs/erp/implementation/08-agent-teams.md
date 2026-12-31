@@ -377,7 +377,7 @@
   <text x="972" y="552.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">IaC で作った環境で E2E（OIDC）</text>
   <text x="972" y="569.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">エビデンスは S3（いまは artifact）</text>
   <text x="0" y="600" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">全体が案。チーム間はファイルとタグで渡し、会話では渡さない。環境は、インフラのリポジトリのチーム（infra-team）が IaC で作る</text>
-  <text x="0" y="618" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">種別がマイグレか混在の案件は、要件定義の前にマイグレのチームも呼ぶ（この図には描かない）</text>
+  <text x="0" y="618" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">種別がマイグレか混在の案件は、要件定義の前にマイグレのチームも呼ぶ（§7 の図「案件の種別とチーム」）</text>
   <text x="10" y="648" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
   <path d="M64 635 L78 644 L64 653 L50 644 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="84" y="648" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">人の関門</text>
@@ -413,7 +413,7 @@
 | チームメイトを作れるのは**対話のセッションだけ**。`-p` と Agent SDK では作らず、名前を付けた Subagent は普通の Subagent として動く | 無人で回す実装のループ（Actions）は Subagent で組む |
 | 1 セッションに 1 チーム。**チームの入れ子は不可**。リードは固定 | 3 チームを 1 セッションにまとめない。チームごとにセッションを分ける |
 | チームメイトは共有のタスク一覧で仕事を取り、直接メッセージを送り合う。トークンは Subagent より多く使う | 観点の違う意見をぶつける場面（要件の抜け、設計の矛盾）に使う。順番に進む作業は Subagent で足りる |
-| Subagent の定義をチームメイトに使える。ただしチームメイトに効くのは定義の一部だけ（効かない項目は §8.5 の表） | **同じ Subagent の定義を、手元ではチームメイト、Actions では Subagent として使い回す。** 要件定義・設計のチームは **in-process 表示で動かす**。Skill と MCP は定義ではなく案件のリポジトリの設定から読ませる（§8.5） |
+| Subagent の定義をチームメイトに使える。ただしチームメイトに効くのは定義の一部だけ（効かない項目は §8.5 の表） | **同じ Subagent の定義を、手元ではチームメイト、Actions では Subagent として使い回す。** 要件定義・設計のチームは **in-process 表示（全員が 1 つの端末の中で動く既定の表示）で動かす**。Skill と MCP は定義ではなく案件のリポジトリの設定から読ませる（§8.5） |
 | チームメイトの数に上限は無いが、トークンは人数に比例し、調整の手間も増える。**まず 3〜5 人から始める**よう勧めている | §4・§5 のメンバーは役割の定義（Subagent）で、**一度に立てるのは段階ごとに 3〜5 人**にする（§4.4・§5.5） |
 | `TeammateIdle`・`TaskCreated`・`TaskCompleted` の hooks で、終了コード 2 を返すと完了を止めて差し戻せる | 「成果物が無いのに完了」を止める品質ゲートにする（§8.6） |
 
@@ -1024,7 +1024,7 @@ AI が実装で読む本体は Gherkin で、YAML は Gherkin に書かない細
 
 <!-- diagram:a-29 -->
 
-<svg viewBox="0 -28 1084 674" role="img" aria-label="設計書のつながり（案）の ER 図。要望一覧と業務要件から機能一覧がつながり、画面一覧、API 一覧、バッチ一覧、外部 IF 一覧が機能 ID を持つ。CRUD マトリックスが機能とエンティティをつなぐ。画面の項目と外部 IF の項目はエンティティの属性を指す。シナリオは要件 ID と機能 ID のタグを持ち、テストと結果はシナリオを指す。下に trace-check の検査。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 691" role="img" aria-label="設計書のつながり（案）の ER 図。要望一覧と業務要件から機能一覧がつながり、画面一覧、API 一覧、バッチ一覧、外部 IF 一覧が機能 ID を持つ。CRUD マトリックスが機能とエンティティをつなぐ。画面の項目と外部 IF の項目はエンティティの属性を指す。シナリオは要件 ID と機能 ID のタグを持ち、テストと結果はシナリオを指す。下に trace-check の検査。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA29" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA29" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="528" width="1084" height="66" rx="4" fill="var(--bg4)" stroke="var(--muted)"/>
   <path d="M141 180 L141 102" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
@@ -1086,7 +1086,7 @@ AI が実装で読む本体は Gherkin で、YAML は Gherkin に書かない細
   <text x="581" y="478" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">テスト（tests/）</text>
   <text x="581" y="497" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">シナリオ（FK）・結果</text>
   <path d="M147 180 L141 170 L135 180" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
-  <path d="M135 109 L147 109" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+  <path d="M135 102 L141 112 L147 102" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M296 114 L286 120 L296 126" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M263 72 L263 60" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M296 164 L286 170 L296 176" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
@@ -1102,36 +1102,37 @@ AI が実装で読む本体は Gherkin で、YAML は Gherkin に書かない細
   <path d="M980 99 L992 99" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <text x="830" y="48" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">画面の項目</text>
   <path d="M772 62 L782 56 L772 50" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
-  <path d="M881 50 L881 62" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+  <path d="M888 50 L878 56 L888 62" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <text x="830" y="73" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">= 属性</text>
   <text x="848" y="370" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">項目の行き先</text>
   <path d="M772 358 L782 352 L772 346" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
-  <path d="M881 84 L881 96" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+  <path d="M888 84 L878 90 L888 96" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M422 434 L416 424 L410 434" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M410 179 L422 179" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M296 464 L286 470 L296 476" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M19 60 L19 72" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M572 464 L562 470 L572 476" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M543 476 L543 464" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
-  <text x="12" y="548" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">検査（trace-check の案）— 次を見つけたら落とす</text>
+  <text x="12" y="548" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">検査（trace-check の案）— 次などを見つけたら落とす。全部は図の下の表</text>
   <text x="12" y="568" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">要件にした要望が、業務要件を通じて機能につながらない</text>
   <text x="560" y="568" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">機能に画面・API・バッチのどれもつながっていない</text>
   <text x="12" y="586" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">画面・API の項目がエンティティの属性に無い</text>
   <text x="560" y="586" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">要件に受け入れのシナリオが 1 本も無い</text>
   <text x="542" y="614" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">特許庁の設計書関連図（様式案 1）の考え方を借り、ID は本案件の台帳と要件の ID に合わせた（案）</text>
-  <text x="10" y="638" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
-  <rect x="50" y="626" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="82" y="638" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">要件と設計の文書</text>
-  <rect x="196" y="626" width="26" height="16" rx="3" fill="color-mix(in srgb,var(--warn) 14%,var(--bg2))" stroke="var(--warn)" stroke-width="1.2"/>
-  <text x="228" y="638" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">テストの側</text>
-  <path d="M306 634 h24" stroke="var(--muted)" stroke-width="1.6" fill="none"/>
-  <path d="M330 628 L320 634 L330 640" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
-  <text x="336" y="638" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">多の側（ID を持つ）</text>
-  <path d="M470.88 634 h24" stroke="var(--muted)" stroke-width="1.6" fill="none"/>
-  <path d="M487.88 628 L487.88 640" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
-  <text x="500.88" y="638" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">1 の側（持たれる）</text>
-  <path d="M628.8 634 h34" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
-  <text x="668.8" y="638" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">項目が属性を指す</text>
+  <text x="542" y="632" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">1 と多の別も案で、実際の件数では確かめていない</text>
+  <text x="10" y="655" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
+  <rect x="50" y="643" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="82" y="655" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">要件と設計の文書</text>
+  <rect x="196" y="643" width="26" height="16" rx="3" fill="color-mix(in srgb,var(--warn) 14%,var(--bg2))" stroke="var(--warn)" stroke-width="1.2"/>
+  <text x="228" y="655" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">テストの側</text>
+  <path d="M306 651 h24" stroke="var(--muted)" stroke-width="1.6" fill="none"/>
+  <path d="M330 645 L320 651 L330 657" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+  <text x="336" y="655" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">多の側</text>
+  <path d="M390 651 h24" stroke="var(--muted)" stroke-width="1.6" fill="none"/>
+  <path d="M407 645 L407 657" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+  <text x="420" y="655" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">1 の側</text>
+  <path d="M475.92 651 h34" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+  <text x="515.92" y="655" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">項目が属性を指す</text>
 </svg>
 
 <!-- /diagram:a-29 -->
@@ -1195,7 +1196,7 @@ AI が実装で読む本体は Gherkin で、YAML は Gherkin に書かない細
   <rect x="263" y="98" width="120" height="80" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="323" y="125.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">生成器</text>
   <text x="323" y="142.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">AI を使わない</text>
-  <text x="323" y="159.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">RLS のひな形</text>
+  <text x="323" y="159.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">RLS の対象は未決</text>
   <rect x="289.24" y="86" width="89.76" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="334.12" y="99.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N1・N16</text>
   <rect x="396" y="98" width="120" height="80" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -1536,7 +1537,7 @@ RLS のポリシーを無償の道具で扱えない場合は、生成器がポ�
   <defs><marker id="aA33" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA33" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="472" y="0" width="612" height="148" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-dasharray="6 4"/>
   <rect x="0" y="296" width="1084" height="154" rx="4" fill="var(--bg4)" stroke="none"/>
-  <path d="M250 74 L472 74" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA33)"/>
+  <path d="M250 74 L472 74" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aA33)"/>
   <path d="M125 148 L125 242 L270 242" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA33)"/>
   <path d="M490 148 L490 206" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aA33)"/>
   <path d="M500 242 L570 242" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA33)"/>
@@ -1704,14 +1705,15 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
   <text x="9" y="55" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">現行</text>
   <text x="9" y="155" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">新</text>
   <rect x="100" y="14" width="168" height="172" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="184" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">同じ入力</text>
-  <text x="184" y="62" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">業務の期間（日次・</text>
-  <text x="184" y="79" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">月次・締め・年次）</text>
-  <text x="184" y="96" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">と境界から選ぶ</text>
-  <text x="184" y="113" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">件数で網羅したと</text>
-  <text x="184" y="130" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">言わない。本番の写し</text>
-  <text x="184" y="147" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">を使うときの伏せ方は</text>
-  <text x="184" y="164" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">N48（未決）</text>
+  <text x="184" y="36.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">同じ入力</text>
+  <text x="184" y="53.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">業務の期間（日次・</text>
+  <text x="184" y="70.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">月次・締め・年次）</text>
+  <text x="184" y="87.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">と境界から選ぶ</text>
+  <text x="184" y="104.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">件数で網羅したと</text>
+  <text x="184" y="121.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">言わない。本番の写し</text>
+  <text x="184" y="138.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">を使うとき、どこで・</text>
+  <text x="184" y="155.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">どう伏せるかは</text>
+  <text x="184" y="172.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">N48（未決）</text>
   <rect x="292" y="12" width="158" height="76" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="371" y="37.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">現行のシステム</text>
   <text x="371" y="54.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">顧客の環境で</text>
@@ -1765,6 +1767,8 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
   <rect x="0" y="332" width="1084" height="54" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
   <text x="542" y="355" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">受入の証拠: 観点ごとの差の件数と分類・不一致 0・承認した許容と意図の差の一覧（BDD のループの 7 と 8）</text>
   <text x="542" y="372" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">現新比較の結果は E2E のエビデンスと一緒に PR に付ける</text>
+  <rect x="1016.16" y="320" width="63.84" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="1048.08" y="333.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N47</text>
   <text x="542" y="412" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">全体が案。golden master は現行の動きを記録するだけで、正しさは示さない（characterization test）。現行の不具合を引き継ぐか直すかは人が決める</text>
   <text x="542" y="430" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">許容する差の範囲と合格の条件を誰が決めるかは N47（未決）</text>
   <text x="542" y="448" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">件数・合計・キー・値の照合はデータ移行の共通の作業。処理の結果と期間の処理の比較はマイグレのチーム（§7.4 の表）</text>
@@ -1872,7 +1876,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
   <text x="352" y="232.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">H1 状態を読む</text>
   <text x="39" y="281" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">UserPromptSubmit</text>
   <rect x="212" y="255" width="280" height="42" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="352" y="272" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">H2 顧客名を警告</text>
+  <text x="352" y="272" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">H2 顧客名</text>
   <text x="352" y="289" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">警告</text>
   <text x="39" y="329" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">PreToolUse</text>
   <rect x="212" y="303" width="280" height="42" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
@@ -2325,13 +2329,13 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
   <text x="234" y="481" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">Issue は立てない。PR はアプリの Issue を指す</text>
   <text x="234" y="500" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">環境の変更はインフラの PR を先にマージする</text>
   <text x="848" y="22" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AWS</text>
-  <rect x="818" y="36" width="256" height="96" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <rect x="818" y="36" width="256" height="96" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
   <text x="946" y="54.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">直近: 検証環境（ECS・Aurora）</text>
   <text x="946" y="71.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">インフラのリポジトリが IaC で作る</text>
   <text x="946" y="88.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">E2E の実行先（いまは</text>
   <text x="946" y="105.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Vercel のプレビュー）</text>
   <text x="946" y="122.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">AI に書き込みの鍵は渡さない（OIDC）</text>
-  <path d="M818.0,150.0 V228.0 H1074.0 V150.0 H925.5 L910.2,144.0 H821.0 L818.0,150.0 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.3"/>
+  <path d="M818.0,150.0 V228.0 H1074.0 V150.0 H925.5 L910.2,144.0 H821.0 L818.0,150.0 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="5 4"/>
   <text x="946" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">直近: エビデンスの置き場所（S3）</text>
   <text x="946" y="185" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">いまは Actions の成果物</text>
   <text x="946" y="202" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">（保存の期間は未確認）</text>
@@ -2356,11 +2360,11 @@ H3 を置く理由: AI のエージェントは、通らないテストを消す
   <path d="M50.0,572.0 V588.0 H76.0 V572.0 H60.9 L59.4,568.0 H53.0 L50.0,572.0 Z" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
   <text x="82" y="582" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">ファイルの置き場</text>
   <rect x="196.0" y="570" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="228" y="582" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">後で作る（近い将来・G3）</text>
-  <path d="M391.91999999999996 578 L425.91999999999996 578" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA28)"/>
-  <text x="431.92" y="582" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">導入・読む・反映</text>
-  <path d="M545.92 578 L579.92 578" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aA28)"/>
-  <text x="585.92" y="582" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">参照・後で同期</text>
+  <text x="228" y="582" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">まだ無い（直近・近い将来・G3）</text>
+  <path d="M427.91999999999996 578 L461.91999999999996 578" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA28)"/>
+  <text x="467.92" y="582" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">導入・読む・反映</text>
+  <path d="M581.92 578 L615.92 578" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aA28)"/>
+  <text x="621.92" y="582" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">参照・後で同期</text>
 </svg>
 
 <!-- /diagram:a-28 -->

@@ -597,7 +597,7 @@ K1〜K8 は [AI 駆動開発の将来像](architecture/06-ai-driven-future.md) �
 |---|---|---|
 | **G1**（事前整理中〜1 月） | データモデルの表を YAML 台帳に。V1〜V3 を Actions で。CODEOWNERS を仮の承認者で | 第 3（基本設計 L-05・設計レビュー L-07・**知識の正本 X-13**） |
 | **G2**（要件定義後半〜概要設計） | `model-gen` と再現テスト。L2 を Actions で。V4〜V8 | 第 3〜第 4（受入判定 L-10・完了判定 X-08）。**この対応は筆者の当てはめ**（確認事項一覧の AI-00-11） |
-| **G3**（概要設計以降） | 汎用版のリポジトリから他案件へ（D-20）。DDL の適用、Glue Data Catalog への同期 | 第 5（ハーネスの配布 X-05）・第 6（リリース L-14、IaC L-13、監視・障害対応 L-15） |
+| **G3**（概要設計以降） | 汎用版のリポジトリから他案件へ（D-20）。DDL の適用、Glue Data Catalog への同期 | 第 5（ハーネスの配布 X-05）・第 6（リリース L-14、IaC L-13、監視・障害対応 L-15。IaC と監視の始まりは表の下） |
 | （生成の段階なし） | 過去の受託・SES の知識の取り込み | 第 3 の後（**X-14**。N31 が決まってから） |
 
 IaC（L-13）と監視・障害対応（L-15）は、IaC のコードを G1 から書く。環境への反映と運用は、AWS の検証環境ができたときから始める（AI 駆動開発の将来像 §9.10・§9.11）。
@@ -743,7 +743,7 @@ IaC（L-13）と監視・障害対応（L-15）は、IaC のコードを G1 か�
   <text x="12" y="136" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">AI 駆動開発</text>
   <text x="12" y="155" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">Claude Code に何を置き、何を読ませて作らせるか</text>
   <text x="384" y="136" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">ソリューション</text>
-  <text x="384" y="155" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">置く・つなぐ・守る場所（A-10 の下段）</text>
+  <text x="384" y="155" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">置く・つなぐ・守る（ブループリントの同名の段）</text>
   <text x="756" y="136" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">プロダクトと周辺</text>
   <text x="756" y="155" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の決まりと、成果物・顧客との接点</text>
   <rect x="8" y="170" width="324" height="66" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>

@@ -115,9 +115,9 @@ def repos_aws_v2() -> str:
         f.text(234, 424 + i * 19, t, SUB, 400, T)
     f.frame(808, 0, 276, 444, "AWS", icon="aws_cloud")
     ve = f.box(818, 36, 256, 96, "直近: 検証環境（ECS・Aurora）", ["インフラのリポジトリが IaC で作る", "E2E の実行先（いまは",
-                                                              "Vercel のプレビュー）", "AI に書き込みの鍵は渡さない（OIDC）"])
+                                                              "Vercel のプレビュー）", "AI に書き込みの鍵は渡さない（OIDC）"], future=True)
     s3 = f.box(818, 144, 256, 84, "直近: エビデンスの置き場所（S3）", ["いまは Actions の成果物", "（保存の期間は未確認）",
-                                                                  "現新比較の結果もここへ"], shape="storage")
+                                                                  "現新比較の結果もここへ"], shape="storage", future=True)
     cat = f.box(818, 240, 256, 116, "近い将来: 仕様のカタログ", ["ファイル: S3（GitHub から同期）", "項目の対応: Glue Data Catalog の",
                                                           "業務文脈", "AI へ: AWS Context か Bedrock KB"], future=True)
     f.box(818, 372, 256, 58, "G3: ループを回すランナー", "ECS など", future=True)
@@ -131,7 +131,7 @@ def repos_aws_v2() -> str:
     f.link((720, 436), (796, 436), (796, 116), (ve.x, 116), label="環境", at=(724, 430), anchor="start")
     _notes(f, 536, ["全体が案。仕様書の正本はアプリのリポジトリに残し、AWS のカタログへは同期だけ（正本を移すかは N44）。2 つに分けるかは N46",
                     "AWS Context は東京で提供されていない。検証環境はまだ無い（D-12）"])
-    f.legend(578, {"shape:storage": "ファイルの置き場", "future": "後で作る（近い将来・G3）", "solid": "導入・読む・反映",
+    f.legend(578, {"shape:storage": "ファイルの置き場", "future": "まだ無い（直近・近い将来・G3）", "solid": "導入・読む・反映",
                    "dash": "参照・後で同期"})
     return f.svg()
 
@@ -153,7 +153,7 @@ def design_trace_v2() -> str:
     ft = table(f, 296, 434, 240, "シナリオ（*.feature）", ["Scenario（要件 ID のタグ）", "@RQ・@FN（FK）"], kind="t")
     ts = table(f, 572, 434, 200, "テストと結果", ["テスト（tests/）", "シナリオ（FK）・結果"], kind="t")
 
-    rel(f, (br.cx, br.y), (br.cx, rq.b))
+    rel(f, (br.cx, br.y), (br.cx, rq.b), b="many")
     rel(f, (fn.x, 120), (276, 120), (276, rq.cy), (rq.r, rq.cy))
     rel(f, (fn.x, 170), (276, 170), (276, br.cy), (br.r, br.cy), b="many")
     # 機能 ID を持つ 4 つ。API の線を幹にして、ほかは合流させる
@@ -164,23 +164,24 @@ def design_trace_v2() -> str:
     rel(f, (xif.x, xif.cy), (554, xif.cy), (554, mid), b=None, join=True)
     rel(f, (crud.cx, crud.b), (crud.cx, 412), (500, 412), (500, fn.b))
     rel(f, (crud.cx, crud.y), (crud.cx, en.b))
-    rel(f, (sc.r, sc.cy), (en.x, sc.cy), dash=True, label="画面の項目", at=(830, sc.cy - 8))
+    rel(f, (sc.r, sc.cy), (en.x, sc.cy), b="many", dash=True, label="画面の項目", at=(830, sc.cy - 8))
     f.text(830, sc.cy + 17, "= 属性", SUB, 400, T, "middle")
-    rel(f, (xif.r, xif.cy), (840, xif.cy), (840, 90), (en.x, 90), dash=True,
+    rel(f, (xif.r, xif.cy), (840, xif.cy), (840, 90), (en.x, 90), b="many", dash=True,
         label="項目の行き先", at=(848, xif.cy + 18), anchor="start")
     rel(f, (ft.cx, ft.y), (ft.cx, fn.b))
     rel(f, (ft.x, ft.cy), (10, ft.cy), (10, rq.cy), (rq.x, rq.cy))
     rel(f, (ts.x, ts.cy), (ft.r, ts.cy))
 
     f.band(0, 528, W, 66, BG4, M)
-    f.text(12, 548, "検査（trace-check の案）— 次を見つけたら落とす", NAME, 700)
+    f.text(12, 548, "検査（trace-check の案）— 次などを見つけたら落とす。全部は図の下の表", NAME, 700)
     for x, y, s in [(12, 568, "要件にした要望が、業務要件を通じて機能につながらない"), (560, 568, "機能に画面・API・バッチのどれもつながっていない"),
                     (12, 586, "画面・API の項目がエンティティの属性に無い"), (560, 586, "要件に受け入れのシナリオが 1 本も無い")]:
         f.text(x, y, s, SUB, 400, T)
-    _notes(f, 614, ["特許庁の設計書関連図（様式案 1）の考え方を借り、ID は本案件の台帳と要件の ID に合わせた（案）"])
-    keys(f, 634, [("c", "要件と設計の文書"), ("t", "テストの側"), ("many", "多の側（ID を持つ）"), ("one", "1 の側（持たれる）"),
+    _notes(f, 614, ["特許庁の設計書関連図（様式案 1）の考え方を借り、ID は本案件の台帳と要件の ID に合わせた（案）",
+                    "1 と多の別も案で、実際の件数では確かめていない"])
+    keys(f, 651, [("c", "要件と設計の文書"), ("t", "テストの側"), ("many", "多の側"), ("one", "1 の側"),
                   ("dashline", "項目が属性を指す")])
-    f.H = 646
+    f.H = 663
     return f.svg()
 
 
@@ -201,7 +202,7 @@ def harness_parts_v2() -> str:
 
     f.text(30, 192, "hooks が効く時点（上から下へ、1 セッションの流れ）", NAME, 700)
     lanes = [("SessionStart", [("H1 状態を読む", "")]),
-             ("UserPromptSubmit", [("H2 顧客名を警告", "警告")]),
+             ("UserPromptSubmit", [("H2 顧客名", "警告")]),
              ("PreToolUse", [("H3 仕様書の書き換え", "止める"), ("H4 force push・本番", "止める"), ("H12 書いてよい場所", "止める")]),
              ("PostToolUse", [("H5 整形・lint・構文", "警告"), ("H13 MCP の出力を伏せる", "置き換える")]),
              ("SubagentStop", [("H7 出力の形・証拠", "続けさせる")]),
@@ -254,7 +255,7 @@ def case_types_v2() -> str:
     req = f.box(270, 206, 230, 72, "要件定義チーム", ["次期の要件を決める", "移行計画の担当を含む"])
     des = f.box(570, 206, 230, 72, "設計チーム", ["新しい作りを決める", "変換仕様書・移行設計書は設計が主"])
     imp = f.box(870, 206, 214, 72, "実装チーム", ["開発とテストのループ", "移行ツールの実装を含む"])
-    f.link(pj.right, (472, pj.cy))
+    f.link(pj.right, (472, pj.cy), dash=True)
     f.text(361, pj.cy - 26, "マイグレ・混在", SUB, 700, T, "middle")
     f.text(361, pj.cy - 9, "のときだけ呼ぶ", SUB, 400, M, "middle")
     f.link((125, pj.b), (125, req.cy), req.left, label="全種別", at=(133, 214), anchor="start")
@@ -286,7 +287,7 @@ def compare_flow_v2() -> str:
     f.lane(0, 100, "現行", head=56, glyph="")
     f.lane(100, 100, "新", head=56, alt=True, glyph="")
     inp = f.box(100, 14, 168, 172, "同じ入力", ["業務の期間（日次・", "月次・締め・年次）", "と境界から選ぶ", "件数で網羅したと",
-                                              "言わない。本番の写し", "を使うときの伏せ方は", "N48（未決）"])
+                                              "言わない。本番の写し", "を使うとき、どこで・", "どう伏せるかは", "N48（未決）"])
     cur = f.box(292, 12, 158, 76, "現行のシステム", ["顧客の環境で", "動かすか出力をもらう"])
     new = f.box(292, 112, 158, 76, "新のシステム", ["検証環境", "（BDD のループ）"])
     co = f.box(472, 12, 188, 76, "現行の出力", ["golden master", "tests/golden/ に置く。", "AI は直せない（hooks H3）"])
@@ -314,7 +315,7 @@ def compare_flow_v2() -> str:
         f.link((b.cx, bus), b.top, join=True)
 
     f.box(0, 332, W, 54, "受入の証拠: 観点ごとの差の件数と分類・不一致 0・承認した許容と意図の差の一覧（BDD のループの 7 と 8）",
-          "現新比較の結果は E2E のエビデンスと一緒に PR に付ける", main=True)
+          "現新比較の結果は E2E のエビデンスと一緒に PR に付ける", main=True, tag="未決 N47")
     _notes(f, 412, ["全体が案。golden master は現行の動きを記録するだけで、正しさは示さない（characterization test）。現行の不具合を引き継ぐか直すかは人が決める",
                     "許容する差の範囲と合格の条件を誰が決めるかは N47（未決）",
                     "件数・合計・キー・値の照合はデータ移行の共通の作業。処理の結果と期間の処理の比較はマイグレのチーム（§7.4 の表）"])
@@ -336,7 +337,7 @@ def ddl_flow_v2() -> str:
     def n(col, y, name, subs, **kw):
         return f.box(X0 + (col - 1) * STEP, y, BW, BH, name, subs, **kw)
     y1 = n(1, 6, "エンティティ\n定義の YAML", ["台帳 K3 の差分", "data-architect"])
-    gen = n(2, 98, "生成器", ["AI を使わない", "RLS のひな形"], tag="未決 N1・N16")
+    gen = n(2, 98, "生成器", ["AI を使わない", "RLS の対象は未決"], tag="未決 N1・N16")
     sql = n(3, 98, "db/\nschema.sql", ["あるべき姿の DDL", "生成物。直さない"])
     mig = n(4, 98, "Actions\ndb-migrate", ["差分で次の版を", "PR に足す"])
     ver = n(5, 98, "db/\nmigrations", ["版つきの SQL", "マージ後は直さない"])
