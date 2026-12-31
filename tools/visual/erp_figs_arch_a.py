@@ -471,7 +471,7 @@ def catalog_entry() -> str:
     aur = f.box(722, 204, 142, 262, "Amazon\nAurora", ["PostgreSQL", "hub / sales", "production", "hcm / ext", "accounting",
                                                     "integration", "ロール: 所有者・", "アプリ・読み取り"], shape="db", tone="sys",
                 icon=("Amazon Aurora", "PostgreSQL"))
-    glue = f.box(898, 204, 176, 236, "AWS Glue\nData Catalog", ["VPC の外（API で書く）", "技術メタ: 自動検出", "（取り込みはプレビュー）",
+    glue = f.box(898, 204, 180, 236, "AWS Glue\nData Catalog", ["VPC の外（API で書く）", "技術メタ: 自動検出", "（取り込みはプレビュー）",
                                                             "業務文脈: 用語集・", "フォーム・参照リンク", "（③ で書く）",
                                                             "アカウント ×", "リージョンに 1 つ"], tone="sys", icon="AWS Glue")
     s3b = f.box(544, 484, 154, 66, "S3 取込バケット", ["VPC エンドポイント", "経由"], shape="storage", tone="sys", icon="Amazon S3")
