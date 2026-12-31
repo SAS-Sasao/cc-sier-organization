@@ -1,4 +1,4 @@
-# システムインプリメント設計（AI 駆動開発の標準化） — 要る仕組み 35 項目の状況と、作る順
+# システムインプリメント設計（AI 駆動開発の標準化） — 要る仕組み 35 項目と、作る順
 
 ### 文書の立ち位置
 
@@ -202,14 +202,14 @@
 
 ---
 
-**目的**: 開発の仕組みを作る担当が、AI 駆動開発で案件を実装するのに要る仕組みの状況と、次に作る物を引くための頁である（素案）。
+**目的**: 開発の仕組みを作る担当が、AI 駆動開発で案件を実装するのに要る仕組みと、受け持つ物、作る順を引くための頁である（素案）。
 
-**背景**: 手元の Skill 群は組織運営（日次配信・ダッシュボード・レポート）に寄っており、案件を実装する工程はほとんど埋まっていない。そこで、既存の仕組みを正解と置かずに、目指す姿から要る仕組みを挙げ、実測と突き合わせた。
+**背景**: 案件を実装するには、要件定義から運用までの仕組みが要る。そこで、既存の仕組みを正解と置かずに、目指す姿から要る仕組みを挙げた。要件から実装までの仕組みは、案件によらず使う汎用版（[growthnow-harness](https://github.com/SAS-Sasao/growthnow-harness)）に置く。実装の詳細は、[汎用版のリポジトリの文書](https://sas-sasao.github.io/growthnow-harness/)にある。
 
 **伝えること**:
 
 1. 要る仕組みは 35 項目で、工程の 21 と、工程をまたぐ横断の 14 に分かれる（§3）
-2. 2026-12-07 の実測で有ったのは 3 項目だけで、一部有るのが 12 項目、無いか標準になっていないのが 20 項目だった（知識の 2 項目は 2026-12-16 の値）。1 項目ずつの状況は、§4.2 の表が正本である
+2. 要件から実装までは汎用版が、製品の決まりとデータの連携は製品の側が受け持つ（§4）
 3. 作る順は §7 の案で、1/31 の期限（2 月に要件定義を始められる状態にする。D-10）に効く物から並べた
 
 ## 全体の見取り図
@@ -217,9 +217,9 @@
 | 見る所 | 分かること |
 |---|---|
 | §1 前提とする構成（図 E-04） | 手元の端末・GitHub・クラウドの実行環境のつながり |
-| §2 目指す姿（図 A-10） | [AI 駆動開発の将来像](architecture/06-ai-driven-future.md)の段階と知識を、どの仕組みとサブ設計が受け持つか |
+| §2 いまの形（図 A-36）と目指す姿（図 A-10） | 汎用版の 3 つの輪と、[AI 駆動開発の将来像](architecture/06-ai-driven-future.md)の部品を、どの仕組みとサブ設計が受け持つか |
 | §3 必要な仕組み | 35 項目の番号・名前・すること |
-| §4 現状との突き合わせ | 項目ごとの状況（あり・一部・無し）と、その根拠 |
+| §4 仕組みの受け持ち | 項目ごとに、何が受け持ち、どこに置くか |
 | §5 サブ設計の構成（図 O-09） | ツールや内容ごとの詳しい設計が、どの頁にあるか |
 | §6・§7 | 完了をどう判定するか、どの順で作るか |
 
@@ -296,27 +296,215 @@
 
 ## 2. 目指す姿 — 業務とデータの知識から、データモデルとアプリ構成を作る
 
-**目指すのは、知識を読んだ Claude Code が案を作り、人が決める形である（直近の案）。** 何を作りたいかは [AI 駆動開発の将来像](architecture/06-ai-driven-future.md)にある。この章は、同書の部品を、本書の仕組み（§3 の L-NN / X-NN）とサブ設計に割り当てる。
+**開発の仕組みは、ゼロから作らず、汎用版の 3 つの輪に足していく。** 将来の形との違いは、[AI 駆動開発の将来像](architecture/06-ai-driven-future.md) §2 にある。
 
-近い将来の姿は、AI の自動ループで回すソフトウェアファクトリーにする素案である（同書 §2.2 の図 A-24。直近との違いは同書 §2.3）。**人へ回す例外の範囲（N33）など、どれも未決だ。** 開発の仕方の知識は K10（案）とし、記録と学習（X-09）を、AI が PR・Issue・Actions の結果を定期に集計して改善案を出す仕組みの入力に使う案である。
+**図 A-36** いまの汎用版の形（AI 駆動開発の将来像の「いまの形」と同じ図）
+
+<!-- diagram:a-36 -->
+
+<svg viewBox="0 0 1866 772" class="fit" data-name="16.4" role="img" aria-label="いまの汎用版の形。内の輪は、シナリオの赤、単体の赤、実装の緑、別の担当のレビューと進み、不合格なら指摘を試験にして戻る。中の輪は、機能を 1 つずつ main へ入れる。外の輪は、案件の教訓で汎用版を直し、案件へ同期する。知識は GitHub に置く。人は仕様の確定・承認・例外で、輪の外から関わる。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+  <defs><marker id="aAL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bAL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
+  <path d="M233 92 A155 311.5 0 0 0 233 715 H1633 A155 311.5 0 0 0 1633 92 Z" fill="none" stroke="color-mix(in srgb,var(--accent) 30%,var(--bg4))" stroke-width="24" stroke-linejoin="round"/>
+  <path transform="translate(113.5,205.0) rotate(112.364)" d="M-13 -11.05 L14.95 0 L-13 11.05 L-5.85 0 Z" fill="var(--accent)"/>
+  <path transform="translate(108.9,590.0) rotate(69.5974)" d="M-13 -11.05 L14.95 0 L-13 11.05 L-5.85 0 Z" fill="var(--accent)"/>
+  <path transform="translate(1757.1,590.0) rotate(-69.5974)" d="M-13 -11.05 L14.95 0 L-13 11.05 L-5.85 0 Z" fill="var(--accent)"/>
+  <path transform="translate(1752.5,205.0) rotate(-112.364)" d="M-13 -11.05 L14.95 0 L-13 11.05 L-5.85 0 Z" fill="var(--accent)"/>
+  <rect x="236" y="36" width="1394" height="106" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g><title>GitHub</title><rect x="246.0" y="42.0" width="20.0" height="20.0" rx="4.0" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(248.8,44.8) scale(0.6) translate(-0,-0)"><g fill="#181717"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></g></g></g>
+  <rect x="182" y="170" width="1502" height="466" rx="4" fill="var(--bg3)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g><title>GitHub</title><rect x="192.0" y="176.0" width="20.0" height="20.0" rx="4.0" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(194.8,178.8) scale(0.6) translate(-0,-0)"><g fill="#181717"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></g></g></g>
+  <path d="M652 300 A85 98.0 0 0 0 652 496 H1418 V398.0 A85 98.0 0 0 0 1333 300 Z" fill="none" stroke="color-mix(in srgb,var(--accent) 30%,var(--bg4))" stroke-width="16" stroke-linejoin="round"/>
+  <path transform="translate(760.0,300.0) rotate(180)" d="M-11 -9.35 L12.65 0 L-11 9.35 L-4.95 0 Z" fill="var(--accent)"/>
+  <path transform="translate(1000.0,300.0) rotate(180)" d="M-11 -9.35 L12.65 0 L-11 9.35 L-4.95 0 Z" fill="var(--accent)"/>
+  <rect x="672" y="346" width="656" height="280" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <path d="M846 406 A84 90.0 0 0 0 846 586 H1150 A84 90.0 0 0 0 1150 406 Z" fill="none" stroke="color-mix(in srgb,var(--accent) 30%,var(--bg4))" stroke-width="11" stroke-linejoin="round"/>
+  <path d="M672 496 H700 M1300 496 H1328" fill="none" stroke="color-mix(in srgb,var(--accent) 30%,var(--bg4))" stroke-width="16" stroke-linejoin="round"/>
+  <path transform="translate(930.0,406.0) rotate(180)" d="M-9 -7.65 L10.35 0 L-9 7.65 L-4.05 0 Z" fill="var(--accent)"/>
+  <path transform="translate(1080.0,406.0) rotate(180)" d="M-9 -7.65 L10.35 0 L-9 7.65 L-4.05 0 Z" fill="var(--accent)"/>
+  <path transform="translate(1005.0,586.0) rotate(0)" d="M-8 -6.8 L9.2 0 L-8 6.8 L-3.6 0 Z" fill="var(--accent)"/>
+  <path transform="translate(776.2,546.0) rotate(58.0519)" d="M-7 -5.95 L8.05 0 L-7 5.95 L-3.15 0 Z" fill="var(--accent)"/>
+  <path transform="translate(1219.8,546.0) rotate(-58.0519)" d="M-7 -5.95 L8.05 0 L-7 5.95 L-3.15 0 Z" fill="var(--accent)"/>
+  <path transform="translate(781.8,438.0) rotate(128.189)" d="M-8 -6.8 L9.2 0 L-8 6.8 L-3.6 0 Z" fill="var(--accent)"/>
+  <path transform="translate(1214.2,438.0) rotate(-128.189)" d="M-8 -6.8 L9.2 0 L-8 6.8 L-3.6 0 Z" fill="var(--accent)"/>
+  <path transform="translate(1334.0,496.0) rotate(0)" d="M-9 -7.65 L10.35 0 L-9 7.65 L-4.05 0 Z" fill="var(--accent)"/>
+  <path transform="translate(1418.0,434.0) rotate(-90)" d="M-9 -7.65 L10.35 0 L-9 7.65 L-4.05 0 Z" fill="var(--accent)"/>
+  <path transform="translate(600.5,476.0) rotate(41.2497)" d="M-9 -7.65 L10.35 0 L-9 7.65 L-4.05 0 Z" fill="var(--accent)"/>
+  <path transform="translate(611.2,312.0) rotate(147.791)" d="M-9 -7.65 L10.35 0 L-9 7.65 L-4.05 0 Z" fill="var(--accent)"/>
+  <path transform="translate(1390.7,326.0) rotate(-133.208)" d="M-9 -7.65 L10.35 0 L-9 7.65 L-4.05 0 Z" fill="var(--accent)"/>
+  <rect x="1518" y="256" width="158" height="250" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-width="1.2"/>
+  <rect x="440" y="660" width="1190" height="108" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-width="1.2"/>
+  <path transform="translate(424.0,715.0) rotate(0)" d="M-12 -10.2 L13.8 0 L-12 10.2 L-5.4 0 Z" fill="var(--accent)"/>
+  <g><title>GitHub</title><rect x="450.0" y="666.0" width="20.0" height="20.0" rx="4.0" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(452.8,668.8) scale(0.6) translate(-0,-0)"><g fill="#181717"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></g></g></g>
+  <path d="M328 244 L354 244" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aAL)"/>
+  <path d="M416 272 L416 293" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aAL)"/>
+  <path d="M416 349 L416 370" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aAL)"/>
+  <path d="M478 398 L500 398" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aAL)"/>
+  <path d="M1210 264 L1210 236 L1597 236 L1597 256" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aAL)"/>
+  <path d="M416 536 L416 426" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aAL)"/>
+  <path d="M672 592 L478 592" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aAL)"/>
+  <path d="M1518 578 L1505 578 L1505 385 L1492 385" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aAL)"/>
+  <path d="M930 142 L930 170" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aAL)"/>
+  <path d="M800 660 L800 636" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aAL)"/>
+  <path d="M1100 636 L1100 660" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aAL)"/>
+  <text x="1762" y="21" text-anchor="end" font-size="13.6" font-weight="400" fill="var(--muted)">GrowthNow の製品そのもの（2 つの HUB・アプリの連携・検証環境）は、この図に入れていない</text>
+  <text x="1" y="62" text-anchor="start" font-size="18" font-weight="700" fill="var(--accent)">外の輪:</text>
+  <text x="1" y="85" text-anchor="start" font-size="18" font-weight="700" fill="var(--accent)">工場を良くする周り</text>
+  <text x="272" y="57" text-anchor="start" font-size="18" font-weight="700" fill="var(--text)">設備 = 汎用版のリポジトリ</text>
+  <text x="516" y="57" text-anchor="start" font-size="13.6" font-weight="400" fill="var(--muted)">輪を回す道具を 1 か所で持ち、直し、案件へ配る</text>
+  <rect x="244" y="70" width="221.333" height="64" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g transform="translate(251.0,92.0)"><path d="M2.50 1.67 H17.50 V16.00 Q13.67 13.67 10.00 16.33 Q6.33 19.00 2.50 16.33 Z" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="368.667" y="99.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">Skill</text>
+  <text x="368.667" y="119.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">要件・設計・実装の手順</text>
+  <rect x="475.333" y="70" width="221.333" height="64" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g><title>Claude</title><rect x="481.3" y="91.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(484.4,94.1) scale(0.65833) translate(-0,-0)"><g fill="#D97757"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></g></g></g>
+  <text x="600" y="99.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">担当</text>
+  <text x="600" y="119.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">役割ごとのエージェント</text>
+  <rect x="706.667" y="70" width="221.333" height="64" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g transform="translate(713.7,92.0)"><circle cx="5.83" cy="10.00" r="4.17" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.00 10.00 H19.17 M15.83 10.00 V14.17 M19.17 10.00 V13.33" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="831.333" y="99.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">hooks</text>
+  <text x="831.333" y="119.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">危ない操作を止める</text>
+  <rect x="938" y="70" width="221.333" height="64" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g transform="translate(945.0,92.0)"><circle cx="10.00" cy="10.00" r="5.67" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.00" cy="10.00" r="2.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.00,10.00 L19.00,10.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.00,10.00 L1.00,10.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.00,16.00 L10.00,19.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.00,4.00 L10.00,1.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.24,14.24 L16.36,16.36" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.76,14.24 L3.64,16.36" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.24,5.76 L16.36,3.64" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.76,5.76 L3.64,3.64" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="1062.67" y="99.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">機械の検査</text>
+  <text x="1062.67" y="119.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">ID・古さ・見た目・赤と緑</text>
+  <rect x="1169.33" y="70" width="221.333" height="64" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g transform="translate(1176.3,92.0)"><path d="M3.33 1.33 H12.67 L17.33 6.00 V18.67 H3.33 Z M12.67 1.33 V6.00 H17.33 M6.33 10.00 H14.33 M6.33 14.00 H14.33" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="1294" y="99.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">文書の様式と道具</text>
+  <text x="1294" y="119.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">原本から文書を書き出す</text>
+  <rect x="1400.67" y="70" width="221.333" height="64" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g><title>GitHub Actions</title><rect x="1406.7" y="91.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(1409.7,94.1) scale(0.65833) translate(-0,-0)"><g fill="#2088FF"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></g></g></g>
+  <text x="1525.33" y="99.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">GitHub Actions</text>
+  <text x="1525.33" y="119.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">起動・検査・公開</text>
+  <text x="218" y="192" text-anchor="start" font-size="18" font-weight="700" fill="var(--text)">案件のリポジトリ</text>
+  <text x="376" y="192" text-anchor="start" font-size="13.6" font-weight="400" fill="var(--muted)">案件ごとに 1 つ</text>
+  <rect x="196" y="216" width="132" height="210" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="262" y="290.3" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">入るもの</text>
+  <text x="262" y="310.3" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">依頼</text>
+  <text x="262" y="328.9" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">RFP・議事録</text>
+  <text x="262" y="347.5" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">要件の問いへの</text>
+  <text x="262" y="366.1" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">回答</text>
+  <rect x="354" y="216" width="124" height="56" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="416" y="241.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">要件</text>
+  <text x="416" y="261.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">文書を作る</text>
+  <rect x="354" y="293" width="124" height="56" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="416" y="318.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">設計</text>
+  <text x="416" y="338.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">試験の仕様まで</text>
+  <rect x="354" y="370" width="124" height="56" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="416" y="395.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">仕様の確定</text>
+  <text x="416" y="415.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">人が確定する</text>
+  <rect x="500" y="340" width="146" height="116" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="573" y="375.4" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">起動・機能を</text>
+  <text x="573" y="396.4" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">1 つ取る</text>
+  <text x="573" y="416.4" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">人の起動か、</text>
+  <text x="573" y="435" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">Issue から始まる</text>
+  <rect x="1180" y="264" width="150" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g><title>GitHub</title><rect x="1186.0" y="289.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(1189.1,292.1) scale(0.65833) translate(-0,-0)"><g fill="#181717"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></g></g></g>
+  <text x="1269" y="297.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">main に入る</text>
+  <text x="1269" y="317.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">1 機能ずつ</text>
+  <rect x="1344" y="352" width="148" height="66" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="1418" y="382.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">人の承認</text>
+  <text x="1418" y="402.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">入れてよいかを決める</text>
+  <rect x="1344" y="450" width="148" height="92" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="1418" y="483.6" text-anchor="middle" font-size="16.4" font-weight="700" fill="var(--text)" class="nm">PR と自動の検査</text>
+  <text x="1418" y="503" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">内の輪の合格の後。</text>
+  <text x="1418" y="521.6" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">証跡を付ける</text>
+  <text x="700" y="262" text-anchor="start" font-size="18" font-weight="700" fill="var(--accent)">中の輪: 1 機能の周り</text>
+  <text x="898" y="262" text-anchor="start" font-size="13.6" font-weight="400" fill="var(--muted)">機能を 1 つずつ main へ入れる</text>
+  <text x="700" y="328" text-anchor="start" font-size="13.6" font-weight="700" fill="var(--text)">次の機能へ</text>
+  <text x="686" y="370" text-anchor="start" font-size="18" font-weight="700" fill="var(--accent)">内の輪: 実装のループ</text>
+  <text x="884" y="370" text-anchor="start" font-size="13.6" font-weight="400" fill="var(--muted)">合格するまで回す</text>
+  <rect x="688" y="460" width="148" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="762" y="493.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">シナリオの赤</text>
+  <text x="762" y="513.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">受け入れの試験が先</text>
+  <rect x="854" y="552" width="142" height="66" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="925" y="582.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">単体の赤</text>
+  <text x="925" y="602.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">部品の試験も先</text>
+  <rect x="1014" y="552" width="142" height="66" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="1085" y="582.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">実装の緑</text>
+  <text x="1085" y="602.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">試験を通すコード</text>
+  <rect x="1160" y="460" width="160" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="1240" y="492.9" text-anchor="middle" font-size="16.4" font-weight="700" fill="var(--text)" class="nm">別の担当のレビュー</text>
+  <text x="1240" y="512.3" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">仕様・安全・保守性</text>
+  <text x="998" y="434" text-anchor="middle" font-size="13.6" font-weight="700" fill="var(--text)">不合格: 指摘を試験にして戻る</text>
+  <text x="1597" y="279" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)">出るもの</text>
+  <rect x="1526" y="292" width="142" height="60" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="1597" y="319.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">動くアプリ</text>
+  <text x="1597" y="339.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">画面・API・DB</text>
+  <rect x="1526" y="362" width="142" height="60" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="1597" y="389.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">設計書</text>
+  <text x="1597" y="409.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">Web と Office の形</text>
+  <rect x="1526" y="432" width="142" height="60" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="1597" y="459.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">証跡</text>
+  <text x="1597" y="479.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">試験の結果</text>
+  <rect x="196" y="536" width="282" height="80" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g transform="translate(203.0,566.0)"><circle cx="10.00" cy="5.67" r="4.17" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.00 19.17 Q2.50 11.00 10.00 11.00 Q17.50 11.00 18.00 19.17" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="351" y="563.9" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">人: 仕様と例外を決める</text>
+  <text x="351" y="583.9" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">仕様の食い違いは、輪を止めて</text>
+  <text x="351" y="602.5" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">人に問い、答えを仕様へ戻す</text>
+  <text x="424" y="486" text-anchor="start" font-size="13.6" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">確定する</text>
+  <text x="575" y="583" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">例外で止めて呼ぶ</text>
+  <rect x="1518" y="544" width="158" height="68" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g transform="translate(1525.0,568.0)"><circle cx="10.00" cy="5.67" r="4.17" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.00 19.17 Q2.50 11.00 10.00 11.00 Q17.50 11.00 18.00 19.17" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="1611" y="575.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">人: 承認</text>
+  <text x="1611" y="595.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">PR を見る</text>
+  <rect x="3" y="340" width="150" height="128" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="78" y="391.9" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">案件へ同期</text>
+  <text x="78" y="411.9" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">直した設備を、</text>
+  <text x="78" y="430.5" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">案件へ写す</text>
+  <rect x="1713" y="340" width="150" height="128" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="1788" y="382.6" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">汎用版を直す</text>
+  <text x="1788" y="402.6" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">教訓から、決まり・</text>
+  <text x="1788" y="421.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">検査・Skill を直し、</text>
+  <text x="1788" y="439.8" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">人が取り込む</text>
+  <rect x="236" y="676" width="170" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="321" y="712.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">次の案件</text>
+  <text x="321" y="732.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">直した設備で始める</text>
+  <text x="940" y="161" text-anchor="start" font-size="13.6" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">輪を回す</text>
+  <text x="476" y="682" text-anchor="start" font-size="18" font-weight="700" fill="var(--text)">知識の置き場所 = GitHub</text>
+  <text x="722" y="682" text-anchor="start" font-size="13.6" font-weight="400" fill="var(--muted)">輪が読み、書き戻す</text>
+  <rect x="448" y="696" width="286" height="64" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g transform="translate(455.0,718.0)"><path d="M2.50 1.67 H17.50 V16.00 Q13.67 13.67 10.00 16.33 Q6.33 19.00 2.50 16.33 Z" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="605" y="725.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">案件の決定と記録</text>
+  <text x="605" y="745.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">決めたことと、実行の記録</text>
+  <rect x="744" y="696" width="286" height="64" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g transform="translate(751.0,718.0)"><path d="M2.50 1.67 H17.50 V16.00 Q13.67 13.67 10.00 16.33 Q6.33 19.00 2.50 16.33 Z" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="901" y="725.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">気づき・要望</text>
+  <text x="901" y="745.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">案件から汎用版へ返す物</text>
+  <rect x="1040" y="696" width="286" height="64" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g transform="translate(1047.0,718.0)"><path d="M2.50 1.67 H17.50 V16.00 Q13.67 13.67 10.00 16.33 Q6.33 19.00 2.50 16.33 Z" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="1197" y="725.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">過去の指摘と教訓</text>
+  <text x="1197" y="745.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">知見集と、方法の台帳</text>
+  <rect x="1336" y="696" width="286" height="64" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g transform="translate(1343.0,718.0)"><path d="M2.50 1.67 H17.50 V16.00 Q13.67 13.67 10.00 16.33 Q6.33 19.00 2.50 16.33 Z" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="1493" y="725.2" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)" class="nm">知見の索引</text>
+  <text x="1493" y="745.2" text-anchor="middle" font-size="13.6" font-weight="400" fill="var(--muted)">集めた知見を引く目次</text>
+  <text x="810" y="653" text-anchor="start" font-size="13.6" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">読む</text>
+  <text x="1110" y="653" text-anchor="start" font-size="13.6" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">記録・気づき・教訓を残す</text>
+</svg>
+
+<!-- /diagram:a-36 -->
+
+**目指すのは、知識を読んだ Claude Code が案を作り、人が決める形である。** 何を作りたいかは [AI 駆動開発の将来像](architecture/06-ai-driven-future.md)にある。この章は、専用に作る部品を、本書の仕組み（§3 の L-NN / X-NN）とサブ設計に割り当てる。
+
+その先には、AI の自動ループで回すラインの素案がある（[2 つのブループリントの読み方](architecture/09-blueprint-reading.md) §2 の図 A-24。違いは同書 §2.5）。**人へ回す例外の範囲（N33）など、どれも未決だ。** 開発の仕方の知識は K10（案）とし、記録と学習（X-09）を、AI が PR・Issue・Actions の結果を定期に集計して改善案を出す仕組みの入力に使う案である。
 
 ### 2.1 いまと目指す形
 
-**直近で AI に任せるのは提案まで**だ。区分の確定、未決の決定、main へのマージ、知識の削除は人が持つ（AI 駆動開発の将来像 §1.2）。近い将来の案では、人へ回す例外以外は人を通さずに流してマージする（同書 §1.2）。
+**AI に任せるのは提案まで**だ。区分の確定、未決の決定、main へのマージ、知識の削除は人が持つ（AI 駆動開発の将来像 §1.2）。ラインの素案には、人へ回す例外以外を、人を通さずに流してマージする案もある（同書 §1.2）。
 
-入力・確かめ方などの、いまと目指す形の比較は、同書 §1.1 の表にある。過去の案件の知識は、いまは人の記憶に残るだけなので、顧客を特定できない形にして読ませる案である（**使ってよい範囲は未決。N31**。§2.3 の K9）。
+入力・確かめ方などの、いまと目指す形の比較は、同書 §1.1 の表にある。過去の案件の知識は、人の記憶に残るだけにせず、顧客を特定できない形にして読ませる案である（**使ってよい範囲は未決。N31**。§2.3 の K9）。
 
 ### 2.2 ブループリント — 7 段階と、本書の仕組み
 
-**7 段階のうち、① は一部だけ有り、② から先は無い仕組みを含む。**
+**7 段階のどれも、本書の仕組みとサブ設計が受け持つ。**
 
-**図 A-10** AI 駆動開発のブループリント（AI 駆動開発の将来像 §2 と同じ図）
+**図 A-10** GrowthNow 専用の部品を作る流れ（案。[2 つのブループリントの読み方](architecture/09-blueprint-reading.md) §1 と同じ図）
 
 横が 7 つの段階、縦が人・AI・ソリューションと、各段階で扱うものである。段階ごとの担当・道具と、扱うもののファイルの名前は、[2 つのブループリントの読み方](architecture/09-blueprint-reading.md) §1 の表にある。
 
 <!-- diagram:a-10 -->
 
-<svg viewBox="0 -28 1084 730" class="fit" data-name="14" role="img" aria-label="AI 駆動開発のブループリント（直近）。上に 1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流、7 運用するの 7 段階、横の帯に人、AI（Claude Code）、ソリューション（GitHub・AWS）と扱うもの。PM が Issue に書き、Skill model-gen が Issue を読み、knowledge/ を読む範囲を決め、Subagent が台帳差分・ER・DDL と構成・ADR・IaC を作って PR を出す。手元の検査と Actions の L2 の結果を人が読み、承認か差し戻し。差し戻しは AI が直して push する。main にマージした差分は knowledge/ に還流し、次の案件で読まれる。AWS の環境への反映（Aurora の DDL、Glue Data Catalog の同期）と運用（CloudWatch・CloudTrail）は後で使う。運用では AWS Ops Agent と Claude Code が読み取りで調べ、人へ結果を返し、Issue と改善の PR を出す。プログラムを作る流れは、図 A-36 の輪が受け持つ。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 730" class="fit" data-name="14" role="img" aria-label="GrowthNow 専用の部品を作る流れ（案）。上に 1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流、7 運用するの 7 段階、横の帯に人、AI（Claude Code）、ソリューション（GitHub・AWS）と扱うもの。PM が Issue に書き、Skill model-gen が Issue を読み、knowledge/ を読む範囲を決め、Subagent が台帳差分・ER・DDL と構成・ADR・IaC を作って PR を出す。手元の検査と Actions の L2 の結果を人が読み、承認か差し戻し。差し戻しは AI が直して push する。main にマージした差分は knowledge/ に還流し、次の案件で読まれる。AWS の環境への反映（Aurora の DDL、Glue Data Catalog の同期）と運用（CloudWatch・CloudTrail）は後で使う。運用では AWS Ops Agent と Claude Code が読み取りで調べ、人へ結果を返し、Issue と改善の PR を出す。プログラムを作る流れは、図 A-36 の輪が受け持つ。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA10" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M96 0 H227 L236 17 L227 34 H96 L105 17 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M237 0 H368 L377 17 L368 34 H237 L246 17 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -377,7 +565,7 @@
   <text x="11" y="443.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)" transform="rotate(-90 11 439)">ソリューション</text>
   <g><title>GitHub</title><rect x="49.0" y="342.0" width="20.0" height="20.0" rx="4.0" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(51.8,344.8) scale(0.6) translate(-0,-0)"><g fill="#181717"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></g></g></g>
   <text x="59" y="377" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">GitHub</text>
-  <text x="59" y="394" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">いま使える</text>
+  <text x="59" y="394" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">G1 から</text>
   <g><title>AWS</title><rect x="49.0" y="461.5" width="20.0" height="20.0" rx="4.0" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(51.8,464.3) scale(0.36) translate(-0,-0)"><g id="A10i0Icon-Architecture-Group/32/AWS-Cloud-logo_32" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <rect id="A10i0Rectangle" fill="#242F3E" x="0" y="0" width="40" height="40"></rect> <path d="M32.6982,23.9008 C33.0592,24.3698 32.2982,26.2998 31.9572,27.1638 C31.8532,27.4258 32.0752,27.5288 32.3072,27.3318 C33.8202,26.0478 34.2122,23.3568 33.9012,22.9688 C33.5942,22.5828 30.9502,22.2518 29.3382,23.4008 C29.0892,23.5778 29.1322,23.8218 29.4072,23.7898 C30.3152,23.6778 32.3382,23.4328 32.6982,23.9008 L32.6982,23.9008 Z M31.8562,25.9098 C32.3742,25.5318 31.9302,24.9688 31.4022,25.1898 C27.8892,26.6538 24.0752,27.3628 20.6022,27.3628 C15.4592,27.3628 10.4752,25.9738 6.4462,23.6678 C6.0942,23.4658 5.8332,23.8228 6.1272,24.0818 C9.8602,27.3978 14.7962,29.3908 20.2742,29.3908 C24.1842,29.3908 28.7252,28.1828 31.8562,25.9098 L31.8562,25.9098 Z M29.7122,20.6948 C29.2142,20.6948 28.7272,20.6418 28.2532,20.5338 C27.7772,20.4248 27.4132,20.3018 27.1602,20.1608 C27.0052,20.0768 26.9082,19.9888 26.8692,19.9028 C26.8312,19.8148 26.8112,19.7288 26.8112,19.6428 L26.8112,19.1738 C26.8112,18.9798 26.8842,18.8808 27.0272,18.8808 C27.0822,18.8808 27.1402,18.8938 27.2002,18.9138 C27.2612,18.9368 27.3412,18.9688 27.4412,19.0118 C27.7612,19.1528 28.1082,19.2598 28.4852,19.3358 C28.8612,19.4108 29.2362,19.4488 29.6112,19.4488 C30.2082,19.4488 30.6692,19.3468 30.9952,19.1408 C31.3222,18.9368 31.4842,18.6458 31.4842,18.2678 C31.4842,18.0078 31.3992,17.7928 31.2272,17.6188 C31.0562,17.4448 30.7382,17.2858 30.2752,17.1338 L28.9002,16.7128 C28.2032,16.4968 27.6982,16.1838 27.3832,15.7748 C27.0682,15.3628 26.9112,14.9158 26.9112,14.4278 C26.9112,14.0408 26.9962,13.6988 27.1692,13.4008 C27.3392,13.1038 27.5642,12.8508 27.8452,12.6398 C28.1302,12.4298 28.4592,12.2718 28.8342,12.1618 C29.2082,12.0548 29.6062,11.9998 30.0262,11.9998 C30.2362,11.9998 30.4492,12.0138 30.6662,12.0408 C30.8812,12.0668 31.0852,12.1028 31.2782,12.1458 C31.4712,12.1908 31.6512,12.2388 31.8162,12.2918 C31.9822,12.3468 32.1142,12.4008 32.2152,12.4538 C32.3462,12.5288 32.4392,12.6048 32.4962,12.6808 C32.5512,12.7558 32.5792,12.8578 32.5792,12.9888 L32.5792,13.4248 C32.5792,13.6198 32.5072,13.7158 32.3622,13.7158 C32.2852,13.7158 32.1652,13.6798 31.9982,13.6038 C31.4582,13.3648 30.8482,13.2478 30.1772,13.2478 C29.6352,13.2478 29.2142,13.3338 28.9162,13.5058 C28.6172,13.6798 28.4682,13.9548 28.4682,14.3328 C28.4682,14.5908 28.5622,14.8098 28.7512,14.9878 C28.9392,15.1658 29.2862,15.3358 29.7952,15.4988 L31.1372,15.9208 C31.8222,16.1348 32.3112,16.4328 32.6032,16.8088 C32.8972,17.1878 33.0442,17.6188 33.0442,18.1038 C33.0442,18.5048 32.9612,18.8638 32.7942,19.1818 C32.6282,19.5008 32.3992,19.7718 32.1052,19.9988 C31.8132,20.2258 31.4632,20.3978 31.0542,20.5168 C30.6442,20.6368 30.1972,20.6948 29.7122,20.6948 L29.7122,20.6948 Z M17.5472,20.4508 C17.3812,20.4508 17.2602,20.4238 17.1822,20.3638 C17.1042,20.3028 17.0382,20.1828 16.9832,19.9988 L14.7612,12.8418 C14.7082,12.6578 14.6792,12.5348 14.6792,12.4708 C14.6792,12.3198 14.7572,12.2438 14.9122,12.2438 L15.8392,12.2438 C16.0162,12.2438 16.1402,12.2738 16.2132,12.3338 C16.2842,12.3918 16.3472,12.5118 16.4022,12.6978 L17.9932,18.8178 L19.4702,12.6978 C19.5142,12.5118 19.5742,12.3918 19.6512,12.3338 C19.7282,12.2738 19.8552,12.2438 20.0312,12.2438 L20.7962,12.2438 C20.9712,12.2438 21.0982,12.2738 21.1762,12.3338 C21.2532,12.3918 21.3142,12.5118 21.3582,12.6978 L22.8512,18.8988 L24.4912,12.6978 C24.5462,12.5118 24.6092,12.3918 24.6812,12.3338 C24.7542,12.2738 24.8772,12.2438 25.0542,12.2438 L25.9322,12.2438 C26.0882,12.2438 26.1652,12.3198 26.1652,12.4708 C26.1652,12.5118 26.1582,12.5618 26.1492,12.6148 C26.1362,12.6708 26.1162,12.7458 26.0812,12.8418 L23.7952,19.9988 C23.7402,20.1828 23.6732,20.3028 23.5952,20.3638 C23.5182,20.4238 23.3962,20.4508 23.2312,20.4508 L22.4182,20.4508 C22.2422,20.4508 22.1152,20.4208 22.0382,20.3568 C21.9612,20.2918 21.9002,20.1658 21.8562,19.9838 L20.3802,14.0238 L18.9232,19.9838 C18.8792,20.1658 18.8172,20.2918 18.7402,20.3568 C18.6622,20.4208 18.5362,20.4508 18.3592,20.4508 L17.5472,20.4508 Z M9.9392,19.4488 C10.2502,19.4488 10.5752,19.3918 10.9182,19.2788 C11.2602,19.1648 11.5582,18.9688 11.8122,18.6868 C11.9682,18.5148 12.0742,18.3178 12.1362,18.0958 C12.1962,17.8758 12.2252,17.6088 12.2252,17.2948 L12.2252,16.9068 C11.9512,16.8418 11.6612,16.7908 11.3562,16.7528 C11.0522,16.7158 10.7572,16.6958 10.4692,16.6958 C9.8402,16.6958 9.3692,16.8198 9.0612,17.0688 C8.7522,17.3168 8.5962,17.6718 8.5962,18.1388 C8.5962,18.5698 8.7132,18.8948 8.9452,19.1168 C9.1772,19.3388 9.5092,19.4488 9.9392,19.4488 L9.9392,19.4488 Z M13.7852,18.0408 C13.7852,18.3858 13.8202,18.6598 13.8922,18.8658 C13.9652,19.0718 14.0672,19.2938 14.1992,19.5298 C14.2432,19.6058 14.2652,19.6758 14.2652,19.7388 C14.2652,19.8378 14.2042,19.9298 14.0832,20.0148 L13.4862,20.4048 C13.3982,20.4578 13.3152,20.4858 13.2382,20.4858 C13.1372,20.4858 13.0442,20.4428 12.9562,20.3568 C12.8222,20.2258 12.7102,20.0838 12.6172,19.9268 C12.5212,19.7708 12.4252,19.5878 12.3262,19.3828 C11.5852,20.2358 10.6582,20.6628 9.5422,20.6628 C8.7462,20.6628 8.1162,20.4428 7.6512,19.9988 C7.1882,19.5568 6.9562,18.9628 6.9562,18.2188 C6.9562,17.4318 7.2432,16.7958 7.8192,16.3158 C8.3922,15.8358 9.1672,15.5948 10.1382,15.5948 C10.4592,15.5948 10.7932,15.6198 11.1412,15.6678 C11.4882,15.7158 11.8512,15.7848 12.2252,15.8708 L12.2252,15.1918 C12.2252,14.4898 12.0782,13.9958 11.7792,13.7088 C11.4812,13.4228 10.9682,13.2808 10.2392,13.2808 C9.9062,13.2808 9.5662,13.3198 9.2182,13.4008 C8.8712,13.4818 8.5302,13.5868 8.1992,13.7158 C8.0442,13.7808 7.9332,13.8218 7.8682,13.8378 C7.8022,13.8538 7.7522,13.8618 7.7192,13.8618 C7.5872,13.8618 7.5192,13.7658 7.5192,13.5698 L7.5192,13.1178 C7.5192,12.9658 7.5432,12.8578 7.5872,12.7948 C7.6312,12.7288 7.7192,12.6638 7.8522,12.5998 C8.1832,12.4368 8.5812,12.2968 9.0442,12.1788 C9.5092,12.0598 10.0002,11.9998 10.5202,11.9998 C11.6462,11.9998 12.4722,12.2528 12.9972,12.7528 C13.5212,13.2548 13.7852,14.0128 13.7852,15.0278 L13.7852,18.0408 Z" id="A10i0Fill-1" fill="#FFFFFF"></path> </g></g></g>
   <text x="59" y="496.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">AWS</text>
   <text x="59" y="513.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">G3 から</text>
@@ -575,18 +763,17 @@
 
 <!-- /diagram:a-10 -->
 
-| 段階 | 本書の仕組み | サブ設計 | いま |
-|---|---|---|---|
-| ① 依頼する | 要求ヒアリング（L-02） | [「要件定義の入力・問合せ・用語集」](implementation/12-requirements-input.md) §1・§2 | 🔶 |
-| ② 知識を読む | **知識の正本（X-13）** / **過去の知識の取り込み（X-14）** / Skill カタログ（X-02） | [「知識からデータモデル・アプリ構成を作る」](implementation/02-knowledge-generation.md) §2〜§4 | ❌ |
-| ③ 作る | 基本設計（L-05） / Subagent カタログ（X-01） / 共通データ構造（X-11） | 「知識からデータモデル・アプリ構成を作る」 §4、[「プロダクトの標準」](implementation/05-product-standards.md) | ❌ |
-| ④ 確かめる | 設計レビュー（L-07） / コードレビュー（L-11。検査 V1〜V8） | 「知識からデータモデル・アプリ構成を作る」 §5、[「GitHub」](implementation/03-github.md) | ❌ |
-| ⑤ 決める | 権限設計（X-07） / 完了判定（X-08） | 「GitHub」 §3、本書 §6 | ❌ |
-| ⑥ 反映・還流 | 知識の正本（X-13） / IaC（L-13） / 記録と学習（X-09） | 「知識からデータモデル・アプリ構成を作る」、[「クラウド」](implementation/04-cloud.md) §3 | ❌ |
-| ⑦ 運用する | 監視・障害対応（L-15） / IaC（L-13。直すのは IaC の PR） | 「クラウド」 §3。考え方は [環境のコード化と、運用保守の AI との協業](architecture/11-env-and-operation.md) §1・§2 | ❌ |
+| 段階 | 本書の仕組み | サブ設計 |
+|---|---|---|
+| ① 依頼する | 要求ヒアリング（L-02） | [「要件定義の入力・問合せ・用語集」](implementation/12-requirements-input.md) §1・§2 |
+| ② 知識を読む | **知識の正本（X-13）** / **過去の知識の取り込み（X-14）** / Skill カタログ（X-02） | [「知識からデータモデル・アプリ構成を作る」](implementation/02-knowledge-generation.md) §2〜§4 |
+| ③ 作る | 基本設計（L-05） / Subagent カタログ（X-01） / 共通データ構造（X-11） | 「知識からデータモデル・アプリ構成を作る」 §4、[「プロダクトの標準」](implementation/05-product-standards.md) |
+| ④ 確かめる | 設計レビュー（L-07） / コードレビュー（L-11。検査 V1〜V8） | 「知識からデータモデル・アプリ構成を作る」 §5、[「GitHub」](implementation/03-github.md) |
+| ⑤ 決める | 権限設計（X-07） / 完了判定（X-08） | 「GitHub」 §3、本書 §6 |
+| ⑥ 反映・還流 | 知識の正本（X-13） / IaC（L-13） / 記録と学習（X-09） | 「知識からデータモデル・アプリ構成を作る」、[「クラウド」](implementation/04-cloud.md) §3 |
+| ⑦ 運用する | 監視・障害対応（L-15） / IaC（L-13。直すのは IaC の PR） | 「クラウド」 §3。考え方は [環境のコード化と、運用保守の AI との協業](architecture/11-env-and-operation.md) §1・§2 |
 
-- 「いま」の印は、その段階の仕組みがすべて揃っているかで付けている（§4.2 の判定）。① は要求ヒアリング（L-02）が 🔶 で、他の段階は ❌ を含む
-- 環境を IaC で作り（⑥）、運用保守を AI と分担する（⑦）のは、直近から入れる案である。始める時期は §7 の表の下にある
+- 環境を IaC で作り（⑥）、運用保守を AI と分担する（⑦）のは、生成の段階 G1 から入れる案である。始める時期は §7 の表の下にある
 - **図 A-10 には、過去の知識（K9）を描いていない**
 
 ### 2.3 Claude Code に渡す知識（K1〜K9）
@@ -678,76 +865,63 @@ K9 は、取り込む・取り込まないの線引きを、次の案で置く�
 
 ---
 
-## 4. 現状との突き合わせ（実測 2026-12-07。X-13・X-14 は 2026-12-16）
+## 4. 仕組みの受け持ち
 
-**案件を実装する工程の中核（要件定義・設計・受入・リリース）は、実測の時点でどれも未着手である。**
+**要件から実装までは汎用版が受け持ち、案件へ配る。製品の決まりとデータの連携は製品の側が、GrowthNow の知識は専用の部品が受け持つ。**
 
-### 4.1 手元の資産
+### 4.1 標準の置き場
 
-**同じ人が同じツールで回している 2 つのリポジトリで、31 エージェント中の共通はゼロだ。** 命名も `-developer` と `-engineer` で割れている。
+**担当と Skill の標準は、汎用版に 1 つだけ置く。** リポジトリごとに担当と Skill を作ると、同じ役割に違う名前が付き、直した物がほかへ届かない。案件へは汎用版から写し、直しは汎用版で行って同期する（図 A-36 の外の輪）。
 
-| | cc-sier-organization | decision-cockpit |
-|---|---|---|
-| Skill | 18 | 8 |
-| Subagent | 20 | 11 |
-| ルール | 9 | 11 |
-| 性格 | **組織運営**（配信・レポート・ダッシュボード） | **開発工程**（基本設計→詳細設計→レビュー→受入検証） |
-| **共通 Subagent** | **0 件** | |
+**採らなかった案**: decision-cockpit の Skill 構成（基本設計・詳細設計・設計レビューなど）を、標準の出発点にする。標準を汎用版に置き、案件へは写して配ると決めた（D-20）ためである。
 
-標準の出発点は、decision-cockpit 側の Skill 構成に置く案だ。`basic-design` / `detailed-design` / `design-review` / `verify-acceptance` / `add-migration` の構成が、本書が必要とする工程の形に近いためである。
+### 4.2 仕組みごとの受け持ち
 
-### 4.2 必要な仕組みの充足状況
+実装の詳細は、[汎用版のリポジトリの文書](https://sas-sasao.github.io/growthnow-harness/)にある。
 
-**集計: ✅ 3 / 🔶 12 / ❌ 20（計 35 項目）。** 状況の印は、この表だけに書く。
-
-| # | 仕組み | 状況 | 根拠（実測） |
+| # | 仕組み | 受け持つ物 | 置く所 |
 |---|---|---|---|
-| L-01 | リポジトリ立ち上げ | 🔶 一部 | `/company-spawn` はあるが初期構成の標準が未定義 |
-| L-02 | 要求ヒアリング | 🔶 一部 | `/company-sheet` の前半が壁打ち型。汎用化されていない |
-| L-03 | 要件定義 | ❌ **無し** | 要件定義を通す Skill が無い |
-| L-04 | 見積もり | ❌ **無し** | AWS コスト概算のみ |
-| L-05 | 基本設計 | ❌ 本リポジトリに無し | decision-cockpit に `basic-design` あり |
-| L-06 | 詳細設計 | ❌ 本リポジトリに無し | decision-cockpit に `detailed-design` あり |
-| L-07 | 設計レビュー | ❌ 本リポジトリに無し | decision-cockpit に多観点レビュアー 3 種あり |
-| L-08 | 実装 | ❌ 標準無し | 役割エージェントはあるが工程手順が無い |
-| L-09 | テスト | ❌ 標準無し | — |
-| L-10 | **受入判定** | ❌ **無し** | 「受入 / acceptance」を含む Skill **0 件** |
-| L-11 | コードレビュー | 🔶 一部 | 3 層レビューは**成果物（図・文書）向け**。コード向けでない |
-| L-12 | CI/CD | 🔶 一部 | Actions は 8 本あるが運営自動化。案件用テンプレ無し |
-| L-13 | IaC | 🔶 一部 | AWS 用 MCP はあるが標準手順が無い |
-| L-14 | リリース | ❌ **無し** | 「デプロイ」Skill **0 件**、Vercel 関連 **0 件** |
-| L-15 | 監視・障害 | ❌ 無し | 役割エージェントのみ |
-| L-16 | ドキュメント生成 | 🔶 **Excel のみ** | `/company-sheet`（xlsx）。**Word / PowerPoint 無し**、実績も xlsx 1 本 |
-| L-17 | 図の生成 | ✅ あり | `/company-diagram` 他 3 種 |
-| L-18 | 顧客改修受付 | 🔶 参照実装あり | decision-cockpit の card-review（[インプリメント設計「顧客からの改修受付」](implementation/07-change-intake.md)） |
-| X-01 | Subagent カタログ | ❌ 不整合 | **共通 0 件**、命名規則なし |
-| X-02 | Skill カタログ | 🔶 一部 | 台帳はあるが **3 件が真ソース未同期** |
-| X-03 | ルール体系 | ✅ あり | 9 本。ただし変更に人のレビューが無い |
-| X-04 | Memory 運用 | 🔶 一部 | 8 件。運用基準が未定義 |
-| X-05 | ハーネスの配布（D-20） | 🔶 一部 | 汎用版のリポジトリに版（`.harness/lock.yaml`）と作成・同期のコマンドがある。GitHub を実際に使う作成と同期は試していない |
-| X-06 | 秘密情報管理 | 🔶 一部 | 個別対応。標準なし |
-| X-07 | 権限設計 | ❌ 無し | AI に許す操作の定義が無い |
-| X-08 | 完了判定 | ❌ **機能していない** | `completed` の記録の大半が、未検証事項を書いていない（実測の件数は [PJ 運営ガイド](pj-operation-guide.md) §12.1） |
-| X-09 | 記録と学習 | ✅ あり | タスク記録 + 学習蓄積の仕組みあり |
-| X-10 | コスト管理 | 🔶 一部 | 方針設定のみ |
-| L-19 | マスタ統合 | ❌ **無し** | 方式案は [システム構成](architecture/02-system.md)。標準は未着手 |
-| L-20 | イベント連携 | ❌ **無し** | 基盤の選定も未（Q-34: イベント配信基盤に何を使うか） |
-| L-21 | 既存アプリ統合 | ❌ **無し** | 既存の中身が未確認（Q-29: 既存アプリの中身 / Q-30: 統合か連携か） |
-| X-11 | 共通データ構造 | ❌ **無し** | [インプリメント設計「プロダクトの標準」](implementation/05-product-standards.md) で扱う |
-| X-12 | イベント定義 | ❌ **無し** | インプリメント設計「プロダクトの標準」 で扱う |
-| X-13 | 知識の正本 | ❌ **無し** | `knowledge/` は未作成。K1〜K6 はいま Markdown の文章（AI 駆動開発の将来像 §3.1）。[インプリメント設計「知識からデータモデル・アプリ構成を作る」](implementation/02-knowledge-generation.md) §2 に構成案のみ |
-| X-14 | 過去の知識の取り込み | ❌ **無し** | 過去の受託・SES の知識は棚卸ししておらず、使ってよい範囲（N31）も未決 |
-
-工程の中核のほかに、次も**すべて未着手**だ。
-
-- プロダクト側の 5 項目: マスタ統合・イベント連携・既存アプリ統合（L-19〜L-21）、共通データ構造・イベント定義（X-11・X-12）
-- 知識の 2 項目: 知識の正本と過去の知識の取り込み（X-13・X-14）
+| L-01 | リポジトリ立ち上げ | `/new-project`（案件のリポジトリを作る） | 汎用版 |
+| L-02 | 要求ヒアリング | `/req-team`（依頼と議事録から要求を抜き出し、足りない点を問う） | 汎用版 |
+| L-03 | 要件定義 | `/req-team`（要件の文書を作り、人が確かめる） | 汎用版 |
+| L-04 | 見積もり | `/estimate` | 汎用版 |
+| L-05 | 基本設計 | `/design-team`（データモデル・画面・API） | 汎用版 |
+| L-06 | 詳細設計 | `/design-team`（試験の仕様まで） | 汎用版 |
+| L-07 | 設計レビュー | 作った担当とは別の担当が講評し、合格の線まで直す | 汎用版 |
+| L-08 | 実装 | `/build-loop`（図 A-36 の内の輪） | 汎用版 |
+| L-09 | テスト | `/build-loop` が、受け入れと部品の試験を先に書く。画面を通す試験は毎晩の検査で回す | 汎用版 |
+| L-10 | **受入判定** | 試験の結果を証跡に残し、人が合否を決める | 汎用版と人 |
+| L-11 | コードレビュー | 仕様・安全・保守性の 3 つの担当が、合格の線まで差し戻す | 汎用版 |
+| L-12 | CI/CD | GitHub Actions（検査と、環境へ出す workflow） | 汎用版 |
+| L-13 | IaC | インフラのリポジトリへ配る部品 | 汎用版 |
+| L-14 | リリース | GitHub Actions（本番は AWS、PoC は Vercel） | 汎用版 |
+| L-15 | 監視・障害 | 考え方だけ（[環境のコード化と、運用保守の AI との協業](architecture/11-env-and-operation.md) §2） | 決めていない |
+| L-16 | ドキュメント生成 | 原本から HTML と Office の形を書き出す道具 | 汎用版 |
+| L-17 | 図の生成 | `/company-diagram` ほか | 本リポジトリ |
+| L-18 | 顧客改修受付 | decision-cockpit の card-review を参照実装にする（[インプリメント設計「顧客からの改修受付」](implementation/07-change-intake.md)） | 製品の側 |
+| X-01 | Subagent カタログ | 役割ごとの担当の定義 | 汎用版 |
+| X-02 | Skill カタログ | 工程ごとの手順の定義 | 汎用版 |
+| X-03 | ルール体系 | `.claude/rules/` の決まり | 汎用版 |
+| X-04 | Memory 運用 | 運用の基準 | 決めていない |
+| X-05 | ハーネスの配布（D-20） | `/sync-projects`（直した設備を案件へ写す） | 汎用版 |
+| X-06 | 秘密情報管理 | 標準の持ち方 | 決めていない |
+| X-07 | 権限設計 | hooks と設定で、危ない操作と、確定した仕様への書き込みを止める | 汎用版 |
+| X-08 | 完了判定 | 試験を先に書いた順の検査と、証跡（§6） | 汎用版 |
+| X-09 | 記録と学習 | 決定・実行の記録・気づき・教訓を GitHub に残す（図 A-36 の知識の置き場所） | 汎用版と案件 |
+| X-10 | コスト管理 | 担当ごとのモデルの選び方と、利用量の記録 | 汎用版 |
+| L-19 | マスタ統合 | [システム構成](architecture/02-system.md)の方式案と、[インプリメント設計「プロダクトの標準」](implementation/05-product-standards.md) | 製品の側 |
+| L-20 | イベント連携 | インプリメント設計「プロダクトの標準」。基盤は未決（Q-34: イベント配信基盤に何を使うか） | 製品の側 |
+| L-21 | 既存アプリ統合 | インプリメント設計「プロダクトの標準」。Q-29（既存アプリの中身）と Q-30（統合か連携か）が先 | 製品の側 |
+| X-11 | 共通データ構造 | インプリメント設計「プロダクトの標準」 | 製品の側 |
+| X-12 | イベント定義 | インプリメント設計「プロダクトの標準」 | 製品の側 |
+| X-13 | 知識の正本 | `knowledge/`（[インプリメント設計「知識からデータモデル・アプリ構成を作る」](implementation/02-knowledge-generation.md) §2 の構成案） | GrowthNow 専用 |
+| X-14 | 過去の知識の取り込み | `knowledge/past/`（案。使ってよい範囲は N31） | GrowthNow 専用 |
 
 ---
 
 ## 5. サブ設計の構成
 
-**ツールと内容で 9 本に分け、使って分かったことを知見集 1 本にまとめる。** 親（本書）は「何が要るか・いまどうか・どの順で作るか・どう完了を判定するか」だけを持ち、[サブ設計](implementation/index.html)がツールや内容ごとの設計を持つ。
+**ツールと内容で 9 本に分け、使って分かったことを知見集 1 本にまとめる。** 親（本書）は「何が要るか・何が受け持つか・どの順で作るか・どう完了を判定するか」だけを持ち、[サブ設計](implementation/index.html)がツールや内容ごとの設計を持つ。
 
 **図 O-09** インプリメント設計の親とサブ
 
@@ -845,7 +1019,7 @@ K9 は、取り込む・取り込まないの線引きを、次の案で置く�
 | 07 | [顧客からの改修受付](implementation/07-change-intake.md) | L-18 |
 | 08 | [エージェントチームとハーネス](implementation/08-agent-teams.md) | L-02 / L-03 / L-04 / L-06 / L-13（IaC のリポジトリ）/ X-09（X-01〜X-03・X-07 の 3 チームの一覧）。この頁は全体と案内で、中身は 11〜17 にある |
 | 09 | [BDD のループ](implementation/09-bdd-loop.md) | L-08 / L-09 / L-10（AI 用の設計書は L-06） |
-| 10 | [ハーネスの知見集](implementation/10-harness-lessons.md) | —（仕組みを持たない。エージェントチームとハーネスを汎用版と試しの案件（要件定義チームまで）で使って分かったこと） |
+| 10 | [ハーネスの知見集](implementation/10-harness-lessons.md) | —（仕組みを持たない。エージェントチームとハーネスを、汎用版と試しの案件で使って分かったこと） |
 | 11 | [要件定義チーム](implementation/11-requirements-team.md) | L-02 / L-03 / L-04 |
 | 12 | [要件定義の入力・問合せ・用語集](implementation/12-requirements-input.md) | L-02 |
 | 13 | [設計チーム](implementation/13-design-team.md) | L-06 |
@@ -863,7 +1037,7 @@ K9 は、取り込む・取り込まないの線引きを、次の案で置く�
 | まとまり | サブ設計 | 分けた理由 |
 |---|---|---|
 | **AI 駆動開発** | AI 駆動開発の環境 / 知識からデータモデル・アプリ構成を作る / エージェントチームとハーネス / BDD のループ / ハーネスの知見集 | Claude Code に何を置き、何を読ませて何を作らせるか。要件定義・設計・実装のチームと、仕様書から E2E まで回すループ。[AI 駆動開発の将来像](architecture/06-ai-driven-future.md)の実装に当たる。知見集は、エージェントチームとハーネスを使って分かったことなので、ここに置く |
-| **ソリューション** | GitHub / クラウド | 置く・つなぐ・守る場所。AI 駆動開発のブループリント（図 A-10）の「ソリューション」の行と同じ切り方 |
+| **ソリューション** | GitHub / クラウド | 置く・つなぐ・守る場所。GrowthNow 専用の部品を作る流れ（図 A-10）の「ソリューション」の行と同じ切り方 |
 | **プロダクトと周辺** | プロダクトの標準 / ドキュメント生成 / 顧客からの改修受付 | 製品そのものの決まりと、成果物・顧客との接点 |
 
 採らなかった分け方:
@@ -871,13 +1045,13 @@ K9 は、取り込む・取り込まないの線引きを、次の案で置く�
 | 案 | 採らなかった理由 |
 |---|---|
 | 1 本のまま | 900 行を超え、GitHub だけ・AWS だけを読みたい人が探せない。AI 駆動開発の将来像の実装を足すとさらに伸びる |
-| 仕組みごとに 1 本 | 工程と横断の仕組み（L-NN / X-NN）ごとだと 35 本になり、多くは中身が無い（§4.2 で ❌ が 20 件）。同じツールの設定が工程ごとに散らばる |
+| 仕組みごとに 1 本 | 工程と横断の仕組み（L-NN / X-NN）ごとだと 35 本になり、中身の薄い頁が並ぶ。同じツールの設定が工程ごとに散らばる |
 
 サブ設計どうしの参照は、番号でなく文書名で書く（例: 「知識からデータモデル・アプリ構成を作る」の承認の設定は インプリメント設計「GitHub」 §3）。
 
-### 5.2 まだサブ設計が無い仕組み
+### 5.2 サブ設計が無い仕組み
 
-**監視・障害対応（L-15）と図の生成（L-17）には、まだサブ設計がない。** 監視・障害対応の考え方は [環境のコード化と、運用保守の AI との協業](architecture/11-env-and-operation.md) §2 にある。
+**監視・障害対応（L-15）と図の生成（L-17）には、サブ設計が無い。** 監視・障害対応の考え方は [環境のコード化と、運用保守の AI との協業](architecture/11-env-and-operation.md) §2 にある。
 
 ほかに、サブ設計の名前だけでは置き場所が分からない仕組みは、次の所に置く。
 
@@ -897,7 +1071,7 @@ K9 は、取り込む・取り込まないの線引きを、次の案で置く�
 | 仕組み | 内容 |
 |---|---|
 | 受入条件 | 設計時に書く。実装後に書かない |
-| 受入判定 | 条件ごとに合否と**証拠**を出す（L-10。**現状 0 件**）。仕組みはインプリメント設計「BDD のループ」 §6 |
+| 受入判定 | 条件ごとに合否と**証拠**を出す（L-10）。仕組みはインプリメント設計「BDD のループ」 §6 |
 | 完了報告 | 未検証事項の記載を必須にする |
 | 記録 | 記載が無い完了を検出できるようにする |
 
@@ -905,7 +1079,7 @@ K9 は、取り込む・取り込まないの線引きを、次の案で置く�
 
 ## 7. 作る順
 
-**§4.2 の ❌ 20 件と 🔶 12 件は一度に作れないため、1/31 の期限（2 月に要件定義を始められる状態にする。D-10）に効く順に作る。** 順番は見積もりで、実績ではない（確認事項一覧の AI-00-1）。
+**一度には作れないため、1/31 の期限（2 月に要件定義を始められる状態にする。D-10）に効く順に作る。** 順番は見積もりである（確認事項一覧の AI-00-1）。
 
 | 作る順 | 作るもの | 理由 |
 |---|---|---|
@@ -919,8 +1093,7 @@ K9 は、取り込む・取り込まないの線引きを、次の案で置く�
 | **第 7** | 顧客改修受付（L-18） | 製品機能。要件が固まってから |
 
 - **IaC の例外**: IaC（L-13）のコードは、生成の段階 G1 から書く。環境への反映（L-13）と運用（L-15）は、AWS の検証環境ができたときから始める（[環境のコード化と、運用保守の AI との協業](architecture/11-env-and-operation.md) §1・§2）
-- **第 1 と第 2 を 12 月中に終えないと 1 月が回らない。** 第 3 以降は 1 月以降でも間に合う
-- 表に載せていない ❌ は、見積もり・詳細設計・実装・テスト・権限設計（L-04・L-06・L-08・L-09・X-07）と、プロダクト側の 5 項目（L-19〜L-21・X-11・X-12）である
+- 表に載せていない仕組みの順は、決めていない
 
 ---
 

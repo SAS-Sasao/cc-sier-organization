@@ -28,7 +28,7 @@ import erp_figs_ops_a as OPS_A  # noqa: E402
 import erp_figs_ops_b as OPS_B  # noqa: E402
 from erp_figs import (architecture_v2, business_v2, handoff_v2, maturity_v2,  # noqa: E402
                       seisan_cycles_v2, seisan_flow_all)
-from erp_figs_now import glue_future, now_loops  # noqa: E402
+from erp_figs_now import future_loops, glue_future, now_loops  # noqa: E402
 from erp_figs_overview import overview_tate, overview_yoko  # noqa: E402
 from erp_parts import switch  # noqa: E402
 
@@ -85,11 +85,12 @@ if __name__ == "__main__":
         "architecture/13-data-meaning": [("a-07", ARCH_C.data_flow_future()),
                                          ("a-08", ARCH_C.catalog_asset_v2()),
                                          ("a-09", ARCH_C.future_stages_v2())],
-        "architecture/06-ai-driven-future": [("a-36", now_loops()), ("a-37", glue_future()),
-                                             ("a-10", ARCH_D.ai_blueprint()),
+        "architecture/06-ai-driven-future": [("a-36", switch(("いまの形", now_loops()), ("将来の形", future_loops()))),      # 図 A-36 と A-38
+                                             ("a-37", glue_future()),
                                              ("a-11", ARCH_D.knowledge_model_v2()),
-                                             ("a-12", ARCH_D.ai_steps()),
-                                             ("a-24", ARCH_D.software_factory())],
+                                             ("a-12", ARCH_D.ai_steps())],
+        # 2027-01-01 に 06 から移した: 専用の部品を作る流れ（A-10）とラインの素案（A-24）
+        "architecture/09-blueprint-reading": [("a-10", ARCH_D.ai_blueprint()), ("a-24", ARCH_D.software_factory())],
         "architecture/11-env-and-operation": [("a-25", ARCH_D.env_loop_v2())],
         "system-implementation-design": [
             ("a-36", now_loops()),
@@ -120,8 +121,9 @@ if __name__ == "__main__":
                          ("a-20", a20)],
         "architecture/02-system": [("a-19", ARCH_A.system_layers())],
         "basics/60-metadata-hub": [("b-13", IB.hub_overview()),
-                                   ("b-14", IB.claude_demo()),
-                                   ("b-15", IB.agent_foundation())],
+                                   ("b-14", IB.claude_demo())],
+        # 2027-01-01 に 60 を分けた: 続報の記事（B-15）は 61
+        "basics/61-agent-data-platform": [("b-15", IB.agent_foundation())],
         "basics/31-seisan-kinou": [("b-06", IB.seisan_functions_v2()), ("b-07", IB.mrp_backward_v2()),
                                    ("b-08", IB.order_states_v2()), ("b-09", IB.cost_flow_v2())],
         "basics/32-seisan-flow": [("b-10", seisan_flow_all()), ("b-12", seisan_cycles_v2())],

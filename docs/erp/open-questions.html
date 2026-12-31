@@ -251,21 +251,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <h1>未決事項台帳</h1>
     <div class="metabar"><span class="tag">作成日: 2026-12-07</span><span class="tag">ドキュメント種別: 未決事項台帳（随時更新）</span><span class="tag">文書 ID: PM-04</span><span class="tag">領域: PJ 運営</span><span class="tag">段階: 常設</span><span class="tag">成果物: F-1</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">0. この台帳の使い方</a></li><li><a href="#h1">1. 未決事項</a></li><li><a href="#h2">2. 決定済み</a></li><li><a href="#h3">3. 集計</a></li><li><a href="#h4">4. 起票前の候補（N 番号）</a></li><li><a href="#h5">5. 文書別の未決 — どの文書のどこに効くか</a></li><li><a href="#h6">関連</a></li></ol></nav><div class="toc-shade" hidden></div>
-  <div class="table-wrap"><table>
-<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
-<tr><td>作成日</td><td>2026-12-07</td></tr>
-<tr><td>ドキュメント種別</td><td>未決事項台帳（随時更新）</td></tr>
-<tr><td>文書 ID</td><td><strong>PM-04</strong></td></tr>
-<tr><td>領域</td><td>PJ 運営</td></tr>
-<tr><td>段階</td><td>常設</td></tr>
-<tr><td>成果物</td><td>F-1</td></tr>
-<tr><td>対象</td><td>GrowthNow 開発 / AI 駆動開発の標準化</td></tr>
-<tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a></td></tr>
-<tr><td>方針</td><td><strong>未決がはみ出すことは許容する。ただし台帳に載っていないものは「決まった」ものとして扱われる</strong></td></tr>
-</tbody></table></div>
-<hr>
-<h3>文書の立ち位置</h3>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">0. この台帳の使い方</a></li><li><a href="#h2">1. 未決事項</a></li><li><a href="#h3">2. 決定済み</a></li><li><a href="#h4">3. 集計</a></li><li><a href="#h5">4. 起票前の候補（N 番号）</a></li><li><a href="#h6">5. 文書別の未決 — どの文書のどこに効くか</a></li><li><a href="#h7">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
@@ -461,9 +448,28 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>この文書で受け持つ成果物</strong>: 「F-1 未決事項台帳」。</p>
 <!-- /diagram:o-01 -->
-<p>本書は「状態」段にあたる。基準文書すべてから参照され、<strong>ここに載っていない未決は「決まった」ものとして扱われる</strong>。</p>
 <hr>
-<h2 id="h0">0. この台帳の使い方</h2>
+<p><strong>目的</strong>: オーナーと各頁の書き手が、まだ決まっていない問いと、もう決まったことを、番号と期限から引くための頁である。</p>
+<p><strong>背景</strong>: 基準文書すべてから参照される。<strong>ここに載っていない未決は「決まった」ものとして扱われる</strong>。</p>
+<p><strong>伝えること</strong>:</p>
+<ol>
+<li>期限の早い未決は、§3 の「期限別」で引ける。期限を過ぎたままの未決があり、引き直すかは起票前の候補にある（N24）</li>
+<li>決まったことは §2、起票前の候補は §4 にある</li>
+<li>頁の名前から引くときは、§5.2 の索引を使う</li>
+</ol>
+<h2 id="h0">全体の見取り図</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>見る所</th><th>分かること</th></tr></thead><tbody>
+<tr><td>§0</td><td>書き方の決まりと、状態の印</td></tr>
+<tr><td>§1</td><td>未決の問い（Q 番号）。決まらないと何が止まるか、決める人、期限</td></tr>
+<tr><td>§2</td><td>決まったこと（D 番号）。先頭に、番号と題だけの一覧がある</td></tr>
+<tr><td>§3</td><td>状態別と期限別の件数</td></tr>
+<tr><td>§4</td><td>起票前の候補（N 番号）</td></tr>
+<tr><td>§5.1</td><td>文書ごとに、どの未決がどの箇所に効くか</td></tr>
+<tr><td>§5.2</td><td>文書ごとに、どの節にどの未決が出てくるかの索引</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h1">0. この台帳の使い方</h2>
 <ul>
 <li><strong>問いは疑問形で書く</strong>。「〜の検討」は何も決まらないまま残る</li>
 <li><strong>決める人と期限を空欄にしない</strong>。空欄は「誰も決めない」と同義</li>
@@ -473,7 +479,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </ul>
 <blockquote>状態: 🔴 未決 / 🟡 確認中 / ⚪ 保留（理由あり） / ✅ 決定</blockquote>
 <hr>
-<h2 id="h1">1. 未決事項</h2>
+<h2 id="h2">1. 未決事項</h2>
 <h3>1.1 製品・事業（GrowthNow）</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>問い</th><th>これが決まらないと</th><th>決める人</th><th>期限</th><th>状態</th></tr></thead><tbody>
@@ -531,7 +537,33 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>Q-28</td><td>1 月必須 20 件の工数は足りるか</td><td><strong>見積もっていない</strong>。「7 週で足りるか」に答えられていない</td><td>オーナー</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h2">2. 決定済み</h2>
+<h2 id="h3">2. 決定済み</h2>
+<p>番号と題だけの一覧で、題のかっこの補いは省いた。問いの全文・答え・決めた日は、下の表にある。</p>
+<!-- decided:index -->
+<ul>
+<li>D-01: AI 駆動開発は (a) 開発手法 / (b) 製品機能 のどちらか</li>
+<li>D-02: 「キントーン化」の意味</li>
+<li>D-03: ブループリントの数値の扱い</li>
+<li>D-04: 要件定義書の読み手</li>
+<li>D-05: 1 月の対象範囲</li>
+<li>D-06: 未決事項を残したまま 1 月に出してよいか</li>
+<li>D-07: GrowthNow の対象モジュールに販売管理・生産管理・店舗管理を含むか</li>
+<li>D-08: 各モジュールはどこまでできているか</li>
+<li>D-09: 製品の括り方</li>
+<li>D-10: 1/31 の期限は何の期限か</li>
+<li>D-11: 製品の中の AI エージェントも Claude Code に寄せるか</li>
+<li>D-12: AWS と Vercel の使い分け基準は。GrowthNow はどちらか</li>
+<li>D-13: 「両方」で持つデータがデータ HUB とサービス HUB で食い違ったとき、どちらを正とするか</li>
+<li>D-14: 個別の取引で、発生元のアプリの正本とデータ HUB のどちらが正か</li>
+<li>D-15: データ HUB に何を残すか。計算のロジックはどこに置くか</li>
+<li>D-16: 既存の 830 社・18 万 Lic は移行対象か、新規開拓か。誰に売り、どの道筋で GrowthNow へつなげるか</li>
+<li>D-17: 要件定義チームに、顧客の RFP・議事録・チケット・チャットをどこまで読ませてよいか</li>
+<li>D-18: 要件定義チームが作る問合せ一覧を、顧客とどの形でやり取りするか</li>
+<li>D-19: 要件定義の入力のうち、RFP を伏せるか。定期の取り込みを API で残すか</li>
+<li>D-20: ハーネスを案件のリポジトリへどう配るか</li>
+<li>D-21: 技術スタックをどの段で誰が決めるか。既定の技術を何にするか</li>
+</ul>
+<!-- /decided:index -->
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>問い</th><th>決定</th><th>決定日</th><th>決めた人</th></tr></thead><tbody>
 <tr><td>D-01</td><td>AI 駆動開発は (a) 開発手法 / (b) 製品機能 のどちらか</td><td><strong>案件未確定のため、まず (a) を「標準化すべき仕組み」として整理する</strong>。Claude Code × GitHub（<code>gh</code>）× AWS/Vercel を前提に、Skill / Subagent / Plugin / Memory、およびドキュメント運用（HTML / MS365）を標準化する</td><td>2026-12-07</td><td>オーナー</td></tr>
@@ -557,7 +589,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>D-21</td><td>技術スタックをどの段で誰が決めるか。既定の技術を何にするか（<a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §6・<a href="implementation/17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a> §1）</td><td><strong>要件定義チームがアーキテクチャ全体図と技術スタックの案を出し、設計チームが設計に合わせて確定し、実装チームが開発の前に環境を用意する。開発は Ubuntu（Linux）と Docker、RDB は理由が無ければ PostgreSQL、それ以外は要件に合わせて選ぶ。</strong> 理由: 試しの要件定義で技術を選ぶ段が無いことが分かったため（オーナーの指摘）。インフラは別のチームが IaC で作る（IaC を何で書くかは N41 で未決）（オーナーの言葉は「これやってて思ったんだけど技術選定するフェーズがないね。要件定義の実装が完了したらそこも改善したいかも　要件定義のチームがアーキテクチャ全体図を作成→具体的な技術スタックの確定は要件定義チームで案を出し、設計チームが設計に合わせて確定。環境準備は実装チームが開発する前に必要な環境を用意する　開発は基本ubuntu（Linux）でdocker使用する。DBはpostgreを理由がなければRDBとして使用することベースで他のものは要件定義に合わせて最適な技術スタックを考えるようにしてほしい。また、インフラ環境はインフラ環境構築用のエージェントチーム（IaCで実装AWS上で環境構築することは前提だがPoCの場合はvercel/neonなどを使用する）で自立でデプロイまで行けるようにしてほしいかな。」）。残り: AWS も人の承認なしで反映まで進めるか（N54）。汎用版 0.2.0 は、本番に触れる変更は人が承認するという決まり（<a href="implementation/15-harness-parts.html">インプリメント設計「ハーネスの部品」</a> §3 の <code>infra.md</code>）に合わせて AWS を plan で止め、PoC は人の承認の環境を置かず PR のマージで反映する（マージは人。<code>poc-deploy</code> は手で起動）。オーナーの言葉（AWS も含めて「自立でデプロイまで」）との差は、オーナーに確かめていない（確認事項一覧 AI-08-52）</td><td>2026-12-19</td><td>オーナー</td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h3">3. 集計</h2>
+<h2 id="h4">3. 集計</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>状態</th><th>件数</th></tr></thead><tbody>
 <tr><td><span class="badge b-ng">🔴 未決</span></td><td><strong>38</strong></td></tr>
@@ -566,6 +598,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <p>このほか、起票前の候補が <strong>50 件</strong>ある（§4。件数には入れていない）。</p>
 <h3>期限別</h3>
+<p>🔴 だけを数えた。🟡 確認中の Q-29（期限 12/19）は入っていない。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>期限</th><th>件数</th><th>内容</th></tr></thead><tbody>
 <tr><td><strong>12/12</strong></td><td><strong>7</strong></td><td>Q-15, Q-16, Q-24, Q-25, Q-27, Q-31, <strong>Q-39</strong></td></tr>
@@ -577,7 +610,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <blockquote><strong>12/12 の 7 件は、どれも「聞けば分かる」類だ。</strong> とくに <strong>Q-25（体制）が埋まらないと、他の 23 件の「決める人」が埋まらない</strong>。ここが最初の詰まりどころになる。</blockquote>
 <blockquote><strong>Q-24（社内に既存標準があるか）も先に潰すべきだ。</strong> あれば <a href="pj-operation-guide.html">PJ 運営ガイド</a> と <a href="system-implementation-design.html">システムインプリメント設計</a> は作り直しになる。</blockquote>
 <hr>
-<h2 id="h4">4. 起票前の候補（N 番号）</h2>
+<h2 id="h5">4. 起票前の候補（N 番号）</h2>
 <p>各文書の検討で出た問いのうち、§1 に起票していないもの。<strong>番号は文書から参照されているので変えない。</strong> 起票するときは §1 へ移し、この表の状態を「→ Q-NN」にする。決まったものは §2 へ移す（N28 → D-13、N29 → D-14、N30 → D-11、N45 → D-17、N49 → D-18、N50 の一部 → D-19）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>問い</th><th>決まらないと</th><th>影響する文書・箇所</th><th>状態（決める人・期限は案）</th></tr></thead><tbody>
@@ -587,7 +620,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>N4</td><td>取引条件（P11）をハブサービス（MDM）に置くか</td><td>販売の請求と会計の債権で、締め日・支払日がずれうる</td><td>データモデル §3.2</td><td>🔴 未決（未起票。業務 + アーキ、12/26）</td></tr>
 <tr><td>N5</td><td>在庫をハブサービスに置く場合、引当（I14）はどのサービスが行うか</td><td>受注と在庫の整合を誰が守るかが決まらない</td><td><a href="architecture/14-entity-list.html">エンティティの一覧</a> §2.3、<a href="architecture/15-transaction-items.html">取引の仕分けと項目</a> §4.2、<a href="architecture/12-service-hub.html">サービス HUB の作り方</a> §1・§2</td><td>🔴 未決（未起票。アーキ、12/19、Q-40 と同時）</td></tr>
 <tr><td>N6</td><td>配信方式の段階 1（同じ DB の <code>hub</code> を直接読む）でも、各アプリにマスタのローカルコピーを持たせるか</td><td><a href="architecture/02-system.html">システム構成</a> §2 の 1 とデータの置き場所と管理 §2.4 の 3 が食い違ったまま。ハブサービスや DB が止まったときに何を続けられるかが決まらない（N25 と一緒に決める）</td><td>データの置き場所と管理 §2.4 の食い違い 3</td><td>🔴 未決（未起票。アーキ、12/26）</td></tr>
-<tr><td>N7</td><td>定義の原本を GitHub に置くか（カタログを原本にするか）</td><td>定義の承認の流れが決まらない。データ管理の段階 1 が始められない</td><td><a href="architecture/13-data-meaning.html">データの意味の管理</a> §3・§3.1、<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §6・§2.3、<a href="architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a> §2</td><td>🔴 未決（未起票。決める人（案）アーキ + 業務、期限（案）12/26）</td></tr>
+<tr><td>N7</td><td>定義の原本を GitHub に置くか（カタログを原本にするか）</td><td>定義の承認の流れが決まらない。データ管理の段階 1 が始められない</td><td><a href="architecture/13-data-meaning.html">データの意味の管理</a> §3・§3.1、<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §6・§2、<a href="architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a> §2</td><td>🔴 未決（未起票。決める人（案）アーキ + 業務、期限（案）12/26）</td></tr>
 <tr><td>N8</td><td>顧客向けの用語集・指標定義を製品の機能にするか</td><td>Q-06（BI ツール不要の水準）の答えの形が決まらない</td><td><a href="architecture/13-data-meaning.html">データの意味の管理</a> §3.1・§5.2</td><td>🔴 未決（未起票。企画、1/9）</td></tr>
 <tr><td>N9</td><td>メタデータや照会を東京の外で扱ってよいか（AWS Context と、AWS Ops Agent の FinOps の機能の利用条件）</td><td>AWS Context と FinOps の機能を検討できるかが決まらない</td><td><a href="architecture/13-data-meaning.html">データの意味の管理</a> §5.1、AI 駆動開発の将来像 §6、<a href="architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §2</td><td>🔴 未決（未起票。企画 + アーキ、1/9）</td></tr>
 <tr><td>N10</td><td>知識の形式（YAML + JSON Schema）を標準にするか</td><td>G1 の台帳と検査 V1 が作れない</td><td>AI 駆動開発の将来像 §6</td><td>🔴 未決・未起票（決める人案: アーキ／期限案: 1/9）</td></tr>
@@ -634,7 +667,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <blockquote>候補は <strong>50 件</strong>（N1〜N27・N31〜N55 のうち、未決と保留のもの）。</blockquote>
 <hr>
-<h2 id="h5">5. 文書別の未決 — どの文書のどこに効くか</h2>
+<h2 id="h6">5. 文書別の未決 — どの文書のどこに効くか</h2>
 <h3>5.1 文書が依存している未決</h3>
 <p>各文書が「これが決まらないと書けない」としている未決と、効く箇所。状態は §1・§2・§4 が正本である。</p>
 <h4><a href="pre-project-plan.html">事前整理の計画</a></h4>
@@ -719,13 +752,12 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>D-12（旧 Q-20）</td><td>AI 駆動開発の将来像 §6（G3 の前提）</td><td>（決定済み）G3 は AWS を前提にできる。検証環境はまだ無い</td></tr>
 <tr><td>Q-31</td><td>AI 駆動開発の将来像 §0 の 2（再現テスト）・<a href="implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> §8</td><td>再現テストの比較の基準（<a href="architecture/14-entity-list.html">エンティティの一覧</a> §2 の「使うアプリ」）が定まらない</td></tr>
 <tr><td>Q-39</td><td>AI 駆動開発の将来像 §0 の 2（再現テスト）・インプリメント設計「知識からデータモデル・アプリ構成を作る」 §8</td><td>同上（再現テストの比較の基準）</td></tr>
-<tr><td>Q-32</td><td>AI 駆動開発の将来像 §2.1（AI 駆動開発のブループリント。図 A-10）</td><td>同図の分析基盤の箱が描けない</td></tr>
 <tr><td>N9</td><td>AI 駆動開発の将来像 §6、<a href="architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §2</td><td>G3 で AWS Context を使うか、運用の点検で FinOps の機能（プレビューで us-east-1 だけ）を使うかが決まらない</td></tr>
 <tr><td>Q-03</td><td>AI 駆動開発の将来像 §4（インプリメント設計「知識からデータモデル・アプリ構成を作る」 §5）</td><td>検査 V5 が作れない</td></tr>
 <tr><td>Q-05</td><td>AI 駆動開発の将来像 §4（インプリメント設計「知識からデータモデル・アプリ構成を作る」 §5）</td><td>検査 V6 が作れない</td></tr>
 <tr><td>Q-06</td><td>AI 駆動開発の将来像 §8</td><td>N12（顧客ごとの知識）が決まらない</td></tr>
 <tr><td>Q-40</td><td>AI 駆動開発の将来像 §3.1</td><td>K3（エンティティ台帳）の区分そのものが決まらない</td></tr>
-<tr><td>N7</td><td><a href="architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a> §2、AI 駆動開発の将来像 §6・§2.3</td><td>同書全体の前提（G1 が始められない）。知識ベース全体の正本（K9・K10 を含む）に範囲を広げるかも未決</td></tr>
+<tr><td>N7</td><td><a href="architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a> §2、AI 駆動開発の将来像 §6・§2</td><td>同書全体の前提（G1 が始められない）。知識ベース全体の正本（K9・K10 を含む）に範囲を広げるかも未決</td></tr>
 <tr><td>N10</td><td>AI 駆動開発の将来像 §6</td><td>G1 の台帳と検査 V1 が作れない</td></tr>
 <tr><td>N11</td><td>AI 駆動開発の将来像 §7.4</td><td>リポジトリの構成と CODEOWNERS が決まらない</td></tr>
 <tr><td>N12</td><td>AI 駆動開発の将来像 §6・§8</td><td>G3（他の案件・顧客への展開）が始められない</td></tr>
@@ -749,8 +781,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>N38</td><td>ERP 入門「生産管理システムに必要な機能」 §4.8（§3.6）</td><td>購買・外注のデータ項目が決まらない</td></tr>
 <tr><td>N39</td><td>ERP 入門「生産管理システムに必要な機能」 §4.8（§4.2）</td><td>HCM との連携の中身と、権限の設計が決まらない</td></tr>
 <tr><td>N40</td><td><a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §2.1・§7、<a href="architecture/17-dx-level.html">DX レベルの判定</a> §2・§3</td><td>ターゲットの絞り込みと、入口の事業への振り分けが決まらない</td></tr>
-<tr><td>N41</td><td><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §0・§2.3、<a href="architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a> §1、<a href="architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a> §2、<a href="architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §1、<a href="implementation/04-cloud.html">インプリメント設計「クラウド」</a> §2.2・§3</td><td>環境の作り方と、AI に渡す AWS の権限が決まらない</td></tr>
-<tr><td>N42</td><td>AI 駆動開発の将来像 §0・§2.3、<a href="architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a> §2、<a href="architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §1・§2、インプリメント設計「クラウド」 §3</td><td>障害の調査の作り方と、運用の体制が決まらない</td></tr>
+<tr><td>N41</td><td><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §0・§6、<a href="architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a> §1、<a href="architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a> §2、<a href="architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §1、<a href="implementation/04-cloud.html">インプリメント設計「クラウド」</a> §2.2・§3</td><td>環境の作り方と、AI に渡す AWS の権限が決まらない</td></tr>
+<tr><td>N42</td><td>AI 駆動開発の将来像 §0・§6、<a href="architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a> §2、<a href="architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §1・§2、インプリメント設計「クラウド」 §3</td><td>障害の調査の作り方と、運用の体制が決まらない</td></tr>
 <tr><td>N43</td><td><a href="implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> §6.1、<a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §11</td><td>ステップ定義の書き方・エビデンスの集め方が決まらず、BDD のループの G1 を始められない</td></tr>
 <tr><td>N44</td><td>インプリメント設計「案件のリポジトリと AWS」 §5.2・インプリメント設計「エージェントチームとハーネス」 §11、インプリメント設計「BDD のループ」 §7</td><td>仕様の承認と版をどこで持つかが決まらない</td></tr>
 <tr><td>D-17（旧 N45）</td><td>インプリメント設計「要件定義チーム」 §4・インプリメント設計「要件定義の入力・問合せ・用語集」 §1・インプリメント設計「ハーネスの部品」 §6・インプリメント設計「案件のリポジトリと AWS」 §2・インプリメント設計「エージェントチームとハーネス」 §11、<a href="implementation/10-harness-lessons.html">インプリメント設計「ハーネスの知見集」</a> §3.2・§5（案 3）</td><td>（決定済み）残り: 契約の確認、議事録の運用の形（PJ 運営ガイドで整理）。議事録などの伏せ方は N50</td></tr>
@@ -783,8 +815,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="architecture/03-infrastructure.html">インフラ構成</a></td><td>Q-02（§0）、Q-03（冒頭・§0・§1.2・§7.2・§10）、Q-04（§3）、Q-30（§0・§1.2）、Q-32（冒頭・§0・§1.2）、Q-33（§0）、Q-34（冒頭・§0・§5.1・§9）、Q-35（§4.1）、Q-36（§0・§1.2・§7.1・§9）、Q-37（§0）、Q-38（§0）、Q-39（§0・§4.1）、Q-40（§4.1）、N18（§5）、N26（§1.1）、N27（§1.1・§4.1）</td></tr>
 <tr><td><a href="architecture/04-data.html">データモデル</a></td><td>Q-01（§4.1）、Q-02（§1）、Q-03（§1.3）、Q-31（§3.2・§4.2）、Q-32（§3.2）、Q-36（§1.3）、Q-37（§6.2）、Q-40（冒頭・§1.1・§3.1・§6・§6.1・この文書の管理）、N1（§1.3）、N2（§2.1・§2.3）、N3（§3.2）、N4（§3.2）、N26（§3.1）、N27（§3.1）</td></tr>
 <tr><td><a href="architecture/05-data-future.html">データの置き場所と管理</a></td><td>Q-01（§2.4）、Q-05（§2.3）、Q-29（§2.5）、Q-33（§1.0・§2.1・§2.2・§2.4）、Q-34（§1.0）、Q-35（§2.5）、Q-37（§2.5）、Q-40（§1.0・§2.1・§2.4）、N1（§2.4）、N3（§1.0・§3）、N6（§2.4）、N20（§1.5）、N21（冒頭・§1.5・§3）、N22（§1.0・§1.5・§3）、N25（§1.5）、N26（冒頭・§1.0・§1.5・§2.2・この文書の管理）、N27（冒頭・§1.0・§1.5・§2・§3・この文書の管理）</td></tr>
-<tr><td><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a></td><td>N7（冒頭・§0・§2.3・§3.4・§6）、N9（§6）、N10（§2.3・§3.2・§6）、N11（§2.3・§6）、N12（§0・§6・§8）、N13（§2.3・§6）、N14（§2.3・§6）、N31（§2.3・§3.1）、N32（§2.3）、N33（§1.2・§2.3）、N34（§2.3・§3.1）、N41（§0・§2.3）、N42（§0・§2.3）</td></tr>
-<tr><td><a href="architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a></td><td>Q-03（§3）、N7（§2.3）、N31（§2.2）、N33（§2.1・§2.2）、N41（§1.2）、N42（§2.1）</td></tr>
+<tr><td><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a></td><td>N7（§0・§2・§3.4・§6）、N9（§6）、N10（§3.2・§6）、N11（§6）、N12（§6・§8）、N13（§6）、N14（§6）、N31（§3.1・§6）、N32（§6）、N33（§1.2・§2・§6）、N34（§3.1・§6）、N41（§0・§6）、N42（§0・§6）</td></tr>
+<tr><td><a href="architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a></td><td>Q-03（§3）、N7（§2.3）、N31（§2.2）、N33（§2.1・§2.2）、N41（§1.2）、N42（§2.1・§2.5）</td></tr>
 <tr><td><a href="architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a></td><td>N7（§2）、N31（§3）、N32（全体の見取り図・§2）、N33（冒頭・§5）、N34（§3）、N41（§2）、N42（§2・§5）</td></tr>
 <tr><td><a href="architecture/11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a></td><td>N9（§2.1）、N33（§2.1）、N41（冒頭・§1.4）、N42（冒頭・§1.1・§2.1）</td></tr>
 <tr><td><a href="architecture/12-service-hub.html">サービス HUB の作り方</a></td><td>Q-01（§2・§4）、Q-03（§4）、Q-17（§2・§4）、Q-25（§2）、Q-34（全体の見取り図・§2・§3）、Q-36（§2）、Q-38（§4）、N5（§1・§2）、N21（冒頭・§1・§2・§3・この文書の管理）、N25（§2）</td></tr>
@@ -811,28 +843,37 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="implementation/16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a></td><td>N11（§1）、N32（§5.3）、N44（冒頭・§5.2）、N46（冒頭・§1）、N51（§4）</td></tr>
 <tr><td><a href="implementation/17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a></td><td>N41（§1.2）、N54（§1.2）</td></tr>
 <tr><td><a href="basics/00-curriculum.html">ERP 入門「学習ロードマップ」</a></td><td>Q-02（§1）、Q-03（§1）、Q-04（§1）、Q-05（§1）、Q-06（§1）、Q-18（§1）</td></tr>
-<tr><td><a href="basics/01-erp-toha.html">ERP 入門「ERP とは何か」</a></td><td>Q-01（§4.2）、Q-02（§4.2・§4.3）、Q-03（§4.3）、Q-29（§4.3）、Q-30（§4.3）、Q-31（§2.3・§4.3）、Q-39（§2.3）</td></tr>
-<tr><td><a href="basics/02-kaikei.html">ERP 入門「会計の基本」</a></td><td>Q-03（§4.3・§6）、Q-18（§4.1・§6）、Q-31（§2.4）</td></tr>
-<tr><td><a href="basics/03-master-rireki.html">ERP 入門「マスタと履歴」</a></td><td>Q-01（§4.3・§6）、Q-05（§4.1・§6）</td></tr>
-<tr><td><a href="basics/04-invoice-denchoho.html">ERP 入門「インボイス制度と電子帳簿保存法」</a></td><td>Q-04（§4.1）</td></tr>
-<tr><td><a href="basics/05-data-tenant.html">ERP 入門「全データ保有とマルチテナント」</a></td><td>Q-01（§6）、Q-02（§4.1・§6）、Q-03（§3.3・§4.1・§4.4・§6）、Q-15（§6）</td></tr>
-<tr><td><a href="basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a></td><td>Q-01（§3）、Q-03（§3・§4.1）、Q-06（§4.3）、Q-14（§4.4）、Q-15（§4.2・§4.6）、Q-29（§4.6・§4.7）、Q-30（§4.7）</td></tr>
+<tr><td><a href="basics/01-erp-toha.html">ERP 入門「ERP とは何か」</a></td><td>Q-01（冒頭・全体の見取り図・§4.2）、Q-02（冒頭・全体の見取り図・§4.2・§4.3）、Q-03（§4.3）、Q-29（全体の見取り図・§4.3）、Q-30（全体の見取り図・§4.3）、Q-31（§2.3・§4.3）、Q-39（§2.3）</td></tr>
+<tr><td><a href="basics/02-kaikei.html">ERP 入門「会計の基本」</a></td><td>Q-03（冒頭・全体の見取り図・§4.3・§6）、Q-18（全体の見取り図・§4.1・§6）、Q-31（§2.4）</td></tr>
+<tr><td><a href="basics/03-master-rireki.html">ERP 入門「マスタと履歴」</a></td><td>Q-01（全体の見取り図・§4.3・§6）、Q-05（冒頭・全体の見取り図・§4.1・§6）</td></tr>
+<tr><td><a href="basics/04-invoice-denchoho.html">ERP 入門「インボイス制度と電子帳簿保存法」</a></td><td>Q-04（冒頭・全体の見取り図・§4.1）</td></tr>
+<tr><td><a href="basics/05-data-tenant.html">ERP 入門「全データ保有とマルチテナント」</a></td><td>Q-01（全体の見取り図・§6）、Q-02（冒頭・§4.1・§6）、Q-03（冒頭・§3.3・§4.1・§4.4・§6）、Q-15（§6）</td></tr>
+<tr><td><a href="basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a></td><td>Q-01（§3）、Q-03（§3・§4.1）、Q-06（§4.3）、Q-14（§4.4）、Q-15（冒頭・§4.2・§4.6）、Q-29（§4.6・§4.7）、Q-30（§4.7）、Q-39（冒頭・§4.6）、Q-41（冒頭・§4.2）</td></tr>
 <tr><td><a href="basics/30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a></td><td>Q-04（全体の見取り図・§4.7・§6）、Q-06（全体の見取り図・§4.6・§6）、Q-15（§4.2・§6）、Q-31（全体の見取り図・§4.4・§6）、Q-39（全体の見取り図・§4.5・§6）、Q-40（全体の見取り図・§4.3・§6）、N35（冒頭・全体の見取り図・§4.2）、N36（§4.2）</td></tr>
 <tr><td><a href="basics/31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a></td><td>Q-03（§4.5・§6）、Q-05（§4.6・§6）、Q-06（§4.3・§6）、Q-33（§4.4・§6）、Q-40（全体の見取り図・§2.1・§4.4・§6）、N35（§4.8）、N37（全体の見取り図・§3・§3.5・§4.3・§4.8）、N38（全体の見取り図・§3・§3.6・§4.8）、N39（全体の見取り図・§3・§4.2・§4.8）</td></tr>
 <tr><td><a href="basics/32-seisan-flow.html">ERP 入門「生産管理の業務フロー」</a></td><td>Q-15（§4.1・§4.4・§6）、Q-29（§4.1・§6）、Q-31（全体の見取り図・§4.2・§6）、Q-33（全体の見取り図・§4.3・§6）、Q-39（全体の見取り図・§4.2・§6）、Q-40（全体の見取り図・§4.2・§6）、N35（冒頭・§4.1）</td></tr>
 <tr><td><a href="basics/33-seisan-yogo.html">ERP 入門「生産管理の用語集」</a></td><td>Q-06（§4.3・§6）、Q-29（§4.1・§6）</td></tr>
-<tr><td><a href="basics/60-metadata-hub.html">ERP 入門「メタデータハブ入門」</a></td><td>Q-32（§4）、Q-36（§4）、N6（§4）、N7（§4）、N9（§4）、N14（§4）、N19（§4）、N27（§4）</td></tr>
+<tr><td><a href="basics/60-metadata-hub.html">ERP 入門「メタデータハブ入門」</a></td><td>N6（§4）、N7（全体の見取り図・§4）、N14（全体の見取り図・§4）、N19（全体の見取り図・§4）</td></tr>
+<tr><td><a href="basics/61-agent-data-platform.html">ERP 入門「エージェントのためのデータ基盤」</a></td><td>Q-32（§4）、Q-36（§4）、N7（§4）、N9（冒頭・§4）、N27（§4）</td></tr>
 </tbody></table></div>
 <!-- /ledger:index -->
 <hr>
-<h2 id="h6">関連</h2>
-<ul>
-<li><a href="pj-operation-guide.html">PJ 運営ガイド</a></li>
-<li><a href="system-implementation-design.html">システムインプリメント設計</a></li>
-<li><a href="requirements-deliverables.html">成果物一覧</a></li>
-<li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
-</ul>
-  <p class="updated">生成: 2027-01-01 02:33</p>
+<h2 id="h7">この文書の管理</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-07</td></tr>
+<tr><td>更新日</td><td>2027-01-01</td></tr>
+<tr><td>ドキュメント種別</td><td>未決事項台帳（随時更新）</td></tr>
+<tr><td>文書 ID</td><td><strong>PM-04</strong></td></tr>
+<tr><td>領域</td><td>PJ 運営</td></tr>
+<tr><td>段階</td><td>常設</td></tr>
+<tr><td>成果物</td><td>F-1</td></tr>
+<tr><td>対象</td><td>GrowthNow 開発 / AI 駆動開発の標準化</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a></td></tr>
+<tr><td>方針</td><td><strong>未決がはみ出すことは許容する。ただし台帳に載っていないものは「決まった」ものとして扱われる</strong></td></tr>
+<tr><td>関連</td><td><a href="pj-operation-guide.html">PJ 運営ガイド</a> / <a href="system-implementation-design.html">システムインプリメント設計</a> / <a href="requirements-deliverables.html">成果物一覧</a> / <a href="diagram-inventory.html">図の棚卸し（5W2H）</a></td></tr>
+</tbody></table></div>
+  <p class="updated">生成: 2027-01-01 03:09</p>
 </div>
 
 <div id="figBar">

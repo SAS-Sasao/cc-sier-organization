@@ -220,13 +220,13 @@
 | §3 知識と生成物を守る設定 | 設定ごとの中身と、本リポジトリで使ったことがあるか |
 | [案件のリポジトリと AWS](16-project-repo.md) §4 | 案件の 2 つのリポジトリに入れる守る設定と Actions（案） |
 
-GitHub は、AI 駆動開発のブループリント（直近。図 A-10）では「ソリューション」の上段に当たる。図と生成の段階 G1〜G3 は、[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §2.1・§6 にある。
+GitHub は、GrowthNow 専用の部品を作る流れ（図 A-10）では「ソリューション」の上段に当たる。図は [2 つのブループリントの読み方](../architecture/09-blueprint-reading.md) §1、生成の段階 G1〜G3 は [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §6 にある。
 
 ---
 
 ## 1. 扱う仕組み
 
-本書が受け持つのは、コードレビュー（L-11）と CI/CD（L-12）の 2 つの工程の仕組みである（番号の L は[システムインプリメント設計](../system-implementation-design.md) §3）。それぞれの状況と根拠（実測）は、同書 §4.2 の同じ番号の行にある。
+本書が受け持つのは、コードレビュー（L-11）と CI/CD（L-12）の 2 つの工程の仕組みである（番号の L は[システムインプリメント設計](../system-implementation-design.md) §3）。それぞれを受け持つ物は、同書 §4.2 の同じ番号の行にある。
 
 ---
 
@@ -287,4 +287,4 @@ GitHub は、AI 駆動開発のブループリント（直近。図 A-10）で�
 | 対象 | 作業とソース管理の置き場所としての GitHub（Issue・Projects・ブランチ・PR・Actions・CODEOWNERS・ルールセット・Pages） |
 | 親 | [システムインプリメント設計（親）](../system-implementation-design.md) |
 | 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
-| 関連 | [インプリメント設計「知識からデータモデル・アプリ構成を作る」](02-knowledge-generation.md) / [インプリメント設計「クラウド」](04-cloud.md) / [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md)（ブループリントの図 A-10・生成の流れの図 A-12） |
+| 関連 | [インプリメント設計「知識からデータモデル・アプリ構成を作る」](02-knowledge-generation.md) / [インプリメント設計「クラウド」](04-cloud.md) / [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md)（生成の流れの図 A-12） / [2 つのブループリントの読み方](../architecture/09-blueprint-reading.md)（図 A-10） |

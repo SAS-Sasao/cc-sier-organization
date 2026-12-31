@@ -235,7 +235,7 @@
 
 ## 1. 扱う仕組み
 
-**本書が受け持つのは、次の 4 つの仕組みである。** それぞれの状況と根拠（実測）は、[システムインプリメント設計](../system-implementation-design.md) §4.2 の同じ番号の行にある。
+**本書が受け持つのは、次の 4 つの仕組みである。** それぞれを受け持つ物は、[システムインプリメント設計](../system-implementation-design.md) §4.2 の同じ番号の行にある。
 
 | 仕組み（番号） | 本書の中の場所 |
 |---|---|
@@ -390,4 +390,4 @@ Issue テンプレート・CODEOWNERS・ルールセット・Actions（validate 
 | 対象 | Claude Code に業務・データ・アーキの知識を渡し、案件ごとのデータモデル案とアプリ構成案を PR で出させる仕組み |
 | 親 | [システムインプリメント設計（親）](../system-implementation-design.md) |
 | 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
-| 関連 | [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md)（何を作りたいか。ブループリントの図 A-10・知識のメタモデルの図 A-11・生成の流れの図 A-12） / [データモデル](../architecture/04-data.md)（判定基準） / [エンティティの一覧](../architecture/14-entity-list.md)（台帳の中身。63 エンティティ） / [インプリメント設計「GitHub」](03-github.md)（承認と検査の設定） |
+| 関連 | [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md)（何を作りたいか。知識のメタモデルの図 A-11・生成の流れの図 A-12） / [2 つのブループリントの読み方](../architecture/09-blueprint-reading.md)（図 A-10） / [データモデル](../architecture/04-data.md)（判定基準） / [エンティティの一覧](../architecture/14-entity-list.md)（台帳の中身。63 エンティティ） / [インプリメント設計「GitHub」](03-github.md)（承認と検査の設定） |

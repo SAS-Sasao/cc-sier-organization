@@ -235,7 +235,7 @@ GrowthNow の全体を、事業まで含む 1 枚と、製品の中だけの 1 �
 
 全体イメージ詳細は、誰に・何を・どう作り・何で稼ぐかを 1 枚にした図だ。段の順と言葉は GrowthNow のブループリント（全体イメージの原本）に合わせ、置き方は 1 画面に収まるように組み直した。**GrowthNow 本体が AX 化を支え、ユーザー企業へ届く。**
 
-- **図は目指す構成。2 つの HUB とアプリどうしの連携は、まだ作っていない**（§2）。**AI 駆動開発の輪は、一部が動いている**（架空の会社のお試し案件で、要件・設計・実装まで。[AI 駆動開発の将来像](06-ai-driven-future.md)の図 A-36）。技術の名前は、決定（D-01・D-11・D-12・D-21）にある物を除き、案か仮置き。本体の DB を Aurora PostgreSQL にするのは想定
+- **図は目指す構成で、いま有る物の一覧ではない**（いま有る物は §2）。AI 駆動開発の輪の詳しい形は、[AI 駆動開発の将来像](06-ai-driven-future.md) §2 の図 A-36 にある。技術の名前は、決定（D-01・D-11・D-12・D-21）にある物を除き、案か仮置き。本体の DB を Aurora PostgreSQL にするのは想定
 - 図の上のボタンで、横に並べる版と縦に並べる版を切り替える。中身は同じ。小さい字は「拡大」で読む
 - 段は 6 つ。番号の順に、横の版は左から右へ、縦の版は上から下へ読む
 - 右の列は事業の数字。収益源の番号は、その収益が出る段を指す
@@ -512,7 +512,7 @@ GrowthNow の全体を、事業まで含む 1 枚と、製品の中だけの 1 �
   <g transform="translate(340.0,702.0)"><circle cx="10.00" cy="10.00" r="5.67" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.00" cy="10.00" r="2.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.00,10.00 L19.00,10.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.00,10.00 L1.00,10.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.00,16.00 L10.00,19.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.00,4.00 L10.00,1.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.24,14.24 L16.36,16.36" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.76,14.24 L3.64,16.36" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.24,5.76 L16.36,3.64" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.76,5.76 L3.64,3.64" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
   <text x="410.5" y="682.5" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)" class="nm">ハブサービス</text>
   <text x="410.5" y="702" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)" class="nm">（MDM）</text>
-  <text x="410.5" y="720.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン 23</text>
+  <text x="410.5" y="720.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン</text>
   <text x="410.5" y="737.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">共通コード</text>
   <text x="410.5" y="754.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">マスタを配る</text>
   <rect x="392.16" y="631" width="63.84" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
@@ -612,7 +612,7 @@ GrowthNow の全体を、事業まで含む 1 枚と、製品の中だけの 1 �
   <text x="1319.75" y="211.8" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">受注・請求</text>
   <text x="1454.25" y="211.8" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">在庫・残高 ◆</text>
   <text x="1588.75" y="211.8" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">伝票の連結 ◆</text>
-  <text x="1022" y="234" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">● ゴールデンマスタ（23 件）　◆ 共通トランザクション（4 件）　無印は共通コードか個別。全 63 件の抜粋</text>
+  <text x="1022" y="234" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">● ゴールデンマスタ　◆ 共通トランザクション　無印は共通コードか個別。一覧からの抜粋</text>
   <text x="1022" y="259" text-anchor="start" font-size="15.5" font-weight="700" fill="var(--text)">AI 駆動開発の輪（目指す構成）:</text>
   <text x="1656" y="259" text-anchor="end" font-size="12" font-weight="700" fill="var(--text)">人が決め、Claude Code が作り、GitHub で確かめて AWS に反映する</text>
   <text x="1022" y="277" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">行き来する物: Issue・knowledge/ の YAML・台帳の差分・ER 図・DDL 案・</text>
@@ -655,8 +655,8 @@ GrowthNow の全体を、事業まで含む 1 枚と、製品の中だけの 1 �
   <text x="1309" y="514.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">task-log・Memory</text>
   <text x="1309" y="531.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">将来は AWS Glue Data Catalog</text>
   <text x="1309" y="548.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">にも同期する</text>
-  <rect x="1380.45" y="443" width="56.88" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
-  <text x="1408.89" y="456.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N7</text>
+  <rect x="1368.45" y="443" width="68.88" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="1402.89" y="456.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">定義は N7</text>
   <text x="1133.33" y="360.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">依頼</text>
   <text x="1133.33" y="493.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">直す</text>
   <text x="1223.67" y="321" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">承認（main に入れるのは人）</text>
@@ -838,8 +838,8 @@ GrowthNow の全体を、事業まで含む 1 枚と、製品の中だけの 1 �
   <text x="1043.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">支える・渡す</text>
   <path d="M1133.8 16 L1167.8 16" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aOV)"/>
   <text x="1173.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">後から写す・移す</text>
-  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成。2 つの HUB とアプリどうしの連携は</text>
-  <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">まだ作っていない。AI 駆動開発の輪は、一部が動いている</text>
+  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成で、いま有る物の一覧ではない。</text>
+  <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">AI 駆動開発の輪の詳しい形は、図 A-36</text>
 </svg>
 
 <svg viewBox="0 0 1866 1000" class="fit" data-name="15.5" data-small="OT" role="img" aria-label="GrowthNow の全体。上から下へ 6 段。1 ユーザー企業、2 AX 化、3 GrowthNow 本体（入口・業務アプリ・サービス HUB・データ HUB・分析・横断）、4 作り方（データモデルと AI 駆動開発の輪）、5 環境、6 請負・受託。右の列は事業の数字。本体が AX 化を支え、ユーザー企業へ届く。AI 駆動開発は、人の依頼から Claude Code、GitHub、GitHub Actions の検査、AWS への反映と進み、知識と記録が Claude Code へ戻る。請負・受託・SES の業務の知識もここに入る。事業の数字は市場・比較・目標・現状・収益源で、収益源には出どころの段の番号を付けた。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
@@ -1113,7 +1113,7 @@ GrowthNow の全体を、事業まで含む 1 枚と、製品の中だけの 1 �
   <g transform="translate(842.0,553.5)"><circle cx="10.00" cy="10.00" r="5.67" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.00" cy="10.00" r="2.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.00,10.00 L19.00,10.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.00,10.00 L1.00,10.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.00,16.00 L10.00,19.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.00,4.00 L10.00,1.00" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.24,14.24 L16.36,16.36" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.76,14.24 L3.64,16.36" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.24,5.76 L16.36,3.64" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.76,5.76 L3.64,3.64" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
   <text x="912.5" y="534" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)" class="nm">ハブサービス</text>
   <text x="912.5" y="553.5" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)" class="nm">（MDM）</text>
-  <text x="912.5" y="572" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン 23</text>
+  <text x="912.5" y="572" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデン</text>
   <text x="912.5" y="589" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">共通コード</text>
   <text x="912.5" y="606" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">マスタを配る</text>
   <rect x="894.16" y="498" width="63.84" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
@@ -1187,7 +1187,7 @@ GrowthNow の全体を、事業まで含む 1 枚と、製品の中だけの 1 �
   <text x="428.75" y="820.3" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">受注・請求</text>
   <text x="553.25" y="820.3" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">在庫・残高 ◆</text>
   <text x="677.75" y="820.3" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">伝票の連結 ◆</text>
-  <text x="146" y="849" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">● ゴールデンマスタ（23 件）　◆ 共通トランザクション（4 件）　無印は共通コードか個別。全 63 件の抜粋</text>
+  <text x="146" y="849" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">● ゴールデンマスタ　◆ 共通トランザクション　無印は共通コードか個別。一覧からの抜粋</text>
   <text x="768" y="665" text-anchor="start" font-size="15.5" font-weight="700" fill="var(--text)">AI 駆動開発の輪（目指す構成）:</text>
   <text x="1021.18" y="665" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">人が決め、Claude Code が作り、GitHub で確かめて AWS に反映する</text>
   <text x="768" y="682" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">行き来する物: Issue・knowledge/ の YAML・台帳の差分・ER 図・DDL 案・構成案と ADR・検査の記録・Pages の文書</text>
@@ -1226,8 +1226,8 @@ GrowthNow の全体を、事業まで含む 1 枚と、製品の中だけの 1 �
   <text x="1171.5" y="814.25" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--text)" class="nm">知識と記録</text>
   <text x="1171.5" y="832.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">knowledge/ とタグ（GitHub）・task-log・Memory</text>
   <text x="1171.5" y="849.75" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">将来は AWS Glue Data Catalog にも同期する</text>
-  <rect x="1318.12" y="778" width="56.88" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
-  <text x="1346.56" y="791.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N7</text>
+  <rect x="1306.12" y="778" width="68.88" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="1340.56" y="791.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">定義は N7</text>
   <text x="912" y="726.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">依頼</text>
   <text x="912" y="812.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">直す</text>
   <text x="1038.5" y="703" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">承認（main に入れるのは人）</text>
@@ -1391,8 +1391,8 @@ GrowthNow の全体を、事業まで含む 1 枚と、製品の中だけの 1 �
   <text x="1043.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">支える・渡す</text>
   <path d="M1133.8 16 L1167.8 16" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aOT)"/>
   <text x="1173.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">後から写す・移す</text>
-  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成。2 つの HUB とアプリどうしの連携は</text>
-  <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">まだ作っていない。AI 駆動開発の輪は、一部が動いている</text>
+  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成で、いま有る物の一覧ではない。</text>
+  <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">AI 駆動開発の輪の詳しい形は、図 A-36</text>
 </svg>
 
 <!-- /fig-switch -->

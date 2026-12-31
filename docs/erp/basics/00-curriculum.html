@@ -251,25 +251,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <h1>ERP 入門 — 学習ロードマップ</h1>
     <div class="metabar"><span class="tag">作成日: 2026-12-08</span><span class="tag">ドキュメント種別: 学習ロードマップ</span><span class="tag">文書 ID: LB-00</span><span class="tag">領域: 学習</span><span class="tag">段階: 常設</span><span class="tag">成果物: —</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">0. この資料の方針</a></li><li><a href="#h1">1. なぜこの順序なのか</a></li><li><a href="#h2">2. 全体の構成</a></li><li><a href="#h3">3. 各トピックの構成</a></li><li><a href="#h4">4. 読み方</a></li></ol></nav><div class="toc-shade" hidden></div>
-  <div class="table-wrap"><table>
-<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
-<tr><td>作成日</td><td>2026-12-08</td></tr>
-<tr><td>更新日</td><td>2026-12-15</td></tr>
-<tr><td>ドキュメント種別</td><td>学習ロードマップ</td></tr>
-<tr><td>文書 ID</td><td><strong>LB-00</strong></td></tr>
-<tr><td>領域</td><td>学習</td></tr>
-<tr><td>段階</td><td>常設</td></tr>
-<tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>対象</td><td>ERP を初めて扱う人（業務・エンジニア両方）</td></tr>
-<tr><td>立場</td><td><strong>GrowthNow を作る側</strong>から見て必要な範囲に絞る</td></tr>
-<tr><td>担当の中心</td><td><strong>販売管理・生産管理</strong>（既存アプリのブラッシュアップ含む）</td></tr>
-<tr><td>学習対象</td><td><strong>販売管理・生産管理と、会計・HCM・勤怠・経費の両方</strong>。担当の濃淡はあるが、学習内容は削らない</td></tr>
-<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="../open-questions.html">未決事項台帳</a> / <a href="../requirements-deliverables.html">要件定義の成果物一覧</a></td></tr>
-</tbody></table></div>
-<hr>
-<h3>文書の立ち位置</h3>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. なぜこの順序なのか</a></li><li><a href="#h2">2. 全体の構成</a></li><li><a href="#h3">3. 各トピックの構成</a></li><li><a href="#h4">4. 読み方</a></li><li><a href="#h5">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
@@ -466,31 +449,42 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>受ける物・渡す物</strong>: 決まった相手は無い。どの段階でも読む。</p>
 <!-- /diagram:o-01 -->
 <hr>
-<h2 id="h0">0. この資料の方針</h2>
-<p><strong>一般的な ERP 入門ではない。</strong> GrowthNow（データドリブン ERP）を作る立場から、 <strong>決めなければならないことに直結する順</strong>で並べている。</p>
+<p><strong>目的</strong>: ERP を初めて扱う人が、業務側でもエンジニア側でも、自分の立場で読む頁と順番を選ぶための頁である。</p>
+<p><strong>背景</strong>: 普通の ERP 入門は、歴史 → 製品比較 → モジュール紹介の順に、導入する側の視点で、網羅を目的に書かれている。この資料は GrowthNow（データドリブン ERP）を<strong>作って売る側の視点</strong>で書き、要件定義に使えることを目的にする。</p>
+<p><strong>伝えること</strong>:</p>
+<ol>
+<li>頁は、GrowthNow で決めること（未決事項）の期限から逆算した順に並ぶ</li>
+<li>どの頁も同じ 6 章で、本題は 4 章「データドリブンな ERP を作る立場からの論点」である</li>
+<li>要件定義に使うなら、4 章だけを通しで読むのが早い</li>
+</ol>
+<h2 id="h0">全体の見取り図</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>普通の ERP 入門</th><th>この資料</th></tr></thead><tbody>
-<tr><td>歴史 → 製品比較 → モジュール紹介</td><td><strong>決める必要がある論点から逆算</strong></td></tr>
-<tr><td>導入する側の視点</td><td><strong>作って売る側の視点</strong></td></tr>
-<tr><td>網羅が目的</td><td>要件定義に使えることが目的</td></tr>
+<thead><tr><th>見る所</th><th>分かること</th></tr></thead><tbody>
+<tr><td>§1</td><td>決めることと、その前に要る知識</td></tr>
+<tr><td>§2.1</td><td>6 つの部の内容・位置づけ・状態</td></tr>
+<tr><td>§2.2</td><td>第 1 部（ERP の土台と競合）の 6 頁</td></tr>
+<tr><td>§2.3</td><td>第 3 部（生産管理）の 4 頁</td></tr>
+<tr><td>§2.4</td><td>第 6 部（横断テーマ）の 2 頁</td></tr>
+<tr><td>§3</td><td>6 章それぞれの中身</td></tr>
+<tr><td>§4</td><td>立場ごとの読む順</td></tr>
 </tbody></table></div>
-<p>各トピックの <strong>「データドリブンな ERP を作る立場からの論点」</strong> の章が、一般論と本案件を繋ぐ章で、<strong>本資料の主目的</strong>である。</p>
 <hr>
 <h2 id="h1">1. なぜこの順序なのか</h2>
-<p>順序は、決めることの期限（<a href="../open-questions.html">未決事項台帳</a>）から逆算している。</p>
+<p><strong>一般的な入門順（歴史 → 会計 → 販売 → 購買 → 生産 → 人事）では、早い期限に間に合わない。</strong> そのため、先に決めるものから読む構成にした。次の表は期限の早い順で、期限の日付は <a href="../open-questions.html">未決事項台帳</a> §1.1 にある。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>期限</th><th>決めること</th><th>必要な前提知識</th></tr></thead><tbody>
-<tr><td><strong>12/19</strong></td><td>「全データを保有」の持ち方（Q-02）</td><td>会計の記録構造、マルチテナント</td></tr>
-<tr><td><strong>12/19</strong></td><td>マルチテナントの分離水準（Q-03）</td><td>マルチテナント</td></tr>
-<tr><td><strong>12/19</strong></td><td>電帳法・インボイスの対応水準（Q-04）</td><td>法令要件</td></tr>
-<tr><td><strong>12/19</strong></td><td>人事マスタの履歴（Q-05）</td><td>マスタと履歴</td></tr>
-<tr><td>12/26</td><td>「BI 不要」の水準（Q-06）</td><td>分析と指標</td></tr>
-<tr><td>1/9</td><td>会計の正しさの担保（Q-18）</td><td>会計の基本、統制</td></tr>
+<thead><tr><th>決めること</th><th>前提の知識</th></tr></thead><tbody>
+<tr><td>「全データを保有」の持ち方（Q-02）</td><td>会計の記録構造、マルチテナント</td></tr>
+<tr><td>マルチテナントの分離水準（Q-03）</td><td>マルチテナント</td></tr>
+<tr><td>電帳法・インボイスの対応水準（Q-04）</td><td>法令要件</td></tr>
+<tr><td>人事マスタの履歴（Q-05）</td><td>マスタと履歴</td></tr>
+<tr><td>「BI 不要」の水準（Q-06）</td><td>分析と指標</td></tr>
+<tr><td>会計の正しさの担保（Q-18）</td><td>会計の基本、統制</td></tr>
 </tbody></table></div>
-<p>一般的な入門順（歴史 → 会計 → 販売 → 購買 → 生産 → 人事）では 12/19 に間に合わないため、先に決めるものから読む構成にした。 第 1 部のあとは、重点の販売管理・生産管理に進む（§2）。</p>
+<p>第 1 部のあとは、重点の販売管理・生産管理に進む（§2）。</p>
 <hr>
 <h2 id="h2">2. 全体の構成</h2>
 <h3>2.1 部の構成</h3>
+<p><strong>6 つの部に分けた。いま頁があるのは、第 1 部・第 3 部・第 6 部である。</strong></p>
 <p>凡例 — ◎ この資料の読み手が受け持つ範囲（重点の部） / ○ 受け持たないが連携する相手。<strong>同じ深さで学ぶ</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>部</th><th>内容</th><th>位置づけ</th><th>想定本数</th><th>状態</th></tr></thead><tbody>
@@ -499,7 +493,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>第 3 部</strong></td><td><strong>生産管理</strong> — 部品表（BOM）、所要量計算（MRP）、工程、原価計算。概論 2 本・業務フロー・用語集はあり。個別の深掘りは未着手</td><td>◎ 受け持つ範囲</td><td>5〜6</td><td>作成中</td></tr>
 <tr><td><strong>第 4 部</strong></td><td><strong>販売・生産 → 会計の連携</strong> — 売上・原価の仕訳、在庫評価、締めとの関係</td><td>◎ 受け持つ範囲</td><td>3〜4</td><td>未着手</td></tr>
 <tr><td>第 5 部</td><td>HCM・勤怠・経費 — 人事マスタ、勤怠実績、給与計算、人件費が会計へ流れるまで</td><td>○ 渡す・受け取る相手</td><td>5〜6</td><td>未着手</td></tr>
-<tr><td>第 6 部</td><td>店舗管理 ／ 分析（BI 不要の中身） ／ 拡張 ／ 移行 ／ メタデータハブ</td><td>◎ / ○ 製品全体の横断テーマ</td><td>5〜6</td><td>作成中</td></tr>
+<tr><td>第 6 部</td><td>店舗管理 ／ 分析（BI 不要の中身） ／ 拡張 ／ 移行 ／ メタデータハブ ／ エージェントのためのデータ基盤</td><td>◎ / ○ 製品全体の横断テーマ</td><td>5〜6</td><td>作成中</td></tr>
 </tbody></table></div>
 <p>合計 <strong>29〜34 本</strong>を想定するが、<strong>見積もりであって確約ではない</strong>。</p>
 <p>第 2〜4 部は受け持つ範囲で、要件定義と設計を書く。</p>
@@ -529,14 +523,15 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>トピック</th><th>何が分かるか</th><th>状態</th></tr></thead><tbody>
 <tr><td>60</td><td><a href="60-metadata-hub.html">メタデータハブ入門</a></td><td>データの「ありか・意味・使い方」を 1 か所に集める仕組み。AWS Glue Data Catalog と、Claude Code が根拠つきで集計するデモ（re:Invent 2026 ANT313 の記事を読む）</td><td>作成中</td></tr>
+<tr><td>61</td><td><a href="61-agent-data-platform.html">エージェントのためのデータ基盤</a></td><td>AI エージェントが使いやすいデータ基盤とは何か。AWS が発表したデータベース・分析・ビジネスの文脈の 3 分野の機能（多くはプレビュー）と、GrowthNow で当たる場所（筆者の考え）。AWS ブログ 2026-12-15 の記事を読む</td><td>作成中</td></tr>
 </tbody></table></div>
 <p>メタデータハブ入門は <a href="../architecture/13-data-meaning.html">データの意味の管理</a> と <a href="../architecture/16-aurora-glue.html">Aurora と Glue への反映</a> の前提知識である。</p>
 <hr>
 <h2 id="h3">3. 各トピックの構成</h2>
-<p>全トピックが同じ 6 章構成である。</p>
+<p><strong>一般論と本案件を繋ぐのは、4 章である。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>章</th><th>内容</th></tr></thead><tbody>
-<tr><td>1</td><td>ひとことで</td></tr>
+<tr><td>1</td><td>ひとことで（要点は、頁の冒頭の「伝えること」にある）</td></tr>
 <tr><td>2</td><td><strong>業務の視点</strong> — 現場で何が起きているか</td></tr>
 <tr><td>3</td><td><strong>エンジニアの視点</strong> — システムとしてどう実現するか</td></tr>
 <tr><td>4</td><td><strong>データドリブンな ERP を作る立場からの論点</strong> ★本資料の主目的</td></tr>
@@ -548,12 +543,30 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h2 id="h4">4. 読み方</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>あなたの立場</th><th>読む順</th></tr></thead><tbody>
-<tr><td>業務側</td><td>各トピックの §1 → §2 → §4</td></tr>
-<tr><td>エンジニア側</td><td>各トピックの §1 → §3 → §4</td></tr>
-<tr><td>要件定義に使う</td><td><strong>§4 だけを「ERP とは何か」から通しで読む</strong>のが早い</td></tr>
+<tr><td>業務側</td><td>各トピックの冒頭 → §1 → §2 → §4</td></tr>
+<tr><td>エンジニア側</td><td>各トピックの冒頭 → §1 → §3 → §4</td></tr>
+<tr><td>要件定義に使う</td><td><strong>§4 だけ</strong>を、「ERP とは何か」から順に</td></tr>
 </tbody></table></div>
 <p><strong>用語が分からなくなったら、各トピックの §5（用語）に戻ること。</strong> 業務用語と技術用語が 1 対 1 で対応しない ことが多く、ここが最初の詰まりどころである。生産管理の 4 本の言葉は、<a href="33-seisan-yogo.html">ERP 入門「生産管理の用語集」</a> にまとめてある。</p>
-  <p class="updated">生成: 2027-01-01 02:33</p>
+<hr>
+<h2 id="h5">この文書の管理</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-08</td></tr>
+<tr><td>更新日</td><td>2027-01-01</td></tr>
+<tr><td>ドキュメント種別</td><td>学習ロードマップ</td></tr>
+<tr><td>文書 ID</td><td><strong>LB-00</strong></td></tr>
+<tr><td>領域</td><td>学習</td></tr>
+<tr><td>段階</td><td>常設</td></tr>
+<tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>対象</td><td>ERP を初めて扱う人（業務・エンジニア両方）</td></tr>
+<tr><td>立場</td><td><strong>GrowthNow を作る側</strong>から見て必要な範囲に絞る</td></tr>
+<tr><td>担当の中心</td><td><strong>販売管理・生産管理</strong>（既存アプリのブラッシュアップ含む）</td></tr>
+<tr><td>学習対象</td><td><strong>販売管理・生産管理と、会計・HCM・勤怠・経費の両方</strong>。担当の濃淡はあるが、学習内容は削らない</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="../open-questions.html">未決事項台帳</a> / <a href="../requirements-deliverables.html">要件定義の成果物一覧</a></td></tr>
+</tbody></table></div>
+  <p class="updated">生成: 2027-01-01 03:09</p>
 </div>
 
 <div id="figBar">

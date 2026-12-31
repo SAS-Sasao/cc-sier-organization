@@ -251,21 +251,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <h1>03 — マスタと履歴</h1>
     <div class="metabar"><span class="tag">作成日: 2026-12-08</span><span class="tag">ドキュメント種別: ERP 入門</span><span class="tag">文書 ID: LB-03</span><span class="tag">領域: 学習</span><span class="tag">段階: 常設</span><span class="tag">成果物: —</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">1. ひとことで</a></li><li><a href="#h1">2. 業務の視点</a></li><li><a href="#h2">3. エンジニアの視点</a></li><li><a href="#h3">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h4">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h5">6. 出典</a></li></ol></nav><div class="toc-shade" hidden></div>
-  <div class="table-wrap"><table>
-<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
-<tr><td>作成日</td><td>2026-12-08</td></tr>
-<tr><td>ドキュメント種別</td><td>ERP 入門</td></tr>
-<tr><td>文書 ID</td><td><strong>LB-03</strong></td></tr>
-<tr><td>領域</td><td>学習</td></tr>
-<tr><td>段階</td><td>常設</td></tr>
-<tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>対象</td><td>初学者（業務・エンジニア両方）</td></tr>
-<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="02-kaikei.html">会計の基本</a></td></tr>
-</tbody></table></div>
-<hr>
-<h3>文書の立ち位置</h3>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. ひとことで</a></li><li><a href="#h2">2. 業務の視点</a></li><li><a href="#h3">3. エンジニアの視点</a></li><li><a href="#h4">4. データドリブンな ERP を作る立場からの論点</a></li><li><a href="#h5">5. 用語（業務用語 ↔ 技術用語）</a></li><li><a href="#h6">6. 出典</a></li><li><a href="#h7">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
@@ -462,11 +449,29 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>受ける物・渡す物</strong>: 決まった相手は無い。どの段階でも読む。</p>
 <!-- /diagram:o-01 -->
 <hr>
-<h2 id="h0">1. ひとことで</h2>
-<p><strong>「いつ時点の情報か」を持たないマスタは、過去の帳票を再現できない。</strong></p>
-<p>これは後から足せない種類の設計だ。全モジュールがマスタを参照するため、 履歴を持たない前提で作ってしまうと、入れ直しは全面改修になる。</p>
+<p><strong>目的</strong>: ERP を初めて扱う人が、マスタの履歴の持ち方の違いと、足りなくなる場面をつかむ頁である。</p>
+<p><strong>背景</strong>: マスタの履歴の持ち方は、全モジュールが依存する設計で、GrowthNow では人事マスタの履歴の持ち方（Q-05）が未決である。説明は一般論で、一次情報と突き合わせていない（<a href="../verification-items.html">確認事項一覧</a> の LB-03-1）。</p>
+<p><strong>伝えること</strong>:</p>
+<ol>
+<li>「いつ時点の情報か」を持たないマスタは、過去の帳票を再現できない</li>
+<li>履歴の持ち方は、現在値のみ・有効期間つき・バイテンポラルの 3 段階で、答えられることが違う</li>
+<li>人事マスタの履歴は、現在値のみでは足りない（この頁の結論）。有効期間つきで足りるか、バイテンポラルが要るかは未決である</li>
+</ol>
+<h2 id="h0">全体の見取り図</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>見る所</th><th>分かること</th></tr></thead><tbody>
+<tr><td>§2.1・§2.2</td><td>履歴が無いと困る場面。給与明細の例と、同じ問題が起きる 6 つの場面</td></tr>
+<tr><td>§2.3</td><td>後から過去の日付で直す「遡及訂正」で、答えが 2 つになること</td></tr>
+<tr><td>§3.1</td><td>3 段階の持ち方と、それぞれ答えられること</td></tr>
+<tr><td>§3.2・§3.3</td><td>有効期間つきの基本形（図 B-16）と、値をコピーして残すか、マスタを参照するか</td></tr>
+<tr><td>§3.4</td><td>よくある失敗</td></tr>
+<tr><td>§4</td><td>GrowthNow で決めること。人事マスタの履歴（Q-05）、アドオンで足した項目の履歴（Q-01）</td></tr>
+</tbody></table></div>
 <hr>
-<h2 id="h1">2. 業務の視点</h2>
+<h2 id="h1">1. ひとことで</h2>
+<p><strong>履歴は、後から足せない種類の設計だ。</strong> 全モジュールがマスタを参照するため、 履歴を持たない前提で作ってしまうと、入れ直しは全面改修になる。</p>
+<hr>
+<h2 id="h2">2. 業務の視点</h2>
 <h3>2.1 何が困るのか</h3>
 <blockquote><strong>4 月分の給与を、12 月の組織で計算してしまった</strong></blockquote>
 <p>4 月に営業部だった人が、10 月に管理部へ異動したとする。 12 月に 4 月分の給与明細を再発行したら、部署名が「管理部」と印字された。</p>
@@ -491,7 +496,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <p>6 月 15 日より前に出した帳票は「営業部」で正しく、 6 月 15 日以降に出す 4 月分の帳票は「管理部」になる。<strong>同じ 4 月の話で答えが 2 つある。</strong></p>
 <hr>
-<h2 id="h2">3. エンジニアの視点</h2>
+<h2 id="h3">3. エンジニアの視点</h2>
 <h3>3.1 履歴の持ち方は 3 段階</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>方式</th><th>持つもの</th><th>答えられること</th><th>実装コスト</th></tr></thead><tbody>
@@ -503,7 +508,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <pre><code>有効時間（valid time）  … 現実世界でいつからいつまで真だったか
 記録時間（system time） … システムがいつからいつまでそう信じていたか</code></pre>
 <h3>3.2 有効期間つきの基本形</h3>
-<p>社員の所属は「いつからいつまで」を付けた行で持つ。 次の図は 10 月 1 日の発令で営業部から管理部へ異動した例で、基準日を渡すと、その日の所属が返る。</p>
+<p>社員の所属は「いつからいつまで」を付けた行で持つ。</p>
+<p><strong>図 B-16</strong> 所属の履歴と基準日。10 月 1 日の発令で営業部から管理部へ異動した例で、基準日を渡すと、その日の所属が返る。</p>
 <!-- diagram:b-16 -->
 <div class="fig">
 <svg viewBox="0 -28 1084 240" class="fit" data-name="14" role="img" aria-label="人事異動の例。10 月 1 日の発令より前は営業部、この日からは管理部。基準日を 4 月にして参照すると営業部が返り、12 月に 4 月分を再発行しても営業部になる。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
@@ -571,7 +577,7 @@ WHERE valid_from &lt;= '2026-04-15'
 <tr><td>マスタごとに方式がバラバラ</td><td>結合すると時点がずれる</td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h3">4. データドリブンな ERP を作る立場からの論点</h2>
+<h2 id="h4">4. データドリブンな ERP を作る立場からの論点</h2>
 <h3>4.1 Q-05 はここで決める</h3>
 <blockquote><strong>人事マスタの履歴をどう持つか（現在値のみ / 時点指定可能）</strong>（Q-05） — 期限 12/19</blockquote>
 <p>結論は、<strong>現在値のみでは成立しない</strong>。理由は次の 2 つ。</p>
@@ -579,12 +585,12 @@ WHERE valid_from &lt;= '2026-04-15'
 <li><strong>給与・勤怠は過去の時点を再計算する</strong>（遡及訂正・年末調整・訂正支給）</li>
 <li><strong>部門別の損益を出すなら、会計も組織の履歴を参照する</strong></li>
 </ol>
-<p>問いは「履歴を持つか」ではなく、<strong>「有効期間つきで足りるか、バイテンポラルが要るか」</strong>である。</p>
-<div class="table-wrap"><table>
-<thead><tr><th></th><th>足りる場面</th><th>足りない場面</th></tr></thead><tbody>
-<tr><td>有効期間つき</td><td>通常の異動・昇給</td><td><strong>遡及訂正の前後で出した帳票を両方再現する</strong></td></tr>
-<tr><td>バイテンポラル</td><td>両方</td><td><span class="badge b-mute">—</span></td></tr>
-</tbody></table></div>
+<p>残る問いは、「履歴を持つか」ではなく、<strong>有効期間つきとバイテンポラルのどちらで持つか</strong>である。</p>
+<ul>
+<li><strong>有効期間つき</strong>: 通常の異動・昇給なら足りる。<strong>遡及訂正の前後で出した帳票を両方再現する</strong>には足りない</li>
+<li><strong>バイテンポラル</strong>: どちらの場面でも足りる</li>
+</ul>
+<p>組織・所属・税率など、対象ごとの持ち方の推奨（決定ではない）は、<a href="../architecture/05-data-future.html">データの置き場所と管理</a> §2.3 にある。</p>
 <h3>4.2 「全データを保有」との関係</h3>
 <p>ブループリントの「全データを保有」は、<strong>履歴を持つことと同じではない</strong>。</p>
 <div class="table-wrap"><table>
@@ -601,7 +607,7 @@ WHERE valid_from &lt;= '2026-04-15'
 </ul>
 <p>→ 改修の線引き（<strong>Q-01</strong>）を決めるとき、<strong>「アドオン項目も履歴の仕組みに乗せる」</strong>か <strong>「アドオン項目は時点指定の対象外と明示する」</strong>かを決める必要がある。</p>
 <hr>
-<h2 id="h4">5. 用語（業務用語 ↔ 技術用語）</h2>
+<h2 id="h5">5. 用語（業務用語 ↔ 技術用語）</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>業務用語</th><th>技術的には</th><th>注意</th></tr></thead><tbody>
 <tr><td>発令日</td><td>有効開始日（valid_from）</td><td>入力日と別</td></tr>
@@ -613,14 +619,29 @@ WHERE valid_from &lt;= '2026-04-15'
 </tbody></table></div>
 <blockquote><strong>「履歴」という言葉が 2 つの意味で使われる。</strong> ①いつ時点で有効だったか（業務の時間）と、 ②誰がいつ変更したか（監査の記録）。<strong>別物なので会話で区別すること。</strong></blockquote>
 <hr>
-<h2 id="h5">6. 出典</h2>
+<h2 id="h6">6. 出典</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>内容</th><th>出典</th></tr></thead><tbody>
 <tr><td>バイテンポラル</td><td><strong>外部の一次情報を取得していない</strong>。モデルの知識に基づく記述</td></tr>
 <tr><td>人事マスタの履歴（Q-05）/ 改修の線引き（Q-01）</td><td><a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>「全データ保有」の主張</td><td>ブループリント（画像 PDF の目視読み取り）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 02:33</p>
+<hr>
+<h2 id="h7">この文書の管理</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-08</td></tr>
+<tr><td>更新日</td><td>2027-01-01</td></tr>
+<tr><td>ドキュメント種別</td><td>ERP 入門</td></tr>
+<tr><td>文書 ID</td><td><strong>LB-03</strong></td></tr>
+<tr><td>領域</td><td>学習</td></tr>
+<tr><td>段階</td><td>常設</td></tr>
+<tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>対象</td><td>初学者（業務・エンジニア両方）</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="02-kaikei.html">会計の基本</a></td></tr>
+</tbody></table></div>
+  <p class="updated">生成: 2027-01-01 03:09</p>
 </div>
 
 <div id="figBar">

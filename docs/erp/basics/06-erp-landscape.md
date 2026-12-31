@@ -1,20 +1,5 @@
 # 06 — 世の中の ERP と GrowthNow の差別化
 
-| 項目 | 内容 |
-|---|---|
-| 作成日 | 2026-12-08 |
-| ドキュメント種別 | ERP 入門 |
-| 文書 ID | **LB-06** |
-| 領域 | 学習 |
-| 段階 | 常設 |
-| 成果物 | A-3 |
-| 対象 | 初学者（業務・エンジニア両方） |
-| 根拠 | **Microsoft 公式の価格ページを curl で取得**（§6）。他社価格は未確認（確認事項一覧の LB-06-4） |
-| 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
-| 関連 | [学習ロードマップ](00-curriculum.md) / [ERP とは何か](01-erp-toha.md) |
-
----
-
 ### 文書の立ち位置
 
 左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。
@@ -217,12 +202,34 @@
 
 ---
 
+**目的**: 企画の担当と、ERP を初めて扱う人が、競合の種類と、GrowthNow の差になる物・ならない物をつかむ頁である。
+
+**背景**: ブループリントの比較対象は Microsoft の D365 だが、この頁は国産クラウド ERP の GEN を最も重要な相手と見た。GEN の実物は触っておらず、公式サイトの記述だけによる。差別化の案は本資料の判断で、決まったことではない（[確認事項一覧](../verification-items.md) の LB-06-5・8）。
+
+**伝えること**:
+
+1. 土俵にはすでに強い製品が並び、「全業務」「全データを保有」「データドリブン」は差にならない
+2. 競合が持っていないのは、既存の販売管理・生産管理アプリ、既存顧客 830 社（現状クラウドサービスの数字は要確認。Q-15）、日本の勤怠・給与まで 1 つで持つこと（勤怠を対象に含めるかは未決。Q-39）の 3 つである
+3. 価格は、まだ差と言い切れない。@8,000 円は目標値で、課金単位が未決（Q-41）。中核の機能が重なる GEN の価格も、1 人あたりか総額の下限かが未確認である
+
+## 全体の見取り図
+
+| 見る所 | 分かること |
+|---|---|
+| §2.1〜§2.5 | 製品の種類。D365 BC の業務領域（§2.1.1）と、GEN の機能・価格・エディション（§2.3） |
+| §2.6 | M365 と D365 の違い |
+| §3 | 比べるときの 6 つの軸 |
+| §4.0・§4.1 | 3 製品の機能の範囲（図 Y-04）と、GrowthNow の主張が差になるか |
+| §4.2 | 価格の比較（図 Y-02） |
+| §4.3〜§4.5 | 「BI ツール不要」「コンサル不要」「AI で顧客が改修」が差になる条件 |
+| §4.6・§4.7 | 競合が持っていない 3 つ（既存アプリ・既存顧客・日本の勤怠と給与）と、差が崩れる条件 |
+| §6 | 価格と機能の出典（取得日つき） |
+
+---
+
 ## 1. ひとことで
 
-**GrowthNow が戦う土俵には、すでに強い製品が並んでいる。**
-
-だから差別化は「統合している」ことでは作れない。統合は大手がとっくにやっているためだ。
-**どこで勝つのかを、競合が持っていないものから定義する**必要がある。
+**どこで勝つのかを、競合が持っていないものから定義する必要がある。** 差別化は「統合している」ことでは作れない。統合は大手がとっくにやっているためだ。
 
 ---
 
@@ -288,7 +295,7 @@ GRANDIT / OBIC7 / Biz∫ / GLOVIA / SuperStream-NX / ProActive など。
 ### 2.3 B' — 国産クラウド ERP（業種特化型）— **GEN**
 
 [GEN（ジェン）](https://www.gen-square.com/) は GEN株式会社のクラウド ERP だ。
-**ここが最も重要な比較相手になる。** 理由は §4.1 で述べる。
+**ここが最も重要な比較相手になる。** 作る範囲の中心である販売管理・在庫管理・生産管理が、GEN の中核機能だからだ。GrowthNow の主張のうち、どれが GEN に実装済みかは §4.1 にある。
 
 | 項目 | 内容（公式サイトより） |
 |---|---|
@@ -370,11 +377,11 @@ kintone / Microsoft Power Platform など。**ERP ではない。**
 
 ### 4.0 3 製品の機能カバー範囲
 
-次の図は 3 製品を 22 の領域で比べた升目である。列が製品、行が領域で、種類ごとに分けて左右 2 列に置いた。
+**図 Y-04** 機能カバー範囲の比較。3 製品を 22 の領域で比べた升目で、列が製品、行が領域である。種類ごとに分けて左右 2 列に置いた。
 
 <!-- diagram:y-04 -->
 
-<svg viewBox="0 -28 1084 584" class="fit" data-name="14" role="img" aria-label="D365 Business Central、GEN、GrowthNow の機能の範囲を 22 の領域で比べた升目。公式に記載があるもの、上位プランのみ、別製品で可、確認できていないもの、記載がないものを分けて示す。D365 BC は勤怠と給与計算を持たない。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 584" class="fit" data-name="14" role="img" aria-label="D365 Business Central、GEN、GrowthNow の機能の範囲を 22 の領域で比べた升目。記載があるもの、上位プランのみ、別製品で可、確認できていないもの、記載がないものを分けて示す。D365 BC は勤怠と給与計算を持たない。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aIA5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bIA5" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="172" y="0" width="118" height="40" rx="4" fill="var(--bg4)" stroke="none"/>
   <rect x="294" y="0" width="118" height="40" rx="4" fill="var(--bg4)" stroke="none"/>
@@ -588,7 +595,7 @@ kintone / Microsoft Power Platform など。**ERP ではない。**
   <text x="10" y="514" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
   <circle cx="62" cy="510" r="10" fill="color-mix(in srgb,var(--ok) 16%,var(--bg2))" stroke="var(--ok)" stroke-width="1.4"/>
   <text x="62" y="514.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">✓</text>
-  <text x="78" y="514" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">公式に記載あり</text>
+  <text x="78" y="514" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">記載あり</text>
   <circle cx="192" cy="510" r="10" fill="color-mix(in srgb,var(--ok) 16%,var(--bg2))" stroke="var(--ok)" stroke-width="1.4"/>
   <text x="192" y="514.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">P</text>
   <text x="208" y="514" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">上位プランのみ（BC は Premium）</text>
@@ -602,13 +609,13 @@ kintone / Microsoft Power Platform など。**ERP ではない。**
   <text x="928" y="514.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ng)">—</text>
   <text x="944" y="514" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">記載なし</text>
   <rect x="52" y="529" width="26" height="18" rx="5" fill="none" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="84" y="542" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">太い枠は、D365 BC に記載が無い勤怠と給与計算</text>
+  <text x="84" y="542" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">太い枠は、D365 BC に記載が無い勤怠と給与計算。✓ の出どころは、列の見出しの下（GrowthNow はブループリントと想定で、公式の資料ではない）</text>
 </svg>
 
 <!-- /diagram:y-04 -->
 
 **? は「確認できていない」であって「無い」ではない。** GEN は公式サイト 2 ページ、
-GrowthNow はブループリントと想定しか根拠がないため、?（未確認）が多くなっている。
+GrowthNow はブループリントと想定しか根拠がないため、?（未確認）が多くなっている。GrowthNow の ✓ も、公式の記載ではなくブループリントと想定による。
 
 読み取れることは 3 つ。
 
@@ -633,20 +640,18 @@ GrowthNow はブループリントと想定しか根拠がないため、?（未
 | 販売・在庫・生産を持つ | ✅ | **✅** | ❌ | ❌ | **ならない** |
 | @8,000 円 | ❌ | 要確認（§4.2） | ✅ | ✅ | **要検証** |
 
-**GrowthNow にとっての意味**: GEN の存在で、差別化の候補はほぼ潰れる。
+**GrowthNow にとっての意味**: GEN の存在で、差別化の候補はほぼ潰れる。GEN の機能の中身は §2.3 にある。
 
-- 「データドリブン」は **GEN FINSIGHT SUITE が商品名で名乗り**、「顧客が自由に改修」は **BOOST 機能群として実装済み**である。
-- **作る範囲の中心である販売管理・在庫管理・生産管理は、GEN の中核機能**である。
-- マルチテナントの分離水準（Q-03）にあたる**専有環境の商品（GEN DISCOVERY）も既にある**。
+- 表のほかに、マルチテナントの分離水準（Q-03）にあたる**専有環境の商品（GEN DISCOVERY）も既にある**。
 - 似た製品があるという話ではない。挙げている項目の多くが**同じ市場の既存製品に実装済み**なので、何で勝つのかを組み直す必要がある。
 
-### 4.2 価格は差別化になる（唯一、数字で確認できた点）
+### 4.2 価格は、課金単位が利用者あたりなら差別化になる（唯一、数字で比べた点）
 
-次の図は、縦が月額、横が業務の範囲である。横の位置は目安で、数値ではない。
+**図 Y-02** 価格と業務範囲のポジショニング。縦が月額、横が業務の範囲である。横の位置は目安で、数値ではない。GrowthNow の課金単位は未決で（Q-41）、利用者あたりと仮に置いて並べた。
 
 <!-- diagram:y-02 -->
 
-<svg viewBox="0 -28 1084 496" class="fit" data-name="14" role="img" aria-label="価格と業務範囲の位置。縦軸が月額、横軸がカバーする業務範囲。D365 Business Central の 3 プランは公式の価格、現状クラウドサービスと GrowthNow の目標はブループリントの値。GrowthNow の目標は Premium の約 2 分の 1。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 515" class="fit" data-name="14" role="img" aria-label="価格と業務範囲の位置。縦軸が月額、横軸がカバーする業務範囲。D365 Business Central の 3 プランは公式の価格、現状クラウドサービスと GrowthNow の目標はブループリントの値。GrowthNow の目標は Premium の約 2 分の 1。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aIA4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bIA4" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <line x1="90" y1="336" x2="1044" y2="336" stroke="var(--border2)"/>
   <line x1="90" y1="269.333" x2="1044" y2="269.333" stroke="var(--border2)" stroke-dasharray="3 5"/>
@@ -684,13 +689,14 @@ GrowthNow はブループリントと想定しか根拠がないため、?（未
   <text x="10" y="388" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">D365 の 3 点: Microsoft 公式（日本）の価格ページ。年払い・税別。2026-12-08 取得</text>
   <text x="10" y="407" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">現状クラウド / GrowthNow の 2 点: ブループリント（画像 PDF の目視読み取り）。数値は目標値（D-03）。現状の数字は Q-15 で要確認</text>
   <text x="10" y="426" text-anchor="start" font-size="12" font-weight="700" fill="var(--warn)">SAP / Oracle / 国産統合型 / 業務特化クラウド / kintone は価格を確認していないため非表示。推測で点を置かない</text>
-  <text x="10" y="456" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
-  <circle cx="62" cy="452" r="9" fill="var(--info,#4f6fa8)"/>
-  <text x="84" y="456" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">公式の価格ページの値</text>
-  <circle cx="250" cy="452" r="8" fill="var(--bg2)" stroke="var(--muted)" stroke-width="2.4" stroke-dasharray="4 3"/>
-  <text x="272" y="456" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">ブループリントの値（現状）</text>
-  <circle cx="466" cy="452" r="9" fill="var(--accent)"/><circle cx="466" cy="452" r="15" fill="none" stroke="var(--accent)" stroke-width="2"/>
-  <text x="488" y="456" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">GrowthNow の目標（ブループリントの値）</text>
+  <text x="10" y="445" text-anchor="start" font-size="12" font-weight="700" fill="var(--warn)">GrowthNow の課金単位は未決（Q-41）。利用者あたりと仮に置いて並べた</text>
+  <text x="10" y="475" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
+  <circle cx="62" cy="471" r="9" fill="var(--info,#4f6fa8)"/>
+  <text x="84" y="475" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">公式の価格ページの値</text>
+  <circle cx="250" cy="471" r="8" fill="var(--bg2)" stroke="var(--muted)" stroke-width="2.4" stroke-dasharray="4 3"/>
+  <text x="272" y="475" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">ブループリントの値（現状）</text>
+  <circle cx="466" cy="471" r="9" fill="var(--accent)"/><circle cx="466" cy="471" r="15" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <text x="488" y="475" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">GrowthNow の目標（ブループリントの値）</text>
 </svg>
 
 <!-- /diagram:y-02 -->
@@ -703,10 +709,9 @@ Microsoft 公式（日本）の価格は次のとおり（2026-12-08 取得、�
 | Business Central Essentials | **¥11,994** | 財務・営業・業務管理 |
 | Business Central Premium | **¥16,491** | ＋ **サービス管理・製造** |
 
-**GrowthNow の @8,000 円は、Premium の約 1/2、Essentials の約 2/3。** 価格差は実在する。
+**GrowthNow の @8,000 円は、利用者あたりの価格と置くと、Premium の約 1/2、Essentials の約 2/3 になる。** 課金単位が決まるまで、価格差があるとは言い切れない（Q-41）。
 
-**GEN の価格は月額 23,500 円〜**（GEN TRADING の場合・税別・GMSP 除く）。
-ただし **ユーザー単価なのか総額の下限なのかが読み取れなかった**。
+GEN の月額 23,500 円〜（条件は §2.3）は、**ユーザー単価なのか総額の下限なのかが読み取れなかった**。
 公式には「ユーザー数に応じた柔軟な課金」とあるため、**基本料金の下限**である可能性が高いものの、
 **確認できていないので図にはプロットしていない**（確認事項一覧の LB-06-3）。
 
@@ -714,9 +719,8 @@ Microsoft 公式（日本）の価格は次のとおり（2026-12-08 取得、�
 **@8,000 円との比較は、人数を置かないと成立しない。**
 
 > **ブループリントの数字そのものが噛み合っていない。**
-> 18 万 Lic × @400 円 × 12 か月 = **8.64 億円/年** で、記載の **6 億円**と 1.44 倍ずれる。
-> 6 億から逆算すると単価は **278 円/月**。**120 億（＝6 億 × 20 倍）の根拠がここに依存**しているため、
-> 比較に使う前に確定が要る（現状クラウドサービスの数字が噛み合わない。Q-15）。
+> 現状クラウドサービスの **6 億円**という記載は、ライセンス数と単価から計算した額と 1.44 倍ずれる（Q-15）。
+> **120 億の根拠がここに依存**しているため、比較に使う前に確定が要る。計算は [未決事項台帳](../open-questions.md) §1.1 にある。
 
 > **ブループリントの記載（D365(BC) @20,000 円/月）は公式価格より高め。**
 > 税込み・パートナー経由・古い情報のいずれかかもしれないが、**確認していない**（確認事項一覧の LB-06-2）。
@@ -754,21 +758,12 @@ GrowthNow が言えるのは「**全業務をカバーしていながら**コン
 
 ### 4.5 「AI で顧客が改修」— ノーコード改修は GEN が実装済み
 
-**GEN は BOOST 機能群として、帳票編集・画面構成・項目追加・計算式の追加をノーコードで
-提供している。** 汎用のノーコード基盤ではなく、**ERP の中に組み込まれた形**だ。
+**GEN の BOOST 機能群（§2.3）は、汎用のノーコード基盤ではなく、ERP の中に組み込まれた形だ。**
 
-つまり [全データ保有とマルチテナント](05-data-tenant.md) §4.3 で「差別化の深さを決める」と
-書いた線引きは、**GEN が既に引いて商品にしている**ということだ。
+[全データ保有とマルチテナント](05-data-tenant.md) §4.3 は、顧客がどこまで改修できるかを「どこで線を引くか」と問う。
+その線は、**GEN が既に引いて商品にしている**。AI による生成は、GEN の公式サイトでは**確認できなかった**（確認事項一覧の LB-06-6）。
 
-| | GEN の BOOST | GrowthNow が狙うもの |
-|---|---|---|
-| 帳票編集 | ✅ | — |
-| 画面構成 | ✅ | — |
-| 項目追加 | ✅ | — |
-| 計算式追加 | ✅ | — |
-| **AI による生成** | 公式サイトでは**確認できず** | ここだけが残る |
-
-**GrowthNow にとっての意味**: 残る差は「ノーコードか、AI か」だけで、しかも追随される側の差である。
+**GrowthNow にとっての意味**: 残る差は、AI が改修そのものを作ることだけで、しかも追随される側の差である。GEN は、AI によるレポートデータの分析と数式の助言は公開している（[ERP 入門「生産管理システムに必要な機能」](31-seisan-kinou.md) §4.1）。
 
 ### 4.6 競合が持っていないもの — ここしか残らない
 
@@ -778,7 +773,7 @@ GrowthNow が言えるのは「**全業務をカバーしていながら**コン
 |---|---|---|
 | **1** | **既存の販売管理・生産管理アプリ** | 実際に動いている業務資産。**ただし GEN の生産管理と機能で比べられる**（§4.1） |
 | **2** | **既存顧客 830 社・18 万ライセンス** | 導入実績と、乗り換えてもらう足がかり（ブループリント記載。現状クラウドサービスの数字は要確認。Q-15） |
-| **3** | **日本の勤怠・給与計算まで 1 つで持つこと** | **D365 BC は持たない**（人事は記録が中心）。GEN も公式サイトでは確認できなかった |
+| **3** | **日本の勤怠・給与計算まで 1 つで持つこと** | **D365 BC は、公式の業務領域の一覧に無い**（人事は記録が中心。アドオンは未確認）。GEN も公式サイトでは確認できなかった。GrowthNow が勤怠を対象に含めるかは未決（Q-39） |
 
 **GrowthNow にとっての意味**は次のとおり。
 
@@ -810,15 +805,15 @@ GrowthNow にとっては、次のどれかが起きると、上の差が弱ま�
 |---|---|---|
 | M365 | Microsoft 365（Office / Teams / Power Platform） | **ERP ではない** |
 | D365 | Dynamics 365（ERP / CRM） | ブループリントの比較対象 |
-| Business Central（BC） | D365 の中堅企業向け ERP | 製造は Premium のみ |
+| Business Central（BC） | D365 の中小企業向け ERP | 製造は Premium のみ |
 | ノーコード基盤 | 顧客が自分でアプリを作る土台 | kintone / Power Platform |
 | 統合型 ERP | 全業務を 1 製品で覆う形 | A・B が該当 |
 | GEN（ジェン） | GEN株式会社のクラウド ERP | **販売・在庫・生産が中核。担当領域と重なる** |
 | BOOST 機能群 | GEN のノーコード拡張 | 帳票・画面・項目・計算式を顧客が変えられる |
-| MRP | 資材所要量計画 | GEN は標準搭載。製番管理とのハイブリッドも |
-| 間接費配賦 | 工場間接費・設備償却を品目へ割り振る | GEN は対応済み |
 | 業務特化クラウド | 1 領域に絞った SaaS | C が該当。安く速いが統合しない |
 | ライセンス単価 | ユーザーあたりの月額 | プランで大きく違う |
+
+MRP（資材所要量計画）と間接費の配賦の意味は、[ERP 入門「生産管理の用語集」](33-seisan-yogo.md) にある。
 
 ---
 
@@ -832,3 +827,20 @@ GrowthNow にとっては、次のどれかが起きると、上の差が弱ま�
 | GEN の機能・価格・エディション | [クラウド生産管理システム GEN](https://www.gen-square.com/seisan/) / [GEN 公式トップ](https://www.gen-square.com/) — **curl で取得**（5,382 字 / 3,788 字抽出） | 2026-12-08 |
 | その他の製品の分類・特徴 | **一次情報を取得していない**。モデルの知識に基づく記述 | — |
 
+---
+
+## この文書の管理
+
+| 項目 | 内容 |
+|---|---|
+| 作成日 | 2026-12-08 |
+| 更新日 | 2027-01-01 |
+| ドキュメント種別 | ERP 入門 |
+| 文書 ID | **LB-06** |
+| 領域 | 学習 |
+| 段階 | 常設 |
+| 成果物 | A-3 |
+| 対象 | 初学者（業務・エンジニア両方） |
+| 根拠 | **Microsoft 公式の価格ページを curl で取得**（§6）。他社価格は未確認（確認事項一覧の LB-06-4） |
+| 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
+| 関連 | [学習ロードマップ](00-curriculum.md) / [ERP とは何か](01-erp-toha.md) |

@@ -37,9 +37,9 @@ def head(f, x, y, w, h, names, subs=(), *, fill=BG4, prod=None, glyph=None):
         yy += 17
 
 
-# ── A-10 AI 駆動開発のブループリント（直近）──
+# ── A-10 GrowthNow 専用の部品を作る流れ（案）──
 def ai_blueprint() -> str:
-    f = Fig("A10", 702, "AI 駆動開発のブループリント（直近）。上に 1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流、"
+    f = Fig("A10", 702, "GrowthNow 専用の部品を作る流れ（案）。上に 1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流、"
                         "7 運用するの 7 段階、横の帯に人、AI（Claude Code）、ソリューション（GitHub・AWS）と扱うもの。"
                         "PM が Issue に書き、Skill model-gen が Issue を読み、knowledge/ を読む範囲を決め、Subagent が台帳差分・ER・DDL と"
                         "構成・ADR・IaC を作って PR を出す。手元の検査と Actions の L2 の結果を人が読み、承認か差し戻し。"
@@ -60,7 +60,7 @@ def ai_blueprint() -> str:
     f.back.append(f'<rect x="0" y="306" width="22" height="266" fill="{BG4}" stroke="var(--border)"/>')
     f.front.append(f'<text x="11" y="443.5" text-anchor="middle" font-size="12" font-weight="700" fill="{T}" '
                    f'transform="rotate(-90 11 439)">ソリューション</text>')
-    head(f, 22, 306, 74, 128, "GitHub", ["いま使える"], prod="GitHub")
+    head(f, 22, 306, 74, 128, "GitHub", ["G1 から"], prod="GitHub")
     head(f, 22, 458, 74, 114, "AWS", ["G3 から", "（環境は", "検証環境", "から）"], prod="AWS")
     head(f, 0, 578, 96, 74, "扱うもの")
 
@@ -280,9 +280,9 @@ def ai_steps() -> str:
     return f.svg()
 
 
-# ── A-24 ソフトウェアファクトリー（近い将来・素案）──
+# ── A-24 ラインの素案（元の図）──
 def software_factory() -> str:
-    f = Fig("A24", 654, "GrowthNow のソフトウェアファクトリー（近い将来・素案）。中央は AI の自動ループで、両端を弧でつないだトラックの上に、"
+    f = Fig("A24", 654, "ラインの素案（元の図）。中央は AI の自動ループで、両端を弧でつないだトラックの上に、"
                         "投入口、設計、AI が承認、開発、AI が承認、テスト、AI が承認、リリース、段階反映、打鍵、運用・監視が並び、投入口へ戻る。"
                         "各工程の中も AI が作る、別の AI がレビュー、承認か差し戻しを回す。例外だけループを止めて人を呼ぶ。"
                         "ループの外に、人の仕事（知識ベースを整理する、次のアプリの仕様と事業を考える、例外を判断する、打鍵の結果を確認する）、"
@@ -344,7 +344,7 @@ def software_factory() -> str:
     f.link(m2.right, m3.left)
     f.link(m2.bottom, (m2.cx, 298), (m1.cx, 298), m1.bottom, dash=True, label="差し戻し", at=((m1.cx + m2.cx) / 2, 294))
     f.text(748, 236, "AI の自動ループ", NAME, 700, AC)
-    f.text(748, 254, "近い将来・素案", SUB, 400, M)
+    f.text(748, 254, "素案（元の図）", SUB, 400, M)
     f.text(748, 272, "承認まで AI が回す", SUB, 400, M)
     ex = f.box(422, 314, 512, 32, "例外だけ人へ（ループを止めて呼ぶ。案・範囲は N33）", main=True)
     for g in (g1, g2, g3):
@@ -368,7 +368,7 @@ def software_factory() -> str:
     f.text(84, 346, "製品・過去の案件・開発の", SUB, 700, T, "middle")
     f.text(84, 362, "仕方・環境の知識を置く", SUB, 700, T, "middle")
     f.text(84, 386, "案。版と承認は GitHub", SUB, 400, M, "middle")
-    f.text(84, 402, "正本の置き場所は未決（N7）", SUB, 400, M, "middle")
+    f.text(84, 402, "正本の置き場所は未決", SUB, 400, M, "middle")
     f.link((168, cy), s0.left)
     f.link((p1.x + 84, p1.b), (p1.x + 84, 150))
 

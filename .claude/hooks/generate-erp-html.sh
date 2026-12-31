@@ -567,7 +567,8 @@ SERIES = {
 def build_page(r, crumb):
     sw = 'class="fig-switch"' in r['content']
     fit = re.search(r'<svg\b[^>]* class="fit"', r['content'])
-    room = not sw and re.search(r'<svg viewBox="0 0 [^"]*" class="fit"', r['content'])
+    alone = re.sub(r'<div class="fig-switch".*?</div>\s*</div>', '', r['content'], flags=re.S)      # 切り替えの図は、ボタンの段に「拡大」が出る
+    room = re.search(r'<svg viewBox="0 0 [^"]*" class="fit"', alone)
     toc = ''
     if len(r['headings']) >= 3:
         items = ''.join(f'<li><a href="#{a}">{t}</a></li>' for a, t in r['headings'])
@@ -583,7 +584,7 @@ def build_page(r, crumb):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(r['title'])} | ERP / GrowthNow</title>
-<style>{STYLE}{SWITCH_CSS if sw else ""}{FIT_CSS if fit else ""}{ROOM_CSS if room else ""}</style>
+<style>{STYLE}{SWITCH_CSS if sw else ""}{FIT_CSS if fit else ""}{ROOM_CSS if room else ""}</style>{SWITCH_ON if sw else ""}
 </head>
 <body>
 <div class="wrap">
@@ -761,19 +762,20 @@ FIT_CSS = """
 # ---- 上に余白の無い図（viewBox が 0 から始まる）では、狭い画面のときだけ「拡大」のボタンの段を空ける ----
 # 横に送って見るので、図の上の端の字がボタンの下に来る。広い画面では右の端を空けて描いてあるので要らない
 ROOM_CSS = """
-@media screen and (max-width:1124px){.fig:has(>svg.fit[viewBox^="0 0 "]){padding-top:44px;}}
+@media screen and (max-width:1124px){.fig:not(.fig-switch>.fig):has(>svg.fit[viewBox^="0 0 "]){padding-top:44px;}}
 """
 
 # ---- 並べ方の違う図の切り替え（この部品を使う頁にだけ入れる）----
 SWITCH_CSS = """
-/* 並べ方の切り替え。JavaScript が動かないときは 1 つ目の図だけが見える */
+/* 図の切り替え。ボタンが動くとき（.js）だけ、2 つ目からを隠す。JavaScript が無いときと印刷では、縦に並べて全部を見せる */
 .fig-switch{position:relative;margin:20px 0;}
 .fig-switch>.fig{position:static;margin:0;}
 /* 「拡大」はボタンの段の右端に置く。図の枠の中に置くと、狭い画面で図の字を隠す */
 .fig-switch>.fig>.fig-zoom{top:0;right:0;line-height:16px;}
-.fig-switch>.fig~.fig{display:none;}
+.js .fig-switch>.fig~.fig{display:none;}
+html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 .fig-switch>.fig.off{display:none;}
-.fig-switch>.fig.on{display:block;}
+.js .fig-switch>.fig.on{display:block;}
 .fig-tabs{display:flex;margin-bottom:4px;}
 .fig-tabs button{
   cursor:pointer;font-family:inherit;font-size:11.5px;font-weight:700;line-height:16px;padding:3px 12px;
@@ -786,9 +788,10 @@ SWITCH_CSS = """
 .fig-tabs button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 14%,var(--bg2));color:var(--accent);}
 @media print{
   .fig-tabs{display:none;}
-  .fig-switch>.fig{display:block !important;} .fig-switch>.fig~.fig{display:none !important;}
+  .fig-switch>.fig{display:block !important;} .fig-switch>.fig~.fig{margin-top:20px;}
 }
 """
+SWITCH_ON = "<script>document.documentElement.classList.add('js')</script>"        # 頭で印を付け、開いた直後に 2 枚が見えるちらつきを防ぐ
 SWITCH_JS = """
 <script>
 (function(){
@@ -797,7 +800,7 @@ SWITCH_JS = """
     var figs = [].slice.call(w.children).filter(function(c){ return c.classList.contains('fig'); }),
         tabs = document.createElement('div');
     tabs.className = 'fig-tabs';
-    tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', '図の並べ方');
+    tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', '図の切り替え');
     function show(k){
       figs.forEach(function(f, i){ f.classList.toggle('on', i === k); f.classList.toggle('off', i !== k); });
       [].forEach.call(tabs.children, function(b, i){ b.setAttribute('aria-pressed', i === k ? 'true' : 'false'); });
@@ -952,10 +955,10 @@ LEGEND = """  <details class="legend" open>
   <div class="table-wrap"><table>
   <thead><tr><th>ID</th><th>意味</th><th>範囲</th></tr></thead>
   <tbody>
-  <tr><td><span class="cid pm">PM</span></td><td>PJ 運営（Project Management）。計画・台帳・一覧</td><td>PM-01 運営ガイド / PM-02 事前整理の計画 / PM-03 成果物一覧 / PM-04 未決事項台帳 / PM-05 図の棚卸し / PM-06 改版履歴 / PM-07 確認事項一覧</td></tr>
+  <tr><td><span class="cid pm">PM</span></td><td>PJ 運営（Project Management）。計画・台帳・一覧</td><td>PM-01 運営ガイド / PM-02 事前整理の計画 / PM-03 成果物一覧 / PM-04 未決事項台帳 / PM-05 図の棚卸し / PM-06 改版履歴 / PM-07 確認事項一覧 / PM-08 図の描き方</td></tr>
   <tr><td><span class="cid ar">AR</span></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-06・AR-09〜AR-17（07・08 は欠番）。AR-06 と AR-09〜AR-11 は置き場所はアーキだが領域は AI 駆動開発</td></tr>
   <tr><td><span class="cid ai">AI</span></td><td>AI 駆動開発。開発の仕組み（インプリメント設計）</td><td>AI-00 親 / AI-01〜AI-17 サブ（AI-11〜AI-17 は AI-08 から分けた頁）</td></tr>
-  <tr><td><span class="cid lb">LB</span></td><td>学習（ERP 入門。Learning Basics）。番号はファイル名と同じ</td><td>LB-00〜LB-60</td></tr>
+  <tr><td><span class="cid lb">LB</span></td><td>学習（ERP 入門。Learning Basics）。番号はファイル名と同じ</td><td>LB-00〜LB-61（LB-61 は LB-60 から分けた頁）</td></tr>
   <tr><td><span class="cid dl">A-1</span></td><td>成果物（成果物一覧の ID）。A 企画 / B 業務 / C 機能 / D 非機能 / E 方式 / F 管理 / G 概要設計（案）</td><td>A-1〜G-5。<strong>図の ID（A-01 など 2 桁）とは別物</strong></td></tr>
   </tbody>
   </table></div>

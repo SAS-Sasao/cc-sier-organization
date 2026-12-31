@@ -140,6 +140,7 @@ class Fig:
         self.rings = []         # 線の上の番号の場所
         self.marks = []         # 札・番号・小さな印の場所（重なりの検査に使う）
         self.used = []          # 凡例に出す記号（使った順）
+        self.sub = SUB          # 補いの字の大きさ
         self.err = []
         self.sizes = [name]     # 箱の名前の大きさ（一番小さい物を、縮めた後の検査に使う）
         self.noicon = []        # アイコンを付けない箱と理由 (箱の名前, 製品, 理由)
@@ -249,7 +250,7 @@ class Fig:
         self.text(tx, y + 22, title, NAME, 700, AC)
         # sub は 1 つの文か、線を避けて置くための (横の位置, 文) の並び
         for sx, t in ([(tx + tw(title, NAME) * 1.08 + 14, sub)] if isinstance(sub, str) and sub else sub or []):
-            self.text(sx, y + 22, t, SUB, 400, M)
+            self.text(sx, y + 22, t, self.sub, 400, M)
 
     def chevron(self, x1, x2, y, h, name, sub="", alt=False):
         """上の区分。左から右へ続く矢羽根（汎用版の業務の帯と同じ形）。"""
@@ -259,7 +260,7 @@ class Fig:
         cx = (x1 + x2) / 2 + 2
         self.text(cx, m + (5 if not sub else -2), name, NAME, 700, T, "middle")
         if sub:
-            self.text(cx, m + 14, sub, SUB, 400, M, "middle")
+            self.text(cx, m + 14, sub, self.sub, 400, M, "middle")
 
     def lane(self, y, h, name, *, ext=False, head=94, alt=False, glyph=None, x=0, right=None):
         """業務フローの横の帯。見出しは人の印と名前。社外は「外」の印と薄い橙の地。right: 帯の右の端（省くと図の端まで）。"""
@@ -280,7 +281,7 @@ class Fig:
         """帯のまとまりの名前（左の縦の帯）。"""
         self.back.append(f'<rect x="0" y="{y:g}" width="22" height="{h:g}" fill="color-mix(in srgb,{T} 16%,{BG3})" stroke="var(--border)"/>')
         for i, c in enumerate(s):
-            self.text(11, y + h / 2 + (i - (len(s) - 1) / 2) * 15 + 4.5, c, SUB, 700, T, "middle")
+            self.text(11, y + h / 2 + (i - (len(s) - 1) / 2) * 15 + 4.5, c, self.sub, 700, T, "middle")
 
     # ── 箱 ──
     def box(self, x, y, w, h, name, subs=(), *, main=False, num=None, tag=None, future=False,
@@ -333,7 +334,7 @@ class Fig:
         x0, y0, w0, h0 = x, y, w, h
         x, y, w, h = x + il, y + it, w - il - ir, h - it - ib      # 字を置く所
         subs = [subs] if isinstance(subs, str) else list(subs)
-        lh, ls = size + 4, SUB + 5
+        lh, ls = size + 4, self.sub + 5
         tot = lh * len(names) + ls * len(subs)
         yy = y + (h - tot) / 2 + size - (0.5 if self.W == W else 0)      # 縮めて出す図は、箱の上の線と字の間が狭いので少し下げる
         tx = x + w / 2 if align == "middle" else x + 10
@@ -346,9 +347,9 @@ class Fig:
         yy -= 1
         self.heads = self.heads[:nh]         # 箱の名前は上の検査で見た（箱の外の見出しと 2 度見ない）
         for s in subs:
-            if tw(s, SUB) > w - 6:
-                self.err.append(f"箱から字がはみ出す: {s}（{tw(s, SUB):.0f} > {w - 6:g}）")
-            self.text(tx, yy, s, SUB, 400, M, align)
+            if tw(s, self.sub) > w - 6:
+                self.err.append(f"箱から字がはみ出す: {s}（{tw(s, self.sub):.0f} > {w - 6:g}）")
+            self.text(tx, yy, s, self.sub, 400, M, align)
             yy += ls
         if tot > h - 2:
             self.err.append(f"箱の高さが足りない: {names[0]}（{tot} > {h - 2}）")
@@ -368,7 +369,7 @@ class Fig:
         """線の上に置く番号。輪の色は種類（凡例に言葉でも出す）。"""
         self.rings.append((cx - 12, cy - 12, cx + 12, cy + 12, s))
         self.front.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="11" fill="{BG2}" stroke="{col}" stroke-width="2.6"/>')
-        self.text(cx, cy + 4.3, s, SUB, 700, T, "middle", line=-1)      # 線の上に置く物なので、線との重なりは見ない
+        self.text(cx, cy + 4.3, s, self.sub, 700, T, "middle", line=-1)      # 線の上に置く物なので、線との重なりは見ない
 
     def badge(self, cx, cy, s):
         self.marks.append((cx - 9, cy - 9, cx + 9, cy + 9, f"番号 {s}"))
@@ -378,12 +379,12 @@ class Fig:
 
     def tag(self, right, cy, s):
         """未決などの札。箱の右上の角に載せる。"""
-        w = tw(s, SUB) + 12
+        w = tw(s, self.sub) + 12
         self.use("tag")
         self.marks.append((right - w, cy - 9, right, cy + 9, f"札 {s}"))
         self.front.append(f'<rect x="{right - w:g}" y="{cy - 9:g}" width="{w:g}" height="18" rx="9" '
                           f'fill="{BG2}" stroke="{WARN}" stroke-width="1.4"/>')
-        self.text(right - w / 2, cy + 4.3, s, SUB, 700, WARN, "middle", line=-1)      # 地のある札なので、箱の辺と重なってよい
+        self.text(right - w / 2, cy + 4.3, s, self.sub, 700, WARN, "middle", line=-1)      # 地のある札なので、箱の辺と重なってよい
 
     # ── 業務フローの記号（始まり・終わり・分岐・結合子）──
     def start(self, cx, cy):
@@ -413,7 +414,7 @@ class Fig:
         """結合子。離れた工程へ飛ぶ所を番号で示す（長い線を引かない）。"""
         self.use("jump")
         self.front.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="11" fill="{BG2}" stroke="{T}" stroke-width="1.4"/>')
-        self.text(cx, cy + 4.3, s, SUB, 700, T, "middle")
+        self.text(cx, cy + 4.3, s, self.sub, 700, T, "middle")
         self.edge(cx - 11, cy - 11, 22, 22, "circle")
         return Box(cx - 11, cy - 11, 22, 22, s)
 
@@ -437,7 +438,7 @@ class Fig:
         self.lines.append(f'<path d="{d}" fill="none" stroke="{M}" stroke-width="1.6"'
                           f'{" stroke-dasharray=" + chr(34) + "6 4" + chr(34) if dash else ""}{mk}/>')
         if label:
-            self.text(at[0], at[1], label, SUB, 400, T, anchor, bg=True, line=len(self.lines) - 1)
+            self.text(at[0], at[1], label, self.sub, 400, T, anchor, bg=True, line=len(self.lines) - 1)
 
     def use(self, k):
         if k not in self.used:
@@ -447,7 +448,7 @@ class Fig:
     ORDER = ["badge", "ext", "start", "end", "diamond", "jump", "main", "future", "tag", "target", "solid", "dash"]
 
     def legend(self, y, words: dict, x=10):
-        self.text(x, y + 4, "凡例", SUB, 700, M)
+        self.text(x, y + 4, "凡例", self.sub, 700, M)
         x += 40
         kinds = [k for k in self.used if k.startswith("shape:") and k in words] + [k for k in self.ORDER if k in self.used]
         if "dash" not in self.used and "solid" not in words:
@@ -459,7 +460,7 @@ class Fig:
                 self.err.append(f"凡例の言葉が無い: {k}")
                 continue
             g = self.front
-            if x + 40 + tw(words[k], SUB) > self.W:       # 幅を超えたら次の行へ
+            if x + 40 + tw(words[k], self.sub) > self.W:       # 幅を超えたら次の行へ
                 x, y = 50, y + 24
             if k.startswith("shape:"):
                 kd = k[6:]
@@ -492,8 +493,8 @@ class Fig:
             else:
                 dd = ' stroke-dasharray="6 4"' if k == "dash" else ""
                 g.append(f'<path d="M{x} {y} L{x + 34} {y}" stroke="{M}" stroke-width="1.6" fill="none"{dd} marker-end="url(#a{self.uid})"/>'); w = 40
-            self.text(x + w, y + 4, words[k], SUB, 400, T)
-            x += w + tw(words[k], SUB) + 18
+            self.text(x + w, y + 4, words[k], self.sub, 400, T)
+            x += w + tw(words[k], self.sub) + 18
 
     def skip_icon(self, product, why):
         """箱の外の太字に製品の名前があるのに、図にそのアイコンを置かない理由を残す。"""

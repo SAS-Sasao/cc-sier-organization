@@ -58,6 +58,7 @@ GrowthNow（自社 ERP + AX 化）の要件定義・概要設計を 2027-01-31 �
 | `requirements-deliverables.md` | 成果物一覧（PM-03。§1 要件定義まで / §2 要件定義から。**ID とタグの凡例もここ**） |
 | `open-questions.md` | 未決事項台帳（**全モードで参照する**） |
 | `diagram-inventory.md` | 図の棚卸し（5W2H）|
+| `diagram-guide.md` | 図の描き方（手段・形・色・書き方の決まり） |
 | `basics/*.md` | **ERP 入門シリーズ**。学習順にファイル名を `NN-` で始める |
 | `architecture/*.md` | **アーキテクチャシリーズ**（全体像 / ビジネス / システム構成 / インフラ）。**製品の構造はここに書き、`pj-operation-guide.md` には全体図 A-01 と全体イメージ詳細 A-20 だけを置く**（A-20 はオーナー指示 2026-12-16） |
 
@@ -174,7 +175,7 @@ ERP 基礎知識のトピックを 1 件書く。固定の 6 章構成（未確�
 
 1. `diagram-inventory.md` で対象の図 ID（Y / T / H / N / E / O / M）を特定する
 2. 無ければ 5W2H のどこに属するかを決めて追加する
-3. 図を実装し、載せる文書に埋め込む
+3. `diagram-guide.md` で形と書き方の決まりを確かめてから、図を実装し、載せる文書に埋め込む
 4. `diagram-inventory.md` の状態を ✅ にし、§3 の集計を更新する
 
 **依存する未決（Q-NN）が決まっていない図は、枠だけ描いて「仮」と明記してよい。**
@@ -243,7 +244,7 @@ bash .claude/hooks/review-erp-docs.sh docs/erp
 | G | SVG に aria-label と max-width があるか | |
 | H | リンクの書き方 | |
 | I | 成果物タグと成果物一覧の突き合わせ | ★ |
-| J | 未決事項台帳 §5.2 の索引が最新か（`tools/erp/build-ledger-index.py`） | ★ |
+| J | 未決事項台帳 §2・§5.2、改版履歴、確認事項一覧の索引が最新か。この 3 頁か未決の ID を直したら `tools/erp/build-ledger-index.py` を回す | ★ |
 | K | である調か・文書と図を番号や ID だけで指していないか（`tools/erp/check-style.py`） | ★ |
 | M | 文書をまたいだ整合: 節の番号の参照・確認事項の番号・ID の実在・L-NN の状態・件数と決まった事実（`tools/erp/check-consistency.py`、正本は `tools/erp/facts.yaml`）。引用の照合と台帳の節の主張は警告だが、main の時点に無く今回の変更が関わるものは致命に上がる（誤検知は `facts.yaml` の `ignore` に理由つきで書く） | ★ |
 | O | 文書の立ち位置の見出しと図があり、目的とほかの最初の章より前にあるか | ★ |
