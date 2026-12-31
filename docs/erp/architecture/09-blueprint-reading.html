@@ -260,7 +260,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <ul>
 <li><strong>図の破線の箱（AWS）は後で使う。</strong> ソリューションの段の AWS は生成の段階 G3（データ管理の段階 2〜3）、環境と運用の AWS は検証環境（まだ無い。D-12）ができてからだ。未確認の点は <a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> §3 にある</li>
-<li>Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を想定している（<a href="05-data-future.html">データの置き場所と管理</a> §0 の 7）</li>
+<li>Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を想定している（<a href="13-data-meaning.html">データの意味の管理</a> §4.3）</li>
 <li>環境（⑥）と運用（⑦）の考え方は <a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> にある</li>
 <li>設定の細目は、AI 側が <a href="../implementation/01-claude-code.html">「AI 駆動開発の環境」</a> と <a href="../implementation/02-knowledge-generation.html">「知識からデータモデル・アプリ構成を作る」</a>、GitHub が <a href="../implementation/03-github.html">「GitHub」</a> にある（いずれもインプリメント設計）</li>
 </ul>
@@ -313,7 +313,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>AWS のサービス</th><th>置くもの（案）</th><th>根拠・未確認</th></tr></thead><tbody>
 <tr><td>Amazon S3</td><td>過去案件の資料・知識のファイル（YAML・文書）</td><td>置き方は設計していない</td></tr>
-<tr><td>AWS Glue</td><td>Data Catalog にメタデータ（用語・台帳・業務文脈）</td><td>データ管理の段階 2〜3。業務文脈の機能が東京で使えるかは未確認（<a href="05-data-future.html">データの置き場所と管理</a> §9.1）</td></tr>
+<tr><td>AWS Glue</td><td>Data Catalog にメタデータ（用語・台帳・業務文脈）</td><td>データ管理の段階 2〜3。業務文脈の機能が東京で使えるかは未確認（<a href="13-data-meaning.html">データの意味の管理</a> §5.1）</td></tr>
 <tr><td>Amazon Aurora</td><td>実物のスキーマ・リファレンス値</td><td><a href="03-infrastructure.html">インフラ構成</a> §8</td></tr>
 </tbody></table></div>
 <ul>
@@ -560,7 +560,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>この文書</strong>: <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>から分けた頁。図では、元の文書を太い枠で示す。</p>
 <!-- /diagram:o-01 -->
-  <p class="updated">生成: 2026-12-31 22:59</p>
+  <p class="updated">生成: 2026-12-31 23:16</p>
 </div>
 
 <div id="figBar">

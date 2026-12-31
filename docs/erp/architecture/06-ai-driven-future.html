@@ -227,7 +227,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   </header>
   <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">0. 先に結論</a></li><li><a href="#h2">1. 何をしたいか</a></li><li><a href="#h3">2. ブループリント（全体図）— 直近と近い将来</a></li><li><a href="#h4">3. Claude Code に渡す知識</a></li><li><a href="#h5">4. 生成の流れ</a></li><li><a href="#h6">5. インプリメント設計</a></li><li><a href="#h7">6. 段階（G1〜G3）</a></li><li><a href="#h8">7. 選択肢と、採らなかった案</a></li><li><a href="#h9">8. 注意点</a></li><li><a href="#h10">9. 詳しい頁</a></li><li><a href="#h11">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
   <p><strong>目的</strong>: オーナー・PM・開発に入る人が、Claude Code にデータモデルとアプリ構成を作らせる将来の形をつかむ（素案。<strong>決まったものではない</strong>）。</p>
-<p><strong>背景</strong>: <a href="05-data-future.html">データの置き場所と管理</a>で整理する「意味の正本」は、そのまま AI の入力になる。本書はその使い方の話だ。管理と利用は同じ GitHub のリポジトリに載る。</p>
+<p><strong>背景</strong>: <a href="13-data-meaning.html">データの意味の管理</a>で整理する「意味の正本」は、そのまま AI の入力になる。本書はその使い方の話だ。管理と利用は同じ GitHub のリポジトリに載る。</p>
 <p><strong>伝えること</strong>:</p>
 <ol>
 <li>直近は、AI が案を Pull Request で出し、人が承認して決める</li>
@@ -1129,7 +1129,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <hr>
 <h2 id="h7">6. 段階（G1〜G3）</h2>
-<p>G1 はデータ管理の段階 1 と同じ作業で、台帳の YAML は管理にも生成にも使う。ただし生成の段階 G1〜G3 と、データ管理の段階 1〜3（<a href="05-data-future.html">データの置き場所と管理</a> §8）は別の数え方だ。</p>
+<p>G1 はデータ管理の段階 1 と同じ作業で、台帳の YAML は管理にも生成にも使う。ただし生成の段階 G1〜G3 と、データ管理の段階 1〜3（<a href="13-data-meaning.html">データの意味の管理</a> §3）は別の数え方だ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>生成の段階</th><th>時期（案）</th><th>やること</th><th>前提</th><th>データ管理の段階との対応</th></tr></thead><tbody>
 <tr><td><strong>G1</strong></td><td>事前整理中（〜1 月）。1 月は任意の試行（事前整理の計画 3-3）</td><td>データモデルの表を YAML 台帳にする（<code>knowledge-import</code>）。機械検査 V1〜V3 を Actions で動かす。CODEOWNERS とルールセットを仮の承認者で試す（正式な承認者は N14）</td><td><strong>N7</strong>（定義の原本を GitHub に置くか）、N10（知識の形式）、N11（知識のリポジトリ）</td><td>段階 1 と同じ作業（台帳の YAML 化・CODEOWNERS・Actions の検査）</td></tr>
@@ -1144,7 +1144,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>案</th><th>中身</th><th>判断（案）</th></tr></thead><tbody>
 <tr><td><strong>A</strong></td><td><strong>ファイル + Skill で選ぶ</strong>。Skill が案件から辿って、読むファイルを決める</td><td><strong>推す</strong>。読んだものを PR に記録でき、レビューと再現ができる</td></tr>
 <tr><td>B</td><td>ベクトル検索（RAG）。知識を細切れにして、似た文を検索する</td><td>採らない。台帳の行や判定ルールは、似た文でなく<strong>決まった項目</strong>で引くほうが確実。何を読んだかも追いにくい</td></tr>
-<tr><td>C</td><td>Glue Data Catalog の業務文脈を検索する</td><td>生成の段階 G3。東京で使えるかは未確認（<a href="05-data-future.html">データの置き場所と管理</a> §9.1）</td></tr>
+<tr><td>C</td><td>Glue Data Catalog の業務文脈を検索する</td><td>生成の段階 G3。東京で使えるかは未確認（<a href="13-data-meaning.html">データの意味の管理</a> §5.1）</td></tr>
 </tbody></table></div>
 <h3>7.2 1 度に作るか、分けるか</h3>
 <div class="table-wrap"><table>
@@ -1164,7 +1164,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>A</td><td>製品リポジトリの <code>knowledge/</code></td><td>コードと知識が同じ PR で変わる</td><td>業務の担当が触るには、製品のコードが多すぎる</td></tr>
 <tr><td>B</td><td>知識専用のリポジトリ</td><td>業務の担当・スチュワードが触りやすい。他案件でも使い回せる</td><td>製品のコードとの整合を、リポジトリをまたいで確かめる必要がある</td></tr>
 </tbody></table></div>
-<p><strong>こちらからは推さない。</strong> 業務の担当がどれだけ GitHub を触るか（<a href="05-data-future.html">データの置き場所と管理</a> §8.1 の弱点）で変わるため、オーナーに決めてもらう。</p>
+<p><strong>こちらからは推さない。</strong> 業務の担当がどれだけ GitHub を触るか（<a href="13-data-meaning.html">データの意味の管理</a> §3.1 の弱点）で変わるため、オーナーに決めてもらう。</p>
 <hr>
 <h2 id="h9">8. 注意点</h2>
 <p>もっともらしい誤りと、未決を決定として広げることは、検査と人の承認で止める案だ。</p>
@@ -1196,7 +1196,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>段階</td><td>事前整理</td></tr>
 <tr><td>成果物</td><td>E-3</td></tr>
 <tr><td>対象</td><td>Claude Code に知識を渡し、案件に合ったデータモデルとアプリ構成を作らせる仕組み。GitHub での作業とソース管理を含む</td></tr>
-<tr><td>前提</td><td><a href="05-data-future.html">データの置き場所と管理</a>（意味の正本を GitHub に置く）、<a href="04-data.html">データモデル</a>（63 エンティティの仕分け）</td></tr>
+<tr><td>前提</td><td><a href="13-data-meaning.html">データの意味の管理</a>（意味の正本を GitHub に置く）、<a href="04-data.html">データモデル</a>（63 エンティティの仕分け）</td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="../system-implementation-design.html">システムインプリメント設計</a>（AI 駆動開発の標準化 L-05・L-07・X-03・X-11） / <a href="../implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a>（本書の実装） / <a href="../implementation/03-github.html">インプリメント設計「GitHub」</a> / <a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> / <a href="02-system.html">システム構成</a></td></tr>
 </tbody></table></div>
@@ -1397,7 +1397,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>渡す物</strong>: <a href="../implementation/02-knowledge-generation.html">知識からデータモデル・アプリ構成を作る</a>。<strong>この文書で受け持つ成果物</strong>: 「E-3 AI 駆動開発の方式」。</p>
 <!-- /diagram:o-01 -->
-  <p class="updated">生成: 2026-12-31 22:59</p>
+  <p class="updated">生成: 2026-12-31 23:16</p>
 </div>
 
 <div id="figBar">

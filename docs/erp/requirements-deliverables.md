@@ -234,7 +234,7 @@ ERP の文書と成果物には、次の ID とタグを付けている。**同�
 | 接頭辞 | 意味 | 範囲 | 置き場所 |
 |---|---|---|---|
 | **PM** | PJ 運営（Project Management）。計画・台帳・一覧 | `PM-01` PJ 運営ガイド / `PM-02` 事前整理の計画 / `PM-03` 成果物一覧 / `PM-04` 未決事項台帳 / `PM-05` 図の棚卸し / `PM-06` 改版履歴 / `PM-07` 確認事項一覧 | `docs/erp/` 直下 |
-| **AR** | アーキテクチャ（ARchitecture）。ERP 製品をどう作るか | `AR-00`〜`AR-06`・`AR-09`〜`AR-11`（07・08 は欠番） | `architecture/` |
+| **AR** | アーキテクチャ（ARchitecture）。ERP 製品をどう作るか | `AR-00`〜`AR-06`・`AR-09`〜`AR-13`（07・08 は欠番） | `architecture/` |
 | **AI** | AI 駆動開発。開発の仕組み（インプリメント設計） | `AI-00` 親 / `AI-01`〜`AI-10` サブ | `system-implementation-design.md` と `implementation/` |
 | **LB** | 学習（ERP 入門。Learning Basics）。番号はファイル名の番号と同じ | `LB-00`〜`LB-60` | `basics/` |
 
@@ -432,7 +432,7 @@ AI 駆動開発の将来像（`AR-06`）と、そこから分けた 3 本（`AR-
 |---|---|---|---|---|---|---|---|
 | G-1 | 論理データモデル（案） | C-4 を受けた共通マスタ・テナント方式 | 開 | 概要設計 | [データモデル](architecture/04-data.md)（`AR-04`） | 🟡 | — |
 | G-2 | 外部 IF 設計（案） | C-5 を受けた項目・電文・エラー処理 | 開 | 概要設計 | — | ⚪ | — |
-| G-3 | アーキテクチャ方針・確定版（案） | E-1・E-8 の確定。サービス HUB の方式（未決 N21）を含む | 開 | 概要設計 | [アーキテクチャ全体像](architecture/00-overview.md)（`AR-00`）・[システム構成](architecture/02-system.md)（`AR-02`）・[インフラ構成](architecture/03-infrastructure.md)（`AR-03`）・[データの置き場所と管理](architecture/05-data-future.md)（`AR-05`） | 🟡 | — |
+| G-3 | アーキテクチャ方針・確定版（案） | E-1・E-8 の確定。サービス HUB の方式（未決 N21。比較は[サービス HUB の作り方](architecture/12-service-hub.md)）を含む | 開 | 概要設計 | [アーキテクチャ全体像](architecture/00-overview.md)（`AR-00`）・[システム構成](architecture/02-system.md)（`AR-02`）・[インフラ構成](architecture/03-infrastructure.md)（`AR-03`）・[データの置き場所と管理](architecture/05-data-future.md)（`AR-05`） | 🟡 | — |
 | G-4 | テナント分離方式（案） | D-2 を受けた分離の実装方式 | 開 | 概要設計 | [ERP 入門「全データ保有とマルチテナント」](basics/05-data-tenant.md)（`LB-05`）・データモデル（`AR-04`）・[インプリメント設計「プロダクトの標準」](implementation/05-product-standards.md)（`AI-05`） | 🟡 | — |
 | G-5 | 移行方式（案） | D-5 を受けた移行の手順と順番 | 開 | 概要設計 | [インプリメント設計「エージェントチームとハーネス」](implementation/08-agent-teams.md)（`AI-08`）§7（移行の方式・対応表・現新比較） | ⚪ | — |
 <!-- /deliverables:bd -->

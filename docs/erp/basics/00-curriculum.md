@@ -311,7 +311,7 @@ GrowthNow は「全業務アプリ＋全データを保有」を掲げる製品�
 |---|---|---|---|
 | 60 | [メタデータハブ入門](60-metadata-hub.md) | データの「ありか・意味・使い方」を 1 か所に集める仕組み。AWS Glue Data Catalog と、Claude Code が根拠つきで集計するデモ（re:Invent 2026 ANT313 の記事を読む） | 作成中 |
 
-メタデータハブ入門は [データの置き場所と管理](../architecture/05-data-future.md) と [インフラ構成](../architecture/03-infrastructure.md) §8 の前提知識である。
+メタデータハブ入門は [データの意味の管理](../architecture/13-data-meaning.md) と [インフラ構成](../architecture/03-infrastructure.md) §8 の前提知識である。
 
 ---
 

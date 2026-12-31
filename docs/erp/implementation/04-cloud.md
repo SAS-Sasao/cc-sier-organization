@@ -273,13 +273,13 @@ AWS は次の順で使う案だ（検証環境はまだ無い。D-12: AWS と Ve
 
 | ブループリントの段階（図 A-10） | 時期 | AWS のサービス | 何をするか | 前提・確認していること |
 |---|---|---|---|---|
-| ② 知識を読む | G3 | AWS Glue Data Catalog | Skill から検索 API を呼び、業務文脈つきのカタログを引く | 業務文脈の機能が東京で使えるかは**未確認**（[データの置き場所と管理](../architecture/05-data-future.md) §9.1） |
+| ② 知識を読む | G3 | AWS Glue Data Catalog | Skill から検索 API を呼び、業務文脈つきのカタログを引く | 業務文脈の機能が東京で使えるかは**未確認**（[データの意味の管理](../architecture/13-data-meaning.md) §5.1） |
 | ⑥ 反映 | G3 | Amazon Aurora | 承認された DDL を適用する（Actions から ECS の 1 回実行タスク経由。[インフラ構成](../architecture/03-infrastructure.md) §8） | クラウドは本番 AWS（D-12: AWS と Vercel の使い分け）。検証環境の用意が前提 |
-| ⑥ 反映 | G3 | AWS Glue Data Catalog | 承認された台帳をカタログへ同期する（Actions `sync`） | Aurora のテーブルの中身の取り込みはプレビュー（データの置き場所と管理 §9.1） |
+| ⑥ 反映 | G3 | AWS Glue Data Catalog | 承認された台帳をカタログへ同期する（Actions `sync`） | Aurora のテーブルの中身の取り込みはプレビュー（[データの意味の管理](../architecture/13-data-meaning.md) §5.1） |
 | ⑥ 反映 | 検証環境ができてから | AWS の環境（ネットワーク・ECS・Aurora・権限・監視） | 承認された IaC を Actions が反映する。最初の AWS の検証環境から IaC で作る案（[環境のコード化と、運用保守の AI との協業](../architecture/11-env-and-operation.md) §1） | IaC の書き方は未決（N41）。検証環境はまだ無い（D-12） |
 | ⑦ 運用する | 検証環境ができてから | CloudWatch・CloudTrail・AWS Ops Agent | Ops Agent と Claude Code が読み取りで障害を調べ、原因・予防策を出す。環境の操作は人が 1 件ずつ承認する（[環境のコード化と、運用保守の AI との協業](../architecture/11-env-and-operation.md) §2） | 機能は公式情報で確認（2026-12-18）、触っていない（確認事項一覧の AI-04-5）。運用で AI に任せる範囲は未決（N42） |
 
-**MCP でつなぐ AWS Context は東京に提供されていない**（[データの置き場所と管理](../architecture/05-data-future.md) §9.1）。使うかどうかは、メタデータを東京の外で扱ってよいか（同書の N9）次第だ。
+**MCP でつなぐ AWS Context は東京に提供されていない**（[データの意味の管理](../architecture/13-data-meaning.md) §5.1）。使うかどうかは、メタデータを東京の外で扱ってよいか（同書の N9）次第だ。
 
 ---
 
@@ -287,5 +287,5 @@ AWS は次の順で使う案だ（検証環境はまだ無い。D-12: AWS と Ve
 
 - [システムインプリメント設計（親）](../system-implementation-design.md)
 - [インフラ構成](../architecture/03-infrastructure.md)
-- [データの置き場所と管理](../architecture/05-data-future.md) — Glue Data Catalog の調査
+- [データの意味の管理](../architecture/13-data-meaning.md) — Glue Data Catalog の調査
 - [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) — 生成の段階 G3
