@@ -96,8 +96,9 @@ class ClaudeMark(unittest.TestCase):
         self.assertEqual([], self.logos(svg))
 
     def test_ほかの製品のアイコンは変えない(self):
+        same = lambda svg: re.sub(r"\bic\d+", "ic", svg)          # 絵の中の ID は描くたびに番号が変わる
         for n in ("GitHub", "AWS", "Python"):
-            self.assertIn(DG.icon_svg(next(i for i in DG.icons()["icons"] if i["name"] == n), 0, 0, 22).split("<path", 1)[1], product_icon(n, 0, 0), n)
+            self.assertEqual(same(DG.icon_svg(next(i for i in DG.icons()["icons"] if i["name"] == n), 0, 0, 22)), same(product_icon(n, 0, 0)), n)
 
     def test_絵だけで名前の字が無い図は止まる(self):
         self.assertIn("Claude の絵があるのに", errors(lambda f: f.box(0, 0, 200, 60, "担当", icon="Claude")))
