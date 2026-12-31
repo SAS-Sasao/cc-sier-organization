@@ -1,19 +1,4 @@
-# インプリメント設計 03 GitHub
-
-| 項目 | 内容 |
-|---|---|
-| 作成日 | 2026-12-15 |
-| ドキュメント種別 | 方式設計（サブ設計・v0.1 素案） |
-| 文書 ID | **AI-03** |
-| 領域 | AI 駆動開発 |
-| 段階 | 事前整理 |
-| 成果物 | E-6 |
-| 対象 | 作業とソース管理の置き場所としての GitHub（Issue・Projects・ブランチ・PR・Actions・CODEOWNERS・ルールセット・Pages） |
-| 親 | [システムインプリメント設計（親）](../system-implementation-design.md) |
-| 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
-| 関連 | [インプリメント設計「知識からデータモデル・アプリ構成を作る」](02-knowledge-generation.md) / [インプリメント設計「クラウド」](04-cloud.md) |
-
----
+# インプリメント設計 03 GitHub — PR を通すまでの決まりと、知識・生成物を守る設定
 
 ### 文書の立ち位置
 
@@ -215,22 +200,39 @@
 
 <!-- /diagram:o-01 -->
 
-**GitHub は、AI と人が同じ経路で触る場所である。** 画面操作に頼らず `gh` コマンドで扱えるため、Claude Code も人も同じ Issue・PR・Actions を使う。[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) の AI 駆動開発のブループリント（直近）（図 A-10）では「ソリューション」の上段に当たる。
+---
+
+**目的**: 開発に入る人が、PR を通すまでの決まりと、知識と生成物を守る設定を引く頁である（素案）。
+
+**背景**: GitHub は、AI と人が同じ経路で触る場所である。画面操作に頼らず `gh` コマンドで扱えるため、Claude Code も人も同じ Issue・PR・Actions を使う。
+
+**伝えること**:
+
+1. 操作は `gh` コマンドで行い、PR には未確認事項も書く
+2. 知識と生成物は、CODEOWNERS（承認者の割り当て）とルールセット（main の保護）で守る案である
+3. 本リポジトリでは、その 2 つを使っていない。生成の段階 G1 で最初に試す
+
+## 全体の見取り図
+
+| 見る所 | 分かること |
+|---|---|
+| §2 運用の標準 | 操作・ブランチ・PR・タスク・自動化・権限の決まり |
+| §3 知識と生成物を守る設定 | 設定ごとの中身と、本リポジトリで使ったことがあるか |
+| [案件のリポジトリと AWS](16-project-repo.md) §4 | 案件の 2 つのリポジトリに入れる守る設定と Actions（案） |
+
+GitHub は、AI 駆動開発のブループリント（直近。図 A-10）では「ソリューション」の上段に当たる。図と生成の段階 G1〜G3 は、[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §2.1・§6 にある。
 
 ---
 
 ## 1. 扱う仕組み
 
-本書が受け持つのは、次の 2 つの工程の仕組みである（番号の L は[システムインプリメント設計](../system-implementation-design.md) §3）。
-
-| 仕組み（番号） | 状況（2026-12-07 実測） | 根拠（実測） |
-|---|---|---|
-| コードレビュー（L-11） | 🔶 一部 | 3 層レビューは**成果物（図・文書）向け**。コード向けでない |
-| CI/CD（L-12） | 🔶 一部 | Actions は 8 本あるが運営自動化。案件用テンプレ無し |
+本書が受け持つのは、コードレビュー（L-11）と CI/CD（L-12）の 2 つの工程の仕組みである（番号の L は[システムインプリメント設計](../system-implementation-design.md) §3）。それぞれの状況と根拠（実測）は、同書 §4.2 の同じ番号の行にある。
 
 ---
 
 ## 2. 運用の標準
+
+**AI も人も `gh` コマンドで操作し、失敗と未確認を隠さない。**
 
 | 対象 | 標準 |
 |---|---|
@@ -247,38 +249,42 @@
 
 ## 3. 知識と生成物を守る設定（インプリメント設計「知識からデータモデル・アプリ構成を作る」の仕組みで使う）
 
-[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) の手順 1〜9 のうち、GitHub が受け持つところの設定である。右の列は本リポジトリでの実績で、中身は表の下の箇条にある。
+**人が承認する仕組みの中心は CODEOWNERS とルールセットで、生成の段階 G1 で最初に試す。** 本リポジトリで使っていないのは、オーナー 1 人の運用で、承認者を分ける必要がないためである。
+
+次の表は、[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) §4 の手順 1〜9 のうち、GitHub が受け持つところの設定である。
 
 | 設定 | 中身 | 本リポジトリでの実績 |
 |---|---|---|
-| Issue テンプレート | `case-intake`: 対象業務・規模・既存システム・期限・依存する未決 | 無し |
-| Projects | 案件ボード。手順の状態（生成中・検査中・承認待ち） | **あり** |
-| ブランチの命名 | `{案件}/model/{日付}`、`{案件}/arch/{日付}` | あり |
-| **CODEOWNERS** | `knowledge/model/` → データスチュワード、`knowledge/arch/` → アーキ担当、`knowledge/decisions/` → PM | **無し** |
-| **ルールセット（main の保護）** | PR 必須、検査 V1〜V8 の合格が必須、CODEOWNERS の承認が必須 | **無し** |
-| Actions `validate` | V1〜V8 を PR ごとに | **無し** |
-| Actions `review` | Claude による PR レビュー（3 層レビューの 3 層目 L2） | **あり** |
-| Actions `publish` | 台帳と ER を Pages に公開 | 一部 |
+| Issue テンプレート | `case-intake`: 対象業務・規模・既存システム・期限・依存する未決 | 無し（テンプレートは未使用） |
+| Projects | 案件ボード。手順の状態（生成中・検査中・承認待ち） | **あり**（TODO の同期で Projects v2 を使用） |
+| ブランチの命名 | `{案件}/model/{日付}`、`{案件}/arch/{日付}` | あり（本リポジトリの形は `{組織}/{種別}/{日付}-{概要}`） |
+| **CODEOWNERS** | `knowledge/model/` → データスチュワード、`knowledge/arch/` → アーキ担当、`knowledge/decisions/` → PM | **無し**（2026-12-15 に確認） |
+| **ルールセット（main の保護）** | PR 必須、検査 V1〜V8 の合格が必須、CODEOWNERS の承認が必須 | **無し**（0 件。2026-12-15 に API で確認） |
+| Actions `validate` | V1〜V8 を PR ごとに | **無し**（3 層レビューの 1 層目 L0 に当たる検査は、スクリプトで手元実行） |
+| Actions `review` | Claude による PR レビュー（3 層レビューの 3 層目 L2） | **あり**（`claude-code-review.yml`） |
+| Actions `publish` | 台帳と ER を Pages に公開 | 一部（表の下） |
 | Actions `sync`（生成の段階 G3） | Glue Data Catalog へ同期 | 無し |
 | タグ（知識の版） | 生成時にどの版の知識を読んだかを PR に記録し、再現できるようにする | 無し |
 
-本リポジトリでの実績の中身は次のとおり。
+`publish` の実績は、次のとおり一部だけである。
 
-- **Issue テンプレート**: テンプレートは未使用
-- **Projects**: TODO の同期で Projects v2 を使用
-- **ブランチの命名**: 本リポジトリの形は `{組織}/{種別}/{日付}-{概要}`
-- **CODEOWNERS**: 無いことを 2026-12-15 に確認
-- **ルールセット**: 0 件（2026-12-15 に API で確認）
-- **Actions `validate`**: 3 層レビューの 1 層目（L0）に当たる検査はスクリプトで手元実行。Actions では動かしていない
-- **Actions `review`**: `claude-code-review.yml`
-- **Actions `publish`**: 日次ダイジェスト（`daily-digest-automation.yml`）と TodoInsights（`daily-insights-sync.yml`）は、Actions で HTML を作り main に commit して Pages で配信。ERP の HTML（`docs/erp/`）は手元で生成して commit しており、Actions では作っていない
-
-**CODEOWNERS とルールセットは本リポジトリで使っていない**（オーナー 1 人の運用で、承認者を分ける必要がない）。人が承認する仕組みの中心なので、生成の段階 G1 で最初に試す。
+- 日次ダイジェスト（`daily-digest-automation.yml`）と TodoInsights（`daily-insights-sync.yml`）は、Actions で HTML を作り、main に commit して Pages で配信している
+- ERP の HTML（`docs/erp/`）は、手元で生成して commit しており、Actions では作っていない
 
 ---
 
-## 関連
+## この文書の管理
 
-- [システムインプリメント設計（親）](../system-implementation-design.md)
-- [インプリメント設計「知識からデータモデル・アプリ構成を作る」](02-knowledge-generation.md)
-- [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) — AI 駆動開発のブループリント（直近）（図 A-10）/ 生成の流れ（図 A-12）
+| 項目 | 内容 |
+|---|---|
+| 作成日 | 2026-12-15 |
+| 更新日 | 2027-01-01 |
+| ドキュメント種別 | 方式設計（サブ設計・v0.1 素案） |
+| 文書 ID | **AI-03** |
+| 領域 | AI 駆動開発 |
+| 段階 | 事前整理 |
+| 成果物 | E-6 |
+| 対象 | 作業とソース管理の置き場所としての GitHub（Issue・Projects・ブランチ・PR・Actions・CODEOWNERS・ルールセット・Pages） |
+| 親 | [システムインプリメント設計（親）](../system-implementation-design.md) |
+| 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
+| 関連 | [インプリメント設計「知識からデータモデル・アプリ構成を作る」](02-knowledge-generation.md) / [インプリメント設計「クラウド」](04-cloud.md) / [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md)（ブループリントの図 A-10・生成の流れの図 A-12） |

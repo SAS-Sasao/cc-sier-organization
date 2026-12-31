@@ -57,7 +57,7 @@ def std_axes_v2() -> str:
     f.box(rx, 0, rw, 48, "プロダクトの標準化", "後から直せない", main=True)
 
     f.lane(56, 66, "対象", head=X0, glyph="")
-    f.box(lx, 62, lw, 54, "Claude Code（.claude/ 配下）・GitHub・\nクラウドの使い方", size=SUB, icon=("Claude", "GitHub"))
+    f.box(lx, 62, lw, 54, "Claude Code・GitHub・\nクラウドの使い方", size=SUB, icon=("Claude", "GitHub"))
     f.box(rx, 62, rw, 54, "製品のデータ構造・API・イベント", size=SUB)
 
     f.lane(122, 214, "単位", head=X0, glyph="", alt=True)
