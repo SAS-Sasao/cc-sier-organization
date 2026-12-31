@@ -550,7 +550,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="374" y="656.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">hooks H3: 仕様書と期待値の書き換えを止める</text>
   <text x="374" y="673.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">（features・design・unit）</text>
   <text x="374" y="690.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">hooks H6: 速い検査が通るまで終わらせない</text>
-  <text x="374" y="707.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">CODEOWNERS: specs/ は PM・業務・設計の担当</text>
+  <text x="374" y="707.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">CODEOWNERS: specs/ は PM・業務・設計の担当ほか</text>
   <text x="374" y="724.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">ルールセット: main は PR と検査の合格が必須</text>
   <text x="374" y="741.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)"> </text>
   <rect x="728" y="608" width="356" height="156" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -766,7 +766,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>守り</th><th>何を止めるか</th><th>置き場所</th></tr></thead><tbody>
 <tr><td>hooks H3（<code>PreToolUse</code>）</td><td><code>specs/features/</code>・<code>specs/design/</code>・<code>specs/unit/</code> と、確定したテストの期待値の書き換え。止める相手の一覧は <a href="15-harness-parts.html">ハーネスの部品</a> §6</td><td>案件の <code>settings.json</code>（汎用版から写す。D-20）</td></tr>
 <tr><td>hooks H6（<code>Stop</code>）</td><td>速い検査が落ちたまま「終わった」と言う</td><td>同上</td></tr>
-<tr><td>CODEOWNERS</td><td>承認なしのマージ。<code>specs/features/</code>・<code>specs/design/</code> は PM と業務の担当、<code>specs/unit/</code> は設計の担当と業務の担当が承認する</td><td><code>.github/CODEOWNERS</code></td></tr>
+<tr><td>CODEOWNERS</td><td>承認なしのマージ。<code>specs/features/</code>・<code>specs/design/</code> は PM と業務の担当、<code>specs/unit/</code> は設計の担当と業務の担当、<code>specs/design/</code> のうちエンティティ定義はデータスチュワードが承認する</td><td><code>.github/CODEOWNERS</code></td></tr>
 <tr><td>ルールセット</td><td>検査の合格なしのマージ・force push</td><td>GitHub の設定</td></tr>
 <tr><td><code>spec-check</code></td><td>凍結した版と PR の版の、<code>specs/</code> の差（変わっていたら人の承認を要求）</td><td>Actions</td></tr>
 <tr><td>エビデンスの版</td><td>古い版のシナリオで通した結果を出す</td><td>エビデンスに仕様のタグとコミットを必ず入れる（§6.2）</td></tr>
@@ -788,7 +788,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>ループの 8 段は変えず、期待値の出どころとテストの観点を変える</strong>（案。確認事項一覧の AI-09-11）。案件の種別とチームは <a href="14-migration-team.html">マイグレーションのチーム</a> にある。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>段</th><th>スクラッチからの違い</th></tr></thead><tbody>
-<tr><td>2 テストの仕様を読む</td><td>現新比較の観点（処理の結果・期間の処理・時間）が仕様に入る（設計で足す）。件数・合計・キー・値の照合と切替（移行リハーサル）は、データ移行の共通の作業（同 §4）</td></tr>
+<tr><td>2 テストの仕様を読む</td><td>現新比較の観点（処理の結果・期間の処理・時間）が仕様に入る（設計で足す）。件数・合計・キー・値の照合と切替（移行リハーサル）は、データ移行の共通の作業（マイグレーションのチーム §4）</td></tr>
 <tr><td>3 テストを先に書く</td><td>期待値を現行の出力（golden master）から取り、<code>tests/golden/</code> に置く。現行と同じ振る舞いには <code>@asis</code>、意図して変える振る舞いには <code>@changed</code> を付ける</td></tr>
 <tr><td>5 回す</td><td>同じ入力を新に流し、揺れる値を伏せて golden master と比べる（差の原因の分類は <code>legacy-analyst</code>）</td></tr>
 <tr><td>7 E2E とエビデンス</td><td>現新比較の結果（観点ごとの差の件数と分類・不一致 0）をエビデンスに足す</td></tr>
@@ -828,7 +828,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <hr>
 <h2 id="h6">6. E2E とエビデンス</h2>
 <h3>6.1 道具</h3>
-<p><strong>playwright-bdd を推す。どちらの道具にするかは未決である</strong>（N43）。エビデンス（trace・動画・スクリーンショット）を Playwright の標準の機能でそろえられるためである。</p>
+<p><strong>playwright-bdd を推す。</strong> 理由は、エビデンス（trace・動画・スクリーンショット）を Playwright の標準の機能でそろえられるためである。どちらの道具にするかは未決である（N43）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>候補</th><th>中身（npm の登録情報、2026-12-18）</th><th>長所</th><th>短所</th></tr></thead><tbody>
 <tr><td><strong>playwright-bdd</strong>（推し）</td><td>9.2.1・MIT・「Playwright のランナーで BDD のテスト」</td><td>Gherkin を Playwright のテストに変換して、Playwright のランナー・並列・trace・レポートをそのまま使える（想定。確認事項一覧の AI-09-1）</td><td>第三者の道具。Playwright の版に追従が要る（想定）</td></tr>
@@ -928,9 +928,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>対象</td><td>振る舞い駆動開発（BDD）を採り、Gherkin で書いた仕様書と設計で決めた単体テスト仕様を AI が読んで、テストコードの生成・実装・実行のループを回し、E2E まで通してから人がエビデンスを確かめる仕組み</td></tr>
 <tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a>（検証と完了判定は §6）</td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（チームの構成） / <a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a>（部品の一覧） / <a href="16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a>（GitHub と AWS の扱い） / <a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a> / <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> / <a href="../architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a></td></tr>
+<tr><td>関連</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（チームの構成） / <a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a>（部品の一覧） / <a href="16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a>（GitHub と AWS の扱い） / <a href="17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a>（汎用版に入れた物） / <a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a> / <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> / <a href="../architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 01:07</p>
+  <p class="updated">生成: 2027-01-01 01:28</p>
 </div>
 
 <div id="figBar">

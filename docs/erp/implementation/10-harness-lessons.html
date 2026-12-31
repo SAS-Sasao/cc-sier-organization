@@ -427,7 +427,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>背景</strong>: 2026-12-19〜12-21 に、汎用版のハーネス（AI のチームを囲む決まりと道具）を作り、架空の案件で要件定義チームを回した（2026-12-21 の時点で、設計チームは回していない）。</p>
 <p><strong>伝えること</strong>:</p>
 <ol>
-<li>案件の前に決めるのは、リポジトリと Pages の公開範囲（N55）、取り込んだ原文を Git に残すか、文書の様式（N53）、客先とのやり取りの場の 4 つである。N55 と N53 は未決である</li>
+<li>案件の前に決めるのは、リポジトリと Pages の公開範囲（N55）、取り込んだ原文を Git に残すか、文書の様式（N53）、客先とのやり取りの場の 4 つである。4 つの今の状態は、下の表にある</li>
 <li>知見の本体は汎用版の知見集にある。本書は、GrowthNow の実案件と本リポジトリの Skill に効くことだけを書く</li>
 <li>本リポジトリの決まりと文書に足すものは、§5 に案だけを置いた。足すかはオーナーが決める</li>
 </ol>
@@ -438,7 +438,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>リポジトリと GitHub Pages を公開にするか（§3.1）</td><td>未決（N55）。非公開を推す</td></tr>
 <tr><td>取り込んだ原文を Git に残すか（§3.2）</td><td>原文は置かない決定（D-17）と、汎用版の今の形が食い違う。例外として台帳に記録するかを確かめる</td></tr>
 <tr><td>文書の様式（§3.3）</td><td>社内の標準を作るかは未決（N53）。顧客の指定を本体にし、無ければ汎用版の自前の様式を使う</td></tr>
-<tr><td>客先とのやり取りの場（§3.4）</td><td>共有の場と Excel の台帳で行い、GitHub は開発側の内部の管理にする形を前提にする。問合せ一覧の既定が Excel なのは決定（D-18）</td></tr>
+<tr><td>客先とのやり取りの場（§3.4）</td><td>置き場所は案件ごとに決める（D-18）。汎用版の形（共有の場と Excel の台帳で行い、GitHub は開発側の内部の管理）を推す。問合せ一覧の既定は Excel で、顧客の指定があればその形式にする（D-18）</td></tr>
 </tbody></table></div>
 <div class="table-wrap"><table>
 <thead><tr><th>ほかに見る所</th><th>分かること</th></tr></thead><tbody>
@@ -504,7 +504,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><strong>根拠</strong>: 汎用版 0.2.2（PR #3）で、自前の様式の文書を Word から PowerPoint にした。0.4.0（PR #8）で、デジタル庁の様式の文書を <code>deliverables/99-補足資料/</code> に出し、成果物一覧と関連の図から外した（指摘 99）。様式の名前を外したのは、客先は様式の種類に関心が無いというオーナーの指摘による</li>
 </ul>
 <h3>3.4 客先とのやり取りは共有の場と Excel の台帳、GitHub は内部の管理</h3>
-<p><strong>PJ 運営ガイドは、客先とのやり取りと内部の管理を分ける、汎用版の形を前提に書く。</strong> 問合せ一覧は既定で Excel という決定（D-18）と同じ向きである。</p>
+<p><strong>PJ 運営ガイドは、客先とのやり取りと内部の管理を分ける、汎用版の形を前提に書く。</strong> 問合せ一覧は既定で Excel という決定（D-18）と同じ向きである。D-18 では、問合せ一覧の置き場所の具体は案件ごとに決める。</p>
 <ul>
 <li><strong>知見</strong>: 汎用版は、課題・リスク・レビュー指摘のやり取りを、客先とは Excel の台帳と共有の場（SharePoint など）で行い、GitHub の Issue と Projects は開発側の内部の管理にした</li>
 <li><strong>根拠</strong>: 指摘 98（Issue・Projects は内部管理、顧客とのやり取りは Excel の台帳）・指摘 111（客先のレビュー指摘表は共有の場で回し、リポジトリには雛形と取り込んだ台帳）</li>
@@ -520,7 +520,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong><a href="../pre-project-plan.html">事前整理の計画</a> から 2 月の要件定義へ渡すとき、日程に「問合せの回答待ち」「用語の確定」「レビューの後の直し 2 回」を置く。</strong></p>
 <ul>
 <li><strong>知見</strong>: 要件定義チームが出し切っても、承認は人の作業が終わるまで通らない。設計できる粒度は 1 回目のレビューで落ちた</li>
-<li><strong>根拠</strong>: 試しの案件では、承認の検査のエラー 105 件がすべて人の作業待ちだった。内訳・レビューの点・実行の時間は <a href="17-harness-trial.html">汎用版と試しの結果</a> §1 の試しの結果の表にある（汎用版の知見集の 2-4・2-7・2-8 も同じ値）</li>
+<li><strong>根拠</strong>: 試しの案件では、承認の検査のエラー 105 件がすべて人の作業待ちだった。内訳・レビューの点・実行の時間は <a href="17-harness-trial.html">汎用版と試しの結果</a> §1（1.3）の表にある（汎用版の知見集の 2-4・2-7・2-8 も同じ値）</li>
 <li><strong>分からないこと</strong>: 試しの規模（RFP の項目 80）と GrowthNow の規模の違いで、時間がどう変わるか（確認事項一覧の AI-10-4）</li>
 </ul>
 <h3>3.7 設計チームは、試しの案件で回してから実案件に使う</h3>
@@ -561,7 +561,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h2 id="h6">6. 採らなかった案</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>案</th><th>採らなかった理由</th></tr></thead><tbody>
-<tr><td>知見を本リポジトリの CLAUDE.md と <code>.claude/rules/</code> に直接足す</td><td>決まりを足すにはオーナーの判断が要る。§5 に案として並べるだけにした</td></tr>
+<tr><td>知見を本リポジトリの CLAUDE.md と <code>.claude/rules/</code> に直接足す</td><td>理由は §5 の頭のとおり。案として並べるだけにした</td></tr>
 <tr><td>汎用版の知見集の全文を本書に写す</td><td>同じ知見を 2 か所で直すことになり、食い違う</td></tr>
 <tr><td><a href="17-harness-trial.html">汎用版と試しの結果</a> §1 に追記する</td><td>知見はハーネスの設計だけでなく、要件定義・基本設計・文書の様式・運営にまたがる。同 §1 は試しの結果の記録として残す</td></tr>
 </tbody></table></div>
@@ -581,7 +581,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a>（D-17・D-18）</td></tr>
 <tr><td>関連</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> / <a href="17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a>（ハーネスの設計と試しの結果） / <a href="06-docs-generation.html">インプリメント設計「ドキュメント生成」</a>（形式ごとの現状と方式） / <a href="../pj-operation-guide.html">PJ 運営ガイド（AI 駆動開発前提）</a>（汎用版の PJ 運営ガイドラインの骨子） / <a href="https://sas-sasao.github.io/growthnow-harness/lessons.html">汎用版の知見集（GitHub Pages）</a>（本書の §2 の元）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 01:07</p>
+  <p class="updated">生成: 2027-01-01 01:28</p>
 </div>
 
 <div id="figBar">

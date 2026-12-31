@@ -334,7 +334,7 @@
   <text x="374" y="656.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">hooks H3: 仕様書と期待値の書き換えを止める</text>
   <text x="374" y="673.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">（features・design・unit）</text>
   <text x="374" y="690.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">hooks H6: 速い検査が通るまで終わらせない</text>
-  <text x="374" y="707.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">CODEOWNERS: specs/ は PM・業務・設計の担当</text>
+  <text x="374" y="707.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">CODEOWNERS: specs/ は PM・業務・設計の担当ほか</text>
   <text x="374" y="724.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">ルールセット: main は PR と検査の合格が必須</text>
   <text x="374" y="741.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)"> </text>
   <rect x="728" y="608" width="356" height="156" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -590,7 +590,7 @@ AI はこの場の前に、要件定義書から黄・青・緑の下書きを�
 |---|---|---|
 | hooks H3（`PreToolUse`） | `specs/features/`・`specs/design/`・`specs/unit/` と、確定したテストの期待値の書き換え。止める相手の一覧は [ハーネスの部品](15-harness-parts.md) §6 | 案件の `settings.json`（汎用版から写す。D-20） |
 | hooks H6（`Stop`） | 速い検査が落ちたまま「終わった」と言う | 同上 |
-| CODEOWNERS | 承認なしのマージ。`specs/features/`・`specs/design/` は PM と業務の担当、`specs/unit/` は設計の担当と業務の担当が承認する | `.github/CODEOWNERS` |
+| CODEOWNERS | 承認なしのマージ。`specs/features/`・`specs/design/` は PM と業務の担当、`specs/unit/` は設計の担当と業務の担当、`specs/design/` のうちエンティティ定義はデータスチュワードが承認する | `.github/CODEOWNERS` |
 | ルールセット | 検査の合格なしのマージ・force push | GitHub の設定 |
 | `spec-check` | 凍結した版と PR の版の、`specs/` の差（変わっていたら人の承認を要求） | Actions |
 | エビデンスの版 | 古い版のシナリオで通した結果を出す | エビデンスに仕様のタグとコミットを必ず入れる（§6.2） |
@@ -615,7 +615,7 @@ AI はこの場の前に、要件定義書から黄・青・緑の下書きを�
 
 | 段 | スクラッチからの違い |
 |---|---|
-| 2 テストの仕様を読む | 現新比較の観点（処理の結果・期間の処理・時間）が仕様に入る（設計で足す）。件数・合計・キー・値の照合と切替（移行リハーサル）は、データ移行の共通の作業（同 §4） |
+| 2 テストの仕様を読む | 現新比較の観点（処理の結果・期間の処理・時間）が仕様に入る（設計で足す）。件数・合計・キー・値の照合と切替（移行リハーサル）は、データ移行の共通の作業（マイグレーションのチーム §4） |
 | 3 テストを先に書く | 期待値を現行の出力（golden master）から取り、`tests/golden/` に置く。現行と同じ振る舞いには `@asis`、意図して変える振る舞いには `@changed` を付ける |
 | 5 回す | 同じ入力を新に流し、揺れる値を伏せて golden master と比べる（差の原因の分類は `legacy-analyst`） |
 | 7 E2E とエビデンス | 現新比較の結果（観点ごとの差の件数と分類・不一致 0）をエビデンスに足す |
@@ -668,7 +668,7 @@ AI はこの場の前に、要件定義書から黄・青・緑の下書きを�
 
 ### 6.1 道具
 
-**playwright-bdd を推す。どちらの道具にするかは未決である**（N43）。エビデンス（trace・動画・スクリーンショット）を Playwright の標準の機能でそろえられるためである。
+**playwright-bdd を推す。** 理由は、エビデンス（trace・動画・スクリーンショット）を Playwright の標準の機能でそろえられるためである。どちらの道具にするかは未決である（N43）。
 
 | 候補 | 中身（npm の登録情報、2026-12-18） | 長所 | 短所 |
 |---|---|---|---|
@@ -788,4 +788,4 @@ Zenn の記事の連載は Cucumber と Playwright の組み合わせを扱っ�
 | 対象 | 振る舞い駆動開発（BDD）を採り、Gherkin で書いた仕様書と設計で決めた単体テスト仕様を AI が読んで、テストコードの生成・実装・実行のループを回し、E2E まで通してから人がエビデンスを確かめる仕組み |
 | 親 | [システムインプリメント設計（親）](../system-implementation-design.md)（検証と完了判定は §6） |
 | 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
-| 関連 | [インプリメント設計「エージェントチームとハーネス」](08-agent-teams.md)（チームの構成） / [インプリメント設計「ハーネスの部品」](15-harness-parts.md)（部品の一覧） / [インプリメント設計「案件のリポジトリと AWS」](16-project-repo.md)（GitHub と AWS の扱い） / [インプリメント設計「GitHub」](03-github.md) / [インプリメント設計「クラウド」](04-cloud.md) / [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) / [ソフトウェアファクトリーの検討](../architecture/10-software-factory.md) |
+| 関連 | [インプリメント設計「エージェントチームとハーネス」](08-agent-teams.md)（チームの構成） / [インプリメント設計「ハーネスの部品」](15-harness-parts.md)（部品の一覧） / [インプリメント設計「案件のリポジトリと AWS」](16-project-repo.md)（GitHub と AWS の扱い） / [インプリメント設計「汎用版と試しの結果」](17-harness-trial.md)（汎用版に入れた物） / [インプリメント設計「GitHub」](03-github.md) / [インプリメント設計「クラウド」](04-cloud.md) / [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) / [ソフトウェアファクトリーの検討](../architecture/10-software-factory.md) |
