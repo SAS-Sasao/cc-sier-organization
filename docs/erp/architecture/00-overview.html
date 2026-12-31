@@ -227,10 +227,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   </header>
   <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. アーキテクチャ全体図</a></li><li><a href="#h2">2. いま何がどこまでできているか</a></li><li><a href="#h3">3. 製品構成 — 業務アプリと 2 つの HUB</a></li><li><a href="#h4">このシリーズの頁</a></li><li><a href="#h5">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
   <p><strong>目的</strong>: 初めて開く人が、GrowthNow の製品の部品と、いま有る物・無い物をつかみ、詳しい頁へ進むための頁である。</p>
-<p><strong>背景</strong>: 目指す「全業務アプリ＋全データを保有」は、アプリを 1 つずつ完成させても、つなぐ仕組みが無ければ成立しない。</p>
+<p><strong>背景</strong>: GrowthNow が目指す「全業務アプリ＋全データを保有」は、アプリを 1 つずつ完成させても、つなぐ仕組みが無ければ成立しない。</p>
 <p><strong>伝えること</strong>:</p>
 <ol>
-<li>製品は、業務アプリの群、2 つの HUB（サービス HUB・データ HUB）、分析でできている。アプリどうしは直接つながず、HUB を通す</li>
+<li>製品は、業務アプリの群、2 つの HUB（すぐに要る処理を受けるサービス HUB と、正式なデータを持つデータ HUB）、分析でできている。アプリどうしは直接つながず、HUB を通す</li>
 <li>図は目指す構成である。単体の出来上がりはアプリごとに違い、アプリの間の連携はどれも未実装である</li>
 <li>サービス HUB の方式（N21）や、データ HUB の置き場所（N27）などは未決である。決まっていないことは、§1.2 と §1.3 にある</li>
 </ol>
@@ -1124,7 +1124,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <!-- /diagram:a-01 -->
 <ul>
 <li><strong>2 つの HUB</strong>: サービス HUB はいまの値、データ HUB は正式なデータを持つ。分け方は <a href="05-data-future.html">データの置き場所と管理</a> §1.0 にある</li>
-<li><strong>正本</strong>: 「両方」の HUB で持つデータはデータ HUB（D-13）、個別の取引は発生元のアプリ（D-14）。データ HUB には業務ロジックの結果だけを残す（D-15）。マスタもデータ HUB に置くのは、同 §1.0 の解釈</li>
+<li><strong>正本</strong>: 2 つの HUB の両方で持つデータはデータ HUB（D-13）、個別の取引は発生元のアプリ（D-14）。データ HUB には業務ロジックの結果だけを残す（D-15）。マスタもデータ HUB に置くのは、同 §1.0 の解釈</li>
 <li><strong>図は目指す構成</strong>で、連携機能はどのアプリでも未実装である（§2）</li>
 <li><strong>未決のまま 1 つの形で描いた所</strong>: マスタの持ち方（Q-02）と、既存の販売管理（Q-29）（<a href="../verification-items.html">確認事項一覧</a> の AR-00-1）</li>
 <li><strong>図に描いていないこと</strong>: サービス HUB の中は、案 A・B に共通する機能の並びだけを描いた。サービスの切り方・入口の位置・MDM との関係は描いていない。顧客が改修する仕組み（L2。改修できる範囲は Q-01 で未決）は図 A-20 の AX 化の段にある</li>
@@ -1495,7 +1495,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>受ける物</strong>: <a href="../pre-project-plan.html">事前整理の計画</a>。<strong>渡す物</strong>: 要件定義書へ「B-1 スコープ定義」、概要設計書へ「G-3 アーキテクチャ方針・確定版」。<strong>この文書で受け持つ成果物</strong>: 「E-1 アーキテクチャ方針」「E-8 アーキテクチャ全体図」。</p>
 <!-- /diagram:o-01 -->
-  <p class="updated">生成: 2027-01-01 00:08</p>
+  <p class="updated">生成: 2027-01-01 00:24</p>
 </div>
 
 <div id="figBar">
