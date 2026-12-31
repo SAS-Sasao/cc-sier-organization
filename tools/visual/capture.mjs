@@ -26,7 +26,9 @@ function probe() {
   const vw = doc.clientWidth;
 
   // 図: 描画サイズが 0 → 壊れている（エスケープ・viewBox 欠落など）
-  const svgs = [...document.querySelectorAll('svg')].map((s) => {
+  // 並べ方の切り替えで隠れている図は、ここでは数えず、ボタンを押して別に確かめる
+  const hidden = (s) => s.closest('.fig-switch') && getComputedStyle(s.closest('.fig')).display === 'none';
+  const svgs = [...document.querySelectorAll('svg')].filter((s) => !hidden(s)).map((s) => {
     const r = s.getBoundingClientRect();
     return { w: Math.round(r.width), h: Math.round(r.height), label: s.getAttribute('aria-label') };
   });
@@ -59,6 +61,18 @@ function probe() {
     viewportWidth: vw,
     height: doc.scrollHeight,
   };
+}
+
+/** 並べ方の切り替え: 名前のボタンを押すと、その図だけが見え、押した状態が読み上げに伝わるか。 */
+function pressSwitch([n, k]) {
+  const w = document.querySelectorAll('.fig-switch')[n];
+  const tabs = [...w.querySelectorAll('.fig-tabs button')];
+  const figs = [...w.querySelectorAll(':scope > .fig')];
+  tabs[k]?.click();
+  const seen = figs.map((f) => f.getBoundingClientRect().height > 0 && f.querySelector('svg').getBoundingClientRect().height > 0);
+  const pressed = tabs.map((b) => b.getAttribute('aria-pressed') === 'true');
+  const only = (a) => a.length === figs.length && a.every((v, i) => v === (i === k));
+  return { count: figs.length, ok: only(seen) && only(pressed) };
 }
 
 // 1 階層下のシリーズ（docs/erp/basics 等）も撮る。
@@ -128,15 +142,25 @@ for (const file of files) {
         const shot2 = join(outDir, `${slug}__${v.name}__table.png`);
         await el.screenshot({ path: shot2 }).then(() => shots.push(shot2)).catch(() => {});
       }
-      const nsvg = await page.locator('svg').count();
+      const seen = page.locator('svg:visible');
+      const nsvg = await seen.count();
       for (let i = 0; i < Math.min(nsvg, 6); i++) {
         const shot3 = join(outDir, `${slug}__${v.name}__fig${i + 1}.png`);
-        await page.locator('svg').nth(i).screenshot({ path: shot3 })
+        await seen.nth(i).screenshot({ path: shot3 })
           .then(() => shots.push(shot3)).catch(() => {});
       }
     }
 
     const where = `${file} [${v.name}]`;
+    for (let n = 0; n < (await page.locator('.fig-switch').count()); n++) {
+      for (let k = 0, c = 1; k < c; k++) {
+        const got = await page.evaluate(pressSwitch, [n, k]);
+        c = got.count;
+        if (!got.ok) findings.push(`FAIL ${where} 切り替え #${n + 1} の ${k + 1} 番目のボタンで、その図だけが見える状態にならない`);
+        const shot4 = join(outDir, `${slug}__${v.name}__switch${n + 1}-${k + 1}.png`);
+        await page.locator('.fig-switch').nth(n).screenshot({ path: shot4 }).then(() => shots.push(shot4)).catch(() => {});
+      }
+    }
     if (r.bodyOverflow) {
       findings.push(`FAIL ${where} 横スクロールが発生（${r.scrollWidth}px > ${r.viewportWidth}px）`);
     }

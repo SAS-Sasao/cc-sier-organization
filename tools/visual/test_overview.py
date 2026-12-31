@@ -64,6 +64,8 @@ class Switch(unittest.TestCase):
             d = Path(t) / "docs" / "erp"
             d.mkdir(parents=True)
             shutil.copy(ROOT / "docs/index.html", d.parent / "index.html")
+            for n in ("requirements-deliverables.md", "open-questions.md"):       # 一覧の頁を作るのに要る
+                shutil.copy(ROOT / "docs/erp" / n, d / n)
             (d / "a.md").write_text("# 試し\n\n前の文\n\n<!-- diagram:x -->\n\n" + switch(("横", svg.format("い")), ("縦", svg.format("ろ")))
                                     + "\n\n<!-- /diagram:x -->\n\n後の文\n", encoding="utf-8")
             subprocess.run(["bash", str(ROOT / ".claude/hooks/generate-erp-html.sh")], cwd=t, check=True, capture_output=True,
