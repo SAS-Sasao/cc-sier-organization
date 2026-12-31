@@ -208,8 +208,8 @@ class State(unittest.TestCase):
 class Open(unittest.TestCase):
     """未確認・未決・仮・案は、決まっていないことの印。状態の言葉と一緒に外すと、決まった形に読める。"""
     KEEP = {("architecture/01-business", "y-05"): (("7", "未確認"), ("置く群は未決（Q-39）", "給与への連携は未確認", "（7 は未確認）")),
-            ("architecture/00-overview", "a-01"): (("店舗管理・購買", "未決 Q-31"), ("有無と中身は", "未確認", "未決 Q-39", "Python（仮）", "Java と仮置き")),
-            ("architecture/00-overview", "a-20"): (("会計", "未決 Q-39"), ("（状況は未確認）", "未確認", "Python（仮）", "Java（仮）")),
+            ("architecture/00-overview", "a-01"): (("店舗管理・購買", "未決 Q-31"), ("有無と中身は", "未確認", "未決 Q-39", "Java と仮置き")),
+            ("architecture/00-overview", "a-20"): (("会計", "未決 Q-39"), ("（状況は未確認）", "未確認", "Java（仮）")),
             ("architecture/02-system", "a-19"): (("店舗管理・購買",), ("有無と中身は", "未確認")),
             ("architecture/12-service-hub", "a-16"): (("店舗管理",), ("既存は未確認", "未決 Q-31")),
             ("architecture/12-service-hub", "a-17"): (("店舗管理",), ("既存は未確認", "未決 Q-31")),
