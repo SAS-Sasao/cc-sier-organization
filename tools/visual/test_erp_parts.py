@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """erp_parts.py の「製品の名前があるのにアイコンが無い」の検査が、落ちる例で止まるかを確かめる。
+Claude のロゴが頁・図・道具に戻っていないことも見る。
 文書の立ち位置の図（erp_docmap.py）の、文の位置と読み上げの文も見る。
 
 使い方: python3 tools/visual/test_erp_parts.py
 """
+import base64
+import pathlib
 import re
 import unittest
+import urllib.parse
 
 from erp_docmap import doc_map, documents
-from erp_parts import PRODUCTS, SMALL_OK, Fig, product_icon
+from erp_parts import DG, PRODUCTS, SMALL_OK, Fig, product_icon
 
 
 def errors(draw) -> str:
@@ -65,6 +69,54 @@ class ProductIcon(unittest.TestCase):
 
     def test_似た字では止まらない(self):
         self.assertEqual("", errors(lambda f: f.box(0, 0, 200, 60, "JavaScript", "ecsite と reactions")))
+
+
+class ClaudeMark(unittest.TestCase):
+    """Claude だけは会社のロゴを使わず、自作の絵と「Claude Code」（モデルの話なら「Claude」）の字で示す。"""
+
+    # 会社のロゴ（Claude・Anthropic。Simple Icons 16.41.0）の線の書き出しと、塗りの色。空白・コンマ・大文字小文字の違いは無視して比べる
+    LOGOS = ("m4.7144 15.9555", "m17.3041 3.541", "#d97757")
+
+    def logos(self, text: str) -> list:
+        """text の中にあるロゴ。画像として埋め込んだ物（data URI）は中を開いて見る。"""
+        text += "".join(base64.b64decode(m + "=" * (-len(m) % 4)).decode("utf-8", "ignore")
+                        for m in re.findall(r"data:image/svg\+xml[^,\"']*;base64,([A-Za-z0-9+/]+)", text))
+        flat = re.sub(r"[\s,]+", "", urllib.parse.unquote(text)).lower()
+        return [x for x in self.LOGOS if re.sub(r"[\s,]+", "", x) in flat]
+
+    def test_ロゴを見つける(self):
+        svg = '<svg><path d="M 17.3041,3.541 h-3.67"/></svg>'
+        for t in (svg, "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode(), "data:image/svg+xml," + urllib.parse.quote(svg)):
+            self.assertEqual(["m17.3041 3.541"], self.logos(t), t)
+        self.assertEqual([], self.logos('<path d="M4 5 H20"/>'))
+
+    def test_絵は自作でロゴを使わない(self):
+        svg = product_icon("Claude", 0, 0)
+        self.assertIn("<title>Claude</title>", svg)
+        self.assertEqual([], self.logos(svg))
+
+    def test_ほかの製品のアイコンは変えない(self):
+        for n in ("GitHub", "AWS", "Python"):
+            self.assertIn(DG.icon_svg(next(i for i in DG.icons()["icons"] if i["name"] == n), 0, 0, 22).split("<path", 1)[1], product_icon(n, 0, 0), n)
+
+    def test_絵だけで名前の字が無い図は止まる(self):
+        self.assertIn("Claude の絵があるのに", errors(lambda f: f.box(0, 0, 200, 60, "担当", icon="Claude")))
+        self.assertEqual("", errors(lambda f: f.box(0, 0, 200, 60, "担当", "Claude Code", icon="Claude")))
+
+    def test_凡例で名前を示してもよい(self):
+        def draw(f):
+            f.box(0, 0, 200, 60, "担当", icon="Claude")
+            f.legend(120, {"claude": "Claude Code"})
+        self.assertEqual("", errors(draw))
+
+    def test_頁と図の道具にロゴが無い(self):
+        root = pathlib.Path(__file__).resolve().parents[2]
+        files = [p for d in ("docs/erp", "tools/visual") for p in (root / d).rglob("*")
+                 if p.suffix in (".md", ".html", ".svg", ".py", ".json", ".yaml") and "node_modules" not in p.parts and p.name != pathlib.Path(__file__).name]
+        self.assertGreater(len(files), 100)
+        # icons.yaml は汎用版の写しで、色の値だけを持つ。絵は写さない（sync-harness.py の SKIP）
+        got = {str(p.relative_to(root)): x for p in files if (x := self.logos(p.read_text(encoding="utf-8"))) and p.name != "icons.yaml"}
+        self.assertEqual({}, got)
 
 
 class OneScreen(unittest.TestCase):
