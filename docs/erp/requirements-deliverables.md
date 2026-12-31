@@ -305,7 +305,7 @@ AI 駆動開発の将来像（`AR-06`）と、そこから分けた 3 本（`AR-
 | A-8 | ブランディング素案 | 約束する価値・名前・トーン | 合 投 | 素案 | — | ⚪ | ○ |
 | A-9 | マーケティング素案 | 誰にどう届けるか | 合 投 | 素案 | [ビジネスアーキテクチャ](architecture/01-business.md)（`AR-01`。分けた頁: [DX レベルの判定](architecture/17-dx-level.md)） | 🟡 | ○ |
 | B-1 | **スコープ定義（対象 / 対象外）** | 境界の明示。これが無いと際限なく広がる | 合 開 | 対象・対象外の線だけ | [プログラム計画](../../.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md)の対象 4 領域（ID なし・組織の決定記録）・[アーキテクチャ全体像](architecture/00-overview.md)（`AR-00`） | 🟡 | ◎ |
-| C-4 | **概念データモデル** | 「全データを保有」の実体 | 開 | 叩き台 | [データモデル](architecture/04-data.md)（`AR-04`）・[データの置き場所と管理](architecture/05-data-future.md)（`AR-05`） | 🟡 | ◎ |
+| C-4 | **概念データモデル** | 「全データを保有」の実体 | 開 | 叩き台 | [データモデル](architecture/04-data.md)（`AR-04`。分けた頁: [エンティティの一覧](architecture/14-entity-list.md)・[取引の仕分けと項目](architecture/15-transaction-items.md)）・[データの置き場所と管理](architecture/05-data-future.md)（`AR-05`） | 🟡 | ◎ |
 | C-5 | **外部 IF 一覧** | 内部 8 / 外部 11 / 商流 3 | 合 開 | 済 | [プログラム計画](../../.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md)§2（ID なし・組織の決定記録） | ✅ | ◎ |
 | D-2 | **マルチテナント要件** | 分離水準。後から変えられない | 開 | 方式の候補だけ | [ERP 入門「全データ保有とマルチテナント」](basics/05-data-tenant.md)（`LB-05`）・[インフラ構成](architecture/03-infrastructure.md)（`AR-03`）・データモデル（`AR-04`）・[インプリメント設計「プロダクトの標準」](implementation/05-product-standards.md)（`AI-05`） | 🟡 | ◎ |
 | E-1 | アーキテクチャ方針 | 概要設計への橋渡し | 開 | ブループリント | アーキテクチャ全体像（`AR-00`）・[システム構成](architecture/02-system.md)（`AR-02`）・データモデル（`AR-04`）・データの置き場所と管理（`AR-05`） | 🟡 | ◎ |
@@ -416,7 +416,7 @@ AI 駆動開発の将来像（`AR-06`）と、そこから分けた 3 本（`AR-
 | 6 | セキュリティ・監査要件への対応 |
 
 章 0〜3 が実質 ◎、章 4〜6 は △。
-**章 1 は AWS と Vercel の使い分けの問い（Q-20）そのもの**（D-12 で決定: 本番 AWS・PoC は Vercel）で、[システム構成](architecture/02-system.md) §3 に「データ層は AWS 一本を推奨」という材料がある（理由は[インフラ構成](architecture/03-infrastructure.md) §7）。
+**章 1 は AWS と Vercel の使い分けの問い（Q-20）そのもの**（D-12 で決定: 本番 AWS・PoC は Vercel）で、[システム構成](architecture/02-system.md) §3 に「データ層は AWS 一本」という材料がある（理由は[インフラ構成](architecture/03-infrastructure.md) §7）。
 
 </details>
 
