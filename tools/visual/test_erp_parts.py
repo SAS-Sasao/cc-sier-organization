@@ -101,6 +101,21 @@ class OneScreen(unittest.TestCase):
         with self.assertRaises(SystemExit):
             f.check()
 
+    def test_例外は全体イメージ詳細の2つの版だけ(self):
+        self.assertEqual({"OV", "OT"}, set(SMALL_OK))
+
+    def test_広く組んだ図は頁の幅いっぱいに出る(self):
+        def wide(w, h):
+            f = Fig("T", h, "試し", width=w)
+            f.box(0, 0, 200, 60, "受注")
+            try:
+                f.check()
+            except SystemExit as e:
+                return str(e)
+            return ""
+        self.assertEqual("", wide(1600, 740))
+        self.assertIn("左右が空く", wide(1300, 760))
+
 
 if __name__ == "__main__":
     unittest.main()
