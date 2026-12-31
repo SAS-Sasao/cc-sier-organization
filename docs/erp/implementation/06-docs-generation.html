@@ -525,15 +525,15 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h2 id="h3">3. 人が読む形の表現 — 図の粒度と様式</h2>
 <p><strong>HTML はこの ERP PJ の文書の図と同じ粒度で描き、Word・Excel・PowerPoint は決まった様式に流し込む案である。</strong> AI 駆動開発の案件では、原本はどちらも YAML である（<a href="13-design-team.html">設計チーム</a> §3）。</p>
 <h3>3.1 HTML の図の粒度</h3>
-<p>本 PJ の図の実測に合わせる。数え方は<a href="../verification-items.html">確認事項一覧</a>の AI-06-4 にある。</p>
+<p>本 PJ の図を 2026-12-19 に数えた値に基づく案である。値は<a href="../verification-items.html">確認事項一覧</a>の AI-06-4 にある。</p>
 <div class="table-wrap"><table>
-<thead><tr><th>見るところ</th><th>本 PJ の図の実測</th><th>決まり（案）</th></tr></thead><tbody>
-<tr><td>大きさ</td><td>幅の中央値 1,180（最小 668・最大 1,960）</td><td>横幅 1,180 前後で描き、画面に合わせて縮める</td></tr>
-<tr><td>箱の数</td><td>長方形の数の中央値 19（9 割が 49 以下）</td><td>1 枚で 1 つの問いに答える（図の棚卸しの 5W2H のどれか）。描き込みすぎたら図を分ける</td></tr>
-<tr><td>文字</td><td>大きさは 10.5 がいちばん多く、次が 10・9.5（おおむね 9〜12）。1 行の字数の中央値 9</td><td>箱の中は短い語句で書き、説明は本文と図の説明文（<code>aria-label</code>）に回す</td></tr>
-<tr><td>題・凡例</td><td>上端に言い切りの題、下端に凡例と「案」「未確認」の注記</td><td>同じ</td></tr>
-<tr><td>色</td><td>テーマ（明るい・暗い）に追従する変数の色。強調だけ固定色</td><td>同じ</td></tr>
-<tr><td>作り方</td><td>生成のスクリプト（<code>tools/visual/gen-erp-diagrams.py</code> の箱・メンバー・矢印・関門の部品）か、配置が込み入るものは draw.io を原本にして SVG に変換する。文字で図を描かない</td><td>同じ部品を汎用版のリポジトリに移し、案件のリポジトリの生成で使う（移し方は N53）</td></tr>
+<thead><tr><th>見るところ</th><th>決まり（案）</th></tr></thead><tbody>
+<tr><td>大きさ</td><td>横幅 1,180 前後で描き、画面に合わせて縮める</td></tr>
+<tr><td>箱の数</td><td>1 枚で 1 つの問いに答える（図の棚卸しの 5W2H のどれか）。描き込みすぎたら図を分ける</td></tr>
+<tr><td>文字</td><td>箱の中は短い語句で書き、説明は本文と図の説明文（<code>aria-label</code>）に回す</td></tr>
+<tr><td>題・凡例</td><td>上端に言い切りの題、下端に凡例と「案」「未確認」の注記を置く</td></tr>
+<tr><td>色</td><td>テーマ（明るい・暗い）に追従する変数の色を使う。強調だけ固定色にする</td></tr>
+<tr><td>作り方</td><td>生成のスクリプト（<code>tools/visual/gen-erp-diagrams.py</code> の箱・メンバー・矢印・関門の部品）か、配置が込み入るものは draw.io を原本にして SVG に変換する。文字で図を描かない。同じ部品を汎用版のリポジトリに移し、案件のリポジトリの生成で使う（移し方は N53）</td></tr>
 </tbody></table></div>
 <p>生成した HTML は、本 PJ と同じくブラウザで撮って崩れ（図の潰れ・はみ出し・文字の重なり）を見る（本リポジトリの <code>capture-visual.sh</code> と同じ形）。</p>
 <h3>3.2 Word・Excel・PowerPoint の様式</h3>
@@ -580,7 +580,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="../requirements-deliverables.html">成果物一覧</a> / <a href="13-design-team.html">インプリメント設計「設計チーム」</a> / <a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（§3 の元の頁）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 04:07</p>
+  <p class="updated">生成: 2027-01-01 04:17</p>
 </div>
 
 <div id="figBar">

@@ -26,13 +26,17 @@ REF_PATTERNS = [
     (re.compile(r"(?<![\d.\-/:A-Za-z§])(0[0-7]|3[0-3]|6[01]) ?(§|の §)"), "「05 §」等の番号だけの参照"),
 ]
 
-# 今の状態。「まだ決めていない」（未決）と、言葉の説明の「まだ完成していない物」は止めない
+# 今の状態。「まだ決めていない」（未決）と、業務の言葉（稼働中の設備・未着手・支払期限 4/30 など）は止めない
+_END = r"(?= *(?:$|[|。（）]|で(?:ある|、)|だ[。|]))"
 STATE = re.compile(
-    r"いまは|今は|現時点|作成中|未着手|未実装|稼働中|使用中|(?:作って|動かして)いない|\d{4}-\d\d-\d\d ?(?:の|に)?実測"
-    r"|(?:期限|ともに) ?\d{1,2}/\d{1,2}|\d{1,2}/\d{1,2} ?まで|(?:Q-|N)\d+[^|（）]{0,40}。\d{1,2}/\d{1,2}）")
+    r"いまは|(?<![昨古])今は|現時点で|未実装|未整備|未マージ|ベータ版|ほぼ完成|PoC ?レベル"
+    rf"|(?:作って|動かして)いない{_END}|まだ(?:無い|書いていない){_END}|(?:作成中|未着手|稼働中|使用中){_END}"
+    r"|\d{4}-\d\d-\d\d ?(?:の|に)?実測|実測（\d{4}|\d{4}-\d\d-\d\d 時点で|\d{1,2}/\d{1,2} 以降に|現在 ?\d")
+# 期限の日付は、未決の番号（Q-・N）と同じ段落か同じ欄にあるときだけ見る
+DEADLINE = re.compile(r"(?:期限(?:は|:|：)?|ともに) ?\d{1,2}/\d{1,2}|\d{1,2}/\d{1,2} ?まで|。\d{1,2}/\d{1,2}）")
+OPEN_ID = re.compile(r"(?<![A-Za-z])(?:Q-|N)\d")
 STATE_PAGES = {"open-questions.md", "verification-items.md", "revision-history.md", "pre-project-plan.md",
                "requirements-deliverables.md", "diagram-inventory.md"}
-STATE_ALLOW = {"17-dx-level.md": "0 未着手"}  # DX 推進指標のレベル 0 の正式な名前
 
 
 def body_lines(text):
@@ -81,8 +85,10 @@ def check(path):
         ln = clean(raw)
         for m in POLITE.finditer(ln):
             out.append((i, "K", f"ですます「{m.group(0)}」", raw.strip()[:80]))
-        for m in [] if managed else STATE.finditer(ln.replace(STATE_ALLOW.get(path.name, "\0"), "")):
-            out.append((i, "S", f"今の状態「{m.group(0)}」（台帳へ移す）", raw.strip()[:80]))
+        if not managed:
+            hits = list(STATE.finditer(ln)) + [m for c in ln.split("|") if OPEN_ID.search(c) for m in DEADLINE.finditer(c)]
+            for m in hits:
+                out.append((i, "S", f"今の状態「{m.group(0)}」（台帳へ移す）", raw.strip()[:80]))
         # 見出しも検査する。ただし確認事項一覧・改版履歴の「## {文書 ID} 」（L0 の A が使う節の目印）は除く
         tgt = re.sub(r"^## [A-Z]{2}-\d\d ", "## ", raw)
         for pat, msg in REF_PATTERNS:

@@ -223,7 +223,7 @@ class Open(unittest.TestCase):
             with self.subTest(did):
                 self.assertEqual([w for w in names + marks if not any(w == x if w == "未確認" else w in x for x in t)], [])
 
-    MARKS = re.compile(r"未確認|未決|仮(?!想|説)|(?<!提)案(?![件内])|想定|要判断|要確認|候補|(?<![A-Za-z])(?:Q-|N)\d+")
+    MARKS = re.compile(r"未確認|未決|未定|未検証|仮(?!想|説)|(?<!提)案(?![件内])|想定|要判断|要確認|候補|(?<![A-Za-z])(?:Q-|N)\d+")
     LIST = Path(__file__).resolve().parent / "figure_marks.json"
 
     @classmethod
@@ -238,23 +238,21 @@ class Open(unittest.TestCase):
 
     @staticmethod
     def figures() -> dict:
-        return {did: svg for p in sorted(ERP.rglob("*.md"))
+        return {f"{p.stem}/{did}": svg for p in sorted(ERP.rglob("*.md"))
                 for did, svg in re.findall(r"<!-- diagram:(\S+) -->\n(.*?)<!-- /diagram:\1 -->", p.read_text(encoding="utf-8"), re.S) if did != "o-01"}
 
-    def test_印の数が図ごとの一覧と合う(self):
+    def test_印の数が頁と図ごとの一覧と合う(self):
         """減ったら、決まったのか、消えただけなのかを確かめる。決まったのなら `python3 tools/visual/test_now.py --marks` で一覧を直し、決定の番号を PR に書く。"""
         kept, now = json.loads(self.LIST.read_text(encoding="utf-8")), {d: self.marks(s) for d, s in self.figures().items()}
         self.assertGreater(len(now), 50)
-        self.assertEqual({d: (kept.get(d), now.get(d)) for d in sorted({*kept, *now}) if kept.get(d) != now.get(d)}, {})
+        self.assertEqual({d: (kept.get(d), now.get(d)) for d in sorted({*kept, *now}) if kept.get(d) != now.get(d)}, {},
+                         "印の数が一覧（左）と違う。消えただけなら戻す。決まったか、図を足したのなら python3 tools/visual/test_now.py --marks")
 
-    def test_同じ図はどの頁でも同じ(self):
-        """印は図ごとに 1 回だけ数える。1 つの頁の写しだけが違うと、数えもれる。"""
-        seen = {}
-        for p in sorted(ERP.rglob("*.md")):
-            for did, svg in re.findall(r"<!-- diagram:(\S+) -->\n(.*?)<!-- /diagram:\1 -->", p.read_text(encoding="utf-8"), re.S):
-                if did != "o-01":
-                    with self.subTest(did, page=p.name):
-                        self.assertEqual(self.marks(seen.setdefault(did, svg)), self.marks(svg))
+    def test_同じ図も頁ごとに数える(self):
+        """1 つの頁の写しだけから印が消えても、気づけるようにする。"""
+        self.assertEqual(len([k for k in self.figures() if k.endswith("/a-20")]),
+                         sum("<!-- diagram:a-20 -->" in p.read_text(encoding="utf-8") for p in ERP.rglob("*.md")))
+        self.assertGreater(len([k for k in self.figures() if k.endswith("/a-20")]), 1)
 
     def test_未定と未検証も印として数える(self):
         self.assertEqual(self.marks("<text x>時期は未定</text><text x>未検証</text>"), {"字": {"未定": 1, "未検証": 1}})

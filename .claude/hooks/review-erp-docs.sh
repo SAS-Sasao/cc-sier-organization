@@ -214,12 +214,13 @@ if con.exists():
 # --- N) 図の部品の試験（致命）---
 # 図の検査（製品の名前があるのにアイコンが無い、など）が、落ちる例で本当に止まるか。
 # 2 つの頁に載る図 A-36 の写しが、作図の元とずれていないかも見る（test_now.py）。
-for fig in (Path("tools/visual/test_erp_parts.py"), Path("tools/visual/test_now.py")):
+# 本文に今の状態を書くと止まる検査の言葉は、test_check_style.py が確かめる。
+for fig in (Path("tools/visual/test_erp_parts.py"), Path("tools/visual/test_now.py"), Path("tools/erp/test_check_style.py")):
     if not fig.exists():
         continue
     r = subprocess.run([sys.executable, "-B", str(fig)], capture_output=True, text=True)
     if r.returncode != 0:
-        fatal.append(f"N 図の部品の試験: {r.stderr.strip().splitlines()[-1] if r.stderr.strip() else '実行に失敗'}（python3 {fig} で確認する）")
+        fatal.append(f"N 図の部品と検査の試験: {r.stderr.strip().splitlines()[-1] if r.stderr.strip() else '実行に失敗'}（python3 {fig} で確認する）")
 
 # --- O) 文書の立ち位置の場所（致命）---
 # 並びは「題 → 文書の立ち位置 → 目的・背景・伝えること → 全体の見取り図 → 本文 → この文書の管理」。

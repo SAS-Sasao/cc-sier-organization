@@ -491,7 +491,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="#ai-02">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a></td><td>9</td></tr>
 <tr><td><a href="#ai-03">インプリメント設計「GitHub」</a></td><td>5</td></tr>
 <tr><td><a href="#ai-04">インプリメント設計「クラウド」</a></td><td>6</td></tr>
-<tr><td><a href="#ai-05">インプリメント設計「プロダクトの標準」</a></td><td>4</td></tr>
+<tr><td><a href="#ai-05">インプリメント設計「プロダクトの標準」</a></td><td>5</td></tr>
 <tr><td><a href="#ai-06">インプリメント設計「ドキュメント生成」</a></td><td>4</td></tr>
 <tr><td><a href="#ai-07">インプリメント設計「顧客からの改修受付」</a></td><td>2</td></tr>
 <tr><td><a href="#ai-08">インプリメント設計「エージェントチームとハーネス」</a></td><td>58</td></tr>
@@ -1015,6 +1015,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>「概要設計までに決める」は見込みで、各単位を決めるのに何日かかるかは見積もっていない</li>
 <li>共通マスタ DB の中身は<a href="architecture/04-data.html">データモデル</a>で仕分けたが、スキーマの分け方（<code>hub</code> / <code>integration</code> / 各アプリ）は例であって決定ではない</li>
 <li>§1 の 5 つの仕組みと §2 の 8 つの単位の標準は、まだ無い（2026-12-07 実測）</li>
+<li>8 つの単位を「1 月に進める作業の対象に入れている」と書いていたが、事前整理の計画にその作業の行は無い（2027-01-01 に本文から外した）</li>
 </ol>
 <!-- 節の目印 --><a id="ai-06" style="scroll-margin-top:56px"></a>
 <h2 id="h32">AI-06 インプリメント設計 06 ドキュメント生成</h2>
@@ -1024,7 +1025,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>Markdown → Word / PowerPoint の変換可否を検証していない</li>
 <li>社内フォーマット（表紙・改訂履歴・承認欄）があるかを確認していない</li>
 <li>本リポジトリの Excel の成果物は、2026-12-07 の実測で 1 本である。Word・PowerPoint の生成は無い（この頁の表から 2027-01-01 に外した値の控え）</li>
-<li>§3.1 の「本 PJ の図の実測」は、<code>docs/erp</code> の MD の 69 枚（同じ図は 1 回と数えた）の SVG を、2026-12-19 に数えた値である。その後に描き直した図は入っていない</li>
+<li>§3.1 の決まり（案）は、<code>docs/erp</code> の MD の 69 枚（同じ図は 1 回と数えた）の SVG を、2026-12-19 に数えた値に基づく。幅の中央値 1,180（最小 668・最大 1,960）。長方形の数の中央値 19（9 割が 49 以下）。字の大きさは 10.5 がいちばん多く、次が 10・9.5（おおむね 9〜12）。1 行の字数の中央値 9。その後に描き直した図は入っておらず、横幅の案を今の図に合わせるかは決めていない</li>
 </ol>
 <!-- 節の目印 --><a id="ai-07" style="scroll-margin-top:56px"></a>
 <h2 id="h33">AI-07 インプリメント設計 07 顧客からの改修受付</h2>
@@ -1371,7 +1372,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>対象</td><td>ERP ドキュメント全件で、確認していないこと・前提にしている未確認の事実</td></tr>
 <tr><td>関連</td><td><a href="open-questions.html">未決事項台帳</a> / <a href="revision-history.html">改版履歴</a> / <a href="requirements-deliverables.html">成果物一覧</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 04:07</p>
+  <p class="updated">生成: 2027-01-01 04:17</p>
 </div>
 
 <div id="figBar">
