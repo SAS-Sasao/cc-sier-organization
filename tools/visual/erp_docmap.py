@@ -107,6 +107,7 @@ def doc_map(slug: str) -> str:
     up = "../" * slug.count("/")
     drawn = set()
     f = Fig("dm", 600, "文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書")
+    f.skip_icon("GitHub", "文書の名前で、製品の箱ではない")
 
     def item(i, x, y, w, h=28, bold=False):
         """文書 1 本の箱。押すと開く。開いている文書だけ太い枠。"""
