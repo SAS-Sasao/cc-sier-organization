@@ -110,7 +110,8 @@ class State(unittest.TestCase):
     """実績の数と、進み具合の印を書かない。書くと、進むたびに直す手間が出る。今の状態は、汎用版のリポジトリの文書が持つ。"""
     MARK = re.compile(r"使っている|一部|これから|まだ|済み|未着手|動いている")                 # 字の全部がこれなら、印
     WORD = re.compile(r"[✅🔶❌]|まだ(作っていない|無い|動かし)|作っていない|動かしていない|未着手|実測|一部が動い|"
-                      r"で動いている|動き始めた|未実装|仕組み(あり|がある)$|いまは(無い| Actions|$)|（いまは|標準あり \d|現状の|いまの位置|の時点|いまどこまで|いまは?（?20\d\d|（20\d\d-\d\d-\d\d の値")
+                      r"で動いている|動き始めた|未実装|仕組み(あり|がある)$|いまは(無い| Actions|$)|（いまは|標準あり \d|現状の|いまの位置|の時点|いまどこまで|いまは?（?20\d\d|（20\d\d-\d\d-\d\d の値|"
+                      r"^(PoC|ベータ版)(あり)?$|ほぼ完成|未整備|(状況|言語|既存)は未確認|有無(が|と中身)|いま有る物")
     COUNT = re.compile(r"これまで ?\d|\b0 [回件]|(起動|成功|実績|確定|同期|記録)[はがを]? ?\d+ ?[回件]|\d+ ?回(届い|起動|動い|同期|確定)|\d+ ?周(した|目)|"
                        r"\d+ ?[件本個]のうち|\d+ ?万件|全 ?\d+ ?件|(決定|気づき|知見集|方法|知見|台帳|マスタ|トランザクション)(（| )?\d+ ?件|"
                        r"^(Skill|担当|hooks) \d+$|(?<![\d.])\d+\.\d+\.\d+(?![\d.])")
@@ -123,17 +124,31 @@ class State(unittest.TestCase):
 
     def test_図(self):
         from erp_figs_arch_d import ai_blueprint, env_loop_v2, software_factory
+        from erp_figs import architecture_v2, handoff_v2
+        from erp_figs_arch_a import system_landscape_v2, system_layers
+        from erp_figs_arch_b import data_matrix_v2, latency_map, manage_place
+        from erp_figs_arch_c import hub_plan_a, hub_plan_b
         from erp_figs_now import future_loops, glue_future, now_loops
         from erp_figs_impl_a import teams_overview_v2
         from erp_figs_impl_b import case_types_v2, ddl_flow_v2, repos_aws_v2
-        from erp_figs_impl_c import std_axes_v2
-        from erp_figs_impl_d import doc_pipeline_v2, impl_map
+        from erp_figs_impl_c import standard_units_v2, std_axes_v2
+        from erp_figs_impl_d import doc_pipeline_v2, impl_map, stack_v2
         from erp_figs_overview import overview_tate, overview_yoko
         for f in (now_loops, future_loops, glue_future, ai_blueprint, software_factory, overview_yoko, overview_tate,
-                  env_loop_v2, teams_overview_v2, repos_aws_v2, case_types_v2, ddl_flow_v2, std_axes_v2, doc_pipeline_v2, impl_map):
+                  env_loop_v2, teams_overview_v2, repos_aws_v2, case_types_v2, ddl_flow_v2, std_axes_v2, doc_pipeline_v2, impl_map,
+                  stack_v2, standard_units_v2, architecture_v2, handoff_v2, system_layers, system_landscape_v2, hub_plan_a, hub_plan_b,
+                  data_matrix_v2, manage_place, latency_map):
             svg = f()
             with self.subTest(f.__name__):
                 self.assertEqual([t for t in words(svg) + re.findall(r'aria-label="([^"]*)"', svg) if self.bad(t)], [])
+
+    def test_一覧の件数を図に書かない(self):
+        """一覧は増減する。件数は、一覧の頁の表だけが持つ。「1 件にする」「1 件に付く」は決まりなので残す。"""
+        from erp_figs_arch_b import data_matrix_v2, latency_map, manage_place
+        for f in (data_matrix_v2, manage_place, latency_map):
+            svg = f()
+            with self.subTest(f.__name__):
+                self.assertEqual([t for t in words(svg) + re.findall(r'aria-label="([^"]*)"', svg) if re.search(r"\d ?件(?!に(する|付く))|(ゴールデンマスタ|共通コード|共通トランザクション|個別アプリ) ?\d", t)], [])
 
     def test_文と表(self):
         for page in (Figures.AI, Figures.READ, Figures.IMPL):
@@ -148,14 +163,44 @@ class State(unittest.TestCase):
         for t in ("使っている", "**一部**", "これから", "✅", "10 本のうち 6 本が起動した", "確定は 3 回", "自動は 0 回", "これまで 3 周", "お試し案件へ 10 回届いた", "決定 201 件・実行の記録",
                   "知見集 44 件・方法 119 件", "約 2 万件。案件での設定はまだ", "Skill 24", "担当 35", "まだ作っていない", "いま（2027-01-01）", "2026-12-07 の実測", "汎用版 0.4.3 で検査にした",
                   "お試し案件で動いている", "ゴールデンマスタ（23 件）", "全 63 件の抜粋", "3 周した", "起動は 0 回",
-                  "いまは無い", "無し（未実装）", "仕組みあり", "（いまは Actions の成果物）", "標準あり 5 / 一部 4 / 無し 3", "8 単位すべて未着手", "現状の突き合わせ"):
+                  "いまは無い", "無し（未実装）", "仕組みあり", "（いまは Actions の成果物）", "標準あり 5 / 一部 4 / 無し 3", "8 単位すべて未着手", "現状の突き合わせ",
+                  "PoC", "ベータ版あり", "HCM・GW: 単体はほぼ完成", "（状況は未確認）", "有無が未確認", "標準は未整備", "いま有る物の一覧ではない"):
             self.assertTrue(self.bad(t), t)
 
     def test_止めない例(self):
         for t in ("自動の直しは 1 回まで", "3 つの輪が回る", "要る仕組みは 35 項目", "7 段階", "1 回の実行は人を待たずに終わる", "全体の一部を直す", "これから足す人が読む", "機能を 1 つずつ main へ入れる",
                   "2027-01-01 に AWS の公式文書で確かめた", "合格の線（0.85）", "案件で使っている言葉をそろえる", "案件 1 件を、9 手順で通す", "1 件 1 ファイル", "決定（D-12）", "未決（N7）", "いまの形",
-                  "できるまでは Actions の成果物", "サブ設計が無い仕組み", "書き出し方が未決", "あるべき姿の DDL"):
+                  "できるまでは Actions の成果物", "サブ設計が無い仕組み", "書き出し方が未決", "あるべき姿の DDL",
+                  "PoC 段階は Vercel", "本番は AWS・PoC", "Python（仮）"):
             self.assertFalse(self.bad(t), t)
+
+
+class Maturity(unittest.TestCase):
+    """アプリごとの出来上がり（図 A-02）は状態なので、状態を持つ文書（事前整理の計画）だけに置く。全体像には、状態によらない結論だけを残す。"""
+    @staticmethod
+    def part(page: str, head: str) -> str:
+        s = "\n".join(prose(page))
+        m = re.search(rf"(?ms)^(#+) {head}.*?(?=^#{{1,3}} |\Z)", s)
+        return m[0] if m else ""
+
+    def test_図A02は事前整理の計画だけにある(self):
+        self.assertEqual([str(p.relative_to(ERP)) for p in sorted(ERP.rglob("*.md")) if "<!-- diagram:a-02 -->" in p.read_text(encoding="utf-8")], ["pre-project-plan.md"])
+
+    def test_計画に注記と未決が残っている(self):
+        s = self.part("pre-project-plan", r"2\.4 ")
+        for w in ("聞き取り", "実物は見ていない", "PM-02-9", "Q-31", "Q-39", "D-08", "HCM ↔ 会計", "As-Is", "HCM は仕上げ", "言語"):
+            self.assertIn(w, s)
+        ledger = (ERP / "verification-items.md").read_text(encoding="utf-8")
+        pm = ledger[ledger.index("\n## PM-02 "):ledger.index("\n## PM-03 ")]
+        self.assertRegex(pm, r"(?m)^9\. .*§2\.4.*実物のコード・画面・データを見ていない")
+
+    def test_全体像の2章は状態によらない結論だけ(self):
+        s = self.part("architecture/00-overview", r"2\. ")
+        self.assertRegex(s.splitlines()[0], "連携層")
+        self.assertIn("設計の重心", s)
+        self.assertIn("../pre-project-plan.md", s)
+        self.assertEqual([x for x in s.splitlines() if State.bad(x) or re.search("PoC|残っている仕事|先行", x)], [])
+        self.assertNotRegex("\n".join(prose("architecture/00-overview")), "いま有る物|成熟度|未実装")
 
 
 class Page(unittest.TestCase):
