@@ -668,7 +668,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>動かし方</th><th>効かない項目</th><th>本書での扱い</th></tr></thead><tbody>
 <tr><td>Plugin で配った Subagent</td><td><code>hooks</code>・<code>mcpServers</code>・<code>permissionMode</code> は無視される</td><td>hooks は案件の <code>settings.json</code> に置く（§6。Plugin では配らない）。MCP は <code>.mcp.json</code>、権限は <code>settings.json</code> の permissions で絞る（§7）</td></tr>
 <tr><td>チームメイト（Agent Teams）</td><td><code>skills</code> は効かない。<code>disallowedTools</code> は in-process 表示（全員が 1 つの端末の中で動く既定の表示）のときだけ効き、<code>mcpServers</code> は in-process では無視される</td><td>Skill と MCP は案件のリポジトリから読ませる。下の表の「使える道具」は <code>tools</code> で絞り、書いてよいパスは hooks H12 で止める</td></tr>
-<tr><td>Actions の Subagent（<code>-p</code>）</td><td>プロジェクトの Subagent の定義に書いた hooks は動かない</td><td>hooks は案件の設定に置く</td></tr>
+<tr><td>Actions の Subagent（<code>-p</code>）</td><td>プロジェクトの Subagent の定義（フロントマター）に書いた hooks は、そのフォルダの信頼を受け入れたあとにしか動かない。<strong><code>-p</code> のセッションは受け入れたことにならない</strong>ので、動かない</td><td>hooks は案件の設定に置く（§6）</td></tr>
 </tbody></table></div>
 <p>次の表は、<a href="11-requirements-team.html">要件定義チーム</a> §2・<a href="13-design-team.html">設計チーム</a> §2・<a href="08-agent-teams.html">エージェントチームとハーネス</a> §6・<a href="14-migration-team.html">マイグレーションのチーム</a> §2 のメンバーと、<a href="17-harness-trial.html">汎用版と試しの結果</a> §1 の担当をまとめたものである。定義に書ける項目（<code>tools</code>・<code>disallowedTools</code>・<code>model</code>・<code>permissionMode</code>・<code>maxTurns</code>・<code>skills</code>・<code>isolation</code> など）は、公式ドキュメントで確かめた。</p>
 <div class="table-wrap"><table>
@@ -691,11 +691,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>モデルの使い分けは案で、費用を測ってから決める（X-10）。</p>
 <hr>
 <h2 id="h6">6. hooks の一覧</h2>
-<p><strong>hooks はリポジトリの <code>settings.json</code> に置く（汎用版から写す。D-20）。</strong> 理由は §5 の表のとおりで、Subagent の定義に書くと Actions のループ（<code>-p</code>）で動かない。</p>
-<ul>
-<li>公式ドキュメントでは、Subagent の定義（フロントマター）に書いた hooks は、そのフォルダの信頼を受け入れたあとにしか動かない。<strong><code>-p</code> のセッションは受け入れたことにならない</strong></li>
-<li>どの Subagent で起きたかは、hooks の入力の <code>agent_type</code> で見分けられる</li>
-</ul>
+<p><strong>hooks はリポジトリの <code>settings.json</code> に置く（汎用版から写す。D-20）。</strong> 理由は §5 の表にある。</p>
+<p>どの Subagent で起きたかは、hooks の入力の <code>agent_type</code> で見分けられる</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>契機（イベント）</th><th>対象</th><th>やること</th><th>止めるか</th></tr></thead><tbody>
 <tr><td>H1</td><td><code>SessionStart</code></td><td><span class="badge b-mute">—</span></td><td>状態を読む: ブランチ・Issue・関門の状態・ループの回数・未決の一覧を要約して渡す</td><td><span class="badge b-mute">—</span></td></tr>
@@ -770,7 +767,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（元の頁） / <a href="11-requirements-team.html">インプリメント設計「要件定義チーム」</a> / <a href="13-design-team.html">インプリメント設計「設計チーム」</a> / <a href="16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a> / <a href="17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 00:43</p>
+  <p class="updated">生成: 2027-01-01 00:51</p>
 </div>
 
 <div id="figBar">

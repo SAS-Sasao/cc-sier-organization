@@ -423,7 +423,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <!-- /diagram:o-01 -->
 <hr>
 <p><strong>目的</strong>: PM と要件定義の担当が、顧客の資料の読ませ方・明確でないことの聞き方・言葉の意味の決め方を確かめる頁である。</p>
-<p><strong>背景</strong>: <a href="11-requirements-team.html">インプリメント設計「要件定義チーム」</a> の材料は、顧客の RFP・議事録・チャット・チケットである。読ませ方・問合せの形・RFP の扱いは決まったが（D-17〜D-19）、守りと用語の検査は案で、作っていない。</p>
+<p><strong>背景</strong>: <a href="11-requirements-team.html">インプリメント設計「要件定義チーム」</a> の材料は、顧客の RFP・議事録・チャット・チケットである。読ませ方・問合せの形・RFP の扱いは決まったが（D-17〜D-19）、顧客の情報の守り方と用語の検査は案である。汎用版に入れた分は <a href="17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a> §1 にある。</p>
 <p><strong>伝えること</strong>:</p>
 <ol>
 <li>入力は MCP か公式の Plugin・Skill で都度読み、原文はリポジトリに置かない（D-17・D-19）。RFP は伏せず、議事録・チャット・チケットは伏せて AI に渡す（伏せ方は未決。N50）</li>
@@ -432,12 +432,20 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </ol>
 <h2 id="h0">全体の見取り図</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>見る所</th><th>受け取るもの</th><th>作るもの</th><th>人がすること</th><th>決まっていないこと</th></tr></thead><tbody>
-<tr><td>§1 入力の取り込み</td><td>顧客の RFP・議事録・チャット・チケット</td><td>RFP 項目一覧（<code>RFP-NNN</code>）・入力の整理表・要望一覧（<code>RQ</code>）</td><td>読む範囲を案件の設定に書く。RFP の項目の数をページごとに見る</td><td>契約の確認と、議事録の運用の形（D-17 の残り）。伏せる範囲と人の書き方、RFP で取る AI 利用の合意が会議・チャットにも及ぶか（N50）</td></tr>
-<tr><td>§2 問合せ一覧</td><td>明確でない要件・設計できない粒度の記載</td><td>問合せ一覧（<code>INQ-NNN</code>）</td><td>PM が確かめて顧客に送る</td><td>回答期限の既定（D-18 の残り）</td></tr>
-<tr><td>§3 用語集</td><td>顧客の言葉</td><td>用語集（<code>TM-NNN</code>）</td><td>PM と業務の担当が用語を確定する</td><td>共通の知識へ戻すか・検査で止めるか警告か・顧客にも承認してもらうか（N51）</td></tr>
+<thead><tr><th>見る所</th><th>受け取るもの</th><th>作るもの</th><th>人がすること</th></tr></thead><tbody>
+<tr><td>§1 入力の取り込み</td><td>顧客の RFP・議事録・チャット・チケット</td><td>RFP 項目一覧（<code>RFP-NNN</code>）・入力の整理表・要望一覧（<code>RQ</code>）</td><td>読む範囲を案件の設定に書く。RFP の項目の数をページごとに見る</td></tr>
+<tr><td>§2 問合せ一覧</td><td>明確でない要件・設計できない粒度の記載</td><td>問合せ一覧（<code>INQ-NNN</code>）</td><td>PM が確かめて顧客に送る</td></tr>
+<tr><td>§3 用語集</td><td>顧客の言葉</td><td>用語集（<code>TM-NNN</code>）</td><td>PM と業務の担当が用語を確定する</td></tr>
 </tbody></table></div>
 <p>3 つはつながっている。取り込みで見つけた、顧客に聞くことは問合せの候補に、用語集に無い言葉は用語の候補になる。問合せの回答は §1 と同じ道で取り込み、要件に反映する。</p>
+<p><strong>決まっていないこと</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>未決</th><th>番号</th><th>効く所</th></tr></thead><tbody>
+<tr><td>契約の確認と、議事録の運用の形</td><td>D-17 の残り</td><td>§1</td></tr>
+<tr><td>伏せる範囲と人の書き方。RFP で取る AI 利用の合意が会議・チャットにも及ぶか</td><td>N50</td><td>§1</td></tr>
+<tr><td>回答期限の既定</td><td>D-18 の残り</td><td>§2</td></tr>
+<tr><td>用語集を共通の知識へ戻すか・検査で止めるか警告か・顧客にも承認してもらうか</td><td>N51</td><td>§3</td></tr>
+</tbody></table></div>
 <hr>
 <h2 id="h1">1. 入力の取り込み — RFP・議事録・チャット・チケット</h2>
 <p><strong>顧客の RFP・チャット・議事録・チケットは、人が貼り付けるのではなく MCP か公式の Plugin・Skill で読み、整理するところまで要件定義チームが受け持つ</strong>（<code>req-elicitor</code> と Skill <code>req-extract</code>）。API での定期の取り込みは置かず（D-19）、MCP か公式の Plugin・Skill で読めないものが出たら、そのときに考える。</p>
@@ -593,9 +601,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>対象</td><td>要件定義の入力（RFP・議事録・チャット・チケット）の取り込み、問合せ一覧、用語集（ユビキタス言語）</td></tr>
 <tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（元の頁） / <a href="11-requirements-team.html">インプリメント設計「要件定義チーム」</a> / <a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a> / <a href="16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a></td></tr>
+<tr><td>関連</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（元の頁） / <a href="11-requirements-team.html">インプリメント設計「要件定義チーム」</a> / <a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a> / <a href="16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a> / <a href="17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 00:43</p>
+  <p class="updated">生成: 2027-01-01 00:51</p>
 </div>
 
 <div id="figBar">

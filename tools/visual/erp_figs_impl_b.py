@@ -101,13 +101,13 @@ def repos_aws_v2() -> str:
     rows = [("docs/01-requirements/", "要件定義書一式", "req/vN", "PM"), ("docs/02-design/", "基本設計書一式", "—", "設計の担当"),
             ("specs/features/", "Gherkin（受け入れ条件）", "spec/vN", "PM・業務の担当"),
             ("specs/design/", "詳細の YAML・対応表", "spec/vN", "PM・業務の担当"),
+            ("design/…/entities/", "エンティティ定義", "spec/vN", "データスチュワード"),
             ("specs/unit/", "単体テストの仕様", "spec/vN", "設計・業務の担当"),
-            ("…/entities/", "エンティティ定義", "spec/vN", "データスチュワード"),
             ("db/", "DDL・スキーマの版", "—", "データスチュワード"),
-            ("src/・tests/", "コードとテスト", "vX.Y.Z", "開発の担当"),
+            ("src/・tests/", "コードとテスト（※）", "vX.Y.Z", "開発の担当"),
             (".claude/・CLAUDE.md", "案件の設定・種別・hooks", "—", "ハーネスの担当")]
     for i, row in enumerate(rows):
-        yy = 70 + i * 16.8
+        yy = 68 + i * 16.5
         f.back.append(f'<line x1="234" y1="{yy - 12.8:g}" x2="712" y2="{yy - 12.8:g}" stroke="{BD}" stroke-width="1"/>')
         for k, (x, s) in enumerate(zip(cols, row)):
             f.text(x, yy, s, SUB, 700 if k == 0 else 400, T)

@@ -470,7 +470,7 @@
 |---|---|---|
 | Plugin で配った Subagent | `hooks`・`mcpServers`・`permissionMode` は無視される | hooks は案件の `settings.json` に置く（§6。Plugin では配らない）。MCP は `.mcp.json`、権限は `settings.json` の permissions で絞る（§7） |
 | チームメイト（Agent Teams） | `skills` は効かない。`disallowedTools` は in-process 表示（全員が 1 つの端末の中で動く既定の表示）のときだけ効き、`mcpServers` は in-process では無視される | Skill と MCP は案件のリポジトリから読ませる。下の表の「使える道具」は `tools` で絞り、書いてよいパスは hooks H12 で止める |
-| Actions の Subagent（`-p`） | プロジェクトの Subagent の定義に書いた hooks は動かない | hooks は案件の設定に置く |
+| Actions の Subagent（`-p`） | プロジェクトの Subagent の定義（フロントマター）に書いた hooks は、そのフォルダの信頼を受け入れたあとにしか動かない。**`-p` のセッションは受け入れたことにならない**ので、動かない | hooks は案件の設定に置く（§6） |
 
 次の表は、[要件定義チーム](11-requirements-team.md) §2・[設計チーム](13-design-team.md) §2・[エージェントチームとハーネス](08-agent-teams.md) §6・[マイグレーションのチーム](14-migration-team.md) §2 のメンバーと、[汎用版と試しの結果](17-harness-trial.md) §1 の担当をまとめたものである。定義に書ける項目（`tools`・`disallowedTools`・`model`・`permissionMode`・`maxTurns`・`skills`・`isolation` など）は、公式ドキュメントで確かめた。
 
@@ -497,10 +497,9 @@
 
 ## 6. hooks の一覧
 
-**hooks はリポジトリの `settings.json` に置く（汎用版から写す。D-20）。** 理由は §5 の表のとおりで、Subagent の定義に書くと Actions のループ（`-p`）で動かない。
+**hooks はリポジトリの `settings.json` に置く（汎用版から写す。D-20）。** 理由は §5 の表にある。
 
-- 公式ドキュメントでは、Subagent の定義（フロントマター）に書いた hooks は、そのフォルダの信頼を受け入れたあとにしか動かない。**`-p` のセッションは受け入れたことにならない**
-- どの Subagent で起きたかは、hooks の入力の `agent_type` で見分けられる
+どの Subagent で起きたかは、hooks の入力の `agent_type` で見分けられる
 
 | # | 契機（イベント） | 対象 | やること | 止めるか |
 |---|---|---|---|---|

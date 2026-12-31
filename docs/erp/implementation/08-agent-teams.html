@@ -637,7 +637,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>チームメイトを作れるのは<strong>対話のセッションだけ</strong>。<code>-p</code> と Agent SDK では作らず、名前を付けた Subagent は普通の Subagent として動く</td><td>無人で回す実装のループ（Actions）は Subagent で組む</td></tr>
 <tr><td>1 セッションに 1 チーム。<strong>チームの入れ子は不可</strong>。リードは固定</td><td>チームごとにセッションを分ける</td></tr>
 <tr><td>チームメイトは共有のタスク一覧で仕事を取り、直接メッセージを送り合う。トークンは Subagent より多く使う</td><td>観点の違う意見をぶつける場面（要件の抜け、設計の矛盾）に使う。順番に進む作業は Subagent で足りる</td></tr>
-<tr><td>Subagent の定義をチームメイトに使えるが、効くのは定義の一部だけ（<a href="15-harness-parts.html">ハーネスの部品</a> §5 の表）</td><td><strong>in-process 表示（全員が 1 つの端末の中で動く既定の表示）で動かす</strong>。Skill と MCP は、案件のリポジトリの設定から読ませる</td></tr>
+<tr><td>Subagent の定義をチームメイトに使えるが、効くのは定義の一部だけ（<a href="15-harness-parts.html">ハーネスの部品</a> §5 の表）</td><td>要件定義・設計のチームは、<strong>in-process 表示（全員が 1 つの端末の中で動く既定の表示）で動かす</strong>。Skill と MCP は、案件のリポジトリの設定から読ませる</td></tr>
 <tr><td>人数に上限は無いが、トークンは人数に比例し、調整の手間も増える。<strong>まず 3〜5 人から始める</strong>よう勧めている</td><td>メンバーは役割の定義で、<strong>一度に立てるのは段階ごとに 3〜5 人</strong>にする（<a href="11-requirements-team.html">要件定義チーム</a> §4・<a href="13-design-team.html">設計チーム</a> §5）</td></tr>
 <tr><td><code>TeammateIdle</code>・<code>TaskCreated</code>・<code>TaskCompleted</code> の hooks で終了コード 2 を返すと、完了を止めて差し戻せる</td><td>「成果物が無いのに完了」を止める品質ゲートにする（<a href="15-harness-parts.html">ハーネスの部品</a> §6）</td></tr>
 </tbody></table></div>
@@ -908,7 +908,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="09-bdd-loop.html">インプリメント設計「BDD のループ」</a> / <a href="01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a> / <a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a>（<code>model-gen</code>・<code>arch-gen</code>・検査 V1〜V8） / <a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a> / <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> / <a href="../architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 00:43</p>
+  <p class="updated">生成: 2027-01-01 00:51</p>
 </div>
 
 <div id="figBar">

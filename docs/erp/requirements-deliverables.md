@@ -312,7 +312,7 @@ AI 駆動開発の将来像（`AR-06`）と、そこから分けた 3 本（`AR-
 | E-2 | 技術スタック前提 | 本番 AWS・PoC は Vercel（D-12 で決定）/ 画面は TypeScript（枠組みは未決）/ Claude Code × GitHub | 開 | 前提の素案 | システム構成（`AR-02`）・インフラ構成（`AR-03`） | 🟡 | ◎ |
 | E-3 | **AI 駆動開発の方式**（インプリメント設計） | 開発の仕組みの全体。どこで何を AI に任せるか | 開 | 素案 | [システムインプリメント設計](system-implementation-design.md)（`AI-00`）・[インプリメント設計「知識からデータモデル・アプリ構成を作る」](implementation/02-knowledge-generation.md)（`AI-02`）・インプリメント設計「プロダクトの標準」（`AI-05`）・[インプリメント設計「エージェントチームとハーネス」](implementation/08-agent-teams.md)（`AI-08`）・[インプリメント設計「BDD のループ」](implementation/09-bdd-loop.md)（`AI-09`）・[インプリメント設計「ハーネスの知見集」](implementation/10-harness-lessons.md)（`AI-10`）・[AI 駆動開発の将来像](architecture/06-ai-driven-future.md)（`AR-06`） | 🟡 | ◎ |
 | E-4 | ドキュメント運用ルール | HTML と MS365 の使い分け | 合 開 | 素案 | [PJ 運営ガイド](pj-operation-guide.md)（`PM-01`）§6・本書（`PM-03`）§5・[インプリメント設計「ドキュメント生成」](implementation/06-docs-generation.md)（`AI-06`） | 🟡 | ◎ |
-| E-5 | **AI 駆動開発標準** | 使うツールと機能の標準化。Skill / Subagent / Memory / Plugin の作り方と置き場所 | 開 | 素案（章 3・4・6・7） | システムインプリメント設計（`AI-00`）・[インプリメント設計「AI 駆動開発の環境」](implementation/01-claude-code.md)（`AI-01`）・インプリメント設計「エージェントチームとハーネス」（`AI-08`） | 🟡 | ◎ |
+| E-5 | **AI 駆動開発標準** | 使うツールと機能の標準化。Skill / Subagent / Memory / Plugin の作り方と置き場所 | 開 | 素案（章 3・4・6・7） | システムインプリメント設計（`AI-00`）・[インプリメント設計「AI 駆動開発の環境」](implementation/01-claude-code.md)（`AI-01`）・インプリメント設計「エージェントチームとハーネス」（`AI-08`。分けた頁: [インプリメント設計「ハーネスの部品」](implementation/15-harness-parts.md)） | 🟡 | ◎ |
 | E-8 | **アーキテクチャ全体図（ブループリント）** | 正本の所在・連携方式・ゾーン構成 | 合 開 | ブループリント | アーキテクチャ全体像（`AR-00`） | 🟡 | ◎ |
 | F-1 | **未決事項台帳** | 何が決まっていないか | 合 開 投 | 期限の引き直しは保留（N24。期限を過ぎた 32 件〔2026-12-31 時点〕の期限は変えていない） | [未決事項台帳](open-questions.md)（`PM-04`） | 🟡 | ◎ |
 | F-2 | 前提・制約一覧 | 要件が成立する条件 | 合 開 | 素案 | — | ⚪ | ○ |
