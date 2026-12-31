@@ -7,7 +7,7 @@ mode: "subagent"
 started: "2027-01-01T01:31:00"
 completed: "2027-01-01T02:26:32"
 request: "生産管理の入門 4 頁（業務・機能・業務フロー・用語集）を、目的・背景・伝えることが 1 画面で分かる形に書き直す"
-issue_number: null
+issue_number: 1209
 pr_number: null
 subagents: [general-purpose, general-purpose, general-purpose]
 l0_gate: pass
