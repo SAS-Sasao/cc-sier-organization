@@ -26,8 +26,10 @@ import erp_figs_impl_c as IMPL_C  # noqa: E402
 import erp_figs_impl_d as IMPL_D  # noqa: E402
 import erp_figs_ops_a as OPS_A  # noqa: E402
 import erp_figs_ops_b as OPS_B  # noqa: E402
-from erp_figs import (architecture_v2, business_v2, handoff_v2, maturity_v2, overview_v2,  # noqa: E402
+from erp_figs import (architecture_v2, business_v2, handoff_v2, maturity_v2,  # noqa: E402
                       seisan_cycles_v2, seisan_flow_all)
+from erp_figs_overview import overview_tate, overview_yoko  # noqa: E402
+from erp_parts import switch  # noqa: E402
 
 ERP = Path("docs/erp")
 
@@ -47,14 +49,15 @@ def inject(path: Path, did: str, svg: str) -> bool:
 
 
 if __name__ == "__main__":
+    a20 = switch(("横に並べる", overview_yoko()), ("縦に並べる", overview_tate()))      # 頁のボタンで切り替える
     targets = {
         # A-01 は 2 箇所に載せる（運営ガイド §1.2 とアーキ 00 §1.2）。A-20 は 3 箇所（アーキ 00 §1.1・運営ガイド §1.1・事前整理の計画 §2.2）。
         # 詳細（A-02 / A-03）はアーキテクチャ側だけ。
         "pj-operation-guide": [("h-02", OPS_A.org_chart_v2()),
                                ("o-07", OPS_A.dev_loop_v2()),
                                ("a-01", architecture_v2()),
-                               ("a-20", overview_v2())],
-        "architecture/00-overview": [("a-20", overview_v2()),
+                               ("a-20", a20)],
+        "architecture/00-overview": [("a-20", a20),
                                      ("a-01", architecture_v2()), ("a-02", maturity_v2())],
         "architecture/01-business": [("y-06", business_v2()),
                                      ("y-08", ARCH_A.target_map_v2()),
@@ -107,7 +110,7 @@ if __name__ == "__main__":
                                     ("y-04", IA.feature_matrix_v2())],
         "basics/30-seisan-gyomu": [("b-04", IB.seisan_overview()), ("b-05", IB.seisan_types_v2())],
         "pre-project-plan": [("n-01", OPS_B.week_plan_v2()),
-                         ("a-20", overview_v2())],
+                         ("a-20", a20)],
         "architecture/02-system": [("a-19", ARCH_A.system_layers())],
         "basics/60-metadata-hub": [("b-13", IB.hub_overview()),
                                    ("b-14", IB.claude_demo()),
