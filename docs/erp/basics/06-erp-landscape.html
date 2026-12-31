@@ -433,8 +433,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>伝えること</strong>:</p>
 <ol>
 <li>土俵にはすでに強い製品が並び、「全業務」「全データを保有」「データドリブン」は差にならない</li>
-<li>D365 BC（Business Central）との差は、価格（@8,000 円は目標値。課金単位は未決で Q-41）と、日本の勤怠・給与まで持つことである</li>
-<li>GEN とは中核の機能が重なる。GEN の価格は、1 人あたりか総額の下限かが未確認で、まだ比べられない</li>
+<li>競合が持っていないのは、既存の販売管理・生産管理アプリ、既存顧客 830 社（現状クラウドサービスの数字は要確認。Q-15）、日本の勤怠・給与まで 1 つで持つこと（勤怠を対象に含めるかは未決。Q-39）の 3 つである</li>
+<li>価格は、まだ差と言い切れない。@8,000 円は目標値で、課金単位が未決（Q-41）。中核の機能が重なる GEN の価格も、1 人あたりか総額の下限かが未確認である</li>
 </ol>
 <h2 id="h0">全体の見取り図</h2>
 <div class="table-wrap"><table>
@@ -559,7 +559,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>図 Y-04</strong> 機能カバー範囲の比較。3 製品を 22 の領域で比べた升目で、列が製品、行が領域である。種類ごとに分けて左右 2 列に置いた。</p>
 <!-- diagram:y-04 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 584" class="fit" data-name="14" role="img" aria-label="D365 Business Central、GEN、GrowthNow の機能の範囲を 22 の領域で比べた升目。公式に記載があるもの、上位プランのみ、別製品で可、確認できていないもの、記載がないものを分けて示す。D365 BC は勤怠と給与計算を持たない。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 584" class="fit" data-name="14" role="img" aria-label="D365 Business Central、GEN、GrowthNow の機能の範囲を 22 の領域で比べた升目。記載があるもの、上位プランのみ、別製品で可、確認できていないもの、記載がないものを分けて示す。D365 BC は勤怠と給与計算を持たない。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aIA5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bIA5" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="172" y="0" width="118" height="40" rx="4" fill="var(--bg4)" stroke="none"/>
   <rect x="294" y="0" width="118" height="40" rx="4" fill="var(--bg4)" stroke="none"/>
@@ -817,7 +817,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>表のほかに、マルチテナントの分離水準（Q-03）にあたる<strong>専有環境の商品（GEN DISCOVERY）も既にある</strong>。</li>
 <li>似た製品があるという話ではない。挙げている項目の多くが<strong>同じ市場の既存製品に実装済み</strong>なので、何で勝つのかを組み直す必要がある。</li>
 </ul>
-<h3>4.2 価格は差別化になる（唯一、数字で確認できた点）</h3>
+<h3>4.2 価格は、課金単位が利用者あたりなら差別化になる（唯一、数字で比べた点）</h3>
 <p><strong>図 Y-02</strong> 価格と業務範囲のポジショニング。縦が月額、横が業務の範囲である。横の位置は目安で、数値ではない。GrowthNow の課金単位は未決で（Q-41）、利用者あたりと仮に置いて並べた。</p>
 <!-- diagram:y-02 -->
 <div class="fig">
@@ -877,7 +877,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>Business Central Essentials</td><td><strong>¥11,994</strong></td><td>財務・営業・業務管理</td></tr>
 <tr><td>Business Central Premium</td><td><strong>¥16,491</strong></td><td>＋ <strong>サービス管理・製造</strong></td></tr>
 </tbody></table></div>
-<p><strong>GrowthNow の @8,000 円は、Premium の約 1/2、Essentials の約 2/3。</strong> 価格差は実在する。</p>
+<p><strong>GrowthNow の @8,000 円は、利用者あたりの価格と置くと、Premium の約 1/2、Essentials の約 2/3 になる。</strong> 課金単位が決まるまで、価格差があるとは言い切れない（Q-41）。</p>
 <p>GEN の月額 23,500 円〜（条件は §2.3）は、<strong>ユーザー単価なのか総額の下限なのかが読み取れなかった</strong>。 公式には「ユーザー数に応じた柔軟な課金」とあるため、<strong>基本料金の下限</strong>である可能性が高いものの、 <strong>確認できていないので図にはプロットしていない</strong>（確認事項一覧の LB-06-3）。</p>
 <p>単位が総額の下限だとすると、ユーザー数が増えるほど 1 人あたり単価は下がる。 <strong>@8,000 円との比較は、人数を置かないと成立しない。</strong></p>
 <blockquote><strong>ブループリントの数字そのものが噛み合っていない。</strong> 現状クラウドサービスの <strong>6 億円</strong>という記載は、ライセンス数と単価から計算した額と 1.44 倍ずれる（Q-15）。 <strong>120 億の根拠がここに依存</strong>しているため、比較に使う前に確定が要る。計算は <a href="../open-questions.html">未決事項台帳</a> §1.1 にある。</blockquote>
@@ -900,14 +900,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h3>4.5 「AI で顧客が改修」— ノーコード改修は GEN が実装済み</h3>
 <p><strong>GEN の BOOST 機能群（§2.3）は、汎用のノーコード基盤ではなく、ERP の中に組み込まれた形だ。</strong></p>
 <p><a href="05-data-tenant.html">全データ保有とマルチテナント</a> §4.3 は、顧客がどこまで改修できるかを「どこで線を引くか」と問う。 その線は、<strong>GEN が既に引いて商品にしている</strong>。AI による生成は、GEN の公式サイトでは<strong>確認できなかった</strong>（確認事項一覧の LB-06-6）。</p>
-<p><strong>GrowthNow にとっての意味</strong>: 残る差は「ノーコードか、AI か」だけで、しかも追随される側の差である。</p>
+<p><strong>GrowthNow にとっての意味</strong>: 残る差は、AI が改修そのものを作ることだけで、しかも追随される側の差である。GEN は、AI によるレポートデータの分析と数式の助言は公開している（<a href="31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> §4.1）。</p>
 <h3>4.6 競合が持っていないもの — ここしか残らない</h3>
 <p>§4.1〜4.5 を踏まえると、<strong>GEN や統合型大手が持っていないもの</strong>は次の 3 つだけ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>持っているもの</th><th>なぜ真似できないか</th></tr></thead><tbody>
 <tr><td><strong>1</strong></td><td><strong>既存の販売管理・生産管理アプリ</strong></td><td>実際に動いている業務資産。<strong>ただし GEN の生産管理と機能で比べられる</strong>（§4.1）</td></tr>
 <tr><td><strong>2</strong></td><td><strong>既存顧客 830 社・18 万ライセンス</strong></td><td>導入実績と、乗り換えてもらう足がかり（ブループリント記載。現状クラウドサービスの数字は要確認。Q-15）</td></tr>
-<tr><td><strong>3</strong></td><td><strong>日本の勤怠・給与計算まで 1 つで持つこと</strong></td><td><strong>D365 BC は持たない</strong>（人事は記録が中心）。GEN も公式サイトでは確認できなかった</td></tr>
+<tr><td><strong>3</strong></td><td><strong>日本の勤怠・給与計算まで 1 つで持つこと</strong></td><td><strong>D365 BC は、公式の業務領域の一覧に無い</strong>（人事は記録が中心。アドオンは未確認）。GEN も公式サイトでは確認できなかった。GrowthNow が勤怠を対象に含めるかは未決（Q-39）</td></tr>
 </tbody></table></div>
 <p><strong>GrowthNow にとっての意味</strong>は次のとおり。</p>
 <ul>
@@ -970,7 +970,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="00-curriculum.html">学習ロードマップ</a> / <a href="01-erp-toha.html">ERP とは何か</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 02:40</p>
+  <p class="updated">生成: 2027-01-01 02:47</p>
 </div>
 
 <div id="figBar">

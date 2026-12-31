@@ -429,7 +429,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <!-- /diagram:o-01 -->
 <hr>
 <p><strong>目的</strong>: データカタログを初めて聞く人が、データの意味を 1 か所に集めると何が変わるかをつかむ頁である。</p>
-<p><strong>背景</strong>: AWS re:Invent 2026 のセッション「ANT313: Architect your metadata hub with AWS Glue Data Catalog」のレポートを読み解いた。書いてあることは<strong>記事の記述</strong>で、AWS の公式ドキュメントで確かめたものではない（<a href="../verification-items.html">確認事項一覧</a> の LB-60-1〜LB-60-16）。</p>
+<p><strong>背景</strong>: AWS re:Invent 2026 のセッション「ANT313: Architect your metadata hub with AWS Glue Data Catalog」のレポートを読み解いた。書いてあることは<strong>記事の記述</strong>で、AWS の公式ドキュメントで確かめたものではない（<a href="../verification-items.html">確認事項一覧</a> の LB-60-1〜LB-60-10・16）。</p>
 <p><strong>伝えること</strong>:</p>
 <ol>
 <li><strong>データの「ありか」「意味」「使い方」を 1 か所に集め、人も AI エージェントも同じ場所から探せるようにする仕組みがメタデータハブである。</strong> AWS では Glue Data Catalog がその役を担う</li>
@@ -771,7 +771,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>4</td><td><strong>間違えやすいデータにも注意書き</strong></td><td>データ HUB と各アプリに似た名前の表ができる場合は、<strong>写しの側に「正式な値はデータ HUB」と書く</strong>想定</td><td>どの写しに注意書きを付けるかの一覧が無い</td></tr>
 <tr><td>5</td><td>自動検出（数分で反映、クローラ不要）</td><td>Aurora の取り込みは<strong>プレビュー</strong>（東京は対象）</td><td>一般提供を待つか、<a href="../architecture/16-aurora-glue.html">Aurora と Glue への反映</a> §3 のクローラ案で始めるかは保留（N19）。記事の「数分」は登壇者の説明で、Aurora で同じかは不明</td></tr>
 <tr><td>6</td><td>システムテーブルで「フォームの無い表」を抜く</td><td><a href="../architecture/16-aurora-glue.html">Aurora と Glue への反映</a> §4 の点検の段（スキーマ変更を反映する順番。図 A-14）と同じ使い方</td><td>記事の SQL の例で、そのまま始められそう</td></tr>
-<tr><td>7</td><td>AI の回答に根拠を添える</td><td>AI 駆動開発の将来像の「読んだ知識の版と未検証事項を残す」と同じ考え</td><td>GrowthNow の製品の中の AI にも同じ形を求めるか</td></tr>
+<tr><td>7</td><td>AI の回答に根拠を添える</td><td><a href="../architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a>の「読んだ知識の版と未検証事項を残す」と同じ考え</td><td>GrowthNow の製品の中の AI にも同じ形を求めるか</td></tr>
 <tr><td>8</td><td>3 つの役割</td><td>管理者 = アーキテクチャ担当・運用、利用者 = 開発者と Claude Code。スチュワードは<strong>未決</strong>（AI 駆動開発の将来像の N14）</td><td>スチュワードが決まらないと Enrich が回らない</td></tr>
 <tr><td>9</td><td>カタログはアカウント × リージョン単位</td><td>GrowthNow は 1 つの DB を多数のテナントで共有する。<strong>顧客ごとの用語・指標は製品の中に別に持つ</strong>想定（<a href="../architecture/13-data-meaning.html">データの意味の管理</a> §5.2）</td><td>記事は「社内の分析」の話で、マルチテナントの製品の話ではない</td></tr>
 </tbody></table></div>
@@ -810,6 +810,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>業務の意味の地図</td><td>コンテキストグラフ（AWS Context）</td><td>用語・ルール・ポリシー・データのつながりをグラフにしたもの。エージェントが問い合わせる</td></tr>
 <tr><td>分野の言葉の決まり</td><td>オントロジー</td><td>用語とその関係を形式的に定めたもの。AWS Context では専門家が直接足す（プレビュー）</td></tr>
 <tr><td>本番の試し用コピー</td><td>データベースブランチング</td><td>本番の DB から分けた複製。セキュリティ設定・アクセス制御・マスキングのポリシーを引き継ぐ</td></tr>
+<tr><td>業務のデータを入れる DB</td><td>Amazon Aurora</td><td>AWS のデータベースのサービス。PostgreSQL と MySQL に互換</td></tr>
+<tr><td>集計・大量処理の基盤</td><td>Amazon Redshift / Amazon EMR</td><td>分析用のデータベース / Spark などで大量のデータを処理するサービス</td></tr>
 <tr><td>DB の中の区画</td><td>データグループ（Aurora）</td><td>1 つのクラスタの中で、暗号鍵・復元・移動を別にできる単位</td></tr>
 <tr><td>1 台で速く集計する DB</td><td>DuckDB</td><td>1 台のサーバーを使い切るように作られたオープンソースの分析エンジン</td></tr>
 <tr><td>試してよい段階 / 正式に提供</td><td>プレビュー / 一般提供（GA）</td><td>プレビューは仕様が変わり得る段階</td></tr>
@@ -840,7 +842,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="00-curriculum.html">学習ロードマップ</a> / <a href="61-agent-data-platform.html">ERP 入門「エージェントのためのデータ基盤」</a>（続報の記事） / <a href="../architecture/13-data-meaning.html">データの意味の管理</a> / <a href="../architecture/05-data-future.html">データの置き場所と管理</a> / <a href="../architecture/16-aurora-glue.html">Aurora と Glue への反映</a> / <a href="../architecture/04-data.html">データモデル</a> / <a href="../architecture/14-entity-list.html">エンティティの一覧</a> / <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 02:40</p>
+  <p class="updated">生成: 2027-01-01 02:47</p>
 </div>
 
 <div id="figBar">

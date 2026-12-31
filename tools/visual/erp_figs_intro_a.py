@@ -143,7 +143,7 @@ COLS = [("D365 BC", "Microsoft Learn"), ("GEN", "公式サイト"), ("GrowthNow"
 
 
 def feature_matrix_v2() -> str:
-    f = Fig("IA5", 556, "D365 Business Central、GEN、GrowthNow の機能の範囲を 22 の領域で比べた升目。公式に記載があるもの、上位プランのみ、"
+    f = Fig("IA5", 556, "D365 Business Central、GEN、GrowthNow の機能の範囲を 22 の領域で比べた升目。記載があるもの、上位プランのみ、"
                         "別製品で可、確認できていないもの、記載がないものを分けて示す。D365 BC は勤怠と給与計算を持たない。")
     PW, LW, CW, RH, TOP = 536, 170, 122, 26, 46
 

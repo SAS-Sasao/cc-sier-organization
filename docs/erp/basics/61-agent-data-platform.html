@@ -428,12 +428,12 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <!-- /diagram:o-01 -->
 <hr>
 <p><strong>目的</strong>: <a href="60-metadata-hub.html">ERP 入門「メタデータハブ入門」</a> を読んだ人が、エージェント向けのデータ基盤として AWS が何を発表し、GrowthNow のどこに当たるかをつかむ頁である。</p>
-<p><strong>背景</strong>: re:Invent 2026 の週に出た AWS のブログ「<a href="https://aws.amazon.com/jp/blogs/news/aws-helps-agents-do-more-with-your-data/">AWS でエージェントのデータ活用能力を最大化</a>」（Matt Wood、2026-12-15）を読み解いた。書いてあることは<strong>記事の記述</strong>で、AWS の公式ドキュメントで確かめたものではない。AWS Context の提供リージョン・料金・Glue との関係だけは、<a href="../architecture/13-data-meaning.html">データの意味の管理</a> が公式で確かめた結果を引いている。</p>
+<p><strong>背景</strong>: re:Invent 2026 の週に出た AWS のブログ「<a href="https://aws.amazon.com/jp/blogs/news/aws-helps-agents-do-more-with-your-data/">AWS でエージェントのデータ活用能力を最大化</a>」（Matt Wood、2026-12-15）を読み解いた。書いてあることは<strong>記事の記述</strong>で、AWS の公式ドキュメントで確かめたものではない。AWS Context の提供リージョン・料金・Glue との関係だけは、<a href="../architecture/13-data-meaning.html">データの意味の管理</a> が公式で確かめた結果を引いている（<a href="../verification-items.html">確認事項一覧</a> の LB-60-8・10〜16、LB-61-2）。</p>
 <p><strong>伝えること</strong>:</p>
 <ol>
 <li>AI エージェントがデータの<strong>意味</strong>を知らないという問題を、AWS は <strong>AWS Context</strong>（一般提供）で扱うと発表した。東京リージョンには無い（2026-12-01 の発表時点）</li>
 <li>あわせて、Aurora をエージェント向けにする機能と、DuckDB を使う Athena を出している。多くはプレビューである</li>
-<li>GrowthNow では、AWS Context は、東京の外で扱ってよいか（未決。N9）が決まるまで使えない。ほかは候補として挙げただけで、試していない（筆者の考え）</li>
+<li>GrowthNow では、AWS Context は、メタデータや照会を東京の外で扱ってよいか（未決。N9）が決まるまで使えない。ほかは候補として挙げただけで、試していない（この頁の書き手の考え）</li>
 </ol>
 <h2 id="h0">全体の見取り図</h2>
 <p><strong>図 B-15</strong> エージェントのためのデータ基盤（3 つの分野と、GrowthNow で当たる場所）</p>
@@ -594,7 +594,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>5 つとも候補か論点で、決めたことではない。</strong> GrowthNow のアーキテクチャ文書（<a href="../architecture/03-infrastructure.html">インフラ構成</a>・<a href="../architecture/05-data-future.html">データの置き場所と管理</a>・<a href="../architecture/13-data-meaning.html">データの意味の管理</a>・<a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>）と照らし合わせた。<strong>ここに書く当てはめは筆者の考えで、試していない。</strong> 番号は、<a href="60-metadata-hub.html">ERP 入門「メタデータハブ入門」</a> §4 の 1〜9 の続きだ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>記事のポイント</th><th>GrowthNow ではどこに当たるか</th><th>論点</th></tr></thead><tbody>
-<tr><td>10</td><td><strong>AWS Context</strong>（§3.2）: マークダウン・スキルを手で書く代わりに、文脈をグラフにして全エージェントで共有</td><td>知識（K1〜K8）を Git の Markdown・YAML とスキルで持つ今の形（AI 駆動開発の将来像）</td><td><strong>東京リージョンでは提供されていない</strong>（2026-12-01 の発表時点）。東京の外で扱ってよいかが決まるまで使えない（N9）</td></tr>
+<tr><td>10</td><td><strong>AWS Context</strong>（§3.2）: マークダウン・スキルを手で書く代わりに、文脈をグラフにして全エージェントで共有</td><td>Claude Code に渡す知識（K1〜K11。K10・K11 は案）を Git の Markdown・YAML とスキルで持つ今の形（AI 駆動開発の将来像）</td><td><strong>東京リージョンでは提供されていない</strong>（2026-12-01 の発表時点）。東京の外で扱ってよいかが決まるまで使えない（N9。提供リージョンは <a href="../architecture/13-data-meaning.html">データの意味の管理</a> §5.1）</td></tr>
 <tr><td>11</td><td>Aurora のデータグループ（§3.1・プレビュー）</td><td>1 つの DB を多数のテナントで共有し、<strong>行レベルセキュリティ（行ごとに見える範囲を分ける DB の機能）で分ける</strong>仮置き（インフラ構成）</td><td>「データグループ = テナント」の候補になるか。顧客 A だけ昨日の状態に戻す（Q-36）手段の候補にもなる（プレビュー）</td></tr>
 <tr><td>12</td><td>Aurora のデータベースブランチング（§3.1・プレビュー）</td><td>AI 駆動開発で、Claude Code に動いている DB の形（知識 K8「実物の形」）を見せる場面（AI 駆動開発の将来像）</td><td>マスキングを引き継いだ分離コピーなら、顧客のデータを見せずに試せる候補。顧客のデータを開発に使ってよいかは契約の論点</td></tr>
 <tr><td>13</td><td>Aurora と S3 Tables の統合（§3.1・プレビュー）</td><td>Aurora から分析基盤への抽出（インフラ構成の線 13、<strong>方式は未決</strong>）</td><td>分析用の写しを作る方式の候補。<strong>データ HUB（唯一の正式データ）を置き換えるものではないと筆者は見ている</strong></td></tr>
@@ -603,7 +603,6 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>表に入りきらない理由と未確認の点は次のとおりだ。</p>
 <ul>
 <li><strong>AWS Context（10）</strong>: 今の形は、記事が「1 つのエージェント向けに手で書く」と呼ぶやり方に近い。ただし知識は Git で全エージェントが共有し、Actions で検査する。この点は記事の言う手書きと違う</li>
-<li><strong>東京の外で扱うか（10）</strong>: メタデータや照会を東京の外で扱ってよいかは、まだ決まっていない（N9）。提供リージョンは <a href="../architecture/13-data-meaning.html">データの意味の管理</a> §5.1</li>
 <li><strong>文書の取り込み（10）</strong>: <a href="../architecture/13-data-meaning.html">データの意味の管理</a> §4.1 では S3 → Bedrock ナレッジベース経由で取り込む形だ。<strong>Git から直接つなげるかは未確認</strong>。原本を Git に置く案（N7）と両立するかも確かめる</li>
 <li><strong>データグループ（11）</strong>: テナントごとの暗号鍵・復元・移動ができる候補になる。顧客 A だけ戻す要求に応えられるのは、個別に復元できる場合だ</li>
 <li><strong>データグループの未確認（11）</strong>: 記事は 1 クラスタに千個を超えて置けるとだけ書き、上限は書いていない。想定のテナント数との比較と、スキーマを分ける今の設計（データ HUB・販売など）との組み合わせは確かめていない</li>
@@ -639,7 +638,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="60-metadata-hub.html">ERP 入門「メタデータハブ入門」</a>（元の頁） / <a href="00-curriculum.html">学習ロードマップ</a> / <a href="../architecture/13-data-meaning.html">データの意味の管理</a> / <a href="../architecture/05-data-future.html">データの置き場所と管理</a> / <a href="../architecture/03-infrastructure.html">インフラ構成</a> / <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 02:40</p>
+  <p class="updated">生成: 2027-01-01 02:47</p>
 </div>
 
 <div id="figBar">
