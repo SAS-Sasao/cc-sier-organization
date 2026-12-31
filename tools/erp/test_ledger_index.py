@@ -3,10 +3,15 @@
 
 使い方: python3 tools/erp/test_ledger_index.py
 """
+import contextlib
 import importlib.util
+import io
+import os
 import re
+import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 ERP = HERE.parents[1] / "docs/erp"
@@ -26,7 +31,7 @@ HISTORY = """# 改版履歴
 | 日付 | 変更 | 指示・経緯 |
 |---|---|---|
 | — | 作成 | — |
-| 2026-12-31 | 図を替えた | — |
+| 2026-12-31 夕 | 図を替えた | — |
 | 2026-12-10 | 切り出した | — |
 
 ## AI-03 インプリメント設計 03 GitHub
@@ -52,9 +57,21 @@ ITEMS = """# 確認事項一覧
 1. 一つ目
 2. 二つ目（1. は数えない）
 
+## AR-14 14 エンティティの一覧 — 引く
+
+この頁はデータモデルから分けた。中身の確認事項は、上の「データモデル」の節の 1・3〜5 にある。
+
+1. 一つ目
+
 ## LB-02 02 — 会計の基本
 
 項目は無い。
+
+## PM-08 図の描き方 — 決まり
+
+この頁はデータモデルから分けた。中身の確認事項は、上の「データモデル」の節にある。
+
+1. 一つ目
 """
 
 DECIDED = """## 2. 決定済み
@@ -82,15 +99,31 @@ class Index(unittest.TestCase):
         self.assertIn("| [データモデル](#ar-04) | 2 |", t)
         self.assertIn("| [ERP 入門「会計の基本」](#lb-02) | 無し |", t)
 
+    def test_分けた頁は元の頁の節にある件数も出す(self):
+        t = L.items_index(ITEMS)
+        self.assertIn("| [エンティティの一覧](#ar-14) | 1（ほかに [データモデル](#ar-04) の節に 4） |", t)
+        self.assertIn("| [図の描き方](#pm-08) | 1（ほかに [データモデル](#ar-04) の節） |", t)
+
+    def test_読めない行や見出しがあれば止まる(self):
+        """黙って落とすと、索引の件数だけが少なくなる。"""
+        for bad in (HISTORY.replace("| 2026-12-10 |", "| 12/10 |"), HISTORY.replace("## AI-03 ", "## AI-03\u3000"), HISTORY.replace("## AI-03 ", "## AI-03—")):
+            with self.assertRaises(SystemExit):
+                L.history_index(bad)
+        for bad in (DECIDED.replace("| D-10 |", "| **D-10** |"), DECIDED.replace("| D-10 |", "| D-100 |"), DECIDED.replace("## 2. 決定済み", "## 2. 決定")):
+            with self.assertRaises(SystemExit):
+                L.decided_index(bad)
+        with self.assertRaises(SystemExit):
+            L.items_index(ITEMS.replace("上の「データモデル」の節の", "上の「無い頁」の節の"))
+
     def test_決定は番号の順に題だけを出す(self):
         t = L.decided_index(DECIDED)
         self.assertEqual(t.splitlines(), ["- D-06: 残したまま出してよいか", "- D-10: 1/31 の期限は何の期限か"])
 
-    def test_飛び先の目印を見出しの下に1つだけ置く(self):
+    def test_飛び先の目印を見出しの直前に1つだけ置く(self):
         once = L.anchors(HISTORY)
         self.assertEqual(once, L.anchors(once))
         self.assertEqual(re.findall(r'<a id="([^"]+)"', once), ["pm-01", "ai-03"])
-        self.assertRegex(once, r"## PM-01 [^\n]+\n\n<!-- 節の目印 --><a id=\"pm-01\"")
+        self.assertRegex(once, r'<!-- 節の目印 --><a id="pm-01" [^\n]+</a>\n\n## PM-01 ')
 
     def test_印の間だけを書き換える(self):
         out = L.fill(HISTORY, "history:index", "中身")
@@ -100,9 +133,33 @@ class Index(unittest.TestCase):
     def test_印が無ければ止まる(self):
         with self.assertRaises(SystemExit):
             L.fill("印が無い文", "history:index", "中身")
+        with self.assertRaises(SystemExit):
+            L.fill(HISTORY * 2, "history:index", "中身")
 
 
 class Pages(unittest.TestCase):
+    def setUp(self):
+        self.cwd = os.getcwd()
+        os.chdir(ERP.parents[1])
+        self.addCleanup(os.chdir, self.cwd)
+
+    def test_頁の索引が書き出したものと同じ(self):
+        out = L.build()
+        self.assertEqual(sorted(p.name for p in out), ["open-questions.md", "revision-history.md", "verification-items.md"])
+        for p, (old, new) in out.items():
+            self.assertTrue(old == new, f"{p.name} の索引が古い")
+
+    def test_決定の一覧の件数が表と同じ(self):
+        t = (ERP / "open-questions.md").read_text(encoding="utf-8")
+        body = re.search(r"<!-- decided:index -->\n(.*?)\n<!-- /decided:index -->", t, re.S)[1]
+        self.assertEqual(sorted(re.findall(r"^- (D-\d{2}): .", body, re.M)), sorted(re.findall(r"^\| (D-\d{2}) \|", t[t.index("## 2. 決定済み"):t.index("## 3. ")], re.M)))
+
+    def test_古い索引は検査で落ちる(self):
+        with mock.patch.object(L, "build", return_value={Path("x.md"): ("古い", "新しい")}), mock.patch.object(sys, "argv", ["x", "--check"]):
+            with self.assertRaises(SystemExit) as e, contextlib.redirect_stdout(io.StringIO()):
+                L.main()
+        self.assertEqual(e.exception.code, 1)
+
     def test_どの索引の飛び先も頁にある(self):
         for name in ("revision-history.md", "verification-items.md"):
             t = (ERP / name).read_text(encoding="utf-8")
