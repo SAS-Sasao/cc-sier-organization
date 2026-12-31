@@ -226,8 +226,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <div class="metabar"><span class="tag">作成日: 2026-12-31（データの置き場所と管理から分けた）</span><span class="tag">ドキュメント種別: 理解する頁（比較の素案。方式は未決）</span><span class="tag">文書 ID: AR-12</span><span class="tag">領域: ERP 製品</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: —</span></div>
   </header>
   <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. 2 つの案</a></li><li><a href="#h2">2. 比べる</a></li><li><a href="#h3">3. 折衷案（推し）— A で始め、B に切り出せる形にしておく</a></li><li><a href="#h4">4. 同期 API の技術（候補）</a></li><li><a href="#h5">5. 用語</a></li><li><a href="#h6">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
-  <p><strong>目的</strong>: サービス HUB の形を決める人が、1 つのサービスにまとめるか、共通ごとにサービスに分けるかを比べるための頁である（素案。<strong>決まったものではない</strong>）。</p>
-<p><strong>背景</strong>: サービス HUB は、在庫・引当・与信など、複数のアプリが即時に使う共通を受ける（<a href="05-data-future.html">データの置き場所と管理</a> §1.0）。どちらの形を選ぶかで、運用費・止まったときの影響・外部公開のしやすさが変わる。</p>
+  <p><strong>目的</strong>: サービス HUB の形を決める人が、1 つのサービスにまとめるか、共通の処理ごとにサービスに分けるかを比べるための頁である（素案。<strong>決まったものではない</strong>）。</p>
+<p><strong>背景</strong>: サービス HUB は、在庫・引当・与信など、複数のアプリが即時に使う共通の処理を受ける（<a href="05-data-future.html">データの置き場所と管理</a> §1.0）。どちらの形を選ぶかで、運用費・止まったときの影響・外部公開のしやすさが変わる。</p>
 <p><strong>伝えること</strong>:</p>
 <ol>
 <li>推すのは、1 つにまとめて始め、後でサービスに切り出せる形にしておく折衷案である</li>
@@ -238,7 +238,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>案 A 今のハブを広げる（図 A-16）</th><th>案 B サービスに分ける（図 A-17）</th></tr></thead><tbody>
 <tr><td>形</td><td>共通の機能を、今のハブサービス 1 つに足す</td><td>共通ごとに別のサービスにし、手前に API の入口を置く</td></tr>
-<tr><td>有利な点</td><td>規模・整合性・未決への依存</td><td>障害の影響の分け方・外部公開・変更のしやすさ</td></tr>
+<tr><td>有利な点</td><td>動かすものが少ない・ハブの中は 1 トランザクションにできる・イベント基盤（Q-34）を後回しにできる</td><td>障害の影響を分けられる・外部公開を分けられる・サービスごとに変えられる</td></tr>
 <tr><td>運用費（<strong>未試算</strong>）</td><td>小さい見込み</td><td>大きい見込み</td></tr>
 <tr><td>後からの変更</td><td>B へ切り出せる（モジュールの境界を守っていれば）</td><td>A に戻すのは難しい</td></tr>
 </tbody></table></div>
@@ -610,7 +610,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <hr>
 <h2 id="h4">4. 同期 API の技術（候補）</h2>
 <p><strong>図 A-21</strong> 同期 API の技術（候補）</p>
-<p>HTTPS + JSON（契約は OpenAPI）と、利用者の JWT を推す。図は、利用者の画面から入口・業務アプリを経て、業務アプリが共通（ハブ）を呼び、データベースに届くまでを 7 段に分け、段ごとに候補を並べた。<strong>太い枠が推しか今の仮置き（<a href="03-infrastructure.html">インフラ構成</a> §4。どちらかは箱の中に書いた）、破線の枠が候補</strong>である。</p>
+<p>HTTPS + JSON（契約は OpenAPI）と、利用者の JWT を推す。図は、利用者の画面から入口・業務アプリを経て、業務アプリが共通（ハブ）を呼び、データベースに届くまでを 7 段に分け、段ごとに候補を並べた。「呼ぶ側」は図だけにあり、下の表は残りの 6 段である。<strong>太い枠が推しか今の仮置き（<a href="03-infrastructure.html">インフラ構成</a> §4。どちらかは箱の中に書いた）、破線の枠が候補</strong>である。</p>
 <!-- diagram:a-21 -->
 <div class="fig">
 <svg viewBox="0 -28 1084 678" role="img" aria-label="同期 API の技術の候補を、呼ぶ側・呼び方・認証・入口・業務アプリ・アプリからハブ・データベースの 7 段に並べた図。太い枠が推しか仮置きの経路で、画面、HTTPS と JSON（REST。推し）、利用者の JWT（推し）、自前の API ゲートウェイ（仮置き）、Python と ASGI（仮置き。生産管理は Java の仮置き）、案 A のハブを直接呼ぶ形（推し）、Aurora PostgreSQL（推し）。破線の枠は候補。呼ぶ側の「外部」と「定時の処理」は候補でなく、画面と別の呼ぶ相手（細い実線の枠）。どの技術でも決める API の約束は 6 点。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
@@ -1089,7 +1089,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>この文書</strong>: <a href="../architecture/05-data-future.html">データの置き場所と管理</a>から分けた頁。図では、元の文書を太い枠で示す。</p>
 <!-- /diagram:o-01 -->
-  <p class="updated">生成: 2026-12-31 23:16</p>
+  <p class="updated">生成: 2026-12-31 23:23</p>
 </div>
 
 <div id="figBar">

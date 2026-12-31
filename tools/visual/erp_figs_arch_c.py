@@ -100,8 +100,8 @@ def two_hubs() -> str:
         f.box(CX + i * (wd + 10), 590, wd, 80, n, s, shape="db", tone="sys", tag=t)
     f.text(CX, 688, "置き場所（同じ Aurora の別スキーマか別の DB か）は未決（N27）。L5 のほかの区画は図 A-19", SUB, 400, M)
     f.link(sy.bottom, (sy.cx, 558), dash=True, label="時間・日次で同期", at=(sy.cx + 8, 553), anchor="start")
-    f.link((136, 558), (136, 198), dash=True, label="マスタを配信（読むだけ）", at=(143, 504), anchor="start")
-    f.link((122, 558), (122, 452), dash=True, label="サービス HUB へも（案）", at=(143, 522), anchor="start")
+    f.link((136, 558), (136, 198), dash=True, label="アプリへ配信（読むだけ）", at=(143, 504), anchor="start")
+    f.link((122, 558), (122, 452), dash=True, label="サービス HUB へ配信（案）", at=(143, 522), anchor="start")
 
     # 右の列: 線の数の比べと、2 つの系
     RX, RW = 908, 174
@@ -141,7 +141,7 @@ def two_hubs() -> str:
     for i, (n, s) in enumerate([("サービス HUB だけ", "L5 のサービス HUB のデータ"), ("両方", "いまの値は L4、正式は L5 の hub"),
                                 ("データ HUB だけ", "L5 の hub")]):
         f.box(CX + i * (wk + 12), 708, wk, 46, n, s)
-    f.text(RX, 728, "各区分の中身は下の表", SUB, 400, M)
+    f.text(RX, 728, "各区分の中身は §1.0 の表", SUB, 400, M)
     layers(f, 772, {"L4", "L5"})
     f.legend(834, {"shape:external": "外のシステム", "shape:app": "アプリ・処理", "shape:api": "API", "shape:queue": "イベント",
                    "shape:db": "DB（データ）", "tag": "未決", "target": "枠に着く線 = 枠の中の全部が相手",

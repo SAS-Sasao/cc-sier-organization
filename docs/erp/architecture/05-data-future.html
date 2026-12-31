@@ -230,7 +230,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>背景</strong>: アプリどうしを直接つなぐと線が絡まり、同じ値がアプリごとに食い違う。そこで、複数のアプリが使う共通の処理と、正式なデータを、2 つの HUB に分けて置く（オーナー方針）。</p>
 <p><strong>伝えること</strong>:</p>
 <ol>
-<li>サービス HUB は、即時に読み書きするいまの値を持つ。データ HUB は、全社で 1 つの正式データを持つ</li>
+<li>サービス HUB は、即時に読み書きするいまの値を持つ。データ HUB は、全社で 1 つの正式データを持つ。マスタは、読むのは直接、書くのは API 経由だけにする案である</li>
 <li>両方の HUB で持つデータの正本はデータ HUB（D-13）、個別の取引の正本は発生元のアプリである（D-14）</li>
 <li>サービス HUB の作り方（N21）、マスタを登録する場所（N26）、データ HUB の置き場所（N27）は未決である</li>
 </ol>
@@ -430,8 +430,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="789" y="658" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">訂正・削除の記録</text>
   <text x="150" y="688" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">置き場所（同じ Aurora の別スキーマか別の DB か）は未決（N27）。L5 のほかの区画は図 A-19</text>
   <text x="600" y="553" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">時間・日次で同期</text>
-  <text x="143" y="504" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">マスタを配信（読むだけ）</text>
-  <text x="143" y="522" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">サービス HUB へも（案）</text>
+  <text x="143" y="504" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">アプリへ配信（読むだけ）</text>
+  <text x="143" y="522" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">サービス HUB へ配信（案）</text>
   <text x="995" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">7 アプリをつなぐ線の数</text>
   <circle cx="995.0" cy="32.0" r="6" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.4"/>
   <circle cx="1023.1" cy="45.6" r="6" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.4"/>
@@ -475,7 +475,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <rect x="647.333" y="708" width="236.667" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="765.667" y="727" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">データ HUB だけ</text>
   <text x="765.667" y="744" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">L5 の hub</text>
-  <text x="908" y="728" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">各区分の中身は下の表</text>
+  <text x="908" y="728" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">各区分の中身は §1.0 の表</text>
   <text x="1078" y="776" text-anchor="end" font-size="12" font-weight="400" fill="var(--muted)">システム構成のレイヤー（図 A-19）での位置。太い枠がこの図の層</text>
   <rect x="215.12" y="785" width="96.88" height="22" rx="11" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
   <text x="263.56" y="800.3" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">L1 利用者接点</text>
@@ -521,16 +521,16 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>サービス HUB を 1 つにまとめるか分けるかと、同期 API の技術は <a href="12-service-hub.html">サービス HUB の作り方</a>、用語・持ち主・使い方（メタデータ）は <a href="13-data-meaning.html">データの意味の管理</a> にある。</p>
 <hr>
 <h2 id="h1">1. サービス HUB とデータ HUB</h2>
-<p>アプリどうしは直接つながず、サービス HUB を通す。正式なデータは、データ HUB に 1 つ持つ。どの取引を共通にするか（洗い出し・仕分け・7W2H・汎化）は <a href="04-data.html">データモデル</a> §5 にある。</p>
+<p>アプリどうしは直接つながず、サービス HUB を通す。正式なデータは、データ HUB に 1 つ持つ。§1.0 の次が §1.5 なのは、間の節を <a href="12-service-hub.html">サービス HUB の作り方</a> へ移したためである。どの取引を共通にするか（洗い出し・仕分け・7W2H・汎化）は <a href="04-data.html">データモデル</a> §5 にある。</p>
 <h3>1.0 2 つの HUB</h3>
 <p>いま使う値はサービス HUB、正式な記録はデータ HUB、と役割で分ける。</p>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>サービス HUB</th><th>データ HUB</th></tr></thead><tbody>
 <tr><td>ねらい</td><td>アプリどうしを<strong>直接（P2P）つながない</strong>。n 個のアプリを直接つなぐと最大 n(n−1)/2 本、ハブを通すと n 本で済む（ハブ＆スポーク）</td><td>正式なデータを<strong>1 つ</strong>にする</td></tr>
 <tr><td>系（呼び方は解釈）</td><td>SoE（利用者の操作に応える側。速さ・止まらないこと）</td><td>SoR（正式な記録の側。正しさ・1 つであること）</td></tr>
-<tr><td>持つもの</td><td>複数のアプリが使い、アプリごとに持つと<strong>項目が増える・複雑になる・食い違う</strong>共通</td><td><strong>マスタ（MDM のゴールデン）と取引の両方</strong>。全アプリの確定した取引と、サービス HUB の結果</td></tr>
+<tr><td>持つもの</td><td>複数のアプリが使い、アプリごとに持つと<strong>項目が増える・複雑になる・食い違う</strong>共通</td><td><strong>マスタ（MDM〈マスタデータ管理〉のゴールデン）と取引の両方</strong>。全アプリの確定した取引と、サービス HUB の結果</td></tr>
 <tr><td>アプリとの関係</td><td>アプリは自分のデータを持ったまま、共通の部分だけをサービス HUB に聞く・書く</td><td>アプリとサービス HUB から、<strong>時間または日次で同期</strong>して受け取る。マスタは配信する</td></tr>
-<tr><td>時間</td><td>即時（同期 API。<a href="04-data.html">データモデル</a> §5.3 の線 1）と、アプリ間のイベントの中継（配信の方式は未決。Q-33）</td><td>時間・日次（同期の間隔は未決。N27）</td></tr>
+<tr><td>時間</td><td>即時（同期 API。<a href="04-data.html">データモデル</a> §5.3 の線 1）と、アプリ間のイベントの中継（配信の方式は未決。Q-33。イベントの基盤に何を使うかは Q-34）</td><td>時間・日次（同期の間隔は未決。N27）</td></tr>
 <tr><td>技術</td><td>同期 API は <a href="12-service-hub.html">サービス HUB の作り方</a> §4</td><td>Aurora PostgreSQL の想定（仮置き。<a href="03-infrastructure.html">インフラ構成</a> の DB に合わせた）。同じ DB の別スキーマか、別の DB かは未決（N27）</td></tr>
 </tbody></table></div>
 <p><strong>サービス HUB に入れる共通の当てはめ（案）</strong>: オーナーの言葉は「SCM 系の共通項目とトランザクション系の共通項目」である。SCM の共通を在庫の照会・引当・在庫の移動・ロット、取引の共通を与信・採番・承認の受付とした。</p>
@@ -542,7 +542,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>どちらの HUB で持つか — 3 区分</strong>（区分はオーナー方針。各区分の中身は案）</p>
 <div class="table-wrap"><table>
 <thead><tr><th>区分</th><th>何を持つか（案）</th><th>理由</th></tr></thead><tbody>
-<tr><td><strong>サービス HUB だけ</strong></td><td>採番の連番、冪等キー、流量の制御と認可の状態、イベントの中継の送り状態（Outbox）</td><td>業務の記録ではなく、サービス HUB を動かすための状態。正式なデータとして残す意味が薄い</td></tr>
+<tr><td><strong>サービス HUB だけ</strong></td><td>採番の連番、冪等キー、流量の制御と認可の状態、イベントの中継の送り状態（Outbox。業務の更新と一緒に保存し、あとで送り出す方法）</td><td>業務の記録ではなく、サービス HUB を動かすための状態。正式なデータとして残す意味が薄い</td></tr>
 <tr><td><strong>両方</strong></td><td>在庫の数・引当・ロット・与信の残り・承認の途中</td><td><strong>いまの値（即時に読み書きする値）はサービス HUB、正式な記録はデータ HUB</strong>。確定した分を時間または日次でデータ HUB へ同期する</td></tr>
 <tr><td><strong>データ HUB だけ</strong></td><td>マスタのゴールデン（<a href="04-data.html">データモデル</a> の 23 件）・共通コード、個別アプリの確定した取引（受注・出荷・請求・仕訳・給与・勤怠・POS など）、伝票の連結（TR-70）、操作の記録（TR-73）、履歴、残高（アプリが計算した結果）</td><td>即時には要らない正式な記録で、アプリどうしで即時にやり取りしないもの</td></tr>
 </tbody></table></div>
@@ -553,7 +553,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>決定</th><th>中身</th><th>残っていること</th></tr></thead><tbody>
 <tr><td>「両方」で持つデータの正本（D-13）</td><td><strong>データ HUB が完全な正本</strong>。正とするのは、同期が済んだ時点の値と読んでいる（解釈）</td><td>同期の間は、サービス HUB の値のほうが新しい。まだ同期していない値（直近の引当など）の扱いと、突き合わせの手順（在庫の棚卸しのように差を出して直すか）は決めていない</td></tr>
 <tr><td>個別の取引の正本（D-14）</td><td><strong>発生元のアプリ</strong>。データ HUB の取引は、そこから同期した写し</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>データ HUB に残すもの（D-15）</td><td><strong>個別アプリの業務ロジックの結果だけ</strong>。データを算出する計算ロジックと、計算途中のデータはアプリが持つ</td><td>どこまでを「結果」とするか（明細の全項目か、ID・数量・金額だけか）は決めていない</td></tr>
+<tr><td>データ HUB に残すもの（D-15）</td><td><strong>個別アプリの業務ロジックの結果だけ</strong>。データを算出する計算ロジックと、計算途中のデータはアプリが持つ</td><td>どこまでを「結果」とするか（明細の全項目か、ID・数量・金額だけか）は決めていない。計算途中のデータを残さなくてよいかの確認も残る（<a href="../verification-items.html">確認事項一覧</a> の AR-05-36）</td></tr>
 </tbody></table></div>
 <p>「唯一の正式データ」は全社で参照・集計するときの唯一の場所、「正本」は取引を登録・訂正する場所、と分けて使う。</p>
 <p><strong>マスタの正式なデータもデータ HUB に置く（解釈）。</strong> サービス HUB とアプリへは配信する案である。</p>
@@ -599,7 +599,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>アプリが別のクラスタに分かれる段階（配信方式の段階 2。論理レプリケーションで射影する）では、外部キーはハブ本体でなく<strong>射影した写し</strong>に張る。そのときの整合の取り方は未検討である（<a href="../verification-items.html">確認事項一覧</a> の AR-04-6）</li>
 </ul>
 <h3>2.2 読み書きの経路</h3>
-<p>照会には基準日を必ず付け、登録・変更はハブの API だけにする。</p>
+<p>照会には基準日を必ず付け、登録・変更はハブの API だけにする案である。マスタを登録・変更する場所（N26）と、基準日を強制する方法は決まっていない。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>経路</th><th>データモデルの整理での扱い</th><th>根拠</th></tr></thead><tbody>
 <tr><td>ゴールデンマスタの照会</td><td><strong>基準日を必ず付ける</strong>。ハブは「ある日時点の版」を返すビューまたは関数を用意する</td><td><a href="02-system.html">システム構成</a> §2.1 規則 3</td></tr>
@@ -637,7 +637,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>食い違い 1 の案は 2 つある。<strong>推奨は a</strong>（決まっていない）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>案</th><th>中身</th><th>長所</th><th>短所</th></tr></thead><tbody>
-<tr><td><strong>a 別のスキーマ</strong></td><td>製品共通用のスキーマを別に置く。例えば <code>ref</code>。<code>tenant_id</code> を持たず、全テナントが読み取り専用で読む</td><td>行レベルセキュリティに例外を作らない。税率の改定を 1 回の更新で全テナントへ配れる</td><td>スキーマが 1 つ増える。<a href="03-infrastructure.html">インフラ構成</a> §4.1 の「全テーブルに <code>tenant_id</code>」の例外になる</td></tr>
+<tr><td><strong>a 別のスキーマ</strong></td><td>製品共通用のスキーマを別に置く。例えば <code>ref</code>。<code>tenant_id</code> を持たず、全テナントが読み取り専用で読む</td><td>行レベルセキュリティ（<a href="03-infrastructure.html">インフラ構成</a> §10）に例外を作らない。税率の改定を 1 回の更新で全テナントへ配れる</td><td>スキーマが 1 つ増える。<a href="03-infrastructure.html">インフラ構成</a> §4.1 の「全テーブルに <code>tenant_id</code>」の例外になる</td></tr>
 <tr><td>b ハブの中に置く</td><td><code>tenant_id</code> を空にし、行レベルセキュリティに「空なら全員が読める」規則を足す</td><td>スキーマが増えない</td><td><strong>セキュリティの規則に例外が入る。</strong> 規則を誤ると、他社のデータが読める事故につながる</td></tr>
 </tbody></table></div>
 <h3>2.5 既存アプリとの関係（B2）</h3>
@@ -882,7 +882,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>渡す物</strong>: 要件定義書へ「C-4 概念データモデル」、概要設計書へ「G-3 アーキテクチャ方針・確定版」。<strong>この文書で受け持つ成果物</strong>: 「E-1 アーキテクチャ方針」。</p>
 <!-- /diagram:o-01 -->
-  <p class="updated">生成: 2026-12-31 23:16</p>
+  <p class="updated">生成: 2026-12-31 23:23</p>
 </div>
 
 <div id="figBar">

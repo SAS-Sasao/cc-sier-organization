@@ -1365,7 +1365,7 @@ Glue Data Catalog に入るものは 2 種類あり、**入れ方が違う。**
 - [ビジネスアーキテクチャ](01-business.md)
 - [システム構成](02-system.md)
 - [データモデル](04-data.md)
-- [データの置き場所と管理](05-data-future.md)
+- [データの置き場所と管理](05-data-future.md)（分けた頁: [サービス HUB の作り方](12-service-hub.md)・[データの意味の管理](13-data-meaning.md)）
 - [AI 駆動開発の将来像](06-ai-driven-future.md)
 - [インプリメント設計「クラウド」](../implementation/04-cloud.md)
 - [未決事項台帳](../open-questions.md)

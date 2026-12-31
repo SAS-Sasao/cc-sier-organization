@@ -231,8 +231,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>伝えること</strong>:</p>
 <ol>
 <li>マスタデータ管理（MDM）は値の正本、メタデータ管理は意味の正本を扱う。2 つは別の仕事である</li>
-<li>意味の原本は GitHub に置いて PR で承認し、AWS のデータの台帳（Glue Data Catalog）へ反映する案である（未決。N7）</li>
-<li>意味を AI エージェントに渡す製品の AWS Context は、東京に無い。顧客のデータを東京に限るなら、当面の候補は Glue の検索である（東京で使えるかは未確認）</li>
+<li>製品共通の定義は、原本を GitHub に置いて PR で承認し、AWS のデータの台帳（Glue Data Catalog）へ反映する案である（未決。N7）。顧客ごとの用語は別に決める（N8）</li>
+<li>意味を AI エージェントに渡す製品の AWS Context は、東京に無い（2026-12-01 時点）。顧客のデータを東京に限るなら、当面の候補は Glue の検索である（東京で使えるかは未確認）</li>
 </ol>
 <h2 id="h0">全体の見取り図</h2>
 <p><strong>図 A-07</strong> データ管理の将来像</p>
@@ -692,7 +692,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>AWS Context</td><td><strong>us-east-1 / us-west-2 / eu-west-1</strong>（2026-12-01 時点）</td><td>発表で確認。<strong>東京なし</strong></td></tr>
 <tr><td>Entity Resolution</td><td>未確認</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
-<p><strong>AWS Context を使うと、カタログの中身（テーブルの説明や用語の定義）と、照会の結果が東京の外で扱われる可能性がある。</strong> 東京の外で扱ってよいか（N9）は、顧客のデータを国内に置く約束をするか（契約・SLA）が決まっていないので、判断できない。顧客 A だけ昨日の状態に戻すか（Q-36）も、同じく契約・SLA で決まる。</p>
+<p><strong>AWS Context を使うと、カタログの中身（テーブルの説明や用語の定義）と、照会の結果が東京の外で扱われる可能性がある。</strong> 東京の外で扱ってよいか（N9）は、顧客のデータを国内に置く約束をするか（契約・SLA）が決まっていないので、判断できない。</p>
+<p>契約・SLA で一緒に決める物には、顧客 A だけ昨日の状態に戻すか（Q-36）もある。</p>
 <h3>5.2 マルチテナントとの相性</h3>
 <p><strong>ここまでの製品は、開発・運用する側の道具である。</strong> 顧客ごとの業務用語は、製品の中に別に持つことになると想定している。</p>
 <div class="table-wrap"><table>
@@ -942,7 +943,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>この文書</strong>: <a href="../architecture/05-data-future.html">データの置き場所と管理</a>から分けた頁。図では、元の文書を太い枠で示す。</p>
 <!-- /diagram:o-01 -->
-  <p class="updated">生成: 2026-12-31 23:16</p>
+  <p class="updated">生成: 2026-12-31 23:23</p>
 </div>
 
 <div id="figBar">
