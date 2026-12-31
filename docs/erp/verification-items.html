@@ -217,7 +217,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
 }
 
-@media screen and (min-width:721px){
+@media screen and (min-width:1125px) and (min-height:560px){
   .fig>svg.fit{--used:89px;max-height:max(400px,calc(100vh - var(--used)));max-height:max(400px,calc(100dvh - var(--used)));}
   .fig-switch>.fig>svg.fit{--used:117px;}
 }
@@ -508,6 +508,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>JavaScript を使う図はまだ 1 つも作っておらず、生成器での動作も未検証（SVG のみ確認済み）</li>
 <li>印刷・PDF 書き出し時の見え方を確認していない</li>
 <li>Word / PowerPoint へ図をどう持ち込むかが未定（Q-10 / Q-11 / Q-12）</li>
+<li>図が 1 画面に収まることは、表示域 1366×625 と 1536×785 の画面を機械で撮って確かめた。実物のノートパソコンのブラウザと、スマートフォンの実機では見ていない。縮めた後の箱の名前は、図 A-20 を除いて 1366×625 で 9px 以上。補いの字はそれより小さく、横長に並べ直した 11 枚（図 A-01・A-04・A-19・A-22・A-23・A-24・A-27・A-32・E-01・O-09・Y-05）で 7.7〜9.7px、ほかの 8 枚（図 A-10・A-16・A-17・A-26・A-30・A-31・B-10・R-03）で 8.2〜8.97px になる</li>
 </ol>
 <h2 id="h6">PM-06 改版履歴</h2>
 <p>文書: <a href="revision-history.html">改版履歴</a></p>
@@ -1144,7 +1145,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="revision-history.html">改版履歴</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2027-01-01 00:32</p>
+  <p class="updated">生成: 2027-01-01 01:04</p>
 </div>
 
 <div id="figBar">

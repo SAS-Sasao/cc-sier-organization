@@ -1,4 +1,6 @@
-"""文書の立ち位置の図（o-01）と、その下に置く「この文書が受ける物・渡す物」の文。
+"""文書の立ち位置の図（o-01）と、一緒に載せる「この文書が受ける物・渡す物」の文。
+
+文は図の下に置く。分けた頁だけは、太い枠が元の文書を指すので、その説明を図の上に置く。
 
 全部の文書で同じ 1 枚を使い、いま開いている文書だけを太い枠にする。文書の名前・段階・領域・成果物は、
 各文書の冒頭の表から読む（ここに書き写さない）。文書が増えても、冒頭の表を書けば図に入る。
@@ -65,7 +67,7 @@ def _load():
 
 
 def doc_note(slug: str) -> str:
-    """図の下の 1〜2 行。この文書が受ける物・渡す物。"""
+    """図と一緒に載せる 1〜2 行。この文書が受ける物・渡す物。分けた頁は、元の文書。"""
     c = _load()
     docs, dl = c["docs"], c["dl"]
     me = next(d for d in docs.values() if d["slug"] == slug)
@@ -96,17 +98,19 @@ def doc_note(slug: str) -> str:
 
 
 def doc_map(slug: str) -> str:
-    """slug（architecture/00-overview など）の頁に載せる図と、その下の文。"""
+    """slug（architecture/00-overview など）の頁に載せる図と文。"""
     docs = _load()["docs"]
     here = next((i for i, d in docs.items() if d["slug"] == slug), None)
     if here is None:
         raise SystemExit(f"文書が無い: {slug}")
     # 分けた頁は箱を増やさず、元の文書の場所を示す
+    split = bool(docs[here]["parent"])
     here = docs[here]["parent"] or here
     docs = {i: d for i, d in docs.items() if not d["parent"]}
     up = "../" * slug.count("/")
     drawn = set()
-    f = Fig("dm", 600, "文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書")
+    f = Fig("dm", 600, "文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。"
+            + ("太い枠は、この頁の元の文書" if split else "太い枠がこの文書"))
     f.skip_icon("GitHub", "文書の名前で、製品の箱ではない")
 
     def item(i, x, y, w, h=28, bold=False):
@@ -220,4 +224,4 @@ def doc_map(slug: str) -> str:
         f.err.append("図に入っていない文書: " + "・".join(miss))
     if len(f.lines) > 6:
         f.err.append(f"線が {len(f.lines)} 本（6 本まで）")
-    return f.svg() + "\n\n" + doc_note(slug)
+    return "\n\n".join([doc_note(slug), f.svg()] if split else [f.svg(), doc_note(slug)])

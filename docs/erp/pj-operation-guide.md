@@ -15,31 +15,6 @@
 
 ---
 
-## 0. このガイドの立ち位置
-
-**案件が決まっていない段階のガイドである。** 特定案件の運営手順ではなく、**案件が来たときにそのまま持ち込める運営の型**を定める。
-
-従来の PJ 運営ガイドと決定的に違うのは、**作業者の多くが AI になる**ことだ。**本ガイドは人が読む運営ガイドだが、中身は AI 駆動開発の形に合わせて PJ を進めるための決めごとである。**
-
-開発の形は、直近と近い将来の 2 段で置く（[AI 駆動開発の将来像](architecture/06-ai-driven-future.md) §2）。2 段をどの仕組みで作るかは、[システムインプリメント設計](system-implementation-design.md)にある。本ガイドはこの 2 段に合わせて運営を決める（要約は §2.3）。
-
-| | 直近 — AI 駆動開発のブループリント（G1〜G2） | 近い将来 — GrowthNow のソフトウェアファクトリー（G3 以降。素案） |
-|---|---|---|
-| AI がやる範囲 | データモデルと構成の**案**までとする | 設計からリリース・運用までを AI のループで回す案 |
-| 人が見るところ | すべての PR | ループが止めて呼んだ例外、打鍵の結果、仕様、ラインを直す改善案の PR など（§2.3） |
-
-**どちらの段もまだ作っていない**（AI 駆動開発の将来像 §2）。表は目指す形で、いまの運営は表の直近より手前にある。
-
-この形に合わせるため、従来のガイドから次の 3 つが変わる。
-
-1. **人と AI の分担が段で変わる** — 誰が決め、誰が作り、誰が確かめるかを、直近と近い将来のそれぞれで決める（§2.2・§2.3）
-2. **「完了」を証拠で判定する** — AI の「できました」は主張であって事実ではない。何を証拠とし、どの変更を人が見るかを決める（§12）
-3. **開発の形が進めば運営も改める** — インプリメント設計が直近から近い将来へ進むとき、本ガイドも合わせて改める。一度には移らず、自動の検査で足りると分かった種類から人の確認を外す（§2.3）
-
-§2 以降は管理の領域ごとの章だ。**枠だけの章（§5.2・§7〜§10・§13・§15・§17）は、2/1 以降に中身を書く。** 体制図（§2.1）も役割の箱だけの仮置きだ。
-
----
-
 ### 文書の立ち位置
 
 左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。
@@ -245,6 +220,31 @@
 
 ---
 
+## 0. このガイドの立ち位置
+
+**案件が決まっていない段階のガイドである。** 特定案件の運営手順ではなく、**案件が来たときにそのまま持ち込める運営の型**を定める。
+
+従来の PJ 運営ガイドと決定的に違うのは、**作業者の多くが AI になる**ことだ。**本ガイドは人が読む運営ガイドだが、中身は AI 駆動開発の形に合わせて PJ を進めるための決めごとである。**
+
+開発の形は、直近と近い将来の 2 段で置く（[AI 駆動開発の将来像](architecture/06-ai-driven-future.md) §2）。2 段をどの仕組みで作るかは、[システムインプリメント設計](system-implementation-design.md)にある。本ガイドはこの 2 段に合わせて運営を決める（要約は §2.3）。
+
+| | 直近 — AI 駆動開発のブループリント（G1〜G2） | 近い将来 — GrowthNow のソフトウェアファクトリー（G3 以降。素案） |
+|---|---|---|
+| AI がやる範囲 | データモデルと構成の**案**までとする | 設計からリリース・運用までを AI のループで回す案 |
+| 人が見るところ | すべての PR | ループが止めて呼んだ例外、打鍵の結果、仕様、ラインを直す改善案の PR など（§2.3） |
+
+**どちらの段もまだ作っていない**（AI 駆動開発の将来像 §2）。表は目指す形で、いまの運営は表の直近より手前にある。
+
+この形に合わせるため、従来のガイドから次の 3 つが変わる。
+
+1. **人と AI の分担が段で変わる** — 誰が決め、誰が作り、誰が確かめるかを、直近と近い将来のそれぞれで決める（§2.2・§2.3）
+2. **「完了」を証拠で判定する** — AI の「できました」は主張であって事実ではない。何を証拠とし、どの変更を人が見るかを決める（§12）
+3. **開発の形が進めば運営も改める** — インプリメント設計が直近から近い将来へ進むとき、本ガイドも合わせて改める。一度には移らず、自動の検査で足りると分かった種類から人の確認を外す（§2.3）
+
+§2 以降は管理の領域ごとの章だ。**枠だけの章（§5.2・§7〜§10・§13・§15・§17）は、2/1 以降に中身を書く。** 体制図（§2.1）も役割の箱だけの仮置きだ。
+
+---
+
 ## 1. アーキテクチャ全体図（ブループリント）
 
 GrowthNow の全体像を 2 枚の図で示す。**§1.1 の全体イメージ詳細（図 A-20）が一番大きな概要**、**§1.2 のシステムアーキテクチャ全体図（図 A-01）が「何をどこに置き、どこが何の正本になるか」**の構成図だ。以降の体制・ゲート・未決管理は、すべて「これを作る」前提だ。
@@ -259,7 +259,7 @@ GrowthNow の全体像を 2 枚の図で示す。**§1.1 の全体イメージ�
 
 <!-- fig-switch: 横に並べる | 縦に並べる -->
 
-<svg viewBox="0 0 1866 950" class="fit" data-name="15.5" data-min="7.5" role="img" aria-label="GrowthNow の全体。左から右へ 4 列。1 列目は 1 ユーザー企業と 2 AX 化、2 列目は 3 GrowthNow 本体（入口・業務アプリ・サービス HUB・データ HUB・分析・横断）、3 列目は 4 作り方（データモデルと AI 駆動開発の輪）・5 環境・6 請負・受託、4 列目は事業の数字。本体が AX 化を支え、ユーザー企業へ届く。AI 駆動開発は、人の依頼から Claude Code、GitHub、GitHub Actions の検査、AWS への反映と進み、知識と記録が Claude Code へ戻る。請負・受託・SES の業務の知識もここに入る。事業の数字は市場・比較・目標・現状・収益源で、収益源には出どころの段の番号を付けた。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 0 1866 950" class="fit" data-name="15.5" data-small="OV" role="img" aria-label="GrowthNow の全体。左から右へ 4 列。1 列目は 1 ユーザー企業と 2 AX 化、2 列目は 3 GrowthNow 本体（入口・業務アプリ・サービス HUB・データ HUB・分析・横断）、3 列目は 4 作り方（データモデルと AI 駆動開発の輪）・5 環境・6 請負・受託、4 列目は事業の数字。本体が AX 化を支え、ユーザー企業へ届く。AI 駆動開発は、人の依頼から Claude Code、GitHub、GitHub Actions の検査、AWS への反映と進み、知識と記録が Claude Code へ戻る。請負・受託・SES の業務の知識もここに入る。事業の数字は市場・比較・目標・現状・収益源で、収益源には出どころの段の番号を付けた。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aOV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bOV" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="1" y="40" width="240" height="233" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-width="1.2"/>
   <rect x="1" y="331" width="240" height="583" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -854,7 +854,7 @@ GrowthNow の全体像を 2 枚の図で示す。**§1.1 の全体イメージ�
   <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">AI 駆動開発の輪は、まだ作っていない</text>
 </svg>
 
-<svg viewBox="0 0 1866 1000" class="fit" data-name="15.5" data-min="7.5" role="img" aria-label="GrowthNow の全体。上から下へ 6 段。1 ユーザー企業、2 AX 化、3 GrowthNow 本体（入口・業務アプリ・サービス HUB・データ HUB・分析・横断）、4 作り方（データモデルと AI 駆動開発の輪）、5 環境、6 請負・受託。右の列は事業の数字。本体が AX 化を支え、ユーザー企業へ届く。AI 駆動開発は、人の依頼から Claude Code、GitHub、GitHub Actions の検査、AWS への反映と進み、知識と記録が Claude Code へ戻る。請負・受託・SES の業務の知識もここに入る。事業の数字は市場・比較・目標・現状・収益源で、収益源には出どころの段の番号を付けた。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 0 1866 1000" class="fit" data-name="15.5" data-small="OT" role="img" aria-label="GrowthNow の全体。上から下へ 6 段。1 ユーザー企業、2 AX 化、3 GrowthNow 本体（入口・業務アプリ・サービス HUB・データ HUB・分析・横断）、4 作り方（データモデルと AI 駆動開発の輪）、5 環境、6 請負・受託。右の列は事業の数字。本体が AX 化を支え、ユーザー企業へ届く。AI 駆動開発は、人の依頼から Claude Code、GitHub、GitHub Actions の検査、AWS への反映と進み、知識と記録が Claude Code へ戻る。請負・受託・SES の業務の知識もここに入る。事業の数字は市場・比較・目標・現状・収益源で、収益源には出どころの段の番号を付けた。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aOT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bOT" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="1" y="38" width="1655" height="54" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-width="1.2"/>
   <rect x="1" y="113" width="1655" height="102" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-width="1.2"/>

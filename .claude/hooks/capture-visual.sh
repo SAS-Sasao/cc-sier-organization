@@ -52,4 +52,8 @@ if [[ ! -d "${TOOL_DIR}/node_modules/playwright" ]]; then
   ( cd "$TOOL_DIR" && npm install --silent --no-audit --no-fund )
 fi
 
+# 検査そのものが、入らない図・読めない図で止まるかを、落ちる例で先に確かめる（1 分ほど）
+echo "撮影の検査の試験..."
+python3 -B "${TOOL_DIR}/test_capture.py" || { echo "視覚確認 FAIL: 撮影の検査の試験が落ちた（python3 ${TOOL_DIR}/test_capture.py で確認する）" >&2; exit 1; }
+
 node "${TOOL_DIR}/capture.mjs" "$HTML_DIR" "$OUT_DIR"

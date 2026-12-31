@@ -4,7 +4,7 @@
 #   対象: docs/erp/*.md
 #   呼び出し元: /company-erp Phase 3
 #
-# 検査項目のうち A / B / E / I / J / K / M / N は致命（1 つでも落ちれば exit 1）。
+# 検査項目のうち A / B / E / I / J / K / M / N / O は致命（1 つでも落ちれば exit 1）。
 #
 # A（確認事項一覧に文書ごとの節があるか）が致命なのは、本組織の最大の弱点が
 # 「確認していないことを書かない」ことだから。
@@ -218,6 +218,32 @@ if fig.exists():
     r = subprocess.run([sys.executable, "-B", str(fig)], capture_output=True, text=True)
     if r.returncode != 0:
         fatal.append(f"N 図の部品の試験: {r.stderr.strip().splitlines()[-1] if r.stderr.strip() else '実行に失敗'}（python3 {fig} で確認する）")
+
+# --- O) 文書の立ち位置の場所（致命）---
+# 並びは「題 → 文書の立ち位置 → 目的・背景・伝えること → 全体の見取り図 → 本文 → この文書の管理」。
+# 立ち位置の見出しか図（diagram:o-01）が、無いか、ほかの最初の章（## ）か **目的** より後ろにあれば止める。
+# 管理の表が頭にある頁は、表の直後でよい。
+MAPHEAD = re.compile(r'^#{2,4} .*文書の立ち位置\s*$')
+for p in mds:
+    fig = head = first = None
+    code = False
+    for i, ln in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+        if ln.startswith("```"):
+            code = not code
+        if code:
+            continue
+        if MAPHEAD.match(ln):
+            head = head or i
+        elif ln.strip() == "<!-- diagram:o-01 -->":
+            fig = fig or i
+        elif first is None and (ln.startswith("## ") or ln.startswith("**目的**")):
+            first = (i, ln[:30])
+    lost = [n for n, x in (("見出し「文書の立ち位置」", head), ("図（diagram:o-01）", fig)) if not x]
+    if lost:
+        fatal.append(f"O 文書の立ち位置の{'と'.join(lost)}が無い: {p.relative_to(d)}")
+    pos = max(fig or 0, head or 0)
+    if pos and first and pos > first[0]:
+        fatal.append(f"O 文書の立ち位置が先頭に無い（{pos} 行目。{first[0]} 行目の「{first[1]}」より前に置く）: {p.relative_to(d)}")
 
 # --- 出力 ---
 print(f"L0 ERP ドキュメントレビュー — 対象 {len(mds)} 件")

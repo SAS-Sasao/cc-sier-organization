@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """erp_parts.py の「製品の名前があるのにアイコンが無い」の検査が、落ちる例で止まるかを確かめる。
+文書の立ち位置の図（erp_docmap.py）の、文の位置と読み上げの文も見る。
 
 使い方: python3 tools/visual/test_erp_parts.py
 """
 import unittest
 
+from erp_docmap import doc_map, documents
 from erp_parts import PRODUCTS, SMALL_OK, Fig, product_icon
 
 
@@ -91,6 +93,28 @@ class OneScreen(unittest.TestCase):
         self.assertEqual("", tall(805))
         self.assertIn("9px を下回る", tall(806))
 
+    # 9px を下回ってよい図と、その下限。ここは増やさない・下げない（減らすのと上げるのはよい）
+    LIMIT = {"OV": 7.5, "OT": 7.5, "AR": 6.5, "A19": 7.0, "E01": 6.2, "HO": 8.2, "TXM": 8.3, "A23": 8.3, "DMX": 8.7, "A27": 8.8, "A32": 8.8, "A24": 8.9}
+
+    def test_例外は増やせず下限も下げられない(self):
+        self.assertEqual(set(), set(SMALL_OK) - set(self.LIMIT))
+        for uid, (px, _) in SMALL_OK.items():
+            self.assertGreaterEqual(px, self.LIMIT[uid], uid)
+
+    def test_一番小さい箱の名前で下限を見る(self):
+        f = Fig("T", 740, "試し")                      # 14px なら 9.8px に見えて入るが、12px は 8.4px になる
+        f.box(0, 0, 200, 60, "受注")
+        f.box(0, 80, 200, 60, "出荷", size=12)
+        with self.assertRaises(SystemExit) as e:
+            f.check()
+        self.assertIn("9px を下回る: 8.4px", str(e.exception))
+
+    def test_例外の図には一覧と照らす印を書く(self):
+        f = Fig("OV", 200, "試し")
+        f.box(0, 0, 200, 60, "受注")
+        self.assertIn(' data-small="OV"', f.svg().split(">")[0])
+        self.assertNotIn("data-small", self.head())
+
     def test_例外は決めた大きさまでしか小さくできない(self):
         for uid, (px, why) in SMALL_OK.items():
             with self.subTest(uid):
@@ -115,6 +139,19 @@ class OneScreen(unittest.TestCase):
             return ""
         self.assertEqual("", wide(1600, 740))
         self.assertIn("左右が空く", wide(1300, 760))
+
+
+class DocMap(unittest.TestCase):
+    def test_分けた頁は元の文書の説明が図の上にある(self):
+        for d in documents().values():
+            m = doc_map(d["slug"])
+            fig, note = m.index("<svg "), m.index("**この文書**: " if d["parent"] else "</svg>")
+            (self.assertLess if d["parent"] else self.assertGreater)(note, fig, d["slug"])
+
+    def test_読み上げの文は太い枠の文書と合う(self):
+        for d in documents().values():
+            label = doc_map(d["slug"]).split('aria-label="')[1].split('"')[0]
+            self.assertTrue(label.endswith("太い枠は、この頁の元の文書" if d["parent"] else "太い枠がこの文書"), d["slug"])
 
 
 if __name__ == "__main__":

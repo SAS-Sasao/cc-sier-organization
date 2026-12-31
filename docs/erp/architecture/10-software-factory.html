@@ -217,7 +217,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
 }
 
-@media screen and (min-width:721px){
+@media screen and (min-width:1125px) and (min-height:560px){
   .fig>svg.fit{--used:89px;max-height:max(400px,calc(100vh - var(--used)));max-height:max(400px,calc(100dvh - var(--used)));}
   .fig-switch>.fig>svg.fit{--used:117px;}
 }
@@ -231,199 +231,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <div class="metabar"><span class="tag">作成日: 2026-12-31（AI 駆動開発の将来像から分けた）</span><span class="tag">ドキュメント種別: 理解する頁（素案の根拠。決まったものではない）</span><span class="tag">文書 ID: AR-10</span><span class="tag">領域: AI 駆動開発</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: —</span></div>
   </header>
   <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. ソフトウェアファクトリーとは</a></li><li><a href="#h2">2. ラインの部品と、使う技術（案）</a></li><li><a href="#h3">3. 過去の案件と開発手法をメタデータにして、Skill で回す</a></li><li><a href="#h4">4. タスクの一覧（GrowthNow 用・案）</a></li><li><a href="#h5">5. ブレーキ — 人へ回す例外と、自動で流すもの</a></li><li><a href="#h6">6. 自動化の段（0〜7）と生成の段階 G1〜G3</a></li><li><a href="#h7">7. ラインの出来を測る</a></li><li><a href="#h8">8. 採らない案</a></li><li><a href="#h9">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
-  <p><strong>目的</strong>: 近い将来の開発の形を決める人が、AI のループを並べて回すライン（ソフトウェアファクトリー）の根拠と部品を見て、意見を出すための頁だ。</p>
-<p><strong>背景</strong>: <a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §2.2 の図 A-24 は素案で、各社の記事の読み取りと筆者の当てはめから作った。その元をここに置く。</p>
-<p><strong>伝えること</strong>:</p>
-<ol>
-<li>工場は、AI のループが検査とゲートを通した差分だけを取り込む仕組みだ</li>
-<li>差は、ループが読む知識と、ラインを直す仕組みで付く</li>
-<li>人へ回すのは例外だけにする案だ（範囲は N33 で未決）。最初は全部を人が見る</li>
-</ol>
-<h2 id="h0">全体の見取り図</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>見る所</th><th>問い</th><th>いまの案</th></tr></thead><tbody>
-<tr><td>§1</td><td>何を工場と呼ぶか</td><td>チケットを AI のループが判定基準まで回し、工場そのものも記録から直す</td></tr>
-<tr><td>§2</td><td>何で作るか</td><td>G1〜G2 は GitHub と Claude Code。G3 以降の置き場所は未決（N32）</td></tr>
-<tr><td>§3</td><td>どこで差が付くか</td><td>製品・過去の案件・開発の仕方の知識と、外側のループ</td></tr>
-<tr><td>§4</td><td>何を回すか</td><td>12 種のタスク</td></tr>
-<tr><td>§5</td><td>人はどこを見るか</td><td>会計・権限・本番環境の操作などの例外と、打鍵の結果</td></tr>
-<tr><td>§6</td><td>どの順で自動にするか</td><td>段 0〜7。信頼が先で、並列は後</td></tr>
-<tr><td>§7</td><td>出来をどう測るか</td><td>合格率・やり直し・費用など。多くは集計していない</td></tr>
-</tbody></table></div>
-<p><strong>どれも作っていない</strong>（確認事項一覧の AR-06-20〜31・34・36・38）。</p>
-<hr>
-<h2 id="h1">1. ソフトウェアファクトリーとは</h2>
-<p>本書では、ソフトウェアファクトリー（工場）を次の意味で使う。<strong>人やトリガーが出したチケットを、ハーネスの中の AI のループが判定基準まで回し、検査とゲートを通った差分だけを取り込む仕組み。工場そのものも、実行の記録から直す。</strong></p>
-<h3>1.1 記事が共通して言うことと、食い違うところ</h3>
-<p>ベンダーと論者の記事は、次の 5 つで重なる。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>共通して言われていること</th><th>言っている記事</th></tr></thead><tbody>
-<tr><td>詰まるのは生成ではなく<strong>確かめるところ</strong>（人の注意）</td><td>OpenAI・Osmani・Cursor・Anthropic</td></tr>
-<tr><td>合否は<strong>機械の検査</strong>で決めさせる（lint・構造テスト・実際に操作する E2E・合格線）</td><td>OpenAI・Anthropic・Osmani</td></tr>
-<tr><td><strong>状態はコンテキストの外</strong>に残す（進捗ファイル・git・追記だけのログ）</td><td>Anthropic・Cursor・OpenAI</td></tr>
-<tr><td>ハーネスは「モデルにできないこと」の仮説なので、<strong>モデルが進めば剥がす</strong></td><td>Anthropic・Cursor</td></tr>
-<tr><td><strong>小さく短いループから始める</strong></td><td>Pocock・Osmani・Anthropic・Cursor</td></tr>
-</tbody></table></div>
-<p>食い違うのは、人のレビューをどこに残すかだ。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>立場</th><th>人のレビュー</th></tr></thead><tbody>
-<tr><td>OpenAI</td><td>必須にせず、エージェント同士でレビューさせる（マージを止める関門は最小）</td></tr>
-<tr><td>Osmani</td><td>判断の要る所は人が見る側に残すべき</td></tr>
-<tr><td>GitHub</td><td>どの段階でも、レビューは利用者の責任</td></tr>
-<tr><td>GrowthNow（案）</td><td>会計・監査など判断の要る所を人に残す点で Osmani の側。ただし近い将来は既定を自動で流すので、GitHub の書き方とは異なる（§5）</td></tr>
-</tbody></table></div>
-<h3>1.2 出典</h3>
-<p>次の 14 本だ（2026-12-16 に curl で取得）。ベンダー・論者の 11 本は、原文の全文ではなく引用つきの要点で読んでいる（確認事項一覧の AR-06-30）。各社の数は自己申告だ。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>出典</th><th>言っていること（要点）</th><th>本書で使うところ</th></tr></thead><tbody>
-<tr><td>Matt Pocock「<a href="https://www.aihero.dev/ai-coding-dictionary/software-factory">Software factory</a>」（AI Coding Dictionary）</td><td>セッションを始めるのが<strong>人ではなくトリガー</strong>。人を外すのは「始める」ところだけでよい。cron 1 本で、レビューできる PR を 1 本出すだけでも工場</td><td>トリガーの考え方。小さく始める</td></tr>
-<tr><td>Addy Osmani「<a href="https://addyosmani.com/blog/software-factories/">Software Factories, Light and Dark</a>」（2026-07-20）</td><td>ループ → ハーネス → ファクトリーの 3 層。高くつくのは<strong>レビューゲート</strong>だけ。人のいないダークは<strong>理解負債</strong>をためる。任せるのは安く確実に確かめられる分まで（<strong>バックプレッシャー</strong>）。認証・課金・公開 API の契約は人が見る側に残す</td><td>ライト／ダーク（§5）、外側のループ</td></tr>
-<tr><td>OpenAI「<a href="https://openai.com/index/harness-engineering/">Harness engineering</a>」（2026-02-11）</td><td>約 5 か月、手書きのコード 0 行で社内製品を作った（PR 約 1,500 本、当初 3 人）。失敗したら、欠けている能力をエージェントが読めて守れる形にする。AGENTS.md は約 100 行の<strong>目次</strong>、docs/ が正本。レビューの指摘は docs や lint に<strong>昇格</strong>させる</td><td>知識を目次 + 正本で渡す。ルールを強い層に閉じ込める</td></tr>
-<tr><td>Anthropic「<a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Effective harnesses for long-running agents</a>」（2025-11-26）</td><td>新しいセッションは前の記憶を持たないので、進捗ファイル・git の履歴・機能一覧（JSON）で引き継ぐ。1 回に 1 機能。明示しないと E2E で確かめずに「完了」にする</td><td>状態をコンテキストの外に置く。1 タスクを小さく</td></tr>
-<tr><td>Anthropic「<a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">Harness design for long-running application development</a>」（2026-03-24）</td><td>自分の作業を甘く評価するので、<strong>作る役と評価する役を分ける</strong>。評価役は Playwright で実際に操作し、基準ごとに合格線を持つ</td><td>別の AI のレビュー。部品を定期的に見直す</td></tr>
-<tr><td>Anthropic「<a href="https://www.anthropic.com/engineering/managed-agents">Scaling Managed Agents</a>」（2026-04-08）</td><td>セッションの記録・ハーネス・サンドボックスを切り離す。認証情報はサンドボックスから届かない所に置く</td><td>ランナーに鍵を持たせない（§2）</td></tr>
-<tr><td>Cursor「<a href="https://cursor.com/blog/third-era">The third era</a>」（2026-02-26）・「<a href="https://cursor.com/blog/cloud-agents">Cloud Agents</a>」・「<a href="https://cursor.com/blog/cloud-agent-lessons">What we've learned building cloud agents</a>」（2026-06-02）</td><td>社内の PR の 35%（後の記事では 40% 超）をクラウドのエージェントが作る。品質を一番左右するのは<strong>完全な開発環境</strong>。長く回し続けるワークフローをやめ、1 タスクで終わる短いものに分けた</td><td>Docker で同じ土台を作る。1 実行 = 1 タスク</td></tr>
-<tr><td>GitHub Docs「<a href="https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents">About GitHub Copilot agents</a>」・「<a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github">Copilot on GitHub</a>」</td><td>自律の 3 段階（一緒に作業 / 任せて待つ / イベントや定期で起動）。1 タスク = 1 ブランチ = 1 PR。agent skills・custom instructions・Memory で知識を持ち越す</td><td>1 タスク = 1 PR。知識を持ち越す仕組み</td></tr>
-<tr><td>Qiita、KDDI アジャイル開発センター「<a href="https://qiita.com/Syoitu/items/9364a0a175893bb15219">AI駆動開発の次の段階: ソフトウェアファクトリー</a>」</td><td>Issue のラベル → Actions の workflow → claude-code-action を使い捨ての Ubuntu で実行（Bedrock 東京）。GitHub OIDC で AWS につなぐ。状態は GitHub だけ。人のゲートは 2 か所。人の仕事は「タスクを足す・Skill を直す・部品を足す」</td><td><strong>GrowthNow に一番近い構成</strong>。技術の組み合わせ（§2）</td></tr>
-<tr><td>Zenn、qqpann「<a href="https://zenn.dev/qqpann/articles/software-factory-explained">ソフトウェアファクトリーとは何か — AI時代の開発ループを設計する</a>」</td><td>要件から完了判定までを再現できる過程。入力・計画・生成・検証・フィードバック・束ね・届け・<strong>メタ改善</strong>の 8 要素。外側のループには承認の境界が要る</td><td>外側のループ（§3）、指標（§7）</td></tr>
-<tr><td>Zenn、sae_eng「<a href="https://zenn.dev/sae_eng/articles/1ac3696d2a77e4">ソフトウェアファクトリーの作り方について、いま考えていること</a>」</td><td>エンジニアは「書く」から「決める・確かめる・引き受ける」へ。0〜7 の段。<strong>信頼が先、並列は後</strong>。どれだけ自動になっても<strong>打検</strong>（レビューゲートとマージ後の動作確認）は残る</td><td>段（§6）、人の役目</td></tr>
-</tbody></table></div>
-<p>部品の呼び名（タスク・ランナー・チケットトラッカーなど）は、Matt Pocock の用語集（skills）を紹介する Qiita・Zenn（qqpann）の記事から取った。原典は未確認だ。</p>
-<hr>
-<h2 id="h2">2. ラインの部品と、使う技術（案）</h2>
-<p>G1〜G2 は、いまある GitHub と Claude Code で組む。<a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §4 の生成の流れ（<code>model-gen</code>・<code>arch-gen</code>）は、ラインの中の工程の 1 つになる。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>部品</th><th>G1〜G2 で使うもの（案）</th><th>G3 以降の候補</th><th>未決・未確認</th></tr></thead><tbody>
-<tr><td>チケットソース（仕事が生まれる所）</td><td>PM の Issue（案件の入力 K7）、人が始める（グリル）、監視のアラート、定期、PR が出たこと</td><td>顧客改修の画面から起票（<a href="../implementation/07-change-intake.html">インプリメント設計「顧客からの改修受付」</a>）</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>チケットトラッカー（仕事の置き場）</td><td>GitHub Issues・Projects・Issue テンプレート。<strong>ラベルでタスクの種類を選ぶ</strong></td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>Git ホスト（正本と差分）</td><td>GitHub（<a href="../implementation/03-github.html">インプリメント設計「GitHub」</a>）</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>オーケストレーター（起動・状態・ログ）</td><td>GitHub Actions（ラベル・PR・cron で起動）</td><td>AWS 上のワークフロー、ベンダーのクラウド実行</td><td>置き場所（N32 の候補）</td></tr>
-<tr><td>ランナー（1 回ごとの実行環境）</td><td>GitHub が用意する Ubuntu（使い捨て。<strong>記憶を持たない</strong>）。手元は Docker で同じ土台</td><td>AWS 上の自前ランナー（ECS など）。Docker のイメージを共通に</td><td>実行時間の上限・費用は確かめていない</td></tr>
-<tr><td>エージェント</td><td>Claude Code（claude-code-action、Agent SDK でヘッドレス）</td><td>Managed Agents（Anthropic のホスト型）</td><td>東京で使えるか・データの置き場所は未確認</td></tr>
-<tr><td>モデル</td><td>Claude（D-11 は、製品の中の AI エージェントを Claude Code に寄せる決定。開発の側にも当てはめるのは案）</td><td>同じ</td><td>経路（Bedrock 東京か API か）は未決</td></tr>
-<tr><td>ハーネス（ループを囲む決まりと仕掛け）</td><td>ルール（X-03）・Skill（X-02）・ツールと権限（X-07）・隔離（X-06）・共通の型（<a href="../implementation/05-product-standards.html">インプリメント設計「プロダクトの標準」</a>）</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>検査とレビュー（工程の間のブレーキ）</td><td>機械検査 V1〜V8・型・lint・単体テスト・Playwright の E2E。L2（新しい AI に採点させる）と人の承認（CODEOWNERS・ルールセット）</td><td>観点ごとの複数の AI が承認し、例外だけ人へ（§5）。本番に近いデータでの突き合わせ（移行）</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>打鍵</td><td><span class="badge b-mute">—</span></td><td>AI が Playwright で操作し、人は結果を確認する</td><td>本リポジトリでの Playwright は文書の図の撮影（capture-visual）だけで、製品の打鍵には使っていない</td></tr>
-<tr><td>知識ベース（ループが読むもの）</td><td>GitHub の <code>knowledge/</code></td><td>AWS（S3・Glue Data Catalog・Aurora。<a href="09-blueprint-reading.html">2 つのブループリントの読み方</a> §2.3）</td><td>正本の置き場所は未決（N7 の範囲を広げるかも未決）</td></tr>
-<tr><td>記憶・記録・観測</td><td>Issue・PR・Actions のログ・task-log。CloudWatch・CloudTrail（検証環境ができてから）</td><td>CloudWatch（<a href="03-infrastructure.html">インフラ構成</a>）</td><td>集計の仕方は決めていない</td></tr>
-<tr><td>外側のループ（ラインを直す）</td><td>G2 から（§3）</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>AWS への認証と秘密情報</td><td>GitHub OIDC（長期の鍵を置かない。Aurora・Glue への入口と経路（図 A-13）と同じ）。ランナーに本番の鍵を渡さない（X-06）</td><td>鍵を外に置き、代理で呼ぶ（Managed Agents の考え方）</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>IaC と運用の AI</td><td>検証環境ができてから（<a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a>）</td><td>同じ（リリースの工程でアプリと一緒に。結果は投入口へ）</td><td>何で書くか（N41）、使うか・任せる範囲（N42）は未決</td></tr>
-</tbody></table></div>
-<p>左の列のうち、チケットトラッカー・Git ホスト・ランナー・エージェントとモデル・記憶と記録は生成の段階 G1 から使う。オーケストレーターとハーネスは G1 から G2 にかけて整え、AI の承認は G3 からだ。</p>
-<hr>
-<h2 id="h3">3. 過去の案件と開発手法をメタデータにして、Skill で回す</h2>
-<p><strong>ラインの差は、ループが読む知識と、ラインを直す仕組みで付く。</strong> モデルとツールは他社も同じものを買える。GrowthNow が持てるのは、ERP の知識（K1〜K8）・過去の受託と SES の知識（K9）・開発の仕方の知識（K10。新しく足す案）だ。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>メタデータにするもの</th><th>中身</th><th>置き場所（案）</th><th>どう回すか</th></tr></thead><tbody>
-<tr><td>製品の知識（K1〜K8）</td><td>業務・データの型・台帳・判定・アーキ・決定</td><td><code>knowledge/</code></td><td><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §3・§4 のとおり</td></tr>
-<tr><td>過去の案件の知識（K9）</td><td>業務の流れ・用語・判定の決まり・つまずいた点</td><td><code>knowledge/past/</code>（顧客を特定しない形。N31）</td><td>Skill が案件の業種・業務で引き、要るものだけ読む</td></tr>
-<tr><td>過去の案件の型（K9 に含める案）</td><td>業種・規模・対象業務・使った Skill・やり直しの回数・つまずき</td><td><code>knowledge/past/cases/*.yaml</code>（案）</td><td>見積もり（L-04）と計画で、似た案件を項目で引く</td></tr>
-<tr><td><strong>開発の仕方の知識（K10・案）</strong></td><td>工程の Skill・観点表・品質ゲート・繰り返す失敗の型</td><td>Skill は汎用版のリポジトリから写して同期し（ハーネスの配布 X-05。D-20）、観点表とゲートは <code>knowledge/method/</code>（案）。案件をまたいだ共有は N34 の候補</td><td>タスクが起動時に読む。振り返りで直す</td></tr>
-<tr><td>実行の記録</td><td>どのタスクが・何を読み・何回やり直し・どこで止まり・いくら掛かり・人が何を直したか</td><td>task-log・PR・Actions のログ（G1）。集計は Case Bank 型（X-09）</td><td>振り返りタスクの入力</td></tr>
-</tbody></table></div>
-<p><strong>外側のループ</strong>（図 A-24 の下段）は、次の順で回す案だ。<strong>ラインを直すと決めるのは人だ。</strong></p>
-<ol>
-<li>タスクが終わるたびに、記録が GitHub に残る（ランナーには残さない）</li>
-<li>GitHub Actions が一定の期間ごと（週次・PR n 件ごとなどの案）に起動し、Claude Code が PR・Issue・Actions の結果を集計する。繰り返す失敗・止まりやすい工程・費用のかかる工程を拾う</li>
-<li>AI が改善案を <strong>PR で</strong>出す。Skill を直す・検査を足す・ルールを lint に昇格させる、などだ</li>
-<li>PM・開発担当者がチェックして取り込む。<strong>検査や権限を弱める変更は人だけができる</strong></li>
-<li>承認された差分が知識と Skill に戻り、次の実行で読まれる</li>
-</ol>
-<p><strong>cc-sier に前例がある</strong>（本リポジトリの実測 2026-12-16）。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>物</th><th>数</th></tr></thead><tbody>
-<tr><td>Skill・Subagent</td><td>16 本（ランタイム 19 本）・19 種</td></tr>
-<tr><td>Actions の workflow</td><td>8 本（うち claude-code-action を使うもの 5 本）</td></tr>
-<tr><td>task-log</td><td>397 件（Git 管理分）</td></tr>
-<tr><td>Case Bank（domain-tech-collection）</td><td>397 件・失敗の型 4 件</td></tr>
-</tbody></table></div>
-<p>図は 3 層、ダイジェストは 2 層のレビューの後に自動マージし、日次の処理は cron で起動している。<strong>一方で、評価が作業の途中で走ると低い点が固定される不具合を経験している。</strong> 記録をそのまま工場の評価に使えるかは、確かめていない。</p>
-<hr>
-<h2 id="h4">4. タスクの一覧（GrowthNow 用・案）</h2>
-<p>記事の例を GrowthNow に当てはめると、次の 12 種になる。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>#</th><th>タスク</th><th>入口</th><th>出すもの</th><th>人が見るところ（近い将来・案）</th><th>生成の段階</th><th>関係</th></tr></thead><tbody>
-<tr><td>1</td><td>グリル・要件</td><td>人が始める</td><td>要件の Issue と受け入れの条件</td><td>人が書く（仕様）</td><td>G1</td><td>要求ヒアリング L-02・要件定義 L-03</td></tr>
-<tr><td>2</td><td>データモデル（<code>model-gen</code>）</td><td>Issue のラベル</td><td>台帳の差分・ER・DDL 案</td><td>例外（区分の確定）</td><td>G2</td><td>基本設計 L-05</td></tr>
-<tr><td>3</td><td>アプリ構成（<code>arch-gen</code>）</td><td>データモデルの合格</td><td>arch.md・ADR</td><td>例外だけ</td><td>G2</td><td>基本設計 L-05</td></tr>
-<tr><td>4</td><td>実装（素案は <a href="../implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a>）</td><td>設計の合格</td><td>API・画面・テスト</td><td>例外だけ（打鍵の結果は人が見る）</td><td>G3</td><td>実装 L-08・テスト L-09</td></tr>
-<tr><td>5</td><td>テスト・打鍵</td><td>実装の合格・リリース</td><td>動かした証拠（録画・画面・ログ）</td><td><strong>結果を人が確認</strong></td><td>テストは G2〜、打鍵は G3〜</td><td>受入判定 L-10・完了判定 X-08</td></tr>
-<tr><td>6</td><td>レビュー・承認</td><td>工程の成果が出た・PR が出た</td><td>観点表での講評、差し戻しか承認か</td><td>自動（基本は AI が承認。例外だけ人）</td><td>G2（講評）・G3（承認）</td><td>設計レビュー L-07・コードレビュー L-11</td></tr>
-<tr><td>7</td><td>ラチェット・定期点検</td><td>定期（cron）</td><td>小さな改善の PR（いまのルールでの lint の違反を 1 件直すなど）</td><td>自動（ルールを足す・変えるのは #11）</td><td>G3</td><td>ルール体系 X-03</td></tr>
-<tr><td>8</td><td>障害の調査</td><td>監視のアラート</td><td>原因の報告の Issue（<a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §2）</td><td>例外（原因の判断・復旧の操作の承認）</td><td>直近（検証環境ができてから。読み取りだけ）〜</td><td>監視・障害対応 L-15</td></tr>
-<tr><td>9</td><td>顧客改修</td><td>顧客の依頼</td><td>変更の PR</td><td>例外だけ（契約に触れるものは人）</td><td>G3 以降</td><td>顧客改修受付 L-18</td></tr>
-<tr><td>10</td><td>移行</td><td>請負・受託の案件</td><td>変換と突き合わせ</td><td>突き合わせの結果を人が確認</td><td>G3 以降</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>11</td><td>振り返り（自己改善）</td><td>一定の期間ごと</td><td>集計と改善案の PR（§3）</td><td><strong>改善案を人がチェック</strong></td><td>G2</td><td>記録と学習 X-09</td></tr>
-<tr><td>12</td><td>文書・図</td><td>変更に合わせて</td><td>HTML・図</td><td>自動</td><td>G1</td><td>文書の生成 L-16・図の生成 L-17</td></tr>
-</tbody></table></div>
-<hr>
-<h2 id="h5">5. ブレーキ — 人へ回す例外と、自動で流すもの</h2>
-<p>近い将来の既定は<strong>自動で流す</strong>ことだ（案）。作り手と別の AI がレビューし、差し戻すか承認して、人を通さずにマージする。Osmani の呼び方では、既定がダーク、例外がライトに当たる。</p>
-<div class="table-wrap"><table>
-<thead><tr><th></th><th>人へ回す（例外・案。範囲は N33）</th><th>自動で流す（既定・案）</th></tr></thead><tbody>
-<tr><td>変更</td><td>区分の確定・会計・税・電子帳簿保存法・権限・テナント分離・公開 API の契約・<strong>検査とルールを弱める変更</strong>・<strong>本番環境の操作</strong>（復旧の操作、本番に触れる IaC の反映。範囲は N42）</td><td>左のどれにも当たらない変更（文言・画面・公開 API の契約を変えない API の追加・テスト・文書と図・lint の修正など）</td></tr>
-<tr><td>状態</td><td>判定基準を満たせない・AI の差し戻しで直らない・予算を超える</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>理由</td><td>誤りが監査や顧客のデータに及ぶ</td><td>検査が安い・回数が多い・ごまかしにくいものから任せる（Osmani の 3 条件）</td></tr>
-</tbody></table></div>
-<ul>
-<li><strong>任せる量は、確かめられる量までにする</strong>（バックプレッシャー）。例外の呼び出しがたまったら、入口（トリガー）を絞る</li>
-<li><strong>理解負債をためない。</strong> 人はコードの差分ではなく、仕様・計画・打鍵の結果・例外を読む（Osmani の「2,000 行の差分より 200 行の計画」）</li>
-</ul>
-<hr>
-<h2 id="h6">6. 自動化の段（0〜7）と生成の段階 G1〜G3</h2>
-<p><strong>信頼が先で、並列は後だ。</strong> 段 5〜7 を先に入れると、レビュー待ちと理解負債が人のところにたまる。段 0〜7 は Sae 氏の記事の分け方で、<strong>生成の段階 G との対応は筆者の当てはめだ。</strong></p>
-<div class="table-wrap"><table>
-<thead><tr><th>段</th><th>中身</th><th>GrowthNow でやること（案）</th><th>G</th></tr></thead><tbody>
-<tr><td>0</td><td>意図と判定基準を先に決める</td><td>Issue テンプレート（K7）に判定基準の欄</td><td>G1</td></tr>
-<tr><td>1</td><td>人が全部読む</td><td>いまの ERP 文書（すべてオーナーがマージ）</td><td>G1</td></tr>
-<tr><td>2</td><td>AI が自分で確かめる</td><td>証拠を出す検証の Skill（X-08）</td><td>G1</td></tr>
-<tr><td>3</td><td>ミスを強い層に閉じ込める</td><td>設計 &gt; 型 &gt; lint・CI &gt; テスト &gt; 文書の順に。機械検査 V1〜V8</td><td>G2（V1〜V3 は G1 から）</td></tr>
-<tr><td>4</td><td>レビューの観点を狭める</td><td>観点表 + 別の AI のレビュー（L2）</td><td>G2</td></tr>
-<tr><td>5</td><td>条件付きの自動マージ</td><td>自動で流す既定の変更だけ（§5）。cc-sier の図・ダイジェストはここまで来ている</td><td>G3</td></tr>
-<tr><td>6</td><td>並列で回す</td><td>複数のランナー・worktree</td><td>G3</td></tr>
-<tr><td>7</td><td>トリガーで回る</td><td>Issue のラベル・cron・監視</td><td>G3（監視のアラートからの調査だけは、検証環境ができたときから読み取りで始める案）</td></tr>
-</tbody></table></div>
-<p>生成の段階 G3 の入り口は全部を人が見るところから始め、自動の検査で足りると分かった種類から外す。</p>
-<hr>
-<h2 id="h7">7. ラインの出来を測る</h2>
-<p>いまの記録で出せるのは合格率とやり直しの回数で、費用と漏れた欠陥は記録していない。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>指標</th><th>中身</th><th>いまの記録</th></tr></thead><tbody>
-<tr><td>1 回目の合格率</td><td>最初の実行で検査とレビューを通った割合</td><td>task-log の l0・l1・l2 のやり直し回数から出せる</td></tr>
-<tr><td>最終の合格率・やり直しの回数</td><td>何回で通ったか</td><td>同上</td></tr>
-<tr><td>所要時間・費用</td><td>実行の時間とトークン</td><td>記録していない（コスト管理 X-10）</td></tr>
-<tr><td>人の介入</td><td>人が直した・差し戻した回数</td><td>PR のレビューから数えられる（集計していない）</td></tr>
-<tr><td>誤合格・漏れた欠陥</td><td>マージ後に見つかった不具合</td><td>記録していない</td></tr>
-<tr><td>レビュー待ち</td><td>人の承認を待つ PR の数と時間</td><td>数えられる（集計していない）</td></tr>
-</tbody></table></div>
-<hr>
-<h2 id="h8">8. 採らない案</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>案</th><th>判断（案）</th></tr></thead><tbody>
-<tr><td>全部ダーク（例外も人を通さない）</td><td>採らない。会計・監査に関わる誤りを、人が誰も読まずに出すことになる</td></tr>
-<tr><td>1 つのエージェントに全部を任せる</td><td>採らない。タスクを小さく分け、流れ（グラフ）をライン側が持つ（Osmani）。1 実行を 1 タスクで終わる短いものにする（Cursor）</td></tr>
-<tr><td>過去の案件を似た文で検索する</td><td>採らない。項目で引く（<a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §7.1 と同じ）</td></tr>
-</tbody></table></div>
-<hr>
-<h2 id="h9">この文書の管理</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
-<tr><td>作成日</td><td>2026-12-31（AI 駆動開発の将来像から分けた）</td></tr>
-<tr><td>ドキュメント種別</td><td>理解する頁（素案の根拠。<strong>決まったものではない</strong>）</td></tr>
-<tr><td>文書 ID</td><td><strong>AR-10</strong></td></tr>
-<tr><td>元の文書</td><td><strong>AR-06</strong></td></tr>
-<tr><td>領域</td><td>AI 駆動開発</td></tr>
-<tr><td>段階</td><td>事前整理</td></tr>
-<tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>対象</td><td>近い将来のラインの定義と出典・部品と技術・知識の回し方・タスク・例外の線引き・自動にする順・測り方</td></tr>
-<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a>（元の頁） / <a href="09-blueprint-reading.html">2 つのブループリントの読み方</a> / <a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> / <a href="../system-implementation-design.html">システムインプリメント設計</a></td></tr>
-</tbody></table></div>
-<h3>文書の立ち位置</h3>
+  <h3>文書の立ち位置</h3>
 <!-- diagram:o-01 -->
+<p><strong>この文書</strong>: <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>から分けた頁。図では、元の文書を太い枠で示す。</p>
 <div class="fig">
-<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠は、この頁の元の文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -613,9 +425,198 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   </a>
 </svg>
 </div>
-<p><strong>この文書</strong>: <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>から分けた頁。図では、元の文書を太い枠で示す。</p>
 <!-- /diagram:o-01 -->
-  <p class="updated">生成: 2027-01-01 00:18</p>
+<hr>
+<p><strong>目的</strong>: 近い将来の開発の形を決める人が、AI のループを並べて回すライン（ソフトウェアファクトリー）の根拠と部品を見て、意見を出すための頁だ。</p>
+<p><strong>背景</strong>: <a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §2.2 の図 A-24 は素案で、各社の記事の読み取りと筆者の当てはめから作った。その元をここに置く。</p>
+<p><strong>伝えること</strong>:</p>
+<ol>
+<li>工場は、AI のループが検査とゲートを通した差分だけを取り込む仕組みだ</li>
+<li>差は、ループが読む知識と、ラインを直す仕組みで付く</li>
+<li>人へ回すのは例外だけにする案だ（範囲は N33 で未決）。最初は全部を人が見る</li>
+</ol>
+<h2 id="h0">全体の見取り図</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>見る所</th><th>問い</th><th>いまの案</th></tr></thead><tbody>
+<tr><td>§1</td><td>何を工場と呼ぶか</td><td>チケットを AI のループが判定基準まで回し、工場そのものも記録から直す</td></tr>
+<tr><td>§2</td><td>何で作るか</td><td>G1〜G2 は GitHub と Claude Code。G3 以降の置き場所は未決（N32）</td></tr>
+<tr><td>§3</td><td>どこで差が付くか</td><td>製品・過去の案件・開発の仕方の知識と、外側のループ</td></tr>
+<tr><td>§4</td><td>何を回すか</td><td>12 種のタスク</td></tr>
+<tr><td>§5</td><td>人はどこを見るか</td><td>会計・権限・本番環境の操作などの例外と、打鍵の結果</td></tr>
+<tr><td>§6</td><td>どの順で自動にするか</td><td>段 0〜7。信頼が先で、並列は後</td></tr>
+<tr><td>§7</td><td>出来をどう測るか</td><td>合格率・やり直し・費用など。多くは集計していない</td></tr>
+</tbody></table></div>
+<p><strong>どれも作っていない</strong>（確認事項一覧の AR-06-20〜31・34・36・38）。</p>
+<hr>
+<h2 id="h1">1. ソフトウェアファクトリーとは</h2>
+<p>本書では、ソフトウェアファクトリー（工場）を次の意味で使う。<strong>人やトリガーが出したチケットを、ハーネスの中の AI のループが判定基準まで回し、検査とゲートを通った差分だけを取り込む仕組み。工場そのものも、実行の記録から直す。</strong></p>
+<h3>1.1 記事が共通して言うことと、食い違うところ</h3>
+<p>ベンダーと論者の記事は、次の 5 つで重なる。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>共通して言われていること</th><th>言っている記事</th></tr></thead><tbody>
+<tr><td>詰まるのは生成ではなく<strong>確かめるところ</strong>（人の注意）</td><td>OpenAI・Osmani・Cursor・Anthropic</td></tr>
+<tr><td>合否は<strong>機械の検査</strong>で決めさせる（lint・構造テスト・実際に操作する E2E・合格線）</td><td>OpenAI・Anthropic・Osmani</td></tr>
+<tr><td><strong>状態はコンテキストの外</strong>に残す（進捗ファイル・git・追記だけのログ）</td><td>Anthropic・Cursor・OpenAI</td></tr>
+<tr><td>ハーネスは「モデルにできないこと」の仮説なので、<strong>モデルが進めば剥がす</strong></td><td>Anthropic・Cursor</td></tr>
+<tr><td><strong>小さく短いループから始める</strong></td><td>Pocock・Osmani・Anthropic・Cursor</td></tr>
+</tbody></table></div>
+<p>食い違うのは、人のレビューをどこに残すかだ。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>立場</th><th>人のレビュー</th></tr></thead><tbody>
+<tr><td>OpenAI</td><td>必須にせず、エージェント同士でレビューさせる（マージを止める関門は最小）</td></tr>
+<tr><td>Osmani</td><td>判断の要る所は人が見る側に残すべき</td></tr>
+<tr><td>GitHub</td><td>どの段階でも、レビューは利用者の責任</td></tr>
+<tr><td>GrowthNow（案）</td><td>会計・監査など判断の要る所を人に残す点で Osmani の側。ただし近い将来は既定を自動で流すので、GitHub の書き方とは異なる（§5）</td></tr>
+</tbody></table></div>
+<h3>1.2 出典</h3>
+<p>次の 14 本だ（2026-12-16 に curl で取得）。ベンダー・論者の 11 本は、原文の全文ではなく引用つきの要点で読んでいる（確認事項一覧の AR-06-30）。各社の数は自己申告だ。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>出典</th><th>言っていること（要点）</th><th>本書で使うところ</th></tr></thead><tbody>
+<tr><td>Matt Pocock「<a href="https://www.aihero.dev/ai-coding-dictionary/software-factory">Software factory</a>」（AI Coding Dictionary）</td><td>セッションを始めるのが<strong>人ではなくトリガー</strong>。人を外すのは「始める」ところだけでよい。cron 1 本で、レビューできる PR を 1 本出すだけでも工場</td><td>トリガーの考え方。小さく始める</td></tr>
+<tr><td>Addy Osmani「<a href="https://addyosmani.com/blog/software-factories/">Software Factories, Light and Dark</a>」（2026-07-20）</td><td>ループ → ハーネス → ファクトリーの 3 層。高くつくのは<strong>レビューゲート</strong>だけ。人のいないダークは<strong>理解負債</strong>をためる。任せるのは安く確実に確かめられる分まで（<strong>バックプレッシャー</strong>）。認証・課金・公開 API の契約は人が見る側に残す</td><td>ライト／ダーク（§5）、外側のループ</td></tr>
+<tr><td>OpenAI「<a href="https://openai.com/index/harness-engineering/">Harness engineering</a>」（2026-02-11）</td><td>約 5 か月、手書きのコード 0 行で社内製品を作った（PR 約 1,500 本、当初 3 人）。失敗したら、欠けている能力をエージェントが読めて守れる形にする。AGENTS.md は約 100 行の<strong>目次</strong>、docs/ が正本。レビューの指摘は docs や lint に<strong>昇格</strong>させる</td><td>知識を目次 + 正本で渡す。ルールを強い層に閉じ込める</td></tr>
+<tr><td>Anthropic「<a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Effective harnesses for long-running agents</a>」（2025-11-26）</td><td>新しいセッションは前の記憶を持たないので、進捗ファイル・git の履歴・機能一覧（JSON）で引き継ぐ。1 回に 1 機能。明示しないと E2E で確かめずに「完了」にする</td><td>状態をコンテキストの外に置く。1 タスクを小さく</td></tr>
+<tr><td>Anthropic「<a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">Harness design for long-running application development</a>」（2026-03-24）</td><td>自分の作業を甘く評価するので、<strong>作る役と評価する役を分ける</strong>。評価役は Playwright で実際に操作し、基準ごとに合格線を持つ</td><td>別の AI のレビュー。部品を定期的に見直す</td></tr>
+<tr><td>Anthropic「<a href="https://www.anthropic.com/engineering/managed-agents">Scaling Managed Agents</a>」（2026-04-08）</td><td>セッションの記録・ハーネス・サンドボックスを切り離す。認証情報はサンドボックスから届かない所に置く</td><td>ランナーに鍵を持たせない（§2）</td></tr>
+<tr><td>Cursor「<a href="https://cursor.com/blog/third-era">The third era</a>」（2026-02-26）・「<a href="https://cursor.com/blog/cloud-agents">Cloud Agents</a>」・「<a href="https://cursor.com/blog/cloud-agent-lessons">What we've learned building cloud agents</a>」（2026-06-02）</td><td>社内の PR の 35%（後の記事では 40% 超）をクラウドのエージェントが作る。品質を一番左右するのは<strong>完全な開発環境</strong>。長く回し続けるワークフローをやめ、1 タスクで終わる短いものに分けた</td><td>Docker で同じ土台を作る。1 実行 = 1 タスク</td></tr>
+<tr><td>GitHub Docs「<a href="https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents">About GitHub Copilot agents</a>」・「<a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github">Copilot on GitHub</a>」</td><td>自律の 3 段階（一緒に作業 / 任せて待つ / イベントや定期で起動）。1 タスク = 1 ブランチ = 1 PR。agent skills・custom instructions・Memory で知識を持ち越す</td><td>1 タスク = 1 PR。知識を持ち越す仕組み</td></tr>
+<tr><td>Qiita、KDDI アジャイル開発センター「<a href="https://qiita.com/Syoitu/items/9364a0a175893bb15219">AI駆動開発の次の段階: ソフトウェアファクトリー</a>」</td><td>Issue のラベル → Actions の workflow → claude-code-action を使い捨ての Ubuntu で実行（Bedrock 東京）。GitHub OIDC で AWS につなぐ。状態は GitHub だけ。人のゲートは 2 か所。人の仕事は「タスクを足す・Skill を直す・部品を足す」</td><td><strong>GrowthNow に一番近い構成</strong>。技術の組み合わせ（§2）</td></tr>
+<tr><td>Zenn、qqpann「<a href="https://zenn.dev/qqpann/articles/software-factory-explained">ソフトウェアファクトリーとは何か — AI時代の開発ループを設計する</a>」</td><td>要件から完了判定までを再現できる過程。入力・計画・生成・検証・フィードバック・束ね・届け・<strong>メタ改善</strong>の 8 要素。外側のループには承認の境界が要る</td><td>外側のループ（§3）、指標（§7）</td></tr>
+<tr><td>Zenn、sae_eng「<a href="https://zenn.dev/sae_eng/articles/1ac3696d2a77e4">ソフトウェアファクトリーの作り方について、いま考えていること</a>」</td><td>エンジニアは「書く」から「決める・確かめる・引き受ける」へ。0〜7 の段。<strong>信頼が先、並列は後</strong>。どれだけ自動になっても<strong>打検</strong>（レビューゲートとマージ後の動作確認）は残る</td><td>段（§6）、人の役目</td></tr>
+</tbody></table></div>
+<p>部品の呼び名（タスク・ランナー・チケットトラッカーなど）は、Matt Pocock の用語集（skills）を紹介する Qiita・Zenn（qqpann）の記事から取った。原典は未確認だ。</p>
+<hr>
+<h2 id="h2">2. ラインの部品と、使う技術（案）</h2>
+<p>G1〜G2 は、いまある GitHub と Claude Code で組む。<a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §4 の生成の流れ（<code>model-gen</code>・<code>arch-gen</code>）は、ラインの中の工程の 1 つになる。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>部品</th><th>G1〜G2 で使うもの（案）</th><th>G3 以降の候補</th><th>未決・未確認</th></tr></thead><tbody>
+<tr><td>チケットソース（仕事が生まれる所）</td><td>PM の Issue（案件の入力 K7）、人が始める（グリル）、監視のアラート、定期、PR が出たこと</td><td>顧客改修の画面から起票（<a href="../implementation/07-change-intake.html">インプリメント設計「顧客からの改修受付」</a>）</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>チケットトラッカー（仕事の置き場）</td><td>GitHub Issues・Projects・Issue テンプレート。<strong>ラベルでタスクの種類を選ぶ</strong></td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>Git ホスト（正本と差分）</td><td>GitHub（<a href="../implementation/03-github.html">インプリメント設計「GitHub」</a>）</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>オーケストレーター（起動・状態・ログ）</td><td>GitHub Actions（ラベル・PR・cron で起動）</td><td>AWS 上のワークフロー、ベンダーのクラウド実行</td><td>置き場所（N32 の候補）</td></tr>
+<tr><td>ランナー（1 回ごとの実行環境）</td><td>GitHub が用意する Ubuntu（使い捨て。<strong>記憶を持たない</strong>）。手元は Docker で同じ土台</td><td>AWS 上の自前ランナー（ECS など）。Docker のイメージを共通に</td><td>実行時間の上限・費用は確かめていない</td></tr>
+<tr><td>エージェント</td><td>Claude Code（claude-code-action、Agent SDK でヘッドレス）</td><td>Managed Agents（Anthropic のホスト型）</td><td>東京で使えるか・データの置き場所は未確認</td></tr>
+<tr><td>モデル</td><td>Claude（D-11 は、製品の中の AI エージェントを Claude Code に寄せる決定。開発の側にも当てはめるのは案）</td><td>同じ</td><td>経路（Bedrock 東京か API か）は未決</td></tr>
+<tr><td>ハーネス（ループを囲む決まりと仕掛け）</td><td>ルール（X-03）・Skill（X-02）・ツールと権限（X-07）・隔離（X-06）・共通の型（<a href="../implementation/05-product-standards.html">インプリメント設計「プロダクトの標準」</a>）</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>検査とレビュー（工程の間のブレーキ）</td><td>機械検査 V1〜V8・型・lint・単体テスト・Playwright の E2E。L2（新しい AI に採点させる）と人の承認（CODEOWNERS・ルールセット）</td><td>観点ごとの複数の AI が承認し、例外だけ人へ（§5）。本番に近いデータでの突き合わせ（移行）</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>打鍵</td><td><span class="badge b-mute">—</span></td><td>AI が Playwright で操作し、人は結果を確認する</td><td>本リポジトリでの Playwright は文書の図の撮影（capture-visual）だけで、製品の打鍵には使っていない</td></tr>
+<tr><td>知識ベース（ループが読むもの）</td><td>GitHub の <code>knowledge/</code></td><td>AWS（S3・Glue Data Catalog・Aurora。<a href="09-blueprint-reading.html">2 つのブループリントの読み方</a> §2.3）</td><td>正本の置き場所は未決（N7 の範囲を広げるかも未決）</td></tr>
+<tr><td>記憶・記録・観測</td><td>Issue・PR・Actions のログ・task-log。CloudWatch・CloudTrail（検証環境ができてから）</td><td>CloudWatch（<a href="03-infrastructure.html">インフラ構成</a>）</td><td>集計の仕方は決めていない</td></tr>
+<tr><td>外側のループ（ラインを直す）</td><td>G2 から（§3）</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>AWS への認証と秘密情報</td><td>GitHub OIDC（長期の鍵を置かない。Aurora・Glue への入口と経路（図 A-13）と同じ）。ランナーに本番の鍵を渡さない（X-06）</td><td>鍵を外に置き、代理で呼ぶ（Managed Agents の考え方）</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>IaC と運用の AI</td><td>検証環境ができてから（<a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a>）</td><td>同じ（リリースの工程でアプリと一緒に。結果は投入口へ）</td><td>何で書くか（N41）、使うか・任せる範囲（N42）は未決</td></tr>
+</tbody></table></div>
+<p>左の列のうち、チケットトラッカー・Git ホスト・ランナー・エージェントとモデル・記憶と記録は生成の段階 G1 から使う。オーケストレーターとハーネスは G1 から G2 にかけて整え、AI の承認は G3 からだ。</p>
+<hr>
+<h2 id="h3">3. 過去の案件と開発手法をメタデータにして、Skill で回す</h2>
+<p><strong>ラインの差は、ループが読む知識と、ラインを直す仕組みで付く。</strong> モデルとツールは他社も同じものを買える。GrowthNow が持てるのは、ERP の知識（K1〜K8）・過去の受託と SES の知識（K9）・開発の仕方の知識（K10。新しく足す案）だ。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>メタデータにするもの</th><th>中身</th><th>置き場所（案）</th><th>どう回すか</th></tr></thead><tbody>
+<tr><td>製品の知識（K1〜K8）</td><td>業務・データの型・台帳・判定・アーキ・決定</td><td><code>knowledge/</code></td><td><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §3・§4 のとおり</td></tr>
+<tr><td>過去の案件の知識（K9）</td><td>業務の流れ・用語・判定の決まり・つまずいた点</td><td><code>knowledge/past/</code>（顧客を特定しない形。N31）</td><td>Skill が案件の業種・業務で引き、要るものだけ読む</td></tr>
+<tr><td>過去の案件の型（K9 に含める案）</td><td>業種・規模・対象業務・使った Skill・やり直しの回数・つまずき</td><td><code>knowledge/past/cases/*.yaml</code>（案）</td><td>見積もり（L-04）と計画で、似た案件を項目で引く</td></tr>
+<tr><td><strong>開発の仕方の知識（K10・案）</strong></td><td>工程の Skill・観点表・品質ゲート・繰り返す失敗の型</td><td>Skill は汎用版のリポジトリから写して同期し（ハーネスの配布 X-05。D-20）、観点表とゲートは <code>knowledge/method/</code>（案）。案件をまたいだ共有は N34 の候補</td><td>タスクが起動時に読む。振り返りで直す</td></tr>
+<tr><td>実行の記録</td><td>どのタスクが・何を読み・何回やり直し・どこで止まり・いくら掛かり・人が何を直したか</td><td>task-log・PR・Actions のログ（G1）。集計は Case Bank 型（X-09）</td><td>振り返りタスクの入力</td></tr>
+</tbody></table></div>
+<p><strong>外側のループ</strong>（図 A-24 の下段）は、次の順で回す案だ。<strong>ラインを直すと決めるのは人だ。</strong></p>
+<ol>
+<li>タスクが終わるたびに、記録が GitHub に残る（ランナーには残さない）</li>
+<li>GitHub Actions が一定の期間ごと（週次・PR n 件ごとなどの案）に起動し、Claude Code が PR・Issue・Actions の結果を集計する。繰り返す失敗・止まりやすい工程・費用のかかる工程を拾う</li>
+<li>AI が改善案を <strong>PR で</strong>出す。Skill を直す・検査を足す・ルールを lint に昇格させる、などだ</li>
+<li>PM・開発担当者がチェックして取り込む。<strong>検査や権限を弱める変更は人だけができる</strong></li>
+<li>承認された差分が知識と Skill に戻り、次の実行で読まれる</li>
+</ol>
+<p><strong>cc-sier に前例がある</strong>（本リポジトリの実測 2026-12-16）。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>物</th><th>数</th></tr></thead><tbody>
+<tr><td>Skill・Subagent</td><td>16 本（ランタイム 19 本）・19 種</td></tr>
+<tr><td>Actions の workflow</td><td>8 本（うち claude-code-action を使うもの 5 本）</td></tr>
+<tr><td>task-log</td><td>397 件（Git 管理分）</td></tr>
+<tr><td>Case Bank（domain-tech-collection）</td><td>397 件・失敗の型 4 件</td></tr>
+</tbody></table></div>
+<p>図は 3 層、ダイジェストは 2 層のレビューの後に自動マージし、日次の処理は cron で起動している。<strong>一方で、評価が作業の途中で走ると低い点が固定される不具合を経験している。</strong> 記録をそのまま工場の評価に使えるかは、確かめていない。</p>
+<hr>
+<h2 id="h4">4. タスクの一覧（GrowthNow 用・案）</h2>
+<p>記事の例を GrowthNow に当てはめると、次の 12 種になる。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>タスク</th><th>入口</th><th>出すもの</th><th>人が見るところ（近い将来・案）</th><th>生成の段階</th><th>関係</th></tr></thead><tbody>
+<tr><td>1</td><td>グリル・要件</td><td>人が始める</td><td>要件の Issue と受け入れの条件</td><td>人が書く（仕様）</td><td>G1</td><td>要求ヒアリング L-02・要件定義 L-03</td></tr>
+<tr><td>2</td><td>データモデル（<code>model-gen</code>）</td><td>Issue のラベル</td><td>台帳の差分・ER・DDL 案</td><td>例外（区分の確定）</td><td>G2</td><td>基本設計 L-05</td></tr>
+<tr><td>3</td><td>アプリ構成（<code>arch-gen</code>）</td><td>データモデルの合格</td><td>arch.md・ADR</td><td>例外だけ</td><td>G2</td><td>基本設計 L-05</td></tr>
+<tr><td>4</td><td>実装（素案は <a href="../implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a>）</td><td>設計の合格</td><td>API・画面・テスト</td><td>例外だけ（打鍵の結果は人が見る）</td><td>G3</td><td>実装 L-08・テスト L-09</td></tr>
+<tr><td>5</td><td>テスト・打鍵</td><td>実装の合格・リリース</td><td>動かした証拠（録画・画面・ログ）</td><td><strong>結果を人が確認</strong></td><td>テストは G2〜、打鍵は G3〜</td><td>受入判定 L-10・完了判定 X-08</td></tr>
+<tr><td>6</td><td>レビュー・承認</td><td>工程の成果が出た・PR が出た</td><td>観点表での講評、差し戻しか承認か</td><td>自動（基本は AI が承認。例外だけ人）</td><td>G2（講評）・G3（承認）</td><td>設計レビュー L-07・コードレビュー L-11</td></tr>
+<tr><td>7</td><td>ラチェット・定期点検</td><td>定期（cron）</td><td>小さな改善の PR（いまのルールでの lint の違反を 1 件直すなど）</td><td>自動（ルールを足す・変えるのは #11）</td><td>G3</td><td>ルール体系 X-03</td></tr>
+<tr><td>8</td><td>障害の調査</td><td>監視のアラート</td><td>原因の報告の Issue（<a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> §2）</td><td>例外（原因の判断・復旧の操作の承認）</td><td>直近（検証環境ができてから。読み取りだけ）〜</td><td>監視・障害対応 L-15</td></tr>
+<tr><td>9</td><td>顧客改修</td><td>顧客の依頼</td><td>変更の PR</td><td>例外だけ（契約に触れるものは人）</td><td>G3 以降</td><td>顧客改修受付 L-18</td></tr>
+<tr><td>10</td><td>移行</td><td>請負・受託の案件</td><td>変換と突き合わせ</td><td>突き合わせの結果を人が確認</td><td>G3 以降</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>11</td><td>振り返り（自己改善）</td><td>一定の期間ごと</td><td>集計と改善案の PR（§3）</td><td><strong>改善案を人がチェック</strong></td><td>G2</td><td>記録と学習 X-09</td></tr>
+<tr><td>12</td><td>文書・図</td><td>変更に合わせて</td><td>HTML・図</td><td>自動</td><td>G1</td><td>文書の生成 L-16・図の生成 L-17</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h5">5. ブレーキ — 人へ回す例外と、自動で流すもの</h2>
+<p>近い将来の既定は<strong>自動で流す</strong>ことだ（案）。作り手と別の AI がレビューし、差し戻すか承認して、人を通さずにマージする。Osmani の呼び方では、既定がダーク、例外がライトに当たる。</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>人へ回す（例外・案。範囲は N33）</th><th>自動で流す（既定・案）</th></tr></thead><tbody>
+<tr><td>変更</td><td>区分の確定・会計・税・電子帳簿保存法・権限・テナント分離・公開 API の契約・<strong>検査とルールを弱める変更</strong>・<strong>本番環境の操作</strong>（復旧の操作、本番に触れる IaC の反映。範囲は N42）</td><td>左のどれにも当たらない変更（文言・画面・公開 API の契約を変えない API の追加・テスト・文書と図・lint の修正など）</td></tr>
+<tr><td>状態</td><td>判定基準を満たせない・AI の差し戻しで直らない・予算を超える</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>理由</td><td>誤りが監査や顧客のデータに及ぶ</td><td>検査が安い・回数が多い・ごまかしにくいものから任せる（Osmani の 3 条件）</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>任せる量は、確かめられる量までにする</strong>（バックプレッシャー）。例外の呼び出しがたまったら、入口（トリガー）を絞る</li>
+<li><strong>理解負債をためない。</strong> 人はコードの差分ではなく、仕様・計画・打鍵の結果・例外を読む（Osmani の「2,000 行の差分より 200 行の計画」）</li>
+</ul>
+<hr>
+<h2 id="h6">6. 自動化の段（0〜7）と生成の段階 G1〜G3</h2>
+<p><strong>信頼が先で、並列は後だ。</strong> 段 5〜7 を先に入れると、レビュー待ちと理解負債が人のところにたまる。段 0〜7 は Sae 氏の記事の分け方で、<strong>生成の段階 G との対応は筆者の当てはめだ。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>段</th><th>中身</th><th>GrowthNow でやること（案）</th><th>G</th></tr></thead><tbody>
+<tr><td>0</td><td>意図と判定基準を先に決める</td><td>Issue テンプレート（K7）に判定基準の欄</td><td>G1</td></tr>
+<tr><td>1</td><td>人が全部読む</td><td>いまの ERP 文書（すべてオーナーがマージ）</td><td>G1</td></tr>
+<tr><td>2</td><td>AI が自分で確かめる</td><td>証拠を出す検証の Skill（X-08）</td><td>G1</td></tr>
+<tr><td>3</td><td>ミスを強い層に閉じ込める</td><td>設計 &gt; 型 &gt; lint・CI &gt; テスト &gt; 文書の順に。機械検査 V1〜V8</td><td>G2（V1〜V3 は G1 から）</td></tr>
+<tr><td>4</td><td>レビューの観点を狭める</td><td>観点表 + 別の AI のレビュー（L2）</td><td>G2</td></tr>
+<tr><td>5</td><td>条件付きの自動マージ</td><td>自動で流す既定の変更だけ（§5）。cc-sier の図・ダイジェストはここまで来ている</td><td>G3</td></tr>
+<tr><td>6</td><td>並列で回す</td><td>複数のランナー・worktree</td><td>G3</td></tr>
+<tr><td>7</td><td>トリガーで回る</td><td>Issue のラベル・cron・監視</td><td>G3（監視のアラートからの調査だけは、検証環境ができたときから読み取りで始める案）</td></tr>
+</tbody></table></div>
+<p>生成の段階 G3 の入り口は全部を人が見るところから始め、自動の検査で足りると分かった種類から外す。</p>
+<hr>
+<h2 id="h7">7. ラインの出来を測る</h2>
+<p>いまの記録で出せるのは合格率とやり直しの回数で、費用と漏れた欠陥は記録していない。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>指標</th><th>中身</th><th>いまの記録</th></tr></thead><tbody>
+<tr><td>1 回目の合格率</td><td>最初の実行で検査とレビューを通った割合</td><td>task-log の l0・l1・l2 のやり直し回数から出せる</td></tr>
+<tr><td>最終の合格率・やり直しの回数</td><td>何回で通ったか</td><td>同上</td></tr>
+<tr><td>所要時間・費用</td><td>実行の時間とトークン</td><td>記録していない（コスト管理 X-10）</td></tr>
+<tr><td>人の介入</td><td>人が直した・差し戻した回数</td><td>PR のレビューから数えられる（集計していない）</td></tr>
+<tr><td>誤合格・漏れた欠陥</td><td>マージ後に見つかった不具合</td><td>記録していない</td></tr>
+<tr><td>レビュー待ち</td><td>人の承認を待つ PR の数と時間</td><td>数えられる（集計していない）</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h8">8. 採らない案</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>案</th><th>判断（案）</th></tr></thead><tbody>
+<tr><td>全部ダーク（例外も人を通さない）</td><td>採らない。会計・監査に関わる誤りを、人が誰も読まずに出すことになる</td></tr>
+<tr><td>1 つのエージェントに全部を任せる</td><td>採らない。タスクを小さく分け、流れ（グラフ）をライン側が持つ（Osmani）。1 実行を 1 タスクで終わる短いものにする（Cursor）</td></tr>
+<tr><td>過去の案件を似た文で検索する</td><td>採らない。項目で引く（<a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §7.1 と同じ）</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h9">この文書の管理</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-31（AI 駆動開発の将来像から分けた）</td></tr>
+<tr><td>ドキュメント種別</td><td>理解する頁（素案の根拠。<strong>決まったものではない</strong>）</td></tr>
+<tr><td>文書 ID</td><td><strong>AR-10</strong></td></tr>
+<tr><td>元の文書</td><td><strong>AR-06</strong></td></tr>
+<tr><td>領域</td><td>AI 駆動開発</td></tr>
+<tr><td>段階</td><td>事前整理</td></tr>
+<tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>対象</td><td>近い将来のラインの定義と出典・部品と技術・知識の回し方・タスク・例外の線引き・自動にする順・測り方</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a>（元の頁） / <a href="09-blueprint-reading.html">2 つのブループリントの読み方</a> / <a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> / <a href="../system-implementation-design.html">システムインプリメント設計</a></td></tr>
+</tbody></table></div>
+  <p class="updated">生成: 2027-01-01 00:51</p>
 </div>
 
 <div id="figBar">
