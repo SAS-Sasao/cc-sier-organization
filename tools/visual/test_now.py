@@ -127,33 +127,35 @@ class State(unittest.TestCase):
         t = t.replace("**", "").strip()
         return bool(cls.MARK.fullmatch(t) or cls.WORD.search(t) or cls.COUNT.search(t))
 
+    # 当てはめない図と、その理由
+    EXEMPT = {"a-02": "計画の根拠として、アプリごとの出来上がりを表す図。事前整理の計画だけに置く",
+              "y-07": "「未着手」は DX 推進指標のレベル 0 の正式な名前", "y-04": "他社の製品との比べで、△ は比べの記号",
+              "y-02": "価格の比べ。数字はブループリントの書き起こし", "b-09": "棚卸資産の説明で、「まだ」は製品の業務の状態"}
+
     def test_図(self):
-        from erp_figs_arch_d import ai_blueprint, env_loop_v2, software_factory
-        from erp_figs import architecture_v2, handoff_v2
-        from erp_figs_arch_a import system_landscape_v2, system_layers
-        from erp_figs_arch_b import data_matrix_v2, latency_map, manage_place
-        from erp_figs_arch_c import hub_plan_a, hub_plan_b
-        from erp_figs_now import future_loops, glue_future, now_loops
-        from erp_figs_impl_a import teams_overview_v2
-        from erp_figs_impl_b import case_types_v2, ddl_flow_v2, repos_aws_v2
-        from erp_figs_impl_c import standard_units_v2, std_axes_v2
-        from erp_figs_impl_d import doc_pipeline_v2, impl_map, stack_v2
-        from erp_figs_overview import overview_tate, overview_yoko
-        for f in (now_loops, future_loops, glue_future, ai_blueprint, software_factory, overview_yoko, overview_tate,
-                  env_loop_v2, teams_overview_v2, repos_aws_v2, case_types_v2, ddl_flow_v2, std_axes_v2, doc_pipeline_v2, impl_map,
-                  stack_v2, standard_units_v2, architecture_v2, handoff_v2, system_layers, system_landscape_v2, hub_plan_a, hub_plan_b,
-                  data_matrix_v2, manage_place, latency_map):
-            svg = f()
-            with self.subTest(f.__name__):
-                self.assertEqual([t for t in words(svg) + re.findall(r'aria-label="([^"]*)"', svg) if self.bad(t)], [])
+        """頁にある図の全部。新しい図も、足した時から見る。"""
+        seen = set()
+        for p in sorted(ERP.rglob("*.md")):
+            for did, svg in re.findall(r"<!-- diagram:(\S+) -->\n(.*?)<!-- /diagram:\1 -->", p.read_text(encoding="utf-8"), re.S):
+                if did in seen or did in self.EXEMPT:
+                    continue
+                seen.add(did)
+                with self.subTest(did, page=p.name):
+                    self.assertEqual([t for t in words(svg) + re.findall(r'aria-label="([^"]*)"', svg) if self.bad(t)], [])
+        self.assertGreater(len(seen), 50)
+
+    def test_DXレベルの図に自社の位置と判断の日付を書かない(self):
+        from erp_figs_arch_a import dx_level_map_v2
+        self.assertEqual([t for t in words(dx_level_map_v2()) if re.search("オーナー|自社|現在|いま|\\d+/\\d+", t)], [])
 
     def test_一覧の件数を図に書かない(self):
         """一覧は増減する。件数は、一覧の頁の表だけが持つ。「1 件にする」「1 件に付く」は決まりなので残す。"""
         from erp_figs_arch_b import data_matrix_v2, latency_map, manage_place
-        for f in (data_matrix_v2, manage_place, latency_map):
+        from erp_figs_arch_c import two_hubs
+        for f in (data_matrix_v2, manage_place, latency_map, two_hubs):
             svg = f()
             with self.subTest(f.__name__):
-                self.assertEqual([t for t in words(svg) + re.findall(r'aria-label="([^"]*)"', svg) if re.search(r"\d ?件(?!に(する|付く))|(ゴールデンマスタ|共通コード|共通トランザクション|個別アプリ) ?\d", t)], [])
+                self.assertEqual([t for t in words(svg) + re.findall(r'aria-label="([^"]*)"', svg) if re.search(r"\d ?件(?!に(する|付く))|(ゴールデン|ゴールデンマスタ|共通コード|共通トランザクション|個別アプリ) ?\d", t)], [])
 
     def test_文と表(self):
         for page in (Figures.AI, Figures.READ, Figures.IMPL):
