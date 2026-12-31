@@ -940,7 +940,7 @@ K9 は、取り込む・取り込まないの線引きを、次の案で置く�
   <rect x="322" y="2" width="440" height="70" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
   <text x="542" y="24.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">システムインプリメント設計（親）</text>
   <text x="542" y="41.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">必要な仕組み 35 項目（L-01〜L-21・X-01〜X-14）</text>
-  <text x="542" y="58.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">現状の突き合わせ・作る順・完了判定（L-10・X-08）</text>
+  <text x="542" y="58.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕組みの受け持ち・作る順・完了判定（L-10・X-08）</text>
   <text x="12" y="136" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">AI 駆動開発</text>
   <text x="12" y="155" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">Claude Code に何を置き、何を読ませて作らせるか</text>
   <text x="384" y="136" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">ソリューション</text>
@@ -996,7 +996,7 @@ K9 は、取り込む・取り込まないの線引きを、次の案で置く�
   <text x="914" y="392.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">L-18</text>
   <text x="380" y="352" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">02 から 03・04 への矢印 = 02 が使う設定・基盤</text>
   <text x="380" y="370" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">（承認と検査は 03、G3 の AWS は 04）</text>
-  <text x="0" y="606" text-anchor="start" font-size="12" font-weight="700" fill="var(--warn)">サブ設計がまだ無い仕組み: L-15・L-17（親 §5.2）</text>
+  <text x="0" y="606" text-anchor="start" font-size="12" font-weight="700" fill="var(--warn)">サブ設計が無い仕組み: L-15・L-17（親 §5.2）</text>
   <text x="10" y="642" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
   <rect x="50" y="630" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
   <text x="82" y="642" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">この文書（親）</text>

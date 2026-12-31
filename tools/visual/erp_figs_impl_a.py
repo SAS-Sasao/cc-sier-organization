@@ -79,7 +79,7 @@ def teams_overview_v2() -> str:
     f.text(TX[0] + TW / 2, 571, "（要件定義では使わない）", SUB, 400, M, "middle")
     cat = f.box(TX[1], 514, TW, 106, "仕様のカタログ\n（近い将来）", ["S3・Glue の業務文脈・", "AWS Context", "GitHub から同期（N44）"], future=True,
                 icon=("Amazon S3", "AWS Glue", "AWS", "GitHub"))
-    ver = f.box(TX[2], 514, TW, 106, "検証環境とエビデンス", ["IaC で作った環境で E2E", "（反映の権限は OIDC）", "エビデンスは S3", "（いまは Actions の成果物）"],
+    ver = f.box(TX[2], 514, TW, 106, "検証環境とエビデンス", ["IaC で作った環境で E2E", "（反映の権限は OIDC）", "エビデンスは S3", "（できるまでは Actions）"],
                 icon=("OpenID Connect", "Amazon S3", "GitHub Actions"))
     f.link(g2.bottom, cat.top, dash=True)
     f.link(g3.bottom, ver.top)

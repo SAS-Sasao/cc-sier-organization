@@ -216,11 +216,11 @@
 
 **図 O-08** 標準化の 2 軸（開発環境とプロダクト）
 
-2 つの標準化を左右の列で比べる。上の行から順に、対象・単位・変えると何が起きるか・決める時期・現状を読む。本書が扱うのは右の列である。
+2 つの標準化を左右の列で比べる。上の行から順に、対象・単位・変えると何が起きるか・決める時期を読む。本書が扱うのは右の列である。
 
 <!-- diagram:o-08 -->
 
-<svg viewBox="0 -28 1084 580" class="fit" data-name="12" role="img" aria-label="開発環境の標準化とプロダクトの標準化の比べ。開発環境はいつでも直せる。12 の単位があり、変えると開発のやり方が変わる。走りながら直してよい。現状は標準あり 5、一部 4、無し 3。プロダクトは後から直せない。8 の単位があり、変えると顧客のデータが影響を受けて移行が必要になる。概要設計までに決める（1 月の対象）。8 単位すべて未着手。先に決めるのはプロダクトの側。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 524" class="fit" data-name="12" role="img" aria-label="開発環境の標準化とプロダクトの標準化の比べ。開発環境はいつでも直せる。12 の単位があり、変えると開発のやり方が変わる。走りながら直してよい。プロダクトは後から直せない。8 の単位があり、変えると顧客のデータが影響を受けて移行が必要になる。概要設計までに決める（1 月の対象）。先に決めるのはプロダクトの側。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aO08" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bO08" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="56" width="1084" height="66" fill="var(--bg2)" stroke="var(--border)"/>
   <rect x="0" y="56" width="104" height="66" fill="var(--bg4)" stroke="var(--border)"/>
@@ -230,8 +230,6 @@
   <rect x="0" y="336" width="104" height="56" fill="var(--bg4)" stroke="var(--border)"/>
   <rect x="0" y="392" width="1084" height="56" fill="var(--bg4)" stroke="var(--border)"/>
   <rect x="0" y="392" width="104" height="56" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="0" y="448" width="1084" height="56" fill="var(--bg2)" stroke="var(--border)"/>
-  <rect x="0" y="448" width="104" height="56" fill="var(--bg4)" stroke="var(--border)"/>
   <text x="10" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">比べる点</text>
   <rect x="114" y="0" width="400" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="314" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">開発環境の標準化</text>
@@ -308,16 +306,10 @@
   <rect x="534" y="398" width="544" height="44" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="806" y="416" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計までに決める</text>
   <text x="806" y="433" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">1 月の対象</text>
-  <text x="9" y="481" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">現状</text>
-  <rect x="114" y="454" width="400" height="44" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="314" y="472" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">標準あり 5 / 一部 4 / 無し 3</text>
-  <text x="314" y="489" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">内訳は図 O-05</text>
-  <rect x="534" y="454" width="544" height="44" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="806" y="480.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">8 単位すべて未着手</text>
-  <text x="114" y="524" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">先に決めるのは右側。取り返しがつかないのは右側だから</text>
-  <text x="10" y="546" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
-  <rect x="50" y="534" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
-  <text x="82" y="546" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">本書が扱う側</text>
+  <text x="114" y="468" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">先に決めるのは右側。取り返しがつかないのは右側だから</text>
+  <text x="10" y="490" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
+  <rect x="50" y="478" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="82" y="490" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">本書が扱う側</text>
 </svg>
 
 <!-- /diagram:o-08 -->

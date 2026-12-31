@@ -329,7 +329,7 @@
 |---|---|---|---|---|---|---|
 | **E-01** | **システム全体構成（AWS サービスレベル）** | 使うサービス、入口 2 系統、データの流れ 13 本。前提 8 件を仮置き（表の下の補い） | [インフラ構成](architecture/03-infrastructure.md) | SVG | ★★ | **✅** |
 | E-02 | **ドキュメント配置** | MD 原本 → HTML / Word / PowerPoint | PJ 運営ガイド | SVG | ★★ | ⬜ |
-| **E-05** | **ドキュメントの変換** | Markdown 原本 → HTML / Word / PowerPoint。実装状況つき | [インプリメント設計「ドキュメント生成」](implementation/06-docs-generation.md) | SVG | ★★ | **✅** |
+| **E-05** | **ドキュメントの変換** | Markdown 原本 → HTML / Word / PowerPoint。書き出し方の未決つき | [インプリメント設計「ドキュメント生成」](implementation/06-docs-generation.md) | SVG | ★★ | **✅** |
 | E-03 | マルチテナント分離方式の比較 | 完全分離 / 共有 / 中間 | 概要設計書 | SVG | ★★ | ⬜ |
 
 表の補い:

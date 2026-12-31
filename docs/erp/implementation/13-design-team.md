@@ -668,7 +668,7 @@
   <text x="906" y="390.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">道具は N15 で決める</text>
   <rect x="1016.16" y="314" width="63.84" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="1048.08" y="327.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N15</text>
-  <text x="542" y="438" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">全体が案。生成器と db-migrate は作っていない。差分を取る道具の候補は Atlas・sqldef・Alembic（N15 で未決）</text>
+  <text x="542" y="438" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">全体が案。差分を取る道具の候補は Atlas・sqldef・Alembic（N15 で未決）</text>
   <text x="542" y="456" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">台帳を正本にし DDL を台帳から作る方針（AI 駆動開発の将来像 §7.3）を、実装の手順まで下ろしたもの</text>
   <text x="10" y="492" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
   <circle cx="59" cy="488" r="8" fill="var(--text)"/>

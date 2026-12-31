@@ -350,7 +350,7 @@
   <text x="986" y="554.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">IaC で作った環境で E2E</text>
   <text x="986" y="571.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">（反映の権限は OIDC）</text>
   <text x="986" y="588.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">エビデンスは S3</text>
-  <text x="986" y="605.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">（いまは Actions の成果物）</text>
+  <text x="986" y="605.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">（できるまでは Actions）</text>
   <text x="0" y="640" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">全体が案。3 チームは Claude Code で動く。チーム間はファイルとタグで渡し、会話では渡さない。環境は、インフラのリポジトリのチーム（infra-team）が IaC で作る</text>
   <text x="0" y="658" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">種別がマイグレか混在の案件は、要件定義の前にマイグレのチームも呼ぶ（マイグレーションのチームの図「案件の種別とチーム」）</text>
   <text x="10" y="688" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
