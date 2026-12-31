@@ -10,6 +10,7 @@
   §5.2 の走査対象:   docs/erp/**/*.md のうち文書 ID を持つもの（台帳・改版履歴・確認事項一覧を除く）
                      図（<!-- diagram:x --> 〜 <!-- /diagram:x -->）とメタ表は読まない
   改版履歴と確認事項一覧には、索引から飛ぶ目印も「## 文書 ID 題」の直前に置く
+  頁の「更新日」の行は、改版履歴のその頁の最後の日にそろえる（行の無い頁はそのまま）
 
 使い方: python3 tools/erp/build-ledger-index.py [--check]
   --check  書き換えずに、索引が古ければ exit 1
@@ -107,6 +108,11 @@ def link(doc_id, title):
     return f"[{doc_name(doc_id, title)}](#{doc_id.lower()})"
 
 
+def updated(page, last):
+    """頁の「更新日」の行を、改版履歴の最後の日にする。行の無い頁はそのまま。"""
+    return page if last == "—" else re.sub(r"^(\| 更新日 \| )\d{4}-\d{2}-\d{2}", rf"\g<1>{last}", page, count=1, flags=re.M)
+
+
 def history_index(text):
     rows = ["| 文書 | 最後の変更 | 件数 |", "|---|---|---|"]
     for i, title, body in sections(text):
@@ -176,6 +182,17 @@ def build():
     for p, mark, index in ((HISTORY, "history:index", history_index), (ITEMS, "items:index", items_index)):
         t = p.read_text(encoding="utf-8")
         out[p] = (t, fill(anchors(t), mark, index(t)))
+    history = HISTORY.read_text(encoding="utf-8")
+    last = dict(re.findall(r"^\| \[[^\]]+\]\(#([a-z]{2}-\d{2})\) \| (\S+) \|", history_index(history), re.M))
+    for i, _, body in sections(history):
+        m = re.search(r"^文書: \[.*\]\(([^)]+[.]md)\)", body, re.M)
+        if not m or not (ERP / m.group(1)).is_file():
+            stop(f"改版履歴の {i} の「文書:」の行が指す頁が無い")
+        p = ERP / m.group(1)
+        old, new = out.get(p) or (p.read_text(encoding="utf-8"),) * 2
+        new = updated(new, last[i.lower()])
+        if p in out or old != new:
+            out[p] = (old, new)
     return out
 
 
@@ -183,7 +200,7 @@ def main():
     stale = {p: new for p, (old, new) in build().items() if old != new}
     if "--check" in sys.argv:
         if stale:
-            print("台帳の索引が古い（" + "・".join(p.name for p in stale) + "）: python3 tools/erp/build-ledger-index.py で書き出す")
+            print("台帳の索引か頁の更新日が古い（" + "・".join(p.name for p in stale) + "）: python3 tools/erp/build-ledger-index.py で書き出す")
             sys.exit(1)
         sys.exit(0)
     for p, new in stale.items():
