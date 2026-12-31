@@ -242,7 +242,7 @@
   <rect x="0" y="0" width="356" height="166" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <g><title>GitHub</title><rect x="6.0" y="59.5" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(9.1,62.6) scale(0.65833) translate(-0,-0)"><g fill="#181717"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></g></g></g>
   <g><title>Claude</title><rect x="6.0" y="84.5" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(9.1,87.6) scale(0.65833) translate(-0,-0)"><g fill="#D97757"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></g></g></g>
-  <text x="38" y="28.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">汎用版のリポジトリ（写して同期する）</text>
+  <text x="38" y="28.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">汎用版のリポジトリ（写して同期する）</text>
   <text x="38" y="45.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">Skill: req-team・design-team・build-loop</text>
   <text x="38" y="62.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">req-extract・estimate・design-docs</text>
   <text x="38" y="79.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">trace-check・spec-gen・test-plan</text>
@@ -253,7 +253,7 @@
   <rect x="364" y="0" width="356" height="166" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <g><title>GitHub</title><rect x="370.0" y="59.5" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(373.1,62.6) scale(0.65833) translate(-0,-0)"><g fill="#181717"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></g></g></g>
   <g><title>Claude</title><rect x="370.0" y="84.5" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(373.1,87.6) scale(0.65833) translate(-0,-0)"><g fill="#D97757"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></g></g></g>
-  <text x="402" y="28.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">アプリのリポジトリ（案件ごと）</text>
+  <text x="402" y="28.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">アプリのリポジトリ（案件ごと）</text>
   <text x="402" y="45.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">CLAUDE.md（200 行未満）。中身はチームと</text>
   <text x="402" y="62.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">触ってよい場所・人の関門・やってはいけない</text>
   <text x="402" y="79.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">こと・完了の言い方</text>
@@ -263,73 +263,73 @@
   <text x="402" y="147.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">.claude/settings.json・.mcp.json（版を固定）</text>
   <rect x="728" y="0" width="356" height="166" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <g><title>Claude</title><rect x="734.0" y="72.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(737.1,75.1) scale(0.65833) translate(-0,-0)"><g fill="#D97757"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></g></g></g>
-  <text x="766" y="62.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">各人の手元（~/.claude/）</text>
+  <text x="766" y="62.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">各人の手元（~/.claude/）</text>
   <text x="766" y="79.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">Agent Teams を有効にする設定</text>
   <text x="766" y="96.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">（実験的。要件定義と設計の人だけ）</text>
   <text x="766" y="113.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">表示の好み</text>
   <text x="30" y="192" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">hooks が効く時点（上から下へ、1 セッションの流れ）</text>
   <text x="39" y="233" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">SessionStart</text>
   <rect x="212" y="207" width="280" height="42" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="352" y="233" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">H1 状態を読む</text>
+  <text x="352" y="233" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">H1 状態を読む</text>
   <text x="39" y="281" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">UserPromptSubmit</text>
   <rect x="212" y="255" width="280" height="42" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="352" y="272.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">H2 顧客名</text>
+  <text x="352" y="272.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">H2 顧客名</text>
   <text x="352" y="289.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">警告</text>
   <text x="39" y="329" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">PreToolUse</text>
   <rect x="212" y="303" width="280" height="42" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
-  <text x="352" y="320.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">H3 仕様書の書き換え</text>
+  <text x="352" y="320.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">H3 仕様書の書き換え</text>
   <text x="352" y="337.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">止める</text>
   <rect x="502" y="303" width="280" height="42" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="642" y="320.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">H4 force push・本番</text>
+  <text x="642" y="320.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">H4 force push・本番</text>
   <text x="642" y="337.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">止める</text>
   <rect x="792" y="303" width="280" height="42" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="932" y="320.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">H12 書いてよい場所</text>
+  <text x="932" y="320.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">H12 書いてよい場所</text>
   <text x="932" y="337.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">止める</text>
   <text x="39" y="377" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">PostToolUse</text>
   <rect x="212" y="351" width="280" height="42" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="352" y="368.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">H5 整形・lint・構文</text>
+  <text x="352" y="368.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">H5 整形・lint・構文</text>
   <text x="352" y="385.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">警告</text>
   <rect x="502" y="351" width="280" height="42" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="642" y="368.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">H13 MCP の出力を伏せる</text>
+  <text x="642" y="368.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">H13 MCP の出力を伏せる</text>
   <text x="642" y="385.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">置き換える</text>
   <text x="39" y="425" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">SubagentStop</text>
   <rect x="212" y="399" width="280" height="42" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="352" y="416.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">H7 出力の形・証拠</text>
+  <text x="352" y="416.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">H7 出力の形・証拠</text>
   <text x="352" y="433.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">続けさせる</text>
   <text x="39" y="464.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">TaskCompleted</text>
   <text x="39" y="481.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">TeammateIdle</text>
   <rect x="212" y="447" width="280" height="42" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="352" y="464.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">H8 成果物と検査</text>
+  <text x="352" y="464.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">H8 成果物と検査</text>
   <text x="352" y="481.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">TaskCompleted で止める</text>
   <rect x="502" y="447" width="280" height="42" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="642" y="464.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">H9 未提出なら続ける</text>
+  <text x="642" y="464.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">H9 未提出なら続ける</text>
   <text x="642" y="481.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">TeammateIdle で続けさせる</text>
   <text x="39" y="521" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">Stop</text>
   <rect x="212" y="495" width="280" height="42" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="352" y="512.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">H6 速い検査</text>
+  <text x="352" y="512.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">H6 速い検査</text>
   <text x="352" y="529.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">続けさせる</text>
   <text x="39" y="569" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">PreCompact</text>
   <rect x="212" y="543" width="280" height="42" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="352" y="569" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">H10 途中の状態</text>
+  <text x="352" y="569" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">H10 途中の状態</text>
   <text x="39" y="617" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">SessionEnd</text>
   <rect x="212" y="591" width="280" height="42" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="352" y="617" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">H11 実行の記録</text>
+  <text x="352" y="617" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">H11 実行の記録</text>
   <circle cx="12" cy="216" r="8" fill="var(--text)"/>
   <circle cx="12" cy="624" r="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.6"/><circle cx="12" cy="624" r="5" fill="var(--text)"/>
   <rect x="1100" y="0" width="364" height="201" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="1110" y="71.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">H3 が要の理由</text>
+  <text x="1110" y="71.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">H3 が要の理由</text>
   <text x="1110" y="88.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">AI は、通らないテストを消す・期待値を書き換える・</text>
   <text x="1110" y="105.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">検査の仕掛けを触る近道を取ることがある。合格の条件</text>
   <text x="1110" y="122.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">（仕様書と期待値）を、ループの中の AI が変えられない</text>
   <text x="1110" y="139.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">場所に置く（agent_type で判定）</text>
   <rect x="1100" y="217" width="364" height="201" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="1110" y="288.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">公式の決まり（2026-12-18 に確認）</text>
+  <text x="1110" y="288.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">公式の決まり（2026-12-18 に確認）</text>
   <text x="1110" y="305.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">Stop で続けさせるのは連続 8 回で打ち切り</text>
   <text x="1110" y="322.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">（環境変数で変更可）</text>
   <text x="1110" y="339.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">TaskCompleted・TeammateIdle は終了コード 2 で</text>
   <text x="1110" y="356.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">完了を止めて差し戻す（Agent Teams）</text>
   <rect x="1100" y="434" width="364" height="201" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="1110" y="514" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">Subagent の定義に書いた hooks</text>
+  <text x="1110" y="514" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">Subagent の定義に書いた hooks</text>
   <text x="1110" y="531" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">プロジェクトの Subagent では -p で動かず、</text>
   <text x="1110" y="548" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">Plugin の Subagent では無視される</text>
   <text x="1110" y="565" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">→ 案件の設定（settings.json）に置く</text>

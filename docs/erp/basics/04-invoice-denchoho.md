@@ -246,19 +246,19 @@
   <defs><marker id="aIA3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bIA3" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M517 126 L517 82" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aIA3)"/>
   <rect x="10" y="10" width="280" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="150" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">売上時に受け取った消費税</text>
+  <text x="150" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">売上時に受け取った消費税</text>
   <text x="150" y="59" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">売った分</text>
   <rect x="354" y="10" width="326" height="72" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
-  <text x="517" y="33.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">仕入等で支払った消費税</text>
+  <text x="517" y="33.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">仕入等で支払った消費税</text>
   <text x="517" y="50.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">買った分。これを差し引くのが</text>
   <text x="517" y="67.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">「仕入税額控除」</text>
   <rect x="744" y="10" width="330" height="72" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="909" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">納付する税額</text>
+  <text x="909" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">納付する税額</text>
   <text x="909" y="59" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">差し引いた残り</text>
   <text x="322" y="54" text-anchor="middle" font-size="26" font-weight="700" fill="var(--muted)">−</text>
   <text x="712" y="54" text-anchor="middle" font-size="22" font-weight="700" fill="var(--muted)">＝</text>
   <path d="M404.0,126.0 H630.0 V176.0 C573.5,164.0 517.0,188.0 460.5,176.0 S404.0,176.0 404.0,176.0 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.3"/>
-  <text x="517" y="145.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">インボイスの保存</text>
+  <text x="517" y="145.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">インボイスの保存</text>
   <text x="517" y="162.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">控除を受ける条件</text>
   <text x="527" y="108" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">保存が必要</text>
   <text x="660" y="150" text-anchor="start" font-size="12" font-weight="700" fill="var(--warn)">インボイスが無い仕入れ・経費は、</text>

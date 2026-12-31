@@ -294,16 +294,16 @@
   <path d="M225 52 L225 92" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aIA6)"/>
   <path d="M774 26 L350 26 L350 92" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aIA6)"/>
   <rect x="120" y="0" width="210" height="52" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="225" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">基準日 2026-04-15</text>
+  <text x="225" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">基準日 2026-04-15</text>
   <text x="225" y="39" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">この日の所属を聞く</text>
   <rect x="774" y="0" width="300" height="52" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="924" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">12 月に 4 月分の明細を再発行</text>
+  <text x="924" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">12 月に 4 月分の明細を再発行</text>
   <text x="924" y="39" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">基準日は 4 月のまま</text>
   <rect x="120" y="92" width="520" height="56" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="380" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">営業部</text>
+  <text x="380" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">営業部</text>
   <text x="380" y="133" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">valid_to = 10/1（この日は含まない）</text>
   <rect x="640" y="92" width="434" height="56" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="857" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">管理部</text>
+  <text x="857" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">管理部</text>
   <text x="857" y="133" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">valid_from = 10/1。次の発令が無ければ無期限</text>
   <text x="10" y="116" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">社員の</text>
   <text x="10" y="134" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">所属</text>

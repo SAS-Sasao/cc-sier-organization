@@ -221,6 +221,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .fig>svg.fit{--used:89px;max-height:max(400px,calc(100vh - var(--used)));max-height:max(400px,calc(100dvh - var(--used)));}
   .fig-switch>.fig>svg.fit{--used:117px;}
 }
+/* 広い画面: 白い紙を画面に合わせて広げ、横長の図だけが使う。文章と表は今までの幅のまま、紙の中央に置く。
+   紙は 1180（文章 1114 + 左右 32 + 線 2）から 1780 まで。--side は文章の左右の余白 */
+@media screen and (min-width:1367px){
+  .wrap{--sheet:min(100vw - 96px,1780px);--side:calc((var(--sheet) - 1116px)/2);max-width:var(--sheet);padding-left:var(--side);padding-right:var(--side);}
+  .topbar,.band{margin-left:calc(-1*var(--side));margin-right:calc(-1*var(--side));padding-left:var(--side);padding-right:var(--side);}
+  .wrap>.fig.wide,.wrap>.fig-switch:has(>.fig.wide){margin-left:calc(32px - var(--side));margin-right:calc(32px - var(--side));}
+  .fig.wide>svg.fit{max-width:calc(var(--vb)*1px) !important;}
+}
 </style>
 </head>
 <body>
@@ -703,41 +711,41 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="138" y="629.5" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">管理ドキュメント（全フェーズで使う）</text>
   <text x="138" y="647.5" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">F-1 未決事項台帳 ／ PJ 運営ガイド ／ F-3 WBS・体制図</text>
   <rect x="139" y="47" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="220" y="73.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">企画書 A-1〜A-9</text>
+  <text x="220" y="73.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">企画書 A-1〜A-9</text>
   <text x="220" y="90.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">背景・市場・競合</text>
   <text x="220" y="107.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">価格・ロードマップ</text>
   <rect x="331" y="139" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="412" y="157" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">業務要件定義書</text>
+  <text x="412" y="157" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">業務要件定義書</text>
   <text x="412" y="174" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">業務一覧・業務フロー・</text>
   <text x="412" y="191" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">法令要件</text>
   <text x="412" y="208" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">B-2〜B-4 ほか</text>
   <rect x="523" y="231" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="604" y="257.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">システム要件定義書</text>
+  <text x="604" y="257.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">システム要件定義書</text>
   <text x="604" y="274.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">機能一覧・権限・非機能</text>
   <text x="604" y="291.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">C-1・C-3・D-1 ほか</text>
   <rect x="523" y="323" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="604" y="349.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概念データモデル</text>
+  <text x="604" y="349.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">概念データモデル</text>
   <text x="604" y="366.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">主要エンティティと関連</text>
   <text x="604" y="383.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">C-4</text>
   <rect x="715" y="323" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="796" y="349.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">論理データモデル</text>
+  <text x="796" y="349.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">論理データモデル</text>
   <text x="796" y="366.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">共通マスタ・テナント方式</text>
   <text x="796" y="383.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">G-1（案）</text>
   <rect x="523" y="415" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="604" y="433" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">外部 IF 一覧</text>
+  <text x="604" y="433" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">外部 IF 一覧</text>
   <text x="604" y="450" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">内部 8 / 外部 11 /</text>
   <text x="604" y="467" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">商流 3</text>
   <text x="604" y="484" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">C-5</text>
   <rect x="715" y="415" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="796" y="441.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">外部 IF 設計</text>
+  <text x="796" y="441.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">外部 IF 設計</text>
   <text x="796" y="458.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">項目・電文・エラー処理</text>
   <text x="796" y="475.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">G-2（案）</text>
   <rect x="715" y="511" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="796" y="537.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">アーキテクチャ方針</text>
+  <text x="796" y="537.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">アーキテクチャ方針</text>
   <text x="796" y="554.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">全体図 A-01 の確定版</text>
   <text x="796" y="571.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">G-3（案）</text>
   <rect x="907" y="511" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="988" y="546" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">詳細設計・実装</text>
+  <text x="988" y="546" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">詳細設計・実装</text>
   <text x="988" y="563" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ここから先</text>
   <text x="418" y="274" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">法令要件</text>
   <text x="10" y="686" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">成果物名は正式決定前の呼び名。（案）の付く ID は、概要設計の成果物の案</text>
@@ -800,7 +808,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="system-implementation-design.html">システムインプリメント設計</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2027-01-01 01:08</p>
+  <p class="updated">生成: 2027-01-01 01:34</p>
 </div>
 
 <div id="figBar">

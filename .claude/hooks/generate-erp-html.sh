@@ -219,7 +219,10 @@ def md_to_html(body, slugs):
                 # SVG は横スクロールできる箱に入れる。幅の広い図を画面幅に
                 # 押し込むと、縮小されて文字が読めなくなるため（min-width と対で効く）
                 if opener == '<svg':
-                    out.append('<div class="fig">')
+                    # 本文の幅（1084）より横に長い図は、広い画面で本文より広く見せる（FIT_CSS の「広い画面」）
+                    vb = re.search(r'viewBox="\S+ \S+ ([\d.]+) ', stripped)
+                    wide = vb and 'class="fit"' in stripped and float(vb[1]) > 1084
+                    out.append(f'<div class="fig wide" style="--vb:{vb[1]}">' if wide else '<div class="fig">')
                 if closer in stripped:          # 1 行で閉じている
                     out.append(line)
                     if opener == '<svg':
@@ -722,6 +725,14 @@ FIT_CSS = """
 @media screen and (min-width:1125px) and (min-height:560px){
   .fig>svg.fit{--used:89px;max-height:max(400px,calc(100vh - var(--used)));max-height:max(400px,calc(100dvh - var(--used)));}
   .fig-switch>.fig>svg.fit{--used:117px;}
+}
+/* 広い画面: 白い紙を画面に合わせて広げ、横長の図だけが使う。文章と表は今までの幅のまま、紙の中央に置く。
+   紙は 1180（文章 1114 + 左右 32 + 線 2）から 1780 まで。--side は文章の左右の余白 */
+@media screen and (min-width:1367px){
+  .wrap{--sheet:min(100vw - 96px,1780px);--side:calc((var(--sheet) - 1116px)/2);max-width:var(--sheet);padding-left:var(--side);padding-right:var(--side);}
+  .topbar,.band{margin-left:calc(-1*var(--side));margin-right:calc(-1*var(--side));padding-left:var(--side);padding-right:var(--side);}
+  .wrap>.fig.wide,.wrap>.fig-switch:has(>.fig.wide){margin-left:calc(32px - var(--side));margin-right:calc(32px - var(--side));}
+  .fig.wide>svg.fit{max-width:calc(var(--vb)*1px) !important;}
 }
 """
 

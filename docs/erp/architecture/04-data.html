@@ -221,6 +221,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .fig>svg.fit{--used:89px;max-height:max(400px,calc(100vh - var(--used)));max-height:max(400px,calc(100dvh - var(--used)));}
   .fig-switch>.fig>svg.fit{--used:117px;}
 }
+/* 広い画面: 白い紙を画面に合わせて広げ、横長の図だけが使う。文章と表は今までの幅のまま、紙の中央に置く。
+   紙は 1180（文章 1114 + 左右 32 + 線 2）から 1780 まで。--side は文章の左右の余白 */
+@media screen and (min-width:1367px){
+  .wrap{--sheet:min(100vw - 96px,1780px);--side:calc((var(--sheet) - 1116px)/2);max-width:var(--sheet);padding-left:var(--side);padding-right:var(--side);}
+  .topbar,.band{margin-left:calc(-1*var(--side));margin-right:calc(-1*var(--side));padding-left:var(--side);padding-right:var(--side);}
+  .wrap>.fig.wide,.wrap>.fig-switch:has(>.fig.wide){margin-left:calc(32px - var(--side));margin-right:calc(32px - var(--side));}
+  .fig.wide>svg.fit{max-width:calc(var(--vb)*1px) !important;}
+}
 </style>
 </head>
 <body>
@@ -440,7 +448,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>図 A-04</strong> 汎化したデータモデル</p>
 <p>縦はデータの層（§1.1）、横は主題（§1.2）で、升目にエンティティを区分（§3.1）ごとの箱でまとめた。箱には代表の名前と件数を書き、線はまとまりの間の参照を表す。全社 ID を持つリソースを、関係・ルール・伝票が指す。線は、鳥の足の側が参照する側（多）、縦棒の側が参照される側（1）である。</p>
 <!-- diagram:a-04 -->
-<div class="fig">
+<div class="fig wide" style="--vb:1620">
 <svg viewBox="0 -28 1620 800" class="fit" data-name="14" role="img" aria-label="汎化したデータモデル。縦はリファレンス・リソース・関係・ビジネスルール・トランザクションと残高の 5 層、横は自社組織・取引先・品目・横断の 4 主題。升目ごとに代表の名前と件数を書き、63 件のうち MDM の外の 1 件を除く 62 件を入れた。区分はゴールデンマスタ 23、共通コード 14、共通トランザクション 4（仮）、個別アプリ 21。線は参照で、鳥の足が多の側。会社と取引先は法人を指す（推奨案。N2 で未決）。所属などの関係は会社・組織の升目を、取引口座は取引先と会社を、品目×拠点は品目と拠点を、取引条件は取引口座を、単位換算と在庫ルールは品目を、在庫の移動は品目×拠点を指す。伝票の連結は各アプリの伝票と在庫を結ぶ。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aDMX" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bDMX" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="130" y="0" width="290" height="28" rx="4" fill="var(--bg4)" stroke="none"/>
@@ -1084,7 +1092,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>関連</td><td><a href="14-entity-list.html">エンティティの一覧</a> / <a href="15-transaction-items.html">取引の仕分けと項目</a> / <a href="00-overview.html">アーキテクチャ全体像</a> / <a href="02-system.html">システム構成</a> / <a href="05-data-future.html">データの置き場所と管理</a> / <a href="13-data-meaning.html">データの意味の管理</a>（本書の仕分けをカタログにどう載せるか） / <a href="03-infrastructure.html">インフラ構成</a>（スキーマの割り当て） / <a href="../basics/03-master-rireki.html">ERP 入門「マスタと履歴」</a> / <a href="../requirements-deliverables.html">成果物一覧</a>（C-4 概念データモデル）</td></tr>
 </tbody></table></div>
 <p>章と節の番号が飛ぶのは、2026-12-31 に頁を分けたためである（旧 §3.3 はエンティティの一覧へ、旧 §5 は取引の仕分けと項目へ移した）。</p>
-  <p class="updated">生成: 2027-01-01 01:31</p>
+  <p class="updated">生成: 2027-01-01 01:34</p>
 </div>
 
 <div id="figBar">

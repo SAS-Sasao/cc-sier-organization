@@ -28,6 +28,9 @@ const NAME_MIN = 9;
 const SMALL_OK = JSON.parse(readFileSync(new URL('./small-ok.json', import.meta.url), 'utf8'));
 // 図の中の一番小さい字（図の座標での px）。図の道具の SUB と同じ
 const TEXT_MIN = 12;
+// この幅（px）を超える画面では、白い紙を広げて横長の図に使う。文章と表は TEXT_WIDTH のまま
+const PAPER = 1366;
+const TEXT_WIDTH = 1114;
 // ブラウザの倍率。この倍率に上げたら、図の字も縮めない大きさ × 倍率になること
 const SCALES = [1.5, 2];
 
@@ -91,6 +94,12 @@ function pressSwitch([n, k]) {
 
 /** 図を 1 枚ずつ（切り替えで隠れている図は出してから）、上の帯・ボタン・枠を含めた高さと、表示の箱の名前の大きさを測る。 */
 function oneScreen() {
+  // 図の座標での字の大きさ。tspan と、縮める変形も含める
+  const px = (t, s) => {
+    const a = t.getScreenCTM(), b = s.getScreenCTM();
+    return Math.round(parseFloat(getComputedStyle(t).fontSize) * Math.hypot(a.a, a.b) / Math.hypot(b.a, b.b) * 10) / 10;
+  };
+  const icon = (t) => t.matches('g .mk') && t.textContent.length === 1;      // 図の道具が付けた、アイコンの 1 文字の印（社外の人の「外」）
   const bar = document.querySelector('.topbar')?.getBoundingClientRect().height ?? 0;
   return [...document.querySelectorAll('.fig>svg')].map((s) => {
     const w = s.closest('.fig-switch');
@@ -103,13 +112,20 @@ function oneScreen() {
       k,
       full: parseFloat(getComputedStyle(s).maxWidth) / s.viewBox.baseVal.width,      // 縮めないときの倍率
       name: Number(s.dataset.name),              // 図の道具が書いた、一番小さい箱の名前の大きさ
-      bold: [...s.querySelectorAll('text[font-weight="700"]')].map((t) => parseFloat(getComputedStyle(t).fontSize)),
-      // アイコンの中の 1 文字の印（社外の人の「外」）は、読む字でなく記号なので除く
-      least: Math.min(...[...s.querySelectorAll('text')].filter((t) => !(t.closest('g') && t.textContent.length === 1)).map((t) => parseFloat(getComputedStyle(t).fontSize))),
+      width: Math.round(r.width),
+      long: s.viewBox.baseVal.width > r.width + 1 && s.viewBox.baseVal.width > 1084,
+      names: [...s.querySelectorAll('text.nm')].map((t) => px(t, s)),        // 図の道具が印を付けた、箱の名前
+      bold: [...s.querySelectorAll('text[font-weight="700"]')].filter((t) => !icon(t)).map((t) => px(t, s)),
+      least: Math.min(...[...s.querySelectorAll('text,tspan')].filter((t) => !icon(t)).map((t) => px(t, s))),
       small: s.dataset.small ?? null,
       own: !!s.dataset.small && !!s.querySelector(`#a${CSS.escape(s.dataset.small)}`),      // 図の中の矢じりの id が、名乗った uid と合うか
     };
   });
+}
+
+/** 文章・見出し・表の、いちばん広い物の幅。 */
+function textWidth() {
+  return Math.round(Math.max(0, ...[...document.querySelectorAll('.wrap>p,.wrap>h2,.wrap>h3,.wrap>ul,.wrap>ol,.wrap>.table-wrap')].map((e) => e.getBoundingClientRect().width)));
 }
 
 /** 図の枠（.fig）の外にある図。枠の外だと、大きさも「拡大」のボタンも確かめられない。 */
@@ -248,12 +264,16 @@ for (const file of files) {
         const min = f.small && f.own && SMALL_OK[f.small]?.[0];
         if (f.small && !min) findings.push(`FAIL ${at}は下限の例外を名乗るが、例外の一覧（small-ok.json）に無い（${f.small}）`);
         if (f.name && !f.bold.includes(f.name)) findings.push(`FAIL ${at}の data-name=${f.name} の太字が図に無い。図は tools/visual の道具で作る`);
+        if (f.name && f.names.length && Math.min(...f.names) !== f.name) findings.push(`FAIL ${at}の data-name=${f.name} が違う（一番小さい箱の名前は ${Math.min(...f.names)}px）`);
+        if (note.width > PAPER && f.long && f.width <= 1084 && note.height - f.height > 12) findings.push(`FAIL ${at}が広い画面でも本文の幅のまま（${f.width}px）`);
         if (f.least < TEXT_MIN) findings.push(`FAIL ${at}に ${TEXT_MIN}px より小さい字がある（${f.least}px）`);
         if (f.height > note.height) findings.push(`FAIL ${at}が 1 画面に入らない（上の帯を含めて ${f.height}px）`);
         if (!f.name) findings.push(`FAIL ${at}に箱の名前の大きさ（data-name）が無い。図は tools/visual の道具で作る`);
         else if (px < (min || NAME_MIN)) findings.push(`FAIL ${at}の箱の名前が ${px}px（下限 ${min || NAME_MIN}px）。横長に組み直す`);
         else if (px < NAME_MIN) findings.push(`WARN ${at}の箱の名前が ${px}px（下限の例外）`);
       }
+      const text = await page.evaluate(textWidth);
+      if (text > TEXT_WIDTH) findings.push(`FAIL ${file} [${note.width}×${note.height}] 文章の幅が ${text}px（${TEXT_WIDTH}px まで。広げるのは横長の図だけ）`);
       // 倍率を上げると、表示域はその分狭く低くなる
       for (const z of SCALES) {
         await page.setViewportSize({ width: Math.floor(note.width / z), height: Math.floor(note.height / z) });

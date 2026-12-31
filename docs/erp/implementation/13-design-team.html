@@ -221,6 +221,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .fig>svg.fit{--used:89px;max-height:max(400px,calc(100vh - var(--used)));max-height:max(400px,calc(100dvh - var(--used)));}
   .fig-switch>.fig>svg.fit{--used:117px;}
 }
+/* 広い画面: 白い紙を画面に合わせて広げ、横長の図だけが使う。文章と表は今までの幅のまま、紙の中央に置く。
+   紙は 1180（文章 1114 + 左右 32 + 線 2）から 1780 まで。--side は文章の左右の余白 */
+@media screen and (min-width:1367px){
+  .wrap{--sheet:min(100vw - 96px,1780px);--side:calc((var(--sheet) - 1116px)/2);max-width:var(--sheet);padding-left:var(--side);padding-right:var(--side);}
+  .topbar,.band{margin-left:calc(-1*var(--side));margin-right:calc(-1*var(--side));padding-left:var(--side);padding-right:var(--side);}
+  .wrap>.fig.wide,.wrap>.fig-switch:has(>.fig.wide){margin-left:calc(32px - var(--side));margin-right:calc(32px - var(--side));}
+  .fig.wide>svg.fit{max-width:calc(var(--vb)*1px) !important;}
+}
 </style>
 </head>
 <body>
@@ -452,10 +460,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M782 614 L782 640" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aDT)"/>
   <rect x="208" y="0" width="876" height="56" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <g><title>Claude</title><rect x="214.0" y="17.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(217.1,20.1) scale(0.65833) translate(-0,-0)"><g fill="#D97757"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></g></g></g>
-  <text x="660" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">リード: 設計の担当のセッション（Claude Code） + Skill design-team</text>
+  <text x="660" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">リード: 設計の担当のセッション（Claude Code） + Skill design-team</text>
   <text x="660" y="41" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">要件の版を固定して読む。割り振り、ID のつながりを検査する（Skill trace-check）</text>
   <rect x="0" y="80" width="180" height="342" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="90" y="213" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">入力</text>
+  <text x="90" y="213" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">入力</text>
   <text x="90" y="230" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">承認済みの要件</text>
   <text x="90" y="247" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">（タグ req/vN）</text>
   <text x="90" y="264" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">知識（K1〜K9）</text>
@@ -463,21 +471,21 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="90" y="298" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">プロダクトの標準</text>
   <text x="216" y="101" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">構造とデータ</text>
   <rect x="216" y="116" width="278" height="76" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="355" y="133" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">system-architect</text>
+  <text x="355" y="133" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">system-architect</text>
   <text x="355" y="150" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">アーキテクチャと諸元</text>
   <text x="355" y="167" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">C4 のコンテナ図・配置・ADR</text>
   <text x="355" y="184" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">C4・arc42（横断の概念）</text>
   <circle cx="222" cy="112" r="9" fill="var(--text)"/>
   <text x="222" y="116.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">1</text>
   <rect x="507" y="116" width="278" height="76" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="646" y="133" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">data-architect</text>
+  <text x="646" y="133" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">data-architect</text>
   <text x="646" y="150" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">データ設計</text>
   <text x="646" y="167" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">エンティティ定義の YAML・ER・CRUD</text>
   <text x="646" y="184" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">特許庁: エンティティ一覧・定義</text>
   <circle cx="513" cy="112" r="9" fill="var(--text)"/>
   <text x="513" y="116.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">2</text>
   <rect x="798" y="116" width="278" height="76" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="937" y="133" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">module-designer</text>
+  <text x="937" y="133" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">module-designer</text>
   <text x="937" y="150" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">モジュール構成とクラス</text>
   <text x="937" y="167" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">層・依存の向き・主要なクラス</text>
   <text x="937" y="184" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">arc42: ビルディングブロック</text>
@@ -485,21 +493,21 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="804" y="116.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">2</text>
   <text x="216" y="212" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">機能・画面・IF</text>
   <rect x="216" y="227" width="278" height="76" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="355" y="244" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">function-designer</text>
+  <text x="355" y="244" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">function-designer</text>
   <text x="355" y="261" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">機能とバッチ</text>
   <text x="355" y="278" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">機能一覧・機能設計書・バッチ</text>
   <text x="355" y="295" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">特許庁: 機能一覧・バッチ一覧</text>
   <circle cx="222" cy="223" r="9" fill="var(--text)"/>
   <text x="222" y="227.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">2</text>
   <rect x="507" y="227" width="278" height="76" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="646" y="244" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">ux-designer</text>
+  <text x="646" y="244" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">ux-designer</text>
   <text x="646" y="261" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">画面と帳票（UI/UX）</text>
   <text x="646" y="278" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">画面一覧・遷移図・画面設計書</text>
   <text x="646" y="295" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">特許庁: 画面一覧・遷移図</text>
   <circle cx="513" cy="223" r="9" fill="var(--text)"/>
   <text x="513" y="227.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">2</text>
   <rect x="798" y="227" width="278" height="76" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="937" y="244" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">interface-designer</text>
+  <text x="937" y="244" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">interface-designer</text>
   <text x="937" y="261" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">IF と API・入出力</text>
   <text x="937" y="278" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">外部 IF・API・データフロー</text>
   <text x="937" y="295" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">特許庁: 外部 IF・サービス IF</text>
@@ -507,28 +515,28 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="804" y="227.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">2</text>
   <text x="216" y="323" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">AI 用の設計書</text>
   <rect x="216" y="338" width="278" height="76" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="355" y="355" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">spec-writer</text>
+  <text x="355" y="355" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">spec-writer</text>
   <text x="355" y="372" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">AI 用の設計書</text>
   <text x="355" y="389" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Gherkin のシナリオと詳細 YAML</text>
   <text x="355" y="406" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">BDD（発見・定式化・自動化）</text>
   <circle cx="222" cy="334" r="9" fill="var(--text)"/>
   <text x="222" y="338.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">3</text>
   <rect x="507" y="338" width="278" height="76" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="646" y="355" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">test-designer</text>
+  <text x="646" y="355" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">test-designer</text>
   <text x="646" y="372" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">単体テスト仕様</text>
   <text x="646" y="389" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">パターン網羅と期待値（UT）</text>
   <text x="646" y="406" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">同値・境界値・決定表・状態遷移</text>
   <circle cx="513" cy="334" r="9" fill="var(--text)"/>
   <text x="513" y="338.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">3</text>
   <rect x="798" y="338" width="278" height="76" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="937" y="355" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">spec-challenger</text>
+  <text x="937" y="355" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">spec-challenger</text>
   <text x="937" y="372" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕様を攻める</text>
   <text x="937" y="389" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">抜け・矛盾・テストできない書き方</text>
   <text x="937" y="406" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">O'Reilly: 下書き → 攻める → 人</text>
   <circle cx="804" cy="334" r="9" fill="var(--text)"/>
   <text x="804" y="338.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">3</text>
   <rect x="208" y="450" width="248" height="164" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="332" y="502.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">design-reviewer ×3</text>
+  <text x="332" y="502.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">design-reviewer ×3</text>
   <text x="332" y="519.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">新しい文脈で採点だけする</text>
   <text x="332" y="536.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">データ・セキュリティ・</text>
   <text x="332" y="553.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">テストのしやすさの観点</text>
@@ -551,7 +559,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="730" y="668" text-anchor="end" font-size="12" font-weight="400" fill="var(--muted)">設計の担当・PM・業務の担当</text>
   <text x="730" y="685" text-anchor="end" font-size="12" font-weight="400" fill="var(--muted)">仕様書を凍結 → タグ spec/vN</text>
   <rect x="928" y="636" width="156" height="52" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="1006" y="658" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">実装チームへ</text>
+  <text x="1006" y="658" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">実装チームへ</text>
   <text x="1006" y="675" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">spec/vN を読む</text>
   <text x="0" y="718" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">全体が案</text>
   <text x="10" y="748" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
@@ -802,45 +810,45 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <g><title>Claude</title><rect x="34.0" y="35.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(37.1,38.1) scale(0.65833) translate(-0,-0)"><g fill="#D97757"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></g></g></g>
   <g><title>GitHub Actions</title><rect x="72.0" y="142.0" width="18.0" height="18.0" rx="3.6" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(74.5,144.5) scale(0.54167) translate(-0,-0)"><g fill="#2088FF"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></g></g></g>
   <rect x="128" y="6" width="120" height="80" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="188" y="24.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">エンティティ</text>
-  <text x="188" y="42.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">定義の YAML</text>
+  <text x="188" y="24.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">エンティティ</text>
+  <text x="188" y="42.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">定義の YAML</text>
   <text x="188" y="59.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">台帳 K3 の差分</text>
   <text x="188" y="76.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">data-architect</text>
   <rect x="259" y="98" width="120" height="90" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="319" y="130.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">生成器</text>
+  <text x="319" y="130.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">生成器</text>
   <text x="319" y="147.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">AI を使わない</text>
   <text x="319" y="164.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">RLS の対象は未決</text>
   <rect x="285.24" y="86" width="89.76" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="330.12" y="99.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N1・N16</text>
   <rect x="390" y="98" width="120" height="90" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="450" y="121.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">db/</text>
-  <text x="450" y="139.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">schema.sql</text>
+  <text x="450" y="121.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">db/</text>
+  <text x="450" y="139.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">schema.sql</text>
   <text x="450" y="156.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">あるべき姿の DDL</text>
   <text x="450" y="173.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">生成物。直さない</text>
   <rect x="521" y="98" width="120" height="90" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <g><title>GitHub Actions</title><rect x="527.0" y="132.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(530.1,135.1) scale(0.65833) translate(-0,-0)"><g fill="#2088FF"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></g></g></g>
-  <text x="595" y="121.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">Actions</text>
-  <text x="595" y="139.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">db-migrate</text>
+  <text x="595" y="121.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">Actions</text>
+  <text x="595" y="139.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">db-migrate</text>
   <text x="595" y="156.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">差分で次の版を</text>
   <text x="595" y="173.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">PR に足す</text>
   <rect x="652" y="98" width="120" height="90" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="712" y="121.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">db/</text>
-  <text x="712" y="139.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">migrations</text>
+  <text x="712" y="121.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">db/</text>
+  <text x="712" y="139.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">migrations</text>
   <text x="712" y="156.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">版つきの SQL</text>
   <text x="712" y="173.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">マージ後は直さない</text>
   <rect x="783" y="98" width="120" height="90" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="843" y="130.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">検査</text>
+  <text x="843" y="130.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">検査</text>
   <text x="843" y="147.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">破壊的な変更など</text>
   <text x="843" y="164.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">同じ workflow で</text>
   <rect x="783" y="200" width="120" height="80" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="843" y="227.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">人の承認</text>
+  <text x="843" y="227.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">人の承認</text>
   <text x="843" y="244.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">データスチュワード</text>
   <text x="843" y="261.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">が承認する</text>
   <rect x="914" y="98" width="142" height="90" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <g><title>GitHub Actions</title><rect x="920.0" y="107.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(923.1,110.1) scale(0.65833) translate(-0,-0)"><g fill="#2088FF"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></g></g></g>
   <g><title>Amazon ECS</title><rect x="920.0" y="132.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(923.1,135.1) scale(0.24688) translate(-0,-0)"><g id="A35i0Icon-Architecture/48/Arch_Amazon-Elastic-Container-Service_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="A35i0Icon-Architecture-BG/48/Compute" fill="#ED7100"> <rect id="A35i0Rectangle" x="0" y="0" width="64" height="64"></rect> </g> <path d="M50,36.3822466 L44,33.3822885 L44,25.0004058 C44,24.6374109 43.803,24.3024156 43.485,24.1264181 L35,19.412484 L35,12.7495773 L50,21.5724538 L50,36.3822466 Z M51.507,20.1384739 L34.507,10.1386138 C34.199,9.95761637 33.815,9.95461641 33.504,10.1326139 C33.192,10.3106114 33,10.6416068 33,11.0006018 L33,20.0004758 C33,20.3634707 33.197,20.6984661 33.515,20.8744636 L42,25.5883976 L42,34.0002799 C42,34.3792746 42.214,34.7252697 42.553,34.8952674 L50.553,38.8952114 C50.694,38.9652104 50.847,39.0002099 51,39.0002099 C51.183,39.0002099 51.365,38.9502106 51.525,38.851212 C51.82,38.6682146 52,38.3472191 52,38.0002239 L52,21.0004618 C52,20.6464668 51.812,20.3184714 51.507,20.1384739 L51.507,20.1384739 Z M32,51.8280304 L15,41.4391758 L15,21.5544541 L29,12.8045765 L29,19.4464836 L21.47,24.1524177 C21.178,24.3354152 21,24.6554107 21,25.0004058 L21,38.0002239 C21,38.351219 21.185,38.6772144 21.485,38.8572119 L31.485,44.857128 C31.789,45.0401254 32.167,45.0481253 32.479,44.8781277 L42.988,39.1462079 L48.035,42.0291675 L32,51.8280304 Z M50.496,41.1321801 L43.496,37.1322361 C43.194,36.9592385 42.825,36.9562385 42.521,37.1222362 L32.023,42.8481561 L23,37.4342318 L23,25.5543981 L30.53,20.848464 C30.822,20.6654665 31,20.345471 31,20.0004758 L31,11.0006018 C31,10.6366069 30.803,10.3026115 30.484,10.125614 C30.168,9.9486165 29.778,9.95961634 29.47,10.1526136 L13.47,20.1524737 C13.178,20.3354711 13,20.6554667 13,21.0004618 L13,42.0001679 C13,42.3481631 13.182,42.6711585 13.479,42.854156 L31.479,53.854002 C31.639,53.9510007 31.819,54 32,54 C32.181,54 32.361,53.9510007 32.521,53.854002 L50.521,42.854156 C50.823,42.6691586 51.005,42.3391632 51.0001004,41.9851681 C50.995,41.6321731 50.803,41.3071776 50.496,41.1321801 L50.496,41.1321801 Z" id="A35i0Amazon-Elastic-Container-Service_Icon_48_Squid" fill="#FFFFFF"></path> </g></g></g>
   <g><title>Amazon Aurora</title><rect x="920.0" y="157.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(923.1,160.1) scale(0.24688) translate(-0,-0)"><g id="A35i1Icon-Architecture/48/Arch_Amazon-Aurora_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="A35i1Icon-Architecture-BG/48/Database" fill="#C925D1"> <rect id="A35i1Rectangle" x="0" y="0" width="64" height="64"></rect> </g> <path d="M36.2132007,16.011332 L34.1968006,16.011332 L34.1968006,14.005666 L36.2132007,14.005666 L36.2132007,12 L38.2296008,12 L38.2296008,14.005666 L40.2460008,14.005666 L40.2460008,16.011332 L38.2296008,16.011332 L38.2296008,18.016998 L36.2132007,18.016998 L36.2132007,16.011332 Z M45.2870009,24.033996 L43.2706009,24.033996 L43.2706009,22.02833 L45.2870009,22.02833 L45.2870009,20.022664 L47.303401,20.022664 L47.303401,22.02833 L49.319801,22.02833 L49.319801,24.033996 L47.303401,24.033996 L47.303401,25.036829 L47.303401,26.039662 L45.2870009,26.039662 L45.2870009,25.036829 L45.2870009,24.033996 Z M41.8530716,46.6739539 C40.357911,43.3816532 37.3706143,40.4112618 34.0606936,38.9240605 C37.3706143,37.4368591 40.357911,34.4654649 41.8530716,31.1731642 C43.3472241,34.4654649 46.3345208,37.4368591 49.6444415,38.9240605 C46.3345208,40.4112618 43.3472241,43.3816532 41.8530716,46.6739539 L41.8530716,46.6739539 Z M53.9918,37.9212275 C48.790496,37.9212275 42.8612717,32.0225637 42.8612717,26.8499511 C42.8612717,26.2953845 42.4095981,25.8471181 41.8530716,25.8471181 C41.295537,25.8471181 40.8448716,26.2953845 40.8448716,26.8499511 C40.8448716,32.0225637 34.9156473,37.9212275 29.7143433,37.9212275 C29.1568087,37.9212275 28.7061433,38.3694938 28.7061433,38.9240605 C28.7061433,39.4776243 29.1568087,39.9268935 29.7143433,39.9268935 C34.9156473,39.9268935 40.8448716,45.8245544 40.8448716,50.997167 C40.8448716,51.5507308 41.295537,52 41.8530716,52 C42.4095981,52 42.8612717,51.5507308 42.8612717,50.997167 C42.8612717,45.8245544 48.790496,39.9268935 53.9918,39.9268935 C54.5493346,39.9268935 55,39.4776243 55,38.9240605 C55,38.3694938 54.5493346,37.9212275 53.9918,37.9212275 L53.9918,37.9212275 Z M22.6025003,18.016998 C29.4522113,18.016998 33.1886006,20.004613 33.1886006,21.025497 C33.1886006,22.046381 29.4522113,24.033996 22.6025003,24.033996 C15.7527894,24.033996 12.0164001,22.046381 12.0164001,21.025497 C12.0164001,20.004613 15.7527894,18.016998 22.6025003,18.016998 L22.6025003,18.016998 Z M22.2526549,33.1667962 C17.2398844,33.1667962 13.6315365,32.1037932 12.0164001,30.9776118 L12.0164001,23.8635144 C14.3826455,25.2965628 18.503159,26.039662 22.6025003,26.039662 C26.7018416,26.039662 30.8223552,25.2965628 33.1886006,23.8635144 L33.1886006,30.3478326 C32.1733432,31.7538045 27.9419277,33.1667962 22.2526549,33.1667962 L22.2526549,33.1667962 Z M33.1886006,45.9749793 C33.1886006,47.4100333 29.0630461,49.4949232 22.5984675,49.4949232 C16.13893,49.4949232 12.0164001,47.4100333 12.0164001,45.9749793 L12.0164001,41.5675283 C14.2737599,42.9223557 18.0303132,43.7597212 22.2919747,43.7597212 C25.2339024,43.7597212 28.0780347,43.346554 30.3011157,42.5944293 L29.6508267,40.6960664 C27.6324103,41.3779928 25.0181476,41.7540552 22.2919747,41.7540552 C16.9011292,41.7540552 13.0397231,40.3520947 12.0164001,38.9932559 L12.0164001,33.2871362 C14.4270063,34.4634593 18.1291168,35.1724622 22.2526549,35.1724622 C26.1735448,35.1724622 30.5934937,34.4474139 33.1886006,32.9030511 L33.1886006,35.0651591 L35.2050007,35.0651591 L35.2050007,21.025497 C35.2050007,17.7331963 28.8654389,16.011332 22.6025003,16.011332 C16.3395618,16.011332 10,17.7331963 10,21.025497 L10,45.9749793 C10,49.5641186 16.4907918,51.5005892 22.5984675,51.5005892 C28.7101761,51.5005892 35.2050007,49.5641186 35.2050007,45.9749793 L35.2050007,43.0878231 L33.1886006,43.0878231 L33.1886006,45.9749793 Z" id="A35i1Amazon-Aurora_Icon_48_Squid" fill="#FFFFFF"></path> </g></g></g>
-  <text x="999" y="113.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">反映</text>
+  <text x="999" y="113.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">反映</text>
   <text x="999" y="130.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">release の前に</text>
   <text x="999" y="147.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">deploy-db で</text>
   <text x="999" y="164.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ECS の 1 回実行</text>
@@ -851,15 +859,15 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <circle cx="1074" cy="143" r="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.6"/><circle cx="1074" cy="143" r="5" fill="var(--text)"/>
   <text x="0" y="314" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">差分から作れないもの（変え方の意図は差分に出ない）</text>
   <rect x="0" y="326" width="356" height="86" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="178" y="356.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">名前の変更（表・列）</text>
+  <text x="178" y="356.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">名前の変更（表・列）</text>
   <text x="178" y="373.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">差分では削除と追加に見え、データが消える</text>
   <text x="178" y="390.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">YAML の renamed_from から生成器が出す</text>
   <rect x="364" y="326" width="356" height="86" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="542" y="356.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">データの移し替え</text>
+  <text x="542" y="356.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">データの移し替え</text>
   <text x="542" y="373.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">空の列を埋める・表を分ける</text>
   <text x="542" y="390.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">db/data/ に人が書き、版と順番を合わせる</text>
   <rect x="728" y="326" width="356" height="86" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="906" y="356.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">道具が扱えないもの</text>
+  <text x="906" y="356.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">道具が扱えないもの</text>
   <text x="906" y="373.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">RLS のポリシーは Atlas では有償版</text>
   <text x="906" y="390.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">道具は N15 で決める</text>
   <rect x="1016.16" y="314" width="63.84" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
@@ -987,7 +995,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（元の頁） / <a href="11-requirements-team.html">インプリメント設計「要件定義チーム」</a> / <a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a> / <a href="16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a> / <a href="17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 01:08</p>
+  <p class="updated">生成: 2027-01-01 01:34</p>
 </div>
 
 <div id="figBar">
