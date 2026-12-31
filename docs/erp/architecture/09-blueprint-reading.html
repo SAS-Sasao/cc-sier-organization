@@ -472,7 +472,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>⑥ 反映・還流</td><td><code>knowledge/</code> とタグ、<strong><code>db/migrations/</code></strong>（版番号つきの SQL）・<code>db/reference/</code>（リファレンス値。どちらも <a href="16-aurora-glue.html">Aurora と Glue への反映</a> §1・§2）、台帳と ER の HTML、task-log・Memory、環境（IaC で反映した状態）</td></tr>
 <tr><td>⑦ 運用する</td><td>環境のデータ（状態・ログ・CloudTrail・費用）、調査の記録（原因・対処・予防策）、Issue（障害・改善）</td></tr>
 </tbody></table></div>
-<p><strong>図の「プログラムは A-36」は、製品のプログラム（API・画面・テスト）を指す。</strong> 直近の流れが作るのはデータモデルと構成の案までだ。プログラムを作る流れは、汎用版の実装のループ（図 A-36）が受け持ち、設計は <a href="../implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> にがある。③ の DDL 案を ⑥ の <code>db/migrations/</code> へ移す手順も未定だ（確認事項一覧の AR-06-17）。</p>
+<p><strong>図の「汎用版の輪が作る」は、製品のプログラム（API・画面・テスト）を指す。</strong> 直近の流れが作るのはデータモデルと構成の案までだ。プログラムを作る流れは、汎用版の実装のループ（図 A-36）が受け持ち、設計は <a href="../implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> にある。③ の DDL 案を ⑥ の <code>db/migrations/</code> へ移す手順も未定だ（確認事項一覧の AR-06-17）。</p>
 <hr>
 <h2 id="h2">2. 近い将来（A-24）の読み方</h2>
 <p>中央の輪は、投入口から運用・監視まで回り、見つかった異常と改善の候補を次のチケットとして投入口へ戻す。<strong>レビュー・差し戻し・承認も基本は AI が行い、直らないときと例外に当たるときだけ止めて人を呼ぶ</strong>（素案）。工程の切り方と検査の置き方は案だ。</p>
@@ -561,7 +561,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a>（元の頁） / <a href="10-software-factory.html">ソフトウェアファクトリーの検討</a> / <a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 01:10</p>
+  <p class="updated">生成: 2027-01-01 01:28</p>
 </div>
 
 <div id="figBar">

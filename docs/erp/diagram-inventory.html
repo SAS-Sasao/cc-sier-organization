@@ -581,7 +581,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>A-34</strong></td><td><strong>現新比較（案）</strong></td><td>同じ入力を現行と新に流し、揺れる値を伏せて 8 観点で比べ、差を一致・許容・意図・不一致に分ける。golden master は AI が直せない</td><td>インプリメント設計「マイグレーションのチーム」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-35</strong></td><td><strong>DB の設計から DDL とマイグレーションまで（案）</strong></td><td>エンティティ定義の YAML → 生成器 → あるべき姿の DDL → Actions が次の版のマイグレーションを PR に足す → 検査・人の承認・反映。差分から作れないもの</td><td>インプリメント設計「設計チーム」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-36</strong></td><td><strong>いまの汎用版の形</strong></td><td>実装のループ・1 機能の周り・工場を良くする周りの 3 つの輪と、設備・知識・人の関わり方。箱ごとに「使っている・一部・これから」の印を付ける（表の下の補い）</td><td>AI 駆動開発の将来像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>A-37</strong></td><td><strong>知識を AWS Glue へ渡す仕組み（将来像）</strong></td><td>GitHub の知識 → 人の承認 → 検査 → Actions → Glue Data Catalog → 次の案件が検索して読む → 使った結果で原本を直す。まだ作っていない（表の下の補い）</td><td>AI 駆動開発の将来像 §3.4</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-37</strong></td><td><strong>知識を AWS Glue へ渡す仕組み（将来像）</strong></td><td>GitHub の知識 → 検査 → 人の承認 → Actions → Glue Data Catalog → 次の案件が検索して読む → 使った結果で原本を直す。まだ作っていない（表の下の補い）</td><td>AI 駆動開発の将来像 §3.4</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-07</strong></td><td><strong>開発のループ</strong></td><td>誰が・いつ・どこで・何を使って。外側＝案件の周回／内側＝やり直しの周回</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-08</strong></td><td><strong>標準化の 2 軸</strong></td><td>開発環境（直せる）とプロダクト（直せない）の対比</td><td><a href="implementation/05-product-standards.html">インプリメント設計「プロダクトの標準」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-09</strong></td><td><strong>インプリメント設計の親とサブ</strong></td><td>親 1 本とサブ設計 10 本（ツールと内容の設計 9 本を 3 つのまとまりで、知見集 1 本は AI 駆動開発のまとまりに）。扱う仕組みの ID つき</td><td>システムインプリメント設計</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
@@ -620,7 +620,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>ほかに Projects 1 枚と、AWS の検証環境・エビデンス・仕様のカタログを置く</li>
 </ul></li>
 <li>図 A-36: 元は <code>tools/visual/erp_figs_now.py</code> の 1 つ。どの頁に載せても、絵が元とずれると <code>tools/visual/test_now.py</code> が止める。印と件数は 2027-01-01 の値</li>
-<li>図 A-37: 原本は GitHub、Glue は反映先の案で描いた（原本の置き場所は未決。N7）</li>
+<li>図 A-37: 原本は GitHub、Glue は反映先の案で描いた（原本の置き場所は未決。定義の分は N7）</li>
 </ul>
 <h3>How much — いくら</h3>
 <div class="table-wrap"><table>
@@ -732,7 +732,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2027-01-01 01:10</p>
+  <p class="updated">生成: 2027-01-01 01:28</p>
 </div>
 
 <div id="figBar">
