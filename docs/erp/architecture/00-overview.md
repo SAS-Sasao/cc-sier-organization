@@ -235,6 +235,7 @@
 | 13 | [データの意味の管理](13-data-meaning.md) | 意味（メタデータ）の原本の置き場所と、使う製品の候補 | 作成中 |
 | 14 | [エンティティの一覧](14-entity-list.md) | 63 件のエンティティの置き場所・区分・決める人の一覧 | 作成中 |
 | 15 | [取引の仕分けと項目](15-transaction-items.md) | 共通にする取引の仕分け、時間の線引き、取引テーブルの汎化 | 作成中 |
+| 16 | [Aurora と Glue への反映](16-aurora-glue.md) | スキーマと用語の定義を入れる経路と、承認の順番（素案） | 作成中 |
 
 全体イメージ詳細とシステムアーキテクチャ全体図は [PJ 運営ガイド](../pj-operation-guide.md) §1 にも載せた。詳細は本シリーズに書く。
 
@@ -1317,7 +1318,7 @@ GrowthNow の全体像を 2 枚の図で示す。
 
 - [ビジネスアーキテクチャ](01-business.md)
 - [システム構成](02-system.md)
-- [インフラ構成](03-infrastructure.md)
+- [インフラ構成](03-infrastructure.md)（分けた頁: [Aurora と Glue への反映](16-aurora-glue.md)）
 - [データモデル](04-data.md)（分けた頁: [エンティティの一覧](14-entity-list.md)・[取引の仕分けと項目](15-transaction-items.md)）
 - [データの置き場所と管理](05-data-future.md)（分けた頁: [サービス HUB の作り方](12-service-hub.md)・[データの意味の管理](13-data-meaning.md)）
 - [AI 駆動開発の将来像](06-ai-driven-future.md)

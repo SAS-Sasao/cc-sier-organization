@@ -554,8 +554,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>A-10</strong></td><td><strong>AI 駆動開発のブループリント（直近）</strong></td><td>縦に人・AI（Claude Code）・ソリューション（GitHub・AWS）、横に 7 段階（依頼〜反映・還流・運用する）。各マスに使う製品・機能（表の下の補い）</td><td><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>・システムインプリメント設計 §2.2</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-11</strong></td><td><strong>知識のメタモデル（ER 風）</strong></td><td>案件・要求・業務・用語・分類・アプリ・利用・エンティティ・属性・ルール・関連・決定・ADR の 13 個のつながり</td><td>AI 駆動開発の将来像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-12</strong></td><td><strong>生成の流れ（9 手順）</strong></td><td>人・GitHub・Claude Code・Actions の 4 レーン。始まりと終わり、承認の分かれ道、差し戻しと還流</td><td>AI 駆動開発の将来像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>A-13</strong></td><td><strong>Aurora・Glue への入口と経路（素案）</strong></td><td>入口 5 つ（構造・リファレンス値・意味・業務の値・初期移行）。GitHub → Actions → OIDC → ECS の 1 回実行タスク → Aurora、Actions → Glue の API</td><td>インフラ構成</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>A-14</strong></td><td><strong>スキーマ変更を反映する順番（素案）</strong></td><td>人・Actions・Aurora・Glue × PR・開発・検証・本番・点検。下段に拡張 → 移行 → 縮約</td><td>インフラ構成</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-13</strong></td><td><strong>Aurora・Glue への入口と経路（素案）</strong></td><td>入口 5 つ（構造・リファレンス値・意味・業務の値・初期移行）。GitHub → Actions → OIDC → ECS の 1 回実行タスク → Aurora、Actions → Glue の API</td><td><a href="architecture/16-aurora-glue.html">Aurora と Glue への反映</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-14</strong></td><td><strong>スキーマ変更を反映する順番（素案）</strong></td><td>人・Actions・Aurora・Glue × PR・開発・検証・本番・点検。下段に拡張 → 移行 → 縮約</td><td><a href="architecture/16-aurora-glue.html">Aurora と Glue への反映</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-15</strong></td><td><strong>どこで何を管理するか</strong></td><td>置き場所（製品共通・ハブ・各アプリ・ハブの外）× 区分。ハブの中にゴールデン・共通コード・共通トランザクション</td><td><a href="architecture/14-entity-list.html">エンティティの一覧</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-16</strong></td><td><strong>サービス HUB 案 A（今のハブを広げる）</strong></td><td>アプリ → 同期 API → ハブサービスのモジュール（在庫・マスタ・仕訳ゲートウェイ・採番・連結）→ Aurora 1 クラスタ。止まったときと強みは <a href="architecture/12-service-hub.html">サービス HUB の作り方</a> §2 の表</td><td><a href="architecture/12-service-hub.html">サービス HUB の作り方</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-17</strong></td><td><strong>サービス HUB 案 B（共通ごとにサービスに分け、入口を置く）</strong></td><td>アプリと外部 → API の入口 → 共通サービス 5〜6 → イベントの通り道 → サービスごとのスキーマ。サービス HUB 案 A（図 A-16）と同じ骨格</td><td><a href="architecture/12-service-hub.html">サービス HUB の作り方</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
@@ -725,7 +725,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-31 23:40</p>
+  <p class="updated">生成: 2026-12-31 23:42</p>
 </div>
 
 <div id="figBar">

@@ -234,7 +234,7 @@ ERP の文書と成果物には、次の ID とタグを付けている。**同�
 | 接頭辞 | 意味 | 範囲 | 置き場所 |
 |---|---|---|---|
 | **PM** | PJ 運営（Project Management）。計画・台帳・一覧 | `PM-01` PJ 運営ガイド / `PM-02` 事前整理の計画 / `PM-03` 成果物一覧 / `PM-04` 未決事項台帳 / `PM-05` 図の棚卸し / `PM-06` 改版履歴 / `PM-07` 確認事項一覧 | `docs/erp/` 直下 |
-| **AR** | アーキテクチャ（ARchitecture）。ERP 製品をどう作るか | `AR-00`〜`AR-06`・`AR-09`〜`AR-15`（07・08 は欠番） | `architecture/` |
+| **AR** | アーキテクチャ（ARchitecture）。ERP 製品をどう作るか | `AR-00`〜`AR-06`・`AR-09`〜`AR-16`（07・08 は欠番） | `architecture/` |
 | **AI** | AI 駆動開発。開発の仕組み（インプリメント設計） | `AI-00` 親 / `AI-01`〜`AI-10` サブ | `system-implementation-design.md` と `implementation/` |
 | **LB** | 学習（ERP 入門。Learning Basics）。番号はファイル名の番号と同じ | `LB-00`〜`LB-60` | `basics/` |
 
@@ -416,7 +416,7 @@ AI 駆動開発の将来像（`AR-06`）と、そこから分けた 3 本（`AR-
 | 6 | セキュリティ・監査要件への対応 |
 
 章 0〜3 が実質 ◎、章 4〜6 は △。
-**章 1 は AWS と Vercel の使い分けの問い（Q-20）そのもの**（D-12 で決定: 本番 AWS・PoC は Vercel）で、[システム構成](architecture/02-system.md) §3 に「データ層は AWS 一本を推奨」という材料がある。
+**章 1 は AWS と Vercel の使い分けの問い（Q-20）そのもの**（D-12 で決定: 本番 AWS・PoC は Vercel）で、[システム構成](architecture/02-system.md) §3 に「データ層は AWS 一本」という材料がある（理由は[インフラ構成](architecture/03-infrastructure.md) §7）。
 
 </details>
 

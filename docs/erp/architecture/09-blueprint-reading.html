@@ -273,7 +273,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>③ 作る</td><td><code>proposals/{案件}/</code> の <code>entities-diff.yaml</code>（台帳の差分と判定の根拠）・ER 図・<strong>DDL 案</strong>（表・列・制約・RLS。<a href="../implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §5.6 の案を採る場合は、台帳の YAML から生成器が作る）、<code>arch.md</code>・<code>adr.md</code>（別の PR）、<strong>IaC のコード</strong>（インフラのリポジトリ。書き方は N41）</td></tr>
 <tr><td>④ 確かめる</td><td>検査のプログラム <code>tools/validate/</code>（V1〜V8）、<code>schemas/</code>（JSON Schema）、チェック結果、L2 の講評、IaC の差分（反映の前に何が変わるか）</td></tr>
 <tr><td>⑤ 決める</td><td><code>CODEOWNERS</code>、PR のレビュー（承認の記録）</td></tr>
-<tr><td>⑥ 反映・還流</td><td><code>knowledge/</code> とタグ、<strong><code>db/migrations/</code></strong>（版番号つきの SQL）・<code>db/reference/</code>（リファレンス値。どちらも <a href="03-infrastructure.html">インフラ構成</a> §8）、台帳と ER の HTML、task-log・Memory、環境（IaC で反映した状態）</td></tr>
+<tr><td>⑥ 反映・還流</td><td><code>knowledge/</code> とタグ、<strong><code>db/migrations/</code></strong>（版番号つきの SQL）・<code>db/reference/</code>（リファレンス値。どちらも <a href="16-aurora-glue.html">Aurora と Glue への反映</a> §1・§2）、台帳と ER の HTML、task-log・Memory、環境（IaC で反映した状態）</td></tr>
 <tr><td>⑦ 運用する</td><td>環境のデータ（状態・ログ・CloudTrail・費用）、調査の記録（原因・対処・予防策）、Issue（障害・改善）</td></tr>
 </tbody></table></div>
 <p><strong>図の「プログラムは未設計」は、製品のプログラム（API・画面・テスト）を指す。</strong> 直近の流れが作るのはデータモデルと構成の案までだ。プログラムを作る流れは <a href="../implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> に素案だけがある。③ の DDL 案を ⑥ の <code>db/migrations/</code> へ移す手順も未定だ（確認事項一覧の AR-06-17）。</p>
@@ -314,7 +314,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>AWS のサービス</th><th>置くもの（案）</th><th>根拠・未確認</th></tr></thead><tbody>
 <tr><td>Amazon S3</td><td>過去案件の資料・知識のファイル（YAML・文書）</td><td>置き方は設計していない</td></tr>
 <tr><td>AWS Glue</td><td>Data Catalog にメタデータ（用語・台帳・業務文脈）</td><td>データ管理の段階 2〜3。業務文脈の機能が東京で使えるかは未確認（<a href="13-data-meaning.html">データの意味の管理</a> §5.1）</td></tr>
-<tr><td>Amazon Aurora</td><td>実物のスキーマ・リファレンス値</td><td><a href="03-infrastructure.html">インフラ構成</a> §8</td></tr>
+<tr><td>Amazon Aurora</td><td>実物のスキーマ・リファレンス値</td><td><a href="16-aurora-glue.html">Aurora と Glue への反映</a> §1・§2</td></tr>
 </tbody></table></div>
 <ul>
 <li>図の知識ベースから投入口への線は、ループの各工程が、ハーネス（Skill・ルール）を通して要る知識だけを読むことを表す</li>
@@ -327,7 +327,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>この 4 頁（将来像・本書・ソフトウェアファクトリー・環境と運用）で使う言葉だ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>用語</th><th>意味</th></tr></thead><tbody>
-<tr><td><strong>RLS</strong></td><td>Row Level Security（行レベルセキュリティ）。PostgreSQL の機能。表ごとに「この利用者が読める・書ける行」の条件（ポリシー）を DB に置き、SQL に条件（WHERE）を書き忘れても、条件に合わない行は返さず、書き込ませない。本製品では全テーブルに <code>tenant_id</code> を持たせ、ほかのテナント（顧客企業）の行を見せない使い方を想定している（方式は Q-03: マルチテナントの分離水準）。表の所有者は既定で RLS を素通りするので、<code>FORCE ROW LEVEL SECURITY</code> を付ける（<a href="03-infrastructure.html">インフラ構成</a> §8.2・§10）</td></tr>
+<tr><td><strong>RLS</strong></td><td>Row Level Security（行レベルセキュリティ）。PostgreSQL の機能。表ごとに「この利用者が読める・書ける行」の条件（ポリシー）を DB に置き、SQL に条件（WHERE）を書き忘れても、条件に合わない行は返さず、書き込ませない。本製品では全テーブルに <code>tenant_id</code> を持たせ、ほかのテナント（顧客企業）の行を見せない使い方を想定している（方式は Q-03: マルチテナントの分離水準）。表の所有者は既定で RLS を素通りするので、<code>FORCE ROW LEVEL SECURITY</code> を付ける（<a href="03-infrastructure.html">インフラ構成</a> §10、<a href="16-aurora-glue.html">Aurora と Glue への反映</a> §2）</td></tr>
 <tr><td>ブループリント</td><td>人・AI（Claude Code）・ソリューション（GitHub・AWS）の役割を段階ごとに並べた全体の型（AI 駆動開発のブループリント。図 A-10）</td></tr>
 <tr><td>知識（knowledge/）</td><td>Claude Code に渡す、業務・データ・アーキ・判断の構造化された情報</td></tr>
 <tr><td>メタモデル</td><td>知識どうしのつながり（何が何を指すか）の型。知識のメタモデル（図 A-11）</td></tr>
@@ -560,7 +560,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>この文書</strong>: <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>から分けた頁。図では、元の文書を太い枠で示す。</p>
 <!-- /diagram:o-01 -->
-  <p class="updated">生成: 2026-12-31 23:16</p>
+  <p class="updated">生成: 2026-12-31 23:42</p>
 </div>
 
 <div id="figBar">
