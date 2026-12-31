@@ -234,7 +234,7 @@ ERP の文書と成果物には、次の ID とタグを付けている。**同�
 | 接頭辞 | 意味 | 範囲 | 置き場所 |
 |---|---|---|---|
 | **PM** | PJ 運営（Project Management）。計画・台帳・一覧 | `PM-01` PJ 運営ガイド / `PM-02` 事前整理の計画 / `PM-03` 成果物一覧 / `PM-04` 未決事項台帳 / `PM-05` 図の棚卸し / `PM-06` 改版履歴 / `PM-07` 確認事項一覧 | `docs/erp/` 直下 |
-| **AR** | アーキテクチャ（ARchitecture）。ERP 製品をどう作るか | `AR-00`〜`AR-06`・`AR-09`〜`AR-16`（07・08 は欠番） | `architecture/` |
+| **AR** | アーキテクチャ（ARchitecture）。ERP 製品をどう作るか | `AR-00`〜`AR-06`・`AR-09`〜`AR-17`（07・08 は欠番） | `architecture/` |
 | **AI** | AI 駆動開発。開発の仕組み（インプリメント設計） | `AI-00` 親 / `AI-01`〜`AI-10` サブ | `system-implementation-design.md` と `implementation/` |
 | **LB** | 学習（ERP 入門。Learning Basics）。番号はファイル名の番号と同じ | `LB-00`〜`LB-60` | `basics/` |
 
@@ -296,14 +296,14 @@ AI 駆動開発の将来像（`AR-06`）と、そこから分けた 3 本（`AR-
 | ID | 成果物 | 目的 | 読み手 | 事前整理での到達 | 材料・受け持つ文書 | 状態 | 旧必須度 |
 |---|---|---|---|---|---|---|---|
 | A-1 | 事業背景・目的 | なぜ作るのか。ブループリントの文章化 | 合 投 | 素案 | [プログラム計画](../../.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md)（ID なし・組織の決定記録） | 🟡 | ◎ |
-| A-2 | ターゲット市場・顧客像 | 233 万社のどこを狙うのか（D-16 で決定: 既存顧客はアップセル、新規は AX 系から。社数は未調査） | 合 投 | 素案 | [ビジネスアーキテクチャ](architecture/01-business.md)（`AR-01`） | 🟡 | ◎ |
+| A-2 | ターゲット市場・顧客像 | 233 万社のどこを狙うのか（D-16 で決定: 既存顧客はアップセル、新規は AX 系から。社数は未調査） | 合 投 | 素案 | [ビジネスアーキテクチャ](architecture/01-business.md)（`AR-01`。分けた頁: [DX レベルの判定](architecture/17-dx-level.md)） | 🟡 | ◎ |
 | A-3 | 競合比較表 | D365(BC) / 現状クラウド / kintone / 国産会計クラウド | 合 投 | 素案 | [ERP 入門「世の中の ERP と GrowthNow の差別化」](basics/06-erp-landscape.md)（`LB-06`） | 🟡 | ◎ |
 | A-4 | **価格・収益モデルと根拠** | @8,000 円を正当化する価値の定義（Q-14: その価値は何か・Q-41: 課金単位は何か） | 投 | 素案（価格の試算） | [ビジネスアーキテクチャ](architecture/01-business.md)（`AR-01`） | 🟡 | ◎ |
 | A-5 | 目標と達成シナリオ | 120 億/5 年を分解（新規 / 単価向上 / 移行） | 投 | 素案 | [ビジネスアーキテクチャ](architecture/01-business.md)（`AR-01`） | 🟡 | ◎ |
 | A-6 | 開発費・要員・期間の概算 | 投資判断の分母。開発費と運用費の両方 | 投 | 試算 | — | ⚪ | ○ |
 | A-7 | プロダクトロードマップ | どの順で出すか。MVP の定義 | 合 投 開 | 素案（MVP の範囲） | — | ⚪ | ◎ |
 | A-8 | ブランディング素案 | 約束する価値・名前・トーン | 合 投 | 素案 | — | ⚪ | ○ |
-| A-9 | マーケティング素案 | 誰にどう届けるか | 合 投 | 素案 | [ビジネスアーキテクチャ](architecture/01-business.md)（`AR-01`） | 🟡 | ○ |
+| A-9 | マーケティング素案 | 誰にどう届けるか | 合 投 | 素案 | [ビジネスアーキテクチャ](architecture/01-business.md)（`AR-01`。分けた頁: [DX レベルの判定](architecture/17-dx-level.md)） | 🟡 | ○ |
 | B-1 | **スコープ定義（対象 / 対象外）** | 境界の明示。これが無いと際限なく広がる | 合 開 | 対象・対象外の線だけ | [プログラム計画](../../.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md)の対象 4 領域（ID なし・組織の決定記録）・[アーキテクチャ全体像](architecture/00-overview.md)（`AR-00`） | 🟡 | ◎ |
 | C-4 | **概念データモデル** | 「全データを保有」の実体 | 開 | 叩き台 | [データモデル](architecture/04-data.md)（`AR-04`）・[データの置き場所と管理](architecture/05-data-future.md)（`AR-05`） | 🟡 | ◎ |
 | C-5 | **外部 IF 一覧** | 内部 8 / 外部 11 / 商流 3 | 合 開 | 済 | [プログラム計画](../../.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md)§2（ID なし・組織の決定記録） | ✅ | ◎ |
