@@ -79,7 +79,7 @@ PRODUCTS = [(re.compile(p), n) for p, n in (
 
 def missing_icons(name: str, subs, icons) -> list:
     """箱の字に出る製品のうち、アイコンが付いていない物。"""
-    t = "\n".join([name, *subs])
+    t = "\n".join([re.sub(r"(?<=[A-Za-z])\n(?=[A-Za-z])", " ", name), *subs])     # 名前の改行は見た目だけの物
     return [n for p, n in PRODUCTS if p.search(t) and n not in icons]
 
 
@@ -314,12 +314,14 @@ class Fig:
         tot = lh * len(names) + ls * len(subs)
         yy = y + (h - tot) / 2 + size - 0.5
         tx = x + w / 2 if align == "middle" else x + 10
+        nh = len(self.heads)
         for s in names:
             if tw(s, size) > w - 4:
                 self.err.append(f"箱から字がはみ出す: {s}（{tw(s, size):.0f} > {w - 4:g}）")
             self.text(tx, yy, s, size, 700, T, align)
             yy += lh
         yy -= 1
+        self.heads = self.heads[:nh]         # 箱の名前は上の検査で見た（箱の外の見出しと 2 度見ない）
         for s in subs:
             if tw(s, SUB) > w - 6:
                 self.err.append(f"箱から字がはみ出す: {s}（{tw(s, SUB):.0f} > {w - 6:g}）")
