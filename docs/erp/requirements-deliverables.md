@@ -416,7 +416,7 @@ AI 駆動開発の将来像（`AR-06`）と、そこから分けた 3 本（`AR-
 | 6 | セキュリティ・監査要件への対応 |
 
 章 0〜3 が実質 ◎、章 4〜6 は △。
-**章 1 は AWS と Vercel の使い分けの問い（Q-20）そのもの**（D-12 で決定: 本番 AWS・PoC は Vercel）で、[システム構成](architecture/02-system.md) §3 に「データ層は AWS 一本を推奨」という材料がある（理由は[インフラ構成](architecture/03-infrastructure.md) §7）。
+**章 1 は AWS と Vercel の使い分けの問い（Q-20）そのもの**（D-12 で決定: 本番 AWS・PoC は Vercel）で、[システム構成](architecture/02-system.md) §3 に「データ層は AWS 一本」という材料がある（理由は[インフラ構成](architecture/03-infrastructure.md) §7）。
 
 </details>
 
