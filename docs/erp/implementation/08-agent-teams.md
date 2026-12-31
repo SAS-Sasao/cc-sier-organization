@@ -566,7 +566,7 @@
   <text x="1110" y="285" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">hooks H3: 仕様書と期待値の書き換えを止める</text>
   <text x="1110" y="302" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">（features・design・unit）</text>
   <text x="1110" y="319" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">hooks H6: 速い検査が通るまで終わらせない</text>
-  <text x="1110" y="336" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">CODEOWNERS: specs/ は PM と業務の担当</text>
+  <text x="1110" y="336" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">CODEOWNERS: specs/ は PM・業務・設計の担当ほか</text>
   <text x="1110" y="353" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">ルールセット: main は PR と検査の合格が必須</text>
   <text x="1110" y="370" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)"> </text>
   <rect x="1100" y="418" width="364" height="176" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>

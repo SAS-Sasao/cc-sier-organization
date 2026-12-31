@@ -711,7 +711,7 @@
 | B8 | 決済 | 双方向 | 決済代行の API と通知 | JSON | ALB / NAT Gateway | 11（相手からの通知は図に無い） | **未定** |
 | B9 | 現行システムからの移行 | 入 | 抽出ファイルを SFTP か画面で受ける | CSV / データベースの書き出し | Transfer Family / S3 取込バケット | 8・9 | 検証段階（PoC 段階では試験データを S3 に直接置く） |
 | B10 | 企業の ID 基盤 | 入 | SAML 2.0 / OIDC | — | Cognito | 2 | 検証段階 |
-| B11 | GitHub | 入 | GitHub Actions から OIDC で AWS に入る | コンテナイメージ | ECR | 図の下の段 | PoC 段階 |
+| B11 | GitHub | 入 | GitHub Actions から OIDC で AWS に入る | コンテナイメージ | ECR | 図の右の端の列 | PoC 段階 |
 
 ### 3.1 最初は「人が運ぶ」で始める
 

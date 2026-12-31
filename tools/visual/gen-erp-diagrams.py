@@ -28,6 +28,7 @@ import erp_figs_ops_a as OPS_A  # noqa: E402
 import erp_figs_ops_b as OPS_B  # noqa: E402
 from erp_figs import (architecture_v2, business_v2, handoff_v2, maturity_v2,  # noqa: E402
                       seisan_cycles_v2, seisan_flow_all)
+from erp_figs_now import glue_future, now_loops  # noqa: E402
 from erp_figs_overview import overview_tate, overview_yoko  # noqa: E402
 from erp_parts import switch  # noqa: E402
 
@@ -84,12 +85,14 @@ if __name__ == "__main__":
         "architecture/13-data-meaning": [("a-07", ARCH_C.data_flow_future()),
                                          ("a-08", ARCH_C.catalog_asset_v2()),
                                          ("a-09", ARCH_C.future_stages_v2())],
-        "architecture/06-ai-driven-future": [("a-10", ARCH_D.ai_blueprint()),
+        "architecture/06-ai-driven-future": [("a-36", now_loops()), ("a-37", glue_future()),
+                                             ("a-10", ARCH_D.ai_blueprint()),
                                              ("a-11", ARCH_D.knowledge_model_v2()),
                                              ("a-12", ARCH_D.ai_steps()),
                                              ("a-24", ARCH_D.software_factory())],
         "architecture/11-env-and-operation": [("a-25", ARCH_D.env_loop_v2())],
         "system-implementation-design": [
+            ("a-36", now_loops()),
             ("a-10", ARCH_D.ai_blueprint()),
             ("e-04", IMPL_D.stack_v2()),
             ("o-09", IMPL_D.impl_map()),

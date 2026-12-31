@@ -213,8 +213,10 @@ if con.exists():
 
 # --- N) 図の部品の試験（致命）---
 # 図の検査（製品の名前があるのにアイコンが無い、など）が、落ちる例で本当に止まるか。
-fig = Path("tools/visual/test_erp_parts.py")
-if fig.exists():
+# 2 つの頁に載る図 A-36 の写しが、作図の元とずれていないかも見る（test_now.py）。
+for fig in (Path("tools/visual/test_erp_parts.py"), Path("tools/visual/test_now.py")):
+    if not fig.exists():
+        continue
     r = subprocess.run([sys.executable, "-B", str(fig)], capture_output=True, text=True)
     if r.returncode != 0:
         fatal.append(f"N 図の部品の試験: {r.stderr.strip().splitlines()[-1] if r.stderr.strip() else '実行に失敗'}（python3 {fig} で確認する）")

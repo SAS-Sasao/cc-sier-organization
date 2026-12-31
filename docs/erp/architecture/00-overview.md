@@ -235,7 +235,7 @@ GrowthNow の全体を、事業まで含む 1 枚と、製品の中だけの 1 �
 
 全体イメージ詳細は、誰に・何を・どう作り・何で稼ぐかを 1 枚にした図だ。段の順と言葉は GrowthNow のブループリント（全体イメージの原本）に合わせ、置き方は 1 画面に収まるように組み直した。**GrowthNow 本体が AX 化を支え、ユーザー企業へ届く。**
 
-- **図は目指す構成。2 つの HUB・アプリどうしの連携・AI 駆動開発の輪は、まだ作っていない**（§2、[AI 駆動開発の将来像](06-ai-driven-future.md) §2）。技術の名前は、決定（D-01・D-11・D-12・D-21）にある物を除き、案か仮置き。本体の DB を Aurora PostgreSQL にするのは想定
+- **図は目指す構成。2 つの HUB とアプリどうしの連携は、まだ作っていない**（§2）。**AI 駆動開発の輪は、一部が動いている**（架空の会社のお試し案件で、要件・設計・実装まで。[AI 駆動開発の将来像](06-ai-driven-future.md)の図 A-36）。技術の名前は、決定（D-01・D-11・D-12・D-21）にある物を除き、案か仮置き。本体の DB を Aurora PostgreSQL にするのは想定
 - 図の上のボタンで、横に並べる版と縦に並べる版を切り替える。中身は同じ。小さい字は「拡大」で読む
 - 段は 6 つ。番号の順に、横の版は左から右へ、縦の版は上から下へ読む
 - 右の列は事業の数字。収益源の番号は、その収益が出る段を指す
@@ -838,8 +838,8 @@ GrowthNow の全体を、事業まで含む 1 枚と、製品の中だけの 1 �
   <text x="1043.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">支える・渡す</text>
   <path d="M1133.8 16 L1167.8 16" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aOV)"/>
   <text x="1173.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">後から写す・移す</text>
-  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成。2 つの HUB・アプリどうしの連携・</text>
-  <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">AI 駆動開発の輪は、まだ作っていない</text>
+  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成。2 つの HUB とアプリどうしの連携は</text>
+  <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">まだ作っていない。AI 駆動開発の輪は、一部が動いている</text>
 </svg>
 
 <svg viewBox="0 0 1866 1000" class="fit" data-name="15.5" data-small="OT" role="img" aria-label="GrowthNow の全体。上から下へ 6 段。1 ユーザー企業、2 AX 化、3 GrowthNow 本体（入口・業務アプリ・サービス HUB・データ HUB・分析・横断）、4 作り方（データモデルと AI 駆動開発の輪）、5 環境、6 請負・受託。右の列は事業の数字。本体が AX 化を支え、ユーザー企業へ届く。AI 駆動開発は、人の依頼から Claude Code、GitHub、GitHub Actions の検査、AWS への反映と進み、知識と記録が Claude Code へ戻る。請負・受託・SES の業務の知識もここに入る。事業の数字は市場・比較・目標・現状・収益源で、収益源には出どころの段の番号を付けた。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
@@ -1391,8 +1391,8 @@ GrowthNow の全体を、事業まで含む 1 枚と、製品の中だけの 1 �
   <text x="1043.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">支える・渡す</text>
   <path d="M1133.8 16 L1167.8 16" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aOT)"/>
   <text x="1173.8" y="20" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">後から写す・移す</text>
-  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成。2 つの HUB・アプリどうしの連携・</text>
-  <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">AI 駆動開発の輪は、まだ作っていない</text>
+  <text x="1330" y="13" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">この図は目指す構成。2 つの HUB とアプリどうしの連携は</text>
+  <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">まだ作っていない。AI 駆動開発の輪は、一部が動いている</text>
 </svg>
 
 <!-- /fig-switch -->

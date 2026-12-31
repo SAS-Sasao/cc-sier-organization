@@ -562,7 +562,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>E-04</strong></td><td><strong>前提とする構成</strong></td><td>人 → Claude Code → GitHub → 本番 AWS・PoC Vercel（D-12）。手元の開発環境は Ubuntu と Docker（D-21）</td><td><a href="system-implementation-design.html">システムインプリメント設計</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>O-03</td><td>3 層レビュー</td><td>L0 / L1 / L2 と致命軸</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-info">★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 <tr><td><strong>O-04</strong></td><td><strong>顧客改修受付の仕組み</strong></td><td>画面 → 受理 → CI → AI → 記録。安全の作りは頁の表</td><td><a href="implementation/07-change-intake.html">インプリメント設計「顧客からの改修受付」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>O-05</strong></td><td><strong>標準化の単位</strong></td><td><code>.claude/</code> 12 分類の標準あり／一部／無し</td><td><a href="implementation/01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>O-05</strong></td><td><strong>標準化の単位</strong></td><td>Claude Code の 12 の単位の標準あり／一部／無し</td><td><a href="implementation/01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-01</strong></td><td><strong>システムアーキテクチャ全体図</strong></td><td>全体イメージ詳細（図 A-20）の「GrowthNow 本体」の段から絞った、アプリケーションの範囲の図。正本の所在と未決を示す（表の下の補い）</td><td>PJ 運営ガイド §1.2 / <a href="architecture/00-overview.html">アーキテクチャ全体像</a> §1.2</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-02</strong></td><td><strong>モジュールの成熟度と欠けている連携</strong></td><td>単体は進んでいるが連携は全て未実装</td><td>アーキテクチャ全体像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-03</strong></td><td><strong>製品構成（業務アプリと 2 つの HUB）</strong></td><td>括り方と、2 つの HUB（サービス HUB・データ HUB）が持つもの</td><td>アーキテクチャ全体像</td><td>draw.io → SVG</td><td><span class="badge b-key">★★</span></td><td>図 A-01 に統合</td></tr>
@@ -598,6 +598,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>A-33</strong></td><td><strong>案件の種別とチーム</strong></td><td>PJ 管理チームが種別を確定し、マイグレか混在のときだけマイグレのチーム（現行の解析・非互換と変換の材料の 2 担当）を呼ぶ。データ移行は別の印で決め、移行手順書は全種別で作る。主と副の決め方と受入</td><td>インプリメント設計「マイグレーションのチーム」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-34</strong></td><td><strong>現新比較（案）</strong></td><td>同じ入力を現行と新に流し、揺れる値を伏せて 8 観点で比べ、差を一致・許容・意図・不一致に分ける。golden master は AI が直せない</td><td>インプリメント設計「マイグレーションのチーム」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-35</strong></td><td><strong>DB の設計から DDL とマイグレーションまで（案）</strong></td><td>エンティティ定義の YAML → 生成器 → あるべき姿の DDL → Actions が次の版のマイグレーションを PR に足す → 検査・人の承認・反映。差分から作れないもの</td><td>インプリメント設計「設計チーム」</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-36</strong></td><td><strong>いまの汎用版の形</strong></td><td>実装のループ・1 機能の周り・工場を良くする周りの 3 つの輪と、設備・知識・人の関わり方。箱ごとに「使っている・一部・これから」の印を付ける（表の下の補い）</td><td>AI 駆動開発の将来像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-37</strong></td><td><strong>知識を AWS Glue へ渡す仕組み（将来像）</strong></td><td>GitHub の知識 → 検査 → 人の承認 → Actions → Glue Data Catalog → 次の案件が検索して読む → 使った結果で原本を直す。まだ作っていない（表の下の補い）</td><td>AI 駆動開発の将来像 §3.4</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-07</strong></td><td><strong>開発のループ</strong></td><td>誰が・いつ・どこで・何を使って。外側＝案件の周回／内側＝やり直しの周回</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-08</strong></td><td><strong>標準化の 2 軸</strong></td><td>開発環境（直せる）とプロダクト（直せない）の対比</td><td><a href="implementation/05-product-standards.html">インプリメント設計「プロダクトの標準」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-09</strong></td><td><strong>インプリメント設計の親とサブ</strong></td><td>親 1 本とサブ設計 10 本（ツールと内容の設計 9 本を 3 つのまとまりで、知見集 1 本は AI 駆動開発のまとまりに）。扱う仕組みの ID つき</td><td>システムインプリメント設計</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
@@ -635,6 +637,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>共通のハーネスと知識は、案件のメンバーは触らない</li>
 <li>ほかに Projects 1 枚と、AWS の検証環境・エビデンス・仕様のカタログを置く</li>
 </ul></li>
+<li>図 A-36: 元は <code>tools/visual/erp_figs_now.py</code> の 1 つ。どの頁に載せても、絵が元とずれると <code>tools/visual/test_now.py</code> が止める。印と件数は 2027-01-01 の値</li>
+<li>図 A-37: 原本は GitHub、Glue は反映先の案で描いた（原本の置き場所は未決。定義の分は N7）</li>
 </ul>
 <h3>How much — いくら</h3>
 <div class="table-wrap"><table>
@@ -652,15 +656,15 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>Who</td><td>3</td><td>2</td></tr>
 <tr><td>When</td><td>3</td><td>1</td></tr>
 <tr><td>Where</td><td>4</td><td>4</td></tr>
-<tr><td>How</td><td>45</td><td>42</td></tr>
+<tr><td>How</td><td>47</td><td>44</td></tr>
 <tr><td>How much</td><td>3</td><td>1</td></tr>
 <tr><td>ERP 入門シリーズ</td><td>15</td><td>15</td></tr>
-<tr><td><strong>合計</strong></td><td><strong>87</strong></td><td><strong>77</strong></td></tr>
+<tr><td><strong>合計</strong></td><td><strong>89</strong></td><td><strong>79</strong></td></tr>
 </tbody></table></div>
-<p><strong>実装済みは 68 件</strong>、<strong>残り 19 件</strong>。★★ 77 件のうち 67 件が実装済み。</p>
+<p><strong>実装済みは 70 件</strong>、<strong>残り 19 件</strong>。★★ 79 件のうち 69 件が実装済み。</p>
 <p>実装済みの図:</p>
 <ul>
-<li>A-01・A-02・A-04〜A-35</li>
+<li>A-01・A-02・A-04〜A-37</li>
 <li>B-01〜B-10・B-12〜B-16</li>
 <li>E-01・E-04・E-05</li>
 <li>H-02 / N-01 / R-03</li>
@@ -746,7 +750,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2027-01-01 01:43</p>
+  <p class="updated">生成: 2027-01-01 02:22</p>
 </div>
 
 <div id="figBar">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>インプリメント設計 03 GitHub | ERP / GrowthNow</title>
+<title>インプリメント設計 03 GitHub — PR を通すまでの決まりと、知識・生成物を守る設定 | ERP / GrowthNow</title>
 <style>
 /* ---- パレット（ダーク既定 / ライト上書き）。2026-12-18 B 案「業務アプリ」: 藍の帯・データグリッド・緑と藍 ---- */
 :root{
@@ -240,25 +240,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="wrap">
   <div class="topbar"><button type="button" class="toc-btn" aria-controls="toc" aria-expanded="false"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 1h16M0 6h16M0 11h16" stroke="currentColor" stroke-width="1.8"/></svg>目次</button><div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">インプリメント設計（サブ）</a></div></div>
   <header class="band">
-    <h1>インプリメント設計 03 GitHub</h1>
+    <h1>インプリメント設計 03 GitHub — PR を通すまでの決まりと、知識・生成物を守る設定</h1>
     <div class="metabar"><span class="tag">作成日: 2026-12-15</span><span class="tag">ドキュメント種別: 方式設計（サブ設計・v0.1 素案）</span><span class="tag">文書 ID: AI-03</span><span class="tag">領域: AI 駆動開発</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: E-6</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">1. 扱う仕組み</a></li><li><a href="#h1">2. 運用の標準</a></li><li><a href="#h2">3. 知識と生成物を守る設定（インプリメント設計「知識からデータモデル・アプリ構成を作る」の仕組みで使う）</a></li><li><a href="#h3">関連</a></li></ol></nav><div class="toc-shade" hidden></div>
-  <div class="table-wrap"><table>
-<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
-<tr><td>作成日</td><td>2026-12-15</td></tr>
-<tr><td>ドキュメント種別</td><td>方式設計（サブ設計・v0.1 素案）</td></tr>
-<tr><td>文書 ID</td><td><strong>AI-03</strong></td></tr>
-<tr><td>領域</td><td>AI 駆動開発</td></tr>
-<tr><td>段階</td><td>事前整理</td></tr>
-<tr><td>成果物</td><td>E-6</td></tr>
-<tr><td>対象</td><td>作業とソース管理の置き場所としての GitHub（Issue・Projects・ブランチ・PR・Actions・CODEOWNERS・ルールセット・Pages）</td></tr>
-<tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
-<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a></td></tr>
-</tbody></table></div>
-<hr>
-<h3>文書の立ち位置</h3>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. 扱う仕組み</a></li><li><a href="#h2">2. 運用の標準</a></li><li><a href="#h3">3. 知識と生成物を守る設定（インプリメント設計「知識からデータモデル・アプリ構成を作る」の仕組みで使う）</a></li><li><a href="#h4">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
@@ -454,17 +440,29 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>受ける物</strong>: <a href="../system-implementation-design.html">システムインプリメント設計</a>。<strong>この文書で受け持つ成果物</strong>: 「E-6 GitHub 運用標準」。</p>
 <!-- /diagram:o-01 -->
-<p><strong>GitHub は、AI と人が同じ経路で触る場所である。</strong> 画面操作に頼らず <code>gh</code> コマンドで扱えるため、Claude Code も人も同じ Issue・PR・Actions を使う。<a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> の AI 駆動開発のブループリント（直近）（図 A-10）では「ソリューション」の上段に当たる。</p>
 <hr>
-<h2 id="h0">1. 扱う仕組み</h2>
-<p>本書が受け持つのは、次の 2 つの工程の仕組みである（番号の L は<a href="../system-implementation-design.html">システムインプリメント設計</a> §3）。</p>
+<p><strong>目的</strong>: 開発に入る人が、PR を通すまでの決まりと、知識と生成物を守る設定を引く頁である（素案）。</p>
+<p><strong>背景</strong>: GitHub は、AI と人が同じ経路で触る場所である。画面操作に頼らず <code>gh</code> コマンドで扱えるため、Claude Code も人も同じ Issue・PR・Actions を使う。</p>
+<p><strong>伝えること</strong>:</p>
+<ol>
+<li>操作は <code>gh</code> コマンドで行い、PR には未確認事項も書く</li>
+<li>知識と生成物は、CODEOWNERS（承認者の割り当て）とルールセット（main の保護）で守る案である</li>
+<li>本リポジトリでは、その 2 つを使っていない。生成の段階 G1 で最初に試す</li>
+</ol>
+<h2 id="h0">全体の見取り図</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>仕組み（番号）</th><th>状況（2026-12-07 実測）</th><th>根拠（実測）</th></tr></thead><tbody>
-<tr><td>コードレビュー（L-11）</td><td><span class="badge b-warn">🔶 一部</span></td><td>3 層レビューは<strong>成果物（図・文書）向け</strong>。コード向けでない</td></tr>
-<tr><td>CI/CD（L-12）</td><td><span class="badge b-warn">🔶 一部</span></td><td>Actions は 8 本あるが運営自動化。案件用テンプレ無し</td></tr>
+<thead><tr><th>見る所</th><th>分かること</th></tr></thead><tbody>
+<tr><td>§2 運用の標準</td><td>操作・ブランチ・PR・タスク・自動化・権限の決まり</td></tr>
+<tr><td>§3 知識と生成物を守る設定</td><td>設定ごとの中身と、本リポジトリで使ったことがあるか</td></tr>
+<tr><td><a href="16-project-repo.html">案件のリポジトリと AWS</a> §4</td><td>案件の 2 つのリポジトリに入れる守る設定と Actions（案）</td></tr>
 </tbody></table></div>
+<p>GitHub は、AI 駆動開発のブループリント（直近。図 A-10）では「ソリューション」の上段に当たる。図と生成の段階 G1〜G3 は、<a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §2.1・§6 にある。</p>
 <hr>
-<h2 id="h1">2. 運用の標準</h2>
+<h2 id="h1">1. 扱う仕組み</h2>
+<p>本書が受け持つのは、コードレビュー（L-11）と CI/CD（L-12）の 2 つの工程の仕組みである（番号の L は<a href="../system-implementation-design.html">システムインプリメント設計</a> §3）。それぞれの状況と根拠（実測）は、同書 §4.2 の同じ番号の行にある。</p>
+<hr>
+<h2 id="h2">2. 運用の標準</h2>
+<p><strong>AI も人も <code>gh</code> コマンドで操作し、失敗と未確認を隠さない。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>対象</th><th>標準</th></tr></thead><tbody>
 <tr><td>操作</td><td><code>gh</code> コマンド。画面操作に依存しない</td></tr>
@@ -476,41 +474,44 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <blockquote><strong>CI で失敗が成功に偽装された実例がある。</strong> パイプで繋ぐと直前のコマンドの失敗が消えるためで、ログ上は緑だった。</blockquote>
 <hr>
-<h2 id="h2">3. 知識と生成物を守る設定（インプリメント設計「知識からデータモデル・アプリ構成を作る」の仕組みで使う）</h2>
-<p><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> の手順 1〜9 のうち、GitHub が受け持つところの設定である。右の列は本リポジトリでの実績で、中身は表の下の箇条にある。</p>
+<h2 id="h3">3. 知識と生成物を守る設定（インプリメント設計「知識からデータモデル・アプリ構成を作る」の仕組みで使う）</h2>
+<p><strong>人が承認する仕組みの中心は CODEOWNERS とルールセットで、生成の段階 G1 で最初に試す。</strong> 本リポジトリで使っていないのは、オーナー 1 人の運用で、承認者を分ける必要がないためである。</p>
+<p>次の表は、<a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §4 の手順 1〜9 のうち、GitHub が受け持つところの設定である。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>設定</th><th>中身</th><th>本リポジトリでの実績</th></tr></thead><tbody>
-<tr><td>Issue テンプレート</td><td><code>case-intake</code>: 対象業務・規模・既存システム・期限・依存する未決</td><td>無し</td></tr>
-<tr><td>Projects</td><td>案件ボード。手順の状態（生成中・検査中・承認待ち）</td><td><strong>あり</strong></td></tr>
-<tr><td>ブランチの命名</td><td><code>{案件}/model/{日付}</code>、<code>{案件}/arch/{日付}</code></td><td>あり</td></tr>
-<tr><td><strong>CODEOWNERS</strong></td><td><code>knowledge/model/</code> → データスチュワード、<code>knowledge/arch/</code> → アーキ担当、<code>knowledge/decisions/</code> → PM</td><td><strong>無し</strong></td></tr>
-<tr><td><strong>ルールセット（main の保護）</strong></td><td>PR 必須、検査 V1〜V8 の合格が必須、CODEOWNERS の承認が必須</td><td><strong>無し</strong></td></tr>
-<tr><td>Actions <code>validate</code></td><td>V1〜V8 を PR ごとに</td><td><strong>無し</strong></td></tr>
-<tr><td>Actions <code>review</code></td><td>Claude による PR レビュー（3 層レビューの 3 層目 L2）</td><td><strong>あり</strong></td></tr>
-<tr><td>Actions <code>publish</code></td><td>台帳と ER を Pages に公開</td><td>一部</td></tr>
+<tr><td>Issue テンプレート</td><td><code>case-intake</code>: 対象業務・規模・既存システム・期限・依存する未決</td><td>無し（テンプレートは未使用）</td></tr>
+<tr><td>Projects</td><td>案件ボード。手順の状態（生成中・検査中・承認待ち）</td><td><strong>あり</strong>（TODO の同期で Projects v2 を使用）</td></tr>
+<tr><td>ブランチの命名</td><td><code>{案件}/model/{日付}</code>、<code>{案件}/arch/{日付}</code></td><td>あり（本リポジトリの形は <code>{組織}/{種別}/{日付}-{概要}</code>）</td></tr>
+<tr><td><strong>CODEOWNERS</strong></td><td><code>knowledge/model/</code> → データスチュワード、<code>knowledge/arch/</code> → アーキ担当、<code>knowledge/decisions/</code> → PM</td><td><strong>無し</strong>（2026-12-15 に確認）</td></tr>
+<tr><td><strong>ルールセット（main の保護）</strong></td><td>PR 必須、検査 V1〜V8 の合格が必須、CODEOWNERS の承認が必須</td><td><strong>無し</strong>（0 件。2026-12-15 に API で確認）</td></tr>
+<tr><td>Actions <code>validate</code></td><td>V1〜V8 を PR ごとに</td><td><strong>無し</strong>（3 層レビューの 1 層目 L0 に当たる検査は、スクリプトで手元実行）</td></tr>
+<tr><td>Actions <code>review</code></td><td>Claude による PR レビュー（3 層レビューの 3 層目 L2）</td><td><strong>あり</strong>（<code>claude-code-review.yml</code>）</td></tr>
+<tr><td>Actions <code>publish</code></td><td>台帳と ER を Pages に公開</td><td>一部（表の下）</td></tr>
 <tr><td>Actions <code>sync</code>（生成の段階 G3）</td><td>Glue Data Catalog へ同期</td><td>無し</td></tr>
 <tr><td>タグ（知識の版）</td><td>生成時にどの版の知識を読んだかを PR に記録し、再現できるようにする</td><td>無し</td></tr>
 </tbody></table></div>
-<p>本リポジトリでの実績の中身は次のとおり。</p>
+<p><code>publish</code> の実績は、次のとおり一部だけである。</p>
 <ul>
-<li><strong>Issue テンプレート</strong>: テンプレートは未使用</li>
-<li><strong>Projects</strong>: TODO の同期で Projects v2 を使用</li>
-<li><strong>ブランチの命名</strong>: 本リポジトリの形は <code>{組織}/{種別}/{日付}-{概要}</code></li>
-<li><strong>CODEOWNERS</strong>: 無いことを 2026-12-15 に確認</li>
-<li><strong>ルールセット</strong>: 0 件（2026-12-15 に API で確認）</li>
-<li><strong>Actions <code>validate</code></strong>: 3 層レビューの 1 層目（L0）に当たる検査はスクリプトで手元実行。Actions では動かしていない</li>
-<li><strong>Actions <code>review</code></strong>: <code>claude-code-review.yml</code></li>
-<li><strong>Actions <code>publish</code></strong>: 日次ダイジェスト（<code>daily-digest-automation.yml</code>）と TodoInsights（<code>daily-insights-sync.yml</code>）は、Actions で HTML を作り main に commit して Pages で配信。ERP の HTML（<code>docs/erp/</code>）は手元で生成して commit しており、Actions では作っていない</li>
+<li>日次ダイジェスト（<code>daily-digest-automation.yml</code>）と TodoInsights（<code>daily-insights-sync.yml</code>）は、Actions で HTML を作り、main に commit して Pages で配信している</li>
+<li>ERP の HTML（<code>docs/erp/</code>）は、手元で生成して commit しており、Actions では作っていない</li>
 </ul>
-<p><strong>CODEOWNERS とルールセットは本リポジトリで使っていない</strong>（オーナー 1 人の運用で、承認者を分ける必要がない）。人が承認する仕組みの中心なので、生成の段階 G1 で最初に試す。</p>
 <hr>
-<h2 id="h3">関連</h2>
-<ul>
-<li><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></li>
-<li><a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a></li>
-<li><a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — AI 駆動開発のブループリント（直近）（図 A-10）/ 生成の流れ（図 A-12）</li>
-</ul>
-  <p class="updated">生成: 2027-01-01 01:43</p>
+<h2 id="h4">この文書の管理</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-15</td></tr>
+<tr><td>更新日</td><td>2027-01-01</td></tr>
+<tr><td>ドキュメント種別</td><td>方式設計（サブ設計・v0.1 素案）</td></tr>
+<tr><td>文書 ID</td><td><strong>AI-03</strong></td></tr>
+<tr><td>領域</td><td>AI 駆動開発</td></tr>
+<tr><td>段階</td><td>事前整理</td></tr>
+<tr><td>成果物</td><td>E-6</td></tr>
+<tr><td>対象</td><td>作業とソース管理の置き場所としての GitHub（Issue・Projects・ブランチ・PR・Actions・CODEOWNERS・ルールセット・Pages）</td></tr>
+<tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a> / <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>（ブループリントの図 A-10・生成の流れの図 A-12）</td></tr>
+</tbody></table></div>
+  <p class="updated">生成: 2027-01-01 02:22</p>
 </div>
 
 <div id="figBar">

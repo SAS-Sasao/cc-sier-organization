@@ -346,7 +346,7 @@ def data_flow_future() -> str:
     f.use("main")
     _icon(f, "AWS Glue", gx + 8, 32, 22)
     f.text(gx + 36, 48, "AWS Glue Data Catalog — 意味の台帳", NAME, 700)
-    f.text(gx + 10, 68, "業務文脈・検索は一般提供（32 リージョン。東京は未確認）", SUB, 400, M)
+    f.text(gx + 10, 68, "業務文脈・検索は一般提供（32 リージョン。東京を含む）", SUB, 400, M)
     for i, (n, s) in enumerate([("資産（自動検出）", ["Aurora の列・制約は", "プレビュー"]), ("用語集", ["業務の言葉と定義"]),
                                 ("フォーム", ["区分・決める人・正本"]), ("参照リンク", ["Git の 04-data.md", "見本の SQL"]),
                                 ("リネージ", ["どこから作られたか"]), ("システムテーブル", ["SQL で登録漏れを点検"])]):
@@ -358,7 +358,7 @@ def data_flow_future() -> str:
     ux, uw = 842, 240
     f.text(ux, 36, "使う側", NAME, 700)
     u1 = f.box(ux, 46, uw, 56, "人（スチュワード・分析者）", "コンソール・Athena の SQL", icon="Amazon Athena")
-    u2 = f.box(ux, 116, uw, 90, "Claude Code + Skill", ["SearchAssets → GetAsset", "→ 照会", "re:Invent のデモの形", "（東京は未確認）"],
+    u2 = f.box(ux, 116, uw, 90, "Claude Code + Skill", ["SearchAssets → GetAsset", "→ 照会", "re:Invent のデモの形", "（東京で使える）"],
                icon="Claude")
     u3 = f.box(ux, 228, uw, 60, "AWS Context（MCP）", "コンテキストグラフ・出典つきの答え", future=True, tag="東京は未提供", icon="AWS")
     f.link((gx + gw_, u1.cy), u1.left)
