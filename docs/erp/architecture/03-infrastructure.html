@@ -855,7 +855,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>スキーマの変更や用語の定義を Aurora と Glue に入れる手順は、<a href="16-aurora-glue.html">Aurora と Glue への反映</a> に分けた。</p>
 <hr>
 <h2 id="h1">0. この文書の前提 — 仮置きしたもの</h2>
-<p><strong>未決の点は推奨案を仮置きして描いた。下の 8 つが変わると、図は描き直しになる。</strong></p>
+<p><strong>未決の点は推奨案を仮置きして描いた。下の 10 個が変わると、図は描き直しになる。</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>仮置き</th><th>置いた内容</th><th>台帳</th><th>変わるとどうなるか</th></tr></thead><tbody>
 <tr><td>クラウド</td><td><strong>本番は AWS、PoC 段階は Vercel も使う</strong></td><td>D-12（決定済み）</td><td>PoC から本番へ移すときの扱い</td></tr>
@@ -865,6 +865,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>言語</td><td>新規は Python、生産管理は Java（販売管理は Python で動いている）</td><td>Q-38</td><td>コンテナの中身が変わる。構成は変わらない</td></tr>
 <tr><td>コンテナの土台</td><td>Ubuntu（オーナー方針）。開発環境は Docker</td><td>D-21（開発は Ubuntu と Docker）。本番のイメージの土台は未決事項台帳に無い</td><td>イメージの更新手順・サイズが変わる。構成は変わらない</td></tr>
 <tr><td>会計</td><td>GrowthNow の中にある</td><td>Q-39</td><td>仕訳ゲートウェイの相手が外部になる</td></tr>
+<tr><td>サービス HUB の形</td><td>1 つにまとめて始め、後で切り出せる形で進める。確定は費用の試算の後</td><td>D-22</td><td>分ける形になると、入口とコンテナの数が変わる</td></tr>
+<tr><td>勤怠・経費の置き場所</td><td>既存のサービスを使う（D-27）。箱は業務アプリの枠の中に破線で置いた</td><td>Q-39</td><td>外に置いたまま連携するなら、箱は図の外に出る</td></tr>
 <tr><td>既存アプリの載せ方</td><td>販売管理・生産管理・HCM を同じ実行基盤・同じ DB に載せた<strong>移行後の形</strong></td><td>Q-30 / Q-37 / Q-02</td><td>連携だけにとどめるなら、既存アプリは図の外に出て、間にアダプタが入る</td></tr>
 </tbody></table></div>
 <ul>
@@ -1145,7 +1147,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="16-aurora-glue.html">Aurora と Glue への反映</a>（分けた頁） / <a href="00-overview.html">アーキテクチャ全体像</a> / <a href="02-system.html">システム構成</a> / <a href="01-business.html">ビジネスアーキテクチャ</a> / <a href="04-data.html">データモデル</a> / <a href="05-data-future.html">データの置き場所と管理</a> / <a href="12-service-hub.html">サービス HUB の作り方</a> / <a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> / <a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 06:43</p>
+  <p class="updated">生成: 2027-01-01 07:01</p>
 </div>
 
 <div id="figBar">

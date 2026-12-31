@@ -507,7 +507,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>Q-35</td><td>既存 DB の <strong>6 項目</strong>（tenant_id / 金額列の型 / 有効期間列 / 伝票の UPDATE・DELETE / 制約 / テーブル数とデータ量）</td><td><strong>接続できれば数時間で埋まる</strong>。これなしに移行工数は 1 桁の精度でも出ない</td><td>オーナー</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-36</td><td><strong>「顧客 A だけ昨日の状態に戻す」に応えるか</strong>。応えるなら分離方式が変わる</td><td>プール方式では<strong>インフラのバックアップ機能だけでは応えられない</strong>。契約・SLA に関わる</td><td>企画 + アーキ</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-37</td><td>既存アプリの組み込みは <strong>A 作り直し / B2 包む / C そのまま連携</strong> のどれか</td><td>Q-30 の具体形。B2 推奨だが<strong>所有権をハブサービス（MDM）へ移す合意</strong>が要る</td><td>企画 + アーキ</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
-<tr><td>Q-38</td><td>言語を <strong>Python 統一</strong>にするか、Java 併存を認めるか</td><td>採用・育成と担当の分断に関わる。<strong>社内スキル分布が未確認</strong>。生産管理は <strong>Java と仮置き</strong>（12/16 オーナー。可能性が高いが未確認）なので、統一には生産管理の作り直しが要る。販売管理は Python（DB は PostgreSQL）で動いている（12/9 オーナー。2027-01-01 に異議が無いことを確かめた）</td><td>オーナー</td><td>12/26</td><td><span class="badge b-ng">🔴</span></td></tr>
+<tr><td>Q-38</td><td>言語を <strong>Python 統一</strong>にするか、Java 併存を認めるか</td><td>採用・育成と担当の分断に関わる。<strong>社内スキル分布が未確認</strong>。生産管理は <strong>Java と仮置き</strong>（12/16 オーナー。可能性が高いが未確認）なので、統一には生産管理の作り直しが要る。販売管理は Python（DB は PostgreSQL）で動いている（12/9 オーナー。2027-01-01 に確認済み）</td><td>オーナー</td><td>12/26</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-39</td><td><strong>会計 / 勤怠 / 経費 / 明細発行をどの群に置くか、それとも対象外か</strong></td><td>対象範囲が確定しない。<strong>仮置き（12/17）</strong>: ブループリント原本の 4 群（ERP / 会計 / HCM / 勤怠・経費・明細）。会計は独立の群、勤怠・経費・明細は HCM と別の群。仕訳の正本がどこかも決まらない。<strong>手がかり（12/16）</strong>: ブループリント原本では「勤怠・経費・明細発行」から「現状クラウドサービス 6 億・830 社」へ矢印があり、会計は ERP と HCM の間の独立した箱（<a href="revision-history.html">改版履歴</a> のアーキテクチャ全体像〈2026-12-16〉。意味は未確認で、<a href="verification-items.html">確認事項一覧</a> の AR-00-6）。<strong>2027-01-01</strong>: 勤怠と経費は既存のサービスを使うと決まった（D-27）。残るのは、4 つをどの群に置くか、会計と明細発行が対象か、仕訳の正本</td><td>オーナー</td><td>12/12</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-40</td><td><strong>MDM にどこまで上げるか</strong>（マスタ ＋ どのトランザクション）</td><td><strong>この製品の設計そのもの</strong>。上げすぎると各アプリが動けず、足りないと統合が成立しない</td><td>企画 + アーキ</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-41</td><td><strong>@8,000 円の課金単位は何か</strong>（全従業員 / 業務を行う利用者 / モジュール別）</td><td><strong>120 億の計算と、価格が見合うかの判断の両方が変わる</strong>。1 社平均 217 Lic は全従業員を数えているように見えるが、D365 BC の @20,000 円は利用者単価で、比較の前提が揃っていない（<a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §6.3）</td><td>企画</td><td>12/26</td><td><span class="badge b-ng">🔴</span></td></tr>
@@ -526,8 +526,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h3>1.3 ドキュメント運用</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>問い</th><th>これが決まらないと</th><th>決める人</th><th>期限</th><th>状態</th></tr></thead><tbody>
-<tr><td>Q-10</td><td><strong>Word 文書の生成</strong>をどう実現するか</td><td>要件定義書が出せない。<strong>現状 Office は Excel のみ</strong></td><td>オーナー</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
-<tr><td>Q-11</td><td><strong>PowerPoint の生成</strong>をどう実現するか</td><td>投資判断資料が出せない</td><td>オーナー</td><td>12/26</td><td><span class="badge b-ng">🔴</span></td></tr>
+<tr><td>Q-10</td><td><strong>Word 文書の生成</strong>をどう実現するか</td><td>要件定義書が出せない。<strong>現状 Office は Excel のみ</strong>。<strong>2027-01-01</strong>: 要件定義書・設計書は PowerPoint で作ると決まり（D-29）、Word が要るのは顧客の指定があるときになった</td><td>オーナー</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
+<tr><td>Q-11</td><td><strong>PowerPoint の生成</strong>をどう実現するか</td><td>投資判断資料が出せない。<strong>2027-01-01</strong>: 要件定義書・設計書もこの生成で作る（D-29）</td><td>オーナー</td><td>12/26</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-12</td><td>社内フォーマット（表紙・改訂履歴・承認欄）はあるか。<strong>Markdown からの変換で再現できるか</strong></td><td>再現できないなら「中身は MD / 体裁はテンプレート」の分離が要る。<strong>未検証</strong></td><td>オーナー</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-23</td><td>承認後の版をどこに置くか（SharePoint / Teams / Git）</td><td>原本が 2 つに割れる</td><td>オーナー</td><td>12/26</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-24</td><td>社内に既存の PJ 運営ルール・開発標準はあるか</td><td><strong>あれば本ガイドと衝突する</strong>。作り直しになる</td><td>オーナー</td><td>12/12</td><td><span class="badge b-ng">🔴</span></td></tr>
@@ -568,8 +568,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>D-21: 技術スタックをどの段で誰が決めるか。既定の技術を何にするか</li>
 <li>D-22: サービス HUB をどの形にするか</li>
 <li>D-23: AI 駆動開発の生成の段階 G1 は、何が終わったことを指すか</li>
-<li>D-24: 要件の承認を止めるのは、要件の問合せの未回答だけか、設計の問合せも含むか</li>
-<li>D-25: 企画書で前に出す強みは、どの 3 つか</li>
+<li>D-24: 要件のタグを打つのを止める問合せの範囲</li>
+<li>D-25: 企画書で訴える強みの選び方</li>
 <li>D-26: 案件の種別を、誰が確定するか</li>
 <li>D-27: 勤怠と経費は、今あるサービスを使うか、新しく作るか</li>
 <li>D-28: システムアーキテクチャ全体図の「社員・店舗スタッフ」と「顧客企業の利用者」は、別の人か</li>
@@ -601,12 +601,12 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>D-21</td><td>技術スタックをどの段で誰が決めるか。既定の技術を何にするか（<a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §6・<a href="implementation/17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a> §1）</td><td><strong>要件定義チームがアーキテクチャ全体図と技術スタックの案を出し、設計チームが設計に合わせて確定し、実装チームが開発の前に環境を用意する。開発は Ubuntu（Linux）と Docker、RDB は理由が無ければ PostgreSQL、それ以外は要件に合わせて選ぶ。</strong> 理由: 試しの要件定義で技術を選ぶ段が無いことが分かったため（オーナーの指摘）。インフラは別のチームが IaC で作る（IaC を何で書くかは N41 で未決）（オーナーの言葉は「これやってて思ったんだけど技術選定するフェーズがないね。要件定義の実装が完了したらそこも改善したいかも　要件定義のチームがアーキテクチャ全体図を作成→具体的な技術スタックの確定は要件定義チームで案を出し、設計チームが設計に合わせて確定。環境準備は実装チームが開発する前に必要な環境を用意する　開発は基本ubuntu（Linux）でdocker使用する。DBはpostgreを理由がなければRDBとして使用することベースで他のものは要件定義に合わせて最適な技術スタックを考えるようにしてほしい。また、インフラ環境はインフラ環境構築用のエージェントチーム（IaCで実装AWS上で環境構築することは前提だがPoCの場合はvercel/neonなどを使用する）で自立でデプロイまで行けるようにしてほしいかな。」）。残り: AWS も人の承認なしで反映まで進めるか（N54）。汎用版 0.2.0 は、本番に触れる変更は人が承認するという決まり（<a href="implementation/15-harness-parts.html">インプリメント設計「ハーネスの部品」</a> §3 の <code>infra.md</code>）に合わせて AWS を plan で止め、PoC は人の承認の環境を置かず PR のマージで反映する（マージは人。<code>poc-deploy</code> は手で起動）。オーナーの言葉（AWS も含めて「自立でデプロイまで」）との差は、オーナーに確かめていない（確認事項一覧 AI-08-52）</td><td>2026-12-19</td><td>オーナー</td></tr>
 <tr><td>D-22</td><td>サービス HUB をどの形にするか（旧 N21。<a href="architecture/12-service-hub.html">サービス HUB の作り方</a> §3）</td><td><strong>1 つにまとめて始め、後でサービスに切り出せる形（折衷案）で進める。</strong> 確定は費用の試算（事前整理の計画の P3）の後にする。2 月に要件定義を始める条件にも、この方式の確定を足す。理由: 運用する物の数を抑えられ、切り出しは負荷や障害が見えてからでも遅くない。残り: 費用の試算と、その後の確定</td><td>2027-01-01</td><td>オーナー</td></tr>
 <tr><td>D-23</td><td>AI 駆動開発の生成の段階 G1 は、何が終わったことを指すか（<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §6）</td><td><strong>台帳をデータの形にして、検査できるまで。</strong> 1 機能を通しで動かす試しは G1 に数えず、別の名前（通しの試し。<a href="implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> §8）で呼び、手元で回す。理由: 2 つの頁が、別の作業を同じ G1 と呼んでいた。残り: 通しの試しで使う 1 機能の候補と、時期</td><td>2027-01-01</td><td>オーナー</td></tr>
-<tr><td>D-24</td><td>要件の承認を止めるのは、要件の問合せの未回答だけか、設計の問合せも含むか（<a href="implementation/11-requirements-team.html">インプリメント設計「要件定義チーム」</a> §4・<a href="implementation/12-requirements-input.html">インプリメント設計「要件定義の入力・問合せ・用語集」</a> §2）</td><td><strong>止まる段が「要件」の問合せの未回答だけ。</strong> 段が「設計」「見積もり」の問合せが残っていても、要件の承認は止めない。PM が仮置きにした分も止めない。理由: 設計の細かい問いが 1 つ残っただけで、要件の承認が止まるのを避ける</td><td>2027-01-01</td><td>オーナー</td></tr>
-<tr><td>D-25</td><td>企画書で前に出す強みは、どの 3 つか（<a href="basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a> §4.6・<a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §3.3）</td><td><strong>既存顧客 830 社・価格・勤怠と給与の 3 つ。</strong> 競合に無い物の表（既存アプリ・既存顧客・勤怠と給与）は、事実として残す。残り: 価格は課金の単位（Q-41）、830 社は中身（Q-15）を確かめてから言い切る</td><td>2027-01-01</td><td>オーナー</td></tr>
+<tr><td>D-24</td><td>要件のタグを打つのを止める問合せの範囲（<a href="implementation/11-requirements-team.html">インプリメント設計「要件定義チーム」</a> §4・<a href="implementation/12-requirements-input.html">インプリメント設計「要件定義の入力・問合せ・用語集」</a> §2）</td><td><strong>答えが無いと要件が決まらない問合せ（問合せ一覧の「止まるもの」の段が「要件」）の未回答だけ。</strong> 段が「設計」「見積もり」の問合せが残っていても、要件の承認は止めない。PM が仮置きにした分も止めない。理由: 設計の細かい問いが 1 つ残っただけで、要件の承認が止まるのを避ける</td><td>2027-01-01</td><td>オーナー</td></tr>
+<tr><td>D-25</td><td>企画書で訴える強みの選び方（<a href="basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a> §4.6・<a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §3.3）</td><td><strong>既存顧客 830 社・価格・勤怠と給与の 3 つ。</strong> 競合に無い物の表（既存アプリ・既存顧客・勤怠と給与）は、事実として残す。残り: 価格は課金の単位（Q-41）、830 社は中身（Q-15）を確かめてから言い切る</td><td>2027-01-01</td><td>オーナー</td></tr>
 <tr><td>D-26</td><td>案件の種別（スクラッチ・マイグレ・混在）を、誰が確定するか（<a href="implementation/14-migration-team.html">インプリメント設計「マイグレーションのチーム」</a>の「全体の見取り図」）</td><td><strong>PM が確定する。</strong> AI は、種別が未定のときの判定の案と、RFP と食い違うときの警告までを受け持つ</td><td>2027-01-01</td><td>オーナー</td></tr>
 <tr><td>D-27</td><td>勤怠と経費は、今あるサービスを使うか、新しく作るか（Q-39 の一部。<a href="architecture/00-overview.html">アーキテクチャ全体像</a> §3）</td><td><strong>既存のサービスを使い、新しく作らない。</strong> 給与も、HCM がほぼ完成（D-08）のため既存と読む（筆者の読み）。残り: どのサービスか（Q-15 と合わせて確かめる）、GrowthNow との連携のしかた、前に出す強みの「勤怠・給与まで 1 つで持つ」（D-25）との言い方の合わせ、どの群に置くかと、会計・明細発行の扱い（Q-39）</td><td>2027-01-01</td><td>オーナー</td></tr>
 <tr><td>D-28</td><td>システムアーキテクチャ全体図（図 A-01）の「社員・店舗スタッフ」と「顧客企業の利用者」は、別の人か（<a href="architecture/00-overview.html">アーキテクチャ全体像</a> §1.2・<a href="architecture/02-system.html">システム構成</a> §4）</td><td><strong>別の人。</strong> 図の 2 つの箱はそのまま残し、違いを 1 文で書く。残り: それぞれがどの会社の、何をする人かの説明と、ログインの対象と課金の数え方（Q-41）にどう当てるか</td><td>2027-01-01</td><td>オーナー</td></tr>
-<tr><td>D-29</td><td>顧客に出す文書の様式に、何を使うか（N53 の一部。<a href="implementation/06-docs-generation.html">インプリメント設計「ドキュメント生成」</a> §3.2）</td><td><strong>顧客の指定があればそれを使い、無ければ自前の様式（文書は PowerPoint）で作る。公的な様式（デジタル庁・IPA）は補足に使う。</strong> 2026-12-19 の指示をこう読み、2027-01-01 に異議が無いことを確かめた。残り: 自前の様式を社内の標準として認めるかと、図の部品の移し方（N53）</td><td>2027-01-01</td><td>オーナー</td></tr>
+<tr><td>D-29</td><td>顧客に出す文書の様式に、何を使うか（N53 の一部。<a href="implementation/06-docs-generation.html">インプリメント設計「ドキュメント生成」</a> §3.2）</td><td><strong>顧客の指定があればそれを使い、無ければ自前の様式（文書は PowerPoint）で作る。公的な様式（デジタル庁・IPA）は補足に使う。</strong> 2026-12-19 の指示の読みで、2027-01-01 に確認済み。この PJ の要件定義書・設計書にも当てる。残り: 自前の様式を社内の標準として認めるかと、図の部品の移し方（N53）</td><td>2027-01-01</td><td>オーナー</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h4">3. 集計</h2>
@@ -703,7 +703,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>Q-32</td><td>アーキテクチャ全体像 §1.2 のシステムアーキテクチャ全体図（図 A-01）の分析・活用「DWH・クエリ基盤」</td><td>分析側が組めない</td></tr>
 <tr><td>Q-01</td><td>アーキテクチャ全体像 §1.3 のアドオンの段（全体イメージ詳細（図 A-20）では AX 化の段）</td><td>データモデルを固定できない</td></tr>
 <tr><td>Q-29 / Q-30</td><td>事前整理の計画 §2.4 の業務アプリの成熟度（図 A-02）</td><td>統合か連携かで、HUB への同期の重さが変わる</td></tr>
-<tr><td>D-22（旧 N21）</td><td>アーキテクチャ全体像 §1.2 のシステムアーキテクチャ全体図（図 A-01）のサービス HUB、事前整理の計画 §3・§5</td><td>（決定済み）残り: 費用の試算の後の確定。入口と共通サービスの描き方は、確定の後に足す</td></tr>
+<tr><td>D-22（旧 N21）</td><td>アーキテクチャ全体像 §1.2 のシステムアーキテクチャ全体図（図 A-01）のサービス HUB、事前整理の計画 §3・§5、<a href="architecture/02-system.html">システム構成</a> §2・§4、<a href="architecture/03-infrastructure.html">インフラ構成</a> §0（図 E-01）、<a href="requirements-deliverables.html">成果物一覧</a> §2.2 の G-3</td><td>（決定済み）残り: 費用の試算の後の確定。入口と共通サービスの描き方は、確定の後に足す</td></tr>
 <tr><td>D-27</td><td>アーキテクチャ全体像 §1.2・§1.3・§3、<a href="architecture/03-infrastructure.html">インフラ構成</a> §4.1、<a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §4.1、<a href="pre-project-plan.html">事前整理の計画</a> §2.4、<a href="architecture/15-transaction-items.html">取引の仕分けと項目</a> §4、<a href="basics/01-erp-toha.html">ERP 入門「ERP とは何か」</a> §2.3・§4.4、<a href="basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a> §4.6、<a href="basics/30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> §4.5、<a href="basics/31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> §4.2、<a href="pj-operation-guide.html">PJ 運営ガイド</a> §1.3</td><td>（決定済み）残り: どのサービスか（Q-15）、連携のしかた、置く群（Q-39）</td></tr>
 <tr><td>D-28</td><td>アーキテクチャ全体像 §1.2（図 A-01）、<a href="architecture/02-system.html">システム構成</a> §4（図 A-19）、<a href="pj-operation-guide.html">PJ 運営ガイド</a> §1.2</td><td>（決定済み）残り: それぞれがどの会社の人か（確認事項一覧の AR-00-27）、ログインの対象と、課金の数え方（Q-41）への当て方</td></tr>
 <tr><td>D-25</td><td><a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §3.3、<a href="basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a> §4.6</td><td>（決定済み）残り: 価格の課金の単位（Q-41）と、830 社の中身（Q-15）</td></tr>
@@ -899,7 +899,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>方針</td><td><strong>未決がはみ出すことは許容する。ただし台帳に載っていないものは「決まった」ものとして扱われる</strong></td></tr>
 <tr><td>関連</td><td><a href="pj-operation-guide.html">PJ 運営ガイド</a> / <a href="system-implementation-design.html">システムインプリメント設計</a> / <a href="requirements-deliverables.html">成果物一覧</a> / <a href="diagram-inventory.html">図の棚卸し（5W2H）</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 06:43</p>
+  <p class="updated">生成: 2027-01-01 07:01</p>
 </div>
 
 <div id="figBar">

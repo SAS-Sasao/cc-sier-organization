@@ -235,12 +235,12 @@
   <text x="846" y="50" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">読む用・GitHub Pages</text>
   <rect x="620" y="99" width="424" height="68" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
   <text x="832" y="129" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">Word</text>
-  <text x="832" y="146" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">要件定義書・設計書</text>
+  <text x="832" y="146" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">顧客の指定があるとき</text>
   <rect x="969.2" y="87" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="1004.6" y="100.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-10</text>
   <rect x="620" y="195" width="424" height="68" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
   <text x="832" y="225" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">PowerPoint</text>
-  <text x="832" y="242" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">企画・投資判断資料</text>
+  <text x="832" y="242" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">要件定義書・設計書（D-29）、企画・投資判断資料</text>
   <rect x="969.2" y="183" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="1004.6" y="196.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-11</text>
   <text x="190" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Office 側は直接編集しない</text>
@@ -272,7 +272,7 @@
 
 ## 2. 形式ごとの方式
 
-**この PJ の Markdown の原本で要るのは、Word と PowerPoint の書き出しである。** Word では要件定義書・設計書を、PowerPoint では企画・投資判断資料を書き出す。どう実現するかは未決である（Q-10・Q-11）。汎用版での書き出し方は、[ハーネスの知見集](10-harness-lessons.md) §3.3 にある。
+**この PJ の Markdown の原本で要るのは、PowerPoint の書き出しである。** 要件定義書・設計書と、企画・投資判断資料を書き出す（D-29）。Word は、顧客の指定があるときに要る。どう実現するかは未決である（Q-10・Q-11）。汎用版での書き出し方は、[ハーネスの知見集](10-harness-lessons.md) §3.3 にある。
 
 ### 2.1 方式の案
 

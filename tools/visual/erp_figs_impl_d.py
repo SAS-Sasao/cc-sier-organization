@@ -99,8 +99,8 @@ def doc_pipeline_v2() -> str:
     md = f.box(40, 97, 300, 72, "Markdown", ["原本。Git で差分管理", "ここだけを編集する"], main=True, icon=())
     X, BW = 620, 424
     html = f.box(X, 3, BW, 68, "HTML", ["読む用・GitHub Pages"], icon="GitHub")
-    word = f.box(X, 99, BW, 68, "Word", ["要件定義書・設計書"], future=True, tag="未決 Q-10")
-    ppt = f.box(X, 195, BW, 68, "PowerPoint", ["企画・投資判断資料"], future=True, tag="未決 Q-11")
+    word = f.box(X, 99, BW, 68, "Word", ["顧客の指定があるとき"], future=True, tag="未決 Q-10")
+    ppt = f.box(X, 195, BW, 68, "PowerPoint", ["要件定義書・設計書（D-29）、企画・投資判断資料"], future=True, tag="未決 Q-11")
     f.link((md.r, md.cy - 20), (480, md.cy - 20), (480, html.cy), html.left)
     f.link((md.r, word.cy), word.left, dash=True)
     f.link((md.r, md.cy + 20), (480, md.cy + 20), (480, ppt.cy), ppt.left, dash=True)
