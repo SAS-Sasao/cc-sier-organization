@@ -85,7 +85,7 @@ employee_assignment
   employee_id
   department_id
   valid_from   -- 発令日
-  valid_to     -- 次の発令日の前日（または無期限）
+  valid_to     -- 次の発令日（この日は含まない。無ければ無期限）
 ```
 
 参照するときは**必ず基準日を渡す**。

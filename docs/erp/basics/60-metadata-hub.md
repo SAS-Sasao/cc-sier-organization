@@ -14,7 +14,7 @@
 | 関連 | [学習ロードマップ](00-curriculum.md) / [データの置き場所と管理](../architecture/05-data-future.md) / [インフラ構成](../architecture/03-infrastructure.md) §8 / [データモデル](../architecture/04-data.md) / [AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) |
 
 > **この資料は、記事 2 本を初学者向けに読み解いたもの。** 1 本目（§1〜§3.7）は AWS re:Invent 2026 のセッション「ANT313: Architect your metadata hub with AWS Glue Data Catalog」のレポート、2 本目（§3.8）は re:Invent と同じ週の AWS ブログ「AWS でエージェントのデータ活用能力を最大化」。
-> 書いてあることは**記事の記述**で、AWS の公式ドキュメントで確かめたものではない。ただし §3.8 の AWS Context の提供リージョン・料金・Glue との関係は、[データの置き場所と管理](../architecture/05-data-future.md) が公式で確かめた結果を引いている。確かめていないことは[確認事項一覧](../verification-items.md)の LB-60-1〜LB-60-15 にある。
+> 書いてあることは**記事の記述**で、AWS の公式ドキュメントで確かめたものではない。ただし §3.8 の AWS Context の提供リージョン・料金・Glue との関係は、[データの置き場所と管理](../architecture/05-data-future.md) が公式で確かめた結果を引いている。確かめていないことは[確認事項一覧](../verification-items.md)の LB-60-1〜LB-60-16 にある。
 
 ---
 

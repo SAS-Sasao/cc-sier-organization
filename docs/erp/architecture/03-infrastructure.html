@@ -313,7 +313,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-04 未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 19</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 21</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -352,7 +352,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>イベント配信</td><td>Outbox + EventBridge + SQS</td><td>Q-33 / Q-34</td><td>サービス HUB の作りが変わる</td></tr>
 <tr><td>分析基盤</td><td>S3（Iceberg）+ Redshift Serverless</td><td>Q-32</td><td>右下の破線枠が丸ごと変わる</td></tr>
 <tr><td>言語</td><td>販売管理・新規は Python、生産管理は Java</td><td>Q-38</td><td>コンテナの中身が変わる。構成は変わらない</td></tr>
-<tr><td>コンテナの土台</td><td>Ubuntu（オーナー方針）。開発環境は Docker</td><td>台帳なし</td><td>イメージの更新手順・サイズが変わる。構成は変わらない</td></tr>
+<tr><td>コンテナの土台</td><td>Ubuntu（オーナー方針）。開発環境は Docker</td><td>D-21（開発は Ubuntu と Docker）。本番のイメージの土台は台帳なし</td><td>イメージの更新手順・サイズが変わる。構成は変わらない</td></tr>
 <tr><td>会計</td><td>GrowthNow の中にある</td><td>Q-39</td><td>仕訳ゲートウェイの相手が外部になる</td></tr>
 <tr><td>既存アプリの載せ方</td><td>販売管理・生産管理・HCM を同じ実行基盤・同じ DB に載せた<strong>移行後の形</strong></td><td>Q-30 / Q-37 / Q-02</td><td>連携だけにとどめるなら、既存アプリは図の外に出て、間にアダプタが入る</td></tr>
 </tbody></table></div>
@@ -672,7 +672,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>見るところ</th><th>意味</th></tr></thead><tbody>
 <tr><td><strong>列</strong></td><td>左から、利用者・外部 → 入口 → 業務アプリ → サービス HUB → 保存・分析。業務アプリの下の帯がデータで、そのうち <strong><code>hub</code> スキーマがデータ HUB</strong>（他のスキーマは各アプリの取引の正本。D-14）。データは左から右へ入り、ファイルは下段を通る</td></tr>
 <tr><td><strong>2 つの HUB</strong></td><td><strong>サービス HUB</strong>（SoE・リアルタイムの中継点）と<strong>データ HUB</strong>（SoR・唯一の正式データ）は <a href="05-data-future.html">データの置き場所と管理</a> §1.0 の分け方。ハブサービス（MDM）は<strong>動く場所</strong>がサービス HUB の列、<strong>持つデータ</strong>はデータ HUB（同書 §1.0 からの解釈。マスタを登録・変更する場所は N26 で未決）。データ HUB を同じ Aurora に置くか別にするかは N27 で未決</td></tr>
-<tr><td><strong>最下段</strong></td><td>開発・リリース。手元の Docker（土台は Ubuntu と仮置き）→ GitHub → Actions → ECR → ECS。<strong>AWS は本番</strong>で、PoC 段階の Vercel はこの図の外（D-12）</td></tr>
+<tr><td><strong>最下段</strong></td><td>開発・リリース。手元の Docker（Ubuntu。D-21）→ GitHub → Actions → ECR → ECS。<strong>AWS は本番</strong>で、PoC 段階の Vercel はこの図の外（D-12）</td></tr>
 <tr><td><strong>線の種類</strong></td><td>青の実線＝同期 API ／ 紫の破線＝非同期イベント ／ 橙の太線＝ファイル ／ 水色の点線＝分析への抽出</td></tr>
 <tr><td><strong>箱の右上の点</strong></td><td>置き場所。橙＝公開サブネット ／ 青＝プライベートサブネット ／ 赤＝隔離サブネット ／ 白抜き＝VPC の外（AWS が運用する）</td></tr>
 <tr><td><strong>破線の箱</strong></td><td>未確認・未着手・未決</td></tr>
@@ -801,7 +801,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>統合</td><td>Amazon EventBridge</td><td>イベントの配り先を決める</td><td>VPC の外</td><td>検証</td></tr>
 <tr><td>統合</td><td>Amazon SQS</td><td>イベントの受け手ごとのキュー、失敗の退避（<strong>ジョブには使わない</strong>）</td><td>VPC の外</td><td>検証</td></tr>
 <tr><td>統合</td><td>Amazon EventBridge Scheduler</td><td>定期ジョブの起動</td><td>VPC の外</td><td>検証</td></tr>
-<tr><td>分析</td><td>AWS Glue</td><td>データレイクの目録と変換</td><td>VPC の外</td><td>本番</td></tr>
+<tr><td>分析</td><td>AWS Glue</td><td>業務の意味の目録（§8.1 の ③）、データレイクの目録と変換</td><td>VPC の外</td><td>業務の意味の目録は検証、データレイクは本番。目録を持つ環境は未決（N18）</td></tr>
 <tr><td>分析</td><td>Amazon Redshift Serverless</td><td>集計済みデータの照会</td><td>プライベートサブネット</td><td>本番</td></tr>
 <tr><td>通信</td><td>NAT Gateway</td><td>外部 API を呼ぶ出口</td><td>公開サブネット</td><td>検証</td></tr>
 <tr><td>通信</td><td>VPC エンドポイント</td><td>S3 などへ外に出ずにつなぐ</td><td>プライベートサブネット</td><td>検証</td></tr>
@@ -1142,7 +1142,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a></li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-21 03:53</p>
+  <p class="updated">生成: 2026-12-31 16:39</p>
 </div>
 
 <div id="figBar">

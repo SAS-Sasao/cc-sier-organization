@@ -314,7 +314,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <path d="M342.0,434 H686.0 A8,8 0 0 1 694.0,442 V493 C593.2,511 434.8,479 334.0,493 V442 A8,8 0 0 1 342.0,434 Z" fill="var(--bg3)" stroke="var(--border2)" stroke-width="1.4" filter="url(#shD)"/>
   <path d="M335.0,460 H693.0" stroke="var(--border2)" stroke-width="1" opacity="0.55"/>
   <text x="514.0" y="452" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">PM-04 未決事項台帳</text>
-  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 19</text>
+  <text x="514.0" y="480" text-anchor="middle" font-size="11" font-weight="400" fill="var(--muted)">何が決まっていないか — 未決 38・確認中 1 / 決定 21</text>
   <text x="514.0" y="524" text-anchor="middle" font-size="10.5" fill="var(--muted)">台帳に載っていない未決は「決まった」ものとして扱われる</text>
   <line x1="514.0" y1="532" x2="514.0" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
   <line x1="263" y1="546" x2="629" y2="546" stroke="var(--muted)" stroke-width="1.5"/>
@@ -805,7 +805,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <p><strong>どこまでを「有効期間 + 記録した日時」にするかは Q-05（マスタの履歴の持ち方）の判断。</strong> 上の表は推奨で、決まっていない。</p>
 <h3>2.4 既存の文書と食い違う点</h3>
-<p><a href="04-data.html">データモデル</a> の整理と、アーキテクチャ全体像・ビジネスアーキテクチャ・システム構成・インフラ構成で、次の 5 点が揃っていない。</p>
+<p><a href="04-data.html">データモデル</a> の整理と、システム構成・インフラ構成で、次の 5 点が食い違っていた。5 は解消し、揃っていないのは 1〜4 の 4 点だ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>食い違い</th><th>データモデルの整理での扱い</th><th>揃えるには</th></tr></thead><tbody>
 <tr><td>1</td><td><a href="03-infrastructure.html">インフラ構成</a> §4.1 は「<strong>全テーブルに <code>tenant_id</code></strong>」としている。しかし税率・通貨・祝日のような<strong>全テナント共通のコード</strong>はどのテナントにも属さない</td><td>置き場所を<strong>未定</strong>とし、案を 2 つ挙げた（下の表）</td><td>候補 N1（全テナント共通のコードの置き場所）を決めて、インフラ構成 §4.1 にスキーマを足す</td></tr>
@@ -1262,7 +1262,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="../pre-project-plan.html">事前整理の計画</a> — §1〜§3 は柱 2 の 2-1</li>
 <li><a href="02-system.html">システム構成</a> — 連携の規則・DB の方針</li>
 </ul>
-  <p class="updated">生成: 2026-12-21 03:53</p>
+  <p class="updated">生成: 2026-12-31 16:39</p>
 </div>
 
 <div id="figBar">
