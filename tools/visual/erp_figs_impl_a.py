@@ -86,7 +86,7 @@ def teams_overview_v2() -> str:
 
     f.text(0, 640, "全体が案。3 チームは Claude Code で動く。チーム間はファイルとタグで渡し、会話では渡さない。環境は、インフラのリポジトリのチーム（infra-team）が IaC で作る", SUB, 400, T)
     f.text(0, 658, "種別がマイグレか混在の案件は、要件定義の前にマイグレのチームも呼ぶ（マイグレーションのチームの図「案件の種別とチーム」）", SUB, 400, T)
-    f.legend(684, {"claude": "Claude Code", "diamond": "人の関門", "future": "近い将来に作る", "solid": "渡す・読む", "dash": "近い将来の同期"})
+    f.legend(684, {"diamond": "人の関門", "future": "近い将来に作る", "solid": "渡す・読む", "dash": "近い将来の同期"})
     return f.svg()
 
 

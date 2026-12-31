@@ -34,7 +34,7 @@ COLOR = {
     "#6b7280": "var(--muted)", "#1f2937": "var(--text)", "#374151": "var(--text)",
     "#ffffff": "var(--bg)",
     # アイコンの色（ブランド色はそのまま、黒の GitHub は文字色に合わせる）
-    "#ff9900": "#ff9900",
+    "#d97757": "#d97757", "#ff9900": "#ff9900",
     # 2026-12-16 追加（A-20）: ブループリントの黄色・標語の帯・本体の紺・ハブ・目標の赤・請負の緑
     "#fff7c2": "color-mix(in srgb,#e0b800 24%,var(--bg2))", "#b59a00": "#c9a800",
     "#eef2e6": "color-mix(in srgb,#7d8a5a 16%,var(--bg2))", "#7d8a5a": "#8c9a66",
@@ -43,8 +43,8 @@ COLOR = {
     "#dbe7f8": "color-mix(in srgb,var(--info) 22%,var(--bg2))",
     "#fdecea": "color-mix(in srgb,#d9534f 14%,var(--bg2))", "#c0392b": "#d9534f",
     "#e4efe6": "color-mix(in srgb,var(--ok) 15%,var(--bg2))", "#8a8f98": "var(--muted)",
-    # 黒に近いブランド色（GitHub・Vercel）はダーク表示で消えるため文字色にする
-    "#181717": "var(--text)", "#000000": "var(--text)",
+    # 黒に近いブランド色（GitHub・Vercel・Anthropic）はダーク表示で消えるため文字色にする
+    "#181717": "var(--text)", "#000000": "var(--text)", "#191919": "var(--text)",
 }
 
 

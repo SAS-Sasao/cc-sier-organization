@@ -108,7 +108,7 @@ def week_plan_v2() -> str:
     f.link(d[4].right, (gx, d[4].cy), (gx, 372), (c[3].cx, 372), c[3].top)      # MVP の範囲 → 素案の確定
 
     f.text(10, 511, "実働はカレンダー上 27 日（12/29〜1/4 と 1/11 を休みと仮定）。オーナーが使える時間は未確認", SUB, 400, M)
-    f.legend(536, {"claude": "Claude Code", "solid": "流れと依存（帯をまたぐ線は、依存か判断の効き先）", "future": "任意"})
+    f.legend(536, {"solid": "流れと依存（帯をまたぐ線は、依存か判断の効き先）", "future": "任意"})
     return f.svg()
 
 

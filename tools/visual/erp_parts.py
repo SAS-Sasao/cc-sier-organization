@@ -52,33 +52,24 @@ def tw(s: str, size: float) -> float:
 # 汎用版の一覧に無い製品は、前の版のアイコン（erp_icons.py）から取る。出どころは同ファイルの頭にある
 MORE_ICONS = {"Java": "openjdk", "Amazon Redshift": "redshift", "AWS Entity Resolution": "entityresolution", "DuckDB": "duckdb",
               "Playwright": "playwright"}
-# Claude だけは会社のロゴを使わず、自作の中立の絵（端末の入力待ちの印 >_）で示す。名前は字で書く（check が見る）。viewBox は 24 × 24
-CLAUDE = '<path d="M3.5 5.5L11 12L3.5 18.5M13 19H21" fill="none" stroke="#3b4754" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
-
-
-def plate(name: str, x: float, y: float, size: float, vb: str, body: str, rule: str = "") -> str:
-    """アイコンの絵を、白い板の上に置く。"""
-    vx, vy, vw, vh = (float(v) for v in vb.split())
-    pad = size * .14
-    k = (size - 2 * pad) / max(vw, vh)
-    return (f'<g><title>{escape(name)}</title><rect x="{x:.1f}" y="{y:.1f}" width="{size:.1f}" height="{size:.1f}" rx="{size * .2:.1f}" '
-            f'fill="#ffffff" stroke="{BD}" stroke-width="1"/>'
-            f'<g transform="translate({x + pad:.2f},{y + pad:.2f}) scale({k:.5g}) translate({-vx:g},{-vy:g})"{rule}>{body}</g></g>')
 
 
 def product_icon(name: str, x: float, y: float, size: float = 22):
     """製品のアイコン。どちらの一覧の絵も、同じ白い板の上に置く。無ければ None。"""
-    if name == "Claude":
-        return plate(name, x, y, size, "0 0 24 24", CLAUDE)
     got = next((i for i in DG.icons()["icons"] if i["name"] == name), None)
     if got:
         return DG.icon_svg(got, x, y, size)
     if name not in MORE_ICONS:
         return None
     ic = ICONS[MORE_ICONS[name]]
+    vx, vy, vw, vh = (float(v) for v in ic["vb"].split())
+    pad = size * .14
+    k = (size - 2 * pad) / max(vw, vh)
     rule = ' fill-rule="evenodd"' if ic["evenodd"] else ""
     body = "".join(f'<path d="{d}" fill="{c}"/>' for c, d in ic["paths"])
-    return plate(name, x, y, size, ic["vb"], body, rule)
+    return (f'<g><title>{escape(name)}</title><rect x="{x:.1f}" y="{y:.1f}" width="{size:.1f}" height="{size:.1f}" rx="{size * .2:.1f}" '
+            f'fill="#ffffff" stroke="{BD}" stroke-width="1"/>'
+            f'<g transform="translate({x + pad:.2f},{y + pad:.2f}) scale({k:.5g}) translate({-vx:g},{-vy:g})"{rule}>{body}</g></g>')
 
 
 # 製品の名前 → 付けるアイコン。名前が箱にあるのにアイコンが無ければ、検査で止める。
@@ -462,8 +453,6 @@ class Fig:
         kinds = [k for k in self.used if k.startswith("shape:") and k in words] + [k for k in self.ORDER if k in self.used]
         if "dash" not in self.used and "solid" not in words:
             kinds = [k for k in kinds if k != "solid"]
-        if "claude" in words:                                          # Claude の絵の名前。箱の中や見出しに字を置けない図で使う
-            kinds.insert(0, "claude")
         for k in kinds:
             if k == "badge" and k not in words:
                 continue
@@ -481,8 +470,6 @@ class Fig:
             elif k == "badge":
                 g.append(f'<circle cx="{x + 9}" cy="{y}" r="9.5" fill="{T}"/><text x="{x + 9}" y="{y + 4.3}" text-anchor="middle" '
                          f'font-size="12" font-weight="700" fill="{BG2}">1</text>'); w = 24
-            elif k == "claude":
-                g.append(product_icon("Claude", x, y - 10, 20)); w = 26
             elif k == "ext":
                 g.append(DG.glyph("user_ext", x, y - 9, 17, T)); w = 26
             elif k == "start":
@@ -604,8 +591,6 @@ class Fig:
             or any(k.startswith("shape:") for k in self.used)) \
                 and not any(t[4] == "凡例" for t in self.texts):
             self.err.append("凡例が無い")
-        if any("<title>Claude</title>" in s for s in self.back + self.front) and not any("Claude" in t[4] for t in self.texts):
-            self.err.append("Claude の絵があるのに、図の中に名前の字が無い（箱に Claude Code と書くか、凡例に claude を足す）")
         if self.err:
             raise SystemExit(f"図 {self.uid}: " + "\n  ".join(dict.fromkeys(self.err)))
 

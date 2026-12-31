@@ -15,8 +15,6 @@ TOOLS = ("business_overview case_type cloud_figure data_model design_figs diagra
 
 DATA = ["templates/style.yaml", "templates/standards/naming.yaml"]   # 読み込みのときに開く決まり
 
-SKIP = {"templates/icons/simple/claude.svg"}   # 写さない物。Claude はロゴを使わず、erp_parts.py の自作の絵で示す（icons.yaml の行は写しに残る）
-
 
 def git(repo, *a):
     return subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True).stdout
@@ -43,8 +41,6 @@ def main():
     paths += git(a.repo, "-c", "core.quotepath=off", "ls-tree", "-r", "--name-only", sha, "payload/templates/icons").decode().split("\n")
     files = {}
     for p in filter(None, paths):
-        if p.removeprefix("payload/") in SKIP:
-            continue
         out = HERE / p.removeprefix("payload/")
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(git(a.repo, "show", f"{sha}:{p}"))

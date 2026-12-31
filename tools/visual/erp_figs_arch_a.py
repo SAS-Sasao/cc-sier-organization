@@ -5,7 +5,7 @@ _BD = "var(--border)"
 
 
 def _icon(f, name, x, y, size=22):
-    f.front.append(product_icon(name, x, y, size))
+    f.front.append(DG.icon_svg(next(i for i in DG.icons()["icons"] if i["name"] == name), x, y, size))
 
 
 def _area(f, x, y, w, h, title="", *, fill=BG4, stroke=M, dash=False):
