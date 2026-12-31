@@ -61,12 +61,14 @@ if __name__ == "__main__":
                                      ("a-01", architecture_v2()), ("a-02", maturity_v2())],
         "architecture/01-business": [("y-06", business_v2()),
                                      ("y-08", ARCH_A.target_map_v2()),
-                                     ("y-07", ARCH_A.dx_level_map_v2()),
                                      ("y-05", handoff_v2()),
                                      ("y-01", ARCH_A.revenue_path_v2())],
-        "architecture/03-infrastructure": [("e-01", ARCH_A.system_landscape_v2()),
-                                           ("a-13", ARCH_A.catalog_entry()),
-                                           ("a-14", ARCH_A.schema_release())],
+        # 2026-12-31 に 01 を分けた: DX レベルの判定（Y-07）は 17
+        "architecture/17-dx-level": [("y-07", ARCH_A.dx_level_map_v2())],
+        "architecture/03-infrastructure": [("e-01", ARCH_A.system_landscape_v2())],
+        # 2026-12-31 に 03 を分けた: Aurora と Glue への反映（A-13・A-14）は 16
+        "architecture/16-aurora-glue": [("a-13", ARCH_A.catalog_entry()),
+                                        ("a-14", ARCH_A.schema_release())],
         # 2026-12-31 に 04 を分けた: エンティティの一覧（A-15）は 14、取引（A-18・A-22）は 15。旧 08 の A-20 は 00
         "architecture/04-data": [("a-04", ARCH_B.data_matrix_v2()),
                                  ("a-05", ARCH_B.golden_pattern_v2()),
