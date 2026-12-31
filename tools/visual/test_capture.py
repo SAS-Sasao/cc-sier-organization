@@ -63,7 +63,7 @@ class OneScreen(unittest.TestCase):
         self.assertIn("箱の名前の大きさ（data-name）が無い", out)
 
     def test_拡大のボタンが字に重なると止まる(self):
-        code, out = run(fig(400, 'class="fit" data-name="14"', inner='<text x="1040" y="12" font-size="14">右上の字</text>'))
+        code, out = run(fig(400, 'class="fit" data-name="14"', inner='<text x="940" y="12" font-size="14">右上の字</text>'))
         self.assertEqual(code, 1)
         self.assertIn("「拡大」のボタンが図の字に重なる（試し: 右上の字）", out)
 
