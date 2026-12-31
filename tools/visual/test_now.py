@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""いまの汎用版の形（図 A-36）と、知識を AWS Glue へ渡す仕組み（図 A-37）を確かめる。
+"""いまの汎用版の形（図 A-36）・将来の形（図 A-38）・知識を AWS Glue へ渡す仕組み（図 A-37）を確かめる。
+
+頁が表すのは「どういう形か」だけで、実績の数と進み具合の印は書かない（後から直す手間になる）。入ったら State が止める。
 
 使い方: python3 tools/visual/test_now.py
 """
@@ -25,54 +27,216 @@ def words(svg: str) -> list:
     return re.findall(r"<text [^>]*>([^<]*)</text>", svg)
 
 
+def prose(page: str) -> list:
+    """頁の文と表。図と、最後の「この文書の管理」（日付と版を書く所）は見ない。"""
+    s = (ERP / f"{page}.md").read_text(encoding="utf-8").split("\n## この文書の管理")[0]
+    return re.sub(r"<!-- diagram:(\S+) -->.*?<!-- /diagram:\1 -->", "", s, flags=re.S).splitlines()
+
+
+def at(svg: str, name: str, low: float = 0) -> tuple:
+    """字の場所。low より下にある物だけを見る。"""
+    return next((float(x), float(y)) for x, y, t in re.findall(r'<text x="([\d.]+)" y="([\d.]+)"[^>]*>([^<]*)</text>', svg) if t == name and float(y) > low)
+
+
 class Figures(unittest.TestCase):
+    AI, IMPL, READ = "architecture/06-ai-driven-future", "system-implementation-design", "architecture/09-blueprint-reading"
+
     @classmethod
     def setUpClass(cls):
-        from erp_figs_now import glue_future, now_loops
-        cls.now, cls.glue = now_loops(), glue_future()
+        from erp_figs_now import future_loops, glue_future, now_loops
+        from erp_parts import switch
+        cls.now, cls.next, cls.glue = now_loops(), future_loops(), glue_future()
+        cls.both = switch(("いまの形", cls.now), ("将来の形", cls.next))
 
     def test_頁の図が作図の元と同じ(self):
-        """同じ図を何頁に載せても、片方だけ古くなるのを止める。"""
-        for did, svg in (("a-36", self.now), ("a-37", self.glue)):
-            pages = [str(p.relative_to(ERP))[:-3] for p in sorted(ERP.rglob("*.md")) if f"<!-- diagram:{did} -->" in p.read_text(encoding="utf-8")]
-            self.assertIn("architecture/06-ai-driven-future", pages)
-            for page in pages:
-                with self.subTest(page=page, did=did):
-                    self.assertTrue(block(page, did) == svg, "図が無いか、作図の元とずれている（gen-erp-diagrams.py を回す）")
+        """図の元は 1 つ。片方の頁だけ古くなるのを止める。"""
+        for page, did, svg in ((self.AI, "a-36", self.both), (self.IMPL, "a-36", self.now), (self.AI, "a-37", self.glue)):
+            with self.subTest(page=page, did=did):
+                self.assertTrue(block(page, did) == svg, "図が無いか、作図の元とずれている（gen-erp-diagrams.py を回す）")
+
+    def test_図の置き場所(self):
+        """切り替えの図は 2 章に 1 つだけ。専用の部品の流れとラインの素案は、読み方の頁に置く。"""
+        s = (ERP / f"{self.AI}.md").read_text(encoding="utf-8")
+        self.assertEqual(s.count("<!-- diagram:a-36 -->"), 1)
+        self.assertLess(s.index("\n## 2. "), s.index("<!-- diagram:a-36 -->"))
+        self.assertLess(s.index("<!-- diagram:a-36 -->"), s.index("\n## 3. "))
+        for did in ("a-10", "a-24"):
+            self.assertNotIn(f"<!-- diagram:{did} -->", s)
+            self.assertTrue(block(self.READ, did).startswith("<svg"), did)
+
+    def test_将来の形は同じ配置と同じ輪(self):
+        """知識の置き場所のほかは、箱の場所も輪も動かさない。"""
+        track = lambda s: sorted(re.findall(r'<path d="([^"]+)" fill="none" stroke="[^"]+" stroke-width="(?:24|16|11)" stroke-linejoin="round"', s))
+        self.assertEqual(len(track(self.now)), 4)
+        self.assertEqual(track(self.now), track(self.next))
+        name = lambda s: {(x, y, t) for x, y, t in re.findall(r'<text x="([\d.]+)" y="([\d.]+)"[^>]*font-weight="700"[^>]*>([^<]*)</text>', s) if 100 < float(y) < 640}
+        self.assertEqual(name(self.now) - name(self.next), set())
+        self.assertGreater(len(name(self.now)), 20)
 
     def test_1画面に収まり箱の名前が9px以上(self):
-        for svg in (self.now, self.glue):
+        for svg, high in ((self.now, 508), (self.next, 508), (self.glue, 535)):      # 1366×768 で、上の帯と枠（切り替えはボタンの段も）を引いた高さ
             w, h = map(float, re.search(r'viewBox="0 \S+ (\S+) (\S+)"', svg).groups())
-            self.assertLessEqual(h * WIDE / w, 535)                     # 1366×768 の画面で、上の帯と枠を引いた高さ
-            self.assertGreaterEqual(15.5 * WIDE / w, 9)
+            self.assertLessEqual(h * WIDE / w, high)
+            size = min(float(x) for x in re.findall(r'font-size="([\d.]+)" font-weight="700" fill="var\(--text\)"', svg) if float(x) >= 15)
+            self.assertGreaterEqual(size * WIDE / w, 9)
             self.assertRegex(svg.split(">")[0], r' class="fit"')
-            self.assertIn('font-size="15.5"', svg)
+            name = re.search(r'data-name="([\d.]+)"', svg)[1]             # 撮影の検査が、この大きさの太字を探して測る
+            self.assertIn(f'font-size="{name}" font-weight="700"', svg)
 
-    def test_3つの輪と起動の印が見える(self):
-        t = words(self.now)
-        for head in ("内の輪", "中の輪", "外の輪"):
-            self.assertTrue(any(x.startswith(head) for x in t), head)
-        self.assertIn("自動は 0 回", t)                                   # 全部が自動に見えないこと
-        for s in ("使っている", "一部", "これから"):
-            self.assertGreaterEqual(t.count(s), 2, s)                     # 凡例のほかにも使っている
+    def test_3つの輪が見える(self):
+        for svg in (self.now, self.next):
+            t = words(svg)
+            for head in ("内の輪", "中の輪", "外の輪"):
+                self.assertTrue(any(x.startswith(head) for x in t), head)
+
+    def test_将来の形は案で変わる所が分かる(self):
+        t = words(self.next)
+        for w in ("将来の形（案）", "いまの形から変わる所", "Glue Data Catalog", "Amazon S3", "Amazon Aurora", "担当が、言葉の意味で探す"):
+            self.assertIn(w, t)
+        self.assertTrue(any("版と承認は GitHub に残す" in x for x in t))      # 原本の置き場所は未決なので、ここまでしか言わない
+        self.assertEqual([x for x in t if "原本" in x and x != "原本から文書を書き出す"], [])
+        self.assertNotIn("いまの形から変わる所", words(self.now))
 
     def test_検査は人の承認より前にある(self):
         """人が承認した後で、顧客名の残りが見つかる流れにしない。2 枚とも同じ順にする。"""
-        def at(svg, name, low=0):
-            return next((float(x), float(y)) for x, y, t in re.findall(r'<text x="([\d.]+)" y="([\d.]+)"[^>]*>([^<]*)</text>', svg) if t == name and float(y) > low)
-        x = [at(self.now, n, 800)[0] for n in ("渡す知識", "自動の検査", "人が PR で承認", "変換して登録", "AWS Glue", "次の案件が引く")]
+        x = [at(self.next, n, 780)[0] for n in ("記録・気づき・教訓を残す", "自動の検査", "人が PR で承認", "変換して登録")]
         self.assertEqual(x, sorted(x, reverse=True))                      # 右から左へ読む
+        self.assertEqual([n for n in "1234" if n not in words(self.next)], [])
+        self.assertTrue(any("右の 1 から左の 4 へ" in t for t in words(self.next)))
         self.assertLess(at(self.glue, "自動の検査")[1], at(self.glue, "人が PR で承認")[1])
 
-    def test_右から左へ読む帯に番号がある(self):
-        band = [t for y, t in re.findall(r'<text [^>]*?y="([\d.]+)"[^>]*>([^<]*)</text>', self.now) if float(y) > 794]
-        self.assertEqual([n for n in "123456" if n not in band], [])
-        self.assertTrue(any("右から左" in t for t in band))
 
-    def test_将来像に使っている印が無い(self):
-        t = words(self.glue)
-        self.assertIn("将来像。まだ作っていない", t)
-        self.assertEqual([x for x in t if x in ("使っている", "一部")], [])
+class State(unittest.TestCase):
+    """実績の数と、進み具合の印を書かない。書くと、進むたびに直す手間が出る。今の状態は、汎用版のリポジトリの文書が持つ。"""
+    # 字の全部がこれなら、進み具合の印
+    MARK = re.compile(r"(一部)?(使っている|動いている|稼働中|運用中|実装済み|対応済み|済み|完了|未完了|未対応|未着手|着手(済み|中)|作業中|進行中)|一部|これから|まだ|[◎○△×●◯]")
+    # 今の様子の言い方。「いまは…」と「まだ…ていない」は、中身によらず今の様子になる
+    WORD = re.compile(r"[✅🔶❌🟢🟡🔴⬜]|いまは|まだ[^。|、]{0,16}(ていない|ない|無い)|作っていない|動かしていない|未着手|未実装|実測|一部(が|だけ)動い|で動いている|動き始めた|"
+                      r"仕組み(あり|がある)$|標準あり \d|現状の|いまの位置|いまどこまで|いま（?20\d\d|20\d\d-\d\d-\d\d ?の?(時点|様子|値|実測)|\d+ ?[%％] ?(完了|済|でき)")
+    # 実績の数。案件・版・人の仕事・記録の名前の近くに「数＋単位」があるか、「数＋単位」の後が済んだ言い方。1 件・1 回と、N 回目・N 回までは決まりの言い方なので除く
+    _N = r"(?<![\d.])(?:0|[2-9]|[1-9]\d+|\d+ ?万) ?(?:回|件|本|個|周|週間?|種|人)(?!目|まで|以内|以上|以下|ごと|ずつ)"
+    _WHO = r"お試し|試しの|案件|汎用版|これまで|オーナー|起動|成功|失敗|不合格|実績|確定|同期|記録|自動|マージ|main|PR|Issue|決定|気づき|知見集?|方法|教訓|台帳|一覧|マスタ|トランザクション|検査|試験|Skill|担当|hooks"
+    COUNT = re.compile(rf"(?:{_WHO})[^。|、・]{{0,14}}?{_N}|{_N}(?:のうち|[^。|、・]{{0,8}}(?:した|届いた|届い|動いた|動い|入った|回った|できた|終えた))|\d+ ?つの[^。|、]{{0,10}}(?:入った|動いた|できた|届いた)|"
+                       r"お試し[^。|、]{0,14}\d+ ?[回件周週本]|(?<![\d.])[1-9]\d* ?回(届い|動い|起動した|回った)|全 ?\d+ ?件|(?:ゴールデン|共通コード)(?:マスタ)? ?\d|約 ?\d+ ?万|^(Skill|担当|hooks) \d+$|"
+                       r"harness[^。|]{0,4}\d+\.\d+\.\d+|(?<![A-Za-z] )(?<![\d.v])\d+\.\d+\.\d+(?![\d.])")
+
+    @classmethod
+    def bad(cls, t: str) -> bool:
+        """1 つの字（図の字か、表の 1 つの欄か、1 行の文）が、今の状態を書いているか。"""
+        t = t.replace("**", "").strip()
+        return bool(cls.MARK.fullmatch(t) or cls.WORD.search(t) or cls.COUNT.search(t))
+
+    def test_図(self):
+        from erp_figs_arch_d import ai_blueprint, software_factory
+        from erp_figs_now import future_loops, glue_future, now_loops
+        from erp_figs_overview import overview_tate, overview_yoko
+        for f in (now_loops, future_loops, glue_future, ai_blueprint, software_factory, overview_yoko, overview_tate):
+            svg = f()
+            with self.subTest(f.__name__):
+                self.assertEqual([t for t in words(svg) + re.findall(r'aria-label="([^"]*)"', svg) if self.bad(t)], [])
+
+    def test_文と表(self):
+        for page in (Figures.AI, Figures.READ, Figures.IMPL):
+            with self.subTest(page):
+                self.assertEqual([c.strip()[:90] for ln in prose(page) for c in (ln.split("|") if ln.startswith("|") else [ln]) if self.bad(c)], [])
+
+    def test_今の状態は汎用版の文書を指す(self):
+        for page in (Figures.AI, Figures.IMPL):
+            self.assertIn("https://sas-sasao.github.io/growthnow-harness/", "\n".join(prose(page)))
+
+    def test_止める例(self):
+        for t in ("使っている", "**一部**", "これから", "✅", "10 本のうち 6 本が起動した", "確定は 3 回", "自動は 0 回", "これまで 3 周", "お試し案件へ 10 回届いた", "決定 201 件・実行の記録",
+                  "知見集 44 件・方法 119 件", "約 2 万件。案件での設定はまだ", "Skill 24", "担当 35", "まだ作っていない", "いま（2027-01-01）", "2026-12-07 の実測", "汎用版 0.4.3 で検査にした",
+                  "お試し案件で動いている", "ゴールデンマスタ（23 件）", "全 63 件の抜粋", "3 周した", "起動は 0 回",
+                  "お試し案件へ 10 回", "2 章の図。お試し案件へ 10 回。", "試しの案件で 3 周", "お試し案件へ 1 回", "2027-01-01 時点の様子", "いまは使っていない", "3 つの機能が main に入った", "知見は 44 件",
+                  "実装済み", "稼働中", "完了", "未対応", "60% 完了", "◎", "○", "△", "🟢", "🟡 確認中", "K1〜K6 は、いまは Markdown の文章だ", "一部だけ動いている（2027-01-01）",
+                  "トリガーでの起動（0 回）", "汎用版を 5 週で 12 本直した", "growthnow-harness 0.4.3", "まだ誰も試していない", "ゴールデン 23"):
+            self.assertTrue(self.bad(t), t)
+
+    def test_止めない例(self):
+        for t in ("自動の直しは 1 回まで", "3 つの輪が回る", "要る仕組みは 35 項目", "7 段階", "1 回の実行は人を待たずに終わる", "全体の一部を直す", "これから足す人が読む", "機能を 1 つずつ main へ入れる",
+                  "2027-01-01 に AWS の公式文書で確かめた", "合格の線（0.85）", "案件で使っている言葉をそろえる", "案件 1 件を、9 手順で通す", "1 件 1 ファイル", "決定（D-12）", "未決（N7）", "いまの形",
+                  "1 周目で不合格なら 2 周目へ", "台帳 1 件", "決定 1 件ごとに番号を付ける", "起動 1 回につき 1 機能", "Python 3.12.1", "Simple Icons 16.41.0", "自動の直しは 3 回まで",
+                  "不合格が 2 回目なら人へ", "決めていないことは 6 章にある", "日付は 2027-01-01", "いまの形から変わる所", "○ と △ の意味は次のとおり"):
+            self.assertFalse(self.bad(t), t)
+
+
+class Page(unittest.TestCase):
+    """AI 駆動開発の将来像の頁。"""
+    def test_未決の番号が6章に残っている(self):
+        s = "\n".join(prose(Figures.AI))
+        six = s[s.index("\n## 6. "):s.index("\n## 7. ")]
+        self.assertEqual([n for n in "N7 N10 N11 N12 N13 N14 N31 N32 N33 N34 N41 N42".split() if not re.search(rf"\b{n}\b", six)], [])
+
+    def test_変わる所の表(self):
+        s = "\n".join(prose(Figures.AI))
+        two = s[s.index("\n## 2. "):s.index("\n## 3. ")]
+        self.assertIn("| 変わる所 | いまの形 | 将来の形 |", two)
+        self.assertIn("変わらない所", two)
+        self.assertIn("担当が、言葉が違っても意味の近い知識を探す", two)
+
+    def test_未決を変わらない所に書かない(self):
+        """人へ回す範囲（N33）は未決なので、「人が承認する」を変わらない所と言い切らない。"""
+        line = next(x for x in prose(Figures.AI) if x.startswith("**変わらない所**"))
+        self.assertIn("検査と承認を通してから main に入れること", line)
+        self.assertIn("どこまでを人が見るかは未決（N33）", line)
+        self.assertNotIn("人が承認してから", line)
+
+    def test_S3の役割が1つにそろっている(self):
+        """2 章・§3.4・読み方の頁・図 A-37 と A-38 が、同じ物を置くと書く。"""
+        role = "過去の案件の資料と、AWS から引く知識の本文"
+        ai = [x for x in prose(Figures.AI) if x.startswith("|") and "S3" in x]
+        self.assertEqual([x[:60] for x in ai if role not in x and "本文として残す物" not in x], [])
+        self.assertEqual(len([x for x in ai if role in x]), 2)
+        self.assertEqual([x[:60] for x in prose(Figures.READ) if x.startswith("| Amazon S3") and role not in x], [])
+        for did in ("a-36", "a-37"):
+            self.assertIn(role, "".join(words(block(Figures.AI, did))), did)          # 箱の幅で 2 行に分かれることがある
+        self.assertEqual([x[:80] for x in prose(Figures.AI) + words(block(Figures.AI, "a-37")) if "本文の写し" in x or "要れば S3" in x], [])
+
+    def test_汎用版の文書に無い物まであると言わない(self):
+        self.assertEqual([f"{p}: {x[:60]}" for p in (Figures.AI, Figures.IMPL) for x in prose(p) if "growthnow-harness/)" in x and re.search("今の状態|動くかどうか", x)], [])
+
+    def test_図A36を実績の根拠に引かない(self):
+        self.assertEqual([f"{p.relative_to(ERP)}: {x[:70]}" for p in sorted(ERP.rglob("*.md")) if p.name not in ("revision-history.md", "verification-items.md", "diagram-inventory.md")     # 履歴・確認事項・図の棚卸し（作図の済みを持つ）は状態を持つ文書
+                          for x in prose(str(p.relative_to(ERP))[:-3]) if re.search("A-3[68]", x) and State.bad(x)], [])
+
+    def test_部品の流れを古い名前で呼ばない(self):
+        """図 A-10 は「専用の部品を作る流れ」。ブループリントは、2 章の形（A-36・A-38）の名前。"""
+        self.assertEqual([f"{p.relative_to(ERP)}: {n}" for p in sorted(ERP.rglob("*.md")) if p.name != "revision-history.md"
+                          for n in re.findall(r"AI 駆動開発のブループリント（?。?(?:図 A-10|直近)", p.read_text(encoding="utf-8"))], [])
+
+    def test_頁の頭から2章の図へ飛べる(self):
+        """見出しの id は並び順で決まる。章を足して番号がずれたら止める。"""
+        to = re.search(r"\[2 章の図\]\(#(h\d+)\)", "\n".join(prose(Figures.AI)))
+        self.assertTrue(to)
+        self.assertRegex((ERP / f"{Figures.AI}.html").read_text(encoding="utf-8"), rf'<h2 id="{to[1]}">2\. ')
+
+    def test_狭い画面で拡大のボタンが図の字に重ならない(self):
+        """切り替えの図がある頁でも、切り替えの外の図には、ボタンの段を空ける決まりが要る。"""
+        for p in sorted(ERP.rglob("*.html")):
+            s = p.read_text(encoding="utf-8")
+            out = re.sub(r'<div class="fig-switch".*?</div>\s*</div>', "", s, flags=re.S)
+            if re.search(r'<svg viewBox="0 0 [^"]*" class="fit"', out):
+                with self.subTest(p.name):
+                    self.assertRegex(s, r'max-width:1124px\)\{[^}]*\{padding-top:44px')
+
+    def test_JavaScriptが無いときと印刷で2枚とも出る(self):
+        """いまの形と将来の形は中身が違う。2 枚目を隠してよいのは、ボタンが動くときだけ。"""
+        s = (ERP / f"{Figures.AI}.html").read_text(encoding="utf-8")
+        css = s.split("</style>")[0]
+        screen, paper = css[css.index(".fig-switch{position:relative"):].split("@media print{", 1)
+        self.assertEqual([x for x in re.findall(r"([^{}]*)\{display:none;\}", screen) if ".js" not in x and ".off" not in x], [])
+        self.assertIn(".js .fig-switch>.fig~.fig{display:none;}", screen)
+        self.assertIn("<script>document.documentElement.classList.add('js')</script>", s.split("<body>")[0])
+        paper = paper.split("\n}")[0]
+        self.assertIn(".fig-switch>.fig{display:block !important;}", paper)
+        self.assertNotIn(".fig~.fig{display:none", paper)
+
+    def test_切り替えのボタンの名前が並べ方に限らない(self):
+        """読み上げで「図の並べ方」と読まれると、いまと将来の切り替えだと分からない。"""
+        s = (ROOT / ".claude/hooks/generate-erp-html.sh").read_text(encoding="utf-8")
+        self.assertIn("'aria-label', '図の切り替え'", s)
+        self.assertNotIn("図の並べ方", s)
 
 
 class Text(unittest.TestCase):

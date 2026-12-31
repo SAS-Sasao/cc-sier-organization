@@ -122,8 +122,8 @@ class Overview(Fig):
         """上の帯: 凡例と断り。頁の「拡大」のボタンは、図の外（切り替えのボタンの段の右端）に出る。"""
         self.legend(16, {"shape:db": "DB", "badge": "段の番号", "main": "★ ブループリントの黄色の網掛け（1 月の主な対象）", "future": "将来作る", "tag": "未決。番号は台帳の番号",
                          "target": "枠の中の全部が相手", "solid": "支える・渡す", "dash": "後から写す・移す"}, x=1)
-        self.text(1330, 13, "この図は目指す構成。2 つの HUB とアプリどうしの連携は", SUB, 700, T)
-        self.text(1330, 29, "まだ作っていない。AI 駆動開発の輪は、一部が動いている", SUB, 700, T)
+        self.text(1330, 13, "この図は目指す構成で、いま有る物の一覧ではない。", SUB, 700, T)
+        self.text(1330, 29, "AI 駆動開発の輪の詳しい形は、図 A-36", SUB, 700, T)
 
 
 # ── 横に並べる版 ──
@@ -199,7 +199,7 @@ def overview_yoko() -> str:
     dh = f.target(X, yd, dw, hd, BG3)
     f.text(X + 10, yd + 19, "データ HUB: 唯一の正式データ", N, 700)
     f.tag(X + dw - 6, yd, "未決 N27")
-    md = f.box(X + 6, yd + 44, 127, 126, "ハブサービス\n（MDM）", ["ゴールデン 23", "共通コード", "マスタを配る"], glyph="gear", tag="未決 N26")
+    md = f.box(X + 6, yd + 44, 127, 126, "ハブサービス\n（MDM）", ["ゴールデン", "共通コード", "マスタを配る"], glyph="gear", tag="未決 N26")
     au = f.box(X + 145, yd + 28, dw - 151, 161, "Amazon Aurora\nPostgreSQL", ["共通マスタ・", "確定した取引", "伝票の連結", "1 クラスタと仮置き", "RLS で会社を", "分ける（案）"],
                shape="db", icon=("Amazon Aurora", "PostgreSQL"), tone="sys")
     f.link(md.right, (au.x, md.cy))
@@ -233,7 +233,7 @@ def overview_yoko() -> str:
     f.text(Q, y, "縦 5 段 × 横 4 列で、マスタと取引の型をそろえる", SUB, 700, T, "end")
     f.model(P, Q, y + 18, 22, 19)
     y += 24 + 110 + 14
-    f.text(P, y, "● ゴールデンマスタ（23 件）　◆ 共通トランザクション（4 件）　無印は共通コードか個別。全 63 件の抜粋", SUB, 400, M)
+    f.text(P, y, "● ゴールデンマスタ　◆ 共通トランザクション　無印は共通コードか個別。一覧からの抜粋", SUB, 400, M)
     # AI 駆動開発の輪
     y += 25
     f.text(P, y, "AI 駆動開発の輪（目指す構成）:", N, 700)
@@ -252,7 +252,7 @@ def overview_yoko() -> str:
     ga = f.box(x3, yA, ws[2], bh, "GitHub Actions", ["検査 V1〜V8", "別の AI の講評"], icon="GitHub Actions")
     aw = f.box(x3, yB, ws[2], bh, "AWS へ反映", ["ECS の 1 回実行で", "Aurora に DDL を反映"], icon=("AWS", "Amazon ECS", "Amazon Aurora"), future=True)
     kn = f.box(x1, yB, gh.r - 12 - x1, bh, "知識と記録", ["knowledge/ とタグ（GitHub）・", "task-log・Memory", "将来は AWS Glue Data Catalog", "にも同期する"],
-               icon=("GitHub", "AWS Glue"), tag="未決 N7")
+               icon=("GitHub", "AWS Glue"), tag="定義は N7")
     f.ring(cc, aw)
     gap = lambda a, b, y: dict(at=((a.r + b.x) / 2, y - 14))      # 輪の帯の上に字を掛けない
     f.link((man.r, cc.cy), cc.left, label="依頼", **gap(man, cc, cc.cy))
@@ -378,7 +378,7 @@ def overview_tate() -> str:
     dh = f.target(sh.r + 78, yc, 381, hc, BG3)
     f.text(dh.x + 10, yc + 19, "データ HUB: 唯一の正式データ", N, 700)
     f.tag(dh.r - 6, yc, "未決 N27")
-    md = f.box(dh.x + 8, yc + 44, 127, 95, "ハブサービス\n（MDM）", ["ゴールデン 23", "共通コード", "マスタを配る"], glyph="gear", tag="未決 N26")
+    md = f.box(dh.x + 8, yc + 44, 127, 95, "ハブサービス\n（MDM）", ["ゴールデン", "共通コード", "マスタを配る"], glyph="gear", tag="未決 N26")
     au = f.box(md.r + 22, yc + 27, dh.r - 8 - md.r - 22, hc - 33, "Amazon Aurora\nPostgreSQL",
                ["共通マスタ・確定した取引", "伝票の連結・1 クラスタと仮置き", "RLS で会社を分ける（案）"], shape="db", icon=("Amazon Aurora", "PostgreSQL"), tone="sys")
     f.link(md.right, (au.x, md.cy))
@@ -409,7 +409,7 @@ def overview_tate() -> str:
     f.text(P, y4 + 21, "データモデル（仮。範囲は未決 Q-40）:", N, 700)
     f.text(Q, y4 + 21, "縦 5 段 × 横 4 列で、マスタと取引の型をそろえる", SUB, 700, T, "end")
     f.model(P, Q, y4 + 42, 28, 24)
-    f.text(P, y4 + 205, "● ゴールデンマスタ（23 件）　◆ 共通トランザクション（4 件）　無印は共通コードか個別。全 63 件の抜粋", SUB, 400, M)
+    f.text(P, y4 + 205, "● ゴールデンマスタ　◆ 共通トランザクション　無印は共通コードか個別。一覧からの抜粋", SUB, 400, M)
     P = 768
     t = "AI 駆動開発の輪（目指す構成）:"
     f.text(P, y4 + 21, t, N, 700)
@@ -424,7 +424,7 @@ def overview_tate() -> str:
     ga = f.box(gh.r + 48, yA, R - gh.r - 48, bh, "GitHub Actions", ["検査 V1〜V8", "別の AI の講評"], icon="GitHub Actions")
     aw = f.box(ga.x, yB, ga.w, bh, "AWS へ反映", ["ECS の 1 回実行で", "Aurora に DDL を反映"], icon=("AWS", "Amazon ECS", "Amazon Aurora"), future=True)
     kn = f.box(cc.x, yB, gh.r - cc.x, bh, "知識と記録", ["knowledge/ とタグ（GitHub）・task-log・Memory", "将来は AWS Glue Data Catalog にも同期する"],
-               icon=("GitHub", "AWS Glue"), tag="未決 N7")
+               icon=("GitHub", "AWS Glue"), tag="定義は N7")
     f.ring(cc, aw)
     gap = lambda a, b, y: dict(at=((a.r + b.x) / 2, y - 13))
     f.link((man.r, cc.cy), cc.left, label="依頼", **gap(man, cc, cc.cy))
