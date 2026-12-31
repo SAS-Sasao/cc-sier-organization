@@ -1583,11 +1583,10 @@
   <text x="318" y="225.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">与信・操作の記録</text>
   <text x="318" y="242.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">の共通化 N22</text>
   <rect x="456" y="158" width="120" height="92" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="516" y="174" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">課金単位・</text>
-  <text x="516" y="192" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">クラウド</text>
-  <text x="516" y="209" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">サービス HUB の</text>
-  <text x="516" y="226" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">方式 N21</text>
-  <text x="516" y="243" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">停止時の受注 N25</text>
+  <text x="516" y="183" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">課金単位 Q-41</text>
+  <text x="516" y="200" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">サービス HUB の</text>
+  <text x="516" y="217" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">方式 N21</text>
+  <text x="516" y="234" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">停止時の受注 N25</text>
   <rect x="598" y="158" width="124" height="92" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="660" y="208.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">価格 Q-14</text>
   <rect x="744" y="158" width="122" height="92" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -1607,8 +1606,8 @@
   <text x="516" y="330" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">論点の起票</text>
   <rect x="598" y="287" width="124" height="60" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="660" y="304.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">食い違いの反映</text>
-  <text x="660" y="321.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">システム構成・</text>
-  <text x="660" y="338.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">インフラ構成の 6 点</text>
+  <text x="660" y="321.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">システム・インフラ</text>
+  <text x="660" y="338.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">構成の 5 点</text>
   <rect x="744" y="287" width="122" height="60" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="805" y="321.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">整合の確認</text>
   <rect x="886" y="287" width="104" height="60" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
