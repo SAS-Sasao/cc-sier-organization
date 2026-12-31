@@ -19,7 +19,7 @@
 
 <!-- diagram:o-01 -->
 
-<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -288,6 +288,7 @@
 4. JavaScript を使う図はまだ 1 つも作っておらず、生成器での動作も未検証（SVG のみ確認済み）
 5. 印刷・PDF 書き出し時の見え方を確認していない
 6. Word / PowerPoint へ図をどう持ち込むかが未定（Q-10 / Q-11 / Q-12）
+7. 図が 1 画面に収まることは、表示域 1366×625 と 1536×785 の画面を機械で撮って確かめた。実物のノートパソコンのブラウザと、スマートフォンの実機では見ていない。図 A-20 を除く図のうち 10 枚（図 A-01・A-04・A-19・A-22・A-23・A-24・A-27・A-32・E-01・Y-05）は、1366×625 で箱の名前が 6.3〜8.9px になり、横長に組み直すまでは「拡大」で読む前提。補いの字は、この 10 枚で 5.6px まで、ほかの 8 枚（図 A-10・A-16・A-17・A-26・A-30・A-31・B-10・R-03）で 8.2〜8.97px になる
 
 ## PM-06 改版履歴
 

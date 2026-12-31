@@ -6,7 +6,7 @@
 
 **この文書**: [データの置き場所と管理](../architecture/05-data-future.md)から分けた頁。図では、元の文書を太い枠で示す。
 
-<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠は、この頁の元の文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠は、この頁の元の文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -237,7 +237,7 @@
 
 <!-- diagram:a-16 -->
 
-<svg viewBox="0 -28 1084 718" role="img" aria-label="案 A 今のハブを広げる。利用者は画面から業務アプリ（販売・生産・店舗・購買・HCM・勤怠・経費・明細・会計）を使う。販売・生産・店舗・購買は同期 API でハブサービスの共通トランザクションのモジュール（在庫の照会・引当・移動・ロット、与信は候補）を呼び、HCM と勤怠・経費・明細はマスタを呼び（発令）、仕訳ゲートウェイはイベントで会計へ仕訳を渡す。ハブには採番・伝票の連結・操作の記録（候補）・承認（候補）・イベントの送り出しもある。デプロイは 1 つで、Aurora の 1 クラスタにハブとアプリのスキーマが同居し、ハブの中は 1 トランザクションにできる。外部向けの入口は未整理。太い枠は案 B と違う所。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 718" class="fit" data-name="14" role="img" aria-label="案 A 今のハブを広げる。利用者は画面から業務アプリ（販売・生産・店舗・購買・HCM・勤怠・経費・明細・会計）を使う。販売・生産・店舗・購買は同期 API でハブサービスの共通トランザクションのモジュール（在庫の照会・引当・移動・ロット、与信は候補）を呼び、HCM と勤怠・経費・明細はマスタを呼び（発令）、仕訳ゲートウェイはイベントで会計へ仕訳を渡す。ハブには採番・伝票の連結・操作の記録（候補）・承認（候補）・イベントの送り出しもある。デプロイは 1 つで、Aurora の 1 クラスタにハブとアプリのスキーマが同居し、ハブの中は 1 トランザクションにできる。外部向けの入口は未整理。太い枠は案 B と違う所。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA16" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="174" y="16" width="908" height="70" rx="4" fill="none" stroke="var(--muted)" stroke-width="1.2"/>
   <rect x="172" y="232" width="911" height="192" rx="10" fill="var(--bg3)" stroke="var(--accent)" stroke-width="2.4"/>
@@ -391,7 +391,7 @@
 
 <!-- diagram:a-17 -->
 
-<svg viewBox="0 -28 1084 718" role="img" aria-label="案 B 共通ごとにサービスに分け、入口を置く。業務アプリ（会計はイベントで受けるだけ）と外部は、同期 API で API の入口（認証・認可・流量の制御・操作の記録・API の版）を呼ぶ。入口の後ろに在庫・引当・与信（候補）・承認（候補）の各サービスとハブサービス（MDM）が並び、サービスの間はイベントの通り道でつながる。仕訳ゲートウェイは通り道から受けて会計へ渡す。Aurora はサービスごとにスキーマ（または DB）を分け、サービスをまたいで 1 つのトランザクションにはできない。太い枠は案 A と違う所。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 718" class="fit" data-name="14" role="img" aria-label="案 B 共通ごとにサービスに分け、入口を置く。業務アプリ（会計はイベントで受けるだけ）と外部は、同期 API で API の入口（認証・認可・流量の制御・操作の記録・API の版）を呼ぶ。入口の後ろに在庫・引当・与信（候補）・承認（候補）の各サービスとハブサービス（MDM）が並び、サービスの間はイベントの通り道でつながる。仕訳ゲートウェイは通り道から受けて会計へ渡す。Aurora はサービスごとにスキーマ（または DB）を分け、サービスをまたいで 1 つのトランザクションにはできない。太い枠は案 A と違う所。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA17" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="174" y="16" width="908" height="70" rx="4" fill="none" stroke="var(--muted)" stroke-width="1.2"/>
   <path d="M138 51 L174 51" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA17)"/>
@@ -616,7 +616,7 @@ HTTPS + JSON（契約は OpenAPI）と、利用者の JWT を推す。図は、�
 
 <!-- diagram:a-21 -->
 
-<svg viewBox="0 -28 1084 678" role="img" aria-label="同期 API の技術の候補を、呼ぶ側・呼び方・認証・入口・業務アプリ・アプリからハブ・データベースの 7 段に並べた図。太い枠が推しか仮置きの経路で、画面、HTTPS と JSON（REST。推し）、利用者の JWT（推し）、自前の API ゲートウェイ（仮置き）、Python と ASGI（仮置き。生産管理は Java の仮置き）、案 A のハブを直接呼ぶ形（推し）、Aurora PostgreSQL（推し）。破線の枠は候補。呼ぶ側の「外部」と「定時の処理」は候補でなく、画面と別の呼ぶ相手（細い実線の枠）。どの技術でも決める API の約束は 6 点。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 678" class="fit" data-name="14" role="img" aria-label="同期 API の技術の候補を、呼ぶ側・呼び方・認証・入口・業務アプリ・アプリからハブ・データベースの 7 段に並べた図。太い枠が推しか仮置きの経路で、画面、HTTPS と JSON（REST。推し）、利用者の JWT（推し）、自前の API ゲートウェイ（仮置き）、Python と ASGI（仮置き。生産管理は Java の仮置き）、案 A のハブを直接呼ぶ形（推し）、Aurora PostgreSQL（推し）。破線の枠は候補。呼ぶ側の「外部」と「定時の処理」は候補でなく、画面と別の呼ぶ相手（細い実線の枠）。どの技術でも決める API の約束は 6 点。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA21" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA21" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H144 L153 18 L144 36 H0 L9 18 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M155 0 H299 L308 18 L299 36 H155 L164 18 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
