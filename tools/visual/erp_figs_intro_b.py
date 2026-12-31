@@ -1,5 +1,5 @@
 """ERP 入門（生産管理・メタデータハブ）の図。共通の部品（erp_parts.py）で描く。1 つの関数が 1 枚。"""
-from erp_parts import AC, BG2, BG3, BG4, DG, M, NAME, SUB, T, W, WARN, Fig
+from erp_parts import AC, BG2, BG3, BG4, M, NAME, SUB, T, W, WARN, Fig, product_icon
 
 _BD = "var(--border)"
 
@@ -225,71 +225,84 @@ def cost_flow_v2() -> str:
 
 # ── B-13 メタデータハブの全体像 ──
 def hub_overview() -> str:
-    f = Fig("B13", 520, "メタデータハブの全体像。管理者がデータのある場所（AWS のサービスと Snowflake・Databricks の外部カタログ）をつなぎ、"
+    f = Fig("B13", 586, "メタデータハブの全体像。管理者がデータのある場所（S3・Redshift・MSK・DynamoDB・SageMaker AI などの AWS のサービスと、Snowflake・Databricks の外部カタログ）をつなぎ、"
                         "自動検出と定期同期で AWS Glue Data Catalog に情報が集まる。データスチュワードが業務の意味を足し、"
-                        "人の分析担当と AI エージェントが同じカタログから探す。")
-    f.band(0, 0, W, 90, BG4)
-    f.band(0, 396, W, 90, BG4)
-    adm = f.box(10, 12, 208, 66, "管理者", ["場所をつなぐ", "権限とひな形を決める"], glyph="user")
-    aws = f.box(300, 12, 366, 66, "AWS のサービス", ["S3・Redshift・MSK（Kafka）", "DynamoDB・SageMaker AI など"], icon="AWS")
-    ext = f.box(694, 12, 386, 66, "外部のカタログ", ["Snowflake Horizon Catalog", "Databricks Unity Catalog"])
-    f.band(268, 134, 814, 222, f"color-mix(in srgb,{AC} 5%,{BG3})", AC)
-    stw = f.box(10, 176, 208, 80, "データ\nスチュワード", ["業務に詳しい人", "説明・用語を書く"], glyph="user")
+                        "人の分析担当と AI エージェントが同じカタログから探す。AI エージェント（Claude Code）は見本の SQL を Athena で実行して答える。")
+    f.band(0, 0, W, 132, BG4)
+    f.band(0, 462, W, 90, BG4)
+    adm = f.box(10, 33, 208, 66, "管理者", ["場所をつなぐ", "権限とひな形を決める"], glyph="user")
+    aws = f.box(300, 12, 366, 108, "AWS のサービス", ["Amazon S3・Amazon Redshift", "Amazon DynamoDB", "Amazon MSK（Kafka のトピック）", "Amazon SageMaker AI など"],
+                icon=("AWS", "Amazon S3", "Amazon Redshift", "Amazon DynamoDB"))
+    ext = f.box(694, 12, 386, 108, "外部のカタログ", ["Snowflake Horizon Catalog", "Databricks Unity Catalog", "読み取り用の認証情報は AWS Secrets Manager"],
+                icon="AWS Secrets Manager")
+    f.band(268, 176, 814, 246, f"color-mix(in srgb,{AC} 5%,{BG3})", AC)
+    stw = f.box(10, 230, 208, 80, "データ\nスチュワード", ["業務に詳しい人", "説明・用語を書く"], glyph="user")
     XS = [280, 479, 678, 877]
-    BW = 193
-    biz = f.box(XS[0], 182, BW, 68, "ビジネスメタデータ", ["説明・用語集・フォーム", "例: 純売上高の定義"])
-    tec = f.box(XS[1], 182, BW, 68, "テクニカルメタデータ", ["スキーマ・パーティション数", "自動で入る（手で書かない）"])
-    lin = f.box(XS[2], 182, BW, 68, "リネージ", ["どの列を、どのジョブで", "加工したか"])
-    ref = f.box(XS[3], 182, BW, 68, "参照リンク", ["手順書の場所を指す", "見本の SQL（Golden query）"])
-    f.box(XS[1], 268, 2 * BW + 6, 76, "システムテーブル（SQL で点検する）",
+    BW, by, bh = 193, 224, 92
+    biz = f.box(XS[0], by, BW, bh, "ビジネスメタデータ", ["説明・用語集・フォーム", "例: 純売上高の定義"])
+    tec = f.box(XS[1], by, BW, bh, "テクニカルメタデータ", ["スキーマ・パーティション数", "自動で入る（手で書かない）"])
+    lin = f.box(XS[2], by, BW, bh, "リネージ", ["どの列を、どのジョブで", "加工したか。OpenLineage で", "dbt・Airflow からも取り込む"])
+    ref = f.box(XS[3], by, BW, bh, "参照リンク", ["手順書の場所を指す", "見本の SQL（Golden query）"])
+    f.box(XS[1], 334, 2 * BW + 6, 76, "システムテーブル（SQL で点検する）",
           ["S3 Tables の読み取り専用の Iceberg", "例: 持ち主フォームの無い表、PII に書いたジョブ"], icon="Amazon S3")
-    f.text(314, 160, "AWS Glue Data Catalog", NAME, 700, AC)
-    f.front.append(_icon("AWS Glue", 282, 143, 24))
-    f.box(10, 408, 208, 66, "利用者", ["人も AI エージェントも", "同じカタログから探す"], glyph="user")
-    ana = f.box(300, 408, 366, 66, "分析担当（人）", ["業務の言葉で探す（net revenue）", "認定済みの表と参照リンクの 2 件"], glyph="user")
-    ai = f.box(694, 408, 386, 66, "AI エージェント（Claude Code）", ["見本の SQL で集計し、", "根拠を添えて答える"], icon="Claude")
+    f.text(314, 202, "AWS Glue Data Catalog", NAME, 700, AC)
+    f.front.append(product_icon("AWS Glue", 282, 185, 24))
+    f.box(10, 474, 208, 66, "利用者", ["人も AI エージェントも", "同じカタログから探す"], glyph="user")
+    ana = f.box(300, 474, 366, 66, "分析担当（人）", ["業務の言葉で探す（net revenue）", "認定済みの表と参照リンクの 2 件"], glyph="user")
+    ai = f.box(694, 474, 386, 66, "AI エージェント（Claude Code）", ["見本の SQL を Athena で実行して集計し、", "根拠を添えて答える"],
+               icon=("Claude", "Amazon Athena"))
     f.link(adm.right, aws.left, label="① Connect", at=((adm.r + aws.x) / 2 - 3, adm.cy - 8))
     f.link(stw.right, (XS[0], stw.cy))
     f.text(244, stw.cy - 26, "②", NAME, 700, T, "middle")
     f.text(244, stw.cy - 8, "Enrich", SUB, 700, T, "middle")
-    f.link((tec.cx, aws.b), tec.top, label="自動検出（数分で反映）", at=(tec.cx + 8, 116), anchor="start")
-    f.link((lin.cx, ext.b), lin.top, label="接続して定期同期（デモは毎日）", at=(lin.cx + 8, 116), anchor="start")
-    f.link((biz.cx - 30, biz.b), (biz.cx - 30, ana.y), label="③ Discover", at=(biz.cx - 22, 382), anchor="start")
-    f.link((ref.cx, ref.b), (ref.cx, ai.y), label="④ Power Agents", at=(ref.cx - 8, 382), anchor="end")
-    f.text(W / 2, 508, "カタログに入るのはメタデータだけ。データを読む権限は、元のサービス（Amazon MSK・AWS Lake Formation）の側で管理する",
+    f.link((tec.cx, aws.b), tec.top, label="自動検出（数分で反映）", at=(tec.cx + 8, 158), anchor="start")
+    f.link((lin.cx, ext.b), lin.top, label="接続して定期同期（デモは毎日）", at=(lin.cx + 8, 158), anchor="start")
+    f.link((biz.cx - 30, biz.b), (biz.cx - 30, ana.y), label="③ Discover", at=(biz.cx - 22, 448), anchor="start")
+    f.link((ref.cx, ref.b), (ref.cx, ai.y), label="④ Power Agents", at=(ref.cx - 8, 448), anchor="end")
+    f.text(W / 2, 574, "カタログに入るのはメタデータだけ。データを読む権限は、元のサービス（Amazon MSK・AWS Lake Formation）の側で管理する",
            NAME, 700, T, "middle")
     return f.svg()
 
 
-def _icon(name, x, y, size):
-    return DG.icon_svg(next(i for i in DG.icons()["icons"] if i["name"] == name), x, y, size)
-
-
 # ── B-14 デモの流れ ──
+def _lane(f, y, h, name, icons, head, alt):
+    """製品が受け持つ横の帯。見出しは製品のアイコンと名前。"""
+    f.back.append(f'<rect x="0" y="{y:g}" width="{W}" height="{h:g}" fill="{BG4 if alt else BG2}" stroke="{_BD}"/>'
+                  f'<rect x="0" y="{y:g}" width="{head:g}" height="{h:g}" fill="{BG4}" stroke="{_BD}"/>')
+    cy, ns = y + h / 2, name.split("\n")
+    for k, ic in enumerate(icons):
+        f.front.append(product_icon(ic, 6, cy - len(icons) * 12.5 + 1.5 + k * 25))
+    for k, s in enumerate(ns):
+        f.text(32, cy + 5 + (k - (len(ns) - 1) / 2) * 17, s, NAME, 700)
+
+
 def claude_demo() -> str:
     f = Fig("B14", 424, "デモ: Claude Code が先四半期の純売上高を地域別に答えるまで。質問を受け、カタログの使い方を書いたスキルを読み、"
-                        "検索して候補 4 つから財務部門が認定した表を選び、詳細と参照リンクの見本の SQL を読み、Athena で集計して、根拠を添えて答える。")
+                        "AWS CLI で Glue Data Catalog を検索して候補 4 つから財務部門が認定した表を選び、詳細と参照リンクの見本の SQL を読み、Athena で集計して、根拠を添えて答える。")
     y, mid = 2, []
-    for i, (n, h, gl) in enumerate([("分析担当", 100, "user"), ("Claude Code\n（AI）", 92, ""),
-                                    ("Data Catalog", 92, ""), ("S3 と Athena", 92, "")]):
-        f.lane(y, h, n, head=130, alt=i % 2 == 1, glyph=gl)
+    for i, (n, h, ics) in enumerate([("分析担当", 100, ()), ("Claude Code\n（AI）", 92, ("Claude",)),
+                                     ("Glue\nData Catalog", 92, ("AWS Glue",)), ("S3 と\nAthena", 92, ("Amazon S3", "Amazon Athena"))]):
+        if ics:
+            _lane(f, y, h, n, ics, 140, i % 2 == 1)
+        else:
+            f.lane(y, h, n, head=140)
         mid.append(y + h / 2)
         y += h
     X = [146 + i * 117 for i in range(8)]
 
-    def n(no, col, lane, name, subs, **kw):
-        return f.box(X[col], mid[lane] - 29, 106, 58, name, subs, num=no, **kw)
-    q = f.box(166, mid[0] - 29, 260, 58, "CEO からの質問", "「先四半期の純売上高を地域別に」", num=1)
+    def n(no, col, lane, name, subs, w=106, h=58, **kw):
+        return f.box(X[col], mid[lane] - h / 2, w, h, name, subs, num=no, **kw)
+    q = f.box(176, mid[0] - 29, 250, 58, "CEO からの質問", "「先四半期の純売上高を地域別に」", num=1)
     s2 = n(2, 1, 1, "スキルを読む", ["カタログの", "使い方"])
-    s3 = n(3, 2, 2, "候補を探す", ["SearchAssets", "net revenue"])
+    s3 = n(3, 2, 2, "候補を探す", ["AWS CLI で", "SearchAssets", "net revenue"], w=132, h=74, icon="AWS")
     sel = f.box(X[3], mid[1] - 29, 106, 58, "候補を選ぶ", ["4 つのうち", "3 つを見送り"], main=True)
     s4 = n(4, 4, 2, "詳細を見る", ["GetAsset", "認定・持ち主"])
-    s5 = n(5, 5, 3, "参照リンク", ["見本の SQL を", "読む（S3）"])
-    s6 = n(6, 6, 3, "集計する", ["Athena で", "見本の SQL"])
+    s5 = n(5, 5, 3, "参照リンク", ["見本の SQL", "を読む", "（S3）"], h=74, icon="Amazon S3")
+    s6 = n(6, 6, 3, "集計する", ["Athena で", "見本の SQL", "を実行"], h=74, icon="Amazon Athena")
     ans = f.box(496, mid[0] - 37, 534, 76, "根拠を添えた回答（マーケットプレイス経由の注文を除く）",
                 ["北米 940 万・欧州 670 万・アジア太平洋 380 万・中南米 190 万ドル", "合計 2,180 万ドル（2026 年第 3 四半期。数字はデモ用）"],
-                num=7, main=True)
-    f.link(f.start(146, q.cy).right, q.left)
+                num=7, main=True, icon="Claude")
+    f.link(f.start(154, q.cy).right, q.left)
     f.link((200, q.b), (200, s2.cy), s2.left)
     f.link(s2.right, (s3.cx, s2.cy), s3.top)
     f.link(s3.right, (sel.cx, s3.cy), sel.bottom)
@@ -308,35 +321,42 @@ def claude_demo() -> str:
 
 # ── B-15 エージェントのためのデータ基盤 ──
 def agent_foundation() -> str:
-    f = Fig("B15", 544, "エージェントのためのデータ基盤（AWS ブログ 2026-12-15）。データベース、分析、ビジネスの文脈の 3 分野の機能と状態"
-                        "（一般提供・プレビュー・予定）と、GrowthNow で当たる場所（筆者の考え）。")
+    f = Fig("B15", 598, "エージェントのためのデータ基盤（AWS ブログ 2026-12-15）。データベース、分析、ビジネスの文脈の 3 分野の機能と状態"
+                        "（一般提供・プレビュー・予定）と、GrowthNow で当たる場所（筆者の考え）。"
+                        "Aurora（PostgreSQL・MySQL）、S3 Tables、Glue、Athena、DuckDB、EMR、Redshift、AWS Context が出る。")
     XS, BW = [156, 466, 776], 302
     f.box(156, 2, 922, 52, "記事の問題意識: エージェントは人と違う使い方をする",
           "マシンの速さで DB を作りスキーマを変える・1 つの質問が数百のクエリになり得る・データの意味を知る必要がある")
-    heads = [("データベース", "Aurora をエージェント対応に", "Amazon Aurora"), ("分析", "DuckDB で速く・安く", "Amazon Athena"),
+    heads = [("データベース", "Aurora をエージェント対応に", "Amazon Aurora"), ("分析", "DuckDB で速く・安く", ("Amazon Athena", "DuckDB")),
              ("ビジネスの文脈", "AWS Context で意味を共有", "AWS")]
-    cols = [[("データベースのブランチング", "プレビュー"), ("データグループ", "プレビュー"),
-             ("データベースクラスターグループ", "プレビュー（Aurora MySQL）"), ("S3 Tables との統合", "プレビュー")],
-            [("DuckDB を搭載した Athena", "プレビュー"), ("DuckDB Scales", "プレビュー"), ("EMR・Redshift への組み込み", "予定")],
-            [("AWS Context", "一般提供（東京には無い）"), ("使うほど賢くなる", "一般提供"), ("IAM の継承・根拠の追跡", "一般提供"),
-             ("オントロジー・他社カタログ・自動検出", "プレビュー"), ("Context for Code", "予定")]]
+    PG = ("Amazon Aurora", "PostgreSQL")
+    # 機能・状態・補い・アイコン
+    cols = [[("データベースのブランチング", "プレビュー", "（Aurora PostgreSQL）", PG), ("データグループ", "プレビュー", "（Aurora PostgreSQL）", PG),
+             ("データベースクラスターグループ", "プレビュー", "（Aurora MySQL）", ("Amazon Aurora", "MySQL")),
+             ("S3 Tables との統合", "プレビュー", "。Iceberg へ継続して複製\nGlue データカタログで見つかる", ("Amazon S3", "AWS Glue"))],
+            [("DuckDB を搭載した Athena", "プレビュー", "", ("Amazon Athena", "DuckDB")), ("DuckDB Scales", "プレビュー", "", "DuckDB"),
+             ("EMR・Redshift への組み込み", "予定", "", "Amazon Redshift")],
+            [("AWS Context", "一般提供", "（東京には無い）", "AWS"), ("使うほど賢くなる", "一般提供", "", ()),
+             ("IAM の継承・根拠の追跡", "一般提供", "", "AWS IAM"),
+             ("オントロジー・他社カタログ・自動検出", "プレビュー", "（Snowflake・Databricks）", ()), ("Context for Code", "予定", "", ())]]
     for x, (name, sub, ic), items in zip(XS, heads, cols):
         h = f.box(x, 80, BW, 52, name, sub, icon=ic, tone="sys")
         f.link((h.cx, 54), h.top)
-        for i, (n, state) in enumerate(items):
-            f.box(x, 144 + i * 50, BW, 44, n, state, main=state.startswith("一般提供"), future=state == "予定")
+        for i, (n, state, more, ics) in enumerate(items):
+            f.box(x, 144 + i * 60, BW, 54, n, (state + more).split("\n"), icon=ics,
+                      main=state == "一般提供", future=state == "予定")
     f.text(8, 162, "機能と状態", NAME, 700)
-    f.text(8, 420, "GrowthNow で", NAME, 700)
-    f.text(8, 440, "当たる場所", NAME, 700)
-    f.text(8, 460, "（筆者の考え）", SUB, 400, M)
-    f.band(0, 394, W, 90, BG4)
-    for x, (name, subs) in zip(XS, [
-            ("テナントの分け方の候補", ["AI 開発に本番の分離コピーを渡す", "分析基盤へ抽出する方式の候補"]),
-            ("分析基盤の比較の候補", ["今の仮置きは S3 + Redshift", "多数のクエリの費用は試算なし"]),
-            ("東京に無いことが先の課題", ["知識は Git の Markdown で持つ今の形", "顧客ごとの用語は製品の中に持つ"])]):
-        f.box(x, 406, BW, 66, name, subs)
-    f.legend(512, {"main": "一般提供", "future": "予定", "solid": "問題意識に対する分野"})
+    f.text(8, 474, "GrowthNow で", NAME, 700)
+    f.text(8, 494, "当たる場所", NAME, 700)
+    f.text(8, 514, "（筆者の考え）", SUB, 400, M)
+    f.band(0, 448, W, 90, BG4)
+    for x, (name, subs, ics) in zip(XS, [
+            ("テナントの分け方の候補", ["Claude Code に本番の分離コピーを渡す", "Aurora から分析基盤へ抽出する方式の候補"], ("Claude", "Amazon Aurora")),
+            ("分析基盤の比較の候補", ["今の仮置きは S3（Iceberg）+ Redshift", "多数のクエリの費用は試算なし"], ("Amazon S3", "Amazon Redshift")),
+            ("東京に無いことが先の課題", ["知識は Git の Markdown で持つ今の形", "顧客ごとの用語は製品の中に持つ"], ())]):
+        f.box(x, 460, BW, 66, name, subs, icon=ics)
+    f.legend(566, {"main": "一般提供", "future": "予定", "solid": "問題意識に対する分野"})
     x = 420
-    f.front.append(f'<rect x="{x}" y="504" width="26" height="16" rx="3" fill="{BG2}" stroke="{M}" stroke-width="1.2"/>')
-    f.text(x + 32, 516, "プレビュー（仕様が変わり得る）", SUB, 400)
+    f.front.append(f'<rect x="{x}" y="558" width="26" height="16" rx="3" fill="{BG2}" stroke="{M}" stroke-width="1.2"/>')
+    f.text(x + 32, 570, "プレビュー（仕様が変わり得る）", SUB, 400)
     return f.svg()

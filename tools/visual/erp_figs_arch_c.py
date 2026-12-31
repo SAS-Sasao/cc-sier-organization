@@ -2,7 +2,7 @@
 import math
 
 from erp_figs_arch_b import layers
-from erp_parts import AC, BD, BG2, BG3, BG4, DG, M, NAME, SUB, T, W, WARN, Box, Fig
+from erp_parts import AC, BD, BG2, BG3, BG4, DG, M, NAME, SUB, T, W, WARN, Box, Fig, product_icon, tw
 
 
 def _icon(f, name, x, y, size=22):
@@ -35,18 +35,21 @@ def two_hubs() -> str:
     f.text(16, 40, "利用者", NAME, 700)
     f.text(16, 57, "SoE の窓口（解釈）", SUB, 400, M)
     w3 = (876 - CX - 28) / 3
-    us = [f.box(CX, 0, w3, 56, "社員・店舗・倉庫", "画面（TypeScript）", glyph="user"),
+    us = [f.box(CX, 0, w3, 56, "社員・店舗・倉庫", "画面（TypeScript）", icon="TypeScript"),
           f.box(CX + w3 + 14, 0, w3, 56, "顧客", "EC・店頭", glyph="user"),
           f.box(CX + 2 * (w3 + 14), 0, w3, 56, "外部", ["他社の API（アドオンは", "L2 拡張・自動化）"], shape="external", tone="ext")]
+    f.front.append(DG.glyph("user", us[0].r - 30, us[0].cy - 10, 20, T))     # 人の印は右（左は製品のアイコン）
     # L3 業務アプリ
     _band(f, 76, 122, "L3 業務アプリ", "業務アプリ\n（取引の正本）", x2=884)
     f.text(16, 176, "取引が起きる場所", SUB, 400, M)
     f.text(CX, 96, "それぞれ自分のデータを持つ（正本はアプリ。D-14）。アプリどうしは直接つながない", NAME, 700)
     wa = (876 - CX - 6 * 8) / 7
-    apps = [("販売管理", ["Python"], None), ("生産管理", ["Java", "（仮置き）"], None), ("店舗管理", [], "未決 Q-31"),
+    apps = [("販売管理", ["Python", "（仮置き）"], None), ("生産管理", ["Java", "（仮置き）"], None), ("店舗管理", [], "未決 Q-31"),
             ("購買", [], "未決 Q-31"), ("HCM", ["既存"], None), ("勤怠・経費・\n明細", ["群は仮"], "未決 Q-39"),
             ("会計", ["イベントで", "受ける"], "未決 Q-39")]
-    ab = [f.box(CX + i * (wa + 8), 114, wa, 74, n, s, tag=t, shape="app", tone="sys") for i, (n, s, t) in enumerate(apps)]
+    ic = {"販売管理": "Python", "生産管理": "Java"}
+    ab = [f.box(CX + i * (wa + 8), 114, wa, 74, n, s, tag=t, shape="app", tone="sys", icon=ic.get(n, ()))
+          for i, (n, s, t) in enumerate(apps)]
     for u in us:
         f.link(u.bottom, (u.cx, 76))
     # L4 サービス HUB
@@ -66,7 +69,7 @@ def two_hubs() -> str:
           [("在庫の照会", "TR-01"), ("引当", "TR-02"), ("在庫の移動", "TR-03"), ("ロット", "TR-04")])
     group(330, "取引の共通", [("与信", "TR-13・候補"), ("採番", "TR-71"), ("承認の受付", "TR-72・候補")])
     jgw = f.box(712, 254, 132, 92, "仕訳\nゲートウェイ", ["会計へは 1 経路", "（構成の規則 1）"], shape="app", tone="sys")
-    f.box(712, 354, 132, 44, "取込", "ファイル・SFTP", shape="app", tone="sys")
+    f.box(712, 354, 132, 44, "取込", "ファイル・SFTP", shape="app", tone="sys", icon="AWS Transfer Family")
     f.box(CX, 406, 340, 40, "同期 API の受け口", "P2P でつながない線の集約点", shape="api", tone="sys")
     f.box(CX + 356, 406, 844 - CX - 356, 40, "イベントの中継", "アプリ → アプリの通り道", shape="queue", tone="sys")
     for a in ab[:6]:
@@ -86,6 +89,8 @@ def two_hubs() -> str:
     f.link((868, 198), (868, sy.y), dash=True, label="アプリの確定した取引", at=(861, 466), anchor="end")
     # L5 データ HUB
     _band(f, 558, 138, "L5 データ基盤", "データ HUB\n（唯一の\n正式データ）", x2=884)
+    _icon(f, "Amazon Aurora", 16, 646)
+    _icon(f, "PostgreSQL", 42, 646)
     f.text(CX, 575, "マスタも取引も、時間または日次で同期した「正式なデータ」を 1 つだけ持つ", NAME, 700)
     wd = (876 - CX - 3 * 10) / 4
     for i, (n, s, t) in enumerate([("マスタ（MDM）", ["ゴールデン 23・", "共通コード 14"], "未決 N26"),
@@ -161,7 +166,7 @@ def _hub_plan(uid: str, b: bool, label: str) -> str:
     ext = f.box(0, 138, 150, 62, "外部", ["顧客のアドオン・", "他社のシステム"], shape="external", tone="ext")
     f.text(75, 218, "外部向けも同じ入口で" if b else "外部向けの入口は未整理", SUB, 400, T, "middle")
     f.box(0, 268, 150, 124, "同期 API の技術",
-          ["HTTPS + JSON（REST）", "契約は OpenAPI", "利用者の JWT", "（Cognito）", "候補は図 A-21"])
+          ["HTTPS + JSON", "（REST）", "契約は OpenAPI", "利用者の JWT", "（Cognito）", "候補は図 A-21"], icon="Amazon Cognito")
 
     jx, jw = span(6, 6)
     jgw = f.box(jx, 250, jw, 74, "仕訳ゲートウェイ", ["通り道から受ける"] if b else ["確定イベントを", "仕訳にして渡す"],
@@ -173,7 +178,8 @@ def _hub_plan(uid: str, b: bool, label: str) -> str:
         gw = f.box(ex, 132, ew, 76, "API の入口",
                    ["認証・認可・流量の制御・操作の記録・API の版",
                     "入口の候補: 自前の API ゲートウェイ（ECS）／ Amazon API Gateway（HTTP API）／ ALB だけ",
-                    "後ろのサービスへは ECS Service Connect か内部 ALB（候補）"], shape="api", tone="sys", main=True)
+                    "後ろのサービスへは ECS Service Connect か内部 ALB（候補）"], shape="api", tone="sys", main=True,
+                   icon=("Amazon API Gateway", "Amazon ECS", "Elastic Load Balancing"))
         sv = [f.box(cx(i), 250, w, 74, n, s, shape="app", tone="sys", main=True)
               for i, (n, s) in enumerate([("在庫サービス", ["照会・移動・ロット"]), ("引当サービス", ["TR-02"]),
                                           ("与信サービス", ["TR-13・候補"]), ("承認サービス", ["TR-72・候補"])])]
@@ -193,8 +199,11 @@ def _hub_plan(uid: str, b: bool, label: str) -> str:
         f.use("main")
         f.edge(172, 232, 912, 192)
         f.back.append(f'<rect x="172" y="232" width="911" height="192" rx="10" fill="{BG3}" stroke="{AC}" stroke-width="2.4"/>')
-        f.text(628, 414, "ハブサービス（マスタ管理ハブ）— デプロイは 1 つ・Python + ASGI on ECS Fargate（仮置き）",
-               NAME, 700, AC, "middle")
+        title = "ハブサービス（マスタ管理ハブ）— デプロイは 1 つ・Python + ASGI on ECS Fargate（仮置き）"
+        f.text(628, 414, title, NAME, 700, AC, "middle")
+        right = 628 + tw(title, NAME) * .94 / 2 + 8
+        _icon(f, "Python", right, 398, 22)
+        _icon(f, "Amazon ECS", right + 26, 398, 22)
         tx, tw_ = span(0, 3)
         trn = f.box(tx, 250, tw_, 74, "共通トランザクション（モジュール）",
                     ["在庫の照会・引当・移動・ロット（TR-01〜04）", "与信（TR-13・候補）"])
@@ -216,14 +225,16 @@ def _hub_plan(uid: str, b: bool, label: str) -> str:
                ["サービスごとにスキーマ（または DB）を分ける。分けるかは未決", "サービスをまたいで 1 つのトランザクションにはできない"] if b else
                ["hub・sales・production・hcm・accounting のスキーマ（店舗・購買は未割当。インフラ構成 §4.1）",
                 "ハブの中（在庫・引当・与信）は 1 トランザクションにできる。受注（sales）と引当は別のトランザクション"],
-               shape="db", tone="sys", main=True)
-    _icon(f, "Amazon Aurora", db.x + 14, db.y + 34, 26)
+               shape="db", tone="sys", main=True, icon=("Amazon Aurora", "PostgreSQL"))
     if b:
         f.link((db.cx, 392), (db.cx, db.y), dash=True)
     else:
         f.link((db.cx, 424), (db.cx, db.y))
-    f.text(X0, 550, "動かすもの: 入口 1 つ + 共通サービス 5〜6 つ + イベントの通り道 + 各アプリ" if b
-           else "動かすもの: ハブサービス 1 つ + 各アプリ（イベントは PostgreSQL のジョブ表で始められる）", NAME, 700)
+    run = ("動かすもの: 入口 1 つ + 共通サービス 5〜6 つ + イベントの通り道 + 各アプリ" if b
+           else "動かすもの: ハブサービス 1 つ + 各アプリ（イベントは PostgreSQL のジョブ表で始められる）")
+    f.text(X0, 550, run, NAME, 700)
+    if not b:
+        _icon(f, "PostgreSQL", X0 + tw(run, NAME) * .94 + 8, 534)
     f.text(X0, 570, "名前・API・サービスの切り方は案。仕訳はイベントで受けて会計へ渡す（システム構成の規則 1）", SUB, 400, M)
     layers(f, 584, {"GW", "L3", "L4", "L5"} if b else {"L3", "L4", "L5"})
     f.legend(646, {"shape:external": "外のシステム", "shape:app": "アプリ・処理", "shape:api": "API（入口）", "shape:queue": "イベント",
@@ -251,7 +262,7 @@ def hub_plan_b() -> str:
 
 # ── 図 A-21 同期 API の技術（候補）──
 def sync_api() -> str:
-    f = Fig("A21", 614, "同期 API の技術の候補を、呼ぶ側・呼び方・認証・入口・業務アプリ・アプリからハブ・データベースの 7 段に並べた図。"
+    f = Fig("A21", 636, "同期 API の技術の候補を、呼ぶ側・呼び方・認証・入口・業務アプリ・アプリからハブ・データベースの 7 段に並べた図。"
                         "太い枠が推しか仮置きの経路で、画面、HTTPS と JSON（REST。推し）、利用者の JWT（推し）、自前の API ゲートウェイ（仮置き）、"
                         "Python と ASGI（仮置き。生産管理は Java の仮置き）、案 A のハブを直接呼ぶ形（推し）、Aurora PostgreSQL（推し）。破線の枠は候補。"
                         "どの技術でも決める API の約束は 6 点。")
@@ -261,40 +272,46 @@ def sync_api() -> str:
     for i, s in enumerate(steps):
         f.chevron(i * P, i * P + 153, 0, 36, s, alt=i % 2 == 1)
     top = [("画面（利用者）", ["推し", "TypeScript", "（枠組みは未決）", "ブラウザから"]),
-           ("HTTPS + JSON", ["推し（REST）", "契約は OpenAPI", "（GitHub に置く）", "システム構成の", "言語に依存しない契約"]),
+           ("HTTPS\n+ JSON", ["推し（REST）", "契約は OpenAPI", "（GitHub に置く）", "システム構成の", "言語に依存", "しない契約"]),
            ("利用者の JWT", ["推し", "Cognito が発行", "入口で検証し", "テナントを確定", "（システム構成の", "横断 A）"]),
-           ("自前の API\nゲートウェイ", ["仮置き", "ECS Fargate・Python", "（インフラ構成）", "CloudFront → ALB", "の後ろ"]),
-           ("Python + ASGI", ["仮置き", "（インフラ構成 §4）", "販売・新規", "（FastAPI など）"]),
+           ("自前の API\nゲートウェイ", ["仮置き", "ECS Fargate・", "Python", "（インフラ構成）", "CloudFront →", "ALB の後ろ"]),
+           ("Python\n+ ASGI", ["仮置き", "（インフラ構成", "§4）", "販売・新規", "（FastAPI など）"]),
            ("案 A: ハブを\n直接呼ぶ", ["推し", "入口を通らない", "（図 A-16）", "ハブの中は", "モジュール呼び出し"]),
            ("Aurora\nPostgreSQL", ["推し", "ハブの中は 1", "トランザクション", "RLS でテナントを", "分ける"])]
-    tb = [f.box(X(i), 48, BW, 138, n, s, main=True) for i, (n, s) in enumerate(top)]
+    ti = {0: "TypeScript", 1: "GitHub", 2: "Amazon Cognito",
+          3: ("Amazon CloudFront", "Elastic Load Balancing", "Amazon ECS", "Python"), 4: ("Python", "FastAPI"),
+          6: ("Amazon Aurora", "PostgreSQL")}
+    tb = [f.box(X(i), 46, BW, 146, n, s, main=True, icon=ti.get(i, ())) for i, (n, s) in enumerate(top)]
     for i in range(6):
         f.link((tb[i].r, 70), (tb[i + 1].x, 70))
     mid = {0: ("外部", ["顧客のアドオン・他社", "外部向けの入口は", "分ける（§1.4）"]),
            1: ("gRPC", ["内部だけの候補", "型は厳密", "ブラウザからは", "使いにくい"]),
-           2: ("OAuth 2.0", ["サービス間の候補", "client credentials", "Cognito で発行"]),
-           3: ("Amazon\nAPI Gateway", ["HTTP API", "インフラ構成 §9 で", "一度不採用。見直す", "条件: 従量課金・", "公開 API"]),
+           2: ("OAuth 2.0", ["サービス間の候補", "client", "credentials", "Cognito で発行"]),
+           3: ("Amazon\nAPI Gateway", ["HTTP API", "インフラ構成 §9", "で一度不採用。", "見直す条件:", "従量課金・", "公開 API"]),
            4: ("Java", ["生産管理の仮置き", "（Q-38）", "Spring Boot など"]),
            5: ("案 B: 入口を\n通して呼ぶ", ["共通サービスの前の", "入口（図 A-17）", "監査を 1 か所に", "入れられる"]),
-           6: ("RDS Proxy", ["接続をまとめる（候補）", "RLS との相性は未確認", "（インフラ構成）"])}
+           6: ("RDS Proxy", ["接続をまとめる", "（候補）", "RLS との相性は", "未確認", "（インフラ構成）"])}
     for i, (n, s) in mid.items():
-        f.box(X(i), 198, BW, 128, n, s, future=i != 4, main=i == 4, tag="未決 Q-38" if i == 4 else None)
+        mi = {2: "Amazon Cognito", 3: "Amazon API Gateway", 4: "Java", 6: "Amazon RDS"}
+        f.box(X(i), 200, BW, 142, n, s, future=i != 4, main=i == 4, tag="未決 Q-38" if i == 4 else None, icon=mi.get(i, ()))
     low = {0: ("定時の処理", ["利用者のいない呼び出し", "サービス間の認証が要る"]),
            1: ("GraphQL", ["画面の集約の候補", "権限・キャッシュが", "複雑になる"]),
            2: ("IAM 署名", ["サービス間の候補", "SigV4", "API Gateway を", "使う場合の候補"]),
            3: ("ALB だけ", ["認証（OIDC）は", "ALB で", "監査・課金計測は", "各サービスで"]),
-           5: ("ネットワークの経路", ["ECS Service Connect", "か内部 ALB（候補）"])}
+           5: ("ネットワーク\nの経路", ["ECS Service", "Connect か", "内部 ALB（候補）"])}
     for i, (n, s) in low.items():
-        f.box(X(i), 338, BW, 92, n, s, future=True)
-    f.band(0, 440, W, 76, BG4)
-    f.text(10, 460, "どの技術を採っても決めておく API の約束 6 点（中身は下の表）", NAME, 700)
+        li = {2: ("AWS IAM", "Amazon API Gateway"), 3: ("Elastic Load Balancing", "OpenID Connect"),
+              5: ("Amazon ECS", "Elastic Load Balancing")}
+        f.box(X(i), 350, BW, 100, n, s, future=True, icon=li.get(i, ()))
+    f.band(0, 462, W, 76, BG4)
+    f.text(10, 482, "どの技術を採っても決めておく API の約束 6 点（中身は下の表）", NAME, 700)
     wr = (W - 20 - 5 * 8) / 6
     for i, s in enumerate(["版", "冪等キー", "時間切れと再試行", "基準日", "相関 ID", "エラーの形"]):
-        f.box(10 + i * (wr + 8), 472, wr, 34, s)
-    f.text(0, 534, "AWS の各機能の仕様と費用は公式で確かめていない（未確認）。アプリ → ハブは、画面からの呼び出しを受けた業務アプリが共通を呼ぶ段",
+        f.box(10 + i * (wr + 8), 494, wr, 34, s)
+    f.text(0, 556, "AWS の各機能の仕様と費用は公式で確かめていない（未確認）。アプリ → ハブは、画面からの呼び出しを受けた業務アプリが共通を呼ぶ段",
            SUB, 400, M)
-    layers(f, 550, {"L1", "GW", "L3", "L4", "L5"})
-    f.legend(602, {"main": "推し・仮置き（太い枠の上の段は、案 A で始める場合の経路）", "future": "候補（どれを採るかは未決）",
+    layers(f, 572, {"L1", "GW", "L3", "L4", "L5"})
+    f.legend(624, {"main": "推し・仮置き（太い枠の上の段は、案 A で始める場合の経路）", "future": "候補（どれを採るかは未決）",
                    "tag": "未決", "solid": "推し・仮置きの経路"})
     return f.svg()
 
@@ -314,7 +331,7 @@ def data_flow_future() -> str:
         ("用語集", ["Markdown", "（純売上・ゴールデンマスタ…）"]), ("データの約束ごと", ["YAML（データモデルの", "区分・決める人・正本）"]),
         ("スキーマの定義", ["マイグレーション"])])]
     f.box(8, 242, 210, 46, "PR で承認", "CODEOWNERS = スチュワード")
-    act = f.box(254, 118, 128, 50, "GitHub Actions", "検査して反映する")
+    act = f.box(248, 110, 142, 66, "GitHub\nActions", "検査して反映する", icon="GitHub Actions")
     f.link(src[1].right, (act.x, src[1].cy))
     f.link(src[0].right, (240, src[0].cy), (240, src[1].cy), head=False, join=True)
     f.link(src[2].right, (240, src[2].cy), (240, src[1].cy), head=False, join=True)
@@ -329,28 +346,29 @@ def data_flow_future() -> str:
     for i, (n, s) in enumerate([("資産（自動検出）", ["Aurora の列・制約は", "プレビュー"]), ("用語集", ["業務の言葉と定義"]),
                                 ("フォーム", ["区分・決める人・正本"]), ("参照リンク", ["Git の 04-data.md", "見本の SQL"]),
                                 ("リネージ", ["どこから作られたか"]), ("システムテーブル", ["SQL で登録漏れを点検"])]):
-        f.box(gx + 8 + (i % 2) * 179, 78 + (i // 2) * 71, 171, 64, n, s)
+        f.box(gx + 8 + (i % 2) * 179, 78 + (i // 2) * 71, 171, 64, n, s, icon="Amazon Aurora" if i == 0 else ())
     f.link(act.right, (gx, act.cy), label="書き込む", at=((act.r + gx) / 2, act.cy - 7))
     f.link((gx + 90, 26), (gx + 90, 12), (114, 12), (114, 26), dash=True,
            label="参照リンクは GitHub の文書を指す", at=(340, 8))
     # 使う側
     ux, uw = 842, 240
     f.text(ux, 36, "使う側", NAME, 700)
-    u1 = f.box(ux, 46, uw, 56, "人（スチュワード・分析者）", "コンソール・Athena の SQL")
-    u2 = f.box(ux, 116, uw, 90, "Claude Code + Skill", ["SearchAssets → GetAsset → 照会", "re:Invent のデモの形", "（東京は未確認）"])
-    u3 = f.box(ux, 228, uw, 60, "AWS Context（MCP）", "コンテキストグラフ・出典つきの答え", future=True, tag="東京は未提供")
+    u1 = f.box(ux, 46, uw, 56, "人（スチュワード・分析者）", "コンソール・Athena の SQL", icon="Amazon Athena")
+    u2 = f.box(ux, 116, uw, 90, "Claude Code + Skill", ["SearchAssets → GetAsset", "→ 照会", "re:Invent のデモの形", "（東京は未確認）"],
+               icon="Claude")
+    u3 = f.box(ux, 228, uw, 60, "AWS Context（MCP）", "コンテキストグラフ・出典つきの答え", future=True, tag="東京は未提供", icon="AWS")
     f.link((gx + gw_, u1.cy), u1.left)
     f.link((gx + gw_, u2.cy), u2.left)
     f.link((gx + gw_, u3.cy), u3.left, dash=True)
     # データ
     f.band(0, 320, W, 128, BG4)
     f.text(10, 340, "データ — 値の正本（AWS・東京を想定）", NAME, 700)
-    er = f.box(8, 352, 216, 88, "Entity Resolution", ["名寄せの候補を出す", "承認してからハブへ", "（東京は未確認）"], future=True)
+    _icon(f, "AWS", 10 + tw("データ — 値の正本（AWS・東京を想定）", NAME) * .97 + 8, 324)
+    er = f.box(8, 352, 216, 88, "Entity Resolution", ["名寄せの候補を出す", "承認してからハブへ", "（東京は未確認）"], future=True, icon="AWS Entity Resolution")
     au = f.box(254, 352, 262, 88, "Aurora PostgreSQL", ["hub / sales / production", "/ hcm / ext", "データモデルの仕分けどおり"],
-               shape="db", tone="sys")
-    _icon(f, "Amazon Aurora", au.x + 8, au.y + 36, 24)
+               shape="db", tone="sys", icon=("Amazon Aurora", "PostgreSQL"))
     s3 = f.box(546, 352, 260, 88, "S3・Iceberg・Redshift", ["分析基盤（Q-32）", "Lake Formation で権限", "Data Quality で検査"],
-               shape="storage", tone="sys", tag="未決 Q-32")
+               shape="storage", tone="sys", tag="未決 Q-32", icon=("Amazon S3", "Amazon Redshift"))
     f.box(836, 352, 240, 88, "製品の画面（顧客向け）", ["テナントごとの用語・指標", "カタログとは別（Q-06・N8）"], future=True)
     f.link((332, act.b), (332, au.y), label="スキーマを適用", at=(340, 312), anchor="start")
     f.link((448, au.y), (448, 294), label="自動検出", at=(456, 312), anchor="start")
@@ -417,7 +435,7 @@ def catalog_asset_v2() -> str:
     f.text(RX, 424, "参照リンク（AI エージェントが読む）", NAME, 700, AC)
     a1 = left(432, 46, "判定の理由（§3.2・§4）", "本文")
     a2 = left(486, 40, "照会の規則（§2.2）", "基準日を付ける")
-    r1 = f.box(RX, 432, 696, 46, "GitHub の docs/erp/architecture/04-data.md", "§3.2 判定の理由・§4.1 属性の割り振り")
+    r1 = f.box(RX, 432, 696, 46, "GitHub の docs/erp/architecture/04-data.md", "§3.2 判定の理由・§4.1 属性の割り振り", icon="GitHub")
     r2 = f.box(RX, 486, 696, 40, "基準日を付けて版を引く見本の SQL")
     f.link(a1.right, r1.left)
     f.link(a2.right, r2.left)
@@ -459,11 +477,13 @@ def future_stages_v2() -> str:
         f.lane(y, 100, name, head=X0 - 8, glyph="", alt=li % 2 == 1)
         _icon(f, icon, 76, y + 39, 22)
         for si in range(3):
-            x = X0 + si * CW + 10
+            x = X0 + si * CW + 5
             items = cells.get((li, si), [])
             for k, t in enumerate(items):
                 n, *sub = t.split("／")
-                f.box(x, y + 7 + k * 46, CW - 22, 40, n, sub, future=si == 2)
+                ic = [p for key, p in (("Actions", "GitHub Actions"), ("Glue", "AWS Glue"), ("AWS Context", "AWS"),
+                                       ("Claude Code", "Claude"), ("Entity Resolution", "AWS Entity Resolution")) if key in t]
+                f.box(x, y + 7 + k * 46, CW - 12, 50 if len(ic) > 1 else 40, n, sub, future=si == 2, icon=ic)
     f.text(X0 + CW / 2, 56 + 104 + 55, "使わない", SUB, 400, M, "middle")
     f.text(0, 388, "段階 1 は GitHub と Claude Code だけで始められる。AWS の製品は段階 2 から", NAME, 700)
     f.legend(410, {"future": "条件つき（東京での提供・費用の試算・Q-06 などが先）。段階の時期はすべて案で、合意していない"})

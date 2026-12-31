@@ -166,7 +166,7 @@ def overview_v2() -> str:
         f.text(x + 18, 537, name, SUB, 700, M)
         f.back.append(f'<line x1="{x:g}" y1="543" x2="{x + w:g}" y2="543" stroke="{M}" stroke-width="1.6"/>')
     ex, ew = G["erp"]
-    cells(y1, 72, [("販売管理", ["ベータ版", "Python（仮）"], dict(icon="Python")), ("生産管理", ["PoC", "Java（仮）"], dict(icon="Java", tag="未決 Q-38"))], 8, ex, ex + ew)
+    cells(y1, 72, [("販売管理", ["ベータ版", "Python（仮）"], dict(icon="Python", tag="未決 Q-38")), ("生産管理", ["PoC", "Java（仮）"], dict(icon="Java", tag="未決 Q-38"))], 8, ex, ex + ew)
     cells(y2, 72, [("店舗管理", ["未確認"], dict(glyph="store", tag="未決 Q-31")), ("購買", ["対象か未決"], dict(glyph="goods", tag="未決 Q-31"))], 8, ex, ex + ew)
     ac = f.box(G["acc"][0], y1, 110, 162, "会計", ["仕訳の確定", "書けるのは", "仕訳ゲートウェイ", "だけ", "（状況は未確認）"], tag="未決 Q-39")
     hx, hw = G["hcm"]
@@ -238,7 +238,7 @@ def overview_v2() -> str:
     cc = f.box(280, yA, 160, bh, "Claude Code", ["知識を読み、", "データモデル・構成の", "案を作る"], icon="Claude")
     gh = f.box(484, yA, 132, bh, "GitHub", ["Issue・PR", "版と承認の記録"], icon="GitHub")
     ga = f.box(660, yA, 176, bh, "GitHub Actions", ["検査 V1〜V8", "別の AI の講評"], icon="GitHub Actions")
-    aw = f.box(660, yB, 176, bh, "AWS へ反映", ["ECS の 1 回実行で", "Aurora に DDL を反映"], icon=("Amazon ECS", "Amazon Aurora"), future=True)
+    aw = f.box(660, yB, 176, bh, "AWS へ反映", ["ECS の 1 回実行で", "Aurora に DDL を反映"], icon=("AWS", "Amazon ECS", "Amazon Aurora"), future=True)
     kn = f.box(280, yB, 336, bh, "知識と記録", ["knowledge/ とタグ（GitHub）・task-log・Memory", "将来は AWS Glue Data Catalog にも同期する"],
                icon=("GitHub", "AWS Glue"), tag="未決 N7")
     f.back.append(f'<rect x="{cc.cx:g}" y="{cc.cy:g}" width="{ga.cx - cc.cx:g}" height="{kn.cy - cc.cy:g}" rx="8" fill="none" stroke="{SOFT}" stroke-width="16"/>')
@@ -314,8 +314,9 @@ def overview_v2() -> str:
 
 # ── システムアーキテクチャ全体図（図 A-01）──
 def architecture_v2() -> str:
-    f = Fig("AR", 1026, "GrowthNow 本体の構成。利用者は画面と企業 SSO と API ゲートウェイを通って業務アプリを使う。アプリどうしは直接つながず、"
-                        "すぐに要る処理はサービス HUB、確定した取引とマスタはデータ HUB を通す。分析は将来。本体は AWS の上に置く。")
+    f = Fig("AR", 1124, "GrowthNow 本体の構成。利用者は画面と企業 SSO と API ゲートウェイを通って業務アプリを使う。アプリどうしは直接つながず、"
+                        "すぐに要る処理はサービス HUB、確定した取引とマスタはデータ HUB を通す。分析は将来。本体は AWS の上に置く。"
+                        "下の段は本図の外（ユーザー企業、AX 化、データモデル、AI 駆動開発、開発・インフラ環境、請負・受託）。")
     CX, R = 150, 1058
 
     def layer(y, h, key, name, whole=False):
@@ -335,10 +336,10 @@ def architecture_v2() -> str:
     f.frame(0, 84, W, 888, "GrowthNow 本体", icon="aws_cloud", sub=[(302, "全業務アプリと全データを持つ"), (616, "本番は AWS（D-12）・テナント方式")])
     layer(120, 82, "L1・入口バー", "入口")
     en = cells(130, 62, [("画面", "TypeScript（枠組みは未決）", dict(shape="screen", icon="TypeScript")),
-                         ("企業 SSO", ["Amazon Cognito", "SAML / OIDC"], dict(shape="auth", icon="Amazon Cognito")),
+                         ("企業 SSO", ["Amazon Cognito", "SAML / OIDC"], dict(shape="auth", icon=("Amazon Cognito", "OpenID Connect"))),
                          ("API ゲートウェイ", ["ただ 1 つの入口。認証・テナント", "確定・監査・課金計測（自作・仮）"], dict(shape="api", tag="未決 Q-03"))], gap=30, tone="sys")
     layer(236, 134, "L3 業務アプリ", "業務アプリ\n（取引の正本）", whole=True)
-    ab = cells(280, 80, [("販売管理", ["ベータ版", "Python"], dict(icon="Python")), ("生産管理", ["PoC", "Java と仮置き"], dict(tag="未決 Q-38")),
+    ab = cells(280, 80, [("販売管理", ["ベータ版", "Python（仮）"], dict(icon="Python", tag="未決 Q-38")), ("生産管理", ["PoC", "Java と仮置き"], dict(tag="未決 Q-38", icon="Java")),
                          ("店舗管理・購買", ["有無と中身は", "未確認"], dict(tag="未決 Q-31")), ("会計", ["仕訳を受ける側", "未確認"], dict(tag="未決 Q-39")),
                          ("人事・労務・評価\n給与・タレント", ["ほぼ完成"], {}), ("勤怠・経費・明細", ["未確認"], dict(tag="未決 Q-39"))], shape="app", tone="sys")
     for i, j, g in [(0, 2, "ERP"), (3, 3, "会計"), (4, 4, "HCM"), (5, 5, "勤怠・経費・明細")]:
@@ -346,7 +347,7 @@ def architecture_v2() -> str:
         f.back.append(f'<line x1="{ab[i].x:g}" y1="262" x2="{ab[j].r:g}" y2="262" stroke="{M}" stroke-width="1.6"/>')
     layer(430, 112, "L4 サービス HUB", "すぐに要る\n共通の処理")
     f.tag(96, 516, "未決 N21")
-    sv = cells(446, 80, [("同期 API", ["REST + JSON・OpenAPI", "認証は Cognito の JWT"], dict(shape="api")),
+    sv = cells(446, 80, [("同期 API", ["REST + JSON・OpenAPI", "認証は Cognito の JWT"], dict(shape="api", icon="Amazon Cognito")),
                          ("共通トランザクション", ["採番・二重の防止・", "引当・与信の残り"], dict(shape="app")),
                          ("イベント", ["Outbox から送る", "EventBridge・SQS（仮）"], dict(shape="queue", icon=("Amazon EventBridge", "Amazon SQS"))),
                          ("仕訳ゲートウェイ", ["業務の結果を仕訳にする", "会計への道は 1 本だけ"], dict(shape="app"))], gap=26, tone="sys")
@@ -368,12 +369,25 @@ def architecture_v2() -> str:
     f.tag(X + DW - 12, YY + 28, "未決 N27")
     s3 = f.box(906, 650, R - 906, 76, "Amazon S3", ["原本（画像・", "動画・帳票）"], shape="storage", tone="sys", icon="Amazon S3")
     layer(796, 100, "L6 分析・活用", "分析\n（将来）", whole=True)
-    an = cells(808, 78, [("データレイク", ["S3・Iceberg"], dict(shape="storage", icon="Amazon S3")), ("DWH", ["Redshift", "Serverless が候補"], dict(shape="db", tag="未決 Q-32")),
-                         ("意味の目録", ["Glue Data Catalog", "原本は GitHub"], dict(shape="app", icon="AWS Glue", tag="未決 N7")),
+    an = cells(808, 78, [("データレイク", ["S3・Iceberg"], dict(shape="storage", icon="Amazon S3")), ("DWH", ["Redshift", "Serverless が候補"], dict(shape="db", tag="未決 Q-32", icon="Amazon Redshift")),
+                         ("意味の目録", ["Glue Data Catalog", "原本は GitHub"], dict(shape="app", icon=("AWS Glue", "GitHub"), tag="未決 N7")),
                          ("組み込み BI", ["「BI 不要」の実体"], dict(shape="screen")), ("非構造データ処理", ["OCR・文字起こし"], dict(shape="batch"))], future=True)
     layer(908, 56, "横断 3 帯", "全部に効く")
-    cells(915, 42, [("A 認証・認可・テナント", "Aurora の行の権限（RLS）", dict(shape="auth", tag="未決 Q-03")),
-                    ("B 監査・記録・法令", "操作記録・電帳法・S3 Object Lock", dict(shape="app")), ("C 運用", "締めと夜間のジョブ・監視・リリース", dict(shape="monitor"))], align="start")
+    cells(915, 42, [("A 認証・認可・テナント", "Aurora の行の権限（RLS）", dict(shape="auth", tag="未決 Q-03", icon="Amazon Aurora")),
+                    ("B 監査・記録・法令", "操作記録・電帳法・S3 Object Lock", dict(shape="app", icon="Amazon S3")), ("C 運用", "締めと夜間のジョブ・監視・リリース", dict(shape="monitor"))], align="start")
+    # 本図の外（全体イメージ詳細の、本体ではない段）
+    f.text(8, 1008, "本図の外", NAME, 700)
+    f.text(8, 1027, "図 A-20 の", SUB, 400, M)
+    f.text(8, 1044, "ほかの段", SUB, 400, M)
+    ow = (1076 - 110 - 5 * 8) / 6
+    for i, (n, s, kw) in enumerate([
+            ("ユーザー企業", ["A〜E 社・AI・市場"], {}),
+            ("AX 化", ["アドオン環境を含む", "AI は Claude Code"], dict(icon="Claude", tag="未決 Q-01")),
+            ("データモデル", ["マスタと取引"], {}),
+            ("AI 駆動開発", ["Claude Code →", "GitHub → AWS"], dict(icon=("Claude", "GitHub", "AWS"))),
+            ("開発・\nインフラ環境", ["本番は AWS・PoC", "は Vercel（D-12）"], dict(icon=("AWS", "Vercel"))),
+            ("請負・受託", ["将来は本体・", "AX 化へ"], {})]):
+        f.box(110 + i * (ow + 8), 984, ow, 82, n, s, **kw)
     # 線
     for u, e in zip(us, en):
         f.link(u.bottom, e.top)
@@ -392,7 +406,7 @@ def architecture_v2() -> str:
     f.link((md.x + 40, md.y), (md.x + 40, 572), (140, 572), (140, B3), dash=True, label="マスタを配信", at=(md.x + 48, 592), anchor="start")
     f.link(md.right, (X, md.cy))
     f.link((da[1].cx, YY + DH), (da[1].cx, 796), dash=True, label="写しを送る", at=(da[1].cx + 8, 778), anchor="start")
-    f.legend(990, {"shape:screen": "画面", "shape:auth": "認証", "shape:api": "API", "shape:app": "アプリ・処理", "shape:queue": "イベント（キュー）",
+    f.legend(1088, {"shape:screen": "画面", "shape:auth": "認証", "shape:api": "API", "shape:app": "アプリ・処理", "shape:queue": "イベント（キュー）",
                    "shape:db": "DB", "shape:storage": "ファイルの置き場", "shape:batch": "バッチ", "shape:monitor": "監視・運用", "shape:external": "外のシステム",
                    "future": "将来作る", "tag": "未決。番号は下の表", "target": "枠に着く線 = 枠の中の全部が相手", "solid": "すぐにやり取りする", "dash": "時間・日次で写す"})
     return f.svg()
@@ -412,6 +426,9 @@ def maturity_v2() -> str:
         y = 52 + r * 44
         f.band(0, y, W, 40, BG4 if r % 2 == 0 else BG2)
         f.text(10, y + 25, n, NAME, 700)
+        if n == "販売管理":                  # 使っている技術
+            f.front.append(product_icon("Python", 78, y + 10, 20) + product_icon("PostgreSQL", 102, y + 10, 20))
+            f.text(128, y + 25, "Python（仮）/ PostgreSQL", SUB, 400, M)
         f.back.append(f'<line x1="{X0 + SW / 2}" y1="{y + 20}" x2="{X0 + 3.5 * SW}" y2="{y + 20}" stroke="{M}" stroke-width="1.6"/>')
         for i in range(4):
             cx = X0 + (i + .5) * SW
@@ -455,7 +472,7 @@ def business_v2() -> str:
     # 既存顧客は直接
     f.link(c2.left, (6, c2.cy), (6, 22), (gx + gw / 2, 22), (gx + gw / 2, gy), label="道筋 3 既存顧客は GrowthNow へ広げる（アップセルなど。§1.2）", at=(520, 17))
     f.link(c1.left, (6, c1.cy), head=False, join=True)
-    f.box(312, 430, 756, 48, "AI 駆動開発（Claude Code）", "自社の開発力。受託・移行・GrowthNow の開発の原価を下げる（置き場所は案）")
+    f.box(312, 430, 756, 48, "AI 駆動開発（Claude Code）", "自社の開発力。受託・移行・GrowthNow の開発の原価を下げる（置き場所は案）", icon="Claude")
     f.legend(516, {"shape:external": "社外（顧客）", "shape:task": "入口の事業", "solid": "つながり。道筋 1〜3 は決定（D-16）", "dash": "素案"})
     return f.svg()
 

@@ -237,18 +237,18 @@
 
 <!-- diagram:o-08 -->
 
-<svg viewBox="0 -28 1084 560" role="img" aria-label="開発環境の標準化とプロダクトの標準化の比べ。開発環境はいつでも直せる。12 の単位があり、変えると開発のやり方が変わる。走りながら直してよい。現状は標準あり 5、一部 4、無し 3。プロダクトは後から直せない。8 の単位があり、変えると顧客のデータが影響を受けて移行が必要になる。概要設計までに決める（1 月の対象）。8 単位すべて未着手。先に決めるのはプロダクトの側。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 580" role="img" aria-label="開発環境の標準化とプロダクトの標準化の比べ。開発環境はいつでも直せる。12 の単位があり、変えると開発のやり方が変わる。走りながら直してよい。現状は標準あり 5、一部 4、無し 3。プロダクトは後から直せない。8 の単位があり、変えると顧客のデータが影響を受けて移行が必要になる。概要設計までに決める（1 月の対象）。8 単位すべて未着手。先に決めるのはプロダクトの側。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aO08" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bO08" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
-  <rect x="0" y="56" width="1084" height="46" fill="var(--bg2)" stroke="var(--border)"/>
-  <rect x="0" y="56" width="104" height="46" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="0" y="102" width="1084" height="214" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="0" y="102" width="104" height="214" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="0" y="316" width="1084" height="56" fill="var(--bg2)" stroke="var(--border)"/>
-  <rect x="0" y="316" width="104" height="56" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="0" y="372" width="1084" height="56" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="0" y="372" width="104" height="56" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="0" y="428" width="1084" height="56" fill="var(--bg2)" stroke="var(--border)"/>
-  <rect x="0" y="428" width="104" height="56" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="56" width="1084" height="66" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="0" y="56" width="104" height="66" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="122" width="1084" height="214" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="122" width="104" height="214" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="336" width="1084" height="56" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="0" y="336" width="104" height="56" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="392" width="1084" height="56" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="392" width="104" height="56" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="448" width="1084" height="56" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="0" y="448" width="104" height="56" fill="var(--bg4)" stroke="var(--border)"/>
   <text x="10" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">比べる点</text>
   <rect x="114" y="0" width="400" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="314" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">開発環境の標準化</text>
@@ -256,82 +256,85 @@
   <rect x="534" y="0" width="544" height="48" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
   <text x="806" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">プロダクトの標準化</text>
   <text x="806" y="37" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">後から直せない</text>
-  <text x="9" y="84" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">対象</text>
-  <rect x="114" y="62" width="400" height="34" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="314" y="82.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">.claude/ 配下・GitHub・クラウドの使い方</text>
-  <rect x="534" y="62" width="544" height="34" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="806" y="82.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">製品のデータ構造・API・イベント</text>
-  <text x="9" y="214" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">単位</text>
-  <rect x="114" y="109" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="178" y="136.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">CLAUDE.md</text>
-  <rect x="250" y="109" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="314" y="136.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">settings.json</text>
-  <rect x="386" y="109" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="450" y="136.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">.mcp.json</text>
-  <rect x="114" y="160" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="178" y="187.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">rules/</text>
-  <rect x="250" y="160" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="314" y="187.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">skills/</text>
-  <rect x="386" y="160" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="450" y="187.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">agents/</text>
-  <rect x="114" y="211" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="178" y="238.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">hooks/</text>
-  <rect x="250" y="211" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="314" y="238.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">plugins/</text>
-  <rect x="386" y="211" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="450" y="238.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">memory</text>
-  <rect x="114" y="262" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="178" y="289.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">agent-teams</text>
-  <rect x="250" y="262" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="314" y="289.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">keybindings</text>
-  <rect x="386" y="262" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="450" y="289.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">statusline 他</text>
-  <rect x="534" y="109" width="268" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="668" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">共通マスタ DB</text>
-  <text x="668" y="145" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">スキーマ・命名・全社 ID の採番</text>
-  <rect x="810" y="109" width="268" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="944" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">共通トランザクション</text>
-  <text x="944" y="145" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">伝票明細どうしの関連</text>
-  <rect x="534" y="160" width="268" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="668" y="179" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">イベント定義</text>
-  <text x="668" y="196" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">名前・項目・版・互換性</text>
-  <rect x="810" y="160" width="268" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="944" y="179" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">API 規約</text>
-  <text x="944" y="196" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">OpenAPI・エラー・認可</text>
-  <rect x="534" y="211" width="268" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="668" y="230" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">テナント分離の実装</text>
-  <text x="668" y="247" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">判定の置き場所・漏れない保証</text>
-  <rect x="810" y="211" width="268" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="944" y="230" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">監査証跡の形式</text>
-  <text x="944" y="247" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">誰が・いつ・何を</text>
-  <rect x="534" y="262" width="268" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="668" y="281" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">法令要件の実装</text>
-  <text x="668" y="298" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">電帳法・インボイス</text>
-  <rect x="810" y="262" width="268" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="944" y="281" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">マスタの履歴</text>
-  <text x="944" y="298" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">有効期間 / バイテンポラル</text>
-  <text x="9" y="349" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">変えると</text>
-  <rect x="114" y="322" width="400" height="44" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="314" y="348.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">開発のやり方が変わる</text>
-  <rect x="534" y="322" width="544" height="44" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="806" y="340" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">顧客のデータが影響を受ける</text>
-  <text x="806" y="357" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">移行が必要になる</text>
-  <text x="9" y="405" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">決める時期</text>
-  <rect x="114" y="378" width="400" height="44" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="314" y="404.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">走りながら直してよい</text>
-  <rect x="534" y="378" width="544" height="44" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="806" y="396" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計までに決める</text>
-  <text x="806" y="413" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">1 月の対象</text>
-  <text x="9" y="461" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">現状</text>
-  <rect x="114" y="434" width="400" height="44" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="314" y="452" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">標準あり 5 / 一部 4 / 無し 3</text>
-  <text x="314" y="469" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">内訳は図 O-05</text>
-  <rect x="534" y="434" width="544" height="44" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="806" y="460.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">8 単位すべて未着手</text>
-  <text x="114" y="504" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">先に決めるのは右側。取り返しがつかないのは右側だから</text>
-  <text x="10" y="526" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
-  <rect x="50" y="514" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
-  <text x="82" y="526" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">本書が扱う側</text>
+  <text x="9" y="94" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">対象</text>
+  <rect x="114" y="62" width="400" height="54" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g><title>Claude</title><rect x="120.0" y="65.5" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(123.1,68.6) scale(0.65833) translate(-0,-0)"><g fill="#D97757"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></g></g></g>
+  <g><title>GitHub</title><rect x="120.0" y="90.5" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(123.1,93.6) scale(0.65833) translate(-0,-0)"><g fill="#181717"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></g></g></g>
+  <text x="328" y="84.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Claude Code（.claude/ 配下）・GitHub・</text>
+  <text x="328" y="100.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">クラウドの使い方</text>
+  <rect x="534" y="62" width="544" height="54" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="806" y="92.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">製品のデータ構造・API・イベント</text>
+  <text x="9" y="234" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">単位</text>
+  <rect x="114" y="129" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="178" y="156.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">CLAUDE.md</text>
+  <rect x="250" y="129" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="314" y="156.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">settings.json</text>
+  <rect x="386" y="129" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="450" y="156.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">.mcp.json</text>
+  <rect x="114" y="180" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="178" y="207.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">rules/</text>
+  <rect x="250" y="180" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="314" y="207.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">skills/</text>
+  <rect x="386" y="180" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="450" y="207.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">agents/</text>
+  <rect x="114" y="231" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="178" y="258.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">hooks/</text>
+  <rect x="250" y="231" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="314" y="258.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">plugins/</text>
+  <rect x="386" y="231" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="450" y="258.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">memory</text>
+  <rect x="114" y="282" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="178" y="309.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">agent-teams</text>
+  <rect x="250" y="282" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="314" y="309.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">keybindings</text>
+  <rect x="386" y="282" width="128" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="450" y="309.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">statusline 他</text>
+  <rect x="534" y="129" width="268" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="668" y="148" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">共通マスタ DB</text>
+  <text x="668" y="165" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">スキーマ・命名・全社 ID の採番</text>
+  <rect x="810" y="129" width="268" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="944" y="148" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">共通トランザクション</text>
+  <text x="944" y="165" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">伝票明細どうしの関連</text>
+  <rect x="534" y="180" width="268" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="668" y="199" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">イベント定義</text>
+  <text x="668" y="216" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">名前・項目・版・互換性</text>
+  <rect x="810" y="180" width="268" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="944" y="199" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">API 規約</text>
+  <text x="944" y="216" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">OpenAPI・エラー・認可</text>
+  <rect x="534" y="231" width="268" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="668" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">テナント分離の実装</text>
+  <text x="668" y="267" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">判定の置き場所・漏れない保証</text>
+  <rect x="810" y="231" width="268" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="944" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">監査証跡の形式</text>
+  <text x="944" y="267" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">誰が・いつ・何を</text>
+  <rect x="534" y="282" width="268" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="668" y="301" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">法令要件の実装</text>
+  <text x="668" y="318" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">電帳法・インボイス</text>
+  <rect x="810" y="282" width="268" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="944" y="301" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">マスタの履歴</text>
+  <text x="944" y="318" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">有効期間 / バイテンポラル</text>
+  <text x="9" y="369" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">変えると</text>
+  <rect x="114" y="342" width="400" height="44" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="314" y="368.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">開発のやり方が変わる</text>
+  <rect x="534" y="342" width="544" height="44" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="806" y="360" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">顧客のデータが影響を受ける</text>
+  <text x="806" y="377" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">移行が必要になる</text>
+  <text x="9" y="425" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">決める時期</text>
+  <rect x="114" y="398" width="400" height="44" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="314" y="424.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">走りながら直してよい</text>
+  <rect x="534" y="398" width="544" height="44" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="806" y="416" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計までに決める</text>
+  <text x="806" y="433" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">1 月の対象</text>
+  <text x="9" y="481" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">現状</text>
+  <rect x="114" y="454" width="400" height="44" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="314" y="472" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">標準あり 5 / 一部 4 / 無し 3</text>
+  <text x="314" y="489" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">内訳は図 O-05</text>
+  <rect x="534" y="454" width="544" height="44" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="806" y="480.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">8 単位すべて未着手</text>
+  <text x="114" y="524" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">先に決めるのは右側。取り返しがつかないのは右側だから</text>
+  <text x="10" y="546" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
+  <rect x="50" y="534" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="82" y="546" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">本書が扱う側</text>
 </svg>
 
 <!-- /diagram:o-08 -->
