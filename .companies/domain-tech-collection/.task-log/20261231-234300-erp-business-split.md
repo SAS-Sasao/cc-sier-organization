@@ -1,10 +1,10 @@
 ---
-task_id: "20270101-001500-erp-business-split"
+task_id: "20261231-234300-erp-business-split"
 org: "domain-tech-collection"
 operator: "SAS-Sasao"
 status: in-progress
 mode: "subagent"
-started: "2026-12-31T23:55:00"
+started: "2026-12-31T23:43:00"
 completed: ""
 request: "アーキテクチャ全体像とビジネスアーキテクチャの頁を、目的・背景・伝えることが 1 画面で分かる形に書き直す"
 issue_number: null
