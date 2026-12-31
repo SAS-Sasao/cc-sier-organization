@@ -158,6 +158,13 @@ class OneScreen(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("[1536×785] 図「試し」が広い画面でも本文の幅のまま", out)
 
+    def test_縮めない画面では横長の図も14pxのまま横に送る(self):
+        one = fig(700, 'class="fit" data-name="14"', width=1600)
+        code, out = run(one, FIT.split("/* 縮めない画面")[0] + "/* 広い画面" + FIT.split("/* 広い画面")[-1])
+        self.assertEqual(code, 1, out)
+        self.assertRegex(out, r"\[1366×625・倍率 150%\] 図「試し」の字が大きくならない（14px の字が 14\.2px。縮めなければ 21\.0px）")
+        self.assertIn("/* 縮めない画面", FIT)
+
     def test_広い画面でも文章の幅は広げない(self):
         code, out = run(fig(700, 'class="fit" data-name="14"', width=1600), FIT + "@media (min-width:1367px){.wrap{padding-left:32px;padding-right:32px}}")
         self.assertEqual(code, 1, out)
