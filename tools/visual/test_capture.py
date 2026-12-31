@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""撮影の検査（capture.mjs）が、1 画面に入らない図と、縮みすぎて読めない図を知らせるかを確かめる。
+
+使い方: python3 tools/visual/test_capture.py（playwright が要る。capture-visual.sh を 1 度動かすと入る）
+"""
+import re
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+HOOK = (HERE.parents[1] / ".claude/hooks/generate-erp-html.sh").read_text(encoding="utf-8")
+
+
+def part(name: str) -> str:
+    """頁を作る道具から、実際に使う CSS か JavaScript を取り出す。"""
+    return re.search(rf'^{name} = """(.*?)"""', HOOK, flags=re.S | re.M)[1]
+
+
+FIT = part("FIT_CSS")
+PAGE = """<!doctype html><html lang="ja"><meta charset="utf-8"><title>試し</title><style>
+body{margin:0} .topbar{height:49px} .fig{position:relative;padding:14px;border:1px solid} .fig-zoom{position:absolute;top:8px;right:10px} .fig>svg{display:block}
+@media (max-width:1124px){.fig{overflow-x:auto}}
+@FIT@ @SWITCH@
+</style><div class="topbar"></div>@BODY@@JS@</html>"""
+
+
+def fig(height: int, attrs: str, label: str = "試し", inner: str = "", size: float = 14) -> str:
+    return (f'<div class="fig"><svg viewBox="0 0 1084 {height}" {attrs} role="img" aria-label="{label}" '
+            f'style="width:100%;min-width:1084px;max-width:1084px;height:auto"><text x="20" y="40" font-size="{size}" font-weight="700">受注</text>{inner}</svg>'
+            '<button class="fig-zoom">拡大</button></div>')
+
+
+def switch(*figs) -> str:
+    return f'<div class="fig-switch" data-labels="{"|".join("横縦"[:len(figs)])}">{"".join(figs)}</div>'
+
+
+def run(body: str, fit: str = FIT) -> tuple:
+    page = PAGE
+    for k, v in (("@FIT@", fit), ("@SWITCH@", part("SWITCH_CSS")), ("@BODY@", body), ("@JS@", part("SWITCH_JS"))):
+        page = page.replace(k, v)
+    with tempfile.TemporaryDirectory() as t:
+        (Path(t) / "a.html").write_text(page, encoding="utf-8")
+        r = subprocess.run(["node", str(HERE / "capture.mjs"), t, str(Path(t) / "out")], capture_output=True, text=True)
+        return r.returncode, r.stdout + r.stderr
+
+
+OV = '<defs><marker id="aOV"></marker></defs>'         # 例外の図（全体イメージ詳細の横の版。下限 7.5px）の印
+
+
+class OneScreen(unittest.TestCase):
+    def test_縮む図は通る(self):
+        code, out = run(fig(800, 'class="fit" data-name="14"'))
+        self.assertEqual((code, "FAIL" in out, "WARN" in out), (0, False, False), out)
+
+    def test_縮む印が無い背の高い図は両方の画面で止まる(self):
+        code, out = run(fig(800, 'data-name="14"', "背の高い図"))
+        self.assertEqual(code, 1)
+        for v in ("1366×625", "1536×785"):
+            self.assertRegex(out, rf"FAIL a\.html \[{v}\] 図「背の高い図」が 1 画面に入らない")
+
+    def test_小さい画面だけで入らない図も止まる(self):
+        code, out = run(fig(600, 'data-name="14"'))
+        self.assertEqual(code, 1)
+        self.assertIn("[1366×625] 図「試し」が 1 画面に入らない", out)
+        self.assertNotIn("[1536×785] 図", out)
+
+    def test_縮めて名前が9pxを下回ると止まる(self):
+        code, out = run(fig(1000, 'class="fit" data-name="14"'))
+        self.assertEqual(code, 1)
+        self.assertIn("箱の名前が 7.5px", out)
+
+    def test_例外は知らせるだけで決めた大きさを下回ると止まる(self):
+        code, out = run(fig(1000, 'class="fit" data-name="14" data-small="OV"', inner=OV))
+        self.assertEqual(code, 0, out)
+        self.assertRegex(out, r"WARN .*箱の名前が 7\.5px")
+        code, out = run(fig(1100, 'class="fit" data-name="14" data-small="OV"', inner=OV))
+        self.assertEqual(code, 1)
+
+    def test_名前の大きさが書いていない図は止まる(self):
+        code, out = run(fig(400, 'class="fit"'))
+        self.assertEqual(code, 1)
+        self.assertIn("箱の名前の大きさ（data-name）が無い", out)
+
+    def test_拡大のボタンが字に重なると止まる(self):
+        code, out = run(fig(400, 'class="fit" data-name="14"', inner='<text x="940" y="12" font-size="14">右上の字</text>'))
+        self.assertEqual(code, 1)
+        self.assertIn("「拡大」のボタンが図の字に重なる（試し: 右上の字）", out)
+
+    def test_上の帯と枠を足すと入らない図は止まる(self):
+        code, out = run(fig(560, 'data-name="14"'))           # 図だけなら 560px、枠を足して 590px、上の帯も足して 639px
+        self.assertEqual(code, 1, out)
+        self.assertIn("[1366×625] 図「試し」が 1 画面に入らない（上の帯を含めて 639px）", out)
+
+    def test_切り替えのボタンを足すと入らない図は止まる(self):
+        one = fig(530, 'data-name="14"')                      # ボタンが無ければ 609px
+        self.assertEqual(run(one)[0], 0)
+        code, out = run(switch(one, fig(300, 'data-name="14"', "2 つ目")))
+        self.assertEqual(code, 1, out)
+        self.assertIn("[1366×625] 図「試し」が 1 画面に入らない", out)
+
+    def test_切り替えで隠れている図も測る(self):
+        code, out = run(switch(fig(300, 'data-name="14"'), fig(800, 'data-name="14"', "2 つ目")))
+        self.assertEqual(code, 1, out)
+        self.assertIn("図「2 つ目」が 1 画面に入らない", out)
+
+    def test_名前が9pxに少し足りない図も止まる(self):
+        code, out = run(fig(883, 'class="fit" data-name="14"'))
+        self.assertEqual(code, 1, out)
+        self.assertIn("箱の名前が 8.5px", out)
+
+    def test_例外の一覧に無い図は例外を名乗れない(self):
+        for uid, inner in (("ZZ", '<defs><marker id="aZZ"></marker></defs>'), ("OV", "")):       # 一覧に無い図・一覧の図のふり
+            with self.subTest(uid):
+                code, out = run(fig(1000, f'class="fit" data-name="14" data-small="{uid}"', inner=inner))
+                self.assertEqual(code, 1, out)
+                self.assertIn("例外の一覧（small-ok.json）に無い", out)
+
+    def test_書いた名前の大きさが実際の字と違うと止まる(self):
+        code, out = run(fig(1500, 'class="fit" data-name="40"'))
+        self.assertEqual(code, 1, out)
+        self.assertIn("data-name=40 の太字が図に無い", out)
+
+    def test_12より小さい字がある図は止まる(self):
+        code, out = run(fig(400, 'class="fit" data-name="14"', inner='<text x="20" y="80" font-size="6">小さい字</text>'))
+        self.assertEqual(code, 1, out)
+        self.assertIn("12px より小さい字", out)
+
+    def test_アイコンの中の1文字の印は小さくてよい(self):
+        icon = '<g><rect width="10" height="10"/><text x="20" y="80" font-size="7">外</text></g>'       # 社外の人の印。意味は凡例にある
+        code, out = run(fig(400, 'class="fit" data-name="14"', inner=icon))
+        self.assertEqual(code, 0, out)
+        code, out = run(fig(400, 'class="fit" data-name="14"', inner=icon.replace("外", "外の人")))
+        self.assertEqual(code, 1, out)
+
+    def test_枠の外に置いた図は止まる(self):
+        code, out = run('<figure><svg viewBox="0 0 300 1500" role="img" aria-label="枠の無い図" style="width:300px"></svg></figure>')
+        self.assertEqual(code, 1, out)
+        self.assertIn("図「枠の無い図」が図の枠（.fig）の外にある", out)
+
+    def test_ブラウザの倍率を上げると字も大きくなる(self):
+        one = fig(800, 'class="fit" data-name="14"')
+        self.assertEqual(run(one)[0], 0)
+        code, out = run(one, FIT.replace("(min-width:1125px) and (min-height:560px)", "(min-width:721px)"))
+        self.assertEqual(code, 1, out)
+        self.assertRegex(out, r"\[1366×625・倍率 150%\] 図「試し」の字が大きくならない")
+        self.assertIn("(min-width:1125px) and (min-height:560px)", FIT)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -21,7 +21,7 @@
 
 <!-- diagram:o-01 -->
 
-<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -374,7 +374,7 @@ kintone / Microsoft Power Platform など。**ERP ではない。**
 
 <!-- diagram:y-04 -->
 
-<svg viewBox="0 -28 1084 584" role="img" aria-label="D365 Business Central、GEN、GrowthNow の機能の範囲を 22 の領域で比べた升目。公式に記載があるもの、上位プランのみ、別製品で可、確認できていないもの、記載がないものを分けて示す。D365 BC は勤怠と給与計算を持たない。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 584" class="fit" data-name="14" role="img" aria-label="D365 Business Central、GEN、GrowthNow の機能の範囲を 22 の領域で比べた升目。公式に記載があるもの、上位プランのみ、別製品で可、確認できていないもの、記載がないものを分けて示す。D365 BC は勤怠と給与計算を持たない。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aIA5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bIA5" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="172" y="0" width="118" height="40" rx="4" fill="var(--bg4)" stroke="none"/>
   <rect x="294" y="0" width="118" height="40" rx="4" fill="var(--bg4)" stroke="none"/>
@@ -646,7 +646,7 @@ GrowthNow はブループリントと想定しか根拠がないため、?（未
 
 <!-- diagram:y-02 -->
 
-<svg viewBox="0 -28 1084 496" role="img" aria-label="価格と業務範囲の位置。縦軸が月額、横軸がカバーする業務範囲。D365 Business Central の 3 プランは公式の価格、現状クラウドサービスと GrowthNow の目標はブループリントの値。GrowthNow の目標は Premium の約 2 分の 1。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 496" class="fit" data-name="14" role="img" aria-label="価格と業務範囲の位置。縦軸が月額、横軸がカバーする業務範囲。D365 Business Central の 3 プランは公式の価格、現状クラウドサービスと GrowthNow の目標はブループリントの値。GrowthNow の目標は Premium の約 2 分の 1。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aIA4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bIA4" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <line x1="90" y1="336" x2="1044" y2="336" stroke="var(--border2)"/>
   <line x1="90" y1="269.333" x2="1044" y2="269.333" stroke="var(--border2)" stroke-dasharray="3 5"/>

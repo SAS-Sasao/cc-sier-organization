@@ -6,7 +6,7 @@
 
 **この文書**: [インフラ構成](../architecture/03-infrastructure.md)から分けた頁。図では、元の文書を太い枠で示す。
 
-<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠は、この頁の元の文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠は、この頁の元の文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -218,7 +218,7 @@
 
 <!-- diagram:a-13 -->
 
-<svg viewBox="0 -28 1084 668" role="img" aria-label="Aurora と Glue Data Catalog への入口は 5 つ。定義の 3 つは GitHub の PR と Actions を通り、業務の値と初期移行は GitHub を通らずに製品の入口から Aurora に入る。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 668" class="fit" data-name="14" role="img" aria-label="Aurora と Glue Data Catalog への入口は 5 つ。定義の 3 つは GitHub の PR と Actions を通り、業務の値と初期移行は GitHub を通らずに製品の入口から Aurora に入る。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA13" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="208" y="0" width="296" height="332" rx="8" fill="var(--bg4)" stroke="var(--muted)"/>
   <rect x="521" y="0" width="562" height="556" rx="12" fill="color-mix(in srgb,var(--accent) 5%,var(--bg3))" stroke="var(--accent)" stroke-width="1.8"/>
@@ -502,7 +502,7 @@ Glue Data Catalog に入るものは 2 種類あり、**入れ方が違う。**
 
 <!-- diagram:a-14 -->
 
-<svg viewBox="0 -28 1084 624" role="img" aria-label="スキーマ変更を反映する順番。同じ版を開発、検証、本番の順に当て、DB が成功してからカタログを同期する。人は PR と環境ごとの承認を受け持つ。本番は全テナントに同時に効く。下は表の変え方の 3 回のリリース。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 624" class="fit" data-name="14" role="img" aria-label="スキーマ変更を反映する順番。同じ版を開発、検証、本番の順に当て、DB が成功してからカタログを同期する。人は PR と環境ごとの承認を受け持つ。本番は全テナントに同時に効く。下は表の変え方の 3 回のリリース。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA14" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M158 0 H337 L346 15 L337 30 H158 L167 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M342 0 H521 L530 15 L521 30 H342 L351 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>

@@ -19,7 +19,7 @@
 
 <!-- diagram:o-01 -->
 
-<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -406,6 +406,7 @@
 | 2027-01-01 | 「文書の立ち位置」を、頁の先頭へ動かした。§1 には、図が先頭にあることを書いた | 頁を開いてすぐ、ほかの文書との関係が分かるようにするため |
 | 2027-01-01 | エージェントチームの図の置き場所を、分けた頁に合わせた | エージェントチームとハーネスを 8 頁に分けたため |
 | 2027-01-01 | §0 の立ち位置図の指し先を、§1 から頁の先頭に直した | 図を先頭へ動かしたため |
+| 2027-01-01 | 全部の頁の図を、ノートパソコンの 1 画面に全体が入る高さまで縮めて見せるようにした（全体イメージ詳細（図 A-20）は先に対応済み）。細かい字は図の「拡大」で読む | スクロールせずに図の全体を見られるようにするため。図の中身は変えていない |
 
 ## PM-06 改版履歴
 
