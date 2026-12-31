@@ -7,7 +7,7 @@ mode: "subagent"
 started: "2026-12-31T23:43:00"
 completed: "2027-01-01T00:27:10"
 request: "アーキテクチャ全体像とビジネスアーキテクチャの頁を、目的・背景・伝えることが 1 画面で分かる形に書き直す"
-issue_number: null
+issue_number: 1196
 pr_number: null
 subagents: [general-purpose, general-purpose, general-purpose]
 l0_gate: pass
