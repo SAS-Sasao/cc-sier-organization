@@ -217,6 +217,7 @@ AI が実装で読む本体は Gherkin で、YAML は Gherkin に書かない細
   <path d="M986 168 L986 92" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M772 56 L888 56" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4"/>
   <path d="M772 352 L840 352 L840 90 L888 90" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <path d="M772 146 L840 146" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4"/>
   <path d="M416 434 L416 172" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M296 470 L10 470 L10 66 L26 66" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M572 470 L536 470" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
@@ -286,6 +287,8 @@ AI が実装で読む本体は Gherkin で、YAML は Gherkin に書かない細
   <text x="848" y="370" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">項目の行き先</text>
   <path d="M772 358 L782 352 L772 346" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M888 84 L878 90 L888 96" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+  <path d="M772 152 L782 146 L772 140" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+  <text x="780" y="164" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">項目</text>
   <path d="M422 434 L416 424 L410 434" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M410 179 L422 179" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M296 464 L286 470 L296 476" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
