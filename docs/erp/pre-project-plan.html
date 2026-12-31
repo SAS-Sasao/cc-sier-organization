@@ -808,10 +808,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="318" y="225.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">与信・操作の記録</text>
   <text x="318" y="242.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">の共通化 N22</text>
   <rect x="456" y="158" width="120" height="92" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="516" y="182.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">課金単位・</text>
-  <text x="516" y="200.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">クラウド</text>
-  <text x="516" y="217.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">HUB の方式 N21</text>
-  <text x="516" y="234.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">停止時の受注 N25</text>
+  <text x="516" y="174" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">課金単位・</text>
+  <text x="516" y="192" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">クラウド</text>
+  <text x="516" y="209" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">サービス HUB の</text>
+  <text x="516" y="226" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">方式 N21</text>
+  <text x="516" y="243" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">停止時の受注 N25</text>
   <rect x="598" y="158" width="124" height="92" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="660" y="208.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">価格 Q-14</text>
   <rect x="744" y="158" width="122" height="92" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -893,7 +894,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><strong>ただしサービス HUB の方式（N21）は、費用の試算（P3）の後に決めてもらう</strong>。規模・費用・保守性などで比べてから決める、というオーナー方針による。P1 では比べる観点と重みだけを合わせ、P2 の全体図の更新は<strong>両案を並べた形</strong>で進める</li>
 <li><strong>費用は年明けの最初の週に置く。</strong> 価格は課金単位（Q-41）が決まらないと根拠が書けず（ターゲットは D-16 で決定）、運用費はクラウドとサービス HUB の方式で変わる</li>
 <li><strong>ブランディング・マーケティングは後半。</strong> ターゲットと価格が決まらないと、約束する価値が書けないためである</li>
-<li><strong>価格の根拠（Q-14）・課金単位（Q-41）・言語（Q-38）は、台帳の期限 12/26 より後（P3・P4）に決める計画である。</strong> 費用の試算とクラウドの前提が先に要るためで、台帳の期限の引き直しは保留で、期限は変えていない（N24）</li>
+<li><strong>価格の根拠（Q-14）・課金単位（Q-41）・言語（Q-38）は、台帳の期限 12/26 より後（P3・P4）に決める計画である。</strong> 費用の試算とクラウドの前提が先に要るためである。台帳の期限の引き直しは保留で、期限は変えていない（N24）</li>
 </ul>
 <hr>
 <h2 id="h4">4. 成果物一覧の振り分け</h2>
@@ -905,7 +906,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>C 機能要件</td><td>C-4 概念データモデル（<a href="architecture/04-data.html">データモデル</a> で叩き台あり）、C-5 外部 IF 一覧（済）</td><td>C-1〜C-3（機能一覧・ユースケース・権限）、C-6・C-7（アプリ改修機構・組み込み分析）</td></tr>
 <tr><td>D 非機能</td><td>D-2 マルチテナント（方式の候補だけ）</td><td>D-1・D-3〜D-6（非機能要求一覧・セキュリティ・性能・移行・運用）</td></tr>
 <tr><td>E 方式・前提</td><td>E-1 アーキテクチャ方針・E-2 技術スタック・E-8 全体図（ブループリント）、E-3・E-5（インプリ素案）、E-4 ドキュメント運用ルール</td><td>E-6・E-7（GitHub 運用標準・クラウド標準）</td></tr>
-<tr><td>F 管理</td><td>F-1 未決事項台帳（期限の引き直し）、F-2 前提・制約一覧（素案）</td><td>F-3 WBS・体制図、F-4 変更管理ルール（2 月の PJ の計画で作る）</td></tr>
+<tr><td>F 管理</td><td>F-1 未決事項台帳（期限の引き直しは保留。N24）、F-2 前提・制約一覧（素案）</td><td>F-3 WBS・体制図、F-4 変更管理ルール（2 月の PJ の計画で作る）</td></tr>
 </tbody></table></div>
 <blockquote><strong>法令要件（B-4）を 2 月以降に回すのは、リスクがある。</strong> 電子帳簿保存法・インボイスは「後から足せない」ためである（成果物一覧の旧必須度は ◎）。 事前整理では<strong>対応水準の論点（Q-04）を台帳に残すところまで</strong>とする。中身は 2 月の業務要件で書く想定。</blockquote>
 <hr>
@@ -919,9 +920,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>5</td><td>MDM の入口が整理されている</td><td>画面・一括・名寄せ・API・移行 × 追加・修正・削除の表がある</td></tr>
 <tr><td>6</td><td>インプリメント設計の<strong>位置づけが決まっている</strong></td><td>文書の位置づけ（3-1）が決定</td></tr>
 <tr><td>7</td><td><strong>2 月以降に誰が何を決めるか</strong>が分かる</td><td>体制（Q-25）が決まり、未決台帳の「決める人」が埋まっている</td></tr>
-<tr><td>8</td><td>未決台帳の期限が引き直されている</td><td>期限を過ぎた未決が 0 件か、新しい期限が付いている</td></tr>
+<tr><td>8</td><td>未決台帳の期限が引き直されている（引き直しは保留中。N24）</td><td>期限を過ぎた未決が 0 件か、新しい期限が付いている</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2026-12-31 20:19</p>
+  <p class="updated">生成: 2026-12-31 20:24</p>
 </div>
 
 <div id="figBar">

@@ -314,7 +314,7 @@ AI 駆動開発の将来像（`AR-06`）は、置き場所はアーキテクチ�
 | E-4 | ドキュメント運用ルール | HTML と MS365 の使い分け | 合 開 | 素案 | [PJ 運営ガイド](pj-operation-guide.md)（`PM-01`）§6・本書（`PM-03`）§5・[インプリメント設計「ドキュメント生成」](implementation/06-docs-generation.md)（`AI-06`） | 🟡 | ◎ |
 | E-5 | **AI 駆動開発標準** | 使うツールと機能の標準化。Skill / Subagent / Memory / Plugin の作り方と置き場所 | 開 | 素案（章 3・4・6・7） | システムインプリメント設計（`AI-00`）・[インプリメント設計「AI 駆動開発の環境」](implementation/01-claude-code.md)（`AI-01`）・インプリメント設計「エージェントチームとハーネス」（`AI-08`） | 🟡 | ◎ |
 | E-8 | **アーキテクチャ全体図（ブループリント）** | 正本の所在・連携方式・ゾーン構成 | 合 開 | ブループリント | アーキテクチャ全体像（`AR-00`） | 🟡 | ◎ |
-| F-1 | **未決事項台帳** | 何が決まっていないか | 合 開 投 | 期限の引き直しは保留（N24。期限を過ぎた 32 件〔2026-12-31 時点〕の期限は変えない） | [未決事項台帳](open-questions.md)（`PM-04`） | 🟡 | ◎ |
+| F-1 | **未決事項台帳** | 何が決まっていないか | 合 開 投 | 期限の引き直しは保留（N24。期限を過ぎた 32 件〔2026-12-31 時点〕の期限は変えていない） | [未決事項台帳](open-questions.md)（`PM-04`） | 🟡 | ◎ |
 | F-2 | 前提・制約一覧 | 要件が成立する条件 | 合 開 | 素案 | — | ⚪ | ○ |
 <!-- /deliverables:pre -->
 
@@ -398,7 +398,7 @@ AI 駆動開発の将来像（`AR-06`）は、置き場所はアーキテクチ�
 | 6 | 権限とシークレット管理 |
 | 7 | GitHub Pages 配信ルール |
 
-章 1・2 が実質 ◎、章 5〜7 は 2 月以降でも可。本リポジトリの Git の運用ルールから流用できる。
+章 1・2 が実質 ◎、章 5〜7 は 2 月以降でも可。本リポジトリの Git の運用ルール（`.claude/rules/git-workflow.md`）から流用できる。
 
 </details>
 
@@ -538,11 +538,11 @@ AI 駆動開発の将来像（`AR-06`）は、置き場所はアーキテクチ�
   <text x="412" y="157" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">業務要件定義書</text>
   <text x="412" y="174" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">業務一覧・業務フロー・</text>
   <text x="412" y="191" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">法令要件</text>
-  <text x="412" y="208" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">B-2〜B-4</text>
+  <text x="412" y="208" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">B-2〜B-4 ほか</text>
   <rect x="523" y="231" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="604" y="257.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">システム要件定義書</text>
   <text x="604" y="274.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">機能一覧・権限・非機能</text>
-  <text x="604" y="291.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">C-1・C-3・D-1</text>
+  <text x="604" y="291.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">C-1・C-3・D-1 ほか</text>
   <rect x="523" y="323" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="604" y="349.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概念データモデル</text>
   <text x="604" y="366.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">主要エンティティと関連</text>

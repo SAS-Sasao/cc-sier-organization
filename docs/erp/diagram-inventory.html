@@ -474,7 +474,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>図 Y-08: 入れ子の枠は、国内の法人 233 万社 → 中小・年商 20 億円以上 → 製造・販売 → DX レベル 3 以下</li>
 <li>図 Y-08: 一番内側をレベル 0〜1 / 2〜3 に分けて入口と訴求を示し、右にどこから当たるか（既存の利用企業 / 案件の取引先 / 新規）を置く</li>
 </ul>
-<blockquote><strong>目標 120 億への道筋（図 Y-01）は、議論の道具として、移行率ごとの計算だけを描いてある。</strong> 未決の @8,000 円を正当化する価値（Q-14）が決まる前のためである。 何割が移るかの見込みは、Q-14 が決まらないと描けない。旧 Q-13（移行対象か）は D-16 で決定した。</blockquote>
+<blockquote><strong>目標 120 億への道筋（図 Y-01）は、議論の道具として、移行率ごとの計算だけを描いてある。</strong> @8,000 円を正当化する価値（Q-14）が未決のためである。 何割が移るかの見込みは、Q-14 が決まらないと描けない。旧 Q-13（移行対象か）は D-16 で決定した。</blockquote>
 <h3>What — 何を作るのか</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>ID</th><th>図</th><th>伝えること</th><th>載せる文書</th><th>手段</th><th>優先</th><th>状態</th></tr></thead><tbody>
@@ -684,13 +684,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>何がアプリで何がデータかを形で区別する。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>種別</th><th>形</th></tr></thead><tbody>
-<tr><td>アプリ</td><td>ウィンドウ（上にタイトルバー）</td></tr>
+<tr><td>アプリ</td><td>四角</td></tr>
+<tr><td>画面</td><td>窓の枠（上に帯）</td></tr>
 <tr><td>データベース</td><td>円柱</td></tr>
-<tr><td>ストレージ</td><td>バケツ</td></tr>
-<tr><td>IF・ゲートウェイ</td><td>六角形</td></tr>
-<tr><td>イベント・キュー</td><td>重ねた札</td></tr>
-<tr><td>処理・ワーカー</td><td>角丸</td></tr>
-<tr><td>外部システム</td><td>雲</td></tr>
+<tr><td>ストレージ</td><td>フォルダ</td></tr>
+<tr><td>API</td><td>四角と左右の端子</td></tr>
+<tr><td>イベント・キュー</td><td>横向きの円柱</td></tr>
+<tr><td>バッチ</td><td>縁が二重の四角</td></tr>
+<tr><td>外部システム</td><td>両端に二重の縦線</td></tr>
 </tbody></table></div>
 <h3>図は拡大できる</h3>
 <p>各図の右上の「⤢ 拡大」ボタン（または図そのもの）をクリックすると全画面表示になり、＋／−／等倍で倍率を変えられる（Esc または背景クリックで閉じる）。</p>
@@ -698,14 +699,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>「どこで動くか」を形で区別する。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>対象</th><th>形</th></tr></thead><tbody>
-<tr><td>手元（ローカル端末）</td><td>角丸パネル（破線の囲み）</td></tr>
-<tr><td>繰り返す工程</td><td><strong>円環</strong>（直線だと「終わる」と言ってしまう）</td></tr>
-<tr><td>クラウド</td><td><strong>雲の形</strong></td></tr>
+<tr><td>手元（ローカル端末）</td><td>見出しの付いた帯</td></tr>
+<tr><td>繰り返す工程</td><td>左から右の工程と、<strong>前へ戻る線</strong>（直線だけだと「終わる」と言ってしまう）</td></tr>
+<tr><td>クラウド</td><td>見出しの付いた帯か枠</td></tr>
 <tr><td>文書</td><td><strong>書類の形</strong>（下辺が波打つ）</td></tr>
 <tr><td>文書群</td><td>書類を<strong>重ねる</strong></td></tr>
-<tr><td>担い手</td><td><strong>円の台座にアイコン</strong>（人 / AI / Git / サーバ / 鍵 / DB 等 9 種）</td></tr>
+<tr><td>担い手</td><td>箱か帯の見出しに<strong>アイコン</strong>（人・製品のロゴ）</td></tr>
 </tbody></table></div>
-<p>アイコンはすべてパスで描く（外部アセットを読まない方針のため）。</p>
+<p>アイコンは頁の中に埋め込む（外部アセットを読まない方針のため）。</p>
 <h3>書き方の決まり</h3>
 <ol>
 <li><code>&lt;svg viewBox="..."&gt;</code> を<strong>行頭から</strong>書く（生成器が素通しする条件）</li>
@@ -722,7 +723,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-31 20:19</p>
+  <p class="updated">生成: 2026-12-31 20:24</p>
 </div>
 
 <div id="figBar">

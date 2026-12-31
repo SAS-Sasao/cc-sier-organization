@@ -21,7 +21,7 @@
 
 従来の PJ 運営ガイドと決定的に違うのは、**作業者の多くが AI になる**ことだ。**本ガイドは人が読む運営ガイドだが、中身は AI 駆動開発の形に合わせて PJ を進めるための決めごとである。**
 
-開発の形は、直近と近い将来の 2 段で置く（[AI 駆動開発の将来像](architecture/06-ai-driven-future.md) §2）。2 段を作る仕組みは、[システムインプリメント設計](system-implementation-design.md)が割り当てている。本ガイドはこの 2 段に合わせて運営を決める（要約は §2.3）。
+開発の形は、直近と近い将来の 2 段で置く（[AI 駆動開発の将来像](architecture/06-ai-driven-future.md) §2）。2 段をどの仕組みで作るかは、[システムインプリメント設計](system-implementation-design.md)にある。本ガイドはこの 2 段に合わせて運営を決める（要約は §2.3）。
 
 | | 直近 — AI 駆動開発のブループリント（G1〜G2） | 近い将来 — GrowthNow のソフトウェアファクトリー（G3 以降。素案） |
 |---|---|---|
@@ -736,7 +736,7 @@ GrowthNow の全体像を 2 枚の図で示す。**§1.1 の全体イメージ�
 
 ### 2.1 体制図（仮置き）
 
-図 H-02 は指揮の上下を示す。上から決裁者、PJ 責任者、PM、5 つの役割の順で、下の帯は「作る」を受け持つ AI と、確かめて記録する仕組みだ。
+図 H-02 は指揮の上下の案を示す。上から決裁者、PJ 責任者、PM、5 つの役割の順で、下の帯は「作る」を受け持つ AI と、確かめて記録する仕組みだ。
 
 **図 H-02** 体制図（仮置き）
 
@@ -807,9 +807,9 @@ GrowthNow の全体像を 2 枚の図で示す。**§1.1 の全体イメージ�
   <rect x="50" y="584" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
   <text x="82" y="596" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">案件が決まってから</text>
   <path d="M208 592 h34" stroke="var(--muted)" stroke-width="1.6" fill="none"/>
-  <text x="248" y="596" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">指揮の上下（AI の帯へは「作る」の受け持ち）</text>
-  <path d="M526.88 592 h34" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
-  <text x="566.88" y="596" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">そのときの接点</text>
+  <text x="248" y="596" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">指揮の上下（案。AI の帯へは「作る」の受け持ち）</text>
+  <path d="M550.88 592 h34" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+  <text x="590.88" y="596" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">そのときの接点</text>
 </svg>
 
 <!-- /diagram:h-02 -->
@@ -1254,7 +1254,7 @@ AI 駆動開発では、Skill・Subagent・ルール・Memory 自体が**成果�
 | Memory | 事実のみ。古くなったら消す |
 | ハーネス（Skill・Subagent・hooks・ルール） | 汎用版のリポジトリから写して配り、版は `.harness/lock.yaml` で追う。直しは同期の PR で届ける（D-20） |
 
-> **実測（2026-12-07）**: 本リポジトリは真ソース（`plugins/`）とランタイム（`.claude/skills/`）が **3 件ずれて**いる。**「同期する」と規約に書いてあるのに守られていない。** 手動コピーに頼る設計自体を見直す（手動コピー同期をやめるか: Q-07）。
+> **実測（2026-12-07）**: 本リポジトリは真ソース（`plugins/`）とランタイム（`.claude/skills/`）が **3 件ずれて**いる。**「同期する」と規約に書いてあるのに守られていない。** 手動コピーに頼る設計自体を見直す必要がある（手動コピー同期をやめるかは未決。Q-07）。
 
 詳細は[システムインプリメント設計](system-implementation-design.md)。
 

@@ -243,7 +243,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h2 id="h0">0. このガイドの立ち位置</h2>
 <p><strong>案件が決まっていない段階のガイドである。</strong> 特定案件の運営手順ではなく、<strong>案件が来たときにそのまま持ち込める運営の型</strong>を定める。</p>
 <p>従来の PJ 運営ガイドと決定的に違うのは、<strong>作業者の多くが AI になる</strong>ことだ。<strong>本ガイドは人が読む運営ガイドだが、中身は AI 駆動開発の形に合わせて PJ を進めるための決めごとである。</strong></p>
-<p>開発の形は、直近と近い将来の 2 段で置く（<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §2）。2 段を作る仕組みは、<a href="system-implementation-design.html">システムインプリメント設計</a>が割り当てている。本ガイドはこの 2 段に合わせて運営を決める（要約は §2.3）。</p>
+<p>開発の形は、直近と近い将来の 2 段で置く（<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §2）。2 段をどの仕組みで作るかは、<a href="system-implementation-design.html">システムインプリメント設計</a>にある。本ガイドはこの 2 段に合わせて運営を決める（要約は §2.3）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>直近 — AI 駆動開発のブループリント（G1〜G2）</th><th>近い将来 — GrowthNow のソフトウェアファクトリー（G3 以降。素案）</th></tr></thead><tbody>
 <tr><td>AI がやる範囲</td><td>データモデルと構成の<strong>案</strong>までとする</td><td>設計からリリース・運用までを AI のループで回す案</td></tr>
@@ -935,7 +935,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h2 id="h2">2. 体制と役割</h2>
 <p><strong>体制はまだ決まっていない</strong>。実際の体制（Q-25）は 2026-12-17 時点で未決だ。§2.1 の体制図は役割の箱だけを置いた仮置きで、人の割り当てはこの問いで決める。AI の役割は §2.3 に補足として書く。</p>
 <h3>2.1 体制図（仮置き）</h3>
-<p>図 H-02 は指揮の上下を示す。上から決裁者、PJ 責任者、PM、5 つの役割の順で、下の帯は「作る」を受け持つ AI と、確かめて記録する仕組みだ。</p>
+<p>図 H-02 は指揮の上下の案を示す。上から決裁者、PJ 責任者、PM、5 つの役割の順で、下の帯は「作る」を受け持つ AI と、確かめて記録する仕組みだ。</p>
 <p><strong>図 H-02</strong> 体制図（仮置き）</p>
 <!-- diagram:h-02 -->
 <div class="fig">
@@ -1004,9 +1004,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <rect x="50" y="584" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
   <text x="82" y="596" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">案件が決まってから</text>
   <path d="M208 592 h34" stroke="var(--muted)" stroke-width="1.6" fill="none"/>
-  <text x="248" y="596" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">指揮の上下（AI の帯へは「作る」の受け持ち）</text>
-  <path d="M526.88 592 h34" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
-  <text x="566.88" y="596" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">そのときの接点</text>
+  <text x="248" y="596" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">指揮の上下（案。AI の帯へは「作る」の受け持ち）</text>
+  <path d="M550.88 592 h34" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>
+  <text x="590.88" y="596" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">そのときの接点</text>
 </svg>
 </div>
 <!-- /diagram:h-02 -->
@@ -1366,7 +1366,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>Memory</td><td>事実のみ。古くなったら消す</td></tr>
 <tr><td>ハーネス（Skill・Subagent・hooks・ルール）</td><td>汎用版のリポジトリから写して配り、版は <code>.harness/lock.yaml</code> で追う。直しは同期の PR で届ける（D-20）</td></tr>
 </tbody></table></div>
-<blockquote><strong>実測（2026-12-07）</strong>: 本リポジトリは真ソース（<code>plugins/</code>）とランタイム（<code>.claude/skills/</code>）が <strong>3 件ずれて</strong>いる。<strong>「同期する」と規約に書いてあるのに守られていない。</strong> 手動コピーに頼る設計自体を見直す（手動コピー同期をやめるか: Q-07）。</blockquote>
+<blockquote><strong>実測（2026-12-07）</strong>: 本リポジトリは真ソース（<code>plugins/</code>）とランタイム（<code>.claude/skills/</code>）が <strong>3 件ずれて</strong>いる。<strong>「同期する」と規約に書いてあるのに守られていない。</strong> 手動コピーに頼る設計自体を見直す必要がある（手動コピー同期をやめるかは未決。Q-07）。</blockquote>
 <p>詳細は<a href="system-implementation-design.html">システムインプリメント設計</a>。</p>
 <hr>
 <h2 id="h15">15. セキュリティ・情報管理</h2>
@@ -1408,7 +1408,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-31 20:19</p>
+  <p class="updated">生成: 2026-12-31 20:24</p>
 </div>
 
 <div id="figBar">

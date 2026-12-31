@@ -512,7 +512,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>E-4</td><td>ドキュメント運用ルール</td><td>HTML と MS365 の使い分け</td><td>合 開</td><td>素案</td><td><a href="pj-operation-guide.html">PJ 運営ガイド</a>（<code>PM-01</code>）§6・本書（<code>PM-03</code>）§5・<a href="implementation/06-docs-generation.html">インプリメント設計「ドキュメント生成」</a>（<code>AI-06</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>E-5</td><td><strong>AI 駆動開発標準</strong></td><td>使うツールと機能の標準化。Skill / Subagent / Memory / Plugin の作り方と置き場所</td><td>開</td><td>素案（章 3・4・6・7）</td><td>システムインプリメント設計（<code>AI-00</code>）・<a href="implementation/01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a>（<code>AI-01</code>）・インプリメント設計「エージェントチームとハーネス」（<code>AI-08</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>E-8</td><td><strong>アーキテクチャ全体図（ブループリント）</strong></td><td>正本の所在・連携方式・ゾーン構成</td><td>合 開</td><td>ブループリント</td><td>アーキテクチャ全体像（<code>AR-00</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
-<tr><td>F-1</td><td><strong>未決事項台帳</strong></td><td>何が決まっていないか</td><td>合 開 投</td><td>期限の引き直しは保留（N24。期限を過ぎた 32 件〔2026-12-31 時点〕の期限は変えない）</td><td><a href="open-questions.html">未決事項台帳</a>（<code>PM-04</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
+<tr><td>F-1</td><td><strong>未決事項台帳</strong></td><td>何が決まっていないか</td><td>合 開 投</td><td>期限の引き直しは保留（N24。期限を過ぎた 32 件〔2026-12-31 時点〕の期限は変えていない）</td><td><a href="open-questions.html">未決事項台帳</a>（<code>PM-04</code>）</td><td><span class="badge b-warn">🟡</span></td><td><span class="badge b-key">◎</span></td></tr>
 <tr><td>F-2</td><td>前提・制約一覧</td><td>要件が成立する条件</td><td>合 開</td><td>素案</td><td><span class="badge b-mute">—</span></td><td><span class="badge b-mute">⚪</span></td><td><span class="badge b-info">○</span></td></tr>
 </tbody></table></div>
 <!-- /deliverables:pre -->
@@ -582,7 +582,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>6</td><td>権限とシークレット管理</td></tr>
 <tr><td>7</td><td>GitHub Pages 配信ルール</td></tr>
 </tbody></table></div>
-<p>章 1・2 が実質 ◎、章 5〜7 は 2 月以降でも可。本リポジトリの Git の運用ルールから流用できる。</p>
+<p>章 1・2 が実質 ◎、章 5〜7 は 2 月以降でも可。本リポジトリの Git の運用ルール（<code>.claude/rules/git-workflow.md</code>）から流用できる。</p>
 </details>
 <details>
 <summary>E-7 クラウド標準（AWS / Vercel）— 章立て（○）</summary>
@@ -702,11 +702,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="412" y="157" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">業務要件定義書</text>
   <text x="412" y="174" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">業務一覧・業務フロー・</text>
   <text x="412" y="191" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">法令要件</text>
-  <text x="412" y="208" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">B-2〜B-4</text>
+  <text x="412" y="208" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">B-2〜B-4 ほか</text>
   <rect x="523" y="231" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="604" y="257.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">システム要件定義書</text>
   <text x="604" y="274.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">機能一覧・権限・非機能</text>
-  <text x="604" y="291.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">C-1・C-3・D-1</text>
+  <text x="604" y="291.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">C-1・C-3・D-1 ほか</text>
   <rect x="523" y="323" width="162" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="604" y="349.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概念データモデル</text>
   <text x="604" y="366.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">主要エンティティと関連</text>
@@ -792,7 +792,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="system-implementation-design.html">システムインプリメント設計</a></li>
 <li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-31 20:19</p>
+  <p class="updated">生成: 2026-12-31 20:24</p>
 </div>
 
 <div id="figBar">
