@@ -959,7 +959,7 @@ re:Invent 2026 のセッション（ANT313）は、ツールごとに定義を�
 
 <!-- diagram:a-09 -->
 
-<svg viewBox="0 0 1100 404" role="img" aria-label="データ管理の段階。段階 1（要件定義中）は GitHub に用語集と約束ごとの YAML を置き、Actions で検査し、Claude Code の Skill で読む。AWS は使わない。段階 2（検証環境）は Actions から Glue Data Catalog へ書き込み、自動検出と業務文脈、システムテーブルでの点検を使い、Claude Code の Skill から Glue の検索 API を呼ぶ。段階 3（本番・製品機能）は条件つきで、Entity Resolution での名寄せ、東京で提供された後の AWS Context、スチュワード補助のエージェント、顧客向けの用語・指標を検討する。" style="width:100%;height:auto;min-width:min(100%,902px);max-width:1100px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
+<svg viewBox="0 0 1100 404" role="img" aria-label="データ管理の段階。段階 1（事前整理中）は GitHub に用語集と約束ごとの YAML を置き、Actions で検査し、Claude Code の Skill で読む。AWS は使わない。段階 2（検証環境）は Actions から Glue Data Catalog へ書き込み、自動検出と業務文脈、システムテーブルでの点検を使い、Claude Code の Skill から Glue の検索 API を呼ぶ。段階 3（本番・製品機能）は条件つきで、Entity Resolution での名寄せ、東京で提供された後の AWS Context、スチュワード補助のエージェント、顧客向けの用語・指標を検討する。" style="width:100%;height:auto;min-width:min(100%,902px);max-width:1100px;display:block;margin:4px auto;font-family:system-ui,sans-serif">
   <defs>
   <marker id="arA9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
   <marker id="arAA9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent2)"/></marker>
@@ -971,7 +971,7 @@ re:Invent 2026 のセッション（ANT313）は、ツールごとに定義を�
   </defs>
   <text x="20" y="26" font-size="12.5" font-weight="700" fill="var(--accent2)">データ管理の段階 1 は GitHub と Claude Code だけで始められる。AWS の製品はデータ管理の段階 2 から（AWS の検証環境ができてから。D-12）</text>
   <rect x="154" y="40" width="304" height="28" rx="7" fill="var(--bg3)" stroke="var(--border2)"/>
-  <text x="306.0" y="58" text-anchor="middle" font-size="11.5" fill="var(--text)"><tspan font-weight="700">データ管理の段階 1</tspan>　要件定義中（〜1 月）</text>
+  <text x="306.0" y="58" text-anchor="middle" font-size="11.5" fill="var(--text)"><tspan font-weight="700">データ管理の段階 1</tspan>　事前整理中（〜1 月）</text>
   <rect x="466" y="40" width="304" height="28" rx="7" fill="var(--bg3)" stroke="var(--border2)"/>
   <text x="618.0" y="58" text-anchor="middle" font-size="11.5" fill="var(--text)"><tspan font-weight="700">データ管理の段階 2</tspan>　検証環境</text>
   <rect x="778" y="40" width="304" height="28" rx="7" fill="var(--bg3)" stroke="var(--border2)"/>
@@ -1017,7 +1017,7 @@ re:Invent 2026 のセッション（ANT313）は、ツールごとに定義を�
 
 | データ管理の段階 | 時期（案） | やること | 前提 |
 |---|---|---|---|
-| **1** | 要件定義中（〜1 月） | [データモデル](04-data.md) の表を YAML にして GitHub に置く。PR と CODEOWNERS で承認し、Actions で検査する。Claude Code の Skill から読む | **N7**（定義の原本を GitHub に置くか。12/26）。クラウド（D-12: 本番は AWS）の環境は要らない |
+| **1** | 事前整理中（〜1 月）。1 月は任意の試行（事前整理の計画 3-3） | [データモデル](04-data.md) の表を YAML にして GitHub に置く。PR と CODEOWNERS で承認し、Actions で検査する。Claude Code の Skill から読む | **N7**（定義の原本を GitHub に置くか。12/26）。クラウド（D-12: 本番は AWS）の環境は要らない |
 | **2** | 検証環境 | Glue の自動検出を有効にし、Actions からフォーム・用語・参照リンクを書き込む。システムテーブルで登録漏れを点検する | AWS の検証環境（D-12 で本番は AWS と決定）、Glue の業務文脈・検索が東京で使えること（未確認）、**Aurora のスキーマ情報の一般提供**（いまはプレビュー） |
 | **3** | 本番・製品機能 | Entity Resolution で名寄せ候補を出す。AWS Context でエージェントに渡す。顧客向けの用語集・指標定義を製品に載せる | 東京での提供、費用の試算、Q-06（「BI ツール不要」の水準と指標定義の持ち主） |
 
