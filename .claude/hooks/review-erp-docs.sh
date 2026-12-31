@@ -221,8 +221,8 @@ if fig.exists():
 
 # --- O) 文書の立ち位置の場所（致命）---
 # 並びは「題 → 文書の立ち位置 → 目的・背景・伝えること → 全体の見取り図 → 本文 → この文書の管理」。
-# 立ち位置の図（diagram:o-01。無ければ見出し）が、ほかの最初の章（## ）か **目的** より後ろにあれば止める。
-# 管理の表が頭にある頁は、表の直後でよい。立ち位置の無い頁は、この検査では止めない。
+# 立ち位置の見出しか図（diagram:o-01）が、無いか、ほかの最初の章（## ）か **目的** より後ろにあれば止める。
+# 管理の表が頭にある頁は、表の直後でよい。
 MAPHEAD = re.compile(r'^#{2,4} .*文書の立ち位置\s*$')
 for p in mds:
     fig = head = first = None
@@ -238,7 +238,10 @@ for p in mds:
             fig = fig or i
         elif first is None and (ln.startswith("## ") or ln.startswith("**目的**")):
             first = (i, ln[:30])
-    pos = fig or head
+    lost = [n for n, x in (("見出し「文書の立ち位置」", head), ("図（diagram:o-01）", fig)) if not x]
+    if lost:
+        fatal.append(f"O 文書の立ち位置の{'と'.join(lost)}が無い: {p.relative_to(d)}")
+    pos = max(fig or 0, head or 0)
     if pos and first and pos > first[0]:
         fatal.append(f"O 文書の立ち位置が先頭に無い（{pos} 行目。{first[0]} 行目の「{first[1]}」より前に置く）: {p.relative_to(d)}")
 
