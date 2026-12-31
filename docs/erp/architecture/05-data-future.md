@@ -316,7 +316,7 @@
   <path d="M513 188 L513 224" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA23)"/>
   <path d="M617.857 188 L617.857 224" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA23)"/>
   <path d="M722.714 188 L722.714 224" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA23)"/>
-  <path d="M815.571 254 L815.571 188" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA23)"/>
+  <path d="M815.571 254 L815.571 188" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aA23)"/>
   <path d="M360 452 L360 480" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aA23)"/>
   <path d="M868 198 L868 480" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aA23)"/>
   <path d="M592 538 L592 558" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aA23)"/>
@@ -417,7 +417,7 @@
   <text x="672" y="422" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">イベントの中継</text>
   <text x="672" y="439" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">アプリ → アプリの通り道</text>
   <text x="206.429" y="215" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">同期 API</text>
-  <text x="809.571" y="215" text-anchor="end" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">仕訳を会計へ</text>
+  <text x="809.571" y="215" text-anchor="end" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">仕訳を渡す</text>
   <text x="16" y="493" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">同期</text>
   <text x="16" y="510" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">L3・L4 → L5</text>
   <text x="16" y="527" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">時間・日次</text>
@@ -538,7 +538,7 @@
   <path d="M50 858 L84 858" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA23)"/>
   <text x="90" y="862" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">すぐにやり取り（同期 API は図 A-21）</text>
   <path d="M333.6 858 L367.6 858" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aA23)"/>
-  <text x="373.6" y="862" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">時間・日次で写す</text>
+  <text x="373.6" y="862" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">イベント、または時間・日次で写す</text>
 </svg>
 
 <!-- /diagram:a-23 -->
@@ -741,7 +741,7 @@
 
 ### 1.2 （サービス HUB の作り方）案 B — 共通ごとにサービスに分け、入口を置く
 
-共通の処理をサービスに分け、手前に API の入口を置く形を示す。案 A の図と同じ並びで描き、太い枠が案 A と違う所である。止まったときの影響などは §1.3 の表で比べる。
+共通の処理をサービスに分け、手前に API の入口を置く形を示す。案 A の図と同じ並びで描き、太い枠が案 A と違う所である（仕訳ゲートウェイは、案 A ではハブの中、案 B では別のサービス）。止まったときの影響などは §1.3 の表で比べる。
 
 <!-- diagram:a-17 -->
 
@@ -813,7 +813,7 @@
   <text x="75" y="343" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">利用者の JWT</text>
   <text x="75" y="360" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">（Cognito）</text>
   <text x="75" y="377" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">候補は図 A-21</text>
-  <rect x="954.9" y="250.0" width="121.1" height="74.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/>
+  <rect x="954.9" y="250.0" width="121.1" height="74.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="2.4"/>
   <text x="1015.43" y="283" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">仕訳ゲートウェイ</text>
   <text x="1015.43" y="300" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">通り道から受ける</text>
   <text x="1008.43" y="108" text-anchor="end" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">仕訳（イベント）</text>
@@ -991,10 +991,11 @@
   <text x="853.5" y="23" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">アプリ → ハブ</text>
   <text x="1008.5" y="23" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">データベース</text>
   <rect x="3" y="48" width="143" height="138" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
-  <text x="74.5" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">画面（利用者）</text>
-  <text x="74.5" y="113" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">TypeScript</text>
-  <text x="74.5" y="130" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">（枠組みは未決）</text>
-  <text x="74.5" y="147" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ブラウザから</text>
+  <text x="74.5" y="87.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">画面（利用者）</text>
+  <text x="74.5" y="104.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">推し</text>
+  <text x="74.5" y="121.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">TypeScript</text>
+  <text x="74.5" y="138.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">（枠組みは未決）</text>
+  <text x="74.5" y="155.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ブラウザから</text>
   <rect x="158" y="48" width="143" height="138" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
   <text x="229.5" y="79" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">HTTPS + JSON</text>
   <text x="229.5" y="96" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">推し（REST）</text>

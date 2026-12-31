@@ -416,8 +416,8 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
   <rect x="372" y="160" width="302" height="252" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="523" y="230.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">レベル 2〜3</text>
   <text x="523" y="248.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">既存システムの移行の対象</text>
-  <text x="523" y="265.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">入口: AX マイグレーション、</text>
-  <text x="523" y="282.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">または直接の導入（未確認）</text>
+  <text x="523" y="265.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">入口: AX マイグレーションか</text>
+  <text x="523" y="282.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">直接の導入（どちらかは未確認）</text>
   <text x="523" y="299.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">訴求: 攻め。1 つに持った</text>
   <text x="523" y="316.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">データで経営を決める（案）</text>
   <text x="523" y="333.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">部門ごとのシステムの寄せ集めを</text>
@@ -439,10 +439,11 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
   <text x="932" y="277.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">クロスセルにもなる（見立て）</text>
   <text x="932" y="294.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">数と内訳は未確認</text>
   <rect x="780.0" y="328.0" width="304.0" height="108.0" rx="2" fill="color-mix(in srgb,var(--info,#4f6fa8) 13%,var(--bg2))" stroke="var(--info,#4f6fa8)" stroke-width="1.3"/><path d="M786.0,328.0 V436.0 M1078.0,328.0 V436.0" fill="none" stroke="var(--info,#4f6fa8)" stroke-width="1.3"/>
-  <text x="932" y="361" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">新規</text>
-  <text x="932" y="378" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">入口の事業から（道筋 1・2。D-16）</text>
-  <text x="932" y="395" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">AX マイグレーション・AX コンサル</text>
-  <text x="932" y="412" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">届け方はマーケティング素案（A-9）</text>
+  <text x="932" y="352.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">新規</text>
+  <text x="932" y="369.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">入口の事業から（道筋 1・2。D-16）</text>
+  <text x="932" y="386.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">AX マイグレーション・AX コンサル</text>
+  <text x="932" y="403.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">届け方はマーケティング素案で</text>
+  <text x="932" y="420.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">決める（A-9）</text>
   <text x="10" y="490" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
   <rect x="50.0" y="476.0" width="26.0" height="20.0" rx="2" fill="color-mix(in srgb,var(--info,#4f6fa8) 13%,var(--bg2))" stroke="var(--info,#4f6fa8)" stroke-width="1.2"/><path d="M56.0,476.0 V496.0 M70.0,476.0 V496.0" fill="none" stroke="var(--info,#4f6fa8)" stroke-width="1.2"/>
   <text x="82" y="490" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">当たり始める先</text>
@@ -937,7 +938,7 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 | 1 | 受注 → 製造指示 | 二重入力 | 受注内容を生産側へ打ち直す | 受注確定イベントで製造指示へ自動連携 | 連携の方式（Q-33 / Q-34） |
 | 2 | 製造・在庫 → 出荷 | 突合・確認 | 在庫と製造の進みを電話・Excel で確認する | 在庫を共通基盤に 1 つ持ち、販売からも直接見る | 連携層 + Q-40（MDM にどこまで上げるか） |
 | 3 | 出荷 → 請求 | 二重入力 | 出荷実績を請求へ転記する。分納は手で按分する | 出荷明細の ID で請求へ連結 | 連携の方式（Q-33 / Q-34） |
-| 4 | 請求・入金 → 仕訳 | 二重入力 | 売上・入金を会計へ CSV で取り込むか、手で入力する | 仕訳ゲートウェイが自動起票 | 連携層 + Q-39（会計の群） |
+| 4 | 請求・入金 → 仕訳 | 二重入力 | 売上・入金を会計へ CSV で取り込むか、手で入力する | 仕訳ゲートウェイが自動起票 | 連携層 + Q-39（会計などの置き場所） |
 | 5 | 仕訳 → 月次締め | 突合・確認 | 販売と会計の数字を月末に突き合わせる | 仕訳から元伝票まで ID で辿れる | 連携層 + Q-39 |
 | 6 | 入社・異動 → 各システム | マスタ個別保守 | 社員・所属をシステムごとに登録する | 組織・従業員マスタをハブが配信 | 連携層 + Q-37（既存アプリの組み込み方） |
 | 7 | 勤怠 → 給与 | **未確認** | HCM の中の受け渡し。連携の実装状況が未確認 | — | HCM の中の連携が実装済みかを確認していない |
@@ -1086,7 +1087,7 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 | A-3 競合比較表 | （参考）§3 訴求点と競合に対して言える条件 | 国産クラウド ERP の価格と機能 | — |
 | A-4 価格・収益モデルと根拠 | §1.1 収益の取り方、§6 @8,000 円の見合い | 課金単位、入口の事業の単価 | 価格を正当化する価値（Q-14）、課金の単位（Q-41） |
 | A-5 目標と達成シナリオ | §1.2 道筋、§5 売上の計算 | 入口の事業の件数と移る割合、120 億が年額か累計か | 現状サービスの正体（Q-15）。前提は D-16 |
-| A-7 プロダクトロードマップ | （参考）§1.2 勤怠・経費・明細から広げる順 | 最初に出す範囲（MVP） | 会計の群（Q-39） |
+| A-7 プロダクトロードマップ | （参考）§1.2 勤怠・経費・明細から広げる順 | 最初に出す範囲（MVP） | 会計・勤怠・経費・明細の置き場所と、対象に入れるか（Q-39） |
 | A-8 ブランディング素案 | （参考）§3 訴求点（守りと攻め） | 名前・トーン、訴求点の顧客への確認 | — |
 | A-9 マーケティング素案 | §2 誰に・§3 何を、§2.5.3 ヒアリングで聞く設問（ヒアリングシートの素案） | 届け方、道筋の各段の数字 | DX レベルのしきい値（N40） |
 
@@ -1098,8 +1099,8 @@ A-6（開発費・要員・期間の概算）は本書の範囲外。
 
 | ビジネス上の狙い | 必要な構造 | 書いてある場所 | 状態 |
 |---|---|---|---|
-| 二重入力をなくす | イベント連携と仕訳ゲートウェイ | [システム構成](02-system.md) §2 | 方式案はあるが未実装（配信方式 Q-33、配信基盤 Q-34、会計の群 Q-39） |
-| 突合をなくす | 共通 ID と、明細どうしの連結 | [システム構成](02-system.md) §1・§2 | 方式案あり（会計の群 Q-39、ハブに上げる範囲 Q-40） |
+| 二重入力をなくす | イベント連携と仕訳ゲートウェイ | [システム構成](02-system.md) §2 | 方式案はあるが未実装（配信方式 Q-33、配信基盤 Q-34、会計などの置き場所 Q-39） |
+| 突合をなくす | 共通 ID と、明細どうしの連結 | [システム構成](02-system.md) §1・§2 | 方式案あり（会計などの置き場所 Q-39、ハブに上げる範囲 Q-40） |
 | マスタを 1 つにする | ハブが正本を持つ | [システム構成](02-system.md) §1・§5 | 既存アプリの組み込み方が未決（Q-37） |
 | 月次を待たずに見える | 分析基盤 | [システム構成](02-system.md) §3 | **分析基盤が未決（Q-32）** |
 | 受注・製品ごとの人件費込みの利益（攻め A1） | 勤怠の作業時間を受注・製造指図に結ぶ ID と、原価の計算 | — | **文書なし**。打刻の粒度は未確認、原価計算の方式は未決 |

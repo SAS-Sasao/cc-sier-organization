@@ -331,6 +331,8 @@
 
 **図 A-10** AI 駆動開発のブループリント（AI 駆動開発の将来像 §2 と同じ図）
 
+横が 7 つの段階、縦が人・AI・ソリューションと、各段階で扱うもの。扱うもののファイルの名前は、[AI 駆動開発の将来像](architecture/06-ai-driven-future.md) §2.4 の表にある。
+
 <!-- diagram:a-10 -->
 
 <svg viewBox="0 -28 1084 636" role="img" aria-label="AI 駆動開発のブループリント（直近）。上に 1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流、7 運用するの 7 段階、横の帯に人、AI（Claude Code）、ソリューション（GitHub・AWS）と扱うもの。PM が Issue に書き、Skill model-gen が Issue を読み、knowledge/ を読む範囲を決め、Subagent が台帳差分・ER・DDL と構成・ADR・IaC を作って PR を出す。手元の検査と Actions の L2 の結果を人が読み、承認か差し戻し。差し戻しは AI が直して push する。main にマージした差分は knowledge/ に還流し、次の案件で読まれる。AWS の環境への反映と運用は後で使う。運用では AWS Ops Agent と Claude Code が読み取りで調べ、人へ結果を返し、Issue と改善の PR を出す。プログラムを作る流れは未設計。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">

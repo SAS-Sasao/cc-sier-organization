@@ -73,7 +73,7 @@ def two_hubs() -> str:
         f.link(a.bottom, (a.cx, 224))
     f.text(ab[0].cx + 8, 215, "同期 API", SUB, 400, T)
     f.link(jgw.top if abs(jgw.cx - ab[6].cx) < 1 else (ab[6].cx - 12, jgw.y), (ab[6].cx - 12, ab[6].b),
-           label="仕訳を会計へ", at=(ab[6].cx - 18, 215), anchor="end")
+           label="仕訳を渡す", at=(ab[6].cx - 18, 215), anchor="end", dash=True)
     # 同期
     f.text(16, 493, "同期", NAME, 700)
     f.text(16, 510, "L3・L4 → L5", SUB, 400, M)
@@ -139,7 +139,7 @@ def two_hubs() -> str:
     layers(f, 772, {"L4", "L5"})
     f.legend(834, {"shape:external": "外のシステム", "shape:app": "アプリ・処理", "shape:api": "API", "shape:queue": "イベント",
                    "shape:db": "DB（データ）", "tag": "未決", "target": "枠に着く線 = 枠の中の全部が相手",
-                   "solid": "すぐにやり取り（同期 API は図 A-21）", "dash": "時間・日次で写す"})
+                   "solid": "すぐにやり取り（同期 API は図 A-21）", "dash": "イベント、または時間・日次で写す"})
     return f.svg()
 
 
@@ -165,7 +165,7 @@ def _hub_plan(uid: str, b: bool, label: str) -> str:
 
     jx, jw = span(6, 6)
     jgw = f.box(jx, 250, jw, 74, "仕訳ゲートウェイ", ["通り道から受ける"] if b else ["確定イベントを", "仕訳にして渡す"],
-                shape="app", tone="sys")
+                shape="app", tone="sys", main=b)
     f.link(jgw.top, ab[6].bottom, dash=True, label="仕訳（イベント）", at=(ab[6].cx - 7, 108), anchor="end")
 
     if b:
@@ -260,7 +260,7 @@ def sync_api() -> str:
     X = lambda i: 3 + i * P
     for i, s in enumerate(steps):
         f.chevron(i * P, i * P + 153, 0, 36, s, alt=i % 2 == 1)
-    top = [("画面（利用者）", ["TypeScript", "（枠組みは未決）", "ブラウザから"]),
+    top = [("画面（利用者）", ["推し", "TypeScript", "（枠組みは未決）", "ブラウザから"]),
            ("HTTPS + JSON", ["推し（REST）", "契約は OpenAPI", "（GitHub に置く）", "システム構成の", "言語に依存しない契約"]),
            ("利用者の JWT", ["推し", "Cognito が発行", "入口で検証し", "テナントを確定", "（システム構成の", "横断 A）"]),
            ("自前の API\nゲートウェイ", ["仮置き", "ECS Fargate・Python", "（インフラ構成）", "CloudFront → ALB", "の後ろ"]),

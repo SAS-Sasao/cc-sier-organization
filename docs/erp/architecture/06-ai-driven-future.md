@@ -917,7 +917,6 @@ Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を
   <text x="690" y="364" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">元・先のエンティティ</text>
   <text x="690" y="383" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">多重度</text>
   <text x="690" y="402" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">有効期間の有無</text>
-  <text x="201" y="43" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">指す</text>
   <path d="M182 58 L182 46" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M227 46 L217 52 L227 58" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <text x="428" y="43" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">対象</text>
@@ -926,16 +925,12 @@ Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を
   <text x="655" y="43" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">使う</text>
   <path d="M629 58 L639 52 L629 46" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M681 46 L671 52 L681 58" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
-  <text x="201" y="197" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">結ぶ</text>
   <path d="M182 212 L182 200" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M227 200 L217 206 L227 212" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
-  <text x="428" y="197" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">結ぶ</text>
   <path d="M402 212 L412 206 L402 200" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M447 200 L447 212" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
-  <text x="655" y="197" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">指す</text>
   <path d="M636 212 L636 200" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M681 200 L671 206 L681 212" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
-  <text x="201" y="363" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">記録</text>
   <path d="M182 378 L182 366" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M227 366 L217 372 L227 378" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <text x="95.5" y="128" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">導入する</text>
@@ -1420,7 +1415,7 @@ Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を
 
 **図 A-25** 環境のデータが回る流れ — IaC と、運用保守の AI 協業（直近の形。案）
 
-左から右へ、IaC のコードを PR で変えて反映し、環境のデータを AI が読み取りで調べ、人が判断するまでを示す。下の破線は直しを IaC の PR に戻す流れ、上の破線は人が承認した復旧の操作だ。図は直近の形で、人の承認は近い将来には §9.5 の範囲で自動になる案だ。
+左から右へ、IaC のコードを PR で変えて反映し、環境のデータを AI が読み取りで調べ、人が判断するまでを示す。下の破線は直しを IaC の PR に戻す流れ、上の破線は人が承認した復旧の操作だ。図は直近の形で、PR の承認は、近い将来には §9.5 の範囲で自動になる案だ。復旧の操作は人の承認のままにする（任せる範囲は N42 で未決）。
 
 <!-- diagram:a-25 -->
 

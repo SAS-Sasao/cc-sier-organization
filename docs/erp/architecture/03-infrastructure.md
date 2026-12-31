@@ -480,34 +480,34 @@
   <text x="981" y="705" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">API ゲートウェイ経由で</text>
   <text x="981" y="720" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">照会する。BI ツールを</text>
   <text x="981" y="735" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)">別に持たない前提</text>
-  <circle cx="156" cy="68" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="156" y="72.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">1</text>
-  <circle cx="156" cy="140" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="156" y="144.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">2</text>
-  <circle cx="336" cy="68" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="336" y="72.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">3</text>
-  <circle cx="638" cy="199" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="638" y="203.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">4</text>
+  <circle cx="156" cy="50" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="156" y="54.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">1</text>
+  <circle cx="156" cy="122" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="156" y="126.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">2</text>
+  <circle cx="336" cy="50" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="336" y="54.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">3</text>
+  <circle cx="638" cy="181" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="638" y="185.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">4</text>
   <circle cx="420" cy="448" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
   <text x="420" y="452.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">5</text>
-  <circle cx="756" cy="480" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="756" y="484.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">6</text>
-  <circle cx="638" cy="275" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="638" y="279.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">7</text>
-  <circle cx="156" cy="591" r="11" fill="var(--bg2)" stroke="var(--warn)" stroke-width="2.6"/>
-  <text x="156" y="595.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">8</text>
-  <circle cx="336" cy="671" r="11" fill="var(--bg2)" stroke="var(--warn)" stroke-width="2.6"/>
-  <text x="336" y="675.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">9</text>
+  <circle cx="773" cy="484" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="773" y="488.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">6</text>
+  <circle cx="638" cy="257" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="638" y="261.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">7</text>
+  <circle cx="156" cy="573" r="11" fill="var(--bg2)" stroke="var(--warn)" stroke-width="2.6"/>
+  <text x="156" y="577.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">8</text>
+  <circle cx="336" cy="653" r="11" fill="var(--bg2)" stroke="var(--warn)" stroke-width="2.6"/>
+  <text x="336" y="657.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">9</text>
   <circle cx="520" cy="742" r="11" fill="var(--bg2)" stroke="var(--warn)" stroke-width="2.6"/>
   <text x="520" y="746.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">10</text>
-  <circle cx="156" cy="742" r="11" fill="var(--bg2)" stroke="var(--warn)" stroke-width="2.6"/>
-  <text x="156" y="746.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">10</text>
-  <circle cx="156" cy="258" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="156" y="262.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">11</text>
-  <circle cx="873" cy="68" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="873" y="72.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">12</text>
-  <circle cx="869" cy="549" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="869" y="553.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">13</text>
+  <circle cx="156" cy="724" r="11" fill="var(--bg2)" stroke="var(--warn)" stroke-width="2.6"/>
+  <text x="156" y="728.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">10</text>
+  <circle cx="156" cy="240" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="156" y="244.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">11</text>
+  <circle cx="873" cy="50" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="873" y="54.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">12</text>
+  <circle cx="868" cy="531" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="868" y="535.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">13</text>
   <text x="0" y="808" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">開発・リリース</text>
   <text x="0" y="826" text-anchor="start" font-size="12" font-weight="400" fill="var(--warn)">IaC は未決</text>
   <rect x="128" y="790" width="172" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -840,7 +840,7 @@ ALB は公開サブネットに置くため、**CloudFront を通らない直接
 理由は 3 つ。
 
 1. 会計・監査証跡を持つ基幹は、法令対応機能（WORM・RLS・CloudTrail）がネイティブで揃う側に置くべき。Vercel 単独では DB・WORM ストレージ・テナント別ジョブ分離のいずれも満たせず、**AWS 相当を外付けすることになって併用の利点が消える**
-2. 手元の開発標準に **Vercel の分が 0 件**で、1 月のスケジュールへの影響が大きい
+2. 本リポジトリの開発標準に **Vercel の分が 0 件**で、1 月のスケジュールへの影響が大きい
 3. Python / Java はいずれも AWS との親和性が高い
 
 > **@8,000 円/月で成立するかは未試算。** AWS は固定費を 18 万ライセンスで希釈できる可能性がある一方、Vercel の使用量課金はトラフィック増で跳ねやすい、という理解にとどまる（出典未確認）。
@@ -874,7 +874,7 @@ ALB は公開サブネットに置くため、**CloudFront を通らない直接
 ## 8. Aurora・Glue への導入と反映（素案）
 
 **素案（1 つも動かしていない）。** 何を・どこから・どの経路で Aurora と Glue Data Catalog に入れるかを、承認の順番まで書く。
-[AI 駆動開発の将来像](06-ai-driven-future.md) の ⑥ 反映（AI 駆動開発のブループリント（図 A-10）の下段）と、[インプリメント設計「クラウド」](../implementation/04-cloud.md) §3「AI 駆動開発で AWS を使うところ」の中身だ。AI 駆動開発の将来像の生成の段階 G3 は「AI が作った DDL をこの経路に乗せる」段階で、**経路そのものは製品の開発で PoC 段階から使う**（AI が作ったかどうかで経路を変えない）。
+[AI 駆動開発の将来像](06-ai-driven-future.md) の ⑥ 反映（AI 駆動開発のブループリント（図 A-10）のソリューションの段）と、[インプリメント設計「クラウド」](../implementation/04-cloud.md) §3「AI 駆動開発で AWS を使うところ」の中身だ。AI 駆動開発の将来像の生成の段階 G3 は「AI が作った DDL をこの経路に乗せる」段階で、**経路そのものは製品の開発で PoC 段階から使う**（AI が作ったかどうかで経路を変えない）。
 この章の未決は N15〜N19（移行ツール、② と ④ の境目、本番適用の承認者、Glue のカタログを持つ環境、自動検出を待つか。[未決事項台帳](../open-questions.md)）。前提として [データの置き場所と管理](05-data-future.md) の N7（定義の原本を GitHub に置くか）が要る。
 
 **図 A-13** Aurora と Glue への入口と経路（検証段階以降の形）。左の 5 つの入口から右の AWS へ読む。定義（①②③）は GitHub を通り、業務の値（④⑤）は通らない。Aurora へは VPC の中のタスクが書き、Glue へは API で書く。
@@ -1285,7 +1285,7 @@ Glue Data Catalog に入るものは 2 種類あり、**入れ方が違う。**
 | キャッシュ（ElastiCache） | マスタ履歴と時点がずれる事故を抱える（[システム構成](02-system.md) §3） | 実測で DB の読み取りが詰まったとき |
 | 全文検索（OpenSearch） | PostgreSQL の機能で始められる | 検索の要件が PostgreSQL で満たせなくなったとき |
 | テナントごとの DB | 830 社分の DB を運用することになる | 「顧客 A だけ昨日に戻す」に応えると決めたとき（Q-36） |
-| 画面だけ Vercel | **本番についての判断**（PoC 段階は Vercel。D-12）。運用する基盤と標準が 2 つになる。手元の開発標準に Vercel の分が無い（§7） | 画面の反復速度が明確に足りなくなったとき |
+| 画面だけ Vercel | **本番についての判断**（PoC 段階は Vercel。D-12）。運用する基盤と標準が 2 つになる。本リポジトリの開発標準に Vercel の分が無い（§7） | 画面の反復速度が明確に足りなくなったとき |
 | EC2 にアプリを載せる | OS の更新が自分の仕事になる | Fargate で動かせないソフトウェアが出たとき |
 
 画面層だけなら、Vercel に技術的には素直に載る（[システム構成](02-system.md) §4）。

@@ -522,9 +522,8 @@ Vercel を選ぶと DWH は必ず外部になり、データの所在が 2 箇�
   <text x="901" y="421" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">仕訳の経路</text>
   <text x="310" y="340" text-anchor="end" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">同期 API</text>
   <text x="16" y="494" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">L5 データ基盤</text>
-  <text x="16" y="514" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">データ HUB</text>
-  <text x="16" y="532" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">（唯一の</text>
-  <text x="16" y="550" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">正式データ）</text>
+  <text x="16" y="514" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">各アプリの DB</text>
+  <text x="16" y="532" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">とデータ HUB</text>
   <text x="16" y="580" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">DB は 1 クラスタ</text>
   <text x="16" y="597" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">（仮置き。N27）</text>
   <circle cx="122" cy="490" r="9" fill="var(--text)"/>
@@ -546,8 +545,8 @@ Vercel を選ぶと DWH は必ず外部になり、データの所在が 2 箇�
   <text x="833.5" y="538" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">未割り当て</text>
   <path d="M150.0,581.0 A140.0,7.0 0 0 1 430.0,581.0 V655.0 A140.0,7.0 0 0 1 150.0,655.0 Z" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/><path d="M150.0,581.0 A140.0,7.0 0 0 0 430.0,581.0" fill="none" stroke="var(--accent)" stroke-width="1.3"/>
   <text x="290" y="603.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">hub = データ HUB（SoR）</text>
-  <text x="290" y="620.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデンマスタ（登録の場所は N26）</text>
-  <text x="290" y="637.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">両方の正本（D-13）</text>
+  <text x="290" y="620.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">唯一の正式データ。両方の正本（D-13）</text>
+  <text x="290" y="637.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ゴールデンマスタ（登録の場所は N26）</text>
   <text x="290" y="654.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">アプリの業務ロジックの結果（D-15）</text>
   <path d="M460.0,581.0 A150.0,7.0 0 0 1 760.0,581.0 V655.0 A150.0,7.0 0 0 1 460.0,655.0 Z" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/><path d="M460.0,581.0 A150.0,7.0 0 0 0 760.0,581.0" fill="none" stroke="var(--accent)" stroke-width="1.3"/>
   <text x="610" y="603.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">サービス HUB のデータ</text>
@@ -618,17 +617,17 @@ Vercel を選ぶと DWH は必ず外部になり、データの所在が 2 箇�
   <text x="730.8" y="908" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">運用</text>
   <circle cx="781.8" cy="904" r="9.5" fill="var(--text)"/><text x="781.8" y="908.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">1</text>
   <text x="796.8" y="908" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">テナントを効かせる 3 か所</text>
-  <rect x="967.68" y="896" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="999.68" y="908" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">将来作る</text>
-  <rect x="50" y="919" width="36" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
-  <text x="68" y="932.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決</text>
-  <text x="92" y="932" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">未決</text>
-  <rect x="152.0" y="919" width="22" height="18" rx="3" fill="none" stroke="var(--muted)" stroke-width="1.2"/><path d="M134.0 928 L152.0 928" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA19)"/>
-  <text x="180" y="932" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">枠に着く線 = 中の全部が相手</text>
-  <path d="M362.88 928 L396.88 928" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA19)"/>
-  <text x="402.88" y="932" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">すぐに呼ぶ・読み書き</text>
-  <path d="M540.88 928 L574.88 928" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aA19)"/>
-  <text x="580.88" y="932" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">同期・配信・コピー</text>
+  <rect x="50" y="920" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="82" y="932" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">将来作る（中身は未決 Q-32）</text>
+  <rect x="266.79999999999995" y="919" width="36" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="284.79999999999995" y="932.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決</text>
+  <text x="308.8" y="932" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">未決</text>
+  <rect x="368.79999999999995" y="919" width="22" height="18" rx="3" fill="none" stroke="var(--muted)" stroke-width="1.2"/><path d="M350.79999999999995 928 L368.79999999999995 928" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA19)"/>
+  <text x="396.8" y="932" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">枠に着く線 = 中の全部が相手</text>
+  <path d="M579.68 928 L613.68 928" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA19)"/>
+  <text x="619.68" y="932" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">すぐに呼ぶ・読み書き</text>
+  <path d="M757.68 928 L791.68 928" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aA19)"/>
+  <text x="797.68" y="932" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">同期・配信・コピー</text>
 </svg>
 
 <!-- /diagram:a-19 -->

@@ -188,13 +188,13 @@ def knowledge_model_v2() -> str:
         y = a.y + 52
         rel(f, (a.r, y), (b.x, y), a=ka, b=kb, label=word, at=((a.r + b.x) / 2, y - 9))
 
-    h(anken, req, "one", "many", "指す")
+    h(anken, req, "one", "many", None)
     h(req, proc, "many", "many", "対象")
     h(proc, term, "many", "many", "使う")
-    h(app, use, "one", "many", "結ぶ")
-    h(use, ent, "many", "one", "結ぶ")
-    h(ent, att, "one", "many", "指す")
-    h(dec, adr, "one", "many", "記録")
+    h(app, use, "one", "many", None)
+    h(use, ent, "many", "one", None)
+    h(ent, att, "one", "many", None)
+    h(dec, adr, "one", "many", None)
     rel(f, (anken.cx, anken.b), (anken.cx, app.y), a="many", b="many", label="導入する", at=(anken.cx + 8, 128), anchor="start")
     rel(f, (ent.cx, ent.y), (ent.cx, 126), (cls.cx, 126), (cls.cx, cls.b), a="many", b="one",
         label="分類される", at=(cls.cx - 75, 120))

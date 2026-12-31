@@ -140,7 +140,7 @@ def target_map_v2() -> str:
           ["入口: AX コンサルティング・", "AX マイグレーション（道筋 1・2）", "訴求: 守り。二重入力と突合を",
            "減らす（案）", "業務の見直しとシステムの", "入れ替えの両方が要る（案）"])
     f.box(372, 160, 302, 252, "レベル 2〜3\n既存システムの移行の対象",
-          ["入口: AX マイグレーション、", "または直接の導入（未確認）", "訴求: 攻め。1 つに持った", "データで経営を決める（案）",
+          ["入口: AX マイグレーションか", "直接の導入（どちらかは未確認）", "訴求: 攻め。1 つに持った", "データで経営を決める（案）",
            "部門ごとのシステムの寄せ集めを", "1 つにまとめる（案）"])
 
     f.text(780, 14, "どこから当たるか", NAME, 700)
@@ -152,7 +152,7 @@ def target_map_v2() -> str:
                ["ERP カスタマイズ・AX は置き換え（案）", "SES・ERP と無関係の受託は", "クロスセルにもなる（見立て）",
                 "数と内訳は未確認"], **kw)
     c3 = f.box(780, 328, 304, 108, "新規", ["入口の事業から（道筋 1・2。D-16）", "AX マイグレーション・AX コンサル",
-                                          "届け方はマーケティング素案（A-9）"], **kw)
+                                          "届け方はマーケティング素案で", "決める（A-9）"], **kw)
     f.link(c1.left, (716, c1.cy))
     f.link(c2.left, (688, c2.cy), dash=True)
     f.link(c3.left, (688, c3.cy))
@@ -217,7 +217,7 @@ def system_layers() -> str:
     f.link(evt.right, jgw.left)
 
     # L5
-    layer(474, 196, "L5 データ基盤", "データ HUB\n（唯一の\n正式データ）")
+    layer(474, 196, "L5 データ基盤", "各アプリの DB\nとデータ HUB")
     f.text(16, 580, "DB は 1 クラスタ", SUB, 400, M)
     f.text(16, 597, "（仮置き。N27）", SUB, 400, M)
     f.badge(122, 490, "3")
@@ -226,7 +226,7 @@ def system_layers() -> str:
     for i, s in enumerate(["店舗・購買・勤怠・", "経費・明細のスキーマは", "未割り当て"]):
         f.text(col(4) + w6 / 2, 506 + i * 16, s, SUB, 400, M, "middle")
     hub = f.box(150, 574, 280, 88, "hub = データ HUB（SoR）",
-                ["ゴールデンマスタ（登録の場所は N26）", "両方の正本（D-13）", "アプリの業務ロジックの結果（D-15）"], shape="db", tone="sys")
+                ["唯一の正式データ。両方の正本（D-13）", "ゴールデンマスタ（登録の場所は N26）", "アプリの業務ロジックの結果（D-15）"], shape="db", tone="sys")
     itg = f.box(460, 574, 300, 88, "サービス HUB のデータ", ["integration（Outbox・ジョブ・取込）", "在庫のいまの値・採番の連番・冪等キー",
                                                         "置き場所は未決（N27）"], shape="db", tone="sys")
     f.box(784, 574, 274, 88, "ext", ["顧客が足した項目", "（拡張機構の持ち物）"], shape="db", tone="sys")
@@ -256,7 +256,7 @@ def system_layers() -> str:
     f.box(806, 828, 252, 54, "C 運用", "ジョブ・監視・課金・リリース", align="start", shape="monitor")
     f.legend(904, {"badge": "テナントを効かせる 3 か所", "shape:external": "外のシステム", "shape:app": "アプリ・処理", "shape:api": "API",
                    "shape:queue": "イベント", "shape:db": "DB", "shape:storage": "ファイル", "shape:auth": "認証", "shape:monitor": "運用",
-                   "future": "将来作る", "tag": "未決", "target": "枠に着く線 = 中の全部が相手",
+                   "future": "将来作る（中身は未決 Q-32）", "tag": "未決", "target": "枠に着く線 = 中の全部が相手",
                    "solid": "すぐに呼ぶ・読み書き", "dash": "同期・配信・コピー"})
     return f.svg()
 
@@ -356,29 +356,29 @@ def system_landscape_v2() -> str:
 
     # 流れ
     num = lambda x, y, n, c=AC: f.mark(x, y, str(n), c)
-    f.link(user.right, cf.left); num(156, user.cy, 1)
-    f.link(idp.right, cog.left, both=True); num(156, cog.cy, 2)
-    f.link(cf.right, alb.left); num(336, cf.cy, 3)
+    f.link(user.right, cf.left); num(156, user.cy - 18, 1)
+    f.link(idp.right, cog.left, both=True); num(156, cog.cy - 18, 2)
+    f.link(cf.right, alb.left); num(336, cf.cy - 18, 3)
     f.link(alb.right, agw.left)
     f.link((548, agw.b), (548, apps.y))
-    f.link((614, mdm.cy), mdm.left, both=True); num(638, mdm.cy, 4)
+    f.link((614, mdm.cy), mdm.left, both=True); num(638, mdm.cy - 18, 4)
     f.link((420, apps.b), (420, Y)); num(420, 448, 5)
-    f.link((756, Y), obx.bottom, dash=True); num(756, 480, 6)
+    f.link((756, Y), obx.bottom, dash=True); num(773, 484, 6)
     f.link(obx.top, eb.bottom, dash=True)
     f.link(eb.top, (eb.cx, jgw.b), dash=True)
-    f.link(jgw.left, (acc.r, jgw.cy)); num(638, jgw.cy, 7)
+    f.link(jgw.left, (acc.r, jgw.cy)); num(638, jgw.cy - 18, 7)
     f.link(extai.bottom, lam.top)
-    f.link(file_ex.r and (file_ex.r, tr.cy), tr.left); num(156, tr.cy, 8, WARN)
+    f.link(file_ex.r and (file_ex.r, tr.cy), tr.left); num(156, tr.cy - 18, 8, WARN)
     f.link((200, tr.b), (200, s3in.y))
-    f.link((s3in.r, imp.cy), imp.left); num(336, imp.cy, 9, WARN)
+    f.link((s3in.r, imp.cy), imp.left); num(336, imp.cy - 18, 9, WARN)
     f.link((imp.cx, imp.y), (imp.cx, Y + DH))
     f.link((job.cx, job.y), (job.cx, Y + DH), both=True)
     f.link((790, Y + DH), (790, outw.y))
     f.link((730, outw.b), (730, s3out.cy), s3out.right); num(520, s3out.cy, 10, WARN)
-    f.link(s3out.left, (file_ex.r, s3out.cy)); num(156, s3out.cy, 10, WARN)
-    f.link((api_ex.r, nat.cy), nat.left, both=True); num(156, nat.cy, 11)
-    f.link(agw.right, (s3ev.x, agw.cy)); num(873, agw.cy, 12)
-    f.link((X + DW, lake.cy), lake.left, dash=True); num(869, lake.cy, 13)
+    f.link(s3out.left, (file_ex.r, s3out.cy)); num(156, s3out.cy - 18, 10, WARN)
+    f.link((api_ex.r, nat.cy), nat.left, both=True); num(156, nat.cy - 18, 11)
+    f.link(agw.right, (s3ev.x, agw.cy)); num(873, agw.cy - 18, 12)
+    f.link((X + DW, lake.cy), lake.left, dash=True); num(868, lake.cy - 18, 13)
     f.link(lake.bottom, red.top, dash=True)
 
     # 開発・リリース

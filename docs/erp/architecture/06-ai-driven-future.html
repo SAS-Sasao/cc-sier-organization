@@ -1095,7 +1095,6 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="690" y="364" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">元・先のエンティティ</text>
   <text x="690" y="383" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">多重度</text>
   <text x="690" y="402" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">有効期間の有無</text>
-  <text x="201" y="43" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">指す</text>
   <path d="M182 58 L182 46" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M227 46 L217 52 L227 58" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <text x="428" y="43" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">対象</text>
@@ -1104,16 +1103,12 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="655" y="43" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">使う</text>
   <path d="M629 58 L639 52 L629 46" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M681 46 L671 52 L681 58" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
-  <text x="201" y="197" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">結ぶ</text>
   <path d="M182 212 L182 200" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M227 200 L217 206 L227 212" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
-  <text x="428" y="197" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">結ぶ</text>
   <path d="M402 212 L412 206 L402 200" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M447 200 L447 212" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
-  <text x="655" y="197" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">指す</text>
   <path d="M636 212 L636 200" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M681 200 L671 206 L681 212" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
-  <text x="201" y="363" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">記録</text>
   <path d="M182 378 L182 366" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <path d="M227 366 L217 372 L227 378" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
   <text x="95.5" y="128" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">導入する</text>
@@ -1546,7 +1541,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>環境のデータを読む</td><td>Claude Code が読み取りで読み、設計の前提と運用（⑦）に使う</td><td>ループの全工程が、知識ベースの環境の知識（K11）として読む</td></tr>
 </tbody></table></div>
 <p><strong>図 A-25</strong> 環境のデータが回る流れ — IaC と、運用保守の AI 協業（直近の形。案）</p>
-<p>左から右へ、IaC のコードを PR で変えて反映し、環境のデータを AI が読み取りで調べ、人が判断するまでを示す。下の破線は直しを IaC の PR に戻す流れ、上の破線は人が承認した復旧の操作だ。図は直近の形で、人の承認は近い将来には §9.5 の範囲で自動になる案だ。</p>
+<p>左から右へ、IaC のコードを PR で変えて反映し、環境のデータを AI が読み取りで調べ、人が判断するまでを示す。下の破線は直しを IaC の PR に戻す流れ、上の破線は人が承認した復旧の操作だ。図は直近の形で、PR の承認は、近い将来には §9.5 の範囲で自動になる案だ。復旧の操作は人の承認のままにする（任せる範囲は N42 で未決）。</p>
 <!-- diagram:a-25 -->
 <div class="fig">
 <svg viewBox="0 -28 1084 318" role="img" aria-label="環境のデータが回る流れ（直近の形。案）。左から右へ、IaC のコード、PR と検査（人が承認）、Actions による反映、AWS の環境（検証環境ができてから）、環境のデータ、AI が読み取りだけで読んで案を出す、人が判断する。直すのは IaC の PR で、左端の IaC のコードへ戻る。復旧の操作は、人が承認したものだけが AI から AWS の環境へ届く。IaC の書き方（N41）と、AI に任せる範囲・承認する人・費用の上限（N42）は未決。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
@@ -1714,7 +1709,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="../system-implementation-design.html">システムインプリメント設計</a> — AI 駆動開発の標準化（L-05・L-07・X-03・X-11）</li>
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-31 19:22</p>
+  <p class="updated">生成: 2026-12-31 19:29</p>
 </div>
 
 <div id="figBar">

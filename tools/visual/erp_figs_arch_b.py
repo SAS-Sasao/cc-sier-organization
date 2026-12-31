@@ -33,7 +33,7 @@ def kbox(f, x, y, w, h, kind, name, subs=(), *, tag=None):
         f.text(x + w / 2, yy, s, SUB, 400, M, "middle")
         yy += 17
     if tag:
-        f.tag(x + w - 4, y, tag)
+        f.tag(x + w - 4, y - 5, tag)          # 名前に掛からないよう、箱の上の辺に載せる
     return b
 
 
@@ -98,8 +98,9 @@ def keys(f, y, items, x=10, head=True):
         if x + gw + 6 + tw(word, SUB) > W - 4:
             x, y = 50, y + 24
         g = f.front
-        if kind in KIND:
-            fill, stroke, dash = KIND[kind]
+        if kind in KIND or kind == "cand":
+            fill, stroke, dash = KIND["g" if kind == "cand" else kind]
+            dash = ' stroke-dasharray="6 4"' if kind == "cand" else dash
             g.append(f'<rect x="{x:g}" y="{y - 8:g}" width="26" height="16" rx="3" fill="{fill}" stroke="{stroke}" stroke-width="1.2"{dash}/>')
         elif kind in ("db", "dbsys", "dbdash"):
             g.append(DG.shape_svg("db", x, y - 10, 26, 20, stroke=AC if kind == "dbsys" else M,
@@ -221,7 +222,7 @@ def data_matrix_v2() -> str:
     rel(f, (1064, 543), (1075, 543), (1075, 61), (1064, 61), dash=True)    # 仕訳の決め方 → 勘定科目
     rel(f, (1064, 679), (1075, 679), (1075, 543), b=None, dash=True, join=True)         # 仕訳・元帳 → 勘定科目
 
-    f.text(6, 738, "法人は推奨案で足した箱で、63 件には数えない。利用者・権限は MDM の外（1 件。X13）で、升目に入れていない。", SUB, 400, M)
+    f.text(6, 738, "法人は推奨案で足した箱で、会社と取引先が法人を指す。63 件には数えない。利用者・権限は MDM の外（1 件。X13）で、升目に入れていない。", SUB, 400, M)
     f.text(6, 756, "同じ升目の中の参照（拠点 → 会社、引当 → 在庫など）と、個別アプリからの参照の多くは線にしていない。", SUB, 400, M)
     keys(f, 784, [("g", "ゴールデンマスタ 23 件"), ("c", "共通コード 14 件"), ("t", "共通トランザクション 4 件（仮）"),
                   ("i", "個別アプリ 21 件"), ("tag", "未決・仮・要判断")])
@@ -254,7 +255,7 @@ def golden_pattern_v2() -> str:
 
     rel(f, (220, 80), (290, 80), label="対応", at=(255, 73))
     rel(f, (610, 80), (540, 80), label="ID を持つ", at=(575, 73))
-    rel(f, (830, 80), (900, 80), label="コード値", at=(865, 73))
+    rel(f, (830, 80), (900, 80), label="コード値", at=(873, 73))
     rel(f, (610, 250), (500, 250), (500, 149), label="ID を持つ", at=(555, 243))
     rel(f, (830, 236), (900, 236), label="ID を持つ", at=(865, 229))
     rel(f, (240, 250), (320, 250), (320, 149), label="1 件に付く", at=(280, 243))
@@ -328,7 +329,7 @@ def manage_place() -> str:
     area(826, 0, 258, 540, "各アプリのスキーマ", "個別 21 件。そのアプリだけが書く")
 
     kbox(f, 8, 46, 200, 116, "c", "法令・標準で決まる", ["通貨 X1", "国・地域 X2", "税区分・税率 X4", "祝日 X5"])
-    f.tag(204, 46, "未決 N1")
+    f.tag(210, 16, "置き場所は未決 N1")
     kbox(f, 8, 176, 200, 134, "c", "標準を配り、顧客が足す", ["組織の種別 O2", "取引先の区分 P1", "締め・支払の区分 P2",
                                                    "品目区分 I1・単位 X3", "勘定科目 X6"])
     f.text(16, 402, "tenant_id を持たない", SUB, 400, M)
@@ -425,7 +426,7 @@ def latency_map() -> str:
 
     f.text(6, 450, "段に入れていないのは 1 件: 評価（TR-52。他のアプリに出ない）。線の位置と各取引の置き場所は案。", SUB, 400, M)
     f.tag(820, 446, "未決 N20")
-    y = keys(f, 478, [("g", "共通（正本はデータ HUB。D-13）"), ("i", "共通の候補（§3.3 では個別・要判断、または無い）"),
+    y = keys(f, 478, [("g", "共通（正本はデータ HUB。D-13）"), ("cand", "共通の候補（§3.3 では個別・要判断、または無い）"),
                       ("c", "個別（正本は発生元のアプリ）")])
     keys(f, y + 26, [("line", "すぐ（操作の中で呼ぶ）"), ("dashline", "後で（確定のあと・定時）"),
                      ("none", "枠に着く線 = 枠の中の全部が相手")], head=False)
