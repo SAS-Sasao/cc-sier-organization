@@ -231,7 +231,7 @@
   <text x="125" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">PM</text>
   <text x="125" y="53" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">案件の種別を確定する（D-26）</text>
   <text x="125" y="70" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">スクラッチ・マイグレ・混在・未定</text>
-  <text x="125" y="87" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">人が選び、AI は RFP と</text>
+  <text x="125" y="87" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">PM が選び、AI は RFP と</text>
   <text x="125" y="104" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">食い違えば警告する</text>
   <text x="125" y="121" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">データ移行の印（有・無）も決める</text>
   <text x="484" y="22" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">マイグレのチーム /mig-team — 種別がマイグレか混在のときだけ呼ぶ</text>

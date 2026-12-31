@@ -336,7 +336,7 @@ def system_landscape_v2() -> str:
     node(ax[2], 170, 138, 64, "HCM", "言語は未確認", "pri", shape="app")
     node(ax[0], 248, 138, 64, "店舗管理\n購買", "有無が未確認", "pri", shape="app", future=True, tag="未決 Q-31")
     extai = node(ax[1], 248, 138, 64, "拡張・AI", ["顧客改修・", "Claude"], "pri", shape="app", icon="Claude")
-    acc = node(ax[2], 248, 138, 64, "会計・勤怠\nほか", "勤怠・経費は既存", "pri", shape="app", future=True, tag="未決 Q-39")
+    acc = node(ax[2], 248, 138, 64, "会計・勤怠ほか", ["勤怠・経費は既存。", "置き場所は未決"], "pri", shape="app", future=True, tag="未決 Q-39")
     lam = node(extai.cx - 110, 344, 220, 60, "Lambda", ["拡張の実行。", "Claude は経路未決"], "out", icon=("AWS Lambda", "Claude"))
 
     # サービス HUB。左が業務アプリとやり取りする側、右がイベントの側

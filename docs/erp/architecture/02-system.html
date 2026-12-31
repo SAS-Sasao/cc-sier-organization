@@ -871,9 +871,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>L7</td><td>実行基盤</td><td>本番は AWS、PoC 段階は Vercel（D-12）。コンテナの土台は Ubuntu と仮置き（オーナー方針）</td></tr>
 </tbody></table></div>
 <p>横断帯: <strong>A 認証・認可・テナント</strong> / <strong>B 監査・記録・法令対応</strong> / <strong>C 運用（ジョブ・監視・課金・リリース）</strong></p>
-<p><strong>図 A-19 から読み取ってほしいこと</strong>（L1 の「社員・店舗スタッフ」と「顧客企業の利用者」は別の人である。D-28）</p>
+<p><strong>図 A-19 から読み取ってほしいこと</strong>（L1 の 2 つの箱「社員・店舗スタッフ」と「顧客企業の利用者」は別の人である〈D-28〉。それぞれがどの会社の人かは未確認で、<a href="../verification-items.html">確認事項一覧</a> の AR-00-27 にある）</p>
 <ol>
-<li><strong>利用者・拡張からの同期は入口バーを通る</strong>。L1 の画面も L2 の拡張も、業務アプリを直接呼ばない。業務アプリ → サービス HUB は入口を通らない（D-22 の形）。後でサービスに切り出すと、2 つ目の入口を通る（案 B）</li>
+<li><strong>利用者・拡張からの同期は入口バーを通る</strong>。L1 の画面も L2 の拡張も、業務アプリを直接呼ばない。業務アプリ → サービス HUB は入口を通らない（D-22 で進める形）。後でサービスに切り出すと、2 つ目の入口を通る（案 B）</li>
 <li><strong>各アプリが読み書きするのは自分のスキーマだけ</strong>。共通マスタは <code>hub</code> を読むだけで、会計 <code>accounting</code> に書けるのは仕訳ゲートウェイだけ（§2.1 規則 1・2）</li>
 <li><strong>横断 3 帯は層ではなく、複数の層に実装点を持つ</strong>。たとえばテナントは L1・入口・L5 の 3 か所で効く</li>
 <li><strong>業務アプリからイベントへの線は、基盤へ直接送る意味ではない</strong>。確定した事実は、業務の更新と同じトランザクションで Outbox に書き、中継が送る（§2 の 2）</li>
@@ -886,7 +886,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>マスタは L5 の <code>hub</code>（データ HUB）から配る。配信方式の段階 1 は §3.1</li>
 <li>ハブサービス（MDM）の実行をどの層で表すかは決めていない（N26 と合わせて決める）</li>
 </ul>
-<p>サービス HUB は、今のハブを広げて 1 つにまとめて始め、在庫・引当などを後でサービスに切り出せる形にする（D-22）。ハブが止まったときの引当・与信の扱いは未決である（N25）。<a href="12-service-hub.html">サービス HUB の作り方</a> §1・§2 で、<strong>サービス HUB 案 A（今のハブを広げる。図 A-16）</strong> と <strong>サービス HUB 案 B（サービス HUB 層を新設。図 A-17）</strong> を比べている。</p>
+<p>サービス HUB は、今のハブを広げて 1 つにまとめて始め、在庫・引当などを後でサービスに切り出せる形で進める（D-22。形の確定は費用の試算の後）。ハブが止まったときの引当・与信の扱いは未決である（N25）。<a href="12-service-hub.html">サービス HUB の作り方</a> §1・§2 で、<strong>サービス HUB 案 A（今のハブを広げる。図 A-16）</strong> と <strong>サービス HUB 案 B（サービス HUB 層を新設。図 A-17）</strong> を比べている。</p>
 <p><strong>L5 データ基盤の内訳</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>区画</th><th>置くもの</th></tr></thead><tbody>
@@ -971,7 +971,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="00-overview.html">アーキテクチャ全体像</a> / <a href="03-infrastructure.html">インフラ構成</a> / <a href="04-data.html">データモデル</a> / <a href="05-data-future.html">データの置き場所と管理</a> / <a href="12-service-hub.html">サービス HUB の作り方</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 06:30</p>
+  <p class="updated">生成: 2027-01-01 06:43</p>
 </div>
 
 <div id="figBar">

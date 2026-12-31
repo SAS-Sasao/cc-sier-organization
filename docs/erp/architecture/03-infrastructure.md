@@ -364,9 +364,9 @@
   <text x="593" y="302" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Claude</text>
   <circle cx="515" cy="249" r="5" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6"/>
   <rect x="658.0" y="248.0" width="138.0" height="64.0" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="5 4"/>
-  <text x="727" y="267.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">会計・勤怠</text>
-  <text x="727" y="285.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">ほか</text>
-  <text x="727" y="302.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">勤怠・経費は既存</text>
+  <text x="727" y="268" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">会計・勤怠ほか</text>
+  <text x="727" y="285" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">勤怠・経費は既存。</text>
+  <text x="727" y="302" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">置き場所は未決</text>
   <rect x="721.2" y="236" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
   <text x="756.6" y="249.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-39</text>
   <circle cx="663" cy="249" r="5" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6"/>

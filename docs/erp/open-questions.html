@@ -605,7 +605,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>D-25</td><td>企画書で前に出す強みは、どの 3 つか（<a href="basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a> §4.6・<a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §3.3）</td><td><strong>既存顧客 830 社・価格・勤怠と給与の 3 つ。</strong> 競合に無い物の表（既存アプリ・既存顧客・勤怠と給与）は、事実として残す。残り: 価格は課金の単位（Q-41）、830 社は中身（Q-15）を確かめてから言い切る</td><td>2027-01-01</td><td>オーナー</td></tr>
 <tr><td>D-26</td><td>案件の種別（スクラッチ・マイグレ・混在）を、誰が確定するか（<a href="implementation/14-migration-team.html">インプリメント設計「マイグレーションのチーム」</a>の「全体の見取り図」）</td><td><strong>PM が確定する。</strong> AI は、種別が未定のときの判定の案と、RFP と食い違うときの警告までを受け持つ</td><td>2027-01-01</td><td>オーナー</td></tr>
 <tr><td>D-27</td><td>勤怠と経費は、今あるサービスを使うか、新しく作るか（Q-39 の一部。<a href="architecture/00-overview.html">アーキテクチャ全体像</a> §3）</td><td><strong>既存のサービスを使い、新しく作らない。</strong> 給与も、HCM がほぼ完成（D-08）のため既存と読む（筆者の読み）。残り: どのサービスか（Q-15 と合わせて確かめる）、GrowthNow との連携のしかた、前に出す強みの「勤怠・給与まで 1 つで持つ」（D-25）との言い方の合わせ、どの群に置くかと、会計・明細発行の扱い（Q-39）</td><td>2027-01-01</td><td>オーナー</td></tr>
-<tr><td>D-28</td><td>システムアーキテクチャ全体図（図 A-01）の「社員・店舗スタッフ」と「顧客企業の利用者」は、別の人か（<a href="architecture/00-overview.html">アーキテクチャ全体像</a> §1.2・<a href="architecture/02-system.html">システム構成</a> §4）</td><td><strong>別の人。</strong> 図の 2 つの箱はそのまま残し、違いを 1 文で書く。残り: それぞれをログインの対象と課金の数え方（Q-41）にどう当てるか</td><td>2027-01-01</td><td>オーナー</td></tr>
+<tr><td>D-28</td><td>システムアーキテクチャ全体図（図 A-01）の「社員・店舗スタッフ」と「顧客企業の利用者」は、別の人か（<a href="architecture/00-overview.html">アーキテクチャ全体像</a> §1.2・<a href="architecture/02-system.html">システム構成</a> §4）</td><td><strong>別の人。</strong> 図の 2 つの箱はそのまま残し、違いを 1 文で書く。残り: それぞれがどの会社の、何をする人かの説明と、ログインの対象と課金の数え方（Q-41）にどう当てるか</td><td>2027-01-01</td><td>オーナー</td></tr>
 <tr><td>D-29</td><td>顧客に出す文書の様式に、何を使うか（N53 の一部。<a href="implementation/06-docs-generation.html">インプリメント設計「ドキュメント生成」</a> §3.2）</td><td><strong>顧客の指定があればそれを使い、無ければ自前の様式（文書は PowerPoint）で作る。公的な様式（デジタル庁・IPA）は補足に使う。</strong> 2026-12-19 の指示をこう読み、2027-01-01 に異議が無いことを確かめた。残り: 自前の様式を社内の標準として認めるかと、図の部品の移し方（N53）</td><td>2027-01-01</td><td>オーナー</td></tr>
 </tbody></table></div>
 <hr>
@@ -704,8 +704,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>Q-01</td><td>アーキテクチャ全体像 §1.3 のアドオンの段（全体イメージ詳細（図 A-20）では AX 化の段）</td><td>データモデルを固定できない</td></tr>
 <tr><td>Q-29 / Q-30</td><td>事前整理の計画 §2.4 の業務アプリの成熟度（図 A-02）</td><td>統合か連携かで、HUB への同期の重さが変わる</td></tr>
 <tr><td>D-22（旧 N21）</td><td>アーキテクチャ全体像 §1.2 のシステムアーキテクチャ全体図（図 A-01）のサービス HUB、事前整理の計画 §3・§5</td><td>（決定済み）残り: 費用の試算の後の確定。入口と共通サービスの描き方は、確定の後に足す</td></tr>
-<tr><td>D-27</td><td>アーキテクチャ全体像 §1.2・§1.3・§3、<a href="architecture/03-infrastructure.html">インフラ構成</a> §4.1、<a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §4.1、<a href="pre-project-plan.html">事前整理の計画</a> §2.4、<a href="architecture/15-transaction-items.html">取引の仕分けと項目</a> §4、<a href="basics/01-erp-toha.html">ERP 入門「ERP とは何か」</a> §2.3・§4.4</td><td>（決定済み）残り: どのサービスか（Q-15）、連携のしかた、置く群（Q-39）</td></tr>
-<tr><td>D-28</td><td>アーキテクチャ全体像 §1.2（図 A-01）、<a href="architecture/02-system.html">システム構成</a> §4（図 A-19）</td><td>（決定済み）残り: ログインの対象と、課金の数え方（Q-41）への当て方</td></tr>
+<tr><td>D-27</td><td>アーキテクチャ全体像 §1.2・§1.3・§3、<a href="architecture/03-infrastructure.html">インフラ構成</a> §4.1、<a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §4.1、<a href="pre-project-plan.html">事前整理の計画</a> §2.4、<a href="architecture/15-transaction-items.html">取引の仕分けと項目</a> §4、<a href="basics/01-erp-toha.html">ERP 入門「ERP とは何か」</a> §2.3・§4.4、<a href="basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a> §4.6、<a href="basics/30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> §4.5、<a href="basics/31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> §4.2、<a href="pj-operation-guide.html">PJ 運営ガイド</a> §1.3</td><td>（決定済み）残り: どのサービスか（Q-15）、連携のしかた、置く群（Q-39）</td></tr>
+<tr><td>D-28</td><td>アーキテクチャ全体像 §1.2（図 A-01）、<a href="architecture/02-system.html">システム構成</a> §4（図 A-19）、<a href="pj-operation-guide.html">PJ 運営ガイド</a> §1.2</td><td>（決定済み）残り: それぞれがどの会社の人か（確認事項一覧の AR-00-27）、ログインの対象と、課金の数え方（Q-41）への当て方</td></tr>
 <tr><td>D-25</td><td><a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §3.3、<a href="basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a> §4.6</td><td>（決定済み）残り: 価格の課金の単位（Q-41）と、830 社の中身（Q-15）</td></tr>
 <tr><td>N26・N27</td><td>アーキテクチャ全体像 §1.2 のシステムアーキテクチャ全体図（図 A-01）のデータ HUB</td><td>データ HUB の中身と同期の線が決まらない</td></tr>
 <tr><td>Q-31 / Q-38 / Q-39</td><td>アーキテクチャ全体像 §1.2・§3 の業務アプリと、事前整理の計画 §2.4</td><td>アプリの数と言語、仕訳を受ける側が決まらない</td></tr>
@@ -869,12 +869,12 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="implementation/16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a></td><td>N11（§1）、N32（§5.3）、N44（冒頭・§5.2）、N46（冒頭・§1）、N51（§4）</td></tr>
 <tr><td><a href="implementation/17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a></td><td>N41（§1.2）、N54（§1.2）</td></tr>
 <tr><td><a href="basics/00-curriculum.html">ERP 入門「学習ロードマップ」</a></td><td>Q-02（§1）、Q-03（§1）、Q-04（§1）、Q-05（§1）、Q-06（§1）、Q-18（§1）</td></tr>
-<tr><td><a href="basics/01-erp-toha.html">ERP 入門「ERP とは何か」</a></td><td>Q-01（冒頭・全体の見取り図・§4.2）、Q-02（冒頭・全体の見取り図・§4.2・§4.3）、Q-03（§4.3）、Q-29（全体の見取り図・§4.3）、Q-30（全体の見取り図・§4.3）、Q-31（§2.3・§4.3）、Q-39（§2.3）</td></tr>
+<tr><td><a href="basics/01-erp-toha.html">ERP 入門「ERP とは何か」</a></td><td>Q-01（冒頭・全体の見取り図・§4.2）、Q-02（冒頭・全体の見取り図・§4.2・§4.3）、Q-03（§4.3）、Q-29（全体の見取り図・§4.3）、Q-30（全体の見取り図・§4.3・§4.4）、Q-31（§2.3・§4.3）、Q-39（§2.3）</td></tr>
 <tr><td><a href="basics/02-kaikei.html">ERP 入門「会計の基本」</a></td><td>Q-03（冒頭・全体の見取り図・§4.3・§6）、Q-18（全体の見取り図・§4.1・§6）、Q-31（§2.4）</td></tr>
 <tr><td><a href="basics/03-master-rireki.html">ERP 入門「マスタと履歴」</a></td><td>Q-01（全体の見取り図・§4.3・§6）、Q-05（冒頭・全体の見取り図・§4.1・§6）</td></tr>
 <tr><td><a href="basics/04-invoice-denchoho.html">ERP 入門「インボイス制度と電子帳簿保存法」</a></td><td>Q-04（冒頭・全体の見取り図・§4.1）</td></tr>
 <tr><td><a href="basics/05-data-tenant.html">ERP 入門「全データ保有とマルチテナント」</a></td><td>Q-01（全体の見取り図・§6）、Q-02（冒頭・§4.1・§6）、Q-03（冒頭・§3.3・§4.1・§4.4・§6）、Q-15（§6）</td></tr>
-<tr><td><a href="basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a></td><td>Q-01（§3）、Q-03（§3・§4.1）、Q-06（§4.3）、Q-14（§4.4）、Q-15（冒頭・§4.2・§4.6）、Q-29（§4.6・§4.7）、Q-30（§4.7）、Q-41（冒頭・§4.2）</td></tr>
+<tr><td><a href="basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a></td><td>Q-01（§3）、Q-03（§3・§4.1）、Q-06（§4.3）、Q-14（§4.4）、Q-15（冒頭・§4.2・§4.6）、Q-29（§4.6・§4.7）、Q-30（§4.7）、Q-39（§4.6）、Q-41（冒頭・§4.2）</td></tr>
 <tr><td><a href="basics/30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a></td><td>Q-04（全体の見取り図・§4.7・§6）、Q-06（全体の見取り図・§4.6・§6）、Q-15（§4.2・§6）、Q-31（全体の見取り図・§4.4・§6）、Q-39（全体の見取り図・§4.5・§6）、Q-40（全体の見取り図・§4.3・§6）、N35（冒頭・全体の見取り図・§4.2）、N36（§4.2）</td></tr>
 <tr><td><a href="basics/31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a></td><td>Q-03（§4.5・§6）、Q-05（§4.6・§6）、Q-06（§4.3・§6）、Q-33（§4.4・§6）、Q-40（全体の見取り図・§2.1・§4.4・§6）、N35（§4.8）、N37（全体の見取り図・§3・§3.5・§4.3・§4.8）、N38（全体の見取り図・§3・§3.6・§4.8）、N39（全体の見取り図・§3・§4.2・§4.8）</td></tr>
 <tr><td><a href="basics/32-seisan-flow.html">ERP 入門「生産管理の業務フロー」</a></td><td>Q-15（§4.1・§4.4・§6）、Q-29（§4.1・§6）、Q-31（全体の見取り図・§4.2・§6）、Q-33（全体の見取り図・§4.3・§6）、Q-39（全体の見取り図・§4.2・§6）、Q-40（全体の見取り図・§4.2・§6）、N35（冒頭・§4.1）</td></tr>
@@ -899,7 +899,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>方針</td><td><strong>未決がはみ出すことは許容する。ただし台帳に載っていないものは「決まった」ものとして扱われる</strong></td></tr>
 <tr><td>関連</td><td><a href="pj-operation-guide.html">PJ 運営ガイド</a> / <a href="system-implementation-design.html">システムインプリメント設計</a> / <a href="requirements-deliverables.html">成果物一覧</a> / <a href="diagram-inventory.html">図の棚卸し（5W2H）</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 06:30</p>
+  <p class="updated">生成: 2027-01-01 06:43</p>
 </div>
 
 <div id="figBar">

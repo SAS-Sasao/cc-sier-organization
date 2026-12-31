@@ -474,7 +474,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="#pm-06">改版履歴</a></td><td>1</td></tr>
 <tr><td><a href="#pm-07">確認事項一覧</a></td><td>1</td></tr>
 <tr><td><a href="#pm-08">図の描き方</a></td><td>2（ほかに <a href="#pm-05">図の棚卸し</a> の節）</td></tr>
-<tr><td><a href="#ar-00">アーキテクチャ全体像</a></td><td>26</td></tr>
+<tr><td><a href="#ar-00">アーキテクチャ全体像</a></td><td>27</td></tr>
 <tr><td><a href="#ar-01">ビジネスアーキテクチャ</a></td><td>45</td></tr>
 <tr><td><a href="#ar-02">システム構成</a></td><td>11</td></tr>
 <tr><td><a href="#ar-03">インフラ構成</a></td><td>34</td></tr>
@@ -499,7 +499,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="#ai-06">インプリメント設計「ドキュメント生成」</a></td><td>4</td></tr>
 <tr><td><a href="#ai-07">インプリメント設計「顧客からの改修受付」</a></td><td>2</td></tr>
 <tr><td><a href="#ai-08">インプリメント設計「エージェントチームとハーネス」</a></td><td>58</td></tr>
-<tr><td><a href="#ai-09">インプリメント設計「BDD のループ」</a></td><td>11</td></tr>
+<tr><td><a href="#ai-09">インプリメント設計「BDD のループ」</a></td><td>12</td></tr>
 <tr><td><a href="#ai-10">インプリメント設計「ハーネスの知見集」</a></td><td>8</td></tr>
 <tr><td><a href="#ai-11">インプリメント設計「要件定義チーム」</a></td><td>2（ほかに <a href="#ai-08">エージェントチームとハーネス</a> の節に 8）</td></tr>
 <tr><td><a href="#ai-12">インプリメント設計「要件定義の入力・問合せ・用語集」</a></td><td>1（ほかに <a href="#ai-08">エージェントチームとハーネス</a> の節に 11）</td></tr>
@@ -586,7 +586,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>期限はこちらで割り振った案で、関係者と合意していない。§4 の「決める人・期限」も案</li>
 <li>「決める人」の多くがオーナーになっている。実際の決裁者は Q-25（実際の体制）が埋まるまで不明</li>
 <li>各問いの難易度・調査工数を見積もっていない</li>
-<li>台帳と他の文書で前提が食い違っている箇所がある。システムアーキテクチャ全体図（図 A-01。<a href="architecture/00-overview.html">アーキテクチャ全体像</a> §1.2）は「マスタはデータ HUB 方式」と、既存の販売管理を使う形を 1 つの形で描いているが（仮置きの印があるのは前者だけ）、台帳では Q-02（全データの持ち方）と Q-29（既存アプリの中身）が未決。販売管理の言語（Python）は仮置きの印つきで描いている（確認事項一覧の AR-00-1）</li>
+<li>台帳と他の文書で前提が食い違っている箇所がある。システムアーキテクチャ全体図（図 A-01。<a href="architecture/00-overview.html">アーキテクチャ全体像</a> §1.2）は「マスタはデータ HUB 方式」と、既存の販売管理を使う形を 1 つの形で描いているが（仮置きの印があるのは前者だけ）、台帳では Q-02（全データの持ち方）と Q-29（既存アプリの中身）が未決。販売管理の言語（Python）は仮置きの印つきで描いている（確認事項一覧の AR-00-1）（2027-01-01: 販売管理は Python で動いているため、図の仮置きの印を外した）</li>
 <li>§5.1 の「効く箇所」は各文書から未決の章を移したときの記載のままで、節の番号を文書の現状と 1 件ずつ突き合わせてはいない。§5.2 の索引は本文に ID が出てくる節を機械で拾ったもので、出てくることと依存していることは同じではない</li>
 </ol>
 <!-- 節の目印 --><a id="pm-05" style="scroll-margin-top:56px"></a>
@@ -652,6 +652,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>図に足した製品のアイコンは Simple Icons（v16.41.0、CC0-1.0）と AWS Architecture Icons（2026 年 7 月 31 日の版。Redshift など一部は aws-icons 3.3.0）のパス。ロゴの利用条件（商標の扱い）を各社の規定で確かめていない</li>
 <li>全体イメージ詳細（図 A-20）が 1 画面に収まることは、表示域 1366×625 と 1536×785 の画面を機械で撮って確かめた。実物のノートパソコンのブラウザ（タスクバーやブックマークの帯が出た状態）と、スマートフォンの実機では見ていない。補いの字は、表示域 1366×625 で 6.1〜6.4px、A4 の縦に印刷すると約 4.4px（印刷用の幅での計算。紙では見ていない）になる。画面では「拡大」で読む前提</li>
 <li>アーキテクチャの頁は、どれも作成中だった（頁の一覧から 2027-01-01 に外した値の控え）</li>
+<li>システムアーキテクチャ全体図（図 A-01）の「社員・店舗スタッフ」と「顧客企業の利用者」は別の人と決まったが（D-28）、それぞれがどの会社に属し、何をする人かは確かめていない。ログインの対象と、課金の数え方（Q-41）に関わる</li>
 </ol>
 <!-- 節の目印 --><a id="ar-01" style="scroll-margin-top:56px"></a>
 <h2 id="h11">AR-01 01 ビジネスアーキテクチャ — 誰に何を売り、120 億に何が要るか（素案）</h2>
@@ -1082,7 +1083,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>業務要件とシステム要件の分け方（<a href="implementation/11-requirements-team.html">インプリメント設計「要件定義チーム」</a> §5）は、デジタル庁の実践ガイドブック（DS-120。2024-05-31 版で読み、2026-06-12 版で同じ文を確かめた）の該当の Step と、要件定義書標準テンプレートの見出しと、IPA の解説資料（2020）で確かめた。「ユーザのための要件定義ガイド 第 2 版」の本体（498 ページ）と、要件定義書標準テンプレートの本文は読んでいない</li>
 <li>業務要件の項目のうち「業務ルール」は筆者の案で、どちらの手引きでも業務要件の項目として確かめていない</li>
 <li>業務要件とシステム要件のつながりの検査（<a href="implementation/11-requirements-team.html">インプリメント設計「要件定義チーム」</a> §5）は作っていない</li>
-<li>仮の様式（<a href="implementation/06-docs-generation.html">インプリメント設計「ドキュメント生成」</a> §3）はファイル名と、要件定義書標準テンプレートの見出しまでを見た。WBS例・課題管理の書式例・プロジェクト計画書などの中身と、IPA の活用シート（xls）の中身は開いていない</li>
+<li>補足に使う公的な様式（旧「仮の様式」。D-29。<a href="implementation/06-docs-generation.html">インプリメント設計「ドキュメント生成」</a> §3）はファイル名と、要件定義書標準テンプレートの見出しまでを見た。WBS例・課題管理の書式例・プロジェクト計画書などの中身と、IPA の活用シート（xls）の中身は開いていない</li>
 <li>デジタル庁の様式に公共データ利用規約（PDL1.0）が当てはまるかは、サイトの利用規約のページで確かめた。ファイルごとに別の利用ルールが書かれていないかは確かめていない</li>
 <li>本 PJ の図の実測（<a href="implementation/06-docs-generation.html">インプリメント設計「ドキュメント生成」</a> §3）は、<code>docs/erp</code> の MD の中の SVG を数えたもの（同じ図は図の ID で 1 回にした。最初は二重に数えて 138 枚と書き、独立レビューで 69 枚に直した）。長方形の数には背景・帯の長方形も入り、「箱の数」とは一致しない</li>
 <li>汎用版のリポジトリの <code>/new-project</code>（GitHub にリポジトリを作る・push・トピック・ラベル）と <code>/sync-projects</code>（clone・同期の PR）は、手元の偽のリポジトリでしか回していない（<a href="implementation/15-harness-parts.html">インプリメント設計「ハーネスの部品」</a> §1・<a href="implementation/17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a> §1。D-20）。試しのリポジトリへの同期（2026-12-20〜21）も <code>/sync-projects</code> を通していない（試しの PR #2 のブランチへの直接のコミットで、試しのリポジトリに <code>.harness/lock.yaml</code> が無い）</li>
@@ -1116,6 +1117,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>ヘッドレスの JSON の出力に費用が入ることは公式ドキュメントで確かめたが、Actions（claude-code-action）から周回ごとに取り出す方法は試していない</li>
 <li>ループ（§4.1 の 8 段）は作っていない・回していない。hooks H3・H6、<code>spec-check</code>、エビデンスのまとめ方もすべて案で、動かしていない（2027-01-01: 汎用版に入った部品があるが、本書の案のとおりに回るかは確かめていない）</li>
 <li>§4.6 のマイグレーションの段の違いは案で、現新比較をループの中で回したことは無い。golden master を取る入力の選び方（業務の期間と境界）で足りるかも確かめていない</li>
+<li><a href="implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> §8 の G2・G3 は、実装のループを Actions で回す段と並行して回す段である。<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §6 の G2・G3 は、<code>model-gen</code> などの生成を作る段である。同じ名前で中身が違い、合わせるか名前を分けるかは決めていない（2027-01-01）</li>
 </ol>
 <!-- 節の目印 --><a id="ai-10" style="scroll-margin-top:56px"></a>
 <h2 id="h36">AI-10 インプリメント設計 10 ハーネスの知見集（汎用版と試しの案件で分かったこと）</h2>
@@ -1376,7 +1378,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>対象</td><td>ERP ドキュメント全件で、確認していないこと・前提にしている未確認の事実</td></tr>
 <tr><td>関連</td><td><a href="open-questions.html">未決事項台帳</a> / <a href="revision-history.html">改版履歴</a> / <a href="requirements-deliverables.html">成果物一覧</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 06:30</p>
+  <p class="updated">生成: 2027-01-01 06:43</p>
 </div>
 
 <div id="figBar">
