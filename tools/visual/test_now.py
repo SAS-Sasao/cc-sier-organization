@@ -32,11 +32,13 @@ class Figures(unittest.TestCase):
         cls.now, cls.glue = now_loops(), glue_future()
 
     def test_頁の図が作図の元と同じ(self):
-        """2 つの頁に載る写しが、片方だけ古くなるのを止める。"""
-        for page, did, svg in (("architecture/06-ai-driven-future", "a-36", self.now), ("system-implementation-design", "a-36", self.now),
-                               ("architecture/06-ai-driven-future", "a-37", self.glue)):
-            with self.subTest(page=page, did=did):
-                self.assertTrue(block(page, did) == svg, "図が無いか、作図の元とずれている（gen-erp-diagrams.py を回す）")
+        """同じ図を何頁に載せても、片方だけ古くなるのを止める。"""
+        for did, svg in (("a-36", self.now), ("a-37", self.glue)):
+            pages = [str(p.relative_to(ERP))[:-3] for p in sorted(ERP.rglob("*.md")) if f"<!-- diagram:{did} -->" in p.read_text(encoding="utf-8")]
+            self.assertIn("architecture/06-ai-driven-future", pages)
+            for page in pages:
+                with self.subTest(page=page, did=did):
+                    self.assertTrue(block(page, did) == svg, "図が無いか、作図の元とずれている（gen-erp-diagrams.py を回す）")
 
     def test_1画面に収まり箱の名前が9px以上(self):
         for svg in (self.now, self.glue):
