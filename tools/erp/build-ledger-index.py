@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""未決事項台帳（PM-04）§5.2 の索引を書き出す: どの文書のどの節に、どの未決が出てくるか。
+"""台帳の索引を書き出す。
 
-  未決の集合: 台帳 §1 の表で状態が ✅ でない Q-NN と、§4 の表で状態が「決定」でない N-NN
-  走査対象:   docs/erp/**/*.md のうち文書 ID を持つもの（台帳・改版履歴・確認事項一覧を除く）
-              図（<!-- diagram:x --> 〜 <!-- /diagram:x -->）とメタ表は読まない
-  出力:       open-questions.md の <!-- ledger:index --> 〜 <!-- /ledger:index --> の中
+  未決事項台帳（PM-04）§5.2  どの文書のどの節に、どの未決が出てくるか     <!-- ledger:index -->
+  未決事項台帳（PM-04）§2    決定の番号と題だけの一覧                     <!-- decided:index -->
+  改版履歴（PM-06）の頭      文書の名前・最後の日付・件数                 <!-- history:index -->
+  確認事項一覧（PM-07）の頭  文書の名前・件数                             <!-- items:index -->
+
+  §5.2 の未決の集合: 台帳 §1 の表で状態が ✅ でない Q-NN と、§4 の表で状態が「決定」でない N-NN
+  §5.2 の走査対象:   docs/erp/**/*.md のうち文書 ID を持つもの（台帳・改版履歴・確認事項一覧を除く）
+                     図（<!-- diagram:x --> 〜 <!-- /diagram:x -->）とメタ表は読まない
+  改版履歴と確認事項一覧には、索引から飛ぶ目印も「## 文書 ID 題」の直前に置く
 
 使い方: python3 tools/erp/build-ledger-index.py [--check]
   --check  書き換えずに、索引が古ければ exit 1
@@ -15,6 +20,9 @@ from pathlib import Path
 
 ERP = Path("docs/erp")
 LEDGER = ERP / "open-questions.md"
+HISTORY = ERP / "revision-history.md"
+ITEMS = ERP / "verification-items.md"
+HEAD_RE = re.compile(r"^## ([A-Z]{2}-\d{2}) (.+)$", re.M)
 SKIP = {"PM-04", "PM-06", "PM-07"}
 ID_RE = re.compile(r"\b(Q-\d{2}|N\d{1,2})\b")
 
@@ -74,6 +82,78 @@ def doc_name(doc_id, h1):
     return t
 
 
+def fill(text, mark, body):
+    """<!-- mark --> 〜 <!-- /mark --> の間を body に替える。"""
+    new, n = re.subn(rf"(<!-- {mark} -->\n).*?(<!-- /{mark} -->)", lambda m: m.group(1) + body + "\n" + m.group(2), text, flags=re.S)
+    if n != 1:
+        stop(f"索引の印 {mark} が {n} 個ある（1 個だけ置く）")
+    return new
+
+
+def stop(why):
+    raise SystemExit("台帳の索引を書けない: " + why)
+
+
+def sections(text):
+    """[(文書 ID, 題, 節の中身)]。節は次の「## 」まで。"""
+    out = [(m.group(1), m.group(2), re.split(r"^## ", text[m.end():], maxsplit=1, flags=re.M)[0]) for m in HEAD_RE.finditer(text)]
+    near = re.findall(r"^##\s*[A-Z]{2}-\d+.*$", text, re.M)
+    if len(near) != len(out):
+        stop("見出しは「## AR-00 題」の形で書く: " + " / ".join(h for h in near if not HEAD_RE.fullmatch(h)))
+    return out
+
+
+def link(doc_id, title):
+    return f"[{doc_name(doc_id, title)}](#{doc_id.lower()})"
+
+
+def history_index(text):
+    rows = ["| 文書 | 最後の変更 | 件数 |", "|---|---|---|"]
+    for i, title, body in sections(text):
+        first = [ln.strip("|").split("|")[0].strip() for ln in body.splitlines() if ln.startswith("|")]
+        dates = [d for d in first if d != "日付" and not re.fullmatch(r":?-+:?", d)]
+        bad = [d for d in dates if not re.match(r"—$|\d{4}-\d{2}-\d{2}(?!\d)", d)]      # 「2026-12-16 夕」は読める
+        if bad:
+            stop(f"改版履歴の {i} の日付が読めない: " + "・".join(bad))
+        rows.append(f"| {link(i, title)} | {max((d[:10] for d in dates if d != '—'), default='—')} | {len(dates)} |")
+    return "\n".join(rows)
+
+
+def items_index(text):
+    rows = ["| 文書 | 件数（確かめた物を含む） |", "|---|---|"]
+    secs = sections(text)
+    links = {re.sub(r"^.*「(.+)」$", r"\1", doc_name(i, t)): link(i, t) for i, t, _ in secs}
+    for i, title, body in secs:
+        n = str(len(re.findall(r"^[0-9]+[.] ", body, re.M)) or "無し")
+        m = re.search(r"中身の確認事項は、上の「([^」]+)」の節(?:の ([0-9・〜]+) )?にある", body)      # 分けた頁
+        if m:
+            if m.group(1) not in links:
+                stop(f"確認事項一覧の {i} が指す「{m.group(1)}」の節が無い")
+            nums = [list(map(int, x.split("〜"))) for x in (m.group(2) or "").split("・") if x]
+            there = sum(x[-1] - x[0] + 1 for x in nums)
+            n += f"（ほかに {re.sub(r'インプリメント設計「(.+)」]', r'\1]', links[m.group(1)])} の節" + (f"に {there}）" if there else "）")
+        rows.append(f"| {link(i, title)} | {n} |")
+    return "\n".join(rows)
+
+
+def decided_index(text):
+    m = re.search(r"^## 2[.] 決定済み$(.*?)(?=^## |\Z)", text, re.M | re.S)
+    if not m:
+        stop("未決事項台帳に「## 2. 決定済み」の節が無い")
+    lines = [ln for ln in m.group(1).splitlines() if re.match(r"\|[\s*]*D-\d", ln)]
+    found = [re.match(r"\| (D-\d{2}) \| ([^|]+) \|", ln) for ln in lines]
+    if not found or None in found:
+        stop("決定の行は「| D-01 | 問い |」の形で書く: " + " / ".join(ln[:30] for ln, f in zip(lines, found) if not f))
+    short = lambda t: re.sub(r"（[^（）]*(?:（[^（）]*）[^（）]*)*）", "", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)).replace("**", "").strip()
+    return "\n".join(f"- {i}: {short(t)}" for i, t in sorted(f.groups() for f in found))
+
+
+def anchors(text):
+    """「## 文書 ID 題」の直前に、索引から飛ぶ目印を置く（あれば置き直す）。"""
+    text = re.sub(r'<!-- 節の目印 --><a id="[a-z]{2}-\d{2}"[^>]*></a>\n\n', "", text)
+    return HEAD_RE.sub(lambda m: f'<!-- 節の目印 --><a id="{m.group(1).lower()}" style="scroll-margin-top:56px"></a>\n\n{m.group(0)}', text)
+
+
 def build():
     ledger = LEDGER.read_text(encoding="utf-8")
     ids = open_ids(ledger)
@@ -92,21 +172,23 @@ def build():
     order = {"PM": 0, "AR": 1, "AI": 2, "LB": 3}
     rows.sort(key=lambda r: (order[r[0][:2]], int(r[0][3:])))
     body = "| 文書 | 出てくる未決（節） |\n|---|---|\n" + "\n".join(r[1] for r in rows)
-    new = re.sub(r"(<!-- ledger:index -->\n).*?(<!-- /ledger:index -->)",
-                 lambda m: m.group(1) + body + "\n" + m.group(2), ledger, flags=re.S)
-    return ledger, new
+    out = {LEDGER: (ledger, fill(fill(ledger, "ledger:index", body), "decided:index", decided_index(ledger)))}
+    for p, mark, index in ((HISTORY, "history:index", history_index), (ITEMS, "items:index", items_index)):
+        t = p.read_text(encoding="utf-8")
+        out[p] = (t, fill(anchors(t), mark, index(t)))
+    return out
 
 
 def main():
-    old, new = build()
+    stale = {p: new for p, (old, new) in build().items() if old != new}
     if "--check" in sys.argv:
-        if old != new:
-            print("未決の索引が古い: python3 tools/erp/build-ledger-index.py で書き出す")
+        if stale:
+            print("台帳の索引が古い（" + "・".join(p.name for p in stale) + "）: python3 tools/erp/build-ledger-index.py で書き出す")
             sys.exit(1)
         sys.exit(0)
-    if old != new:
-        LEDGER.write_text(new, encoding="utf-8")
-    print("build-ledger-index: " + ("更新した" if old != new else "変更なし"))
+    for p, new in stale.items():
+        p.write_text(new, encoding="utf-8")
+    print("build-ledger-index: " + ("更新した" if stale else "変更なし"))
 
 
 if __name__ == "__main__":

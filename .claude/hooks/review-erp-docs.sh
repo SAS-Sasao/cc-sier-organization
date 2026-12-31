@@ -164,8 +164,8 @@ if sync.exists() and (d / "requirements-deliverables.md").exists():
         for ln in (r.stdout.strip().splitlines() or [r.stderr.strip()]):
             fatal.append(f"I 成果物タグの食い違い: {ln}（python3 {sync} で書き出す）")
 
-# --- J) 未決の索引（致命）---
-# 未決事項台帳 §5.2 は tools/erp/build-ledger-index.py が本文から書き出す。
+# --- J) 台帳の索引（致命）---
+# 未決事項台帳 §2・§5.2 と、改版履歴・確認事項一覧の頭の索引は、tools/erp/build-ledger-index.py が本文から書き出す。
 # 文書に未決の ID を足したり消したりしたら、書き出し直していないと止める。
 idx = Path("tools/erp/build-ledger-index.py")
 if idx.exists() and (d / "open-questions.md").exists():
