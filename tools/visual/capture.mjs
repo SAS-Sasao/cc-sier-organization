@@ -20,13 +20,21 @@ const VIEWS = [
   { name: 'mobile-light', width: 390, height: 844, scheme: 'light' },
 ];
 
+// 小さいノートパソコン（1366×768）で、ブラウザの枠を除いた表示域
+const LOW = { width: 1366, height: 625 };
+
+// 図の「拡大」のボタンが図の字に重ならないかを見る幅。1100px 未満では、図は横に送って見る
+const ZOOM_WIDTHS = [390, 1024, 1366, 1536];
+
 /** ページ内で測る。レンダリングしないと分からないものだけを見る。 */
 function probe() {
   const doc = document.documentElement;
   const vw = doc.clientWidth;
 
   // 図: 描画サイズが 0 → 壊れている（エスケープ・viewBox 欠落など）
-  const svgs = [...document.querySelectorAll('svg')].map((s) => {
+  // 並べ方の切り替えで隠れている図は、ここでは数えず、ボタンを押して別に確かめる
+  const hidden = (s) => s.closest('.fig-switch') && getComputedStyle(s.closest('.fig')).display === 'none';
+  const svgs = [...document.querySelectorAll('svg')].filter((s) => !hidden(s)).map((s) => {
     const r = s.getBoundingClientRect();
     return { w: Math.round(r.width), h: Math.round(r.height), label: s.getAttribute('aria-label') };
   });
@@ -59,6 +67,52 @@ function probe() {
     viewportWidth: vw,
     height: doc.scrollHeight,
   };
+}
+
+/** 並べ方の切り替え: 名前のボタンを押すと、その図だけが見え、押した状態が読み上げに伝わるか。 */
+function pressSwitch([n, k]) {
+  const w = document.querySelectorAll('.fig-switch')[n];
+  const tabs = [...w.querySelectorAll('.fig-tabs button')];
+  const figs = [...w.querySelectorAll(':scope > .fig')];
+  tabs[k]?.click();
+  const seen = figs.map((f) => f.getBoundingClientRect().height > 0 && f.querySelector('svg').getBoundingClientRect().height > 0);
+  const pressed = tabs.map((b) => b.getAttribute('aria-pressed') === 'true');
+  const only = (a) => a.length === figs.length && a.every((v, i) => v === (i === k));
+  return { count: figs.length, ok: only(seen) && only(pressed) };
+}
+
+/** 見えている図と、切り替えで隠れている図を 1 枚ずつ出して、上の帯と足した高さを測る。入らない物を返す。 */
+function lowScreen() {
+  const bar = document.querySelector('.topbar')?.getBoundingClientRect().height ?? 0;
+  const bad = [];
+  const check = (el, name) => {
+    const h = bar + el.getBoundingClientRect().height;
+    if (h > innerHeight) bad.push(`${name}: ${Math.round(h)}px`);
+  };
+  document.querySelectorAll('.fig>svg.fit').forEach((s) => {
+    const w = s.closest('.fig-switch');
+    if (w) w.querySelectorAll('.fig-tabs button')[[...w.querySelectorAll(':scope > .fig')].indexOf(s.parentElement)]?.click();
+    check(w ?? s.parentElement, (s.getAttribute('aria-label') ?? '').slice(0, 20));
+  });
+  return bad;
+}
+
+/** 図を 1 枚ずつ（切り替えで隠れている図は出してから）、「拡大」のボタンと重なる字を探す。 */
+function underZoom() {
+  const bad = [];
+  document.querySelectorAll('.fig>svg').forEach((s) => {
+    const w = s.closest('.fig-switch');
+    if (w) w.querySelectorAll('.fig-tabs button')[[...w.querySelectorAll(':scope > .fig')].indexOf(s.parentElement)]?.click();
+    const b = s.parentElement.querySelector('.fig-zoom')?.getBoundingClientRect();
+    const name = (s.getAttribute('aria-label') ?? '').slice(0, 20);
+    if (!b?.width) { bad.push(`${name}: ボタンが見えない`); return; }
+    const hit = [...s.querySelectorAll('text'), ...(w?.querySelectorAll('.fig-tabs button') ?? [])].filter((t) => {
+      const r = t.getBoundingClientRect();
+      return r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top;
+    });
+    if (hit.length) bad.push(`${name}: ${hit.map((t) => t.textContent.slice(0, 24)).join(' / ')}`);
+  });
+  return bad;
 }
 
 // 1 階層下のシリーズ（docs/erp/basics 等）も撮る。
@@ -128,15 +182,25 @@ for (const file of files) {
         const shot2 = join(outDir, `${slug}__${v.name}__table.png`);
         await el.screenshot({ path: shot2 }).then(() => shots.push(shot2)).catch(() => {});
       }
-      const nsvg = await page.locator('svg').count();
+      const seen = page.locator('svg:visible');
+      const nsvg = await seen.count();
       for (let i = 0; i < Math.min(nsvg, 6); i++) {
         const shot3 = join(outDir, `${slug}__${v.name}__fig${i + 1}.png`);
-        await page.locator('svg').nth(i).screenshot({ path: shot3 })
+        await seen.nth(i).screenshot({ path: shot3 })
           .then(() => shots.push(shot3)).catch(() => {});
       }
     }
 
     const where = `${file} [${v.name}]`;
+    for (let n = 0; n < (await page.locator('.fig-switch').count()); n++) {
+      for (let k = 0, c = 1; k < c; k++) {
+        const got = await page.evaluate(pressSwitch, [n, k]);
+        c = got.count;
+        if (!got.ok) findings.push(`FAIL ${where} 切り替え #${n + 1} の ${k + 1} 番目のボタンで、その図だけが見える状態にならない`);
+        const shot4 = join(outDir, `${slug}__${v.name}__switch${n + 1}-${k + 1}.png`);
+        await page.locator('.fig-switch').nth(n).screenshot({ path: shot4 }).then(() => shots.push(shot4)).catch(() => {});
+      }
+    }
     if (r.bodyOverflow) {
       findings.push(`FAIL ${where} 横スクロールが発生（${r.scrollWidth}px > ${r.viewportWidth}px）`);
     }
@@ -153,6 +217,18 @@ for (const file of files) {
     });
     if (r.sameColor > 0) findings.push(`FAIL ${where} 前景色と背景色が同一の要素が ${r.sameColor} 件`);
     consoleErrors.forEach((e) => findings.push(`WARN ${where} console: ${e.slice(0, 120)}`));
+
+    // 「拡大」のボタンは、どの幅でも図の字を隠さないこと
+    for (const width of v.name === 'desktop-light' ? ZOOM_WIDTHS : []) {
+      await page.setViewportSize({ width, height: v.height });
+      for (const n of await page.evaluate(underZoom)) findings.push(`FAIL ${where} 幅 ${width}px で「拡大」のボタンが図の字に重なる（${n}）`);
+    }
+
+    // 高さの上限の付いた図（svg.fit）は、低い画面でも、上の帯・ボタン・枠と一緒に全体が見えること
+    if (v.name === 'desktop-light' && (await page.locator('svg.fit').count())) {
+      await page.setViewportSize(LOW);
+      for (const n of await page.evaluate(lowScreen)) findings.push(`FAIL ${where} 高さ ${LOW.height}px の画面に図が入らない（${n}）`);
+    }
 
     await ctx.close();
   }
