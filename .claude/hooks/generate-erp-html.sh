@@ -914,7 +914,7 @@ LEGEND = """  <details class="legend" open>
   <tbody>
   <tr><td><span class="cid pm">PM</span></td><td>PJ 運営（Project Management）。計画・台帳・一覧</td><td>PM-01 運営ガイド / PM-02 事前整理の計画 / PM-03 成果物一覧 / PM-04 未決事項台帳 / PM-05 図の棚卸し / PM-06 改版履歴 / PM-07 確認事項一覧</td></tr>
   <tr><td><span class="cid ar">AR</span></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-06・AR-09〜AR-17（07・08 は欠番）。AR-06 と AR-09〜AR-11 は置き場所はアーキだが領域は AI 駆動開発</td></tr>
-  <tr><td><span class="cid ai">AI</span></td><td>AI 駆動開発。開発の仕組み（インプリメント設計）</td><td>AI-00 親 / AI-01〜AI-10 サブ</td></tr>
+  <tr><td><span class="cid ai">AI</span></td><td>AI 駆動開発。開発の仕組み（インプリメント設計）</td><td>AI-00 親 / AI-01〜AI-17 サブ（AI-11〜AI-17 は AI-08 から分けた頁）</td></tr>
   <tr><td><span class="cid lb">LB</span></td><td>学習（ERP 入門。Learning Basics）。番号はファイル名と同じ</td><td>LB-00〜LB-60</td></tr>
   <tr><td><span class="cid dl">A-1</span></td><td>成果物（成果物一覧の ID）。A 企画 / B 業務 / C 機能 / D 非機能 / E 方式 / F 管理 / G 概要設計（案）</td><td>A-1〜G-5。<strong>図の ID（A-01 など 2 桁）とは別物</strong></td></tr>
   </tbody>
@@ -950,7 +950,7 @@ sections = "\n".join([
             '\n  <p class="sec-links">ID なしの材料: <a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画（12/07、組織の決定記録）</a> — A-1・B-1・C-5 の材料</p>'),
     section("アーキテクチャ", "ERP 製品をどう作るか。全体像・ビジネス・システム構成・インフラ・データモデル・データの置き場所と管理・AI 駆動開発の将来像。",
             kind_cards("AR-"), series_link('architecture')),
-    section("インプリメント設計", "開発の仕組み（AI 駆動開発の標準化）。親 1 本とツール・内容ごとのサブ 9 本・知見集 1 本。",
+    section("インプリメント設計", "開発の仕組み（AI 駆動開発の標準化）。親 1 本とツール・内容ごとのサブ 9 本・知見集 1 本・エージェントチームとハーネスから分けた 7 本。",
             kind_cards("AI-"), series_link('implementation')),
     section("成果物 — まだ文書が無いもの（〜1/29）",
             f"成果物一覧 §1 の {len(deliv_rows('pre'))} 件のうち {len(pre_missing)} 件。企画の柱はここから書き起こす。",
