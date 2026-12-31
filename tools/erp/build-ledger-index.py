@@ -17,6 +17,7 @@
 """
 import re
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 ERP = Path("docs/erp")
@@ -110,7 +111,16 @@ def link(doc_id, title):
 
 def updated(page, last):
     """頁の「更新日」の行を、改版履歴の最後の日にする。行の無い頁はそのまま。"""
-    return page if last == "—" else re.sub(r"^(\| 更新日 \| )\d{4}-\d{2}-\d{2}", rf"\g<1>{last}", page, count=1, flags=re.M)
+    at = max(page.find("\n## この文書の管理"), 0)      # 本文の例の表は見ない
+    m = re.search(r"^\|[ *]*更新日[ *]*\|.*$", page[at:], re.M)
+    if not m or last == "—":
+        return page
+    day = re.fullmatch(r"\| 更新日 \| (\d{4}-\d{2}-\d{2}) \|", m.group(0))
+    if not day:
+        stop("更新日の行は「| 更新日 | 2026-12-01 |」の形で書く: " + m.group(0))
+    if day.group(1) > last:
+        stop(f"{page.splitlines()[0]} の更新日 {day.group(1)} が、改版履歴の最後の日 {last} より新しい。改版履歴に行を足す")
+    return page[:at + m.start()] + f"| 更新日 | {last} |" + page[at + m.end():]
 
 
 def history_index(text):
@@ -121,6 +131,9 @@ def history_index(text):
         bad = [d for d in dates if not re.match(r"—$|\d{4}-\d{2}-\d{2}(?!\d)", d)]      # 「2026-12-16 夕」は読める
         if bad:
             stop(f"改版履歴の {i} の日付が読めない: " + "・".join(bad))
+        limit = str(date.today() + timedelta(days=1))      # CI の時計は日本より遅れるので、1 日の余りを置く
+        if any(d[:10] > limit for d in dates if d != "—"):
+            stop(f"改版履歴の {i} に、先の日付がある")
         rows.append(f"| {link(i, title)} | {max((d[:10] for d in dates if d != '—'), default='—')} | {len(dates)} |")
     return "\n".join(rows)
 
@@ -160,6 +173,29 @@ def anchors(text):
     return HEAD_RE.sub(lambda m: f'<!-- 節の目印 --><a id="{m.group(1).lower()}" style="scroll-margin-top:56px"></a>\n\n{m.group(0)}', text)
 
 
+def with_dates(out):
+    """書き出す物に、更新日の古い頁を足す。頁と改版履歴の節が 1 対 1 でなければ止める。"""
+    history = HISTORY.read_text(encoding="utf-8")
+    last = dict(re.findall(r"^\| \[[^\]]+\]\(#([a-z]{2}-\d{2})\) \| (\S+) \|", history_index(history), re.M))
+    pages = {}
+    for p in sorted(ERP.rglob("*.md")):
+        m = re.search(r"^\| 文書 ID \| \*\*([A-Z]{2}-\d{2})\*\* \|$", p.read_text(encoding="utf-8"), re.M)
+        if m:
+            pages[m.group(1)] = p
+    for i, _, body in sections(history):
+        m = re.search(r"^文書: \[.*\]\(([^)]+[.]md)\)", body, re.M)
+        p = pages.pop(i, None)
+        if not m or p != ERP / m.group(1):
+            stop(f"改版履歴の {i} の「文書:」の行が、文書 ID {i} の頁を指していない")
+        old, new = out.get(p) or (p.read_text(encoding="utf-8"),) * 2
+        new = updated(new, last[i.lower()])
+        if p in out or old != new:
+            out[p] = (old, new)
+    if pages:
+        stop("改版履歴に節の無い頁がある: " + "・".join(sorted(pages)))
+    return out
+
+
 def build():
     ledger = LEDGER.read_text(encoding="utf-8")
     ids = open_ids(ledger)
@@ -182,18 +218,7 @@ def build():
     for p, mark, index in ((HISTORY, "history:index", history_index), (ITEMS, "items:index", items_index)):
         t = p.read_text(encoding="utf-8")
         out[p] = (t, fill(anchors(t), mark, index(t)))
-    history = HISTORY.read_text(encoding="utf-8")
-    last = dict(re.findall(r"^\| \[[^\]]+\]\(#([a-z]{2}-\d{2})\) \| (\S+) \|", history_index(history), re.M))
-    for i, _, body in sections(history):
-        m = re.search(r"^文書: \[.*\]\(([^)]+[.]md)\)", body, re.M)
-        if not m or not (ERP / m.group(1)).is_file():
-            stop(f"改版履歴の {i} の「文書:」の行が指す頁が無い")
-        p = ERP / m.group(1)
-        old, new = out.get(p) or (p.read_text(encoding="utf-8"),) * 2
-        new = updated(new, last[i.lower()])
-        if p in out or old != new:
-            out[p] = (old, new)
-    return out
+    return with_dates(out)
 
 
 def main():
