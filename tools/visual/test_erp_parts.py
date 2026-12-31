@@ -89,6 +89,7 @@ class OneScreen(unittest.TestCase):
         svg = f.svg()
         self.assertEqual(["受注", "取引先"], re.findall(r'<text [^>]*class="nm"[^>]*>([^<]*)<', svg))
         self.assertEqual(["外"], re.findall(r'<text [^>]*class="mk"[^>]*>([^<]*)<', svg))
+        self.assertIn('fill="var(--bg2)"', re.search(r'<text [^>]*class="mk"[^>]*>', svg)[0])      # 白の決め打ちだと、暗い表示の明るい丸に沈む
 
     def test_箱の部品を使わない図も名前に印を付ける(self):
         """ER 図のように、名前を字の部品で書く図。印が無いと、撮影の検査が一番小さい名前を見つけられない。"""

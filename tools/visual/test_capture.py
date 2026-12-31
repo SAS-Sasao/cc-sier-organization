@@ -26,7 +26,7 @@ PAGE = """<!doctype html><html lang="ja"><meta charset="utf-8"><title>試し</ti
 
 def fig(height: int, attrs: str, label: str = "試し", inner: str = "", size: float = 14, width: int = 1084) -> str:
     frame = '"fig"' if width == 1084 else f'"fig wide" style="--vb:{width}"'
-    return (f'<div class={frame}><svg viewBox="0 0 {width} {height}" {attrs} role="img" aria-label="{label}" '
+    return (f'<div class={frame}><svg fill="var(--text)" viewBox="0 0 {width} {height}" {attrs} role="img" aria-label="{label}" '
             f'style="width:100%;min-width:1084px;max-width:1084px;height:auto"><text x="20" y="40" font-size="{size}" font-weight="700" class="nm">受注</text>{inner}</svg></div>')
 
 
