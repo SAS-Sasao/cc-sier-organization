@@ -245,13 +245,13 @@ GrowthNow の全体像を 2 枚の図で示す。
 
 ### 1.1 全体イメージ詳細（図 A-20）
 
-全体イメージ詳細は、GrowthNow のブループリント（オーナー提供の全体イメージ図）と同じ並びで、事業・製品・開発・請負と右列の数字（現状・目標・収益源）を 1 枚にした図だ。**下の段が上の段を支える。** 上から、ユーザー企業 → AX 化 → GrowthNow 本体 → データモデルと AI 駆動開発（作り方） → 開発 / インフラ環境 → 請負・受託・SES の順。各段の中身は §1.3 の表にまとめた。
+全体イメージ詳細は、GrowthNow のブループリント（オーナー提供の全体イメージ図）と同じ並びで、事業・製品・開発・請負と右列の数字（現状・目標・収益源）を 1 枚にした図だ。**GrowthNow 本体が AX 化を支え、ユーザー企業へ届く。** 上から、ユーザー企業 → AX 化 → GrowthNow 本体 → データモデルと AI 駆動開発（作り方） → 開発 / インフラ環境 → 請負・受託・SES の順。各段の中身は §1.3 の表にまとめた。
 
 **図 A-20** GrowthNow 全体イメージ詳細
 
 <!-- diagram:a-20 -->
 
-<svg viewBox="0 -28 1084 908" role="img" aria-label="GrowthNow の全体。下から、請負・受託・SES と開発の環境が GrowthNow 本体を支え、本体が AX 化を支え、ユーザー企業へ届く。右の列は事業の数字。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
+<svg viewBox="0 -28 1084 908" role="img" aria-label="GrowthNow の全体。上から、ユーザー企業・AX 化・本体・作り方・環境・請負と受託の 6 段。本体が AX 化を支え、ユーザー企業へ届く。右の列は事業の数字。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
   <defs><marker id="aOV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bOV" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="1" y="0" width="845" height="72" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-width="1.2"/>
   <rect x="1" y="104" width="845" height="132" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -265,6 +265,7 @@ GrowthNow の全体像を 2 枚の図で示す。
   <path d="M573.25 350 L573.25 384" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aOV)" marker-start="url(#bOV)"/>
   <path d="M751.75 350 L751.75 384" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aOV)" marker-start="url(#bOV)"/>
   <path d="M367 430 L367 462" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aOV)"/>
+  <path d="M806 350 L806 446 L487 446 L487 462" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aOV)"/>
   <path d="M602 485 L642 485" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aOV)"/>
   <path d="M160 104 L160 72" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aOV)"/>
   <path d="M160 268 L160 236" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aOV)"/>
@@ -327,11 +328,11 @@ GrowthNow の全体像を 2 枚の図で示す。
   <rect x="667.5" y="300" width="168.5" height="50" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="751.75" y="321" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">勤怠・経費・明細</text>
   <text x="751.75" y="338" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">群の分け方は仮</text>
-  <rect x="132" y="384" width="704" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="484" y="403" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">サービス HUB</text>
-  <text x="484" y="420" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">複数のアプリがすぐに使う共通の処理。アプリどうしは直接つながない</text>
-  <rect x="132" y="462" width="470" height="46" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
-  <text x="367" y="481" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">★ データ HUB</text>
+  <rect x="132" y="384" width="644" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="454" y="403" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">サービス HUB</text>
+  <text x="454" y="420" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">複数のアプリがすぐに使う共通の処理。アプリどうしは直接つながない</text>
+  <rect x="132" y="462" width="470" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="367" y="481" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">データ HUB</text>
   <text x="367" y="498" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">全社で唯一の正式なデータ</text>
   <rect x="642" y="462" width="194" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
   <text x="739" y="481" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">分析・活用</text>
@@ -339,6 +340,7 @@ GrowthNow の全体像を 2 枚の図で示す。
   <rect x="132" y="520" width="704" height="34" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="484" y="541.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">横断: 認証・テナント ／ 監査・記録・法令 ／ 運用</text>
   <text x="375" y="450" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">確定した結果</text>
+  <text x="495" y="459" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">各アプリの確定した取引</text>
   <circle cx="18" cy="631" r="9" fill="var(--text)"/>
   <text x="18" y="635.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">4</text>
   <text x="34" y="636" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">作り方</text>
@@ -493,7 +495,7 @@ GrowthNow の全体像を 2 枚の図で示す。
   <text x="40" y="106" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">GrowthNow 本体</text>
   <text x="302" y="106" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">全業務アプリと全データを持つ</text>
   <text x="616" y="106" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">本番は AWS（D-12）・テナント方式</text>
-  <text x="16" y="140" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">入口バー</text>
+  <text x="16" y="140" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">L1・入口バー</text>
   <text x="16" y="160" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">入口</text>
   <rect x="150.0" y="130.0" width="282.7" height="62.0" rx="3" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.3"/><path d="M150.0,140.0 H432.7" fill="none" stroke="var(--accent)" stroke-width="1.3"/><circle cx="156.0" cy="135.0" r="1.4" fill="var(--accent)"/><circle cx="161.0" cy="135.0" r="1.4" fill="var(--accent)"/><circle cx="166.0" cy="135.0" r="1.4" fill="var(--accent)"/>
   <g><title>TypeScript</title><rect x="156.0" y="155.5" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(159.1,158.6) scale(0.65833) translate(-0,-0)"><g fill="#3178C6"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></g></g></g>
@@ -584,14 +586,15 @@ GrowthNow の全体像を 2 枚の図で示す。
   <text x="250.08" y="654.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 N26</text>
   <text x="392" y="641" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">Amazon Aurora PostgreSQL</text>
   <text x="620" y="641" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">1 クラスタと仮置き（Q-02）</text>
-  <rect x="334" y="662" width="172.667" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <rect x="334" y="654" width="172.667" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="420.333" y="689" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">共通マスタ</text>
-  <text x="420.333" y="706" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">正本はここ</text>
-  <rect x="518.667" y="662" width="172.667" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="605" y="680.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">「両方」で持つ記録</text>
-  <text x="605" y="697.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">在庫・引当・与信の</text>
-  <text x="605" y="714.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">残り。正本はここ</text>
-  <rect x="703.333" y="662" width="172.667" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="420.333" y="706" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">正本はここ（案）</text>
+  <rect x="518.667" y="654" width="172.667" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="605" y="672" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">「両方」で持つ記録</text>
+  <text x="605" y="689" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">正本はここ</text>
+  <text x="605" y="706" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">在庫・引当（案）</text>
+  <text x="605" y="723" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">与信の残り（未決 N22）</text>
+  <rect x="703.333" y="654" width="172.667" height="78" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="789.667" y="680.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">確定した取引</text>
   <text x="789.667" y="697.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">正本はアプリ。結果を</text>
   <text x="789.667" y="714.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ここに集める</text>
@@ -718,7 +721,7 @@ GrowthNow の全体像を 2 枚の図で示す。
 
 ### 1.3 段ごとの対応 — ブループリントの言葉と、書き込んだ中身
 
-| 段 | ブループリントの言葉 | 書き込んだ中身 | 出典 | 決まっていないこと |
+| 段 | ブループリントの言葉 | 中身 | 出典 | 決まっていないこと |
 |---|---|---|---|---|
 | ユーザー企業 | A〜E 社、AI、市場の数字 | 企業ごとにテナント。社員・現場・管理部門が使い、企業の中の AI も利用者に数える | ブループリント | 「AI」の雲が何を指すか |
 | AX 化 | AX 化、AX コンサルティング、★AI エージェント・AI フリー開発、★BI ツール不要・コンサル不要、★キントーン化 | AI エージェント・AI フリー開発は Claude Code で実施し、過去のアーキテクチャと業務知識は AWS 側に持つ（オーナー方針）。製品の中の AI も Claude Code と Claude に寄せる（D-11）。BI ツール不要の実体は組み込み BI。キントーン化は顧客がアプリを改修できる仕組み（D-02）。AX コンサルティングは収益源（AX コンサルフィー） | D-01・D-02・D-11、[AI 駆動開発の将来像](06-ai-driven-future.md)、[インフラ構成](03-infrastructure.md) §4・§5 | Claude を呼ぶ経路（Bedrock か API か）とカスタマイズの形、知識の原本を GitHub と AWS のどちらに置くか、DWH（Q-32）、キントーン化の実現方式 |
@@ -729,7 +732,7 @@ GrowthNow の全体像を 2 枚の図で示す。
 | 本体: データ HUB・分析 | ★全データを保有 | データ HUB（SoR・唯一の正式データ）: ハブサービス（MDM）と Aurora PostgreSQL。業務ロジックの結果だけを残す（D-15）。「両方」で持つデータはここが正本（D-13）、取引はアプリが正本で結果を同期（D-14）。マスタも置くのはデータの置き場所と管理 §1.0 からの解釈（登録の場所は未決）。分析（将来）: S3・Redshift・組み込み BI・Glue、S3 Object Lock | データの置き場所と管理 §1.0、インフラ構成 §4.1・§5 | マスタの登録の場所（N26）、データ HUB の置き場所と同期の間隔（N27）、マスタの持ち方（Q-02）、DWH（Q-32） |
 | 本体: 横断 | （無し） | A 認証・テナント（L1 で識別 → 入口で確定 → データ段で RLS の 3 点）、B 監査・法令（操作の記録・訂正削除の履歴・電帳法・インボイス）、C 運用（ジョブ・監視・課金計測・リリース） | システム構成 §4 | — |
 | データモデル | （無し） | 縦 5 段（リファレンス・リソース・関係・ビジネスルール・取引と残高）× 横 4 列（自社組織・取引先・品目・横断）とテナントの軸。ゴールデンマスタ 23・共通コード 14 | データモデル §1・§3.3 | データモデルの未決（N1〜N6） |
-| AI 駆動開発 | （無し） | 人 → Claude Code → GitHub → Actions → AWS と、行き来する札 8 種。過去の受託開発・SES の業務知識を Claude Code が読む | AI 駆動開発の将来像 §2・§4、[システムインプリメント設計](../system-implementation-design.md) §2 | プログラムの作り方、過去の知識を使ってよい範囲（N31） |
+| AI 駆動開発 | （無し） | 人 → Claude Code → GitHub → Actions → AWS と、行き来する物 8 種。過去の受託開発・SES の業務知識を Claude Code が読む | AI 駆動開発の将来像 §2・§4、[システムインプリメント設計](../system-implementation-design.md) §2 | プログラムの作り方、過去の知識を使ってよい範囲（N31） |
 | 開発 / インフラ環境 | インフラ環境（AWS、Vercel、GitHub） | 本番は AWS、Vercel は PoC 段階で使う（D-12）。開発環境は Ubuntu と Docker（D-21）、本番の OS・ミドルの Ubuntu は仮置き。Claude Code・PostgreSQL・言語（Python・Java）を足した | D-01・D-12、インフラ構成 §4・§5・§9 | PoC から本番へ移す扱い、Docker の使い方 |
 | 請負・受託・SES | ERP カスタマイズ、現行レガシー AX マイグレーション、他新規開発、AI 受託開発 | 4 つに SES を足した。ERP カスタマイズはアドオン環境に載せる。収益は、レガシーの移行が初期移行費用、新規開発が受託追加開発。業務知識を AI 駆動開発へ渡す線と、本体・AX 化への線（将来の移行）を描いた | ブループリント、オーナー方針 | 製品とどう線を引くか（Q-01）、何をいつどう移すか |
 

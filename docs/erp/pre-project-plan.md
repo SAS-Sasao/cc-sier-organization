@@ -264,7 +264,7 @@
 | # | 作るもの | 成果物一覧 | 依存する未決 | 中身 |
 |---|---|---|---|---|
 | 2-1 | **共通トランザクションの整理とサービス HUB の方式** | E-8・C-4 | **Q-40・Q-33** | 取引を洗い出し（7W2H は取引テーブルの項目の整理に使う）、サービス HUB とデータ HUB の分け方を決め、共通化するもの・個別のものを分ける。リアルタイムが要るものを API で扱う構成を 2 案で比べて選ぶ（取引は [データモデル](architecture/04-data.md) §5、HUB は [データの置き場所と管理](architecture/05-data-future.md) §1） |
-| 2-2 | 全体図の更新 | E-8 | 2-1 | 2-1 の決定をシステムアーキテクチャ全体図（図 A-01）・製品構成（図 A-03）・全体イメージ詳細（図 A-20）に反映する。全体イメージ詳細（[アーキテクチャ全体像](architecture/00-overview.md) §1.1）は素案で、サービス HUB・データ HUB（D-13〜D-15）を描き込み済み。サービス HUB の方式（N21）とデータ HUB の置き場所（N27）が決まったら描き直す |
+| 2-2 | 全体図の更新 | E-8 | 2-1 | 2-1 の決定をシステムアーキテクチャ全体図（図 A-01）・全体イメージ詳細（図 A-20）に反映する。全体イメージ詳細（[アーキテクチャ全体像](architecture/00-overview.md) §1.1）は素案で、サービス HUB・データ HUB（D-13〜D-15）を描き込み済み。サービス HUB の方式（N21）とデータ HUB の置き場所（N27）が決まったら描き直す |
 | 2-3 | **MDM・メタデータの追加・修正・削除の入口** | C-4・C-6 | N16 | 画面・一括更新・名寄せバッチ・API・初期移行。削除と無効化の扱い |
 | 2-4 | アーキの論点の起票 | — | — | データモデル・データの置き場所と管理・AI 駆動開発の将来像・インフラ構成 §8 の候補 N1〜N19 を台帳に起票するか。[データの置き場所と管理](architecture/05-data-future.md) §2.4 で見つけた、システム構成・インフラ構成との食い違い 5 点（うち 1 点は解消済み）の反映 |
 | 2-5 | 技術スタックの前提 | E-2 | Q-38 | クラウド（D-12 で決定: 本番 AWS・PoC は Vercel）と言語。1-6 の費用試算の前提にもなる |
@@ -275,7 +275,7 @@
 
 <!-- diagram:a-20 -->
 
-<svg viewBox="0 -28 1084 908" role="img" aria-label="GrowthNow の全体。下から、請負・受託・SES と開発の環境が GrowthNow 本体を支え、本体が AX 化を支え、ユーザー企業へ届く。右の列は事業の数字。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
+<svg viewBox="0 -28 1084 908" role="img" aria-label="GrowthNow の全体。上から、ユーザー企業・AX 化・本体・作り方・環境・請負と受託の 6 段。本体が AX 化を支え、ユーザー企業へ届く。右の列は事業の数字。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
   <defs><marker id="aOV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bOV" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="1" y="0" width="845" height="72" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-width="1.2"/>
   <rect x="1" y="104" width="845" height="132" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -289,6 +289,7 @@
   <path d="M573.25 350 L573.25 384" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aOV)" marker-start="url(#bOV)"/>
   <path d="M751.75 350 L751.75 384" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aOV)" marker-start="url(#bOV)"/>
   <path d="M367 430 L367 462" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aOV)"/>
+  <path d="M806 350 L806 446 L487 446 L487 462" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aOV)"/>
   <path d="M602 485 L642 485" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aOV)"/>
   <path d="M160 104 L160 72" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aOV)"/>
   <path d="M160 268 L160 236" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aOV)"/>
@@ -351,11 +352,11 @@
   <rect x="667.5" y="300" width="168.5" height="50" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="751.75" y="321" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">勤怠・経費・明細</text>
   <text x="751.75" y="338" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">群の分け方は仮</text>
-  <rect x="132" y="384" width="704" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="484" y="403" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">サービス HUB</text>
-  <text x="484" y="420" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">複数のアプリがすぐに使う共通の処理。アプリどうしは直接つながない</text>
-  <rect x="132" y="462" width="470" height="46" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
-  <text x="367" y="481" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">★ データ HUB</text>
+  <rect x="132" y="384" width="644" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="454" y="403" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">サービス HUB</text>
+  <text x="454" y="420" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">複数のアプリがすぐに使う共通の処理。アプリどうしは直接つながない</text>
+  <rect x="132" y="462" width="470" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="367" y="481" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">データ HUB</text>
   <text x="367" y="498" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">全社で唯一の正式なデータ</text>
   <rect x="642" y="462" width="194" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
   <text x="739" y="481" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">分析・活用</text>
@@ -363,6 +364,7 @@
   <rect x="132" y="520" width="704" height="34" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="484" y="541.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">横断: 認証・テナント ／ 監査・記録・法令 ／ 運用</text>
   <text x="375" y="450" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">確定した結果</text>
+  <text x="495" y="459" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">各アプリの確定した取引</text>
   <circle cx="18" cy="631" r="9" fill="var(--text)"/>
   <text x="18" y="635.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--bg2)">4</text>
   <text x="34" y="636" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">作り方</text>

@@ -532,10 +532,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h3>3.2 保存に関わる設計</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>要素</th><th>何が要るか</th></tr></thead><tbody>
-<tr><td>交付した写しの保存（売手）</td><td>発行した PDF / データそのものを保存する。<strong>再生成では不可の可能性</strong>がある（未確認）</td></tr>
+<tr><td>交付した写しの保存（売手）</td><td>発行した PDF / データそのものを保存する。<strong>再生成では不可の可能性</strong>がある（未確認。§6）</td></tr>
 <tr><td>受領分の保存（買手）</td><td>受け取ったデータを原本として保存する</td></tr>
 <tr><td>電子取引データの保存</td><td>やり取りしたデータの保存義務。<strong>メール添付も対象になりうる</strong></td></tr>
-<tr><td>検索</td><td>保存したものを後から探せる必要がある（具体の要件は未確認）</td></tr>
+<tr><td>検索</td><td>保存したものを後から探せる必要がある（具体の要件は未確認。§6）</td></tr>
 </tbody></table></div>
 <h3>3.3 「消せない」が法令側からも来る</h3>
 <p><a href="02-kaikei.html">02 会計の基本</a> で「仕訳は追記専用」と述べたが、 <strong>保存義務は法令からも課される</strong>。設計への含意は次のとおり。</p>
@@ -555,7 +555,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>標準</td><td>＋ 受領側の保存・検索に対応</td><td>買手側の業務が回る</td></tr>
 <tr><td>優良</td><td>＋「優良な電子帳簿」の要件を満たす</td><td>顧客側に税制上の利点</td></tr>
 </tbody></table></div>
-<p><strong>どの水準を掲げるかは営業上の主張にもなる。</strong> ただし各水準の具体要件は未確認である。</p>
+<p><strong>どの水準を掲げるかは営業上の主張にもなる。</strong> ただし各水準の具体要件は未確認である（§6）。</p>
 <h3>4.2 テナントごとに登録番号が違う</h3>
 <p>②の登録番号は<strong>事業者ごと</strong>だ。マルチテナントでは、 <strong>テナント属性として登録番号を持ち、帳票生成時に正しく差し込む</strong>必要がある。</p>
 <p>→ <a href="05-data-tenant.html">全データ保有とマルチテナント</a> の分離設計に、 「テナント固有の法的識別子」という要素が加わる。</p>
@@ -603,7 +603,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>「優良な電子帳簿」の具体要件: LB-04-2</li>
 <li>交付した写しが再生成では不可かどうか: LB-04-4</li>
 </ul>
-  <p class="updated">生成: 2026-12-31 18:18</p>
+  <p class="updated">生成: 2026-12-31 18:30</p>
 </div>
 
 <div id="figBar">

@@ -282,7 +282,7 @@ class Fig:
         self.marks.append((right - w, cy - 9, right, cy + 9, f"札 {s}"))
         self.front.append(f'<rect x="{right - w:g}" y="{cy - 9:g}" width="{w:g}" height="18" rx="9" '
                           f'fill="{BG2}" stroke="{WARN}" stroke-width="1.4"/>')
-        self.text(right - w / 2, cy + 4.3, s, SUB, 700, WARN, "middle")
+        self.text(right - w / 2, cy + 4.3, s, SUB, 700, WARN, "middle", line=-1)      # 地のある札なので、箱の辺と重なってよい
 
     # ── 業務フローの記号（始まり・終わり・分岐・結合子）──
     def start(self, cx, cy):
@@ -434,7 +434,9 @@ class Fig:
         for e in self.edges:
             if e[0] == "rect":
                 _, x, y, w, h = e
-                for x0, y0, x1, y1, t, _ in self.texts:
+                for x0, y0, x1, y1, t, ln in self.texts:
+                    if ln == -1:
+                        continue
                     if (any(y0 + 1 < v < y1 - 1 for v in (y, y + h)) and x1 > x and x0 < x + w) \
                             or (any(x0 + 1 < v < x1 - 1 for v in (x, x + w)) and y1 > y and y0 < y + h):
                         self.err.append(f"枠の辺が字に重なる: {t}")

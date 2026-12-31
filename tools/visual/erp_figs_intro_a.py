@@ -193,17 +193,19 @@ def feature_matrix_v2() -> str:
 def history_period() -> str:
     f = Fig("IA6", 204, "人事異動の例。10 月 1 日の発令より前は営業部、この日からは管理部。基準日を 4 月にして参照すると営業部が返り、"
                         "12 月に 4 月分を再発行しても営業部になる。")
-    q = f.box(150, 0, 250, 52, "基準日 2026-04-15", "この日の所属を聞く")
+    q = f.box(120, 0, 210, 52, "基準日 2026-04-15", "この日の所属を聞く")
     r = f.box(774, 0, 300, 52, "12 月に 4 月分の明細を再発行", "基準日は 4 月のまま")
     old = f.box(120, 92, 520, 56, "営業部", "valid_to = 10/1（この日は含まない）", tone="sys")
     f.box(640, 92, 434, 56, "管理部", "valid_from = 10/1。次の発令が無ければ無期限", tone="sys")
     f.text(10, 116, "社員の", NAME, 700)
     f.text(10, 134, "所属", NAME, 700)
     f.link(q.bottom, (q.cx, old.y), label="営業部が返る", at=(q.cx + 8, 76), anchor="start")
-    f.link(r.left, (560, r.cy), (560, old.y), dash=True, label="後から出しても営業部", at=(667, 19))
+    f.link(r.left, (350, r.cy), (350, old.y), dash=True, label="後から出しても営業部", at=(560, 19))
     f.back.append(f'<line x1="120" y1="166" x2="1070" y2="166" stroke="{M}" stroke-width="1.6"/>'
                   f'<path d="M1074 166 L1064 161 L1064 171 Z" fill="{M}"/>'
                   f'<line x1="640" y1="148" x2="640" y2="172" stroke="{M}" stroke-width="1.6"/>')
+    f.back.append(f'<path d="M200 162 V170 M380 162 V170" stroke="{M}" stroke-width="1.6"/>')
+    f.text(290, 186, "4 月", SUB, 700, T, "middle")
     f.text(640, 186, "10/1（発令日）", SUB, 700, T, "middle")
     f.text(1074, 186, "時間", SUB, 400, M, "end")
     f.legend(200, {"solid": "基準日を渡して参照", "dash": "後で出す帳票の参照"})

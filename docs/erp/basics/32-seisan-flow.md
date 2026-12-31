@@ -467,7 +467,7 @@
   <text x="701.5" y="429" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">はい</text>
   <circle cx="695.5" cy="511" r="11" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.4"/>
   <text x="695.5" y="515.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">8</text>
-  <text x="701.5" y="488" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">いいえ</text>
+  <text x="701.5" y="488" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">いいえ（数が不足）</text>
   <text x="695.5" y="536" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">追加の指図</text>
   <circle cx="928" cy="561" r="11" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.4"/>
   <text x="928" y="565.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">11</text>

@@ -57,7 +57,7 @@ def seisan_flow_all() -> str:
     f.link(b17.right, dm.left)
     f.link(dm.top, b18.bottom, label="はい", at=(dm.cx + 6, dm.y - 2), anchor="start")
     j8 = f.jump(dm.cx, b15.cy - 6, "8")
-    f.link(dm.bottom, j8.top, label="いいえ", at=(dm.cx + 6, dm.b + 9), anchor="start")
+    f.link(dm.bottom, j8.top, label="いいえ（数が不足）", at=(dm.cx + 6, dm.b + 9), anchor="start")
     f.text(dm.cx, j8.b + 14, "追加の指図", SUB, 400, M, "middle")
     f.link(*g(b18, b19)); f.link(*g(b19, b20))
     f.link(b20.top, b21.bottom); f.link(b20.bottom, b22.top)
@@ -103,7 +103,7 @@ def seisan_cycles_v2() -> str:
 
 # ── 全体イメージ（図 A-20）──
 def overview_v2() -> str:
-    f = Fig("OV", 880, "GrowthNow の全体。下から、請負・受託・SES と開発の環境が GrowthNow 本体を支え、本体が AX 化を支え、ユーザー企業へ届く。右の列は事業の数字。")
+    f = Fig("OV", 880, "GrowthNow の全体。上から、ユーザー企業・AX 化・本体・作り方・環境・請負と受託の 6 段。本体が AX 化を支え、ユーザー企業へ届く。右の列は事業の数字。")
     RX, RW, LW, CX, AX = 878, 206, 846, 132, 160
 
     def row(no, y, h, name, sub):
@@ -125,13 +125,14 @@ def overview_v2() -> str:
     row(3, 268, 296, "GrowthNow", "本体")
     f.text(CX, 288, "全業務アプリと全データを保有する（★）。中の構成は図 A-01", NAME, 700, T)
     app = cells(300, 50, [("ERP", "販売・生産・店舗・購買"), ("会計", "仕訳の確定"), ("HCM・GW", "人事・給与・評価"), ("勤怠・経費・明細", "群の分け方は仮")])
-    sh = f.box(CX, 384, LW - 10 - CX, 46, "サービス HUB", "複数のアプリがすぐに使う共通の処理。アプリどうしは直接つながない")
-    dh = f.box(CX, 462, 470, 46, "★ データ HUB", "全社で唯一の正式なデータ", main=True)
+    sh = f.box(CX, 384, LW - 70 - CX, 46, "サービス HUB", "複数のアプリがすぐに使う共通の処理。アプリどうしは直接つながない")
+    dh = f.box(CX, 462, 470, 46, "データ HUB", "全社で唯一の正式なデータ")
     an = f.box(CX + 510, 462, LW - 10 - CX - 510, 46, "分析・活用", "データレイク・組み込み BI", future=True)
     f.box(CX, 520, LW - 10 - CX, 34, "横断: 認証・テナント ／ 監査・記録・法令 ／ 運用", size=NAME)
     for a in app:
         f.link(a.bottom, (a.cx, sh.y), both=True)
     f.link((dh.cx, sh.b), dh.top, label="確定した結果", at=(dh.cx + 8, 450), anchor="start")
+    f.link((806, app[3].b), (806, 446), (dh.cx + 120, 446), (dh.cx + 120, dh.y), label="各アプリの確定した取引", at=(dh.cx + 128, 459), anchor="start")
     f.link(dh.right, an.left)
     row(4, 596, 70, "作り方", "")
     cells(606, 50, [("データモデル", "マスタと取引の型をそろえる"), ("AI 駆動開発", "人が決め、Claude Code が作り、GitHub で確かめる")])
@@ -178,7 +179,7 @@ def architecture_v2() -> str:
     us = cells(4, 48, [("社員・店舗スタッフ", "画面から使う", dict(glyph="user")), ("顧客企業の利用者", "自社の ID で入る", dict(glyph="user")),
                        ("外部システム・取引先", "API で受け渡す", dict(shape="external", tone="ext"))], gap=30)
     f.frame(0, 84, W, 888, "GrowthNow 本体", icon="aws_cloud", sub=[(302, "全業務アプリと全データを持つ"), (616, "本番は AWS（D-12）・テナント方式")])
-    layer(120, 82, "入口バー", "入口")
+    layer(120, 82, "L1・入口バー", "入口")
     en = cells(130, 62, [("画面", "TypeScript（枠組みは未決）", dict(shape="screen", icon="TypeScript")),
                          ("企業 SSO", ["Amazon Cognito", "SAML / OIDC"], dict(shape="auth", icon="Amazon Cognito")),
                          ("API ゲートウェイ", ["ただ 1 つの入口。認証・テナント", "確定・監査・課金計測（自作・仮）"], dict(shape="api", tag="未決 Q-03"))], gap=30, tone="sys")
@@ -207,8 +208,8 @@ def architecture_v2() -> str:
     f.text(X + 70, YY + 33, "Amazon Aurora PostgreSQL", NAME, 700)
     f.text(X + 298, YY + 33, "1 クラスタと仮置き（Q-02）", SUB, 400, M)
     iw = (DW - 4 * 12) / 3
-    da = [f.box(X + 12 + i * (iw + 12), YY + 54, iw, 62, n, s, tag=t) for i, (n, s, t) in enumerate([
-        ("共通マスタ", "正本はここ", None), ("「両方」で持つ記録", ["在庫・引当・与信の", "残り。正本はここ"], None),
+    da = [f.box(X + 12 + i * (iw + 12), YY + 46, iw, 78, n, s, tag=t) for i, (n, s, t) in enumerate([
+        ("共通マスタ", "正本はここ（案）", None), ("「両方」で持つ記録", ["正本はここ", "在庫・引当（案）", "与信の残り（未決 N22）"], None),
         ("確定した取引", ["正本はアプリ。結果を", "ここに集める"], None)])]
     f.tag(X + DW - 12, YY + 28, "未決 N27")
     s3 = f.box(906, 650, R - 906, 76, "Amazon S3", ["原本（画像・", "動画・帳票）"], shape="storage", tone="sys", icon="Amazon S3")

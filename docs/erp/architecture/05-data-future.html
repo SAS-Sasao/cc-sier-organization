@@ -449,7 +449,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </ul>
 <p>§1.1〜§1.4 は<strong>サービス HUB の作り方（1 つにまとめるか、サービスに分けるか）の比較</strong>である。案 A は今のハブを広げる、案 B は共通ごとにサービスに分けて API の入口を置く。<strong>規模・整合性・未決への依存では A、障害の影響の分け方・外部公開・変更のしやすさでは B が有利</strong>。<strong>費用は試算していない</strong>（動かすものの数からは A が小さい見込み）</p>
 <ol>
-<li><strong>推すのは「A で始め、B に切り出せる形にしておく」折衷案</strong>（§1.4）。方式は<strong>費用の試算（<a href="../pre-project-plan.html">事前整理の計画</a> P3）の後</strong>にオーナーが決める（N21: サービス HUB の形）。製品構成（図 A-03）と<a href="03-infrastructure.html">インフラ構成</a>はその後に描き直す（§3）</li>
+<li><strong>推すのは「A で始め、B に切り出せる形にしておく」折衷案</strong>（§1.4）。方式は<strong>費用の試算（<a href="../pre-project-plan.html">事前整理の計画</a> P3）の後</strong>にオーナーが決める（N21: サービス HUB の形）。システムアーキテクチャ全体図（図 A-01）と<a href="03-infrastructure.html">インフラ構成</a>はその後に描き直す（§3）</li>
 <li><strong>同期 API の技術は、HTTPS + JSON（REST・契約は OpenAPI）と利用者の JWT を推す</strong>（§1.6、同期 API の技術（図 A-21））。入口（自前・API Gateway・ALB）と実装の枠組みは未決</li>
 <li><strong>どちらの案でも、ハブ（入口）が止まると引当・与信を使う受注が止まる。</strong> <a href="02-system.html">システム構成</a> §2 の「ハブが止まっても既存取引先の受注は続けられる」とどう両立させるかは、まだ決めていない（N25: ハブが止まったときの受注の扱い）</li>
 </ol>
@@ -933,14 +933,13 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>文書・図</th><th>案 A・折衷案で変わること</th><th>案 B で変わること</th></tr></thead><tbody>
 <tr><td><a href="00-overview.html">アーキテクチャ全体像</a> のシステムアーキテクチャ全体図（図 A-01）</td><td>ハブの中に「共通トランザクションの API」と「外部向けの入口」（折衷案）を書き足す</td><td>ハブのところを、<strong>入口と共通サービス群</strong>（サービス HUB をサービスに分けた形）に描き替える。MDM はその後ろの 1 サービスになる</td></tr>
-<tr><td>アーキテクチャ全体像の製品構成（図 A-03）</td><td>サービス HUB の枠に「共通トランザクションの API」と「外部向けの入口」（折衷案）を書き足す</td><td>サービス HUB を、入口と共通サービス群に描き替える</td></tr>
 <tr><td><a href="02-system.html">システム構成</a> §2 連携のしかた</td><td>同期 API の用途に「共通トランザクション（即時）」を足す</td><td>「各モジュールはハブを直接呼ばない。入口を通す」を規則に足す</td></tr>
 <tr><td><a href="03-infrastructure.html">インフラ構成</a></td><td>ハブのコンテナの中身が増える。外部向けの入口（折衷案）を足す</td><td>入口（API Gateway か ALB か未定）と、サービスごとのコンテナ、イベントの通り道を足す</td></tr>
 <tr><td><a href="04-data.html">データモデル</a> §3.3</td><td>与信・操作の記録を足すか（N22）、承認を足すか（N3。承認経路を共通にするか）</td><td>同じ。加えて、置き場所の列を「ハブ」から「各サービス」に分ける</td></tr>
 <tr><td><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a></td><td>変わらない</td><td>知識（K5 アーキ標準）に、サービスの境界の決まりを足す</td></tr>
 </tbody></table></div>
 <p><strong>取引の正本は <a href="02-system.html">システム構成</a> §1 のとおり各アプリ（D-14 で決定）。</strong> 変わるのは、ハブが持つ取引の範囲（システム構成 §1・§5 は確定した結果の正規化コピー。データ HUB は業務ロジックの結果だけ（D-15 で決定）で考え方は同じだが、対象は全アプリの確定取引に広がる）。どこまでを「結果」とするか（明細の全項目か、ID・数量・金額だけか）は決まっていない。<a href="03-infrastructure.html">インフラ構成</a> はデータ HUB の置き場所が決まってから直す（N27）。</p>
-<p><strong>システムアーキテクチャ全体図（図 A-01）</strong>（<a href="00-overview.html">アーキテクチャ全体像</a> §1.2）は、サービス HUB を破線の枠にし、両案に共通する機能（同期 API・共通トランザクション・イベント・仕訳ゲートウェイ）だけを並べている。<strong>サービスの切り方・入口の位置・MDM と同じサービスか別か（案 A / B / 折衷）は、N21（サービス HUB の形）が決まってから描き足す。</strong> 製品構成（図 A-03。アーキテクチャ全体像 §3）も同じ形で描いており、インフラ構成とあわせて N21 の後に描き足す。</p>
+<p><strong>システムアーキテクチャ全体図（図 A-01）</strong>（<a href="00-overview.html">アーキテクチャ全体像</a> §1.2）は、サービス HUB に「未決 N21」の札を付け、両案に共通する機能（同期 API・共通トランザクション・イベント・仕訳ゲートウェイ）だけを並べている。<strong>サービスの切り方・入口の位置・MDM と同じサービスか別か（案 A / B / 折衷）は、N21（サービス HUB の形）が決まってから描き足す。</strong> インフラ構成もあわせて N21 の後に描き足す。</p>
 <hr>
 <h2 id="h4">4. 言葉の整理</h2>
 <h3>4.1 MDM とメタデータ管理</h3>
@@ -1356,7 +1355,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="../pre-project-plan.html">事前整理の計画</a> — §1〜§3 は柱 2 の 2-1</li>
 <li><a href="02-system.html">システム構成</a> — 連携の規則・DB の方針</li>
 </ul>
-  <p class="updated">生成: 2026-12-31 18:18</p>
+  <p class="updated">生成: 2026-12-31 18:30</p>
 </div>
 
 <div id="figBar">

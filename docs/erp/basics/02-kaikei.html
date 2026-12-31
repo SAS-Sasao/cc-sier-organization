@@ -491,7 +491,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>会計の決まり</th><th>実装上の意味</th></tr></thead><tbody>
 <tr><td>借方と貸方の合計が合う（借方合計 = 貸方合計）</td><td>仕訳ヘッダ単位でのチェック制約</td></tr>
 <tr><td>締めた月は直せない（締めた期間は変更不可）</td><td>期間ロック。<strong>アプリ層だけでなく DB 側にも置く</strong></td></tr>
-<tr><td>取引の日と入力した日は別（計上日と入力日は別）</td><td>2 つの日付を持つ。片方しか持たないと遡及訂正が表現できない</td></tr>
+<tr><td>会計に載せる日と入力した日は別（計上日と入力日）</td><td>2 つの日付を持つ。片方しか持たないと遡及訂正が表現できない</td></tr>
 <tr><td>記録は消さない（削除しない）</td><td>物理削除の権限を<strong>誰にも与えない</strong></td></tr>
 </tbody></table></div>
 <h3>3.3 監査証跡と職務分離</h3>
@@ -553,7 +553,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>GrowthNow での論点</td><td>分離水準（Q-03）と会計の正しさの担保（Q-18）。<a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>「消せない」の法令側の根拠</td><td><a href="04-invoice-denchoho.html">ERP 入門「インボイス制度と電子帳簿保存法」</a>（国税庁の原文を取得済み）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2026-12-31 18:18</p>
+  <p class="updated">生成: 2026-12-31 18:30</p>
 </div>
 
 <div id="figBar">

@@ -483,11 +483,12 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <svg viewBox="0 -28 1084 240" role="img" aria-label="人事異動の例。10 月 1 日の発令より前は営業部、この日からは管理部。基準日を 4 月にして参照すると営業部が返り、12 月に 4 月分を再発行しても営業部になる。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
   <defs><marker id="aIA6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bIA6" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <line x1="120" y1="166" x2="1070" y2="166" stroke="var(--muted)" stroke-width="1.6"/><path d="M1074 166 L1064 161 L1064 171 Z" fill="var(--muted)"/><line x1="640" y1="148" x2="640" y2="172" stroke="var(--muted)" stroke-width="1.6"/>
-  <path d="M275 52 L275 92" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aIA6)"/>
-  <path d="M774 26 L560 26 L560 92" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aIA6)"/>
-  <rect x="150" y="0" width="250" height="52" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="275" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">基準日 2026-04-15</text>
-  <text x="275" y="39" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">この日の所属を聞く</text>
+  <path d="M200 162 V170 M380 162 V170" stroke="var(--muted)" stroke-width="1.6"/>
+  <path d="M225 52 L225 92" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aIA6)"/>
+  <path d="M774 26 L350 26 L350 92" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aIA6)"/>
+  <rect x="120" y="0" width="210" height="52" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="225" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">基準日 2026-04-15</text>
+  <text x="225" y="39" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">この日の所属を聞く</text>
   <rect x="774" y="0" width="300" height="52" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="924" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">12 月に 4 月分の明細を再発行</text>
   <text x="924" y="39" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">基準日は 4 月のまま</text>
@@ -499,8 +500,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="857" y="133" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">valid_from = 10/1。次の発令が無ければ無期限</text>
   <text x="10" y="116" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">社員の</text>
   <text x="10" y="134" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">所属</text>
-  <text x="283" y="76" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">営業部が返る</text>
-  <text x="667" y="19" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">後から出しても営業部</text>
+  <text x="233" y="76" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">営業部が返る</text>
+  <text x="560" y="19" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">後から出しても営業部</text>
+  <text x="290" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">4 月</text>
   <text x="640" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">10/1（発令日）</text>
   <text x="1074" y="186" text-anchor="end" font-size="12" font-weight="400" fill="var(--muted)">時間</text>
   <text x="10" y="204" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
@@ -592,7 +594,7 @@ WHERE valid_from &lt;= '2026-04-15'
 <tr><td>人事マスタの履歴（Q-05）/ 改修の線引き（Q-01）</td><td><a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>「全データ保有」の主張</td><td>ブループリント（画像 PDF の目視読み取り）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2026-12-31 18:18</p>
+  <p class="updated">生成: 2026-12-31 18:30</p>
 </div>
 
 <div id="figBar">

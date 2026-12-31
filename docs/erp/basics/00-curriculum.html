@@ -465,19 +465,19 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <hr>
 <h2 id="h2">2. 全体の構成</h2>
 <h3>2.1 部の構成</h3>
-<p>凡例 — ◎ 作る範囲（重点の部） / ○ 作らないが連携する相手。<strong>同じ深さで学ぶ</strong></p>
+<p>凡例 — ◎ この資料の読み手が受け持つ範囲（重点の部） / ○ 受け持たないが連携する相手。<strong>同じ深さで学ぶ</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>部</th><th>内容</th><th>位置づけ</th><th>想定本数</th><th>状態</th></tr></thead><tbody>
 <tr><td>第 1 部</td><td><strong>ERP の土台と競合</strong> — 統合・会計・マスタと履歴・法令・マルチテナント・競合</td><td>どの担当でも要る土台</td><td>6</td><td>作成中</td></tr>
-<tr><td><strong>第 2 部</strong></td><td><strong>販売管理</strong> — 受注・出荷・請求・入金（O2C）、価格、与信、在庫引当</td><td><span class="badge b-key">◎ 作る範囲</span></td><td>5〜6</td><td>未着手</td></tr>
-<tr><td><strong>第 3 部</strong></td><td><strong>生産管理</strong> — 部品表（BOM）、所要量計算（MRP）、工程、原価計算。概論 2 本・業務フロー・用語集はあり。個別の深掘りは未着手</td><td><span class="badge b-key">◎ 作る範囲</span></td><td>5〜6</td><td>作成中</td></tr>
-<tr><td><strong>第 4 部</strong></td><td><strong>販売・生産 → 会計の連携</strong> — 売上・原価の仕訳、在庫評価、締めとの関係</td><td><span class="badge b-key">◎ 作る範囲</span></td><td>3〜4</td><td>未着手</td></tr>
+<tr><td><strong>第 2 部</strong></td><td><strong>販売管理</strong> — 受注・出荷・請求・入金（O2C）、価格、与信、在庫引当</td><td>◎ 受け持つ範囲</td><td>5〜6</td><td>未着手</td></tr>
+<tr><td><strong>第 3 部</strong></td><td><strong>生産管理</strong> — 部品表（BOM）、所要量計算（MRP）、工程、原価計算。概論 2 本・業務フロー・用語集はあり。個別の深掘りは未着手</td><td>◎ 受け持つ範囲</td><td>5〜6</td><td>作成中</td></tr>
+<tr><td><strong>第 4 部</strong></td><td><strong>販売・生産 → 会計の連携</strong> — 売上・原価の仕訳、在庫評価、締めとの関係</td><td>◎ 受け持つ範囲</td><td>3〜4</td><td>未着手</td></tr>
 <tr><td>第 5 部</td><td>HCM・勤怠・経費 — 人事マスタ、勤怠実績、給与計算、人件費が会計へ流れるまで</td><td>○ 渡す・受け取る相手</td><td>5〜6</td><td>未着手</td></tr>
 <tr><td>第 6 部</td><td>店舗管理 ／ 分析（BI 不要の中身） ／ 拡張 ／ 移行 ／ メタデータハブ</td><td>◎ / ○ 製品全体の横断テーマ</td><td>5〜6</td><td>作成中</td></tr>
 </tbody></table></div>
 <p>合計 <strong>29〜34 本</strong>を想定するが、<strong>見積もりであって確約ではない</strong>。</p>
-<p>第 2〜4 部は作る範囲で、要件定義と設計を書く。</p>
-<p><strong>○ は「軽く触れる」ではない。</strong> 連携先の仕組みを知らないと、販売管理から会計へ渡す仕訳も、勤怠から給与への受け渡しも設計できない。 GrowthNow は「全業務アプリ＋全データを保有」を掲げる製品である。作る範囲だけを知っていても、統合されたデータモデルの議論に参加できない。</p>
+<p>第 2〜4 部は受け持つ範囲で、要件定義と設計を書く。</p>
+<p><strong>○ は「軽く触れる」ではない。</strong> 連携先の仕組みを知らないと、販売管理から会計へ渡す仕訳も、勤怠から給与への受け渡しも設計できない。 GrowthNow は「全業務アプリ＋全データを保有」を掲げる製品である。受け持つ範囲だけを知っていても、統合されたデータモデルの議論に参加できない。</p>
 <blockquote><strong>第 1 部に会計を入れている理由。</strong> 販売管理も生産管理も、<strong>最後は会計に落ちる</strong>。 売上計上・原価計上の意味が分からないまま販売管理の要件は書けない。 <a href="02-kaikei.html">ERP 入門「会計の基本」</a> は、重点の部の前提として読むこと。</blockquote>
 <p><strong>番号の付け方</strong>: 十の位が部を表す（第 1 部は 01〜06、第 2 部は 20 番台、第 3 部は 30 番台）。 あとから書いた部を間に挟んでも、ファイル名の順が読む順になるようにするためである。</p>
 <h3>2.2 第 1 部 — ERP の土台と競合</h3>
@@ -527,7 +527,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>要件定義に使う</td><td><strong>§4 だけを「ERP とは何か」から通しで読む</strong>のが早い</td></tr>
 </tbody></table></div>
 <p><strong>用語が分からなくなったら、各トピックの §5（用語）に戻ること。</strong> 業務用語と技術用語が 1 対 1 で対応しない ことが多く、ここが最初の詰まりどころである。</p>
-  <p class="updated">生成: 2026-12-31 18:18</p>
+  <p class="updated">生成: 2026-12-31 18:30</p>
 </div>
 
 <div id="figBar">
