@@ -156,6 +156,9 @@ def sides(svg: str) -> list:
     k = WIDE / float(re.search(r'viewBox="0 0 (\S+) ', svg)[1])
     num = lambda tag, name: float(re.search(rf' {name}="([-\d.]+)"', tag)[1])
     boxes = [[num(t, n) for n in ("x", "y", "width", "height")] for t in re.findall(r'<rect [^>]*rx="4" fill="var\(--bg2\)"[^>]*>', svg)]
+    for m in re.finditer(r'<path d="M(\S+),(\S+) A\S+ 0 0 1 (\S+),\S+ V(\S+)', svg):          # 円柱
+        x, y, x1, y1 = map(float, m.groups())
+        boxes.append([x, y, x1 - x, y1 - y])
     out = []
     for head, body in re.findall(r"<text ([^>]*)>([^<]*)</text>", svg):
         head, t = " " + head, unescape(body)
