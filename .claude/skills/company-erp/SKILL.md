@@ -246,7 +246,7 @@ bash .claude/hooks/review-erp-docs.sh docs/erp
 | J | 未決事項台帳 §5.2 の索引が最新か（`tools/erp/build-ledger-index.py`） | ★ |
 | K | である調か・文書と図を番号や ID だけで指していないか（`tools/erp/check-style.py`） | ★ |
 | M | 文書をまたいだ整合: 節の番号の参照・確認事項の番号・ID の実在・L-NN の状態・件数と決まった事実（`tools/erp/check-consistency.py`、正本は `tools/erp/facts.yaml`）。引用の照合と台帳の節の主張は警告だが、main の時点に無く今回の変更が関わるものは致命に上がる（誤検知は `facts.yaml` の `ignore` に理由つきで書く） | ★ |
-| O | 文書の立ち位置が、目的とほかの最初の章より前にあるか | ★ |
+| O | 文書の立ち位置の見出しと図があり、目的とほかの最初の章より前にあるか | ★ |
 
 致命 1 件でも fail。**警告は潰してから進むのが望ましいが、理由を書けば通してよい。**
 

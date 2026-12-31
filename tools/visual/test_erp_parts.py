@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """erp_parts.py の「製品の名前があるのにアイコンが無い」の検査が、落ちる例で止まるかを確かめる。
+文書の立ち位置の図（erp_docmap.py）の、文の位置と読み上げの文も見る。
 
 使い方: python3 tools/visual/test_erp_parts.py
 """
 import unittest
 
+from erp_docmap import doc_map, documents
 from erp_parts import PRODUCTS, SMALL_OK, Fig, product_icon
 
 
@@ -122,6 +124,19 @@ class OneScreen(unittest.TestCase):
         f.box(0, 0, 200, 60, "受注")
         with self.assertRaises(SystemExit):
             f.check()
+
+
+class DocMap(unittest.TestCase):
+    def test_分けた頁は元の文書の説明が図の上にある(self):
+        for d in documents().values():
+            m = doc_map(d["slug"])
+            fig, note = m.index("<svg "), m.index("**この文書**: " if d["parent"] else "</svg>")
+            (self.assertLess if d["parent"] else self.assertGreater)(note, fig, d["slug"])
+
+    def test_読み上げの文は太い枠の文書と合う(self):
+        for d in documents().values():
+            label = doc_map(d["slug"]).split('aria-label="')[1].split('"')[0]
+            self.assertTrue(label.endswith("太い枠は、この頁の元の文書" if d["parent"] else "太い枠がこの文書"), d["slug"])
 
 
 if __name__ == "__main__":
