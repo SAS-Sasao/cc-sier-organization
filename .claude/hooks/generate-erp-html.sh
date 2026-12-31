@@ -128,14 +128,31 @@ def convert_table(rows, slugs):
     out.append('</tbody></table></div>')
     return '\n'.join(out)
 
-def convert_list(items, slugs, ordered):
-    tag = 'ol' if ordered else 'ul'
-    out = [f'<{tag}>']
-    for raw in items:
-        content = re.sub(r'^(\s*)([-*]|\d+\.)\s+', '', raw)
-        out.append(f'<li>{md_inline(content, slugs)}</li>')
-    out.append(f'</{tag}>')
-    return '\n'.join(out)
+def convert_list(items, slugs):
+    """字下げで入れ子にする。番号の列は原稿の最初の番号から始める（途中で切れても番号がずれない）。"""
+    rows = [re.match(r'^(\s*)([-*]|(\d+)\.)\s+(.*)$', r) for r in items]
+    rows = [(len(m.group(1)), m.group(3), m.group(4)) for m in rows]
+
+    def block(k, indent):
+        num = rows[k][1]
+        tag = 'ol' if num else 'ul'
+        start = f' start="{int(num)}"' if num and int(num) != 1 else ''
+        out = [f'<{tag}{start}>']
+        while k < len(rows) and rows[k][0] >= indent and bool(rows[k][1]) == bool(num):
+            item = md_inline(rows[k][2], slugs)
+            k += 1
+            while k < len(rows) and rows[k][0] > indent:
+                sub, k = block(k, rows[k][0])
+                item += '\n' + sub
+            out.append(f'<li>{item}</li>')
+        out.append(f'</{tag}>')
+        return '\n'.join(out), k
+
+    parts, k = [], 0
+    while k < len(rows):
+        h, k = block(k, rows[k][0])
+        parts.append(h)
+    return '\n'.join(parts)
 
 def md_to_html(body, slugs):
     """見出し・表・リスト・引用・コードブロック・段落を扱う。目次用に h2 を返す。"""
@@ -162,8 +179,8 @@ def md_to_html(body, slugs):
             return
         if mode == 'table':
             out.append(convert_table(buf, slugs))
-        elif mode in ('ul', 'ol'):
-            out.append(convert_list(buf, slugs, mode == 'ol'))
+        elif mode == 'list':
+            out.append(convert_list(buf, slugs))
         elif mode == 'quote':
             inner = ' '.join(re.sub(r'^>\s?', '', b) for b in buf)
             out.append(f'<blockquote>{md_inline(inner, slugs)}</blockquote>')
@@ -250,16 +267,10 @@ def md_to_html(body, slugs):
             buf.append(stripped)
             continue
 
-        if re.match(r'^\d+\.\s+', stripped):
-            if mode != 'ol':
-                flush(); mode = 'ol'
-            buf.append(stripped)
-            continue
-
-        if re.match(r'^[-*]\s+', stripped):
-            if mode != 'ul':
-                flush(); mode = 'ul'
-            buf.append(stripped)
+        if re.match(r'^([-*]|\d+\.)\s+', stripped):
+            if mode != 'list':
+                flush(); mode = 'list'
+            buf.append(line.rstrip())
             continue
 
         if mode != 'p':

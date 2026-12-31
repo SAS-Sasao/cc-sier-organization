@@ -19,7 +19,7 @@
 
 <!-- diagram:o-01 -->
 
-<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
+<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -436,7 +436,7 @@
 31. システム全体構成（図 E-01）ではハブサービス（MDM）の箱をサービス HUB の列に置き「データはデータ HUB」と書き添えたが、システムアーキテクチャ全体図（図 A-01）・全体イメージ詳細（図 A-20）ではデータ HUB の中に描いている。描き方の違いで矛盾ではないつもりだが、読み手が混同しないかは確かめていない
 32. コンテナの土台を Ubuntu としたのはオーナーの「使うと思う」からの仮置き。Fargate で使うイメージの版（LTS のどれか）、サイズ・脆弱性対応の手間と比べた検討はしていない。開発環境の Docker の使い方（Dev Container か Compose か）も未決
 33. §5 の AWS サービス一覧の Amazon Bedrock の行は、製品の中の AI の経路（D-11）が決まるまで、Bedrock 経由を採る場合の候補として残している
-34. システム全体構成（図 E-01）の製品の箱に足したアイコンは Simple Icons（v16.41.0）と AWS Architecture Icons（aws-icons 3.3.0）のパスで、ロゴの利用条件を各社の規定で確かめていない
+34. システム全体構成（図 E-01）の製品の箱に足したアイコンは Simple Icons（v16.41.0）と AWS Architecture Icons（2026 年 7 月 31 日の版）で、ロゴの利用条件を各社の規定で確かめていない
 
 ## AR-04 04 — データモデル（マスタと取引 — ゴールデンマスタと共通トランザクション）
 
@@ -516,9 +516,9 @@
 13. **`in_process`・`same_value`・`identity_needed` の 3 項目で、データモデル §3.2 の判定（同じ値を使うか・書くか・識別が要るか）をすべて表せるかは確かめていない**
 14. 生成の段階 G1〜G3 とデータ管理の段階 1〜3 の対応は §6 に書いたが、データの置き場所と管理の側には書いていない
 15. 生成の流れ（図 A-12）は手順 3（データモデル）と 4（アプリ構成）を 1 回の流れに描いているが、推す案（§7.2、インプリメント設計「知識からデータモデル・アプリ構成を作る」§4 の `arch-gen`）はデータモデルの承認後に別の PR で構成を作る。図は 2 周を 1 周に縮めた簡略で、描き分けるかは決めていない
-16. AI 駆動開発のブループリント（図 A-10）の SVG は draw.io の原本を自前のスクリプト（`tools/visual/drawio2svg.py`）で変換したもの。draw.io で開いたときの見た目（文字の折り返し・角の丸み・アイコンの位置）と一致するかは確かめていない
+16. AI 駆動開発のブループリント（図 A-10）は 2026-12-31 に描き直し、draw.io の原本からの変換ではなくなった。見た目を確かめたのはブラウザ 1 種類（Chromium）だけで、ほかのブラウザでは確かめていない
 17. ③ の DDL 案（`proposals/{案件}/`）を ⑥ の `db/migrations/` へ移す手順（承認後に同じ PR で移すか、別の PR にするか）と、`db/` を知識と同じリポジトリに置くか（N11）は決めていない。製品のプログラム（API・画面・テスト）を生成する流れも設計していない
-18. ブループリント（図 A-10）のアイコンは [Simple Icons](https://simpleicons.org/)（v16.41.0、CC0-1.0）の GitHub・GitHub Actions・Claude・AWS のパスを使った。ロゴの商標は各社に帰属する。人とオブジェクトの種類のアイコンは自作
+18. ブループリント（図 A-10）のアイコンは、GitHub・GitHub Actions・Claude が [Simple Icons](https://simpleicons.org/)（v16.41.0、CC0-1.0）、AWS のサービスが AWS Architecture Icons（2026 年 7 月 31 日の版）。ロゴの商標は各社に帰属する。人のアイコンは自作
 19. **K9（過去の受託・SES の業務知識）は、オーナーの指示を書き留めただけ**で、どんな知識がどれだけあるか、契約上使ってよいかは確かめていない（N31）。ブループリント（図 A-10）にも描いていない
 20. **§9（ソフトウェアファクトリー）は記事の読み取りと筆者の当てはめで、どれも作っていない・試していない。** 部品の対応（§9.2）、タスクの切り方（§9.4）、段と G の対応（§9.6）はすべて案
 21. 各社の数値（OpenAI の PR 約 1,500 本、Cursor の 35%・40% 超など）は各社の自己申告で、裏を取っていない
@@ -529,7 +529,7 @@
 26. cc-sier の数値（Skill 16 本・Case Bank 397 件など）は 2026-12-16 の実測。**Case Bank の評価が作業途中で低く固定される不具合があり**、工場の評価にそのまま使えるかは確かめていない
 27. 指標（§9.8）のうち、費用・誤合格・漏れた欠陥は記録していない。人の介入とレビュー待ちは数えられるが集計していない
 28. 「過去の案件の型」（§9.3）をどの項目で持つか、何件あれば見積もりに使えるかは決めていない
-29. ソフトウェアファクトリー（図 A-24）は工程 6 つのループを、両端を楕円の弧でつないだトラック型で描き（drawio の楕円の図形ではなく線の折れ点で描いた）、§9.4 の 12 件のタスクをすべては描いていない（レビュー・ラチェット・障害の調査などは工程の中かループに含めた）。ブループリント（図 A-10）と同じく draw.io の原本を自前のスクリプトで SVG にしたもので、draw.io で開いたときの見た目との一致は確かめていない。ロゴは Simple Icons（Ubuntu・Docker・Claude・GitHub・GitHub Actions）。モデルの箱は経路（Bedrock か API か）が未決のため、AWS のアイコンではなく Claude のロゴにした。Playwright のロゴは playwright.dev の SVG（`/img/playwright-logo.svg`。2026-12-17 取得）。Playwright 本体は Apache-2.0 だが、ロゴの利用条件は確かめていない
+29. ソフトウェアファクトリー（図 A-24）は工程 6 つのループを、両端を楕円の弧でつないだトラック型で描き、§9.4 の 12 件のタスクをすべては描いていない（レビュー・ラチェット・障害の調査などは工程の中かループに含めた）。2026-12-31 に描き直し、draw.io の原本からの変換ではなくなった。ロゴは Claude・GitHub・GitHub Actions（Simple Icons）と AWS のサービス（AWS Architecture Icons）。モデルの経路（Bedrock か API か）が未決のため、AI の工程には AWS のアイコンではなく Claude のロゴを付けた。Playwright は名前だけで、ロゴは使っていない
 30. **ベンダー・論者の 11 本（§9.1）は、調査の Subagent が curl で全文を読み、引用つきの要点を返したものを筆者が読んだ**。L2 のレビューが原文の抽出テキストと抜き取りで照合したが、筆者は全文を読んでいない（Qiita・Zenn の 3 本は筆者が全文を読んだ。字数は作業記録にある）
 31. D-11（Claude Code と Claude に寄せる）は製品の中の AI エージェントについての決定で、**開発のラインのモデルにも Claude を使うことは決めていない**（筆者の当てはめ）
 32. ソフトウェアファクトリー（図 A-24）の人の仕事・工程・例外の範囲は、オーナーの方向づけを筆者が図と表にしたもの。誰が担うか（体制）は決めていない

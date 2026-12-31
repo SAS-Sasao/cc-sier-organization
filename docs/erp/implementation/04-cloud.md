@@ -21,7 +21,7 @@
 
 <!-- diagram:o-01 -->
 
-<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
+<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -259,7 +259,7 @@
 
 ## 3. AI 駆動開発で AWS を使うところ
 
-[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) の AI 駆動開発のブループリント（直近）（図 A-10）では「ソリューション」の下段、点線の箱にあたる。**G1・G2 のデータモデル・構成の流れは GitHub と Claude Code だけで動く。** 知識の置き場所（Glue Data Catalog）と Aurora への DDL の適用は G3 から、環境（IaC）と運用は AWS の検証環境ができたときから使う案だ（検証環境はまだ無い。D-12）。
+[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) の AI 駆動開発のブループリント（直近）（図 A-10）では「ソリューション」の下段、破線の箱にあたる。**G1・G2 のデータモデル・構成の流れは GitHub と Claude Code だけで動く。** 知識の置き場所（Glue Data Catalog）と Aurora への DDL の適用は G3 から、環境（IaC）と運用は AWS の検証環境ができたときから使う案だ（検証環境はまだ無い。D-12）。
 
 | ブループリントの段階（図 A-10） | 時期 | AWS のサービス | 何をするか | 前提・確認していること |
 |---|---|---|---|---|

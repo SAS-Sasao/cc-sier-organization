@@ -23,7 +23,7 @@
 
 <!-- diagram:o-01 -->
 
-<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
+<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -267,7 +267,7 @@ JIS（日本産業規格）の定義では、決められた**品質（Q）・�
 
 <!-- diagram:b-04 -->
 
-<svg viewBox="0 -28 1084 590" role="img" aria-label="生産管理の業務の流れ。営業が需要を掴み、生産管理が生産計画と所要量計算を行い、購買・外注の手配と製造指示に分かれ、製造が作って実績を記録し、品質・倉庫が検査して入庫し、出荷する。製造の実績は経理の原価計算へ流れる。製造の途中でずれが出たら、生産管理の計画へ戻る。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
+<svg viewBox="0 -28 1084 590" role="img" aria-label="生産管理の業務の流れ。営業が需要を掴み、生産管理が生産計画と所要量計算を行い、購買・外注の手配と製造指示に分かれ、製造が作って実績を記録し、品質・倉庫が検査して入庫し、出荷する。製造の実績は経理の原価計算へ流れる。製造の途中でずれが出たら、生産管理の計画へ戻る。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aB04" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bB04" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="8" width="1084" height="80" fill="var(--bg2)" stroke="var(--border)"/>
   <rect x="0" y="8" width="118" height="80" fill="var(--bg4)" stroke="var(--border)"/>
@@ -423,7 +423,7 @@ JIS（日本産業規格）の定義では、決められた**品質（Q）・�
 
 <!-- diagram:b-05 -->
 
-<svg viewBox="0 -28 1084 364" role="img" aria-label="生産形態の比較。設計、材料の調達、部品の加工、組立、出荷の 5 段階のうち、見込生産は組立までを注文の前に済ませ、受注生産は材料の調達まで、受注仕様組立は部品の加工までを先に済ませる。個別受注設計は注文を受けてから設計を始める。注文の位置が右にあるほど、顧客が待つ時間は短く、売れ残る危険は大きい。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
+<svg viewBox="0 -28 1084 364" role="img" aria-label="生産形態の比較。設計、材料の調達、部品の加工、組立、出荷の 5 段階のうち、見込生産は組立までを注文の前に済ませ、受注生産は材料の調達まで、受注仕様組立は部品の加工までを先に済ませる。個別受注設計は注文を受けてから設計を始める。注文の位置が右にあるほど、顧客が待つ時間は短く、売れ残る危険は大きい。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aB05" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bB05" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M172 4 H314 L323 21 L314 38 H172 L181 21 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M318 4 H460 L469 21 L460 38 H318 L327 21 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
