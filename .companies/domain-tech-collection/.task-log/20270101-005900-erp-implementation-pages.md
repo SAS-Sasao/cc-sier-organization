@@ -7,7 +7,7 @@ mode: "subagent"
 started: "2027-01-01T00:59:00"
 completed: "2027-01-01T01:28:38"
 request: "システムインプリメント設計とサブ設計 8 頁を、目的・背景・伝えることが 1 画面で分かる形に書き直す"
-issue_number: null
+issue_number: 1204
 pr_number: null
 subagents: [general-purpose, general-purpose, general-purpose, general-purpose]
 l0_gate: pass
