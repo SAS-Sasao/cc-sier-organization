@@ -7,7 +7,7 @@ mode: "subagent"
 started: "2027-01-01T00:24:40"
 completed: "2027-01-01T00:52:44"
 request: "エージェントチームとハーネスの頁を読み手ごとに分け、目的・背景・伝えることが 1 画面で分かる形に書き直す"
-issue_number: null
+issue_number: 1200
 pr_number: null
 subagents: [general-purpose, general-purpose, general-purpose, general-purpose, general-purpose]
 l0_gate: pass
