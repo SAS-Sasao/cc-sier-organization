@@ -226,146 +226,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <div class="metabar"><span class="tag">作成日: 2026-12-31（AI 駆動開発の将来像から分けた）</span><span class="tag">ドキュメント種別: 調べる頁（将来像の細目。素案。決まったものではない）</span><span class="tag">文書 ID: AR-09</span><span class="tag">領域: AI 駆動開発</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: —</span></div>
   </header>
   <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">どこを見るか</a></li><li><a href="#h1">1. 直近（A-10）の読み方</a></li><li><a href="#h2">2. 近い将来（A-24）の読み方</a></li><li><a href="#h3">3. 用語</a></li><li><a href="#h4">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
-  <p><strong>目的</strong>: 図 A-10（直近）と図 A-24（近い将来）を見ながら、段階・工程ごとの担当・道具・扱う物と、用語の意味を引くための頁だ。</p>
-<p><strong>背景</strong>: 2 枚の図は <a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §2 にある。図には短い言葉しか載せていないので、細目をここに分けた。</p>
-<p><strong>伝えること</strong>:</p>
-<ol>
-<li>直近の図は 7 段階で、どの段階も人・AI・ソリューションの 3 つで読む</li>
-<li>近い将来の図は AI のループの工程で、人に回る条件と一緒に読む（素案）</li>
-<li>どちらもまだ作っていない。表は部品が揃ったときの姿だ</li>
-</ol>
-<h2 id="h0">どこを見るか</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>見る所</th><th>知りたいこと</th></tr></thead><tbody>
-<tr><td>§1.1</td><td>直近の段階ごとに、誰が何をし、どの製品を使うか</td></tr>
-<tr><td>§1.2</td><td>直近の段階ごとに、どのファイルを読み書きするか</td></tr>
-<tr><td>§2.1</td><td>近い将来の工程ごとに、AI がやることと、人に回る条件</td></tr>
-<tr><td>§2.2</td><td>近い将来に人が受け持つ仕事</td></tr>
-<tr><td>§2.3</td><td>近い将来の知識ベースを、AWS のどこに置くか</td></tr>
-<tr><td>§3</td><td>言葉の意味</td></tr>
-</tbody></table></div>
-<hr>
-<h2 id="h1">1. 直近（A-10）の読み方</h2>
-<p>人が依頼し、AI が案を作り、人が決める。すべての部品が揃う生成の段階 G2 以降の姿で、いまはどれも作っていない（確認事項一覧の AR-06-1）。</p>
-<h3>1.1 段階ごとの担当と道具</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>段階</th><th>人（決める・承認する）</th><th>AI＝Claude Code（読む・作る・確かめる）</th><th>ソリューション（置く・つなぐ・守る）</th></tr></thead><tbody>
-<tr><td>① 依頼する</td><td>PM が案件・要求を Issue に書く</td><td>Skill <code>model-gen</code> が Issue を読み、<code>gh</code> でブランチを切る</td><td><strong>GitHub Issues・Projects</strong>（Issue テンプレート・案件ボード）</td></tr>
-<tr><td>② 知識を読む</td><td>業務の担当が用語・業務フローを PR で直す（ふだんの保守）</td><td>Skill が読む範囲を決め、<strong>読んだファイルの一覧を記録する</strong>。CLAUDE.md とルールも読む</td><td><strong>リポジトリの <code>knowledge/</code></strong>（main が正本、タグで版）。G3 で <strong>AWS Glue Data Catalog</strong> の検索 API</td></tr>
-<tr><td>③ 作る</td><td><span class="badge b-mute">—</span></td><td>Subagent <code>data-architect</code> が台帳差分・ER・DDL を作り、PR を出す。データモデルの承認後に <code>system-architect</code> が構成・ADR と <strong>IaC</strong>（環境の定義）を別の PR で作る（理由は <a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §7.2）</td><td><strong>ブランチと Pull Request</strong>（<code>proposals/{案件}/</code>、本文に前提・未検証事項）</td></tr>
-<tr><td>④ 確かめる</td><td>差分・検査結果・未検証事項を読む</td><td>Hooks で機械検査を手元で走らせる（V1〜V3 は G1、V4〜V8 は G2 以降）。<code>claude-code-action</code> で L2 レビュー</td><td><strong>GitHub Actions</strong>（<code>validate</code> = V1〜V8、<code>review</code> = L2、IaC の差分）</td></tr>
-<tr><td>⑤ 決める</td><td>承認（データはスチュワード、構成はアーキ担当）か差し戻し</td><td>差し戻しを直して同じ PR に push（自動の直しは 1 回まで）</td><td><strong>ルールセット・CODEOWNERS</strong>（承認と検査合格が無いと main に入らない）</td></tr>
-<tr><td>⑥ 反映・還流</td><td>次の案件は還流した知識から始める</td><td>task-log・Memory に、読んだ知識の版と未検証事項を残す</td><td><strong>main・GitHub Pages</strong>（知識の更新・台帳と ER の公開）。<strong>AWS の環境</strong>は IaC を Actions が反映する（最初は検証環境から）。G3 で <strong>Amazon Aurora</strong>（DDL 適用）と <strong>Glue Data Catalog</strong>（同期）</td></tr>
-<tr><td>⑦ 運用する</td><td>障害の原因を判断し、顧客へ連絡する。環境の操作を 1 件ずつ承認する</td><td><strong>AWS Ops Agent</strong> と Claude Code（AWS の MCP サーバー）が読み取りで環境のデータを読み、障害の原因・対処・予防策を出す。結果を Issue に、直しを IaC・コードの PR にする（次の ①）</td><td><strong>CloudWatch・CloudTrail・AWS Ops Agent</strong>（AWS）、<strong>Issues</strong>（GitHub）</td></tr>
-</tbody></table></div>
-<ul>
-<li><strong>図の破線の箱（AWS）は後で使う。</strong> ソリューションの段の AWS は生成の段階 G3（データ管理の段階 2〜3）、環境と運用の AWS は検証環境（まだ無い。D-12）ができてからだ。未確認の点は <a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> §3 にある</li>
-<li>Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を想定している（<a href="13-data-meaning.html">データの意味の管理</a> §4.3）</li>
-<li>環境（⑥）と運用（⑦）の考え方は <a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> にある</li>
-<li>設定の細目は、AI 側が <a href="../implementation/01-claude-code.html">「AI 駆動開発の環境」</a> と <a href="../implementation/02-knowledge-generation.html">「知識からデータモデル・アプリ構成を作る」</a>、GitHub が <a href="../implementation/03-github.html">「GitHub」</a> にある（いずれもインプリメント設計）</li>
-</ul>
-<h3>1.2 段階ごとに扱う物</h3>
-<p>図の最下段「扱うもの」をファイルの名前まで開くと、次の表になる。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>段階</th><th>扱うもの</th></tr></thead><tbody>
-<tr><td>① 依頼する</td><td>Issue（ラベル <code>ai:model-gen</code>）、Issue テンプレート <code>case-intake</code></td></tr>
-<tr><td>② 知識を読む</td><td><code>knowledge/</code> の <code>business/*.yaml</code>（業務の知識 K1）・<code>model/entities/*.yaml</code>（エンティティ台帳 K3）・<code>rules/</code> <code>arch/</code> <code>decisions/</code>（判定ルール・アーキ標準・決定と未決の K4〜K6）、<code>CLAUDE.md</code>・<code>.claude/</code>。読んだファイルの一覧は PR 本文に載せる</td></tr>
-<tr><td>③ 作る</td><td><code>proposals/{案件}/</code> の <code>entities-diff.yaml</code>（台帳の差分と判定の根拠）・ER 図・<strong>DDL 案</strong>（表・列・制約・RLS。<a href="../implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §5.6 の案を採る場合は、台帳の YAML から生成器が作る）、<code>arch.md</code>・<code>adr.md</code>（別の PR）、<strong>IaC のコード</strong>（インフラのリポジトリ。書き方は N41）</td></tr>
-<tr><td>④ 確かめる</td><td>検査のプログラム <code>tools/validate/</code>（V1〜V8）、<code>schemas/</code>（JSON Schema）、チェック結果、L2 の講評、IaC の差分（反映の前に何が変わるか）</td></tr>
-<tr><td>⑤ 決める</td><td><code>CODEOWNERS</code>、PR のレビュー（承認の記録）</td></tr>
-<tr><td>⑥ 反映・還流</td><td><code>knowledge/</code> とタグ、<strong><code>db/migrations/</code></strong>（版番号つきの SQL）・<code>db/reference/</code>（リファレンス値。どちらも <a href="03-infrastructure.html">インフラ構成</a> §8）、台帳と ER の HTML、task-log・Memory、環境（IaC で反映した状態）</td></tr>
-<tr><td>⑦ 運用する</td><td>環境のデータ（状態・ログ・CloudTrail・費用）、調査の記録（原因・対処・予防策）、Issue（障害・改善）</td></tr>
-</tbody></table></div>
-<p><strong>図の「プログラムは未設計」は、製品のプログラム（API・画面・テスト）を指す。</strong> 直近の流れが作るのはデータモデルと構成の案までだ。プログラムを作る流れは <a href="../implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> に素案だけがある。③ の DDL 案を ⑥ の <code>db/migrations/</code> へ移す手順も未定だ（確認事項一覧の AR-06-17）。</p>
-<hr>
-<h2 id="h2">2. 近い将来（A-24）の読み方</h2>
-<p>中央の輪は、投入口から運用・監視まで回り、見つかった異常と改善の候補を次のチケットとして投入口へ戻す。<strong>レビュー・差し戻し・承認も基本は AI が行い、直らないときと例外に当たるときだけ止めて人を呼ぶ</strong>（素案）。工程の切り方と検査の置き方は案だ。</p>
-<h3>2.1 工程ごとの中身</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>工程</th><th>AI がやること</th><th>次へ流す条件（AI のレビューと承認）</th><th>人に回るとき</th></tr></thead><tbody>
-<tr><td>投入口</td><td>仕様のチケット（Issue）を受け、足りない点を問い返す（監視や定期の起動も受ける）</td><td><span class="badge b-mute">—</span></td><td>仕様が曖昧で決められない</td></tr>
-<tr><td>設計</td><td>データモデル（台帳の差分）・構成・ADR・画面の仕様と IaC を作る（<code>model-gen</code>・<code>arch-gen</code>）</td><td>設計の検査（機械検査 V1〜V8・別の AI の講評）</td><td>区分（ゴールデン／個別）の確定、会計・権限に関わる設計</td></tr>
-<tr><td>開発</td><td>API・画面・移行を作り、テストも書く</td><td>CI（型・lint・単体テスト）と、コードの AI レビュー</td><td>AI の差し戻しで直らない</td></tr>
-<tr><td>テスト</td><td>結合・E2E を動かし、受け入れの条件で判定する</td><td>受け入れ（証拠で判定。ログ・画面）</td><td>受け入れの条件そのものが合わない</td></tr>
-<tr><td>リリース</td><td>Actions が IaC とアプリを本番 AWS（ECS・Aurora）へ反映する。PoC は Vercel（D-12）</td><td>段階反映（少しずつ出し、AI が判定し、悪ければ戻す）</td><td>戻しても直らない。本番環境に触れる IaC の変更（人へ回す範囲は N42。確認事項一覧の AR-06-46）</td></tr>
-<tr><td>打鍵</td><td><strong>Playwright で画面を操作し、録画・画面・ログを残す</strong>。段階反映で一部に出したあと、全体に広げる前に行う案</td><td><span class="badge b-mute">—</span></td><td><strong>人が後から結果を確認する</strong></td></tr>
-<tr><td>運用・監視</td><td>CloudWatch で見張り、AWS Ops Agent が障害を調べて原因・予防策を出し、異常・改善の候補をチケットにする</td><td><span class="badge b-mute">—</span></td><td>障害の原因の判断、本番環境の操作の承認（案。N42）</td></tr>
-</tbody></table></div>
-<ul>
-<li>工程の間の関門は 4 つだ。作るのは Claude Code、レビューするのは作り手と別の AI で、観点表で講評する。基準を満たせば AI が承認して次へ流す</li>
-<li>打鍵を本番で行うか、検証環境で行うかは未決だ（確認事項一覧の AR-06-37）</li>
-<li>打鍵の結果の確認は、全体への反映を止めない案だ。おかしければ人が差し戻して反映を戻す（確認事項一覧の AR-06-39）</li>
-<li>直近の「人の受入」（Gherkin の仕様書から作り E2E まで通した物を、人がエビデンスで受け入れる）は、マージの前に置く別の関門だ（<a href="../implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> §6.4）。近い将来に AI の承認へ移すかは未決だ（N33 の候補、確認事項一覧の AR-06-39）</li>
-<li>チームの構成は <a href="../implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> にある</li>
-</ul>
-<h3>2.2 人の仕事（図の上段）</h3>
-<p>担うのは PM・開発担当者・業務の担当だ。誰が何を受け持つかは決めていない。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>人の仕事</th><th>中身</th><th>図の線</th></tr></thead><tbody>
-<tr><td>知識ベースを整理する</td><td>過去の受託・SES・自社の案件を、顧客を特定しない形で知識にする（過去の受託・SES の業務知識 K9。使ってよい範囲は N31）。AI が出した改善案をチェックして取り込む</td><td>知識ベースへ</td></tr>
-<tr><td>次のアプリの仕様と事業を考える</td><td>何を作るか・順番・価格。意図と受け入れの条件を書く（AI が問い返す。グリル）</td><td>投入口へ</td></tr>
-<tr><td>ループ中の例外を確認・判断する</td><td>ラインが止めて呼んだときだけ見る。決めたことは知識に戻す</td><td>例外の呼び出しから</td></tr>
-<tr><td>打鍵の結果を確認する</td><td>AI が残した録画・画面・ログを見る。おかしければ差し戻す</td><td>打鍵の工程と行き来</td></tr>
-</tbody></table></div>
-<p>何が例外に当たるか（案。N33）は <a href="10-software-factory.html">ソフトウェアファクトリーの検討</a> §5 にある。</p>
-<h3>2.3 知識ベース（図の左）</h3>
-<p>知識ベースは AWS に置く案だ（オーナー方針）。置くのは製品・過去の案件・開発の仕方・環境の知識で、中身は <a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §3.1 の K1〜K11 だ（K10・K11 は案）。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>AWS のサービス</th><th>置くもの（案）</th><th>根拠・未確認</th></tr></thead><tbody>
-<tr><td>Amazon S3</td><td>過去案件の資料・知識のファイル（YAML・文書）</td><td>置き方は設計していない</td></tr>
-<tr><td>AWS Glue</td><td>Data Catalog にメタデータ（用語・台帳・業務文脈）</td><td>データ管理の段階 2〜3。業務文脈の機能が東京で使えるかは未確認（<a href="13-data-meaning.html">データの意味の管理</a> §5.1）</td></tr>
-<tr><td>Amazon Aurora</td><td>実物のスキーマ・リファレンス値</td><td><a href="03-infrastructure.html">インフラ構成</a> §8</td></tr>
-</tbody></table></div>
-<ul>
-<li>図の知識ベースから投入口への線は、ループの各工程が、ハーネス（Skill・ルール）を通して要る知識だけを読むことを表す</li>
-<li>版と承認は GitHub で持ち、Actions で AWS へ同期する。<strong>知識の正本を AWS 側に移すかは決めていない</strong>（定義の原本を GitHub に置くか（N7）の範囲を知識ベース全体に広げるかも未決。確認事項一覧の AR-06-36）</li>
-</ul>
-<h3>2.4 ラインを直すループと土台（図の下段）</h3>
-<p>ラインを直すループは、実行の記録から AI が改善案を出し、人が取り込むかを決める流れだ。手順は <a href="10-software-factory.html">ソフトウェアファクトリーの検討</a> §3、土台の部品（ハーネス・GitHub・ランナーなど）は同書 §2 にある。</p>
-<hr>
-<h2 id="h3">3. 用語</h2>
-<p>この 4 頁（将来像・本書・ソフトウェアファクトリー・環境と運用）で使う言葉だ。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>用語</th><th>意味</th></tr></thead><tbody>
-<tr><td><strong>RLS</strong></td><td>Row Level Security（行レベルセキュリティ）。PostgreSQL の機能。表ごとに「この利用者が読める・書ける行」の条件（ポリシー）を DB に置き、SQL に条件（WHERE）を書き忘れても、条件に合わない行は返さず、書き込ませない。本製品では全テーブルに <code>tenant_id</code> を持たせ、ほかのテナント（顧客企業）の行を見せない使い方を想定している（方式は Q-03: マルチテナントの分離水準）。表の所有者は既定で RLS を素通りするので、<code>FORCE ROW LEVEL SECURITY</code> を付ける（<a href="03-infrastructure.html">インフラ構成</a> §8.2・§10）</td></tr>
-<tr><td>ブループリント</td><td>人・AI（Claude Code）・ソリューション（GitHub・AWS）の役割を段階ごとに並べた全体の型（AI 駆動開発のブループリント。図 A-10）</td></tr>
-<tr><td>知識（knowledge/）</td><td>Claude Code に渡す、業務・データ・アーキ・判断の構造化された情報</td></tr>
-<tr><td>メタモデル</td><td>知識どうしのつながり（何が何を指すか）の型。知識のメタモデル（図 A-11）</td></tr>
-<tr><td>提案</td><td>Claude Code が作り、PR で出す差分。承認されるまでは正本ではない</td></tr>
-<tr><td>還流</td><td>承認された差分が知識に戻り、次の案件の入力になること</td></tr>
-<tr><td>再現テスト</td><td>仕分け結果を伏せて知識から作り直させ、手で書いたものと比べる確かめ方</td></tr>
-<tr><td>ソフトウェアファクトリー</td><td>工場とも。定義は <a href="10-software-factory.html">ソフトウェアファクトリーの検討</a> §1</td></tr>
-<tr><td>ループ</td><td>AI が「調べる → 変える → 確かめる」を判定基準まで繰り返すこと。1 回の実行は人を待たずに終わる</td></tr>
-<tr><td>AI の自動ループ</td><td>GrowthNow のソフトウェアファクトリー（図 A-24）の中段。工程を回り、運用の結果が次のチケットとして投入口へ戻る周回。工程の中の「作る → レビュー → 承認／差し戻し」（上の「ループ」）とも、ラインを直すループ（外側のループ）とも別</td></tr>
-<tr><td>ハーネス</td><td>ループを囲む決まりと仕掛け（ルール・Skill・検査・ツールと権限・隔離）</td></tr>
-<tr><td>トリガー</td><td>人の代わりに実行を始めるきっかけ（Issue のラベル・cron・アラート・PR）</td></tr>
-<tr><td>ランナー</td><td>1 回の実行に使う使い捨ての環境。記憶を持たない</td></tr>
-<tr><td>ライト／ダーク</td><td>ライトは人がレビューしてからマージ、ダークは条件を満たせば人を通さず自動でマージ（Addy Osmani の呼び方）</td></tr>
-<tr><td>バックプレッシャー</td><td>任せる量を、安く確実に確かめられる量までに抑えること</td></tr>
-<tr><td>理解負債</td><td>コードの量と、人が理解している量の差。テストが通っていてもたまる</td></tr>
-<tr><td>打鍵</td><td>画面を実際に操作して動きを確かめること。近い将来は AI が Playwright で行い、人は結果を確認する（Sae 氏の記事の「打検」＝缶を叩いて中の異常を聞き分ける検査、に近い）</td></tr>
-<tr><td>グリル</td><td>作り始める前に AI に質問させ、議論してから意図と判定基準を決める進め方（Matt Pocock の grill-me）</td></tr>
-<tr><td>ラチェット</td><td>定期的に小さな改善（lint 1 件など）を入れ、品質を後戻りさせない仕組み</td></tr>
-<tr><td>外側のループ</td><td>ラインを直すループ（§2.4）</td></tr>
-<tr><td>CODEOWNERS</td><td>GitHub で、パスごとにレビューする人を決めるファイル</td></tr>
-<tr><td>ルールセット</td><td>GitHub で、main への変更の条件（PR 必須・検査必須など）を決める設定</td></tr>
-</tbody></table></div>
-<hr>
-<h2 id="h4">この文書の管理</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
-<tr><td>作成日</td><td>2026-12-31（AI 駆動開発の将来像から分けた）</td></tr>
-<tr><td>ドキュメント種別</td><td>調べる頁（将来像の細目。素案。<strong>決まったものではない</strong>）</td></tr>
-<tr><td>文書 ID</td><td><strong>AR-09</strong></td></tr>
-<tr><td>元の文書</td><td><strong>AR-06</strong></td></tr>
-<tr><td>領域</td><td>AI 駆動開発</td></tr>
-<tr><td>段階</td><td>事前整理</td></tr>
-<tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>対象</td><td>図 A-10・A-24 の段階・工程ごとの担当・道具・扱う物と、用語</td></tr>
-<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a>（元の頁） / <a href="10-software-factory.html">ソフトウェアファクトリーの検討</a> / <a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a></td></tr>
-</tbody></table></div>
-<h3>文書の立ち位置</h3>
+  <h3>文書の立ち位置</h3>
 <!-- diagram:o-01 -->
 <div class="fig">
 <svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
@@ -560,7 +421,147 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>この文書</strong>: <a href="../architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>から分けた頁。図では、元の文書を太い枠で示す。</p>
 <!-- /diagram:o-01 -->
-  <p class="updated">生成: 2026-12-31 23:16</p>
+<hr>
+<p><strong>目的</strong>: 図 A-10（直近）と図 A-24（近い将来）を見ながら、段階・工程ごとの担当・道具・扱う物と、用語の意味を引くための頁だ。</p>
+<p><strong>背景</strong>: 2 枚の図は <a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §2 にある。図には短い言葉しか載せていないので、細目をここに分けた。</p>
+<p><strong>伝えること</strong>:</p>
+<ol>
+<li>直近の図は 7 段階で、どの段階も人・AI・ソリューションの 3 つで読む</li>
+<li>近い将来の図は AI のループの工程で、人に回る条件と一緒に読む（素案）</li>
+<li>どちらもまだ作っていない。表は部品が揃ったときの姿だ</li>
+</ol>
+<h2 id="h0">どこを見るか</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>見る所</th><th>知りたいこと</th></tr></thead><tbody>
+<tr><td>§1.1</td><td>直近の段階ごとに、誰が何をし、どの製品を使うか</td></tr>
+<tr><td>§1.2</td><td>直近の段階ごとに、どのファイルを読み書きするか</td></tr>
+<tr><td>§2.1</td><td>近い将来の工程ごとに、AI がやることと、人に回る条件</td></tr>
+<tr><td>§2.2</td><td>近い将来に人が受け持つ仕事</td></tr>
+<tr><td>§2.3</td><td>近い将来の知識ベースを、AWS のどこに置くか</td></tr>
+<tr><td>§3</td><td>言葉の意味</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h1">1. 直近（A-10）の読み方</h2>
+<p>人が依頼し、AI が案を作り、人が決める。すべての部品が揃う生成の段階 G2 以降の姿で、いまはどれも作っていない（確認事項一覧の AR-06-1）。</p>
+<h3>1.1 段階ごとの担当と道具</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>段階</th><th>人（決める・承認する）</th><th>AI＝Claude Code（読む・作る・確かめる）</th><th>ソリューション（置く・つなぐ・守る）</th></tr></thead><tbody>
+<tr><td>① 依頼する</td><td>PM が案件・要求を Issue に書く</td><td>Skill <code>model-gen</code> が Issue を読み、<code>gh</code> でブランチを切る</td><td><strong>GitHub Issues・Projects</strong>（Issue テンプレート・案件ボード）</td></tr>
+<tr><td>② 知識を読む</td><td>業務の担当が用語・業務フローを PR で直す（ふだんの保守）</td><td>Skill が読む範囲を決め、<strong>読んだファイルの一覧を記録する</strong>。CLAUDE.md とルールも読む</td><td><strong>リポジトリの <code>knowledge/</code></strong>（main が正本、タグで版）。G3 で <strong>AWS Glue Data Catalog</strong> の検索 API</td></tr>
+<tr><td>③ 作る</td><td><span class="badge b-mute">—</span></td><td>Subagent <code>data-architect</code> が台帳差分・ER・DDL を作り、PR を出す。データモデルの承認後に <code>system-architect</code> が構成・ADR と <strong>IaC</strong>（環境の定義）を別の PR で作る（理由は <a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §7.2）</td><td><strong>ブランチと Pull Request</strong>（<code>proposals/{案件}/</code>、本文に前提・未検証事項）</td></tr>
+<tr><td>④ 確かめる</td><td>差分・検査結果・未検証事項を読む</td><td>Hooks で機械検査を手元で走らせる（V1〜V3 は G1、V4〜V8 は G2 以降）。<code>claude-code-action</code> で L2 レビュー</td><td><strong>GitHub Actions</strong>（<code>validate</code> = V1〜V8、<code>review</code> = L2、IaC の差分）</td></tr>
+<tr><td>⑤ 決める</td><td>承認（データはスチュワード、構成はアーキ担当）か差し戻し</td><td>差し戻しを直して同じ PR に push（自動の直しは 1 回まで）</td><td><strong>ルールセット・CODEOWNERS</strong>（承認と検査合格が無いと main に入らない）</td></tr>
+<tr><td>⑥ 反映・還流</td><td>次の案件は還流した知識から始める</td><td>task-log・Memory に、読んだ知識の版と未検証事項を残す</td><td><strong>main・GitHub Pages</strong>（知識の更新・台帳と ER の公開）。<strong>AWS の環境</strong>は IaC を Actions が反映する（最初は検証環境から）。G3 で <strong>Amazon Aurora</strong>（DDL 適用）と <strong>Glue Data Catalog</strong>（同期）</td></tr>
+<tr><td>⑦ 運用する</td><td>障害の原因を判断し、顧客へ連絡する。環境の操作を 1 件ずつ承認する</td><td><strong>AWS Ops Agent</strong> と Claude Code（AWS の MCP サーバー）が読み取りで環境のデータを読み、障害の原因・対処・予防策を出す。結果を Issue に、直しを IaC・コードの PR にする（次の ①）</td><td><strong>CloudWatch・CloudTrail・AWS Ops Agent</strong>（AWS）、<strong>Issues</strong>（GitHub）</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>図の破線の箱（AWS）は後で使う。</strong> ソリューションの段の AWS は生成の段階 G3（データ管理の段階 2〜3）、環境と運用の AWS は検証環境（まだ無い。D-12）ができてからだ。未確認の点は <a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> §3 にある</li>
+<li>Claude Code から Glue を引くのは、Skill から検索 API を呼ぶ形を想定している（<a href="13-data-meaning.html">データの意味の管理</a> §4.3）</li>
+<li>環境（⑥）と運用（⑦）の考え方は <a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a> にある</li>
+<li>設定の細目は、AI 側が <a href="../implementation/01-claude-code.html">「AI 駆動開発の環境」</a> と <a href="../implementation/02-knowledge-generation.html">「知識からデータモデル・アプリ構成を作る」</a>、GitHub が <a href="../implementation/03-github.html">「GitHub」</a> にある（いずれもインプリメント設計）</li>
+</ul>
+<h3>1.2 段階ごとに扱う物</h3>
+<p>図の最下段「扱うもの」をファイルの名前まで開くと、次の表になる。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>段階</th><th>扱うもの</th></tr></thead><tbody>
+<tr><td>① 依頼する</td><td>Issue（ラベル <code>ai:model-gen</code>）、Issue テンプレート <code>case-intake</code></td></tr>
+<tr><td>② 知識を読む</td><td><code>knowledge/</code> の <code>business/*.yaml</code>（業務の知識 K1）・<code>model/entities/*.yaml</code>（エンティティ台帳 K3）・<code>rules/</code> <code>arch/</code> <code>decisions/</code>（判定ルール・アーキ標準・決定と未決の K4〜K6）、<code>CLAUDE.md</code>・<code>.claude/</code>。読んだファイルの一覧は PR 本文に載せる</td></tr>
+<tr><td>③ 作る</td><td><code>proposals/{案件}/</code> の <code>entities-diff.yaml</code>（台帳の差分と判定の根拠）・ER 図・<strong>DDL 案</strong>（表・列・制約・RLS。<a href="../implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> §5.6 の案を採る場合は、台帳の YAML から生成器が作る）、<code>arch.md</code>・<code>adr.md</code>（別の PR）、<strong>IaC のコード</strong>（インフラのリポジトリ。書き方は N41）</td></tr>
+<tr><td>④ 確かめる</td><td>検査のプログラム <code>tools/validate/</code>（V1〜V8）、<code>schemas/</code>（JSON Schema）、チェック結果、L2 の講評、IaC の差分（反映の前に何が変わるか）</td></tr>
+<tr><td>⑤ 決める</td><td><code>CODEOWNERS</code>、PR のレビュー（承認の記録）</td></tr>
+<tr><td>⑥ 反映・還流</td><td><code>knowledge/</code> とタグ、<strong><code>db/migrations/</code></strong>（版番号つきの SQL）・<code>db/reference/</code>（リファレンス値。どちらも <a href="03-infrastructure.html">インフラ構成</a> §8）、台帳と ER の HTML、task-log・Memory、環境（IaC で反映した状態）</td></tr>
+<tr><td>⑦ 運用する</td><td>環境のデータ（状態・ログ・CloudTrail・費用）、調査の記録（原因・対処・予防策）、Issue（障害・改善）</td></tr>
+</tbody></table></div>
+<p><strong>図の「プログラムは未設計」は、製品のプログラム（API・画面・テスト）を指す。</strong> 直近の流れが作るのはデータモデルと構成の案までだ。プログラムを作る流れは <a href="../implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> に素案だけがある。③ の DDL 案を ⑥ の <code>db/migrations/</code> へ移す手順も未定だ（確認事項一覧の AR-06-17）。</p>
+<hr>
+<h2 id="h2">2. 近い将来（A-24）の読み方</h2>
+<p>中央の輪は、投入口から運用・監視まで回り、見つかった異常と改善の候補を次のチケットとして投入口へ戻す。<strong>レビュー・差し戻し・承認も基本は AI が行い、直らないときと例外に当たるときだけ止めて人を呼ぶ</strong>（素案）。工程の切り方と検査の置き方は案だ。</p>
+<h3>2.1 工程ごとの中身</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>工程</th><th>AI がやること</th><th>次へ流す条件（AI のレビューと承認）</th><th>人に回るとき</th></tr></thead><tbody>
+<tr><td>投入口</td><td>仕様のチケット（Issue）を受け、足りない点を問い返す（監視や定期の起動も受ける）</td><td><span class="badge b-mute">—</span></td><td>仕様が曖昧で決められない</td></tr>
+<tr><td>設計</td><td>データモデル（台帳の差分）・構成・ADR・画面の仕様と IaC を作る（<code>model-gen</code>・<code>arch-gen</code>）</td><td>設計の検査（機械検査 V1〜V8・別の AI の講評）</td><td>区分（ゴールデン／個別）の確定、会計・権限に関わる設計</td></tr>
+<tr><td>開発</td><td>API・画面・移行を作り、テストも書く</td><td>CI（型・lint・単体テスト）と、コードの AI レビュー</td><td>AI の差し戻しで直らない</td></tr>
+<tr><td>テスト</td><td>結合・E2E を動かし、受け入れの条件で判定する</td><td>受け入れ（証拠で判定。ログ・画面）</td><td>受け入れの条件そのものが合わない</td></tr>
+<tr><td>リリース</td><td>Actions が IaC とアプリを本番 AWS（ECS・Aurora）へ反映する。PoC は Vercel（D-12）</td><td>段階反映（少しずつ出し、AI が判定し、悪ければ戻す）</td><td>戻しても直らない。本番環境に触れる IaC の変更（人へ回す範囲は N42。確認事項一覧の AR-06-46）</td></tr>
+<tr><td>打鍵</td><td><strong>Playwright で画面を操作し、録画・画面・ログを残す</strong>。段階反映で一部に出したあと、全体に広げる前に行う案</td><td><span class="badge b-mute">—</span></td><td><strong>人が後から結果を確認する</strong></td></tr>
+<tr><td>運用・監視</td><td>CloudWatch で見張り、AWS Ops Agent が障害を調べて原因・予防策を出し、異常・改善の候補をチケットにする</td><td><span class="badge b-mute">—</span></td><td>障害の原因の判断、本番環境の操作の承認（案。N42）</td></tr>
+</tbody></table></div>
+<ul>
+<li>工程の間の関門は 4 つだ。作るのは Claude Code、レビューするのは作り手と別の AI で、観点表で講評する。基準を満たせば AI が承認して次へ流す</li>
+<li>打鍵を本番で行うか、検証環境で行うかは未決だ（確認事項一覧の AR-06-37）</li>
+<li>打鍵の結果の確認は、全体への反映を止めない案だ。おかしければ人が差し戻して反映を戻す（確認事項一覧の AR-06-39）</li>
+<li>直近の「人の受入」（Gherkin の仕様書から作り E2E まで通した物を、人がエビデンスで受け入れる）は、マージの前に置く別の関門だ（<a href="../implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> §6.4）。近い将来に AI の承認へ移すかは未決だ（N33 の候補、確認事項一覧の AR-06-39）</li>
+<li>チームの構成は <a href="../implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a> にある</li>
+</ul>
+<h3>2.2 人の仕事（図の上段）</h3>
+<p>担うのは PM・開発担当者・業務の担当だ。誰が何を受け持つかは決めていない。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>人の仕事</th><th>中身</th><th>図の線</th></tr></thead><tbody>
+<tr><td>知識ベースを整理する</td><td>過去の受託・SES・自社の案件を、顧客を特定しない形で知識にする（過去の受託・SES の業務知識 K9。使ってよい範囲は N31）。AI が出した改善案をチェックして取り込む</td><td>知識ベースへ</td></tr>
+<tr><td>次のアプリの仕様と事業を考える</td><td>何を作るか・順番・価格。意図と受け入れの条件を書く（AI が問い返す。グリル）</td><td>投入口へ</td></tr>
+<tr><td>ループ中の例外を確認・判断する</td><td>ラインが止めて呼んだときだけ見る。決めたことは知識に戻す</td><td>例外の呼び出しから</td></tr>
+<tr><td>打鍵の結果を確認する</td><td>AI が残した録画・画面・ログを見る。おかしければ差し戻す</td><td>打鍵の工程と行き来</td></tr>
+</tbody></table></div>
+<p>何が例外に当たるか（案。N33）は <a href="10-software-factory.html">ソフトウェアファクトリーの検討</a> §5 にある。</p>
+<h3>2.3 知識ベース（図の左）</h3>
+<p>知識ベースは AWS に置く案だ（オーナー方針）。置くのは製品・過去の案件・開発の仕方・環境の知識で、中身は <a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §3.1 の K1〜K11 だ（K10・K11 は案）。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>AWS のサービス</th><th>置くもの（案）</th><th>根拠・未確認</th></tr></thead><tbody>
+<tr><td>Amazon S3</td><td>過去案件の資料・知識のファイル（YAML・文書）</td><td>置き方は設計していない</td></tr>
+<tr><td>AWS Glue</td><td>Data Catalog にメタデータ（用語・台帳・業務文脈）</td><td>データ管理の段階 2〜3。業務文脈の機能が東京で使えるかは未確認（<a href="13-data-meaning.html">データの意味の管理</a> §5.1）</td></tr>
+<tr><td>Amazon Aurora</td><td>実物のスキーマ・リファレンス値</td><td><a href="03-infrastructure.html">インフラ構成</a> §8</td></tr>
+</tbody></table></div>
+<ul>
+<li>図の知識ベースから投入口への線は、ループの各工程が、ハーネス（Skill・ルール）を通して要る知識だけを読むことを表す</li>
+<li>版と承認は GitHub で持ち、Actions で AWS へ同期する。<strong>知識の正本を AWS 側に移すかは決めていない</strong>（定義の原本を GitHub に置くか（N7）の範囲を知識ベース全体に広げるかも未決。確認事項一覧の AR-06-36）</li>
+</ul>
+<h3>2.4 ラインを直すループと土台（図の下段）</h3>
+<p>ラインを直すループは、実行の記録から AI が改善案を出し、人が取り込むかを決める流れだ。手順は <a href="10-software-factory.html">ソフトウェアファクトリーの検討</a> §3、土台の部品（ハーネス・GitHub・ランナーなど）は同書 §2 にある。</p>
+<hr>
+<h2 id="h3">3. 用語</h2>
+<p>この 4 頁（将来像・本書・ソフトウェアファクトリー・環境と運用）で使う言葉だ。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>用語</th><th>意味</th></tr></thead><tbody>
+<tr><td><strong>RLS</strong></td><td>Row Level Security（行レベルセキュリティ）。PostgreSQL の機能。表ごとに「この利用者が読める・書ける行」の条件（ポリシー）を DB に置き、SQL に条件（WHERE）を書き忘れても、条件に合わない行は返さず、書き込ませない。本製品では全テーブルに <code>tenant_id</code> を持たせ、ほかのテナント（顧客企業）の行を見せない使い方を想定している（方式は Q-03: マルチテナントの分離水準）。表の所有者は既定で RLS を素通りするので、<code>FORCE ROW LEVEL SECURITY</code> を付ける（<a href="03-infrastructure.html">インフラ構成</a> §8.2・§10）</td></tr>
+<tr><td>ブループリント</td><td>人・AI（Claude Code）・ソリューション（GitHub・AWS）の役割を段階ごとに並べた全体の型（AI 駆動開発のブループリント。図 A-10）</td></tr>
+<tr><td>知識（knowledge/）</td><td>Claude Code に渡す、業務・データ・アーキ・判断の構造化された情報</td></tr>
+<tr><td>メタモデル</td><td>知識どうしのつながり（何が何を指すか）の型。知識のメタモデル（図 A-11）</td></tr>
+<tr><td>提案</td><td>Claude Code が作り、PR で出す差分。承認されるまでは正本ではない</td></tr>
+<tr><td>還流</td><td>承認された差分が知識に戻り、次の案件の入力になること</td></tr>
+<tr><td>再現テスト</td><td>仕分け結果を伏せて知識から作り直させ、手で書いたものと比べる確かめ方</td></tr>
+<tr><td>ソフトウェアファクトリー</td><td>工場とも。定義は <a href="10-software-factory.html">ソフトウェアファクトリーの検討</a> §1</td></tr>
+<tr><td>ループ</td><td>AI が「調べる → 変える → 確かめる」を判定基準まで繰り返すこと。1 回の実行は人を待たずに終わる</td></tr>
+<tr><td>AI の自動ループ</td><td>GrowthNow のソフトウェアファクトリー（図 A-24）の中段。工程を回り、運用の結果が次のチケットとして投入口へ戻る周回。工程の中の「作る → レビュー → 承認／差し戻し」（上の「ループ」）とも、ラインを直すループ（外側のループ）とも別</td></tr>
+<tr><td>ハーネス</td><td>ループを囲む決まりと仕掛け（ルール・Skill・検査・ツールと権限・隔離）</td></tr>
+<tr><td>トリガー</td><td>人の代わりに実行を始めるきっかけ（Issue のラベル・cron・アラート・PR）</td></tr>
+<tr><td>ランナー</td><td>1 回の実行に使う使い捨ての環境。記憶を持たない</td></tr>
+<tr><td>ライト／ダーク</td><td>ライトは人がレビューしてからマージ、ダークは条件を満たせば人を通さず自動でマージ（Addy Osmani の呼び方）</td></tr>
+<tr><td>バックプレッシャー</td><td>任せる量を、安く確実に確かめられる量までに抑えること</td></tr>
+<tr><td>理解負債</td><td>コードの量と、人が理解している量の差。テストが通っていてもたまる</td></tr>
+<tr><td>打鍵</td><td>画面を実際に操作して動きを確かめること。近い将来は AI が Playwright で行い、人は結果を確認する（Sae 氏の記事の「打検」＝缶を叩いて中の異常を聞き分ける検査、に近い）</td></tr>
+<tr><td>グリル</td><td>作り始める前に AI に質問させ、議論してから意図と判定基準を決める進め方（Matt Pocock の grill-me）</td></tr>
+<tr><td>ラチェット</td><td>定期的に小さな改善（lint 1 件など）を入れ、品質を後戻りさせない仕組み</td></tr>
+<tr><td>外側のループ</td><td>ラインを直すループ（§2.4）</td></tr>
+<tr><td>CODEOWNERS</td><td>GitHub で、パスごとにレビューする人を決めるファイル</td></tr>
+<tr><td>ルールセット</td><td>GitHub で、main への変更の条件（PR 必須・検査必須など）を決める設定</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h4">この文書の管理</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-31（AI 駆動開発の将来像から分けた）</td></tr>
+<tr><td>ドキュメント種別</td><td>調べる頁（将来像の細目。素案。<strong>決まったものではない</strong>）</td></tr>
+<tr><td>文書 ID</td><td><strong>AR-09</strong></td></tr>
+<tr><td>元の文書</td><td><strong>AR-06</strong></td></tr>
+<tr><td>領域</td><td>AI 駆動開発</td></tr>
+<tr><td>段階</td><td>事前整理</td></tr>
+<tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>対象</td><td>図 A-10・A-24 の段階・工程ごとの担当・道具・扱う物と、用語</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a>（元の頁） / <a href="10-software-factory.html">ソフトウェアファクトリーの検討</a> / <a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a></td></tr>
+</tbody></table></div>
+  <p class="updated">生成: 2027-01-01 00:25</p>
 </div>
 
 <div id="figBar">
