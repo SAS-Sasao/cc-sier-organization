@@ -110,7 +110,7 @@ function oneScreen() {
       label: (s.getAttribute('aria-label') ?? '').slice(0, 20),
       height: Math.round(bar + (w ?? s.parentElement).getBoundingClientRect().height),
       k,
-      full: parseFloat(getComputedStyle(s).maxWidth) / s.viewBox.baseVal.width,      // 縮めないときの倍率
+      full: s.dataset.small ? parseFloat(getComputedStyle(s).maxWidth) / s.viewBox.baseVal.width : 1,      // 縮めないときの倍率。例外の図のほかは、どれも等倍
       name: Number(s.dataset.name),              // 図の道具が書いた、一番小さい箱の名前の大きさ
       width: Math.round(r.width),
       long: s.viewBox.baseVal.width > r.width + 1 && s.viewBox.baseVal.width > 1084,

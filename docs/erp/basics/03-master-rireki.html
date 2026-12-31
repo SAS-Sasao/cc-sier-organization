@@ -221,6 +221,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .fig>svg.fit{--used:89px;max-height:max(400px,calc(100vh - var(--used)));max-height:max(400px,calc(100dvh - var(--used)));}
   .fig-switch>.fig>svg.fit{--used:117px;}
 }
+/* 縮めない画面（スマートフォン・低い画面・倍率を上げたとき）: 横長の図も字を小さくせず、横に送って見る。
+   全体を 1 枚で見せる図（data-small。字が小さい例外）は、今までの幅のまま */
+@media screen and (max-width:1124.98px), screen and (max-height:559.98px){
+  .fig.wide>svg.fit:not([data-small]){min-width:calc(var(--vb)*1px) !important;max-width:calc(var(--vb)*1px) !important;}
+}
 /* 広い画面: 白い紙を画面に合わせて広げ、横長の図だけが使う。文章と表は今までの幅のまま、紙の中央に置く。
    紙は 1180（文章 1114 + 左右 32 + 線 2）から 1780 まで。--side は文章の左右の余白 */
 @media screen and (min-width:1367px){
@@ -607,7 +612,7 @@ WHERE valid_from &lt;= '2026-04-15'
 <tr><td>人事マスタの履歴（Q-05）/ 改修の線引き（Q-01）</td><td><a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>「全データ保有」の主張</td><td>ブループリント（画像 PDF の目視読み取り）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 01:34</p>
+  <p class="updated">生成: 2027-01-01 01:43</p>
 </div>
 
 <div id="figBar">
