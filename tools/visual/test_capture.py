@@ -232,5 +232,41 @@ class OneScreen(unittest.TestCase):
         self.assertIn("(min-width:1125px) and (min-height:560px)", FIT)
 
 
+class Readable(unittest.TestCase):
+    """字と背景の明るさの比（WCAG 2.x の AA。4.5 以上）と、スマートフォンの幅での図の字。"""
+
+    def test_背景に近い色の本文は止まる(self):
+        code, out = run('<p style="color:#888;background:#999">薄い本文</p>')
+        self.assertEqual(code, 1, out)
+        self.assertRegex(out, r"FAIL a\.html \[desktop-light\] 字「薄い本文」の色が背景に近い（比 1\.\d+")
+
+    def test_図の箱の塗りに近い色の字は止まる(self):
+        box = '<rect x="0" y="80" width="300" height="60" fill="#777"/><text x="20" y="115" font-size="14" fill="#666">沈む字</text>'
+        code, out = run(fig(400, 'class="fit" data-name="14"', inner=box))
+        self.assertEqual(code, 1, out)
+        self.assertIn("字「沈む字」の色が背景に近い", out)
+
+    def test_暗い表示だけで沈む字も止まる(self):
+        code, out = run('<p style="color:#222;background:var(--bg2)">暗いと沈む</p>')
+        self.assertEqual(code, 1, out)
+        self.assertIn("[desktop-dark] 字「暗いと沈む」", out)
+        self.assertNotIn("[desktop-light] 字「暗いと沈む」", out)
+
+    def test_絵文字だけの印は色を見ない(self):
+        code, out = run('<p><span style="color:#999;background:#999">🔴</span></p>')
+        self.assertEqual((code, "背景に近い" in out), (0, False), out)
+
+    def test_頁の色の組は明暗のどちらでも読める(self):
+        names = ("ok", "ng", "warn", "accent", "info", "muted", "accent2", "code")
+        tint = "".join(f'<p style="color:var(--{n});background:color-mix(in srgb,var(--{n}) 15%,var(--bg3))">札 {n}</p>' for n in names)
+        band = "".join(f'<p style="color:var(--{n});background:var(--bg4)">帯 {n}</p>' for n in names)
+        code, out = run(tint + band + '<p style="color:var(--muted);background:color-mix(in srgb,var(--accent) 14%,var(--bg2))">段の補足</p>')
+        self.assertEqual(code, 0, out)
+
+    def test_全体を1枚で見せる図もスマートフォンでは字を縮めない(self):
+        css = re.sub(r"\s+", " ", FIT)
+        self.assertRegex(css, r"@media screen and \(max-width:6\d\dpx\)\{ \.fig\.wide>svg\.fit\[data-small\]\{min-width:calc\(var\(--vb\)\*1px\) !important;max-width:calc\(var\(--vb\)\*1px\) !important;\}")
+
+
 if __name__ == "__main__":
     unittest.main()
