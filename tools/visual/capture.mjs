@@ -20,6 +20,9 @@ const VIEWS = [
   { name: 'mobile-light', width: 390, height: 844, scheme: 'light' },
 ];
 
+// 小さいノートパソコン（1366×768）で、ブラウザの枠を除いた表示域
+const LOW = { width: 1366, height: 625 };
+
 /** ページ内で測る。レンダリングしないと分からないものだけを見る。 */
 function probe() {
   const doc = document.documentElement;
@@ -73,6 +76,22 @@ function pressSwitch([n, k]) {
   const pressed = tabs.map((b) => b.getAttribute('aria-pressed') === 'true');
   const only = (a) => a.length === figs.length && a.every((v, i) => v === (i === k));
   return { count: figs.length, ok: only(seen) && only(pressed) };
+}
+
+/** 見えている図と、切り替えで隠れている図を 1 枚ずつ出して、上の帯と足した高さを測る。入らない物を返す。 */
+function lowScreen() {
+  const bar = document.querySelector('.topbar')?.getBoundingClientRect().height ?? 0;
+  const bad = [];
+  const check = (el, name) => {
+    const h = bar + el.getBoundingClientRect().height;
+    if (h > innerHeight) bad.push(`${name}: ${Math.round(h)}px`);
+  };
+  document.querySelectorAll('.fig>svg.fit').forEach((s) => {
+    const w = s.closest('.fig-switch');
+    if (w) w.querySelectorAll('.fig-tabs button')[[...w.querySelectorAll(':scope > .fig')].indexOf(s.parentElement)]?.click();
+    check(w ?? s.parentElement, (s.getAttribute('aria-label') ?? '').slice(0, 20));
+  });
+  return bad;
 }
 
 // 1 階層下のシリーズ（docs/erp/basics 等）も撮る。
@@ -177,6 +196,12 @@ for (const file of files) {
     });
     if (r.sameColor > 0) findings.push(`FAIL ${where} 前景色と背景色が同一の要素が ${r.sameColor} 件`);
     consoleErrors.forEach((e) => findings.push(`WARN ${where} console: ${e.slice(0, 120)}`));
+
+    // 高さの上限の付いた図（svg.fit）は、低い画面でも、上の帯・ボタン・枠と一緒に全体が見えること
+    if (v.name === 'desktop-light' && (await page.locator('svg.fit').count())) {
+      await page.setViewportSize(LOW);
+      for (const n of await page.evaluate(lowScreen)) findings.push(`FAIL ${where} 高さ ${LOW.height}px の画面に図が入らない（${n}）`);
+    }
 
     await ctx.close();
   }
