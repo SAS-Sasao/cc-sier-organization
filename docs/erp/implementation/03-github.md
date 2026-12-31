@@ -221,10 +221,12 @@
 
 ## 1. 扱う仕組み
 
-| # | 仕組み | 状況（2026-12-07 実測） | 根拠（実測） |
-|---|---|---|---|
-| L-11 | コードレビュー | 🔶 一部 | 3 層レビューは**成果物（図・文書）向け**。コード向けでない |
-| L-12 | CI/CD | 🔶 一部 | Actions は 8 本あるが運営自動化。案件用テンプレ無し |
+本書が受け持つのは、次の 2 つの工程の仕組みである（番号の L は[システムインプリメント設計](../system-implementation-design.md) §3）。
+
+| 仕組み（番号） | 状況（2026-12-07 実測） | 根拠（実測） |
+|---|---|---|
+| コードレビュー（L-11） | 🔶 一部 | 3 層レビューは**成果物（図・文書）向け**。コード向けでない |
+| CI/CD（L-12） | 🔶 一部 | Actions は 8 本あるが運営自動化。案件用テンプレ無し |
 
 ---
 
@@ -245,22 +247,33 @@
 
 ## 3. 知識と生成物を守る設定（インプリメント設計「知識からデータモデル・アプリ構成を作る」の仕組みで使う）
 
-[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) の手順 1〜9 のうち、GitHub が受け持つところの設定である。
+[AI 駆動開発の将来像](../architecture/06-ai-driven-future.md) の手順 1〜9 のうち、GitHub が受け持つところの設定である。右の列は本リポジトリでの実績で、中身は表の下の箇条にある。
 
 | 設定 | 中身 | 本リポジトリでの実績 |
 |---|---|---|
-| Issue テンプレート | `case-intake`: 対象業務・規模・既存システム・期限・依存する未決 | 無し（テンプレートは未使用） |
-| Projects | 案件ボード。手順の状態（生成中・検査中・承認待ち） | **あり**（TODO の同期で Projects v2 を使用） |
-| ブランチの命名 | `{案件}/model/{日付}`、`{案件}/arch/{日付}` | あり（`{組織}/{種別}/{日付}-{概要}`） |
-| **CODEOWNERS** | `knowledge/model/` → データスチュワード、`knowledge/arch/` → アーキ担当、`knowledge/decisions/` → PM | **無し**（2026-12-15 確認） |
-| **ルールセット（main の保護）** | PR 必須、検査 V1〜V8 の合格が必須、CODEOWNERS の承認が必須 | **無し**（ルールセット 0 件。2026-12-15 に API で確認） |
-| Actions `validate` | V1〜V8 を PR ごとに | **無し**（L0 に当たる検査はスクリプトで手元実行。Actions では動かしていない） |
-| Actions `review` | Claude による PR レビュー（L2） | **あり**（`claude-code-review.yml`） |
-| Actions `publish` | 台帳と ER を Pages に公開 | 一部（日次ダイジェスト `daily-digest-automation.yml` と TodoInsights `daily-insights-sync.yml` は Actions で HTML を作り main に commit して Pages で配信。ERP の HTML（`docs/erp/`）は手元で生成して commit しており、Actions では作っていない） |
-| Actions `sync`（G3） | Glue Data Catalog へ同期 | 無し |
+| Issue テンプレート | `case-intake`: 対象業務・規模・既存システム・期限・依存する未決 | 無し |
+| Projects | 案件ボード。手順の状態（生成中・検査中・承認待ち） | **あり** |
+| ブランチの命名 | `{案件}/model/{日付}`、`{案件}/arch/{日付}` | あり |
+| **CODEOWNERS** | `knowledge/model/` → データスチュワード、`knowledge/arch/` → アーキ担当、`knowledge/decisions/` → PM | **無し** |
+| **ルールセット（main の保護）** | PR 必須、検査 V1〜V8 の合格が必須、CODEOWNERS の承認が必須 | **無し** |
+| Actions `validate` | V1〜V8 を PR ごとに | **無し** |
+| Actions `review` | Claude による PR レビュー（3 層レビューの 3 層目 L2） | **あり** |
+| Actions `publish` | 台帳と ER を Pages に公開 | 一部 |
+| Actions `sync`（生成の段階 G3） | Glue Data Catalog へ同期 | 無し |
 | タグ（知識の版） | 生成時にどの版の知識を読んだかを PR に記録し、再現できるようにする | 無し |
 
-**CODEOWNERS とルールセットは本リポジトリで使っていない**（オーナー 1 人の運用で、承認者を分ける必要がない）。人が承認する仕組みの中心なので、G1 で最初に試す。
+本リポジトリでの実績の中身は次のとおり。
+
+- **Issue テンプレート**: テンプレートは未使用
+- **Projects**: TODO の同期で Projects v2 を使用
+- **ブランチの命名**: 本リポジトリの形は `{組織}/{種別}/{日付}-{概要}`
+- **CODEOWNERS**: 無いことを 2026-12-15 に確認
+- **ルールセット**: 0 件（2026-12-15 に API で確認）
+- **Actions `validate`**: 3 層レビューの 1 層目（L0）に当たる検査はスクリプトで手元実行。Actions では動かしていない
+- **Actions `review`**: `claude-code-review.yml`
+- **Actions `publish`**: 日次ダイジェスト（`daily-digest-automation.yml`）と TodoInsights（`daily-insights-sync.yml`）は、Actions で HTML を作り main に commit して Pages で配信。ERP の HTML（`docs/erp/`）は手元で生成して commit しており、Actions では作っていない
+
+**CODEOWNERS とルールセットは本リポジトリで使っていない**（オーナー 1 人の運用で、承認者を分ける必要がない）。人が承認する仕組みの中心なので、生成の段階 G1 で最初に試す。
 
 ---
 
