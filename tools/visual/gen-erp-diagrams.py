@@ -16,6 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from drawio2svg import drawio_svg  # noqa: E402
 from erp_icons import icon, guess  # noqa: E402
 from erp_layers import with_strip  # noqa: E402
+from erp_figs import (architecture_v2, maturity_v2, overview_v2, positioning_v2,  # noqa: E402
+                      seisan_cycles_v2, seisan_flow_all)
 
 ERP = Path("docs/erp")
 
@@ -4865,11 +4867,8 @@ if __name__ == "__main__":
                                ("o-07", dev_overview()),
                                ("a-01", with_strip(architecture(), {"L1", "GW", "L3", "L4", "L5", "L6", "X"})),
                                ("a-20", drawio_svg(A20_DRAWIO, "A20", A20_LABEL))],
-        "architecture/00-overview": [("o-01", positioning("architecture")),
-                                     ("a-20", drawio_svg(A20_DRAWIO, "A20", A20_LABEL)),
-                                     ("a-01", with_strip(architecture(), {"L1", "GW", "L3", "L4", "L5", "L6", "X"})),
-                                     ("a-02", module_maturity()),
-                                     ("a-03", drawio_svg(A03_DRAWIO, "A03", A03_LABEL))],
+        "architecture/00-overview": [("o-01", positioning_v2("architecture")), ("a-20", overview_v2()),
+                                     ("a-01", architecture_v2()), ("a-02", maturity_v2())],
         "architecture/01-business": [("y-06", business_map()), ("y-08", target_map()), ("y-07", dx_level_map()), ("y-05", biz_flow()), ("y-01", revenue_path())],
         "architecture/03-infrastructure": [("e-01", with_strip(system_landscape(), {"L1", "L2", "GW", "L3", "L4", "L5", "L6", "L7", "X"})),
                                           ("a-13", drawio_svg(A13_DRAWIO, "A13", A13_LABEL)),
@@ -4924,8 +4923,7 @@ if __name__ == "__main__":
                                    ("b-15", drawio_svg(B15_DRAWIO, "B15", B15_LABEL))],
         "basics/31-seisan-kinou": [("b-06", seisan_functions()), ("b-07", mrp_backward()),
                                    ("b-08", order_states()), ("b-09", cost_flow())],
-        "basics/32-seisan-flow": [("b-10", seisan_swim_a()), ("b-11", seisan_swim_b()),
-                                  ("b-12", seisan_cycles())],
+        "basics/32-seisan-flow": [("b-10", seisan_flow_all()), ("b-12", seisan_cycles_v2())],
     }
     # 2026-12-17 オーナー指示: サブ系の文書（アーキテクチャ 01〜06・インプリメント設計 01〜10）の冒頭にも立ち位置の図
     for sub_md in sorted(list((ERP / "architecture").glob("0[1-9]-*.md")) + list((ERP / "implementation").glob("[0-9][0-9]-*.md"))):
