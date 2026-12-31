@@ -220,7 +220,7 @@
 
 <!-- diagram:a-04 -->
 
-<svg viewBox="0 -28 1084 854" class="fit" data-name="14" data-min="8.7" role="img" aria-label="汎化したデータモデル。縦はリファレンス・リソース・関係・ビジネスルール・トランザクションと残高の 5 層、横は自社組織・取引先・品目・横断の 4 主題。升目ごとに代表の名前と件数を書き、63 件のうち MDM の外の 1 件を除く 62 件を入れた。区分はゴールデンマスタ 23、共通コード 14、共通トランザクション 4（仮）、個別アプリ 21。線は参照で、鳥の足が多の側。会社と取引先は法人を指す（推奨案。N2 で未決）。所属などの関係は会社・組織の升目を、取引口座は取引先と会社を、品目×拠点は品目と拠点を、取引条件は取引口座を、単位換算と在庫ルールは品目を、在庫の移動は品目×拠点を指す。伝票の連結は各アプリの伝票と在庫を結ぶ。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 854" class="fit" data-name="14" data-small="DMX" role="img" aria-label="汎化したデータモデル。縦はリファレンス・リソース・関係・ビジネスルール・トランザクションと残高の 5 層、横は自社組織・取引先・品目・横断の 4 主題。升目ごとに代表の名前と件数を書き、63 件のうち MDM の外の 1 件を除く 62 件を入れた。区分はゴールデンマスタ 23、共通コード 14、共通トランザクション 4（仮）、個別アプリ 21。線は参照で、鳥の足が多の側。会社と取引先は法人を指す（推奨案。N2 で未決）。所属などの関係は会社・組織の升目を、取引口座は取引先と会社を、品目×拠点は品目と拠点を、取引条件は取引口座を、単位換算と在庫ルールは品目を、在庫の移動は品目×拠点を指す。伝票の連結は各アプリの伝票と在庫を結ぶ。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aDMX" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bDMX" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="114" y="0" width="180" height="28" rx="4" fill="var(--bg4)" stroke="none"/>
   <rect x="400" y="0" width="180" height="28" rx="4" fill="var(--bg4)" stroke="none"/>

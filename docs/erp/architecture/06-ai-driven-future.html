@@ -217,7 +217,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
 }
 
-@media screen and (min-width:721px){
+@media screen and (min-width:1125px) and (min-height:560px){
   .fig>svg.fit{--used:89px;max-height:max(400px,calc(100vh - var(--used)));max-height:max(400px,calc(100dvh - var(--used)));}
   .fig-switch>.fig>svg.fit{--used:117px;}
 }
@@ -746,7 +746,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>近い将来の AI の自動ループを 1 枚にした図だ。中央の輪は投入口から下の辺を右へ進み、上の辺を左へ戻る。輪の外に、人の仕事（上）・知識ベース（左）・ラインを直すループ（下）を置いた。いちばん下は、全工程で使う土台だ。</p>
 <!-- diagram:a-24 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 838" class="fit" data-name="14" data-min="8.9" role="img" aria-label="GrowthNow のソフトウェアファクトリー（近い将来・素案）。中央は AI の自動ループで、両端を弧でつないだトラックの上に、投入口、設計、AI が承認、開発、AI が承認、テスト、AI が承認、リリース、段階反映、打鍵、運用・監視が並び、投入口へ戻る。各工程の中も AI が作る、別の AI がレビュー、承認か差し戻しを回す。例外だけループを止めて人を呼ぶ。ループの外に、人の仕事（知識ベースを整理する、次のアプリの仕様と事業を考える、例外を判断する、打鍵の結果を確認する）、知識ベース（AWS の S3・Glue Data Catalog・Aurora）、ラインを直すループ（実行の記録、定期の集計、改善案の PR、人が確かめて取り込む）がある。いちばん下は土台で、ハーネス、GitHub、GitHub Actions、Claude Code、モデル（Claude。経路は未決）、AWS Ops Agent、IaC、Playwright、ランナー（Ubuntu）、Docker。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 838" class="fit" data-name="14" data-small="A24" role="img" aria-label="GrowthNow のソフトウェアファクトリー（近い将来・素案）。中央は AI の自動ループで、両端を弧でつないだトラックの上に、投入口、設計、AI が承認、開発、AI が承認、テスト、AI が承認、リリース、段階反映、打鍵、運用・監視が並び、投入口へ戻る。各工程の中も AI が作る、別の AI がレビュー、承認か差し戻しを回す。例外だけループを止めて人を呼ぶ。ループの外に、人の仕事（知識ベースを整理する、次のアプリの仕様と事業を考える、例外を判断する、打鍵の結果を確認する）、知識ベース（AWS の S3・Glue Data Catalog・Aurora）、ラインを直すループ（実行の記録、定期の集計、改善案の PR、人が確かめて取り込む）がある。いちばん下は土台で、ハーネス、GitHub、GitHub Actions、Claude Code、モデル（Claude。経路は未決）、AWS Ops Agent、IaC、Playwright、ランナー（Ubuntu）、Docker。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA24" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA24" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M325 168 A84 114.0 0 0 0 245.1 247" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA24)"/>
   <path d="M245.1 317 A84 114.0 0 0 0 316 395.4" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA24)"/>
@@ -1403,7 +1403,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>関連</td><td><a href="../system-implementation-design.html">システムインプリメント設計</a>（AI 駆動開発の標準化 L-05・L-07・X-03・X-11） / <a href="../implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a>（本書の実装） / <a href="../implementation/03-github.html">インプリメント設計「GitHub」</a> / <a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> / <a href="02-system.html">システム構成</a></td></tr>
 </tbody></table></div>
 <p>図は <code>tools/visual/erp_figs_arch_d.py</code> で描き、<code>tools/visual/gen-erp-diagrams.py</code> で差し込む。図の AWS のアイコンは AWS Architecture Icons（公式の配布物の 2026 年 7 月 31 日の版）、ほかの製品のアイコンは Simple Icons 16.41.0 だ。出典と使用条件は <code>tools/visual/harness/templates/icons/NOTICE.md</code> にある。Playwright のロゴは playwright.dev の物（2026-12-17 取得）で、出どころは <code>tools/visual/erp_icons.py</code> にある。その使用条件は確かめていない。</p>
-  <p class="updated">生成: 2027-01-01 00:45</p>
+  <p class="updated">生成: 2027-01-01 00:48</p>
 </div>
 
 <div id="figBar">

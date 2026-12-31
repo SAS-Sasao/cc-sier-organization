@@ -550,7 +550,7 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 
 <!-- diagram:y-05 -->
 
-<svg viewBox="0 -28 1084 906" class="fit" data-name="14" data-min="8.2" role="img" aria-label="業務の流れと、工程の間の 10 箇所の人手が GrowthNow でどう変わるか。上は業務の流れで、線の番号が受け渡しの箇所。下は人手の型ごとに、いまと、GrowthNow を入れた後と、変わること。いまは想定で、7 番は未確認。連携はまだ作っていない。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 906" class="fit" data-name="14" data-small="HO" role="img" aria-label="業務の流れと、工程の間の 10 箇所の人手が GrowthNow でどう変わるか。上は業務の流れで、線の番号が受け渡しの箇所。下は人手の型ごとに、いまと、GrowthNow を入れた後と、変わること。いまは想定で、7 番は未確認。連携はまだ作っていない。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aHO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bHO" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="22" y="0" width="1062" height="46" fill="var(--bg2)" stroke="var(--border)"/>
   <rect x="22" y="0" width="80" height="46" fill="var(--bg4)" stroke="var(--border)"/>

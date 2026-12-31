@@ -220,7 +220,7 @@
 
 <!-- diagram:a-19 -->
 
-<svg viewBox="0 -28 1084 1066" class="fit" data-name="14" data-min="7" role="img" aria-label="システム構成のレイヤー。上から利用者、拡張・自動化、入口、業務アプリ、サービス HUB、データ基盤、分析、実行基盤の順で、下に横断の 3 帯。同期は入口を通り、業務アプリは自分のスキーマだけを読み書きし、会計への書き込みは仕訳ゲートウェイの 1 経路。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 1066" class="fit" data-name="14" data-small="A19" role="img" aria-label="システム構成のレイヤー。上から利用者、拡張・自動化、入口、業務アプリ、サービス HUB、データ基盤、分析、実行基盤の順で、下に横断の 3 帯。同期は入口を通り、業務アプリは自分のスキーマだけを読み書きし、会計への書き込みは仕訳ゲートウェイの 1 経路。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA19" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA19" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="8" y="0" width="1068" height="62" rx="4" fill="var(--bg4)" stroke="none"/>
   <rect x="8" y="68" width="1068" height="66" rx="4" fill="var(--bg4)" stroke="none"/>

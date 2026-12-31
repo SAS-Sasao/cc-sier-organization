@@ -17,6 +17,7 @@
 - 線の両端は、箱か枠の辺（または合流する別の線）に触れている。相手が段の全体のときは target() で枠を引いて、その辺に付ける
 - 色は CSS 変数だけ（明るい表示と暗い表示の両方で読める）
 """
+import json
 import pathlib
 import re
 import sys
@@ -36,11 +37,9 @@ NO_HEAD = "・、。，．）」』】〉？！ー々ぁぃぅぇぉっゃゅょ
 # 小さいノートパソコン（1366×768）の表示域 625 から、上の帯 49・枠 30・すき間 10 を引いた、図に使える高さ
 LOW_H = 625 - 89
 NAME_MIN = 9                 # 縮めた後の箱の名前の下限（px）
-# 9px を下回ってよい図: uid → (下限の px, 理由)。増やさない。組み直したら消す
-REDO = "横長への組み直しを待っている"
-SMALL_OK = {"OV": (7.5, "全体の詳細を 1 枚で見せる図。拡大で読む"), "OT": (7.5, "全体の詳細を 1 枚で見せる図。拡大で読む"),
-            "AR": (6.5, REDO), "A19": (7.0, REDO), "E01": (6.2, REDO), "HO": (8.2, REDO), "TXM": (8.3, REDO), "A23": (8.3, REDO),
-            "DMX": (8.7, REDO), "A27": (8.8, REDO), "A32": (8.8, REDO), "A24": (8.9, REDO)}
+# 9px を下回ってよい図: uid → (下限の px, 理由)。撮影の検査（capture.mjs）も同じ一覧を読む。
+# 増やさない・下げない（test_erp_parts.py が止める）。組み直したら消す
+SMALL_OK = {k: tuple(v) for k, v in json.loads(pathlib.Path(__file__).with_name("small-ok.json").read_text(encoding="utf-8")).items()}
 HEAD = 28                    # 図の上の余白。頁の「拡大」のボタンが図に掛からないようにする
 
 
@@ -599,7 +598,7 @@ class Fig:
              f'markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="{M}"/></marker></defs>')
         body = flat("\n  ".join([d] + self.back + self.lines + self.front), u)
         fit = (' class="fit"' if self.fit else "") + f' data-name="{min(self.sizes):g}"'      # 撮影の検査（capture.mjs）が読む
-        fit += f' data-min="{SMALL_OK[u][0]:g}"' if u in SMALL_OK else ""
+        fit += f' data-small="{u}"' if u in SMALL_OK else ""
         return (f'<svg viewBox="0 {-self.head} {self.W} {self.H + self.head}"{fit} role="img" aria-label="{escape(self.label)}" '
                 f'style="width:100%;height:auto;min-width:{W}px;max-width:{W}px;display:block;margin:0 auto;overflow:visible;'
                 f'font-family:inherit">\n  {body}\n</svg>')

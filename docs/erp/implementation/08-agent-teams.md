@@ -1394,7 +1394,7 @@ RLS のポリシーを無償の道具で扱えない場合は、生成器がポ�
 
 <!-- diagram:a-27 -->
 
-<svg viewBox="0 -28 1084 850" class="fit" data-name="14" data-min="8.8" role="img" aria-label="BDD のループ（案）。担当ごとの横の帯に、1 読む、2 テストの仕様を読む、3 テストを先に書く、4 実装する、5 回す、6 AI がレビューする、7 E2E とエビデンス、8 人の受入を並べた業務フロー。5 で落ちたら 3・4 へ戻り、6 の指摘は 4 へ戻る。下に、人を呼んで止める条件、ループの外で合格の条件を守る仕組み、残すもの。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 850" class="fit" data-name="14" data-small="A27" role="img" aria-label="BDD のループ（案）。担当ごとの横の帯に、1 読む、2 テストの仕様を読む、3 テストを先に書く、4 実装する、5 回す、6 AI がレビューする、7 E2E とエビデンス、8 人の受入を並べた業務フロー。5 で落ちたら 3・4 へ戻り、6 の指摘は 4 へ戻る。下に、人を呼んで止める条件、ループの外で合格の条件を守る仕組み、残すもの。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA27" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA27" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="34" width="1084" height="116" fill="var(--bg2)" stroke="var(--border)"/>
   <rect x="0" y="34" width="134" height="116" fill="var(--bg4)" stroke="var(--border)"/>
@@ -1866,7 +1866,7 @@ IPA のシステム再構築ガイドのセミナー資料（2019 年）は、�
 
 <!-- diagram:a-32 -->
 
-<svg viewBox="0 -28 1084 848" class="fit" data-name="14" data-min="8.8" role="img" aria-label="ハーネスの部品と hooks（案）。上は置き場所の 3 つ（汎用版のリポジトリ、アプリのリポジトリ、各人の手元）。下は 1 セッションの流れの各時点で効く hooks H1〜H13。H3、H4、H12、H8 は止め、H7、H6 は続けさせ、H13 は伏せ字に置き換える。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 848" class="fit" data-name="14" data-small="A32" role="img" aria-label="ハーネスの部品と hooks（案）。上は置き場所の 3 つ（汎用版のリポジトリ、アプリのリポジトリ、各人の手元）。下は 1 セッションの流れの各時点で効く hooks H1〜H13。H3、H4、H12、H8 は止め、H7、H6 は続けさせ、H13 は伏せ字に置き換える。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA32" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA32" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="30" y="204" width="1054" height="48" fill="var(--bg2)" stroke="var(--border)"/>
   <rect x="30" y="204" width="170" height="48" fill="var(--bg4)" stroke="var(--border)"/>
