@@ -18,7 +18,7 @@
 
 <!-- diagram:a-23 -->
 
-<svg viewBox="0 -28 1084 896" role="img" aria-label="サービス HUB とデータ HUB。上から利用者（L1）、業務アプリ（L3）、サービス HUB（L4）、同期、データ HUB（L5 の hub）の順。業務アプリは自分のデータを持ち（取引の正本はアプリ。D-14）、アプリどうしは直接つながず、同期 API でサービス HUB を通す。サービス HUB には在庫の照会・引当・移動・ロット、与信（候補）・採番・承認の受付（候補）、同期 API の受け口、イベントの中継、仕訳ゲートウェイ、取込がある。仕訳は仕訳ゲートウェイから会計へ渡す。アプリの確定した取引とサービス HUB の結果は、時間または日次でデータ HUB へ同期し、データ HUB はマスタと取引の正式なデータを 1 つだけ持つ。マスタは業務アプリ（読むだけ）とサービス HUB へ配信する案で、分析・AI・BI はデータ HUB を読む。右上は 7 アプリをつなぐ線の数の比べで、直接つなぐと 21 本、サービス HUB を通すと 7 本。持つ場所は 3 区分（中身は案）。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 896" class="fit" data-name="14" data-min="8.3" role="img" aria-label="サービス HUB とデータ HUB。上から利用者（L1）、業務アプリ（L3）、サービス HUB（L4）、同期、データ HUB（L5 の hub）の順。業務アプリは自分のデータを持ち（取引の正本はアプリ。D-14）、アプリどうしは直接つながず、同期 API でサービス HUB を通す。サービス HUB には在庫の照会・引当・移動・ロット、与信（候補）・採番・承認の受付（候補）、同期 API の受け口、イベントの中継、仕訳ゲートウェイ、取込がある。仕訳は仕訳ゲートウェイから会計へ渡す。アプリの確定した取引とサービス HUB の結果は、時間または日次でデータ HUB へ同期し、データ HUB はマスタと取引の正式なデータを 1 つだけ持つ。マスタは業務アプリ（読むだけ）とサービス HUB へ配信する案で、分析・AI・BI はデータ HUB を読む。右上は 7 アプリをつなぐ線の数の比べで、直接つなぐと 21 本、サービス HUB を通すと 7 本。持つ場所は 3 区分（中身は案）。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA23" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA23" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="8" y="76" width="876" height="122" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-width="1.2"/>
   <rect x="8" y="224" width="844" height="228" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -511,7 +511,7 @@
 
 <!-- diagram:o-01 -->
 
-<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>

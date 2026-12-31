@@ -4,7 +4,8 @@
 「どこからどこへ線を引くか」だけを書き、見た目の決まりはここに集める。
 
 決まり（描いた後に check() が確かめ、外れたら止める）:
-- 幅は本文の幅と同じ 1084。縮めずに表示するので、書いた字の大きさがそのまま読む大きさになる
+- 幅は本文の幅と同じ 1084。どの図も、ノートパソコンの 1 画面に全体が入る高さまで頁の側で縮める（generate-erp-html.sh の svg.fit）。
+  縮めた後の箱の名前が 9px を下回る高さ（1084 の幅で 805 を超える図）は止める。横長に組み直す
 - 名前は 14px、補いは 12px。12px より小さい字は使わない
 - 箱の形と塗りは汎用版の図の決まりに合わせる（画面・API・DB・保管・キュー・外部のシステムは形で、
   作るシステムの内と外は塗りで見分ける）。使う技術はアイコンで添える。形を使った図には凡例が必ず付く
@@ -32,6 +33,14 @@ BG2, BG3, BG4 = "var(--bg2)", "var(--bg3)", "var(--bg4)"
 AC, WARN = "var(--accent)", "var(--warn)"
 NAME, SUB = 14, 12
 NO_HEAD = "・、。，．）」』】〉？！ー々ぁぃぅぇぉっゃゅょァィゥェォッャュョ%"      # 行の頭に置かない字
+# 小さいノートパソコン（1366×768）の表示域 625 から、上の帯 49・枠 30・すき間 10 を引いた、図に使える高さ
+LOW_H = 625 - 89
+NAME_MIN = 9                 # 縮めた後の箱の名前の下限（px）
+# 9px を下回ってよい図: uid → (下限の px, 理由)。増やさない。組み直したら消す
+REDO = "横長への組み直しを待っている"
+SMALL_OK = {"OV": (7.5, "全体の詳細を 1 枚で見せる図。拡大で読む"), "OT": (7.5, "全体の詳細を 1 枚で見せる図。拡大で読む"),
+            "AR": (6.5, REDO), "A19": (7.0, REDO), "E01": (6.2, REDO), "HO": (8.2, REDO), "TXM": (8.3, REDO), "A23": (8.3, REDO),
+            "DMX": (8.7, REDO), "A27": (8.8, REDO), "A32": (8.8, REDO), "A24": (8.9, REDO)}
 HEAD = 28                    # 図の上の余白。頁の「拡大」のボタンが図に掛からないようにする
 
 
@@ -118,9 +127,9 @@ class Box:
 
 
 class Fig:
-    def __init__(self, uid: str, height: int, label: str, *, width: int = W, name: float = NAME, head: int = HEAD, tag_up: int = 3, fit: bool = False):
+    def __init__(self, uid: str, height: int, label: str, *, width: int = W, name: float = NAME, head: int = HEAD, tag_up: int = 3, fit: bool = True):
         """width: 図の中の幅。本文の幅（W）より広くすると、頁では W に縮めて表示する（全体を 1 画面で見せる図だけに使う。
-        細かい字は頁の拡大で読む）。tag_up: 札を箱の上の辺からどれだけ上げるか（低い箱で名前に掛けない）。fit: 低い画面では、図の全体が入るまで頁の側で縮める（generate-erp-html.sh の svg.fit）。name: 箱の名前の大きさ。縮めた後も 9px を下回らないことを検査で確かめる。"""
+        細かい字は頁の拡大で読む）。tag_up: 札を箱の上の辺からどれだけ上げるか（低い箱で名前に掛けない）。fit: 低い画面では、図の全体が入るまで頁の側で縮める（generate-erp-html.sh の svg.fit）。どの図も既定で付ける。name: 箱の名前の大きさ。縮めた後も 9px を下回らないことを検査で確かめる。"""
         self.uid, self.H, self.label = uid, height, label
         self.W, self.name, self.head, self.tag_up, self.fit = width, name, head, tag_up, fit
         self.back, self.lines, self.front = [], [], []
@@ -132,6 +141,7 @@ class Fig:
         self.marks = []         # 札・番号・小さな印の場所（重なりの検査に使う）
         self.used = []          # 凡例に出す記号（使った順）
         self.err = []
+        self.sizes = [name]     # 箱の名前の大きさ（一番小さい物を、縮めた後の検査に使う）
         self.noicon = []        # アイコンを付けない箱と理由 (箱の名前, 製品, 理由)
         self.heads = []         # 太字（箱の外の見出しの検査に使う）
 
@@ -277,6 +287,7 @@ class Fig:
         """shape: 形の名前（harness の shapes.yaml）。icon: 技術の名前（icons.yaml）。tone: sys（作る物）か ext（外）。
         noicon: 製品の名前があるのにアイコンを付けない理由（箱が小さい・隣に同じ製品が並ぶ、など）。"""
         size = size or self.name
+        self.sizes.append(size)
         b = Box(x, y, w, h, name)
         self.boxes.append(b)
         self.edge(x, y, w, h, shape or "rect")
@@ -490,8 +501,9 @@ class Fig:
     # ── 検査 ──
     def check(self):
         bs = self.boxes
-        if self.name * W / self.W < 9:
-            self.err.append(f"縮めた後の箱の名前が 9px を下回る: {self.name * W / self.W:.1f}px")
+        shown = min(self.sizes) * min(1, W / self.W, LOW_H / (self.H + self.head))
+        if shown < SMALL_OK.get(self.uid, (NAME_MIN,))[0]:
+            self.err.append(f"縮めた後の箱の名前が {SMALL_OK.get(self.uid, (NAME_MIN,))[0]}px を下回る: {shown:.1f}px。横長に組み直す")
         # 箱の外の太字に出る製品は、図のどこかにそのアイコンがあること
         have = set(re.findall(r"<title>([^<]*)</title>", "".join(self.back + self.lines + self.front)))
         have |= {"AWS"} if "AWS Cloud" in have else set()
@@ -586,7 +598,8 @@ class Fig:
              f'<marker id="b{u}" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" '
              f'markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="{M}"/></marker></defs>')
         body = flat("\n  ".join([d] + self.back + self.lines + self.front), u)
-        fit = ' class="fit"' if self.fit else ""
+        fit = (' class="fit"' if self.fit else "") + f' data-name="{min(self.sizes):g}"'      # 撮影の検査（capture.mjs）が読む
+        fit += f' data-min="{SMALL_OK[u][0]:g}"' if u in SMALL_OK else ""
         return (f'<svg viewBox="0 {-self.head} {self.W} {self.H + self.head}"{fit} role="img" aria-label="{escape(self.label)}" '
                 f'style="width:100%;height:auto;min-width:{W}px;max-width:{W}px;display:block;margin:0 auto;overflow:visible;'
                 f'font-family:inherit">\n  {body}\n</svg>')

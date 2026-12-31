@@ -30,7 +30,7 @@
 
 <!-- diagram:o-01 -->
 
-<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -236,7 +236,7 @@
 
 <!-- diagram:e-04 -->
 
-<svg viewBox="0 -28 1084 488" role="img" aria-label="前提とする構成。手元のローカル端末でオーナーが決め、Claude Code が作る。gh コマンドで GitHub へ送り、本番は AWS、PoC 段階は Vercel の実行環境へデプロイする（D-12）。手元の開発環境は Ubuntu と Docker（D-21）。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 488" class="fit" data-name="14" role="img" aria-label="前提とする構成。手元のローカル端末でオーナーが決め、Claude Code が作る。gh コマンドで GitHub へ送り、本番は AWS、PoC 段階は Vercel の実行環境へデプロイする（D-12）。手元の開発環境は Ubuntu と Docker（D-21）。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aE04" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bE04" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="0" width="1084" height="166" rx="4" fill="var(--bg4)" stroke="var(--border)"/>
   <rect x="0" y="212" width="1084" height="92" rx="4" fill="var(--bg4)" stroke="var(--border)"/>
@@ -327,7 +327,7 @@
 
 <!-- diagram:a-10 -->
 
-<svg viewBox="0 -28 1084 730" role="img" aria-label="AI 駆動開発のブループリント（直近）。上に 1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流、7 運用するの 7 段階、横の帯に人、AI（Claude Code）、ソリューション（GitHub・AWS）と扱うもの。PM が Issue に書き、Skill model-gen が Issue を読み、knowledge/ を読む範囲を決め、Subagent が台帳差分・ER・DDL と構成・ADR・IaC を作って PR を出す。手元の検査と Actions の L2 の結果を人が読み、承認か差し戻し。差し戻しは AI が直して push する。main にマージした差分は knowledge/ に還流し、次の案件で読まれる。AWS の環境への反映（Aurora の DDL、Glue Data Catalog の同期）と運用（CloudWatch・CloudTrail）は後で使う。運用では AWS Ops Agent と Claude Code が読み取りで調べ、人へ結果を返し、Issue と改善の PR を出す。プログラムを作る流れは未設計。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 730" class="fit" data-name="14" role="img" aria-label="AI 駆動開発のブループリント（直近）。上に 1 依頼する、2 知識を読む、3 作る、4 確かめる、5 決める、6 反映・還流、7 運用するの 7 段階、横の帯に人、AI（Claude Code）、ソリューション（GitHub・AWS）と扱うもの。PM が Issue に書き、Skill model-gen が Issue を読み、knowledge/ を読む範囲を決め、Subagent が台帳差分・ER・DDL と構成・ADR・IaC を作って PR を出す。手元の検査と Actions の L2 の結果を人が読み、承認か差し戻し。差し戻しは AI が直して push する。main にマージした差分は knowledge/ に還流し、次の案件で読まれる。AWS の環境への反映（Aurora の DDL、Glue Data Catalog の同期）と運用（CloudWatch・CloudTrail）は後で使う。運用では AWS Ops Agent と Claude Code が読み取りで調べ、人へ結果を返し、Issue と改善の PR を出す。プログラムを作る流れは未設計。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA10" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M96 0 H227 L236 17 L227 34 H96 L105 17 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M237 0 H368 L377 17 L368 34 H237 L246 17 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -759,7 +759,7 @@ IaC（L-13）と監視・障害対応（L-15）は、IaC のコードを G1 か�
 
 <!-- diagram:o-09 -->
 
-<svg viewBox="0 -28 1084 686" role="img" aria-label="インプリメント設計の構成。親のシステムインプリメント設計の下に、サブ 10 本が AI 駆動開発、ソリューション、プロダクトと周辺の 3 つのまとまりで並ぶ。各サブは扱う仕組みの ID を持つ。02 は承認と検査に 03 を、G3 の AWS に 04 を使う。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 686" class="fit" data-name="14" role="img" aria-label="インプリメント設計の構成。親のシステムインプリメント設計の下に、サブ 10 本が AI 駆動開発、ソリューション、プロダクトと周辺の 3 つのまとまりで並ぶ。各サブは扱う仕組みの ID を持つ。02 は承認と検査に 03 を、G3 の AWS に 04 を使う。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aO09" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bO09" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="112" width="340" height="470" rx="4" fill="var(--bg4)" stroke="var(--border)"/>
   <rect x="372" y="112" width="340" height="470" rx="4" fill="var(--bg4)" stroke="var(--border)"/>

@@ -21,7 +21,7 @@
 
 <!-- diagram:o-01 -->
 
-<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -294,7 +294,7 @@
 
 <!-- fig-switch: 横に並べる | 縦に並べる -->
 
-<svg viewBox="0 0 1866 950" class="fit" role="img" aria-label="GrowthNow の全体。左から右へ 4 列。1 列目は 1 ユーザー企業と 2 AX 化、2 列目は 3 GrowthNow 本体（入口・業務アプリ・サービス HUB・データ HUB・分析・横断）、3 列目は 4 作り方（データモデルと AI 駆動開発の輪）・5 環境・6 請負・受託、4 列目は事業の数字。本体が AX 化を支え、ユーザー企業へ届く。AI 駆動開発は、人の依頼から Claude Code、GitHub、GitHub Actions の検査、AWS への反映と進み、知識と記録が Claude Code へ戻る。請負・受託・SES の業務の知識もここに入る。事業の数字は市場・比較・目標・現状・収益源で、収益源には出どころの段の番号を付けた。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 0 1866 950" class="fit" data-name="15.5" data-min="7.5" role="img" aria-label="GrowthNow の全体。左から右へ 4 列。1 列目は 1 ユーザー企業と 2 AX 化、2 列目は 3 GrowthNow 本体（入口・業務アプリ・サービス HUB・データ HUB・分析・横断）、3 列目は 4 作り方（データモデルと AI 駆動開発の輪）・5 環境・6 請負・受託、4 列目は事業の数字。本体が AX 化を支え、ユーザー企業へ届く。AI 駆動開発は、人の依頼から Claude Code、GitHub、GitHub Actions の検査、AWS への反映と進み、知識と記録が Claude Code へ戻る。請負・受託・SES の業務の知識もここに入る。事業の数字は市場・比較・目標・現状・収益源で、収益源には出どころの段の番号を付けた。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aOV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bOV" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="1" y="40" width="240" height="233" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-width="1.2"/>
   <rect x="1" y="331" width="240" height="583" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -885,7 +885,7 @@
   <text x="1330" y="29" text-anchor="start" font-size="12" font-weight="700" fill="var(--text)">AI 駆動開発の輪は、まだ作っていない</text>
 </svg>
 
-<svg viewBox="0 0 1866 1000" class="fit" role="img" aria-label="GrowthNow の全体。上から下へ 6 段。1 ユーザー企業、2 AX 化、3 GrowthNow 本体（入口・業務アプリ・サービス HUB・データ HUB・分析・横断）、4 作り方（データモデルと AI 駆動開発の輪）、5 環境、6 請負・受託。右の列は事業の数字。本体が AX 化を支え、ユーザー企業へ届く。AI 駆動開発は、人の依頼から Claude Code、GitHub、GitHub Actions の検査、AWS への反映と進み、知識と記録が Claude Code へ戻る。請負・受託・SES の業務の知識もここに入る。事業の数字は市場・比較・目標・現状・収益源で、収益源には出どころの段の番号を付けた。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 0 1866 1000" class="fit" data-name="15.5" data-min="7.5" role="img" aria-label="GrowthNow の全体。上から下へ 6 段。1 ユーザー企業、2 AX 化、3 GrowthNow 本体（入口・業務アプリ・サービス HUB・データ HUB・分析・横断）、4 作り方（データモデルと AI 駆動開発の輪）、5 環境、6 請負・受託。右の列は事業の数字。本体が AX 化を支え、ユーザー企業へ届く。AI 駆動開発は、人の依頼から Claude Code、GitHub、GitHub Actions の検査、AWS への反映と進み、知識と記録が Claude Code へ戻る。請負・受託・SES の業務の知識もここに入る。事業の数字は市場・比較・目標・現状・収益源で、収益源には出どころの段の番号を付けた。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aOT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bOT" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="1" y="38" width="1655" height="54" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-width="1.2"/>
   <rect x="1" y="113" width="1655" height="102" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-width="1.2"/>
@@ -1464,7 +1464,7 @@
 
 <!-- diagram:n-01 -->
 
-<svg viewBox="0 -28 1084 580" role="img" aria-label="事前整理の週次計画（12/16〜1/29）。週は矢羽で、P1 12/16〜18、P2 12/21〜25、年末年始は休み（仮定）、P3 1/5〜8、P4 1/12〜15、P5 1/18〜22、P6 1/25〜29、右端が 2 月の PJ 開始。横の帯は上から柱 1 企画、オーナーの判断、柱 2 アーキ、柱 3 インプリ。横の矢印は帯の中の流れで、各帯の通し読みと 2 月の入口から 2 月へ進む。帯をまたぐ矢印は、共通トランザクションとサービス HUB 2 案から比較の観点と重みの判断へ、費用の試算から HUB の方式の判断へ、その判断から食い違いの反映へ、ターゲットの判断から目標シナリオ・ブランディングへ、価格の判断からマーケティングへ、MVP の範囲の判断から素案の確定へ、スタックの前提から穴の明示へ。実働はカレンダー上 27 日で、オーナーが使える時間は未確認。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 580" class="fit" data-name="14" role="img" aria-label="事前整理の週次計画（12/16〜1/29）。週は矢羽で、P1 12/16〜18、P2 12/21〜25、年末年始は休み（仮定）、P3 1/5〜8、P4 1/12〜15、P5 1/18〜22、P6 1/25〜29、右端が 2 月の PJ 開始。横の帯は上から柱 1 企画、オーナーの判断、柱 2 アーキ、柱 3 インプリ。横の矢印は帯の中の流れで、各帯の通し読みと 2 月の入口から 2 月へ進む。帯をまたぐ矢印は、共通トランザクションとサービス HUB 2 案から比較の観点と重みの判断へ、費用の試算から HUB の方式の判断へ、その判断から食い違いの反映へ、ターゲットの判断から目標シナリオ・ブランディングへ、価格の判断からマーケティングへ、MVP の範囲の判断から素案の確定へ、スタックの前提から穴の明示へ。実働はカレンダー上 27 日で、オーナーが使える時間は未確認。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aN01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bN01" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M108 0 H231 L240 24 L231 48 H108 L117 24 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M244 0 H385 L394 24 L385 48 H244 L253 24 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>

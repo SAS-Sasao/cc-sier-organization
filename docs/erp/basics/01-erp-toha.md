@@ -20,7 +20,7 @@
 
 <!-- diagram:o-01 -->
 
-<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -247,7 +247,7 @@ ERP は Enterprise Resource Planning の略だが、**名前から意味を読�
 
 <!-- diagram:b-01 -->
 
-<svg viewBox="0 -28 1084 380" role="img" aria-label="ERP が解くこと。受注を 1 回だけ入力して 1 件のデータにすると、営業・在庫・会計・経営がそれぞれの見方で同じデータを見る。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 380" class="fit" data-name="14" role="img" aria-label="ERP が解くこと。受注を 1 回だけ入力して 1 件のデータにすると、営業・在庫・会計・経営がそれぞれの見方で同じデータを見る。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aIA1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bIA1" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="10" y="292" width="1064" height="30" rx="4" fill="color-mix(in srgb,var(--warn) 9%,var(--bg3))" stroke="none"/>
   <path d="M270 140 L380 140" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aIA1)"/>
@@ -414,7 +414,7 @@ ERP で分割を選ぶ場合、**「仕訳が二重に立たない」「マス�
 
 <!-- diagram:b-02 -->
 
-<svg viewBox="0 -28 1084 384" role="img" aria-label="会計への仕訳の出どころ。既存アプリの販売管理の売上と生産管理の原価、新規の経費管理の費用と勤怠・給与の人件費が、会計の総勘定元帳へ集まり、試算表と決算書になる。既存アプリからの仕訳は既存システム連携になる。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 384" class="fit" data-name="14" role="img" aria-label="会計への仕訳の出どころ。既存アプリの販売管理の売上と生産管理の原価、新規の経費管理の費用と勤怠・給与の人件費が、会計の総勘定元帳へ集まり、試算表と決算書になる。既存アプリからの仕訳は既存システム連携になる。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aIA2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bIA2" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="0" width="560" height="150" rx="4" fill="var(--bg4)" stroke="none"/>
   <rect x="0" y="166" width="560" height="150" rx="4" fill="var(--bg4)" stroke="none"/>

@@ -216,6 +216,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .fig{overflow:visible;} .fig>svg{min-width:0 !important;}
   h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
 }
+
+@media screen and (min-width:721px){
+  .fig>svg.fit{--used:89px;max-height:max(400px,calc(100vh - var(--used)));max-height:max(400px,calc(100dvh - var(--used)));}
+  .fig-switch>.fig>svg.fit{--used:117px;}
+}
 </style>
 </head>
 <body>
@@ -245,7 +250,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -477,7 +482,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>3 つのチームが人の関門をはさんで進む形を示す。左から右へチームの順に読み、下でハーネスと、版とファイルの置き場所（GitHub・AWS）を確かめる。</p>
 <!-- diagram:a-26 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 724" role="img" aria-label="3 つのエージェントチームと人の関門の案。顧客との接点を要件定義チームが読み、要件の承認を経て設計チーム、設計の承認を経て実装チームへ渡る。実装の後に人がエビデンスを確かめる受入がある。下はハーネスと、GitHub と AWS の置き場所。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 724" class="fit" data-name="14" role="img" aria-label="3 つのエージェントチームと人の関門の案。顧客との接点を要件定義チームが読み、要件の承認を経て設計チーム、設計の承認を経て実装チームへ渡る。実装の後に人がエビデンスを確かめる受入がある。下はハーネスと、GitHub と AWS の置き場所。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aTM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bTM" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="208" y="0" width="224" height="270" rx="4" fill="var(--bg4)" stroke="var(--muted)"/>
   <rect x="534" y="0" width="224" height="270" rx="4" fill="var(--bg4)" stroke="var(--muted)"/>
@@ -656,7 +661,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>要件定義チームの構成を示す。上のリードから、担当、出すものとレビュー、人の関門の順に読む。</p>
 <!-- diagram:a-30 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 728" role="img" aria-label="要件定義チームの構成の案。リードが上、担当 10 人がその下、出すものと 4 観点のレビュアーがさらに下。要件の承認を通ると設計チームへ渡る。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 728" class="fit" data-name="14" role="img" aria-label="要件定義チームの構成の案。リードが上、担当 10 人がその下、出すものと 4 観点のレビュアーがさらに下。要件の承認を通ると設計チームへ渡る。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aRT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bRT" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="208" y="80" width="876" height="280" rx="4" fill="var(--bg4)" stroke="var(--muted)"/>
   <rect x="480" y="388" width="604" height="152" rx="4" fill="var(--bg2)" stroke="var(--muted)"/>
@@ -1037,7 +1042,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>設計チームの構成を示す。上のリードから、担当、出すものとレビュー、人の関門の順に読む。番号は書く順だ。</p>
 <!-- diagram:a-31 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 784" role="img" aria-label="設計チームの構成の案。リードが上、担当 9 人がその下で、番号は書く順。出すものと 3 観点のレビュアーがさらに下。設計の承認を通ると実装チームへ渡る。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 784" class="fit" data-name="14" role="img" aria-label="設計チームの構成の案。リードが上、担当 9 人がその下で、番号は書く順。出すものと 3 観点のレビュアーがさらに下。設計の承認を通ると実装チームへ渡る。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aDT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bDT" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="208" y="80" width="876" height="342" rx="4" fill="var(--bg4)" stroke="var(--muted)"/>
   <rect x="480" y="450" width="604" height="164" rx="4" fill="var(--bg2)" stroke="var(--muted)"/>
@@ -1209,7 +1214,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>設計書どうしが、どの ID でつながるかを示す。ある設計書の行の ID を、どの設計書が外部キーで持つかをたどって読む。</p>
 <!-- diagram:a-29 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 691" role="img" aria-label="設計書のつながり（案）の ER 図。要望一覧と業務要件から機能一覧がつながり、画面一覧、API 一覧、バッチ一覧、外部 IF 一覧が機能 ID を持つ。CRUD マトリックスが機能とエンティティをつなぐ。画面の項目と外部 IF の項目はエンティティの属性を指す。シナリオは要件 ID と機能 ID のタグを持ち、テストと結果はシナリオを指す。下に trace-check の検査。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 691" class="fit" data-name="14" role="img" aria-label="設計書のつながり（案）の ER 図。要望一覧と業務要件から機能一覧がつながり、画面一覧、API 一覧、バッチ一覧、外部 IF 一覧が機能 ID を持つ。CRUD マトリックスが機能とエンティティをつなぐ。画面の項目と外部 IF の項目はエンティティの属性を指す。シナリオは要件 ID と機能 ID のタグを持ち、テストと結果はシナリオを指す。下に trace-check の検査。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA29" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA29" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="528" width="1084" height="66" rx="4" fill="var(--bg4)" stroke="var(--muted)"/>
   <path d="M141 180 L141 102" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
@@ -1345,7 +1350,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>詳細の YAML から DDL とスキーマのマイグレーションができて、DB に反映されるまでの流れを示す。誰が何を書き、どこで人が承認するかを読む。</p>
 <!-- diagram:a-35 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 530" role="img" aria-label="DB の設計から DDL とスキーマのマイグレーションまで（案）。AI はエンティティ定義の YAML だけを書き、生成器が DDL を作り、Actions の db-migrate が次の版のマイグレーションを PR に足して検査する。人が承認してから deploy-db で当てる。下に、差分から作れないもの。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 530" class="fit" data-name="14" role="img" aria-label="DB の設計から DDL とスキーマのマイグレーションまで（案）。AI はエンティティ定義の YAML だけを書き、生成器が DDL を作り、Actions の db-migrate が次の版のマイグレーションを PR に足して検査する。人が承認してから deploy-db で当てる。下に、差分から作れないもの。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA35" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA35" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="0" width="1084" height="92" fill="var(--bg2)" stroke="var(--border)"/>
   <rect x="0" y="0" width="92" height="92" fill="var(--bg4)" stroke="var(--border)"/>
@@ -1538,7 +1543,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>図は、仕様書を読んでから人の受入までの 1 周と、戻る条件・止める条件を示す。1 周の順に読む。</p>
 <!-- diagram:a-27 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 850" role="img" aria-label="BDD のループ（案）。担当ごとの横の帯に、1 読む、2 テストの仕様を読む、3 テストを先に書く、4 実装する、5 回す、6 AI がレビューする、7 E2E とエビデンス、8 人の受入を並べた業務フロー。5 で落ちたら 3・4 へ戻り、6 の指摘は 4 へ戻る。下に、人を呼んで止める条件、ループの外で合格の条件を守る仕組み、残すもの。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 850" class="fit" data-name="14" data-min="8.8" role="img" aria-label="BDD のループ（案）。担当ごとの横の帯に、1 読む、2 テストの仕様を読む、3 テストを先に書く、4 実装する、5 回す、6 AI がレビューする、7 E2E とエビデンス、8 人の受入を並べた業務フロー。5 で落ちたら 3・4 へ戻り、6 の指摘は 4 へ戻る。下に、人を呼んで止める条件、ループの外で合格の条件を守る仕組み、残すもの。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA27" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA27" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="34" width="1084" height="116" fill="var(--bg2)" stroke="var(--border)"/>
   <rect x="0" y="34" width="134" height="116" fill="var(--bg4)" stroke="var(--border)"/>
@@ -1712,7 +1717,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>案件の種別ごとに呼ぶチームと、データ移行の成果物の受け持ちを示す。種別を確定するところから読む。</p>
 <!-- diagram:a-33 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 630" role="img" aria-label="案件の種別とチーム（2026-12-22 の決定）。PJ 管理チームが種別を確定し、マイグレか混在のときだけマイグレのチーム /mig-team を呼ぶ。マイグレのチームは現行の側の材料を要件定義に渡す。要件定義、設計、実装のチームはどの種別でも回す。データ移行は種別とは別の印 data_migration で決め、移行手順書は全種別で作る。下に共同の成果物の主と副、受入。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 630" class="fit" data-name="14" role="img" aria-label="案件の種別とチーム（2026-12-22 の決定）。PJ 管理チームが種別を確定し、マイグレか混在のときだけマイグレのチーム /mig-team を呼ぶ。マイグレのチームは現行の側の材料を要件定義に渡す。要件定義、設計、実装のチームはどの種別でも回す。データ移行は種別とは別の印 data_migration で決め、移行手順書は全種別で作る。下に共同の成果物の主と副、受入。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA33" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA33" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="472" y="0" width="612" height="148" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-dasharray="6 4"/>
   <rect x="0" y="296" width="1084" height="154" rx="4" fill="var(--bg4)" stroke="none"/>
@@ -1848,7 +1853,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>現行と新のシステムに同じ入力を流し、出力の差を分類するまでの流れを示す。入力から順に読む。</p>
 <!-- diagram:a-34 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 520" role="img" aria-label="現新比較（案）。業務の期間と境界から選んだ同じ入力を、現行と新のシステムに流し、揺れる値を伏せてから比べる。差は一致、許容する差、意図した差、不一致の 4 つに分ける。不一致はループへ戻す。受入の証拠は、観点ごとの差の件数と分類、不一致 0、承認した許容と意図の差の一覧。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 520" class="fit" data-name="14" role="img" aria-label="現新比較（案）。業務の期間と境界から選んだ同じ入力を、現行と新のシステムに流し、揺れる値を伏せてから比べる。差は一致、許容する差、意図した差、不一致の 4 つに分ける。不一致はループへ戻す。受入の証拠は、観点ごとの差の件数と分類、不一致 0、承認した許容と意図の差の一覧。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA34" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA34" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="0" width="1084" height="100" fill="var(--bg2)" stroke="var(--border)"/>
   <rect x="0" y="0" width="56" height="100" fill="var(--bg4)" stroke="var(--border)"/>
@@ -1982,7 +1987,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>ハーネスの部品をどこに置き、hooks がセッションのどの時点で効くかを示す。置き場所と、時点ごとの hooks を読む。</p>
 <!-- diagram:a-32 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 848" role="img" aria-label="ハーネスの部品と hooks（案）。上は置き場所の 3 つ（汎用版のリポジトリ、アプリのリポジトリ、各人の手元）。下は 1 セッションの流れの各時点で効く hooks H1〜H13。H3、H4、H12、H8 は止め、H7、H6 は続けさせ、H13 は伏せ字に置き換える。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 848" class="fit" data-name="14" data-min="8.8" role="img" aria-label="ハーネスの部品と hooks（案）。上は置き場所の 3 つ（汎用版のリポジトリ、アプリのリポジトリ、各人の手元）。下は 1 セッションの流れの各時点で効く hooks H1〜H13。H3、H4、H12、H8 は止め、H7、H6 は続けさせ、H13 は伏せ字に置き換える。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA32" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA32" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="30" y="204" width="1054" height="48" fill="var(--bg2)" stroke="var(--border)"/>
   <rect x="30" y="204" width="170" height="48" fill="var(--bg4)" stroke="var(--border)"/>
@@ -2364,7 +2369,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>案件ごとの 2 つのリポジトリと、共通のハーネス・知識、AWS の置き場所の関係を示す。どこに何を置き、誰が承認するかを読む。</p>
 <!-- diagram:a-28 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 624" role="img" aria-label="GitHub のリポジトリと AWS の置き場所（案）。案件ごとのリポジトリはアプリとインフラの 2 つ。左は案件をまたぐ共通のハーネスと知識、案件ボードの Projects。右は AWS の検証環境、エビデンスの置き場所、仕様のカタログ、ループを回すランナー。アプリの workflow がアプリの反映を、インフラのリポジトリが環境を受け持つ。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 624" class="fit" data-name="14" role="img" aria-label="GitHub のリポジトリと AWS の置き場所（案）。案件ごとのリポジトリはアプリとインフラの 2 つ。左は案件をまたぐ共通のハーネスと知識、案件ボードの Projects。右は AWS の検証環境、エビデンスの置き場所、仕様のカタログ、ループを回すランナー。アプリの workflow がアプリの反映を、インフラのリポジトリが環境を受け持つ。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aA28" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA28" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="224" y="0" width="496" height="316" rx="8" fill="var(--bg2)" stroke="var(--muted)"/>
   <line x1="234" y1="58" x2="710" y2="58" stroke="var(--border2)" stroke-width="1"/>
@@ -2762,7 +2767,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="03-github.html">インプリメント設計「GitHub」</a> / <a href="04-cloud.html">インプリメント設計「クラウド」</a></li>
 <li><a href="../architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a> — ソフトウェアファクトリー</li>
 </ul>
-  <p class="updated">生成: 2026-12-31 23:40</p>
+  <p class="updated">生成: 2027-01-01 00:18</p>
 </div>
 
 <div id="figBar">

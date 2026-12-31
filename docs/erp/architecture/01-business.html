@@ -216,6 +216,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .fig{overflow:visible;} .fig>svg{min-width:0 !important;}
   h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
 }
+
+@media screen and (min-width:721px){
+  .fig>svg.fit{--used:89px;max-height:max(400px,calc(100vh - var(--used)));max-height:max(400px,calc(100dvh - var(--used)));}
+  .fig-switch>.fig>svg.fit{--used:117px;}
+}
 </style>
 </head>
 <body>
@@ -245,7 +250,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -462,7 +467,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>図 Y-06</strong> 事業の全体と、GrowthNow への道筋。左が顧客、右の枠の中が自社の事業。収益の一覧は §1.1、道筋 1〜3 の中身は §1.2 の表</p>
 <!-- diagram:y-06 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 568" role="img" aria-label="事業の全体。左に顧客が 3 つ、右の枠の中に自社の事業。顧客は入口の 4 つの事業か、既存顧客なら直接、GrowthNow へつながる。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 568" class="fit" data-name="14" role="img" aria-label="事業の全体。左に顧客が 3 つ、右の枠の中に自社の事業。顧客は入口の 4 つの事業か、既存顧客なら直接、GrowthNow へつながる。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aBZ" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bBZ" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="297" y="44" width="786" height="448" rx="12" fill="color-mix(in srgb,var(--accent) 5%,var(--bg3))" stroke="var(--accent)" stroke-width="1.8"/>
   <rect x="756" y="80" width="312" height="330" rx="8" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
@@ -603,7 +608,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>図 Y-08</strong> 最終的なターゲット。左は条件を入れ子の枠で絞った図で、内側ほど対象が狭い。右は当たり始める 3 つの先で、実線は決定（D-16）の当たり方、破線は売り方が案・見立てで未決であることを示す。どの層も社数は未確認で、実際の振り分けは戦略・体制と IT システムの 2 群の組み合わせで決める（§2.5.4）。</p>
 <!-- diagram:y-08 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 536" role="img" aria-label="最終的なターゲット。左は条件を入れ子の枠で絞った図で、法人 233 万社・企業 163 万社、中小企業・年商 20 億円以上、製造と販売が主、DX レベル 3 以下の順に内側へ。一番内側をレベル 0〜1 と 2〜3 に分ける。右はどこから当たるか。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 536" class="fit" data-name="14" role="img" aria-label="最終的なターゲット。左は条件を入れ子の枠で絞った図で、法人 233 万社・企業 163 万社、中小企業・年商 20 億円以上、製造と販売が主、DX レベル 3 以下の順に内側へ。一番内側をレベル 0〜1 と 2〜3 に分ける。右はどこから当たるか。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aY08" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bY08" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="0" width="730" height="462" rx="8" fill="var(--bg4)" stroke="var(--muted)"/>
   <rect x="14" y="40" width="702" height="410" rx="8" fill="var(--bg2)" stroke="var(--muted)"/>
@@ -707,7 +712,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>図 Y-07</strong> DX レベルの判定と入口への振り分け（案）。上の段が成熟度レベル 0〜5 で、レベル 3 以下が狙う範囲である。下の流れは、戦略・体制と IT システムの 2 群のレベルで 4 つの入口に分ける。データと人材の設問の使い方は §2.5.3 の表にある。</p>
 <!-- diagram:y-07 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 654" role="img" aria-label="DX レベルの判定と入口への振り分けの案。上は成熟度レベル 0〜5 の段で、レベル 3 以下が狙う範囲、4 と 5 を入れるかは未決。下は判断の流れで、戦略・体制と IT システムの 2 群のレベルで 4 つの入口に分ける。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 654" class="fit" data-name="14" role="img" aria-label="DX レベルの判定と入口への振り分けの案。上は成熟度レベル 0〜5 の段で、レベル 3 以下が狙う範囲、4 と 5 を入れるかは未決。下は判断の流れで、戦略・体制と IT システムの 2 群のレベルで 4 つの入口に分ける。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aY07" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bY07" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="140" width="354.4" height="26" rx="4" fill="color-mix(in srgb,var(--warn) 16%,var(--bg3))" stroke="var(--muted)"/>
   <rect x="364.8" y="140" width="354.4" height="26" rx="4" fill="color-mix(in srgb,var(--ok,#3b7d56) 16%,var(--bg3))" stroke="var(--muted)"/>
@@ -914,7 +919,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>図 Y-05</strong> 業務の流れと、人が受け渡す 10 箇所が GrowthNow でどう変わるか。上が業務の流れ、下が人手の型ごとの「いま」と「入れた後」。消すのに要る決定は §4.1 の表</p>
 <!-- diagram:y-05 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 906" role="img" aria-label="業務の流れと、工程の間の 10 箇所の人手が GrowthNow でどう変わるか。上は業務の流れで、線の番号が受け渡しの箇所。下は人手の型ごとに、いまと、GrowthNow を入れた後と、変わること。いまは想定で、7 番は未確認。連携はまだ作っていない。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 906" class="fit" data-name="14" data-min="8.2" role="img" aria-label="業務の流れと、工程の間の 10 箇所の人手が GrowthNow でどう変わるか。上は業務の流れで、線の番号が受け渡しの箇所。下は人手の型ごとに、いまと、GrowthNow を入れた後と、変わること。いまは想定で、7 番は未確認。連携はまだ作っていない。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aHO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bHO" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="22" y="0" width="1062" height="46" fill="var(--bg2)" stroke="var(--border)"/>
   <rect x="22" y="0" width="80" height="46" fill="var(--bg4)" stroke="var(--border)"/>
@@ -1150,7 +1155,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>図 Y-01</strong> 既存の 18 万ライセンスの何割が移れば、年 120 億か。横の棒はライセンス数 × 月額 × 12 か月で出した収入（ライセンス収入だけを数えている）で、縦の線が目標の 120 億である。69% が移った棒で線に届く。</p>
 <!-- diagram:y-01 -->
 <div class="fig">
-<svg viewBox="0 -28 1084 368" role="img" aria-label="目標 120 億への道筋。現状はブループリントの記載で 6 億、18 万ライセンス × 400 円 × 12 か月の計算では 8.64 億。月額 8,000 円で既存 18 万ライセンスの 30% が移行すると 51.8 億、50% で 86.4 億、69%（12.5 万ライセンス）で 120 億、全数で 172.8 億。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 368" class="fit" data-name="14" role="img" aria-label="目標 120 億への道筋。現状はブループリントの記載で 6 億、18 万ライセンス × 400 円 × 12 か月の計算では 8.64 億。月額 8,000 円で既存 18 万ライセンスの 30% が移行すると 51.8 億、50% で 86.4 億、69%（12.5 万ライセンス）で 120 億、全数で 172.8 億。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aY01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bY01" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <rect x="0" y="28" width="1084" height="44" fill="var(--bg4)"/>
   <rect x="320" y="37" width="21.6" height="26" rx="3" fill="color-mix(in srgb,var(--muted) 34%,var(--bg2))" stroke="var(--muted)" stroke-width="1.4"/>
@@ -1274,7 +1279,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="../open-questions.html">未決事項台帳</a></li>
 <li><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画</a></li>
 </ul>
-  <p class="updated">生成: 2026-12-31 22:24</p>
+  <p class="updated">生成: 2027-01-01 00:18</p>
 </div>
 
 <div id="figBar">

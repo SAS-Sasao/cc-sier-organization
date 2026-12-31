@@ -22,7 +22,7 @@
 
 <!-- diagram:o-01 -->
 
-<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
@@ -479,7 +479,7 @@ AI 駆動開発の将来像（`AR-06`）と、そこから分けた 3 本（`AR-
 
 <!-- diagram:r-03 -->
 
-<svg viewBox="0 -28 1084 762" role="img" aria-label="フェーズと成果物の対応。横は企画、業務要件、システム要件、概要設計（基本設計）、詳細設計へ。縦は企画・投資判断、業務、システム、データ、外部 IF、方式・標準、管理の 7 系統。矢印は「これが決まらないと次が書けない」向きで、企画書から業務要件定義書、そこからシステム要件定義書と概念データモデル、システム要件定義書から概念データモデルと外部 IF 一覧、概念データモデルから論理データモデル、外部 IF 一覧から外部 IF 設計、論理データモデルと外部 IF 設計からアーキテクチャ方針、そこから詳細設計・実装へ進む。標準ドキュメントと管理ドキュメントは全フェーズで使う。成果物名は正式決定前の呼び名。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+<svg viewBox="0 -28 1084 762" class="fit" data-name="14" role="img" aria-label="フェーズと成果物の対応。横は企画、業務要件、システム要件、概要設計（基本設計）、詳細設計へ。縦は企画・投資判断、業務、システム、データ、外部 IF、方式・標準、管理の 7 系統。矢印は「これが決まらないと次が書けない」向きで、企画書から業務要件定義書、そこからシステム要件定義書と概念データモデル、システム要件定義書から概念データモデルと外部 IF 一覧、概念データモデルから論理データモデル、外部 IF 一覧から外部 IF 設計、論理データモデルと外部 IF 設計からアーキテクチャ方針、そこから詳細設計・実装へ進む。標準ドキュメントと管理ドキュメントは全フェーズで使う。成果物名は正式決定前の呼び名。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
   <defs><marker id="aR03" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bR03" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
   <path d="M124 0 H306 L315 17 L306 34 H124 L133 17 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
   <path d="M316 0 H498 L507 17 L498 34 H316 L325 17 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>

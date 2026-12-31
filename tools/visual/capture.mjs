@@ -20,8 +20,10 @@ const VIEWS = [
   { name: 'mobile-light', width: 390, height: 844, scheme: 'light' },
 ];
 
-// 小さいノートパソコン（1366×768）で、ブラウザの枠を除いた表示域
-const LOW = { width: 1366, height: 625 };
+// ノートパソコン（1366×768 と 1536×960）で、ブラウザの枠を除いた表示域。どの図も、この中に全体が入ること
+const NOTES = [{ width: 1366, height: 625 }, { width: 1536, height: 785 }];
+// 縮めた後の箱の名前の下限（px）。これより小さくなる図は横長に組み直す
+const NAME_MIN = 9;
 
 /** ページ内で測る。レンダリングしないと分からないものだけを見る。 */
 function probe() {
@@ -78,20 +80,21 @@ function pressSwitch([n, k]) {
   return { count: figs.length, ok: only(seen) && only(pressed) };
 }
 
-/** 見えている図と、切り替えで隠れている図を 1 枚ずつ出して、上の帯と足した高さを測る。入らない物を返す。 */
-function lowScreen() {
+/** 図を 1 枚ずつ（切り替えで隠れている図は出してから）、上の帯・ボタン・枠を含めた高さと、表示の箱の名前の大きさを測る。 */
+function oneScreen() {
   const bar = document.querySelector('.topbar')?.getBoundingClientRect().height ?? 0;
-  const bad = [];
-  const check = (el, name) => {
-    const h = bar + el.getBoundingClientRect().height;
-    if (h > innerHeight) bad.push(`${name}: ${Math.round(h)}px`);
-  };
-  document.querySelectorAll('.fig>svg.fit').forEach((s) => {
+  return [...document.querySelectorAll('.fig>svg')].map((s) => {
     const w = s.closest('.fig-switch');
     if (w) w.querySelectorAll('.fig-tabs button')[[...w.querySelectorAll(':scope > .fig')].indexOf(s.parentElement)]?.click();
-    check(w ?? s.parentElement, (s.getAttribute('aria-label') ?? '').slice(0, 20));
+    const r = s.getBoundingClientRect();
+    const k = Math.min(r.width / s.viewBox.baseVal.width, r.height / s.viewBox.baseVal.height);
+    return {
+      label: (s.getAttribute('aria-label') ?? '').slice(0, 20),
+      height: Math.round(bar + (w ?? s.parentElement).getBoundingClientRect().height),
+      name: Number(s.dataset.name) * k,          // 図の道具が書いた、一番小さい箱の名前の大きさ
+      min: s.dataset.min ? Number(s.dataset.min) : null,
+    };
   });
-  return bad;
 }
 
 // 1 階層下のシリーズ（docs/erp/basics 等）も撮る。
@@ -197,10 +200,17 @@ for (const file of files) {
     if (r.sameColor > 0) findings.push(`FAIL ${where} 前景色と背景色が同一の要素が ${r.sameColor} 件`);
     consoleErrors.forEach((e) => findings.push(`WARN ${where} console: ${e.slice(0, 120)}`));
 
-    // 高さの上限の付いた図（svg.fit）は、低い画面でも、上の帯・ボタン・枠と一緒に全体が見えること
-    if (v.name === 'desktop-light' && (await page.locator('svg.fit').count())) {
-      await page.setViewportSize(LOW);
-      for (const n of await page.evaluate(lowScreen)) findings.push(`FAIL ${where} 高さ ${LOW.height}px の画面に図が入らない（${n}）`);
+    // どの図も、ノートパソコンの 1 画面に全体が入り、縮めた後も箱の名前が読めること
+    for (const note of v.name === 'desktop-light' ? NOTES : []) {
+      await page.setViewportSize(note);
+      for (const f of await page.evaluate(oneScreen)) {
+        const at = `${file} [${note.width}×${note.height}] 図「${f.label}」`;
+        const px = Math.round(f.name * 10) / 10;
+        if (f.height > note.height) findings.push(`FAIL ${at}が 1 画面に入らない（上の帯を含めて ${f.height}px）`);
+        if (!f.name) findings.push(`FAIL ${at}に箱の名前の大きさ（data-name）が無い。図は tools/visual の道具で作る`);
+        else if (px < (f.min ?? NAME_MIN)) findings.push(`FAIL ${at}の箱の名前が ${px}px（下限 ${f.min ?? NAME_MIN}px）。横長に組み直す`);
+        else if (px < NAME_MIN) findings.push(`WARN ${at}の箱の名前が ${px}px（下限の例外）`);
+      }
     }
 
     await ctx.close();
