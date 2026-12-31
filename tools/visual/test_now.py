@@ -247,6 +247,18 @@ class Open(unittest.TestCase):
         self.assertGreater(len(now), 50)
         self.assertEqual({d: (kept.get(d), now.get(d)) for d in sorted({*kept, *now}) if kept.get(d) != now.get(d)}, {})
 
+    def test_同じ図はどの頁でも同じ(self):
+        """印は図ごとに 1 回だけ数える。1 つの頁の写しだけが違うと、数えもれる。"""
+        seen = {}
+        for p in sorted(ERP.rglob("*.md")):
+            for did, svg in re.findall(r"<!-- diagram:(\S+) -->\n(.*?)<!-- /diagram:\1 -->", p.read_text(encoding="utf-8"), re.S):
+                if did != "o-01":
+                    with self.subTest(did, page=p.name):
+                        self.assertEqual(self.marks(seen.setdefault(did, svg)), self.marks(svg))
+
+    def test_未定と未検証も印として数える(self):
+        self.assertEqual(self.marks("<text x>時期は未定</text><text x>未検証</text>"), {"字": {"未定": 1, "未検証": 1}})
+
     def test_どの図の印も1つ消すと一覧と合わなくなる(self):
         kept = json.loads(self.LIST.read_text(encoding="utf-8"))
         for did, svg in self.figures().items():
