@@ -7,7 +7,7 @@ mode: "subagent"
 started: "2027-01-01T06:00:00"
 completed: "2027-01-01T07:27:49"
 request: "決まったこと 8 件を未決事項台帳に決定として記録し、facts.yaml と、関係する頁の文と図を合わせる"
-issue_number: null
+issue_number: 1223
 pr_number: null
 subagents: [general-purpose, general-purpose]
 l0_gate: pass
