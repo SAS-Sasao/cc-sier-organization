@@ -230,23 +230,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <h1>成果物一覧 — 要件定義までと要件定義から</h1>
     <div class="metabar"><span class="tag">作成日: 2026-12-07</span><span class="tag">ドキュメント種別: 成果物一覧（事前整理・要件定義・概要設計）</span><span class="tag">文書 ID: PM-03</span><span class="tag">領域: PJ 運営</span><span class="tag">段階: 常設</span><span class="tag">成果物: E-4</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">凡例（ID・タグ・記号）</a></li><li><a href="#h1">0. なぜ先に一覧を作るか</a></li><li><a href="#h2">1. 要件定義までに作る成果物（事前整理 〜1/29）</a></li><li><a href="#h3">2. 要件定義から作る成果物（2 月〜）</a></li><li><a href="#h4">3. 集計</a></li><li><a href="#h5">4. 文書への束ね方（案）</a></li><li><a href="#h6">5. HTML と MS365 の使い分け</a></li><li><a href="#h7">関連</a></li></ol></nav><div class="toc-shade" hidden></div>
-  <div class="table-wrap"><table>
-<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
-<tr><td>作成日</td><td>2026-12-07</td></tr>
-<tr><td>ドキュメント種別</td><td>成果物一覧（事前整理・要件定義・概要設計）</td></tr>
-<tr><td>文書 ID</td><td><strong>PM-03</strong></td></tr>
-<tr><td>領域</td><td>PJ 運営</td></tr>
-<tr><td>段階</td><td>常設</td></tr>
-<tr><td>成果物</td><td>E-4</td></tr>
-<tr><td>対象</td><td>GrowthNow（データドリブン ERP）</td></tr>
-<tr><td>期限</td><td>2027-01-31 = <strong>2 月に要件定義を始められる状態にする期限</strong>（D-10）。要件定義・概要設計は 2 月以降</td></tr>
-<tr><td>更新日</td><td>2027-01-01</td></tr>
-<tr><td>前提</td><td><strong>案件は未確定。</strong> 特定顧客向けではなく自社製品の要件定義</td></tr>
-<tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a> ・ <a href="open-questions.html">未決事項台帳</a></td></tr>
-</tbody></table></div>
-<hr>
-<h3>文書の立ち位置</h3>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">凡例（ID・タグ・記号）</a></li><li><a href="#h2">0. なぜ先に一覧を作るか</a></li><li><a href="#h3">1. 要件定義までに作る成果物（事前整理 〜1/29）</a></li><li><a href="#h4">2. 要件定義から作る成果物（2 月〜）</a></li><li><a href="#h5">3. 集計</a></li><li><a href="#h6">4. 文書への束ね方（案）</a></li><li><a href="#h7">5. HTML と MS365 の使い分け</a></li><li><a href="#h8">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
@@ -442,14 +427,33 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>この文書で受け持つ成果物</strong>: 「E-4 ドキュメント運用ルール」。</p>
 <!-- /diagram:o-01 -->
-<p>本書は右の「何を出すか」にあたる。図で出すものは<a href="diagram-inventory.html">図の棚卸し</a>が受け持つ。</p>
 <hr>
-<p>本書は <strong>§1 要件定義までに作るもの（事前整理）</strong>と <strong>§2 要件定義から作るもの</strong>の 2 つの表である（1/31 が何の期限かは決定 D-10）。各成果物に、受け持つ文書（凡例）と状態を付けている。</p>
-<h2 id="h0">凡例（ID・タグ・記号）</h2>
+<p><strong>目的</strong>: PM と各成果物の担当が、ある成果物を、いつ、どの文書に書き、いまどこまで材料があるかを引くための一覧である。</p>
+<p><strong>背景</strong>: 要件定義で作る文書は、読み手（社内合意・投資判断・開発指示）ごとに必要な粒度が違う。そこで先に成果物を割り、それぞれの読み手を決める（§0）。案件は未確定で、特定顧客向けではなく自社製品の要件定義を前提にする。</p>
+<p><strong>伝えること</strong>:</p>
+<ol>
+<li>成果物は、1/29 までに素案（または線引きだけ）を揃えるもの（§1）と、2 月から作るもの（§2）に分ける。1/31 は、2 月に要件定義を始められる状態にする期限である（D-10）</li>
+<li>要件定義書も概要設計書も、1 冊の本ではなく文書の群である。固まった章から順に、設計へ送る（§4。束ね方は案）</li>
+<li>いまどこまであるかは、§1・§2 の表の「状態」の列で見る。🟡 は、叩き台か材料となる文書があることを示す</li>
+</ol>
+<h2 id="h0">全体の見取り図</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>見る所</th><th>引けること</th></tr></thead><tbody>
+<tr><td>凡例</td><td>文書 ID・成果物 ID・状態の印の意味</td></tr>
+<tr><td>§0 なぜ先に一覧を作るか</td><td>3 種類の読み手と、要る粒度</td></tr>
+<tr><td>§1 要件定義までに作る成果物</td><td>1/29 までの到達と、材料になる文書・状態</td></tr>
+<tr><td>§2 要件定義から作る成果物</td><td>要件定義で作るものと、概要設計で作るもの（案）</td></tr>
+<tr><td>§3 集計</td><td>段階ごと・状態ごとの件数</td></tr>
+<tr><td>§4 文書への束ね方（図 R-03）</td><td>どのフェーズで作り、何に依存し、どの文書の群に入るか（案）</td></tr>
+<tr><td>§5 HTML と MS365</td><td>形式の方針案と、詳しい頁</td></tr>
+</tbody></table></div>
+<p>本書は「何を出すか」を受け持つ。「どう進めるか」は<a href="pj-operation-guide.html">PJ 運営ガイド</a>、「どう作るか」は<a href="system-implementation-design.html">システムインプリメント設計</a>、図で出すものは<a href="diagram-inventory.html">図の棚卸し</a>が受け持つ。</p>
+<hr>
+<h2 id="h1">凡例（ID・タグ・記号）</h2>
 <details class="legend" open>
 <summary>凡例 — 文書 ID・成果物 ID・タグ・記号</summary>
 <p>ERP の文書と成果物には、次の ID とタグを付けている。<strong>同じ凡例を <a href="index.html">ERP トップ</a> にも載せている。</strong></p>
-<p><strong>文書 ID</strong>（ファイル名は変えず、各文書の冒頭の表とカードに出す）</p>
+<p><strong>文書 ID</strong>（ファイル名は変えず、各文書の管理の表とカードに出す）</p>
 <div class="table-wrap"><table>
 <thead><tr><th>接頭辞</th><th>意味</th><th>範囲</th><th>置き場所</th></tr></thead><tbody>
 <tr><td><strong>PM</strong></td><td>PJ 運営（Project Management）。計画・台帳・一覧</td><td><code>PM-01</code> PJ 運営ガイド / <code>PM-02</code> 事前整理の計画 / <code>PM-03</code> 成果物一覧 / <code>PM-04</code> 未決事項台帳 / <code>PM-05</code> 図の棚卸し / <code>PM-06</code> 改版履歴 / <code>PM-07</code> 確認事項一覧</td><td><code>docs/erp/</code> 直下</td></tr>
@@ -461,9 +465,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>タグ</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>タグ</th><th>値</th><th>意味</th></tr></thead><tbody>
-<tr><td>領域</td><td>ERP 製品 / AI 駆動開発 / PJ 運営 / 学習</td><td>何についての文書か</td></tr>
-<tr><td>段階</td><td>事前整理 / 要件定義 / 概要設計 / 常設</td><td>いつ作る・使うか。常設は段階を問わず使い続けるもの（台帳・運営・学習）</td></tr>
-<tr><td>成果物</td><td>A-1〜G-5</td><td>その文書が受け持つ（材料になる）成果物。本書の成果物の ID で書く</td></tr>
+<tr><td><strong>領域</strong></td><td>ERP 製品 / AI 駆動開発 / PJ 運営 / 学習</td><td>何についての文書か</td></tr>
+<tr><td><strong>段階</strong></td><td>事前整理 / 要件定義 / 概要設計 / 常設</td><td>いつ作る・使うか。常設は段階を問わず使い続けるもの（台帳・運営・学習）</td></tr>
+<tr><td><strong>成果物</strong></td><td>A-1〜G-5</td><td>その文書が受け持つ（材料になる）成果物。本書の成果物の ID で書く</td></tr>
 </tbody></table></div>
 <p>成果物タグの補い:</p>
 <ul>
@@ -483,17 +487,17 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>状態</strong>: ✅ 済 / 🟡 叩き台・材料となる文書あり / ⚪ 未着手 <strong>読み手</strong>: 合 = 社内合意 / 投 = 投資判断 / 開 = 開発指示 <strong>旧必須度</strong>: 1/31 の意味の決定（D-10）より前の、1 月の必須度。◎ 1 月必須 / ○ 1 月に素案 / △ 2 月以降</p>
 </details>
 <hr>
-<h2 id="h1">0. なぜ先に一覧を作るか</h2>
-<p>要件定義書は 1 冊ではない。<strong>読み手が 3 種類いて、必要な粒度が違う</strong>ためである。</p>
+<h2 id="h2">0. なぜ先に一覧を作るか</h2>
+<p><strong>読み手が 3 種類いて、必要な粒度が違う</strong>ためである。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>読み手</th><th>知りたいこと</th><th>粒度</th></tr></thead><tbody>
 <tr><td><strong>社内合意</strong></td><td>何を作るのか、何を作らないのか</td><td>範囲と境界</td></tr>
 <tr><td><strong>投資判断</strong></td><td>いくらかけて、いつ、いくら返るのか</td><td>数字と根拠</td></tr>
 <tr><td><strong>開発指示</strong>（概要設計へ）</td><td>どう作るのか</td><td>機能・データ・IF</td></tr>
 </tbody></table></div>
-<p>1 冊に混ぜると、投資判断者には細かすぎ、開発者には粗すぎる文書になる。<strong>先に成果物を割り、それぞれの読み手を決める</strong>のが本一覧の目的である。</p>
+<p>1 冊に混ぜると、投資判断者には細かすぎ、開発者には粗すぎる文書になる。</p>
 <hr>
-<h2 id="h2">1. 要件定義までに作る成果物（事前整理 〜1/29）</h2>
+<h2 id="h3">1. 要件定義までに作る成果物（事前整理 〜1/29）</h2>
 <p>2 月に要件定義を始めるために、<strong>1/29 までに素案（または線引きだけ）を揃えるもの</strong>。ここで作るのは素案で、<strong>確定させるのは要件定義・概要設計</strong>である。週ごとの段取りは <a href="pre-project-plan.html">事前整理の計画</a> にある。</p>
 <!-- deliverables:pre -->
 <div class="table-wrap"><table>
@@ -546,7 +550,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>章 3・4・6・7 が核</strong>で、残りは ○ でよい。<a href="implementation/01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a> と重複させず、そこを参照する。</p>
 </details>
 <hr>
-<h2 id="h3">2. 要件定義から作る成果物（2 月〜）</h2>
+<h2 id="h4">2. 要件定義から作る成果物（2 月〜）</h2>
 <p>2 月の PJ 開始後に書き始めるもの。<strong>材料となる文書がすでにあるもの（🟡）は、そこから書き起こす。</strong></p>
 <h3>2.1 要件定義で作る</h3>
 <!-- deliverables:rd -->
@@ -620,7 +624,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <!-- /deliverables:bd -->
 <hr>
-<h2 id="h4">3. 集計</h2>
+<h2 id="h5">3. 集計</h2>
 <p>§1・§2 の表から数えた値。</p>
 <!-- deliverables:summary -->
 <div class="table-wrap"><table>
@@ -633,18 +637,17 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>群ごとの件数: A 9 / B 6 / C 7 / D 6 / E 8 / F 4 / G 5（計 45）</p>
 <!-- /deliverables:summary -->
 <hr>
-<h2 id="h5">4. 文書への束ね方（案）</h2>
-<p>45 件を 45 ファイルにすると読めないので束ねる。ただし <strong>1 件 = 1 冊ではない。</strong></p>
+<h2 id="h6">4. 文書への束ね方（案）</h2>
+<p>45 件を 45 ファイルにすると読めないので、6 つの文書の群に束ねる案である（§4.2 の表の下の「詳細」）。</p>
 <h3>4.1 要件定義書も概要設計書も「文書群」である</h3>
-<p><strong>どちらも 1 冊の本ではなく、章ごとに版を切る文書の集まりである。</strong> そして両者には順序がある。<strong>要件定義書の章が固まってから、その章を受けて概要設計書の章を書く</strong>（§4.2 の図）。</p>
-<p>これを 1 冊扱いにすると次の 2 つが起きる。</p>
+<p><strong>どちらも 1 冊の本ではなく、章ごとに版を切る文書の集まりである。</strong> 要件定義書の章が固まってから、その章を受けて概要設計書の章を書く（§4.2 の図）。<strong>固まった章から順に設計へ送る</strong>のが前提で、全章を同時に確定させるのは現実的ではない。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>1 冊扱いにすると</th><th>実際に困ること</th></tr></thead><tbody>
 <tr><td>全章が揃うまで設計に進めない</td><td><strong>期間（2 月以降。WBS・体制図〈F-3〉で決める）を全部直列に使ってしまう</strong></td></tr>
 <tr><td>版が 1 つしか切れない</td><td>どの章が確定済みかを区別できない</td></tr>
 </tbody></table></div>
-<p><strong>固まった章から順に設計へ送る</strong>のが前提である。全章を同時に確定させるのは現実的ではない。</p>
 <h3>4.2 フェーズ × 成果物</h3>
+<p><strong>図 R-03</strong> フェーズ × 成果物</p>
 <p><strong>どのフェーズで作るか</strong>と<strong>何に依存するか</strong>を示す図。横がフェーズ、縦が成果物の系統で、矢印は「これが決まらないと次が書けない」向きを指す。成果物名は正式決定前の呼び名である。</p>
 <!-- diagram:r-03 -->
 <div class="fig">
@@ -782,25 +785,28 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>v1.0</td><td>未決も解消</td><td>送ってよい</td></tr>
 </tbody></table></div>
 <blockquote><strong>v0.5 を設けるのが肝である。</strong> v1.0 を待つと設計へ入れない。未決を抱えたまま送り、何が未決かを <a href="open-questions.html">未決事項台帳</a> で追えるようにする。</blockquote>
-<h2 id="h6">5. HTML と MS365 の使い分け</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>観点</th><th>HTML（GitHub Pages）</th><th>MS365</th></tr></thead><tbody>
-<tr><td>向く文書</td><td>技術文書、標準、台帳、更新が頻繁なもの</td><td>承認が要る文書、社外提示、押印・版管理が商習慣のもの</td></tr>
-<tr><td>差分管理</td><td>Git で行単位</td><td>変更履歴機能（粒度は粗い）</td></tr>
-<tr><td>同時編集</td><td>不可（PR 経由）</td><td>可</td></tr>
-<tr><td>AI との相性</td><td><strong>高い</strong>（MD が原本）</td><td>低い（バイナリ）</td></tr>
-<tr><td>検索・リンク</td><td>高い</td><td>低い</td></tr>
-</tbody></table></div>
-<p><strong>方針案</strong>: 原本は Markdown で Git に置き、HTML を自動生成する。MS365 が要る文書は、<strong>その Markdown から書き出す</strong>（手で二重管理しない）。</p>
+<hr>
+<h2 id="h7">5. HTML と MS365 の使い分け</h2>
+<p><strong>方針案</strong>: 原本は Markdown で Git に置き、HTML を自動生成する。MS365 が要る文書は、<strong>その Markdown から書き出す</strong>（手で二重管理しない）。形式ごとの役割、文書ごとの使い分け、HTML と MS365 の比較は、<a href="pj-operation-guide.html">PJ 運営ガイド</a> §6 にある。</p>
 <blockquote><strong>Markdown → Word/PowerPoint の自動変換は未検証</strong>（Q-12: 社内フォーマットを変換で再現できるか）。 社内フォーマット（表紙・改訂履歴・承認欄）が決まっていれば、変換は現実的でない可能性がある。</blockquote>
 <hr>
-<h2 id="h7">関連</h2>
-<ul>
-<li><a href="open-questions.html">未決事項台帳</a></li>
-<li><a href="system-implementation-design.html">システムインプリメント設計</a></li>
-<li><a href="diagram-inventory.html">図の棚卸し（5W2H）</a></li>
-</ul>
-  <p class="updated">生成: 2027-01-01 01:08</p>
+<h2 id="h8">この文書の管理</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-07</td></tr>
+<tr><td>ドキュメント種別</td><td>成果物一覧（事前整理・要件定義・概要設計）</td></tr>
+<tr><td>文書 ID</td><td><strong>PM-03</strong></td></tr>
+<tr><td>領域</td><td>PJ 運営</td></tr>
+<tr><td>段階</td><td>常設</td></tr>
+<tr><td>成果物</td><td>E-4</td></tr>
+<tr><td>対象</td><td>GrowthNow（データドリブン ERP）</td></tr>
+<tr><td>期限</td><td>2027-01-31 = <strong>2 月に要件定義を始められる状態にする期限</strong>（D-10）。要件定義・概要設計は 2 月以降</td></tr>
+<tr><td>更新日</td><td>2027-01-01</td></tr>
+<tr><td>前提</td><td><strong>案件は未確定。</strong> 特定顧客向けではなく自社製品の要件定義</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a> ・ <a href="open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="open-questions.html">未決事項台帳</a> / <a href="system-implementation-design.html">システムインプリメント設計</a> / <a href="diagram-inventory.html">図の棚卸し（5W2H）</a></td></tr>
+</tbody></table></div>
+  <p class="updated">生成: 2027-01-01 02:17</p>
 </div>
 
 <div id="figBar">
