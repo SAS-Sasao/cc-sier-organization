@@ -1,24 +1,19 @@
-"""文書の立ち位置の図（o-01）。汎用版の「成果物の関連の図」の道具に、ERP の文書の一覧を渡して描く。
+"""文書の立ち位置の図（o-01）と、その下に置く「この文書が受ける物・渡す物」の文。
 
 全部の文書で同じ 1 枚を使い、いま開いている文書だけを太い枠にする。文書の名前・段階・領域・成果物は、
 各文書の冒頭の表から読む（ここに書き写さない）。文書が増えても、冒頭の表を書けば図に入る。
+
+線は文書ごとに引かず、まとまり（枠）から枠へ 1 本に束ねる。個別のつながりは feeds() が持ち、図の下の文に出す。
 """
 import pathlib
 import re
+from xml.sax.saxutils import escape
 
-from erp_parts import DG, HEAD, W  # noqa: F401  （harness の道具を読める場所に入れる）
-import doc_map as D
-import doc_map_grid as G
+from erp_parts import AC, BG2, BG4, M, NAME, SUB, T, W, Box, Fig, tw
 
 ERP = pathlib.Path(__file__).resolve().parents[2] / "docs" / "erp"
-PHASES = ["事前整理", "要件定義", "概要設計", "詳細設計", "実装", "リリース", "運用"]     # PJ 運営ガイド §3.1
-LEARN = "学習（どの段階でも読む）"
-AREAS = ["PJ 運営", "ERP 製品", "AI 駆動開発", LEARN]
 SHORT = {"LB-00": "学習ロードマップ"}      # 題が長いものだけ
-G.WEB = (W - 8.0, 640.0)                      # 頁の本文の幅に合わせて組む（縮めない）
-G.BAND_LABEL = "段階をまたいで使う文書"
-G.CSS_COLORS = {**G.CSS_COLORS, "paper": "var(--bg2)", "lane": "var(--bg4)",
-                "tint": "color-mix(in srgb,var(--accent) 16%,var(--bg2))"}
+OUT = {"RD": "要件定義書", "BD": "概要設計書", "BP": "GrowthNow ブループリント", "PL": "プログラム計画"}   # 冒頭の表を持たない文書
 
 
 def _head(p):
@@ -38,63 +33,179 @@ def documents():
     return {d["id"]: d for d in docs}
 
 
-def catalog(docs):
-    out = [dict(id="BP", name="GrowthNow ブループリント", phase="事前整理", map_area="ERP 製品", feeds=[dict(to="PL", what="読み解き")]),
-           dict(id="PL", name="プログラム計画", phase="事前整理", map_area="PJ 運営", feeds=[dict(to="PM-02", what="読解・論点")])]
-    for d in docs.values():
-        tags = lambda pat: "・".join(x for x in d["dl"] if re.match(pat, x))
-        feeds = []
-        if tags("[BCD]-|F-2"):                  # 成果物の一覧の分け方。要件定義書に入るもの
-            feeds.append(dict(to="RD", what=tags("[BCD]-|F-2")))
-        if tags("G-"):                          # 概要設計書に入るもの
-            feeds.append(dict(to="BD", what=tags("G-")))
-        if d["id"] == "PM-02":
-            feeds += [dict(to="AR-00", what="計画"), dict(to="AI-00", what="計画")]
-        if d["id"] == "AI-00":
-            feeds += [dict(to=i, what="親からサブへ") for i in docs if re.match(r"AI-(0[1-9]|10)", i)]
-        if d["id"] == "AR-06":
-            feeds.append(dict(to="AI-02", what="将来像から方式へ"))
-        row = dict(id=d["id"], name=d["name"], map_area=d["area"], feeds=feeds, phase="横断" if d["stage"] == "常設" else d["stage"])
-        if d["area"] == "学習":
-            row.update(phase="事前整理", map_group="LB", map_area=LEARN)
-        elif re.match(r"AR-0[0-5]", d["id"]):
-            row["map_group"] = "AR"
-        elif re.match(r"AI-(0[1-9]|10)", d["id"]):
-            row["map_group"] = "AI"
-        out.append(row)
-    out += [dict(id="RD", name="要件定義書", phase="要件定義", map_area="ERP 製品", feeds=[dict(to="BD", what="の内容を受けて")]),
-            dict(id="BD", name="概要設計書", phase="概要設計", map_area="ERP 製品", feeds=[])]
-    return dict(legend=dict(phases=[dict(name=p, letters=[]) for p in PHASES],
-                            map_areas=[dict(name=a, letters=[], default=a == "ERP 製品") for a in AREAS]), documents=out)
+def deliverables():
+    """成果物の ID → 名前（成果物一覧の表から読む）。"""
+    s = (ERP / "requirements-deliverables.md").read_text(encoding="utf-8")
+    return {i: re.sub(r"（.*?）|\*\*", "", n).strip() for i, n in re.findall(r"^\| ([A-G]-\d) \| (.*?) \|", s, re.M)}
+
+
+def feeds(docs):
+    """文書どうしの個別のつながり [(渡す側, 受ける側, 中身の成果物 ID)]。"""
+    out = [("BP", "PL", []), ("PL", "PM-02", []), ("PM-02", "AR-00", []), ("PM-02", "AI-00", []), ("AR-06", "AI-02", [])]
+    out += [("AI-00", i, []) for i in docs if re.match(r"AI-(0[1-9]|10)", i)]
+    for i, d in docs.items():                    # 成果物の一覧の分け方。B〜D と F-2 は要件定義書、G は概要設計書に入る
+        for to, pat in (("RD", r"[BCD]-|F-2"), ("BD", r"G-")):
+            t = [x for x in d["dl"] if re.match(pat, x)]
+            if t:
+                out.append((i, to, t))
+    return out
 
 
 _CACHE = {}
 
 
-def doc_map(slug: str) -> str:
-    """slug（architecture/00-overview など）の頁に載せる図。"""
+def _load():
     if not _CACHE:
         docs = documents()
-        m = D.model(catalog(docs))
-        plan = G.web_plan(m)
-        bad = [str(x) for x in G.undrawn(plan) + D.backward(m) + G.problems(plan["lay"])]
-        if bad:
-            raise SystemExit("立ち位置の図: " + "\n  ".join(bad))
-        _CACHE.update(docs=docs, plan=plan)
-    docs, plan = _CACHE["docs"], _CACHE["plan"]
+        _CACHE.update(docs=docs, feeds=feeds(docs), dl=deliverables())
+    return _CACHE
+
+
+def doc_note(slug: str) -> str:
+    """図の下の 1〜2 行。この文書が受ける物・渡す物。"""
+    c = _load()
+    docs, dl = c["docs"], c["dl"]
+    me = next(d for d in docs.values() if d["slug"] == slug)
+    up = "../" * slug.count("/")
+    name = lambda i: f"[{docs[i]['name']}]({up}{docs[i]['slug']}.md)" if i in docs else OUT[i]
+    items = lambda t: "".join(f"「{x} {dl[x]}」" for x in t)
+    src = [name(a) for a, b, _ in c["feeds"] if b == me["id"]]
+    dst = [(b, t) for a, b, t in c["feeds"] if a == me["id"]]
+    give = [f"{name(b)}へ{items(t)}" for b, t in dst if t]
+    plain = [name(b) for b, t in dst if not t]
+    if len(plain) > 3:
+        plain = [f"サブの {len(plain)} 本（図の「システムインプリメント設計」の下）"]
+    give += plain
+    out = []
+    if src:
+        out.append(f"**受ける物**: {'・'.join(src)}。")
+    if give:
+        out.append(f"**渡す物**: {'、'.join(give)}。")
+    own = [x for x in me["dl"] if not any(x in t for _, t in dst)]
+    if own:
+        out.append(f"**この文書で受け持つ成果物**: {items(own)}。")
+    if not out:
+        out.append("**受ける物・渡す物**: 決まった相手は無い。" + ("どの段階でも読む。" if me["area"] == "学習" else "どの段階でも開いて使う。"))
+    return "".join(out)
+
+
+def doc_map(slug: str) -> str:
+    """slug（architecture/00-overview など）の頁に載せる図と、その下の文。"""
+    docs = _load()["docs"]
     here = next((i for i, d in docs.items() if d["slug"] == slug), None)
     if here is None:
         raise SystemExit(f"文書が無い: {slug}")
     up = "../" * slug.count("/")
-    lay = plan["lay"]
-    s = G.svg(lay, plan["m"], focus=here, uid="dm", label="文書の立ち位置。横が段階、縦が領域。太い枠がこの文書",
-              link=lambda i: f"{up}{docs[i]['slug']}.html" if i in docs and i != here else None)
-    px = G.FONT * W / (lay["w"] + 4)
-    if px < 12:
-        raise SystemExit(f"立ち位置の図の字が {px:.1f}px（12px より小さい）")
-    s = re.sub(r"width:min\([^;\"]*\)", f"width:100%;min-width:{W}px;max-width:{W}px", s, count=1)
-    s = s.replace(' xmlns="http://www.w3.org/2000/svg"', '', 1)       # 頁に埋め込むので要らない
-    # 「拡大」のボタンが重ならないように上を空ける
-    k = (lay["w"] + 4) / W
-    return re.sub(r'viewBox="0 0 ([\d.]+) ([\d.]+)"',
-                  lambda x: f'viewBox="0 {-HEAD * k:.1f} {x[1]} {float(x[2]) + HEAD * k:.1f}"', s, count=1)
+    drawn = set()
+    f = Fig("dm", 600, "文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書")
+
+    def item(i, x, y, w, h=28, bold=False):
+        """文書 1 本の箱。押すと開く。開いている文書だけ太い枠。"""
+        drawn.add(i)
+        n = docs[i]["name"] if i in docs else OUT[i]
+        on = i == here
+        if on:
+            f.use("main")
+        b = Box(x, y, w, h, n)
+        f.boxes.append(b)
+        k = len(f.front)
+        fill = f"color-mix(in srgb,{AC} 16%,{BG2})" if on else BG2
+        f.front.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="3" fill="{fill}" '
+                       f'stroke="{AC if on else "var(--border2)"}" stroke-width="{2.6 if on else 1}"/>')
+        ls = n.split("\n") if tw(n, NAME) <= w - 14 else [n.split(" ")[0], " ".join(n.split(" ")[1:])]
+        for j, s in enumerate(ls):
+            if tw(s, NAME) > w - 14:
+                f.err.append(f"箱から字がはみ出す: {s}")
+            f.text(x + 9, y + h / 2 + 5 + (j - (len(ls) - 1) / 2) * 18, s, NAME, 700 if on or bold else 400)
+        if i in docs and not on:
+            f.front[k:] = [f'<a href="{up}{docs[i]["slug"]}.html"><title>{escape(n)}を開く</title>'] + f.front[k:] + ["</a>"]
+        return b
+
+    def group(x, y, w, h, title, sub=""):
+        f.band(x, y, w, h, BG4, "var(--border2)")
+        f.text(x + 12, y + 20, title, NAME, 700, AC)
+        if sub:
+            f.text(x + 12 + tw(title, NAME) * 1.06 + 8, y + 20, sub, SUB, 400, M)
+        return Box(x, y, w, h, title)
+
+    # ── 上の区分。左から右へ段階が進む ──
+    XA, WA, XB, WB, XC = 0, 170, 206, 554, 796
+    WC = W - XC
+    f.chevron(XA, XB + WB + 20, 0, 30, "事前整理")
+    f.chevron(XC - 20, XC + WC / 2 - 1, 0, 30, "要件定義", alt=True)
+    f.chevron(XC + WC / 2 - 4, W, 0, 30, "概要設計", alt=True)
+
+    # ── 中: 事前整理で作る設計の文書 ──
+    prod = [i for i, d in docs.items() if d["area"] == "ERP 製品" and d["stage"] == "事前整理"]
+    ai = [i for i, d in docs.items() if d["area"] == "AI 駆動開発"]
+    parent, first = "AI-00", "AR-06"
+    subs = [i for i in ai if i not in (parent, first)]
+    y0, P, RH = 42, 10, 32
+    w1, w2 = 284, WB - P * 4 - 8 - 284
+    half = lambda n: (n + 1) // 2
+    hp = 30 + half(len(prod)) * RH + 6
+    ha = 30 + RH + 24 + half(len(subs)) * RH + 6
+    hb = 34 + hp + 10 + ha + 10
+    big = Box(XB, y0, WB, hb, "設計の文書")
+    f.back.append(f'<rect x="{XB}" y="{y0}" width="{WB}" height="{hb}" rx="6" fill="{BG2}" stroke="{M}" stroke-width="1.4"/>')
+    f.text(XB + 12, y0 + 22, "事前整理で作る設計の文書", NAME, 700)
+
+    def two(ids, x, y):
+        n = half(len(ids))
+        for k, i in enumerate(ids):
+            col = k // n
+            item(i, x + col * (w1 + 8), y + (k % n) * RH, w1 if col == 0 else w2)
+    gy = y0 + 34
+    group(XB + P, gy, WB - 2 * P, hp, "ERP 製品", "製品の構造")
+    two(prod, XB + 2 * P, gy + 30)
+    gy += hp + 10
+    group(XB + P, gy, WB - 2 * P, ha, "AI 駆動開発", "作り方")
+    item(parent, XB + 2 * P, gy + 30, w1)
+    item(first, XB + 2 * P + w1 + 8, gy + 30, w2)
+    f.text(XB + 2 * P + 2, gy + 30 + RH + 14, f"システムインプリメント設計のサブ {len(subs)} 本", SUB, 400, M)
+    two(subs, XB + 2 * P, gy + 30 + RH + 24)
+
+    # ── 左: 入力と計画。真ん中の高さを、右への線にそろえる ──
+    mid = big.cy
+    ga = group(XA, mid - 118, WA, 236, "入力と計画", "")
+    bw = WA - 20
+    a = [item("BP", XA + 10, mid - 84, bw, 46), item("PL", XA + 10, mid - 8, bw, 34), item("PM-02", XA + 10, mid + 56, bw, 34)]
+    f.link(a[0].bottom, a[1].top)
+    f.link(a[1].bottom, a[2].top)
+
+    # ── 右: 要件定義から先の文書 ──
+    gc = group(XC, mid - 62, WC, 124, "要件定義から先の文書", "")
+    cw = (WC - 20 - 36) / 2
+    r = item("RD", XC + 10, mid - 20, cw, 40)
+    b = item("BD", XC + 10 + cw + 36, mid - 20, cw, 40)
+    f.link(r.right, b.left)
+    f.text(XC + 12, mid + 46, "どちらも 2 月の PJ 開始の後に書く", SUB, 400, M)
+    f.link(ga.right, big.left)
+    f.link(big.right, gc.left)
+
+    # ── 下: どの段階でも使う文書 ──
+    y = big.b + 14
+    for title, ids in (("PJ 運営", [i for i, d in docs.items() if d["area"] == "PJ 運営" and d["stage"] == "常設"]),
+                       ("学習", [i for i, d in docs.items() if d["area"] == "学習"])):
+        x, yy, rows, x1 = 150, y + 8, 1, W - 10
+        pos = []
+        for i in ids:
+            w = tw(docs[i]["name"], NAME) * 1.03 + 20
+            if x + w > x1:
+                x, yy, rows = 150, yy + RH, rows + 1
+            pos.append((i, x, yy, w))
+            x += w + 8
+        h = rows * RH + 12
+        f.band(0, y, W, h, BG4, "var(--border2)")
+        f.text(12, y + h / 2 - 3, title, NAME, 700, AC)
+        f.text(12, y + h / 2 + 14, "どの段階でも" + ("使う" if title == "PJ 運営" else "読む"), SUB, 400, M)
+        for q in pos:
+            item(*q)
+        y += h + 8
+    f.H = y
+    miss = [d["name"] for i, d in docs.items() if i not in drawn]
+    if miss:
+        f.err.append("図に入っていない文書: " + "・".join(miss))
+    if len(f.lines) > 6:
+        f.err.append(f"線が {len(f.lines)} 本（6 本まで）")
+    return f.svg() + "\n\n" + doc_note(slug)

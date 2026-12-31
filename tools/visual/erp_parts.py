@@ -72,6 +72,7 @@ class Fig:
         self.back, self.lines, self.front = [], [], []
         self.boxes, self.segs, self.texts = [], [], []
         self.tips = []          # 矢印の先の場所 (x, y, 縦か)
+        self.rings = []         # 線の上の番号の場所
         self.marks = []         # 札・番号・小さな印の場所（重なりの検査に使う）
         self.used = []          # 凡例に出す記号（使った順）
         self.err = []
@@ -210,6 +211,7 @@ class Fig:
 
     def mark(self, cx, cy, s, col):
         """線の上に置く番号。輪の色は種類（凡例に言葉でも出す）。"""
+        self.rings.append((cx - 12, cy - 12, cx + 12, cy + 12, s))
         self.front.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="11" fill="{BG2}" stroke="{col}" stroke-width="2.6"/>')
         self.text(cx, cy + 4.3, s, SUB, 700, T, "middle", line=-1)      # 線の上に置く物なので、線との重なりは見ない
 
@@ -362,6 +364,13 @@ class Fig:
                     self.err.append(f"線が字の上を通る: {t} ({a:g},{b:g})-({c:g},{d:g})")
         # 札・番号・印どうし、字、線（矢印の先を含む。先は幅 9 なので 4 広げて見る）
         hit = lambda p, q, m=0.0: min(p[2], q[2]) - max(p[0], q[0]) > -m and min(p[3], q[3]) - max(p[1], q[1]) > -m
+        for i, a in enumerate(self.rings):
+            for b in self.rings[i + 1:]:
+                if hit(a, b):
+                    self.err.append(f"番号の輪が重なる: {a[4]} / {b[4]}")
+            for t in self.texts:
+                if t[5] != -1 and hit(a, t, -1):
+                    self.err.append(f"番号の輪が字に重なる: {a[4]} / {t[4]}")
         for i, a in enumerate(self.marks):
             for b in self.marks[i + 1:]:
                 if hit(a, b):

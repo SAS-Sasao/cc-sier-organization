@@ -18,32 +18,201 @@
 
 ### 文書の立ち位置
 
-横が段階、縦が領域。太い枠がこの文書で、太い線がこの文書につながる流れを示す。ほかの文書は、名前を押すと開く。
+左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。
 
 <!-- diagram:o-01 -->
 
-<svg class="dm" viewBox="0 -20.0 776.2 483.3" role="group" aria-label="文書の立ち位置。横が段階、縦が領域。太い枠がこの文書" style="display:block;margin:0 auto;height:auto;width:100%;min-width:1084px;max-width:1084px"><defs><marker id="amdm" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent,#2f6b4f)"/></marker><marker id="asdm" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted,#5d6862)"/></marker></defs><g transform="translate(2,2)"><rect x="0" y="19.0" width="772.2" height="62.1" fill="var(--bg4)"/><text x="2.0" y="29.6" font-size="10" font-weight="700" fill="var(--accent,#2f6b4f)" text-anchor="start">PJ 運営</text><text x="2.0" y="93.7" font-size="10" font-weight="700" fill="var(--accent,#2f6b4f)" text-anchor="start">ERP 製品</text><rect x="0" y="189.2" width="772.2" height="212.1" fill="var(--bg4)"/><text x="2.0" y="199.8" font-size="10" font-weight="700" fill="var(--accent,#2f6b4f)" text-anchor="start">AI 駆動開発</text><text x="2.0" y="413.8" font-size="10" font-weight="700" fill="var(--accent,#2f6b4f)" text-anchor="start">学習（どの段階でも読む）</text><g class="dm-p" data-phase="事前整理"><path d="M0.0,0.0 L452.9,0.0 L458.9,7.5 L452.9,15.0 L0.0,15.0 Z" fill="var(--accent,#2f6b4f)" stroke="var(--bg2)" stroke-width="1.4"/><text x="226.5" y="11.1" font-size="10" font-weight="700" fill="var(--bg2)" text-anchor="middle">事前整理</text></g><g class="dm-p" data-phase="要件定義"><path d="M452.9,0.0 L531.9,0.0 L537.9,7.5 L531.9,15.0 L452.9,15.0 L458.9,7.5 Z" fill="var(--accent,#2f6b4f)" stroke="var(--bg2)" stroke-width="1.4"/><text x="495.4" y="11.1" font-size="10" font-weight="700" fill="var(--bg2)" text-anchor="middle">要件定義</text></g><g class="dm-p" data-phase="概要設計"><path d="M531.9,0.0 L601.4,0.0 L607.4,7.5 L601.4,15.0 L531.9,15.0 L537.9,7.5 Z" fill="var(--accent,#2f6b4f)" stroke="var(--bg2)" stroke-width="1.4"/><text x="569.7" y="11.1" font-size="10" font-weight="700" fill="var(--bg2)" text-anchor="middle">概要設計</text></g><g class="dm-p" data-phase="詳細設計"><path d="M601.4,0.0 L653.0,0.0 L659.0,7.5 L653.0,15.0 L601.4,15.0 L607.4,7.5 Z" fill="var(--bg2)" stroke="var(--border,#d5d9d3)" stroke-width="0.8"/><text x="630.2" y="11.1" font-size="10" font-weight="400" fill="var(--muted,#5d6862)" text-anchor="middle">詳細設計</text></g><g class="dm-p" data-phase="実装"><path d="M653.0,0.0 L683.8,0.0 L689.8,7.5 L683.8,15.0 L653.0,15.0 L659.0,7.5 Z" fill="var(--bg2)" stroke="var(--border,#d5d9d3)" stroke-width="0.8"/><text x="671.4" y="11.1" font-size="10" font-weight="400" fill="var(--muted,#5d6862)" text-anchor="middle">実装</text></g><g class="dm-p" data-phase="リリース"><path d="M683.8,0.0 L735.4,0.0 L741.4,7.5 L735.4,15.0 L683.8,15.0 L689.8,7.5 Z" fill="var(--bg2)" stroke="var(--border,#d5d9d3)" stroke-width="0.8"/><text x="712.6" y="11.1" font-size="10" font-weight="400" fill="var(--muted,#5d6862)" text-anchor="middle">リリース</text></g><g class="dm-p" data-phase="運用"><path d="M735.4,0.0 L766.2,0.0 L772.2,7.5 L766.2,15.0 L735.4,15.0 L741.4,7.5 Z" fill="var(--bg2)" stroke="var(--border,#d5d9d3)" stroke-width="0.8"/><text x="753.8" y="11.1" font-size="10" font-weight="400" fill="var(--muted,#5d6862)" text-anchor="middle">運用</text></g><path class="dm-e" data-ends="AR-00 PM-02" data-pairs="PM-02&gt;AR-00" d="M271.6,65.3 L276.6,65.3 L276.6,95.9 L285.6,95.9" fill="none" stroke="var(--muted,#5d6862)" stroke-width="0.9" stroke-linejoin="round" marker-end="url(#asdm)"><title>事前整理の計画 → アーキテクチャ全体像：計画</title></path><path class="dm-e" data-ends="AI-00 PM-02" data-pairs="PM-02&gt;AI-00" d="M271.6,65.3 L276.6,65.3 L276.6,201.9 L285.6,201.9" fill="none" stroke="var(--muted,#5d6862)" stroke-width="0.9" stroke-linejoin="round" marker-end="url(#asdm)"><title>事前整理の計画 → システムインプリメント設計：計画</title></path><path class="dm-e" data-ends="BP PL" data-pairs="BP&gt;PL" d="M128.8,115.9 L133.8,115.9 L133.8,31.7 L142.8,31.7" fill="none" stroke="var(--muted,#5d6862)" stroke-width="0.9" stroke-linejoin="round" marker-end="url(#asdm)"><title>GrowthNow ブループリント → プログラム計画：読み解き</title></path><path class="dm-e" data-ends="AI-05 AI-07 AI-08 RD" data-pairs="AI-05&gt;RD AI-07&gt;RD AI-08&gt;RD" d="M441.4,302.9 L450.9,302.9 L450.9,137.2 L464.4,137.2" fill="none" stroke="var(--muted,#5d6862)" stroke-width="0.9" stroke-linejoin="round" marker-end="url(#asdm)"><title>プロダクトの標準 → 要件定義書：D-2・D-3
-顧客からの改修受付 → 要件定義書：C-6
-エージェントチームとハーネス → 要件定義書：D-5</title></path><path class="dm-e" data-ends="LB-00 RD" data-pairs="LB-00&gt;RD" d="M441.4,418.2 L446.4,418.2 L446.4,141.9 L464.4,141.9" fill="none" stroke="var(--muted,#5d6862)" stroke-width="0.9" stroke-linejoin="round" marker-end="url(#asdm)"><title>学習ロードマップ → 要件定義書：B-4</title></path><path class="dm-e" data-ends="AI-05 AI-08 BD" data-pairs="AI-05&gt;BD AI-08&gt;BD" d="M441.4,302.9 L529.9,302.9 L529.9,139.5 L543.4,139.5" fill="none" stroke="var(--muted,#5d6862)" stroke-width="0.9" stroke-linejoin="round" marker-end="url(#asdm)"><title>プロダクトの標準 → 概要設計書：G-4
-エージェントチームとハーネス → 概要設計書：G-5</title></path><path class="dm-e" data-ends="BD LB-00" data-pairs="LB-00&gt;BD" d="M441.4,418.2 L525.4,418.2 L525.4,142.7 L543.4,142.7" fill="none" stroke="var(--muted,#5d6862)" stroke-width="0.9" stroke-linejoin="round" marker-end="url(#asdm)"><title>学習ロードマップ → 概要設計書：G-4</title></path><path class="dm-e" data-ends="BD RD" data-pairs="RD&gt;BD" d="M520.4,129.8 L543.4,129.8" fill="none" stroke="var(--accent,#2f6b4f)" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#amdm)"><title>要件定義書 → 概要設計書：の内容を受けて</title></path><path class="dm-e" data-ends="AR-00 AR-02 AR-03 AR-04 AR-05 BD" data-pairs="AR-00&gt;BD AR-02&gt;BD AR-03&gt;BD AR-04&gt;BD AR-05&gt;BD" d="M441.4,129.8 L455.4,129.8 L455.4,153.2 L534.4,153.2 L534.4,136.4 L543.4,136.4" fill="none" stroke="var(--accent,#2f6b4f)" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#amdm)"><title>アーキテクチャ全体像 → 概要設計書：G-3
-システム構成 → 概要設計書：G-3
-インフラ構成 → 概要設計書：G-3
-データモデル → 概要設計書：G-1・G-4
-データの置き場所と管理 → 概要設計書：G-3</title></path><path class="dm-e" data-ends="AI-02 AR-06" data-pairs="AR-06&gt;AI-02" d="M128.8,302.9 L285.6,302.9" fill="none" stroke="var(--accent,#2f6b4f)" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#amdm)"><title>AI 駆動開発の将来像 → 知識からデータモデル・アプリ構成を作る：将来像から方式へ</title></path><path class="dm-e" data-ends="PL PM-02" data-pairs="PL&gt;PM-02" d="M207.2,42.1 L207.2,55.6" fill="none" stroke="var(--accent,#2f6b4f)" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#amdm)"><title>プログラム計画 → 事前整理の計画：読解・論点</title></path><path class="dm-e" data-ends="AI-00 AI-01 AI-02 AI-03 AI-04 AI-05 AI-06 AI-07 AI-08 AI-09 AI-10" data-pairs="AI-00&gt;AI-01 AI-00&gt;AI-02 AI-00&gt;AI-03 AI-00&gt;AI-04 AI-00&gt;AI-05 AI-00&gt;AI-06 AI-00&gt;AI-07 AI-00&gt;AI-08 AI-00&gt;AI-09 AI-00&gt;AI-10" d="M363.5,212.3 L363.5,225.7" fill="none" stroke="var(--accent,#2f6b4f)" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#amdm)"><title>システムインプリメント設計 → AI 駆動開発の環境：親からサブへ
-システムインプリメント設計 → 知識からデータモデル・アプリ構成を作る：親からサブへ
-システムインプリメント設計 → GitHub：親からサブへ
-システムインプリメント設計 → クラウド：親からサブへ
-システムインプリメント設計 → プロダクトの標準：親からサブへ
-システムインプリメント設計 → ドキュメント生成：親からサブへ
-システムインプリメント設計 → 顧客からの改修受付：親からサブへ
-システムインプリメント設計 → エージェントチームとハーネス：親からサブへ
-システムインプリメント設計 → BDD のループ：親からサブへ
-システムインプリメント設計 → ハーネスの知見集：親からサブへ</title></path><path class="dm-e" data-ends="AR-00 AR-01 AR-03 AR-04 AR-05 RD" data-pairs="AR-00&gt;RD AR-01&gt;RD AR-03&gt;RD AR-04&gt;RD AR-05&gt;RD" d="M441.4,129.8 L464.4,129.8" fill="none" stroke="var(--accent,#2f6b4f)" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#amdm)"><title>アーキテクチャ全体像 → 要件定義書：B-1
-ビジネスアーキテクチャ → 要件定義書：B-2・B-3
-インフラ構成 → 要件定義書：D-2
-データモデル → 要件定義書：C-4・D-2
-データの置き場所と管理 → 要件定義書：C-4</title></path><rect class="dm-f" x="285.6" y="86.1" width="155.8" height="97.0" rx="2" fill="var(--bg2)" stroke="var(--border,#d5d9d3)"/><line x1="288.6" x2="438.4" y1="103.6" y2="103.6" stroke="var(--border,#d5d9d3)" stroke-width=".7"/><line x1="288.6" x2="438.4" y1="119.1" y2="119.1" stroke="var(--border,#d5d9d3)" stroke-width=".7"/><line x1="288.6" x2="438.4" y1="134.6" y2="134.6" stroke="var(--border,#d5d9d3)" stroke-width=".7"/><line x1="288.6" x2="438.4" y1="150.1" y2="150.1" stroke="var(--border,#d5d9d3)" stroke-width=".7"/><line x1="288.6" x2="438.4" y1="165.6" y2="165.6" stroke="var(--border,#d5d9d3)" stroke-width=".7"/><rect class="dm-f" x="285.6" y="225.7" width="155.8" height="171.5" rx="2" fill="var(--bg2)" stroke="var(--border,#d5d9d3)"/><line x1="288.6" x2="438.4" y1="243.2" y2="243.2" stroke="var(--border,#d5d9d3)" stroke-width=".7"/><line x1="288.6" x2="438.4" y1="271.2" y2="271.2" stroke="var(--border,#d5d9d3)" stroke-width=".7"/><line x1="288.6" x2="438.4" y1="286.7" y2="286.7" stroke="var(--border,#d5d9d3)" stroke-width=".7"/><line x1="288.6" x2="438.4" y1="302.2" y2="302.2" stroke="var(--border,#d5d9d3)" stroke-width=".7"/><line x1="288.6" x2="438.4" y1="317.7" y2="317.7" stroke="var(--border,#d5d9d3)" stroke-width=".7"/><line x1="288.6" x2="438.4" y1="333.2" y2="333.2" stroke="var(--border,#d5d9d3)" stroke-width=".7"/><line x1="288.6" x2="438.4" y1="348.7" y2="348.7" stroke="var(--border,#d5d9d3)" stroke-width=".7"/><line x1="288.6" x2="438.4" y1="364.2" y2="364.2" stroke="var(--border,#d5d9d3)" stroke-width=".7"/><line x1="288.6" x2="438.4" y1="379.7" y2="379.7" stroke="var(--border,#d5d9d3)" stroke-width=".7"/><g class="dm-d" data-doc="BP" data-near="PL" tabindex="0"><title>GrowthNow ブループリント</title><path class="dm-b" d="M0.0,99.1 L128.8,99.1 L128.8,128.9 C64.4,128.9 64.4,140.3 0.0,133.8 Z" fill="var(--bg2)" stroke="var(--muted,#5d6862)" stroke-width="0.8"/><text x="4.0" y="111.1" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">GrowthNow</text><text x="4.0" y="123.6" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">ブループリント</text></g><g class="dm-d" data-doc="AR-00" data-near="RD BD PM-02"><title>アーキテクチャ全体像</title><a href="../architecture/00-overview.html"><rect class="dm-b" x="286.6" y="88.6" width="153.8" height="14.5" rx="2" fill="var(--bg2)" stroke="none" stroke-width="0.8"/><text x="289.6" y="99.2" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">アーキテクチャ全体像</text></a></g><g class="dm-d dm-hot" data-doc="AR-01" data-near="RD" tabindex="0"><title>ビジネスアーキテクチャ</title><rect class="dm-b" x="286.6" y="104.1" width="153.8" height="14.5" rx="2" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent,#2f6b4f)" stroke-width="2.2"/><text x="289.6" y="114.7" font-size="10" font-weight="700" fill="var(--text,#1d2420)" text-anchor="start">ビジネスアーキテクチャ</text></g><g class="dm-d" data-doc="AR-02" data-near="BD"><title>システム構成</title><a href="../architecture/02-system.html"><rect class="dm-b" x="286.6" y="119.6" width="153.8" height="14.5" rx="2" fill="var(--bg2)" stroke="none" stroke-width="0.8"/><text x="289.6" y="130.2" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">システム構成</text></a></g><g class="dm-d" data-doc="AR-03" data-near="RD BD"><title>インフラ構成</title><a href="../architecture/03-infrastructure.html"><rect class="dm-b" x="286.6" y="135.1" width="153.8" height="14.5" rx="2" fill="var(--bg2)" stroke="none" stroke-width="0.8"/><text x="289.6" y="145.7" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">インフラ構成</text></a></g><g class="dm-d" data-doc="AR-04" data-near="RD BD"><title>データモデル</title><a href="../architecture/04-data.html"><rect class="dm-b" x="286.6" y="150.6" width="153.8" height="14.5" rx="2" fill="var(--bg2)" stroke="none" stroke-width="0.8"/><text x="289.6" y="161.2" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">データモデル</text></a></g><g class="dm-d" data-doc="AR-05" data-near="RD BD"><title>データの置き場所と管理</title><a href="../architecture/05-data-future.html"><rect class="dm-b" x="286.6" y="166.1" width="153.8" height="14.5" rx="2" fill="var(--bg2)" stroke="none" stroke-width="0.8"/><text x="289.6" y="176.7" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">データの置き場所と管理</text></a></g><g class="dm-d" data-doc="PL" data-near="BP PM-02" tabindex="0"><title>プログラム計画</title><path class="dm-b" d="M142.8,22.0 L271.6,22.0 L271.6,39.3 C207.2,39.3 207.2,45.9 142.8,42.1 Z" fill="var(--bg2)" stroke="var(--muted,#5d6862)" stroke-width="0.8"/><text x="146.8" y="34.0" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">プログラム計画</text></g><g class="dm-d" data-doc="PM-02" data-near="PL AR-00 AI-00"><title>事前整理の計画</title><a href="../pre-project-plan.html"><path class="dm-b" d="M142.8,55.6 L271.6,55.6 L271.6,72.9 C207.2,72.9 207.2,79.5 142.8,75.7 Z" fill="var(--bg2)" stroke="var(--muted,#5d6862)" stroke-width="0.8"/><text x="146.8" y="67.6" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">事前整理の計画</text></a></g><g class="dm-d" data-doc="AR-06" data-near="AI-02"><title>AI 駆動開発の将来像</title><a href="../architecture/06-ai-driven-future.html"><path class="dm-b" d="M0.0,293.2 L128.8,293.2 L128.8,310.5 C64.4,310.5 64.4,317.1 0.0,313.3 Z" fill="var(--bg2)" stroke="var(--muted,#5d6862)" stroke-width="0.8"/><text x="4.0" y="305.2" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">AI 駆動開発の将来像</text></a></g><g class="dm-d" data-doc="AI-01" data-near="AI-00"><title>AI 駆動開発の環境</title><a href="../implementation/01-claude-code.html"><rect class="dm-b" x="286.6" y="228.2" width="153.8" height="14.5" rx="2" fill="var(--bg2)" stroke="none" stroke-width="0.8"/><text x="289.6" y="238.8" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">AI 駆動開発の環境</text></a></g><g class="dm-d" data-doc="AI-02" data-near="AR-06 AI-00"><title>知識からデータモデル・アプリ構成を作る</title><a href="../implementation/02-knowledge-generation.html"><rect class="dm-b" x="286.6" y="243.7" width="153.8" height="27.0" rx="2" fill="var(--bg2)" stroke="none" stroke-width="0.8"/><text x="289.6" y="254.3" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">知識からデータモデル・</text><text x="289.6" y="266.8" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">アプリ構成を作る</text></a></g><g class="dm-d" data-doc="AI-03" data-near="AI-00"><title>GitHub</title><a href="../implementation/03-github.html"><rect class="dm-b" x="286.6" y="271.7" width="153.8" height="14.5" rx="2" fill="var(--bg2)" stroke="none" stroke-width="0.8"/><text x="289.6" y="282.3" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">GitHub</text></a></g><g class="dm-d" data-doc="AI-04" data-near="AI-00"><title>クラウド</title><a href="../implementation/04-cloud.html"><rect class="dm-b" x="286.6" y="287.2" width="153.8" height="14.5" rx="2" fill="var(--bg2)" stroke="none" stroke-width="0.8"/><text x="289.6" y="297.8" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">クラウド</text></a></g><g class="dm-d" data-doc="AI-05" data-near="RD BD AI-00"><title>プロダクトの標準</title><a href="../implementation/05-product-standards.html"><rect class="dm-b" x="286.6" y="302.7" width="153.8" height="14.5" rx="2" fill="var(--bg2)" stroke="none" stroke-width="0.8"/><text x="289.6" y="313.3" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">プロダクトの標準</text></a></g><g class="dm-d" data-doc="AI-06" data-near="AI-00"><title>ドキュメント生成</title><a href="../implementation/06-docs-generation.html"><rect class="dm-b" x="286.6" y="318.2" width="153.8" height="14.5" rx="2" fill="var(--bg2)" stroke="none" stroke-width="0.8"/><text x="289.6" y="328.8" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">ドキュメント生成</text></a></g><g class="dm-d" data-doc="AI-07" data-near="RD AI-00"><title>顧客からの改修受付</title><a href="../implementation/07-change-intake.html"><rect class="dm-b" x="286.6" y="333.7" width="153.8" height="14.5" rx="2" fill="var(--bg2)" stroke="none" stroke-width="0.8"/><text x="289.6" y="344.3" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">顧客からの改修受付</text></a></g><g class="dm-d" data-doc="AI-08" data-near="RD BD AI-00"><title>エージェントチームとハーネス</title><a href="../implementation/08-agent-teams.html"><rect class="dm-b" x="286.6" y="349.2" width="153.8" height="14.5" rx="2" fill="var(--bg2)" stroke="none" stroke-width="0.8"/><text x="289.6" y="359.8" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">エージェントチームとハーネス</text></a></g><g class="dm-d" data-doc="AI-09" data-near="AI-00"><title>BDD のループ</title><a href="../implementation/09-bdd-loop.html"><rect class="dm-b" x="286.6" y="364.7" width="153.8" height="14.5" rx="2" fill="var(--bg2)" stroke="none" stroke-width="0.8"/><text x="289.6" y="375.3" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">BDD のループ</text></a></g><g class="dm-d" data-doc="AI-10" data-near="AI-00"><title>ハーネスの知見集</title><a href="../implementation/10-harness-lessons.html"><rect class="dm-b" x="286.6" y="380.2" width="153.8" height="14.5" rx="2" fill="var(--bg2)" stroke="none" stroke-width="0.8"/><text x="289.6" y="390.8" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">ハーネスの知見集</text></a></g><g class="dm-d" data-doc="AI-00" data-near="PM-02 AI-01 AI-02 AI-03 AI-04 AI-05 AI-06 AI-07 AI-08 AI-09 AI-10"><title>システムインプリメント設計</title><a href="../system-implementation-design.html"><path class="dm-b" d="M285.6,192.2 L441.4,192.2 L441.4,209.4 C363.5,209.4 363.5,216.0 285.6,212.3 Z" fill="var(--bg2)" stroke="var(--muted,#5d6862)" stroke-width="0.8"/><text x="289.6" y="204.2" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">システムインプリメント設計</text></a></g><g class="dm-d" data-doc="LB-00" data-near="RD BD"><title>学習ロードマップ
-この箱に含める文書: ERP とは何か、会計の基本、マスタと履歴、インボイス制度と電子帳簿保存法、全データ保有とマルチテナント、世の中の ERP と GrowthNow の差別化、生産管理の業務、生産管理システムに必要な機能、生産管理の業務フロー、生産管理の用語集、メタデータハブ入門</title><a href="../basics/00-curriculum.html"><path class="" d="M290.6,406.2 L441.4,406.2 L441.4,423.5 C366.0,423.5 366.0,430.1 290.6,426.4 Z" fill="var(--bg2)" stroke="var(--muted,#5d6862)" stroke-width="0.8"/><path class="" d="M288.1,408.7 L438.9,408.7 L438.9,426.0 C363.5,426.0 363.5,432.6 288.1,428.9 Z" fill="var(--bg2)" stroke="var(--muted,#5d6862)" stroke-width="0.8"/><path class="dm-b" d="M285.6,411.2 L436.4,411.2 L436.4,428.5 C361.0,428.5 361.0,435.1 285.6,431.4 Z" fill="var(--bg2)" stroke="var(--muted,#5d6862)" stroke-width="0.8"/><text x="289.6" y="423.2" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">学習ロードマップ＋11</text></a></g><g class="dm-d" data-doc="RD" data-near="AR-00 AR-01 AR-03 AR-04 AR-05 LB-00 AI-05 AI-07 AI-08 BD" tabindex="0"><title>要件定義書</title><path class="dm-b" d="M464.4,113.1 L520.4,113.1 L520.4,142.9 C492.4,142.9 492.4,154.2 464.4,147.8 Z" fill="var(--bg2)" stroke="var(--muted,#5d6862)" stroke-width="0.8"/><text x="468.4" y="125.1" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">要件</text><text x="468.4" y="137.6" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">定義書</text></g><g class="dm-d" data-doc="BD" data-near="AR-00 AR-02 AR-03 AR-04 AR-05 LB-00 AI-05 AI-08 RD" tabindex="0"><title>概要設計書</title><path class="dm-b" d="M543.4,113.1 L599.4,113.1 L599.4,142.9 C571.4,142.9 571.4,154.2 543.4,147.8 Z" fill="var(--bg2)" stroke="var(--muted,#5d6862)" stroke-width="0.8"/><text x="547.4" y="125.1" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">概要</text><text x="547.4" y="137.6" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">設計書</text></g><g class="dm-d" data-doc="PM-05" data-near=""><title>図の棚卸し</title><a href="../diagram-inventory.html"><rect class="dm-b" x="121.4" y="442.3" width="59.0" height="16.5" rx="2" fill="var(--bg2)" stroke="var(--border,#d5d9d3)" stroke-width="0.8"/><text x="124.4" y="453.9" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">図の棚卸し</text></a></g><g class="dm-d" data-doc="PM-04" data-near=""><title>未決事項台帳</title><a href="../open-questions.html"><rect class="dm-b" x="187.4" y="442.3" width="69.4" height="16.5" rx="2" fill="var(--bg2)" stroke="var(--border,#d5d9d3)" stroke-width="0.8"/><text x="190.4" y="453.9" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">未決事項台帳</text></a></g><g class="dm-d" data-doc="PM-01" data-near=""><title>PJ 運営ガイド</title><a href="../pj-operation-guide.html"><rect class="dm-b" x="263.8" y="442.3" width="77.3" height="16.5" rx="2" fill="var(--bg2)" stroke="var(--border,#d5d9d3)" stroke-width="0.8"/><text x="266.8" y="453.9" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">PJ 運営ガイド</text></a></g><g class="dm-d" data-doc="PM-03" data-near=""><title>成果物一覧</title><a href="../requirements-deliverables.html"><rect class="dm-b" x="348.1" y="442.3" width="59.0" height="16.5" rx="2" fill="var(--bg2)" stroke="var(--border,#d5d9d3)" stroke-width="0.8"/><text x="351.1" y="453.9" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">成果物一覧</text></a></g><g class="dm-d" data-doc="PM-06" data-near=""><title>改版履歴</title><a href="../revision-history.html"><rect class="dm-b" x="414.1" y="442.3" width="48.6" height="16.5" rx="2" fill="var(--bg2)" stroke="var(--border,#d5d9d3)" stroke-width="0.8"/><text x="417.1" y="453.9" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">改版履歴</text></a></g><g class="dm-d" data-doc="PM-07" data-near=""><title>確認事項一覧</title><a href="../verification-items.html"><rect class="dm-b" x="469.7" y="442.3" width="69.4" height="16.5" rx="2" fill="var(--bg2)" stroke="var(--border,#d5d9d3)" stroke-width="0.8"/><text x="472.7" y="453.9" font-size="10" font-weight="400" fill="var(--text,#1d2420)" text-anchor="start">確認事項一覧</text></a></g><text x="0.0" y="453.9" font-size="10" font-weight="400" fill="var(--muted,#5d6862)" text-anchor="start">段階をまたいで使う文書</text></g></svg>
+<svg viewBox="0 -28 1084 690" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
+  <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
+  <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M936 0 H1075 L1084 15 L1075 30 H936 L945 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
+  <rect x="206" y="42" width="554" height="438" rx="6" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.4"/>
+  <rect x="216" y="76" width="534" height="132" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="216" y="218" width="534" height="252" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="143" width="170" height="236" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="796" y="199" width="288" height="124" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="494" width="1084" height="44" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="546" width="1084" height="108" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <path d="M85 223 L85 253" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M85 287 L85 317" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
+  <a href="../architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
+  <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="125" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">アーキテクチャ全体像</text>
+  </a>
+  <rect x="226" y="138" width="284" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="235" y="157" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">ビジネスアーキテクチャ</text>
+  <a href="../architecture/02-system.html"><title>システム構成を開く</title>
+  <rect x="226" y="170" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">システム構成</text>
+  </a>
+  <a href="../architecture/03-infrastructure.html"><title>インフラ構成を開く</title>
+  <rect x="518" y="106" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="125" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">インフラ構成</text>
+  </a>
+  <a href="../architecture/04-data.html"><title>データモデルを開く</title>
+  <rect x="518" y="138" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="157" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データモデル</text>
+  </a>
+  <a href="../architecture/05-data-future.html"><title>データの置き場所と管理を開く</title>
+  <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
+  </a>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
+  <a href="../system-implementation-design.html"><title>システムインプリメント設計を開く</title>
+  <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="267" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">システムインプリメント設計</text>
+  </a>
+  <a href="../architecture/06-ai-driven-future.html"><title>AI 駆動開発の将来像を開く</title>
+  <rect x="518" y="248" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="267" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">AI 駆動開発の将来像</text>
+  </a>
+  <text x="228" y="294" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">システムインプリメント設計のサブ 10 本</text>
+  <a href="../implementation/01-claude-code.html"><title>AI 駆動開発の環境を開く</title>
+  <rect x="226" y="304" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="323" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">AI 駆動開発の環境</text>
+  </a>
+  <a href="../implementation/02-knowledge-generation.html"><title>知識からデータモデル・アプリ構成を作るを開く</title>
+  <rect x="226" y="336" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="355" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">知識からデータモデル・アプリ構成を作る</text>
+  </a>
+  <a href="../implementation/03-github.html"><title>GitHubを開く</title>
+  <rect x="226" y="368" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="387" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GitHub</text>
+  </a>
+  <a href="../implementation/04-cloud.html"><title>クラウドを開く</title>
+  <rect x="226" y="400" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="419" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">クラウド</text>
+  </a>
+  <a href="../implementation/05-product-standards.html"><title>プロダクトの標準を開く</title>
+  <rect x="226" y="432" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">プロダクトの標準</text>
+  </a>
+  <a href="../implementation/06-docs-generation.html"><title>ドキュメント生成を開く</title>
+  <rect x="518" y="304" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="323" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ドキュメント生成</text>
+  </a>
+  <a href="../implementation/07-change-intake.html"><title>顧客からの改修受付を開く</title>
+  <rect x="518" y="336" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="355" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">顧客からの改修受付</text>
+  </a>
+  <a href="../implementation/08-agent-teams.html"><title>エージェントチームとハーネスを開く</title>
+  <rect x="518" y="368" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="387" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">エージェントチームとハーネス</text>
+  </a>
+  <a href="../implementation/09-bdd-loop.html"><title>BDD のループを開く</title>
+  <rect x="518" y="400" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="419" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">BDD のループ</text>
+  </a>
+  <a href="../implementation/10-harness-lessons.html"><title>ハーネスの知見集を開く</title>
+  <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
+  </a>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
+  <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
+  <rect x="10" y="253" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="275" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">プログラム計画</text>
+  <a href="../pre-project-plan.html"><title>事前整理の計画を開く</title>
+  <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
+  </a>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
+  <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
+  <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
+  <a href="../diagram-inventory.html"><title>図の棚卸しを開く</title>
+  <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">図の棚卸し</text>
+  </a>
+  <a href="../open-questions.html"><title>未決事項台帳を開く</title>
+  <rect x="250.1" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="259.1" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">未決事項台帳</text>
+  </a>
+  <a href="../pj-operation-guide.html"><title>PJ 運営ガイドを開く</title>
+  <rect x="364.62" y="502" width="117.191" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="373.62" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">PJ 運営ガイド</text>
+  </a>
+  <a href="../requirements-deliverables.html"><title>成果物一覧を開く</title>
+  <rect x="489.811" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="498.811" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">成果物一覧</text>
+  </a>
+  <a href="../revision-history.html"><title>改版履歴を開く</title>
+  <rect x="589.911" y="502" width="77.68" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="598.911" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">改版履歴</text>
+  </a>
+  <a href="../verification-items.html"><title>確認事項一覧を開く</title>
+  <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">確認事項一覧</text>
+  </a>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
+  <a href="../basics/00-curriculum.html"><title>学習ロードマップを開く</title>
+  <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">学習ロードマップ</text>
+  </a>
+  <a href="../basics/01-erp-toha.html"><title>ERP とは何かを開く</title>
+  <rect x="293.36" y="554" width="111.134" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="302.36" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ERP とは何か</text>
+  </a>
+  <a href="../basics/02-kaikei.html"><title>会計の基本を開く</title>
+  <rect x="412.494" y="554" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="421.494" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">会計の基本</text>
+  </a>
+  <a href="../basics/03-master-rireki.html"><title>マスタと履歴を開く</title>
+  <rect x="512.594" y="554" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="521.594" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">マスタと履歴</text>
+  </a>
+  <a href="../basics/04-invoice-denchoho.html"><title>インボイス制度と電子帳簿保存法を開く</title>
+  <rect x="627.114" y="554" width="236.3" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="636.114" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">インボイス制度と電子帳簿保存法</text>
+  </a>
+  <a href="../basics/05-data-tenant.html"><title>全データ保有とマルチテナントを開く</title>
+  <rect x="150" y="586" width="221.88" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">全データ保有とマルチテナント</text>
+  </a>
+  <a href="../basics/06-erp-landscape.html"><title>世の中の ERP と GrowthNow の差別化を開く</title>
+  <rect x="379.88" y="586" width="283.598" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="388.88" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">世の中の ERP と GrowthNow の差別化</text>
+  </a>
+  <a href="../basics/30-seisan-gyomu.html"><title>生産管理の業務を開く</title>
+  <rect x="671.478" y="586" width="120.94" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="680.478" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の業務</text>
+  </a>
+  <a href="../basics/31-seisan-kinou.html"><title>生産管理システムに必要な機能を開く</title>
+  <rect x="800.418" y="586" width="221.88" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="809.418" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理システムに必要な機能</text>
+  </a>
+  <a href="../basics/32-seisan-flow.html"><title>生産管理の業務フローを開く</title>
+  <rect x="150" y="618" width="164.2" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の業務フロー</text>
+  </a>
+  <a href="../basics/33-seisan-yogo.html"><title>生産管理の用語集を開く</title>
+  <rect x="322.2" y="618" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="331.2" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の用語集</text>
+  </a>
+  <a href="../basics/60-metadata-hub.html"><title>メタデータハブ入門を開く</title>
+  <rect x="465.56" y="618" width="149.78" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="474.56" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">メタデータハブ入門</text>
+  </a>
+</svg>
+
+**渡す物**: 要件定義書へ「B-2 業務一覧」「B-3 To-Be 業務フロー」。**この文書で受け持つ成果物**: 「A-2 ターゲット市場・顧客像」「A-4 価格・収益モデルと根拠」「A-5 目標と達成シナリオ」「A-9 マーケティング素案」。
 
 <!-- /diagram:o-01 -->
 
@@ -504,130 +673,204 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 
 **3 本の流れを追い、工程の間で人が繋いでいると想定した箇所に番号を打った。** 3 本は、モノとカネ（受注から月次締めまで）、ヒト（入社から人件費の計上まで）、経営（締めから判断まで）。経営の流れは、モノとカネの流れの終わりの月次締めから始まる。
 
-**図 Y-05** 業務の流れと、人が受け渡す 10 箇所
+**図 Y-05** 業務の流れと、人が受け渡す 10 箇所が GrowthNow でどう変わるか。上が業務の流れ、下が人手の型ごとの「いま」と「入れた後」。消すのに要る決定は §4.1 の表
 
 <!-- diagram:y-05 -->
 
-<svg viewBox="0 -28 1084 704" role="img" aria-label="業務の流れ。受注から月次締め、入社から人件費の計上、締めから判断までの 3 本が会計でつながる。工程の間の 10 箇所に番号を付け、輪の色で人手の型を示す。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
+<svg viewBox="0 -28 1084 906" role="img" aria-label="業務の流れと、工程の間の 10 箇所の人手が GrowthNow でどう変わるか。上は業務の流れで、線の番号が受け渡しの箇所。下は人手の型ごとに、いまと、GrowthNow を入れた後と、変わること。いまは想定で、7 番は未確認。連携はまだ作っていない。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;font-family:inherit">
   <defs><marker id="aHO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bHO" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
-  <rect x="22" y="0" width="1062" height="68" fill="var(--bg2)" stroke="var(--border)"/>
-  <rect x="22" y="0" width="80" height="68" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="22" y="68" width="1062" height="68" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="22" y="68" width="80" height="68" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="22" y="136" width="1062" height="72" fill="var(--bg2)" stroke="var(--border)"/>
-  <rect x="22" y="136" width="80" height="72" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="22" y="208" width="1062" height="72" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="22" y="208" width="80" height="72" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="22" y="280" width="1062" height="132" fill="var(--bg2)" stroke="var(--border)"/>
-  <rect x="22" y="280" width="80" height="132" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="22" y="412" width="1062" height="68" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="22" y="412" width="80" height="68" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="22" y="480" width="1062" height="68" fill="var(--bg2)" stroke="var(--border)"/>
-  <rect x="22" y="480" width="80" height="68" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="22" y="548" width="1062" height="68" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="22" y="548" width="80" height="68" fill="var(--bg4)" stroke="var(--border)"/>
-  <rect x="0" y="0" width="22" height="136" fill="color-mix(in srgb,var(--text) 16%,var(--bg3))" stroke="var(--border)"/>
-  <rect x="0" y="136" width="22" height="276" fill="color-mix(in srgb,var(--text) 16%,var(--bg3))" stroke="var(--border)"/>
-  <rect x="0" y="412" width="22" height="204" fill="color-mix(in srgb,var(--text) 16%,var(--bg3))" stroke="var(--border)"/>
-  <path d="M228 172 L240 172 L240 244 L256 244" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
-  <path d="M346 244 L358 244 L358 172 L374 172" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
-  <path d="M464 172 L492 172" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
-  <path d="M582 172 L594 172 L594 314 L610 314" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
-  <path d="M700 314 L728 314" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
-  <path d="M346 582 L358 582 L358 514 L374 514" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
-  <path d="M464 514 L476 514 L476 446 L492 446" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
-  <path d="M582 446 L594 446 L594 378 L610 378" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
-  <path d="M818 314 L830 314 L830 102 L846 102" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
-  <path d="M936 102 L948 102 L948 34 L964 34" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
-  <path d="M126 172 L138 172" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
-  <path d="M242 582 L256 582" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
-  <path d="M1054 34 L1063 34" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
-  <path d="M700 378 L717 378" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
-  <text x="31" y="39" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">経営</text>
-  <text x="31" y="107" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">経営企画</text>
-  <text x="31" y="177" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">販売管理</text>
-  <text x="31" y="249" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">生産管理</text>
-  <text x="31" y="351" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">会計</text>
-  <text x="31" y="451" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">給与管理</text>
-  <text x="31" y="519" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">労務管理</text>
-  <text x="31" y="587" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">人事</text>
-  <text x="11" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">経</text>
-  <text x="11" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">営</text>
-  <text x="11" y="248.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">モ</text>
-  <text x="11" y="263.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">ノ</text>
-  <text x="11" y="278.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">と</text>
-  <text x="11" y="293.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">カ</text>
-  <text x="11" y="308.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">ネ</text>
-  <text x="11" y="511" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">ヒ</text>
-  <text x="11" y="526" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">ト</text>
-  <rect x="138" y="148" width="90" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="183" y="176.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">見積・受注</text>
-  <rect x="256" y="220" width="90" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="301" y="239.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">製造指示・</text>
-  <text x="301" y="257.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">在庫引当</text>
-  <rect x="374" y="148" width="90" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="419" y="176.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">出荷</text>
-  <rect x="492" y="148" width="90" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="537" y="167.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">請求・</text>
-  <text x="537" y="185.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">入金消込</text>
-  <rect x="610" y="290" width="90" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="655" y="318.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">仕訳計上</text>
-  <rect x="728" y="290" width="90" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="773" y="318.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">月次締め</text>
-  <rect x="846" y="78" width="90" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="891" y="97.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">経営レポート</text>
-  <text x="891" y="115.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">作成</text>
-  <rect x="964" y="10" width="90" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="1009" y="38.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">意思決定</text>
-  <rect x="256" y="558" width="90" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="301" y="586.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">入社・異動</text>
-  <rect x="374" y="490" width="90" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="419" y="518.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">勤怠</text>
-  <rect x="492" y="422" width="90" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="537" y="450.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">給与計算</text>
-  <rect x="610" y="354" width="90" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
-  <text x="655" y="373.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">仕訳計上</text>
-  <text x="655" y="391.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">（人件費）</text>
-  <circle cx="240" cy="208" r="11" fill="var(--bg2)" stroke="var(--ng)" stroke-width="2.6"/>
-  <text x="240" y="212.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">1</text>
-  <circle cx="358" cy="208" r="11" fill="var(--bg2)" stroke="var(--warn)" stroke-width="2.6"/>
-  <text x="358" y="212.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">2</text>
-  <circle cx="477" cy="156" r="11" fill="var(--bg2)" stroke="var(--ng)" stroke-width="2.6"/>
-  <text x="477" y="160.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">3</text>
-  <circle cx="594" cy="243" r="11" fill="var(--bg2)" stroke="var(--ng)" stroke-width="2.6"/>
-  <text x="594" y="247.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">4</text>
-  <circle cx="713" cy="298" r="11" fill="var(--bg2)" stroke="var(--warn)" stroke-width="2.6"/>
-  <text x="713" y="302.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">5</text>
-  <circle cx="358" cy="548" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="358" y="552.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">6</text>
-  <circle cx="476" cy="480" r="11" fill="var(--bg2)" stroke="var(--muted)" stroke-width="2.6"/>
-  <text x="476" y="484.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">7</text>
-  <circle cx="594" cy="412" r="11" fill="var(--bg2)" stroke="var(--ng)" stroke-width="2.6"/>
-  <text x="594" y="416.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">8</text>
-  <circle cx="830" cy="208" r="11" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="2.6"/>
-  <text x="830" y="212.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">9</text>
-  <circle cx="948" cy="68" r="11" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="2.6"/>
-  <text x="948" y="72.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">10</text>
-  <circle cx="118" cy="172" r="8" fill="var(--text)"/>
-  <circle cx="234" cy="582" r="8" fill="var(--text)"/>
-  <circle cx="1072" cy="34" r="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.6"/><circle cx="1072" cy="34" r="5" fill="var(--text)"/>
-  <circle cx="726" cy="378" r="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.6"/><circle cx="726" cy="378" r="5" fill="var(--text)"/>
-  <text x="10" y="642" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
-  <circle cx="59" cy="638" r="8" fill="var(--text)"/>
-  <text x="74" y="642" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">始まり</text>
-  <circle cx="137.0" cy="638" r="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.6"/><circle cx="137.0" cy="638" r="5" fill="var(--text)"/>
-  <text x="152" y="642" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">終わり</text>
-  <text x="214" y="642" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">番号は §4.1 の表の番号。輪の色は人手の型</text>
-  <circle cx="59" cy="662" r="8" fill="var(--bg2)" stroke="var(--ng)" stroke-width="2.6"/>
-  <text x="74" y="666" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">二重入力（1・3・4・8）</text>
-  <circle cx="244.84" cy="662" r="8" fill="var(--bg2)" stroke="var(--warn)" stroke-width="2.6"/>
-  <text x="259.84" y="666" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">突合・確認（2・5）</text>
-  <circle cx="404.76" cy="662" r="8" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="2.6"/>
-  <text x="419.76" y="666" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">集計・待ち（9・10）</text>
-  <circle cx="571.64" cy="662" r="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
-  <text x="586.64" y="666" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">マスタ個別保守（6）</text>
-  <circle cx="736.5999999999999" cy="662" r="8" fill="var(--bg2)" stroke="var(--muted)" stroke-width="2.6"/>
-  <text x="751.6" y="666" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">未確認（7）</text>
+  <rect x="22" y="0" width="1062" height="46" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="22" y="0" width="80" height="46" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="22" y="46" width="1062" height="50" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="22" y="46" width="80" height="50" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="22" y="96" width="1062" height="50" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="22" y="96" width="80" height="50" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="22" y="146" width="1062" height="50" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="22" y="146" width="80" height="50" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="22" y="196" width="1062" height="96" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="22" y="196" width="80" height="96" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="22" y="292" width="1062" height="50" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="22" y="292" width="80" height="50" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="22" y="342" width="1062" height="46" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="22" y="342" width="80" height="46" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="22" y="388" width="1062" height="46" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="22" y="388" width="80" height="46" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="0" width="22" height="96" fill="color-mix(in srgb,var(--text) 16%,var(--bg3))" stroke="var(--border)"/>
+  <rect x="0" y="96" width="22" height="196" fill="color-mix(in srgb,var(--text) 16%,var(--bg3))" stroke="var(--border)"/>
+  <rect x="0" y="292" width="22" height="142" fill="color-mix(in srgb,var(--text) 16%,var(--bg3))" stroke="var(--border)"/>
+  <rect x="226" y="474" width="296" height="26" rx="4" fill="var(--bg4)" stroke="none"/>
+  <rect x="548" y="474" width="536" height="26" rx="4" fill="color-mix(in srgb,var(--accent) 16%,var(--bg3))" stroke="none"/>
+  <rect x="0" y="506" width="522" height="120" rx="4" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="548" y="506" width="536" height="120" rx="4" fill="color-mix(in srgb,var(--accent) 7%,var(--bg2))" stroke="var(--accent)"/>
+  <rect x="0" y="506" width="5" height="120" rx="4" fill="var(--ng)" stroke="none"/>
+  <rect x="0" y="632" width="522" height="64" rx="4" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="548" y="632" width="536" height="64" rx="4" fill="color-mix(in srgb,var(--accent) 7%,var(--bg2))" stroke="var(--accent)"/>
+  <rect x="0" y="632" width="5" height="64" rx="4" fill="var(--warn)" stroke="none"/>
+  <rect x="0" y="702" width="522" height="64" rx="4" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="548" y="702" width="536" height="64" rx="4" fill="color-mix(in srgb,var(--accent) 7%,var(--bg2))" stroke="var(--accent)"/>
+  <rect x="0" y="702" width="5" height="64" rx="4" fill="var(--accent2)" stroke="none"/>
+  <rect x="0" y="772" width="522" height="46" rx="4" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="548" y="772" width="536" height="46" rx="4" fill="color-mix(in srgb,var(--accent) 7%,var(--bg2))" stroke="var(--accent)"/>
+  <rect x="0" y="772" width="5" height="46" rx="4" fill="var(--accent)" stroke="none"/>
+  <rect x="0" y="824" width="522" height="46" rx="4" fill="var(--bg2)" stroke="var(--border)"/>
+  <rect x="548" y="824" width="536" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-dasharray="6 4"/>
+  <rect x="0" y="824" width="5" height="46" rx="4" fill="var(--muted)" stroke="none"/>
+  <path d="M228 121 L240 121 L240 171 L256 171" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M346 171 L358 171 L358 121 L374 121" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M464 121 L492 121" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M582 121 L594 121 L594 220 L610 220" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M700 220 L728 220" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M346 411 L358 411 L358 365 L374 365" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M464 365 L476 365 L476 317 L492 317" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M582 317 L594 317 L594 268 L610 268" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M818 220 L830 220 L830 71 L846 71" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M936 71 L948 71 L948 23 L964 23" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M126 121 L138 121" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M242 411 L256 411" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M1054 23 L1063 23" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M700 268 L717 268" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M524 566 L546 566" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M524 664 L546 664" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M524 734 L546 734" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <path d="M524 795 L546 795" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aHO)"/>
+  <text x="31" y="28" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">経営</text>
+  <text x="31" y="76" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">経営企画</text>
+  <text x="31" y="126" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">販売管理</text>
+  <text x="31" y="176" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">生産管理</text>
+  <text x="31" y="249" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">会計</text>
+  <text x="31" y="322" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">給与管理</text>
+  <text x="31" y="370" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">労務管理</text>
+  <text x="31" y="416" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">人事</text>
+  <text x="11" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">経</text>
+  <text x="11" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">営</text>
+  <text x="11" y="168.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">モ</text>
+  <text x="11" y="183.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">ノ</text>
+  <text x="11" y="198.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">と</text>
+  <text x="11" y="213.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">カ</text>
+  <text x="11" y="228.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">ネ</text>
+  <text x="11" y="360" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">ヒ</text>
+  <text x="11" y="375" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">ト</text>
+  <rect x="138" y="101" width="90" height="40" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="183" y="125.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">見積・受注</text>
+  <rect x="256" y="151" width="90" height="40" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="301" y="166.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">製造指示・</text>
+  <text x="301" y="184.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">在庫引当</text>
+  <rect x="374" y="101" width="90" height="40" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="419" y="125.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">出荷</text>
+  <rect x="492" y="101" width="90" height="40" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="537" y="116.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">請求・</text>
+  <text x="537" y="134.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">入金消込</text>
+  <rect x="610" y="200" width="90" height="40" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="655" y="224.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">仕訳計上</text>
+  <rect x="728" y="200" width="90" height="40" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="773" y="224.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">月次締め</text>
+  <rect x="846" y="51" width="90" height="40" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="891" y="66.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">経営レポート</text>
+  <text x="891" y="84.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">作成</text>
+  <rect x="964" y="3" width="90" height="40" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="1009" y="27.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">意思決定</text>
+  <rect x="256" y="391" width="90" height="40" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="301" y="415.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">入社・異動</text>
+  <rect x="374" y="345" width="90" height="40" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="419" y="369.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">勤怠</text>
+  <rect x="492" y="297" width="90" height="40" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="537" y="321.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">給与計算</text>
+  <rect x="610" y="248" width="90" height="40" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="655" y="263.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">仕訳計上</text>
+  <text x="655" y="281.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">（人件費）</text>
+  <circle cx="240" cy="146" r="11" fill="var(--bg2)" stroke="var(--ng)" stroke-width="2.6"/>
+  <text x="240" y="150.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">1</text>
+  <circle cx="358" cy="146" r="11" fill="var(--bg2)" stroke="var(--warn)" stroke-width="2.6"/>
+  <text x="358" y="150.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">2</text>
+  <circle cx="477" cy="105" r="11" fill="var(--bg2)" stroke="var(--ng)" stroke-width="2.6"/>
+  <text x="477" y="109.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">3</text>
+  <circle cx="594" cy="170.5" r="11" fill="var(--bg2)" stroke="var(--ng)" stroke-width="2.6"/>
+  <text x="594" y="174.8" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">4</text>
+  <circle cx="713" cy="204" r="11" fill="var(--bg2)" stroke="var(--warn)" stroke-width="2.6"/>
+  <text x="713" y="208.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">5</text>
+  <circle cx="358" cy="388" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="358" y="392.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">6</text>
+  <circle cx="476" cy="341" r="11" fill="var(--bg2)" stroke="var(--muted)" stroke-width="2.6"/>
+  <text x="476" y="345.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">7</text>
+  <circle cx="594" cy="292.5" r="11" fill="var(--bg2)" stroke="var(--ng)" stroke-width="2.6"/>
+  <text x="594" y="296.8" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">8</text>
+  <circle cx="830" cy="145.5" r="11" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="2.6"/>
+  <text x="830" y="149.8" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">9</text>
+  <circle cx="948" cy="47" r="11" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="2.6"/>
+  <text x="948" y="51.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">10</text>
+  <circle cx="118" cy="121" r="8" fill="var(--text)"/>
+  <circle cx="234" cy="411" r="8" fill="var(--text)"/>
+  <circle cx="1072" cy="23" r="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.6"/><circle cx="1072" cy="23" r="5" fill="var(--text)"/>
+  <circle cx="726" cy="268" r="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.6"/><circle cx="726" cy="268" r="5" fill="var(--text)"/>
+  <text x="10" y="456" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
+  <circle cx="59" cy="452" r="8" fill="var(--text)"/>
+  <text x="74" y="456" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">始まり</text>
+  <circle cx="137.0" cy="452" r="9" fill="var(--bg2)" stroke="var(--text)" stroke-width="1.6"/><circle cx="137.0" cy="452" r="5" fill="var(--text)"/>
+  <text x="152" y="456" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">終わり</text>
+  <text x="210" y="456" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">番号は人の手でつないでいると想定した箇所（7 は未確認）。下の帯の番号と対になる</text>
+  <text x="10" y="492" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">人手の型</text>
+  <text x="236" y="492" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">いま（想定）</text>
+  <text x="558" y="492" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">GrowthNow を入れた後（連携は未実装）</text>
+  <text x="870" y="492" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">変わること</text>
+  <text x="14" y="563" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">二重入力</text>
+  <text x="14" y="580" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">同じ内容を別のシステムへ打ち直す</text>
+  <circle cx="238" cy="524" r="11" fill="var(--bg2)" stroke="var(--ng)" stroke-width="2.6"/>
+  <text x="238" y="528.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">1</text>
+  <text x="256" y="528.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">受注の内容を生産側へ打ち直す</text>
+  <text x="562" y="528.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">受注の確定で、製造指示へ自動で連携</text>
+  <circle cx="238" cy="552" r="11" fill="var(--bg2)" stroke="var(--ng)" stroke-width="2.6"/>
+  <text x="238" y="556.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">3</text>
+  <text x="256" y="556.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">出荷の実績を請求へ転記。分納は手で按分</text>
+  <text x="562" y="556.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">出荷明細の ID で、請求へそのまま連結</text>
+  <circle cx="238" cy="580" r="11" fill="var(--bg2)" stroke="var(--ng)" stroke-width="2.6"/>
+  <text x="238" y="584.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">4</text>
+  <text x="256" y="584.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">売上・入金を会計へ CSV 取込か手入力</text>
+  <text x="562" y="584.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">仕訳ゲートウェイが自動で起票</text>
+  <circle cx="238" cy="608" r="11" fill="var(--bg2)" stroke="var(--ng)" stroke-width="2.6"/>
+  <text x="238" y="612.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">8</text>
+  <text x="256" y="612.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">給与の結果を部門別に集計して会計へ入力</text>
+  <text x="562" y="612.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">人件費の仕訳を自動で起票（最初の連携候補）</text>
+  <text x="870" y="562" text-anchor="start" font-size="13" font-weight="700" fill="var(--accent)">打ち直しと転記が、</text>
+  <text x="870" y="580" text-anchor="start" font-size="13" font-weight="700" fill="var(--accent)">自動の連携に変わる</text>
+  <text x="14" y="661" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">突合・確認</text>
+  <text x="14" y="678" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">システムの間で数字や状況を合わせる</text>
+  <circle cx="238" cy="650" r="11" fill="var(--bg2)" stroke="var(--warn)" stroke-width="2.6"/>
+  <text x="238" y="654.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">2</text>
+  <text x="256" y="654.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">在庫と製造の進みを電話・Excel で確認</text>
+  <text x="562" y="654.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">在庫を共通基盤に 1 つ持ち、販売からも直接見る</text>
+  <circle cx="238" cy="678" r="11" fill="var(--bg2)" stroke="var(--warn)" stroke-width="2.6"/>
+  <text x="238" y="682.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">5</text>
+  <text x="256" y="682.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">販売と会計の数字を月末に突き合わせる</text>
+  <text x="562" y="682.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">仕訳から元の伝票まで ID でたどれる</text>
+  <text x="870" y="660" text-anchor="start" font-size="13" font-weight="700" fill="var(--accent)">電話や突き合わせでなく、</text>
+  <text x="870" y="678" text-anchor="start" font-size="13" font-weight="700" fill="var(--accent)">データを直接見て確かめる</text>
+  <text x="14" y="731" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">集計・待ち</text>
+  <text x="14" y="748" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">集めて揃えるまで見えない</text>
+  <circle cx="238" cy="720" r="11" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="2.6"/>
+  <text x="238" y="724.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">9</text>
+  <text x="256" y="724.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">各システムから抽出し、Excel で集計</text>
+  <text x="562" y="724.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">データが 1 箇所に揃い、組み込みの分析で出る</text>
+  <circle cx="238" cy="748" r="11" fill="var(--bg2)" stroke="var(--accent2)" stroke-width="2.6"/>
+  <text x="238" y="752.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">10</text>
+  <text x="256" y="752.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">指標の定義が人で違い、数字の説明に時間</text>
+  <text x="562" y="752.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">指標の定義を製品が持つ（水準は未決。Q-06）</text>
+  <text x="870" y="730" text-anchor="start" font-size="13" font-weight="700" fill="var(--accent)">集めて待つのでなく、</text>
+  <text x="870" y="748" text-anchor="start" font-size="13" font-weight="700" fill="var(--accent)">揃ったデータから見る</text>
+  <text x="14" y="792" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">マスタ個別保守</text>
+  <text x="14" y="809" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">同じマスタを複数の箇所で持つ</text>
+  <circle cx="238" cy="795" r="11" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="238" y="799.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">6</text>
+  <text x="256" y="799.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">社員・所属をシステムごとに登録</text>
+  <text x="562" y="799.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">組織・従業員マスタをハブが全体へ配信</text>
+  <text x="870" y="791" text-anchor="start" font-size="13" font-weight="700" fill="var(--accent)">システムごとの登録が、</text>
+  <text x="870" y="809" text-anchor="start" font-size="13" font-weight="700" fill="var(--accent)">ハブからの配信に変わる</text>
+  <text x="14" y="844" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">未確認</text>
+  <text x="14" y="861" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">いまの姿を確認できていない</text>
+  <circle cx="238" cy="847" r="11" fill="var(--bg2)" stroke="var(--muted)" stroke-width="2.6"/>
+  <text x="238" y="851.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">7</text>
+  <text x="256" y="851.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--text)">勤怠から給与への連携の実装状況が未確認</text>
+  <text x="562" y="851.5" text-anchor="start" font-size="13" font-weight="400" fill="var(--muted)">確認してから書く</text>
+  <text x="870" y="852" text-anchor="start" font-size="13" font-weight="700" fill="var(--muted)">未確認</text>
 </svg>
 
 <!-- /diagram:y-05 -->
@@ -648,14 +891,6 @@ GrowthNow はアプリケーションだけの事業ではない。**顧客と�
 | 8 | 給与 → 仕訳 | 二重入力 | 給与結果を部門別に集計して会計へ入力する | 人件費の仕訳を自動起票。**最初の連携候補** | 連携層 + Q-39 |
 | 9 | 月次締め → 経営レポート | 集計・待ち | 各システムから抽出し、Excel で集計する | データが 1 箇所に揃い、組み込みの分析で出す | Q-32（分析基盤） |
 | 10 | 経営レポート → 意思決定 | 集計・待ち | 指標の定義が人で違い、数字の説明に時間がかかる | 指標の定義を製品が持つ（水準は Q-06 で未決） | Q-06（指標定義を誰が持つか） |
-
-| 型 | 中身 | 当たる箇所 |
-|---|---|---|
-| 二重入力 | 同じ内容を別のシステムへ打ち直す | 1・3・4・8 |
-| 突合・確認 | システムの間で数字や状況を合わせる | 2・5 |
-| 集計・待ち | 集めて揃えるまで見えない | 9・10 |
-| マスタ個別保守 | 同じマスタを複数の箇所で持つ | 6 |
-| 未確認 | 現状を確認できていない | 7 |
 
 支える構造（非同期イベント・伝票の連結・仕訳は 1 経路のみ・共通マスタの正本はハブ）は[システム構成](02-system.md) §1・§2、最初の連携候補は[アーキテクチャ全体像](00-overview.md) §2.1。
 
