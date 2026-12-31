@@ -926,7 +926,7 @@ LEGEND = """  <details class="legend" open>
   <tr><td><span class="cid pm">PM</span></td><td>PJ 運営（Project Management）。計画・台帳・一覧</td><td>PM-01 運営ガイド / PM-02 事前整理の計画 / PM-03 成果物一覧 / PM-04 未決事項台帳 / PM-05 図の棚卸し / PM-06 改版履歴 / PM-07 確認事項一覧</td></tr>
   <tr><td><span class="cid ar">AR</span></td><td>アーキテクチャ（ARchitecture）。ERP 製品をどう作るか</td><td>AR-00〜AR-06・AR-09〜AR-17（07・08 は欠番）。AR-06 と AR-09〜AR-11 は置き場所はアーキだが領域は AI 駆動開発</td></tr>
   <tr><td><span class="cid ai">AI</span></td><td>AI 駆動開発。開発の仕組み（インプリメント設計）</td><td>AI-00 親 / AI-01〜AI-17 サブ（AI-11〜AI-17 は AI-08 から分けた頁）</td></tr>
-  <tr><td><span class="cid lb">LB</span></td><td>学習（ERP 入門。Learning Basics）。番号はファイル名と同じ</td><td>LB-00〜LB-60</td></tr>
+  <tr><td><span class="cid lb">LB</span></td><td>学習（ERP 入門。Learning Basics）。番号はファイル名と同じ</td><td>LB-00〜LB-61（LB-61 は LB-60 から分けた頁）</td></tr>
   <tr><td><span class="cid dl">A-1</span></td><td>成果物（成果物一覧の ID）。A 企画 / B 業務 / C 機能 / D 非機能 / E 方式 / F 管理 / G 概要設計（案）</td><td>A-1〜G-5。<strong>図の ID（A-01 など 2 桁）とは別物</strong></td></tr>
   </tbody>
   </table></div>
