@@ -7,7 +7,7 @@ mode: "subagent"
 started: "2026-12-31T23:50:00"
 completed: "2027-01-01T00:00:29"
 request: "データモデルの頁を、目的・背景・伝えることが 1 画面で分かる形に書き直す"
-issue_number: null
+issue_number: 1190
 pr_number: null
 subagents: [general-purpose, general-purpose, general-purpose]
 l0_gate: pass
