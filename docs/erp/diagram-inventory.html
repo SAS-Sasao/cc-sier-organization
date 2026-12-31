@@ -245,14 +245,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>関連</td><td><a href="pj-operation-guide.html">PJ 運営ガイド</a> / <a href="system-implementation-design.html">システムインプリメント設計</a></td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h0">0. なぜ図が要るか</h2>
-<p>文章と表だけでは、次の 2 つが伝わらない。</p>
-<ol>
-<li><strong>関係</strong> — 外部 IF・未決・成果物のうち、何と何が繋がっているか</li>
-<li><strong>立ち位置</strong> — どの文書が何を決めるのか（§1 の立ち位置図）</li>
-</ol>
-<hr>
-<h2 id="h1">1. 立ち位置図（実装済み）</h2>
+<h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
 <div class="fig">
@@ -448,6 +441,16 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <p><strong>受ける物・渡す物</strong>: 決まった相手は無い。どの段階でも開いて使う。</p>
 <!-- /diagram:o-01 -->
+<hr>
+<h2 id="h0">0. なぜ図が要るか</h2>
+<p>文章と表だけでは、次の 2 つが伝わらない。</p>
+<ol>
+<li><strong>関係</strong> — 外部 IF・未決・成果物のうち、何と何が繋がっているか</li>
+<li><strong>立ち位置</strong> — どの文書が何を決めるのか（§1 の立ち位置図）</li>
+</ol>
+<hr>
+<h2 id="h1">1. 立ち位置図（実装済み）</h2>
+<p>図は、この頁の先頭の「文書の立ち位置」にある。</p>
 <div class="table-wrap"><table>
 <tr><td>ID</td><td>O-01</td></tr>
 <tr><td>載せる文書</td><td>全部の文書</td></tr>
@@ -467,7 +470,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>Y-04</strong></td><td><strong>機能カバー範囲の比較</strong></td><td>D365 BC / GEN / GrowthNow を 22 領域で比較。未確認を未確認として示す</td><td>ERP 入門「世の中の ERP と GrowthNow の差別化」</td><td>SVG（マトリクス）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>Y-05</strong></td><td><strong>業務の流れと人手が挟まっている箇所</strong></td><td>モノとカネ / ヒト / 経営の 3 本。工程の間の 10 箇所に、現状と GrowthNow での扱いを対比</td><td>ビジネスアーキテクチャ</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>Y-06</strong></td><td><strong>事業の全体と、GrowthNow への道筋</strong></td><td>顧客 3 種（既存の勤怠・経費・明細の利用企業 / 案件の取引先 / 新規）→ 入口の事業 4 つ（一回・人月）→ GrowthNow（月額）。道筋と売り方の目安も示す（表の下の補い）</td><td>ビジネスアーキテクチャ §1</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>Y-07</strong></td><td><strong>DX レベルの判定と入口への振り分け</strong></td><td>DX 推進指標の成熟度レベル 0〜5 と狙う範囲。設問のレベルで 3 つの入口に振り分ける案（表の下の補い）</td><td>ビジネスアーキテクチャ §2.5</td><td>SVG（判断の流れ）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>Y-07</strong></td><td><strong>DX レベルの判定と入口への振り分け</strong></td><td>DX 推進指標の成熟度レベル 0〜5 と狙う範囲。設問のレベルで 4 つの入口に振り分ける案（表の下の補い）</td><td><a href="architecture/17-dx-level.html">DX レベルの判定</a></td><td>SVG（判断の流れ）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>Y-08</strong></td><td><strong>最終的なターゲット</strong></td><td>条件を入れ子の枠で絞る。一番内側の入口と訴求、どこから当たるかを示す（表の下の補い）</td><td>ビジネスアーキテクチャ §2</td><td>SVG（入れ子）</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 </tbody></table></div>
 <p>表の補い:</p>
@@ -475,8 +478,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>図 Y-06: AX マイグレーション・AX コンサルティングからの道筋と、既存顧客のアップセル（オーナー方針 2026-12-17）</li>
 <li>図 Y-06: 案件の取引先の売り方の目安（置き換えは執筆者の読み、クロスセルはオーナーの見立て 2026-12-18）</li>
 <li>図 Y-07: レベル 0〜1 は DX が進んでいない、2〜3 は既存システムの移行の対象、4〜5 は未決</li>
-<li>図 Y-07: 戦略・体制の設問と IT システムの設問のレベルで、AX コンサルティング / AX マイグレーション / 既存システムの移行に振り分ける案</li>
-<li>図 Y-08: 入れ子の枠は、国内の法人 233 万社 → 中小・年商 20 億円以上 → 製造・販売 → DX レベル 3 以下</li>
+<li>図 Y-07: 戦略・体制の設問と IT システムの設問のレベルで、AX コンサルティング → AX マイグレーション / AX マイグレーション / AX コンサルティング / 既存システムの移行の 4 つに振り分ける案</li>
+<li>図 Y-08: 入れ子の枠は、法人 233 万社 → 中小・年商 20 億円以上 → 製造・販売 → DX レベル 3 以下</li>
 <li>図 Y-08: 一番内側をレベル 0〜1 / 2〜3 に分けて入口と訴求を示し、右にどこから当たるか（既存の利用企業 / 案件の取引先 / 新規）を置く</li>
 </ul>
 <blockquote><strong>目標 120 億への道筋（図 Y-01）は、議論の道具として、移行率ごとの計算だけを描いてある。</strong> @8,000 円を正当化する価値（Q-14）が未決のためである。 何割が移るかの見込みは、Q-14 が決まらないと描けない。旧 Q-13（移行対象か）は D-16 で決定した。</blockquote>
@@ -559,8 +562,8 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>A-10</strong></td><td><strong>AI 駆動開発のブループリント（直近）</strong></td><td>縦に人・AI（Claude Code）・ソリューション（GitHub・AWS）、横に 7 段階（依頼〜反映・還流・運用する）。各マスに使う製品・機能（表の下の補い）</td><td><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a>・システムインプリメント設計 §2.2</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-11</strong></td><td><strong>知識のメタモデル（ER 風）</strong></td><td>案件・要求・業務・用語・分類・アプリ・利用・エンティティ・属性・ルール・関連・決定・ADR の 13 個のつながり</td><td>AI 駆動開発の将来像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-12</strong></td><td><strong>生成の流れ（9 手順）</strong></td><td>人・GitHub・Claude Code・Actions の 4 レーン。始まりと終わり、承認の分かれ道、差し戻しと還流</td><td>AI 駆動開発の将来像</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>A-13</strong></td><td><strong>Aurora・Glue への入口と経路（素案）</strong></td><td>入口 5 つ（構造・リファレンス値・意味・業務の値・初期移行）。GitHub → Actions → OIDC → ECS の 1 回実行タスク → Aurora、Actions → Glue の API</td><td>インフラ構成</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td><strong>A-14</strong></td><td><strong>スキーマ変更を反映する順番（素案）</strong></td><td>人・Actions・Aurora・Glue × PR・開発・検証・本番・点検。下段に拡張 → 移行 → 縮約</td><td>インフラ構成</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-13</strong></td><td><strong>Aurora・Glue への入口と経路（素案）</strong></td><td>入口 5 つ（構造・リファレンス値・意味・業務の値・初期移行）。GitHub → Actions → OIDC → ECS の 1 回実行タスク → Aurora、Actions → Glue の API</td><td><a href="architecture/16-aurora-glue.html">Aurora と Glue への反映</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-14</strong></td><td><strong>スキーマ変更を反映する順番（素案）</strong></td><td>人・Actions・Aurora・Glue × PR・開発・検証・本番・点検。下段に拡張 → 移行 → 縮約</td><td><a href="architecture/16-aurora-glue.html">Aurora と Glue への反映</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-15</strong></td><td><strong>どこで何を管理するか</strong></td><td>置き場所（製品共通・ハブ・各アプリ・ハブの外）× 区分。ハブの中にゴールデン・共通コード・共通トランザクション</td><td><a href="architecture/14-entity-list.html">エンティティの一覧</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-16</strong></td><td><strong>サービス HUB 案 A（今のハブを広げる）</strong></td><td>アプリ → 同期 API → ハブサービスのモジュール（在庫・マスタ・仕訳ゲートウェイ・採番・連結）→ Aurora 1 クラスタ。止まったときと強みは <a href="architecture/12-service-hub.html">サービス HUB の作り方</a> §2 の表</td><td><a href="architecture/12-service-hub.html">サービス HUB の作り方</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-17</strong></td><td><strong>サービス HUB 案 B（共通ごとにサービスに分け、入口を置く）</strong></td><td>アプリと外部 → API の入口 → 共通サービス 5〜6 → イベントの通り道 → サービスごとのスキーマ。サービス HUB 案 A（図 A-16）と同じ骨格</td><td><a href="architecture/12-service-hub.html">サービス HUB の作り方</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
@@ -730,7 +733,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="open-questions.html">未決事項台帳</a></li>
 <li><a href="requirements-deliverables.html">成果物一覧</a></li>
 </ul>
-  <p class="updated">生成: 2027-01-01 00:18</p>
+  <p class="updated">生成: 2027-01-01 00:45</p>
 </div>
 
 <div id="figBar">

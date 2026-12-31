@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17 DX レベルの判定 — DX 推進指標の 9 問で聞き取り、入口の事業へ振り分ける手順（案） | ERP / GrowthNow</title>
+<style>
+/* ---- パレット（ダーク既定 / ライト上書き）。2026-12-18 B 案「業務アプリ」: 藍の帯・データグリッド・緑と藍 ---- */
+:root{
+  --bg:#0f1317; --bg2:#161b21; --bg3:#1d232b; --bg4:#252d37;
+  --text:#e2e7ee; --muted:#8f9bab; --border:#2b3440; --border2:#3d4857;
+  --accent:#4cc09a; --accent2:#7fb0e6; --code:#e9c27a;
+  --ok:#4cc09a; --warn:#e8a64a; --ng:#ef6b5d; --info:#6fb0e0;
+  --band:#13263d; --bandtext:#e7eef7; --bandmuted:#a9bbd0;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#eef1f4; --bg2:#ffffff; --bg3:#f5f7f9; --bg4:#e9edf2;
+    --text:#17202c; --muted:#5d6878; --border:#dfe4ea; --border2:#bcc5d0;
+    --accent:#17795a; --accent2:#22507f; --code:#8a4b08;
+    --ok:#17795a; --warn:#a9600b; --ng:#c43b2c; --info:#22679a;
+    --band:#1b3553; --bandtext:#f2f6fb; --bandmuted:#bccbdd;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; color:var(--text); background:var(--bg); line-height:1.75; font-size:14.5px;
+  font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-feature-settings:"palt" 1; font-variant-numeric:tabular-nums;
+}
+.wrap{
+  max-width:1180px; margin:0 auto; padding:0 32px 56px; min-height:100vh;
+  background:var(--bg2); border-left:1px solid var(--border); border-right:1px solid var(--border);
+}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* ---- 上の帯: 固定のバー（目次ボタン + パンくず）と、題名・メタ情報 ---- */
+.topbar{
+  position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:14px;
+  margin:0 -32px; padding:8px 32px; background:var(--band); color:var(--bandtext);
+  border-bottom:1px solid color-mix(in srgb,var(--bandtext) 14%,transparent);
+}
+.crumb{font-size:12px;color:var(--bandmuted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.crumb a{color:var(--bandtext);}
+.toc-btn{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+  background:transparent; color:var(--bandtext); font:inherit; font-size:12.5px; font-weight:700;
+  border:1px solid color-mix(in srgb,var(--bandtext) 40%,transparent); border-radius:4px; padding:4px 10px;
+}
+.toc-btn:hover{background:color-mix(in srgb,var(--bandtext) 12%,transparent);}
+.toc-btn svg{display:block;}
+.band{margin:0 -32px 28px; padding:14px 32px 16px; background:var(--band); color:var(--bandtext);}
+.band h1{font-size:24px;line-height:1.45;margin:0;font-weight:700;color:var(--bandtext);}
+.metabar{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:8px;}
+.tag{font-size:12px;color:var(--bandmuted);}
+
+/* ---- 目次（ハンバーガーで開く引き出し）---- */
+.toc{
+  position:fixed; top:0; bottom:0; left:0; z-index:40; width:min(340px,88vw);
+  overflow:auto; padding:16px 18px 28px; background:var(--bg2); border-right:1px solid var(--border2);
+  transform:translateX(-100%); visibility:hidden; transition:transform .2s ease, visibility 0s linear .2s;
+}
+.toc.open{transform:none; visibility:visible; transition:transform .2s ease;}
+.toc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.toc-title{font-weight:700;font-size:13px;color:var(--muted);}
+.toc-close{background:none;border:1px solid var(--border2);border-radius:4px;color:var(--text);font:inherit;font-size:12px;padding:2px 9px;cursor:pointer;}
+.toc ol{list-style:none;margin:0;padding:0;font-size:13.5px;}
+.toc li{margin:0;}
+.toc a{display:block;padding:7px 10px;border-radius:4px;color:var(--text);line-height:1.5;}
+.toc a:hover{background:var(--bg3);text-decoration:none;}
+.toc a[aria-current="true"]{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:700;}
+.toc-shade{position:fixed;inset:0;z-index:39;background:rgba(8,12,18,.42);opacity:0;visibility:hidden;transition:opacity .2s, visibility 0s linear .2s;}
+.toc-shade.open{opacity:1;visibility:visible;transition:opacity .2s;}
+@media (prefers-reduced-motion: reduce){ .toc,.toc.open,.toc-shade,.toc-shade.open{transition:none;} }
+
+/* ---- 見出し・本文 ---- */
+h1{font-size:24px;line-height:1.45;}
+h2{font-size:19px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border2);scroll-margin-top:56px;}
+h3{font-size:15.5px;margin:28px 0 8px;scroll-margin-top:56px;}
+h4{font-size:14px;margin:20px 0 6px;color:var(--muted);}
+p{margin:10px 0;}
+ul,ol{padding-left:24px;margin:10px 0;}
+li{margin:5px 0;}
+hr{border:0;border-top:1px solid var(--border);margin:32px 0;}
+strong{font-weight:700;}
+
+/* ---- コード ---- */
+code{
+  font-family:"BIZ UDGothic",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;
+  background:var(--bg4);color:var(--code);padding:1px 5px;border-radius:3px;word-break:break-all;
+}
+pre{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:12px 14px;overflow-x:auto;}
+pre code{background:none;padding:0;color:var(--text);font-size:12.5px;line-height:1.7;}
+
+/* ---- 注記 ---- */
+blockquote{
+  margin:16px 0;padding:10px 14px;color:var(--text);
+  background:color-mix(in srgb,var(--info) 8%,var(--bg2));
+  border:1px solid color-mix(in srgb,var(--info) 35%,var(--border));border-radius:4px;
+}
+blockquote p{margin:4px 0;}
+
+/* ---- テーブル（データグリッド）---- */
+.table-wrap{margin:16px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border2);border-radius:4px;}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:520px;}
+thead th{
+  background:var(--bg4);text-align:left;font-weight:700;font-size:12.5px;color:var(--muted);
+  padding:7px 10px;border-bottom:1px solid var(--border2);white-space:nowrap;
+}
+tbody td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:0;}
+tbody tr:nth-child(even){background:var(--bg3);}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 7%,transparent);}
+tbody td:first-child{font-weight:700;min-width:6em;}
+
+/* ---- バッジ（状態・優先度）---- */
+.badge{display:inline-block;font-size:11.5px;font-weight:700;line-height:1.7;padding:0 7px;border-radius:3px;white-space:nowrap;}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent);}
+.b-ng{color:var(--ng);background:color-mix(in srgb,var(--ng) 15%,transparent);}
+.b-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 15%,transparent);}
+.b-info{color:var(--info);background:color-mix(in srgb,var(--info) 15%,transparent);}
+.b-key{color:var(--accent2);background:color-mix(in srgb,var(--accent2) 15%,transparent);}
+.b-mute{color:var(--muted);background:var(--bg4);}
+
+/* ---- 図（影は CSS で消す。SVG の filter 属性は CSS で上書きできる）---- */
+svg{height:auto;}
+svg [filter]{filter:none !important;}
+.fig{
+  position:relative;margin:20px 0;padding:14px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.fig>svg{display:block;margin:0 auto;}
+.wrap > svg, p > svg{display:block;margin:20px auto;padding:14px;background:var(--bg3);border:1px solid var(--border);border-radius:4px;}
+figure{margin:20px 0;}
+figcaption{font-size:12px;color:var(--muted);margin-top:6px;}
+.fig-zoom{
+  position:absolute;top:8px;right:10px;z-index:3;cursor:pointer;font-family:inherit;
+  background:var(--bg2);border:1px solid var(--border2);color:var(--muted);
+  border-radius:4px;padding:3px 10px;font-size:11.5px;font-weight:700;
+}
+.fig-zoom:hover{border-color:var(--accent);color:var(--accent);}
+#figOverlay{position:fixed;inset:0;z-index:9999;display:none;background:var(--bg);overflow:auto;padding:56px 20px 20px;}
+#figOverlay.on{display:block;}
+#figOverlay svg{display:block;margin:0 auto;height:auto;width:var(--zw,160%);max-width:none !important;min-width:0 !important;}
+#figBar{
+  position:fixed;top:0;left:0;right:0;height:46px;z-index:10000;display:none;
+  align-items:center;gap:10px;padding:0 18px;background:var(--band);color:var(--bandtext);
+}
+#figBar.on{display:flex;}
+#figBar button{
+  background:transparent;border:1px solid color-mix(in srgb,var(--bandtext) 40%,transparent);color:var(--bandtext);
+  border-radius:4px;padding:4px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+}
+#figBar button:hover{background:color-mix(in srgb,var(--bandtext) 12%,transparent);}
+#figBar .sp{flex:1;}
+#figBar .hint{font-size:11.5px;color:var(--bandmuted);}
+#figPct{font-size:12px;font-weight:700;min-width:46px;text-align:center;}
+
+/* ---- 折りたたみ（詳細補足）---- */
+details{margin:14px 0;border:1px solid var(--border);border-radius:4px;}
+details>summary{cursor:pointer;list-style:none;padding:9px 12px;font-weight:700;font-size:13px;}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{content:"▸ ";color:var(--muted);}
+details[open]>summary::before{content:"▾ ";}
+details[open]>summary{border-bottom:1px solid var(--border);}
+details>*:not(summary){margin-left:12px;margin-right:12px;}
+details>*:last-child{margin-bottom:12px;}
+
+/* ---- 一覧カード ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:16px;}
+.card{
+  display:block;background:var(--bg2);border:1px solid var(--border2);border-top:3px solid var(--accent);
+  border-radius:4px;padding:14px 16px;color:var(--text);
+}
+.card:hover{border-color:var(--accent);text-decoration:none;}
+.card-title{font-size:14.5px;font-weight:700;line-height:1.55;margin-bottom:8px;}
+.card-meta{font-size:11.8px;color:var(--muted);}
+.cid{display:inline-block;font-size:11.5px;font-weight:700;--c:var(--accent2);color:var(--c);
+  background:color-mix(in srgb,var(--c) 14%,var(--bg2));border-radius:3px;padding:0 6px;margin-right:8px;vertical-align:1px;}
+/* 2026-12-17 オーナー指示: ID の種類で色を分ける（PM 橙 / AR 青 / AI 紫 / LB 緑 / 成果物 灰） */
+.card.k-pm{border-top-color:var(--warn);} .card.k-ar{border-top-color:var(--info);} .card.k-ai{border-top-color:var(--accent2);}
+.cid.pm{--c:var(--warn);} .cid.ar{--c:var(--info);} .cid.ai{--c:var(--accent2);} .cid.lb{--c:var(--ok);} .cid.dl{--c:var(--muted);}
+.ctags{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px;}
+.ctag{font-size:11px;border-radius:3px;padding:0 7px;color:var(--muted);background:var(--bg4);}
+.ctag.dom{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);}
+.ctag.del{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);}
+.ctag.st{font-weight:700;}
+.sec-h{margin:40px 0 4px;font-size:18px;padding-bottom:6px;border-bottom:1px solid var(--border2);}
+.sec-h.sub{margin-top:26px;font-size:15px;border-bottom-style:dashed;}
+.sec-d{margin:6px 0 0;font-size:13px;color:var(--muted);}
+.sec-links{font-size:13px;color:var(--muted);margin-top:12px;}
+.card.dl{border-top-color:var(--border2);padding:12px 14px;}
+.card.nolink{cursor:default;border-style:dashed;}
+.card.nolink:hover{border-color:var(--border2);}
+a.ctag:hover{color:var(--accent);text-decoration:none;}
+.card.dl .card-title{font-size:13.5px;margin-bottom:6px;}
+.legend{background:var(--bg3);border:1px solid var(--border2);border-radius:4px;padding:10px 14px;margin:18px 0 6px;font-size:13px;}
+.legend summary{cursor:pointer;font-weight:700;color:var(--text);}
+.legend table{margin:10px 0;font-size:12.5px;}
+.updated{margin-top:44px;font-size:12px;color:var(--muted);}
+
+@media(max-width:720px){
+  .wrap{padding:0 16px 40px;border:0;}
+  .topbar,.band{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;}
+  .band h1{font-size:20px;}
+}
+
+/* ---- 印刷 ---- */
+@media print{
+  body{background:#fff;}
+  .wrap{border:0;max-width:none;margin:0;padding:0;}
+  .topbar,.toc,.toc-shade,.fig-zoom,#figOverlay,#figBar{display:none !important;}
+  .band{background:none;color:#000;margin:0 0 20px;padding:0;} .band h1,.tag{color:#000;}
+  .fig{overflow:visible;} .fig>svg{min-width:0 !important;}
+  h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+}
+
+@media screen and (min-width:721px){
+  .fig>svg.fit{--used:89px;max-height:max(400px,calc(100vh - var(--used)));max-height:max(400px,calc(100dvh - var(--used)));}
+  .fig-switch>.fig>svg.fit{--used:117px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><button type="button" class="toc-btn" aria-controls="toc" aria-expanded="false"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 1h16M0 6h16M0 11h16" stroke="currentColor" stroke-width="1.8"/></svg>目次</button><div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">アーキテクチャ</a></div></div>
+  <header class="band">
+    <h1>17 DX レベルの判定 — DX 推進指標の 9 問で聞き取り、入口の事業へ振り分ける手順（案）</h1>
+    <div class="metabar"><span class="tag">作成日: 2026-12-31（ビジネスアーキテクチャから分けた）</span><span class="tag">ドキュメント種別: 手順の頁（案）</span><span class="tag">文書 ID: AR-17</span><span class="tag">領域: ERP 製品</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: —</span></div>
+  </header>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. 成熟度レベルの付け方</a></li><li><a href="#h2">2. ヒアリングで聞く設問（案）</a></li><li><a href="#h3">3. 判定と、入口への振り分け</a></li><li><a href="#h4">4. DX 推進指標の作り</a></li><li><a href="#h5">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <h3>文書の立ち位置</h3>
+<!-- diagram:o-01 -->
+<div class="fig">
+<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠がこの文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+  <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
+  <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M936 0 H1075 L1084 15 L1075 30 H936 L945 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
+  <rect x="206" y="42" width="554" height="438" rx="6" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.4"/>
+  <rect x="216" y="76" width="534" height="132" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="216" y="218" width="534" height="252" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="143" width="170" height="236" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="796" y="199" width="288" height="124" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="494" width="1084" height="44" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="546" width="1084" height="108" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <path d="M85 223 L85 253" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M85 287 L85 317" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">ERP 製品</text>
+  <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
+  <a href="../architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
+  <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="125" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">アーキテクチャ全体像</text>
+  </a>
+  <rect x="226" y="138" width="284" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="235" y="157" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">ビジネスアーキテクチャ</text>
+  <a href="../architecture/02-system.html"><title>システム構成を開く</title>
+  <rect x="226" y="170" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">システム構成</text>
+  </a>
+  <a href="../architecture/03-infrastructure.html"><title>インフラ構成を開く</title>
+  <rect x="518" y="106" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="125" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">インフラ構成</text>
+  </a>
+  <a href="../architecture/04-data.html"><title>データモデルを開く</title>
+  <rect x="518" y="138" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="157" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データモデル</text>
+  </a>
+  <a href="../architecture/05-data-future.html"><title>データの置き場所と管理を開く</title>
+  <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
+  </a>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">AI 駆動開発</text>
+  <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
+  <a href="../system-implementation-design.html"><title>システムインプリメント設計を開く</title>
+  <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="267" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">システムインプリメント設計</text>
+  </a>
+  <a href="../architecture/06-ai-driven-future.html"><title>AI 駆動開発の将来像を開く</title>
+  <rect x="518" y="248" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="267" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">AI 駆動開発の将来像</text>
+  </a>
+  <text x="228" y="294" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">システムインプリメント設計のサブ 10 本</text>
+  <a href="../implementation/01-claude-code.html"><title>AI 駆動開発の環境を開く</title>
+  <rect x="226" y="304" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="323" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">AI 駆動開発の環境</text>
+  </a>
+  <a href="../implementation/02-knowledge-generation.html"><title>知識からデータモデル・アプリ構成を作るを開く</title>
+  <rect x="226" y="336" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="355" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">知識からデータモデル・アプリ構成を作る</text>
+  </a>
+  <a href="../implementation/03-github.html"><title>GitHubを開く</title>
+  <rect x="226" y="368" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="387" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GitHub</text>
+  </a>
+  <a href="../implementation/04-cloud.html"><title>クラウドを開く</title>
+  <rect x="226" y="400" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="419" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">クラウド</text>
+  </a>
+  <a href="../implementation/05-product-standards.html"><title>プロダクトの標準を開く</title>
+  <rect x="226" y="432" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">プロダクトの標準</text>
+  </a>
+  <a href="../implementation/06-docs-generation.html"><title>ドキュメント生成を開く</title>
+  <rect x="518" y="304" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="323" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ドキュメント生成</text>
+  </a>
+  <a href="../implementation/07-change-intake.html"><title>顧客からの改修受付を開く</title>
+  <rect x="518" y="336" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="355" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">顧客からの改修受付</text>
+  </a>
+  <a href="../implementation/08-agent-teams.html"><title>エージェントチームとハーネスを開く</title>
+  <rect x="518" y="368" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="387" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">エージェントチームとハーネス</text>
+  </a>
+  <a href="../implementation/09-bdd-loop.html"><title>BDD のループを開く</title>
+  <rect x="518" y="400" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="419" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">BDD のループ</text>
+  </a>
+  <a href="../implementation/10-harness-lessons.html"><title>ハーネスの知見集を開く</title>
+  <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
+  </a>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">入力と計画</text>
+  <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
+  <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
+  <rect x="10" y="253" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="275" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">プログラム計画</text>
+  <a href="../pre-project-plan.html"><title>事前整理の計画を開く</title>
+  <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
+  </a>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">要件定義から先の文書</text>
+  <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
+  <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
+  <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">PJ 運営</text>
+  <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
+  <a href="../diagram-inventory.html"><title>図の棚卸しを開く</title>
+  <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">図の棚卸し</text>
+  </a>
+  <a href="../open-questions.html"><title>未決事項台帳を開く</title>
+  <rect x="250.1" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="259.1" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">未決事項台帳</text>
+  </a>
+  <a href="../pj-operation-guide.html"><title>PJ 運営ガイドを開く</title>
+  <rect x="364.62" y="502" width="117.191" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="373.62" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">PJ 運営ガイド</text>
+  </a>
+  <a href="../requirements-deliverables.html"><title>成果物一覧を開く</title>
+  <rect x="489.811" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="498.811" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">成果物一覧</text>
+  </a>
+  <a href="../revision-history.html"><title>改版履歴を開く</title>
+  <rect x="589.911" y="502" width="77.68" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="598.911" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">改版履歴</text>
+  </a>
+  <a href="../verification-items.html"><title>確認事項一覧を開く</title>
+  <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">確認事項一覧</text>
+  </a>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)">学習</text>
+  <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
+  <a href="../basics/00-curriculum.html"><title>学習ロードマップを開く</title>
+  <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">学習ロードマップ</text>
+  </a>
+  <a href="../basics/01-erp-toha.html"><title>ERP とは何かを開く</title>
+  <rect x="293.36" y="554" width="111.134" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="302.36" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ERP とは何か</text>
+  </a>
+  <a href="../basics/02-kaikei.html"><title>会計の基本を開く</title>
+  <rect x="412.494" y="554" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="421.494" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">会計の基本</text>
+  </a>
+  <a href="../basics/03-master-rireki.html"><title>マスタと履歴を開く</title>
+  <rect x="512.594" y="554" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="521.594" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">マスタと履歴</text>
+  </a>
+  <a href="../basics/04-invoice-denchoho.html"><title>インボイス制度と電子帳簿保存法を開く</title>
+  <rect x="627.114" y="554" width="236.3" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="636.114" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">インボイス制度と電子帳簿保存法</text>
+  </a>
+  <a href="../basics/05-data-tenant.html"><title>全データ保有とマルチテナントを開く</title>
+  <rect x="150" y="586" width="221.88" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">全データ保有とマルチテナント</text>
+  </a>
+  <a href="../basics/06-erp-landscape.html"><title>世の中の ERP と GrowthNow の差別化を開く</title>
+  <rect x="379.88" y="586" width="283.598" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="388.88" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">世の中の ERP と GrowthNow の差別化</text>
+  </a>
+  <a href="../basics/30-seisan-gyomu.html"><title>生産管理の業務を開く</title>
+  <rect x="671.478" y="586" width="120.94" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="680.478" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の業務</text>
+  </a>
+  <a href="../basics/31-seisan-kinou.html"><title>生産管理システムに必要な機能を開く</title>
+  <rect x="800.418" y="586" width="221.88" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="809.418" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理システムに必要な機能</text>
+  </a>
+  <a href="../basics/32-seisan-flow.html"><title>生産管理の業務フローを開く</title>
+  <rect x="150" y="618" width="164.2" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の業務フロー</text>
+  </a>
+  <a href="../basics/33-seisan-yogo.html"><title>生産管理の用語集を開く</title>
+  <rect x="322.2" y="618" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="331.2" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の用語集</text>
+  </a>
+  <a href="../basics/60-metadata-hub.html"><title>メタデータハブ入門を開く</title>
+  <rect x="465.56" y="618" width="149.78" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="474.56" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">メタデータハブ入門</text>
+  </a>
+</svg>
+</div>
+<p><strong>この文書</strong>: <a href="../architecture/01-business.html">ビジネスアーキテクチャ</a>から分けた頁。図では、元の文書を太い枠で示す。</p>
+<!-- /diagram:o-01 -->
+<hr>
+<p><strong>目的</strong>: 企画と営業の担当が、顧客の DX レベルをヒアリングで聞き取り、どの入口の事業から提案するかを決めるための頁である（<strong>案。設問の絞り込みと振り分けは、オーナー未確認</strong>）。</p>
+<p><strong>背景</strong>: 狙う相手は DX レベル 3 以下の企業である（D-16）。そのレベルを測る物差しに、経済産業省と情報処理推進機構（IPA）の「DX 推進指標」を使う。</p>
+<p><strong>伝えること</strong>:</p>
+<ol>
+<li>聞くのは、35 問から絞った 9 問である（絞り込みは案）</li>
+<li>設問を戦略・体制と IT システムの 2 つの群で見て、どちらもレベル 3 以下なら狙う範囲とし、2 つのレベルの組み合わせで 4 通りの入口に振り分ける（案）</li>
+<li>レベルを決めるしきい値、群の分け方、レベル 4 以上の扱い、ヒアリングの担い手は未決である（N40）</li>
+</ol>
+<h2 id="h0">全体の見取り図</h2>
+<p><strong>図 Y-07</strong> DX レベルの判定と入口への振り分け（案）</p>
+<p>上の段が成熟度レベル 0〜5 で、レベル 3 以下が狙う範囲である。下の流れは、戦略・体制と IT システムの 2 群のレベルで 4 つの入口に分ける。データと人材の設問の使い方は §2 の表にある。</p>
+<!-- diagram:y-07 -->
+<div class="fig">
+<svg viewBox="0 -28 1084 654" class="fit" data-name="14" role="img" aria-label="DX レベルの判定と入口への振り分けの案。上は成熟度レベル 0〜5 の段で、レベル 3 以下が狙う範囲、4 と 5 を入れるかは未決。下は判断の流れで、戦略・体制と IT システムの 2 群のレベルで 4 つの入口に分ける。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+  <defs><marker id="aY07" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bY07" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
+  <rect x="0" y="140" width="354.4" height="26" rx="4" fill="color-mix(in srgb,var(--warn) 16%,var(--bg3))" stroke="var(--muted)"/>
+  <rect x="364.8" y="140" width="354.4" height="26" rx="4" fill="color-mix(in srgb,var(--ok,#3b7d56) 16%,var(--bg3))" stroke="var(--muted)"/>
+  <rect x="729.6" y="140" width="354.4" height="26" rx="4" fill="var(--bg4)" stroke="var(--muted)" stroke-dasharray="6 4"/>
+  <path d="M18 373 L34 373" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aY07)"/>
+  <path d="M210 373 L233 373" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aY07)"/>
+  <path d="M383 373 L430 373" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aY07)"/>
+  <path d="M308 404 L308 462" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aY07)"/>
+  <path d="M490 345 L490 290 L564 290" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aY07)"/>
+  <path d="M490 401 L490 456 L564 456" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aY07)"/>
+  <path d="M684 290 L698 290 L698 253 L748 253" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aY07)"/>
+  <path d="M684 290 L698 290 L698 327 L748 327" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aY07)"/>
+  <path d="M684 456 L698 456 L698 419 L748 419" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aY07)"/>
+  <path d="M684 456 L698 456 L698 493 L748 493" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aY07)"/>
+  <text x="0" y="16" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">成熟度レベル（全設問に共通の考え方）と、狙う範囲</text>
+  <rect x="0" y="84" width="172" height="50" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="86" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">レベル 0</text>
+  <text x="86" y="122" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">未着手</text>
+  <rect x="182.4" y="74" width="172" height="60" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="268.4" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">レベル 1</text>
+  <text x="268.4" y="117" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">一部の部門で散発的</text>
+  <rect x="364.8" y="64" width="172" height="70" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="450.8" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">レベル 2</text>
+  <text x="450.8" y="112" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">全社戦略・一部の部門</text>
+  <rect x="547.2" y="54" width="172" height="80" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="633.2" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">レベル 3</text>
+  <text x="633.2" y="107" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">全社戦略・各部門</text>
+  <rect x="729.6" y="44" width="172" height="90" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="815.6" y="85" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">レベル 4</text>
+  <text x="815.6" y="102" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">不断の見直し・部門横断</text>
+  <rect x="912" y="34" width="172" height="100" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="998" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">レベル 5</text>
+  <text x="998" y="97" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">社会価値を創出</text>
+  <text x="177.2" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">DX が進んでいない</text>
+  <text x="542" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">既存システムの移行の対象（オーナー決定 12/18）</text>
+  <text x="906.8" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">狙う範囲に入れるかは未決（N40）</text>
+  <text x="0" y="204" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">2 群のレベルで、入口へ振り分ける（群への当て方と振り分けは案）</text>
+  <rect x="748" y="222" width="336" height="62" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="916" y="240.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">AX コンサル → AX マイグレーション</text>
+  <text x="916" y="257.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">経営の DX が未着手で、システムも足かせ</text>
+  <text x="916" y="274.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">業務の見直しから入る</text>
+  <rect x="748" y="296" width="336" height="62" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="916" y="314.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">AX マイグレーション（道筋 1）</text>
+  <text x="916" y="331.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">全社戦略はあるが、システムが足かせ</text>
+  <text x="916" y="348.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">移行先として GrowthNow</text>
+  <rect x="748" y="388" width="336" height="62" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="916" y="406.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">AX コンサルティング（道筋 2）</text>
+  <text x="916" y="423.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">IT の方針はあるが、DX 戦略が不明確</text>
+  <text x="916" y="440.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">業務の見直しから GrowthNow へ</text>
+  <rect x="748" y="462" width="336" height="62" rx="4" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="916" y="480.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">既存システムの移行</text>
+  <text x="916" y="497.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">戦略もシステムもあるが部門ごとの寄せ集め</text>
+  <text x="916" y="514.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">GrowthNow へ移す（オーナー決定 12/18）</text>
+  <circle cx="10" cy="373" r="8" fill="var(--text)"/>
+  <rect x="34" y="333" width="176" height="80" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="122" y="351.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">2 群のレベルを</text>
+  <text x="122" y="369.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">聞き取る</text>
+  <text x="122" y="386.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">戦略・体制: 4・10・17</text>
+  <text x="122" y="403.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">IT: 23・24・25</text>
+  <path d="M308 342 L383 373 L308 404 L233 373 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="308" y="377.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">2 群とも 3 以下</text>
+  <path d="M490 345 L550 373 L490 401 L430 373 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="490" y="377.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">IT が 0〜1</text>
+  <path d="M624 262 L684 290 L624 318 L564 290 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="624" y="294.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">戦略が 0〜1</text>
+  <path d="M624 428 L684 456 L624 484 L564 456 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="624" y="460.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">戦略が 0〜1</text>
+  <rect x="208" y="462" width="200" height="62" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="308" y="480" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">狙う範囲に</text>
+  <text x="308" y="498" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">入れるかは未決</text>
+  <text x="308" y="515" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">どちらかが 4 以上。N40</text>
+  <text x="406.5" y="366" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">はい</text>
+  <text x="316" y="437" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">いいえ</text>
+  <text x="498" y="283" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">はい</text>
+  <text x="498" y="449" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">いいえ</text>
+  <text x="706" y="246" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">はい</text>
+  <text x="706" y="343" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">いいえ</text>
+  <text x="706" y="412" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">はい</text>
+  <text x="706" y="509" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">いいえ</text>
+  <text x="10" y="558" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
+  <circle cx="59" cy="554" r="8" fill="var(--text)"/>
+  <text x="74" y="558" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">始まり</text>
+  <path d="M142.0 545 L156.0 554 L142.0 563 L128.0 554 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="162" y="558" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">分かれ道</text>
+  <rect x="228.0" y="546" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="260" y="558" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">狙う範囲（レベル 3 以下。D-16）</text>
+  <rect x="470.72" y="546" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="502.72" y="558" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">入れるかは未決</text>
+  <path d="M604.72 554 L638.72 554" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aY07)"/>
+  <text x="644.72" y="558" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">振り分けの流れ（案）</text>
+  <path d="M782.72 554 L816.72 554" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aY07)"/>
+  <text x="822.72" y="558" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">未決の側</text>
+  <text x="0" y="596" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">レベルの定義は「DX推進指標」のガイダンス（経済産業省・IPA、2026 年 8 月）PDF の p.18。</text>
+  <text x="0" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">設問の絞り込み・群の分け方・振り分けは案で、オーナー未確認。群のレベルを決めるしきい値は未決（N40）。</text>
+</svg>
+</div>
+<!-- /diagram:y-07 -->
+<p>レベルの付け方は §1、聞く設問は §2、入口の決め方は §3、指標そのものの説明は §4 にある。狙う顧客の条件の全体は <a href="01-business.html">ビジネスアーキテクチャ</a> §2、道筋 1・2 は同 §1.2 にある。</p>
+<p><strong>出典</strong>: <a href="https://www.meti.go.jp/policy/it_policy/investment/dx-suishin-guidance.pdf">「DX推進指標」のガイダンス</a>（2026 年 8 月、84 ページ。以下「ガイダンス」）。この頁の p. は PDF のページ番号（下端に印刷されたページ番号より 1 大きい）。</p>
+<hr>
+<h2 id="h1">1. 成熟度レベルの付け方</h2>
+<p><strong>35 問は、どれも 0〜5 の同じ考え方で答える</strong>（p.18）。全社戦略の有無と広がりで 3 段にまとめる（<strong>まとめ方は案</strong>。段の文言は p.18 から取った）。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>レベル</th><th>考え方（p.18）</th><th>GrowthNow から見た読み（案）</th></tr></thead><tbody>
+<tr><td>0 未着手 / 1 一部の部門での散発的実施</td><td>全社戦略が無いか明確でない（段のまとめは案）</td><td><strong>DX が進んでいない</strong>。業務の見直しとシステムの入れ替えの両方が要る</td></tr>
+<tr><td>2 全社戦略に基づく一部の部門での戦略的実施 / 3 全社戦略に基づく各部門での実施</td><td>全社戦略はあるが、各部門の取組をまとめたもの</td><td>部門ごとのシステムの寄せ集めが残りやすく、<strong>既存システムを GrowthNow へ移す</strong>余地がある（<a href="01-business.html">ビジネスアーキテクチャ</a> §3.1 の訴求点 1 の「1 つにする」が効く）</td></tr>
+<tr><td>4 全社戦略に基づく不断の見直し・部門横断的な実施 / 5 個社の取組を超え、社会価値を創出している</td><td>全社戦略が浸透し、不断に見直し、部門横断で実施。5 は個社を超えた取組</td><td>全社最適がすでに進んでいる</td></tr>
+</tbody></table></div>
+<p>回答の決まり（p.20・p.21）: 要件を<strong>全て</strong>満たすレベルを選ぶ。部門が無い中堅・中小企業は「部門」を役割・チームに読み替えてよい。</p>
+<hr>
+<h2 id="h2">2. ヒアリングで聞く設問（案）</h2>
+<p><strong>35 問を全部聞くのは商談の場では多いため、GrowthNow と道筋の判断に効く 9 問に絞る</strong>（絞り込みは案）。設問の文はガイダンス p.24〜p.79 の要旨。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>群</th><th>設問</th><th>要旨</th><th>何に使うか</th></tr></thead><tbody>
+<tr><td>戦略・体制</td><td>4 / 10 / 17</td><td>経営者自らが DX 戦略を構築しているか / 全社を巻き込む推進体制があるか / 推進の責任者が組織上に位置づけられ任命されているか</td><td>道筋 2（AX コンサルティング）の要否。商談で誰と話すか</td></tr>
+<tr><td>IT システム</td><td>23 / 24 / 25</td><td>情報資産の現状を分析・評価しているか / 技術的負債を生まない全社戦略と対策があるか / 既存の IT システムとデータが新しい技術と短期間に連携できているか</td><td>道筋 1（AX マイグレーション）の要否。GrowthNow の連携・AI の訴求</td></tr>
+<tr><td>データ</td><td>5 / 6</td><td>データマネジメントの全社戦略があるか / 経営陣がデータを資産と認識し活用しているか</td><td>訴求点の選び方（守りか攻めか。<a href="01-business.html">ビジネスアーキテクチャ</a> §3）</td></tr>
+<tr><td>人材</td><td>22</td><td>DX を推進する人材のスキルと量が明確で、確保しているか</td><td>伴走（ビジネスアーキテクチャ §3.1 の訴求点 7）の重み</td></tr>
+</tbody></table></div>
+<p>定量指標（任意）のうち、データ鮮度・決算処理スピード・業務プロセスのデジタル化率は、受け渡しの削減（ビジネスアーキテクチャ §4）と訴求点（同 §3）の根拠に使える（p.19）。</p>
+<p><strong>採らなかった設問と理由（案）</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>設問</th><th>中身</th><th>採らなかった理由</th></tr></thead><tbody>
+<tr><td>1〜3・8・9</td><td>企業間連携、社会課題、ビジネスモデルの変革</td><td>経営ビジョン・事業の変革の設問で、入口の振り分けに直接は効かない</td></tr>
+<tr><td>7</td><td>サプライチェーン内の取引先とのデータ連携</td><td>ERP に効くが、法令・ガイドラインに基づく方針の有無を問う設問。入れるかは N40 で決める</td></tr>
+<tr><td>11〜16・18・19</td><td>外部リソース、役割と権限、投資・予算、マインドセット等</td><td>体制は 10・17 で代表させた。15（DX の予算を IT の保守予算と別に管理しているか）は投資の余力に効く可能性があり、入れるかは N40 で決める</td></tr>
+<tr><td>20・21</td><td>スキルの明確化、リテラシー教育</td><td>人材は 22 で代表させた</td></tr>
+<tr><td>26〜29</td><td>サイバーセキュリティ</td><td>入口の振り分けには使わない</td></tr>
+<tr><td>30・31</td><td>成果指標の設定と評価、取締役会のモニタリング</td><td>導入後の評価に効く。31 は取締役会設置会社が前提</td></tr>
+<tr><td>32〜35</td><td>対外発信・開示</td><td>中小企業の商談では聞きにくいと考える（未確認）</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h3">3. 判定と、入口への振り分け</h2>
+<p><strong>レベル 3 以下を狙う範囲とし、レベル 2〜3 も既存システムの移行の対象とする</strong>（D-16）。群に当てはめ、<strong>戦略・体制と IT システムの 2 つの群がどちらもレベル 3 以下の企業を狙う範囲とする</strong>（群への当て方と振り分けは案）。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>戦略・体制（4・10・17）</th><th>IT システム（23・24・25）</th><th>読み</th><th>入口</th></tr></thead><tbody>
+<tr><td>0〜1</td><td>0〜1</td><td>経営の DX が始まっておらず、システムも足かせ</td><td>AX コンサルティング → AX マイグレーション</td></tr>
+<tr><td>2〜3</td><td>0〜1</td><td>全社戦略はあるが、システムが足かせ</td><td>AX マイグレーション（道筋 1）</td></tr>
+<tr><td>0〜1</td><td>2〜3</td><td>IT の方針はあるが、DX 戦略・推進体制が明確でない</td><td>AX コンサルティング（道筋 2）</td></tr>
+<tr><td>2〜3</td><td>2〜3</td><td>戦略もシステムもあるが、部門ごとの寄せ集め</td><td><strong>既存システムの移行</strong>で GrowthNow へ（D-16）。道筋 1 に含めて請けるか、直接の導入として受けるかは未確認</td></tr>
+<tr><td>どちらかが 4 以上</td><td><span class="badge b-mute">—</span></td><td>少なくとも片方の群で全社最適が進んでいる</td><td>狙う範囲に入れるかは未決（N40）</td></tr>
+</tbody></table></div>
+<ul>
+<li>既存顧客にも同じヒアリングを当て、売り方の順と入口の事業を挟むかの判断に使う（案）</li>
+<li>聞くのは<strong>顧客の自己申告</strong>で、IPA への提出とは別。提出済みなら結果とベンチマークレポートを見せてもらう（案）</li>
+<li>AX コンサルティングの中で自己診断と提出を支援すれば、顧客はベンチマークと融資の金利の優遇を受けられる可能性がある。訴求に使える（案。融資の条件は公庫の側で確かめていない）</li>
+<li><strong>しきい値（群の何問がそのレベルなら群のレベルとするか）、群の分け方、レベル 4 以上の扱い、ヒアリングの担い手は未決</strong>（N40）</li>
+</ul>
+<hr>
+<h2 id="h4">4. DX 推進指標の作り</h2>
+<p>経営者と社内の関係者が DX の現状と課題を共有するための<strong>自己診断の指標</strong>で、規模・業種を問わず全事業者が対象（p.4・p.6・p.9）。デジタルガバナンス・コード 3.0 の 5 つの柱ごとに設問があり、「望ましい方向性」に基づく <strong>35 問</strong>（設問 1〜35）を<strong>成熟度レベル 0〜5 で答える</strong>（p.13・p.17。35 問は p.24〜p.79 で数えた）。使うのは 2026 年 2 月の改訂版である。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>中身（ガイダンスの記載）</th></tr></thead><tbody>
+<tr><td>5 つの柱</td><td>1 経営ビジョン・ビジネスモデル / 2 DX 戦略 / 3 DX 戦略の推進（3-1 組織づくり・3-2 デジタル人材・3-3 IT システム・サイバーセキュリティ）/ 4 成果指標と見直し / 5 ステークホルダーとの対話（p.13）</td></tr>
+<tr><td>設問の種類</td><td>定性指標が 2 種類。「認定基準」に基づく設問（している／していない。DX 認定を取っていない事業者は回答必須）と、「望ましい方向性」に基づく設問（レベル 0〜5）。ほかに定量指標（任意）（p.13・p.16・p.17・p.19）</td></tr>
+<tr><td>提出すると</td><td>IPA に提出すると、全国や業界内での位置づけが分かるベンチマークレポートを受け取れる。提出した中小企業者は、設備投資等の資金について日本政策金融公庫から基準利率より 0.2% 低い利率で融資を受けられる（p.8・p.9）</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h5">この文書の管理</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2026-12-31（ビジネスアーキテクチャから分けた）</td></tr>
+<tr><td>ドキュメント種別</td><td>手順の頁（<strong>案</strong>）</td></tr>
+<tr><td>文書 ID</td><td><strong>AR-17</strong></td></tr>
+<tr><td>元の文書</td><td><strong>AR-01</strong></td></tr>
+<tr><td>領域</td><td>ERP 製品</td></tr>
+<tr><td>段階</td><td>事前整理</td></tr>
+<tr><td>成果物</td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>対象</td><td>顧客の DX レベルの判定（聞く設問・レベルの付け方・入口の事業への振り分け）</td></tr>
+<tr><td>決めたいこと</td><td>しきい値・群の分け方・レベル 4 以上の扱い・ヒアリングの担い手（N40）の判断材料。<strong>決定ではない</strong></td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="01-business.html">ビジネスアーキテクチャ</a>（元の頁） / <a href="00-overview.html">アーキテクチャ全体像</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
+</tbody></table></div>
+  <p class="updated">生成: 2027-01-01 00:45</p>
+</div>
+
+<div id="figBar">
+  <button type="button" data-z="-">− 縮小</button>
+  <button type="button" data-z="+">＋ 拡大</button>
+  <button type="button" data-z="1">等倍</button>
+  <span id="figPct">100%</span>
+  <span class="sp"></span>
+  <span class="hint">Esc または背景クリックで閉じる</span>
+  <button type="button" id="figClose">閉じる</button>
+</div>
+<div id="figOverlay"></div>
+<script>
+(function(){
+  var ov = document.getElementById('figOverlay'),
+      bar = document.getElementById('figBar'), z = 100,
+      pct = document.getElementById('figPct');
+  function apply(){ ov.style.setProperty('--zw', z + '%'); if(pct) pct.textContent = z + '%'; }
+  function open(svg){
+    ov.innerHTML = ''; z = 100; apply();
+    var c = svg.cloneNode(true);
+    c.removeAttribute('style');
+    ov.appendChild(c);
+    ov.classList.add('on'); bar.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    ov.classList.remove('on'); bar.classList.remove('on');
+    ov.innerHTML = ''; document.body.style.overflow = '';
+  }
+  // 各図に拡大ボタンを付ける
+  document.querySelectorAll('.fig').forEach(function(f){
+    var svg = f.querySelector('svg'); if(!svg) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'fig-zoom'; b.textContent = '⤢ 拡大';
+    b.addEventListener('click', function(e){ e.stopPropagation(); open(svg); });
+    f.appendChild(b);
+    svg.style.cursor = 'zoom-in';
+    svg.addEventListener('click', function(){ open(svg); });
+  });
+  bar.addEventListener('click', function(e){
+    var t = e.target.closest('button'); if(!t) return;
+    if(t.id === 'figClose'){ close(); return; }
+    var d = t.getAttribute('data-z');
+    if(d === '+') z = Math.min(z + 15, 400);
+    else if(d === '-') z = Math.max(z - 15, 40);
+    else z = 100;
+    apply();
+  });
+  ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') close();
+    if(!ov.classList.contains('on')) return;
+    if(e.key === '+' || e.key === '='){ z = Math.min(z + 15, 400); apply(); }
+    if(e.key === '-'){ z = Math.max(z - 15, 40); apply(); }
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  var btn = document.querySelector('.toc-btn'), toc = document.getElementById('toc'),
+      shade = document.querySelector('.toc-shade');
+  if(!btn || !toc) return;
+  function setOpen(on){
+    toc.classList.toggle('open', on); shade.hidden = false; shade.classList.toggle('open', on);
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if(on){ var cur = toc.querySelector('a[aria-current="true"]') || toc.querySelector('a'); if(cur) cur.focus(); }
+    else { btn.focus(); }
+  }
+  btn.addEventListener('click', function(){ setOpen(!toc.classList.contains('open')); });
+  toc.querySelector('.toc-close').addEventListener('click', function(){ setOpen(false); });
+  shade.addEventListener('click', function(){ setOpen(false); });
+  toc.addEventListener('click', function(e){ if(e.target.closest('a')){ toc.classList.remove('open'); shade.classList.remove('open'); btn.setAttribute('aria-expanded','false'); } });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && toc.classList.contains('open')) setOpen(false); });
+  // いま読んでいる章を目次で示す
+  var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+  var heads = links.map(function(a){ return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+  function mark(){
+    var y = 80, idx = 0;
+    heads.forEach(function(h, i){ if(h && h.getBoundingClientRect().top <= y) idx = i; });
+    links.forEach(function(a, i){ if(i === idx) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('scroll', mark, {passive:true}); mark();
+})();
+</script>
+
+</body>
+</html>

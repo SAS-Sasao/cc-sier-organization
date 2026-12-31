@@ -10,15 +10,15 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PAGE = """<!doctype html><html lang="ja"><meta charset="utf-8"><title>試し</title><style>
-body{{margin:0}} .topbar{{height:49px}} .fig{{padding:14px;border:1px solid}} .fig>svg{{display:block}}
+body{{margin:0}} .topbar{{height:49px}} .fig{{position:relative;padding:14px;border:1px solid}} .fig-zoom{{position:absolute;top:8px;right:10px}} .fig>svg{{display:block}}
 @media (min-width:721px){{.fig>svg.fit{{max-height:calc(100vh - 89px)}}}}
 @media (max-width:720px){{.fig{{overflow-x:auto}}}}
 </style><div class="topbar"></div>{0}</html>"""
 
 
-def fig(height: int, attrs: str, label: str = "試し") -> str:
+def fig(height: int, attrs: str, label: str = "試し", inner: str = "") -> str:
     return (f'<div class="fig"><svg viewBox="0 0 1084 {height}" {attrs} aria-label="{label}" '
-            f'style="width:100%;min-width:1084px;max-width:1084px;height:auto"><rect width="9" height="9"/></svg></div>')
+            f'style="width:100%;min-width:1084px;max-width:1084px;height:auto"><rect width="9" height="9"/>{inner}</svg><button class="fig-zoom">拡大</button></div>')
 
 
 def run(body: str) -> tuple:
@@ -61,6 +61,11 @@ class OneScreen(unittest.TestCase):
         code, out = run(fig(400, 'class="fit"'))
         self.assertEqual(code, 1)
         self.assertIn("箱の名前の大きさ（data-name）が無い", out)
+
+    def test_拡大のボタンが字に重なると止まる(self):
+        code, out = run(fig(400, 'class="fit" data-name="14"', inner='<text x="940" y="12" font-size="14">右上の字</text>'))
+        self.assertEqual(code, 1)
+        self.assertIn("「拡大」のボタンが図の字に重なる（試し: 右上の字）", out)
 
 
 if __name__ == "__main__":

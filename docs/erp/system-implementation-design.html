@@ -246,10 +246,6 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>関連</td><td><a href="pj-operation-guide.html">PJ 運営ガイド</a> / <a href="open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h0">0. このドキュメントの方針</h2>
-<p><strong>既存の仕組みを正解と置かずに書く。</strong> 手元の Skill 群は組織運営（日次配信・ダッシュボード・レポート）に寄っており、<strong>案件を実装する工程はほとんど埋まっていない</strong>。そこで、<strong>目指す姿</strong>（§2）→ <strong>必要な仕組み</strong>（§3）→ <strong>実測での突き合わせ</strong>（§4）→ <strong>作る順</strong>（§7）の順に書く。</p>
-<p><strong>本書は親だ。</strong> 目指す姿・必要な仕組み・現状・作る順・完了判定だけを持ち、ツール（Claude Code・GitHub・AWS）や内容（製品の標準・文書の書き出し・改修受付）ごとの設計は <a href="implementation/index.html">サブ設計</a>（§5）に置く。</p>
-<hr>
 <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
@@ -447,6 +443,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>受ける物</strong>: <a href="pre-project-plan.html">事前整理の計画</a>。<strong>渡す物</strong>: サブの 10 本（図の「システムインプリメント設計」の下）。<strong>この文書で受け持つ成果物</strong>: 「E-3 AI 駆動開発の方式」「E-5 AI 駆動開発標準」。</p>
 <!-- /diagram:o-01 -->
 <p><strong>基準文書は「どう進めるか / どう作るか / 何を出すか」の 3 つの問いで割れている。</strong> 本書は「どう作るか」にあたる。必要な図の一覧は<a href="diagram-inventory.html">図の棚卸し</a>を参照すること。</p>
+<hr>
+<h2 id="h0">0. このドキュメントの方針</h2>
+<p><strong>既存の仕組みを正解と置かずに書く。</strong> 手元の Skill 群は組織運営（日次配信・ダッシュボード・レポート）に寄っており、<strong>案件を実装する工程はほとんど埋まっていない</strong>。そこで、<strong>目指す姿</strong>（§2）→ <strong>必要な仕組み</strong>（§3）→ <strong>実測での突き合わせ</strong>（§4）→ <strong>作る順</strong>（§7）の順に書く。</p>
+<p><strong>本書は親だ。</strong> 目指す姿・必要な仕組み・現状・作る順・完了判定だけを持ち、ツール（Claude Code・GitHub・AWS）や内容（製品の標準・文書の書き出し・改修受付）ごとの設計は <a href="implementation/index.html">サブ設計</a>（§5）に置く。</p>
 <hr>
 <h2 id="h1">1. 前提とする構成</h2>
 <p>次の図は、前提とする構成である。上から、手元の端末、GitHub、クラウドの実行環境の 3 段で、矢印の向きに読む。</p>
@@ -1096,7 +1096,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> — 何を作りたいか（本書 §2 に要約）。実装は<a href="implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a></li>
 <li><a href="architecture/00-overview.html">アーキテクチャ全体像</a> — GrowthNow 全体イメージ詳細（図 A-20。請負・受託・SES の業務の知識が「知識と記録」に入り、そこから Claude Code へ戻る線）</li>
 </ul>
-  <p class="updated">生成: 2027-01-01 00:18</p>
+  <p class="updated">生成: 2027-01-01 00:45</p>
 </div>
 
 <div id="figBar">
