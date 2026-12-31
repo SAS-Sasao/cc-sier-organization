@@ -7,7 +7,7 @@ mode: "subagent"
 started: "2027-01-01T01:30:00"
 completed: "2027-01-01T02:18:29"
 request: "PJ 運営ガイド・事前整理の計画・成果物一覧を、目的・背景・伝えることが 1 画面で分かる形に書き直す"
-issue_number: null
+issue_number: 1207
 pr_number: null
 subagents: [general-purpose, general-purpose, general-purpose]
 l0_gate: pass
