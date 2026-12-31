@@ -229,179 +229,12 @@ def docpath(x, y, w, h):
             f"V{y+r} A{r},{r} 0 0 1 {x+r},{y} Z")
 
 
-def docbox(x, y, w, h, title, lines, *, current=False, accent=AC, tone=BG2):
-    """書類の箱。current=True で現在地として強調する。"""
-    stroke, sw = (accent, 3) if current else (BD, 1.4)
-    fill = f"color-mix(in srgb,{accent} 12%,{tone})" if current else tone
-    o = [f'<path d="{docpath(x,y,w,h)}" fill="{fill}" stroke="{stroke}" '
-         f'stroke-width="{sw}" filter="url(#shD)"/>']
-    o.append(f'<path d="M{x+1},{y+26} H{x+w-1}" stroke="{accent if current else BD}" '
-             f'stroke-width="{2 if current else 1}" opacity="{1 if current else .55}"/>')
-    o.append(f'<text x="{x+w/2}" y="{y+18}" text-anchor="middle" font-size="12.5" '
-             f'font-weight="700" fill="{T}">{title}</text>')
-    # 本文の開始位置は箱の高さから決める。固定値 46 だと高さ 48 の箱で
-    # 波打つ下辺の外に文字が出る（実測 2026-12-08: 成果物一覧・図の棚卸しで発生）。
-    ty = y + (40 if h < 70 else 46)
-    for i, (txt, sz, col, wt) in enumerate(lines):
-        o.append(f'<text x="{x+w/2}" y="{ty}" text-anchor="middle" font-size="{sz}" '
-                 f'font-weight="{wt}" fill="{col}">{txt}</text>')
-        ty += sz + 6
-    if current:
-        o.append(f'<rect x="{x+w-60}" y="{y-11}" width="60" height="21" rx="10.5" fill="{accent}"/>')
-        o.append(f'<text x="{x+w-30}" y="{y+4}" text-anchor="middle" font-size="11" '
-                 f'font-weight="700" fill="#fff">現在地</text>')
-    return "\n  ".join(o)
-
-
-def stackbox(x, y, w, h, title, lines, *, current=False, accent=AC, tone=BG2):
-    """重ねた書類。**1 冊ではなく文書群であること**を形で示す。"""
-    o = []
-    for d in (10, 5):
-        o.append(f'<path d="{docpath(x+d, y-d, w, h)}" fill="{tone}" stroke="{BD}" '
-                 f'stroke-width="1.2" opacity=".55"/>')
-    o.append(docbox(x, y, w, h, title, lines, current=current, accent=accent, tone=tone))
-    return "\n  ".join(o)
-
-
 def arrow(x1, y1, x2, y2):
     return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{M}" stroke-width="1.5" marker-end="url(#ah)"/>'
 
 
 def line(x1, y1, x2, y2):
     return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{M}" stroke-width="1.5"/>'
-
-
-# ════════════════════════════════════════════════════════════
-# O-01 立ち位置図
-# ════════════════════════════════════════════════════════════
-COLS = [(118, 236), (396, 236), (674, 236)]          # (x, width)
-COL_LABEL = ["どう進めるか", "どう作るか", "何を出すか"]
-ROWS = [("入力", 92), ("計画", 176), ("基準", 272), ("状態", 426), ("成果", 540)]
-
-
-def ledger_counts() -> list[str]:
-    """未決事項台帳 §3 の集計から、図に出す件数を読む。"""
-    s = (Path(__file__).resolve().parents[2] / "docs/erp/open-questions.md").read_text(encoding="utf-8")
-    return [f"{k} " + re.search(rf"^\| \S+ {k} \| \**(\d+)", s, re.M)[1] for k in ("未決", "確認中", "決定")]
-
-
-def positioning(current: str, sub: str = "") -> str:
-    """sub を渡すと、シリーズのサブ文書として右上に「この文書」を出す（2026-12-17 オーナー指示）。"""
-    cx = [x + w / 2 for x, w in COLS]
-    g = []
-    if sub:
-        g.append(f'<text x="96" y="19" text-anchor="start" font-size="11.5" font-weight="700" fill="{AC}">'
-                 f'この文書: {sub}<tspan font-weight="400" fill="{M}">（下の太枠のシリーズの 1 本）</tspan></text>')
-
-    # ── 軸 ──
-    g.append(f'<rect x="96" y="30" width="836" height="38" rx="8" fill="{BG4}" stroke="{BD}"/>')
-    g.append(f'<text x="52" y="54" text-anchor="middle" font-size="11.5" font-weight="700" '
-             f'fill="{AC2}" letter-spacing="2">問い</text>')
-    for i, lab in enumerate(COL_LABEL):
-        g.append(f'<text x="{cx[i]}" y="{55}" text-anchor="middle" font-size="14" '
-                 f'font-weight="700" fill="{T}">{lab}</text>')
-        if i:
-            g.append(f'<line x1="{COLS[i][0]-21}" y1="36" x2="{COLS[i][0]-21}" y2="62" stroke="{BD}"/>')
-    # 列の縦ガイド
-    for i in range(1, 3):
-        g.append(f'<line x1="{COLS[i][0]-21}" y1="74" x2="{COLS[i][0]-21}" y2="652" '
-                 f'stroke="{BD}" stroke-dasharray="2 6" opacity=".7"/>')
-
-    g.append(f'<rect x="12" y="76" width="68" height="576" rx="8" fill="{BG4}" stroke="{BD}"/>')
-    g.append(f'<text x="46" y="{96}" text-anchor="middle" font-size="11.5" font-weight="700" '
-             f'fill="{AC2}" letter-spacing="2">層</text>')
-    for lab, y in ROWS:
-        g.append(f'<text x="46" y="{y+34}" text-anchor="middle" font-size="13" '
-                 f'font-weight="700" fill="{T}">{lab}</text>')
-
-    # ── 入力 ──
-    g.append(docbox(cx[1] - 150, 80, 300, 64, "GrowthNow ブループリント",
-                    [("画像 PDF・テキスト層なし / 目視で書き起こし", 10.5, M, 400)], tone=BG3))
-    g.append(arrow(cx[1] - 140, 146, cx[1] - 140, 172))
-
-    # ── 計画 ──
-    # 2026-12-16（D-10）: 1/31 は「2 月に要件定義を始められる状態」にする期限になり、
-    # プログラム計画の下に事前整理の計画（PM-02）が入った。
-    g.append(docbox(cx[1] - 310, 176, 290, 64, "プログラム計画",
-                    [("読解・外部 IF・論点（12/07）", 11, M, 400)]))
-    g.append(arrow(cx[1] - 18, 208, cx[1] + 16, 208))
-    g.append(docbox(cx[1] + 20, 176, 290, 64, "PM-02 事前整理の計画",
-                    [("〜1/29・企画 / アーキ / インプリの 3 本", 11, M, 400)],
-                    current=(current == "pre-project-plan")))
-    g.append(line(cx[1] + 165, 242, cx[1] + 165, 256))
-    g.append(line(cx[0], 256, cx[2], 256))
-    for i in range(3):
-        g.append(arrow(cx[i], 256, cx[i], 274))
-
-    # ── 基準 ──
-    g.append(docbox(COLS[0][0], 278, COLS[0][1], 114, "PM-01 PJ 運営ガイド",
-                    [("どう進めるか", 15, AC, 700), ("体制・進め方・管理の各章", 10.5, M, 400)],
-                    current=(current == "pj-operation-guide")))
-    # 「どう作るか」は 2 冊。製品の構造（アーキテクチャ）と開発の仕組み（インプリメント設計）。
-    # 2026-12-09 までアーキテクチャを PJ 運営ガイドに積んでいたため、列が 1 冊だった。
-    g.append(docbox(COLS[1][0], 278, COLS[1][1], 54, "アーキテクチャシリーズ",
-                    [("全体像ほか 7 本。製品の構造", 10.5, M, 400)],
-                    current=(current == "architecture")))
-    g.append(docbox(COLS[1][0], 338, COLS[1][1], 54, "システムインプリメント設計",
-                    [("親 1 本 + 10 本。開発の仕組み", 10.5, M, 400)],
-                    current=(current == "system-implementation-design")))
-    g.append(docbox(COLS[2][0], 278, COLS[2][1], 54, "PM-03 成果物一覧",
-                    [("要件定義まで 21 / から 24", 10.5, M, 400)],
-                    current=(current == "requirements-deliverables")))
-    g.append(docbox(COLS[2][0], 338, COLS[2][1], 54, "PM-05 図の棚卸し",
-                    [("図 88 件 / 実装済み 69", 10.5, M, 400)],
-                    current=(current == "diagram-inventory")))
-
-    for i in range(3):
-        g.append(line(cx[i], 394, cx[i], 408))
-    g.append(line(cx[0], 408, cx[2], 408))
-    g.append(arrow(cx[1], 408, cx[1], 430))
-
-    # ── 状態 ──
-    g.append(docbox(cx[1] - 180, 434, 360, 72, "PM-04 未決事項台帳",
-                    [("何が決まっていないか — {}・{} / {}".format(*ledger_counts()), 11, M, 400)],
-                    current=(current == "open-questions"), accent=WARN, tone=BG3))
-    g.append(f'<text x="{cx[1]}" y="{524}" text-anchor="middle" font-size="10.5" fill="{M}">'
-             f'台帳に載っていない未決は「決まった」ものとして扱われる</text>')
-    g.append(line(cx[1], 532, cx[1], 546))
-    g.append(line(263, 546, 629, 546))
-    g.append(arrow(263, 546, 263, 564))
-    g.append(arrow(629, 546, 629, 564))
-
-    # ── 成果 ──
-    # 要件定義書・概要設計書は **どちらも 1 冊ではない**。章ごとに版を切る文書群で、
-    # かつ 要件定義 → 概要設計 の順序関係がある。重ね書類で「複数」を、
-    # 横矢印で「順序」を表す。
-    g.append(stackbox(118, 568, 290, 84, "要件定義書（文書群）",
-                      [("業務要件 / 機能要件 / 非機能要件 / 外部 IF", 10.5, M, 400),
-                       ("2 月〜・合意・投資判断・開発指示", 10, M, 400)], accent=AC2))
-    g.append(f'<line x1="416" y1="608" x2="476" y2="608" stroke="{AC2}" stroke-width="2.4" '
-             f'marker-end="url(#ah)"/>')
-    g.append(f'<text x="446" y="598" text-anchor="middle" font-size="10.5" font-weight="700" '
-             f'fill="{AC2}">の内容を受けて</text>')
-    g.append(stackbox(484, 568, 290, 84, "概要設計書（文書群）",
-                      [("アーキ方針 / データモデル / 外部 IF / テナント / 移行", 9.5, M, 400),
-                       ("G 群（案）・方式を決める", 10, M, 400)], accent=AC2))
-    g.append(f'<rect x="800" y="568" width="126" height="60" rx="10" fill="none" '
-             f'stroke="#ef4444" stroke-dasharray="4 3" stroke-width="1.6"/>')
-    g.append(f'<text x="863" y="594" text-anchor="middle" font-size="12.5" font-weight="700" '
-             f'fill="#ef4444">2027-01-31</text>')
-    g.append(f'<text x="863" y="610" text-anchor="middle" font-size="10.5" fill="{M}">事前整理の期限</text>')
-    g.append(f'<text x="863" y="623" text-anchor="middle" font-size="9.5" fill="{M}">（D-10）</text>')
-    g.append(f'<text x="446" y="672" text-anchor="middle" font-size="10.5" fill="{M}">'
-             f'どちらも 1 冊ではなく、2 月の PJ 開始後に書く。章ごとに版を切り、要件が固まった章から設計へ送る</text>')
-
-    body = "\n  ".join(g)
-    return (f'<svg viewBox="0 0 944 696" role="img" aria-label="ERP ドキュメント体系図。'
-            f'縦軸は層（入力・計画・基準・状態・成果）、横軸は問い（どう進めるか・どう作るか・何を出すか）。'
-            f'現在開いているページを現在地として強調している。" '
-            f'style="width:100%;height:auto;min-width:774px;max-width:944px;display:block;margin:4px auto;'
-            f'font-family:system-ui,sans-serif">\n'
-            f'  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
-            f'markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{M}"/></marker>'
-            f'<filter id="shD" x="-25%" y="-25%" width="150%" height="160%">'
-            f'<feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.16"/></filter></defs>\n'
-            f'  {body}\n</svg>')
 
 
 # ════════════════════════════════════════════════════════════
@@ -4699,16 +4532,14 @@ def harness_hooks() -> str:
 
 
 if __name__ == "__main__":
-    NEW_MAP = {"architecture/01-business"}     # 立ち位置の新しい図を当てた頁。残りの頁は組ごとに足す
     targets = {
         # A-01 は 2 箇所に載せる（運営ガイド §1.2 とアーキ 00 §1.2）。A-20 は 3 箇所（アーキ 00 §1.1・運営ガイド §1.1・事前整理の計画 §2.2）。
         # 詳細（A-02 / A-03）はアーキテクチャ側だけ。
-        "pj-operation-guide": [("o-01", positioning("pj-operation-guide")),
-                               ("h-02", org_chart()),
+        "pj-operation-guide": [("h-02", org_chart()),
                                ("o-07", dev_overview()),
                                ("a-01", with_strip(architecture(), {"L1", "GW", "L3", "L4", "L5", "L6", "X"})),
                                ("a-20", drawio_svg(A20_DRAWIO, "A20", A20_LABEL))],
-        "architecture/00-overview": [("o-01", doc_map("architecture/00-overview")), ("a-20", overview_v2()),
+        "architecture/00-overview": [("a-20", overview_v2()),
                                      ("a-01", architecture_v2()), ("a-02", maturity_v2())],
         "architecture/01-business": [("y-06", business_v2()), ("y-08", target_map()), ("y-07", dx_level_map()), ("y-05", handoff_v2()), ("y-01", revenue_path())],
         "architecture/03-infrastructure": [("e-01", with_strip(system_landscape(), {"L1", "L2", "GW", "L3", "L4", "L5", "L6", "L7", "X"})),
@@ -4731,7 +4562,6 @@ if __name__ == "__main__":
                                              ("a-24", drawio_svg(A24_DRAWIO, "A24", A24_LABEL)),
                                              ("a-25", env_loop())],
         "system-implementation-design": [
-            ("o-01", positioning("system-implementation-design")),
             ("a-10", drawio_svg(A10_DRAWIO, "A10", A10_LABEL)),
             ("e-04", stack()),
             ("o-09", drawio_svg(O09_DRAWIO, "O09", O09_LABEL)),
@@ -4746,17 +4576,13 @@ if __name__ == "__main__":
                                           ("a-27", bdd_loop()), ("a-32", harness_hooks()),
                                           ("a-28", repos_aws())],
         "implementation/09-bdd-loop": [("a-27", bdd_loop())],
-        "requirements-deliverables": [("o-01", positioning("requirements-deliverables")),
-                                      ("r-03", phase_map())],
-        "open-questions": [("o-01", positioning("open-questions"))],
-        "diagram-inventory": [("o-01", positioning("diagram-inventory"))],
+        "requirements-deliverables": [("r-03", phase_map())],
         "basics/01-erp-toha": [("b-01", erp_solves()), ("b-02", journal_sources())],
         "basics/04-invoice-denchoho": [("b-03", tax_credit())],
         "basics/06-erp-landscape": [("y-02", positioning_price()),
                                     ("y-04", feature_matrix())],
         "basics/30-seisan-gyomu": [("b-04", seisan_flow()), ("b-05", seisan_types())],
-        "pre-project-plan": [("o-01", positioning("pre-project-plan")),
-                         ("n-01", drawio_svg(N01_DRAWIO, "N01", N01_LABEL)),
+        "pre-project-plan": [("n-01", drawio_svg(N01_DRAWIO, "N01", N01_LABEL)),
                          ("a-20", drawio_svg(A20_DRAWIO, "A20", A20_LABEL))],
         "architecture/02-system": [("a-19", drawio_svg(A19_DRAWIO, "A19", A19_LABEL))],
         "basics/60-metadata-hub": [("b-13", drawio_svg(B13_DRAWIO, "B13", B13_LABEL)),
@@ -4766,14 +4592,10 @@ if __name__ == "__main__":
                                    ("b-08", order_states()), ("b-09", cost_flow())],
         "basics/32-seisan-flow": [("b-10", seisan_flow_all()), ("b-12", seisan_cycles_v2())],
     }
-    # 2026-12-17 オーナー指示: サブ系の文書（アーキテクチャ 01〜06・インプリメント設計 01〜10）の冒頭にも立ち位置の図
-    for sub_md in sorted(list((ERP / "architecture").glob("0[1-9]-*.md")) + list((ERP / "implementation").glob("[0-9][0-9]-*.md"))):
-        slug = f"{sub_md.parent.name}/{sub_md.stem}"
-        h1 = sub_md.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()
-        label = re.sub(r"^\d\d\s*(—\s*)?", "", h1)            # 「01 — 」を外す
-        label = re.sub(r"（.*$", "", label).split(" — ")[0].strip()  # 末尾の（…）と副題を外す
-        series = "architecture" if sub_md.parent.name == "architecture" else "system-implementation-design"
-        targets.setdefault(slug, []).insert(0, ("o-01", doc_map(slug) if slug in NEW_MAP else positioning(series, sub=label)))
+    # 文書の立ち位置は、全部の文書に同じ 1 枚を載せる
+    for md in sorted(ERP.rglob("*.md")):
+        slug = str(md.relative_to(ERP))[:-3]
+        targets.setdefault(slug, []).insert(0, ("o-01", doc_map(slug)))
     n = 0
     for slug, items in targets.items():
         p = ERP / f"{slug}.md"
