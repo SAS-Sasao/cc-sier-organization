@@ -24,7 +24,7 @@ class Overview(Fig):
     """2 つの版で同じ部品。段の枠・横に並べる箱・データモデルの表・事業の数字・上の帯。"""
 
     def __init__(self, uid, height, label):
-        super().__init__(uid, height, label, width=WW, name=N, head=0, tag_up=7)
+        super().__init__(uid, height, label, width=WW, name=N, head=0, tag_up=9, fit=True)
 
     @staticmethod
     def bold(t, size):
@@ -93,9 +93,9 @@ class Overview(Fig):
         y = Y0 + 38
         self.box(bx, y, bw, 84, "市場", ["法人 233 万社", "企業 163 万社", "労働者 7,000 万人"]); y += 96 + air
         self.box(bx, y, bw, 118, "比較", ["D365 BC", "@20,000 円/月", "SAS 初期 7,000 万円", "ランニング 1,000 万円", "（@16,000 円/月）"]); y += 130 + air
-        goal = self.box(bx, y, bw, 84, "目標", ["120 億 / 5 年以内", "@8,000 円（20 倍）", "社数・ライセンスは同じ"]); y += 84 + 36
+        goal = self.box(bx, y, bw, 84, "目標", ["120 億 / 5 年以内", "@8,000 円（20 倍）", "社数・ライセンスは同じ"]); y += 84 + 39
         now = self.box(bx, y, bw, 104, "現状クラウドサービス", ["6 億（@400 円/月）", "830 社・18 万ライセンス", "勤怠・経費・明細の利用", "年額かは未確認"], num=3, tag="未決 Q-15"); y += 104 + 14
-        self.link((now.x + 24, now.y), (now.x + 24, goal.b), label="単価を 20 倍に", at=(now.x + 34, goal.b + 16), anchor="start")
+        self.link((now.x + 24, now.y), (now.x + 24, goal.b), label="単価を 20 倍に", at=(now.x + 34, goal.b + 14), anchor="start")
         self.target(D + 4, y, DW - 8, YE - 6 - y, BG3)
         self.text(D + DW / 2, y + 21, "収益源", 17, 700, T, "middle")
         self.text(D + DW / 2, y + 38, "番号は、出どころの段", SUB, 400, M, "middle")
@@ -121,25 +121,25 @@ class Overview(Fig):
 # ── 横に並べる版 ──
 def overview_yoko() -> str:
     """左から、誰に・何で変えるか → 本体 → どう作り運ぶか → 事業の数字の 4 列。"""
-    HH = 926
+    HH = 950
     f = Overview("OV", HH, "GrowthNow の全体。左から右へ 4 列。1 列目は 1 ユーザー企業と 2 AX 化、2 列目は 3 GrowthNow 本体（入口・業務アプリ・サービス HUB・データ HUB・分析・横断）、"
                            "3 列目は 4 作り方（データモデルと AI 駆動開発の輪）・5 環境・6 請負・受託、4 列目は事業の数字。本体が AX 化を支え、ユーザー企業へ届く。" + FLOW)
     Y0, YE = 40, HH - 2                                    # 列の上と下
     A, AW_, B, BW, C, CW, D, DW = 1, 240, 305, 656, 1013, 652, 1687, 178
 
     # ── 1 列目: 1 ユーザー企業・2 AX 化 ──
-    s1 = f.stage(1, A, Y0, AW_, 226, "ユーザー企業", "誰に・テナント")
+    s1 = f.stage(1, A, Y0, AW_, 233, "ユーザー企業", "誰に・テナント")
     who, co = ["社員・現場", "管理部門"], dict(glyph="office")
     us = []
     for i, pair in enumerate([[("A 社", who, co), ("B 社", who, co)], [("AI", ["企業の中の", "AI も利用者"], dict(glyph="app_box")), ("C 社", who, co)],
                               [("D 社", who, co), ("E 社", who, co)]]):
-        us += [f.box(A + 9 + j * 114, Y0 + 35 + i * 62, 108, 56, n, s, **k) for j, (n, s, k) in enumerate(pair)]
-    y2 = Y0 + 226 + 58
+        us += [f.box(A + 9 + j * 114, Y0 + 35 + i * 65, 108, 59, n, s, **k) for j, (n, s, k) in enumerate(pair)]
+    y2 = Y0 + 233 + 58
     s2 = f.stage(2, A, y2, AW_, YE - 34 - y2, "AX 化", "業務を変える")
     ax, y = [], y2 + 35
     for n, s, k, h in [("AX コンサルティング", ["業務と AI 活用の支援", "→ AX コンサルフィー（収益源）"], dict(glyph="user"), 60),
                        ("ユーザー固有アドオン環境", ["顧客改修機構（Lambda）", "顧客の項目（ext スキーマ）", "ノーコード設定。", "本体の外に置く"],
-                        dict(icon="AWS Lambda", tag="未決 Q-01"), 92),
+                        dict(icon="AWS Lambda", tag="未決 Q-01"), 93),
                        ("公開 API・Webhook", ["サードパーティが作る入口", "外部向けの入口は未整理"], dict(glyph="net"), 60),
                        ("★ AI エージェント・\nAI フリー開発", ["Claude Code で実施", "製品の AI も Claude（D-11）"], dict(icon="Claude", main=True), 82),
                        ("★ BI ツール不要・\nコンサル不要", ["実体は本体の組み込み BI", "水準は未決（Q-06）"], dict(glyph="app_box", main=True), 82),
@@ -158,41 +158,41 @@ def overview_yoko() -> str:
                         ("API ゲートウェイ", ["ただ 1 つの入口（自作・仮）", "認証・テナント確定", "監査・課金計測"], dict(glyph="key", tag="未決 Q-03"))], 30, X, R)
     # 業務アプリ。会計は右の端に置き、仕訳ゲートウェイから真上に線を引く
     ya = ye + 77 + 26
-    ap = f.target(X, ya, R - X, 234, BG3)
+    ap = f.target(X, ya, R - X, 246, BG3)
     ax0, acw = X + 8, 116
     ar = R - 8 - acw - 16                                   # ERP と HCM・勤怠の右の端
 
     f.group(ax0, ar - ax0, ya + 7, "ERP（請負の分で増える。解釈）", "app")
-    f.cells(ya + 43, 58, [("販売管理", ["ベータ版", "Python（仮）"], dict(icon="Python", tag="未決 Q-38")), ("生産管理", ["PoC", "Java（仮）"], dict(icon="Java", tag="未決 Q-38")),
+    f.cells(ya + 45, 59, [("販売管理", ["ベータ版", "Python（仮）"], dict(icon="Python", tag="未決 Q-38")), ("生産管理", ["PoC", "Java（仮）"], dict(icon="Java", tag="未決 Q-38")),
                         ("店舗管理", ["未確認"], dict(glyph="store", tag="未決 Q-31")), ("購買", ["対象か未決"], dict(glyph="goods", tag="未決 Q-31"))], 8, ax0, ar)
     f.group(R - 8 - acw, acw, ya + 7, "会計", "paper")
-    ac = f.box(R - 8 - acw, ya + 43, acw, 184, "会計", ["仕訳の確定", "書けるのは", "仕訳ゲートウェイ", "だけ", "（状況は未確認）"], tag="未決 Q-39")
+    ac = f.box(R - 8 - acw, ya + 45, acw, 196, "会計", ["仕訳の確定", "書けるのは", "仕訳ゲートウェイ", "だけ", "（状況は未確認）"], tag="未決 Q-39")
     tw_ = 118
-    hr, yh = ar - tw_ - 16, ya + 109
+    hr, yh = ar - tw_ - 16, ya + 113
     f.group(ax0, hr - ax0, yh, "HCM・GW: 単体はほぼ完成", "user")
     hw = (hr - ax0 - 8) / 2
     for i, (n, s) in enumerate([("人事・労務", ()), ("評価制度", ()), ("給与計算", ()), ("タレント", ["マネジメント"])]):
-        f.box(ax0 + i % 2 * (hw + 8), yh + 35 + i // 2 * 45, hw, 40, n, s)
+        f.box(ax0 + i % 2 * (hw + 8), yh + 39 + i // 2 * 47, hw, 42, n, s)
     f.group(ar - tw_, tw_, yh, "勤怠・経費・明細", "clock")
     for i, n in enumerate(["勤怠管理", "経費管理", "明細発行"]):
-        f.box(ar - tw_, yh + 35 + i * 30, tw_, 25, n, tag="未決 Q-39" if i == 0 else None)
+        f.box(ar - tw_, yh + 39 + i * 32, tw_, 25, n, tag="未決 Q-39" if i == 0 else None)
     # サービス HUB
     ys = ap.b + 28
-    sh = f.target(X, ys, R - X, 105, BG3)
+    sh = f.target(X, ys, R - X, 108, BG3)
     f.text(X + 10, ys + 19, "サービス HUB: アプリどうしは直接つながず、ここを通す", N, 700)
     f.tag(R - 130, ys, "未決 N21")
-    sv = f.cells(ys + 26, 75, [("同期 API", ["在庫の照会・採番", "REST + JSON"], dict(glyph="net")),
+    sv = f.cells(ys + 26, 78, [("同期 API", ["在庫の照会・採番", "REST + JSON"], dict(glyph="net")),
                              ("共通\nトランザクション", ["在庫・引当・ロット", "（案）"], dict(glyph="data")),
                              ("イベント", ["Outbox から送る", "EventBridge・SQS", "（仮。未決 Q-34）"], dict(icon=("Amazon EventBridge", "Amazon SQS"))),
                              ("仕訳ゲートウェイ", ["仕訳はここ 1 経路"], dict(glyph="gear"))], 6, X + 6, R - 6)
     # データ HUB と分析
-    yd, hd = sh.b + 28, 192
+    yd, hd = sh.b + 28, 194
     dw = 323
     dh = f.target(X, yd, dw, hd, BG3)
     f.text(X + 10, yd + 19, "データ HUB: 唯一の正式データ", N, 700)
     f.tag(X + dw - 6, yd, "未決 N27")
     md = f.box(X + 8, yd + 44, 125, 126, "ハブサービス\n（MDM）", ["ゴールデン 23", "共通コード", "マスタを配る"], glyph="gear", tag="未決 N26")
-    au = f.box(X + 149, yd + 28, dw - 156, 159, "Amazon Aurora\nPostgreSQL", ["共通マスタ・", "確定した取引", "伝票の連結", "1 クラスタと仮置き", "RLS で会社を", "分ける（案）"],
+    au = f.box(X + 149, yd + 28, dw - 156, 161, "Amazon Aurora\nPostgreSQL", ["共通マスタ・", "確定した取引", "伝票の連結", "1 クラスタと仮置き", "RLS で会社を", "分ける（案）"],
                shape="db", icon=("Amazon Aurora", "PostgreSQL"), tone="sys")
     f.link(md.right, (au.x, md.cy))
     fx = X + dw + 19
@@ -213,13 +213,13 @@ def overview_yoko() -> str:
     f.link(en[0].right, en[1].left); f.link(en[1].right, en[2].left)
     f.link(en[2].bottom, (en[2].cx, ap.y), label="認証した要求だけを通す", at=(en[2].cx - 8, ya - 11), anchor="end")
     f.link((X + 120, ap.b), (X + 120, sh.y), both=True, label="すぐに照会・更新", at=(X + 130, ys - 10), anchor="start")
-    f.link((ac.cx, sv[3].y), (ac.cx, ac.b), label="仕訳を会計へ", at=(ac.cx - 8, ys - 14), anchor="end")
+    f.link((ac.cx, sv[3].y), (ac.cx, ac.b), label="仕訳を会計へ", at=(ac.cx - 8, ys - 15), anchor="end")
     f.link((X + 120, sh.b), (X + 120, dh.y), label="確定した結果", at=(X + 130, yd - 10), anchor="start")
     f.link((X, ap.cy), (B + 10, ap.cy), (B + 10, dh.cy), (X, dh.cy), dash=True, label="取引を同期", at=(B + 20, yd - 10), anchor="start")
 
     # ── 3 列目: 4 作り方 ──
     P, Q = C + 9, C + CW - 9
-    s4 = f.stage(4, C, Y0, CW, 516, "作り方", "何で作るか")
+    s4 = f.stage(4, C, Y0, CW, 522, "作り方", "何で作るか")
     y = Y0 + 46
     f.text(P, y, "データモデル（仮。範囲は未決 Q-40）:", N, 700)
     f.text(Q, y, "縦 5 段 × 横 4 列で、マスタと取引の型をそろえる", SUB, 700, T, "end")
@@ -232,7 +232,7 @@ def overview_yoko() -> str:
     f.text(Q, y, "人が決め、Claude Code が作り、GitHub で確かめて AWS に反映する", SUB, 700, T, "end")
     f.text(P, y + 18, "行き来する物: Issue・knowledge/ の YAML・台帳の差分・ER 図・DDL 案・", SUB, 400, M)
     f.text(P, y + 34, "構成案と ADR・検査の記録・Pages の文書", SUB, 400, M)
-    bh, yA = 90, y + 69
+    bh, yA = 93, y + 69
     yB = yA + bh + 40
     man = f.box(P, yA, 96, yB + bh - yA, "人", ["依頼と承認", "PM・業務の担当", "スチュワード", "アーキ担当"])
     f.front.append(DG.glyph("user", man.cx - 11, yA + 30, 22, T))
@@ -252,7 +252,7 @@ def overview_yoko() -> str:
     f.link(man.top, (man.cx, yA - 22), (gh.cx, yA - 22), gh.top, label="承認（main に入れるのは人）", at=(cc.cx, yA - 7))
     f.link(cc.right, gh.left, label="PR", **gap(cc, gh, cc.cy))
     f.link(gh.right, ga.left, label="起動", **gap(gh, ga, cc.cy))
-    ym = (cc.b + kn.y) / 2 - 1
+    ym = (cc.b + kn.y) / 2 - 5
     f.link(ga.bottom, aw.top, label="合格と承認の後", at=(ga.cx - 14, ym), anchor="end")
     f.link(aw.left, kn.right, label="記録", **gap(kn, aw, kn.cy))
     f.text((kn.r + aw.x) / 2, gap(kn, aw, kn.cy)["at"][1] - 15, "反映の", SUB, 400, T, "middle")
@@ -261,14 +261,14 @@ def overview_yoko() -> str:
 
     # ── 3 列目: 5 環境・6 請負・受託 ──
     y5 = s4.b + 28
-    s5 = f.stage(5, C, y5, CW, 141, "環境", "開発・本番")
-    f.cells(y5 + 31, 41, [("AWS", ["本番（東京を想定）"], dict(icon="AWS")), ("Vercel", ["PoC 段階"], dict(icon="Vercel")), ("GitHub", ["版の管理・公開"], dict(icon="GitHub")),
+    s5 = f.stage(5, C, y5, CW, 145, "環境", "開発・本番")
+    f.cells(y5 + 31, 42, [("AWS", ["本番（東京を想定）"], dict(icon="AWS")), ("Vercel", ["PoC 段階"], dict(icon="Vercel")), ("GitHub", ["版の管理・公開"], dict(icon="GitHub")),
                         ("Docker", ["開発環境"], dict(icon="Docker")), ("Ubuntu", ["開発。本番は仮"], dict(icon="Ubuntu"))], 6, P, Q)
-    f.cells(y5 + 78, 57, [("Claude Code", ["AI 駆動開発の", "作業場"], dict(icon="Claude")), ("PostgreSQL", ["本体の DB（想定）"], dict(icon="PostgreSQL")),
+    f.cells(y5 + 79, 59, [("Claude Code", ["AI 駆動開発の", "作業場"], dict(icon="Claude")), ("PostgreSQL", ["本体の DB（想定）"], dict(icon="PostgreSQL")),
                         ("Python", ["販売・", "新規(仮)"], dict(icon="Python")), ("Java", ["生産（仮）"], dict(icon="Java")), ("TypeScript", ["画面"], dict(icon="TypeScript"))], 6, P, Q)
     y6 = s5.b + 10
     s6 = f.stage(6, C, y6, CW, YE - y6, "請負・受託", "SES を含む")
-    h6 = 76
+    h6 = 78
     j1 = f.cells(y6 + 32, h6, [("ERP\nカスタマイズ", ["→ アドオン環境", "（案）"], dict(glyph="gear")),
                              ("現行レガシーの\nAX 移行", ["→ 初期移行費用", "（収益源）"], dict(glyph="data")),
                              ("他新規開発", ["→ 受託追加開発", "（収益源）"], dict(glyph="app"))], 8, P, Q)
@@ -309,20 +309,20 @@ def overview_yoko() -> str:
 # ── 縦に並べる版 ──
 def overview_tate() -> str:
     """6 つの段を、番号の順に上から下へ積む。段の名前は左の列、事業の数字は右の列。"""
-    HH = 966
+    HH = 1000
     f = Overview("OT", HH, "GrowthNow の全体。上から下へ 6 段。1 ユーザー企業、2 AX 化、3 GrowthNow 本体（入口・業務アプリ・サービス HUB・データ HUB・分析・横断）、"
                            "4 作り方（データモデルと AI 駆動開発の輪）、5 環境、6 請負・受託。右の列は事業の数字。本体が AX 化を支え、ユーザー企業へ届く。" + FLOW)
     Y0, YE, S, X, R, D, DW = 38, HH - 2, 1656, 146, 1649, 1687, 178      # S は段の右の端、X と R は箱を置く左右の端
     AX = 170                                                             # 段の間の線の横の位置
 
     # 1 ユーザー企業
-    s1 = f.stage(1, 1, Y0, S - 1, 52, "ユーザー企業", "誰に・テナント", side=True)
+    s1 = f.stage(1, 1, Y0, S - 1, 54, "ユーザー企業", "誰に・テナント", side=True)
     who, co = ["社員・現場　管理部門"], dict(glyph="office")
-    us = f.cells(Y0 + 6, 40, [("A 社", who, co), ("B 社", who, co), ("AI", ["企業の中の AI も利用者"], dict(glyph="app_box")),
+    us = f.cells(Y0 + 6, 42, [("A 社", who, co), ("B 社", who, co), ("AI", ["企業の中の AI も利用者"], dict(glyph="app_box")),
                               ("C 社", who, co), ("D 社", who, co), ("E 社", who, co)], 10, X, R)
     # 2 AX 化
-    s2 = f.stage(2, 1, s1.b + 21, S - 1, 95, "AX 化", "業務を変える", side=True)
-    ax = f.cells(s2.y + 16, 73, [("AX コンサルティング", ["業務と AI 活用の支援", "→ AX コンサルフィー（収益源）"], dict(glyph="user")),
+    s2 = f.stage(2, 1, s1.b + 21, S - 1, 102, "AX 化", "業務を変える", side=True)
+    ax = f.cells(s2.y + 20, 76, [("AX コンサルティング", ["業務と AI 活用の支援", "→ AX コンサルフィー（収益源）"], dict(glyph="user")),
                                  ("ユーザー固有アドオン環境", ["顧客改修機構（Lambda）", "顧客の項目（ext スキーマ）", "ノーコード設定。本体の外に置く"], dict(icon="AWS Lambda", tag="未決 Q-01")),
                                  ("公開 API・Webhook", ["サードパーティが作る入口", "外部向けの入口は未整理"], dict(glyph="net")),
                                  ("★ AI エージェント・AI フリー開発", ["Claude Code で実施", "製品の AI も Claude（D-11）"], dict(icon="Claude", main=True)),
@@ -330,34 +330,34 @@ def overview_tate() -> str:
                                  ("★ キントーン化", ["顧客がアプリを改修できる", "仕組み（D-02）。方式は未決"], dict(glyph="screen", main=True))], 6, X, R)
     # 3 本体
     y3 = s2.b + 21
-    ya = y3 + 17 + 56 + 23                                               # 業務アプリの枠の上
-    yc = ya + 106 + 23                                                   # 2 つの HUB と分析の上
-    hc = 140
+    ya = y3 + 20 + 59 + 23                                               # 業務アプリの枠の上
+    yc = ya + 111 + 23                                                   # 2 つの HUB と分析の上
+    hc = 144
     s3 = f.stage(3, 1, y3, S - 1, yc + hc + 8 - y3, "GrowthNow", "本体", side=True)
     f.front.append(product_icon("AWS", 28, y3 + 62, 22))
     for i, t in enumerate(["目指す構成:", "全業務アプリと", "全データを", "保有する（★）。", "本番は AWS。", "詳細は図 A-01"]):
         f.text(28, y3 + 102 + i * 18, t, SUB, 700)
     # 入口と横断を同じ行に置く
-    en = f.cells(y3 + 17, 56, [("画面", ["TypeScript（枠組みは未決）", "S3 + CloudFront で配る"], dict(icon=("TypeScript", "Amazon S3", "Amazon CloudFront"), cols=2)),
+    en = f.cells(y3 + 20, 59, [("画面", ["TypeScript（枠組みは未決）", "S3 + CloudFront で配る"], dict(icon=("TypeScript", "Amazon S3", "Amazon CloudFront"), cols=2)),
                                ("企業 SSO", ["Amazon Cognito・SAML / OIDC", "自社の ID で入る"], dict(icon=("Amazon Cognito", "OpenID Connect"))),
                                ("API ゲートウェイ", ["ただ 1 つの入口（自作・仮）", "認証・テナント確定・監査・課金計測"], dict(glyph="key", tag="未決 Q-03"))], 30, X, X + 790)
-    f.cells(y3 + 17, 56, [("横断 A 認証・テナント", ["利用者 → 入口 → DB（RLS 案）", "の 3 点で確かめる"], dict(icon="Amazon Cognito")),
+    f.cells(y3 + 20, 59, [("横断 A 認証・テナント", ["利用者 → 入口 → DB（RLS 案）", "の 3 点で確かめる"], dict(icon="Amazon Cognito")),
                           ("横断 B 監査・記録・法令", ["操作と訂正の記録・インボイス", "電帳法（S3 Object Lock・仮）"], dict(icon="Amazon S3")),
                           ("横断 C 運用", ["ジョブ・監視（CloudWatch）", "課金計測・リリース（Actions）"], dict(icon=("Amazon CloudWatch", "GitHub Actions")))], 8, X + 814, R)
     # 業務アプリ
-    ap = f.target(X, ya, R - X, 106, BG3)
-    x, yb = X + 8, ya + 43
+    ap = f.target(X, ya, R - X, 111, BG3)
+    x, yb = X + 8, ya + 45
     G = {}
     for key, w, name, g in [("erp", 466, "ERP（請負の分で増える。解釈）", "app"), ("acc", 346, "会計", "paper"),
                             ("hcm", 388, "HCM・GW: 単体はほぼ完成", "user"), ("att", 235, "勤怠・経費・明細", "clock")]:
         G[key] = (x, x + w)
         f.group(x, w, ya + 7, name, g)
         x += w + 16
-    f.cells(yb, 56, [("販売管理", ["ベータ版", "Python（仮）"], dict(icon="Python", tag="未決 Q-38")), ("生産管理", ["PoC", "Java（仮）"], dict(icon="Java", tag="未決 Q-38")),
+    f.cells(yb, 59, [("販売管理", ["ベータ版", "Python（仮）"], dict(icon="Python", tag="未決 Q-38")), ("生産管理", ["PoC", "Java（仮）"], dict(icon="Java", tag="未決 Q-38")),
                      ("店舗管理", ["未確認"], dict(glyph="store", tag="未決 Q-31")), ("購買", ["対象か未決"], dict(glyph="goods", tag="未決 Q-31"))], 8, *G["erp"])
-    ac = f.box(G["acc"][0], yb, 346, 56, "会計", ["仕訳の確定・書けるのは仕訳ゲートウェイだけ", "（状況は未確認）"], tag="未決 Q-39")
-    f.cells(yb, 56, [("人事・労務", (), {}), ("評価制度", (), {}), ("給与計算", (), {}), ("タレント", ["マネジメント"], {})], 8, *G["hcm"])
-    f.cells(yb, 56, [("勤怠管理", (), dict(tag="未決 Q-39")), ("経費管理", (), {}), ("明細発行", (), {})], 8, *G["att"])
+    ac = f.box(G["acc"][0], yb, 346, 59, "会計", ["仕訳の確定・書けるのは仕訳ゲートウェイだけ", "（状況は未確認）"], tag="未決 Q-39")
+    f.cells(yb, 59, [("人事・労務", (), {}), ("評価制度", (), {}), ("給与計算", (), {}), ("タレント", ["マネジメント"], {})], 8, *G["hcm"])
+    f.cells(yb, 59, [("勤怠管理", (), dict(tag="未決 Q-39")), ("経費管理", (), {}), ("明細発行", (), {})], 8, *G["att"])
     # サービス HUB
     sh = f.target(X, yc, 596, hc, BG3)
     f.text(X + 10, yc + 19, "サービス HUB: アプリどうしは直接つながず、ここを通す", N, 700)
@@ -370,7 +370,7 @@ def overview_tate() -> str:
     dh = f.target(sh.r + 78, yc, 384, hc, BG3)
     f.text(dh.x + 10, yc + 19, "データ HUB: 唯一の正式データ", N, 700)
     f.tag(dh.r - 6, yc, "未決 N27")
-    md = f.box(dh.x + 8, yc + 41, 127, hc - 46, "ハブサービス\n（MDM）", ["ゴールデン 23", "共通コード", "マスタを配る"], glyph="gear", tag="未決 N26")
+    md = f.box(dh.x + 8, yc + 44, 127, 95, "ハブサービス\n（MDM）", ["ゴールデン 23", "共通コード", "マスタを配る"], glyph="gear", tag="未決 N26")
     au = f.box(md.r + 22, yc + 27, dh.r - 8 - md.r - 22, hc - 33, "Amazon Aurora\nPostgreSQL",
                ["共通マスタ・確定した取引", "伝票の連結・1 クラスタと仮置き", "RLS で会社を分ける（案）"], shape="db", icon=("Amazon Aurora", "PostgreSQL"), tone="sys")
     f.link(md.right, (au.x, md.cy))
@@ -396,18 +396,18 @@ def overview_tate() -> str:
 
     # 4 作り方。左にデータモデル、右に AI 駆動開発の輪
     y4 = s3.b + 20
-    s4 = f.stage(4, 1, y4, S - 1, 210, "作り方", "何で作るか", side=True)
+    s4 = f.stage(4, 1, y4, S - 1, 216, "作り方", "何で作るか", side=True)
     P, Q = X, 740
     f.text(P, y4 + 21, "データモデル（仮。範囲は未決 Q-40）:", N, 700)
     f.text(Q, y4 + 21, "縦 5 段 × 横 4 列で、マスタと取引の型をそろえる", SUB, 700, T, "end")
     f.model(P, Q, y4 + 42, 28, 24)
-    f.text(P, y4 + 201, "● ゴールデンマスタ（23 件）　◆ 共通トランザクション（4 件）　無印は共通コードか個別。全 63 件の抜粋", SUB, 400, M)
+    f.text(P, y4 + 205, "● ゴールデンマスタ（23 件）　◆ 共通トランザクション（4 件）　無印は共通コードか個別。全 63 件の抜粋", SUB, 400, M)
     P = 768
     t = "AI 駆動開発の輪（目指す構成）:"
     f.text(P, y4 + 21, t, N, 700)
     f.text(P + f.bold(t, N) + 12, y4 + 21, "人が決め、Claude Code が作り、GitHub で確かめて AWS に反映する", SUB, 700)
     f.text(P, y4 + 38, "行き来する物: Issue・knowledge/ の YAML・台帳の差分・ER 図・DDL 案・構成案と ADR・検査の記録・Pages の文書", SUB, 400, M)
-    bh, yA = 56, y4 + 66
+    bh, yA = 59, y4 + 66
     yB = yA + bh + 27
     man = f.box(P, yA, 120, yB + bh - yA, "人", ["依頼と承認", "PM・業務の担当", "スチュワード", "アーキ担当"])
     f.front.append(DG.glyph("user", man.cx - 11, yA + 5, 22, T))
@@ -432,13 +432,13 @@ def overview_tate() -> str:
     f.link((cc.cx, kn.y), cc.bottom, label="知識が戻る", at=(cc.cx - 14, ym), anchor="end")
 
     # 5 環境・6 請負・受託
-    s5 = f.stage(5, 1, s4.b + 22, S - 1, 52, "環境", "開発・本番", side=True)
-    f.cells(s5.y + 6, 40, [("AWS", ["本番（東京を想定）"], dict(icon="AWS")), ("Vercel", ["PoC 段階"], dict(icon="Vercel")), ("GitHub", ["版の管理・公開"], dict(icon="GitHub")),
+    s5 = f.stage(5, 1, s4.b + 22, S - 1, 54, "環境", "開発・本番", side=True)
+    f.cells(s5.y + 6, 42, [("AWS", ["本番（東京を想定）"], dict(icon="AWS")), ("Vercel", ["PoC 段階"], dict(icon="Vercel")), ("GitHub", ["版の管理・公開"], dict(icon="GitHub")),
                            ("Docker", ["開発環境"], dict(icon="Docker")), ("Ubuntu", ["開発。本番は仮"], dict(icon="Ubuntu")), ("Claude Code", ["AI 駆動開発の作業場"], dict(icon="Claude")),
                            ("PostgreSQL", ["本体の DB（想定）"], dict(icon="PostgreSQL")), ("Python", ["販売・新規(仮)"], dict(icon="Python")), ("Java", ["生産（仮）"], dict(icon="Java")),
                            ("TypeScript", ["画面"], dict(icon="TypeScript"))], 7, X, R)
-    s6 = f.stage(6, 1, s5.b + 8, S - 1, 52, "請負・受託", "SES を含む", side=True)
-    jb = f.cells(s6.y + 6, 40, [("ERP カスタマイズ", ["→ アドオン環境（案）"], dict(glyph="gear")), ("現行レガシーの AX 移行", ["→ 初期移行費用（収益源）"], dict(glyph="data")),
+    s6 = f.stage(6, 1, s5.b + 8, S - 1, 54, "請負・受託", "SES を含む", side=True)
+    jb = f.cells(s6.y + 6, 42, [("ERP カスタマイズ", ["→ アドオン環境（案）"], dict(glyph="gear")), ("現行レガシーの AX 移行", ["→ 初期移行費用（収益源）"], dict(glyph="data")),
                                 ("他新規開発", ["→ 受託追加開発（収益源）"], dict(glyph="app")), ("SES", ["→ 業務の知識"], dict(glyph="user")),
                                 ("AI 受託開発", ["→ ERP に加わる（解釈）"], dict(glyph="app_box"))], 10, X, R)
     for b, d in [(us[2], AI), (jb[4], AI), (ax[4], BARS), (a4, BARS)]:

@@ -552,6 +552,7 @@ SERIES = {
 
 def build_page(r, crumb):
     sw = 'class="fig-switch"' in r['content']
+    fit = re.search(r'<svg\b[^>]* class="fit"', r['content'])
     toc = ''
     if len(r['headings']) >= 3:
         items = ''.join(f'<li><a href="#{a}">{t}</a></li>' for a, t in r['headings'])
@@ -567,7 +568,7 @@ def build_page(r, crumb):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(r['title'])} | ERP / GrowthNow</title>
-<style>{STYLE}{SWITCH_CSS if sw else ""}</style>
+<style>{STYLE}{SWITCH_CSS if sw else ""}{FIT_CSS if fit else ""}</style>
 </head>
 <body>
 <div class="wrap">
@@ -711,6 +712,16 @@ ZOOM_JS = """
   });
 })();
 </script>
+"""
+
+# ---- 低い画面では図の全体が入るまで縮める（図に class="fit" があるとき。この部品を使う頁にだけ入れる）----
+# 画面の高さから引く物: 上の帯 49 + 枠 30 + 上下のすき間 10。切り替えのボタンが付く図は、さらに 28。
+# 縮めすぎると読めないので 400px で止める。狭い画面（横に送って見る）・印刷・拡大の画面では効かせない
+FIT_CSS = """
+@media screen and (min-width:721px){
+  .fig>svg.fit{--used:89px;max-height:max(400px,calc(100vh - var(--used)));max-height:max(400px,calc(100dvh - var(--used)));}
+  .fig-switch>.fig>svg.fit{--used:117px;}
+}
 """
 
 # ---- 並べ方の違う図の切り替え（この部品を使う頁にだけ入れる）----

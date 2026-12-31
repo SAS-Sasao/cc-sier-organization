@@ -118,11 +118,11 @@ class Box:
 
 
 class Fig:
-    def __init__(self, uid: str, height: int, label: str, *, width: int = W, name: float = NAME, head: int = HEAD, tag_up: int = 3):
+    def __init__(self, uid: str, height: int, label: str, *, width: int = W, name: float = NAME, head: int = HEAD, tag_up: int = 3, fit: bool = False):
         """width: 図の中の幅。本文の幅（W）より広くすると、頁では W に縮めて表示する（全体を 1 画面で見せる図だけに使う。
-        細かい字は頁の拡大で読む）。tag_up: 札を箱の上の辺からどれだけ上げるか（低い箱で名前に掛けない）。name: 箱の名前の大きさ。縮めた後も 9px を下回らないことを検査で確かめる。"""
+        細かい字は頁の拡大で読む）。tag_up: 札を箱の上の辺からどれだけ上げるか（低い箱で名前に掛けない）。fit: 低い画面では、図の全体が入るまで頁の側で縮める（generate-erp-html.sh の svg.fit）。name: 箱の名前の大きさ。縮めた後も 9px を下回らないことを検査で確かめる。"""
         self.uid, self.H, self.label = uid, height, label
-        self.W, self.name, self.head, self.tag_up = width, name, head, tag_up
+        self.W, self.name, self.head, self.tag_up, self.fit = width, name, head, tag_up, fit
         self.back, self.lines, self.front = [], [], []
         self.boxes, self.segs, self.texts = [], [], []
         self.ends = []          # 線の端 (点, 1 つ手前の点, 線の番号)
@@ -323,7 +323,7 @@ class Fig:
         subs = [subs] if isinstance(subs, str) else list(subs)
         lh, ls = size + 4, SUB + 5
         tot = lh * len(names) + ls * len(subs)
-        yy = y + (h - tot) / 2 + size - 0.5
+        yy = y + (h - tot) / 2 + size - (0.5 if self.W == W else 0)      # 縮めて出す図は、箱の上の線と字の間が狭いので少し下げる
         tx = x + w / 2 if align == "middle" else x + 10
         nh = len(self.heads)
         for s in names:
@@ -586,7 +586,8 @@ class Fig:
              f'<marker id="b{u}" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" '
              f'markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="{M}"/></marker></defs>')
         body = flat("\n  ".join([d] + self.back + self.lines + self.front), u)
-        return (f'<svg viewBox="0 {-self.head} {self.W} {self.H + self.head}" role="img" aria-label="{escape(self.label)}" '
+        fit = ' class="fit"' if self.fit else ""
+        return (f'<svg viewBox="0 {-self.head} {self.W} {self.H + self.head}"{fit} role="img" aria-label="{escape(self.label)}" '
                 f'style="width:100%;height:auto;min-width:{W}px;max-width:{W}px;display:block;margin:0 auto;overflow:visible;'
                 f'font-family:inherit">\n  {body}\n</svg>')
 
