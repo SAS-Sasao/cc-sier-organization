@@ -163,8 +163,8 @@ def now_loops() -> str:
 
     # ── 将来: AWS Glue へ ──
     f.band(236, 794, 1394, 122, BG3, M, dash=True)
-    f._pill(430, 802, 66, NEXT)
-    f.text(504, 817, "将来像: 知識を AWS Glue へ渡す流れ", 17, 700); f.text(834, 816, "1 から 6 へ、右から左に読む。予定で、まだ作っていない。仕組みと技術は図 A-37", SUB, 400, M)
+    f._pill(500, 802, 66, NEXT)
+    f.text(574, 817, "将来像: 知識を AWS Glue へ渡す流れ", 17, 700); f.text(904, 816, "1 から 6 へ、右から左に読む。予定で、まだ作っていない。仕組みと技術は図 A-37", SUB, 400, M)
     items = [("渡す知識", ["過去の案件の知見・構成・", "用語・データの定義"], dict(icon="GitHub")), ("自動の検査", ["形・用語・顧客名の残り"], dict(glyph="gear")),
              ("人が PR で承認", ["渡してよいかも見る"], dict(glyph="user")), ("変換して登録", ["Actions。鍵は置かない"], dict(icon="GitHub Actions")),
              ("AWS Glue", ["意味で探せる目録"], dict(icon="AWS Glue")), ("次の案件が引く", ["Claude Code と担当"], dict(icon="Claude"))]
