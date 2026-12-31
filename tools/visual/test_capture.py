@@ -252,6 +252,54 @@ class Readable(unittest.TestCase):
         self.assertIn("[desktop-dark] 字「暗いと沈む」", out)
         self.assertNotIn("[desktop-light] 字「暗いと沈む」", out)
 
+    def test_止める境目は比4_5(self):
+        for color, stop in (("#777777", True), ("#757575", False)):          # 白地で 4.48 と 4.60
+            with self.subTest(color):
+                code, out = run(f'<p style="color:{color};background:#fff">境目の字</p>')
+                self.assertEqual((code, "字「境目の字」" in out), (int(stop), stop), out)
+
+    def test_切り替えで隠れている図の薄い字も止まる(self):
+        pale = '<text x="20" y="115" font-size="14" fill="var(--bg3)">隠れた薄い字</text>'
+        code, out = run(switch(fig(400, 'class="fit" data-name="14"'), fig(400, 'class="fit" data-name="14"', inner=pale)))
+        self.assertEqual(code, 1, out)
+        self.assertIn("字「隠れた薄い字」", out)
+
+    def test_透かした箱は下の色と重ねて判定する(self):
+        def two(top): return ('<rect x="0" y="80" width="300" height="60" fill="#000"/>' + top +
+                              '<text x="20" y="115" font-size="14" fill="#fff">重なりの字</text>')
+        for name, top, stop in (("薄く透かした白", '<rect x="0" y="80" width="300" height="60" fill="#fff" fill-opacity=".1"/>', False),
+                                ("濃い白", '<rect x="0" y="80" width="300" height="60" fill="#fff" fill-opacity=".9"/>', True),
+                                ("組ごと透かした白", '<g opacity=".1"><rect x="0" y="80" width="300" height="60" fill="#fff"/></g>', False)):
+            with self.subTest(name):
+                code, out = run(fig(400, 'class="fit" data-name="14"', inner=two(top)))
+                self.assertEqual((code, "字「重なりの字」" in out), (int(stop), stop), out)
+
+    def test_透かして薄くした字も止まる(self):
+        t = '<text x="20" y="115" font-size="14" %s>透かした字</text>'
+        for name, body in (("本文", '<p style="opacity:.2">透かした字</p>'), ("図の字", fig(400, 'class="fit" data-name="14"', inner=t % 'opacity=".2"')),
+                           ("塗り", fig(400, 'class="fit" data-name="14"', inner=t % 'fill-opacity=".2"')),
+                           ("組", fig(400, 'class="fit" data-name="14"', inner='<g opacity=".2">' + t % "" + "</g>")),
+                           ("一部だけ", fig(400, 'class="fit" data-name="14"', inner='<text x="20" y="115" font-size="14">濃い<tspan fill="var(--bg3)">透かした字</tspan></text>'))):
+            with self.subTest(name):
+                code, out = run(body)
+                self.assertEqual(code, 1, out)
+                self.assertIn("字「透かした字」", out)
+
+    def test_箱の端をまたぐ字も止まる(self):
+        half = '<rect x="0" y="80" width="40" height="60" fill="var(--text)"/><text x="20" y="115" font-size="14">端をまたぐ長い字の例</text>'
+        code, out = run(fig(400, 'class="fit" data-name="14"', inner=half))
+        self.assertEqual(code, 1, out)
+        self.assertIn("字「端をまたぐ長い字の例」", out)
+
+    def test_絵や色の移り変わりの上の字は測れないと知らせる(self):
+        grad = '<defs><linearGradient id="g"><stop stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect x="0" y="80" width="300" height="60" fill="url(#g)"/>'
+        pic = '<image x="0" y="80" width="300" height="60" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"/>'
+        for name, under in (("色の移り変わり", grad), ("絵", pic)):
+            with self.subTest(name):
+                code, out = run(fig(400, 'class="fit" data-name="14"', inner=under + '<text x="20" y="115" font-size="14">上の字</text>'))
+                self.assertEqual(code, 1, out)
+                self.assertIn("字「上の字」の下が絵か色の移り変わりで、比を測れない", out)
+
     def test_絵文字だけの印は色を見ない(self):
         code, out = run('<p><span style="color:#999;background:#999">🔴</span></p>')
         self.assertEqual((code, "背景に近い" in out), (0, False), out)
