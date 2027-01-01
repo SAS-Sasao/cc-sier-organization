@@ -159,14 +159,15 @@ def catalog_rows(path: Path) -> list[dict]:
 METHOD_LINES = ("原題", "URL", "要点", "使う時", "限界・反対の意見", "引く語")
 METHOD_META = re.compile(
     r"^- 言語: (?P<lang>英語|日本語)／種別: (?P<type>[^／\n]+)／書き手: (?P<author>[^／\n]+)"
-    r"／日付: (?P<date>[^／\n]+)／読んだ範囲: [^／\n]+／読んだ日: \S+", re.M)
+    r"／日付: (?P<date>[^／\n]+)／読んだ範囲: (?P<read>[^／\n]+)／読んだ日: \S+", re.M)
 SE_HOST = re.compile(r"(?:^|\.)(?:stackexchange|stackoverflow)\.com$")
 SE_ANSWERER = re.compile(r"回答者?[\s:：]+(?!なし|無し|未確認|不明)[^\s（）、,・]")
+READ_SCOPE = re.compile(r"(?:全文|要所)(?:（[^（）]+）)?")
 METHOD_HEAD = re.compile(r"^### (?P<id>[A-Z]{2}\d{2}) (?P<t>.+)$")
 
 
 class MethodError(ValueError):
-    """方法の記事の欄の欠け・番号や URL の重なり・引く語の片方の言語の欠け・回答者の欠け・海外の本数の不足。"""
+    """方法の記事の欄の欠け・番号や URL の重なり・引く語の片方の言語の欠け・回答者の欠け・読んだ範囲の形・海外の本数の不足。"""
 
 
 def method_rows(root: Path) -> list[dict]:
@@ -222,6 +223,8 @@ def method_rows(root: Path) -> list[dict]:
             except ValueError:
                 bad.append(f"{path.name} {eid}: URL が読めない: {val['URL']}")
                 continue
+            if not READ_SCOPE.fullmatch(info["read"]):
+                bad.append(f"{path.name} {eid}: 読んだ範囲は「全文」か「要所」（狭い時は（ ）で何を読んだかを添える）: {info['read']}")
             if SE_HOST.search(host) and not SE_ANSWERER.search(info["author"]):
                 bad.append(f"{path.name} {eid}: Stack Exchange の物は書き手に回答者が要る（「質問 名前・回答 名前」）: {info['author']}")
             if key in urls:
