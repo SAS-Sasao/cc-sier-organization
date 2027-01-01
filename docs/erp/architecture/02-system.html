@@ -509,7 +509,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <rect x="454" y="8" width="280" height="46" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <g><title>OpenID Connect</title><rect x="460.0" y="20.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(463.1,23.1) scale(0.65833) translate(-0,-0)"><g fill="#F78C40"><path d="M14.54.889l-3.63 1.773v18.17c-4.15-.52-7.27-2.78-7.27-5.5 0-2.58 2.8-4.75 6.63-5.41v-2.31C4.42 8.322 0 11.502 0 15.332c0 3.96 4.74 7.24 10.91 7.78l3.63-1.71V.888m.64 6.724v2.31c1.43.25 2.71.7 3.76 1.31l-1.97 1.11 7.03 1.53-.5-5.21-1.87 1.06c-1.74-1.06-3.96-1.81-6.45-2.11z"/></g></g></g>
   <text x="608" y="27.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">顧客企業の利用者</text>
-  <text x="608" y="44.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">左とは別の人。企業 SSO で入る</text>
+  <text x="608" y="44.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">契約した会社の人。企業 SSO</text>
   <g transform="translate(402.0,21.0)"><circle cx="10.00" cy="5.67" r="4.17" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.00 19.17 Q2.50 11.00 10.00 11.00 Q17.50 11.00 18.00 19.17" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
   <g transform="translate(706.0,21.0)"><circle cx="10.00" cy="5.67" r="4.17" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.00 19.17 Q2.50 11.00 10.00 11.00 Q17.50 11.00 18.00 19.17" fill="none" stroke="var(--text)" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round"/></g>
   <rect x="758.0" y="8.0" width="300.0" height="46.0" rx="2" fill="color-mix(in srgb,var(--info,#4f6fa8) 13%,var(--bg2))" stroke="var(--info,#4f6fa8)" stroke-width="1.3"/><path d="M764.0,8.0 V54.0 M1052.0,8.0 V54.0" fill="none" stroke="var(--info,#4f6fa8)" stroke-width="1.3"/>
@@ -871,7 +871,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>L7</td><td>実行基盤</td><td>本番は AWS、PoC 段階は Vercel（D-12）。コンテナの土台は Ubuntu と仮置き（オーナー方針）</td></tr>
 </tbody></table></div>
 <p>横断帯: <strong>A 認証・認可・テナント</strong> / <strong>B 監査・記録・法令対応</strong> / <strong>C 運用（ジョブ・監視・課金・リリース）</strong></p>
-<p><strong>図 A-19 から読み取ってほしいこと</strong>（L1 の 2 つの箱「社員・店舗スタッフ」と「顧客企業の利用者」は別の人である〈D-28〉。それぞれがどの会社の人かは未確認で、<a href="../verification-items.html">確認事項一覧</a> の AR-00-27 にある）</p>
+<p><strong>図 A-19 から読み取ってほしいこと</strong>（L1 の「社員・店舗スタッフ」は GrowthNow を作る側〈自社〉の人、「顧客企業の利用者」は GrowthNow を契約した会社の人である〈D-28〉。自社の人が何の ID で入り、何をするかは、<a href="../verification-items.html">確認事項一覧</a> の AR-00-27）</p>
 <ol>
 <li><strong>利用者・拡張からの同期は入口バーを通る</strong>。L1 の画面も L2 の拡張も、業務アプリを直接呼ばない。業務アプリ → サービス HUB は入口を通らない（D-22 で進める形）。後でサービスに切り出すと、2 つ目の入口を通る（案 B）</li>
 <li><strong>各アプリが読み書きするのは自分のスキーマだけ</strong>。共通マスタは <code>hub</code> を読むだけで、会計 <code>accounting</code> に書けるのは仕訳ゲートウェイだけ（§2.1 規則 1・2）</li>
@@ -971,7 +971,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="00-overview.html">アーキテクチャ全体像</a> / <a href="03-infrastructure.html">インフラ構成</a> / <a href="04-data.html">データモデル</a> / <a href="05-data-future.html">データの置き場所と管理</a> / <a href="12-service-hub.html">サービス HUB の作り方</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 06:43</p>
+  <p class="updated">生成: 2027-01-01 08:43</p>
 </div>
 
 <div id="figBar">

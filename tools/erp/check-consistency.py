@@ -467,12 +467,17 @@ def check_facts(docs, fd):
                     if m.group(1) != exp:
                         fd.add("F", True, d.path, lineno, f"{f['name']}: 「{m.group(0)}」。正本は {exp}（{f.get('source', f.get('computed'))}）")
     for f in spec.get("forbidden", []):
-        pat = re.compile(f["pattern"])
         for d in docs.values():
             for lineno, text in d.lines:
-                plain = re.sub(r"<[^>]+>", " ", text)
-                for m in pat.finditer(plain):
-                    fd.add("F", True, d.path, lineno, f"{f['name']}: 「{m.group(0)}」— {f['why']}")
+                for hit in forbidden_hits(f, rel(d.path), text):
+                    fd.add("F", True, d.path, lineno, f"{f['name']}: 「{hit}」— {f['why']}")
+
+
+def forbidden_hits(f, path, text):
+    """path の 1 行 text の中で、forbidden の 1 項目 f に当たる字。f に files があれば、その頁だけを見る。"""
+    if f.get("files") and not str(path).endswith(tuple(f["files"])):
+        return []
+    return [m.group(0) for m in re.finditer(f["pattern"], re.sub(r"<[^>]+>", " ", text))]
 
 
 # ─── 今回の変更（impact.py と共用）────────────────────────────

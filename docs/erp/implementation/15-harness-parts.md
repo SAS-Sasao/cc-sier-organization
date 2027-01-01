@@ -446,7 +446,7 @@
 | `test-plan` | 設計 | `test-designer` が使う | 単体テスト仕様の書き方と網羅の条件（[設計チーム](13-design-team.md) §7・[BDD のループ](09-bdd-loop.md) §5） |
 | `frontend-design` | 設計・実装（画面） | `ux-designer`・`implementer`・`poc-builder` が従う | Anthropic の公式の Plugin（`frontend-design@claude-plugins-official`）の Skill。ハーネスではないため写さず、案件の設定の `enabledPlugins` と Actions の `plugins` で入れる（[汎用版と試しの結果](17-harness-trial.md) §1） |
 | `env-setup` | 実装 | `/pj`（設計の凍結の後） | `env-engineer` を呼び、開発の環境を用意する（D-21） |
-| `build-loop` | 実装 | 2 つの経路: 手元は `/pj` から（通しの試し）。G2 からは Issue のラベル `loop:run`（Actions） | BDD のループの 1 周を回す（[BDD のループ](09-bdd-loop.md) §4） |
+| `build-loop` | 実装 | 2 つの経路: 手元は `/pj` から（通しの試し）。Actions で回す段（[BDD のループ](09-bdd-loop.md) §8）からは Issue のラベル `loop:run` | BDD のループの 1 周を回す（[BDD のループ](09-bdd-loop.md) §4） |
 | `e2e-evidence` | 実装 | `evidence-reporter` が使う | E2E の実行とエビデンスのまとめ（[BDD のループ](09-bdd-loop.md) §6） |
 | `mig-team` | マイグレ（種別がマイグレか混在のときだけ） | `/pj` か人 | マイグレのチームを編成し、現行の解析と材料づくりを回す（[マイグレーションのチーム](14-migration-team.md) §2） |
 | `compare` | マイグレ | `legacy-analyst` が使う | 現新比較の回し方・伏せ方・差の原因の分類の案（許容・意図への振り分けは人。[マイグレーションのチーム](14-migration-team.md) §4・§5） |

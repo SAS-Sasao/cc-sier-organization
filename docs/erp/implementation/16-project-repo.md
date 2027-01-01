@@ -212,7 +212,7 @@
 
 ## 全体の見取り図
 
-**図 A-28** GitHub のリポジトリと AWS の置き場所（案）
+**図 A-28** GitHub のリポジトリと AWS の置き場所（案）。「並行して回す段」は、[BDD のループ](09-bdd-loop.md) §8 の 3 つ目の段である
 
 案件ごとの 2 つのリポジトリと、共通のハーネス・知識、AWS の置き場所の関係を示す。どこに何を置き、誰が承認するかを読む。※ の行のうち、現行の出力（`tests/golden/`。マイグレ・混在だけ）は業務の担当が承認する（§4）。
 
@@ -361,7 +361,7 @@
   <text x="960" y="378" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">Bedrock KB</text>
   <rect x="818" y="406" width="256" height="58" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
   <g><title>Amazon ECS</title><rect x="824.0" y="424.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(827.1,427.1) scale(0.24688) translate(-0,-0)"><g id="A28i9Icon-Architecture/48/Arch_Amazon-Elastic-Container-Service_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="A28i9Icon-Architecture-BG/48/Compute" fill="#ED7100"> <rect id="A28i9Rectangle" x="0" y="0" width="64" height="64"></rect> </g> <path d="M50,36.3822466 L44,33.3822885 L44,25.0004058 C44,24.6374109 43.803,24.3024156 43.485,24.1264181 L35,19.412484 L35,12.7495773 L50,21.5724538 L50,36.3822466 Z M51.507,20.1384739 L34.507,10.1386138 C34.199,9.95761637 33.815,9.95461641 33.504,10.1326139 C33.192,10.3106114 33,10.6416068 33,11.0006018 L33,20.0004758 C33,20.3634707 33.197,20.6984661 33.515,20.8744636 L42,25.5883976 L42,34.0002799 C42,34.3792746 42.214,34.7252697 42.553,34.8952674 L50.553,38.8952114 C50.694,38.9652104 50.847,39.0002099 51,39.0002099 C51.183,39.0002099 51.365,38.9502106 51.525,38.851212 C51.82,38.6682146 52,38.3472191 52,38.0002239 L52,21.0004618 C52,20.6464668 51.812,20.3184714 51.507,20.1384739 L51.507,20.1384739 Z M32,51.8280304 L15,41.4391758 L15,21.5544541 L29,12.8045765 L29,19.4464836 L21.47,24.1524177 C21.178,24.3354152 21,24.6554107 21,25.0004058 L21,38.0002239 C21,38.351219 21.185,38.6772144 21.485,38.8572119 L31.485,44.857128 C31.789,45.0401254 32.167,45.0481253 32.479,44.8781277 L42.988,39.1462079 L48.035,42.0291675 L32,51.8280304 Z M50.496,41.1321801 L43.496,37.1322361 C43.194,36.9592385 42.825,36.9562385 42.521,37.1222362 L32.023,42.8481561 L23,37.4342318 L23,25.5543981 L30.53,20.848464 C30.822,20.6654665 31,20.345471 31,20.0004758 L31,11.0006018 C31,10.6366069 30.803,10.3026115 30.484,10.125614 C30.168,9.9486165 29.778,9.95961634 29.47,10.1526136 L13.47,20.1524737 C13.178,20.3354711 13,20.6554667 13,21.0004618 L13,42.0001679 C13,42.3481631 13.182,42.6711585 13.479,42.854156 L31.479,53.854002 C31.639,53.9510007 31.819,54 32,54 C32.181,54 32.361,53.9510007 32.521,53.854002 L50.521,42.854156 C50.823,42.6691586 51.005,42.3391632 51.0001004,41.9851681 C50.995,41.6321731 50.803,41.3071776 50.496,41.1321801 L50.496,41.1321801 Z" id="A28i9Amazon-Elastic-Container-Service_Icon_48_Squid" fill="#FFFFFF"></path> </g></g></g>
-  <text x="960" y="431" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">G3: ループを回すランナー</text>
+  <text x="960" y="431" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">並行して回す段のランナー</text>
   <text x="960" y="448" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ECS など</text>
   <text x="210" y="88" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">導入</text>
   <text x="210" y="228" text-anchor="middle" font-size="12" font-weight="400" fill="var(--text)" paint-order="stroke" stroke="var(--bg3)" stroke-width="5" stroke-linejoin="round">読む</text>
@@ -374,11 +374,11 @@
   <path d="M50.0,572.0 V588.0 H76.0 V572.0 H60.9 L59.4,568.0 H53.0 L50.0,572.0 Z" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/>
   <text x="82" y="582" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">ファイルの置き場</text>
   <rect x="196.0" y="570" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="6 4"/>
-  <text x="228" y="582" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">後で作る（直近・近い将来・G3）</text>
-  <path d="M427.91999999999996 578 L461.91999999999996 578" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA28)"/>
-  <text x="467.92" y="582" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">導入・読む・反映</text>
-  <path d="M581.92 578 L615.92 578" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aA28)"/>
-  <text x="621.92" y="582" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">参照・後で同期</text>
+  <text x="228" y="582" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">後で作る（直近・近い将来・並行して回す段）</text>
+  <path d="M498.0 578 L532.0 578" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA28)"/>
+  <text x="538" y="582" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">導入・読む・反映</text>
+  <path d="M652.0 578 L686.0 578" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#aA28)"/>
+  <text x="692" y="582" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">参照・後で同期</text>
 </svg>
 
 <!-- /diagram:a-28 -->

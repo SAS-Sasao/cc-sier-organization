@@ -162,8 +162,8 @@ def overview_yoko() -> str:
     f.text(B + BW - 8, Y0 + 22, GOAL, SUB, 700, T, "end")
     ye = Y0 + 52
     en = f.cells(ye, 77, [("画面", ["TypeScript", "（枠組みは未決）", "S3 + CloudFront で配る"], dict(icon=("TypeScript", "Amazon S3", "Amazon CloudFront"))),
-                        ("企業 SSO", ["Amazon Cognito", "SAML / OIDC", "自社の ID で入る"], dict(icon=("Amazon Cognito", "OpenID Connect"))),
-                        ("API ゲートウェイ", ["ただ 1 つの入口（自作・仮）", "認証・テナント確定", "監査・課金計測"], dict(glyph="key", tag="未決 Q-03"))], 30, X, R)
+                        ("企業 SSO", ["Amazon Cognito", "SAML / OIDC", "契約した会社の ID で入る"], dict(icon=("Amazon Cognito", "OpenID Connect"))),
+                        ("API ゲートウェイ", ["ただ 1 つの入口（自作・仮）", "認証・テナント確定", "監査・課金計測"], dict(glyph="key", tag="未決 Q-03"))], 27, X, R)
     # 業務アプリ。会計は右の端に置き、仕訳ゲートウェイから真上に線を引く
     ya = ye + 77 + 26
     ap = f.target(X, ya, R - X, 246, BG3)
@@ -346,7 +346,7 @@ def overview_tate() -> str:
         f.text(28, y3 + 102 + i * 18, t, SUB, 700)
     # 入口と横断を同じ行に置く
     en = f.cells(y3 + 20, 59, [("画面", ["TypeScript（枠組みは未決）", "S3 + CloudFront で配る"], dict(icon=("TypeScript", "Amazon S3", "Amazon CloudFront"), cols=2)),
-                               ("企業 SSO", ["Amazon Cognito・SAML / OIDC", "自社の ID で入る"], dict(icon=("Amazon Cognito", "OpenID Connect"))),
+                               ("企業 SSO", ["Amazon Cognito・SAML / OIDC", "契約した会社の ID で入る"], dict(icon=("Amazon Cognito", "OpenID Connect"))),
                                ("API ゲートウェイ", ["ただ 1 つの入口（自作・仮）", "認証・テナント確定・監査・課金計測"], dict(glyph="key", tag="未決 Q-03"))], 30, X, X + 790)
     f.cells(y3 + 20, 59, [("横断 A 認証・テナント", ["利用者 → 入口 → DB（RLS 案）", "の 3 点で確かめる"], dict(icon="Amazon Cognito")),
                           ("横断 B 監査・記録・法令", ["操作と訂正の記録・インボイス", "電帳法（S3 Object Lock・仮）"], dict(icon="Amazon S3")),

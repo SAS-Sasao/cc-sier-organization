@@ -134,7 +134,7 @@ def repos_aws_v2() -> str:
     cat = f.box(818, 264, 256, 134, "近い将来: 仕様のカタログ", ["ファイル: S3（GitHub から同期）", "項目の対応: Glue Data Catalog の",
                                                           "業務文脈", "AI へ: AWS Context か", "Bedrock KB"], future=True,
                 icon=("Amazon S3", "GitHub", "AWS Glue", "AWS", "Amazon Bedrock"))
-    f.box(818, 406, 256, 58, "G3: ループを回すランナー", "ECS など", future=True, icon="Amazon ECS")
+    f.box(818, 406, 256, 58, "並行して回す段のランナー", "ECS など", future=True, icon="Amazon ECS")
 
     f.link(hn.right, (224, hn.cy), label="導入", at=(210, hn.cy - 8))
     f.link(kn.right, (224, kn.cy), label="読む", at=(210, kn.cy - 8))
@@ -145,7 +145,7 @@ def repos_aws_v2() -> str:
     f.link((720, 436), (796, 436), (796, 116), (ve.x, 116), label="環境", at=(724, 430), anchor="start")
     _notes(f, 536, ["全体が案。仕様書の正本はアプリのリポジトリに残し、AWS のカタログへは同期だけ（正本を移すかは N44）。2 つに分けるかは N46",
                     "AWS Context は東京で提供されていない"])
-    f.legend(578, {"shape:storage": "ファイルの置き場", "future": "後で作る（直近・近い将来・G3）", "solid": "導入・読む・反映",
+    f.legend(578, {"shape:storage": "ファイルの置き場", "future": "後で作る（直近・近い将来・並行して回す段）", "solid": "導入・読む・反映",
                    "dash": "参照・後で同期"})
     return f.svg()
 

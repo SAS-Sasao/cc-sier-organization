@@ -678,7 +678,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><code>test-plan</code></td><td>設計</td><td><code>test-designer</code> が使う</td><td>単体テスト仕様の書き方と網羅の条件（<a href="13-design-team.html">設計チーム</a> §7・<a href="09-bdd-loop.html">BDD のループ</a> §5）</td></tr>
 <tr><td><code>frontend-design</code></td><td>設計・実装（画面）</td><td><code>ux-designer</code>・<code>implementer</code>・<code>poc-builder</code> が従う</td><td>Anthropic の公式の Plugin（<code>frontend-design@claude-plugins-official</code>）の Skill。ハーネスではないため写さず、案件の設定の <code>enabledPlugins</code> と Actions の <code>plugins</code> で入れる（<a href="17-harness-trial.html">汎用版と試しの結果</a> §1）</td></tr>
 <tr><td><code>env-setup</code></td><td>実装</td><td><code>/pj</code>（設計の凍結の後）</td><td><code>env-engineer</code> を呼び、開発の環境を用意する（D-21）</td></tr>
-<tr><td><code>build-loop</code></td><td>実装</td><td>2 つの経路: 手元は <code>/pj</code> から（通しの試し）。G2 からは Issue のラベル <code>loop:run</code>（Actions）</td><td>BDD のループの 1 周を回す（<a href="09-bdd-loop.html">BDD のループ</a> §4）</td></tr>
+<tr><td><code>build-loop</code></td><td>実装</td><td>2 つの経路: 手元は <code>/pj</code> から（通しの試し）。Actions で回す段（<a href="09-bdd-loop.html">BDD のループ</a> §8）からは Issue のラベル <code>loop:run</code></td><td>BDD のループの 1 周を回す（<a href="09-bdd-loop.html">BDD のループ</a> §4）</td></tr>
 <tr><td><code>e2e-evidence</code></td><td>実装</td><td><code>evidence-reporter</code> が使う</td><td>E2E の実行とエビデンスのまとめ（<a href="09-bdd-loop.html">BDD のループ</a> §6）</td></tr>
 <tr><td><code>mig-team</code></td><td>マイグレ（種別がマイグレか混在のときだけ）</td><td><code>/pj</code> か人</td><td>マイグレのチームを編成し、現行の解析と材料づくりを回す（<a href="14-migration-team.html">マイグレーションのチーム</a> §2）</td></tr>
 <tr><td><code>compare</code></td><td>マイグレ</td><td><code>legacy-analyst</code> が使う</td><td>現新比較の回し方・伏せ方・差の原因の分類の案（許容・意図への振り分けは人。<a href="14-migration-team.html">マイグレーションのチーム</a> §4・§5）</td></tr>
@@ -797,7 +797,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（元の頁） / <a href="11-requirements-team.html">インプリメント設計「要件定義チーム」</a> / <a href="13-design-team.html">インプリメント設計「設計チーム」</a> / <a href="16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a> / <a href="17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 06:30</p>
+  <p class="updated">生成: 2027-01-01 08:43</p>
 </div>
 
 <div id="figBar">

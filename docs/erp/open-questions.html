@@ -510,7 +510,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>Q-38</td><td>言語を <strong>Python 統一</strong>にするか、Java 併存を認めるか</td><td>採用・育成と担当の分断に関わる。<strong>社内スキル分布が未確認</strong>。生産管理は <strong>Java と仮置き</strong>（12/16 オーナー。可能性が高いが未確認）なので、統一には生産管理の作り直しが要る。販売管理は Python（DB は PostgreSQL）で動いている（12/9 オーナー。2027-01-01 に確認済み）</td><td>オーナー</td><td>12/26</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-39</td><td><strong>会計 / 勤怠 / 経費 / 明細発行をどの群に置くか、それとも対象外か</strong></td><td>対象範囲が確定しない。<strong>仮置き（12/17）</strong>: ブループリント原本の 4 群（ERP / 会計 / HCM / 勤怠・経費・明細）。会計は独立の群、勤怠・経費・明細は HCM と別の群。仕訳の正本がどこかも決まらない。<strong>手がかり（12/16）</strong>: ブループリント原本では「勤怠・経費・明細発行」から「現状クラウドサービス 6 億・830 社」へ矢印があり、会計は ERP と HCM の間の独立した箱（<a href="revision-history.html">改版履歴</a> のアーキテクチャ全体像〈2026-12-16〉。意味は未確認で、<a href="verification-items.html">確認事項一覧</a> の AR-00-6）。<strong>2027-01-01</strong>: 勤怠と経費は既存のサービスを使うと決まった（D-27）。残るのは、4 つをどの群に置くか、会計と明細発行が対象か、仕訳の正本</td><td>オーナー</td><td>12/12</td><td><span class="badge b-ng">🔴</span></td></tr>
 <tr><td>Q-40</td><td><strong>MDM にどこまで上げるか</strong>（マスタ ＋ どのトランザクション）</td><td><strong>この製品の設計そのもの</strong>。上げすぎると各アプリが動けず、足りないと統合が成立しない</td><td>企画 + アーキ</td><td>12/19</td><td><span class="badge b-ng">🔴</span></td></tr>
-<tr><td>Q-41</td><td><strong>@8,000 円の課金単位は何か</strong>（全従業員 / 業務を行う利用者 / モジュール別）</td><td><strong>120 億の計算と、価格が見合うかの判断の両方が変わる</strong>。1 社平均 217 Lic は全従業員を数えているように見えるが、D365 BC の @20,000 円は利用者単価で、比較の前提が揃っていない（<a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §6.3）</td><td>企画</td><td>12/26</td><td><span class="badge b-ng">🔴</span></td></tr>
+<tr><td>Q-41</td><td><strong>@8,000 円の課金単位は何か</strong>（全従業員 / 業務を行う利用者 / モジュール別）</td><td><strong>120 億の計算と、価格が見合うかの判断の両方が変わる</strong>。1 社平均 217 Lic は全従業員を数えているように見えるが、D365 BC の @20,000 円は利用者単価で、比較の前提が揃っていない（<a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §6.3）。（2027-01-01: 数える人の候補は、GrowthNow を契約した会社の人に絞れた〈D-28〉。どう数えるかは未決のまま）</td><td>企画</td><td>12/26</td><td><span class="badge b-ng">🔴</span></td></tr>
 </tbody></table></div>
 <blockquote><strong>【算術の不整合 2026-12-09】</strong> ブループリントの 3 つの数字が噛み合わない。  | 計算 | 結果 | |---|---| | 18 万 Lic × @400 円 × 12 か月 | <strong>8.64 億円/年</strong> | | ブループリント記載 | <strong>6 億円</strong> | | 6 億から逆算した単価 | <strong>278 円/月</strong>（@400 ではない） | | 1 社あたり | <strong>217 ライセンス</strong>（中小企業としては多い） |  <strong>120 億の算出根拠「6 億 × 20 倍」は、この 6 億に依存している。</strong> 6 億が年額でないのか、Lic 数が稼働ベースでないのか、@400 が平均でないのか、 <strong>どれも確認できていない</strong>。</blockquote>
 <h3>1.2 開発標準・仕組み</h3>
@@ -605,7 +605,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>D-25</td><td>企画書で訴える強みの選び方（<a href="basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a> §4.6・<a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §3.3）</td><td><strong>既存顧客 830 社・価格・勤怠と給与の 3 つ。</strong> 競合に無い物の表（既存アプリ・既存顧客・勤怠と給与）は、事実として残す。残り: 価格は課金の単位（Q-41）、830 社は中身（Q-15）を確かめてから言い切る</td><td>2027-01-01</td><td>オーナー</td></tr>
 <tr><td>D-26</td><td>案件の種別（スクラッチ・マイグレ・混在）を、誰が確定するか（<a href="implementation/14-migration-team.html">インプリメント設計「マイグレーションのチーム」</a>の「全体の見取り図」）</td><td><strong>PM が確定する。</strong> AI は、種別が未定のときの判定の案と、RFP と食い違うときの警告までを受け持つ</td><td>2027-01-01</td><td>オーナー</td></tr>
 <tr><td>D-27</td><td>勤怠と経費は、今あるサービスを使うか、新しく作るか（Q-39 の一部。<a href="architecture/00-overview.html">アーキテクチャ全体像</a> §3）</td><td><strong>既存のサービスを使い、新しく作らない。</strong> 給与も、HCM がほぼ完成（D-08）のため既存と読む（筆者の読み）。残り: どのサービスか（Q-15 と合わせて確かめる）、GrowthNow との連携のしかた、前に出す強みの「勤怠・給与まで 1 つで持つ」（D-25）との言い方の合わせ、どの群に置くかと、会計・明細発行の扱い（Q-39）</td><td>2027-01-01</td><td>オーナー</td></tr>
-<tr><td>D-28</td><td>システムアーキテクチャ全体図（図 A-01）の「社員・店舗スタッフ」と「顧客企業の利用者」は、別の人か（<a href="architecture/00-overview.html">アーキテクチャ全体像</a> §1.2・<a href="architecture/02-system.html">システム構成</a> §4）</td><td><strong>別の人。</strong> 図の 2 つの箱はそのまま残し、違いを 1 文で書く。残り: それぞれがどの会社の、何をする人かの説明と、ログインの対象と課金の数え方（Q-41）にどう当てるか</td><td>2027-01-01</td><td>オーナー</td></tr>
+<tr><td>D-28</td><td>システムアーキテクチャ全体図（図 A-01）の「社員・店舗スタッフ」と「顧客企業の利用者」は、別の人か（<a href="architecture/00-overview.html">アーキテクチャ全体像</a> §1.2・<a href="architecture/02-system.html">システム構成</a> §4）</td><td><strong>別の人。</strong> 図の 2 つの箱はそのまま残し、違いを 1 文で書く。「社員・店舗スタッフ」は GrowthNow を作る側（自社）の人、「顧客企業の利用者」は GrowthNow を契約した会社の人で、契約した会社の ID で入る。残り: 自社の人が何の ID で入り、何をするかと、課金の数え方（Q-41）</td><td>2027-01-01</td><td>オーナー</td></tr>
 <tr><td>D-29</td><td>顧客に出す文書の様式に、何を使うか（N53 の一部。<a href="implementation/06-docs-generation.html">インプリメント設計「ドキュメント生成」</a> §3.2）</td><td><strong>顧客の指定があればそれを使い、無ければ自前の様式（文書は PowerPoint）で作る。公的な様式（デジタル庁・IPA）は補足に使う。</strong> 2026-12-19 の指示の読みで、2027-01-01 に確認済み。この PJ の要件定義書・設計書にも当てる。残り: 自前の様式を社内の標準として認めるかと、図の部品の移し方（N53）</td><td>2027-01-01</td><td>オーナー</td></tr>
 </tbody></table></div>
 <hr>
@@ -705,7 +705,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>Q-29 / Q-30</td><td>事前整理の計画 §2.4 の業務アプリの成熟度（図 A-02）</td><td>統合か連携かで、HUB への同期の重さが変わる</td></tr>
 <tr><td>D-22（旧 N21）</td><td>アーキテクチャ全体像 §1.2 のシステムアーキテクチャ全体図（図 A-01）のサービス HUB、事前整理の計画 §3・§5、<a href="architecture/02-system.html">システム構成</a> §2・§4、<a href="architecture/03-infrastructure.html">インフラ構成</a> §0（図 E-01）、<a href="requirements-deliverables.html">成果物一覧</a> §2.2 の G-3</td><td>（決定済み）残り: 費用の試算の後の確定。入口と共通サービスの描き方は、確定の後に足す</td></tr>
 <tr><td>D-27</td><td>アーキテクチャ全体像 §1.2・§1.3・§3、<a href="architecture/03-infrastructure.html">インフラ構成</a> §4.1、<a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §4.1、<a href="pre-project-plan.html">事前整理の計画</a> §2.4、<a href="architecture/15-transaction-items.html">取引の仕分けと項目</a> §4、<a href="basics/01-erp-toha.html">ERP 入門「ERP とは何か」</a> §2.3・§4.4、<a href="basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a> §4.6、<a href="basics/30-seisan-gyomu.html">ERP 入門「生産管理の業務」</a> §4.5、<a href="basics/31-seisan-kinou.html">ERP 入門「生産管理システムに必要な機能」</a> §4.2、<a href="pj-operation-guide.html">PJ 運営ガイド</a> §1.3</td><td>（決定済み）残り: どのサービスか（Q-15）、連携のしかた、置く群（Q-39）</td></tr>
-<tr><td>D-28</td><td>アーキテクチャ全体像 §1.2（図 A-01）、<a href="architecture/02-system.html">システム構成</a> §4（図 A-19）、<a href="pj-operation-guide.html">PJ 運営ガイド</a> §1.2</td><td>（決定済み）残り: それぞれがどの会社の人か（確認事項一覧の AR-00-27）、ログインの対象と、課金の数え方（Q-41）への当て方</td></tr>
+<tr><td>D-28</td><td>アーキテクチャ全体像 §1.2（図 A-01）、<a href="architecture/02-system.html">システム構成</a> §4（図 A-19）、<a href="pj-operation-guide.html">PJ 運営ガイド</a> §1.2</td><td>（決定済み）残り: 自社の人が何の ID で入り、何をするか（確認事項一覧の AR-00-27）と、課金の数え方（Q-41）</td></tr>
 <tr><td>D-25</td><td><a href="architecture/01-business.html">ビジネスアーキテクチャ</a> §3.3、<a href="basics/06-erp-landscape.html">ERP 入門「世の中の ERP と GrowthNow の差別化」</a> §4.6</td><td>（決定済み）残り: 価格の課金の単位（Q-41）と、830 社の中身（Q-15）</td></tr>
 <tr><td>N26・N27</td><td>アーキテクチャ全体像 §1.2 のシステムアーキテクチャ全体図（図 A-01）のデータ HUB</td><td>データ HUB の中身と同期の線が決まらない</td></tr>
 <tr><td>Q-31 / Q-38 / Q-39</td><td>アーキテクチャ全体像 §1.2・§3 の業務アプリと、事前整理の計画 §2.4</td><td>アプリの数と言語、仕訳を受ける側が決まらない</td></tr>
@@ -859,7 +859,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="implementation/06-docs-generation.html">インプリメント設計「ドキュメント生成」</a></td><td>Q-10（冒頭・§2）、Q-11（冒頭・§2）、N53（§3.1・§3.2）</td></tr>
 <tr><td><a href="implementation/07-change-intake.html">インプリメント設計「顧客からの改修受付」</a></td><td>Q-01（冒頭・§2.3）</td></tr>
 <tr><td><a href="implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a></td><td>N11（§11）、N15（§11）、N31（§11）、N32（§11）、N41（§1・§6・§11）、N43（§11）、N44（§11・§12）、N46（§11・§12）、N47（§11）、N48（§11）、N50（§11）、N51（§11・§12）、N52（§11）、N53（§11）、N54（§6・§11）</td></tr>
-<tr><td><a href="implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a></td><td>N33（§6.4）、N43（全体の見取り図・§6.1・§8）、N44（全体の見取り図・§7）</td></tr>
+<tr><td><a href="implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a></td><td>N32（§8）、N33（§6.4）、N43（全体の見取り図・§6.1・§8）、N44（全体の見取り図・§7）</td></tr>
 <tr><td><a href="implementation/10-harness-lessons.html">インプリメント設計「ハーネスの知見集」</a></td><td>N53（§3.3）、N55（冒頭・全体の見取り図・§3.1・§3.2）</td></tr>
 <tr><td><a href="implementation/11-requirements-team.html">インプリメント設計「要件定義チーム」</a></td><td>N31（全体の見取り図・§2）、N50（全体の見取り図・§3・§4）、N52（全体の見取り図・§4・§5）</td></tr>
 <tr><td><a href="implementation/12-requirements-input.html">インプリメント設計「要件定義の入力・問合せ・用語集」</a></td><td>N50（冒頭・全体の見取り図・§1）、N51（全体の見取り図・§3）</td></tr>
@@ -899,7 +899,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>方針</td><td><strong>未決がはみ出すことは許容する。ただし台帳に載っていないものは「決まった」ものとして扱われる</strong></td></tr>
 <tr><td>関連</td><td><a href="pj-operation-guide.html">PJ 運営ガイド</a> / <a href="system-implementation-design.html">システムインプリメント設計</a> / <a href="requirements-deliverables.html">成果物一覧</a> / <a href="diagram-inventory.html">図の棚卸し（5W2H）</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 07:01</p>
+  <p class="updated">生成: 2027-01-01 08:22</p>
 </div>
 
 <div id="figBar">
