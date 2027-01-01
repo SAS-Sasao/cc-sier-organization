@@ -159,7 +159,8 @@ class Tools(unittest.TestCase):
             for t in ("Bash", "WebSearch"):
                 self.assertNotIn(t, a["tools"])
                 self.assertIn(t, a["disallowedTools"])
-            for t in ("mcp__*", "Read(/.git/**)", "Read(//proc/**)"):
+            # web-fetch の担当が居ると、主の会話の道具から WebFetch が外れ、巡回の仕方が変わる
+            for t in ("mcp__*", "Read(/.git/**)", "Read(//proc/**)", "Agent(web-fetch)"):
                 self.assertIn(t, a["disallowedTools"])
 
     def test_file_and_web_tools_are_allowed_only_by_place(self):
@@ -192,6 +193,11 @@ class Tools(unittest.TestCase):
             self.assertNotIn("WebFetch", a["tools"])
             self.assertIn("WebFetch", a["disallowedTools"])
             self.assertFalse([t for t in a["allowedTools"] if t.startswith("Web")])
+
+    def test_helpers_are_told_to_fetch_the_pages_first(self):
+        first = [s for s in steps(jobs(FLOWS["daily-digest-automation"])["ai"]) if ACTION in s][0]
+        self.assertIn("「取得方法」の項は、言い換えず、略さずに agent へ渡す", first)
+        self.assertEqual(first.count("**WebFetch ツールを第一選択**で使用"), 1)
 
     def test_repository_hooks_are_off(self):
         for name in FLOWS:
