@@ -284,6 +284,10 @@ class Verify(unittest.TestCase):
         self.assertEqual(len(got), 1)
         self.assertIn("40", got[0])
 
+    def test_one_thing_is_not_a_number_claim(self):
+        row = "| 1 | [テスト](https://a.example/2) | Zenn | 1つの画面の話で、１つずつ見る。 |"
+        self.assertEqual(collect.verify_md(self.md(row), self.CAND), [])
+
     def test_url_not_among_candidates_is_reported(self):
         row = "| 1 | [テスト](https://a.example/made-up) | Zenn | 話。 |"
         self.assertEqual(len(collect.verify_md(self.md(row), self.CAND)), 1)
