@@ -12,12 +12,13 @@
     "doc",
     "days"
   ],
-  "rows": 19665,
+  "rows": 19811,
   "kinds": {
     "digest": 19574,
     "analysis": 10,
     "catalog": 26,
-    "erp": 55
+    "erp": 55,
+    "method": 146
   },
   "digest_files": 259,
   "digest_from": "2026-03-21",

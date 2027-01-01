@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """知見の索引（docs/knowledge/index.jsonl）を作る。
 
-日次ダイジェスト・知見の解析・採用判断のカタログ・ERP の文書から、1 件 1 行の JSON Lines を作る。
+日次ダイジェスト・知見の解析・採用判断のカタログ・ERP の文書・方法の記事から、1 件 1 行の JSON Lines を作る。
 ほかのリポジトリの AI（クラウドのセッションを含む）が、語で引いて「日付・題・URL」を得るための物で、
 本文は持たない（要約の 1 行だけ）。引いた記事は原文を読むこと。索引の要約を出典にしない。
 
 使い方:
   python3 .claude/hooks/build-knowledge-index.py            # 作り直す
   python3 .claude/hooks/build-knowledge-index.py --check    # 今の索引が元の MD と食い違えば 1 で終わる
+  python3 .claude/hooks/build-knowledge-index.py --keep-methods-on-error
+                             # 毎朝の作り直し用。方法の記事の点検に落ちても、前回の索引の method の行を残して 0 で終わる
 
 行の形（schema 1）: 下の FIELDS。同じ URL のダイジェストの記事は 1 行にまとめ、最初に載った日を date、
 載った日数を days に入れる。Python 標準ライブラリだけで動く。
@@ -154,7 +156,130 @@ def catalog_rows(path: Path) -> list[dict]:
     return rows
 
 
-def build() -> tuple[list[dict], dict]:
+METHOD_LINES = ("原題", "URL", "要点", "使う時", "限界・反対の意見", "引く語")
+METHOD_META = re.compile(
+    r"^- 言語: (?P<lang>英語|日本語)／種別: (?P<type>[^／\n]+)／書き手: (?P<author>[^／\n]+)"
+    r"／日付: (?P<date>[^／\n]+)／読んだ範囲: (?P<read>[^／\n]+)／読んだ日: \S+", re.M)
+SE_HOST = re.compile(r"(?:^|\.)(?:stackexchange|stackoverflow)\.com$")
+SE_ANSWERER = re.compile(r"回答者?[\s:：]+(?!なし|無し|未確認|不明)[^\s（）、,・]")
+READ_SCOPE = re.compile(r"(?:全文|要所)(?:（[^（）]+）)?")
+METHOD_HEAD = re.compile(r"^### (?P<id>[A-Z]{2}\d{2}) (?P<t>.+)$")
+
+
+class MethodError(ValueError):
+    """方法の記事の欄の欠け・番号や URL の重なり・引く語の片方の言語の欠け・回答者の欠け・読んだ範囲の形・海外の本数の不足。"""
+
+
+def method_rows(root: Path) -> list[dict]:
+    """docs/methods/<分野>.md の「### 番号 題」ごとに 1 行。README.md は入口なので読まない。
+
+    点検に 1 つでも落ちたら、全部の理由を並べて MethodError にする（一部だけの索引を作らない）。
+    同じ URL は分野の中では重ねない。別の分野では、同じ文書の別の章を 1 本にしてよい。
+    """
+    rows: list[dict] = []
+    bad: list[str] = []
+    ids: set[str] = set()
+    for path in sorted((root / "docs" / "methods").glob("*.md")):
+        if path.name == "README.md":
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as e:
+            bad.append(f"{path.name}: UTF-8 の文として読めない（{type(e).__name__}）")
+            continue
+        field = next((ln[2:].strip() for ln in text.splitlines() if ln.startswith("# ")), path.stem)
+        blocks = [b for b in re.split(r"(?m)^(?=### )", text) if b.startswith("### ")]
+        if not blocks:
+            bad.append(f"{path.name}: 記事（### の節）が無い")
+            continue
+        urls: dict[str, str] = {}
+        overseas = 0
+        for block in blocks:
+            head = METHOD_HEAD.match(block.splitlines()[0])
+            if not head:
+                bad.append(f"{path.name}: 見出しが「### 番号 題」の形でない: {block.splitlines()[0]}")
+                continue
+            eid = head["id"]
+            val = {}
+            for name in METHOD_LINES:
+                m = re.search(rf"(?m)^- {name}:[ \t]*(.*?)[ \t]*$", block)
+                val[name] = m[1] if m else ""
+            missing = [name for name in METHOD_LINES if not val[name]]
+            info = METHOD_META.search(block)
+            if not info:
+                missing.append("言語・種別・書き手・日付・読んだ範囲・読んだ日の行")
+            if missing:
+                bad.append(f"{path.name} {eid}: 欄が無いか形が違う: {'、'.join(missing)}")
+                continue
+            terms = val["引く語"]
+            if not (re.search(r"[A-Za-z]{2}", terms) and re.search(r"[ぁ-んァ-ヶ一-龠]", terms)):
+                bad.append(f"{path.name} {eid}: 引く語に日本語と英語の両方が要る: {terms}")
+            if eid in ids:
+                bad.append(f"{path.name}: 番号の重なり {eid}")
+            ids.add(eid)
+            try:
+                key = norm_url(val["URL"])
+                host = urlsplit(val["URL"]).hostname or ""
+            except ValueError:
+                bad.append(f"{path.name} {eid}: URL が読めない: {val['URL']}")
+                continue
+            if not READ_SCOPE.fullmatch(info["read"]):
+                bad.append(f"{path.name} {eid}: 読んだ範囲は「全文」か「要所」（狭い時は（ ）で何を読んだかを添える）: {info['read']}")
+            if SE_HOST.search(host) and not SE_ANSWERER.search(info["author"]):
+                bad.append(f"{path.name} {eid}: Stack Exchange の物は書き手に回答者が要る（「質問 名前・回答 名前」）: {info['author']}")
+            if key in urls:
+                bad.append(f"{path.name}: URL の重なり {urls[key]} と {eid}: {val['URL']}")
+            urls[key] = eid
+            overseas += info["lang"] == "英語"
+            jt, orig = head["t"].strip(), val["原題"]
+            date = re.match(r"\d{4}-\d{2}-\d{2}", info["date"])
+            rows.append({
+                "date": date[0] if date else "", "kind": "method",
+                "title": clip(jt if jt == orig else f"{jt} ／ {orig}"), "url": val["URL"],
+                "source": clip(f"{info['type']}／{info['author']}"), "section": field,
+                # theme は引く語なので切り詰めない（切ると当たらなくなる）
+                "theme": val["引く語"], "summary": clip(val["要点"].split("。")[0] + "。"),
+                "doc": path.relative_to(root).as_posix(),
+            })
+        if overseas * 2 < len(blocks):
+            bad.append(f"{path.name}: 海外が半分未満（{len(blocks)} 本のうち {overseas} 本）")
+    if bad:
+        raise MethodError("方法の記事の点検に落ちた:\n  " + "\n  ".join(bad))
+    return rows
+
+
+def previous_method_rows(path: Path) -> tuple[list[dict], str]:
+    """前回の索引の method の行と、その状態の一言。読めない行は数えて飛ばし、ファイルが無ければ 0 行。"""
+    try:
+        lines = path.read_bytes().split(b"\n")
+    except OSError:
+        return [], "前回の索引が無いので、method の行は 0 行"
+    rows: list[dict] = []
+    unread = 0
+    for line in lines:
+        if not line.strip():
+            continue
+        try:
+            r = json.loads(line.decode("utf-8"))
+        except ValueError:
+            unread += 1
+            continue
+        if not isinstance(r, dict) or not all(isinstance(r.get(k), str) for k in FIELDS if k != "days"):
+            unread += 1
+            continue
+        if r["kind"] == "method":
+            rows.append(r)
+    note = f"前回の索引の method の {len(rows)} 行を残した"
+    return rows, note + (f"（前回の索引の読めない行 {unread}）" if unread else "")
+
+
+def warn(message: str) -> None:
+    """GitHub Actions の実行の画面に出る警告。改行と % は決まった形に直す。"""
+    print("::warning title=知見の索引::" + message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))
+
+
+def build(previous: Path | None = None) -> tuple[list[dict], dict]:
+    """previous（前回の索引）を渡すと、方法の記事の点検に落ちても、そこの method の行を使って作る。"""
     digest_dir = ROOT / ".companies" / ORG / "docs" / "daily-digest"
     merged: dict[str, dict] = {}
     files = sorted(digest_dir.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md"))
@@ -178,6 +303,14 @@ def build() -> tuple[list[dict], dict]:
     rows += cat
     erp = sorted(p for p in (ROOT / "docs" / "erp").rglob("*.md"))
     rows += [doc_row(p, "erp", "ERP の文書") for p in erp]
+    try:
+        rows += method_rows(ROOT)
+    except MethodError as e:
+        if previous is None:
+            raise
+        kept, note = previous_method_rows(previous)
+        warn(f"{e}\n{note}。記事を直すと次の作り直しで入れ替わる")
+        rows += kept
     for r in rows:
         r.setdefault("days", 1)
     rows = [{k: r.get(k, "") for k in FIELDS} for r in rows]
@@ -185,7 +318,7 @@ def build() -> tuple[list[dict], dict]:
     dates = [f.stem for f in files]
     meta = {
         "schema": SCHEMA, "fields": FIELDS, "rows": len(rows),
-        "kinds": {k: sum(1 for r in rows if r["kind"] == k) for k in ("digest", "analysis", "catalog", "erp")},
+        "kinds": {k: sum(1 for r in rows if r["kind"] == k) for k in ("digest", "analysis", "catalog", "erp", "method")},
         "digest_files": len(files), "digest_from": dates[0] if dates else "", "digest_to": dates[-1] if dates else "",
         "note": "要約は索引のための 1 行。出典にするときは url の原文を読む",
     }
@@ -200,8 +333,15 @@ def render(rows: list[dict], meta: dict) -> tuple[str, str]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true", help="作り直さず、今の索引が元と食い違えば 1 で終わる")
+    ap.add_argument("--keep-methods-on-error", action="store_true",
+                    help="方法の記事の点検に落ちても、前回の索引の method の行を残して作る（毎朝の作り直し用。--check では効かない）")
     a = ap.parse_args()
-    rows, meta = build()
+    keep = a.keep_methods_on_error and not a.check
+    try:
+        rows, meta = build(OUT_DIR / "index.jsonl" if keep else None)
+    except MethodError as e:
+        print(e, file=sys.stderr)
+        return 1
     body, meta_s = render(rows, meta)
     idx, mpath = OUT_DIR / "index.jsonl", OUT_DIR / "meta.json"
     if a.check:
