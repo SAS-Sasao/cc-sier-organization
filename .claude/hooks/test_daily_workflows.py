@@ -1,0 +1,231 @@
+"""毎日の 2 本の workflow で、文を読む段と書き込む段が分かれたままであることの試験（字を読むだけ。外へ出ない）。
+
+使い方: python3 -B -m unittest discover -s .claude/hooks -p 'test_*.py'
+"""
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+FLOWS = {n: (ROOT / ".github" / "workflows" / f"{n}.yml").read_text(encoding="utf-8")
+         for n in ("daily-digest-automation", "daily-todo-sync")}
+SOURCES = ROOT / ".companies" / "domain-tech-collection" / "masters" / "digest-sources.tsv"
+ACTION = "anthropics/claude-code-action@"
+
+
+def jobs(text):
+    body = text[text.index("\njobs:\n") + 7:]
+    parts = re.split(r"(?m)^  ([\w-]+):\n", body)
+    return dict(zip(parts[1::2], parts[2::2]))
+
+
+def permissions(job):
+    m = re.search(r"(?m)^    permissions:\n((?:      .+\n)+)", job)
+    return dict(ln.split("#")[0].strip().split(": ") for ln in m[1].splitlines()) if m else None
+
+
+def steps(job):
+    return re.split(r"(?m)^      - ", job[job.index("    steps:\n"):])[1:]
+
+
+def runs(text):
+    """run: の中身（1 行のものと、| で始まる塊）。"""
+    out, lines = [], text.split("\n")
+    for i, ln in enumerate(lines):
+        m = re.match(r"^(\s*)(?:- )?run: (.*)$", ln)
+        if not m:
+            continue
+        if m[2].strip() != "|":
+            out.append(m[2])
+            continue
+        depth, body = len(m[1]) + (2 if ln.lstrip().startswith("- ") else 0), []
+        for nxt in lines[i + 1:]:
+            if nxt.strip() and len(nxt) - len(nxt.lstrip()) <= depth:
+                break
+            body.append(nxt)
+        out.append("\n".join(body))
+    return out
+
+
+def args(step):
+    """claude_args の中の、旗ごとの値の並び。"""
+    block = step[step.index("claude_args: |"):]
+    out, flag = {}, None
+    for ln in block.splitlines()[1:]:
+        for a, b in re.findall(r'"([^"]*)"|(\S+)', ln):
+            tok = a or b
+            if tok.startswith("--"):
+                flag = tok[2:]
+                out.setdefault(flag, [])
+            elif flag:
+                out[flag] += tok.split(",")
+    return out
+
+
+class Split(unittest.TestCase):
+    def each(self):
+        for name, text in FLOWS.items():
+            with self.subTest(name):
+                yield name, text, jobs(text)
+
+    def test_only_one_job_runs_claude(self):
+        for _, _, js in self.each():
+            self.assertEqual([n for n, j in js.items() if ACTION in j], ["ai"])
+
+    def test_every_job_names_its_permissions_and_the_default_is_none(self):
+        for _, text, js in self.each():
+            self.assertRegex(text, r"(?m)^permissions: \{\}")
+            for n, j in js.items():
+                self.assertIsNotNone(permissions(j), n)
+                self.assertNotIn("id-token", str(permissions(j)))
+
+    def test_the_claude_job_can_only_read(self):
+        for _, _, js in self.each():
+            self.assertEqual(permissions(js["ai"]), {"contents": "read"})
+
+    def test_the_claude_job_holds_no_other_secret(self):
+        for _, _, js in self.each():
+            found = set(re.findall(r"secrets\.(\w+)", js["ai"]))
+            self.assertEqual(found, {"CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY"})
+            for s in steps(js["ai"]):
+                if ACTION in s:
+                    self.assertIn("github_token: ${{ github.token }}", s)
+                else:
+                    self.assertNotIn("secrets.", s)
+            head = js["ai"][:js["ai"].index("    steps:\n")]
+            self.assertNotIn("secrets.", head)
+            self.assertIn("persist-credentials: false", js["ai"])
+
+    def test_other_jobs_never_receive_the_claude_keys(self):
+        for _, _, js in self.each():
+            for n, j in js.items():
+                if n != "ai":
+                    for m in re.finditer(r"secrets\.(CLAUDE_CODE_OAUTH_TOKEN|ANTHROPIC_API_KEY)(.{6})", j):
+                        self.assertEqual(m[2], " != ''", n)
+
+    def test_the_project_key_is_only_where_it_is_used(self):
+        js = jobs(FLOWS["daily-todo-sync"])
+        for n, j in js.items():
+            uses = [s for s in re.split(r"(?m)^      - ", j) if re.search(r"secrets\.PROJECTS_PAT(?! != '')", s)]
+            self.assertEqual([s.splitlines()[0] for s in uses],
+                             {"bootstrap": ["name: Bootstrap Issues & Project v2"],
+                              "publish": ["name: Sync to Project v2"]}.get(n, []), n)
+
+    def test_only_the_last_jobs_can_write_and_a_dry_run_skips_them(self):
+        for name, _, js in self.each():
+            writers = {n for n, j in js.items() if "write" in permissions(j).values()}
+            self.assertEqual(writers, {"publish"} | ({"bootstrap"} if name == "daily-todo-sync" else set()))
+            head = js["publish"][:js["publish"].index("    steps:\n")]
+            self.assertRegex(head, r"(?m)^    if: .*github\.event\.inputs\.dry_run != 'true'")
+
+    def test_no_expression_inside_a_shell_script(self):
+        for _, text, _ in self.each():
+            self.assertTrue(runs(text))
+            for r in runs(text):
+                self.assertNotIn("${{", r)
+
+    def test_what_crosses_over_is_checked_in_both_jobs(self):
+        for name, _, js in self.each():
+            tool = "digest-result.py accept" if name == "daily-digest-automation" else "todo-result.py accept"
+            for n in ("check", "publish"):
+                self.assertIn(tool, js[n])
+                self.assertLess(js[n].index("name: result"), js[n].index(tool))
+
+
+class Tools(unittest.TestCase):
+    def calls(self, name):
+        return [args(s) for s in steps(jobs(FLOWS[name])["ai"]) if ACTION in s]
+
+    def every(self):
+        for name in FLOWS:
+            for n, a in enumerate(self.calls(name)):
+                with self.subTest(name, call=n):
+                    yield name, a
+
+    def test_no_shell_and_nothing_is_allowed_by_default(self):
+        for _, a in self.every():
+            self.assertEqual(a["permission-mode"], ["dontAsk"])
+            self.assertIn("strict-mcp-config", a)
+            for t in ("Bash", "WebSearch"):
+                self.assertNotIn(t, a["tools"])
+                self.assertIn(t, a["disallowedTools"])
+            for t in ("mcp__*", "Read(/.git/**)", "Read(//proc/**)"):
+                self.assertIn(t, a["disallowedTools"])
+
+    def test_file_and_web_tools_are_allowed_only_by_place(self):
+        for _, a in self.every():
+            for t in a["allowedTools"]:
+                self.assertRegex(t, r"^(Task|(Read|Edit|WebFetch)\(.+\))$")
+                self.assertNotRegex(t, r"~|/proc|runner\.temp|_temp|/home")
+                if t.startswith("Edit("):
+                    self.assertNotIn("*", t)
+
+    def test_what_claude_may_write(self):
+        org = "/.companies/${{ env.ORG_SLUG }}"
+        for a in self.calls("daily-digest-automation"):
+            self.assertEqual([t for t in a["allowedTools"] if t.startswith("Edit(")],
+                             [f"Edit({org}/docs/daily-digest/${{{{ needs.prep.outputs.date_jst }}}}.md)",
+                              f"Edit({org}/.task-log/${{{{ needs.prep.outputs.task_id }}}}.md)"])
+        for a in self.calls("daily-todo-sync"):
+            edits = [t for t in a["allowedTools"] if t.startswith("Edit(")]
+            self.assertEqual(len(edits), 4)
+            self.assertIn("Edit(//tmp/signals/top-n.json)", edits)
+            for e in edits:
+                self.assertTrue(e == "Edit(//tmp/signals/top-n.json)" or (ROOT / e[6:-1]).is_file(), e)
+
+    def test_web_is_limited_to_the_sources(self):
+        rows = [ln.split("\t") for ln in SOURCES.read_text(encoding="utf-8").splitlines() if ln and ln[0] != "#"]
+        hosts = {h for r in rows for h in r[3].split(",")}
+        first, *rest = self.calls("daily-digest-automation")
+        self.assertEqual({t[16:-1] for t in first["allowedTools"] if t.startswith("WebFetch(")}, hosts)
+        for a in rest + self.calls("daily-todo-sync"):
+            self.assertNotIn("WebFetch", a["tools"])
+            self.assertIn("WebFetch", a["disallowedTools"])
+            self.assertFalse([t for t in a["allowedTools"] if t.startswith("Web")])
+
+    def test_repository_hooks_are_off(self):
+        for name in FLOWS:
+            for s in steps(jobs(FLOWS[name])["ai"]):
+                if ACTION in s:
+                    self.assertIn('"disableAllHooks": true', s)
+
+
+class Unchanged(unittest.TestCase):
+    """分ける前から変えない決め。"""
+
+    def has(self, name, *phrases):
+        for p in phrases:
+            with self.subTest(name, phrase=p):
+                self.assertIn(p, FLOWS[name])
+
+    def test_digest(self):
+        self.has("daily-digest-automation", '- cron: "30 22 * * *"', "group: daily-digest-automation", "cancel-in-progress: false",
+                 "      force:\n", "      dry_run:\n", "--model claude-opus-4-6", "--max-turns 150",
+                 'CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"', "本日分 MD 既存のためスキップ",
+                 '--title "feat: 日次ダイジェスト ${DATE_JST} [${ORG_SLUG}] (auto)"', '--label "daily-digest-automation"',
+                 'gh pr merge "$PR_NUMBER" --squash --delete-branch',
+                 '--title "[${ORG_SLUG}] 日次ダイジェスト ${DATE_JST} (${DOW_JP}) - auto"',
+                 'git commit -m "chore: ダッシュボード更新 [daily-digest-automation] (${DATE_JST})"',
+                 "general-purpose` agent（tech・retail・method）を並列起動")
+
+    def test_todo(self):
+        self.has("daily-todo-sync", '- cron: "0 20 * * *"', "group: daily-todo-sync", "cancel-in-progress: false",
+                 "      mode:\n", "      dry_run:\n", "      top_n:\n", "--model claude-opus-4-6", "--max-turns 80",
+                 "bash .claude/hooks/bootstrap-todo-issues.sh", 'bash .claude/hooks/sync-board.sh "$org"',
+                 '--title "chore: WBS & board 自動同期 (${DATE_JST})"', '--label "daily-todo-sync"',
+                 'gh pr merge "$PR_NUMBER" --squash --delete-branch')
+
+    def test_the_tracking_issue_is_told_even_after_a_failure(self):
+        for name, text in FLOWS.items():
+            with self.subTest(name):
+                publish = jobs(text)["publish"]
+                head = publish[:publish.index("    steps:\n")]
+                self.assertIn("!cancelled()", head)
+                step = next(s for s in steps(publish) if s.startswith("name: Update tracking issue"))
+                self.assertIn("if: always() && !cancelled()", step)
+                self.assertIn("contains(needs.*.result, 'failure')", step)
+                self.assertIn("contains(needs.*.result, 'cancelled')", step)
+
+
+if __name__ == "__main__":
+    unittest.main()
