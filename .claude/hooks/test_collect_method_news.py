@@ -3,11 +3,14 @@
 使い方: python3 -B -m unittest discover -s .claude/hooks -p 'test_*.py'
 """
 import datetime
+import gzip
 import importlib.util
 import json
 import tempfile
+import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 _spec = importlib.util.spec_from_file_location(
     "collect_method_news", Path(__file__).resolve().parent / "collect-method-news.py")
@@ -261,6 +264,52 @@ class Deadline(unittest.TestCase):
         got, unread = collect.add_leads(rows, f, limit=5, pause=False, deadline=150, clock=lambda: now[0])
         self.assertEqual(len(got), 2)
         self.assertEqual(unread, [])
+
+
+class Limits(unittest.TestCase):
+    """壊れた頁や大きすぎる応答で、時間と記憶を使い切らない。"""
+
+    def test_pages_with_unclosed_tags_stay_fast(self):
+        pages = {"nav": "<nav>" * 20000, "article": "<article >" * 10000, "lt": "<" * 50000}
+        for name, page in pages.items():
+            with self.subTest(name):
+                start = time.monotonic()
+                collect.lead_text(page, 500)
+                self.assertLess(time.monotonic() - start, 2.0)
+        start = time.monotonic()
+        with self.assertRaises(ValueError):
+            collect.parse_updates("<main " * 20000 + "<" * 50000, "https://a.example/", "x")
+        self.assertLess(time.monotonic() - start, 2.0)
+
+    def test_closed_blocks_are_removed_and_unclosed_ones_keep_their_text(self):
+        page = "<body><nav>x</nav><p>a</p><nav>y <p>b</p><script>z</script></body>"
+        self.assertEqual(collect.lead_text(page, 100), "a y b")
+
+    def test_gzip_is_not_expanded_without_limit(self):
+        resp = mock.MagicMock(status=200, headers={})
+        resp.__enter__.return_value = resp
+        resp.read.return_value = gzip.compress(b"a" * (collect.MAX_BYTES + 1_000_000))
+        with mock.patch.object(collect.urllib.request, "urlopen", return_value=resp):
+            _, text = collect.http_fetch("https://a.example/")
+        self.assertEqual(len(text), collect.MAX_BYTES)
+
+    def test_article_robots_checks_stop_at_their_deadline(self):
+        now, asked = [0.0], []
+        three = HB.replace("</rdf:RDF>", "".join(
+            f'<item><title>ERP {h}</title><link>https://{h}.example/1</link><dc:date>2026-12-30T01:00:00Z</dc:date></item>'
+            for h in ("c", "d")) + "</rdf:RDF>")
+
+        def f(url):
+            if not url.endswith("/robots.txt"):
+                return 200, three
+            if "hatena" not in url:
+                asked.append(url)
+                now[0] += 100
+            return 200, ""
+        c = config()
+        c["queries"] = [q for q in c["queries"] if q["kind"] == "hatena"]
+        r = collect.run(c, f, D, 7, set(), pause=False, robots_deadline=150, clock=lambda: now[0])
+        self.assertEqual((len(asked), len(r["items"]), r["dropped"].get("時間切れ")), (2, 2, 1))
 
 
 class Verify(unittest.TestCase):
