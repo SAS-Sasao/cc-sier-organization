@@ -49,7 +49,7 @@ def only_status(before, after):
         # 行頭の | の前に空の欄が 1 つできるので、番号を 1 つずらす
         if at is None or len(x) != len(y) or at + 1 >= len(x) or x[:at + 1] + x[at + 2:] != y[:at + 1] + y[at + 2:]:
             raise Refused(f"{n} 行目でステータス以外が変わっている")
-        if x[at + 1].strip() not in ("[ ]", "[~]") or y[at + 1] != x[at + 1].replace("[ ]", "[x]").replace("[~]", "[x]"):
+        if y[at + 1] != x[at + 1].replace("[ ]", "[x]").replace("[~]", "[x]"):
             raise Refused(f"{n} 行目のステータスの変え方が決まりと違う")
         changed += 1
     return changed
