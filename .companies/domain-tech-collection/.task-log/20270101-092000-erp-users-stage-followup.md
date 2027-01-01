@@ -8,7 +8,7 @@ started: "2027-01-01T09:20:00"
 completed: "2027-01-01T09:42:50"
 request: "ERP の利用者の会社と段の名前の直しで、独立レビューに残った指摘 11 件を直す"
 issue_number: 1227
-pr_number: null
+pr_number: 1228
 subagents: [general-purpose]
 l0_gate: pass
 l0_retries: 0
