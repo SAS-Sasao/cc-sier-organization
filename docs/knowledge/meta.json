@@ -12,15 +12,15 @@
     "doc",
     "days"
   ],
-  "rows": 19601,
+  "rows": 19665,
   "kinds": {
-    "digest": 19528,
+    "digest": 19574,
     "analysis": 10,
     "catalog": 26,
-    "erp": 37
+    "erp": 55
   },
-  "digest_files": 258,
+  "digest_files": 259,
   "digest_from": "2026-03-21",
-  "digest_to": "2026-12-31",
+  "digest_to": "2027-01-01",
   "note": "要約は索引のための 1 行。出典にするときは url の原文を読む"
 }
