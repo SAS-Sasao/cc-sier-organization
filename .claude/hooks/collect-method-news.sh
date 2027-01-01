@@ -15,7 +15,7 @@ rc=0
 timeout -k 10 "$limit" python3 -B "$collector" \
   --keywords ".companies/${org}/masters/digest-method-keywords.tsv" \
   --digest-dir ".companies/${org}/docs/daily-digest" \
-  --date "$date" --days 7 --top 5 --lead 900 --budget $((limit * 8 / 10)) \
+  --date "$date" --days 7 --top 5 --lead 700 --budget $((limit * 8 / 10)) \
   --out "$out" || rc=$?
 
 count=$(python3 -c 'import json, sys
