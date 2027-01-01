@@ -3,10 +3,14 @@
 
 使い方: python3 -B -m unittest discover -s .claude/hooks -p 'test_*.py'
 """
+import contextlib
 import importlib.util
+import io
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HOOK = Path(__file__).resolve().parent / "build-knowledge-index.py"
 _spec = importlib.util.spec_from_file_location("knowledge_index", HOOK)
@@ -135,9 +139,130 @@ class MethodRowsTest(unittest.TestCase):
         self.assertEqual(meta["kinds"]["method"], 1)
 
 
+class KeepMethodsOnErrorTest(unittest.TestCase):
+    """毎朝の作り直し（--keep-methods-on-error）は、方法の記事の誤りで止まらない。手元と --check は不合格にする。"""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.methods = self.root / "docs" / "methods"
+        self.methods.mkdir(parents=True)
+        self.digests = self.root / ".companies" / ki.ORG / "docs" / "daily-digest"
+        self.digests.mkdir(parents=True)
+        self.out = self.root / "docs" / "knowledge"
+        for name, value in (("ROOT", self.root), ("OUT_DIR", self.out)):
+            patcher = mock.patch.object(ki, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        self.article = self.methods / "a.md"
+        self.article.write_text(doc(entry()), encoding="utf-8")
+        self.digest("2027-01-01", "https://example.com/news1")
+
+    def digest(self, date, url):
+        (self.digests / f"{date}.md").write_text(f"## 技術\n\n- **[記事]({url})** — 要約\n", encoding="utf-8")
+
+    def run_main(self, *args):
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(ki.sys, "argv", ["x", *args]), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = ki.main()
+        return code, out.getvalue(), err.getvalue()
+
+    def index(self):
+        text = (self.out / "index.jsonl").read_text(encoding="utf-8")
+        return [json.loads(ln) for ln in text.split("\n") if ln]
+
+    def of_kind(self, kind):
+        return [r for r in self.index() if r["kind"] == kind]
+
+    def breakages(self):
+        return {
+            "欄の欠け": doc(entry(drop="要点")).encode(),
+            "URL の重なり": doc(entry(), entry("AA02")).encode(),
+            "UTF-8 でない": b"# \xff\xfe\n",
+            "URL が読めない": doc(entry(url="https://[")).encode(),
+        }
+
+    def test_error_keeps_previous_method_rows_and_updates_the_rest(self):
+        for name, broken in self.breakages().items():
+            with self.subTest(name=name):
+                self.article.write_text(doc(entry()), encoding="utf-8")
+                self.assertEqual(self.run_main()[0], 0)
+                before = self.of_kind("method")
+                self.article.write_bytes(broken)
+                self.digest("2027-01-02", "https://example.com/news2")
+                code, out, _ = self.run_main("--keep-methods-on-error")
+                self.assertEqual(code, 0)
+                self.assertEqual(self.of_kind("method"), before)
+                self.assertEqual(len(self.of_kind("digest")), 2)
+                warnings = [ln for ln in out.splitlines() if ln.startswith("::warning")]
+                self.assertEqual(len(warnings), 1, out)
+                self.assertIn("a.md", warnings[0])
+                meta = json.loads((self.out / "meta.json").read_text(encoding="utf-8"))
+                self.assertEqual(meta["kinds"]["method"], 1)
+
+    def test_without_the_flag_an_error_writes_nothing(self):
+        self.run_main()
+        before = (self.out / "index.jsonl").read_bytes()
+        for name, broken in self.breakages().items():
+            with self.subTest(name=name):
+                self.article.write_bytes(broken)
+                code, out, err = self.run_main()
+                self.assertEqual(code, 1)
+                self.assertIn("a.md", err)
+                self.assertNotIn("::warning", out)
+                self.assertEqual((self.out / "index.jsonl").read_bytes(), before)
+
+    def test_check_stays_strict_even_with_the_flag(self):
+        self.run_main()
+        self.article.write_text(doc(entry(drop="要点")), encoding="utf-8")
+        self.assertEqual(self.run_main("--check")[0], 1)
+        self.assertEqual(self.run_main("--check", "--keep-methods-on-error")[0], 1)
+
+    def test_no_previous_index(self):
+        """前回の索引が無ければ、method の行は 0 行にして、ほかの行は作る。"""
+        self.article.write_text(doc(entry(drop="要点")), encoding="utf-8")
+        code, out, _ = self.run_main("--keep-methods-on-error")
+        self.assertEqual(code, 0)
+        self.assertEqual(self.of_kind("method"), [])
+        self.assertEqual(len(self.of_kind("digest")), 1)
+        self.assertIn("前回の索引が無い", out)
+
+    def test_broken_previous_index(self):
+        """前回の索引が壊れていれば、読める method の行だけを残す。読める行が無ければ 0 行。"""
+        self.run_main()
+        good = [ln for ln in (self.out / "index.jsonl").read_bytes().split(b"\n") if b'"kind":"method"' in ln]
+        junk = [b"<<<<<<< HEAD", b"\xff\xfe", b"[1]", b'{"kind":"method"}']
+        self.article.write_text(doc(entry(drop="要点")), encoding="utf-8")
+        for name, lines, kept in (("読める行あり", junk + good, 1), ("読める行なし", junk, 0)):
+            with self.subTest(name=name):
+                (self.out / "index.jsonl").write_bytes(b"\n".join(lines) + b"\n")
+                code, out, _ = self.run_main("--keep-methods-on-error")
+                self.assertEqual(code, 0)
+                self.assertEqual(len(self.of_kind("method")), kept)
+                self.assertEqual(len(self.of_kind("digest")), 1)
+                self.assertIn("読めない行", out)
+
+    def test_flag_changes_nothing_without_errors(self):
+        self.run_main()
+        plain = (self.out / "index.jsonl").read_bytes()
+        code, out, _ = self.run_main("--keep-methods-on-error")
+        self.assertEqual(code, 0)
+        self.assertNotIn("::warning", out)
+        self.assertEqual((self.out / "index.jsonl").read_bytes(), plain)
+
+
 class RepositoryMethodsTest(unittest.TestCase):
     def test_committed_documents_pass(self):
         ki.method_rows(ki.ROOT)
+
+    def test_daily_workflow_keeps_method_rows(self):
+        """毎朝の作り直しだけが --keep-methods-on-error を使う。外すと、記事 1 本の誤りで朝の PR が出なくなる。"""
+        flows = ki.ROOT / ".github" / "workflows"
+        calls = {p.name: ln.strip() for p in flows.glob("*.yml") for ln in p.read_text(encoding="utf-8").splitlines()
+                 if "build-knowledge-index.py" in ln and ln.strip().startswith("python3")}
+        self.assertTrue(calls["daily-digest-automation.yml"].endswith("--keep-methods-on-error"))
+        self.assertEqual([n for n, c in calls.items() if "--keep-methods-on-error" in c], ["daily-digest-automation.yml"])
 
 
 if __name__ == "__main__":
