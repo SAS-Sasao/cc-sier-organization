@@ -524,7 +524,8 @@ jobs:
 
           # 知見の索引（docs/knowledge/）を当日の MD を含めて作り直し、ダイジェストと同じ PR に入れる
           # （main 直コミットにしない。ERP・解析の文書の変更は次の朝の PR で入る。形は docs/knowledge/README.md）
-          python3 .claude/hooks/build-knowledge-index.py
+          # 方法の記事の誤りでは朝の PR を止めない（警告を出し、前回の method の行を残す。不合格にするのは PR の CI）
+          python3 .claude/hooks/build-knowledge-index.py --keep-methods-on-error
           git add docs/knowledge/index.jsonl docs/knowledge/meta.json
 
           COMMIT_MSG=$(cat <<EOF
