@@ -503,20 +503,23 @@ jobs:
             fi
           done
           CHANGED=$(git diff --stat -- '.companies/**/wbs*.md' '.companies/**/*wbs*.md' '.companies/**/board.md')
+          # publish の「Commit WBS changes as PR」と同じ順に動かし、PR が出るかを見る
+          git diff --name-only -- '.companies/**/wbs*.md' '.companies/**/*wbs*.md' '.companies/**/board.md' | xargs -r git add
+          git -c user.name=check -c user.email=check@example.invalid stash --include-untracked > /dev/null 2>&1 || true
           {
             echo "## 出すはずの物（dry_run のため、どれも送っていない）"
             echo
             echo "- WBS: [x] に変えた行 ${APPLIED} / 捨てたファイル ${REJECTED}"
             echo "- top-n.json: ${TOP_COUNT} 件"
-            if [ -n "$CHANGED" ]; then
+            if ! git diff --cached --quiet; then
               echo "- PR: chore: WBS & board 自動同期 (${DATE_JST})（札 daily-todo-sync）"
             else
-              echo "- PR: なし（WBS と board.md に変更なし）"
+              echo "- PR: なし（commit する物が残らない）"
             fi
             echo "- 追跡の Issue のコメント: 1 件"
             echo
             echo '```'
-            echo "$CHANGED"
+            echo "作業場所の変化: ${CHANGED:-なし}"
             cat /tmp/signals/top-n.json 2>/dev/null || true
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
