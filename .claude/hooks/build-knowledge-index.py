@@ -162,7 +162,7 @@ METHOD_HEAD = re.compile(r"^### (?P<id>[A-Z]{2}\d{2}) (?P<t>.+)$")
 
 
 class MethodError(ValueError):
-    """方法の記事の欄の欠け・番号や URL の重なり・海外の本数の不足。"""
+    """方法の記事の欄の欠け・番号や URL の重なり・引く語の片方の言語の欠け・海外の本数の不足。"""
 
 
 def method_rows(root: Path) -> list[dict]:
@@ -202,6 +202,9 @@ def method_rows(root: Path) -> list[dict]:
             if missing:
                 bad.append(f"{path.name} {eid}: 欄が無いか形が違う: {'、'.join(missing)}")
                 continue
+            terms = val["引く語"]
+            if not (re.search(r"[A-Za-z]{2}", terms) and re.search(r"[ぁ-んァ-ヶ一-龠]", terms)):
+                bad.append(f"{path.name} {eid}: 引く語に日本語と英語の両方が要る: {terms}")
             if eid in ids:
                 bad.append(f"{path.name}: 番号の重なり {eid}")
             ids.add(eid)
