@@ -71,7 +71,7 @@ class Wrapper(unittest.TestCase):
         body = "import json; open(out, 'w').write(json.dumps({'items': [], 'failed': [], 'argv': sys.argv}))"
         _, data = self.run_wrapper(body)
         argv = data.get("argv", [])
-        self.assertEqual([argv[argv.index(k) + 1] for k in ("--top", "--lead") if k in argv], ["5", "900"])
+        self.assertEqual([argv[argv.index(k) + 1] for k in ("--top", "--lead") if k in argv], ["5", "700"])
 
 
 def step_script(name):
