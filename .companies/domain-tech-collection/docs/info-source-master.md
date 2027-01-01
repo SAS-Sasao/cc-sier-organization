@@ -3,7 +3,7 @@
 > ドメイン知識・技術スタック日次収集のための情報ソース一覧
 
 - **作成日**: 2026-03-21
-- **最終更新日**: 2026-03-23
+- **最終更新日**: 2027-01-01
 - **対象組織**: domain-tech-collection
 - **更新ポリシー**: 月次で見直し。ソースの廃止・URL変更・新規有力ソースの追加を確認する
 
@@ -25,6 +25,7 @@
   - [B5. アーキテクチャ・設計](#b5-アーキテクチャ設計)
   - [B6. OSS・開発者コミュニティ](#b6-oss開発者コミュニティ)
   - [B7. 企業テックブログ（国内SIer・ベンダー）](#b7-企業テックブログ国内sierベンダー)
+  - [B8. 方法・業務システム・UI/UX（台本が読む源）](#b8-方法業務システムuiux台本が読む源)
 - [C. 日次収集の優先度ガイド](#c-日次収集の優先度ガイド)
 - [D. 運用ルール](#d-運用ルール)
 
@@ -77,8 +78,9 @@
 | 富士通 小売業向けソリューション | https://www.fujitsu.com/jp/solutions/industry/retail/ | POS・基幹系・流通向けシステム事例。国内小売業の主要SIer事例。 | 不定期 | 日本語 |
 | AWS 小売業向け事例 | https://aws.amazon.com/jp/solutions/retail/ | 国内外小売業向けクラウド活用事例。需要予測・個人化・SC最適化。 | 不定期 | 日本語 |
 | Google Cloud 小売業向け | https://cloud.google.com/solutions/retail | Recommendations AI・Vision AI等の小売応用事例。 | 不定期 | 日本語/英語 |
-| ZOZO テックブログ | https://techblog.zozo.com | ファッションEC特有のサイズ推薦・在庫最適化・推薦エンジンの技術詳細。 | 週次 | 日本語 |
 | LayerX テックブログ | https://tech.layerx.co.jp | 調達・経理DX視点の事例。小売企業への導入事例を含む。 | 週次 | 日本語 |
+
+- 外した源: ZOZO テックブログ（techblog.zozo.com）。robots.txt が AI 系の名の取得を断るため、2027-01-01 に毎朝の巡回から外した。
 
 ### A5. 調査レポート・ホワイトペーパー
 
@@ -166,6 +168,27 @@
 | Yahoo! JAPAN Tech Blog | https://techblog.yahoo.co.jp | 大規模トラフィック処理・データ基盤・AI活用の事例。 | 週次 | 日本語 |
 | Mercari Engineering Blog | https://engineering.mercari.com/blog/ | マイクロサービス・SRE・データプラットフォームの実践事例。 | 週次 | 日本語/英語 |
 | NRI デジタル技術ブログ | https://www.nri-digital.jp/tech/ | 金融・公共分野でのクラウド・DX推進事例。 | 不定期 | 日本語 |
+
+### B8. 方法・業務システム・UI/UX（台本が読む源）
+
+ダイジェストの A7〜A10 の材料。毎朝 `.claude/hooks/collect-method-news.py` が読む。読む源と探す語の正本は `masters/digest-method-keywords.tsv` である。robots.txt は実行のたびに読み、`*` か AI 系の名を断る所は取りに行かない。
+
+2027-01-01 に足した候補の利用条件（各社の頁を読んだ結果。「未確認」は、読んだ頁に該当する定めを見つけられなかったことを表す）:
+
+| 源 | 扱い | 読んだ頁 | 自動の取得 | 要約の紹介 | リンク |
+|----|------|----------|------------|------------|--------|
+| MonotaRO Tech Blog | 入れた | tech-blog.monotaro.com、corp.monotaro.com | 未確認 | 未確認 | 未確認 |
+| ラクス エンジニアブログ | 入れた | tech-blog.rakus.co.jp、rakus.co.jp | 未確認 | 未確認 | 未確認 |
+| freee Developers Hub | 入れた | developers.freee.co.jp、corp.freee.co.jp | 未確認 | 未確認 | 未確認 |
+| Money Forward Developers Blog | 入れた | moneyforward-dev.jp、corp.moneyforward.com | 未確認 | 未確認 | 未確認 |
+| Cybozu Inside Out | 入れた | blog.cybozu.io、cybozu.co.jp | 未確認 | 未確認 | 未確認 |
+| Goodpatch Blog | 入れた | goodpatch.com | 未確認 | 未確認 | 未確認 |
+| U-Site | 入れた | u-site.jp/about、iid.co.jp/company | 未確認 | 未確認 | 未確認 |
+| IT Leaders | 入れた | it.impress.co.jp/list/info/terms、impress.co.jp/sitepolicy.html | 未確認 | 定めなし（転載・複製・改変は禁止） | 可（画像とフレーム内の表示を除く） |
+| デジタル庁デザインシステム | 入れた | design.digital.go.jp/dads/introduction/notices/、digital.go.jp/copyright-policy | 未確認 | 可（公共データ利用規約。出典と加工した旨を書く） | 可 |
+| MONOist | 外した | monoist.itmedia.co.jp/mn/subtop/info/rule/、corp.itmedia.co.jp/media/rss_condition/ | 未確認 | RSS の抜粋・翻案を禁止 | 営利目的などを除いて可 |
+
+MonotaRO・ラクス・freee・Money Forward・Cybozu のブログは、はてなブログを使っている。はてなの利用規約は、機械的な手段でアクセスする者も利用者に含め、過剰な負荷をかける利用にはアクセスの遮断がありうるとする。台本は同じ相手への要求を 3 秒以上あける。
 
 ---
 

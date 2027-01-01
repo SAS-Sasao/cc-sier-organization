@@ -1,0 +1,268 @@
+# 種類	分野	値	備考（field は節の番号、feed・updates は源の名前、trust は題の語が無くても採る）
+field	pm	プロジェクト管理	A7
+field	test	テスト	A7
+field	mig	移行	A7
+field	arch	システム構成	A8
+field	erp	ERP	A9
+field	sales	販売管理	A9:30
+field	prod	生産管理	A9
+field	hr	人事給与	A9:30
+field	uiux	UI/UX	A10
+hatena	pm	プロジェクト管理	
+hatena	pm	プロジェクトマネジメント	
+hatena	pm	要件定義	
+zenn	pm	projectmanagement	
+zenn	pm	要件定義	
+qiita	pm	プロジェクト管理	
+qiita	pm	プロジェクトマネジメント	
+qiita	pm	要件定義	
+hatena	test	テスト設計	
+hatena	test	ソフトウェアテスト	
+zenn	test	test	
+zenn	test	qa	
+qiita	test	テスト設計	
+qiita	test	ソフトウェアテスト	
+qiita	test	QA	
+hatena	mig	システム移行	
+hatena	mig	データ移行	
+zenn	mig	migration	
+qiita	mig	移行	
+qiita	mig	データ移行	
+hatena	arch	システム構成	
+hatena	arch	アーキテクチャ設計	
+zenn	arch	architecture	
+zenn	arch	システム設計	
+qiita	arch	アーキテクチャ	
+qiita	arch	システム設計	
+hatena	erp	ERP	
+hatena	erp	基幹システム	
+zenn	erp	erp	
+zenn	erp	sap	
+qiita	erp	ERP	
+qiita	erp	SAP	
+hatena	sales	販売管理	
+hatena	sales	受発注	
+zenn	sales	販売管理	
+qiita	sales	販売管理	
+hatena	prod	生産管理	
+hatena	prod	製造業 システム	
+zenn	prod	生産管理	
+zenn	prod	製造業	
+qiita	prod	生産管理	
+qiita	prod	製造業	
+hatena	hr	人事システム	
+hatena	hr	給与計算	
+hatena	hr	タレントマネジメント	
+zenn	hr	hr	
+zenn	hr	人事	
+qiita	hr	人事システム	
+qiita	hr	給与計算	
+hatena	uiux	UIデザイン	
+hatena	uiux	UX	
+hatena	uiux	アクセシビリティ	
+hatena	uiux	デザインシステム	
+zenn	uiux	ui	
+zenn	uiux	ux	
+zenn	uiux	a11y	
+zenn	uiux	designsystem	
+qiita	uiux	UI	
+qiita	uiux	UX	
+qiita	uiux	アクセシビリティ	
+qiita	uiux	デザインシステム	
+word	pm	プロジェクト管理	
+word	pm	プロジェクト.?マネ	
+word	pm	(?<![A-Za-z])PM[Oo]?(?![A-Za-z])	
+word	pm	要件定義	
+word	pm	見積	
+word	pm	工数	
+word	pm	進捗	
+word	pm	炎上	
+word	pm	スケジュール	
+word	pm	(?<![A-Za-z])WBS(?![A-Za-z])	
+word	pm	スクラム	
+word	pm	振り返り会	
+word	pm	ステークホルダ	
+word	pm	仕様変更	
+word	pm	変更管理	
+word	pm	チケット管理	
+word	pm	プロジェクト(を|の)(失敗|立て直|進め)	
+word	test	(?<!コン)(?<!プロ)テスト	
+word	test	(?<![A-Za-z])QA(?![A-Za-z])	
+word	test	品質保証	
+word	test	品質管理.*ソフト	
+word	test	(?<![A-Za-z])E2E(?![A-Za-z])	
+word	test	受け?入れ	
+word	test	検証の	
+word	test	不具合	
+word	test	バグ票	
+word	mig	移行	
+word	mig	リプレ[ーイ]ス	
+word	mig	マイグレーション	
+word	mig	(?<![A-Za-z])migrat	
+word	mig	刷新	
+word	mig	脱(オンプレ|レガシー|ホスト|COBOL)	
+word	mig	レガシー	
+word	arch	アーキテクチャ	
+word	arch	システム構成	
+word	arch	構成図	
+word	arch	マイクロサービス	
+word	arch	モノリス	
+word	arch	モジュラー	
+word	arch	疎結合	
+word	arch	冗長化	
+word	arch	可用性	
+word	arch	システム設計	
+word	arch	ドメイン駆動	
+word	arch	イベント駆動	
+word	arch	非機能	
+word	erp	(?<![A-Za-z])ERP(?![A-Za-z])	
+word	erp	(?<![A-Za-z])SAP(?![A-Za-z])	
+word	erp	S/4	
+word	erp	基幹(系|システム|業務)	
+word	erp	Dynamics ?365	
+word	erp	NetSuite	
+word	erp	Odoo	
+word	erp	会計システム	
+word	sales	販売管理	
+word	sales	受発注	
+word	sales	受注	
+word	sales	発注	
+word	sales	在庫管理	
+word	sales	請求(書|管理|業務)	
+word	sales	(?<![A-Za-z])EDI(?![A-Za-z])	
+word	sales	売掛	
+word	sales	与信	
+word	prod	生産管理	
+word	prod	生産計画	
+word	prod	(?<![A-Za-z])MES(?![A-Za-z])	
+word	prod	(?<![A-Za-z])MRP(?![A-Za-z])	
+word	prod	部品表	
+word	prod	(?<![A-Za-z])BOM(?![A-Za-z])	
+word	prod	製造(業|現場|実行)	
+word	prod	工程管理	
+word	prod	原価管理	
+word	prod	所要量	
+word	hr	人事	
+word	hr	給与	
+word	hr	勤怠	
+word	hr	労務	
+word	hr	(?<![A-Za-z])HCM(?![A-Za-z])	
+word	hr	タレントマネジメント	
+word	hr	年末調整	
+word	hr	社会保険	
+word	uiux	(?<![A-Za-z])UI(?![A-Za-z])	
+word	uiux	(?<![A-Za-z])UX(?![A-Za-z])	
+word	uiux	(?<![A-Za-z])UI/?UX(?![A-Za-z])	
+word	uiux	アクセシビリティ	
+word	uiux	(?<![A-Za-z])a11y	
+word	uiux	(?<![A-Za-z])WCAG	
+word	uiux	ユーザビリティ	
+word	uiux	使いやすさ	
+word	uiux	デザインシステム	
+word	uiux	フォーム	
+word	uiux	入力欄	
+word	uiux	画面設計	
+word	uiux	画面の(設計|デザイン)	
+word	uiux	エラーメッセージ	
+word	uiux	可読性.*(文字|画面)	
+word	uiux	モーダル	
+word	uiux	情報設計	
+feed	*	https://dev.classmethod.jp/feed/	DevelopersIO
+feed	*	https://tech.layerx.co.jp/feed	LayerX
+feed	*	https://tech.smarthr.jp/feed	SmartHR
+feed	*	https://zenn.dev/p/ubie_dev/feed	Ubie
+feed	*	https://zenn.dev/p/loglass/feed	ログラス
+feed	*	https://techblog.tver.co.jp/feed	TVer
+feed	*	https://blog.kuniwak.com/feed	kuniwak
+feed	*	https://future-architect.github.io/atom.xml	フューチャー
+feed	*	https://tech-blog.monotaro.com/feed	MonotaRO
+feed	*	https://tech-blog.rakus.co.jp/feed	ラクス
+feed	*	https://developers.freee.co.jp/feed	freee
+feed	*	https://moneyforward-dev.jp/feed	マネーフォワード
+feed	*	https://blog.cybozu.io/feed	サイボウズ
+feed	*	https://u-site.jp/feed	U-Site
+feed	*	https://goodpatch.com/blog/feed	Goodpatch
+feed	*	https://it.impress.co.jp/list/feed/rss	IT Leaders
+updates	uiux	https://design.digital.go.jp/dads/updates-dads/	デジタル庁デザインシステムの更新
+updates	uiux	https://design.digital.go.jp/dads/updates-design/	デジタル庁デザインシステム（デザインデータ）の更新
+ng	*	求人	
+ng	*	採用(情報|募集|中)	
+ng	*	募集	
+ng	*	積極採用	
+ng	*	年収	
+ng	*	転職	
+ng	*	新卒	
+ng	*	インターン	
+ng	*	ポートフォリオ	
+ng	*	作品集	
+ng	*	資格	
+ng	*	合格	
+ng	*	試験対策	
+ng	*	問題集	
+ng	*	模擬問題	
+ng	*	受験	
+ng	*	認定試験	
+ng	*	検定	
+ng	*	セミナー	
+ng	*	ウェビナー	
+ng	*	開催	
+ng	*	登壇	
+ng	*	お知らせ$	
+ng	*	ホワイトペーパー	
+ng	*	資料(ダウンロード|公開)	
+ng	*	無料(公開|配布|トライアル)	
+ng	*	キャンペーン	
+ng	*	提供(を)?開始	
+ng	*	販売(を)?開始	
+ng	*	サービス開始	
+ng	*	リリース(を)?開始	
+ng	*	導入(を)?(決定|事例)	
+ng	*	受賞	
+ng	*	業務提携	
+ng	*	資金調達	
+ng	*	【PR】	
+ng	*	(?<![A-Za-z])PR：	
+ng	*	おすすめ.{0,10}選	
+ng	*	比較.{0,6}選	
+ng	*	ランキング	
+ng	*	価格・料金	
+ng	*	徹底比較	
+deny	*	note.com	
+deny	*	prtimes.jp	
+deny	*	blog.livedoor.jp	
+deny	*	anond.hatelabo.jp	
+deny	*	togetter.com	
+deny	*	x.com	
+deny	*	twitter.com	
+deny	*	youtube.com	
+deny	*	techblog.zozo.com	robots が AI 系の名を断る。2027-01-01
+deny	*	blog.paypay.ne.jp	
+deny	*	kosui.me	
+deny	*	github.com	
+deny	*	amazon.co.jp	
+deny	*	atpress.ne.jp	
+deny	*	value-press.com	
+hatena	sales	在庫管理	
+hatena	sales	EDI	
+qiita	sales	在庫管理	
+qiita	sales	EDI	
+zenn	sales	edi	
+zenn	sales	在庫管理	
+hatena	prod	生産計画	
+hatena	prod	原価管理	
+qiita	prod	MES	
+zenn	prod	mes	
+hatena	hr	勤怠管理	
+hatena	hr	人事評価	
+hatena	hr	年末調整 システム	
+qiita	hr	勤怠管理	
+zenn	hr	勤怠管理	
+hatena	mig	システム刷新	
+hatena	arch	システム構成	
+deny	*	share.google	
+deny	*	prtimes.com	
+deny	*	enterprisezine.jp	本文が 403
+deny	*	hrzine.jp	本文が 403
+deny	*	monoist.itmedia.co.jp	利用条件（営利目的のリンクと RSS の抜粋を断る）。2027-01-01
+ng	*	不正アクセス	事故の知らせは A6 が扱う
+ng	*	出版しました	
