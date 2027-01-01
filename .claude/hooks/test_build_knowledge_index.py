@@ -21,8 +21,8 @@ FIELD_NAMES = ("原題", "URL", "言語", "要点", "使う時", "限界・反�
 
 
 def entry(eid="AA01", heading="まずモノリス", orig="MonolithFirst", url="https://example.com/a",
-          lang="英語", date="2015-06-03", terms="モノリス monolith first", drop="", author="Writer"):
-    head = f"- 言語: {lang}／種別: 専門家の発信／書き手: {author}／日付: {date}／読んだ範囲: 要所／読んだ日: 2027-01-01"
+          lang="英語", date="2015-06-03", terms="モノリス monolith first", drop="", author="Writer", read="要所"):
+    head = f"- 言語: {lang}／種別: 専門家の発信／書き手: {author}／日付: {date}／読んだ範囲: {read}／読んだ日: 2027-01-01"
     lines = {
         "原題": f"- 原題: {orig}", "URL": f"- URL: {url}", "言語": head,
         "要点": "- 要点: 最初の文である。2 文目は索引に出さない。", "使う時": "- 使う時: 決める時。",
@@ -112,6 +112,17 @@ class MethodRowsTest(unittest.TestCase):
             with self.subTest(url=url):
                 self.write("a.md", doc(entry(url=url, author="質問 asker・回答 candied_orange ほか（SE）")))
                 self.assertEqual(len(ki.method_rows(self.root)), 1)
+
+    def test_reading_scope_is_full_or_key_parts(self):
+        """読んだ範囲は全文か要所。狭く読んだ時は（ ）で何を読んだかを添える。"""
+        for read in ("全文", "要所", "要所（要約のみ）", "要所（移行の節）"):
+            with self.subTest(read=read):
+                self.write("a.md", doc(entry(read=read)))
+                self.assertEqual(len(ki.method_rows(self.root)), 1)
+        for read in ("要約", "未読", "要所の一部", "要所（）"):
+            with self.subTest(read=read):
+                self.write("a.md", doc(entry(read=read)))
+                self.assert_rejected("AA01", "読んだ範囲")
 
     def test_heading_without_id_fails(self):
         self.write("a.md", doc(entry(), "### 番号の無い記事\n\n- URL: https://example.com/x\n"))
