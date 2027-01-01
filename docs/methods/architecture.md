@@ -109,7 +109,7 @@
 
 - 原題: Microservices architecture style
 - URL: https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices
-- 言語: 英語／種別: 会社の公式解説／書き手: Microsoft Azure Architecture Center／日付: 記載未確認／読んだ範囲: 要所／読んだ日: 2027-01-01
+- 言語: 英語／種別: 会社の公式解説／書き手: Microsoft Azure Architecture Center／日付: 2025-06-30／読んだ範囲: 要所／読んだ日: 2027-01-01
 - 要点: 小さなチームが独立して持つのが利点だが、全体は複雑になり、統制とデータの整合が課題になる。業務の領域で切り、データはサービスごとに持ち、DB の定義の共有を避ける。業務を理解せずに始める、DB の実体をそのまま事象にする、などは失敗の型である。
 - 使う時: 採用する場合の設計の点検表。
 - 限界・反対の意見: クラウド事業者の解説で、採らない場合の判断は薄い。
