@@ -1117,7 +1117,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>ヘッドレスの JSON の出力に費用が入ることは公式ドキュメントで確かめたが、Actions（claude-code-action）から周回ごとに取り出す方法は試していない</li>
 <li>ループ（§4.1 の 8 段）は作っていない・回していない。hooks H3・H6、<code>spec-check</code>、エビデンスのまとめ方もすべて案で、動かしていない（2027-01-01: 汎用版に入った部品があるが、本書の案のとおりに回るかは確かめていない）</li>
 <li>§4.6 のマイグレーションの段の違いは案で、現新比較をループの中で回したことは無い。golden master を取る入力の選び方（業務の期間と境界）で足りるかも確かめていない</li>
-<li><a href="implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> §8 の G2・G3 は、実装のループを Actions で回す段と並行して回す段である。<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §6 の G2・G3 は、<code>model-gen</code> などの生成を作る段である。同じ名前で中身が違い、合わせるか名前を分けるかは決めていない（2027-01-01）（2027-01-01: 名前を分けた。G1〜G3 は生成の段階だけを指し、実装のループは「Actions で回す段」「並行して回す段」と呼ぶ。通しの試しを G1 と分けた D-23 と同じ分け方である。残るのは、Actions で回す段を生成の段階のどこに置くかで、決めていない。<a href="architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a> は、実装のタスク〈§4〉と Issue のラベルで回る段〈§6〉を G3 に置く。一方、BDD のループ §8 はこの段を「直近」と呼び、<a href="architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a> の「直近」は G1〜G2 を指すので、合っていない。並行して回す段を G3 とする対応は筆者の当てはめである）</li>
+<li><a href="implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> §8 の G2・G3 は、実装のループを Actions で回す段と並行して回す段である。<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §6 の G2・G3 は、<code>model-gen</code> などの生成を作る段である。同じ名前で中身が違い、合わせるか名前を分けるかは決めていない（2027-01-01）（2027-01-01: 名前を分けた。G1〜G3 は生成の段階だけを指し、実装のループは「Actions で回す段」「並行して回す段」と呼ぶ。通しの試しを G1 と分けた D-23 と同じ分け方である。残るのは、Actions で回す段を生成の段階のどこに置くかで、決めていない。<a href="architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a> は、実装のタスク〈§4〉と Issue のラベルで回る段〈§6〉を G3 に置くが、同じ §4 の <code>model-gen</code> は、Issue のラベルで始まるものの G2 である。一方、BDD のループ §6.4 はこの段を「直近」と呼び、<a href="architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a> の「直近」は G1〜G2 を指すので、合っていない。並行して回す段を G3 とする対応は筆者の当てはめである）</li>
 </ol>
 <!-- 節の目印 --><a id="ai-10" style="scroll-margin-top:56px"></a>
 <h2 id="h36">AI-10 インプリメント設計 10 ハーネスの知見集（汎用版と試しの案件で分かったこと）</h2>
@@ -1378,7 +1378,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>対象</td><td>ERP ドキュメント全件で、確認していないこと・前提にしている未確認の事実</td></tr>
 <tr><td>関連</td><td><a href="open-questions.html">未決事項台帳</a> / <a href="revision-history.html">改版履歴</a> / <a href="requirements-deliverables.html">成果物一覧</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 09:20</p>
+  <p class="updated">生成: 2027-01-01 09:26</p>
 </div>
 
 <div id="figBar">
