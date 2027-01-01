@@ -258,7 +258,6 @@ hatena	hr	年末調整 システム
 qiita	hr	勤怠管理	
 zenn	hr	勤怠管理	
 hatena	mig	システム刷新	
-hatena	arch	システム構成	
 deny	*	share.google	
 deny	*	prtimes.com	
 deny	*	enterprisezine.jp	本文が 403

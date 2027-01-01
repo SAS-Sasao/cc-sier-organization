@@ -14,6 +14,7 @@ import argparse
 import datetime
 import gzip
 import html
+import io
 import json
 import re
 import sys
@@ -32,7 +33,8 @@ JST = datetime.timezone(datetime.timedelta(hours=9))
 AI_NAMES = ("claudebot", "claude-user", "claude-web", "claude-searchbot", "anthropic-ai")
 GAP = {"b.hatena.ne.jp": 6.0, "zenn.dev": 3.5, "qiita.com": 3.5}  # 同じ相手への間隔（秒）
 DEFAULT_GAP = 3.0
-MAX_BYTES = 6_000_000
+MAX_BYTES = 6_000_000  # 受け取る量の上限（gzip は展開した後にも掛ける）
+PAGE_CHARS = 1_500_000  # 本文の頭を探す範囲
 
 
 # ---- 表（探す語・除く語・源） -------------------------------------------------
@@ -151,15 +153,16 @@ def parse_zenn(text):
 
 def parse_updates(text, base, label):
     """日付の見出しが並ぶ「お知らせ」の頁を、日付ごとに 1 件にする（RSS が無い頁用）。"""
-    m = re.search(r"<main.*?</main>", text, re.S)
-    body = m.group(0) if m else text
+    start = text.find("<main")
+    end = text.find("</main>", start) if start >= 0 else -1
+    body = text[start:end] if end >= 0 else text
     parts = re.split(r"(20\d\d)年(\d{1,2})月(\d{1,2})日", body)
     if len(parts) < 5:
         raise ValueError("日付の見出しが見つかりません")
     out = []
     for i in range(1, len(parts) - 3, 4):
         y, mo, d, rest = parts[i], int(parts[i + 1]), int(parts[i + 2]), parts[i + 3]
-        s = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", rest))).strip()
+        s = _plain(rest)
         out.append({"title": f"{label}（{mo}月{d}日）: {s[:60]}",
                     "url": f"{base}#{y}{mo:02d}{d:02d}",
                     "date": f"{y}-{mo:02d}-{d:02d}", "reactions": None})
@@ -275,15 +278,46 @@ def decode(b, content_type):
         return b.decode("utf-8", "replace")
 
 
+# 頁は外の人が作る。閉じないタグが続く頁でも、読んだ量に比例する時間で終わる書き方にする
+_SKIPPED = re.compile(r"<(script|style|nav|header|footer|aside|svg|noscript)[ >]")
+
+
+def _plain(s):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^<>]+>", " ", s))).strip()
+
+
+def _between(page, tag):
+    """最初の開きタグから最後の閉じタグまで。そろっていなければ空。"""
+    m = re.search(rf"<{tag}[ >]", page)
+    end = page.rfind(f"</{tag}>")
+    return page[m.start():end + len(tag) + 3] if m and end >= m.end() else ""
+
+
+def _drop_blocks(page):
+    """本文でないブロックを除く。閉じていない開きタグの中身は残す。"""
+    out, pos, unclosed = [], 0, set()
+    for m in _SKIPPED.finditer(page):
+        if m.start() < pos or m[1] in unclosed:
+            continue
+        end = page.find(f"</{m[1]}>", m.end())
+        if end < 0:
+            unclosed.add(m[1])  # この先にも閉じは無いので、同じ名では二度と探さない
+            continue
+        out.append(page[pos:m.start()])
+        pos = end + len(m[1]) + 3
+    out.append(page[pos:])
+    return " ".join(out)
+
+
 def lead_text(page, chars):
     """頁の本文の頭を平文で返す。"""
+    page = page[:PAGE_CHARS]
     for tag in ("article", "main", "body"):
-        m = re.search(rf"<{tag}[ >].*</{tag}>", page, re.S)
-        if m and (tag == "article" or len(m.group(0)) > 400):
-            page = m.group(0)
+        part = _between(page, tag)
+        if part and (tag == "article" or len(part) > 400):
+            page = part
             break
-    page = re.sub(r"(?s)<(script|style|nav|header|footer|aside|svg|noscript)[ >].*?</\1>", " ", page)
-    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page))).strip()[:chars]
+    return _plain(_drop_blocks(page))[:chars]
 
 
 def add_leads(items, fetch, limit, chars=600, pause=True, deadline=None, clock=time.monotonic):
@@ -326,7 +360,7 @@ def http_fetch(url):
     except urllib.error.HTTPError as e:
         return e.code, ""
     if b[:2] == b"\x1f\x8b":
-        b = gzip.decompress(b)
+        b = gzip.GzipFile(fileobj=io.BytesIO(b)).read(MAX_BYTES)
     return status, decode(b, content_type)
 
 
@@ -351,11 +385,14 @@ class Robots:
     def __init__(self, fetch):
         self.fetch, self.cache, self.lock = fetch, {}, threading.Lock()
 
-    def ok(self, url):
+    def ok(self, url, deadline=None, clock=time.monotonic):
+        """締切を過ぎて、まだ読んでいない robots は読みに行かず None を返す。"""
         p = urlsplit(url)
         with self.lock:
             text = self.cache.get(p.netloc)
         if text is None:
+            if deadline is not None and clock() >= deadline:
+                return None
             try:
                 status, body = self.fetch(f"https://{p.netloc}/robots.txt")
             except Exception:
@@ -367,7 +404,7 @@ class Robots:
         return robots_ok(text, (p.path or "/") + (("?" + p.query) if p.query else ""))
 
 
-def run(config, fetch, date, days, seen, pause=True, deadline=None, clock=time.monotonic):
+def run(config, fetch, date, days, seen, pause=True, deadline=None, clock=time.monotonic, robots_deadline=None):
     robots, results, failed = Robots(fetch), {}, []
     widest = max([days] + [f["days"] or 0 for f in config["fields"].values()])
     by_host = {}
@@ -424,14 +461,17 @@ def run(config, fetch, date, days, seen, pause=True, deadline=None, clock=time.m
     # 同じ記事が複数の源にあるときは、反応の数があるものを残す
     items.sort(key=lambda i: (i["reactions"] is None, -(i["reactions"] or 0)))
     kept, dropped = filter_items(items, config, date, days, seen)
-    passed = [i for i in kept if robots.ok(i["url"])]
-    if len(passed) < len(kept):
-        dropped["robots"] = len(kept) - len(passed)
-    refused = {}
+    passed, refused = [], {}
     for i in kept:
-        if i not in passed:
+        ok = robots.ok(i["url"], robots_deadline, clock)
+        if ok:
+            passed.append(i)
+        elif ok is None:  # 確かめられない記事は使わない
+            dropped["時間切れ"] = dropped.get("時間切れ", 0) + 1
+        else:
             h = urlsplit(i["url"]).netloc
             refused[h] = refused.get(h, 0) + 1
+            dropped["robots"] = dropped.get("robots", 0) + 1
     if off:
         dropped["分野外"] = off
     passed.sort(key=lambda i: (list(config["fields"]).index(i["field"]), -(i["reactions"] or 0), i["date"]))
@@ -531,9 +571,10 @@ def main(argv=None):
         ap.error(f"ダイジェストの場所がありません: {a.digest_dir}")
     now = time.monotonic()
     end = now + a.budget if a.budget else None
-    # 源を読むのに 7 割まで使い、残りを記事の先の robots と本文の頭に充てる
+    # 源を読むのに 7 割、記事の先の robots に 85% まで使い、残りを本文の頭に充てる
     result = run(config, http_fetch, date, a.days, past_urls(a.digest_dir, date),
-                 deadline=now + a.budget * 0.7 if a.budget else None)
+                 deadline=now + a.budget * 0.7 if a.budget else None,
+                 robots_deadline=now + a.budget * 0.85 if a.budget else None)
     unread = []
     if a.top and a.lead:
         result["items"], unread = add_leads(result["items"], http_fetch, a.top, a.lead, deadline=end)
