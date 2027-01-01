@@ -93,10 +93,15 @@ class MethodRowsTest(unittest.TestCase):
         self.write("a.md", "# 空\n\n本文だけ。\n")
         self.assert_rejected("a.md")
 
-    def test_duplicate_url_across_files_fails(self):
+    def test_duplicate_url_in_a_file_fails(self):
+        self.write("a.md", doc(entry(), entry("AA02", url="https://example.com/a?utm_source=x#top")))
+        self.assert_rejected("URL の重なり", "AA01", "AA02")
+
+    def test_same_url_in_another_field_passes(self):
+        """同じ文書（公的な手引きなど）の別の章を、別の分野の 1 本にできる。"""
         self.write("a.md", doc(entry()))
-        self.write("b.md", doc(entry("BB01", url="https://example.com/a?utm_source=x#top")))
-        self.assert_rejected("URL の重なり", "AA01", "BB01")
+        self.write("b.md", doc(entry("BB01")))
+        self.assertEqual(len(ki.method_rows(self.root)), 2)
 
     def test_duplicate_id_across_files_fails(self):
         self.write("a.md", doc(entry()))
