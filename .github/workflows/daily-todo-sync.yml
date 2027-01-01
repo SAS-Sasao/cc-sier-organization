@@ -18,7 +18,7 @@ name: Daily TODO Sync (05:00 JST)
 #
 # 変える前に読むこと（.claude/hooks/test_daily_workflows.py が見張る）:
 #   - 前日の PR・Issue の文を読むのは ai だけである。ai に書く権限・ほかの秘密・Bash・Web の道具を足さない
-#   - ai に github_token を渡しているのは、渡さないと action が書く権限のある App の鍵を自分で取るため
+#   - ai には、読むだけの github_token を明示して渡す
 #   - Claude の書いた文を run: や ${{ }} に直に入れない。受け取りは .claude/hooks/todo-result.py を通す
 #     （WBS はステータスのセルだけが変わった時だけ使い、ほかが変わっていれば捨てて知らせる）
 #

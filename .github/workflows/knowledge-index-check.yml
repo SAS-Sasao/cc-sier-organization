@@ -19,6 +19,18 @@ on:
       - ".claude/skills/company-daily-digest/**"
       - "plugins/cc-sier/skills/company-daily-digest/**"
       - ".github/workflows/daily-digest-automation.yml"
+      - ".github/workflows/daily-todo-sync.yml"
+      - ".claude/hooks/result_box.py"
+      - ".claude/hooks/digest-result.py"
+      - ".claude/hooks/todo-result.py"
+      - ".claude/hooks/parse-wbs.py"
+      - ".claude/hooks/fetch-digest-sources.py"
+      - ".claude/hooks/ai-run-summary.py"
+      - ".claude/hooks/test_daily_workflows.py"
+      - ".claude/hooks/test_digest_result.py"
+      - ".claude/hooks/test_todo_result.py"
+      - ".claude/hooks/test_fetch_digest_sources.py"
+      - ".companies/domain-tech-collection/masters/digest-sources.tsv"
       - ".github/workflows/knowledge-index-check.yml"
 
 permissions:
