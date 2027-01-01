@@ -165,6 +165,7 @@ cc-sier-organization/
 - ⚠️ Subagent 名は task-log に英字で記録（日本語名だと Case Bank 検出不可）
 - ⚠️ `claude-code-action@v1` は `claude_code_oauth_token` / `anthropic_api_key` を **input parameter で渡す**（action.yml が env を input で上書きするため env block だけでは効かない）
 - ⚠️ claude-code-action を挟む workflow では post step にも env が必要なため env は **job レベル** に配置（step-level は post step に伝播しない）
+- ⚠️ 外の文（記事・PR・Issue）を Claude に読ませる workflow は、読む job（`contents: read` だけ・Bash なし・場所を名指しした許し）と書く job を分ける。手本は `daily-digest-automation.yml` と `daily-todo-sync.yml`、見張りは `.claude/hooks/test_daily_workflows.py`。この 2 本では認証を input だけで渡す（上の「job レベル」は当てはまらない。action が後始末まで自分の step の中で行うため）
 - ⚠️ claude-code-action 実行後の `git push` 前に `git remote set-url origin https://x-access-token:${GH_TOKEN}@...` を再設定（action が remote URL を書き換える可能性）
 - ⚠️ 必須セクションの**順序違反**も `critical_triggered = true` 扱い（欠落と同じく均し込み禁止）
 - ⚠️ nightly 系 workflow で Opus に複数シグナル（PR/task-log/commit 20件以上）を分析させる場合 `max-turns` は **60 以上**（30 だと Claude が全件丁寧に Read してツール呼び出し枯渇で timeout）。prompt 側にも「全件丁寧に読まない、優先順位をつけて効率重視」を明示する
