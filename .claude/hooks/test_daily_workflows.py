@@ -2,7 +2,10 @@
 
 使い方: python3 -B -m unittest discover -s .claude/hooks -p 'test_*.py'
 """
+import os
 import re
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -140,6 +143,77 @@ class Split(unittest.TestCase):
             for n in ("check", "publish"):
                 self.assertIn(tool, js[n])
                 self.assertLess(js[n].index("name: result"), js[n].index(tool))
+
+
+class SameDaysAsBefore(unittest.TestCase):
+    """分ける前なら出た日に、段の組み方のせいで出なくなることが無い。"""
+
+    def setUp(self):
+        self.js = jobs(FLOWS["daily-digest-automation"])
+        self.ai = {s.splitlines()[0].removeprefix("name: "): s for s in steps(self.js["ai"])}
+
+    def minutes(self, text, depth):
+        return int(re.search(rf"(?m)^{' ' * depth}timeout-minutes: (\d+)$", text)[1])
+
+    def test_the_fix_can_neither_stop_the_day_nor_use_up_its_time(self):
+        first, fix = self.ai["Run Claude Code (Phase 2-5 + task-log)"], self.ai["Run Claude Code (fix once)"]
+        self.assertIn("if: steps.l1.outputs.again == 'true'", fix)
+        self.assertIn("        continue-on-error: true\n", fix)
+        self.assertEqual((self.minutes(first, 8), self.minutes(fix, 8)), (60, 15))
+        self.assertGreaterEqual(self.minutes(self.js["ai"], 4), 60 + 15 + 5)
+
+    def test_the_last_check_keeps_the_first_result_and_can_still_fail(self):
+        last = self.ai["Stage again & final L1 check"]
+        self.assertIn("if: steps.l1.outputs.again == 'true'", last)
+        self.assertNotIn("continue-on-error", last)
+        stage, check = re.findall(r"digest-result\.py (.*)", runs(last)[0])
+        self.assertRegex(stage, r"^stage --box /tmp/fixed .*\|\| ")
+        self.assertRegex(check, r"^l1 --final --box /tmp/result --fixed /tmp/fixed ")
+
+    def test_an_empty_collection_does_not_stop_the_day(self):
+        prep = steps(self.js["prep"])
+        ready = next(n for n, s in enumerate(prep) if "> /tmp/material/date.txt" in s)
+        gather = [n for n, s in enumerate(prep) if s.startswith("name: Collect ")]
+        self.assertEqual(len(gather), 2)
+        self.assertLess(ready, min(gather))
+        for n in gather:
+            self.assertIn("        continue-on-error: true\n", prep[n])
+
+    def test_a_mistyped_trial_source_stops_before_claude_runs(self):
+        step = next(s for s in steps(self.js["prep"]) if "only=$ONLY" in s)
+        self.assertNotIn("continue-on-error", step)
+        for only, code in (("", 0), ("devio", 0), ("devoi", 1), ("devio x", 1), ("#", 1)):
+            with self.subTest(only), tempfile.TemporaryDirectory() as t:
+                p = subprocess.run(["bash", "-e", "-c", runs(step)[0].replace("/tmp/material", f"{t}/m")], cwd=ROOT, capture_output=True,
+                                   text=True, env=dict(os.environ, ONLY=only, ORG_SLUG="domain-tech-collection",
+                                                       DATE_JST="2027-01-02", GITHUB_OUTPUT=f"{t}/out"))
+                self.assertEqual(p.returncode, code, p.stdout + p.stderr)
+                if code == 0:
+                    self.assertEqual(Path(t, "out").read_text(), f"only={only}\n")
+
+
+class Publish(unittest.TestCase):
+    def test_nothing_is_written_unless_the_check_passed(self):
+        for name, text in FLOWS.items():
+            for s in steps(jobs(text)["publish"]):
+                head = s.splitlines()[0]
+                if head in ("name: Checkout", "name: Checkout repository", "name: Update tracking issue"):
+                    continue
+                with self.subTest(name, step=head):
+                    self.assertEqual(re.findall(r"(?m)^        if: (.*)$", s), ["needs.check.result == 'success'"])
+
+
+class Watch(unittest.TestCase):
+    def test_a_change_to_any_part_runs_these_tests(self):
+        text = (ROOT / ".github" / "workflows" / "knowledge-index-check.yml").read_text(encoding="utf-8")
+        paths = re.findall(r'(?m)^      - "(.+)"$', text[:text.index("\npermissions:")])
+        parts = {".github/workflows/daily-digest-automation.yml", ".github/workflows/daily-todo-sync.yml", ".claude/hooks/result_box.py",
+                 ".claude/hooks/parse-wbs.py", ".companies/domain-tech-collection/masters/digest-sources.tsv",
+                 *(f".claude/hooks/test_{n}.py" for n in ("daily_workflows", "digest_result", "todo_result", "fetch_digest_sources"))}
+        for flow in FLOWS.values():
+            parts |= set(re.findall(r"\.claude/hooks/(?:digest|todo|fetch|ai)-[\w-]+\.py", flow))
+        self.assertGreater(len(parts), 11)
+        self.assertEqual(sorted(parts - set(paths)), [])
 
 
 class Tools(unittest.TestCase):

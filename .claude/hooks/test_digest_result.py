@@ -2,8 +2,10 @@
 
 使い方: python3 -B -m unittest discover -s .claude/hooks -p 'test_*.py'
 """
+import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -13,6 +15,7 @@ from pathlib import Path
 TOOL = Path(__file__).resolve().parent / "digest-result.py"
 ORG, DATE, TASK = "x", "2027-01-02", "20270102-073000-daily-digest-actions"
 EMPTY = "該当する記事はありませんでした"
+PAST = Path(__file__).resolve().parents[2] / ".companies" / "domain-tech-collection" / "docs" / "daily-digest"
 
 
 def digest(rows="| 1 | [題](https://a.example/1) | Zenn | 要約。 |", method=EMPTY, head=f"# 日次ダイジェスト {DATE}"):
@@ -100,10 +103,11 @@ class L1(Base):
                 self.assertEqual(self.check(text), {"l1": "fail", "again": "true"})
                 self.assertTrue(self.report.read_text().strip())
 
-    def test_method_sections_ask_for_a_fix_but_never_fail_the_gate(self):
+    def test_method_sections_only_warn(self):
+        # 分ける前と同じく、A7〜A10 の食い違いでは止めず、直しの段も動かさない
         rows = "| # | 記事 | ソース | 要約 |\n|---|---|---|---|\n| 1 | [【PM】題](https://a.example/9) | はてブ | 99件。 |"
-        self.assertEqual(self.check(digest(method=rows)), {"l1": "pass", "again": "true"})
-        self.assertEqual(self.check(digest().replace("### A9. 節", "")), {"l1": "pass", "again": "true"})
+        self.assertEqual(self.check(digest(method=rows)), {"l1": "pass", "again": "false"})
+        self.assertEqual(self.check(digest().replace("### A9. 節", "")), {"l1": "pass", "again": "false"})
 
 
 class Accept(Base):
@@ -146,26 +150,41 @@ class Accept(Base):
 
     def test_bad_digests_are_refused(self):
         for name, md in {
-            "別の日": digest(head="# 日次ダイジェスト 2027-01-01"),
+            "短すぎる": "\n".join(digest().split("\n")[:40]) + "\n## B\n## C\n## D\n",
             "長すぎる": digest() + "あ" * 400_000,
             "見出しの欠け": digest().replace("## D. 巡回メタデータ", ""),
-            "制御文字": digest() + "\x1b[31m",
             "鍵の形": digest() + "sk-ant-" + "oat01-" + "a" * 40,
-            "https でないリンク": digest() + "[x](ftp://a.example/)",
-            "引用符のある URL": digest() + '[x](https://a.example/"b)',
         }.items():
             with self.subTest(name):
                 self.assert_refused(self.accept(md=md))
 
     def test_bad_task_logs_are_refused(self):
         for name, log in {
-            "別の仕事": task_log(task_id='"20270101-000000-other"'),
-            "別の組織": task_log(org='"y"'),
-            "頭が無い": "本文だけ\n",
+            "L1 の不合格": task_log(l1_gate="fail"),
+            "L1 の欄が無い": task_log(l1_gate=None),
             "鍵の形": task_log() + "ghs_" + "a" * 36,
         }.items():
             with self.subTest(name):
                 self.assert_refused(self.accept(log=log))
+
+    def test_characters_and_links_that_cannot_be_used_are_taken_out(self):
+        for name, add, gone, left in (
+                ("制御文字", "\x1b[31m赤", "\x1b", "[31m赤"),
+                ("使えないリンク", "[題](ftp://a.example/)", "ftp:", "題"),
+                ("引用符のある URL", '[題](https://a.example/"b)', '"b', "題")):
+            with self.subTest(name):
+                p = self.accept(md=digest() + add, log=task_log() + "\x07")
+                self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+                self.assertNotIn(gone, self.md.read_text())
+                self.assertIn(left, self.md.read_text())
+                self.assertNotIn("\x07", self.log.read_text())
+                self.assertIn("::warning::", p.stdout)
+
+    def test_the_names_in_the_task_log_are_set_to_this_run(self):
+        p = self.accept(log=task_log(task_id='"20270101-000000-other"', org='"y"'))
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertEqual(self.log.read_text(), task_log())
+        self.assertIn("::warning::", p.stdout)
 
     def test_html_in_the_digest_is_made_harmless(self):
         p = self.accept(md=digest("| 1 | [題](https://a.example/1) | Zenn | <img>の話。 |"))
@@ -181,6 +200,97 @@ class Accept(Base):
                 self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
                 self.assertEqual(self.outputs(), {"l2_composite": ""})
                 self.assertIn("::warning::", p.stdout)
+
+
+class SameDaysAsBefore(Base):
+    """分ける前なら出た日に、検査や直しの段のせいで出なくなることが無い。"""
+
+    def before(self, md, log):
+        """分ける前の「Verify output」の段が止めない条件。"""
+        gate = re.search(r"(?m)^l1_gate: *(\S+)", log)
+        return (md.count("\n") >= 50 and bool(gate) and gate[1].strip('"') == "pass" and
+                all(h in md for h in ("# 日次ダイジェスト", "## 本日のハイライト", "## A", "## B", "## C", "## D")))
+
+    def put(self, box, md, log):
+        box.mkdir(exist_ok=True)
+        (box / "digest.md").write_text(md)
+        (box / "task-log.md").write_text(log)
+
+    def final(self, first, fixed, first_log=None, fixed_log=None):
+        """直しの段の後。fixed が None なら、直しが何も残さなかった形。"""
+        self.put(self.box, first, first_log or task_log())
+        args = ["l1", "--final", "--box", str(self.box), "--fixed", str(self.root / "fixed")]
+        if fixed is not None:
+            self.put(self.root / "fixed", fixed, fixed_log or task_log())
+        return self.tool(*args)
+
+    BAD = digest("| 1 | 題だけ | Zenn | 文。 |\n| 2 | [題](https://a.example/2) | Zenn | 文。 |\n| 3 | [題](https://a.example/3) | Zenn | 文。 |")
+
+    def test_every_shape_that_was_published_still_is(self):
+        row = "| 1 | [題](https://a.example/1) | Zenn | 文。 |"
+        for name, md, log in (
+                ("章の名前の違い", digest().replace("## A. 技術スタック", "## A. 技術"), task_log()),
+                ("章の順の違い", digest().replace("## A. 技術スタック", "## 仮").replace("## B. 小売ドメイン", "## A. 技術スタック")
+                 .replace("## 仮", "## B. 小売ドメイン"), task_log()),
+                ("題の日付の違い", digest(head="# 日次ダイジェスト 2027-01-01"), task_log()),
+                ("頭に 1 行多い", "\n" + digest(), task_log()),
+                ("表の形の崩れ", self.BAD, task_log()),
+                ("リスト", digest("- [題](https://a.example/1) — 文。"), task_log()),
+                ("http", digest(row.replace("https", "http")), task_log()),
+                ("相対のリンク", digest(row.replace("https://a.example", ".")), task_log()),
+                ("A7〜A10 が無い", re.sub(r"### A(7|8|9|10)\. 節\n", "", digest()), task_log()),
+                ("点が無い", digest(), task_log(l2_composite=None)),
+                ("頭の線が無い", digest(), task_log().replace("---\n", "", 1)),
+                ("別の仕事の名前", digest(), task_log(task_id="x"))):
+            with self.subTest(name):
+                self.assertTrue(self.before(md, log))
+                p = self.final(md, None, first_log=log)
+                self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+                p = self.tool("accept", "--box", str(self.box))
+                self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+                self.assertTrue(self.before(self.md.read_text(), self.log.read_text()))
+
+    def test_every_past_digest_passes(self):
+        spec = importlib.util.spec_from_file_location("digest_result", TOOL)
+        tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(tool)
+        seen = 0
+        for p in sorted(PAST.glob("2*.md")):
+            md = p.read_text(encoding="utf-8")
+            if self.before(md, task_log()):
+                seen += 1
+                self.assertEqual(tool.blocked(md, task_log()), [], p.name)
+                self.assertTrue(self.before(tool.harmless(md), task_log()), p.name)
+        self.assertGreater(seen, 200)
+
+    def test_a_good_fix_is_used(self):
+        fixed = self.BAD.replace("| 題だけ |", "| [題だけ](https://a.example/1) |")
+        p = self.final(self.BAD, fixed, fixed_log=task_log(l1_retries="1"))
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertEqual((self.box / "digest.md").read_text(), fixed)
+        self.assertIn("l1_retries: 1", (self.box / "task-log.md").read_text())
+
+    def test_a_fix_that_made_it_worse_is_thrown_away(self):
+        good = self.BAD.replace("| 題だけ |", "| [題だけ](https://a.example/1) |")
+        for name, fixed, log in (
+                ("何も残らない", None, None),
+                ("章が欠けた", good.replace("## C. クロスドメイン分析", ""), None),
+                ("途中で切れた", good[:200], None),
+                ("崩れが増えた", self.BAD.replace("| [題](https://a.example/2) |", "| 題 |"), None),
+                ("記事が減った", re.sub(r"(?m)^\| \d+ \|.*\n?", "", good), None),
+                ("鍵の形", good + "ghs_" + "a" * 36, None),
+                ("task-log が不合格になった", good, task_log(l1_gate="fail"))):
+            with self.subTest(name):
+                p = self.final(self.BAD, fixed, fixed_log=log)
+                self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+                self.assertEqual((self.box / "digest.md").read_text(), self.BAD)
+                self.assertEqual((self.box / "task-log.md").read_text(), task_log())
+                self.assertIn("::warning::", p.stdout)
+
+    def test_what_was_stopped_before_is_still_stopped(self):
+        p = self.final(digest().replace("## C. クロスドメイン分析", ""), None)
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        self.assertIn("::error::", p.stdout)
 
 
 if __name__ == "__main__":
