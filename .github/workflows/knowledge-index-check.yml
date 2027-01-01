@@ -1,6 +1,7 @@
 name: knowledge-index-check
 
 # 知見の索引と方法の記事の点検。毎朝の作り直しは方法の記事の誤りを警告にするだけなので、不合格にするのはここ。
+# 日次ダイジェストの台本（A7〜A10 の候補収集・止めない段・HTML のハイライト）の試験も、ここで回す。
 on:
   pull_request:
     paths:
@@ -8,6 +9,17 @@ on:
       - "docs/knowledge/**"
       - ".claude/hooks/build-knowledge-index.py"
       - ".claude/hooks/test_build_knowledge_index.py"
+      - ".claude/hooks/collect-method-news.*"
+      - ".claude/hooks/generate-daily-digest-html.sh"
+      - ".claude/hooks/test_collect_method_news.py"
+      - ".claude/hooks/test_method_news_step.py"
+      - ".claude/hooks/test_generate_daily_digest_html.py"
+      - ".companies/domain-tech-collection/masters/digest-method-keywords.tsv"
+      - ".companies/domain-tech-collection/docs/info-source-master.md"
+      - ".claude/skills/company-daily-digest/**"
+      - "plugins/cc-sier/skills/company-daily-digest/**"
+      - ".github/workflows/daily-digest-automation.yml"
+      - ".github/workflows/knowledge-index-check.yml"
 
 permissions:
   contents: read

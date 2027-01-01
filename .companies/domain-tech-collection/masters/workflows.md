@@ -9,9 +9,11 @@
   - team-lead: secretary（統合・ダイジェスト生成）
   - teammate: tech-researcher（技術スタック系ソースの巡回）**subagent_type: general-purpose**
   - teammate: retail-domain-researcher（小売ドメイン系ソースの巡回）**subagent_type: general-purpose**
+  - teammate: method（方法・業務システム・UI/UX の候補から A7〜A10 を選ぶ。Web は使わない）**subagent_type: general-purpose**
 - **WebFetch注意**: 両teammateはWebFetchが必要なため、Agent起動時に `subagent_type: "general-purpose"` を指定すること。専用型（tech-researcher / retail-domain-researcher）はWebFetchツールを持たない。
 - **入力**: `.companies/domain-tech-collection/docs/info-source-master.md`
 - **ステップ**:
+  0. `bash .claude/hooks/collect-method-news.sh <一時ファイル>` で A7〜A10 の候補を集める（失敗しても止めない）
   1. `info-source-master.md` の優先度「高」ソースを中心に WebFetch で巡回
   2. 各テイメイトがカテゴリ別に記事タイトル・要約・**ソース元URL** を収集
   3. チームリード（秘書）がカテゴリ別に統合ダイジェストを生成

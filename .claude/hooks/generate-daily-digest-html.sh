@@ -178,7 +178,7 @@ def parse_digest(md_path):
     highlights = []
     for sec in sections:
         if 'ハイライト' in sec['title'] or '注目' in sec['title']:
-            hl_matches = re.findall(r'^\d+\.\s+\*\*(.+?)\*\*\s*[—–-]\s*(.+)$',
+            hl_matches = re.findall(r'^\d+\.\s+\*\*(.+?)\*\*\s*(?:[—–―]+|-{1,3})\s*(.+)$',
                                      text, re.MULTILINE)
             if not hl_matches:
                 hl_matches = re.findall(r'^\d+\.\s+(.+)$', text, re.MULTILINE)
