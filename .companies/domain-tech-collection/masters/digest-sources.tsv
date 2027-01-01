@@ -1,0 +1,16 @@
+# 毎朝のダイジェストで巡回するソース（A1〜A6 と B 章）。.claude/hooks/fetch-digest-sources.py と、workflow の WebFetch の許しの正本
+# 鍵	組	名前	WebFetch を許す域（カンマ区切り）	読み方（feed / zenn / page）	URL
+zenn	tech	Zenn	zenn.dev	zenn	https://zenn.dev/api/articles?order=daily&count=50
+zenn	tech	Zenn	zenn.dev	feed	https://zenn.dev/feed
+qiita	tech	Qiita	qiita.com	feed	https://qiita.com/popular-items/feed
+hatena	tech	はてなブックマーク テクノロジー	b.hatena.ne.jp	feed	https://b.hatena.ne.jp/hotentry/it.rss
+devio	tech	DevelopersIO	dev.classmethod.jp	feed	https://dev.classmethod.jp/feed/
+aws	tech	AWS What's New	aws.amazon.com	feed	https://aws.amazon.com/about-aws/whats-new/recent/feed/
+ryutsuu	retail	流通ニュース	www.ryutsuu.biz,ryutsuu.biz	feed	https://www.ryutsuu.biz/feed
+dcs	retail	ダイヤモンド・チェーンストア オンライン	diamond-rm.net	feed	https://diamond-rm.net/feed/
+dcs	retail	ダイヤモンド・チェーンストア オンライン	diamond-rm.net	page	https://diamond-rm.net/
+netshop	retail	ネットショップ担当者フォーラム	netshop.impress.co.jp	feed	https://netshop.impress.co.jp/rss.xml
+ecnomikata	retail	ECのミカタ	ecnomikata.com	page	https://ecnomikata.com/
+itmedia	retail	ITmedia ビジネス（流通・小売）	www.itmedia.co.jp,rss.itmedia.co.jp	page	https://www.itmedia.co.jp/business/subtop/retail/
+itmedia	retail	ITmedia ビジネス（流通・小売）	www.itmedia.co.jp,rss.itmedia.co.jp	feed	https://rss.itmedia.co.jp/rss/2.0/business.xml
+logitoday	retail	ロジスティクス・トゥデイ	www.logi-today.com	page	https://www.logi-today.com/
