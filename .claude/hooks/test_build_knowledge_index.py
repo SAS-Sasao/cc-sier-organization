@@ -71,7 +71,7 @@ class MethodRowsTest(unittest.TestCase):
         self.assertEqual(ki.method_rows(self.root)[0]["date"], "")
 
     def test_search_terms_are_not_clipped(self):
-        terms = " ".join(f"word{i:03d}" for i in range(40))
+        terms = "語 " + " ".join(f"word{i:03d}" for i in range(40))
         self.write("a.md", doc(entry(terms=terms)))
         self.assertEqual(ki.method_rows(self.root)[0]["theme"], terms)
 
