@@ -253,6 +253,7 @@ jobs:
             subagent_type は必ず `"general-purpose"`（tech-researcher 等は WebFetch を持たないため不可）。
             **バックグラウンド実行は禁止**（`run_in_background` を指定しない）。
             3 agent の結果がすべて返ってくるまで待ってから Phase 3 に進むこと。
+            下のテンプレートの「取得方法」の項は、言い換えず、略さずに agent へ渡す（先に WebFetch、取れない時だけ `/tmp/material/sources/` のファイル）。
 
             `techblog.zozo.com` は取りに行かない（robots が AI 系の名を断るため。2027-01-01 に巡回から外した）。
 
@@ -506,7 +507,7 @@ jobs:
             "WebFetch(domain:ryutsuu.biz),WebFetch(domain:diamond-rm.net),WebFetch(domain:netshop.impress.co.jp)"
             "WebFetch(domain:ecnomikata.com),WebFetch(domain:www.itmedia.co.jp),WebFetch(domain:rss.itmedia.co.jp)"
             "WebFetch(domain:www.logi-today.com)"
-            --disallowedTools "Bash,WebSearch,mcp__*,Read(/.git/**),Read(//proc/**)"
+            --disallowedTools "Bash,WebSearch,mcp__*,Read(/.git/**),Read(//proc/**),Agent(web-fetch)"
 
       - name: AI の段の数（道具の名前と回数だけ）
         if: always()
@@ -563,7 +564,7 @@ jobs:
             --allowedTools "Task" "Read(//tmp/material/**)"
             "Edit(/.companies/${{ env.ORG_SLUG }}/docs/daily-digest/${{ needs.prep.outputs.date_jst }}.md)"
             "Edit(/.companies/${{ env.ORG_SLUG }}/.task-log/${{ needs.prep.outputs.task_id }}.md)"
-            --disallowedTools "Bash,WebSearch,WebFetch,mcp__*,Read(/.git/**),Read(//proc/**)"
+            --disallowedTools "Bash,WebSearch,WebFetch,mcp__*,Read(/.git/**),Read(//proc/**),Agent(web-fetch)"
 
       - name: AI の段の数（直し）
         if: always() && steps.l1.outputs.again == 'true'

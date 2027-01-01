@@ -441,7 +441,7 @@ jobs:
             "Edit(/.companies/domain-tech-collection/docs/secretary/storcon-preparation-wbs.md)"
             "Edit(/.companies/standardization-initiative/docs/pm/projects/standardization-project-wbs.md)"
             "Edit(/.companies/standardization-initiative/docs/pm/projects/proj-proposal-std/wbs.md)"
-            --disallowedTools "Bash,WebSearch,WebFetch,mcp__*,Read(/.git/**),Read(//proc/**)"
+            --disallowedTools "Bash,WebSearch,WebFetch,mcp__*,Read(/.git/**),Read(//proc/**),Agent(web-fetch)"
 
       - name: AI の段の数（道具の名前と回数だけ）
         if: always()
