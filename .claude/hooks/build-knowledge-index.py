@@ -8,6 +8,8 @@
 使い方:
   python3 .claude/hooks/build-knowledge-index.py            # 作り直す
   python3 .claude/hooks/build-knowledge-index.py --check    # 今の索引が元の MD と食い違えば 1 で終わる
+  python3 .claude/hooks/build-knowledge-index.py --keep-methods-on-error
+                             # 毎朝の作り直し用。方法の記事の点検に落ちても、前回の索引の method の行を残して 0 で終わる
 
 行の形（schema 1）: 下の FIELDS。同じ URL のダイジェストの記事は 1 行にまとめ、最初に載った日を date、
 載った日数を days に入れる。Python 標準ライブラリだけで動く。
@@ -177,7 +179,11 @@ def method_rows(root: Path) -> list[dict]:
     for path in sorted((root / "docs" / "methods").glob("*.md")):
         if path.name == "README.md":
             continue
-        text = path.read_text(encoding="utf-8")
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as e:
+            bad.append(f"{path.name}: UTF-8 の文として読めない（{type(e).__name__}）")
+            continue
         field = next((ln[2:].strip() for ln in text.splitlines() if ln.startswith("# ")), path.stem)
         blocks = [b for b in re.split(r"(?m)^(?=### )", text) if b.startswith("### ")]
         if not blocks:
@@ -208,7 +214,11 @@ def method_rows(root: Path) -> list[dict]:
             if eid in ids:
                 bad.append(f"{path.name}: 番号の重なり {eid}")
             ids.add(eid)
-            key = norm_url(val["URL"])
+            try:
+                key = norm_url(val["URL"])
+            except ValueError:
+                bad.append(f"{path.name} {eid}: URL が読めない: {val['URL']}")
+                continue
             if key in urls:
                 bad.append(f"{path.name}: URL の重なり {urls[key]} と {eid}: {val['URL']}")
             urls[key] = eid
@@ -230,7 +240,38 @@ def method_rows(root: Path) -> list[dict]:
     return rows
 
 
-def build() -> tuple[list[dict], dict]:
+def previous_method_rows(path: Path) -> tuple[list[dict], str]:
+    """前回の索引の method の行と、その状態の一言。読めない行は数えて飛ばし、ファイルが無ければ 0 行。"""
+    try:
+        lines = path.read_bytes().split(b"\n")
+    except OSError:
+        return [], "前回の索引が無いので、method の行は 0 行"
+    rows: list[dict] = []
+    unread = 0
+    for line in lines:
+        if not line.strip():
+            continue
+        try:
+            r = json.loads(line.decode("utf-8"))
+        except ValueError:
+            unread += 1
+            continue
+        if not isinstance(r, dict) or not all(isinstance(r.get(k), str) for k in FIELDS if k != "days"):
+            unread += 1
+            continue
+        if r["kind"] == "method":
+            rows.append(r)
+    note = f"前回の索引の method の {len(rows)} 行を残した"
+    return rows, note + (f"（前回の索引の読めない行 {unread}）" if unread else "")
+
+
+def warn(message: str) -> None:
+    """GitHub Actions の実行の画面に出る警告。改行と % は決まった形に直す。"""
+    print("::warning title=知見の索引::" + message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))
+
+
+def build(previous: Path | None = None) -> tuple[list[dict], dict]:
+    """previous（前回の索引）を渡すと、方法の記事の点検に落ちても、そこの method の行を使って作る。"""
     digest_dir = ROOT / ".companies" / ORG / "docs" / "daily-digest"
     merged: dict[str, dict] = {}
     files = sorted(digest_dir.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md"))
@@ -254,7 +295,14 @@ def build() -> tuple[list[dict], dict]:
     rows += cat
     erp = sorted(p for p in (ROOT / "docs" / "erp").rglob("*.md"))
     rows += [doc_row(p, "erp", "ERP の文書") for p in erp]
-    rows += method_rows(ROOT)
+    try:
+        rows += method_rows(ROOT)
+    except MethodError as e:
+        if previous is None:
+            raise
+        kept, note = previous_method_rows(previous)
+        warn(f"{e}\n{note}。記事を直すと次の作り直しで入れ替わる")
+        rows += kept
     for r in rows:
         r.setdefault("days", 1)
     rows = [{k: r.get(k, "") for k in FIELDS} for r in rows]
@@ -277,9 +325,12 @@ def render(rows: list[dict], meta: dict) -> tuple[str, str]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true", help="作り直さず、今の索引が元と食い違えば 1 で終わる")
+    ap.add_argument("--keep-methods-on-error", action="store_true",
+                    help="方法の記事の点検に落ちても、前回の索引の method の行を残して作る（毎朝の作り直し用。--check では効かない）")
     a = ap.parse_args()
+    keep = a.keep_methods_on_error and not a.check
     try:
-        rows, meta = build()
+        rows, meta = build(OUT_DIR / "index.jsonl" if keep else None)
     except MethodError as e:
         print(e, file=sys.stderr)
         return 1
