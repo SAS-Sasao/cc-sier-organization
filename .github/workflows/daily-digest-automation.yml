@@ -14,7 +14,7 @@ name: Daily Digest Automation (07:30 JST)
 #
 # 変える前に読むこと（.claude/hooks/test_daily_workflows.py が見張る）:
 #   - 外の記事を読むのは ai だけである。ai に書く権限・ほかの秘密・Bash を足さない
-#   - ai に github_token を渡しているのは、渡さないと action が書く権限のある App の鍵を自分で取るため
+#   - ai には、読むだけの github_token を明示して渡す
 #   - Claude の書いた文を run: や ${{ }} に直に入れない。受け取りは .claude/hooks/digest-result.py を通す
 #
 # 既知の課題への対策:
@@ -148,6 +148,23 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # 試しの絞り込みの検査と、材料の置き場所。材料集めが 2 つとも落ちても、空の箱で後の段が止まらないように 1 つ置く
+      - name: Prepare the material folder
+        id: sources
+        if: steps.check.outputs.skip != 'true'
+        env:
+          ONLY: ${{ github.event.inputs.dry_run == 'true' && github.event.inputs.sources || '' }}
+          DATE_JST: ${{ steps.date.outputs.date_jst }}
+        run: |
+          TABLE=".companies/${ORG_SLUG}/masters/digest-sources.tsv"
+          if [ -n "$ONLY" ] && ! grep -v '^#' "$TABLE" | cut -f1 | grep -qxF -- "$ONLY"; then
+            echo "::error::sources の鍵が表に無い（digest-sources.tsv の 1 列目を 1 つだけ書く）"
+            exit 1
+          fi
+          mkdir -p /tmp/material/sources
+          echo "$DATE_JST" > /tmp/material/date.txt
+          echo "only=$ONLY" >> "$GITHUB_OUTPUT"
+
       # 方法・業務システム・UI/UX の記事の候補を集める（A7〜A10 の材料）。
       # 落ちる・0 件・壊れた出力・時間切れのどれでも後の段は止めない（警告を出し、A7〜A10 は該当なしで出る）
       - name: Collect method news candidates
@@ -157,22 +174,18 @@ jobs:
         env:
           DATE_JST: ${{ steps.date.outputs.date_jst }}
         run: |
-          mkdir -p /tmp/material/sources
           bash .claude/hooks/collect-method-news.sh /tmp/material/method-candidates.json "$DATE_JST"
 
       # 巡回するソースの取り直し。WebFetch で取れない時だけ使う材料なので、落ちても止めない
       - name: Collect sources
-        id: sources
         if: steps.check.outputs.skip != 'true'
         continue-on-error: true
         timeout-minutes: 5
         env:
-          ONLY: ${{ github.event.inputs.dry_run == 'true' && github.event.inputs.sources || '' }}
+          ONLY: ${{ steps.sources.outputs.only }}
         run: |
-          [[ "$ONLY" =~ ^[a-z]*$ ]] || { echo "::error::sources の形が違います"; exit 1; }
           python3 -B .claude/hooks/fetch-digest-sources.py --only "$ONLY" \
             --table ".companies/${ORG_SLUG}/masters/digest-sources.tsv" --out /tmp/material/sources
-          echo "only=$ONLY" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.check.outputs.skip != 'true'
@@ -190,7 +203,8 @@ jobs:
     needs: prep
     if: needs.prep.outputs.skip != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # 1 回目の 60 分（今までの上限）＋ 直しの 15 分 ＋ 前後の段
+    timeout-minutes: 85
     permissions:
       contents: read
     env:
@@ -218,6 +232,7 @@ jobs:
       # -----------------------------------------------------------------
       - name: Run Claude Code (Phase 2-5 + task-log)
         id: claude
+        timeout-minutes: 60
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -516,7 +531,9 @@ jobs:
         run: python3 -B .claude/hooks/ai-run-summary.py "$RECORD" ".companies/${ORG_SLUG}/masters/digest-sources.tsv"
 
       # -----------------------------------------------------------------
-      # Phase 4 の機械検査。落ちた時だけ、結果の文を渡して Claude の段をもう 1 回（1 回だけ）動かす
+      # Phase 4 の機械検査。落ちた時だけ、結果の文を渡して Claude の段をもう 1 回（1 回だけ）動かす。
+      # A7〜A10 の食い違いは警告だけ（check の Verify output が出す）。
+      # 直しが時間切れ・失敗・前より悪い形なら、1 回目の結果（/tmp/result）をそのまま使う
       # -----------------------------------------------------------------
       - name: Stage the two files & L1 check
         id: l1
@@ -529,6 +546,7 @@ jobs:
         id: fix
         if: steps.l1.outputs.again == 'true'
         continue-on-error: true
+        timeout-minutes: 15
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -546,7 +564,7 @@ jobs:
             - A7〜A10 の材料: `/tmp/material/method-candidates.json`
 
             手順:
-            1. 検査の結果に挙がった所だけを直す。A7〜A10 の行は、材料の title と lead に合わせて書き直すか、行を外す
+            1. 検査の結果に挙がった所だけを直す。A7〜A10 の指摘は、材料の title と lead に合わせて書き直すか、行を外す
                （節の行が無くなれば「該当する記事はありませんでした」の 1 行にする）。見出しが無ければその行と一緒に足す
             2. 行を外した時は、表の番号と、D 章の件数・総記事数を合わせる
             3. 「必ず直す（L1）」に項目があった時だけ、Task ツールで fresh な general-purpose agent を 1 つ起動し、
@@ -575,8 +593,8 @@ jobs:
       - name: Stage again & final L1 check
         if: steps.l1.outputs.again == 'true'
         run: |
-          python3 -B .claude/hooks/digest-result.py stage --box /tmp/result --org "$ORG_SLUG" --date "$DATE_JST" --task-id "$TASK_ID"
-          python3 -B .claude/hooks/digest-result.py l1 --final --box /tmp/result --org "$ORG_SLUG" --date "$DATE_JST" --task-id "$TASK_ID" \
+          python3 -B .claude/hooks/digest-result.py stage --box /tmp/fixed --org "$ORG_SLUG" --date "$DATE_JST" --task-id "$TASK_ID" || echo "::warning::直した後のファイルが読めない"
+          python3 -B .claude/hooks/digest-result.py l1 --final --box /tmp/result --fixed /tmp/fixed --org "$ORG_SLUG" --date "$DATE_JST" --task-id "$TASK_ID" \
             --candidates /tmp/material/method-candidates.json --report /tmp/material/l1-report.txt
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

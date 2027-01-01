@@ -2,8 +2,11 @@
 """日次ダイジェストの MD と task-log を、AI の段から書き込む段へ渡す（.github/workflows/daily-digest-automation.yml が使う）。
 
   stage  : AI の後。2 つのファイルだけを箱へ写し、task-log の終わりの時刻を埋める
-  l1     : 箱の MD を機械で検査する（L1）。直す所を report に書き、again=true なら AI の段をもう 1 回動かす
-  accept : 書き込む段の初め。箱の中身を検査し、通った時だけ決まった場所へ置く
+  l1     : 箱の MD を機械で検査する（L1）。直す所を report に書き、again=true なら AI の段をもう 1 回動かす。
+           --fixed に直した後の箱を渡すと、悪くなっていない時だけそちらを使う
+  accept : 書き込む段の初め。箱の中身を検査し、使えない文字とリンクを外して、決まった場所へ置く
+
+L1 に落ちても、出すのを止めるのは blocked の時だけ（Verify output の段と同じ条件）。形の崩れだけでは、その日を止めない。
 
 どれも --box 箱 --org 組織 --date YYYY-MM-DD --task-id ID を取り、リポジトリの先頭で動かす。標準の部品だけで動く。
 """
@@ -28,6 +31,28 @@ def places(a):
     return org / "docs" / "daily-digest" / f"{a.date}.md", org / ".task-log" / f"{a.task_id}.md"
 
 
+def blocked(md, log):
+    """その日を出さない理由。Verify output の段と同じ条件で、増やさない。"""
+    heads = ["# 日次ダイジェスト", "## 本日のハイライト", "## A", "## B", "## C", "## D"]
+    problems = [f"必須見出し欠落: {h}" for h in heads if h not in md]
+    if md.count("\n") < 50:
+        problems.append("MD が短すぎる（50 行未満）")
+    gate = re.search(r"(?m)^l1_gate:[ \t]*(\S+)", log)
+    if not gate or gate[1].strip('"') != "pass":
+        problems.append("task-log の l1_gate が pass でない")
+    return problems
+
+
+def harmless(md):
+    """ページと git に載せる前に、使えない文字・HTML のタグ・使えないリンクを外す。"""
+    text = CONTROL.sub("", md)
+    text = re.sub(r"<(?=[A-Za-z/!?])", "＜", text)
+    text = re.sub(r"\[([^\[\]]*)\]\((?!https?://[^\s\"'<>`)]+\))[^)\n]*\)", r"\1", text)
+    if text != md:
+        warn("MD の使えない文字・タグ・リンクを外した")
+    return text
+
+
 def structure(text, date):
     """題と章の並び。欠けていれば理由を返す。"""
     lines = text.split("\n")
@@ -40,7 +65,7 @@ def structure(text, date):
 
 
 def unsafe(text):
-    """書き込む段が受け取らない文字とリンク。L1 でも見て、直す機会を 1 回持たせる。"""
+    """書き込む段が外す文字とリンク。L1 で見て、直す機会を 1 回持たせる。"""
     problems = []
     for n, ln in enumerate(text.split("\n"), 1):
         if CONTROL.search(ln):
@@ -90,13 +115,6 @@ def check_methods(text, candidates):
     return problems
 
 
-def front_matter(text):
-    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
-    if not m:
-        raise Refused("task-log の頭の YAML が無い")
-    return dict(re.findall(r"(?m)^(\w+):[ \t]*\"?([^\"\n]*?)\"?[ \t]*$", m[1]))
-
-
 def stage(a):
     md, log = places(a)
     for name, p in (("MD ファイル", md), ("task-log", log)):
@@ -109,36 +127,55 @@ def stage(a):
     put_text(Path(a.box) / LOG, text)
 
 
+def inspect(box, date):
+    texts = read_box(box, [MD, LOG])
+    md = texts[MD]
+    return texts, structure(md, date) + check_rows(md) + unsafe(md), blocked(md, texts[LOG])
+
+
+def rows(md):
+    return len(re.findall(r"(?m)^\|\s*\d+\s*\|.*\]\(http", md))
+
+
 def l1(a):
-    text = read_box(a.box, [MD, LOG])[MD]
-    gate = structure(text, a.date) + check_rows(text) + unsafe(text)
-    method = check_methods(text, a.candidates)
+    texts, gate, stop = inspect(a.box, a.date)
+    if a.fixed:
+        try:
+            new, new_gate, new_stop = inspect(a.fixed, a.date)
+            # 直しで外れてよい記事は、指摘のあった行の数まで
+            if new_stop or len(new_gate) > len(gate) or rows(new[MD]) < rows(texts[MD]) - len(gate):
+                raise Refused("直した後のほうが悪い")
+            texts, gate, stop = new, new_gate, new_stop
+            for name, text in new.items():
+                put_text(Path(a.box) / name, text)
+        except Refused as e:
+            warn(f"直しを使わず、1 回目の結果を使う（{e}）")
+    method = check_methods(texts[MD], a.candidates)
     report = ["## 必ず直す（L1）"] + [f"- {p}" for p in gate or ["なし"]]
-    report += ["", "## A7〜A10（書き直すか、行を外す）"] + [f"- {p}" for p in method or ["なし"]]
+    report += ["", "## A7〜A10（直せれば直す）"] + [f"- {p}" for p in method or ["なし"]]
     Path(a.report).write_text("\n".join(report)[:20_000] + "\n", encoding="utf-8")
     print(f"L1: {len(gate)} 件、A7〜A10: {len(method)} 件")
     for p in gate:
         print("-", p)
-    put_outputs(l1="fail" if gate else "pass", again="true" if gate or method else "false")
-    if gate and a.final:
-        raise Refused(f"L1 の検査に通らない（{len(gate)} 件）")
+    put_outputs(l1="fail" if gate else "pass", again="true" if gate else "false")
+    if a.final and gate:
+        warn(f"L1 の指摘が {len(gate)} 件残った")
+    if a.final and stop:
+        raise Refused("。".join(stop))
 
 
 def accept(a):
     texts = read_box(a.box, [MD, LOG])
-    md, log = texts[MD], texts[LOG]
-    problems = structure(md, a.date) + unsafe(md)
-    if CONTROL.search(log.replace("\n", "")):
-        problems.append("task-log に制御文字がある")
-    if problems:
-        raise Refused("。".join(problems[:10]))
-    if re.search(r"<(?=[A-Za-z/!?])", md):
-        warn("MD に HTML のタグの形があるので、全角の括弧に替えた")
-        md = re.sub(r"<(?=[A-Za-z/!?])", "＜", md)
-    fm = front_matter(log)
-    if fm.get("task_id") != a.task_id or fm.get("org") != a.org:
-        raise Refused("task-log の task_id か org が、この実行の物でない")
-    score = fm.get("l2_composite", "")
+    stop = blocked(texts[MD], texts[LOG])
+    if stop:
+        raise Refused("。".join(stop))
+    md, log = harmless(texts[MD]), CONTROL.sub("", texts[LOG])
+    for key, value in (("task_id", a.task_id), ("org", a.org)):
+        log = re.sub(rf"(?m)^{key}:.*$", f'{key}: "{value}"', log, count=1)
+    if log != texts[LOG]:
+        warn("task-log の使えない文字か、task_id・org を、この実行の物に直した")
+    score = re.search(r"(?m)^l2_composite:[ \t]*(.*?)[ \t]*$", log)
+    score = score[1].strip('"') if score else ""
     if not re.fullmatch(r"[01](\.\d{1,4})?", score):
         warn("task-log の l2_composite が数でない")
         score = ""
@@ -155,7 +192,8 @@ def main():
     ap.add_argument("--now")
     ap.add_argument("--candidates", default="")
     ap.add_argument("--report", default="/dev/null")
-    ap.add_argument("--final", action="store_true", help="L1 に通らなければ失敗にする")
+    ap.add_argument("--final", action="store_true", help="出せない形（blocked）なら失敗にする")
+    ap.add_argument("--fixed", default="", help="直した後の箱")
     a = ap.parse_args()
     if not (re.fullmatch(r"[a-z0-9-]+", a.org) and re.fullmatch(r"\d{4}-\d\d-\d\d", a.date)
             and re.fullmatch(r"[A-Za-z0-9-]+", a.task_id)):
