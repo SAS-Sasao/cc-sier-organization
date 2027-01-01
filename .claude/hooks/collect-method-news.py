@@ -461,7 +461,9 @@ def table(result, config, top=0):
 
 # ---- 生成した MD の照らし合わせ ------------------------------------------------
 def _numbers(s):
-    return set(re.findall(r"\d+(?:\.\d+)?", re.sub(r"(?<=\d),(?=\d{3})", "", unicodedata.normalize("NFKC", s))))
+    s = re.sub(r"(?<=\d),(?=\d{3})", "", unicodedata.normalize("NFKC", s))
+    s = re.sub(r"(?<![\d.])1(?=つ)", "", s)  # 「1つの〜」は言い回しで、数の主張ではない
+    return set(re.findall(r"\d+(?:\.\d+)?", s))
 
 
 def verify_md(text, candidates):
