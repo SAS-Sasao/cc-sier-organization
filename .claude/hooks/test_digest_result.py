@@ -94,7 +94,7 @@ class L1(Base):
             "半角の括弧": digest("| 1 | [[速報] 題](https://a.example/1) | Zenn | 文。 |"),
             "リスト": digest("- [題](https://a.example/1) — 文。"),
             "見出し": digest().replace("## C. クロスドメイン分析", "## まとめ"),
-            "順": digest().replace("## A. 技術", "## 仮").replace("## B. 小売", "## A. 技術").replace("## 仮", "## B. 小売"),
+            "順": digest().replace("## A. 技術スタック", "## 仮").replace("## B. 小売ドメイン", "## A. 技術スタック").replace("## 仮", "## B. 小売ドメイン"),
         }.items():
             with self.subTest(name):
                 self.assertEqual(self.check(text), {"l1": "fail", "again": "true"})
