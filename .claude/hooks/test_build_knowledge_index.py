@@ -21,8 +21,8 @@ FIELD_NAMES = ("原題", "URL", "言語", "要点", "使う時", "限界・反�
 
 
 def entry(eid="AA01", heading="まずモノリス", orig="MonolithFirst", url="https://example.com/a",
-          lang="英語", date="2015-06-03", terms="モノリス monolith first", drop=""):
-    head = f"- 言語: {lang}／種別: 専門家の発信／書き手: Writer／日付: {date}／読んだ範囲: 要所／読んだ日: 2027-01-01"
+          lang="英語", date="2015-06-03", terms="モノリス monolith first", drop="", author="Writer"):
+    head = f"- 言語: {lang}／種別: 専門家の発信／書き手: {author}／日付: {date}／読んだ範囲: 要所／読んだ日: 2027-01-01"
     lines = {
         "原題": f"- 原題: {orig}", "URL": f"- URL: {url}", "言語": head,
         "要点": "- 要点: 最初の文である。2 文目は索引に出さない。", "使う時": "- 使う時: 決める時。",
@@ -95,6 +95,23 @@ class MethodRowsTest(unittest.TestCase):
             with self.subTest(terms=terms):
                 self.write("a.md", doc(entry(terms=terms)))
                 self.assert_rejected("AA01", "引く語")
+
+    SE_URLS = ("https://stackoverflow.com/questions/1/a", "https://ja.stackoverflow.com/questions/2/b",
+               "https://softwareengineering.stackexchange.com/questions/3/c")
+
+    def test_stack_exchange_needs_answerer(self):
+        """CC BY-SA の出所の表示には、質問者だけでなく回答者の名前が要る。"""
+        for url in self.SE_URLS:
+            for author in ("質問 asker（Stack Overflow）", "質問 asker・回答 未確認（Stack Overflow）"):
+                with self.subTest(url=url, author=author):
+                    self.write("a.md", doc(entry(url=url, author=author)))
+                    self.assert_rejected("AA01", "回答者")
+
+    def test_stack_exchange_with_answerer_passes(self):
+        for url in self.SE_URLS:
+            with self.subTest(url=url):
+                self.write("a.md", doc(entry(url=url, author="質問 asker・回答 candied_orange ほか（SE）")))
+                self.assertEqual(len(ki.method_rows(self.root)), 1)
 
     def test_heading_without_id_fails(self):
         self.write("a.md", doc(entry(), "### 番号の無い記事\n\n- URL: https://example.com/x\n"))
