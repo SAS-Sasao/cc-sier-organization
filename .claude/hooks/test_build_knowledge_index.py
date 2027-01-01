@@ -85,6 +85,13 @@ class MethodRowsTest(unittest.TestCase):
         self.write("a.md", doc(entry(terms="")))
         self.assert_rejected("AA01", "引く語")
 
+    def test_search_terms_need_japanese_and_english(self):
+        """日本語でも英語でも引けるように、引く語は両方を持つ。"""
+        for terms in ("労働時間の把握 打刻", "monolith first greenfield"):
+            with self.subTest(terms=terms):
+                self.write("a.md", doc(entry(terms=terms)))
+                self.assert_rejected("AA01", "引く語")
+
     def test_heading_without_id_fails(self):
         self.write("a.md", doc(entry(), "### 番号の無い記事\n\n- URL: https://example.com/x\n"))
         self.assert_rejected("番号の無い記事")
