@@ -124,6 +124,16 @@ class Split(unittest.TestCase):
             for r in runs(text):
                 self.assertNotIn("${{", r)
 
+    def test_every_reference_points_to_something(self):
+        # 無い名前を指しても、実行の時は黙って空になる
+        for _, _, js in self.each():
+            for n, j in js.items():
+                ids = set(re.findall(r"(?m)^        id: ([\w-]+)$", j))
+                self.assertLessEqual(set(re.findall(r"\bsteps\.([\w-]+)\.outputs", j)), ids, n)
+                for other, key in re.findall(r"\bneeds\.([\w-]+)\.outputs\.([\w-]+)", j):
+                    head = js[other][:js[other].index("    steps:\n")]
+                    self.assertRegex(head, rf"(?m)^      {key}: ", f"{n}: {other}.{key}")
+
     def test_what_crosses_over_is_checked_in_both_jobs(self):
         for name, _, js in self.each():
             tool = "digest-result.py accept" if name == "daily-digest-automation" else "todo-result.py accept"
