@@ -191,6 +191,19 @@ class SameDaysAsBefore(unittest.TestCase):
                 if code == 0:
                     self.assertEqual(Path(t, "out").read_text(), f"only={only}\n")
 
+    def test_counting_can_never_stop_the_day(self):
+        for name, text in FLOWS.items():
+            found = [s for j in jobs(text).values() for s in steps(j) if "ai-run-summary.py" in s]
+            self.assertTrue(found, name)
+            for s in found:
+                self.assertIn("continue-on-error: true", s, name)
+
+    def test_what_claude_wrote_is_kept_when_a_later_step_fails(self):
+        for name, text in FLOWS.items():
+            kept = [s for s in steps(jobs(text)["ai"]) if "name: unfinished" in s]
+            self.assertEqual(len(kept), 1, name)
+            self.assertIn("if: failure() && steps.claude.outcome == 'success'", kept[0])
+
 
 class Publish(unittest.TestCase):
     def test_nothing_is_written_unless_the_check_passed(self):
