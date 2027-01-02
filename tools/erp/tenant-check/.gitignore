@@ -1,0 +1,5 @@
+# 試験を回すと出る物（結果の控えは、確認事項一覧に要る分だけ書く）
+result-*.json
+move_s
+move_d
+__pycache__/
