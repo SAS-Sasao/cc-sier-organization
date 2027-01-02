@@ -14,7 +14,7 @@ l0_gate: pass
 l0_retries: 0
 l1_gate: pass
 l1_retries: 0
-l2_composite: null
+l2_composite: 0.88
 l2_retries: 0
 ---
 
@@ -26,7 +26,10 @@ l2_retries: 0
 
 ## エージェント作業ログ
 ### general-purpose（調べ・試験・執筆）
-公式の文書と実務の記事を読み、ひな形の SQL を PostgreSQL 17.12 と 16.16 で動かした。DB だけで済む 23 件が通り、守りを 1 つずつ外した 24 通りは狙った試験が落ちた。散っていた記述との食い違い 8 つを直した
+公式の文書と実務の記事を読み、ひな形の SQL を PostgreSQL 17.12 と 16.16 で動かした。DB だけで済む 25 件が通り、守りを 1 つずつ外した 29 通りは狙った試験が落ちた。散っていた記述との食い違い 8 つを直した
+
+### general-purpose（L2）
+平均 0.88 で合格。致命の軸に当たる物は無い。中の指摘 9 件を、合格の後に直した。直した後の採点はしていない
 
 ## 成果物
 - docs/erp/architecture/18-tenant-isolation.md（図 A-39・図 E-03）
