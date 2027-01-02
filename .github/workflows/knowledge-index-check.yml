@@ -26,6 +26,7 @@ on:
       - ".claude/hooks/parse-wbs.py"
       - ".claude/hooks/fetch-digest-sources.py"
       - ".claude/hooks/ai-run-summary.py"
+      - ".claude/hooks/test_ai_run_summary.py"
       - ".claude/hooks/test_daily_workflows.py"
       - ".claude/hooks/test_digest_result.py"
       - ".claude/hooks/test_todo_result.py"

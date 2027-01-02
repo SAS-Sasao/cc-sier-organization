@@ -17,6 +17,19 @@ def name(n):
     return n if re.fullmatch(r"[A-Za-z_]{1,40}", str(n)) else "ほか"
 
 
+def dic(x):
+    """記録の形は claude-code-action の版で変わるので、思った形でない所は空と読む。"""
+    return x if isinstance(x, dict) else {}
+
+
+def items(x):
+    return [dic(i) for i in x] if isinstance(x, list) else []
+
+
+def num(x):
+    return x if isinstance(x, (int, float)) else 0
+
+
 def table(title, counts):
     rows = "".join(f"| {k} | {v} |\n" for k, v in counts.most_common())
     return f"\n| {title} | 回数 |\n|---|---|\n{rows}" if rows else f"\n{title}: 0 回\n"
@@ -34,19 +47,18 @@ def main():
         print(f"::warning::実行の記録が読めない（{type(e).__name__}）")
         return 0
     used, web, end = Counter(), Counter(), {}
-    for m in log:
+    for m in items(log):
         if m.get("type") == "result":
             end = m
-        content = (m.get("message") or {}).get("content")
-        for b in content if isinstance(content, list) else []:
+        for b in items(dic(m.get("message")).get("content")):
             if b.get("type") == "tool_use":
                 used[name(b.get("name"))] += 1
                 if b.get("name") == "WebFetch":
-                    host = urlsplit(str((b.get("input") or {}).get("url", ""))).netloc
+                    host = urlsplit(str(dic(b.get("input")).get("url", ""))).netloc
                     web[host if host in hosts else "ほか"] += 1
-    denied = Counter(name(d.get("tool_name")) for d in end.get("permission_denials") or [])
-    cost, secs = end.get("total_cost_usd") or 0, (end.get("duration_ms") or 0) / 1000
-    text = f"## AI の段\n\n{end.get('num_turns', '?')} ターン、{secs:.0f} 秒、{cost:.2f} ドル分\n"
+    denied = Counter(name(d.get("tool_name")) for d in items(end.get("permission_denials")))
+    cost, secs = num(end.get("total_cost_usd")), num(end.get("duration_ms")) / 1000
+    text = f"## AI の段\n\n{num(end.get('num_turns')) or '?'} ターン、{secs:.0f} 秒、{cost:.2f} ドル分\n"
     text += table("使った道具", used) + table("断られた道具", denied) + (table("WebFetch の相手", web) if hosts else "")
     print(text)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
@@ -56,4 +68,7 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception as e:  # 数えるだけの道具で、その日の処理を止めない（誤りの名前だけを出す）
+        print(f"::warning::AI の段の数を数えられなかった（{type(e).__name__}）")
