@@ -16,6 +16,8 @@ import time
 
 D = pathlib.Path(__file__).resolve().parent
 PG = sys.argv[1]
+if not PG.startswith("gn-tenant-"):      # DB を消し、ロールを変えるので、試験用に起こした容器のほかでは動かさない
+    raise SystemExit("容器の名前は gn-tenant- で始める（試験用の容器だけを使う）")
 A, B = "aaaaaaaa-0000-4000-8000-000000000001", "bbbbbbbb-0000-4000-8000-000000000001"
 A_ORD, B_ORD = "aaaaaaaa-0000-4000-8000-0000000000d1", "bbbbbbbb-0000-4000-8000-0000000000d1"
 A_CUS, B_CUS = "aaaaaaaa-0000-4000-8000-0000000000c1", "bbbbbbbb-0000-4000-8000-0000000000c1"
@@ -54,6 +56,24 @@ def tx(tenant, body, end="ROLLBACK"):
 READ = "SELECT order_no FROM sales.sales_order ORDER BY 1"
 DEFINER = f"""CREATE FUNCTION sales.f_total() RETURNS numeric LANGUAGE sql SECURITY DEFINER AS 'SELECT sum(amount) FROM sales.sales_order';
 ALTER FUNCTION sales.f_total() OWNER TO gn_owner; GRANT EXECUTE ON FUNCTION sales.f_total() TO gn_app;"""
+
+
+TABLES = ("ref.tax_rate", "control.tenant", "sales.customer", "sales.sales_order", "sales.sales_order_history", "integration.outbox", "integration.job_lane", "integration.job")
+
+
+def bare(db):
+    """何の権限も渡していないロールを作り、全部の表を 1 つずつ空にしてみる。PUBLIC（全員）に渡した権限は、ここに出る。"""
+    psql(db, "CREATE ROLE gn_probe; GRANT USAGE ON SCHEMA ref, control, sales, integration TO gn_probe")
+    try:
+        return psql(db, "SET ROLE gn_probe;" + "".join(f"BEGIN; TRUNCATE {t} CASCADE; ROLLBACK;" for t in TABLES))
+    finally:
+        psql(db, "DROP OWNED BY gn_probe; DROP ROLE gn_probe")
+
+
+# 最初からある管理者（oid 10）のほかに、RLS を素通りできるロールと、表の所有者になれるログインのロールを並べる
+STRONG = """SELECT r.rolname FROM pg_roles r WHERE r.oid <> 10 AND (r.rolsuper OR r.rolbypassrls OR (r.rolcanlogin AND EXISTS (
+  SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+  WHERE c.relkind = 'r' AND n.nspname IN ('ref', 'control', 'sales', 'integration') AND pg_has_role(r.oid, c.relowner, 'MEMBER')))) ORDER BY 1"""
 
 
 def jobs(db):
@@ -106,6 +126,8 @@ T = [
  ("T21", "上限（試験では 200 ミリ秒）を超える問い合わせ", "打ち切り（57014）", lambda d: psql(d, "SELECT pg_sleep(1) \\g /dev/null\n", "gn_app"), ["E57014"]),
  ("T22", "A 社が 200 件積んだ直後に、B 社が 1 件積む", "最初の 1 件が始まってから、200 ミリ秒以内に B 社の番が来る。A 社の同時は 1 件。201 件とも終わる", jobs, lambda g: len(g) == 3 and g[0] <= 200 and g[1] == 1 and g[2] == 201),
  ("T23", "CI の検査を、ひな形の DB に当てる", "0 行", lambda d: psql(d, f("06_ci_check.sql")), []),
+ ("T32", "何の権限も渡していないロールで、全部の表を 1 つずつ空にする（TRUNCATE）", "どの表もエラー（42501）", bare, ["E42501"] * len(TABLES)),
+ ("T33", "RLS を素通りできるロールと、表の所有者になれるログインのロールを、全部のロールから探す", "0 行（最初からある管理者を除く）", lambda d: psql(d, STRONG), []),
 ]
 TIMEOUT = "ALTER ROLE gn_app IN DATABASE {db} SET statement_timeout = '200ms';"
 ALL = "DO $$ DECLARE t text; BEGIN FOREACH t IN ARRAY ARRAY['sales.customer','sales.sales_order','sales.sales_order_history','integration.outbox','integration.job_lane','integration.job','control.tenant'] LOOP EXECUTE format('{}', t); END LOOP; END $$;"
@@ -143,6 +165,11 @@ M = [
  ("M22", "ビューの security_invoker だけを外す（作る人は表の所有者、FORCE は付いたまま）", "ALTER VIEW sales.order_list SET (security_invoker = false);", {}, {"T23"}),
  ("M23", "ビューの security_invoker と、FORCE を外す", ALL.format("ALTER TABLE %s NO FORCE ROW LEVEL SECURITY") + "ALTER VIEW sales.order_list SET (security_invoker = false);", {}, {"T09", "T17", "T23"}),
  ("M24", "tenant_id の無い表を 1 つ足す", "CREATE TABLE sales.forgotten2 (id uuid PRIMARY KEY); ALTER TABLE sales.forgotten2 OWNER TO gn_owner;", {}, {"T23"}),
+ ("M25", "アプリに、所有者のロールを渡す", "GRANT gn_owner TO gn_app;", {}, {"T18", "T20", "T23", "T33"}),
+ ("M26", "TRUNCATE の権限を、全員（PUBLIC）に渡す", "GRANT TRUNCATE ON integration.job TO PUBLIC;", {}, {"T23", "T32"}),
+ ("M27", "別の名前のロールに BYPASSRLS を付ける", "CREATE ROLE report_reader LOGIN BYPASSRLS;", {}, {"T23", "T33"}),
+ ("M28", "アプリのロールの既定に、A 社のテナントを入れる", f"ALTER ROLE gn_app IN DATABASE {{db}} SET app.tenant_id = '{A}';", {}, {"T06", "T07", "T23"}),
+ ("M29", "全社共通の表の書き込みを、全員（PUBLIC）に渡す", "GRANT UPDATE ON ref.tax_rate TO PUBLIC;", {}, {"T18", "T23"}),
 ]
 
 
@@ -169,13 +196,13 @@ def main():
     if "--break" in sys.argv:
         for no, what, sql, opt, want in M:
             db = "t_" + no.lower()
-            build(db, ("" if sql == "NOTIMEOUT" else TIMEOUT.format(db=db)) + (sql if sql != "NOTIMEOUT" else ""))
+            build(db, ("" if sql == "NOTIMEOUT" else TIMEOUT.format(db=db)) + (sql.replace("{db}", db) if sql != "NOTIMEOUT" else ""))
             keep = dict(OPT); OPT.update(opt)
             try:
                 bad = {r["no"]: r["got"] for r in run(db) if not r["ok"]}
             finally:
                 OPT.clear(); OPT.update(keep)
-                psql("postgres", "ALTER ROLE gn_app NOBYPASSRLS")
+                psql("postgres", "ALTER ROLE gn_app NOBYPASSRLS; REVOKE gn_owner FROM gn_app; DROP ROLE IF EXISTS report_reader")
             hit = want <= set(bad)
             out["break"].append({"no": no, "what": what, "want": sorted(want), "failed": bad, "ok": hit})
             print("落ちた" if hit else "★落ちるはずの試験が通った", no, what, "→", json.dumps(bad, ensure_ascii=False)[:600])

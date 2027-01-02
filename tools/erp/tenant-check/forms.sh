@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # 未設定の書き方 3 つ × 接続の状態 2 つ と、SET LOCAL に値を差し込めるか。使い方: bash forms.sh 容器名
+case "${1:-}" in gn-tenant-*) ;; *) echo "容器の名前は gn-tenant- で始める" >&2; exit 2;; esac
 set -u; q() { docker exec -i "$1" psql -XqAt -U postgres -v VERBOSITY=sqlstate 2>&1; }
 for form in "current_setting('app.tenant_id')::uuid" "current_setting('app.tenant_id', true)::uuid" "NULLIF(current_setting('app.tenant_id', true), '')::uuid"; do
   echo "== $form"
