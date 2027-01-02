@@ -226,6 +226,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .band{background:none;color:#000;margin:0 0 20px;padding:0;} .band h1,.tag{color:#000;}
   .fig{overflow:visible;} .fig>svg{min-width:0 !important;}
   h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+  details::details-content{content-visibility:visible;block-size:auto;}   /* 閉じたまま刷っても、中身が紙に出る */
 }
 
 @media screen and (min-width:1125px) and (min-height:560px){
@@ -579,7 +580,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>共通トランザクション</strong></td><td>伝票明細の関連（元明細 → 先明細 → 関係種別）</td><td>分納・合算計上を表現できず、追跡が切れる</td></tr>
 <tr><td><strong>イベント定義</strong></td><td>名前・項目・版の付け方・互換性の壊し方</td><td>片方を直すともう片方が壊れる</td></tr>
 <tr><td><strong>API 規約</strong></td><td>OpenAPI・エラーの返し方・認可の単位</td><td>アダプタごとに作法が違い、保守できない</td></tr>
-<tr><td><strong>テナント分離の実装</strong></td><td>テナント判定の置き場所・漏れない保証</td><td>1 箇所の書き忘れで他社データが見える</td></tr>
+<tr><td><strong>テナント分離の実装</strong></td><td>テナント判定の置き場所・漏れない保証（中身は <a href="../architecture/18-tenant-isolation.html">テナント分離の実装</a>）</td><td>1 箇所の書き忘れで他社データが見える</td></tr>
 <tr><td><strong>監査証跡の形式</strong></td><td>誰が・いつ・何を・どう変えたか</td><td>監査で答えられない。後付けは困難</td></tr>
 <tr><td><strong>法令要件の実装</strong></td><td>電帳法・インボイスの保存と記載事項</td><td>データモデルからやり直しになる</td></tr>
 <tr><td><strong>マスタの履歴</strong></td><td>有効期間かバイテンポラルか、全マスタで統一するか</td><td>時点指定で引くと層ごとに答えが違う</td></tr>
@@ -598,7 +599,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-15</td></tr>
-<tr><td>更新日</td><td>2027-01-01</td></tr>
+<tr><td>更新日</td><td>2027-01-02</td></tr>
 <tr><td>ドキュメント種別</td><td>方式設計（サブ設計・v0.1 素案）</td></tr>
 <tr><td>文書 ID</td><td><strong>AI-05</strong></td></tr>
 <tr><td>領域</td><td>AI 駆動開発</td></tr>
@@ -607,9 +608,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>対象</td><td>製品のデータ構造・API・イベント・テナント分離・監査証跡など、後から直せない標準</td></tr>
 <tr><td>親</td><td><a href="../system-implementation-design.html">システムインプリメント設計（親）</a></td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="../architecture/04-data.html">データモデル</a>（共通マスタの仕分け） / <a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> / <a href="01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a>（直せる側の標準）</td></tr>
+<tr><td>関連</td><td><a href="../architecture/18-tenant-isolation.html">テナント分離の実装</a>（分離の決まりと試験） / <a href="../architecture/04-data.html">データモデル</a>（共通マスタの仕分け） / <a href="02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> / <a href="01-claude-code.html">インプリメント設計「AI 駆動開発の環境」</a>（直せる側の標準）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 08:43</p>
+  <p class="updated">生成: 2027-01-02 18:05</p>
 </div>
 
 <div id="figBar">

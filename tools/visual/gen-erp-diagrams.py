@@ -29,6 +29,7 @@ import erp_figs_ops_b as OPS_B  # noqa: E402
 from erp_figs import (architecture_v2, business_v2, handoff_v2, maturity_v2,  # noqa: E402
                       seisan_cycles_v2, seisan_flow_all)
 from erp_figs_now import future_loops, glue_future, now_loops  # noqa: E402
+import erp_figs_tenant as TENANT  # noqa: E402
 from erp_figs_overview import overview_tate, overview_yoko  # noqa: E402
 from erp_parts import switch  # noqa: E402
 
@@ -66,6 +67,7 @@ if __name__ == "__main__":
                                      ("y-01", ARCH_A.revenue_path_v2())],
         # 2026-12-31 に 01 を分けた: DX レベルの判定（Y-07）は 17
         "architecture/17-dx-level": [("y-07", ARCH_A.dx_level_map_v2())],
+        "architecture/18-tenant-isolation": [("a-39", TENANT.tenant_path()), ("e-03", TENANT.tenant_models())],
         "architecture/03-infrastructure": [("e-01", ARCH_A.system_landscape_v2())],
         # 2026-12-31 に 03 を分けた: Aurora と Glue への反映（A-13・A-14）は 16
         "architecture/16-aurora-glue": [("a-13", ARCH_A.catalog_entry()),

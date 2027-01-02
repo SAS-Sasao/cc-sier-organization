@@ -226,6 +226,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .band{background:none;color:#000;margin:0 0 20px;padding:0;} .band h1,.tag{color:#000;}
   .fig{overflow:visible;} .fig>svg{min-width:0 !important;}
   h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+  details::details-content{content-visibility:visible;block-size:auto;}   /* 閉じたまま刷っても、中身が紙に出る */
 }
 
 @media screen and (min-width:1125px) and (min-height:560px){
@@ -568,7 +569,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>E-01</strong></td><td><strong>システム全体構成（AWS サービスレベル）</strong></td><td>使うサービス、入口 2 系統、データの流れ 13 本。前提 10 件を仮置き（表の下の補い）</td><td><a href="architecture/03-infrastructure.html">インフラ構成</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td>E-02</td><td><strong>ドキュメント配置</strong></td><td>MD 原本 → HTML / Word / PowerPoint</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
 <tr><td><strong>E-05</strong></td><td><strong>ドキュメントの変換</strong></td><td>Markdown 原本 → HTML / Word / PowerPoint。書き出し方の未決つき</td><td><a href="implementation/06-docs-generation.html">インプリメント設計「ドキュメント生成」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
-<tr><td>E-03</td><td>マルチテナント分離方式の比較</td><td>完全分離 / 共有 / 中間</td><td>概要設計書</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><span class="badge b-mute">⬜</span></td></tr>
+<tr><td><strong>E-03</strong></td><td><strong>マルチテナント分離方式の比較（案）</strong></td><td>会社ごとの DB / 会社ごとのスキーマ / 同じ表を分ける / 共有と専用を混ぜる、の 4 つを 5 つの観点で比べる。水準は未決（Q-03）</td><td>テナント分離の実装 §1.1（概要設計書へ渡す）</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 </tbody></table></div>
 <p>表の補い:</p>
 <ul>
@@ -621,6 +622,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><strong>A-36</strong></td><td><strong>いまの汎用版の形</strong></td><td>実装のループ・1 機能の周り・工場を良くする周りの 3 つの輪と、設備・知識・人の関わり方（表の下の補い）</td><td>AI 駆動開発の将来像 §2・システムインプリメント設計 §2</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-37</strong></td><td><strong>知識を AWS Glue へ渡す仕組み（将来の形）</strong></td><td>GitHub の知識 → 検査 → 人の承認 → Actions → Glue Data Catalog → 次の案件が検索して読む → 使った結果で原本を直す（表の下の補い）</td><td>AI 駆動開発の将来像 §3.4</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>A-38</strong></td><td><strong>将来の形（案）</strong></td><td>図 A-36 と同じ配置・同じ 3 つの輪のまま、知識の置き場所を AWS の知識ベース（Glue Data Catalog・S3・Aurora）へ寄せる。変わる所だけを青で示す（表の下の補い）</td><td>AI 駆動開発の将来像 §2（図 A-36 と切り替え）</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
+<tr><td><strong>A-39</strong></td><td><strong>テナントを、入口から DB まで、どこで確定しどこで守るか（案）</strong></td><td>入る（入口 6 つ）→ 1 社に確定する → DB に渡す → 守る。下の帯は、1 社の負荷を抑える 3 か所と、アイコン 9 つの説明。DB を共有する形は仮置き（Q-03）</td><td><a href="architecture/18-tenant-isolation.html">テナント分離の実装</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-07</strong></td><td><strong>開発のループ</strong></td><td>誰が・いつ・どこで・何を使って。外側＝案件の周回／内側＝やり直しの周回</td><td>PJ 運営ガイド</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-08</strong></td><td><strong>標準化の 2 軸</strong></td><td>開発環境（直せる）とプロダクト（直せない）の対比</td><td><a href="implementation/05-product-standards.html">インプリメント設計「プロダクトの標準」</a></td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
 <tr><td><strong>O-09</strong></td><td><strong>インプリメント設計の親とサブ</strong></td><td>親 1 本とサブ設計 10 本（ツールと内容の設計 9 本を 3 つのまとまりで、知見集 1 本は AI 駆動開発のまとまりに）。扱う仕組みの ID つき</td><td>システムインプリメント設計</td><td>SVG</td><td><span class="badge b-key">★★</span></td><td><strong>✅</strong></td></tr>
@@ -677,17 +679,17 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>Who</td><td>3</td><td>2</td></tr>
 <tr><td>When</td><td>3</td><td>1</td></tr>
 <tr><td>Where</td><td>4</td><td>4</td></tr>
-<tr><td>How</td><td>48</td><td>45</td></tr>
+<tr><td>How</td><td>49</td><td>46</td></tr>
 <tr><td>How much</td><td>3</td><td>1</td></tr>
 <tr><td>ERP 入門シリーズ</td><td>15</td><td>15</td></tr>
-<tr><td><strong>合計</strong></td><td><strong>90</strong></td><td><strong>80</strong></td></tr>
+<tr><td><strong>合計</strong></td><td><strong>91</strong></td><td><strong>81</strong></td></tr>
 </tbody></table></div>
-<p><strong>実装済みは 71 件</strong>、<strong>残り 19 件</strong>。★★ 80 件のうち 70 件が実装済み。</p>
+<p><strong>実装済みは 73 件</strong>、<strong>残り 18 件</strong>。★★ 81 件のうち 72 件が実装済み。</p>
 <p>実装済みの図:</p>
 <ul>
-<li>A-01・A-02・A-04〜A-38</li>
+<li>A-01・A-02・A-04〜A-39</li>
 <li>B-01〜B-10・B-12〜B-16</li>
-<li>E-01・E-04・E-05</li>
+<li>E-01・E-03・E-04・E-05</li>
 <li>H-02 / N-01 / R-03</li>
 <li>O-01・O-04・O-05・O-07・O-08・O-09</li>
 <li>Y-01・Y-02・Y-04・Y-05・Y-06・Y-07・Y-08</li>
@@ -698,7 +700,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>順</th><th>図</th><th>理由</th></tr></thead><tbody>
 <tr><td>第 1</td><td>ドキュメント立ち位置（図 O-01）✅ / <strong>製品全体像（図 T-01）</strong> / <strong>人と AI の分担（図 H-01）</strong></td><td>読み手が迷わないための土台。製品全体像は、唯一の全体像が目視書き起こしのため</td></tr>
 <tr><td>第 2</td><td><strong>外部 IF 関連図（図 T-03）</strong> / ERP モジュール間のデータの流れ（図 T-04） / <strong>ドキュメント配置（図 E-02）</strong> / 開発プロセスとゲート（図 O-02）</td><td>要件定義の本体に要る</td></tr>
-<tr><td>第 3</td><td>「全データ保有」と「アドオン拡張」の対立（図 T-06） / システム全体構成（図 E-01）✅ / マルチテナント分離方式の比較（図 E-03） / 顧客改修受付の仕組み（図 O-04）✅ / 標準化の単位（図 O-05）✅</td><td>概要設計に要る</td></tr>
+<tr><td>第 3</td><td>「全データ保有」と「アドオン拡張」の対立（図 T-06） / システム全体構成（図 E-01）✅ / マルチテナント分離方式の比較（図 E-03）✅ / 顧客改修受付の仕組み（図 O-04）✅ / 標準化の単位（図 O-05）✅</td><td>概要設計に要る</td></tr>
 <tr><td>第 4</td><td>目標 120 億への道筋（図 Y-01）✅ / 価格と業務範囲のポジショニング（図 Y-02）✅ / 価格比較（図 M-01）</td><td>投資判断資料。図 Y-01・Y-02 は作成済み。図 M-01 を作るかは未定で、未決の Q-14（@8,000 円を正当化する価値）が決まってから考える（旧 Q-13 は D-16 で決定）</td></tr>
 <tr><td>第 5</td><td>残り</td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
@@ -707,7 +709,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-07</td></tr>
-<tr><td>更新日</td><td>2027-01-01</td></tr>
+<tr><td>更新日</td><td>2027-01-02</td></tr>
 <tr><td>ドキュメント種別</td><td>棚卸し（随時更新）</td></tr>
 <tr><td>文書 ID</td><td><strong>PM-05</strong></td></tr>
 <tr><td>領域</td><td>PJ 運営</td></tr>
@@ -718,7 +720,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="revision-history.html">改版履歴</a> ・ <a href="verification-items.html">確認事項一覧</a> ・ <a href="open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="diagram-guide.html">図の描き方</a> / <a href="pj-operation-guide.html">PJ 運営ガイド</a> / <a href="system-implementation-design.html">システムインプリメント設計</a> / <a href="open-questions.html">未決事項台帳</a> / <a href="requirements-deliverables.html">成果物一覧</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 07:01</p>
+  <p class="updated">生成: 2027-01-02 18:05</p>
 </div>
 
 <div id="figBar">
