@@ -840,7 +840,7 @@ HTTPS + JSON（契約は OpenAPI）と、利用者の JWT を推す。図は、�
 | 入口 | **自前の API ゲートウェイ（ECS on Fargate・Python。[インフラ構成](03-infrastructure.md) の仮置き）** | Amazon API Gateway（HTTP API）・ALB だけ | 下の「入口」 |
 | 業務アプリ（受ける側） | 販売管理は **Python**、新規は Python と仮置き。枠組みは **ASGI（FastAPI など）** と仮置き（[インフラ構成](03-infrastructure.md) §4）。生産管理は **Java**（仮置き。Q-38: 言語を Python に統一するか） | — | 入口（インフラ構成 §2 の流れ 3: CloudFront → ALB → API ゲートウェイ → 業務アプリ）の先で、画面からの呼び出しを受ける |
 | アプリ → ハブ | **案 A（折衷案）: 業務アプリがハブを直接呼ぶ**（入口を通らない。図 A-16）。ハブの中ではモジュールどうしの呼び出しで、ネットワークを通らない | 案 B: 入口を通して共通サービスを呼ぶ（図 A-17）。経路は ECS Service Connect か内部 ALB（候補） | 案 A は入口を通らない分、監査はアプリがハブを呼ぶ経路ごとに入れる（§2）。ハブを Python にするか Java に揃えるかは、言語の統一（Q-38）と一緒に決める |
-| データベース | **Aurora PostgreSQL。ハブの中は 1 トランザクション、RLS でテナントを分ける** | RDS Proxy（接続をまとめる） | RDS Proxy と RLS（セッション変数でテナントを渡す）の相性は確かめていない（[インフラ構成](03-infrastructure.md)） |
+| データベース | **Aurora PostgreSQL。ハブの中は 1 トランザクション、RLS でテナントを分ける** | RDS Proxy（接続をまとめる） | トランザクションの中の `SET LOCAL` なら、RDS Proxy は接続を固定しない（公式の文書）。実機では確かめていない（[テナント分離の実装](18-tenant-isolation.md) §3.7） |
 
 RLS（行レベルセキュリティ）の意味と注意は [インフラ構成](03-infrastructure.md) §10 にある。テナントの分け方は未決である（Q-03: マルチテナントの分離水準）。
 

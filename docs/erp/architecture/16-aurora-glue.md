@@ -652,7 +652,7 @@ Glue Data Catalog に入るものは 2 種類あり、**入れ方が違う。**
 | 本番 | 検証で成功した後 | 本番の承認者。作業の時間帯を決める（N17） | **適用前にスナップショットを取り**、適用 | 同期 |
 
 - **環境ごとに IAM ロールを分け、信頼ポリシーで OIDC のトークンの `sub` を絞る。** GitHub のトークンは、Environments を使うジョブでは `sub` が `repo:{組織}/{リポジトリ}:environment:{環境名}` になる（GitHub Docs「OpenID Connect」、2026-12-15 取得）。これで開発のジョブが本番のロールを引き受けられなくなる
-- **本番の適用は全テナントに同時に効く。** 1 つの DB を共有するプール方式なので（[インフラ構成](03-infrastructure.md) §7）、テナントごとに順に出すことはできない
+- **本番の適用は全テナントに同時に効く。** 1 つの DB を共有するプール方式なので（[インフラ構成](03-infrastructure.md) §7）、テナントごとに順に出すことはできない。一部の会社を専用の DB にする案を採ると、本番の中に DB が 2 つ以上でき、当てる順番が要る（[テナント分離の実装](18-tenant-isolation.md) §6.2）
 - **戻すときは前に進めて直す。** 本番で「戻す版」を流さず、誤りは次の版で直す。スナップショットからの復元は最後の手段で、**全テナントが同じ時点に戻る**（[インフラ構成](03-infrastructure.md) §7.1「バックアップ・復元でできないこと」）
 - PoC 段階は開発のアカウントだけなので、検証・本番の行は検証段階・本番段階から使う
 
@@ -674,4 +674,4 @@ Glue Data Catalog に入るものは 2 種類あり、**入れ方が違う。**
 | 成果物 | — |
 | 対象 | Aurora と Glue Data Catalog への導入と反映（入れる物・原本・経路・承認の順番） |
 | 履歴・確認事項 | [改版履歴](../revision-history.md) ・ [確認事項一覧](../verification-items.md) ・ [未決事項台帳](../open-questions.md) |
-| 関連 | [インフラ構成](03-infrastructure.md)（元の頁） / [データモデル](04-data.md) / [データの意味の管理](13-data-meaning.md) / [AI 駆動開発の将来像](06-ai-driven-future.md) / [インプリメント設計「クラウド」](../implementation/04-cloud.md) / [インプリメント設計「知識からデータモデル・アプリ構成を作る」](../implementation/02-knowledge-generation.md) / [インプリメント設計「エージェントチームとハーネス」](../implementation/08-agent-teams.md) |
+| 関連 | [インフラ構成](03-infrastructure.md)（元の頁） / [テナント分離の実装](18-tenant-isolation.md) / [データモデル](04-data.md) / [データの意味の管理](13-data-meaning.md) / [AI 駆動開発の将来像](06-ai-driven-future.md) / [インプリメント設計「クラウド」](../implementation/04-cloud.md) / [インプリメント設計「知識からデータモデル・アプリ構成を作る」](../implementation/02-knowledge-generation.md) / [インプリメント設計「エージェントチームとハーネス」](../implementation/08-agent-teams.md) |
