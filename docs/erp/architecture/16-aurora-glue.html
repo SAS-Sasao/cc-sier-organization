@@ -689,15 +689,16 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>② の YAML を upsert する（同じ内容を何度流しても結果が同じになるように書く）</li>
 <li>当てた版と件数を出力し、Actions が拾って記録に残す</li>
 </ol>
-<p><strong>DB のロールを 3 つに分ける</strong></p>
+<p><strong>DB のロールを分ける</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>ロール</th><th>使うもの</th><th>権限</th><th>行レベルセキュリティ</th></tr></thead><tbody>
 <tr><td>所有者（移行用）</td><td>マイグレーションのタスクだけ</td><td>表の作成・変更、ポリシーの定義、② の upsert</td><td><strong>表の所有者は既定で RLS を素通りする</strong>（表の下）</td></tr>
 <tr><td>アプリ用</td><td>業務アプリ・ハブサービス（MDM）・ワーカー</td><td>自分のスキーマの読み書き（<a href="03-infrastructure.html">インフラ構成</a> §4.1 の「他からの扱い」に従う）</td><td>かかる。<strong>所有者にしない</strong></td></tr>
 <tr><td>読み取り用</td><td>分析への抽出・調査</td><td>読むだけ</td><td>かかる</td></tr>
+<tr><td>ジョブを選ぶ用（案）</td><td>次に動かすジョブを選ぶ処理だけ</td><td>ジョブの 2 つの表の、選ぶのに要る列だけ。業務の表は読めない</td><td>かかる。ジョブの 2 つの表だけ、全社の行が見えるポリシーを置く（<a href="18-tenant-isolation.html">テナント分離の実装</a> §5.2）</td></tr>
 </tbody></table></div>
 <ul>
-<li><strong>所有者のロールでは業務の値（④）を読み書きしない。</strong> ② のリファレンス値の upsert だけはこのロールで行う（全テナント共通の値を RLS の対象にするかは <a href="04-data.html">データモデル</a> の N1・N16 で決める）</li>
+<li><strong>所有者のロールでは業務の値（④）を読み書きしない。</strong> 業務の値を直すときは、アプリ用のロールで 1 社ずつ流す（案。<a href="18-tenant-isolation.html">テナント分離の実装</a> §3.4）。② のリファレンス値の upsert だけはこのロールで行う（全テナント共通の値を RLS の対象にするかは <a href="04-data.html">データモデル</a> の N1・N16 で決める）</li>
 <li>所有者にも RLS をかけるには <code>FORCE ROW LEVEL SECURITY</code> を付ける。素通りするロールの種類と出典は <a href="03-infrastructure.html">インフラ構成</a> §10 にある</li>
 </ul>
 <p><strong>移行ツールは未決</strong>（N15）。条件は「版の順序と適用履歴を持つ」「SQL をそのまま書ける（RLS のポリシーを書くため）」「当てずに差分を見られる」の 3 つと置いた。<a href="../implementation/13-design-team.html">インプリメント設計「設計チーム」</a> §6 は、エンティティ定義の YAML から DDL を生成し、次の版のマイグレーションを差分から Actions で作る案を出した。この案を採るなら、条件に「あるべき姿の DDL との差分から次の版を作れる」が加わる。</p>
@@ -898,7 +899,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="03-infrastructure.html">インフラ構成</a>（元の頁） / <a href="18-tenant-isolation.html">テナント分離の実装</a> / <a href="04-data.html">データモデル</a> / <a href="13-data-meaning.html">データの意味の管理</a> / <a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> / <a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> / <a href="../implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a> / <a href="../implementation/08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-02 16:41</p>
+  <p class="updated">生成: 2027-01-02 18:05</p>
 </div>
 
 <div id="figBar">

@@ -1066,7 +1066,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p>この 4 頁（将来像・本書・ソフトウェアファクトリー・環境と運用）で使う言葉だ。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>用語</th><th>意味</th></tr></thead><tbody>
-<tr><td><strong>RLS</strong></td><td>Row Level Security（行レベルセキュリティ）。PostgreSQL の機能。表ごとに「この利用者が読める・書ける行」の条件（ポリシー）を DB に置き、SQL に条件（WHERE）を書き忘れても、条件に合わない行は返さず、書き込ませない。本製品では全テーブルに <code>tenant_id</code> を持たせ、ほかのテナント（顧客企業）の行を見せない使い方を想定している（方式は Q-03: マルチテナントの分離水準）。表の所有者は既定で RLS を素通りするので、<code>FORCE ROW LEVEL SECURITY</code> を付ける（<a href="03-infrastructure.html">インフラ構成</a> §10、<a href="16-aurora-glue.html">Aurora と Glue への反映</a> §2）</td></tr>
+<tr><td><strong>RLS</strong></td><td>Row Level Security（行レベルセキュリティ）。PostgreSQL の機能。表ごとに「この利用者が読める・書ける行」の条件（ポリシー）を DB に置き、SQL に条件（WHERE）を書き忘れても、条件に合わない行は返さず、書き込ませない。本製品では顧客のデータの表に <code>tenant_id</code> を持たせ、ほかのテナント（顧客企業）の行を見せない使い方を想定している（方式は Q-03: マルチテナントの分離水準）。表の所有者は既定で RLS を素通りするので、<code>FORCE ROW LEVEL SECURITY</code> を付ける（<a href="03-infrastructure.html">インフラ構成</a> §10、<a href="16-aurora-glue.html">Aurora と Glue への反映</a> §2）</td></tr>
 <tr><td>ブループリント</td><td>作る仕組みの全体の型。いまの形と将来の形は<a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> §2（図 A-36・A-38）、専用の部品を作る流れとラインの素案は本書（図 A-10・A-24）</td></tr>
 <tr><td>知識（knowledge/）</td><td>Claude Code に渡す、業務・データ・アーキ・判断の構造化された情報</td></tr>
 <tr><td>メタモデル</td><td>知識どうしのつながり（何が何を指すか）の型。知識のメタモデル（図 A-11）</td></tr>
@@ -1105,7 +1105,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="06-ai-driven-future.html">AI 駆動開発の将来像</a>（元の頁） / <a href="10-software-factory.html">ソフトウェアファクトリーの検討</a> / <a href="11-env-and-operation.html">環境のコード化と、運用保守の AI との協業</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-02 16:41</p>
+  <p class="updated">生成: 2027-01-02 18:05</p>
 </div>
 
 <div id="figBar">

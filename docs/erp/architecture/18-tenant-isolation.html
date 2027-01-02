@@ -459,7 +459,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <ol>
 <li><strong>守る場所</strong>: テナントは入口で 1 社に確定し、DB の<a href="#terms-db">行レベルセキュリティ（RLS）</a>で強制する。人の注意には頼らない</li>
 <li><strong>推す形</strong>: 標準は 1 つの DB の共有で、条件に合う会社だけ専用の DB にする。<strong>案であり、決定ではない</strong>（分離の水準は Q-03 で未決）</li>
-<li><strong>確かめた範囲</strong>: DB だけで済む 23 の試験は、手元の PostgreSQL で通った。AWS の上での効き方は未確認である</li>
+<li><strong>確かめた範囲</strong>: DB だけで済む 25 の試験は、手元の PostgreSQL で通った。AWS の上での効き方は未確認である</li>
 </ol>
 <p>分からない言葉は、頁の下の<a href="#terms">用語解説</a>で引ける。</p>
 <h2 id="h0">全体の見取り図</h2>
@@ -533,7 +533,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="505" y="172" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">決まらなければ 401 で止める</text>
   <rect x="346" y="228" width="290" height="50" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="491" y="249.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">登録した相手の一覧から引く</text>
-  <text x="491" y="266.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">無ければ受け取らず、保留に置く</text>
+  <text x="491" y="266.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">無ければ業務に入れず、記録か保留へ</text>
   <rect x="346" y="288" width="290" height="110" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="491" y="322.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">行に書いてある tenant_id</text>
   <text x="491" y="339.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">積むとき・書くときに、RLS で確かめ済み</text>
@@ -573,7 +573,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   <text x="491" y="453.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">1 社ごとの、時間あたりの呼び出し</text>
   <rect x="702" y="416" width="248" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="826" y="436.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">ジョブの順番</text>
-  <text x="826" y="453.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">待ちの長い会社から 1 件ずつ</text>
+  <text x="826" y="453.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">間があいた会社から 1 件ずつ</text>
   <rect x="990" y="416" width="270" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
   <text x="1125" y="436.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">1 つの問い合わせの上限</text>
   <text x="1125" y="453.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">超えたら打ち切る</text>
@@ -611,15 +611,16 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </div>
 <!-- /diagram:a-39 -->
 <details>
-<summary>決まっていないこと 12 件（この頁は、どれも決めない）</summary>
+<summary>決まっていないこと 13 件（この頁は、どれも決めない）</summary>
 <div class="table-wrap"><table>
 <thead><tr><th>番号</th><th>問い</th><th>効く章</th></tr></thead><tbody>
 <tr><td>Q-03</td><td>分離の水準（完全に分ける / 共有 / 中間）</td><td>全部。変わる章は §1.3</td></tr>
-<tr><td>Q-36</td><td>「1 社だけ昨日に戻す」に応えるか</td><td>§1・§6</td></tr>
+<tr><td>Q-36</td><td>「1 社だけ昨日に戻す」に応えるか</td><td>§1・§4</td></tr>
 <tr><td>Q-01</td><td>顧客が改修できる範囲</td><td>§1.2</td></tr>
 <tr><td>Q-32</td><td>分析基盤に何を使うか</td><td>§4</td></tr>
-<tr><td>N1・N16</td><td>全社共通の表の置き場所と、更新のしかた</td><td>§3</td></tr>
-<tr><td>N15</td><td>表の変更を当てる道具</td><td>§3・§6</td></tr>
+<tr><td>N1</td><td>全社共通の表の置き場所</td><td>§3.1</td></tr>
+<tr><td>N16</td><td>全社共通の表の更新のしかた</td><td>§3.1・§3.4</td></tr>
+<tr><td>N15</td><td>表の変更を当てる道具</td><td>§6.2</td></tr>
 <tr><td>N56</td><td>テナントの単位（グループ会社・複数の会社を見る会計事務所）</td><td>§2・§7</td></tr>
 <tr><td>N57</td><td>専用の DB にする条件</td><td>§1・§6</td></tr>
 <tr><td>N58</td><td>会社ごとの上限の値</td><td>§5</td></tr>
@@ -815,9 +816,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h3>1.3 Q-03 が別の答えになったとき、変わる章</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Q-03 の答え</th><th>変わる章</th><th>変わらない章</th></tr></thead><tbody>
-<tr><td>共有だけ</td><td>§6 の専用の DB を外す</td><td>§2〜§5・§7・§8</td></tr>
-<tr><td>会社ごとのスキーマ</td><td>§3 のポリシーをスキーマの切り替えに、§6 の版の当て方を会社の数だけに書き直す</td><td>§2・§4・§5</td></tr>
-<tr><td>会社ごとの DB</td><td>§3 の RLS は二重の守りに下がる。§5 のジョブの順番は要らなくなり、§6 の版の当て方が中心になる</td><td>§2・§4</td></tr>
+<tr><td>共有だけ</td><td>§6 の専用の DB と、§8 の T31（専用の DB での試験）を外す</td><td>§2〜§5・§7</td></tr>
+<tr><td>会社ごとのスキーマ</td><td>§3 のポリシーをスキーマの切り替えに、§6 の版の当て方を会社の数だけに書き直す。§7 の開設と消去は、スキーマを作る・消す形になる。§8 の T01〜T23 と CI の検査は RLS の形の試験なので、作り直しになる</td><td>§2・§4・§5</td></tr>
+<tr><td>会社ごとの DB</td><td>§3 の RLS は二重の守りに下がる。§5 のジョブの順番は要らなくなり、§6 の版の当て方が中心になる。§7 の開設と消去は、DB を作る・消す形になる。§8 は、RLS の試験を二重の守りの確かめとして残し、行き先の取り違えの試験を足す</td><td>§2・§4</td></tr>
 </tbody></table></div>
 <hr>
 <h2 id="h2">2. テナントを確定する</h2>
@@ -874,11 +875,12 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <p><strong>アプリは、表の所有者でなく、RLS を素通りできないロールでつなぐ。</strong> ひな形は、次の 4 つをする。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>すること</th><th>何を守るか</th></tr></thead><tbody>
-<tr><td>ロールを 3 つに分ける（表の所有者・アプリ・ジョブを選ぶだけ）</td><td>アプリが、自分で守りを外せない</td></tr>
+<tr><td>ロールを分ける（表の所有者・アプリ・ジョブを選ぶだけ）</td><td>アプリが、自分で守りを外せない</td></tr>
 <tr><td>主キー・一意・外部キー・索引の先頭に <code>tenant_id</code> を入れる</td><td>他社の番号とぶつからず、他社の行とも結べない</td></tr>
 <tr><td>表ごとに、RLS を有効にし、FORCE を付け、ポリシーを 1 つ置く</td><td>読む・書くのどちらも、自社の行だけになる</td></tr>
 <tr><td>アプリは、トランザクションの初めにテナントを渡す</td><td>渡した会社の行だけが見え、終われば消える</td></tr>
 </tbody></table></div>
+<p>ロールの全体は <a href="16-aurora-glue.html">Aurora と Glue への反映</a> §2 が元である。ここでは、分離に関わる 3 つだけを書く。</p>
 <details>
 <summary>参考ひな形: ロールとポリシーの SQL</summary>
 <p>上から順に、そのまま動く（実測）。</p>
@@ -956,7 +958,7 @@ COMMIT;  -- ここで設定が消える</code></pre>
 <div class="table-wrap"><table>
 <thead><tr><th>所有者の作業</th><th>FORCE を付けると</th><th>扱い（案）</th></tr></thead><tbody>
 <tr><td>全社共通の表の更新（N16）</td><td>変わらない。RLS を付けない表なので、1 回で直せる</td><td>所有者で流す</td></tr>
-<tr><td>テナントの表のデータ直し</td><td>テナントを渡さないと 0 件になる（実測）</td><td>1 社ずつ回して流す</td></tr>
+<tr><td>テナントの表のデータ直し</td><td>テナントを渡さないと 0 件になる（実測）</td><td>所有者では流さない（<a href="16-aurora-glue.html">Aurora と Glue への反映</a> §2）。アプリ用のロールで、1 社ずつ回して流す</td></tr>
 <tr><td><code>pg_dump</code> での書き出し</td><td>エラーで止まる。黙って欠けることは無い（実測）</td><td>全社分は、素通りできる専用のロールを、作業のときだけ使う</td></tr>
 <tr><td>論理レプリケーションで受ける</td><td>受ける側の表へ写せない（実測）</td><td>受ける側は、写し終えてから RLS を付ける（§6.3）</td></tr>
 </tbody></table></div>
@@ -970,7 +972,7 @@ COMMIT;  -- ここで設定が消える</code></pre>
 <tr><td>索引</td><td>200 社・20 万行の試しで、1 社の 1 か月分（93 行）を読むのに、日付だけの索引は 18,600 行分を読んだ。先頭に入れると 93 行分で済んだ</td><td>実測</td></tr>
 </tbody></table></div>
 <h3>3.6 ビュー・履歴・そのほかの物</h3>
-<p><strong>表のほかに、RLS をすり抜ける道が 6 つある。</strong> 使わないか、印を付けるかを決めておく。</p>
+<p><strong>表のほかに、RLS をすり抜ける道を 6 つ見つけた。ほかにも在りうる。</strong> 使わないか、印を付けるかを決めておく。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>物</th><th>起きること</th><th>決まり（案）</th><th>根拠</th></tr></thead><tbody>
 <tr><td>ビュー</td><td>作った人の権限で読むので、素通りしうる</td><td><code>security_invoker = true</code> を付ける（PostgreSQL 15 から）</td><td>公式・実測・記事</td></tr>
@@ -1028,17 +1030,17 @@ COMMIT;  -- ここで設定が消える</code></pre>
 <tr><td>集計</td><td>1 から</td><td>急がない。ほかの列より働き手を少なくする</td></tr>
 </tbody></table></div>
 <h3>5.2 取り出し方</h3>
-<p><strong>「積んだ順」でなく、「待ちの長い会社から 1 件」で取る。</strong> A 社が 200 件積んだ直後に B 社が 1 件積む試しで、働き手は 4 つ、1 件は 20 ミリ秒とした（実測。PostgreSQL 17.12）。</p>
+<p><strong>「積んだ順」でなく、「最後に動いてから一番たった会社から 1 件」で取る。</strong> A 社が 200 件積んだ直後に B 社が 1 件積む試しで、働き手は 4 つ、1 件は 20 ミリ秒とした（実測。PostgreSQL 17.12）。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>取り方</th><th>B 社の番が来るまで</th><th>A 社の同時の数</th></tr></thead><tbody>
-<tr><td>積んだ順</td><td>1,220 ミリ秒（A 社の 200 件が終わってから）</td><td>4</td></tr>
-<tr><td><strong>会社ごとに 1 件ずつ</strong></td><td><strong>35 ミリ秒</strong></td><td><strong>1</strong></td></tr>
+<tr><td>積んだ順</td><td>1,458 ミリ秒（A 社の 200 件が終わってから）</td><td>4</td></tr>
+<tr><td><strong>会社ごとに 1 件ずつ</strong></td><td><strong>6 ミリ秒</strong>（回すたびに変わり、長い回で 46 ミリ秒）</td><td><strong>1</strong></td></tr>
 </tbody></table></div>
-<p>取り出しは、1 つの SQL の中で 3 つのことをする。待ちの一番長い会社を選ぶ。その会社の一番古い 1 件を取る。動いている数を 1 つ足す。上限に届いた会社は飛ばす。</p>
+<p>取り出しは、1 つの SQL の中で 3 つのことをする。最後に動いてから一番たった会社を選ぶ。その会社の一番古い 1 件を取る。動いている数を 1 つ足す。上限に届いた会社は飛ばす。積んでからの長さは見ない。1 時間待っている会社でも、直前に 1 件動いていれば、2 時間動いていない会社が先になる（実測）。</p>
 <details>
 <summary>参考ひな形: 次の 1 件を取る SQL</summary>
 <pre><code>-- 次の 1 件を取る。:'lane' は列の名前
-WITH lane AS (                      -- 待ちが一番長い会社を 1 つ選び、上限の会社は飛ばす
+WITH lane AS (                      -- 最後に動いてから一番たった会社を 1 つ選び、上限の会社は飛ばす
   SELECT l.tenant_id, l.lane
   FROM integration.job_lane l
   WHERE l.lane = :'lane' AND l.running &lt; l.max_running
@@ -1082,7 +1084,7 @@ RETURNING j.tenant_id, j.job_id;</code></pre>
 <li>接続を選ぶのは、DB を呼ぶ共通の部品だけにする。業務のプログラムは、共有か専用かを知らない</li>
 </ul>
 <h3>6.2 表の変更を、複数の DB に当てる</h3>
-<p><strong>同じ版を、1 つの DB ずつ順に当て、失敗したら次へ進まない（案）。</strong> 反映の経路と承認は <a href="16-aurora-glue.html">Aurora と Glue への反映</a> §4 のままで、その「本番」の中の順番を足す。</p>
+<p><strong>同じ版を、1 つの DB ずつ順に当て、失敗したら次へ進まない（案）。</strong> 反映の経路と承認は <a href="16-aurora-glue.html">Aurora と Glue への反映</a> §4 のままで、当てる道具は未決である（N15）。その「本番」の中の順番を足す。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>順</th><th>当てる所</th><th>進む条件</th></tr></thead><tbody>
 <tr><td>1</td><td>本番の中の、試験用の会社だけが居る DB</td><td>§8 の試験が通る</td></tr>
@@ -1096,20 +1098,21 @@ RETURNING j.tenant_id, j.job_id;</code></pre>
 <li>どの DB が何版かは、テナントの一覧と同じ所に 1 表で持つ。版がそろわない DB が残っていたら知らせる</li>
 </ul>
 <h3>6.3 1 社だけを移す手順と、戻し方</h3>
-<p><strong>動かしたまま写し、その会社だけ短く書き込みを止めて、行き先を切り替える。</strong> 「短く止める」は動画の主張で、本番の量での時間は測っていない。下の 1〜5 は手元の小さなデータで通した（実測）。6 以降は案である。</p>
+<p><strong>動かしたまま写し、その会社だけ短く書き込みを止めて、行き先を切り替える。</strong> 「短く止める」は動画の主張で、本番の量での時間は測っていない。手元の小さなデータで通したのは、1・2・4・5・6 である（実測）。<strong>3 の「書き込みを止める仕組み」は、別に作る必要がある（未実施）。</strong> 一覧の状態を「読むだけ」に変えただけでは、アプリからその会社の行を足せた（実測）。7 以降は案である。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>順</th><th>すること</th><th>他社への影響（見込み）</th></tr></thead><tbody>
 <tr><td>1</td><td>専用の DB を作り、共有と同じ版を当てる。RLS はまだ付けない（§3.4）</td><td>無い</td></tr>
 <tr><td>2</td><td>論理レプリケーションで、その会社の行だけを写し続ける。主キーに <code>tenant_id</code> があるので、直す・消すも絞って写せる</td><td>共有の DB に読み取りの負荷がかかる</td></tr>
-<tr><td>3</td><td>その会社だけ「読むだけ」にする</td><td>無い</td></tr>
+<tr><td>3</td><td>その会社だけ「読むだけ」にする。入口とジョブの両方で、書き込みを断る仕組みが要る（未実施）</td><td>無い</td></tr>
 <tr><td>4</td><td>差が無くなるのを待ち、表ごとに件数と中身の要約を比べる</td><td>無い</td></tr>
-<tr><td>5</td><td>専用の DB に RLS を付け、§8 の CI の検査が 0 行になるのを確かめる</td><td>無い</td></tr>
-<tr><td>6</td><td>自動で振る番号の続きを進める。番号の続きは、行と一緒には写らない（実測）</td><td>無い</td></tr>
-<tr><td>7</td><td>テナントの一覧の行き先を変え、「使える」に戻す</td><td>無い</td></tr>
-<tr><td>8</td><td>共有の DB に残った行は、決めた日数の後に消す</td><td>消すときに負荷がかかる</td></tr>
+<tr><td>5</td><td>写しを止める。付けたままだと、次の段で RLS を付けた表へ写せなくなる（§3.4）</td><td>無い</td></tr>
+<tr><td>6</td><td>専用の DB に RLS を付け、§8 の CI の検査が 0 行になるのを確かめる</td><td>無い</td></tr>
+<tr><td>7</td><td>自動で振る番号の続きを進める（未実施）。番号の続きは、行と一緒には写らない（実測）</td><td>無い</td></tr>
+<tr><td>8</td><td>テナントの一覧の行き先を変え、「使える」に戻す</td><td>無い</td></tr>
+<tr><td>9</td><td>共有の DB に残った行は、決めた日数の後に消す</td><td>消すときに負荷がかかる</td></tr>
 </tbody></table></div>
 <ul>
-<li><strong>戻し方</strong>: 7 で書き込みを開ける前なら、行き先を元に戻すだけで済む見込みである。開けた後は、新しい行が専用の側にしか無い。逆向きに同じ手順で移すことになる（試していない）</li>
+<li><strong>戻し方</strong>: 8 で書き込みを開ける前なら、行き先を元に戻すだけで済む見込みである。開けた後は、新しい行が専用の側にしか無い。逆向きに同じ手順で移すことになる（試していない）</li>
 <li>S3 の証憑は動かさない。置き場所が会社ごとに分かれているためである</li>
 <li><strong>Aurora の data groups（プレビュー）が一般に使えるようになれば、この手順は置き換わる可能性がある。</strong> 1 社ずつの暗号鍵・復元・移動ができるとされる（公式）。使えるのは、米国の 1 リージョンの試験用の環境だけである（2026 年 12 月の発表）。試した記事では、切り替えで数十秒つながらなかった</li>
 </ul>
@@ -1132,20 +1135,20 @@ RETURNING j.tenant_id, j.job_id;</code></pre>
 </tbody></table></div>
 <hr>
 <h2 id="h8">8. 確かめ方</h2>
-<p><strong>DB だけで済む 23 の試験は、PostgreSQL 17.12 と 16 の両方で通った。残りの 8 つは未実施である。</strong> 守りを 1 つずつ外すと、狙った試験が落ちることも見た（24 通り）。</p>
+<p><strong>試験は、守りを 1 つずつ外すと落ちることまで見て、初めて使える。</strong> 29 通りを外し、どれも狙った試験が落ちた（実測）。</p>
 <h3>8.1 試験の表</h3>
-<p><strong>DB だけで済む 23 件は、全部通った。残りの 8 件は未実施で、AWS の上での効き方は未確認である。</strong> 未実施は、トークン・S3・イベント・企業の ID の入口・呼び出しの上限・RDS Proxy・RDS と Aurora・専用の DB の 8 つである。</p>
+<p><strong>DB だけで済む 25 件は、PostgreSQL 17.12 と 16 の両方で全部通った。残りの 8 件は未実施で、AWS の上での効き方は未確認である。</strong> 未実施は、トークン・S3・イベント・企業の ID の入口・呼び出しの上限・RDS Proxy・RDS と Aurora・専用の DB の 8 つである。</p>
 <p>A 社の利用者として、B 社の物に触れるかを試す。「いつ」が「変更のたび」の行は、PR の CI で毎回回す案である。</p>
 <details>
-<summary>補足: 試験の表 31 件（通った 23・未実施 8）</summary>
+<summary>補足: 試験の表 33 件（通った 25・未実施 8）</summary>
 <div class="table-wrap"><table>
 <thead><tr><th>#</th><th>条件</th><th>期待する結果</th><th>いつ</th><th>結果</th><th>外すと落ちた守り</th></tr></thead><tbody>
 <tr><td>T01</td><td>A 社で、B 社の受注の ID を読む</td><td>0 件。A 社の 1 件だけが見える</td><td>変更のたび</td><td>通った</td><td>RLS／所有者にしない／素通りの権限なし</td></tr>
-<tr><td>T02</td><td>A 社で、B 社の ID の受注を書き換える</td><td>0 件。B 社の金額は変わらない</td><td>変更のたび</td><td>通った</td><td>RLS／所有者にしない</td></tr>
-<tr><td>T03</td><td>A 社で、B 社の ID の受注を消す</td><td>0 件。B 社の受注は残る</td><td>変更のたび</td><td>通った</td><td>RLS／所有者にしない</td></tr>
+<tr><td>T02</td><td>A 社で、B 社の ID の受注を書き換える</td><td>0 件。B 社の金額は変わらない</td><td>変更のたび</td><td>通った</td><td>RLS／所有者にしない／素通りの権限なし</td></tr>
+<tr><td>T03</td><td>A 社で、B 社の ID の受注を消す</td><td>0 件。B 社の受注は残る</td><td>変更のたび</td><td>通った</td><td>RLS／所有者にしない／素通りの権限なし</td></tr>
 <tr><td>T04</td><td>A 社で、B 社の <code>tenant_id</code> を付けて足す</td><td>エラー（42501）</td><td>変更のたび</td><td>通った</td><td><code>WITH CHECK</code></td></tr>
 <tr><td>T05</td><td>A 社の得意先の <code>tenant_id</code> を、B 社に書き換える（WHERE あり・なし）</td><td>どちらもエラー（42501）</td><td>変更のたび</td><td>通った</td><td><code>WITH CHECK</code></td></tr>
-<tr><td>T06</td><td>テナント未設定（新しい接続）で、読む・足す</td><td>読むと 0 件、足すとエラー（42501）</td><td>変更のたび</td><td>通った</td><td><code>current_setting</code> の <code>true</code></td></tr>
+<tr><td>T06</td><td>テナント未設定（新しい接続）で、読む・足す</td><td>読むと 0 件、足すとエラー（42501）</td><td>変更のたび</td><td>通った</td><td><code>current_setting</code> の <code>true</code>／ロールの既定にテナントを入れないこと</td></tr>
 <tr><td>T07</td><td>A 社で使った接続で、テナント未設定のまま読む</td><td>0 件。エラーにならない</td><td>変更のたび</td><td>通った</td><td><code>SET LOCAL</code>／<code>NULLIF</code></td></tr>
 <tr><td>T08</td><td>同じ接続で、A 社の直後に B 社</td><td>B 社の 1 件だけ</td><td>変更のたび</td><td>通った</td><td>RLS</td></tr>
 <tr><td>T09</td><td>A 社で、ビューを読む</td><td>A 社の 1 件だけ</td><td>変更のたび</td><td>通った</td><td><code>security_invoker</code>（FORCE と両方を外したとき）</td></tr>
@@ -1161,16 +1164,18 @@ RETURNING j.tenant_id, j.job_id;</code></pre>
 <tr><td>T19</td><td>A 社で、テナントの一覧を読む</td><td>自社の 1 行だけ</td><td>変更のたび</td><td>通った</td><td>テナントの一覧の RLS</td></tr>
 <tr><td>T20</td><td>A 社で、表を空にする（<code>TRUNCATE</code>）</td><td>エラー（42501）</td><td>変更のたび</td><td>通った</td><td><code>TRUNCATE</code> を渡さないこと</td></tr>
 <tr><td>T21</td><td>上限（試験では 200 ミリ秒）を超える問い合わせ</td><td>打ち切り（57014）</td><td>変更のたび</td><td>通った</td><td><code>statement_timeout</code></td></tr>
-<tr><td>T22</td><td>A 社が 200 件積んだ直後に、B 社が 1 件積む</td><td>200 ミリ秒以内に B 社の番が来る。A 社の同時は 1 件。全部終わる</td><td>変更のたび</td><td>通った（17.12 で 35、16 で 46 ミリ秒）</td><td>会社ごとに取り出すこと</td></tr>
+<tr><td>T22</td><td>A 社が 200 件積んだ直後に、B 社が 1 件積む</td><td>200 ミリ秒以内に B 社の番が来る。A 社の同時は 1 件。全部終わる</td><td>変更のたび</td><td>通った（どちらの版も 6 ミリ秒。長い回で 46 ミリ秒）</td><td>会社ごとに取り出すこと</td></tr>
 <tr><td>T23</td><td>CI の検査を、ひな形の DB に当てる</td><td>0 行</td><td>変更のたび</td><td>通った</td><td>RLS の無い表／<code>tenant_id</code> の無い表を足した</td></tr>
+<tr><td>T32</td><td>何の権限も渡していないロールで、全部の表を 1 つずつ空にする（<code>TRUNCATE</code>）</td><td>どの表もエラー（42501）</td><td>変更のたび</td><td>通った</td><td>全員（PUBLIC）に <code>TRUNCATE</code> を渡さないこと</td></tr>
+<tr><td>T33</td><td>RLS を素通りできるロールと、表の所有者になれるログインのロールを、全部のロールから探す</td><td>0 行（最初からある管理者を除く）</td><td>変更のたび</td><td>通った</td><td>別の名前のロールに素通りの権限を付けないこと／アプリに所有者のロールを渡さないこと</td></tr>
 <tr><td>T24</td><td>署名の合わない・期限の切れた・宛先の違うトークン</td><td>401 で止まる</td><td>変更のたび</td><td><strong>未実施</strong></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>T25</td><td>A 社で、S3 の B 社の置き場所を読む・書く</td><td>拒まれる</td><td>変更のたび</td><td><strong>未実施</strong></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>T26</td><td>イベントの封筒は A 社、中身の ID は B 社</td><td>0 件になり、退避のキューへ行く</td><td>変更のたび</td><td><strong>未実施</strong></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>T27</td><td>B 社の企業の ID の接続から、A 社の利用者の名前で入る</td><td>B 社の利用者になる。A 社には入れない</td><td>入口を変えたとき</td><td><strong>未実施</strong></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>T28</td><td>A 社だけが、呼び出しの上限を超える</td><td>A 社は 429、B 社は通る</td><td>リリースの前</td><td><strong>未実施</strong></td><td><span class="badge b-mute">—</span></td></tr>
 <tr><td>T29</td><td>RDS Proxy の後ろで T07・T08 を回す</td><td>同じ結果。接続の固定が 0 回</td><td>PoC・版を上げたとき</td><td><strong>未実施</strong></td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>T30</td><td>RDS か Aurora で T01〜T23 を回す</td><td>全部同じ結果</td><td>PoC・版を上げたとき</td><td><strong>未実施</strong></td><td><span class="badge b-mute">—</span></td></tr>
-<tr><td>T31</td><td>専用の DB と共有の DB の両方で T01〜T23 を回す</td><td>全部同じ結果</td><td>表の変更を当てるたび</td><td><strong>未実施</strong></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>T30</td><td>RDS か Aurora で、DB だけで済む 25 件を回す</td><td>全部同じ結果</td><td>PoC・版を上げたとき</td><td><strong>未実施</strong></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>T31</td><td>専用の DB と共有の DB の両方で、DB だけで済む 25 件を回す</td><td>全部同じ結果</td><td>表の変更を当てるたび</td><td><strong>未実施</strong></td><td><span class="badge b-mute">—</span></td></tr>
 </tbody></table></div>
 </details>
 <ul>
@@ -1184,15 +1189,15 @@ RETURNING j.tenant_id, j.job_id;</code></pre>
 <tr><td>表</td><td><code>tenant_id</code> が無い・空を許す／RLS が有効でない／FORCE が無い／ひな形のポリシーが無い・知らないポリシーがある</td></tr>
 <tr><td>キー</td><td>主キー・一意・外部キーに <code>tenant_id</code> が無い</td></tr>
 <tr><td>ビュー・関数</td><td><code>security_invoker</code> が無い／マテリアライズドビューがある／<code>SECURITY DEFINER</code> の関数がある</td></tr>
-<tr><td>ロールと権限</td><td>アプリ用のロールが RLS を素通りできる・表を所有している／<code>TRUNCATE</code> が渡っている／全社共通の表に書ける／ジョブを選ぶロールの権限が広い</td></tr>
+<tr><td>ロールと権限</td><td>RLS を素通りできるロールか、表の所有者になれるログインのロールがある（名前で絞らず、全部を見る）／ロールか DB の既定にテナントが入っている／<code>TRUNCATE</code> が、全員（PUBLIC）か所有者のほかに渡っている／全社共通の表に書ける／ジョブを選ぶロールの権限が広い</td></tr>
 </tbody></table></div>
 <p><a href="../implementation/02-knowledge-generation.html">知識からデータモデル・アプリ構成を作る</a> §5 の検査 V5 は、DDL の字を読む検査である。この検査は、当てた後の DB を読む。</p>
-<p><strong>この検査では気づけない物が 4 つある。</strong> <code>SET LOCAL</code> を <code>SET</code> にした、ジョブのテナントを中身から決めた、時間の上限を外した、積んだ順に取った、の 4 つである。どれもアプリと設定の側なので、T07・T14・T21・T22 を回して見つける（実測）。</p>
+<p><strong>この検査だけでは足りない。</strong> 外した 29 通りのうち 4 つは見つからなかった（実測）。外し方はほかにも在りうるので、4 つで全部ではない。見つからなかったのは、<code>SET LOCAL</code> を <code>SET</code> にした、ジョブのテナントを中身から決めた、時間の上限を外した、積んだ順に取った、である。どれもアプリと設定の側なので、T07・T14・T21・T22 を回して見つける（実測）。</p>
 <h3>8.3 PoC で確かめる順と、合格の条件（案）</h3>
 <p><strong>一番外れると困る物から確かめる。</strong> 1 が通らなければ、仮置き（共有と RLS）を見直す。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>順</th><th>確かめること</th><th>合格の条件</th></tr></thead><tbody>
-<tr><td>1</td><td>RDS か Aurora で、T01〜T23 を回す（T30）。マスターユーザーでの見え方も記録する</td><td>全部通る</td></tr>
+<tr><td>1</td><td>RDS か Aurora で、DB だけで済む 25 件を回す（T30）。マスターユーザーでの見え方も記録する</td><td>全部通る</td></tr>
 <tr><td>2</td><td>RDS Proxy の後ろで、接続の固定を測る（T29）</td><td>固定が 0 回</td></tr>
 <tr><td>3</td><td>Cognito のアクセストークンにテナントを入れ、T24・T27 を回す</td><td>全部止まる</td></tr>
 <tr><td>4</td><td>S3 の置き場所（T25）とイベント（T26）</td><td>全部止まる</td></tr>
@@ -1267,6 +1272,7 @@ RETURNING j.tenant_id, j.job_id;</code></pre>
 <tr><td>API</td><td>プログラムどうしが、決まった形で頼みごとをする窓口</td></tr>
 <tr><td>API ゲートウェイ</td><td>全部の API の手前に立つ受付。利用者を確かめてから中へ通す</td></tr>
 <tr><td>トークン</td><td>ログインした人に渡す、期限のある通行証。だれで、どの会社かが書いてある</td></tr>
+<tr><td>JWT</td><td>トークンの書き方の 1 つ。中身と署名を、1 つの文字の並びにまとめる（JSON Web Token）</td></tr>
 <tr><td>署名</td><td>書いた人が本物で、途中で書き換えられていないことを確かめる印</td></tr>
 <tr><td>ID トークン / アクセストークン</td><td>前者は「だれか」を示し、後者は「何をしてよいか」を示す。API にはアクセストークンを渡す</td></tr>
 <tr><td>SAML / OIDC</td><td>会社のアカウントで、ほかのサービスに入るための共通の決まり（Security Assertion Markup Language / OpenID Connect）</td></tr>
@@ -1355,7 +1361,7 @@ RETURNING j.tenant_id, j.job_id;</code></pre>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="../implementation/05-product-standards.html">プロダクトの標準</a>（標準の一覧） / <a href="../basics/05-data-tenant.html">全データ保有とマルチテナント</a>（考え方の入門） / <a href="03-infrastructure.html">インフラ構成</a>（元の頁。全体の構成とバックアップの限界） / <a href="04-data.html">データモデル</a>（誰の持ち物か） / <a href="16-aurora-glue.html">Aurora と Glue への反映</a>（ロールと反映の手順） / <a href="../implementation/13-design-team.html">設計チーム</a>（DDL の生成）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-02 16:41</p>
+  <p class="updated">生成: 2027-01-02 18:05</p>
 </div>
 
 <div id="figBar">
