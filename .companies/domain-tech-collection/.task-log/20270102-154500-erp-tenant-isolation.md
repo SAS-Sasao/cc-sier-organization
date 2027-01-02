@@ -8,7 +8,7 @@ started: "2027-01-02T15:45:00"
 completed: ""
 request: "テナント分離の実装の頁を足し、入口から DB・負荷・専用の DB・試験までを 1 枚で引けるようにする"
 issue_number: null
-pr_number: null
+pr_number: 1236
 subagents: [general-purpose]
 l0_gate: pass
 l0_retries: 0
