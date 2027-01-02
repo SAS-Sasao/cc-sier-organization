@@ -226,6 +226,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .band{background:none;color:#000;margin:0 0 20px;padding:0;} .band h1,.tag{color:#000;}
   .fig{overflow:visible;} .fig>svg{min-width:0 !important;}
   h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+  details::details-content{content-visibility:visible;block-size:auto;}   /* 閉じたまま刷っても、中身が紙に出る */
 }
 
 @media screen and (min-width:1125px) and (min-height:560px){
@@ -255,7 +256,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <h1>確認事項一覧</h1>
     <div class="metabar"><span class="tag">作成日: 2026-12-17</span><span class="tag">ドキュメント種別: 確認事項一覧（随時更新）</span><span class="tag">文書 ID: PM-07</span><span class="tag">領域: PJ 運営</span><span class="tag">段階: 常設</span><span class="tag">成果物: —</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">0. この一覧の使い方</a></li><li><a href="#h2">PM-01 PJ 運営ガイド（AI 駆動開発前提）</a></li><li><a href="#h3">PM-02 事前整理の計画 — 2 月の要件定義を始められる状態にする（〜2027-01-29）</a></li><li><a href="#h4">PM-03 成果物一覧 — 要件定義までと要件定義から</a></li><li><a href="#h5">PM-04 未決事項台帳</a></li><li><a href="#h6">PM-05 図の棚卸し（5W2H）</a></li><li><a href="#h7">PM-06 改版履歴</a></li><li><a href="#h8">PM-07 確認事項一覧</a></li><li><a href="#h9">PM-08 図の描き方 — 手段の選び方と、形・色・書き方の決まり</a></li><li><a href="#h10">AR-00 00 アーキテクチャ全体像 — 製品の部品と、そのつながり（ブループリント）</a></li><li><a href="#h11">AR-01 01 ビジネスアーキテクチャ — 誰に何を売り、120 億に何が要るか（素案）</a></li><li><a href="#h12">AR-02 02 システム構成 — 正本の置き場所・連携の規則・データベース・層の分け方</a></li><li><a href="#h13">AR-03 03 インフラ構成 — 使う技術とサービス、データの流れ、外部とのつなぎ方（仮案）</a></li><li><a href="#h14">AR-04 04 データモデル — データを整理する枠と、ハブと個別アプリの仕分け</a></li><li><a href="#h15">AR-05 05 データの置き場所と管理 — サービス HUB・データ HUB の役割と、読み書きの経路</a></li><li><a href="#h16">AR-06 06 AI 駆動開発の将来像 — いまの形と、将来の形</a></li><li><a href="#h17">AR-09 09 2 つのブループリントの読み方 — 段階・工程ごとの担当・道具・物と、用語</a></li><li><a href="#h18">AR-10 10 ソフトウェアファクトリーの検討 — 近い将来のラインの根拠・部品・例外の線引き</a></li><li><a href="#h19">AR-11 11 環境のコード化と、運用保守の AI との協業 — IaC で環境をデータにし、運用を AI と分担する</a></li><li><a href="#h20">AR-12 12 サービス HUB の作り方 — 1 つにまとめるか、サービスに分けるかと、同期 API の技術</a></li><li><a href="#h21">AR-13 13 データの意味の管理 — 用語・持ち主・使い方を、どこに書き、どの製品で配るか</a></li><li><a href="#h22">AR-14 14 エンティティの一覧 — 63 のデータの置き場所・区分・決める人を引く</a></li><li><a href="#h23">AR-15 15 取引の仕分けと項目 — どの取引を共通にするかと、取引テーブルの列のそろえ方</a></li><li><a href="#h24">AR-16 16 Aurora と Glue への反映 — スキーマと用語の定義を、どの経路と承認の順番で入れるか（素案）</a></li><li><a href="#h25">AR-17 17 DX レベルの判定 — DX 推進指標の 9 問で聞き取り、入口の事業へ振り分ける手順（案）</a></li><li><a href="#h26">AI-00 システムインプリメント設計（AI 駆動開発の標準化）</a></li><li><a href="#h27">AI-01 インプリメント設計 01 AI 駆動開発の環境（Claude Code）</a></li><li><a href="#h28">AI-02 インプリメント設計 02 知識からデータモデル・アプリ構成を作る</a></li><li><a href="#h29">AI-03 インプリメント設計 03 GitHub</a></li><li><a href="#h30">AI-04 インプリメント設計 04 クラウド（AWS / Vercel）</a></li><li><a href="#h31">AI-05 インプリメント設計 05 プロダクトの標準</a></li><li><a href="#h32">AI-06 インプリメント設計 06 ドキュメント生成</a></li><li><a href="#h33">AI-07 インプリメント設計 07 顧客からの改修受付</a></li><li><a href="#h34">AI-08 インプリメント設計 08 エージェントチームとハーネス（要件定義・設計・実装）</a></li><li><a href="#h35">AI-09 インプリメント設計 09 BDD のループ（AI 用の設計書から E2E とエビデンスまで）</a></li><li><a href="#h36">AI-10 インプリメント設計 10 ハーネスの知見集（汎用版と試しの案件で分かったこと）</a></li><li><a href="#h37">AI-11 インプリメント設計 11 要件定義チーム</a></li><li><a href="#h38">AI-12 インプリメント設計 12 要件定義の入力・問合せ・用語集</a></li><li><a href="#h39">AI-13 インプリメント設計 13 設計チーム</a></li><li><a href="#h40">AI-14 インプリメント設計 14 マイグレーションのチーム</a></li><li><a href="#h41">AI-15 インプリメント設計 15 ハーネスの部品</a></li><li><a href="#h42">AI-16 インプリメント設計 16 案件のリポジトリと AWS</a></li><li><a href="#h43">AI-17 インプリメント設計 17 汎用版と試しの結果</a></li><li><a href="#h44">LB-00 ERP 入門 — 学習ロードマップ</a></li><li><a href="#h45">LB-01 01 — ERP とは何か</a></li><li><a href="#h46">LB-02 02 — 会計の基本</a></li><li><a href="#h47">LB-03 03 — マスタと履歴</a></li><li><a href="#h48">LB-04 04 — インボイス制度と電子帳簿保存法</a></li><li><a href="#h49">LB-05 05 — 全データ保有とマルチテナント</a></li><li><a href="#h50">LB-06 06 — 世の中の ERP と GrowthNow の差別化</a></li><li><a href="#h51">LB-30 30 — 生産管理の業務</a></li><li><a href="#h52">LB-31 31 — 生産管理システムに必要な機能</a></li><li><a href="#h53">LB-32 32 — 生産管理の業務フロー（だれが・いつ・何を）</a></li><li><a href="#h54">LB-33 33 — 生産管理の用語集</a></li><li><a href="#h55">LB-60 60 — メタデータハブ入門（AWS Glue Data Catalog・re:Invent 2026 ANT313 を読む）</a></li><li><a href="#h56">LB-61 61 — エージェントのためのデータ基盤（AWS Context・Aurora・DuckDB の発表を読む）</a></li><li><a href="#h57">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">0. この一覧の使い方</a></li><li><a href="#h2">PM-01 PJ 運営ガイド（AI 駆動開発前提）</a></li><li><a href="#h3">PM-02 事前整理の計画 — 2 月の要件定義を始められる状態にする（〜2027-01-29）</a></li><li><a href="#h4">PM-03 成果物一覧 — 要件定義までと要件定義から</a></li><li><a href="#h5">PM-04 未決事項台帳</a></li><li><a href="#h6">PM-05 図の棚卸し（5W2H）</a></li><li><a href="#h7">PM-06 改版履歴</a></li><li><a href="#h8">PM-07 確認事項一覧</a></li><li><a href="#h9">PM-08 図の描き方 — 手段の選び方と、形・色・書き方の決まり</a></li><li><a href="#h10">AR-00 00 アーキテクチャ全体像 — 製品の部品と、そのつながり（ブループリント）</a></li><li><a href="#h11">AR-01 01 ビジネスアーキテクチャ — 誰に何を売り、120 億に何が要るか（素案）</a></li><li><a href="#h12">AR-02 02 システム構成 — 正本の置き場所・連携の規則・データベース・層の分け方</a></li><li><a href="#h13">AR-03 03 インフラ構成 — 使う技術とサービス、データの流れ、外部とのつなぎ方（仮案）</a></li><li><a href="#h14">AR-04 04 データモデル — データを整理する枠と、ハブと個別アプリの仕分け</a></li><li><a href="#h15">AR-05 05 データの置き場所と管理 — サービス HUB・データ HUB の役割と、読み書きの経路</a></li><li><a href="#h16">AR-06 06 AI 駆動開発の将来像 — いまの形と、将来の形</a></li><li><a href="#h17">AR-09 09 2 つのブループリントの読み方 — 段階・工程ごとの担当・道具・物と、用語</a></li><li><a href="#h18">AR-10 10 ソフトウェアファクトリーの検討 — 近い将来のラインの根拠・部品・例外の線引き</a></li><li><a href="#h19">AR-11 11 環境のコード化と、運用保守の AI との協業 — IaC で環境をデータにし、運用を AI と分担する</a></li><li><a href="#h20">AR-12 12 サービス HUB の作り方 — 1 つにまとめるか、サービスに分けるかと、同期 API の技術</a></li><li><a href="#h21">AR-13 13 データの意味の管理 — 用語・持ち主・使い方を、どこに書き、どの製品で配るか</a></li><li><a href="#h22">AR-14 14 エンティティの一覧 — 63 のデータの置き場所・区分・決める人を引く</a></li><li><a href="#h23">AR-15 15 取引の仕分けと項目 — どの取引を共通にするかと、取引テーブルの列のそろえ方</a></li><li><a href="#h24">AR-16 16 Aurora と Glue への反映 — スキーマと用語の定義を、どの経路と承認の順番で入れるか（素案）</a></li><li><a href="#h25">AR-17 17 DX レベルの判定 — DX 推進指標の 9 問で聞き取り、入口の事業へ振り分ける手順（案）</a></li><li><a href="#h26">AR-18 18 テナント分離の実装 — 他社のデータを見せない・1 社の負荷を広げない・会社が増えても手間を増やさない、をどこで守るか</a></li><li><a href="#h27">AI-00 システムインプリメント設計（AI 駆動開発の標準化）</a></li><li><a href="#h28">AI-01 インプリメント設計 01 AI 駆動開発の環境（Claude Code）</a></li><li><a href="#h29">AI-02 インプリメント設計 02 知識からデータモデル・アプリ構成を作る</a></li><li><a href="#h30">AI-03 インプリメント設計 03 GitHub</a></li><li><a href="#h31">AI-04 インプリメント設計 04 クラウド（AWS / Vercel）</a></li><li><a href="#h32">AI-05 インプリメント設計 05 プロダクトの標準</a></li><li><a href="#h33">AI-06 インプリメント設計 06 ドキュメント生成</a></li><li><a href="#h34">AI-07 インプリメント設計 07 顧客からの改修受付</a></li><li><a href="#h35">AI-08 インプリメント設計 08 エージェントチームとハーネス（要件定義・設計・実装）</a></li><li><a href="#h36">AI-09 インプリメント設計 09 BDD のループ（AI 用の設計書から E2E とエビデンスまで）</a></li><li><a href="#h37">AI-10 インプリメント設計 10 ハーネスの知見集（汎用版と試しの案件で分かったこと）</a></li><li><a href="#h38">AI-11 インプリメント設計 11 要件定義チーム</a></li><li><a href="#h39">AI-12 インプリメント設計 12 要件定義の入力・問合せ・用語集</a></li><li><a href="#h40">AI-13 インプリメント設計 13 設計チーム</a></li><li><a href="#h41">AI-14 インプリメント設計 14 マイグレーションのチーム</a></li><li><a href="#h42">AI-15 インプリメント設計 15 ハーネスの部品</a></li><li><a href="#h43">AI-16 インプリメント設計 16 案件のリポジトリと AWS</a></li><li><a href="#h44">AI-17 インプリメント設計 17 汎用版と試しの結果</a></li><li><a href="#h45">LB-00 ERP 入門 — 学習ロードマップ</a></li><li><a href="#h46">LB-01 01 — ERP とは何か</a></li><li><a href="#h47">LB-02 02 — 会計の基本</a></li><li><a href="#h48">LB-03 03 — マスタと履歴</a></li><li><a href="#h49">LB-04 04 — インボイス制度と電子帳簿保存法</a></li><li><a href="#h50">LB-05 05 — 全データ保有とマルチテナント</a></li><li><a href="#h51">LB-06 06 — 世の中の ERP と GrowthNow の差別化</a></li><li><a href="#h52">LB-30 30 — 生産管理の業務</a></li><li><a href="#h53">LB-31 31 — 生産管理システムに必要な機能</a></li><li><a href="#h54">LB-32 32 — 生産管理の業務フロー（だれが・いつ・何を）</a></li><li><a href="#h55">LB-33 33 — 生産管理の用語集</a></li><li><a href="#h56">LB-60 60 — メタデータハブ入門（AWS Glue Data Catalog・re:Invent 2026 ANT313 を読む）</a></li><li><a href="#h57">LB-61 61 — エージェントのためのデータ基盤（AWS Context・Aurora・DuckDB の発表を読む）</a></li><li><a href="#h58">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
   <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
@@ -490,6 +491,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="#ar-15">取引の仕分けと項目</a></td><td>1（ほかに <a href="#ar-05">データの置き場所と管理</a> の節に 11）</td></tr>
 <tr><td><a href="#ar-16">Aurora と Glue への反映</a></td><td>2（ほかに <a href="#ar-03">インフラ構成</a> の節に 9）</td></tr>
 <tr><td><a href="#ar-17">DX レベルの判定</a></td><td>1（ほかに <a href="#ar-01">ビジネスアーキテクチャ</a> の節に 9）</td></tr>
+<tr><td><a href="#ar-18">テナント分離の実装</a></td><td>15</td></tr>
 <tr><td><a href="#ai-00">システムインプリメント設計</a></td><td>11</td></tr>
 <tr><td><a href="#ai-01">インプリメント設計「AI 駆動開発の環境」</a></td><td>4</td></tr>
 <tr><td><a href="#ai-02">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a></td><td>9</td></tr>
@@ -730,7 +732,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>各サービスの仕様を公式ドキュメントで確認していない。とくに次の 4 点は前提にしているが未確認
 <ul>
 <li>Aurora から分析基盤へデータを出す方式（候補を挙げていない）</li>
-<li>接続をまとめる仕組み（RDS Proxy など）と行レベルセキュリティの相性</li>
+<li>RDS Proxy と行レベルセキュリティの相性。トランザクションの中の <code>SET LOCAL</code> なら接続を固定しないことは公式の文書で確かめた（2027-01-02）。実機では測っていない</li>
 <li>Lambda で顧客の処理を安全に分離できる範囲</li>
 <li>東京リージョンで Bedrock の必要なモデルが使えるか</li>
 </ul></li>
@@ -952,8 +954,28 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <ol>
 <li>冒頭の 1 画面だけで、この頁の目的が伝わるかを、人の読み手では確かめていない</li>
 </ol>
+<!-- 節の目印 --><a id="ar-18" style="scroll-margin-top:56px"></a>
+<h2 id="h26">AR-18 18 テナント分離の実装 — 他社のデータを見せない・1 社の負荷を広げない・会社が増えても手間を増やさない、をどこで守るか</h2>
+<p>文書: <a href="architecture/18-tenant-isolation.html">18 テナント分離の実装 — 他社のデータを見せない・1 社の負荷を広げない・会社が増えても手間を増やさない、をどこで守るか</a></p>
+<ol>
+<li>動かした記録（2027-01-02）: PostgreSQL 17.12 と 16.16（Docker の公式のイメージ）で、T01〜T23 が 23 件とも通った。命令は <code>python3 run.py &lt;容器の名前&gt; --break</code>（<code>tools/erp/tenant-check/</code>）。T22 の B 社の待ちは 35 ミリ秒と 46 ミリ秒。T24〜T31 の 8 件は未実施。頁の §3.2 の SQL は、書いてある字のまま 17.12 で流した（<code>page_sql.py</code>）。手元の小さなデータなので、時間は本番の目安にならない</li>
+<li>守りを 1 つずつ外した 24 通りは、2 つの版で同じ試験が落ちた。外した守り → 落ちた試験: 受注の表の RLS を外す → T01・T02・T03・T05・T06・T07・T08・T10・T14・T17・T23／FORCE を外す → T17・T23／FORCE を外し、アプリを所有者にする → T01・T02・T03・T05・T06・T07・T08・T10・T14・T17・T23／アプリのロールに BYPASSRLS を付ける → T01・T02・T03・T04・T05・T06・T07・T08・T09・T10・T13・T14・T15・T19・T23／WITH CHECK を「いつも真」にする → T04・T05・T06・T13・T15・T23／ポリシーの current_setting から true を外す → T06・T07・T23／ポリシーの NULLIF を外す → T07・T23／SET LOCAL の代わりに SET を使う → T07／ビューを管理者（スーパーユーザー）が作り、security_invoker を付けない → T09・T23／履歴の表の RLS を外す → T10・T23／一意制約から <code>tenant_id</code> を外す → T11・T23／外部キーから <code>tenant_id</code> を外す → T12・T23／ジョブと送信待ちイベントの RLS を外す → T13・T15・T23／ジョブのテナントを、行でなく中身から決める → T14／ジョブを選ぶロールに、業務の表とジョブの全部の列を読ませる → T16・T23／全社共通の表の書き込みを、アプリに渡す → T18・T23／テナントの一覧の RLS を外す → T19・T23／TRUNCATE の権限をアプリに渡す → T20・T23／問い合わせの時間の上限を外す → T21／ジョブを、積んだ順に取る → T22／RLS の無いテナントの表を 1 つ足す → T23／ビューの security_invoker だけを外す（作る人は表の所有者、FORCE は付いたまま） → T23／ビューの security_invoker と、FORCE を外す → T09・T17・T23／<code>tenant_id</code> の無い表を 1 つ足す → T23</li>
+<li>汎用版の DDL の生成器（<code>gen_ddl.py</code>）の出力と、ひな形の違い（2027-01-02 に 17.12 で確かめた）: テナントの表どうしの外部キーが、合う一意制約が無いというエラーになる／一意制約に <code>tenant_id</code> が無い／履歴の表に RLS が付かない／FORCE が無い／テナントが未設定のときはエラーになる／<code>tenant_id</code> の型が文字列（36 字）で、ひな形は UUID。汎用版は直していない</li>
+<li>Aurora のマスターユーザーで、FORCE があっても RLS が効かなかったという記事の報告は、原因も、今の版で起きるかも確かめていない</li>
+<li>Cognito のトークンを出す直前の Lambda で、どの企業の ID の接続から入ったかを読めるかは、確かめていない</li>
+<li>Cognito の Essentials と Plus の料金は、取得していない</li>
+<li>RDS Proxy が接続を固定しないことは公式の文書で確かめただけで、実機と、使う枠組み（ORM など）の SQL では測っていない</li>
+<li>1 社を専用の DB へ移す手順は、手元の 2 つの DB で、行き先を切り替える前まで通した（7 つの表の件数と中身の要約が合い、他社の行は 0 件）。得意先 2.1 万件で、書き込みを止めてから確かめ終わるまで約 4.4 秒だった。本番の量での時間と、切り替えた後の戻し方は試していない</li>
+<li>Aurora の data groups はプレビューで、触っていない。一般提供の時期・東京リージョン・料金は分からない</li>
+<li>会社ごとのレート制限を、どこで数えるかは決めていない。ゲートウェイの台数で割る案は、動かしていない</li>
+<li>§4 の DB の外の守りと、§5 のレート制限は、どれも動かしていない</li>
+<li>Redshift の RLS が、Aurora と同じ守りになるかは確かめていない</li>
+<li>解約の後に、提供する側が帳簿の書類を持つ義務があるかは確かめていない（国税庁の頁で見たのは、法人の側の保存期間）</li>
+<li>参考にした動画は自動字幕の要点経由で、画面の図は見ていない。実務の記事は、書いた人の環境の話で、GrowthNow の構成では確かめていない</li>
+<li>冒頭の 1 画面だけで、守る場所・推す形・決まっていないことが伝わるかを、人の読み手では確かめていない</li>
+</ol>
 <!-- 節の目印 --><a id="ai-00" style="scroll-margin-top:56px"></a>
-<h2 id="h26">AI-00 システムインプリメント設計（AI 駆動開発の標準化）</h2>
+<h2 id="h27">AI-00 システムインプリメント設計（AI 駆動開発の標準化）</h2>
 <p>文書: <a href="system-implementation-design.html">システムインプリメント設計（AI 駆動開発の標準化）</a></p>
 <ol>
 <li>§4.2 の受け持ちは、汎用版のリポジトリの部品の名前と説明を読んで当てはめた。1 つずつ動かして確かめてはいない。§7 の順序は見積もりであって実績ではない</li>
@@ -969,7 +991,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>§2.4 の生成の段階 G1〜G3 と作る順（§7）の対応は筆者の当てはめで、AI 駆動開発の将来像の生成の段階と作る順を突き合わせて決めたものではない</li>
 </ol>
 <!-- 節の目印 --><a id="ai-01" style="scroll-margin-top:56px"></a>
-<h2 id="h27">AI-01 インプリメント設計 01 AI 駆動開発の環境（Claude Code）</h2>
+<h2 id="h28">AI-01 インプリメント設計 01 AI 駆動開発の環境（Claude Code）</h2>
 <p>文書: <a href="implementation/01-claude-code.html">インプリメント設計 01 AI 駆動開発の環境（Claude Code）</a></p>
 <ol>
 <li>標準化の 12 の単位（図 O-05）の現状は、2026-12-07 前後の実測のままで、数え直していない。標準あり 5: CLAUDE.md（201 行）・rules/（非公式。9 本）・skills/（19 種）・hooks/（26 本）・.mcp.json。一部・基準未定 4: memory（基準未定）・agents/（命名未統一）・settings.json（方針未定）・plugins/（版管理なし）。無し 3: agent-teams・keybindings・statusline 他</li>
@@ -978,7 +1000,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>標準の置き場を汎用版にした（システムインプリメント設計 §4.1）が、decision-cockpit 側の Skill 構成と中身を比べて決めたものではない</li>
 </ol>
 <!-- 節の目印 --><a id="ai-02" style="scroll-margin-top:56px"></a>
-<h2 id="h28">AI-02 インプリメント設計 02 知識からデータモデル・アプリ構成を作る</h2>
+<h2 id="h29">AI-02 インプリメント設計 02 知識からデータモデル・アプリ構成を作る</h2>
 <p>文書: <a href="implementation/02-knowledge-generation.html">インプリメント設計 02 知識からデータモデル・アプリ構成を作る</a></p>
 <ol>
 <li>本書の部品は、どれも作っていない。Skill・検査・リポジトリの構成はすべて案。土台にする汎用版の仕組みは、架空のお試し案件で動かした</li>
@@ -992,7 +1014,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>本リポジトリの Subagent のうち、<code>data-architect</code> と <code>system-architect</code> は定義がある（<code>.claude/agents/</code>）（この頁の表から 2027-01-01 に外した値の控え）</li>
 </ol>
 <!-- 節の目印 --><a id="ai-03" style="scroll-margin-top:56px"></a>
-<h2 id="h29">AI-03 インプリメント設計 03 GitHub</h2>
+<h2 id="h30">AI-03 インプリメント設計 03 GitHub</h2>
 <p>文書: <a href="implementation/03-github.html">インプリメント設計 03 GitHub</a></p>
 <ol>
 <li>CODEOWNERS とルールセットを本リポジトリで使ったことがない（§3）。承認の流れが実際に回るかは未確認。使っていないのは、1 人の運用で、承認者を分ける必要がないためである</li>
@@ -1002,7 +1024,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>§3 の設定のうち、本リポジトリで使っているのは、Projects（TODO の同期）・ブランチの命名（形は <code>{組織}/{種別}/{日付}-{概要}</code>）・Actions の <code>review</code>（<code>claude-code-review.yml</code>）である。<code>publish</code> は一部で、日次ダイジェストと TodoInsights は Actions で HTML を作り、ERP の HTML は手元で生成して commit している。Issue テンプレート・<code>validate</code>（手元の L0 で代える）・<code>sync</code>・知識の版のタグは使っていない。CODEOWNERS とルールセットは 0 件だった（2026-12-15 に確認。ルールセットは API で見た）</li>
 </ol>
 <!-- 節の目印 --><a id="ai-04" style="scroll-margin-top:56px"></a>
-<h2 id="h30">AI-04 インプリメント設計 04 クラウド（AWS / Vercel）</h2>
+<h2 id="h31">AI-04 インプリメント設計 04 クラウド（AWS / Vercel）</h2>
 <p>文書: <a href="implementation/04-cloud.html">インプリメント設計 04 クラウド（AWS / Vercel）</a></p>
 <ol>
 <li>§2 の選択基準は一般論。社内の制約・既存契約を確認していない</li>
@@ -1013,7 +1035,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>IaC（L-13）とリリース（L-14）の標準の手順は、本リポジトリに無い（2026-12-07 実測）（この頁から 2027-01-01 に外した値の控え）</li>
 </ol>
 <!-- 節の目印 --><a id="ai-05" style="scroll-margin-top:56px"></a>
-<h2 id="h31">AI-05 インプリメント設計 05 プロダクトの標準</h2>
+<h2 id="h32">AI-05 インプリメント設計 05 プロダクトの標準</h2>
 <p>文書: <a href="implementation/05-product-standards.html">インプリメント設計 05 プロダクトの標準</a></p>
 <ol>
 <li>8 つの単位で足りるかは確かめていない。概要設計で割り直しが要る可能性がある</li>
@@ -1023,7 +1045,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>8 つの単位を「1 月に進める作業の対象に入れている」と書いていたが、事前整理の計画にその作業の行は無い（2027-01-01 に本文から外した）</li>
 </ol>
 <!-- 節の目印 --><a id="ai-06" style="scroll-margin-top:56px"></a>
-<h2 id="h32">AI-06 インプリメント設計 06 ドキュメント生成</h2>
+<h2 id="h33">AI-06 インプリメント設計 06 ドキュメント生成</h2>
 <p>文書: <a href="implementation/06-docs-generation.html">インプリメント設計 06 ドキュメント生成</a></p>
 <p>§3 は「エージェントチームとハーネス」から移した。中身の確認事項は、下の「エージェントチームとハーネス」の節の 20・41〜43・48・49 にある。</p>
 <ol>
@@ -1033,14 +1055,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>§3.1 の決まり（案）は、<code>docs/erp</code> の MD の 69 枚（同じ図は 1 回と数えた）の SVG を、2026-12-19 に数えた値に基づく。幅の中央値 1,180（最小 668・最大 1,960）。長方形の数の中央値 19（9 割が 49 以下）。字の大きさは 10.5 がいちばん多く、次が 10・9.5（おおむね 9〜12）。1 行の字数の中央値 9。その後に描き直した図は入っておらず、横幅の案を今の図に合わせるかは決めていない</li>
 </ol>
 <!-- 節の目印 --><a id="ai-07" style="scroll-margin-top:56px"></a>
-<h2 id="h33">AI-07 インプリメント設計 07 顧客からの改修受付</h2>
+<h2 id="h34">AI-07 インプリメント設計 07 顧客からの改修受付</h2>
 <p>文書: <a href="implementation/07-change-intake.html">インプリメント設計 07 顧客からの改修受付</a></p>
 <ol>
 <li>decision-cockpit の card-review はコードを読んだだけで、動作確認していない</li>
 <li>マルチテナントで同時に複数の顧客が依頼したときの制御は設計していない</li>
 </ol>
 <!-- 節の目印 --><a id="ai-08" style="scroll-margin-top:56px"></a>
-<h2 id="h34">AI-08 インプリメント設計 08 エージェントチームとハーネス（要件定義・設計・実装）</h2>
+<h2 id="h35">AI-08 インプリメント設計 08 エージェントチームとハーネス（要件定義・設計・実装）</h2>
 <p>文書: <a href="implementation/08-agent-teams.html">インプリメント設計 08 エージェントチームとハーネス</a></p>
 <ol>
 <li>PMBOK ガイド第 8 版の 7 つのパフォーマンス領域の名前と 40 のプロセスの名前・対応は、比較記事（BrainBOK）と Wikipedia で確かめただけで、PMI の原文では確かめていない（PMI の公式ページは自動取得を拒んだ）</li>
@@ -1103,7 +1125,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>実装と運用の担当のうち、本リポジトリの定義を直して使えると見ていた物: <code>test-writer</code> は <code>test-engineer</code>、<code>implementer</code> は <code>backend-developer</code>・<code>frontend-developer</code>、レビューは <code>lead-developer</code> の一部、<code>release-engineer</code> は <code>ci-cd-engineer</code>・<code>cloud-engineer</code>、<code>ops-analyst</code> は <code>sre-engineer</code>。<code>build-loop</code>・<code>env-engineer</code>・<code>evidence-reporter</code> に当たる物は無い（この頁の表から 2027-01-01 に外した値の控え）</li>
 </ol>
 <!-- 節の目印 --><a id="ai-09" style="scroll-margin-top:56px"></a>
-<h2 id="h35">AI-09 インプリメント設計 09 BDD のループ（AI 用の設計書から E2E とエビデンスまで）</h2>
+<h2 id="h36">AI-09 インプリメント設計 09 BDD のループ（AI 用の設計書から E2E とエビデンスまで）</h2>
 <p>文書: <a href="implementation/09-bdd-loop.html">インプリメント設計 09 BDD のループ</a></p>
 <ol>
 <li>playwright-bdd と Cucumber.js は npm の登録情報（版・ライセンス・説明）を見ただけで、動かしていない。日本語の Gherkin（<code># language: ja</code>）が playwright-bdd で動くかは試していない</li>
@@ -1120,7 +1142,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li><a href="implementation/09-bdd-loop.html">インプリメント設計「BDD のループ」</a> §8 の G2・G3 は、実装のループを Actions で回す段と並行して回す段である。<a href="architecture/06-ai-driven-future.html">AI 駆動開発の将来像</a> §6 の G2・G3 は、<code>model-gen</code> などの生成を作る段である。同じ名前で中身が違い、合わせるか名前を分けるかは決めていない（2027-01-01）（2027-01-01: 名前を分けた。G1〜G3 は生成の段階だけを指し、実装のループは「Actions で回す段」「並行して回す段」と呼ぶ。通しの試しを G1 と分けた D-23 と同じ分け方である。残るのは、Actions で回す段を生成の段階のどこに置くかで、決めていない。<a href="architecture/10-software-factory.html">ソフトウェアファクトリーの検討</a> は、実装のタスク〈§4〉と Issue のラベルで回る段〈§6〉を G3 に置くが、同じ §4 の <code>model-gen</code> は、Issue のラベルで始まるものの G2 である。一方、BDD のループ §6.4 はこの段を「直近」と呼び、<a href="architecture/09-blueprint-reading.html">2 つのブループリントの読み方</a> の「直近」は G1〜G2 を指すので、合っていない。並行して回す段を G3 とする対応は筆者の当てはめである）</li>
 </ol>
 <!-- 節の目印 --><a id="ai-10" style="scroll-margin-top:56px"></a>
-<h2 id="h36">AI-10 インプリメント設計 10 ハーネスの知見集（汎用版と試しの案件で分かったこと）</h2>
+<h2 id="h37">AI-10 インプリメント設計 10 ハーネスの知見集（汎用版と試しの案件で分かったこと）</h2>
 <p>文書: <a href="implementation/10-harness-lessons.html">インプリメント設計 10 ハーネスの知見集</a></p>
 <ol>
 <li>GrowthNow の案件のリポジトリを非公開で作り、GitHub Pages の閲覧を社内に限れるかは確かめていない（§3.1）</li>
@@ -1133,7 +1155,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>§5 の案（CLAUDE.md・<code>.claude/rules/</code>・台帳 D-17・インプリメント設計「ドキュメント生成」 §3・インプリメント設計「ドキュメント生成」 §2）は、どれも入れていない。入れたときにほかの文書と食い違わないかは見ていない</li>
 </ol>
 <!-- 節の目印 --><a id="ai-11" style="scroll-margin-top:56px"></a>
-<h2 id="h37">AI-11 インプリメント設計 11 要件定義チーム</h2>
+<h2 id="h38">AI-11 インプリメント設計 11 要件定義チーム</h2>
 <p>文書: <a href="implementation/11-requirements-team.html">インプリメント設計 11 要件定義チーム</a></p>
 <p>この頁は「エージェントチームとハーネス」から分けた。中身の確認事項は、上の「エージェントチームとハーネス」の節の 1・2・5・8・38〜40・54 にある。</p>
 <ol>
@@ -1141,14 +1163,14 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>担当のうち、本リポジトリの物を直して使えると見ていた物: リードは <code>/company</code> の秘書、<code>scope-analyst</code> は <code>project-manager</code> の一部、<code>system-architect</code> は同じ名前の定義、<code>pm-planner</code> は <code>project-manager</code>、<code>req-reviewer</code> は <code>/company-erp</code> の L2。<code>req-elicitor</code>・<code>stakeholder-analyst</code>・<code>biz-analyst</code>・<code>fr-analyst</code>・<code>nfr-analyst</code>・<code>risk-manager</code>・<code>estimator</code> に当たる物は無い（この頁の表から 2027-01-01 に外した値の控え）</li>
 </ol>
 <!-- 節の目印 --><a id="ai-12" style="scroll-margin-top:56px"></a>
-<h2 id="h38">AI-12 インプリメント設計 12 要件定義の入力・問合せ・用語集</h2>
+<h2 id="h39">AI-12 インプリメント設計 12 要件定義の入力・問合せ・用語集</h2>
 <p>文書: <a href="implementation/12-requirements-input.html">インプリメント設計 12 要件定義の入力・問合せ・用語集</a></p>
 <p>この頁は「エージェントチームとハーネス」から分けた。中身の確認事項は、上の「エージェントチームとハーネス」の節の 7・26〜28・31〜37 にある。</p>
 <ol>
 <li>節の単位で分けて書き直した頁を、人の読み手では確かめていない</li>
 </ol>
 <!-- 節の目印 --><a id="ai-13" style="scroll-margin-top:56px"></a>
-<h2 id="h39">AI-13 インプリメント設計 13 設計チーム</h2>
+<h2 id="h40">AI-13 インプリメント設計 13 設計チーム</h2>
 <p>文書: <a href="implementation/13-design-team.html">インプリメント設計 13 設計チーム</a></p>
 <p>この頁は「エージェントチームとハーネス」から分けた。中身の確認事項は、上の「エージェントチームとハーネス」の節の 3・5・13・20〜25・29 にある。</p>
 <ol>
@@ -1156,21 +1178,21 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>担当のうち、本リポジトリの物を直して使えると見ていた物: <code>ux-designer</code> は <code>frontend-developer</code> の一部、<code>data-architect</code>・<code>system-architect</code> は同じ名前の定義、<code>test-designer</code> は <code>qa-lead</code>、<code>design-reviewer</code> は <code>/company-erp</code> の L2。リード・<code>function-designer</code>・<code>interface-designer</code>・<code>module-designer</code>・<code>spec-writer</code>・<code>spec-challenger</code> に当たる物は無い（この頁の表から 2027-01-01 に外した値の控え）</li>
 </ol>
 <!-- 節の目印 --><a id="ai-14" style="scroll-margin-top:56px"></a>
-<h2 id="h40">AI-14 インプリメント設計 14 マイグレーションのチーム</h2>
+<h2 id="h41">AI-14 インプリメント設計 14 マイグレーションのチーム</h2>
 <p>文書: <a href="implementation/14-migration-team.html">インプリメント設計 14 マイグレーションのチーム</a></p>
 <p>この頁は「エージェントチームとハーネス」から分けた。中身の確認事項は、上の「エージェントチームとハーネス」の節の 16〜19・53・55・56 にある。</p>
 <ol>
 <li>節の単位で分けて書き直した頁を、人の読み手では確かめていない</li>
 </ol>
 <!-- 節の目印 --><a id="ai-15" style="scroll-margin-top:56px"></a>
-<h2 id="h41">AI-15 インプリメント設計 15 ハーネスの部品</h2>
+<h2 id="h42">AI-15 インプリメント設計 15 ハーネスの部品</h2>
 <p>文書: <a href="implementation/15-harness-parts.html">インプリメント設計 15 ハーネスの部品</a></p>
 <p>この頁は「エージェントチームとハーネス」から分けた。中身の確認事項は、上の「エージェントチームとハーネス」の節の 4・6・12・31・32・44・47・54 にある。</p>
 <ol>
 <li>節の単位で分けて書き直した頁を、人の読み手では確かめていない</li>
 </ol>
 <!-- 節の目印 --><a id="ai-16" style="scroll-margin-top:56px"></a>
-<h2 id="h42">AI-16 インプリメント設計 16 案件のリポジトリと AWS</h2>
+<h2 id="h43">AI-16 インプリメント設計 16 案件のリポジトリと AWS</h2>
 <p>文書: <a href="implementation/16-project-repo.html">インプリメント設計 16 案件のリポジトリと AWS</a></p>
 <p>この頁は「エージェントチームとハーネス」から分けた。中身の確認事項は、上の「エージェントチームとハーネス」の節の 9〜11・14・15・30・45 にある。</p>
 <ol>
@@ -1179,7 +1201,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>環境の分け方を、preview・staging・prod にするか、汎用版のひな形の <code>envs/poc/</code>・<code>envs/aws/</code> に揃えるかは決めていない（§5。台帳には未記載）</li>
 </ol>
 <!-- 節の目印 --><a id="ai-17" style="scroll-margin-top:56px"></a>
-<h2 id="h43">AI-17 インプリメント設計 17 汎用版と試しの結果</h2>
+<h2 id="h44">AI-17 インプリメント設計 17 汎用版と試しの結果</h2>
 <p>文書: <a href="implementation/17-harness-trial.html">インプリメント設計 17 汎用版と試しの結果</a></p>
 <p>この頁は「エージェントチームとハーネス」から分けた。中身の確認事項は、上の「エージェントチームとハーネス」の節の 44〜46・49〜52 にある。</p>
 <ol>
@@ -1187,7 +1209,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>試しで出した物の件数（2026-12-21 に、試しのリポジトリのコミット <code>e273099</code> の YAML を数えた）: RFP 項目 80、要望 40、業務要件 24、業務フロー 9、機能要件 44、非機能要件 44、構成 25、問合せ 101（回答が無く要件か設計を止める物は 78。1 回目の終わりのコミット <code>ca93e37</code> では 92）、未決 18、用語の候補 41、WBS 69 行、見積もり 59 行。再開の起動では、実際は 92 件の問合せを 52 件と表示した。最後の採点は 2026-12-19 18:27。2026-12-21 に、同じコミットの中身で <code>tools/spec_check.py --release req</code> を回し直し、同じ数（R6 78・T2 27）を得た（この頁の表から 2027-01-01 に外した値の控え）</li>
 </ol>
 <!-- 節の目印 --><a id="lb-00" style="scroll-margin-top:56px"></a>
-<h2 id="h44">LB-00 ERP 入門 — 学習ロードマップ</h2>
+<h2 id="h45">LB-00 ERP 入門 — 学習ロードマップ</h2>
 <p>文書: <a href="basics/00-curriculum.html">ERP 入門 — 学習ロードマップ</a></p>
 <ol>
 <li>第 2 部以降の本数・順序は見積もりで、確定していない</li>
@@ -1202,7 +1224,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>第 1・3・6 部の頁は、どれも作成中だった（頁の一覧から 2027-01-01 に外した値の控え）</li>
 </ol>
 <!-- 節の目印 --><a id="lb-01" style="scroll-margin-top:56px"></a>
-<h2 id="h45">LB-01 01 — ERP とは何か</h2>
+<h2 id="h46">LB-01 01 — ERP とは何か</h2>
 <p>文書: <a href="basics/01-erp-toha.html">01 — ERP とは何か</a></p>
 <ol>
 <li>各モジュールの成熟度（HCM ほぼ完成 / 販売管理ベータ / 生産管理 PoC / 連携は全て未実装）は分かったが、次は未確認（Q-29 / Q-30 / Q-31 / Q-35）: ①既存コードの中身（スキーマ・規模・データ構造）、②統合するのか連携するのか（Q-37）、③店舗管理に既存アプリがあるか。購買・在庫も対象かどうか分かっていない</li>
@@ -1212,7 +1234,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>GrowthNow が D365 以外のどの製品と比較されるかを確認していない</li>
 </ol>
 <!-- 節の目印 --><a id="lb-02" style="scroll-margin-top:56px"></a>
-<h2 id="h46">LB-02 02 — 会計の基本</h2>
+<h2 id="h47">LB-02 02 — 会計の基本</h2>
 <p>文書: <a href="basics/02-kaikei.html">02 — 会計の基本</a></p>
 <ol>
 <li>会計の一般論を一次情報と突き合わせていない。企業会計原則や会社法・法人税法の条文に当たっておらず、実務上の細部（端数処理の法定ルール等）は確認していない</li>
@@ -1222,7 +1244,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>GrowthNow の会計モジュールが現状どこまで実装されているかを確認していない。「これから作る」前提で書いている</li>
 </ol>
 <!-- 節の目印 --><a id="lb-03" style="scroll-margin-top:56px"></a>
-<h2 id="h47">LB-03 03 — マスタと履歴</h2>
+<h2 id="h48">LB-03 03 — マスタと履歴</h2>
 <p>文書: <a href="basics/03-master-rireki.html">03 — マスタと履歴</a></p>
 <ol>
 <li>バイテンポラルの記述を一次情報と突き合わせていない。SQL:2011 の時制テーブル仕様や文献には当たっておらず、用語の使い方が標準と一致しているかは未確認</li>
@@ -1232,7 +1254,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>§3.2 の SQL は半開区間を前提にした例示で、実際の方式は決まっていない</li>
 </ol>
 <!-- 節の目印 --><a id="lb-04" style="scroll-margin-top:56px"></a>
-<h2 id="h48">LB-04 04 — インボイス制度と電子帳簿保存法</h2>
+<h2 id="h49">LB-04 04 — インボイス制度と電子帳簿保存法</h2>
 <p>文書: <a href="basics/04-invoice-denchoho.html">04 — インボイス制度と電子帳簿保存法</a></p>
 <ol>
 <li>保存要件の具体（検索要件・訂正削除履歴・タイムスタンプ等）を確認していない。取得したのは概要ページで、詳細は法令・取扱通達・一問一答（Q&amp;A）に当たる必要がある</li>
@@ -1244,18 +1266,18 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>税務の専門家のレビューを受けていない。要件定義に使う前に確認が要る</li>
 </ol>
 <!-- 節の目印 --><a id="lb-05" style="scroll-margin-top:56px"></a>
-<h2 id="h49">LB-05 05 — 全データ保有とマルチテナント</h2>
+<h2 id="h50">LB-05 05 — 全データ保有とマルチテナント</h2>
 <p>文書: <a href="basics/05-data-tenant.html">05 — 全データ保有とマルチテナント</a></p>
 <ol>
 <li>「全データを保有」が §4.2 の (a) 顧客ごとの全業務データか (b) 全顧客を横断したデータかを確認していない。契約・設計の両方に関わる分岐だが、ブループリントの文言からは判別できなかった</li>
-<li>マルチテナントの 3 方式の記述を一次情報と突き合わせていない。呼称・分類は文献によって異なり、代表的な整理を挙げたにすぎない</li>
+<li>3 方式の定義は AWS の SaaS Lens で確かめた（2027-01-02）。§3.1 の分離・コスト・一斉更新の評価は、この頁の整理で、測っていない</li>
 <li>@8,000 円で運用コストが賄えるかを試算していない。§2.3 は「成立しない可能性がある」と述べたにすぎない</li>
 <li>GrowthNow の現行実装がどの方式かを確認していない。既にコードがある場合、選択の自由度はすでに狭まっている可能性がある</li>
-<li>§3.2 の RLS は PostgreSQL 等を念頭にした一般論。採用する DB が決まっていないため、実際に使えるかは未確認（本番は AWS と決定済み。未決事項台帳の D-12）</li>
+<li>§3.2 の RLS は、手元の PostgreSQL では試した（上の「テナント分離の実装」の節の 1・2）。RDS と Aurora では試していない</li>
 <li>顧客データの横断利用について、契約・個人情報保護の観点を検討していない</li>
 </ol>
 <!-- 節の目印 --><a id="lb-06" style="scroll-margin-top:56px"></a>
-<h2 id="h50">LB-06 06 — 世の中の ERP と GrowthNow の差別化</h2>
+<h2 id="h51">LB-06 06 — 世の中の ERP と GrowthNow の差別化</h2>
 <p>文書: <a href="basics/06-erp-landscape.html">06 — 世の中の ERP と GrowthNow の差別化</a></p>
 <ol>
 <li>GEN と GrowthNow の関係（競合なのか、参考にしている製品なのか、連携先なのか）を確認していない。本資料は競合として扱っている</li>
@@ -1273,7 +1295,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>競合が GrowthNow をどう評価するかは分からない。本資料は自社側から見た整理</li>
 </ol>
 <!-- 節の目印 --><a id="lb-30" style="scroll-margin-top:56px"></a>
-<h2 id="h51">LB-30 30 — 生産管理の業務</h2>
+<h2 id="h52">LB-30 30 — 生産管理の業務</h2>
 <p>文書: <a href="basics/30-seisan-gyomu.html">30 — 生産管理の業務</a></p>
 <ol>
 <li>JIS Z 8141 は 2001 年版を転載サイト経由で読んだ。現行の 2022 年版との差、原本（日本規格協会）との照合は未確認</li>
@@ -1287,7 +1309,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>プロセス型（化学・食品など）は概要だけ。ロットごとの品質・有効期限・配合の管理は扱っていない</li>
 </ol>
 <!-- 節の目印 --><a id="lb-31" style="scroll-margin-top:56px"></a>
-<h2 id="h52">LB-31 31 — 生産管理システムに必要な機能</h2>
+<h2 id="h53">LB-31 31 — 生産管理システムに必要な機能</h2>
 <p>文書: <a href="basics/31-seisan-kinou.html">31 — 生産管理システムに必要な機能</a></p>
 <ol>
 <li>既存の生産管理アプリ（PoC）がどの機能を持っているかを見ていない（Q-29）。§2.2 の 14 機能のうち何があるか不明</li>
@@ -1306,7 +1328,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>製造指図の状態を、前へ戻せるか・飛ばせるかは調べていない（§3.4）</li>
 </ol>
 <!-- 節の目印 --><a id="lb-32" style="scroll-margin-top:56px"></a>
-<h2 id="h53">LB-32 32 — 生産管理の業務フロー（だれが・いつ・何を）</h2>
+<h2 id="h54">LB-32 32 — 生産管理の業務フロー（だれが・いつ・何を）</h2>
 <p>文書: <a href="basics/32-seisan-flow.html">32 — 生産管理の業務フロー（だれが・いつ・何を）</a></p>
 <ol>
 <li>業務の流れそのものに一次情報の裏付けがない。26 工程の区切り方・担当・周期は一般的な知識から組み立てたモデルケースで、特定の会社や文献で確かめていない</li>
@@ -1322,7 +1344,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>検査と入庫の順序（17 検査 → 18 入庫）は本書の想定。Dynamics 365 では完了報告で在庫が増え、品質検査はそのあとに行う流れも取れる。どちらにするかは製品の設計で決まる</li>
 </ol>
 <!-- 節の目印 --><a id="lb-33" style="scroll-margin-top:56px"></a>
-<h2 id="h54">LB-33 33 — 生産管理の用語集</h2>
+<h2 id="h55">LB-33 33 — 生産管理の用語集</h2>
 <p>文書: <a href="basics/33-seisan-yogo.html">33 — 生産管理の用語集</a></p>
 <ol>
 <li>159 語のうち 60 語は外部の一次情報で確かめていない（印「—」）。原価の言葉（§2.8）と品質の言葉（§2.7）はほぼすべてがこれに当たる（2027-01-01: 「ペギング」を JIS の転載で確かめ、59 語になった）</li>
@@ -1336,7 +1358,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>載せる語の選び方はこちらの判断。保全（設備の手入れ）、安全、物流、設計変更の言葉は載せていない</li>
 </ol>
 <!-- 節の目印 --><a id="lb-60" style="scroll-margin-top:56px"></a>
-<h2 id="h55">LB-60 60 — メタデータハブ入門（AWS Glue Data Catalog・re:Invent 2026 ANT313 を読む）</h2>
+<h2 id="h56">LB-60 60 — メタデータハブ入門（AWS Glue Data Catalog・re:Invent 2026 ANT313 を読む）</h2>
 <p>文書: <a href="basics/60-metadata-hub.html">60 — メタデータハブ入門（AWS Glue Data Catalog・re:Invent 2026 ANT313 を読む）</a></p>
 <ol>
 <li>AWS の公式ドキュメントを読んでいない。本資料は記事の記述の整理で、API 名（<code>UpdateAsset</code>・<code>AssociateGlossaryTerms</code>・<code>PutFormType</code>・<code>PutAttachment</code>・<code>PutAsset</code>・<code>SearchAssets</code>・<code>GetAsset</code>・<code>GetLineageNode</code>）はスライドに出た名前として扱っている。公式の API リファレンスで確かめていない</li>
@@ -1357,7 +1379,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>メタデータハブ入門の図（B-13・B-14）と、エージェントのためのデータ基盤の図（B-15）に足した製品のアイコン（AWS・Claude Code）の利用条件を各社の規定で確かめていない（2027-01-01: 図のアイコンは AWS・Claude・DuckDB・PostgreSQL・MySQL になった）</li>
 </ol>
 <!-- 節の目印 --><a id="lb-61" style="scroll-margin-top:56px"></a>
-<h2 id="h56">LB-61 61 — エージェントのためのデータ基盤（AWS Context・Aurora・DuckDB の発表を読む）</h2>
+<h2 id="h57">LB-61 61 — エージェントのためのデータ基盤（AWS Context・Aurora・DuckDB の発表を読む）</h2>
 <p>文書: <a href="basics/61-agent-data-platform.html">61 — エージェントのためのデータ基盤（AWS Context・Aurora・DuckDB の発表を読む）</a></p>
 <p>この頁はメタデータハブ入門から分けた。中身の確認事項は、上の「メタデータハブ入門」の節の 8・10〜16 にある。</p>
 <ol>
@@ -1365,11 +1387,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <li>機能の状態（一般提供・プレビュー・予定）は記事の 2026-12-15 時点のままで、分けたときに見直していない</li>
 </ol>
 <hr>
-<h2 id="h57">この文書の管理</h2>
+<h2 id="h58">この文書の管理</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-17</td></tr>
-<tr><td>更新日</td><td>2027-01-01</td></tr>
+<tr><td>更新日</td><td>2027-01-02</td></tr>
 <tr><td>ドキュメント種別</td><td>確認事項一覧（随時更新）</td></tr>
 <tr><td>文書 ID</td><td><strong>PM-07</strong></td></tr>
 <tr><td>領域</td><td>PJ 運営</td></tr>
@@ -1378,7 +1400,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>対象</td><td>ERP ドキュメント全件で、確認していないこと・前提にしている未確認の事実</td></tr>
 <tr><td>関連</td><td><a href="open-questions.html">未決事項台帳</a> / <a href="revision-history.html">改版履歴</a> / <a href="requirements-deliverables.html">成果物一覧</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 09:26</p>
+  <p class="updated">生成: 2027-01-02 16:41</p>
 </div>
 
 <div id="figBar">

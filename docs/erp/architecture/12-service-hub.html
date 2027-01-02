@@ -226,6 +226,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .band{background:none;color:#000;margin:0 0 20px;padding:0;} .band h1,.tag{color:#000;}
   .fig{overflow:visible;} .fig>svg{min-width:0 !important;}
   h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+  details::details-content{content-visibility:visible;block-size:auto;}   /* 閉じたまま刷っても、中身が紙に出る */
 }
 
 @media screen and (min-width:1125px) and (min-height:560px){
@@ -1062,7 +1063,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>入口</td><td><strong>自前の API ゲートウェイ（ECS on Fargate・Python。<a href="03-infrastructure.html">インフラ構成</a> の仮置き）</strong></td><td>Amazon API Gateway（HTTP API）・ALB だけ</td><td>下の「入口」</td></tr>
 <tr><td>業務アプリ（受ける側）</td><td>販売管理は <strong>Python</strong>、新規は Python と仮置き。枠組みは <strong>ASGI（FastAPI など）</strong> と仮置き（<a href="03-infrastructure.html">インフラ構成</a> §4）。生産管理は <strong>Java</strong>（仮置き。Q-38: 言語を Python に統一するか）</td><td><span class="badge b-mute">—</span></td><td>入口（インフラ構成 §2 の流れ 3: CloudFront → ALB → API ゲートウェイ → 業務アプリ）の先で、画面からの呼び出しを受ける</td></tr>
 <tr><td>アプリ → ハブ</td><td><strong>案 A（折衷案）: 業務アプリがハブを直接呼ぶ</strong>（入口を通らない。図 A-16）。ハブの中ではモジュールどうしの呼び出しで、ネットワークを通らない</td><td>案 B: 入口を通して共通サービスを呼ぶ（図 A-17）。経路は ECS Service Connect か内部 ALB（候補）</td><td>案 A は入口を通らない分、監査はアプリがハブを呼ぶ経路ごとに入れる（§2）。ハブを Python にするか Java に揃えるかは、言語の統一（Q-38）と一緒に決める</td></tr>
-<tr><td>データベース</td><td><strong>Aurora PostgreSQL。ハブの中は 1 トランザクション、RLS でテナントを分ける</strong></td><td>RDS Proxy（接続をまとめる）</td><td>RDS Proxy と RLS（セッション変数でテナントを渡す）の相性は確かめていない（<a href="03-infrastructure.html">インフラ構成</a>）</td></tr>
+<tr><td>データベース</td><td><strong>Aurora PostgreSQL。ハブの中は 1 トランザクション、RLS でテナントを分ける</strong></td><td>RDS Proxy（接続をまとめる）</td><td>トランザクションの中の <code>SET LOCAL</code> なら、RDS Proxy は接続を固定しない（公式の文書）。実機では確かめていない（<a href="18-tenant-isolation.html">テナント分離の実装</a> §3.7）</td></tr>
 </tbody></table></div>
 <p>RLS（行レベルセキュリティ）の意味と注意は <a href="03-infrastructure.html">インフラ構成</a> §10 にある。テナントの分け方は未決である（Q-03: マルチテナントの分離水準）。</p>
 <p><strong>呼び方</strong>（REST を推す理由）:</p>
@@ -1115,7 +1116,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="05-data-future.html">データの置き場所と管理</a>（元の頁） / <a href="13-data-meaning.html">データの意味の管理</a> / <a href="02-system.html">システム構成</a> / <a href="03-infrastructure.html">インフラ構成</a> / <a href="04-data.html">データモデル</a> / <a href="15-transaction-items.html">取引の仕分けと項目</a> / <a href="../pre-project-plan.html">事前整理の計画</a>（柱 2 の 2-1）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 06:43</p>
+  <p class="updated">生成: 2027-01-02 16:41</p>
 </div>
 
 <div id="figBar">

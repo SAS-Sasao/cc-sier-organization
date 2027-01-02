@@ -226,6 +226,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .band{background:none;color:#000;margin:0 0 20px;padding:0;} .band h1,.tag{color:#000;}
   .fig{overflow:visible;} .fig>svg{min-width:0 !important;}
   h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+  details::details-content{content-visibility:visible;block-size:auto;}   /* 閉じたまま刷っても、中身が紙に出る */
 }
 
 @media screen and (min-width:1125px) and (min-height:560px){
@@ -932,7 +933,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><code>db/schema.sql</code> と <code>db/migrations/</code> は AI も人も手で書かない。書けるのは workflow だけ（hooks H3・CODEOWNERS）</td><td>生成物を手で直すと YAML とずれる</td></tr>
 <tr><td>マージした版は直さない。直すときは次の版を足す</td><td>当てた環境と当てていない環境で中身が変わる</td></tr>
 <tr><td>ルールセットで、マージ前にブランチを最新にすることを必須にする（インプリメント設計「案件のリポジトリと AWS」 §4）。main を取り込んだら workflow が版を作り直し、版に紐づく <code>db/data/</code> の番号も付け直す</td><td>2 本の PR が同時に版を足すと順番がぶつかる。版の順序を 1 本に保つ</td></tr>
-<tr><td>テナントの表の <code>tenant_id</code> と RLS のポリシーは、生成器がひな形から出す（<a href="../architecture/03-infrastructure.html">インフラ構成</a> §4.1）。YAML に「テナントの表か」の印を持たせ、ひな形はその表だけに当てる</td><td>書き忘れると他社のデータが見える。印を持たせるのは、全テナント共通のコードの表とリファレンス値を対象にするかが未決のため（N1・N16）</td></tr>
+<tr><td>テナントの表の <code>tenant_id</code> と RLS のポリシーは、生成器がひな形から出す（ひな形は <a href="../architecture/18-tenant-isolation.html">テナント分離の実装</a> §3.2）。YAML に「テナントの表か」の印を持たせ、ひな形はその表だけに当てる</td><td>書き忘れると他社のデータが見える。印を持たせるのは、全テナント共通のコードの表とリファレンス値を対象にするかが未決のため（N1・N16）</td></tr>
 <tr><td>データ次第で失敗する変更を検査が見つけたら、その PR では止め、2 段に分ける: 1 本目で NULL 可の列を足して <code>db/data/</code> で埋め、2 本目で NOT NULL にする</td><td>1 つの版では、埋める前に制約がかかり失敗する</td></tr>
 </tbody></table></div>
 <p><strong>差分から作れないものがある。</strong> 差分を取る道具は基本的に「今の形」と「あるべき形」しか見ないため、変え方の意図は読めない（道具によっては注釈で意図を受け取れる）。</p>
@@ -1000,7 +1001,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2027-01-01（エージェントチームとハーネスから分けた）</td></tr>
-<tr><td>更新日</td><td>2027-01-01</td></tr>
+<tr><td>更新日</td><td>2027-01-02</td></tr>
 <tr><td>ドキュメント種別</td><td>方式設計（サブ設計・v0.1 素案）</td></tr>
 <tr><td>文書 ID</td><td><strong>AI-13</strong></td></tr>
 <tr><td>元の文書</td><td><strong>AI-08</strong></td></tr>
@@ -1012,7 +1013,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>関連</td><td><a href="08-agent-teams.html">インプリメント設計「エージェントチームとハーネス」</a>（元の頁） / <a href="11-requirements-team.html">インプリメント設計「要件定義チーム」</a> / <a href="15-harness-parts.html">インプリメント設計「ハーネスの部品」</a> / <a href="16-project-repo.html">インプリメント設計「案件のリポジトリと AWS」</a> / <a href="17-harness-trial.html">インプリメント設計「汎用版と試しの結果」</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 08:43</p>
+  <p class="updated">生成: 2027-01-02 16:41</p>
 </div>
 
 <div id="figBar">

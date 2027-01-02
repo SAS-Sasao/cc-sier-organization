@@ -226,6 +226,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .band{background:none;color:#000;margin:0 0 20px;padding:0;} .band h1,.tag{color:#000;}
   .fig{overflow:visible;} .fig>svg{min-width:0 !important;}
   h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+  details::details-content{content-visibility:visible;block-size:auto;}   /* 閉じたまま刷っても、中身が紙に出る */
 }
 
 /* 図の切り替え。ボタンが動くとき（.js）だけ、2 つ目からを隠す。JavaScript が無いときと印刷では、縦に並べて全部を見せる */
@@ -1562,7 +1563,7 @@ html:not(.js) .fig-switch>.fig~.fig{margin-top:20px;}
 <tr><td>関連</td><td><a href="../system-implementation-design.html">システムインプリメント設計</a>（AI 駆動開発の標準化 L-05・L-07・X-03・X-11） / <a href="../implementation/02-knowledge-generation.html">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a>（本書の実装） / <a href="../implementation/03-github.html">インプリメント設計「GitHub」</a> / <a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> / <a href="02-system.html">システム構成</a></td></tr>
 </tbody></table></div>
 <p>図は <code>tools/visual/erp_figs_arch_d.py</code>（A-36〜A-38 は <code>erp_figs_now.py</code>）で描き、<code>tools/visual/gen-erp-diagrams.py</code> で差し込む。図の AWS のアイコンは AWS Architecture Icons（公式の配布物の 2026 年 7 月 31 日の版）、ほかの製品のアイコンは Simple Icons 16.41.0 だ。出典と使用条件は <code>tools/visual/harness/templates/icons/NOTICE.md</code> にある。Playwright のロゴは playwright.dev の物（2026-12-17 取得）で、出どころは <code>tools/visual/erp_icons.py</code> にある。その使用条件は確かめていない。</p>
-  <p class="updated">生成: 2027-01-01 08:43</p>
+  <p class="updated">生成: 2027-01-02 16:41</p>
 </div>
 
 <div id="figBar">

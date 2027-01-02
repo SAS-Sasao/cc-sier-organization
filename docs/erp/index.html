@@ -226,6 +226,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .band{background:none;color:#000;margin:0 0 20px;padding:0;} .band h1,.tag{color:#000;}
   .fig{overflow:visible;} .fig>svg{min-width:0 !important;}
   h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+  details::details-content{content-visibility:visible;block-size:auto;}   /* 閉じたまま刷っても、中身が紙に出る */
 }
 </style>
 </head>
@@ -271,27 +272,27 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <a href="./requirements-deliverables.html" class="card k-pm">
       <div class="card-title"><span class="cid pm">PM-03</span>成果物一覧 — 要件定義までと要件定義から</div>
       <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">常設</span><span class="ctag del">成果物 E-4</span></div>
-      <div class="card-meta">2026-12-07 ・ 成果物一覧（事前整理・要件定義・概要設計） ・ 8,887 字</div>
+      <div class="card-meta">2026-12-07 ・ 成果物一覧（事前整理・要件定義・概要設計） ・ 8,919 字</div>
     </a>
     <a href="./open-questions.html" class="card k-pm">
       <div class="card-title"><span class="cid pm">PM-04</span>未決事項台帳</div>
       <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">常設</span><span class="ctag del">成果物 F-1</span></div>
-      <div class="card-meta">2026-12-07 ・ 未決事項台帳（随時更新） ・ 35,336 字</div>
+      <div class="card-meta">2026-12-07 ・ 未決事項台帳（随時更新） ・ 36,528 字</div>
     </a>
     <a href="./diagram-inventory.html" class="card k-pm">
       <div class="card-title"><span class="cid pm">PM-05</span>図の棚卸し（5W2H）</div>
       <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">常設</span></div>
-      <div class="card-meta">2026-12-07 ・ 棚卸し（随時更新） ・ 11,620 字</div>
+      <div class="card-meta">2026-12-07 ・ 棚卸し（随時更新） ・ 11,816 字</div>
     </a>
     <a href="./revision-history.html" class="card k-pm">
       <div class="card-title"><span class="cid pm">PM-06</span>改版履歴</div>
       <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">常設</span></div>
-      <div class="card-meta">2026-12-17 ・ 改版履歴（随時更新） ・ 96,818 字</div>
+      <div class="card-meta">2026-12-17 ・ 改版履歴（随時更新） ・ 97,946 字</div>
     </a>
     <a href="./verification-items.html" class="card k-pm">
       <div class="card-title"><span class="cid pm">PM-07</span>確認事項一覧</div>
       <div class="ctags"><span class="ctag dom">PJ 運営</span><span class="ctag">常設</span></div>
-      <div class="card-meta">2026-12-17 ・ 確認事項一覧（随時更新） ・ 55,226 字</div>
+      <div class="card-meta">2026-12-17 ・ 確認事項一覧（随時更新） ・ 57,478 字</div>
     </a>
     <a href="./diagram-guide.html" class="card k-pm">
       <div class="card-title"><span class="cid pm">PM-08</span>図の描き方 — 手段の選び方と、形・色・書き方の決まり</div>
@@ -301,12 +302,12 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   </div>
   <h2 class="sec-h">アーキテクチャ</h2>
   <p class="sec-d">ERP 製品をどう作るか。全体像・ビジネス・システム構成・インフラ・データモデル・データの置き場所と管理・AI 駆動開発の将来像。</p>
-  <p class="sec-links">シリーズの一覧: <a href="./architecture/index.html">アーキテクチャ（16 本）</a></p>
+  <p class="sec-links">シリーズの一覧: <a href="./architecture/index.html">アーキテクチャ（17 本）</a></p>
   <div class="grid">
     <a href="./architecture/00-overview.html" class="card k-ar">
       <div class="card-title"><span class="cid ar">AR-00</span>00 アーキテクチャ全体像 — 製品の部品と、そのつながり（ブループリント）</div>
       <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 B-1・E-1・E-8・G-3</span></div>
-      <div class="card-meta">2026-12-10 ・ アーキテクチャ ・ 7,032 字</div>
+      <div class="card-meta">2026-12-10 ・ アーキテクチャ ・ 7,101 字</div>
     </a>
     <a href="./architecture/01-business.html" class="card k-ar">
       <div class="card-title"><span class="cid ar">AR-01</span>01 ビジネスアーキテクチャ — 誰に何を売り、120 億に何が要るか（素案）</div>
@@ -321,7 +322,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <a href="./architecture/03-infrastructure.html" class="card k-ar">
       <div class="card-title"><span class="cid ar">AR-03</span>03 インフラ構成 — 使う技術とサービス、データの流れ、外部とのつなぎ方（仮案）</div>
       <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 D-2・E-2・E-7・G-3</span></div>
-      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.2 仮案） ・ 11,906 字</div>
+      <div class="card-meta">2026-12-10 ・ アーキテクチャ（v0.2 仮案） ・ 12,057 字</div>
     </a>
     <a href="./architecture/04-data.html" class="card k-ar">
       <div class="card-title"><span class="cid ar">AR-04</span>04 データモデル — データを整理する枠と、ハブと個別アプリの仕分け</div>
@@ -331,7 +332,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <a href="./architecture/05-data-future.html" class="card k-ar">
       <div class="card-title"><span class="cid ar">AR-05</span>05 データの置き場所と管理 — サービス HUB・データ HUB の役割と、読み書きの経路</div>
       <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 C-4・E-1・G-3</span></div>
-      <div class="card-meta">2026-12-15 ・ アーキテクチャ（素案。方式は未決。v0.1 叩き台） ・ 8,360 字</div>
+      <div class="card-meta">2026-12-15 ・ アーキテクチャ（素案。方式は未決。v0.1 叩き台） ・ 8,352 字</div>
     </a>
     <a href="./architecture/06-ai-driven-future.html" class="card k-ar">
       <div class="card-title"><span class="cid ar">AR-06</span>06 AI 駆動開発の将来像 — いまの形と、将来の形</div>
@@ -356,7 +357,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <a href="./architecture/12-service-hub.html" class="card k-ar">
       <div class="card-title"><span class="cid ar">AR-12</span>12 サービス HUB の作り方 — 1 つにまとめるか、サービスに分けるかと、同期 API の技術</div>
       <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span></div>
-      <div class="card-meta">2026-12-31（データの置き場所と管理から分けた） ・ 理解する頁（方式は D-22。同期 API の技術は候補） ・ 5,977 字</div>
+      <div class="card-meta">2026-12-31（データの置き場所と管理から分けた） ・ 理解する頁（方式は D-22。同期 API の技術は候補） ・ 6,002 字</div>
     </a>
     <a href="./architecture/13-data-meaning.html" class="card k-ar">
       <div class="card-title"><span class="cid ar">AR-13</span>13 データの意味の管理 — 用語・持ち主・使い方を、どこに書き、どの製品で配るか</div>
@@ -376,12 +377,17 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <a href="./architecture/16-aurora-glue.html" class="card k-ar">
       <div class="card-title"><span class="cid ar">AR-16</span>16 Aurora と Glue への反映 — スキーマと用語の定義を、どの経路と承認の順番で入れるか（素案）</div>
       <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span></div>
-      <div class="card-meta">2026-12-31（インフラ構成から分けた） ・ 手順の頁（素案。1 つも動かしていない） ・ 5,538 字</div>
+      <div class="card-meta">2026-12-31（インフラ構成から分けた） ・ 手順の頁（素案。1 つも動かしていない） ・ 5,607 字</div>
     </a>
     <a href="./architecture/17-dx-level.html" class="card k-ar">
       <div class="card-title"><span class="cid ar">AR-17</span>17 DX レベルの判定 — DX 推進指標の 9 問で聞き取り、入口の事業へ振り分ける手順（案）</div>
       <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span></div>
       <div class="card-meta">2026-12-31（ビジネスアーキテクチャから分けた） ・ 手順の頁（案） ・ 3,550 字</div>
+    </a>
+    <a href="./architecture/18-tenant-isolation.html" class="card k-ar">
+      <div class="card-title"><span class="cid ar">AR-18</span>18 テナント分離の実装 — 他社のデータを見せない・1 社の負荷を広げない・会社が増えても手間を増やさない、をどこで守るか</div>
+      <div class="ctags"><span class="ctag dom">ERP 製品</span><span class="ctag">事前整理</span><span class="ctag del">成果物 D-2・G-4</span></div>
+      <div class="card-meta">2027-01-02 ・ アーキテクチャ（v0.1 素案） ・ 20,971 字</div>
     </a>
   </div>
   <h2 class="sec-h">インプリメント設計</h2>
@@ -416,7 +422,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <a href="./implementation/05-product-standards.html" class="card k-ai">
       <div class="card-title"><span class="cid ai">AI-05</span>インプリメント設計 05 プロダクトの標準 — どのモジュールでも揃える 8 つの単位と、先に決める理由</div>
       <div class="ctags"><span class="ctag dom">AI 駆動開発</span><span class="ctag">事前整理</span><span class="ctag del">成果物 D-2・D-3・E-3・G-4</span></div>
-      <div class="card-meta">2026-12-15 ・ 方式設計（サブ設計・v0.1 素案） ・ 1,879 字</div>
+      <div class="card-meta">2026-12-15 ・ 方式設計（サブ設計・v0.1 素案） ・ 1,914 字</div>
     </a>
     <a href="./implementation/06-docs-generation.html" class="card k-ai">
       <div class="card-title"><span class="cid ai">AI-06</span>インプリメント設計 06 ドキュメント生成 — 原本を 1 つに保ち、HTML と Word・Excel・PowerPoint をどう作るか</div>
@@ -456,7 +462,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <a href="./implementation/13-design-team.html" class="card k-ai">
       <div class="card-title"><span class="cid ai">AI-13</span>インプリメント設計 13 設計チーム — どの設計書を誰が書き、ID でどうつなぎ、DDL と単体テスト仕様をどう作るか（案）</div>
       <div class="ctags"><span class="ctag dom">AI 駆動開発</span><span class="ctag">事前整理</span></div>
-      <div class="card-meta">2027-01-01（エージェントチームとハーネスから分けた） ・ 方式設計（サブ設計・v0.1 素案） ・ 9,677 字</div>
+      <div class="card-meta">2027-01-01（エージェントチームとハーネスから分けた） ・ 方式設計（サブ設計・v0.1 素案） ・ 9,684 字</div>
     </a>
     <a href="./implementation/14-migration-team.html" class="card k-ai">
       <div class="card-title"><span class="cid ai">AI-14</span>インプリメント設計 14 マイグレーションのチーム — いつ呼び、何を受け持ち、現行と新をどう比べるか</div>
@@ -592,7 +598,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     </div>
     <div class="card dl nolink">
       <div class="card-title"><span class="cid dl">G-4</span>テナント分離方式（案）</div>
-      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">概要設計</span><a class="ctag del" href="./basics/05-data-tenant.html">材料 LB-05</a><a class="ctag del" href="./architecture/04-data.html">材料 AR-04</a><a class="ctag del" href="./implementation/05-product-standards.html">材料 AI-05</a></div>
+      <div class="ctags"><span class="ctag st">🟡 叩き台・材料あり</span><span class="ctag">概要設計</span><a class="ctag del" href="./basics/05-data-tenant.html">材料 LB-05</a><a class="ctag del" href="./architecture/04-data.html">材料 AR-04</a><a class="ctag del" href="./implementation/05-product-standards.html">材料 AI-05</a><a class="ctag del" href="./architecture/18-tenant-isolation.html">材料 AR-18</a></div>
     </div>
     <div class="card dl nolink">
       <div class="card-title"><span class="cid dl">G-5</span>移行方式（案）</div>
@@ -607,7 +613,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
       <div class="card-meta">初学者向け。GrowthNow を作る立場から必要な範囲に絞った ERP の学習資料。</div>
     </a>
   </div>
-  <p class="updated">9 件 + シリーズ 46 本 — 生成: 2027-01-01 09:26</p>
+  <p class="updated">9 件 + シリーズ 47 本 — 生成: 2027-01-02 16:41</p>
 </div>
 </body>
 </html>

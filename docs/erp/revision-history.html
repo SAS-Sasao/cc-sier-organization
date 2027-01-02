@@ -226,6 +226,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .band{background:none;color:#000;margin:0 0 20px;padding:0;} .band h1,.tag{color:#000;}
   .fig{overflow:visible;} .fig>svg{min-width:0 !important;}
   h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+  details::details-content{content-visibility:visible;block-size:auto;}   /* 閉じたまま刷っても、中身が紙に出る */
 }
 
 @media screen and (min-width:1125px) and (min-height:560px){
@@ -255,7 +256,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
     <h1>改版履歴</h1>
     <div class="metabar"><span class="tag">作成日: 2026-12-17</span><span class="tag">ドキュメント種別: 改版履歴（随時更新）</span><span class="tag">文書 ID: PM-06</span><span class="tag">領域: PJ 運営</span><span class="tag">段階: 常設</span><span class="tag">成果物: —</span></div>
   </header>
-  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">0. この履歴の使い方</a></li><li><a href="#h2">PM-01 PJ 運営ガイド（AI 駆動開発前提）</a></li><li><a href="#h3">PM-02 事前整理の計画 — 2 月の要件定義を始められる状態にする（〜2027-01-29）</a></li><li><a href="#h4">PM-03 成果物一覧 — 要件定義までと要件定義から</a></li><li><a href="#h5">PM-04 未決事項台帳</a></li><li><a href="#h6">PM-05 図の棚卸し（5W2H）</a></li><li><a href="#h7">PM-06 改版履歴</a></li><li><a href="#h8">PM-07 確認事項一覧</a></li><li><a href="#h9">PM-08 図の描き方 — 手段の選び方と、形・色・書き方の決まり</a></li><li><a href="#h10">AR-00 00 アーキテクチャ全体像 — 製品の部品と、そのつながり（ブループリント）</a></li><li><a href="#h11">AR-01 01 ビジネスアーキテクチャ — 誰に何を売り、120 億に何が要るか（素案）</a></li><li><a href="#h12">AR-02 02 システム構成 — 正本の置き場所・連携の規則・データベース・層の分け方</a></li><li><a href="#h13">AR-03 03 インフラ構成 — 使う技術とサービス、データの流れ、外部とのつなぎ方（仮案）</a></li><li><a href="#h14">AR-04 04 データモデル — データを整理する枠と、ハブと個別アプリの仕分け</a></li><li><a href="#h15">AR-05 05 データの置き場所と管理 — サービス HUB・データ HUB の役割と、読み書きの経路</a></li><li><a href="#h16">AR-06 06 AI 駆動開発の将来像 — いまの形と、将来の形</a></li><li><a href="#h17">AR-09 09 2 つのブループリントの読み方 — 段階・工程ごとの担当・道具・物と、用語</a></li><li><a href="#h18">AR-10 10 ソフトウェアファクトリーの検討 — 近い将来のラインの根拠・部品・例外の線引き</a></li><li><a href="#h19">AR-11 11 環境のコード化と、運用保守の AI との協業 — IaC で環境をデータにし、運用を AI と分担する</a></li><li><a href="#h20">AR-12 12 サービス HUB の作り方 — 1 つにまとめるか、サービスに分けるかと、同期 API の技術</a></li><li><a href="#h21">AR-13 13 データの意味の管理 — 用語・持ち主・使い方を、どこに書き、どの製品で配るか</a></li><li><a href="#h22">AR-14 14 エンティティの一覧 — 63 のデータの置き場所・区分・決める人を引く</a></li><li><a href="#h23">AR-15 15 取引の仕分けと項目 — どの取引を共通にするかと、取引テーブルの列のそろえ方</a></li><li><a href="#h24">AR-16 16 Aurora と Glue への反映 — スキーマと用語の定義を、どの経路と承認の順番で入れるか（素案）</a></li><li><a href="#h25">AR-17 17 DX レベルの判定 — DX 推進指標の 9 問で聞き取り、入口の事業へ振り分ける手順（案）</a></li><li><a href="#h26">AI-00 システムインプリメント設計（AI 駆動開発の標準化） — 要る仕組み 35 項目と、作る順</a></li><li><a href="#h27">AI-01 インプリメント設計 01 AI 駆動開発の環境（Claude Code） — 案件ごとに揃える部品と、決めること</a></li><li><a href="#h28">AI-02 インプリメント設計 02 知識からデータモデル・アプリ構成を作る — 知識の台帳・Skill・機械検査の作り方</a></li><li><a href="#h29">AI-03 インプリメント設計 03 GitHub — PR を通すまでの決まりと、知識・生成物を守る設定</a></li><li><a href="#h30">AI-04 インプリメント設計 04 クラウド（AWS / Vercel） — AWS と Vercel の選び方と、開発の仕組みで AWS を使う所</a></li><li><a href="#h31">AI-05 インプリメント設計 05 プロダクトの標準 — どのモジュールでも揃える 8 つの単位と、先に決める理由</a></li><li><a href="#h32">AI-06 インプリメント設計 06 ドキュメント生成 — 原本を 1 つに保ち、HTML と Word・Excel・PowerPoint をどう作るか</a></li><li><a href="#h33">AI-07 インプリメント設計 07 顧客からの改修受付 — 顧客の画面操作から、記録が残り止められる形で変更を起こす</a></li><li><a href="#h34">AI-08 インプリメント設計 08 エージェントチームとハーネス（要件定義・設計・実装） — 3 つのチームを人の関門でつなぐ形と、詳しい頁への案内</a></li><li><a href="#h35">AI-09 インプリメント設計 09 BDD のループ（AI 用の設計書から E2E とエビデンスまで） — 仕様書の 2 つの形と、ループの止め方・証拠（案）</a></li><li><a href="#h36">AI-10 インプリメント設計 10 ハーネスの知見集（汎用版と試しの案件で分かったこと） — 案件の前に決める 4 点と、決まりに足す案</a></li><li><a href="#h37">AI-11 インプリメント設計 11 要件定義チーム — 誰が何を書き、どの順で進め、どこで人が承認するか（案）</a></li><li><a href="#h38">AI-12 インプリメント設計 12 要件定義の入力・問合せ・用語集 — 顧客の資料をどう読み、何を聞き返し、言葉の意味を誰が決めるか</a></li><li><a href="#h39">AI-13 インプリメント設計 13 設計チーム — どの設計書を誰が書き、ID でどうつなぎ、DDL と単体テスト仕様をどう作るか（案）</a></li><li><a href="#h40">AI-14 インプリメント設計 14 マイグレーションのチーム — いつ呼び、何を受け持ち、現行と新をどう比べるか</a></li><li><a href="#h41">AI-15 インプリメント設計 15 ハーネスの部品 — CLAUDE.md・ルール・Skill・Subagent・hooks・設定の一覧と、置き場所</a></li><li><a href="#h42">AI-16 インプリメント設計 16 案件のリポジトリと AWS — アプリとインフラの 2 つに分ける案と、守る設定・AWS の使いどころ</a></li><li><a href="#h43">AI-17 インプリメント設計 17 汎用版と試しの結果 — 汎用版 0.2.0 に何を入れ、要件定義チームを試して何が分かったか</a></li><li><a href="#h44">LB-00 ERP 入門 — 学習ロードマップ</a></li><li><a href="#h45">LB-01 01 — ERP とは何か</a></li><li><a href="#h46">LB-02 02 — 会計の基本</a></li><li><a href="#h47">LB-03 03 — マスタと履歴</a></li><li><a href="#h48">LB-04 04 — インボイス制度と電子帳簿保存法</a></li><li><a href="#h49">LB-05 05 — 全データ保有とマルチテナント</a></li><li><a href="#h50">LB-06 06 — 世の中の ERP と GrowthNow の差別化</a></li><li><a href="#h51">LB-30 30 — 生産管理の業務</a></li><li><a href="#h52">LB-31 31 — 生産管理システムに必要な機能</a></li><li><a href="#h53">LB-32 32 — 生産管理の業務フロー（だれが・いつ・何を）</a></li><li><a href="#h54">LB-33 33 — 生産管理の用語集</a></li><li><a href="#h55">LB-60 60 — メタデータハブ入門（AWS Glue Data Catalog・re:Invent 2026 ANT313 を読む）</a></li><li><a href="#h56">LB-61 61 — エージェントのためのデータ基盤（AWS Context・Aurora・DuckDB の発表を読む）</a></li><li><a href="#h57">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">0. この履歴の使い方</a></li><li><a href="#h2">PM-01 PJ 運営ガイド（AI 駆動開発前提）</a></li><li><a href="#h3">PM-02 事前整理の計画 — 2 月の要件定義を始められる状態にする（〜2027-01-29）</a></li><li><a href="#h4">PM-03 成果物一覧 — 要件定義までと要件定義から</a></li><li><a href="#h5">PM-04 未決事項台帳</a></li><li><a href="#h6">PM-05 図の棚卸し（5W2H）</a></li><li><a href="#h7">PM-06 改版履歴</a></li><li><a href="#h8">PM-07 確認事項一覧</a></li><li><a href="#h9">PM-08 図の描き方 — 手段の選び方と、形・色・書き方の決まり</a></li><li><a href="#h10">AR-00 00 アーキテクチャ全体像 — 製品の部品と、そのつながり（ブループリント）</a></li><li><a href="#h11">AR-01 01 ビジネスアーキテクチャ — 誰に何を売り、120 億に何が要るか（素案）</a></li><li><a href="#h12">AR-02 02 システム構成 — 正本の置き場所・連携の規則・データベース・層の分け方</a></li><li><a href="#h13">AR-03 03 インフラ構成 — 使う技術とサービス、データの流れ、外部とのつなぎ方（仮案）</a></li><li><a href="#h14">AR-04 04 データモデル — データを整理する枠と、ハブと個別アプリの仕分け</a></li><li><a href="#h15">AR-05 05 データの置き場所と管理 — サービス HUB・データ HUB の役割と、読み書きの経路</a></li><li><a href="#h16">AR-06 06 AI 駆動開発の将来像 — いまの形と、将来の形</a></li><li><a href="#h17">AR-09 09 2 つのブループリントの読み方 — 段階・工程ごとの担当・道具・物と、用語</a></li><li><a href="#h18">AR-10 10 ソフトウェアファクトリーの検討 — 近い将来のラインの根拠・部品・例外の線引き</a></li><li><a href="#h19">AR-11 11 環境のコード化と、運用保守の AI との協業 — IaC で環境をデータにし、運用を AI と分担する</a></li><li><a href="#h20">AR-12 12 サービス HUB の作り方 — 1 つにまとめるか、サービスに分けるかと、同期 API の技術</a></li><li><a href="#h21">AR-13 13 データの意味の管理 — 用語・持ち主・使い方を、どこに書き、どの製品で配るか</a></li><li><a href="#h22">AR-14 14 エンティティの一覧 — 63 のデータの置き場所・区分・決める人を引く</a></li><li><a href="#h23">AR-15 15 取引の仕分けと項目 — どの取引を共通にするかと、取引テーブルの列のそろえ方</a></li><li><a href="#h24">AR-16 16 Aurora と Glue への反映 — スキーマと用語の定義を、どの経路と承認の順番で入れるか（素案）</a></li><li><a href="#h25">AR-17 17 DX レベルの判定 — DX 推進指標の 9 問で聞き取り、入口の事業へ振り分ける手順（案）</a></li><li><a href="#h26">AR-18 18 テナント分離の実装 — 他社のデータを見せない・1 社の負荷を広げない・会社が増えても手間を増やさない、をどこで守るか</a></li><li><a href="#h27">AI-00 システムインプリメント設計（AI 駆動開発の標準化） — 要る仕組み 35 項目と、作る順</a></li><li><a href="#h28">AI-01 インプリメント設計 01 AI 駆動開発の環境（Claude Code） — 案件ごとに揃える部品と、決めること</a></li><li><a href="#h29">AI-02 インプリメント設計 02 知識からデータモデル・アプリ構成を作る — 知識の台帳・Skill・機械検査の作り方</a></li><li><a href="#h30">AI-03 インプリメント設計 03 GitHub — PR を通すまでの決まりと、知識・生成物を守る設定</a></li><li><a href="#h31">AI-04 インプリメント設計 04 クラウド（AWS / Vercel） — AWS と Vercel の選び方と、開発の仕組みで AWS を使う所</a></li><li><a href="#h32">AI-05 インプリメント設計 05 プロダクトの標準 — どのモジュールでも揃える 8 つの単位と、先に決める理由</a></li><li><a href="#h33">AI-06 インプリメント設計 06 ドキュメント生成 — 原本を 1 つに保ち、HTML と Word・Excel・PowerPoint をどう作るか</a></li><li><a href="#h34">AI-07 インプリメント設計 07 顧客からの改修受付 — 顧客の画面操作から、記録が残り止められる形で変更を起こす</a></li><li><a href="#h35">AI-08 インプリメント設計 08 エージェントチームとハーネス（要件定義・設計・実装） — 3 つのチームを人の関門でつなぐ形と、詳しい頁への案内</a></li><li><a href="#h36">AI-09 インプリメント設計 09 BDD のループ（AI 用の設計書から E2E とエビデンスまで） — 仕様書の 2 つの形と、ループの止め方・証拠（案）</a></li><li><a href="#h37">AI-10 インプリメント設計 10 ハーネスの知見集（汎用版と試しの案件で分かったこと） — 案件の前に決める 4 点と、決まりに足す案</a></li><li><a href="#h38">AI-11 インプリメント設計 11 要件定義チーム — 誰が何を書き、どの順で進め、どこで人が承認するか（案）</a></li><li><a href="#h39">AI-12 インプリメント設計 12 要件定義の入力・問合せ・用語集 — 顧客の資料をどう読み、何を聞き返し、言葉の意味を誰が決めるか</a></li><li><a href="#h40">AI-13 インプリメント設計 13 設計チーム — どの設計書を誰が書き、ID でどうつなぎ、DDL と単体テスト仕様をどう作るか（案）</a></li><li><a href="#h41">AI-14 インプリメント設計 14 マイグレーションのチーム — いつ呼び、何を受け持ち、現行と新をどう比べるか</a></li><li><a href="#h42">AI-15 インプリメント設計 15 ハーネスの部品 — CLAUDE.md・ルール・Skill・Subagent・hooks・設定の一覧と、置き場所</a></li><li><a href="#h43">AI-16 インプリメント設計 16 案件のリポジトリと AWS — アプリとインフラの 2 つに分ける案と、守る設定・AWS の使いどころ</a></li><li><a href="#h44">AI-17 インプリメント設計 17 汎用版と試しの結果 — 汎用版 0.2.0 に何を入れ、要件定義チームを試して何が分かったか</a></li><li><a href="#h45">LB-00 ERP 入門 — 学習ロードマップ</a></li><li><a href="#h46">LB-01 01 — ERP とは何か</a></li><li><a href="#h47">LB-02 02 — 会計の基本</a></li><li><a href="#h48">LB-03 03 — マスタと履歴</a></li><li><a href="#h49">LB-04 04 — インボイス制度と電子帳簿保存法</a></li><li><a href="#h50">LB-05 05 — 全データ保有とマルチテナント</a></li><li><a href="#h51">LB-06 06 — 世の中の ERP と GrowthNow の差別化</a></li><li><a href="#h52">LB-30 30 — 生産管理の業務</a></li><li><a href="#h53">LB-31 31 — 生産管理システムに必要な機能</a></li><li><a href="#h54">LB-32 32 — 生産管理の業務フロー（だれが・いつ・何を）</a></li><li><a href="#h55">LB-33 33 — 生産管理の用語集</a></li><li><a href="#h56">LB-60 60 — メタデータハブ入門（AWS Glue Data Catalog・re:Invent 2026 ANT313 を読む）</a></li><li><a href="#h57">LB-61 61 — エージェントのためのデータ基盤（AWS Context・Aurora・DuckDB の発表を読む）</a></li><li><a href="#h58">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
   <h3>文書の立ち位置</h3>
 <p>左から右へ段階が進む。矢印は、枠の中の文書をまとめて次へ渡す流れ。太い枠がこの文書で、ほかの文書は名前を押すと開く。</p>
 <!-- diagram:o-01 -->
@@ -468,34 +469,35 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <thead><tr><th>文書</th><th>最後の変更</th><th>件数</th></tr></thead><tbody>
 <tr><td><a href="#pm-01">PJ 運営ガイド</a></td><td>2027-01-01</td><td>28</td></tr>
 <tr><td><a href="#pm-02">事前整理の計画</a></td><td>2027-01-01</td><td>25</td></tr>
-<tr><td><a href="#pm-03">成果物一覧</a></td><td>2027-01-01</td><td>32</td></tr>
-<tr><td><a href="#pm-04">未決事項台帳</a></td><td>2027-01-01</td><td>46</td></tr>
-<tr><td><a href="#pm-05">図の棚卸し</a></td><td>2027-01-01</td><td>58</td></tr>
+<tr><td><a href="#pm-03">成果物一覧</a></td><td>2027-01-02</td><td>33</td></tr>
+<tr><td><a href="#pm-04">未決事項台帳</a></td><td>2027-01-02</td><td>47</td></tr>
+<tr><td><a href="#pm-05">図の棚卸し</a></td><td>2027-01-02</td><td>59</td></tr>
 <tr><td><a href="#pm-06">改版履歴</a></td><td>2027-01-01</td><td>9</td></tr>
-<tr><td><a href="#pm-07">確認事項一覧</a></td><td>2027-01-01</td><td>39</td></tr>
+<tr><td><a href="#pm-07">確認事項一覧</a></td><td>2027-01-02</td><td>40</td></tr>
 <tr><td><a href="#pm-08">図の描き方</a></td><td>2027-01-01</td><td>2</td></tr>
-<tr><td><a href="#ar-00">アーキテクチャ全体像</a></td><td>2027-01-01</td><td>30</td></tr>
+<tr><td><a href="#ar-00">アーキテクチャ全体像</a></td><td>2027-01-02</td><td>31</td></tr>
 <tr><td><a href="#ar-01">ビジネスアーキテクチャ</a></td><td>2027-01-01</td><td>25</td></tr>
 <tr><td><a href="#ar-02">システム構成</a></td><td>2027-01-01</td><td>20</td></tr>
-<tr><td><a href="#ar-03">インフラ構成</a></td><td>2027-01-01</td><td>24</td></tr>
+<tr><td><a href="#ar-03">インフラ構成</a></td><td>2027-01-02</td><td>25</td></tr>
 <tr><td><a href="#ar-04">データモデル</a></td><td>2027-01-01</td><td>17</td></tr>
-<tr><td><a href="#ar-05">データの置き場所と管理</a></td><td>2027-01-01</td><td>24</td></tr>
+<tr><td><a href="#ar-05">データの置き場所と管理</a></td><td>2027-01-02</td><td>25</td></tr>
 <tr><td><a href="#ar-06">AI 駆動開発の将来像</a></td><td>2027-01-01</td><td>30</td></tr>
 <tr><td><a href="#ar-09">2 つのブループリントの読み方</a></td><td>2027-01-01</td><td>7</td></tr>
 <tr><td><a href="#ar-10">ソフトウェアファクトリーの検討</a></td><td>2027-01-01</td><td>8</td></tr>
 <tr><td><a href="#ar-11">環境のコード化と、運用保守の AI との協業</a></td><td>2027-01-01</td><td>5</td></tr>
-<tr><td><a href="#ar-12">サービス HUB の作り方</a></td><td>2027-01-01</td><td>6</td></tr>
+<tr><td><a href="#ar-12">サービス HUB の作り方</a></td><td>2027-01-02</td><td>7</td></tr>
 <tr><td><a href="#ar-13">データの意味の管理</a></td><td>2027-01-01</td><td>6</td></tr>
 <tr><td><a href="#ar-14">エンティティの一覧</a></td><td>2027-01-01</td><td>4</td></tr>
 <tr><td><a href="#ar-15">取引の仕分けと項目</a></td><td>2027-01-01</td><td>7</td></tr>
-<tr><td><a href="#ar-16">Aurora と Glue への反映</a></td><td>2027-01-01</td><td>6</td></tr>
+<tr><td><a href="#ar-16">Aurora と Glue への反映</a></td><td>2027-01-02</td><td>7</td></tr>
 <tr><td><a href="#ar-17">DX レベルの判定</a></td><td>2027-01-01</td><td>4</td></tr>
+<tr><td><a href="#ar-18">テナント分離の実装</a></td><td>2027-01-02</td><td>1</td></tr>
 <tr><td><a href="#ai-00">システムインプリメント設計</a></td><td>2027-01-01</td><td>39</td></tr>
 <tr><td><a href="#ai-01">インプリメント設計「AI 駆動開発の環境」</a></td><td>2027-01-01</td><td>18</td></tr>
 <tr><td><a href="#ai-02">インプリメント設計「知識からデータモデル・アプリ構成を作る」</a></td><td>2027-01-01</td><td>11</td></tr>
 <tr><td><a href="#ai-03">インプリメント設計「GitHub」</a></td><td>2027-01-01</td><td>7</td></tr>
 <tr><td><a href="#ai-04">インプリメント設計「クラウド」</a></td><td>2027-01-01</td><td>9</td></tr>
-<tr><td><a href="#ai-05">インプリメント設計「プロダクトの標準」</a></td><td>2027-01-01</td><td>11</td></tr>
+<tr><td><a href="#ai-05">インプリメント設計「プロダクトの標準」</a></td><td>2027-01-02</td><td>12</td></tr>
 <tr><td><a href="#ai-06">インプリメント設計「ドキュメント生成」</a></td><td>2027-01-01</td><td>15</td></tr>
 <tr><td><a href="#ai-07">インプリメント設計「顧客からの改修受付」</a></td><td>2027-01-01</td><td>9</td></tr>
 <tr><td><a href="#ai-08">インプリメント設計「エージェントチームとハーネス」</a></td><td>2027-01-01</td><td>29</td></tr>
@@ -503,7 +505,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="#ai-10">インプリメント設計「ハーネスの知見集」</a></td><td>2027-01-01</td><td>5</td></tr>
 <tr><td><a href="#ai-11">インプリメント設計「要件定義チーム」</a></td><td>2027-01-01</td><td>3</td></tr>
 <tr><td><a href="#ai-12">インプリメント設計「要件定義の入力・問合せ・用語集」</a></td><td>2027-01-01</td><td>3</td></tr>
-<tr><td><a href="#ai-13">インプリメント設計「設計チーム」</a></td><td>2027-01-01</td><td>2</td></tr>
+<tr><td><a href="#ai-13">インプリメント設計「設計チーム」</a></td><td>2027-01-02</td><td>3</td></tr>
 <tr><td><a href="#ai-14">インプリメント設計「マイグレーションのチーム」</a></td><td>2027-01-01</td><td>3</td></tr>
 <tr><td><a href="#ai-15">インプリメント設計「ハーネスの部品」</a></td><td>2027-01-01</td><td>4</td></tr>
 <tr><td><a href="#ai-16">インプリメント設計「案件のリポジトリと AWS」</a></td><td>2027-01-01</td><td>5</td></tr>
@@ -513,7 +515,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><a href="#lb-02">ERP 入門「会計の基本」</a></td><td>2027-01-01</td><td>6</td></tr>
 <tr><td><a href="#lb-03">ERP 入門「マスタと履歴」</a></td><td>2027-01-01</td><td>8</td></tr>
 <tr><td><a href="#lb-04">ERP 入門「インボイス制度と電子帳簿保存法」</a></td><td>2027-01-01</td><td>6</td></tr>
-<tr><td><a href="#lb-05">ERP 入門「全データ保有とマルチテナント」</a></td><td>2027-01-01</td><td>7</td></tr>
+<tr><td><a href="#lb-05">ERP 入門「全データ保有とマルチテナント」</a></td><td>2027-01-02</td><td>8</td></tr>
 <tr><td><a href="#lb-06">ERP 入門「世の中の ERP と GrowthNow の差別化」</a></td><td>2027-01-01</td><td>13</td></tr>
 <tr><td><a href="#lb-30">ERP 入門「生産管理の業務」</a></td><td>2027-01-01</td><td>8</td></tr>
 <tr><td><a href="#lb-31">ERP 入門「生産管理システムに必要な機能」</a></td><td>2027-01-01</td><td>8</td></tr>
@@ -633,6 +635,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>凡例の文書 ID の一覧に「図の描き方」を足した</td><td>図の棚卸しを 2 頁に分けたため</td></tr>
 <tr><td>2027-01-01</td><td>G-3 のサービス HUB の方式を、未決から D-22 の確定に改めた</td><td>オーナーの回答で決まったため（未決事項台帳の D-22）</td></tr>
 <tr><td>2027-01-01</td><td>要件定義書・概要設計書の形式を、Word から PowerPoint に改めた</td><td>オーナーの回答で決まったため（未決事項台帳の D-29）</td></tr>
+<tr><td>2027-01-02</td><td>D-2・G-4 の材料に、テナント分離の実装の頁を足した</td><td>テナント分離の実装の頁を足し、言葉と決まりをそろえるため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="pm-04" style="scroll-margin-top:56px"></a>
 <h2 id="h5">PM-04 未決事項台帳</h2>
@@ -685,6 +688,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>§2 に D-22〜D-29 を足し、§4 から N21 を移した。Q-38・Q-39・N43・N53 に、決まった分と残りを書いた</td><td>オーナーの回答 7 件と、確認の済んだ様式の読みを、決定として残すため</td></tr>
 <tr><td>2027-01-01</td><td>D-28 に、2 つの箱がどの会社の人かを書き、残りを直した。Q-41 に、数える人の候補が契約した会社の人に絞れたことを補った（未決のまま）</td><td>オーナーの回答で決まったため（未決事項台帳の D-28）</td></tr>
 <tr><td>2027-01-01</td><td>N32 の関わる文書に、BDD のループ §8 など 4 つを足した</td><td>2 回目の独立レビューの指摘に合わせるため</td></tr>
+<tr><td>2027-01-02</td><td>起票前の候補に N56〜N61 を足した</td><td>テナント分離の実装で、台帳に無い問いが 6 つ出たため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="pm-05" style="scroll-margin-top:56px"></a>
 <h2 id="h6">PM-05 図の棚卸し（5W2H）</h2>
@@ -749,6 +753,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>頁の頭に目的・背景・伝えることと見取り図を置き、管理の表を末尾へ移した。§5（表現手段の使い分け）を、分けた頁「図の描き方」へ移した。図 O-01 の説明の置き場所を、頁の先頭に直した</td><td>引きたい所を、頁の頭からすぐ開けるようにするため。一覧と手順が 1 頁に混ざっていたため</td></tr>
 <tr><td>2027-01-01</td><td>§4 の「第 4」の行を、図 Y-01・Y-02 は作成済み、図 M-01 は未定、に分けて書いた</td><td>「Q-14 が決まってから」と書いた行に、作成済みの図が並んでいたため</td></tr>
 <tr><td>2027-01-01</td><td>図 A-33 と図 B-02 の説明を、描き直した図に合わせた</td><td>オーナーの回答で決まったため（未決事項台帳の D-26・D-27）</td></tr>
+<tr><td>2027-01-02</td><td>図 A-39 を足し、図 E-03 を作成済みにした</td><td>テナント分離の実装の頁を足し、言葉と決まりをそろえるため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="pm-06" style="scroll-margin-top:56px"></a>
 <h2 id="h7">PM-06 改版履歴</h2>
@@ -809,6 +814,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>AR-00-27 に、決まったことと残りを補った</td><td>オーナーの回答で決まったため（未決事項台帳の D-28）</td></tr>
 <tr><td>2027-01-01</td><td>AI-09-12 に、名前を分けたことを補った</td><td>2 つの頁が、別の作業を同じ G2・G3 と呼んでいたため（確認事項一覧の AI-09-12）</td></tr>
 <tr><td>2027-01-01</td><td>AI-09-12 に、残りの食い違い（実装のタスクを G3 に置く頁と、Actions で回す段を「直近」と呼ぶ頁がある）を補った。AR-06-29 に、Playwright にもロゴを付けてあることを補った</td><td>2 回目の独立レビューの指摘に合わせるため</td></tr>
+<tr><td>2027-01-02</td><td>テナント分離の実装の節を足し、確かめ終えた項目（全データ保有とマルチテナントの 2・5、インフラ構成の 4）を直した</td><td>テナント分離の実装の頁を足し、言葉と決まりをそろえるため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="pm-08" style="scroll-margin-top:56px"></a>
 <h2 id="h9">PM-08 図の描き方 — 手段の選び方と、形・色・書き方の決まり</h2>
@@ -853,6 +859,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>§1.2 に利用者の 2 つの箱の違いを足し、§3 に 勤怠と経費は既存のサービスを使うことを書いた。図 A-01・A-20 の販売管理から「（仮）」と Q-38 の札を外した</td><td>オーナーの回答で決まったため（未決事項台帳の D-27・D-28）。販売管理は Python で動いている</td></tr>
 <tr><td>2027-01-01</td><td>「社員・店舗スタッフ」は作る側（自社）の人、「顧客企業の利用者」は契約した会社の人と書き、図 A-01・A-20 の「自社の ID で入る」を「契約した会社の ID で入る」に直した</td><td>オーナーの回答で決まったため（未決事項台帳の D-28）</td></tr>
 <tr><td>2027-01-01</td><td>利用者の 2 つの箱の説明の「後者」を、「社員・店舗スタッフ」と名前で書いた</td><td>2 回目の独立レビューの指摘に合わせるため</td></tr>
+<tr><td>2027-01-02</td><td>頁の一覧に、テナント分離の実装（18）を足した</td><td>テナント分離の実装の頁を足し、言葉と決まりをそろえるため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ar-01" style="scroll-margin-top:56px"></a>
 <h2 id="h11">AR-01 01 ビジネスアーキテクチャ — 誰に何を売り、120 億に何が要るか（素案）</h2>
@@ -940,6 +947,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>本文と表から、今の状態・件数・進み具合を外した</td><td>進むたびに直す手間が出て、古いまま残るため。外した値は、未決事項台帳・事前整理の計画・確認事項一覧にある</td></tr>
 <tr><td>2027-01-01</td><td>図 E-01 のサービス HUB・会計ほか・販売管理の言葉と、§0・§4.1 を、決まったことに合わせた</td><td>オーナーの回答で決まったため（未決事項台帳の D-22・D-27）</td></tr>
 <tr><td>2027-01-01</td><td>§0 の前提に、サービス HUB の形と、勤怠・経費の置き場所を足し、8 つから 10 個にした</td><td>オーナーの回答で決まったため（未決事項台帳の D-22・D-27）</td></tr>
+<tr><td>2027-01-02</td><td>§4.1 の <code>tenant_id</code> に例外（全社共通の表とテナントの一覧）を書いた。§9 の「テナントごとの DB」が全社分の話だと分かるようにした。決定・未決は変えていない</td><td>テナント分離の実装の頁を足し、言葉と決まりをそろえるため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ar-04" style="scroll-margin-top:56px"></a>
 <h2 id="h14">AR-04 04 データモデル — データを整理する枠と、ハブと個別アプリの仕分け</h2>
@@ -993,6 +1001,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>図 A-23 のマスタの箱から件数を、HCM の箱から「既存」を外した。件数は<a href="architecture/04-data.html">データモデル</a> §3.4 にある</td><td>一覧が増減するたびに図を直す手間が出るため</td></tr>
 <tr><td>2027-01-01</td><td>本文と表から、今の状態・件数・進み具合を外した</td><td>進むたびに直す手間が出て、古いまま残るため。外した値は、未決事項台帳・事前整理の計画・確認事項一覧にある</td></tr>
 <tr><td>2027-01-01</td><td>サービス HUB の形を、未決から「1 つにまとめて始め、後で切り出せる形。確定は費用の試算の後」に改めた。§1.5 の残る論点を 6 つから 5 つにした</td><td>オーナーの回答で決まったため（未決事項台帳の D-22）</td></tr>
+<tr><td>2027-01-02</td><td>§2.4 の案 a の注意を、インフラ構成 §4.1 の書き方に合わせた</td><td>テナント分離の実装の頁を足し、言葉と決まりをそろえるため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ar-06" style="scroll-margin-top:56px"></a>
 <h2 id="h16">AR-06 06 AI 駆動開発の将来像 — いまの形と、将来の形</h2>
@@ -1079,6 +1088,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>図 A-16・A-17 から、アプリの出来上がりの札を外した。出来上がりは<a href="pre-project-plan.html">事前整理の計画</a> §2.4 にある</td><td>今の状態を図に書くと、進むたびに直す手間が出るため</td></tr>
 <tr><td>2027-01-01</td><td>本文と表から、今の状態・件数・進み具合を外した</td><td>進むたびに直す手間が出て、古いまま残るため。外した値は、未決事項台帳・事前整理の計画・確認事項一覧にある</td></tr>
 <tr><td>2027-01-01</td><td>サービス HUB の形を、未決から「1 つにまとめて始め、後で切り出せる形。確定は費用の試算の後」に改めた。頁の目的を、案を比べる頁から、進める形の中身と理由を確かめる頁に改めた</td><td>オーナーの回答で決まったため（未決事項台帳の D-22）</td></tr>
+<tr><td>2027-01-02</td><td>§4 の RDS Proxy と RLS の相性を、公式の文書で確かめた分だけ直した</td><td>テナント分離の実装の頁を足し、言葉と決まりをそろえるため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ar-13" style="scroll-margin-top:56px"></a>
 <h2 id="h21">AR-13 13 データの意味の管理 — 用語・持ち主・使い方を、どこに書き、どの製品で配るか</h2>
@@ -1126,6 +1136,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>Glue の業務文脈が東京で使えるかの行を直した</td><td>AWS の公式文書の、対応する地域の表で確かめたため</td></tr>
 <tr><td>2027-01-01</td><td>図 A-10 の呼び名を「GrowthNow 専用の部品を作る流れ」にした</td><td>図の題に合わせるため</td></tr>
 <tr><td>2027-01-01</td><td>本文と表から、今の状態・件数・進み具合を外した</td><td>進むたびに直す手間が出て、古いまま残るため。外した値は、未決事項台帳・事前整理の計画・確認事項一覧にある</td></tr>
+<tr><td>2027-01-02</td><td>§4 に、専用の DB が混ざるときは当てる順番が要ることと、その頁へのリンクを足した</td><td>テナント分離の実装の頁を足し、言葉と決まりをそろえるため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ar-17" style="scroll-margin-top:56px"></a>
 <h2 id="h25">AR-17 17 DX レベルの判定 — DX 推進指標の 9 問で聞き取り、入口の事業へ振り分ける手順（案）</h2>
@@ -1137,8 +1148,15 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>「太い枠は元の文書」の説明を、立ち位置の図の上へ動かした。図の読み上げの文を、それに合わせた</td><td>頁を開いてすぐ、太い枠の意味が分かるようにするため</td></tr>
 <tr><td>2027-01-01</td><td>図 Y-07 の、決定の日付を D-16 の番号に替えた。日付は<a href="verification-items.html">確認事項一覧</a>にある</td><td>今の状態を図に書くと、進むたびに直す手間が出るため</td></tr>
 </tbody></table></div>
+<!-- 節の目印 --><a id="ar-18" style="scroll-margin-top:56px"></a>
+<h2 id="h26">AR-18 18 テナント分離の実装 — 他社のデータを見せない・1 社の負荷を広げない・会社が増えても手間を増やさない、をどこで守るか</h2>
+<p>文書: <a href="architecture/18-tenant-isolation.html">18 テナント分離の実装 — 他社のデータを見せない・1 社の負荷を広げない・会社が増えても手間を増やさない、をどこで守るか</a></p>
+<div class="table-wrap"><table>
+<thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
+<tr><td>2027-01-02</td><td>新しく作成</td><td>テナント分離の記述が 10 以上の頁に散っていて、実装の順に引けなかったため</td></tr>
+</tbody></table></div>
 <!-- 節の目印 --><a id="ai-00" style="scroll-margin-top:56px"></a>
-<h2 id="h26">AI-00 システムインプリメント設計（AI 駆動開発の標準化） — 要る仕組み 35 項目と、作る順</h2>
+<h2 id="h27">AI-00 システムインプリメント設計（AI 駆動開発の標準化） — 要る仕組み 35 項目と、作る順</h2>
 <p>文書: <a href="system-implementation-design.html">システムインプリメント設計（AI 駆動開発の標準化） — 要る仕組み 35 項目と、作る順</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1183,7 +1201,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>§2.4 と §7 の G1 の指す物を分けた</td><td>オーナーの回答で決まったため（未決事項台帳の D-23）</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ai-01" style="scroll-margin-top:56px"></a>
-<h2 id="h27">AI-01 インプリメント設計 01 AI 駆動開発の環境（Claude Code） — 案件ごとに揃える部品と、決めること</h2>
+<h2 id="h28">AI-01 インプリメント設計 01 AI 駆動開発の環境（Claude Code） — 案件ごとに揃える部品と、決めること</h2>
 <p>文書: <a href="implementation/01-claude-code.html">インプリメント設計 01 AI 駆動開発の環境（Claude Code） — 案件ごとに揃える部品と、決めること</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1207,7 +1225,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>図 O-05 の代わりの文に、memory の基準と settings.json の方針が未決であることを足した</td><td>図の字にある未決の印が、代わりの文に無かったため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ai-02" style="scroll-margin-top:56px"></a>
-<h2 id="h28">AI-02 インプリメント設計 02 知識からデータモデル・アプリ構成を作る — 知識の台帳・Skill・機械検査の作り方</h2>
+<h2 id="h29">AI-02 インプリメント設計 02 知識からデータモデル・アプリ構成を作る — 知識の台帳・Skill・機械検査の作り方</h2>
 <p>文書: <a href="implementation/02-knowledge-generation.html">インプリメント設計 02 知識からデータモデル・アプリ構成を作る — 知識の台帳・Skill・機械検査の作り方</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1224,7 +1242,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>本文と表から、今の状態・件数・進み具合を外した</td><td>進むたびに直す手間が出て、古いまま残るため。外した値は、未決事項台帳・事前整理の計画・確認事項一覧にある</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ai-03" style="scroll-margin-top:56px"></a>
-<h2 id="h29">AI-03 インプリメント設計 03 GitHub — PR を通すまでの決まりと、知識・生成物を守る設定</h2>
+<h2 id="h30">AI-03 インプリメント設計 03 GitHub — PR を通すまでの決まりと、知識・生成物を守る設定</h2>
 <p>文書: <a href="implementation/03-github.html">インプリメント設計 03 GitHub — PR を通すまでの決まりと、知識・生成物を守る設定</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1237,7 +1255,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>本文と表から、今の状態・件数・進み具合を外した</td><td>進むたびに直す手間が出て、古いまま残るため。外した値は、未決事項台帳・事前整理の計画・確認事項一覧にある</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ai-04" style="scroll-margin-top:56px"></a>
-<h2 id="h30">AI-04 インプリメント設計 04 クラウド（AWS / Vercel） — AWS と Vercel の選び方と、開発の仕組みで AWS を使う所</h2>
+<h2 id="h31">AI-04 インプリメント設計 04 クラウド（AWS / Vercel） — AWS と Vercel の選び方と、開発の仕組みで AWS を使う所</h2>
 <p>文書: <a href="implementation/04-cloud.html">インプリメント設計 04 クラウド（AWS / Vercel） — AWS と Vercel の選び方と、開発の仕組みで AWS を使う所</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1252,7 +1270,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>本文と表から、今の状態・件数・進み具合を外した</td><td>進むたびに直す手間が出て、古いまま残るため。外した値は、未決事項台帳・事前整理の計画・確認事項一覧にある</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ai-05" style="scroll-margin-top:56px"></a>
-<h2 id="h31">AI-05 インプリメント設計 05 プロダクトの標準 — どのモジュールでも揃える 8 つの単位と、先に決める理由</h2>
+<h2 id="h32">AI-05 インプリメント設計 05 プロダクトの標準 — どのモジュールでも揃える 8 つの単位と、先に決める理由</h2>
 <p>文書: <a href="implementation/05-product-standards.html">インプリメント設計 05 プロダクトの標準 — どのモジュールでも揃える 8 つの単位と、先に決める理由</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1267,9 +1285,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>題に副題を付け、頁の頭を目的・背景・伝えることと見取り図にした。折りたたみを開いた。図 O-08 の「.claude/ 配下」を外した。決定・未決・数字は変えていない</td><td>頁の頭から要点がつかみにくく、同じ説明がほかの頁と重なっていたため。図が単位の一覧と食い違っていたため</td></tr>
 <tr><td>2027-01-01</td><td>図 O-08 の「現状」の行と「1 月の対象」を外した</td><td>今の状態を図に書くと、進むたびに直す手間が出るため。箱のつながりと決定は変えていない</td></tr>
 <tr><td>2027-01-01</td><td>本文と表から、今の状態・件数・進み具合を外した</td><td>進むたびに直す手間が出て、古いまま残るため。外した値は、未決事項台帳・事前整理の計画・確認事項一覧にある</td></tr>
+<tr><td>2027-01-02</td><td>テナント分離の実装の行に、中身の頁へのリンクを足した</td><td>テナント分離の実装の頁を足し、言葉と決まりをそろえるため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ai-06" style="scroll-margin-top:56px"></a>
-<h2 id="h32">AI-06 インプリメント設計 06 ドキュメント生成 — 原本を 1 つに保ち、HTML と Word・Excel・PowerPoint をどう作るか</h2>
+<h2 id="h33">AI-06 インプリメント設計 06 ドキュメント生成 — 原本を 1 つに保ち、HTML と Word・Excel・PowerPoint をどう作るか</h2>
 <p>文書: <a href="implementation/06-docs-generation.html">インプリメント設計 06 ドキュメント生成 — 原本を 1 つに保ち、HTML と Word・Excel・PowerPoint をどう作るか</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1290,7 +1309,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>§2 と図 E-05 の要件定義書・設計書の書き出しを、Word から PowerPoint に改めた。Word は顧客の指定があるときだけ要る</td><td>オーナーの回答で決まったため（未決事項台帳の D-29）</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ai-07" style="scroll-margin-top:56px"></a>
-<h2 id="h33">AI-07 インプリメント設計 07 顧客からの改修受付 — 顧客の画面操作から、記録が残り止められる形で変更を起こす</h2>
+<h2 id="h34">AI-07 インプリメント設計 07 顧客からの改修受付 — 顧客の画面操作から、記録が残り止められる形で変更を起こす</h2>
 <p>文書: <a href="implementation/07-change-intake.html">インプリメント設計 07 顧客からの改修受付 — 顧客の画面操作から、記録が残り止められる形で変更を起こす</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1305,7 +1324,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>本文と表から、今の状態・件数・進み具合を外した</td><td>進むたびに直す手間が出て、古いまま残るため。外した値は、未決事項台帳・事前整理の計画・確認事項一覧にある</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ai-08" style="scroll-margin-top:56px"></a>
-<h2 id="h34">AI-08 インプリメント設計 08 エージェントチームとハーネス（要件定義・設計・実装） — 3 つのチームを人の関門でつなぐ形と、詳しい頁への案内</h2>
+<h2 id="h35">AI-08 インプリメント設計 08 エージェントチームとハーネス（要件定義・設計・実装） — 3 つのチームを人の関門でつなぐ形と、詳しい頁への案内</h2>
 <p>文書: <a href="implementation/08-agent-teams.html">インプリメント設計 08 エージェントチームとハーネス（要件定義・設計・実装） — 3 つのチームを人の関門でつなぐ形と、詳しい頁への案内</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1340,7 +1359,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>N32 の候補の行に、並行して回す段は未決と書いた</td><td>2 回目の独立レビューの指摘に合わせるため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ai-09" style="scroll-margin-top:56px"></a>
-<h2 id="h35">AI-09 インプリメント設計 09 BDD のループ（AI 用の設計書から E2E とエビデンスまで） — 仕様書の 2 つの形と、ループの止め方・証拠（案）</h2>
+<h2 id="h36">AI-09 インプリメント設計 09 BDD のループ（AI 用の設計書から E2E とエビデンスまで） — 仕様書の 2 つの形と、ループの止め方・証拠（案）</h2>
 <p>文書: <a href="implementation/09-bdd-loop.html">インプリメント設計 09 BDD のループ（AI 用の設計書から E2E とエビデンスまで） — 仕様書の 2 つの形と、ループの止め方・証拠（案）</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1361,7 +1380,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>§8 に、並行して回す段と生成の段階 G3 の対応は筆者の当てはめであることを書いた</td><td>2 回目の独立レビューの指摘に合わせるため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ai-10" style="scroll-margin-top:56px"></a>
-<h2 id="h36">AI-10 インプリメント設計 10 ハーネスの知見集（汎用版と試しの案件で分かったこと） — 案件の前に決める 4 点と、決まりに足す案</h2>
+<h2 id="h37">AI-10 インプリメント設計 10 ハーネスの知見集（汎用版と試しの案件で分かったこと） — 案件の前に決める 4 点と、決まりに足す案</h2>
 <p>文書: <a href="implementation/10-harness-lessons.html">インプリメント設計 10 ハーネスの知見集（汎用版と試しの案件で分かったこと） — 案件の前に決める 4 点と、決まりに足す案</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1372,7 +1391,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>文書の様式を、案から決定に改めた。§5 の案 4 に、決定の番号を書いた</td><td>オーナーの回答で決まったため（未決事項台帳の D-29）</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ai-11" style="scroll-margin-top:56px"></a>
-<h2 id="h37">AI-11 インプリメント設計 11 要件定義チーム — 誰が何を書き、どの順で進め、どこで人が承認するか（案）</h2>
+<h2 id="h38">AI-11 インプリメント設計 11 要件定義チーム — 誰が何を書き、どの順で進め、どこで人が承認するか（案）</h2>
 <p>文書: <a href="implementation/11-requirements-team.html">インプリメント設計 11 要件定義チーム — 誰が何を書き、どの順で進め、どこで人が承認するか（案）</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1381,7 +1400,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>要件の承認を止める問合せを、段が「要件」の未回答だけにした（図 A-30 も）</td><td>オーナーの回答で決まったため（未決事項台帳の D-24）。前は、設計を止める問合せの未回答でも止めていた</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ai-12" style="scroll-margin-top:56px"></a>
-<h2 id="h38">AI-12 インプリメント設計 12 要件定義の入力・問合せ・用語集 — 顧客の資料をどう読み、何を聞き返し、言葉の意味を誰が決めるか</h2>
+<h2 id="h39">AI-12 インプリメント設計 12 要件定義の入力・問合せ・用語集 — 顧客の資料をどう読み、何を聞き返し、言葉の意味を誰が決めるか</h2>
 <p>文書: <a href="implementation/12-requirements-input.html">インプリメント設計 12 要件定義の入力・問合せ・用語集 — 顧客の資料をどう読み、何を聞き返し、言葉の意味を誰が決めるか</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1390,15 +1409,16 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>§2 の回し方の 5 を、段が「要件」の問合せの未回答だけを止める形にした</td><td>オーナーの回答で決まったため（未決事項台帳の D-24）</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ai-13" style="scroll-margin-top:56px"></a>
-<h2 id="h39">AI-13 インプリメント設計 13 設計チーム — どの設計書を誰が書き、ID でどうつなぎ、DDL と単体テスト仕様をどう作るか（案）</h2>
+<h2 id="h40">AI-13 インプリメント設計 13 設計チーム — どの設計書を誰が書き、ID でどうつなぎ、DDL と単体テスト仕様をどう作るか（案）</h2>
 <p>文書: <a href="implementation/13-design-team.html">インプリメント設計 13 設計チーム — どの設計書を誰が書き、ID でどうつなぎ、DDL と単体テスト仕様をどう作るか（案）</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
 <tr><td>2027-01-01</td><td><a href="implementation/08-agent-teams.html">エージェントチームとハーネス</a>から分けて作成。中身の前の履歴は、エージェントチームとハーネスの節にある</td><td>1 頁が約 5.9 万字あり、要点がつかみにくかったため</td></tr>
 <tr><td>2027-01-01</td><td>本文と表から、今の状態・件数・進み具合を外した</td><td>進むたびに直す手間が出て、古いまま残るため。外した値は、未決事項台帳・事前整理の計画・確認事項一覧にある</td></tr>
+<tr><td>2027-01-02</td><td>RLS のひな形の参照先を、テナント分離の実装の頁にした</td><td>テナント分離の実装の頁を足し、言葉と決まりをそろえるため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ai-14" style="scroll-margin-top:56px"></a>
-<h2 id="h40">AI-14 インプリメント設計 14 マイグレーションのチーム — いつ呼び、何を受け持ち、現行と新をどう比べるか</h2>
+<h2 id="h41">AI-14 インプリメント設計 14 マイグレーションのチーム — いつ呼び、何を受け持ち、現行と新をどう比べるか</h2>
 <p>文書: <a href="implementation/14-migration-team.html">インプリメント設計 14 マイグレーションのチーム — いつ呼び、何を受け持ち、現行と新をどう比べるか</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1407,7 +1427,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>案件の種別を確定する人を、PJ 管理チームから PM に改めた（図 A-33 も）</td><td>オーナーの回答で決まったため（未決事項台帳の D-26）</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ai-15" style="scroll-margin-top:56px"></a>
-<h2 id="h41">AI-15 インプリメント設計 15 ハーネスの部品 — CLAUDE.md・ルール・Skill・Subagent・hooks・設定の一覧と、置き場所</h2>
+<h2 id="h42">AI-15 インプリメント設計 15 ハーネスの部品 — CLAUDE.md・ルール・Skill・Subagent・hooks・設定の一覧と、置き場所</h2>
 <p>文書: <a href="implementation/15-harness-parts.html">インプリメント設計 15 ハーネスの部品 — CLAUDE.md・ルール・Skill・Subagent・hooks・設定の一覧と、置き場所</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1417,7 +1437,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td><code>build-loop</code> の行の G2 を「Actions で回す段」に改めた</td><td>2 つの頁が、別の作業を同じ G2・G3 と呼んでいたため（確認事項一覧の AI-09-12）</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ai-16" style="scroll-margin-top:56px"></a>
-<h2 id="h42">AI-16 インプリメント設計 16 案件のリポジトリと AWS — アプリとインフラの 2 つに分ける案と、守る設定・AWS の使いどころ</h2>
+<h2 id="h43">AI-16 インプリメント設計 16 案件のリポジトリと AWS — アプリとインフラの 2 つに分ける案と、守る設定・AWS の使いどころ</h2>
 <p>文書: <a href="implementation/16-project-repo.html">インプリメント設計 16 案件のリポジトリと AWS — アプリとインフラの 2 つに分ける案と、守る設定・AWS の使いどころ</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1428,7 +1448,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>図 A-28 の G3 を「並行して回す段」に改めた</td><td>2 つの頁が、別の作業を同じ G2・G3 と呼んでいたため（確認事項一覧の AI-09-12）</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="ai-17" style="scroll-margin-top:56px"></a>
-<h2 id="h43">AI-17 インプリメント設計 17 汎用版と試しの結果 — 汎用版 0.2.0 に何を入れ、要件定義チームを試して何が分かったか</h2>
+<h2 id="h44">AI-17 インプリメント設計 17 汎用版と試しの結果 — 汎用版 0.2.0 に何を入れ、要件定義チームを試して何が分かったか</h2>
 <p>文書: <a href="implementation/17-harness-trial.html">インプリメント設計 17 汎用版と試しの結果 — 汎用版 0.2.0 に何を入れ、要件定義チームを試して何が分かったか</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1437,7 +1457,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>伝えること 2 と §1.4 の 7 に、決定の番号を足した</td><td>オーナーの回答で決まったため（未決事項台帳の D-24）</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="lb-00" style="scroll-margin-top:56px"></a>
-<h2 id="h44">LB-00 ERP 入門 — 学習ロードマップ</h2>
+<h2 id="h45">LB-00 ERP 入門 — 学習ロードマップ</h2>
 <p>文書: <a href="basics/00-curriculum.html">ERP 入門 — 学習ロードマップ</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1455,7 +1475,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>本文と表から、今の状態・件数・進み具合を外した</td><td>進むたびに直す手間が出て、古いまま残るため。外した値は、未決事項台帳・事前整理の計画・確認事項一覧にある</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="lb-01" style="scroll-margin-top:56px"></a>
-<h2 id="h45">LB-01 01 — ERP とは何か</h2>
+<h2 id="h46">LB-01 01 — ERP とは何か</h2>
 <p>文書: <a href="basics/01-erp-toha.html">01 — ERP とは何か</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1471,7 +1491,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>図 B-02 の下の段を「新規」から「既存のサービスと HCM」に改め、§2.3・§4.4 の文を合わせた</td><td>オーナーの回答で決まったため（未決事項台帳の D-27）</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="lb-02" style="scroll-margin-top:56px"></a>
-<h2 id="h46">LB-02 02 — 会計の基本</h2>
+<h2 id="h47">LB-02 02 — 会計の基本</h2>
 <p>文書: <a href="basics/02-kaikei.html">02 — 会計の基本</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1483,7 +1503,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>未決事項の期限の日付を外した</td><td>期限は未決事項台帳が持ち、引き直すと本文が古くなるため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="lb-03" style="scroll-margin-top:56px"></a>
-<h2 id="h47">LB-03 03 — マスタと履歴</h2>
+<h2 id="h48">LB-03 03 — マスタと履歴</h2>
 <p>文書: <a href="basics/03-master-rireki.html">03 — マスタと履歴</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1497,7 +1517,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>未決事項の期限の日付を外した</td><td>期限は未決事項台帳が持ち、引き直すと本文が古くなるため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="lb-04" style="scroll-margin-top:56px"></a>
-<h2 id="h48">LB-04 04 — インボイス制度と電子帳簿保存法</h2>
+<h2 id="h49">LB-04 04 — インボイス制度と電子帳簿保存法</h2>
 <p>文書: <a href="basics/04-invoice-denchoho.html">04 — インボイス制度と電子帳簿保存法</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1509,7 +1529,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>未決事項の期限の日付を外した</td><td>期限は未決事項台帳が持ち、引き直すと本文が古くなるため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="lb-05" style="scroll-margin-top:56px"></a>
-<h2 id="h49">LB-05 05 — 全データ保有とマルチテナント</h2>
+<h2 id="h50">LB-05 05 — 全データ保有とマルチテナント</h2>
 <p>文書: <a href="basics/05-data-tenant.html">05 — 全データ保有とマルチテナント</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1520,9 +1540,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2026-12-31</td><td>問いと決定の番号の前に、中身の言葉を置いた</td><td>描き方と書き方を全部の頁でそろえるため。決定・未決・数値・日付は変えていない</td></tr>
 <tr><td>2027-01-01</td><td>頁の頭を目的・背景・伝えることと見取り図にした。決定・未決・数字は変えていない</td><td>頁の頭から要点がつかみにくく、同じ説明がほかの頁と重なっていたため</td></tr>
 <tr><td>2027-01-01</td><td>未決事項の期限の日付を外した</td><td>期限は未決事項台帳が持ち、引き直すと本文が古くなるため</td></tr>
+<tr><td>2027-01-02</td><td>「ブリッジ」を AWS の SaaS Lens の意味（専用と共有を混ぜる）にそろえ、顧客ごとのスキーマを別に書いた。§3.3 に、1 社だけを移す場合を足した</td><td>テナント分離の実装の頁を足し、言葉と決まりをそろえるため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="lb-06" style="scroll-margin-top:56px"></a>
-<h2 id="h50">LB-06 06 — 世の中の ERP と GrowthNow の差別化</h2>
+<h2 id="h51">LB-06 06 — 世の中の ERP と GrowthNow の差別化</h2>
 <p>文書: <a href="basics/06-erp-landscape.html">06 — 世の中の ERP と GrowthNow の差別化</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1541,7 +1562,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>§4.6 に、企画書で前に出す 3 つの強みを決定として書き、競合に無い物の表は事実として残した。「だけ」「唯一」の言い切りをやめた</td><td>オーナーの回答で決まったため（未決事項台帳の D-25）。表の 3 つと、前に出す 3 つが違うため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="lb-30" style="scroll-margin-top:56px"></a>
-<h2 id="h51">LB-30 30 — 生産管理の業務</h2>
+<h2 id="h52">LB-30 30 — 生産管理の業務</h2>
 <p>文書: <a href="basics/30-seisan-gyomu.html">30 — 生産管理の業務</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1555,7 +1576,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>§4.5 に、勤怠と経費は既存のサービスを使うことを書いた</td><td>オーナーの回答で決まったため（未決事項台帳の D-27）</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="lb-31" style="scroll-margin-top:56px"></a>
-<h2 id="h52">LB-31 31 — 生産管理システムに必要な機能</h2>
+<h2 id="h53">LB-31 31 — 生産管理システムに必要な機能</h2>
 <p>文書: <a href="basics/31-seisan-kinou.html">31 — 生産管理システムに必要な機能</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1569,7 +1590,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>§4.2 に、勤怠は既存のサービスを使うことと、効き目が連携のしかたで決まることを書いた</td><td>オーナーの回答で決まったため（未決事項台帳の D-27）</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="lb-32" style="scroll-margin-top:56px"></a>
-<h2 id="h53">LB-32 32 — 生産管理の業務フロー（だれが・いつ・何を）</h2>
+<h2 id="h54">LB-32 32 — 生産管理の業務フロー（だれが・いつ・何を）</h2>
 <p>文書: <a href="basics/32-seisan-flow.html">32 — 生産管理の業務フロー（だれが・いつ・何を）</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1583,7 +1604,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>本文と表から、今の状態・件数・進み具合を外した</td><td>進むたびに直す手間が出て、古いまま残るため。外した値は、未決事項台帳・事前整理の計画・確認事項一覧にある</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="lb-33" style="scroll-margin-top:56px"></a>
-<h2 id="h54">LB-33 33 — 生産管理の用語集</h2>
+<h2 id="h55">LB-33 33 — 生産管理の用語集</h2>
 <p>文書: <a href="basics/33-seisan-yogo.html">33 — 生産管理の用語集</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1598,7 +1619,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>「ペギング」の印を J に替え、印「—」の語を 59 にした</td><td>JIS Z 8141:2001 の転載に、この語の定義があるため</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="lb-60" style="scroll-margin-top:56px"></a>
-<h2 id="h55">LB-60 60 — メタデータハブ入門（AWS Glue Data Catalog・re:Invent 2026 ANT313 を読む）</h2>
+<h2 id="h56">LB-60 60 — メタデータハブ入門（AWS Glue Data Catalog・re:Invent 2026 ANT313 を読む）</h2>
 <p>文書: <a href="basics/60-metadata-hub.html">60 — メタデータハブ入門（AWS Glue Data Catalog・re:Invent 2026 ANT313 を読む）</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1615,7 +1636,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>本文と表から、今の状態・件数・進み具合を外した</td><td>進むたびに直す手間が出て、古いまま残るため。外した値は、未決事項台帳・事前整理の計画・確認事項一覧にある</td></tr>
 </tbody></table></div>
 <!-- 節の目印 --><a id="lb-61" style="scroll-margin-top:56px"></a>
-<h2 id="h56">LB-61 61 — エージェントのためのデータ基盤（AWS Context・Aurora・DuckDB の発表を読む）</h2>
+<h2 id="h57">LB-61 61 — エージェントのためのデータ基盤（AWS Context・Aurora・DuckDB の発表を読む）</h2>
 <p>文書: <a href="basics/61-agent-data-platform.html">61 — エージェントのためのデータ基盤（AWS Context・Aurora・DuckDB の発表を読む）</a></p>
 <div class="table-wrap"><table>
 <thead><tr><th>日付</th><th>変更</th><th>指示・経緯</th></tr></thead><tbody>
@@ -1624,7 +1645,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>2027-01-01</td><td>AWS のブログの日付を、英語の原文（2026-12-02）と日本語版（2026-12-15）に分けて書いた</td><td>日本語版の日付を、発表の日付のように書いていたため</td></tr>
 </tbody></table></div>
 <hr>
-<h2 id="h57">この文書の管理</h2>
+<h2 id="h58">この文書の管理</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-17</td></tr>
@@ -1637,7 +1658,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>対象</td><td>ERP ドキュメント全件の、作成・再編・書き換えの経緯と指示</td></tr>
 <tr><td>関連</td><td><a href="open-questions.html">未決事項台帳</a> / <a href="verification-items.html">確認事項一覧</a> / <a href="requirements-deliverables.html">成果物一覧</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 09:26</p>
+  <p class="updated">生成: 2027-01-02 16:41</p>
 </div>
 
 <div id="figBar">

@@ -226,6 +226,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .band{background:none;color:#000;margin:0 0 20px;padding:0;} .band h1,.tag{color:#000;}
   .fig{overflow:visible;} .fig>svg{min-width:0 !important;}
   h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+  details::details-content{content-visibility:visible;block-size:auto;}   /* 閉じたまま刷っても、中身が紙に出る */
 }
 
 @media screen and (min-width:1125px) and (min-height:560px){
@@ -501,9 +502,10 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>方式</th><th>データの置き方</th><th>分離</th><th>コスト</th><th>一斉更新</th></tr></thead><tbody>
 <tr><td><strong>サイロ</strong></td><td>顧客ごとに DB・環境を分ける</td><td>強い</td><td>高い</td><td>難しい</td></tr>
-<tr><td><strong>ブリッジ</strong></td><td>1 つの環境、顧客ごとにスキーマ/DB を分ける</td><td>中</td><td>中</td><td>中</td></tr>
+<tr><td><strong>ブリッジ</strong></td><td>専用と共有を混ぜる。たとえば、標準はプールで、一部の顧客だけ DB を分ける</td><td>混ぜ方による</td><td>中</td><td>中</td></tr>
 <tr><td><strong>プール</strong></td><td>1 つのテーブルに全顧客、<code>tenant_id</code> で分ける</td><td><strong>仕組みに依存</strong></td><td>低い</td><td>容易</td></tr>
 </tbody></table></div>
+<p>このほかに、1 つの DB の中で顧客ごとにスキーマを分ける形がある。この形を「ブリッジ」と呼ぶ資料もある。4 つの比べと、どこで何を守るかは <a href="../architecture/18-tenant-isolation.html">テナント分離の実装</a> §1 にある。</p>
 <h3>3.2 プール方式の肝は「漏れないこと」の保証</h3>
 <p><code>tenant_id</code> で分ける場合、<strong>1 箇所でも WHERE 句を書き忘れたら他社のデータが見える。</strong> アプリ層の規律だけで守るのは現実的ではない。</p>
 <div class="table-wrap"><table>
@@ -517,10 +519,11 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h3>3.3 方式選択が後から変えられない理由</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>変更</th><th>何が起きるか</th></tr></thead><tbody>
-<tr><td>プール → サイロ</td><td>全顧客のデータを切り出して移設。長時間停止</td></tr>
+<tr><td>プール → サイロ（全顧客）</td><td>全顧客のデータを切り出して移設。止める時間が長くなる見込み（未確認）</td></tr>
+<tr><td>プール → 専用の DB（1 社だけ）</td><td>その 1 社だけを移す。ほかの顧客は止めない案で、本番の量では試していない（<a href="../architecture/18-tenant-isolation.html">テナント分離の実装</a> §6.3）</td></tr>
 <tr><td>サイロ → プール</td><td>全顧客のキーを振り直す。ID 衝突の解決が要る</td></tr>
 </tbody></table></div>
-<p><strong>どちらも全データの移行を伴う。</strong> だから分離の水準（Q-03）は、早く決める。</p>
+<p><strong>全顧客の方式を変えるときは、全データの移行を伴う。</strong> だから分離の水準（Q-03）は、早く決める。</p>
 <h3>3.4 分離は DB だけの話ではない</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>層</th><th>分離の論点</th></tr></thead><tbody>
@@ -571,7 +574,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>業務用語</th><th>技術的には</th><th>注意</th></tr></thead><tbody>
 <tr><td>テナント</td><td>顧客企業を表す識別単位</td><td>1 社 = 1 テナントとは限らない（グループ会社）</td></tr>
-<tr><td>サイロ / プール / ブリッジ</td><td>分離方式の 3 類型</td><td>呼び方は文献で揺れる</td></tr>
+<tr><td>サイロ / プール / ブリッジ</td><td>分離方式の 3 類型</td><td>ブリッジの意味は資料で割れる。この頁は「専用と共有を混ぜる」の意味で使う</td></tr>
 <tr><td>行レベルセキュリティ（RLS）</td><td>DB が行単位でアクセスを制限する仕組み</td><td>アプリ側の WHERE に頼らない</td></tr>
 <tr><td>横断分析</td><td>テナントをまたいだ集計</td><td><strong>契約上の論点を伴う</strong></td></tr>
 <tr><td>アドオン</td><td>顧客固有の追加機能</td><td>本体更新で壊れない構造が要る</td></tr>
@@ -581,7 +584,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <h2 id="h6">6. 出典</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>内容</th><th>出典</th></tr></thead><tbody>
-<tr><td>3 方式</td><td>サイロ / プール / ブリッジ。<strong>外部の一次情報を取得していない</strong>。モデルの知識に基づく記述</td></tr>
+<tr><td>3 方式</td><td>サイロ / プール / ブリッジの定義: <a href="https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/silo-pool-and-bridge-models.html">AWS Well-Architected SaaS Lens</a>（2027-01-02 取得）。分離・コスト・一斉更新の評価はこの頁の整理</td></tr>
 <tr><td>GrowthNow の主張</td><td>全業務アプリ＋全データ保有、アドオン環境、@8,000 円: ブループリント（<strong>画像 PDF の目視読み取り</strong>。現状サービスの数字は Q-15 で要確認。ブループリントの数値は D-03 で目標値と決定）</td></tr>
 <tr><td>改修の線引き（Q-01）/ データの持ち方（Q-02）/ 分離水準（Q-03）</td><td><a href="../open-questions.html">未決事項台帳</a></td></tr>
 <tr><td>衝突の指摘</td><td><a href="https://github.com/SAS-Sasao/cc-sier-organization/blob/main/.companies/domain-tech-collection/docs/decisions/2026-12-07-growthnow-program-plan.md">プログラム計画 §3.1</a></td></tr>
@@ -591,7 +594,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-08</td></tr>
-<tr><td>更新日</td><td>2027-01-01</td></tr>
+<tr><td>更新日</td><td>2027-01-02</td></tr>
 <tr><td>ドキュメント種別</td><td>ERP 入門</td></tr>
 <tr><td>文書 ID</td><td><strong>LB-05</strong></td></tr>
 <tr><td>領域</td><td>学習</td></tr>
@@ -599,9 +602,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>成果物</td><td>D-2・G-4</td></tr>
 <tr><td>対象</td><td>初学者（業務・エンジニア両方）</td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="03-master-rireki.html">マスタと履歴</a></td></tr>
+<tr><td>関連</td><td><a href="00-curriculum.html">ロードマップ</a> / <a href="03-master-rireki.html">マスタと履歴</a> / <a href="../architecture/18-tenant-isolation.html">テナント分離の実装</a>（実装の決まり）</td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 05:27</p>
+  <p class="updated">生成: 2027-01-02 16:41</p>
 </div>
 
 <div id="figBar">

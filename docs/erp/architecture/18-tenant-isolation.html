@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18 テナント分離の実装 — 他社のデータを見せない・1 社の負荷を広げない・会社が増えても手間を増やさない、をどこで守るか | ERP / GrowthNow</title>
+<style>
+/* ---- パレット（ダーク既定 / ライト上書き）。2026-12-18 B 案「業務アプリ」: 藍の帯・データグリッド・緑と藍 ---- */
+:root{
+  --bg:#0f1317; --bg2:#161b21; --bg3:#1d232b; --bg4:#252d37;
+  --text:#e2e7ee; --muted:#a1acb9; --border:#2b3440; --border2:#3d4857;
+  --accent:#4cc09a; --accent2:#7fb0e6; --code:#e9c27a;
+  --ok:#4cc09a; --warn:#e8a64a; --ng:#f17c70; --info:#6fb0e0;
+  --band:#13263d; --bandtext:#e7eef7; --bandmuted:#a9bbd0;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#eef1f4; --bg2:#ffffff; --bg3:#f5f7f9; --bg4:#e9edf2;
+    --text:#17202c; --muted:#545e6d; --border:#dfe4ea; --border2:#bcc5d0;
+    --accent:#14694e; --accent2:#22507f; --code:#8a4b08;
+    --ok:#14694e; --warn:#894e09; --ng:#a63225; --info:#22679a;
+    --band:#1b3553; --bandtext:#f2f6fb; --bandmuted:#bccbdd;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; color:var(--text); background:var(--bg); line-height:1.75; font-size:14.5px;
+  font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-feature-settings:"palt" 1; font-variant-numeric:tabular-nums;
+}
+.wrap{
+  max-width:1180px; margin:0 auto; padding:0 32px 56px; min-height:100vh;
+  background:var(--bg2); border-left:1px solid var(--border); border-right:1px solid var(--border);
+}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* ---- 上の帯: 固定のバー（目次ボタン + パンくず）と、題名・メタ情報 ---- */
+.topbar{
+  position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:14px;
+  margin:0 -32px; padding:8px 32px; background:var(--band); color:var(--bandtext);
+  border-bottom:1px solid color-mix(in srgb,var(--bandtext) 14%,transparent);
+}
+.crumb{font-size:12px;color:var(--bandmuted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.crumb a{color:var(--bandtext);}
+.toc-btn{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+  background:transparent; color:var(--bandtext); font:inherit; font-size:12.5px; font-weight:700;
+  border:1px solid color-mix(in srgb,var(--bandtext) 40%,transparent); border-radius:4px; padding:4px 10px;
+}
+.toc-btn:hover{background:color-mix(in srgb,var(--bandtext) 12%,transparent);}
+.toc-btn svg{display:block;}
+.band{margin:0 -32px 28px; padding:14px 32px 16px; background:var(--band); color:var(--bandtext);}
+.band h1{font-size:24px;line-height:1.45;margin:0;font-weight:700;color:var(--bandtext);}
+.metabar{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:8px;}
+.tag{font-size:12px;color:var(--bandmuted);}
+
+/* ---- 目次（ハンバーガーで開く引き出し）---- */
+.toc{
+  position:fixed; top:0; bottom:0; left:0; z-index:40; width:min(340px,88vw);
+  overflow:auto; padding:16px 18px 28px; background:var(--bg2); border-right:1px solid var(--border2);
+  transform:translateX(-100%); visibility:hidden; transition:transform .2s ease, visibility 0s linear .2s;
+}
+.toc.open{transform:none; visibility:visible; transition:transform .2s ease;}
+.toc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.toc-title{font-weight:700;font-size:13px;color:var(--muted);}
+.toc-close{background:none;border:1px solid var(--border2);border-radius:4px;color:var(--text);font:inherit;font-size:12px;padding:2px 9px;cursor:pointer;}
+.toc ol{list-style:none;margin:0;padding:0;font-size:13.5px;}
+.toc li{margin:0;}
+.toc a{display:block;padding:7px 10px;border-radius:4px;color:var(--text);line-height:1.5;}
+.toc a:hover{background:var(--bg3);text-decoration:none;}
+.toc a[aria-current="true"]{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:700;}
+.toc-shade{position:fixed;inset:0;z-index:39;background:rgba(8,12,18,.42);opacity:0;visibility:hidden;transition:opacity .2s, visibility 0s linear .2s;}
+.toc-shade.open{opacity:1;visibility:visible;transition:opacity .2s;}
+@media (prefers-reduced-motion: reduce){ .toc,.toc.open,.toc-shade,.toc-shade.open{transition:none;} }
+
+/* ---- 見出し・本文 ---- */
+h1{font-size:24px;line-height:1.45;}
+h2{font-size:19px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border2);scroll-margin-top:56px;}
+h3{font-size:15.5px;margin:28px 0 8px;scroll-margin-top:56px;}
+h4{font-size:14px;margin:20px 0 6px;color:var(--muted);}
+p{margin:10px 0;}
+ul,ol{padding-left:24px;margin:10px 0;}
+li{margin:5px 0;}
+hr{border:0;border-top:1px solid var(--border);margin:32px 0;}
+strong{font-weight:700;}
+
+/* ---- コード ---- */
+code{
+  font-family:"BIZ UDGothic",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;
+  background:var(--bg4);color:var(--code);padding:1px 5px;border-radius:3px;word-break:break-all;
+}
+pre{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:12px 14px;overflow-x:auto;}
+pre code{background:none;padding:0;color:var(--text);font-size:12.5px;line-height:1.7;}
+
+/* ---- 注記 ---- */
+blockquote{
+  margin:16px 0;padding:10px 14px;color:var(--text);
+  background:color-mix(in srgb,var(--info) 8%,var(--bg2));
+  border:1px solid color-mix(in srgb,var(--info) 35%,var(--border));border-radius:4px;
+}
+blockquote p{margin:4px 0;}
+
+/* ---- テーブル（データグリッド）---- */
+.table-wrap{margin:16px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border2);border-radius:4px;}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:520px;}
+thead th{
+  background:var(--bg4);text-align:left;font-weight:700;font-size:12.5px;color:var(--muted);
+  padding:7px 10px;border-bottom:1px solid var(--border2);white-space:nowrap;
+}
+tbody td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);}
+tbody tr:last-child td{border-bottom:0;}
+tbody tr:nth-child(even){background:var(--bg3);}
+tbody tr:hover{background:color-mix(in srgb,var(--accent) 7%,transparent);}
+tbody td:first-child{font-weight:700;min-width:6em;}
+
+/* ---- バッジ（状態・優先度）---- */
+.badge{display:inline-block;font-size:11.5px;font-weight:700;line-height:1.7;padding:0 7px;border-radius:3px;white-space:nowrap;}
+.b-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent);}
+.b-ng{color:var(--ng);background:color-mix(in srgb,var(--ng) 15%,transparent);}
+.b-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 15%,transparent);}
+.b-info{color:var(--info);background:color-mix(in srgb,var(--info) 15%,transparent);}
+.b-key{color:var(--accent2);background:color-mix(in srgb,var(--accent2) 15%,transparent);}
+.b-mute{color:var(--muted);background:var(--bg4);}
+
+/* ---- 図（影は CSS で消す。SVG の filter 属性は CSS で上書きできる）---- */
+svg{height:auto;}
+svg [filter]{filter:none !important;}
+.fig{
+  position:relative;margin:20px 0;padding:14px;background:var(--bg3);
+  border:1px solid var(--border);border-radius:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.fig>svg{display:block;margin:0 auto;}
+.wrap > svg, p > svg{display:block;margin:20px auto;padding:14px;background:var(--bg3);border:1px solid var(--border);border-radius:4px;}
+figure{margin:20px 0;}
+figcaption{font-size:12px;color:var(--muted);margin-top:6px;}
+.fig-zoom{
+  position:absolute;top:8px;right:10px;z-index:3;cursor:pointer;font-family:inherit;
+  background:var(--bg2);border:1px solid var(--border2);color:var(--muted);
+  border-radius:4px;padding:3px 10px;font-size:11.5px;font-weight:700;
+}
+.fig-zoom:hover{border-color:var(--accent);color:var(--accent);}
+#figOverlay{position:fixed;inset:0;z-index:9999;display:none;background:var(--bg);overflow:auto;padding:56px 20px 20px;}
+#figOverlay.on{display:block;}
+#figOverlay svg{display:block;margin:0 auto;height:auto;width:var(--zw,160%);max-width:none !important;min-width:0 !important;}
+#figBar{
+  position:fixed;top:0;left:0;right:0;height:46px;z-index:10000;display:none;
+  align-items:center;gap:10px;padding:0 18px;background:var(--band);color:var(--bandtext);
+}
+#figBar.on{display:flex;}
+#figBar button{
+  background:transparent;border:1px solid color-mix(in srgb,var(--bandtext) 40%,transparent);color:var(--bandtext);
+  border-radius:4px;padding:4px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+}
+#figBar button:hover{background:color-mix(in srgb,var(--bandtext) 12%,transparent);}
+#figBar .sp{flex:1;}
+#figBar .hint{font-size:11.5px;color:var(--bandmuted);}
+#figPct{font-size:12px;font-weight:700;min-width:46px;text-align:center;}
+
+/* ---- 折りたたみ（詳細補足）---- */
+details{margin:14px 0;border:1px solid var(--border);border-radius:4px;}
+details>summary{cursor:pointer;list-style:none;padding:9px 12px;font-weight:700;font-size:13px;}
+details>summary::-webkit-details-marker{display:none;}
+details>summary::before{content:"▸ ";color:var(--muted);}
+details[open]>summary::before{content:"▾ ";}
+details[open]>summary{border-bottom:1px solid var(--border);}
+details>*:not(summary){margin-left:12px;margin-right:12px;}
+details>*:last-child{margin-bottom:12px;}
+
+/* ---- 一覧カード ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:16px;}
+.card{
+  display:block;background:var(--bg2);border:1px solid var(--border2);border-top:3px solid var(--accent);
+  border-radius:4px;padding:14px 16px;color:var(--text);
+}
+.card:hover{border-color:var(--accent);text-decoration:none;}
+.card-title{font-size:14.5px;font-weight:700;line-height:1.55;margin-bottom:8px;}
+.card-meta{font-size:11.8px;color:var(--muted);}
+.cid{display:inline-block;font-size:11.5px;font-weight:700;--c:var(--accent2);color:var(--c);
+  background:color-mix(in srgb,var(--c) 14%,var(--bg2));border-radius:3px;padding:0 6px;margin-right:8px;vertical-align:1px;}
+/* 2026-12-17 オーナー指示: ID の種類で色を分ける（PM 橙 / AR 青 / AI 紫 / LB 緑 / 成果物 灰） */
+.card.k-pm{border-top-color:var(--warn);} .card.k-ar{border-top-color:var(--info);} .card.k-ai{border-top-color:var(--accent2);}
+.cid.pm{--c:var(--warn);} .cid.ar{--c:var(--info);} .cid.ai{--c:var(--accent2);} .cid.lb{--c:var(--ok);} .cid.dl{--c:var(--muted);}
+.ctags{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px;}
+.ctag{font-size:11px;border-radius:3px;padding:0 7px;color:var(--muted);background:var(--bg4);}
+.ctag.dom{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);}
+.ctag.del{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);}
+.ctag.st{font-weight:700;}
+.sec-h{margin:40px 0 4px;font-size:18px;padding-bottom:6px;border-bottom:1px solid var(--border2);}
+.sec-h.sub{margin-top:26px;font-size:15px;border-bottom-style:dashed;}
+.sec-d{margin:6px 0 0;font-size:13px;color:var(--muted);}
+.sec-links{font-size:13px;color:var(--muted);margin-top:12px;}
+.card.dl{border-top-color:var(--border2);padding:12px 14px;}
+.card.nolink{cursor:default;border-style:dashed;}
+.card.nolink:hover{border-color:var(--border2);}
+a.ctag:hover{color:var(--accent);text-decoration:none;}
+.card.dl .card-title{font-size:13.5px;margin-bottom:6px;}
+.legend{background:var(--bg3);border:1px solid var(--border2);border-radius:4px;padding:10px 14px;margin:18px 0 6px;font-size:13px;}
+.legend summary{cursor:pointer;font-weight:700;color:var(--text);}
+.legend table{margin:10px 0;font-size:12.5px;}
+.updated{margin-top:44px;font-size:12px;color:var(--muted);}
+
+@media(max-width:720px){
+  .wrap{padding:0 16px 40px;border:0;}
+  .topbar,.band{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;}
+  .band h1{font-size:20px;}
+}
+
+/* ---- 広い画面: 白い紙を画面に合わせて広げる。文章と表は今までの幅のまま、紙の中央に置く ----
+   紙は 1180（文章 1114 + 左右 32 + 線 2）から 1780 まで。--side は文章の左右の余白、--edge は横長の図の左右の余白。
+   図の無い頁も同じ幅にする（頁を移っても枠が動かない）。1536 より狭い画面は、図の大きさが幅で決まるので余白を詰める */
+@media screen and (min-width:1367px){
+  .wrap{--sheet:min(100vw - 96px,1780px);--edge:32px;--side:calc((var(--sheet) - 1116px)/2);max-width:var(--sheet);padding-left:var(--side);padding-right:var(--side);}
+  .topbar,.band{margin-left:calc(-1*var(--side));margin-right:calc(-1*var(--side));padding-left:var(--side);padding-right:var(--side);}
+}
+@media screen and (min-width:1367px) and (max-width:1535.98px){
+  .wrap{--sheet:calc(100vw - 40px);--edge:8px;}
+}
+
+/* ---- 印刷 ---- */
+@media print{
+  body{background:#fff;}
+  .wrap{border:0;max-width:none;margin:0;padding:0;}
+  .topbar,.toc,.toc-shade,.fig-zoom,#figOverlay,#figBar{display:none !important;}
+  .band{background:none;color:#000;margin:0 0 20px;padding:0;} .band h1,.tag{color:#000;}
+  .fig{overflow:visible;} .fig>svg{min-width:0 !important;}
+  h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+  details::details-content{content-visibility:visible;block-size:auto;}   /* 閉じたまま刷っても、中身が紙に出る */
+}
+
+@media screen and (min-width:1125px) and (min-height:560px){
+  .fig>svg.fit{--used:89px;max-height:max(400px,calc(100vh - var(--used)));max-height:max(400px,calc(100dvh - var(--used)));}
+  .fig-switch>.fig>svg.fit{--used:117px;}
+}
+/* 縮めない画面（スマートフォン・低い画面・倍率を上げたとき）: 横長の図も字を小さくせず、横に送って見る。
+   全体を 1 枚で見せる図（data-small。字が小さい例外）は、幅 641 以上では本文の幅のまま */
+@media screen and (max-width:1124.98px), screen and (max-height:559.98px){
+  .fig.wide>svg.fit:not([data-small]){min-width:calc(var(--vb)*1px) !important;max-width:calc(var(--vb)*1px) !important;}
+}
+/* スマートフォン: どのみち横に送って見るので、全体を 1 枚で見せる図も字を縮めない */
+@media screen and (max-width:640px){
+  .fig.wide>svg.fit[data-small]{min-width:calc(var(--vb)*1px) !important;max-width:calc(var(--vb)*1px) !important;}
+}
+/* 広い画面: 広げた白い紙（STYLE の --side・--edge）を、横長の図だけが使う */
+@media screen and (min-width:1367px){
+  .wrap>.fig.wide,.wrap>.fig-switch:has(>.fig.wide){margin-left:calc(var(--edge) - var(--side));margin-right:calc(var(--edge) - var(--side));}
+  .fig.wide>svg.fit{max-width:calc(var(--vb)*1px) !important;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><button type="button" class="toc-btn" aria-controls="toc" aria-expanded="false"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 1h16M0 6h16M0 11h16" stroke="currentColor" stroke-width="1.8"/></svg>目次</button><div class="crumb"><a href="../../index.html">トップ</a> › <a href="../index.html">ERP / GrowthNow</a> › <a href="./index.html">アーキテクチャ</a></div></div>
+  <header class="band">
+    <h1>18 テナント分離の実装 — 他社のデータを見せない・1 社の負荷を広げない・会社が増えても手間を増やさない、をどこで守るか</h1>
+    <div class="metabar"><span class="tag">作成日: 2027-01-02</span><span class="tag">ドキュメント種別: アーキテクチャ（v0.1 素案）</span><span class="tag">文書 ID: AR-18</span><span class="tag">領域: ERP 製品</span><span class="tag">段階: 事前整理</span><span class="tag">成果物: D-2・G-4</span></div>
+  </header>
+  <nav class="toc" id="toc" aria-label="目次"><div class="toc-head"><span class="toc-title">目次</span><button type="button" class="toc-close" aria-label="目次を閉じる">閉じる</button></div><ol><li><a href="#h0">全体の見取り図</a></li><li><a href="#h1">1. 前提と推す形</a></li><li><a href="#h2">2. テナントを確定する</a></li><li><a href="#h3">3. DB で守る</a></li><li><a href="#h4">4. DB の外で守る</a></li><li><a href="#h5">5. 1 社の負荷を広げない</a></li><li><a href="#h6">6. 専用の DB と、共有の DB を分けるとき</a></li><li><a href="#h7">7. テナントの始まりから終わりまで</a></li><li><a href="#h8">8. 確かめ方</a></li><li><a href="#h9">9. 用語解説</a></li><li><a href="#h10">出典</a></li><li><a href="#h11">この文書の管理</a></li></ol></nav><div class="toc-shade" hidden></div>
+  <h3>文書の立ち位置</h3>
+<!-- diagram:o-01 -->
+<p><strong>この文書</strong>: <a href="../architecture/03-infrastructure.html">インフラ構成</a>から分けた頁。図では、元の文書を太い枠で示す。</p>
+<div class="fig">
+<svg viewBox="0 -28 1084 690" class="fit" data-name="14" role="img" aria-label="文書の立ち位置。左から、入力と計画、事前整理で作る設計の文書、要件定義から先の文書。下はどの段階でも使う文書。太い枠は、この頁の元の文書" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+  <defs><marker id="adm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bdm" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
+  <path d="M0 0 H771 L780 15 L771 30 H0 L9 15 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M776 0 H930 L939 15 L930 30 H776 L785 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M936 0 H1075 L1084 15 L1075 30 H936 L945 15 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
+  <rect x="206" y="42" width="554" height="438" rx="6" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.4"/>
+  <rect x="216" y="76" width="534" height="132" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="216" y="218" width="534" height="252" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="143" width="170" height="236" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="796" y="199" width="288" height="124" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="494" width="1084" height="44" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <rect x="0" y="546" width="1084" height="108" rx="4" fill="var(--bg4)" stroke="var(--border2)"/>
+  <path d="M85 223 L85 253" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M85 287 L85 317" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M922 261 L958 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M170 261 L206 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <path d="M760 261 L796 261" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#adm)"/>
+  <text x="392" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理</text>
+  <text x="859.5" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">要件定義</text>
+  <text x="1012" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">概要設計</text>
+  <text x="218" y="64" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">事前整理で作る設計の文書</text>
+  <text x="228" y="96" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">ERP 製品</text>
+  <text x="300.109" y="96" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">製品の構造</text>
+  <a href="../architecture/00-overview.html"><title>アーキテクチャ全体像を開く</title>
+  <rect x="226" y="106" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="125" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">アーキテクチャ全体像</text>
+  </a>
+  <a href="../architecture/01-business.html"><title>ビジネスアーキテクチャを開く</title>
+  <rect x="226" y="138" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="157" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ビジネスアーキテクチャ</text>
+  </a>
+  <a href="../architecture/02-system.html"><title>システム構成を開く</title>
+  <rect x="226" y="170" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">システム構成</text>
+  </a>
+  <rect x="518" y="106" width="222" height="28" rx="3" fill="color-mix(in srgb,var(--accent) 16%,var(--bg2))" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="527" y="125" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)" class="nm">インフラ構成</text>
+  <a href="../architecture/04-data.html"><title>データモデルを開く</title>
+  <rect x="518" y="138" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="157" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データモデル</text>
+  </a>
+  <a href="../architecture/05-data-future.html"><title>データの置き場所と管理を開く</title>
+  <rect x="518" y="170" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="189" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">データの置き場所と管理</text>
+  </a>
+  <text x="228" y="238" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">AI 駆動開発</text>
+  <text x="321.182" y="238" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">作り方</text>
+  <a href="../system-implementation-design.html"><title>システムインプリメント設計を開く</title>
+  <rect x="226" y="248" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="267" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">システムインプリメント設計</text>
+  </a>
+  <a href="../architecture/06-ai-driven-future.html"><title>AI 駆動開発の将来像を開く</title>
+  <rect x="518" y="248" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="267" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">AI 駆動開発の将来像</text>
+  </a>
+  <text x="228" y="294" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">システムインプリメント設計のサブ 10 本</text>
+  <a href="../implementation/01-claude-code.html"><title>AI 駆動開発の環境を開く</title>
+  <rect x="226" y="304" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="323" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">AI 駆動開発の環境</text>
+  </a>
+  <a href="../implementation/02-knowledge-generation.html"><title>知識からデータモデル・アプリ構成を作るを開く</title>
+  <rect x="226" y="336" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="355" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">知識からデータモデル・アプリ構成を作る</text>
+  </a>
+  <a href="../implementation/03-github.html"><title>GitHubを開く</title>
+  <rect x="226" y="368" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="387" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GitHub</text>
+  </a>
+  <a href="../implementation/04-cloud.html"><title>クラウドを開く</title>
+  <rect x="226" y="400" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="419" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">クラウド</text>
+  </a>
+  <a href="../implementation/05-product-standards.html"><title>プロダクトの標準を開く</title>
+  <rect x="226" y="432" width="284" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="235" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">プロダクトの標準</text>
+  </a>
+  <a href="../implementation/06-docs-generation.html"><title>ドキュメント生成を開く</title>
+  <rect x="518" y="304" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="323" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ドキュメント生成</text>
+  </a>
+  <a href="../implementation/07-change-intake.html"><title>顧客からの改修受付を開く</title>
+  <rect x="518" y="336" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="355" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">顧客からの改修受付</text>
+  </a>
+  <a href="../implementation/08-agent-teams.html"><title>エージェントチームとハーネスを開く</title>
+  <rect x="518" y="368" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="387" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">エージェントチームとハーネス</text>
+  </a>
+  <a href="../implementation/09-bdd-loop.html"><title>BDD のループを開く</title>
+  <rect x="518" y="400" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="419" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">BDD のループ</text>
+  </a>
+  <a href="../implementation/10-harness-lessons.html"><title>ハーネスの知見集を開く</title>
+  <rect x="518" y="432" width="222" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="527" y="451" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ハーネスの知見集</text>
+  </a>
+  <text x="12" y="163" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">入力と計画</text>
+  <rect x="10" y="177" width="150" height="46" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="196" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">GrowthNow</text>
+  <text x="19" y="214" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ブループリント</text>
+  <rect x="10" y="253" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="275" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">プログラム計画</text>
+  <a href="../pre-project-plan.html"><title>事前整理の計画を開く</title>
+  <rect x="10" y="317" width="150" height="34" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="19" y="339" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">事前整理の計画</text>
+  </a>
+  <text x="808" y="219" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">要件定義から先の文書</text>
+  <rect x="806" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="815" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">要件定義書</text>
+  <rect x="958" y="241" width="116" height="40" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="967" y="266" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">概要設計書</text>
+  <text x="808" y="307" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どちらも 2 月の PJ 開始の後に書く</text>
+  <text x="12" y="513" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">PJ 運営</text>
+  <text x="12" y="530" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも使う</text>
+  <a href="../diagram-inventory.html"><title>図の棚卸しを開く</title>
+  <rect x="150" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">図の棚卸し</text>
+  </a>
+  <a href="../open-questions.html"><title>未決事項台帳を開く</title>
+  <rect x="250.1" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="259.1" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">未決事項台帳</text>
+  </a>
+  <a href="../pj-operation-guide.html"><title>PJ 運営ガイドを開く</title>
+  <rect x="364.62" y="502" width="117.191" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="373.62" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">PJ 運営ガイド</text>
+  </a>
+  <a href="../requirements-deliverables.html"><title>成果物一覧を開く</title>
+  <rect x="489.811" y="502" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="498.811" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">成果物一覧</text>
+  </a>
+  <a href="../revision-history.html"><title>改版履歴を開く</title>
+  <rect x="589.911" y="502" width="77.68" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="598.911" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">改版履歴</text>
+  </a>
+  <a href="../verification-items.html"><title>確認事項一覧を開く</title>
+  <rect x="675.591" y="502" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="684.591" y="521" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">確認事項一覧</text>
+  </a>
+  <text x="12" y="597" text-anchor="start" font-size="14" font-weight="700" fill="var(--accent)" class="nm">学習</text>
+  <text x="12" y="614" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">どの段階でも読む</text>
+  <a href="../basics/00-curriculum.html"><title>学習ロードマップを開く</title>
+  <rect x="150" y="554" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">学習ロードマップ</text>
+  </a>
+  <a href="../basics/01-erp-toha.html"><title>ERP とは何かを開く</title>
+  <rect x="293.36" y="554" width="111.134" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="302.36" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">ERP とは何か</text>
+  </a>
+  <a href="../basics/02-kaikei.html"><title>会計の基本を開く</title>
+  <rect x="412.494" y="554" width="92.1" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="421.494" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">会計の基本</text>
+  </a>
+  <a href="../basics/03-master-rireki.html"><title>マスタと履歴を開く</title>
+  <rect x="512.594" y="554" width="106.52" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="521.594" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">マスタと履歴</text>
+  </a>
+  <a href="../basics/04-invoice-denchoho.html"><title>インボイス制度と電子帳簿保存法を開く</title>
+  <rect x="627.114" y="554" width="236.3" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="636.114" y="573" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">インボイス制度と電子帳簿保存法</text>
+  </a>
+  <a href="../basics/05-data-tenant.html"><title>全データ保有とマルチテナントを開く</title>
+  <rect x="150" y="586" width="221.88" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">全データ保有とマルチテナント</text>
+  </a>
+  <a href="../basics/06-erp-landscape.html"><title>世の中の ERP と GrowthNow の差別化を開く</title>
+  <rect x="379.88" y="586" width="283.598" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="388.88" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">世の中の ERP と GrowthNow の差別化</text>
+  </a>
+  <a href="../basics/30-seisan-gyomu.html"><title>生産管理の業務を開く</title>
+  <rect x="671.478" y="586" width="120.94" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="680.478" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の業務</text>
+  </a>
+  <a href="../basics/31-seisan-kinou.html"><title>生産管理システムに必要な機能を開く</title>
+  <rect x="800.418" y="586" width="221.88" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="809.418" y="605" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理システムに必要な機能</text>
+  </a>
+  <a href="../basics/32-seisan-flow.html"><title>生産管理の業務フローを開く</title>
+  <rect x="150" y="618" width="164.2" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="159" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の業務フロー</text>
+  </a>
+  <a href="../basics/33-seisan-yogo.html"><title>生産管理の用語集を開く</title>
+  <rect x="322.2" y="618" width="135.36" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="331.2" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">生産管理の用語集</text>
+  </a>
+  <a href="../basics/60-metadata-hub.html"><title>メタデータハブ入門を開く</title>
+  <rect x="465.56" y="618" width="149.78" height="28" rx="3" fill="var(--bg2)" stroke="var(--border2)" stroke-width="1"/>
+  <text x="474.56" y="637" text-anchor="start" font-size="14" font-weight="400" fill="var(--text)">メタデータハブ入門</text>
+  </a>
+</svg>
+</div>
+<!-- /diagram:o-01 -->
+<hr>
+<p><strong>目的</strong>: 設計と実装の担当が、次の 3 つを、どこで何によって守るかを引くための頁である（案）。他社のデータを見せない。1 社の負荷で他社を遅くしない。会社が増えても費用と手間が増えすぎない。</p>
+<p><strong>背景</strong>: <a href="#terms-tenant">テナント</a>（製品を使う会社）の分け方は 10 以上の頁に散っていて、実装の順に読めなかった。この頁は、入口から DB、DB の外、負荷、専用 DB、試験の順に束ねる。</p>
+<p><strong>伝えること</strong>:</p>
+<ol>
+<li><strong>守る場所</strong>: テナントは入口で 1 社に確定し、DB の<a href="#terms-db">行レベルセキュリティ（RLS）</a>で強制する。人の注意には頼らない</li>
+<li><strong>推す形</strong>: 標準は 1 つの DB の共有で、条件に合う会社だけ専用の DB にする。<strong>案であり、決定ではない</strong>（分離の水準は Q-03 で未決）</li>
+<li><strong>確かめた範囲</strong>: DB だけで済む 23 の試験は、手元の PostgreSQL で通った。AWS の上での効き方は未確認である</li>
+</ol>
+<p>分からない言葉は、頁の下の<a href="#terms">用語解説</a>で引ける。</p>
+<h2 id="h0">全体の見取り図</h2>
+<p><strong>図 A-39</strong> 入口から DB まで、どこで確定し、どこで守るか</p>
+<p>左から右へ、入る → 1 社に確定する → DB に渡す → 守る、の順に読む。下の 2 つの帯は、1 社の負荷を抑える 3 か所と、アイコンの説明である。</p>
+<!-- diagram:a-39 -->
+<div class="fig wide" style="--vb:1260">
+<svg viewBox="0 -28 1260 654" class="fit" data-name="14" role="img" aria-label="テナントを、入口から DB まで、どこで確定し、どこで守るか。左から右へ 4 段で読む。入口は 6 つのまとまり。画面・API、企業の ID、顧客の拡張と AI エージェントは、API ゲートウェイがトークンの署名を確かめて 1 社に決める。外部からの通知とファイルは、登録した相手の一覧から決める。ジョブとイベントは、行に書いてある tenant_id を使う。どれも、業務アプリとワーカーがトランザクションの初めに SET LOCAL で DB に渡し、Aurora PostgreSQL の RLS が自社の行だけに絞る。S3 などの DB の外は、置き場所の頭にテナントを入れる。下の 1 つ目の帯は、1 社の負荷を抑える 3 か所。2 つ目の帯は、図に出るアイコン 9 つの名前と役目。DB を共有する形は仮置きで、分離の水準は未決（Q-03）。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+  <defs><marker id="aA39" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bA39" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
+  <path d="M0 0 H327 L336 17 L327 34 H0 L9 17 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M346 0 H683 L692 17 L683 34 H346 L355 17 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M702 0 H971 L980 17 L971 34 H702 L711 17 Z" fill="color-mix(in srgb,var(--accent) 18%,var(--bg3))" stroke="var(--accent)"/>
+  <path d="M990 0 H1251 L1260 17 L1251 34 H990 L999 17 Z" fill="color-mix(in srgb,var(--accent) 9%,var(--bg3))" stroke="var(--accent)"/>
+  <rect x="0" y="410" width="1260" height="60" rx="4" fill="var(--bg4)" stroke="var(--border)"/>
+  <rect x="0" y="480" width="1260" height="116" rx="4" fill="var(--bg4)" stroke="var(--border)"/>
+  <g><title>Amazon Cognito</title><rect x="128.0" y="492.0" width="24.0" height="24.0" rx="4.8" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(131.4,495.4) scale(0.27031) translate(-0,-0)"><g id="A39i0Icon-Architecture/48/Arch_Amazon-Cognito_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="A39i0Icon-Architecture-BG/48/Security-Identity-Compliance" fill="#DD344C"> <rect id="A39i0Rectangle" x="0" y="0" width="64" height="64"></rect> </g> <path d="M48.3851357,21.0063704 L48.3851357,15.7026189 C48.3851357,14.780967 47.766933,14.0014156 47.034585,14.0014156 L13.370821,14.0014156 C12.638473,14.0014156 12.0202703,14.780967 12.0202703,15.7026189 L12.0202703,21.0063704 L27.1722975,21.0063704 L27.1722975,17.0035391 C27.1722975,16.4511484 27.623828,16.0028313 28.1824327,16.0028313 L45.3547302,16.0028313 C45.913335,16.0028313 46.3648654,16.4511484 46.3648654,17.0035391 L46.3648654,21.0063704 L48.3851357,21.0063704 Z M44.3445951,18.0042469 L29.1925678,18.0042469 L29.1925678,30.3880062 C30.1532064,28.5877328 31.7471996,27.158722 33.7260544,26.4031876 C33.1189632,25.6316419 32.7724868,24.6739645 32.7724868,23.6662517 C32.7724868,21.1985063 34.8109395,19.1920871 37.318095,19.1920871 C39.8242403,19.1920871 41.8637032,21.1985063 41.8637032,23.6662517 C41.8637032,24.7400112 41.4657099,25.7517268 40.7838687,26.5452881 C42.1970478,27.1607234 43.4364836,28.1454199 44.3445951,29.3913012 L44.3445951,18.0042469 Z M39.8434329,23.6662517 C39.8434329,22.302287 38.7110714,21.1935027 37.318095,21.1935027 C35.9251186,21.1935027 34.7927571,22.302287 34.7927571,23.6662517 C34.7927571,24.5628859 35.2907537,25.3894706 36.0938112,25.8237778 C36.8453517,26.2290645 37.7726558,26.2360694 38.5383383,25.8227771 C39.343416,25.3894706 39.8434329,24.5628859 39.8434329,23.6662517 L39.8434329,23.6662517 Z M48.3861458,33.0148642 L48.3851357,23.007786 L46.3648654,23.007786 L46.3648654,30.0127407 L44.6516762,30.0127407 L43.006166,30.9984379 C42.1596728,29.6134583 40.8050815,28.5737229 39.2514937,28.1043909 C37.8766997,28.7108198 36.271595,28.7048156 34.9149835,28.1043909 C32.2532774,28.9059579 30.40473,31.2636255 30.2350273,34.015572 L36.2635139,34.015572 L36.2635139,36.0169876 L28.1824327,36.0169876 C27.623828,36.0169876 27.1722975,35.5686705 27.1722975,35.0162798 L27.1722975,23.007786 L12.0202703,23.007786 L12.0202703,37.3179078 C12.0202703,38.2395597 12.638473,39.0191111 13.370821,39.0191111 L33.2331084,39.0191111 L33.2331084,41.0205267 L13.370821,41.0205267 C11.5121723,41.0205267 10,39.3593517 10,37.3179078 L10,15.7026189 C10,13.661175 11.5121723,12 13.370821,12 L47.034585,12 C48.8932337,12 50.405406,13.661175 50.405406,15.7026189 L50.405406,33.0148642 L48.3861458,33.0148642 Z M43.305166,46.9937517 L48.9316188,41.4198091 L47.5032877,40.0048083 L42.5910005,44.8712504 L40.4757775,42.7757682 L39.0474464,44.1907691 L41.8768349,46.9937517 C42.0657302,47.1818847 42.3223045,47.2869591 42.5910005,47.2869591 C42.8586863,47.2869591 43.1152606,47.1818847 43.305166,46.9937517 L43.305166,46.9937517 Z M45.3173552,35.9629494 L45.3173552,35.9629494 C47.8174397,36.2661639 49.9983215,37.7822362 51.1498756,40.0198189 C51.8397979,41.3597667 52.1074837,42.8628298 51.922629,44.3638915 C51.7418148,45.8489419 51.1316932,47.2319201 50.1579229,48.3607186 C49.4659803,49.1642869 48.5922134,49.8277562 47.6315749,50.2790754 C46.3456728,50.8855044 44.9143113,51.1166679 43.4890106,50.9435454 C42.1051255,50.7764272 40.7980106,50.2340436 39.7090849,49.3774377 C37.6181051,47.7302726 36.5615038,45.1744649 36.8837369,42.5426033 C37.1877876,40.0548437 38.7070308,37.8853091 40.9475106,36.7374973 C42.019264,36.1891094 43.1950613,35.9079105 44.3930816,35.9079105 C44.7001627,35.9079105 45.0082539,35.9259232 45.3173552,35.9629494 L45.3173552,35.9629494 Z M48.4982708,52.0873545 C49.7134634,51.5159503 50.8195614,50.6763564 51.6943384,49.660638 C52.9267033,48.2306265 53.6994567,46.48239 53.9287574,44.6050621 C54.1610885,42.7077201 53.8226932,40.8073759 52.9499364,39.1101755 C51.4923114,36.2791731 48.7306019,34.3598155 45.5618079,33.9765444 C43.6496221,33.7423788 41.7293552,34.0846208 40.0202065,34.9602402 C37.1847572,36.4112665 35.26247,39.156208 34.8776085,42.3014327 C34.4715341,45.6297869 35.8079429,48.8600718 38.4524768,50.9435454 C39.8323214,52.0303141 41.4899532,52.7178004 43.2445579,52.9299505 C43.6334599,52.9769837 44.0233721,53 44.4102539,53 C45.823433,53 47.2174195,52.6907813 48.4982708,52.0873545 L48.4982708,52.0873545 Z M21.1114866,33.0148642 L24.1418921,33.0148642 L24.1418921,31.0134485 L21.1114866,31.0134485 L21.1114866,33.0148642 Z M14.0405406,33.0148642 L20.1013515,33.0148642 L20.1013515,31.0134485 L14.0405406,31.0134485 L14.0405406,33.0148642 Z M14.0405406,28.0113251 L23.1317569,28.0113251 L23.1317569,26.0099094 L14.0405406,26.0099094 L14.0405406,28.0113251 Z" id="A39i0Amazon-Cognito_Icon_48_Squid" fill="#FFFFFF"></path> </g></g></g>
+  <g><title>OpenID Connect</title><rect x="506.0" y="492.0" width="24.0" height="24.0" rx="4.8" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(509.4,495.4) scale(0.72083) translate(-0,-0)"><g fill="#F78C40"><path d="M14.54.889l-3.63 1.773v18.17c-4.15-.52-7.27-2.78-7.27-5.5 0-2.58 2.8-4.75 6.63-5.41v-2.31C4.42 8.322 0 11.502 0 15.332c0 3.96 4.74 7.24 10.91 7.78l3.63-1.71V.888m.64 6.724v2.31c1.43.25 2.71.7 3.76 1.31l-1.97 1.11 7.03 1.53-.5-5.21-1.87 1.06c-1.74-1.06-3.96-1.81-6.45-2.11z"/></g></g></g>
+  <g><title>Claude</title><rect x="884.0" y="492.0" width="24.0" height="24.0" rx="4.8" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(887.4,495.4) scale(0.72083) translate(-0,-0)"><g fill="#D97757"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></g></g></g>
+  <g><title>AWS Transfer Family</title><rect x="128.0" y="527.0" width="24.0" height="24.0" rx="4.8" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(131.4,530.4) scale(0.27031) translate(-0,-0)"><g id="A39i1Icon-Architecture/48/Arch_AWS-Transfer-Family_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="A39i1Icon-Architecture-BG/48/Migration-Transfer" fill="#01A88D"> <rect id="A39i1Rectangle" x="0" y="0" width="64" height="64"></rect> </g> <path d="M51.924,21.3825 C51.77,21.7565 51.404,21.9995 51,21.9995 L47,21.9995 L47,27.9995 L49,27.9995 C49.553,27.9995 50,28.4475 50,28.9995 L50,51.9995 C50,52.5515 49.553,52.9995 49,52.9995 L15,52.9995 C13.346,52.9995 12,51.6535 12,49.9995 L12,21.9995 C12,21.4475 12.447,20.9995 13,20.9995 L24.076,20.9995 C24.386,20.9995 24.679,21.1435 24.868,21.3885 L26.884,23.9995 L31,23.9995 L31,25.9995 L26.393,25.9995 C26.083,25.9995 25.79,25.8565 25.601,25.6115 L23.585,22.9995 L14,22.9995 L14,49.9995 C14,50.5505 14.448,50.9995 15,50.9995 C15.552,50.9995 16,50.5505 16,49.9995 L16,28.9995 C16,28.4475 16.447,27.9995 17,27.9995 L31,27.9995 L31,29.9995 L18,29.9995 L18,49.9995 C18,50.3525 17.928,50.6855 17.816,50.9995 L48,50.9995 L48,29.9995 L47,29.9995 L45,29.9995 L43,29.9995 L43,27.9995 L45,27.9995 L45,20.9995 C45,20.4475 45.447,19.9995 46,19.9995 L48.586,19.9995 L43,14.4135 L37.414,19.9995 L40,19.9995 C40.553,19.9995 41,20.4475 41,20.9995 L41,25.9995 L41,29.9995 L41,31.9995 L45,31.9995 C45.404,31.9995 45.77,32.2435 45.924,32.6165 C46.079,32.9905 45.993,33.4205 45.707,33.7065 L37.707,41.7065 C37.512,41.9025 37.256,41.9995 37,41.9995 C36.744,41.9995 36.488,41.9025 36.293,41.7065 L28.293,33.7065 C28.007,33.4205 27.921,32.9905 28.076,32.6165 C28.231,32.2435 28.596,31.9995 29,31.9995 L33,31.9995 L33,25.9995 L35,25.9995 L35,32.9995 C35,33.5515 34.553,33.9995 34,33.9995 L31.414,33.9995 L37,39.5855 L42.586,33.9995 L40,33.9995 C39.447,33.9995 39,33.5515 39,32.9995 L39,29.9995 L39,25.9995 L39,21.9995 L35,21.9995 C34.596,21.9995 34.231,21.7565 34.076,21.3825 C33.921,21.0085 34.007,20.5785 34.293,20.2925 L42.293,12.2925 C42.684,11.9025 43.317,11.9025 43.707,12.2925 L51.707,20.2925 C51.993,20.5785 52.079,21.0085 51.924,21.3825" id="A39i1AWS-Transfer-Family_Icon-48_Squid" fill="#FFFFFF"></path> </g></g></g>
+  <g><title>PostgreSQL</title><rect x="506.0" y="527.0" width="24.0" height="24.0" rx="4.8" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(509.4,530.4) scale(0.72083) translate(-0,-0)"><g fill="#4169E1"><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></g></g></g>
+  <g><title>Amazon EventBridge</title><rect x="884.0" y="527.0" width="24.0" height="24.0" rx="4.8" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(887.4,530.4) scale(0.27031) translate(-0,-0)"><g id="A39i2Icon-Architecture/48/Arch_Amazon-EventBridge_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="A39i2Icon-Architecture-BG/48/Application-Integration" fill="#E7157B"> <rect id="A39i2Rectangle" x="0" y="0" width="64" height="64"></rect> </g> <path d="M43.2617752,52 C41.6961147,52 40.4226302,50.736 40.4226302,49.182 C40.4226302,47.628 41.6961147,46.364 43.2617752,46.364 C44.8274357,46.364 46.1009202,47.628 46.1009202,49.182 C46.1009202,50.736 44.8274357,52 43.2617752,52 L43.2617752,52 Z M36.5437415,39 L28.4000902,39 L24.3277608,32 L28.4000902,25 L36.5437415,25 L40.6160709,32 L36.5437415,39 Z M22.7459802,17.636 C21.1803197,17.636 19.9058277,16.372 19.9058277,14.818 C19.9058277,13.264 21.1803197,12 22.7459802,12 C24.3106333,12 25.5851253,13.264 25.5851253,14.818 C25.5851253,16.372 24.3106333,17.636 22.7459802,17.636 L22.7459802,17.636 Z M43.2617752,44.364 C42.7197383,44.364 42.206919,44.473 41.7192872,44.636 L38.6161763,39.438 L42.6522355,32.5 C42.8315712,32.19 42.8315712,31.81 42.6522355,31.5 L37.9975691,23.5 C37.8182335,23.19 37.4857573,23 37.125071,23 L28.8010766,23 L26.0243968,18.349 C26.9865627,17.468 27.6001324,16.217 27.6001324,14.818 C27.6001324,12.162 25.4229172,10 22.7459802,10 C20.0680358,10 17.8908206,12.162 17.8908206,14.818 C17.8908206,17.475 20.0680358,19.636 22.7459802,19.636 C23.2880172,19.636 23.8008365,19.527 24.2884682,19.364 L26.8535722,23.659 L22.2926036,31.5 C22.1122605,31.81 22.1122605,32.19 22.2926036,32.5 L26.9462626,40.5 C27.1255982,40.81 27.4580744,41 27.8187607,41 L37.125071,41 C37.1512661,41 37.1754462,40.992 37.1996263,40.99 L39.9833586,45.651 C39.0211927,46.532 38.4076231,47.783 38.4076231,49.182 C38.4076231,51.838 40.5848382,54 43.2617752,54 C45.9387122,54 48.1159273,51.838 48.1159273,49.182 C48.1159273,46.525 45.9387122,44.364 43.2617752,44.364 L43.2617752,44.364 Z M47.9335692,25.636 C46.3679087,25.636 45.0934167,24.372 45.0934167,22.818 C45.0934167,21.264 46.3679087,20 47.9335692,20 C49.4982222,20 50.7727142,21.264 50.7727142,22.818 C50.7727142,24.372 49.4982222,25.636 47.9335692,25.636 L47.9335692,25.636 Z M50.9792525,26.539 C52.0734013,25.655 52.7877213,24.325 52.7877213,22.818 C52.7877213,20.162 50.6105062,18 47.9335692,18 C47.2958194,18 46.6903098,18.13 46.1331603,18.353 L43.4048407,14.432 C43.21543,14.162 42.9051189,14 42.5746578,14 L33.5071257,14 L33.5071257,16 L42.0467259,16 L44.4576819,19.466 C43.6083564,20.334 43.0784096,21.515 43.0784096,22.818 C43.0784096,25.475 45.2556247,27.636 47.9335692,27.636 C48.3678032,27.636 48.7818872,27.561 49.1838811,27.454 L51.8295855,32 L47.9809219,38.616 L49.725918,39.616 L53.8647426,32.5 C54.0450858,32.19 54.0450858,31.81 53.8647426,31.5 L50.9792525,26.539 Z M17.7084624,43.636 C16.1428019,43.636 14.8683099,42.372 14.8683099,40.818 C14.8683099,39.264 16.1428019,38 17.7084624,38 C19.2731155,38 20.5476075,39.264 20.5476075,40.818 C20.5476075,42.372 19.2731155,43.636 17.7084624,43.636 L17.7084624,43.636 Z M20.6221627,44.647 C21.7928819,43.767 22.5626146,42.386 22.5626146,40.818 C22.5626146,38.162 20.3853994,36 17.7084624,36 C17.00724,36 16.3443026,36.155 15.742823,36.421 L13.1706664,32 L17.6429747,24.311 L15.8979785,23.311 L11.1345017,31.5 C10.9551661,31.81 10.9551661,32.19 11.1345017,32.5 L14.1086522,37.614 C13.337912,38.468 12.8533028,39.583 12.8533028,40.818 C12.8533028,43.475 15.030518,45.636 17.7084624,45.636 C18.0762012,45.636 18.4308425,45.588 18.7744012,45.511 L21.5954112,49.568 C21.7838143,49.838 22.0931179,50 22.4245866,50 L31.4921186,50 L31.4921186,48 L22.9545335,48 L20.6221627,44.647 Z" id="A39i2AWS-EventBridge_Icon_48_Squid" fill="#FFFFFF"></path> </g></g></g>
+  <g><title>Amazon ECS</title><rect x="128.0" y="562.0" width="24.0" height="24.0" rx="4.8" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(131.4,565.4) scale(0.27031) translate(-0,-0)"><g id="A39i3Icon-Architecture/48/Arch_Amazon-Elastic-Container-Service_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="A39i3Icon-Architecture-BG/48/Compute" fill="#ED7100"> <rect id="A39i3Rectangle" x="0" y="0" width="64" height="64"></rect> </g> <path d="M50,36.3822466 L44,33.3822885 L44,25.0004058 C44,24.6374109 43.803,24.3024156 43.485,24.1264181 L35,19.412484 L35,12.7495773 L50,21.5724538 L50,36.3822466 Z M51.507,20.1384739 L34.507,10.1386138 C34.199,9.95761637 33.815,9.95461641 33.504,10.1326139 C33.192,10.3106114 33,10.6416068 33,11.0006018 L33,20.0004758 C33,20.3634707 33.197,20.6984661 33.515,20.8744636 L42,25.5883976 L42,34.0002799 C42,34.3792746 42.214,34.7252697 42.553,34.8952674 L50.553,38.8952114 C50.694,38.9652104 50.847,39.0002099 51,39.0002099 C51.183,39.0002099 51.365,38.9502106 51.525,38.851212 C51.82,38.6682146 52,38.3472191 52,38.0002239 L52,21.0004618 C52,20.6464668 51.812,20.3184714 51.507,20.1384739 L51.507,20.1384739 Z M32,51.8280304 L15,41.4391758 L15,21.5544541 L29,12.8045765 L29,19.4464836 L21.47,24.1524177 C21.178,24.3354152 21,24.6554107 21,25.0004058 L21,38.0002239 C21,38.351219 21.185,38.6772144 21.485,38.8572119 L31.485,44.857128 C31.789,45.0401254 32.167,45.0481253 32.479,44.8781277 L42.988,39.1462079 L48.035,42.0291675 L32,51.8280304 Z M50.496,41.1321801 L43.496,37.1322361 C43.194,36.9592385 42.825,36.9562385 42.521,37.1222362 L32.023,42.8481561 L23,37.4342318 L23,25.5543981 L30.53,20.848464 C30.822,20.6654665 31,20.345471 31,20.0004758 L31,11.0006018 C31,10.6366069 30.803,10.3026115 30.484,10.125614 C30.168,9.9486165 29.778,9.95961634 29.47,10.1526136 L13.47,20.1524737 C13.178,20.3354711 13,20.6554667 13,21.0004618 L13,42.0001679 C13,42.3481631 13.182,42.6711585 13.479,42.854156 L31.479,53.854002 C31.639,53.9510007 31.819,54 32,54 C32.181,54 32.361,53.9510007 32.521,53.854002 L50.521,42.854156 C50.823,42.6691586 51.005,42.3391632 51.0001004,41.9851681 C50.995,41.6321731 50.803,41.3071776 50.496,41.1321801 L50.496,41.1321801 Z" id="A39i3Amazon-Elastic-Container-Service_Icon_48_Squid" fill="#FFFFFF"></path> </g></g></g>
+  <g><title>Amazon Aurora</title><rect x="506.0" y="562.0" width="24.0" height="24.0" rx="4.8" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(509.4,565.4) scale(0.27031) translate(-0,-0)"><g id="A39i4Icon-Architecture/48/Arch_Amazon-Aurora_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="A39i4Icon-Architecture-BG/48/Database" fill="#C925D1"> <rect id="A39i4Rectangle" x="0" y="0" width="64" height="64"></rect> </g> <path d="M36.2132007,16.011332 L34.1968006,16.011332 L34.1968006,14.005666 L36.2132007,14.005666 L36.2132007,12 L38.2296008,12 L38.2296008,14.005666 L40.2460008,14.005666 L40.2460008,16.011332 L38.2296008,16.011332 L38.2296008,18.016998 L36.2132007,18.016998 L36.2132007,16.011332 Z M45.2870009,24.033996 L43.2706009,24.033996 L43.2706009,22.02833 L45.2870009,22.02833 L45.2870009,20.022664 L47.303401,20.022664 L47.303401,22.02833 L49.319801,22.02833 L49.319801,24.033996 L47.303401,24.033996 L47.303401,25.036829 L47.303401,26.039662 L45.2870009,26.039662 L45.2870009,25.036829 L45.2870009,24.033996 Z M41.8530716,46.6739539 C40.357911,43.3816532 37.3706143,40.4112618 34.0606936,38.9240605 C37.3706143,37.4368591 40.357911,34.4654649 41.8530716,31.1731642 C43.3472241,34.4654649 46.3345208,37.4368591 49.6444415,38.9240605 C46.3345208,40.4112618 43.3472241,43.3816532 41.8530716,46.6739539 L41.8530716,46.6739539 Z M53.9918,37.9212275 C48.790496,37.9212275 42.8612717,32.0225637 42.8612717,26.8499511 C42.8612717,26.2953845 42.4095981,25.8471181 41.8530716,25.8471181 C41.295537,25.8471181 40.8448716,26.2953845 40.8448716,26.8499511 C40.8448716,32.0225637 34.9156473,37.9212275 29.7143433,37.9212275 C29.1568087,37.9212275 28.7061433,38.3694938 28.7061433,38.9240605 C28.7061433,39.4776243 29.1568087,39.9268935 29.7143433,39.9268935 C34.9156473,39.9268935 40.8448716,45.8245544 40.8448716,50.997167 C40.8448716,51.5507308 41.295537,52 41.8530716,52 C42.4095981,52 42.8612717,51.5507308 42.8612717,50.997167 C42.8612717,45.8245544 48.790496,39.9268935 53.9918,39.9268935 C54.5493346,39.9268935 55,39.4776243 55,38.9240605 C55,38.3694938 54.5493346,37.9212275 53.9918,37.9212275 L53.9918,37.9212275 Z M22.6025003,18.016998 C29.4522113,18.016998 33.1886006,20.004613 33.1886006,21.025497 C33.1886006,22.046381 29.4522113,24.033996 22.6025003,24.033996 C15.7527894,24.033996 12.0164001,22.046381 12.0164001,21.025497 C12.0164001,20.004613 15.7527894,18.016998 22.6025003,18.016998 L22.6025003,18.016998 Z M22.2526549,33.1667962 C17.2398844,33.1667962 13.6315365,32.1037932 12.0164001,30.9776118 L12.0164001,23.8635144 C14.3826455,25.2965628 18.503159,26.039662 22.6025003,26.039662 C26.7018416,26.039662 30.8223552,25.2965628 33.1886006,23.8635144 L33.1886006,30.3478326 C32.1733432,31.7538045 27.9419277,33.1667962 22.2526549,33.1667962 L22.2526549,33.1667962 Z M33.1886006,45.9749793 C33.1886006,47.4100333 29.0630461,49.4949232 22.5984675,49.4949232 C16.13893,49.4949232 12.0164001,47.4100333 12.0164001,45.9749793 L12.0164001,41.5675283 C14.2737599,42.9223557 18.0303132,43.7597212 22.2919747,43.7597212 C25.2339024,43.7597212 28.0780347,43.346554 30.3011157,42.5944293 L29.6508267,40.6960664 C27.6324103,41.3779928 25.0181476,41.7540552 22.2919747,41.7540552 C16.9011292,41.7540552 13.0397231,40.3520947 12.0164001,38.9932559 L12.0164001,33.2871362 C14.4270063,34.4634593 18.1291168,35.1724622 22.2526549,35.1724622 C26.1735448,35.1724622 30.5934937,34.4474139 33.1886006,32.9030511 L33.1886006,35.0651591 L35.2050007,35.0651591 L35.2050007,21.025497 C35.2050007,17.7331963 28.8654389,16.011332 22.6025003,16.011332 C16.3395618,16.011332 10,17.7331963 10,21.025497 L10,45.9749793 C10,49.5641186 16.4907918,51.5005892 22.5984675,51.5005892 C28.7101761,51.5005892 35.2050007,49.5641186 35.2050007,45.9749793 L35.2050007,43.0878231 L33.1886006,43.0878231 L33.1886006,45.9749793 Z" id="A39i4Amazon-Aurora_Icon_48_Squid" fill="#FFFFFF"></path> </g></g></g>
+  <g><title>Amazon S3</title><rect x="884.0" y="562.0" width="24.0" height="24.0" rx="4.8" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(887.4,565.4) scale(0.27031) translate(-0,-0)"><g id="A39i5Icon-Architecture/48/Arch_Amazon-Simple-Storage-Service_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="A39i5Icon-Architecture-BG/48/Storage" fill="#7AA116"> <rect id="A39i5Rectangle" x="0" y="0" width="64" height="64"></rect> </g> <g id="A39i5Icon-Service/48/Amazon-Simple-Storage-Service_48" transform="translate(10.999800, 10.000200)" fill="#FFFFFF"> <path d="M36.759,23.948 L36.993,22.131 C39.166,23.385 39.842,24.121 40.037,24.424 C39.713,24.485 38.832,24.509 36.759,23.948 L36.759,23.948 Z M19.5,11 C9.125,11 2.382,8.488 2,6.696 L2,6.511 C2.349,5.392 8.14,2 19.5,2 C30.84,2 36.632,5.381 37,6.505 L37,6.616 C36.724,8.446 29.961,11 19.5,11 L19.5,11 Z M34.818,23.362 C30.053,21.797 23.912,18.979 21.594,17.888 C21.535,16.786 20.628,15.906 19.512,15.906 C18.358,15.906 17.418,16.845 17.418,18 C17.418,19.154 18.358,20.094 19.512,20.094 C19.969,20.094 20.389,19.942 20.733,19.693 C23.132,20.822 29.619,23.798 34.558,25.38 L32.837,38.724 C32.583,40.352 27.919,42 19.497,42 C11.072,42 6.405,40.352 6.155,38.751 L2.435,9.814 C5.945,11.915 12.749,13 19.5,13 C26.25,13 33.054,11.915 36.565,9.815 L34.818,23.362 Z M39,6.5 C39,3.431 30.661,0 19.5,0 C8.339,0 -3.55271368e-15,3.431 -3.55271368e-15,6.5 L-3.55271368e-15,7.043 L4.174,39.033 C4.875,43.516 15.123,44 19.497,44 C23.869,44 34.113,43.516 34.818,39.007 L36.501,25.947 C37.778,26.279 38.812,26.456 39.616,26.455 C40.606,26.455 41.273,26.203 41.697,25.697 C42.047,25.281 42.185,24.756 42.085,24.221 C41.857,23 40.403,21.712 37.37,20.044 L37.27,19.989 L39,7.044 L39,6.5 Z" id="A39i5Amazon-Simple-Storage-Service-Icon_48_Squid"></path> </g> </g></g></g>
+  <path d="M290 73 L346 73" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA39)"/>
+  <path d="M290 133 L346 133" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA39)"/>
+  <path d="M290 193 L346 193" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA39)"/>
+  <path d="M290 253 L346 253" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA39)"/>
+  <path d="M290 313 L346 313" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA39)"/>
+  <path d="M290 373 L346 373" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA39)"/>
+  <path d="M636 133 L702 133" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA39)"/>
+  <path d="M636 253 L702 253" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA39)"/>
+  <path d="M636 343 L669 343 L669 312 L702 312" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA39)"/>
+  <path d="M920 133 L990 133" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA39)"/>
+  <path d="M920 253 L990 253" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA39)"/>
+  <path d="M811 326 L811 343 L990 343" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aA39)"/>
+  <text x="170" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">① 入る</text>
+  <text x="521" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">② 1 社に確定する</text>
+  <text x="843" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">③ DB に渡す</text>
+  <text x="1127" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">④ 守る</text>
+  <rect x="0" y="48" width="290" height="50" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g><title>Amazon Cognito</title><rect x="6.0" y="62.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(9.1,65.1) scale(0.24688) translate(-0,-0)"><g id="A39i6Icon-Architecture/48/Arch_Amazon-Cognito_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="A39i6Icon-Architecture-BG/48/Security-Identity-Compliance" fill="#DD344C"> <rect id="A39i6Rectangle" x="0" y="0" width="64" height="64"></rect> </g> <path d="M48.3851357,21.0063704 L48.3851357,15.7026189 C48.3851357,14.780967 47.766933,14.0014156 47.034585,14.0014156 L13.370821,14.0014156 C12.638473,14.0014156 12.0202703,14.780967 12.0202703,15.7026189 L12.0202703,21.0063704 L27.1722975,21.0063704 L27.1722975,17.0035391 C27.1722975,16.4511484 27.623828,16.0028313 28.1824327,16.0028313 L45.3547302,16.0028313 C45.913335,16.0028313 46.3648654,16.4511484 46.3648654,17.0035391 L46.3648654,21.0063704 L48.3851357,21.0063704 Z M44.3445951,18.0042469 L29.1925678,18.0042469 L29.1925678,30.3880062 C30.1532064,28.5877328 31.7471996,27.158722 33.7260544,26.4031876 C33.1189632,25.6316419 32.7724868,24.6739645 32.7724868,23.6662517 C32.7724868,21.1985063 34.8109395,19.1920871 37.318095,19.1920871 C39.8242403,19.1920871 41.8637032,21.1985063 41.8637032,23.6662517 C41.8637032,24.7400112 41.4657099,25.7517268 40.7838687,26.5452881 C42.1970478,27.1607234 43.4364836,28.1454199 44.3445951,29.3913012 L44.3445951,18.0042469 Z M39.8434329,23.6662517 C39.8434329,22.302287 38.7110714,21.1935027 37.318095,21.1935027 C35.9251186,21.1935027 34.7927571,22.302287 34.7927571,23.6662517 C34.7927571,24.5628859 35.2907537,25.3894706 36.0938112,25.8237778 C36.8453517,26.2290645 37.7726558,26.2360694 38.5383383,25.8227771 C39.343416,25.3894706 39.8434329,24.5628859 39.8434329,23.6662517 L39.8434329,23.6662517 Z M48.3861458,33.0148642 L48.3851357,23.007786 L46.3648654,23.007786 L46.3648654,30.0127407 L44.6516762,30.0127407 L43.006166,30.9984379 C42.1596728,29.6134583 40.8050815,28.5737229 39.2514937,28.1043909 C37.8766997,28.7108198 36.271595,28.7048156 34.9149835,28.1043909 C32.2532774,28.9059579 30.40473,31.2636255 30.2350273,34.015572 L36.2635139,34.015572 L36.2635139,36.0169876 L28.1824327,36.0169876 C27.623828,36.0169876 27.1722975,35.5686705 27.1722975,35.0162798 L27.1722975,23.007786 L12.0202703,23.007786 L12.0202703,37.3179078 C12.0202703,38.2395597 12.638473,39.0191111 13.370821,39.0191111 L33.2331084,39.0191111 L33.2331084,41.0205267 L13.370821,41.0205267 C11.5121723,41.0205267 10,39.3593517 10,37.3179078 L10,15.7026189 C10,13.661175 11.5121723,12 13.370821,12 L47.034585,12 C48.8932337,12 50.405406,13.661175 50.405406,15.7026189 L50.405406,33.0148642 L48.3861458,33.0148642 Z M43.305166,46.9937517 L48.9316188,41.4198091 L47.5032877,40.0048083 L42.5910005,44.8712504 L40.4757775,42.7757682 L39.0474464,44.1907691 L41.8768349,46.9937517 C42.0657302,47.1818847 42.3223045,47.2869591 42.5910005,47.2869591 C42.8586863,47.2869591 43.1152606,47.1818847 43.305166,46.9937517 L43.305166,46.9937517 Z M45.3173552,35.9629494 L45.3173552,35.9629494 C47.8174397,36.2661639 49.9983215,37.7822362 51.1498756,40.0198189 C51.8397979,41.3597667 52.1074837,42.8628298 51.922629,44.3638915 C51.7418148,45.8489419 51.1316932,47.2319201 50.1579229,48.3607186 C49.4659803,49.1642869 48.5922134,49.8277562 47.6315749,50.2790754 C46.3456728,50.8855044 44.9143113,51.1166679 43.4890106,50.9435454 C42.1051255,50.7764272 40.7980106,50.2340436 39.7090849,49.3774377 C37.6181051,47.7302726 36.5615038,45.1744649 36.8837369,42.5426033 C37.1877876,40.0548437 38.7070308,37.8853091 40.9475106,36.7374973 C42.019264,36.1891094 43.1950613,35.9079105 44.3930816,35.9079105 C44.7001627,35.9079105 45.0082539,35.9259232 45.3173552,35.9629494 L45.3173552,35.9629494 Z M48.4982708,52.0873545 C49.7134634,51.5159503 50.8195614,50.6763564 51.6943384,49.660638 C52.9267033,48.2306265 53.6994567,46.48239 53.9287574,44.6050621 C54.1610885,42.7077201 53.8226932,40.8073759 52.9499364,39.1101755 C51.4923114,36.2791731 48.7306019,34.3598155 45.5618079,33.9765444 C43.6496221,33.7423788 41.7293552,34.0846208 40.0202065,34.9602402 C37.1847572,36.4112665 35.26247,39.156208 34.8776085,42.3014327 C34.4715341,45.6297869 35.8079429,48.8600718 38.4524768,50.9435454 C39.8323214,52.0303141 41.4899532,52.7178004 43.2445579,52.9299505 C43.6334599,52.9769837 44.0233721,53 44.4102539,53 C45.823433,53 47.2174195,52.6907813 48.4982708,52.0873545 L48.4982708,52.0873545 Z M21.1114866,33.0148642 L24.1418921,33.0148642 L24.1418921,31.0134485 L21.1114866,31.0134485 L21.1114866,33.0148642 Z M14.0405406,33.0148642 L20.1013515,33.0148642 L20.1013515,31.0134485 L14.0405406,31.0134485 L14.0405406,33.0148642 Z M14.0405406,28.0113251 L23.1317569,28.0113251 L23.1317569,26.0099094 L14.0405406,26.0099094 L14.0405406,28.0113251 Z" id="A39i6Amazon-Cognito_Icon_48_Squid" fill="#FFFFFF"></path> </g></g></g>
+  <text x="159" y="69.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">画面・API</text>
+  <text x="159" y="86.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">利用者のトークン</text>
+  <rect x="0" y="108" width="290" height="50" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g><title>OpenID Connect</title><rect x="6.0" y="122.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(9.1,125.1) scale(0.65833) translate(-0,-0)"><g fill="#F78C40"><path d="M14.54.889l-3.63 1.773v18.17c-4.15-.52-7.27-2.78-7.27-5.5 0-2.58 2.8-4.75 6.63-5.41v-2.31C4.42 8.322 0 11.502 0 15.332c0 3.96 4.74 7.24 10.91 7.78l3.63-1.71V.888m.64 6.724v2.31c1.43.25 2.71.7 3.76 1.31l-1.97 1.11 7.03 1.53-.5-5.21-1.87 1.06c-1.74-1.06-3.96-1.81-6.45-2.11z"/></g></g></g>
+  <text x="159" y="129.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">企業の ID での入口</text>
+  <text x="159" y="146.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">SAML / OIDC の接続ごとに 1 社</text>
+  <rect x="0" y="168" width="290" height="50" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g><title>Claude</title><rect x="6.0" y="182.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(9.1,185.1) scale(0.65833) translate(-0,-0)"><g fill="#D97757"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></g></g></g>
+  <text x="159" y="189.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">顧客の拡張・AI エージェント</text>
+  <text x="159" y="206.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">依頼した利用者のトークンを引き継ぐ</text>
+  <rect x="0" y="228" width="290" height="50" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g><title>AWS Transfer Family</title><rect x="6.0" y="242.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(9.1,245.1) scale(0.24688) translate(-0,-0)"><g id="A39i7Icon-Architecture/48/Arch_AWS-Transfer-Family_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="A39i7Icon-Architecture-BG/48/Migration-Transfer" fill="#01A88D"> <rect id="A39i7Rectangle" x="0" y="0" width="64" height="64"></rect> </g> <path d="M51.924,21.3825 C51.77,21.7565 51.404,21.9995 51,21.9995 L47,21.9995 L47,27.9995 L49,27.9995 C49.553,27.9995 50,28.4475 50,28.9995 L50,51.9995 C50,52.5515 49.553,52.9995 49,52.9995 L15,52.9995 C13.346,52.9995 12,51.6535 12,49.9995 L12,21.9995 C12,21.4475 12.447,20.9995 13,20.9995 L24.076,20.9995 C24.386,20.9995 24.679,21.1435 24.868,21.3885 L26.884,23.9995 L31,23.9995 L31,25.9995 L26.393,25.9995 C26.083,25.9995 25.79,25.8565 25.601,25.6115 L23.585,22.9995 L14,22.9995 L14,49.9995 C14,50.5505 14.448,50.9995 15,50.9995 C15.552,50.9995 16,50.5505 16,49.9995 L16,28.9995 C16,28.4475 16.447,27.9995 17,27.9995 L31,27.9995 L31,29.9995 L18,29.9995 L18,49.9995 C18,50.3525 17.928,50.6855 17.816,50.9995 L48,50.9995 L48,29.9995 L47,29.9995 L45,29.9995 L43,29.9995 L43,27.9995 L45,27.9995 L45,20.9995 C45,20.4475 45.447,19.9995 46,19.9995 L48.586,19.9995 L43,14.4135 L37.414,19.9995 L40,19.9995 C40.553,19.9995 41,20.4475 41,20.9995 L41,25.9995 L41,29.9995 L41,31.9995 L45,31.9995 C45.404,31.9995 45.77,32.2435 45.924,32.6165 C46.079,32.9905 45.993,33.4205 45.707,33.7065 L37.707,41.7065 C37.512,41.9025 37.256,41.9995 37,41.9995 C36.744,41.9995 36.488,41.9025 36.293,41.7065 L28.293,33.7065 C28.007,33.4205 27.921,32.9905 28.076,32.6165 C28.231,32.2435 28.596,31.9995 29,31.9995 L33,31.9995 L33,25.9995 L35,25.9995 L35,32.9995 C35,33.5515 34.553,33.9995 34,33.9995 L31.414,33.9995 L37,39.5855 L42.586,33.9995 L40,33.9995 C39.447,33.9995 39,33.5515 39,32.9995 L39,29.9995 L39,25.9995 L39,21.9995 L35,21.9995 C34.596,21.9995 34.231,21.7565 34.076,21.3825 C33.921,21.0085 34.007,20.5785 34.293,20.2925 L42.293,12.2925 C42.684,11.9025 43.317,11.9025 43.707,12.2925 L51.707,20.2925 C51.993,20.5785 52.079,21.0085 51.924,21.3825" id="A39i7AWS-Transfer-Family_Icon-48_Squid" fill="#FFFFFF"></path> </g></g></g>
+  <text x="159" y="249.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">外部からの通知・ファイル取込</text>
+  <text x="159" y="266.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">受け口と置き場所を会社ごとに分ける</text>
+  <rect x="0" y="288" width="290" height="50" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g><title>PostgreSQL</title><rect x="6.0" y="302.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(9.1,305.1) scale(0.65833) translate(-0,-0)"><g fill="#4169E1"><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></g></g></g>
+  <text x="159" y="309.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">ジョブ・定期の処理</text>
+  <text x="159" y="326.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">1 社ずつ 1 件に分けて積む</text>
+  <rect x="0" y="348" width="290" height="50" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g><title>Amazon EventBridge</title><rect x="6.0" y="362.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(9.1,365.1) scale(0.24688) translate(-0,-0)"><g id="A39i8Icon-Architecture/48/Arch_Amazon-EventBridge_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="A39i8Icon-Architecture-BG/48/Application-Integration" fill="#E7157B"> <rect id="A39i8Rectangle" x="0" y="0" width="64" height="64"></rect> </g> <path d="M43.2617752,52 C41.6961147,52 40.4226302,50.736 40.4226302,49.182 C40.4226302,47.628 41.6961147,46.364 43.2617752,46.364 C44.8274357,46.364 46.1009202,47.628 46.1009202,49.182 C46.1009202,50.736 44.8274357,52 43.2617752,52 L43.2617752,52 Z M36.5437415,39 L28.4000902,39 L24.3277608,32 L28.4000902,25 L36.5437415,25 L40.6160709,32 L36.5437415,39 Z M22.7459802,17.636 C21.1803197,17.636 19.9058277,16.372 19.9058277,14.818 C19.9058277,13.264 21.1803197,12 22.7459802,12 C24.3106333,12 25.5851253,13.264 25.5851253,14.818 C25.5851253,16.372 24.3106333,17.636 22.7459802,17.636 L22.7459802,17.636 Z M43.2617752,44.364 C42.7197383,44.364 42.206919,44.473 41.7192872,44.636 L38.6161763,39.438 L42.6522355,32.5 C42.8315712,32.19 42.8315712,31.81 42.6522355,31.5 L37.9975691,23.5 C37.8182335,23.19 37.4857573,23 37.125071,23 L28.8010766,23 L26.0243968,18.349 C26.9865627,17.468 27.6001324,16.217 27.6001324,14.818 C27.6001324,12.162 25.4229172,10 22.7459802,10 C20.0680358,10 17.8908206,12.162 17.8908206,14.818 C17.8908206,17.475 20.0680358,19.636 22.7459802,19.636 C23.2880172,19.636 23.8008365,19.527 24.2884682,19.364 L26.8535722,23.659 L22.2926036,31.5 C22.1122605,31.81 22.1122605,32.19 22.2926036,32.5 L26.9462626,40.5 C27.1255982,40.81 27.4580744,41 27.8187607,41 L37.125071,41 C37.1512661,41 37.1754462,40.992 37.1996263,40.99 L39.9833586,45.651 C39.0211927,46.532 38.4076231,47.783 38.4076231,49.182 C38.4076231,51.838 40.5848382,54 43.2617752,54 C45.9387122,54 48.1159273,51.838 48.1159273,49.182 C48.1159273,46.525 45.9387122,44.364 43.2617752,44.364 L43.2617752,44.364 Z M47.9335692,25.636 C46.3679087,25.636 45.0934167,24.372 45.0934167,22.818 C45.0934167,21.264 46.3679087,20 47.9335692,20 C49.4982222,20 50.7727142,21.264 50.7727142,22.818 C50.7727142,24.372 49.4982222,25.636 47.9335692,25.636 L47.9335692,25.636 Z M50.9792525,26.539 C52.0734013,25.655 52.7877213,24.325 52.7877213,22.818 C52.7877213,20.162 50.6105062,18 47.9335692,18 C47.2958194,18 46.6903098,18.13 46.1331603,18.353 L43.4048407,14.432 C43.21543,14.162 42.9051189,14 42.5746578,14 L33.5071257,14 L33.5071257,16 L42.0467259,16 L44.4576819,19.466 C43.6083564,20.334 43.0784096,21.515 43.0784096,22.818 C43.0784096,25.475 45.2556247,27.636 47.9335692,27.636 C48.3678032,27.636 48.7818872,27.561 49.1838811,27.454 L51.8295855,32 L47.9809219,38.616 L49.725918,39.616 L53.8647426,32.5 C54.0450858,32.19 54.0450858,31.81 53.8647426,31.5 L50.9792525,26.539 Z M17.7084624,43.636 C16.1428019,43.636 14.8683099,42.372 14.8683099,40.818 C14.8683099,39.264 16.1428019,38 17.7084624,38 C19.2731155,38 20.5476075,39.264 20.5476075,40.818 C20.5476075,42.372 19.2731155,43.636 17.7084624,43.636 L17.7084624,43.636 Z M20.6221627,44.647 C21.7928819,43.767 22.5626146,42.386 22.5626146,40.818 C22.5626146,38.162 20.3853994,36 17.7084624,36 C17.00724,36 16.3443026,36.155 15.742823,36.421 L13.1706664,32 L17.6429747,24.311 L15.8979785,23.311 L11.1345017,31.5 C10.9551661,31.81 10.9551661,32.19 11.1345017,32.5 L14.1086522,37.614 C13.337912,38.468 12.8533028,39.583 12.8533028,40.818 C12.8533028,43.475 15.030518,45.636 17.7084624,45.636 C18.0762012,45.636 18.4308425,45.588 18.7744012,45.511 L21.5954112,49.568 C21.7838143,49.838 22.0931179,50 22.4245866,50 L31.4921186,50 L31.4921186,48 L22.9545335,48 L20.6221627,44.647 Z" id="A39i8AWS-EventBridge_Icon_48_Squid" fill="#FFFFFF"></path> </g></g></g>
+  <text x="159" y="369.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">イベント</text>
+  <text x="159" y="386.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">書いた行のテナントを運ぶ</text>
+  <rect x="346" y="48" width="290" height="170" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
+  <g><title>Amazon ECS</title><rect x="352.0" y="122.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(355.1,125.1) scale(0.24688) translate(-0,-0)"><g id="A39i9Icon-Architecture/48/Arch_Amazon-Elastic-Container-Service_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="A39i9Icon-Architecture-BG/48/Compute" fill="#ED7100"> <rect id="A39i9Rectangle" x="0" y="0" width="64" height="64"></rect> </g> <path d="M50,36.3822466 L44,33.3822885 L44,25.0004058 C44,24.6374109 43.803,24.3024156 43.485,24.1264181 L35,19.412484 L35,12.7495773 L50,21.5724538 L50,36.3822466 Z M51.507,20.1384739 L34.507,10.1386138 C34.199,9.95761637 33.815,9.95461641 33.504,10.1326139 C33.192,10.3106114 33,10.6416068 33,11.0006018 L33,20.0004758 C33,20.3634707 33.197,20.6984661 33.515,20.8744636 L42,25.5883976 L42,34.0002799 C42,34.3792746 42.214,34.7252697 42.553,34.8952674 L50.553,38.8952114 C50.694,38.9652104 50.847,39.0002099 51,39.0002099 C51.183,39.0002099 51.365,38.9502106 51.525,38.851212 C51.82,38.6682146 52,38.3472191 52,38.0002239 L52,21.0004618 C52,20.6464668 51.812,20.3184714 51.507,20.1384739 L51.507,20.1384739 Z M32,51.8280304 L15,41.4391758 L15,21.5544541 L29,12.8045765 L29,19.4464836 L21.47,24.1524177 C21.178,24.3354152 21,24.6554107 21,25.0004058 L21,38.0002239 C21,38.351219 21.185,38.6772144 21.485,38.8572119 L31.485,44.857128 C31.789,45.0401254 32.167,45.0481253 32.479,44.8781277 L42.988,39.1462079 L48.035,42.0291675 L32,51.8280304 Z M50.496,41.1321801 L43.496,37.1322361 C43.194,36.9592385 42.825,36.9562385 42.521,37.1222362 L32.023,42.8481561 L23,37.4342318 L23,25.5543981 L30.53,20.848464 C30.822,20.6654665 31,20.345471 31,20.0004758 L31,11.0006018 C31,10.6366069 30.803,10.3026115 30.484,10.125614 C30.168,9.9486165 29.778,9.95961634 29.47,10.1526136 L13.47,20.1524737 C13.178,20.3354711 13,20.6554667 13,21.0004618 L13,42.0001679 C13,42.3481631 13.182,42.6711585 13.479,42.854156 L31.479,53.854002 C31.639,53.9510007 31.819,54 32,54 C32.181,54 32.361,53.9510007 32.521,53.854002 L50.521,42.854156 C50.823,42.6691586 51.005,42.3391632 51.0001004,41.9851681 C50.995,41.6321731 50.803,41.3071776 50.496,41.1321801 L50.496,41.1321801 Z" id="A39i9Amazon-Elastic-Container-Service_Icon_48_Squid" fill="#FFFFFF"></path> </g></g></g>
+  <text x="505" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">API ゲートウェイ</text>
+  <text x="505" y="121" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">トークンの署名・発行者・宛先・期限を</text>
+  <text x="505" y="138" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">確かめ、テナントを 1 つに決める</text>
+  <text x="505" y="155" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">URL・画面・AI の出力の値は使わない</text>
+  <text x="505" y="172" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">決まらなければ 401 で止める</text>
+  <rect x="346" y="228" width="290" height="50" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="491" y="249.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">登録した相手の一覧から引く</text>
+  <text x="491" y="266.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">無ければ受け取らず、保留に置く</text>
+  <rect x="346" y="288" width="290" height="110" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="491" y="322.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">行に書いてある tenant_id</text>
+  <text x="491" y="339.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">積むとき・書くときに、RLS で確かめ済み</text>
+  <text x="491" y="356.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">中身の ID からは決めない</text>
+  <text x="491" y="373.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">無ければ失敗にする</text>
+  <rect x="702" y="88" width="218" height="238" rx="4" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
+  <g><title>Amazon ECS</title><rect x="708.0" y="196.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(711.1,199.1) scale(0.24688) translate(-0,-0)"><g id="A39i10Icon-Architecture/48/Arch_Amazon-Elastic-Container-Service_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="A39i10Icon-Architecture-BG/48/Compute" fill="#ED7100"> <rect id="A39i10Rectangle" x="0" y="0" width="64" height="64"></rect> </g> <path d="M50,36.3822466 L44,33.3822885 L44,25.0004058 C44,24.6374109 43.803,24.3024156 43.485,24.1264181 L35,19.412484 L35,12.7495773 L50,21.5724538 L50,36.3822466 Z M51.507,20.1384739 L34.507,10.1386138 C34.199,9.95761637 33.815,9.95461641 33.504,10.1326139 C33.192,10.3106114 33,10.6416068 33,11.0006018 L33,20.0004758 C33,20.3634707 33.197,20.6984661 33.515,20.8744636 L42,25.5883976 L42,34.0002799 C42,34.3792746 42.214,34.7252697 42.553,34.8952674 L50.553,38.8952114 C50.694,38.9652104 50.847,39.0002099 51,39.0002099 C51.183,39.0002099 51.365,38.9502106 51.525,38.851212 C51.82,38.6682146 52,38.3472191 52,38.0002239 L52,21.0004618 C52,20.6464668 51.812,20.3184714 51.507,20.1384739 L51.507,20.1384739 Z M32,51.8280304 L15,41.4391758 L15,21.5544541 L29,12.8045765 L29,19.4464836 L21.47,24.1524177 C21.178,24.3354152 21,24.6554107 21,25.0004058 L21,38.0002239 C21,38.351219 21.185,38.6772144 21.485,38.8572119 L31.485,44.857128 C31.789,45.0401254 32.167,45.0481253 32.479,44.8781277 L42.988,39.1462079 L48.035,42.0291675 L32,51.8280304 Z M50.496,41.1321801 L43.496,37.1322361 C43.194,36.9592385 42.825,36.9562385 42.521,37.1222362 L32.023,42.8481561 L23,37.4342318 L23,25.5543981 L30.53,20.848464 C30.822,20.6654665 31,20.345471 31,20.0004758 L31,11.0006018 C31,10.6366069 30.803,10.3026115 30.484,10.125614 C30.168,9.9486165 29.778,9.95961634 29.47,10.1526136 L13.47,20.1524737 C13.178,20.3354711 13,20.6554667 13,21.0004618 L13,42.0001679 C13,42.3481631 13.182,42.6711585 13.479,42.854156 L31.479,53.854002 C31.639,53.9510007 31.819,54 32,54 C32.181,54 32.361,53.9510007 32.521,53.854002 L50.521,42.854156 C50.823,42.6691586 51.005,42.3391632 51.0001004,41.9851681 C50.995,41.6321731 50.803,41.3071776 50.496,41.1321801 L50.496,41.1321801 Z" id="A39i10Amazon-Elastic-Container-Service_Icon_48_Squid" fill="#FFFFFF"></path> </g></g></g>
+  <text x="825" y="161" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">業務アプリ・ワーカー</text>
+  <text x="825" y="178" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">トランザクションの初めに</text>
+  <text x="825" y="195" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">SET LOCAL で 1 社を渡す</text>
+  <text x="825" y="212" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">終われば消えるので、</text>
+  <text x="825" y="229" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">接続を使い回しても</text>
+  <text x="825" y="246" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">前の会社が残らない</text>
+  <text x="825" y="263" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">渡し忘れは 0 件になる</text>
+  <path d="M990.0,55.0 A135.0,7.0 0 0 1 1260.0,55.0 V211.0 A135.0,7.0 0 0 1 990.0,211.0 Z" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/><path d="M990.0,55.0 A135.0,7.0 0 0 0 1260.0,55.0" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
+  <g><title>Amazon Aurora</title><rect x="996.0" y="116.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(999.1,119.1) scale(0.24688) translate(-0,-0)"><g id="A39i11Icon-Architecture/48/Arch_Amazon-Aurora_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="A39i11Icon-Architecture-BG/48/Database" fill="#C925D1"> <rect id="A39i11Rectangle" x="0" y="0" width="64" height="64"></rect> </g> <path d="M36.2132007,16.011332 L34.1968006,16.011332 L34.1968006,14.005666 L36.2132007,14.005666 L36.2132007,12 L38.2296008,12 L38.2296008,14.005666 L40.2460008,14.005666 L40.2460008,16.011332 L38.2296008,16.011332 L38.2296008,18.016998 L36.2132007,18.016998 L36.2132007,16.011332 Z M45.2870009,24.033996 L43.2706009,24.033996 L43.2706009,22.02833 L45.2870009,22.02833 L45.2870009,20.022664 L47.303401,20.022664 L47.303401,22.02833 L49.319801,22.02833 L49.319801,24.033996 L47.303401,24.033996 L47.303401,25.036829 L47.303401,26.039662 L45.2870009,26.039662 L45.2870009,25.036829 L45.2870009,24.033996 Z M41.8530716,46.6739539 C40.357911,43.3816532 37.3706143,40.4112618 34.0606936,38.9240605 C37.3706143,37.4368591 40.357911,34.4654649 41.8530716,31.1731642 C43.3472241,34.4654649 46.3345208,37.4368591 49.6444415,38.9240605 C46.3345208,40.4112618 43.3472241,43.3816532 41.8530716,46.6739539 L41.8530716,46.6739539 Z M53.9918,37.9212275 C48.790496,37.9212275 42.8612717,32.0225637 42.8612717,26.8499511 C42.8612717,26.2953845 42.4095981,25.8471181 41.8530716,25.8471181 C41.295537,25.8471181 40.8448716,26.2953845 40.8448716,26.8499511 C40.8448716,32.0225637 34.9156473,37.9212275 29.7143433,37.9212275 C29.1568087,37.9212275 28.7061433,38.3694938 28.7061433,38.9240605 C28.7061433,39.4776243 29.1568087,39.9268935 29.7143433,39.9268935 C34.9156473,39.9268935 40.8448716,45.8245544 40.8448716,50.997167 C40.8448716,51.5507308 41.295537,52 41.8530716,52 C42.4095981,52 42.8612717,51.5507308 42.8612717,50.997167 C42.8612717,45.8245544 48.790496,39.9268935 53.9918,39.9268935 C54.5493346,39.9268935 55,39.4776243 55,38.9240605 C55,38.3694938 54.5493346,37.9212275 53.9918,37.9212275 L53.9918,37.9212275 Z M22.6025003,18.016998 C29.4522113,18.016998 33.1886006,20.004613 33.1886006,21.025497 C33.1886006,22.046381 29.4522113,24.033996 22.6025003,24.033996 C15.7527894,24.033996 12.0164001,22.046381 12.0164001,21.025497 C12.0164001,20.004613 15.7527894,18.016998 22.6025003,18.016998 L22.6025003,18.016998 Z M22.2526549,33.1667962 C17.2398844,33.1667962 13.6315365,32.1037932 12.0164001,30.9776118 L12.0164001,23.8635144 C14.3826455,25.2965628 18.503159,26.039662 22.6025003,26.039662 C26.7018416,26.039662 30.8223552,25.2965628 33.1886006,23.8635144 L33.1886006,30.3478326 C32.1733432,31.7538045 27.9419277,33.1667962 22.2526549,33.1667962 L22.2526549,33.1667962 Z M33.1886006,45.9749793 C33.1886006,47.4100333 29.0630461,49.4949232 22.5984675,49.4949232 C16.13893,49.4949232 12.0164001,47.4100333 12.0164001,45.9749793 L12.0164001,41.5675283 C14.2737599,42.9223557 18.0303132,43.7597212 22.2919747,43.7597212 C25.2339024,43.7597212 28.0780347,43.346554 30.3011157,42.5944293 L29.6508267,40.6960664 C27.6324103,41.3779928 25.0181476,41.7540552 22.2919747,41.7540552 C16.9011292,41.7540552 13.0397231,40.3520947 12.0164001,38.9932559 L12.0164001,33.2871362 C14.4270063,34.4634593 18.1291168,35.1724622 22.2526549,35.1724622 C26.1735448,35.1724622 30.5934937,34.4474139 33.1886006,32.9030511 L33.1886006,35.0651591 L35.2050007,35.0651591 L35.2050007,21.025497 C35.2050007,17.7331963 28.8654389,16.011332 22.6025003,16.011332 C16.3395618,16.011332 10,17.7331963 10,21.025497 L10,45.9749793 C10,49.5641186 16.4907918,51.5005892 22.5984675,51.5005892 C28.7101761,51.5005892 35.2050007,49.5641186 35.2050007,45.9749793 L35.2050007,43.0878231 L33.1886006,43.0878231 L33.1886006,45.9749793 Z" id="A39i11Amazon-Aurora_Icon_48_Squid" fill="#FFFFFF"></path> </g></g></g>
+  <g><title>PostgreSQL</title><rect x="996.0" y="141.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(999.1,144.1) scale(0.65833) translate(-0,-0)"><g fill="#4169E1"><path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/></g></g></g>
+  <text x="1139" y="110.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">Aurora PostgreSQL</text>
+  <text x="1139" y="127.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">RLS が自社の行だけに絞る</text>
+  <text x="1139" y="144.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">条件の書き忘れでも漏れない</text>
+  <text x="1139" y="161.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">一意・外部キー・索引にも</text>
+  <text x="1139" y="178.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">tenant_id を入れる</text>
+  <rect x="1185.2" y="36" width="70.8" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="1220.6" y="49.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決 Q-03</text>
+  <rect x="990" y="228" width="270" height="50" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <g><title>Amazon S3</title><rect x="996.0" y="242.0" width="22.0" height="22.0" rx="4.4" fill="#ffffff" stroke="var(--border)" stroke-width="1"/><g transform="translate(999.1,245.1) scale(0.24688) translate(-0,-0)"><g id="A39i12Icon-Architecture/48/Arch_Amazon-Simple-Storage-Service_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="A39i12Icon-Architecture-BG/48/Storage" fill="#7AA116"> <rect id="A39i12Rectangle" x="0" y="0" width="64" height="64"></rect> </g> <g id="A39i12Icon-Service/48/Amazon-Simple-Storage-Service_48" transform="translate(10.999800, 10.000200)" fill="#FFFFFF"> <path d="M36.759,23.948 L36.993,22.131 C39.166,23.385 39.842,24.121 40.037,24.424 C39.713,24.485 38.832,24.509 36.759,23.948 L36.759,23.948 Z M19.5,11 C9.125,11 2.382,8.488 2,6.696 L2,6.511 C2.349,5.392 8.14,2 19.5,2 C30.84,2 36.632,5.381 37,6.505 L37,6.616 C36.724,8.446 29.961,11 19.5,11 L19.5,11 Z M34.818,23.362 C30.053,21.797 23.912,18.979 21.594,17.888 C21.535,16.786 20.628,15.906 19.512,15.906 C18.358,15.906 17.418,16.845 17.418,18 C17.418,19.154 18.358,20.094 19.512,20.094 C19.969,20.094 20.389,19.942 20.733,19.693 C23.132,20.822 29.619,23.798 34.558,25.38 L32.837,38.724 C32.583,40.352 27.919,42 19.497,42 C11.072,42 6.405,40.352 6.155,38.751 L2.435,9.814 C5.945,11.915 12.749,13 19.5,13 C26.25,13 33.054,11.915 36.565,9.815 L34.818,23.362 Z M39,6.5 C39,3.431 30.661,0 19.5,0 C8.339,0 -3.55271368e-15,3.431 -3.55271368e-15,6.5 L-3.55271368e-15,7.043 L4.174,39.033 C4.875,43.516 15.123,44 19.497,44 C23.869,44 34.113,43.516 34.818,39.007 L36.501,25.947 C37.778,26.279 38.812,26.456 39.616,26.455 C40.606,26.455 41.273,26.203 41.697,25.697 C42.047,25.281 42.185,24.756 42.085,24.221 C41.857,23 40.403,21.712 37.37,20.044 L37.27,19.989 L39,7.044 L39,6.5 Z" id="A39i12Amazon-Simple-Storage-Service-Icon_48_Squid"></path> </g> </g></g></g>
+  <text x="1139" y="249.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">S3・暗号鍵</text>
+  <text x="1139" y="266.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">置き場所の頭にテナントを入れる</text>
+  <rect x="990" y="288" width="270" height="110" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="1125" y="331" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">イベント・ログ・分析・AI の文脈</text>
+  <text x="1125" y="348" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">どの行にもテナントを付ける</text>
+  <text x="1125" y="365" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">AI に渡す前に、DB の側で絞る</text>
+  <text x="14" y="435" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">1 社の負荷を広げない</text>
+  <text x="14" y="454" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">①〜④ と別に、3 か所で抑える</text>
+  <rect x="346" y="416" width="290" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="491" y="436.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">レート制限</text>
+  <text x="491" y="453.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">1 社ごとの、時間あたりの呼び出し</text>
+  <rect x="702" y="416" width="248" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="826" y="436.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">ジョブの順番</text>
+  <text x="826" y="453.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">待ちの長い会社から 1 件ずつ</text>
+  <rect x="990" y="416" width="270" height="48" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="1125" y="436.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">1 つの問い合わせの上限</text>
+  <text x="1125" y="453.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">超えたら打ち切る</text>
+  <text x="14" y="505" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">アイコンの</text>
+  <text x="14" y="523" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">説明</text>
+  <text x="162" y="501" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">Amazon Cognito</text>
+  <text x="162" y="517" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">ログインを受け持ち、トークンを出す</text>
+  <text x="540" y="501" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">OpenID Connect</text>
+  <text x="540" y="517" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">会社のアカウントで入るための、共通の決まり</text>
+  <text x="918" y="501" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">Claude</text>
+  <text x="918" y="517" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">Anthropic の AI。頼まれた仕事のために API を呼ぶ</text>
+  <text x="162" y="536" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">AWS Transfer Family</text>
+  <text x="162" y="552" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">取引先とのファイルの受け渡しを受け持つ</text>
+  <text x="540" y="536" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">PostgreSQL</text>
+  <text x="540" y="552" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">無償のデータベース。ジョブの列も、ここの表に置く</text>
+  <text x="918" y="536" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">Amazon EventBridge</text>
+  <text x="918" y="552" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">出来事の知らせを、要る相手へ配る</text>
+  <text x="162" y="571" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">Amazon ECS</text>
+  <text x="162" y="587" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">プログラムを動かし続ける。受付と業務アプリを置く</text>
+  <text x="540" y="571" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">Amazon Aurora</text>
+  <text x="540" y="587" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">AWS が運用を受け持つ DB。業務のデータを置く</text>
+  <text x="918" y="571" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">Amazon S3</text>
+  <text x="918" y="587" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">ファイルの倉庫。証憑や、受け取ったファイルを置く</text>
+  <text x="10" y="616" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
+  <path d="M50.0,606.0 A13.0,4.0 0 0 1 76.0,606.0 V618.0 A13.0,4.0 0 0 1 50.0,618.0 Z" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/><path d="M50.0,606.0 A13.0,4.0 0 0 0 76.0,606.0" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="82" y="616" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">データベース</text>
+  <rect x="172.0" y="604" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="204" y="616" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">守りの要</text>
+  <rect x="270.0" y="603" width="36" height="18" rx="9" fill="var(--bg2)" stroke="var(--warn)" stroke-width="1.4"/>
+  <text x="288.0" y="616.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">未決</text>
+  <text x="312" y="616" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">未決。番号は台帳の番号（DB を共有する形は仮置き）</text>
+  <path d="M626.88 612 L660.88 612" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aA39)"/>
+  <text x="666.88" y="616" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">テナントが渡る向き</text>
+</svg>
+</div>
+<!-- /diagram:a-39 -->
+<details>
+<summary>決まっていないこと 12 件（この頁は、どれも決めない）</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>番号</th><th>問い</th><th>効く章</th></tr></thead><tbody>
+<tr><td>Q-03</td><td>分離の水準（完全に分ける / 共有 / 中間）</td><td>全部。変わる章は §1.3</td></tr>
+<tr><td>Q-36</td><td>「1 社だけ昨日に戻す」に応えるか</td><td>§1・§6</td></tr>
+<tr><td>Q-01</td><td>顧客が改修できる範囲</td><td>§1.2</td></tr>
+<tr><td>Q-32</td><td>分析基盤に何を使うか</td><td>§4</td></tr>
+<tr><td>N1・N16</td><td>全社共通の表の置き場所と、更新のしかた</td><td>§3</td></tr>
+<tr><td>N15</td><td>表の変更を当てる道具</td><td>§3・§6</td></tr>
+<tr><td>N56</td><td>テナントの単位（グループ会社・複数の会社を見る会計事務所）</td><td>§2・§7</td></tr>
+<tr><td>N57</td><td>専用の DB にする条件</td><td>§1・§6</td></tr>
+<tr><td>N58</td><td>会社ごとの上限の値</td><td>§5</td></tr>
+<tr><td>N59</td><td>自社の担当が顧客のデータを見るときの入り方と記録</td><td>§2</td></tr>
+<tr><td>N60</td><td>テナントの一覧の持ち主と置き場所</td><td>§6</td></tr>
+<tr><td>N61</td><td>解約した会社のデータを、いつまで持ち、どう消すか</td><td>§7</td></tr>
+</tbody></table></div>
+</details>
+<p><strong>根拠の印</strong>。表の「根拠」の列は、次の 5 つで書く。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>印</th><th>意味</th></tr></thead><tbody>
+<tr><td>公式</td><td>製品の公式の文書の原文で確かめた（一覧は「出典」）</td></tr>
+<tr><td>実測</td><td>手元の PostgreSQL 17.12 と 16 で動かした（§8）</td></tr>
+<tr><td>記事</td><td>実務の記事に書いてある</td></tr>
+<tr><td>動画</td><td>考え方の元にした動画の主張（自動字幕の要点経由）</td></tr>
+<tr><td>案</td><td>この頁の提案。合意も実装もしていない</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h1">1. 前提と推す形</h2>
+<p><strong>この頁は「1 つの DB を共有し、RLS で分ける」という仮置きの上に書く。</strong> 仮置きの元は <a href="03-infrastructure.html">インフラ構成</a> §0 にある。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>扱い</th><th>中身</th></tr></thead><tbody>
+<tr><td>決定</td><td>本番は AWS、PoC 段階は Vercel（D-12）。DB は、理由が無ければ PostgreSQL（D-21）</td></tr>
+<tr><td>仮置き</td><td>1 つの DB を共有し、RLS で分ける（Q-03・Q-36 が未決）</td></tr>
+<tr><td>案</td><td>条件に合う会社だけ専用の DB にする（§1.2）。入口・DB の外・負荷・移し方の決まり（§2〜§7）</td></tr>
+</tbody></table></div>
+<h3>1.1 4 つの分け方</h3>
+<p><strong>図 E-03</strong> 会社の分け方 4 つの比較</p>
+<p>上の段はデータの入る所、下の段は 5 つの観点の比べである。太い枠が推す案を示す。</p>
+<!-- diagram:e-03 -->
+<div class="fig wide" style="--vb:1260">
+<svg viewBox="0 -28 1260 564" class="fit" data-name="14" role="img" aria-label="会社の分け方 4 つの比較。左から、会社ごとの DB（サイロ）、会社ごとのスキーマ、同じ表を分ける（プール）、共有と専用を混ぜる（ブリッジ。この頁が推す案で、決定ではない。Q-03）。上の段は、A 社・B 社・C 社のデータがどこに入るか。下の段は、他社が見える事故、1 社の負荷、表の変更、費用と手間、1 社だけ戻す、の 5 つで比べる。" style="width:100%;height:auto;min-width:1084px;max-width:1084px;display:block;margin:0 auto;overflow:visible;font-family:inherit">
+  <defs><marker id="aE03" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="bE03" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="var(--muted)"/></marker></defs>
+  <rect x="974" y="0" width="282" height="496" rx="6" fill="color-mix(in srgb,var(--accent) 7%,var(--bg2))" stroke="var(--accent)" stroke-width="2.4"/>
+  <rect x="400" y="116" width="278" height="90" rx="10" fill="var(--bg4)" stroke="var(--muted)"/>
+  <path d="M0 448 H1260" stroke="var(--border)" stroke-width="1"/>
+  <path d="M0 390 H1260" stroke="var(--border)" stroke-width="1"/>
+  <path d="M0 332 H1260" stroke="var(--border)" stroke-width="1"/>
+  <path d="M0 274 H1260" stroke="var(--border)" stroke-width="1"/>
+  <path d="M0 216 H1260" stroke="var(--border)" stroke-width="1"/>
+  <path d="M157 86 L157 124" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aE03)"/>
+  <path d="M251 86 L251 124" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aE03)"/>
+  <path d="M345 86 L345 124" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aE03)"/>
+  <path d="M445 86 L445 128" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aE03)"/>
+  <path d="M539 86 L539 128" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aE03)"/>
+  <path d="M633 86 L633 128" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aE03)"/>
+  <path d="M733 86 L733 104 L827 104 L827 124" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aE03)"/>
+  <path d="M827 86 L827 124" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aE03)"/>
+  <path d="M921 86 L921 104 L827 104 L827 124" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+  <path d="M1021 86 L1021 104 L1068 104 L1068 124" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aE03)"/>
+  <path d="M1115 86 L1115 104 L1068 104 L1068 124" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+  <path d="M1209 86 L1209 124" fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#aE03)"/>
+  <text x="251" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)" class="nm">会社ごとの DB</text>
+  <text x="251" y="43" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">サイロ</text>
+  <text x="539" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)" class="nm">会社ごとのスキーマ</text>
+  <text x="539" y="43" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">AWS の資料で呼び方が割れる</text>
+  <text x="827" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)" class="nm">同じ表を分ける</text>
+  <text x="827" y="43" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">プール。今の仮置き</text>
+  <text x="1115" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)" class="nm">共有と専用を混ぜる</text>
+  <text x="1115" y="43" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">ブリッジ。推す案（Q-03 は未決）</text>
+  <text x="8" y="76" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">使う会社</text>
+  <text x="8" y="150" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">データの</text>
+  <text x="8" y="168" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">入る所</text>
+  <rect x="118" y="58" width="78" height="28" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="157" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">A 社</text>
+  <rect x="212" y="58" width="78" height="28" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="251" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">B 社</text>
+  <rect x="306" y="58" width="78" height="28" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="345" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">C 社</text>
+  <rect x="406" y="58" width="78" height="28" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="445" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">A 社</text>
+  <rect x="500" y="58" width="78" height="28" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="539" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">B 社</text>
+  <rect x="594" y="58" width="78" height="28" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="633" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">C 社</text>
+  <rect x="694" y="58" width="78" height="28" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="733" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">A 社</text>
+  <rect x="788" y="58" width="78" height="28" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="827" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">B 社</text>
+  <rect x="882" y="58" width="78" height="28" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="921" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">C 社</text>
+  <rect x="982" y="58" width="78" height="28" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="1021" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">A 社</text>
+  <rect x="1076" y="58" width="78" height="28" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="1115" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">B 社</text>
+  <rect x="1170" y="58" width="78" height="28" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="1209" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">C 社</text>
+  <path d="M118.0,131.0 A39.0,7.0 0 0 1 196.0,131.0 V195.0 A39.0,7.0 0 0 1 118.0,195.0 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.3"/><path d="M118.0,131.0 A39.0,7.0 0 0 0 196.0,131.0" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="157" y="166" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">DB</text>
+  <text x="157" y="183" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">A 社だけ</text>
+  <path d="M212.0,131.0 A39.0,7.0 0 0 1 290.0,131.0 V195.0 A39.0,7.0 0 0 1 212.0,195.0 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.3"/><path d="M212.0,131.0 A39.0,7.0 0 0 0 290.0,131.0" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="251" y="166" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">DB</text>
+  <text x="251" y="183" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">B 社だけ</text>
+  <path d="M306.0,131.0 A39.0,7.0 0 0 1 384.0,131.0 V195.0 A39.0,7.0 0 0 1 306.0,195.0 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.3"/><path d="M306.0,131.0 A39.0,7.0 0 0 0 384.0,131.0" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="345" y="166" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">DB</text>
+  <text x="345" y="183" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">C 社だけ</text>
+  <text x="539" y="198" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">1 つの DB</text>
+  <rect x="406" y="128" width="78" height="50" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="445" y="149.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">スキーマ</text>
+  <text x="445" y="166.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">A 社だけ</text>
+  <rect x="500" y="128" width="78" height="50" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="539" y="149.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">スキーマ</text>
+  <text x="539" y="166.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">B 社だけ</text>
+  <rect x="594" y="128" width="78" height="50" rx="4" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.2"/>
+  <text x="633" y="149.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">スキーマ</text>
+  <text x="633" y="166.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">C 社だけ</text>
+  <path d="M694.0,131.0 A133.0,7.0 0 0 1 960.0,131.0 V195.0 A133.0,7.0 0 0 1 694.0,195.0 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.3"/><path d="M694.0,131.0 A133.0,7.0 0 0 0 960.0,131.0" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="827" y="157.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">1 つの DB・同じ表</text>
+  <text x="827" y="174.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">tenant_id で分け、</text>
+  <text x="827" y="191.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">RLS で自社の行に絞る</text>
+  <path d="M982.0,131.0 A86.0,7.0 0 0 1 1154.0,131.0 V195.0 A86.0,7.0 0 0 1 982.0,195.0 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.3"/><path d="M982.0,131.0 A86.0,7.0 0 0 0 1154.0,131.0" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="1068" y="157.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">共有の DB</text>
+  <text x="1068" y="174.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">A 社と B 社</text>
+  <text x="1068" y="191.5" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">中はプールと同じ</text>
+  <path d="M1170.0,131.0 A39.0,7.0 0 0 1 1248.0,131.0 V195.0 A39.0,7.0 0 0 1 1170.0,195.0 Z" fill="var(--bg2)" stroke="var(--muted)" stroke-width="1.3"/><path d="M1170.0,131.0 A39.0,7.0 0 0 0 1248.0,131.0" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+  <text x="1209" y="166" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" class="nm">専用</text>
+  <text x="1209" y="183" text-anchor="middle" font-size="12" font-weight="400" fill="var(--muted)">C 社だけ</text>
+  <text x="8" y="241" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">他社が見える</text>
+  <text x="8" y="259" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">事故</text>
+  <text x="124" y="240" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">起きにくい</text>
+  <text x="124" y="259" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">DB が別なので、条件が要らない</text>
+  <text x="412" y="240" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">起こりうる</text>
+  <text x="412" y="259" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">スキーマの選び間違いで見える</text>
+  <text x="700" y="240" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">起こりうる → RLS で防ぐ</text>
+  <text x="700" y="259" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">付け忘れは CI で止める</text>
+  <text x="988" y="240" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">共有の側は、プールと同じ守り</text>
+  <text x="988" y="259" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">専用の側にも同じ RLS を付ける</text>
+  <text x="8" y="307" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">1 社の負荷</text>
+  <text x="124" y="298" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">広がりにくい</text>
+  <text x="124" y="317" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">DB の資源が分かれる</text>
+  <text x="412" y="298" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">広がる</text>
+  <text x="412" y="317" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">同じ DB の資源を取り合う</text>
+  <text x="700" y="298" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">広がる → 5 章の 3 つで抑える</text>
+  <text x="700" y="317" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">DB の資源は取り合う</text>
+  <text x="988" y="298" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">重い会社を専用へ出せる</text>
+  <text x="988" y="317" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">共有の側はプールと同じ</text>
+  <text x="8" y="365" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">表の変更</text>
+  <text x="124" y="356" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">会社の数だけ当てる</text>
+  <text x="124" y="375" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">途中で失敗した会社が残る</text>
+  <text x="412" y="356" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">会社の数だけ当てる</text>
+  <text x="412" y="375" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">途中で失敗した会社が残る</text>
+  <text x="700" y="356" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">1 回で全社</text>
+  <text x="700" y="375" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">1 社ずつ順には出せない</text>
+  <text x="988" y="356" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">共有 1 回 ＋ 専用の数だけ</text>
+  <text x="988" y="375" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">当てる順番が要る（6 章）</text>
+  <text x="8" y="423" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">費用と手間</text>
+  <text x="124" y="414" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">会社の数だけ増える</text>
+  <text x="124" y="433" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">金額は未試算</text>
+  <text x="412" y="414" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">DB は 1 つ、表は会社の数だけ</text>
+  <text x="412" y="433" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">金額は未試算</text>
+  <text x="700" y="414" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">一番増えにくい</text>
+  <text x="700" y="433" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">金額は未試算</text>
+  <text x="988" y="414" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">専用にした会社の分だけ増える</text>
+  <text x="988" y="433" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">金額は未試算</text>
+  <text x="8" y="473" text-anchor="start" font-size="14" font-weight="700" fill="var(--text)">1 社だけ戻す</text>
+  <text x="8" y="491" text-anchor="start" font-size="12" font-weight="400" fill="var(--muted)">（Q-36）</text>
+  <text x="124" y="477" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">DB ごと戻せる</text>
+  <text x="412" y="477" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">DB の復元だけではできない</text>
+  <text x="700" y="477" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">DB の復元だけではできない</text>
+  <text x="988" y="477" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">専用の会社だけ、DB ごと戻せる</text>
+  <text x="10" y="524" text-anchor="start" font-size="12" font-weight="700" fill="var(--muted)">凡例</text>
+  <path d="M50.0,514.0 A13.0,4.0 0 0 1 76.0,514.0 V526.0 A13.0,4.0 0 0 1 50.0,526.0 Z" fill="color-mix(in srgb,var(--accent) 14%,var(--bg2))" stroke="var(--accent)" stroke-width="1.2"/><path d="M50.0,514.0 A13.0,4.0 0 0 0 76.0,514.0" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
+  <text x="82" y="524" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">データベース</text>
+  <rect x="172.0" y="512" width="26" height="16" rx="3" fill="var(--bg2)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="204" y="524" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">この頁が推す案（決定ではない）</text>
+  <path d="M402.0 520 L436.0 520" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#aE03)"/>
+  <text x="442" y="524" text-anchor="start" font-size="12" font-weight="400" fill="var(--text)">会社のデータが入る先</text>
+</svg>
+</div>
+<!-- /diagram:e-03 -->
+<p><strong>「ブリッジ」は、専用と共有が混ざった形の意味で使う。</strong> AWS の資料の中でも、呼び方が 2 つある。</p>
+<details>
+<summary>補足: AWS の資料での呼び方の違い</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>資料</th><th>ブリッジの意味</th></tr></thead><tbody>
+<tr><td>AWS Well-Architected の SaaS Lens（この頁はこちらにそろえる）</td><td>一部を専用、一部を共有にした、混ざった形。例はサービスごとの混ぜ方で、会社ごとの混ぜ方に当てたのはこの頁の読みである</td></tr>
+<tr><td>AWS Database Blog</td><td>1 つの DB の中で、会社ごとにスキーマを分ける形。この頁では「会社ごとのスキーマ」と書き、別の行にする</td></tr>
+</tbody></table></div>
+</details>
+<h3>1.2 推す案と、採らない案</h3>
+<p><strong>標準は共有、条件に合う会社だけ専用の DB、を推す（案）。</strong> その条件は未決である（N57）。表の形とプログラムは、どの会社も同じにする。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>形</th><th>扱い</th><th>理由</th></tr></thead><tbody>
+<tr><td>共有と専用を混ぜる</td><td><strong>推す</strong></td><td>大半の会社は 1 回の変更で済む。重い会社と、1 社だけ戻したい会社（Q-36）の逃げ道が残る</td></tr>
+<tr><td>全社を共有だけにする</td><td>次点</td><td>一番単純。ただし、専用を求める会社に答えが無い</td></tr>
+<tr><td>全社を会社ごとの DB にする</td><td>採らない</td><td>会社の数だけ DB を運用する（<a href="03-infrastructure.html">インフラ構成</a> §9）。採らないのは全社分で、一部の会社だけ専用にする形とは別である</td></tr>
+<tr><td>会社ごとのスキーマ</td><td>採らない</td><td>表の変更を会社の数だけ当てるのに、DB の資源は分かれない</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>「会社ごとの改造はしない」と、顧客が改修できる仕組み（D-02）は両立する見込みである（案）。</strong> 顧客が足した項目は、どの会社も同じ形の <code>ext</code> の表に、行として入れる（<a href="02-system.html">システム構成</a> §6）。本体の列を足さないので、表の形は全社で同じまま保てる。任意の表まで許すと崩れるので、範囲（Q-01）が条件になる</li>
+<li><strong>共有の弱い所</strong>: 共有の DB が止まると、そこに居る会社が全部止まる。会社が増えたら、共有の DB も 2 つ以上に分ける（§6）</li>
+</ul>
+<h3>1.3 Q-03 が別の答えになったとき、変わる章</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Q-03 の答え</th><th>変わる章</th><th>変わらない章</th></tr></thead><tbody>
+<tr><td>共有だけ</td><td>§6 の専用の DB を外す</td><td>§2〜§5・§7・§8</td></tr>
+<tr><td>会社ごとのスキーマ</td><td>§3 のポリシーをスキーマの切り替えに、§6 の版の当て方を会社の数だけに書き直す</td><td>§2・§4・§5</td></tr>
+<tr><td>会社ごとの DB</td><td>§3 の RLS は二重の守りに下がる。§5 のジョブの順番は要らなくなり、§6 の版の当て方が中心になる</td><td>§2・§4</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h2">2. テナントを確定する</h2>
+<p><strong>テナントは、利用者や相手が書き換えられない物から決め、決まらなければ止める。</strong> 既定のテナントは置かない。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>入口</th><th>何から決めるか</th><th>だれが確かめるか</th><th>決まらないとき</th></tr></thead><tbody>
+<tr><td>画面・API</td><td><a href="#terms-login">トークン</a>の中のテナント。URL・画面・ヘッダの値は使わない</td><td>API ゲートウェイ。署名・発行者・宛先・期限・種類を見る</td><td>401 で止める</td></tr>
+<tr><td>企業の ID での入口（SAML / OIDC）</td><td>どの接続から入ったか。接続 1 つに 1 社を、開設のときに結ぶ</td><td>トークンを出す直前の処理（§2.1）</td><td>トークンを出さない</td></tr>
+<tr><td>外部からの通知（Webhook）</td><td>会社ごとに分けた受け口。中身の会社の番号は、署名を確かめた後の照合だけに使う</td><td>受け口の処理</td><td>受け取らず、記録だけ残す</td></tr>
+<tr><td>ファイル取込</td><td>置き場所（会社ごとの頭）。ファイルの中の会社の番号は照合だけに使う</td><td>取込ワーカー</td><td>1 件も入れず、保留に置く</td></tr>
+<tr><td>ジョブ</td><td>ジョブの行の <code>tenant_id</code></td><td>積むときに RLS、動かすときにワーカー</td><td>失敗にする</td></tr>
+<tr><td>定期の処理</td><td>テナントの一覧を 1 社ずつ読み、会社ごとの子のジョブに分ける</td><td>起動の処理</td><td>その会社を飛ばし、知らせる</td></tr>
+<tr><td>イベント</td><td>送信待ちの行の <code>tenant_id</code> を、中継が封筒に写す</td><td>受け手</td><td>退避のキューへ送る</td></tr>
+<tr><td>顧客の拡張</td><td>呼び出した利用者のトークンを引き継ぐ。DB の接続は渡さない</td><td>API ゲートウェイ</td><td>401 で止める</td></tr>
+<tr><td>AI エージェント</td><td>依頼した利用者のトークン。AI の出力や、道具の引数にテナントを持たせない</td><td>API ゲートウェイ</td><td>401 で止める</td></tr>
+<tr><td>自社の担当</td><td><strong>未決（N59）</strong>。案は §2.2</td><td><span class="badge b-mute">—</span></td><td>入れない</td></tr>
+</tbody></table></div>
+<p>上の表は、全部この頁の案である。「URL や画面の値から取らない」は動画の主張に沿う。</p>
+<h3>2.1 トークンにテナントを入れる</h3>
+<p><strong>トークンを出す直前の処理（Cognito の Lambda）で、アクセストークンに入れる形を推す（案）。</strong> 企業の ID で入る会社でも、同じ形で動かせるためである。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>入れ方</th><th>ID トークン</th><th>アクセストークン</th><th>注意（根拠: 公式）</th></tr></thead><tbody>
+<tr><td>利用者の属性 <code>custom:tenant_id</code> に書いておく</td><td>入る（文字列）</td><td>そのままでは入らない</td><td>何も指定しないと、アプリから全部の属性を書ける。本人が自分のテナントを変えられるので、全部のアプリの書き込みの権限から外す</td></tr>
+<tr><td><strong>出す直前の Lambda で足す（推す）</strong></td><td>入れられる</td><td>入れられる</td><td>アクセストークンに足すには、料金のプランが Essentials か Plus であること。新しく作るユーザープールの既定は Essentials である</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>企業の ID の側の属性を、テナントの属性に写さない。</strong> 相手の会社が、自分のテナントを書けることになる。変更できない設定の属性に写すと、2 回目のサインインが失敗する（公式）</li>
+<li>Lambda は、どの接続から入ったかでテナントの一覧を引く。Lambda でその値が読めるかと、料金は未確認である（<a href="../verification-items.html">確認事項一覧</a> の AR-18-5・AR-18-6）</li>
+<li>1 人が複数の会社を見る場合（会計事務所など）は、トークンに 1 社しか入らないと足りない。テナントの単位（N56）と一緒に決める</li>
+</ul>
+<h3>2.2 自社の担当が入るとき（案。N59）</h3>
+<p><strong>顧客と同じ RLS の中に、期限を切って 1 社ずつ入る形を推す。</strong> 全社が見える入口は作らない。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>順</th><th>すること</th></tr></thead><tbody>
+<tr><td>1</td><td>理由と会社と期限を書いて申請し、別の人が認める</td></tr>
+<tr><td>2</td><td>1 社だけのテナントが入ったトークンを、期限つきで出す</td></tr>
+<tr><td>3</td><td>画面も DB も、利用者と同じ経路と同じ RLS を通る</td></tr>
+<tr><td>4</td><td>だれが・いつ・どの会社の・何を見たかを、消せない記録に残す</td></tr>
+</tbody></table></div>
+<p>全社に触れる管理の入口を、インフラ・通信の経路・アプリの各層で重ねて守る例がある（記事）。</p>
+<hr>
+<h2 id="h3">3. DB で守る</h2>
+<p><strong>SQL に条件を書き忘れても、他社の行は返らない形にする。</strong> ポリシーのひな形・ロール・キーの 3 つで守る。</p>
+<h3>3.1 表は 3 種類に分ける</h3>
+<p><strong>「全部の表に <code>tenant_id</code>」ではなく、表の種類で決める（案）。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>種類</th><th>例</th><th><code>tenant_id</code></th><th>RLS</th><th>アプリの権限</th></tr></thead><tbody>
+<tr><td>テナントの表</td><td>受注・得意先・履歴・ジョブ・送信待ちイベント</td><td>持つ（空を許さない）</td><td>付ける</td><td>読み書き。履歴は足すだけ</td></tr>
+<tr><td>全社共通の表</td><td>税率・通貨・祝日（N1・N16）</td><td>持たない</td><td>付けない</td><td>読むだけ</td></tr>
+<tr><td>テナントの一覧</td><td>会社・契約の種類・接続先</td><td>行そのものがテナント</td><td>付ける。自社の 1 行だけ見える</td><td>読むだけ</td></tr>
+</tbody></table></div>
+<p>全社共通の表は、別のスキーマ <code>ref</code> に置く案（<a href="05-data-future.html">データの置き場所と管理</a> §2.4 の案 a）で書く。スキーマが違えば、検査が「例外の表」を名前でなく場所で見分けられる。</p>
+<h3>3.2 ロールとポリシーのひな形</h3>
+<p><strong>アプリは、表の所有者でなく、RLS を素通りできないロールでつなぐ。</strong> ひな形は、次の 4 つをする。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>すること</th><th>何を守るか</th></tr></thead><tbody>
+<tr><td>ロールを 3 つに分ける（表の所有者・アプリ・ジョブを選ぶだけ）</td><td>アプリが、自分で守りを外せない</td></tr>
+<tr><td>主キー・一意・外部キー・索引の先頭に <code>tenant_id</code> を入れる</td><td>他社の番号とぶつからず、他社の行とも結べない</td></tr>
+<tr><td>表ごとに、RLS を有効にし、FORCE を付け、ポリシーを 1 つ置く</td><td>読む・書くのどちらも、自社の行だけになる</td></tr>
+<tr><td>アプリは、トランザクションの初めにテナントを渡す</td><td>渡した会社の行だけが見え、終われば消える</td></tr>
+</tbody></table></div>
+<details>
+<summary>参考ひな形: ロールとポリシーの SQL</summary>
+<p>上から順に、そのまま動く（実測）。</p>
+<pre><code>-- ロール。アプリ用は「所有者でない」「RLS を素通りできない」の 2 つを満たす
+CREATE ROLE gn_owner    NOLOGIN NOSUPERUSER NOBYPASSRLS;  -- 表の所有者（移行用）
+CREATE ROLE gn_app      LOGIN   NOSUPERUSER NOBYPASSRLS;  -- 業務アプリ・ワーカー
+CREATE ROLE gn_dispatch LOGIN   NOSUPERUSER NOBYPASSRLS;  -- ジョブを選ぶだけ（§5.2）</code></pre>
+<pre><code>-- テナントの表のひな形。表は所有者（gn_owner）で作る
+CREATE SCHEMA sales AUTHORIZATION gn_owner;
+SET ROLE gn_owner;
+CREATE TABLE sales.customer (
+  tenant_id     uuid NOT NULL DEFAULT NULLIF(current_setting('app.tenant_id', true), '')::uuid,
+  customer_id   uuid NOT NULL,
+  customer_code text NOT NULL,
+  name          text NOT NULL,
+  PRIMARY KEY (tenant_id, customer_id),
+  UNIQUE (tenant_id, customer_code)
+);
+CREATE TABLE sales.sales_order (
+  tenant_id   uuid NOT NULL DEFAULT NULLIF(current_setting('app.tenant_id', true), '')::uuid,
+  order_id    uuid NOT NULL,
+  order_no    text NOT NULL,
+  customer_id uuid NOT NULL,
+  ordered_on  date NOT NULL,
+  amount      numeric(15,2) NOT NULL,
+  PRIMARY KEY (tenant_id, order_id),
+  UNIQUE (tenant_id, order_no),
+  FOREIGN KEY (tenant_id, customer_id) REFERENCES sales.customer (tenant_id, customer_id)
+);
+CREATE INDEX sales_order_by_date ON sales.sales_order (tenant_id, ordered_on);
+
+-- RLS の 3 つの文。テナントの表の全部に、同じ物を当てる
+ALTER TABLE sales.customer    ENABLE ROW LEVEL SECURITY;
+ALTER TABLE sales.customer    FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_isolation ON sales.customer
+  USING      (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid)
+  WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid);
+ALTER TABLE sales.sales_order ENABLE ROW LEVEL SECURITY;
+ALTER TABLE sales.sales_order FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_isolation ON sales.sales_order
+  USING      (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid)
+  WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid);
+
+GRANT USAGE ON SCHEMA sales TO gn_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON sales.customer, sales.sales_order TO gn_app;  -- TRUNCATE は渡さない
+RESET ROLE;</code></pre>
+<pre><code>-- アプリの使い方。gn_app でつなぎ、トランザクションの初めに 1 回だけ渡す
+BEGIN;
+SET LOCAL app.tenant_id = 'aaaaaaaa-0000-4000-8000-000000000001';
+SELECT order_no, amount FROM sales.sales_order;  -- 条件を書かなくても、この会社の行だけ
+COMMIT;  -- ここで設定が消える</code></pre>
+</details>
+<p>このひな形を表ごとに出すのは、DDL の生成器の役目である（<a href="../implementation/13-design-team.html">設計チーム</a> §6）。汎用版の生成器の今の出力とは違う所がある（確認事項一覧の AR-18-3）。</p>
+<h3>3.3 渡し忘れたときは、0 件にする</h3>
+<p><strong>ポリシーは 0 件に倒し、アプリの側で渡し忘れをエラーにする、の 2 段を推す（案）。</strong> 一度 <code>SET LOCAL</code> を使った接続では、設定の値が NULL でなく空の文字になる。<code>NULLIF</code> が無いと、同じ渡し忘れの結果が、接続の使われ方で変わる（実測）。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>書き方</th><th>初めて使う接続</th><th>一度使った接続</th></tr></thead><tbody>
+<tr><td><code>current_setting('app.tenant_id')::uuid</code></td><td>エラー（42704）</td><td>エラー（22P02）</td></tr>
+<tr><td><code>current_setting('app.tenant_id', true)::uuid</code></td><td>0 件</td><td>エラー（22P02）</td></tr>
+<tr><td><strong><code>NULLIF(current_setting('app.tenant_id', true), '')::uuid</code>（推す）</strong></td><td><strong>0 件</strong></td><td><strong>0 件</strong></td></tr>
+</tbody></table></div>
+<ul>
+<li>エラーで止める形は、気づきやすい。ただし、ポリシーの外の使い方（監視や一覧の取得）まで止まり、接続の状態でエラーの種類も変わる</li>
+<li>0 件に倒す形は、渡し忘れが「データが無い」に見える。そこで、DB を呼ぶ共通の部品が、テナントの無い呼び出しを始めさせず、回数を数えて知らせる。0 回でなければ異常とみなす</li>
+<li>渡し忘れたまま足すと、0 件でなくエラー（42501）になる。直す・消すは 0 件になる（実測）</li>
+</ul>
+<h3>3.4 所有者にも RLS をかける</h3>
+<p><strong>「アプリを所有者にしない」と「FORCE を付ける」の両方を推す（案。N16 と一緒に決める）。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>形</th><th>起きること</th><th>根拠</th></tr></thead><tbody>
+<tr><td>所有者にしないだけ</td><td>所有者の権限で動く関数とビューから、他社の行が見えた</td><td>実測</td></tr>
+<tr><td>FORCE だけ（アプリが所有者）</td><td>アプリが RLS を自分で外せる。有効・無効を変えられるのは所有者である</td><td>公式</td></tr>
+<tr><td><strong>両方（推す）</strong></td><td>上の 2 つとも塞がる。代わりに、所有者の作業が下の表のとおり変わる</td><td>実測</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead><tr><th>所有者の作業</th><th>FORCE を付けると</th><th>扱い（案）</th></tr></thead><tbody>
+<tr><td>全社共通の表の更新（N16）</td><td>変わらない。RLS を付けない表なので、1 回で直せる</td><td>所有者で流す</td></tr>
+<tr><td>テナントの表のデータ直し</td><td>テナントを渡さないと 0 件になる（実測）</td><td>1 社ずつ回して流す</td></tr>
+<tr><td><code>pg_dump</code> での書き出し</td><td>エラーで止まる。黙って欠けることは無い（実測）</td><td>全社分は、素通りできる専用のロールを、作業のときだけ使う</td></tr>
+<tr><td>論理レプリケーションで受ける</td><td>受ける側の表へ写せない（実測）</td><td>受ける側は、写し終えてから RLS を付ける（§6.3）</td></tr>
+</tbody></table></div>
+<p><strong>Aurora のマスターユーザーで、FORCE があっても RLS が効かなかったという報告がある。</strong> 原因は分かっていない（記事）。アプリも調査も、マスターユーザーではつながない。PoC で最初に確かめる（§8.3）。</p>
+<h3>3.5 キー・一意・外部キー・索引</h3>
+<p><strong>どれも先頭に <code>tenant_id</code> を入れる。</strong> 一意制約と外部キーの確かめは、RLS を通らないためである（公式）。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>物</th><th>入れないと</th><th>根拠</th></tr></thead><tbody>
+<tr><td>一意制約</td><td>他社が使っている番号とぶつかり、エラーから存在が分かる</td><td>公式・実測</td></tr>
+<tr><td>外部キー</td><td>自社の受注に、他社の得意先を結べてしまう</td><td>実測</td></tr>
+<tr><td>索引</td><td>200 社・20 万行の試しで、1 社の 1 か月分（93 行）を読むのに、日付だけの索引は 18,600 行分を読んだ。先頭に入れると 93 行分で済んだ</td><td>実測</td></tr>
+</tbody></table></div>
+<h3>3.6 ビュー・履歴・そのほかの物</h3>
+<p><strong>表のほかに、RLS をすり抜ける道が 6 つある。</strong> 使わないか、印を付けるかを決めておく。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>物</th><th>起きること</th><th>決まり（案）</th><th>根拠</th></tr></thead><tbody>
+<tr><td>ビュー</td><td>作った人の権限で読むので、素通りしうる</td><td><code>security_invoker = true</code> を付ける（PostgreSQL 15 から）</td><td>公式・実測・記事</td></tr>
+<tr><td>マテリアライズドビュー</td><td>RLS を付けられない</td><td>使わない。集計は、<code>tenant_id</code> を持つ表に入れる</td><td>実測</td></tr>
+<tr><td>履歴の表</td><td>元の表の RLS は引き継がない</td><td>元の表と同じ 3 つの文を当てる。アプリには、直す・消すを渡さない</td><td>実測</td></tr>
+<tr><td>所有者の権限で動く関数（<code>SECURITY DEFINER</code>）</td><td>所有者として読む</td><td>使わない。FORCE が二重の守りになる</td><td>実測</td></tr>
+<tr><td>分割した表（パーティション）</td><td>子を直に読むと、親のポリシーは効かない</td><td>子にも同じ 3 つの文を当てる。子の権限は渡さない</td><td>実測</td></tr>
+<tr><td><code>TRUNCATE</code></td><td>表の全部に効き、RLS を通らない</td><td>だれにも渡さない</td><td>公式・実測</td></tr>
+</tbody></table></div>
+<h3>3.7 接続の使い回し</h3>
+<p><strong><code>SET LOCAL</code> は、終われば消える。接続を使い回しても、前の会社は残らない（実測）。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>決まり（案）</th><th>理由</th><th>根拠</th></tr></thead><tbody>
+<tr><td><code>SET</code> でなく <code>SET LOCAL</code> を使う</td><td><code>SET</code> にすると、次の利用者の渡し忘れで前の会社が見えた</td><td>実測</td></tr>
+<tr><td>トランザクションの入口で 1 回だけ渡す</td><td>問い合わせごとに包むと、別のトランザクションに割れる</td><td>記事</td></tr>
+<tr><td><code>set_config(…, true)</code> を使わない</td><td>RDS Proxy は、明示したトランザクションの中の <code>SET LOCAL</code> では接続を固定しない。<code>set_config</code> では固定し、まとめる効果が減る</td><td>公式</td></tr>
+<tr><td>テナントの値は、UUID として読めた物だけを SQL に入れる</td><td><code>SET LOCAL</code> には値を後から差し込めない（実測）。文字をつなぐので、形を先に確かめる</td><td>実測・案</td></tr>
+</tbody></table></div>
+<p>RDS Proxy は、<code>PREPARE</code> などの SQL でも接続を固定する（公式）。使う枠組みの呼び方で固定が起きないかは、実機で測る（確認事項一覧の AR-18-7）。</p>
+<hr>
+<h2 id="h4">4. DB の外で守る</h2>
+<p><strong>DB の外には RLS が無い。置き場所・名前・鍵にテナントを入れ、作る所を 1 つの部品に絞る。</strong> 表は全部この頁の案で、効き方は未確認である。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>物</th><th>決まり</th><th>何で止めるか</th></tr></thead><tbody>
+<tr><td>S3</td><td>置き場所の頭を <code>{tenant_id}/</code> にする。アプリは、確定したテナントから頭を作り、画面から来た置き場所を使わない</td><td>IAM のポリシーで、渡した印（セッションタグ）と同じ頭だけを許せる（公式）。署名つきの URL は短い期限で出す</td></tr>
+<tr><td>イベント</td><td>封筒に <code>tenant_id</code> を必ず入れる。受け手は、それを <code>SET LOCAL</code> に渡してから中身の ID を引く</td><td>送信待ちの行は RLS で確かめ済み。無い物は退避のキューへ</td></tr>
+<tr><td>ログ・監査証跡</td><td>どの行にも <code>tenant_id</code> を付ける。監査証跡はテナントの表にし、RLS を付ける</td><td>中身（金額・氏名）は、ログに書かない</td></tr>
+<tr><td>分析基盤（Q-32）</td><td>取り出した表にも <code>tenant_id</code> を残す。利用者へ返す前に、もう一度絞る</td><td>Redshift にも RLS がある（公式）。同じ守りになるかは未確認</td></tr>
+<tr><td>データカタログ</td><td>載せるのは製品の定義だけにし、顧客の値を載せない</td><td>扱いは <a href="13-data-meaning.html">データの意味の管理</a> §5.2</td></tr>
+<tr><td>AI に渡す文脈</td><td>利用者のテナントで絞った結果だけを渡す。指示文で「他社を見るな」と書いて守らない</td><td>検索も DB と同じ RLS を通す。他社の質問も投げ、返った文書の持ち主を台帳から引いて照らす検査の例がある（記事）</td></tr>
+<tr><td>キャッシュ</td><td>今の構成では使わない（<a href="02-system.html">システム構成</a> §3）。入れるなら、キーの頭に <code>tenant_id</code> を入れる</td><td>キーを作る部品を 1 つにする</td></tr>
+<tr><td>暗号鍵</td><td>S3 は会社ごとに鍵を分けられる。共有の DB は、クラスタに鍵が 1 つである（公式）</td><td>会社ごとの鍵を求める会社は、専用の DB にする条件（N57）に入れる</td></tr>
+<tr><td>バックアップ</td><td>共有の DB は、全社で 1 つの時点に戻る</td><td>限界は <a href="03-infrastructure.html">インフラ構成</a> §7.1。専用の DB なら 1 社だけ戻せる（Q-36）</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h5">5. 1 社の負荷を広げない</h2>
+<p><strong>呼び出しの数・ジョブの順番・1 つの問い合わせの時間、の 3 か所で抑える（案）。</strong> 値は決まっていない（N58）。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>所</th><th>何を抑えるか</th><th>決まり</th><th>超えたとき</th></tr></thead><tbody>
+<tr><td>API ゲートウェイ</td><td>会社ごとの、時間あたりの呼び出し</td><td>会社の番号で数える。利用者や IP だけで数えない</td><td>429 を返し、待つ時間を伝える</td></tr>
+<tr><td>ジョブ</td><td>会社ごとの、同時に動く数</td><td>種類ごとに列を分け、1 社は 1 列に 1 つから始める</td><td>待たせる。他社の番を先にする</td></tr>
+<tr><td>DB</td><td>1 つの問い合わせの時間</td><td>アプリ用のロールに <code>statement_timeout</code> を付ける。長い集計はジョブに回す</td><td>打ち切る（57014。実測）</td></tr>
+</tbody></table></div>
+<ul>
+<li>ゲートウェイを何台も動かすと、数える場所が分かれる。台数で割った上限から始める案で、どこで数えるかは未確認である（確認事項一覧の AR-18-10）</li>
+<li>イベント（SQS）は、会社の番号をメッセージのグループにすると、1 社の山が他社を待たせる影響を抑えられる（公式の fair queues）</li>
+</ul>
+<h3>5.1 ジョブの列</h3>
+<p><strong>重さと急ぎ方が違う仕事を、同じ列に並べない（案）。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>列</th><th>1 社の同時の数</th><th>分ける理由</th></tr></thead><tbody>
+<tr><td>締め</td><td>1</td><td>同じ会社の締めが 2 つ走ると、数字が合わなくなる。月末に各社が重なる</td></tr>
+<tr><td>所要量計算</td><td>1</td><td>1 件が長い。短い仕事を後ろで待たせない</td></tr>
+<tr><td>取込</td><td>1 から</td><td>相手がファイルを置く時間に山が来る</td></tr>
+<tr><td>集計</td><td>1 から</td><td>急がない。ほかの列より働き手を少なくする</td></tr>
+</tbody></table></div>
+<h3>5.2 取り出し方</h3>
+<p><strong>「積んだ順」でなく、「待ちの長い会社から 1 件」で取る。</strong> A 社が 200 件積んだ直後に B 社が 1 件積む試しで、働き手は 4 つ、1 件は 20 ミリ秒とした（実測。PostgreSQL 17.12）。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>取り方</th><th>B 社の番が来るまで</th><th>A 社の同時の数</th></tr></thead><tbody>
+<tr><td>積んだ順</td><td>1,220 ミリ秒（A 社の 200 件が終わってから）</td><td>4</td></tr>
+<tr><td><strong>会社ごとに 1 件ずつ</strong></td><td><strong>35 ミリ秒</strong></td><td><strong>1</strong></td></tr>
+</tbody></table></div>
+<p>取り出しは、1 つの SQL の中で 3 つのことをする。待ちの一番長い会社を選ぶ。その会社の一番古い 1 件を取る。動いている数を 1 つ足す。上限に届いた会社は飛ばす。</p>
+<details>
+<summary>参考ひな形: 次の 1 件を取る SQL</summary>
+<pre><code>-- 次の 1 件を取る。:'lane' は列の名前
+WITH lane AS (                      -- 待ちが一番長い会社を 1 つ選び、上限の会社は飛ばす
+  SELECT l.tenant_id, l.lane
+  FROM integration.job_lane l
+  WHERE l.lane = :'lane' AND l.running &lt; l.max_running
+    AND EXISTS (SELECT 1 FROM integration.job j
+                WHERE j.tenant_id = l.tenant_id AND j.lane = l.lane AND j.status = 'queued')
+  ORDER BY l.last_started_at, l.tenant_id
+  LIMIT 1 FOR UPDATE SKIP LOCKED
+), picked AS (                      -- その会社の、一番古い 1 件
+  SELECT j.tenant_id, j.job_id, j.lane
+  FROM integration.job j JOIN lane USING (tenant_id, lane)
+  WHERE j.status = 'queued'
+  ORDER BY j.job_id
+  LIMIT 1 FOR UPDATE OF j SKIP LOCKED
+), counted AS (                     -- 動いている数を 1 つ足す
+  UPDATE integration.job_lane l SET running = l.running + 1, last_started_at = clock_timestamp()
+  FROM picked p WHERE l.tenant_id = p.tenant_id AND l.lane = p.lane
+)
+UPDATE integration.job j SET status = 'running', started_at = clock_timestamp()
+FROM picked p WHERE j.tenant_id = p.tenant_id AND j.job_id = p.job_id
+RETURNING j.tenant_id, j.job_id;</code></pre>
+</details>
+<ul>
+<li><strong>選ぶロール（<code>gn_dispatch</code>）だけが、全社の待ちの列を見る。</strong> 業務の表と、ジョブの中身の列は読めない（実測）。取った後は、<code>gn_app</code> でジョブの行の <code>tenant_id</code> を渡して動かす</li>
+<li>待つ会社が増えれば、番が来るまでの時間も延びる。延び方は、働き手の数と 1 件の長さで決まる。本番の量では測っていない</li>
+<li><strong>この頁で扱わないこと</strong>: 再試行・時間切れ・途中で落ちたジョブの <code>running</code> の戻し方・状態の設計</li>
+</ul>
+<hr>
+<h2 id="h6">6. 専用の DB と、共有の DB を分けるとき</h2>
+<p><strong>専用の DB は「別の製品」ではなく、同じ表とプログラムで、行き先だけが違う DB にする（案）。</strong> 専用の DB にも <code>tenant_id</code> と RLS を残す。どの会社を専用にするかは N57 で決める。</p>
+<h3>6.1 テナントの一覧と、行き先の選び方</h3>
+<p><strong>行き先は、テナントの一覧の 1 行で決まる（案。持ち主と置き場所は N60）。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>中身</th><th>使う所</th></tr></thead><tbody>
+<tr><td>テナントの番号</td><td>変わらない UUID</td><td>全部の表の <code>tenant_id</code></td></tr>
+<tr><td>契約の種類</td><td>共有 / 専用</td><td>上限の値（N58）、行き先</td></tr>
+<tr><td>行き先の名前</td><td><code>shared-01</code>・<code>dedicated-03</code> など。接続の情報そのものは Secrets Manager に置く</td><td>接続を選ぶ部品</td></tr>
+<tr><td>状態</td><td>使える / 読むだけ / 停止 / 終了</td><td>入口。移すときと、止めるとき</td></tr>
+</tbody></table></div>
+<ul>
+<li>共有の DB が 2 つに増えても、同じ仕組みで分けられる。行き先の名前が増えるだけである</li>
+<li>接続を選ぶのは、DB を呼ぶ共通の部品だけにする。業務のプログラムは、共有か専用かを知らない</li>
+</ul>
+<h3>6.2 表の変更を、複数の DB に当てる</h3>
+<p><strong>同じ版を、1 つの DB ずつ順に当て、失敗したら次へ進まない（案）。</strong> 反映の経路と承認は <a href="16-aurora-glue.html">Aurora と Glue への反映</a> §4 のままで、その「本番」の中の順番を足す。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>順</th><th>当てる所</th><th>進む条件</th></tr></thead><tbody>
+<tr><td>1</td><td>本番の中の、試験用の会社だけが居る DB</td><td>§8 の試験が通る</td></tr>
+<tr><td>2</td><td>共有の DB（2 つ以上なら 1 つずつ）</td><td>版の記録が「成功」になり、試験が通る</td></tr>
+<tr><td>3</td><td>専用の DB を 1 つずつ</td><td>同じ</td></tr>
+<tr><td>4</td><td>アプリを新しい版にする</td><td><strong>全部の DB</strong> が要る版に届いている</td></tr>
+<tr><td>5</td><td>古い列や表を消す版</td><td>全部の DB で、新しいアプリだけが動いている</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>途中で失敗したら、そこで止める。</strong> 当て終えた DB は戻さず、直した次の版を全部の DB に当てる。表の変え方は「拡張 → 移行 → 縮約」なので、止まっている間も、アプリは新旧どちらの版でも動く</li>
+<li>どの DB が何版かは、テナントの一覧と同じ所に 1 表で持つ。版がそろわない DB が残っていたら知らせる</li>
+</ul>
+<h3>6.3 1 社だけを移す手順と、戻し方</h3>
+<p><strong>動かしたまま写し、その会社だけ短く書き込みを止めて、行き先を切り替える。</strong> 「短く止める」は動画の主張で、本番の量での時間は測っていない。下の 1〜5 は手元の小さなデータで通した（実測）。6 以降は案である。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>順</th><th>すること</th><th>他社への影響（見込み）</th></tr></thead><tbody>
+<tr><td>1</td><td>専用の DB を作り、共有と同じ版を当てる。RLS はまだ付けない（§3.4）</td><td>無い</td></tr>
+<tr><td>2</td><td>論理レプリケーションで、その会社の行だけを写し続ける。主キーに <code>tenant_id</code> があるので、直す・消すも絞って写せる</td><td>共有の DB に読み取りの負荷がかかる</td></tr>
+<tr><td>3</td><td>その会社だけ「読むだけ」にする</td><td>無い</td></tr>
+<tr><td>4</td><td>差が無くなるのを待ち、表ごとに件数と中身の要約を比べる</td><td>無い</td></tr>
+<tr><td>5</td><td>専用の DB に RLS を付け、§8 の CI の検査が 0 行になるのを確かめる</td><td>無い</td></tr>
+<tr><td>6</td><td>自動で振る番号の続きを進める。番号の続きは、行と一緒には写らない（実測）</td><td>無い</td></tr>
+<tr><td>7</td><td>テナントの一覧の行き先を変え、「使える」に戻す</td><td>無い</td></tr>
+<tr><td>8</td><td>共有の DB に残った行は、決めた日数の後に消す</td><td>消すときに負荷がかかる</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>戻し方</strong>: 7 で書き込みを開ける前なら、行き先を元に戻すだけで済む見込みである。開けた後は、新しい行が専用の側にしか無い。逆向きに同じ手順で移すことになる（試していない）</li>
+<li>S3 の証憑は動かさない。置き場所が会社ごとに分かれているためである</li>
+<li><strong>Aurora の data groups（プレビュー）が一般に使えるようになれば、この手順は置き換わる可能性がある。</strong> 1 社ずつの暗号鍵・復元・移動ができるとされる（公式）。使えるのは、米国の 1 リージョンの試験用の環境だけである（2026 年 12 月の発表）。試した記事では、切り替えで数十秒つながらなかった</li>
+</ul>
+<hr>
+<h2 id="h7">7. テナントの始まりから終わりまで</h2>
+<p><strong>開く・止める・終わる、を 1 つの手順書にし、どれもテナントの一覧の状態で動かす（案）。</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>時</th><th>すること</th><th>気をつけること</th></tr></thead><tbody>
+<tr><td>開設</td><td>一覧に 1 行足す → ジョブの列を作る → 企業の ID の接続を結ぶ → 最初の管理者を招く</td><td>標準のコードは写さない（<a href="04-data.html">データモデル</a> §1.3）。グループ会社を 1 つにするかは N56</td></tr>
+<tr><td>停止</td><td>状態を「停止」にする。入口で止め、ジョブも取り出さない</td><td>データは消さない。ほかの会社に影響しない</td></tr>
+<tr><td>解約の引き渡し</td><td>その会社の行だけを書き出す。S3 の証憑も、その会社の置き場所ごと渡す</td><td>1 社分だけを <code>pg_dump</code> で書き出せる（実測）。渡す形式（CSV など）は決めていない</td></tr>
+<tr><td>消去</td><td>決めた期間の後に消し、消した記録を残す</td><td>期間と消し方は N61</td></tr>
+</tbody></table></div>
+<p><strong>消せない理由が 3 つある。</strong> N61 は、この 3 つと一緒に決める。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>理由</th><th>中身</th></tr></thead><tbody>
+<tr><td>保存の義務</td><td>法人は、帳簿と書類を原則 7 年、条件により 10 年保存する（国税庁）。義務があるのは顧客で、提供する側が解約の後も持つ必要があるかは未確認である</td></tr>
+<tr><td>消せない置き場所</td><td>証憑に S3 Object Lock を使うと、期間が終わるまで消せない</td></tr>
+<tr><td>バックアップ</td><td>消した会社の行が、バックアップの保存期間が終わるまで残る</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h8">8. 確かめ方</h2>
+<p><strong>DB だけで済む 23 の試験は、PostgreSQL 17.12 と 16 の両方で通った。残りの 8 つは未実施である。</strong> 守りを 1 つずつ外すと、狙った試験が落ちることも見た（24 通り）。</p>
+<h3>8.1 試験の表</h3>
+<p><strong>DB だけで済む 23 件は、全部通った。残りの 8 件は未実施で、AWS の上での効き方は未確認である。</strong> 未実施は、トークン・S3・イベント・企業の ID の入口・呼び出しの上限・RDS Proxy・RDS と Aurora・専用の DB の 8 つである。</p>
+<p>A 社の利用者として、B 社の物に触れるかを試す。「いつ」が「変更のたび」の行は、PR の CI で毎回回す案である。</p>
+<details>
+<summary>補足: 試験の表 31 件（通った 23・未実施 8）</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>条件</th><th>期待する結果</th><th>いつ</th><th>結果</th><th>外すと落ちた守り</th></tr></thead><tbody>
+<tr><td>T01</td><td>A 社で、B 社の受注の ID を読む</td><td>0 件。A 社の 1 件だけが見える</td><td>変更のたび</td><td>通った</td><td>RLS／所有者にしない／素通りの権限なし</td></tr>
+<tr><td>T02</td><td>A 社で、B 社の ID の受注を書き換える</td><td>0 件。B 社の金額は変わらない</td><td>変更のたび</td><td>通った</td><td>RLS／所有者にしない</td></tr>
+<tr><td>T03</td><td>A 社で、B 社の ID の受注を消す</td><td>0 件。B 社の受注は残る</td><td>変更のたび</td><td>通った</td><td>RLS／所有者にしない</td></tr>
+<tr><td>T04</td><td>A 社で、B 社の <code>tenant_id</code> を付けて足す</td><td>エラー（42501）</td><td>変更のたび</td><td>通った</td><td><code>WITH CHECK</code></td></tr>
+<tr><td>T05</td><td>A 社の得意先の <code>tenant_id</code> を、B 社に書き換える（WHERE あり・なし）</td><td>どちらもエラー（42501）</td><td>変更のたび</td><td>通った</td><td><code>WITH CHECK</code></td></tr>
+<tr><td>T06</td><td>テナント未設定（新しい接続）で、読む・足す</td><td>読むと 0 件、足すとエラー（42501）</td><td>変更のたび</td><td>通った</td><td><code>current_setting</code> の <code>true</code></td></tr>
+<tr><td>T07</td><td>A 社で使った接続で、テナント未設定のまま読む</td><td>0 件。エラーにならない</td><td>変更のたび</td><td>通った</td><td><code>SET LOCAL</code>／<code>NULLIF</code></td></tr>
+<tr><td>T08</td><td>同じ接続で、A 社の直後に B 社</td><td>B 社の 1 件だけ</td><td>変更のたび</td><td>通った</td><td>RLS</td></tr>
+<tr><td>T09</td><td>A 社で、ビューを読む</td><td>A 社の 1 件だけ</td><td>変更のたび</td><td>通った</td><td><code>security_invoker</code>（FORCE と両方を外したとき）</td></tr>
+<tr><td>T10</td><td>A 社で受注を直し、履歴の表を読む</td><td>A 社の 2 件だけ（元の 1 件と、今の 1 件）</td><td>変更のたび</td><td>通った</td><td>履歴の表の RLS</td></tr>
+<tr><td>T11</td><td>A 社で、B 社が使っている得意先コードを足す</td><td>足せる（B 社に在ることが分からない）</td><td>変更のたび</td><td>通った</td><td>一意制約の <code>tenant_id</code></td></tr>
+<tr><td>T12</td><td>A 社の受注に、B 社の得意先の ID を付ける</td><td>エラー（23503）。在りもしない ID と同じ返り方</td><td>変更のたび</td><td>通った</td><td>外部キーの <code>tenant_id</code></td></tr>
+<tr><td>T13</td><td>A 社で、B 社のジョブを積む</td><td>エラー（42501）</td><td>変更のたび</td><td>通った</td><td>ジョブの表の RLS</td></tr>
+<tr><td>T14</td><td>A 社のジョブの中身が、B 社の受注の ID を指す</td><td>0 件（ジョブを失敗にする）</td><td>変更のたび</td><td>通った</td><td>テナントをジョブの行から決めること</td></tr>
+<tr><td>T15</td><td>A 社で、B 社の名前のイベントを書く</td><td>エラー（42501）</td><td>変更のたび</td><td>通った</td><td>送信待ちイベントの RLS</td></tr>
+<tr><td>T16</td><td>ジョブを選ぶロールで、業務の表とジョブの中身を読む</td><td>どちらもエラー（42501）</td><td>変更のたび</td><td>通った</td><td>選ぶロールの権限を列で絞ること</td></tr>
+<tr><td>T17</td><td>所有者の権限で動く関数を、A 社で呼ぶ</td><td>A 社の合計だけ（1000）</td><td>変更のたび</td><td>通った</td><td>FORCE</td></tr>
+<tr><td>T18</td><td>全社共通の表を、読む・書く</td><td>読める（2 件）。書くとエラー（42501）</td><td>変更のたび</td><td>通った</td><td>アプリを読むだけにすること</td></tr>
+<tr><td>T19</td><td>A 社で、テナントの一覧を読む</td><td>自社の 1 行だけ</td><td>変更のたび</td><td>通った</td><td>テナントの一覧の RLS</td></tr>
+<tr><td>T20</td><td>A 社で、表を空にする（<code>TRUNCATE</code>）</td><td>エラー（42501）</td><td>変更のたび</td><td>通った</td><td><code>TRUNCATE</code> を渡さないこと</td></tr>
+<tr><td>T21</td><td>上限（試験では 200 ミリ秒）を超える問い合わせ</td><td>打ち切り（57014）</td><td>変更のたび</td><td>通った</td><td><code>statement_timeout</code></td></tr>
+<tr><td>T22</td><td>A 社が 200 件積んだ直後に、B 社が 1 件積む</td><td>200 ミリ秒以内に B 社の番が来る。A 社の同時は 1 件。全部終わる</td><td>変更のたび</td><td>通った（17.12 で 35、16 で 46 ミリ秒）</td><td>会社ごとに取り出すこと</td></tr>
+<tr><td>T23</td><td>CI の検査を、ひな形の DB に当てる</td><td>0 行</td><td>変更のたび</td><td>通った</td><td>RLS の無い表／<code>tenant_id</code> の無い表を足した</td></tr>
+<tr><td>T24</td><td>署名の合わない・期限の切れた・宛先の違うトークン</td><td>401 で止まる</td><td>変更のたび</td><td><strong>未実施</strong></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>T25</td><td>A 社で、S3 の B 社の置き場所を読む・書く</td><td>拒まれる</td><td>変更のたび</td><td><strong>未実施</strong></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>T26</td><td>イベントの封筒は A 社、中身の ID は B 社</td><td>0 件になり、退避のキューへ行く</td><td>変更のたび</td><td><strong>未実施</strong></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>T27</td><td>B 社の企業の ID の接続から、A 社の利用者の名前で入る</td><td>B 社の利用者になる。A 社には入れない</td><td>入口を変えたとき</td><td><strong>未実施</strong></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>T28</td><td>A 社だけが、呼び出しの上限を超える</td><td>A 社は 429、B 社は通る</td><td>リリースの前</td><td><strong>未実施</strong></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>T29</td><td>RDS Proxy の後ろで T07・T08 を回す</td><td>同じ結果。接続の固定が 0 回</td><td>PoC・版を上げたとき</td><td><strong>未実施</strong></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>T30</td><td>RDS か Aurora で T01〜T23 を回す</td><td>全部同じ結果</td><td>PoC・版を上げたとき</td><td><strong>未実施</strong></td><td><span class="badge b-mute">—</span></td></tr>
+<tr><td>T31</td><td>専用の DB と共有の DB の両方で T01〜T23 を回す</td><td>全部同じ結果</td><td>表の変更を当てるたび</td><td><strong>未実施</strong></td><td><span class="badge b-mute">—</span></td></tr>
+</tbody></table></div>
+</details>
+<ul>
+<li>エラーの番号は PostgreSQL の物である。42501 は権限が無い、23503 は外部キーに合わない、57014 は打ち切りを指す</li>
+<li>打った命令・版・外した守りの一覧は、確認事項一覧の AR-18-1・AR-18-2 にある</li>
+</ul>
+<h3>8.2 CI の検査（T23）</h3>
+<p><strong>RLS の無いテナントの表が増えたら、CI が止まる。</strong> DB の目録を読み、次の 1 つでも当たれば失敗にする。例外は、<code>ref</code> のスキーマと、ジョブを選ぶロールの 2 表だけである。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>見る物</th><th>止まる条件</th></tr></thead><tbody>
+<tr><td>表</td><td><code>tenant_id</code> が無い・空を許す／RLS が有効でない／FORCE が無い／ひな形のポリシーが無い・知らないポリシーがある</td></tr>
+<tr><td>キー</td><td>主キー・一意・外部キーに <code>tenant_id</code> が無い</td></tr>
+<tr><td>ビュー・関数</td><td><code>security_invoker</code> が無い／マテリアライズドビューがある／<code>SECURITY DEFINER</code> の関数がある</td></tr>
+<tr><td>ロールと権限</td><td>アプリ用のロールが RLS を素通りできる・表を所有している／<code>TRUNCATE</code> が渡っている／全社共通の表に書ける／ジョブを選ぶロールの権限が広い</td></tr>
+</tbody></table></div>
+<p><a href="../implementation/02-knowledge-generation.html">知識からデータモデル・アプリ構成を作る</a> §5 の検査 V5 は、DDL の字を読む検査である。この検査は、当てた後の DB を読む。</p>
+<p><strong>この検査では気づけない物が 4 つある。</strong> <code>SET LOCAL</code> を <code>SET</code> にした、ジョブのテナントを中身から決めた、時間の上限を外した、積んだ順に取った、の 4 つである。どれもアプリと設定の側なので、T07・T14・T21・T22 を回して見つける（実測）。</p>
+<h3>8.3 PoC で確かめる順と、合格の条件（案）</h3>
+<p><strong>一番外れると困る物から確かめる。</strong> 1 が通らなければ、仮置き（共有と RLS）を見直す。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>順</th><th>確かめること</th><th>合格の条件</th></tr></thead><tbody>
+<tr><td>1</td><td>RDS か Aurora で、T01〜T23 を回す（T30）。マスターユーザーでの見え方も記録する</td><td>全部通る</td></tr>
+<tr><td>2</td><td>RDS Proxy の後ろで、接続の固定を測る（T29）</td><td>固定が 0 回</td></tr>
+<tr><td>3</td><td>Cognito のアクセストークンにテナントを入れ、T24・T27 を回す</td><td>全部止まる</td></tr>
+<tr><td>4</td><td>S3 の置き場所（T25）とイベント（T26）</td><td>全部止まる</td></tr>
+<tr><td>5</td><td>本番に近い件数で、T22 と表の索引を測る</td><td>B 社の待ちが、N58 で決めた値より短い</td></tr>
+<tr><td>6</td><td>1 社を専用の DB へ移し、戻す（§6.3）</td><td>止めた時間を測り、件数と中身が合う</td></tr>
+</tbody></table></div>
+<p>PoC 段階は Vercel を使う（D-12）。1 は、そこで使う PostgreSQL でも同じ台本で回せる見込みである（未実施）。</p>
+<hr>
+<!-- 節の目印 --><a id="terms" style="scroll-margin-top:56px"></a>
+<h2 id="h9">9. 用語解説</h2>
+<p><strong>この頁に出る技術の言葉を、5 つに分けてまとめた。</strong> 説明は、この頁を読むのに要る分だけにした。</p>
+<!-- 節の目印 --><a id="terms-tenant" style="scroll-margin-top:56px"></a>
+<h3>9.1 会社の分け方</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>用語</th><th>説明</th></tr></thead><tbody>
+<tr><td>テナント</td><td>製品を使う会社の単位。集合住宅の 1 部屋にあたる</td></tr>
+<tr><td>マルチテナント</td><td>1 つの製品を、多くの会社で一緒に使う作り</td></tr>
+<tr><td>サイロ</td><td>会社ごとに、専用の物を用意する形。一戸建てにあたる</td></tr>
+<tr><td>プール</td><td>全社が同じ物を使い、印で分ける形。集合住宅にあたる</td></tr>
+<tr><td>ブリッジ</td><td>専用と共有を混ぜた形。この頁では、標準は共有で、一部の会社だけ専用にする形を指す</td></tr>
+<tr><td>SaaS</td><td>ソフトウェアを、インターネット越しに使うサービス（Software as a Service）</td></tr>
+<tr><td>data groups</td><td>1 つの DB の中を会社ごとに分け、鍵・復元・移動を別々にできる Aurora の機能。試験的な提供の段階（プレビュー）にある</td></tr>
+</tbody></table></div>
+<!-- 節の目印 --><a id="terms-db" style="scroll-margin-top:56px"></a>
+<h3>9.2 データベース（DB）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>用語</th><th>説明</th></tr></thead><tbody>
+<tr><td>PostgreSQL</td><td>広く使われている、無償のデータベース</td></tr>
+<tr><td>RDS / Aurora</td><td>AWS が運用を受け持つデータベース。Aurora は、PostgreSQL と同じ使い方ができるように AWS が作った種類</td></tr>
+<tr><td>クラスタ</td><td>一緒に動く DB のまとまり。Aurora では、復元や鍵の単位になる</td></tr>
+<tr><td>スキーマ</td><td>1 つの DB の中で、表をまとめる区画。フォルダにあたる</td></tr>
+<tr><td><code>ref</code> / <code>ext</code></td><td>この製品で使うスキーマの名前。<code>ref</code> は全社共通の表、<code>ext</code> は顧客が足した項目を置く</td></tr>
+<tr><td><code>tenant_id</code></td><td>どの会社の行かを示す番号の列</td></tr>
+<tr><td>UUID</td><td>ほかと重ならないように作る、長い番号</td></tr>
+<tr><td>主キー</td><td>表の中で、1 行を見分けるための列</td></tr>
+<tr><td>一意制約</td><td>同じ値を 2 回入れさせない決まり</td></tr>
+<tr><td>外部キー</td><td>別の表に在る行だけを指せるようにする決まり。在りもしない得意先の受注を防ぐ</td></tr>
+<tr><td>索引</td><td>目当ての行を早く見つけるための目次</td></tr>
+<tr><td>ロール</td><td>DB につなぐときの名前と、許されることの組</td></tr>
+<tr><td>所有者</td><td>表を作った、または譲られたロール。表の守りを変えられる</td></tr>
+<tr><td>マスターユーザー</td><td>RDS や Aurora を作ったときに最初からある、権限の強いロール</td></tr>
+<tr><td>RLS（行レベルセキュリティ）</td><td>見てよい行だけを、DB が自動で返す仕組み（Row Level Security）。条件を書き忘れても、他社の行は返らない</td></tr>
+<tr><td>ポリシー</td><td>RLS で「どの行を見てよいか」を書いた決まり</td></tr>
+<tr><td><code>USING</code> / <code>WITH CHECK</code></td><td>ポリシーの 2 つの条件。前者は見える行、後者は書いてよい行を決める</td></tr>
+<tr><td><code>FORCE</code></td><td>表の所有者にも RLS をかける設定</td></tr>
+<tr><td><code>BYPASSRLS</code></td><td>RLS を素通りできる権限。アプリには渡さない</td></tr>
+<tr><td>トランザクション</td><td>一連の読み書きのまとまり。全部が成功するか、全部が無かったことになる</td></tr>
+<tr><td><code>SET LOCAL</code></td><td>そのトランザクションの間だけ効く設定。終われば消える</td></tr>
+<tr><td><code>current_setting</code> / <code>set_config</code></td><td>設定の値を読む関数と、入れる関数</td></tr>
+<tr><td><code>NULL</code> / <code>NULLIF</code></td><td>NULL は、値が無いこと。NULLIF は、決めた値のときに NULL へ変える</td></tr>
+<tr><td>接続の使い回し</td><td>DB への接続を切らずに、次の利用者へ回すこと。つなぎ直す手間を省く</td></tr>
+<tr><td>RDS Proxy</td><td>接続の使い回しを受け持つ AWS のサービス</td></tr>
+<tr><td>接続の固定</td><td>RDS Proxy が、1 つの接続を 1 人の利用者に付けたままにすること。使い回せなくなる</td></tr>
+<tr><td><code>PREPARE</code></td><td>同じ形の SQL を、先に用意しておく命令</td></tr>
+<tr><td>ビュー</td><td>よく使う問い合わせに名前を付けた、見かけの表</td></tr>
+<tr><td>マテリアライズドビュー</td><td>問い合わせの結果を、写して取っておくビュー</td></tr>
+<tr><td><code>security_invoker</code></td><td>ビューを、作った人でなく、読む人の権限で動かす設定</td></tr>
+<tr><td><code>SECURITY DEFINER</code></td><td>関数を、呼んだ人でなく、所有者の権限で動かす設定</td></tr>
+<tr><td>パーティション</td><td>大きな表を、月などで小さく分けて持つこと</td></tr>
+<tr><td><code>TRUNCATE</code></td><td>表の中身を、1 度に全部消す命令</td></tr>
+<tr><td><code>statement_timeout</code></td><td>1 つの問い合わせにかけてよい時間の上限</td></tr>
+<tr><td>論理レプリケーション</td><td>DB の変更を、別の DB へ続けて写す仕組み。写す行を選べる</td></tr>
+<tr><td><code>pg_dump</code></td><td>PostgreSQL の中身を、ファイルに書き出す道具</td></tr>
+<tr><td>DDL</td><td>表を作る・変えるための SQL（Data Definition Language）</td></tr>
+<tr><td>ひな形・生成器</td><td>ひな形は、同じ形を繰り返し作るための手本。生成器は、そこから表ごとの SQL を書き出す道具</td></tr>
+<tr><td>拡張 → 移行 → 縮約</td><td>表を、足す・写す・古い物を消す、の 3 回に分けて変えるやり方。途中でもアプリが動く</td></tr>
+</tbody></table></div>
+<!-- 節の目印 --><a id="terms-login" style="scroll-margin-top:56px"></a>
+<h3>9.3 入口とログイン</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>用語</th><th>説明</th></tr></thead><tbody>
+<tr><td>API</td><td>プログラムどうしが、決まった形で頼みごとをする窓口</td></tr>
+<tr><td>API ゲートウェイ</td><td>全部の API の手前に立つ受付。利用者を確かめてから中へ通す</td></tr>
+<tr><td>トークン</td><td>ログインした人に渡す、期限のある通行証。だれで、どの会社かが書いてある</td></tr>
+<tr><td>署名</td><td>書いた人が本物で、途中で書き換えられていないことを確かめる印</td></tr>
+<tr><td>ID トークン / アクセストークン</td><td>前者は「だれか」を示し、後者は「何をしてよいか」を示す。API にはアクセストークンを渡す</td></tr>
+<tr><td>SAML / OIDC</td><td>会社のアカウントで、ほかのサービスに入るための共通の決まり（Security Assertion Markup Language / OpenID Connect）</td></tr>
+<tr><td>Cognito</td><td>ログインとトークンを受け持つ AWS のサービス。利用者の入れ物を、ユーザープールと呼ぶ</td></tr>
+<tr><td>Essentials / Plus</td><td>Cognito の料金のプランの名前。使える機能が違う</td></tr>
+<tr><td>Lambda</td><td>小さなプログラムを、呼ばれたときだけ動かす AWS のサービス</td></tr>
+<tr><td>Webhook</td><td>外のサービスが、出来事をこちらへ知らせてくる仕組み</td></tr>
+<tr><td>401 / 429</td><td>API の返事の番号。401 は「だれか確かめられない」、429 は「呼びすぎ」</td></tr>
+<tr><td>Claude</td><td>Anthropic の AI。文章を読み書きし、道具を使って作業する</td></tr>
+<tr><td>AI エージェント</td><td>頼まれた目的のために、自分で道具を選んで動く AI</td></tr>
+</tbody></table></div>
+<!-- 節の目印 --><a id="terms-ops" style="scroll-margin-top:56px"></a>
+<h3>9.4 DB の外と、負荷</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>用語</th><th>説明</th></tr></thead><tbody>
+<tr><td>ECS</td><td>プログラムを箱（コンテナ）に入れて動かし続ける AWS のサービス（Elastic Container Service）</td></tr>
+<tr><td>S3</td><td>ファイルを置く AWS の倉庫（Simple Storage Service）</td></tr>
+<tr><td>S3 Object Lock</td><td>決めた期間、ファイルを消せなくする機能</td></tr>
+<tr><td>Transfer Family</td><td>取引先とのファイルの受け渡しを受け持つ AWS のサービス</td></tr>
+<tr><td>署名つきの URL</td><td>短い時間だけ、1 つのファイルを開ける URL</td></tr>
+<tr><td>IAM</td><td>AWS の中で、だれが何をしてよいかを決める仕組み（Identity and Access Management）</td></tr>
+<tr><td>セッションタグ</td><td>AWS の権限を借りるときに付ける札。ここでは会社の番号を書く</td></tr>
+<tr><td>暗号鍵</td><td>データを読めない形に変え、元に戻すための鍵</td></tr>
+<tr><td>Secrets Manager</td><td>DB のパスワードなどを、しまっておく AWS のサービス</td></tr>
+<tr><td>ジョブ / ワーカー</td><td>ジョブは、後ろで順に片づける仕事。ワーカーは、それを動かすプログラム</td></tr>
+<tr><td>イベント</td><td>「受注が確定した」などの出来事の知らせ。会社の番号などを添えた外側を、封筒と呼ぶ</td></tr>
+<tr><td>EventBridge</td><td>出来事の知らせを、要る相手へ配る AWS のサービス</td></tr>
+<tr><td>送信待ちイベント</td><td>DB に書いて、送る順番を待っている知らせ</td></tr>
+<tr><td>キュー / SQS</td><td>順番待ちの列。SQS は、その AWS のサービス（Simple Queue Service）</td></tr>
+<tr><td>退避のキュー</td><td>受け取れなかった物を、別に取っておく列</td></tr>
+<tr><td>fair queues</td><td>1 つの会社の仕事がたまっても、ほかの会社を待たせにくくする SQS の機能</td></tr>
+<tr><td>レート制限</td><td>決めた時間の中で呼べる回数の上限</td></tr>
+<tr><td>キャッシュ</td><td>一度読んだ結果を、手元に取っておくこと</td></tr>
+<tr><td>Redshift</td><td>大量のデータを集計するための、AWS のデータベース</td></tr>
+<tr><td>データカタログ</td><td>どこに何のデータがあるかの目録</td></tr>
+</tbody></table></div>
+<!-- 節の目印 --><a id="terms-dev" style="scroll-margin-top:56px"></a>
+<h3>9.5 作り方・確かめ方と、業務の言葉</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>用語</th><th>説明</th></tr></thead><tbody>
+<tr><td>PoC</td><td>本番を作る前に、できるかを小さく試すこと（Proof of Concept）</td></tr>
+<tr><td>PR</td><td>プログラムの変更を、ほかの人に見てもらうための申し出（Pull Request）</td></tr>
+<tr><td>CI</td><td>変更のたびに、検査と試験を自動で回す仕組み（Continuous Integration）</td></tr>
+<tr><td>AWS / Vercel</td><td>どちらも、プログラムを動かす場所を貸すサービス</td></tr>
+<tr><td>リージョン</td><td>AWS の設備がある地域。東京や、米国の東部などがある</td></tr>
+<tr><td>証憑</td><td>請求書や領収書など、取引の証拠になる書類</td></tr>
+<tr><td>締め</td><td>月の終わりなどに、数字を確定させる処理</td></tr>
+<tr><td>所要量計算</td><td>何を、いつ、いくつ用意するかを、受注と在庫から計算する処理</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="h10">出典</h2>
+<p>取得日は、どれも 2027-01-02 である。</p>
+<details>
+<summary>出典の一覧 28 件（動画 1・公式 22・記事 5）</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>種別</th><th>資料</th><th>使った所</th></tr></thead><tbody>
+<tr><td>動画</td><td><a href="https://www.youtube.com/watch?v=7DIzdSw_7yU">SaaS のマルチテナントを設計する｜システムデザイン面接</a>（AI 技術を 1 分で、2027-01-02）。<strong>自動字幕の要点経由</strong>で、画面の図は見ていない。件数は動画の例の数字なので、GrowthNow の見積もりには使わない（Q-15・Q-35）</td><td>考え方の元。§1.2・§2・§6.3</td></tr>
+<tr><td>公式</td><td><a href="https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/silo-pool-and-bridge-models.html">AWS SaaS Lens: Silo, Pool, and Bridge Models</a></td><td>§1.1</td></tr>
+<tr><td>公式</td><td><a href="https://aws.amazon.com/blogs/database/multi-tenant-data-isolation-with-postgresql-row-level-security/">AWS Database Blog: Multi-tenant data isolation with PostgreSQL Row Level Security</a></td><td>§1.1</td></tr>
+<tr><td>公式</td><td>PostgreSQL 19 の文書: <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html">Row Security Policies</a> ・ <a href="https://www.postgresql.org/docs/current/sql-createpolicy.html">CREATE POLICY</a> ・ <a href="https://www.postgresql.org/docs/current/sql-createview.html">CREATE VIEW</a> ・ <a href="https://www.postgresql.org/docs/current/sql-set.html">SET</a> ・ <a href="https://www.postgresql.org/docs/current/logical-replication-row-filter.html">論理レプリケーションの行の絞り込み</a> ・ <a href="https://www.postgresql.org/docs/current/app-pgdump.html">pg_dump</a></td><td>§3・§6.3・§7</td></tr>
+<tr><td>公式</td><td><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-proxy-pinning.html">RDS Proxy の接続の固定</a></td><td>§3.7</td></tr>
+<tr><td>公式</td><td>Amazon Cognito: <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/custom-attribute-based-multi-tenancy.html">属性でテナントを分けるときの注意</a> ・ <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html">属性と権限</a> ・ <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html">属性の写し方</a> ・ <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-token-generation.html">トークンを出す直前の Lambda</a> ・ <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html">料金のプラン</a> ・ <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-verifying-a-jwt.html">トークンの確かめ方</a></td><td>§2</td></tr>
+<tr><td>公式</td><td><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html">IAM のポリシーの変数（セッションタグと S3 の置き場所）</a> ・ <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html">S3 Object Lock</a> ・ <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Overview.Encryption.html">Aurora の暗号化</a> ・ <a href="https://docs.aws.amazon.com/redshift/latest/dg/t_rls.html">Redshift の RLS</a> ・ <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fair-queues.html">SQS の fair queues</a></td><td>§4・§5・§7</td></tr>
+<tr><td>公式</td><td><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-data-groups/">Aurora の data groups の発表（プレビュー）</a></td><td>§6.3</td></tr>
+<tr><td>公式</td><td><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5930.htm">国税庁 No.5930 帳簿書類等の保存期間</a></td><td>§7</td></tr>
+<tr><td>記事</td><td><a href="https://zenn.dev/counterworks/articles/1887cb36a1b701">アプリ層と DB 層の二重防御でテナント分離を担保する</a>（COUNTERWORKS、2026-06-12。11 月に訂正）</td><td>§3.4・§3.6</td></tr>
+<tr><td>記事</td><td><a href="https://zenn.dev/glaciermelt/articles/prisma-postgres-rls-interactive-transaction">Prisma で Postgres の RLS を入れたら、トランザクションの中で効かなかった話</a>（ぐらめる、2026-10-03）。「未設定は NULL で、空の文字ではない」とあるが、一度使った接続では空の文字になった（実測）</td><td>§3.3・§3.7</td></tr>
+<tr><td>記事</td><td><a href="https://zenn.dev/dress_code/articles/90b6b3ef2d59dc">全テナントに触れる管理基盤を、どう多層で守るか</a>（DRESS CODE、2026-04-28）</td><td>§2.2</td></tr>
+<tr><td>記事</td><td><a href="https://dev.classmethod.jp/articles/aurora-data-groups-multitenant/">Aurora PostgreSQL の data groups でマルチテナントの接続制限と移動を試してみた</a>（DevelopersIO、2026-12-04）</td><td>§6.3</td></tr>
+<tr><td>記事</td><td><a href="https://qiita.com/takumi_engineer/items/461472ef70735d1196be">マルチテナント RAG の検索で他社文書が混ざらないかを pytest で自動検査する</a>（Qiita、2026-11-17）</td><td>§4</td></tr>
+</tbody></table></div>
+</details>
+<hr>
+<h2 id="h11">この文書の管理</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
+<tr><td>作成日</td><td>2027-01-02</td></tr>
+<tr><td>更新日</td><td>2027-01-02</td></tr>
+<tr><td>ドキュメント種別</td><td>アーキテクチャ（v0.1 素案）</td></tr>
+<tr><td>文書 ID</td><td><strong>AR-18</strong></td></tr>
+<tr><td>元の文書</td><td><strong>AR-03</strong></td></tr>
+<tr><td>領域</td><td>ERP 製品</td></tr>
+<tr><td>段階</td><td>事前整理</td></tr>
+<tr><td>成果物</td><td>D-2・G-4</td></tr>
+<tr><td>対象</td><td>テナントの確定・DB と DB の外の守り・1 社の負荷・専用の DB への移し方・試験</td></tr>
+<tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="../implementation/05-product-standards.html">プロダクトの標準</a>（標準の一覧） / <a href="../basics/05-data-tenant.html">全データ保有とマルチテナント</a>（考え方の入門） / <a href="03-infrastructure.html">インフラ構成</a>（元の頁。全体の構成とバックアップの限界） / <a href="04-data.html">データモデル</a>（誰の持ち物か） / <a href="16-aurora-glue.html">Aurora と Glue への反映</a>（ロールと反映の手順） / <a href="../implementation/13-design-team.html">設計チーム</a>（DDL の生成）</td></tr>
+</tbody></table></div>
+  <p class="updated">生成: 2027-01-02 16:41</p>
+</div>
+
+<div id="figBar">
+  <button type="button" data-z="-">− 縮小</button>
+  <button type="button" data-z="+">＋ 拡大</button>
+  <button type="button" data-z="1">等倍</button>
+  <span id="figPct">100%</span>
+  <span class="sp"></span>
+  <span class="hint">Esc または背景クリックで閉じる</span>
+  <button type="button" id="figClose">閉じる</button>
+</div>
+<div id="figOverlay"></div>
+<script>
+(function(){
+  var ov = document.getElementById('figOverlay'),
+      bar = document.getElementById('figBar'), z = 100, vb = 1084,
+      pct = document.getElementById('figPct');
+  // 100% は、幅 1084 の図を画面の幅いっぱいに出したときの字の大きさ。横長の図も同じ字の大きさで開く（はみ出す分は送って見る）。
+  // 狭い画面では図の 1 目盛りを 1.2px より小さくしない。いちばん縮めると、図の全体が画面の幅に入る
+  function apply(){
+    var room = ov.clientWidth - 40, base = vb * Math.max(room / 1084, 1.2);
+    z = Math.max(Math.min(z, 400), Math.min(40, Math.floor(100 * room / base)));
+    ov.style.setProperty('--zw', base * z / 100 + 'px'); if(pct) pct.textContent = z + '%';
+  }
+  function open(svg){
+    ov.innerHTML = ''; z = 100; vb = svg.viewBox.baseVal.width || 1084;
+    var c = svg.cloneNode(true);
+    c.removeAttribute('style');
+    ov.appendChild(c);
+    ov.classList.add('on'); bar.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    apply();
+  }
+  function close(){
+    ov.classList.remove('on'); bar.classList.remove('on');
+    ov.innerHTML = ''; document.body.style.overflow = '';
+  }
+  // 各図に拡大ボタンを付ける
+  document.querySelectorAll('.fig').forEach(function(f){
+    var svg = f.querySelector('svg'); if(!svg) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'fig-zoom'; b.textContent = '⤢ 拡大';
+    b.addEventListener('click', function(e){ e.stopPropagation(); open(svg); });
+    f.appendChild(b);
+    svg.style.cursor = 'zoom-in';
+    svg.addEventListener('click', function(){ open(svg); });
+  });
+  bar.addEventListener('click', function(e){
+    var t = e.target.closest('button'); if(!t) return;
+    if(t.id === 'figClose'){ close(); return; }
+    var d = t.getAttribute('data-z');
+    if(d === '+') z += 15;
+    else if(d === '-') z -= 15;
+    else z = 100;
+    apply();
+  });
+  ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') close();
+    if(!ov.classList.contains('on')) return;
+    if(e.key === '+' || e.key === '='){ z += 15; apply(); }
+    if(e.key === '-'){ z -= 15; apply(); }
+  });
+  window.addEventListener('resize', function(){ if(ov.classList.contains('on')) apply(); });
+})();
+</script>
+
+
+<script>
+(function(){
+  var btn = document.querySelector('.toc-btn'), toc = document.getElementById('toc'),
+      shade = document.querySelector('.toc-shade');
+  if(!btn || !toc) return;
+  function setOpen(on){
+    toc.classList.toggle('open', on); shade.hidden = false; shade.classList.toggle('open', on);
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if(on){ var cur = toc.querySelector('a[aria-current="true"]') || toc.querySelector('a'); if(cur) cur.focus(); }
+    else { btn.focus(); }
+  }
+  btn.addEventListener('click', function(){ setOpen(!toc.classList.contains('open')); });
+  toc.querySelector('.toc-close').addEventListener('click', function(){ setOpen(false); });
+  shade.addEventListener('click', function(){ setOpen(false); });
+  toc.addEventListener('click', function(e){ if(e.target.closest('a')){ toc.classList.remove('open'); shade.classList.remove('open'); btn.setAttribute('aria-expanded','false'); } });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && toc.classList.contains('open')) setOpen(false); });
+  // いま読んでいる章を目次で示す
+  var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+  var heads = links.map(function(a){ return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+  function mark(){
+    var y = 80, idx = 0;
+    heads.forEach(function(h, i){ if(h && h.getBoundingClientRect().top <= y) idx = i; });
+    links.forEach(function(a, i){ if(i === idx) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('scroll', mark, {passive:true}); mark();
+})();
+</script>
+
+</body>
+</html>

@@ -226,6 +226,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
   .band{background:none;color:#000;margin:0 0 20px;padding:0;} .band h1,.tag{color:#000;}
   .fig{overflow:visible;} .fig>svg{min-width:0 !important;}
   h2{break-after:avoid;} table,pre,blockquote,svg{break-inside:avoid;}
+  details::details-content{content-visibility:visible;block-size:auto;}   /* 閉じたまま刷っても、中身が紙に出る */
 }
 
 @media screen and (min-width:1125px) and (min-height:560px){
@@ -988,7 +989,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td><code>integration</code></td><td>サービス HUB</td><td>送信待ちイベント（Outbox）、ジョブテーブル、取込の履歴</td><td>各アプリは自分のイベントを書くだけ</td></tr>
 <tr><td><code>ext</code></td><td>拡張機構</td><td>顧客が足した項目</td><td>本体のテーブルに列を足さない</td></tr>
 </tbody></table></div>
-<p><strong>全テーブルに <code>tenant_id</code> を持たせ、行レベルセキュリティ（RLS。§10）で絞る。</strong> 既存アプリのテーブルに <code>tenant_id</code> があるかは未確認（Q-35: 既存 DB の 6 項目）。</p>
+<p><strong>顧客のデータの表には、どれも <code>tenant_id</code> を持たせ、行レベルセキュリティ（RLS。§10）で絞る。</strong> 税率などの全社共通の表（N1・N16）と、テナントの一覧は例外である。表の種類ごとの決まりは <a href="18-tenant-isolation.html">テナント分離の実装</a> §3.1 にある。既存アプリのテーブルに <code>tenant_id</code> があるかは未確認（Q-35: 既存 DB の 6 項目）。</p>
 <ul>
 <li><strong>在庫は仮に <code>hub</code> へ置いた。</strong> 販売・生産・店舗の 3 つが見るため、1 つのアプリの中には置けない（D-09: 製品の括り方 / <a href="00-overview.html">アーキテクチャ全体像</a> §3）。どこまで共通側に上げるかは、MDM にどこまで上げるか（Q-40）で決まる</li>
 <li><strong>在庫の区分</strong>は「両方」とする案で（<a href="05-data-future.html">データの置き場所と管理</a> §1.0）、両方で持つデータはデータ HUB が完全な正本である（D-13）</li>
@@ -1113,7 +1114,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>Kubernetes（EKS）</td><td>運用の対象が増える。コンテナの数や配置の制御が増えるまでは Fargate で足りる</td><td>コンテナの数や配置の制御が Fargate で足りなくなったとき</td></tr>
 <tr><td>キャッシュ（ElastiCache）</td><td>マスタ履歴と時点がずれる事故を抱える（<a href="02-system.html">システム構成</a> §3）</td><td>実測で DB の読み取りが詰まったとき</td></tr>
 <tr><td>全文検索（OpenSearch）</td><td>PostgreSQL の機能で始められる</td><td>検索の要件が PostgreSQL で満たせなくなったとき</td></tr>
-<tr><td>テナントごとの DB</td><td>830 社分の DB を運用することになる</td><td>「顧客 A だけ昨日に戻す」に応えると決めたとき（Q-36）</td></tr>
+<tr><td>全社をテナントごとの DB にする</td><td>830 社分の DB を運用することになる</td><td>一部の会社だけを専用の DB にする案は、別に残している（<a href="18-tenant-isolation.html">テナント分離の実装</a> §1.2）。「顧客 A だけ昨日に戻す」（Q-36）は、その案で応えられるかを先に見る</td></tr>
 <tr><td>画面だけ Vercel</td><td><strong>本番についての判断</strong>（PoC 段階は Vercel。D-12）。運用する基盤と標準が 2 つになる。Vercel 向けの開発標準も要る（§7）</td><td>画面の反復速度が明確に足りなくなったとき</td></tr>
 <tr><td>EC2 にアプリを載せる</td><td>OS の更新が自分の仕事になる</td><td>Fargate で動かせないソフトウェアが出たとき</td></tr>
 </tbody></table></div>
@@ -1128,7 +1129,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 </tbody></table></div>
 <ul>
 <li><strong>RLS の効き方</strong>: SQL に条件（WHERE）を書き忘れても、条件に合わない行は返さず、書き込ませない</li>
-<li><strong>本製品での使い方（想定）</strong>: 全テーブルに <code>tenant_id</code> を持たせ、ほかのテナント（顧客企業）の行を見せない（方式は Q-03）</li>
+<li><strong>本製品での使い方（想定）</strong>: 顧客のデータの表に <code>tenant_id</code> を持たせ、ほかのテナント（顧客企業）の行を見せない（方式は Q-03）</li>
 <li><strong>注意</strong>: 表の所有者は既定で RLS を素通りするので、<code>ALTER TABLE ... FORCE ROW LEVEL SECURITY</code> を付けて所有者にもかける。スーパーユーザーと <code>BYPASSRLS</code> 属性のロールは、それでも常に素通りする（PostgreSQL の公式ドキュメント 5.9 Row Security Policies、2026-12-15 取得）</li>
 </ul>
 <hr>
@@ -1136,7 +1137,7 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <div class="table-wrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead><tbody>
 <tr><td>作成日</td><td>2026-12-10</td></tr>
-<tr><td>更新日</td><td>2027-01-01</td></tr>
+<tr><td>更新日</td><td>2027-01-02</td></tr>
 <tr><td>ドキュメント種別</td><td>アーキテクチャ（v0.2 仮案）</td></tr>
 <tr><td>文書 ID</td><td><strong>AR-03</strong></td></tr>
 <tr><td>領域</td><td>ERP 製品</td></tr>
@@ -1145,9 +1146,9 @@ a.ctag:hover{color:var(--accent);text-decoration:none;}
 <tr><td>対象</td><td>使う技術とサービス、外部とのつなぎ方、ファイルのやり取り、データの流れ。Aurora・Glue への導入と反映は、分けた頁（<a href="16-aurora-glue.html">Aurora と Glue への反映</a>）にある</td></tr>
 <tr><td>位置づけ</td><td><a href="00-overview.html">アーキテクチャ全体像</a>の全体図を <strong>AWS のサービス単位まで</strong>落としたもの</td></tr>
 <tr><td>履歴・確認事項</td><td><a href="../revision-history.html">改版履歴</a> ・ <a href="../verification-items.html">確認事項一覧</a> ・ <a href="../open-questions.html">未決事項台帳</a></td></tr>
-<tr><td>関連</td><td><a href="16-aurora-glue.html">Aurora と Glue への反映</a>（分けた頁） / <a href="00-overview.html">アーキテクチャ全体像</a> / <a href="02-system.html">システム構成</a> / <a href="01-business.html">ビジネスアーキテクチャ</a> / <a href="04-data.html">データモデル</a> / <a href="05-data-future.html">データの置き場所と管理</a> / <a href="12-service-hub.html">サービス HUB の作り方</a> / <a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> / <a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
+<tr><td>関連</td><td><a href="16-aurora-glue.html">Aurora と Glue への反映</a>（分けた頁） / <a href="18-tenant-isolation.html">テナント分離の実装</a>（RLS のひな形と試験） / <a href="00-overview.html">アーキテクチャ全体像</a> / <a href="02-system.html">システム構成</a> / <a href="01-business.html">ビジネスアーキテクチャ</a> / <a href="04-data.html">データモデル</a> / <a href="05-data-future.html">データの置き場所と管理</a> / <a href="12-service-hub.html">サービス HUB の作り方</a> / <a href="06-ai-driven-future.html">AI 駆動開発の将来像</a> / <a href="../implementation/04-cloud.html">インプリメント設計「クラウド」</a> / <a href="../open-questions.html">未決事項台帳</a></td></tr>
 </tbody></table></div>
-  <p class="updated">生成: 2027-01-01 08:43</p>
+  <p class="updated">生成: 2027-01-02 16:41</p>
 </div>
 
 <div id="figBar">
