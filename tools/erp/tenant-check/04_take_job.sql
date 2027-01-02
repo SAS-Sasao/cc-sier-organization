@@ -1,4 +1,4 @@
--- 次の 1 件を取る。待ちが一番長い会社から 1 件だけ選び、動いている数が上限の会社は飛ばす
+-- 次の 1 件を取る。最後に動いてから一番たった会社から 1 件だけ選び、動いている数が上限の会社は飛ばす
 WITH lane AS (
   SELECT l.tenant_id, l.lane
   FROM integration.job_lane l

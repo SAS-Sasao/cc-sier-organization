@@ -27,10 +27,14 @@ UNION ALL SELECT 'ビューに security_invoker が無い', nspname || '.' || re
 UNION ALL SELECT 'マテリアライズドビューは使わない', nspname || '.' || relname FROM t WHERE relkind = 'm'
 UNION ALL SELECT 'SECURITY DEFINER の関数は使わない', p.oid::regprocedure::text FROM pg_proc p
   JOIN pg_namespace n ON n.oid = p.pronamespace WHERE p.prosecdef AND n.nspname NOT LIKE 'pg\_%' AND n.nspname <> 'information_schema'
-UNION ALL SELECT 'ログインできるロールが、RLS を素通りできるか、表を所有している', r.rolname FROM pg_roles r
-  WHERE r.rolname LIKE 'gn\_%' AND (r.rolsuper OR r.rolbypassrls OR (r.rolcanlogin AND EXISTS (SELECT 1 FROM base b WHERE b.relowner = r.oid)))
-UNION ALL SELECT 'TRUNCATE の権限が渡っている', table_schema || '.' || table_name || ' ' || grantee FROM information_schema.role_table_grants
-  WHERE privilege_type = 'TRUNCATE' AND grantee LIKE 'gn\_%' AND grantee <> 'gn_owner'
+-- ロールは名前で絞らず、全部を見る。除くのは、DB を作ったときの管理者（oid 10）だけ
+UNION ALL SELECT 'RLS を素通りできるか、表の所有者になれるロールがある', r.rolname FROM pg_roles r
+  WHERE r.oid <> 10 AND (r.rolsuper OR r.rolbypassrls OR (r.rolcanlogin AND EXISTS (SELECT 1 FROM base b WHERE pg_has_role(r.oid, b.relowner, 'MEMBER'))))
+UNION ALL SELECT 'ロールか DB の既定に、テナントが入っている', COALESCE(r.rolname, '全部のロール') FROM pg_db_role_setting s LEFT JOIN pg_roles r ON r.oid = s.setrole
+  WHERE s.setdatabase IN (0, (SELECT oid FROM pg_database WHERE datname = current_database())) AND s.setconfig::text LIKE '%app.tenant\_id=%'
+UNION ALL SELECT 'TRUNCATE の権限が渡っている', c.oid::regclass || ' ' || CASE a.grantee WHEN 0 THEN 'PUBLIC' ELSE a.grantee::regrole::text END
+  FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace, aclexplode(c.relacl) a
+  WHERE c.relkind IN ('r', 'p') AND n.nspname NOT LIKE 'pg\_%' AND n.nspname <> 'information_schema' AND a.privilege_type = 'TRUNCATE' AND a.grantee <> c.relowner
 UNION ALL SELECT 'ジョブを選ぶロールの権限が広い', table_schema || '.' || table_name || ' ' || privilege_type FROM information_schema.role_table_grants
   WHERE grantee = 'gn_dispatch' AND NOT (table_schema = 'integration' AND table_name = 'job_lane' AND privilege_type = 'SELECT')
 UNION ALL SELECT '全社共通の表に、アプリの書き込み権限がある', table_schema || '.' || table_name || ' ' || privilege_type FROM information_schema.role_table_grants
